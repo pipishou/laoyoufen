@@ -175,13 +175,29 @@ def check_manifest(base: str) -> list[tuple[str, bool, str]]:
     为什么单列：`deploy/nginx-laoyoufen.conf` 没有 `application/manifest+json` 映射，
     所以咱们用的是 `.json`（走 nginx 自古就有的 `application/json`）。这条一旦
     变红，手机端「添加到主屏幕」会静默失效 —— 页面本身还是能开的，最难发现。
+
+    **批 BL′（解 P558）**：BJ′ 版只证明「文件 200 + content-type 对」，证明不了
+    「Chrome 会认为它可安装」。三条最容易假绿的地方，这一版真验了：
+      ① `icons[].sizes` 写 `192x192`，实际文件却是 96×96 —— 浏览器按 `sizes` 挑图，
+         挑中一张画质不对的，安装入口会自己消失；
+      ② `start_url` / `scope` 是相对 **manifest 自己的 URL** 解析的，写错了会 resolve
+         到 `/`，把整站（含同机的 x7k2beta）都划进 scope；
+      ③ `display` 必须是 `standalone` / `fullscreen` / `minimal-ui` 之一，写别的 Chrome 不装。
+    这三条都不需要浏览器 —— PNG 头里就有宽高，URL 解析用 `urllib.parse` 即可。
+    真正的安装判定还得靠 DevTools（P558 的判据里写着），但「能装的前置条件」这一层
+    从今天起是可机检的。
     """
+    import struct
+    from urllib.parse import urljoin, urlparse
+
     out: list[tuple[str, bool, str]] = []
-    code, body, headers, _ = run(f"{base}/laoyoufen/manifest.json")
+    manifest_url = f"{base}/laoyoufen/manifest.json"
+    code, body, headers, eff = run(manifest_url)
     ctype = headers.get("content-type", "")
     ok = code == 200 and ctype.startswith("application/json")
     detail = f"{code} · {ctype or '(无 Content-Type)'} · {len(body)} B"
     fields = ""
+    m: dict = {}
     if ok:
         try:
             m = json.loads(body.decode("utf-8"))
@@ -196,6 +212,68 @@ def check_manifest(base: str) -> list[tuple[str, bool, str]]:
         except Exception as e:  # noqa: BLE001
             ok, fields = False, f" · 不是 JSON: {e}"
     out.append(("manifest", ok, detail + fields))
+
+    # ---- ① 声明的 sizes 必须与实际像素一致（P558） ----
+    if m:
+        icons = m.get("icons") or []
+        bad: list[str] = []
+        seen: list[str] = []
+        for ic in icons:
+            src = str(ic.get("src") or "")
+            want = str(ic.get("sizes") or "")
+            if not src or not want or "x" not in want:
+                bad.append(f"{src or '?'}: sizes 缺失或格式不对（{want or '空'}）")
+                continue
+            try:
+                w_decl, h_decl = (int(x) for x in want.split("x", 1))
+            except ValueError:
+                bad.append(f"{src}: sizes 不是 WxH（{want}）")
+                continue
+            abs_url = urljoin(manifest_url, src)
+            c, b, h, _ = run(abs_url)
+            if c != 200:
+                bad.append(f"{src}: {c}")
+                continue
+            if len(b) < 24 or b[:8] != b"\x89PNG\r\n\x1a\n":
+                bad.append(f"{src}: 不是 PNG")
+                continue
+            # PNG 头：8 字节签名 + 4 字节长度 + 'IHDR' + 宽(4) + 高(4)
+            w_real, h_real = struct.unpack(">II", b[16:24])
+            seen.append(f"{src} {w_real}x{h_real}")
+            if (w_real, h_real) != (w_decl, h_decl):
+                bad.append(f"{src}: 声明 {want}，实际 {w_real}x{h_real}")
+        out.append(
+            (
+                "manifest_icon_pixels",
+                not bad,
+                "；".join(bad) if bad else "声明与实际逐张一致 · " + " / ".join(seen),
+            )
+        )
+
+        # ---- ② start_url / scope 必须 resolve 到 /laoyoufen/ 之下（P558） ----
+        start = urljoin(manifest_url, str(m.get("start_url") or "./"))
+        scope = urljoin(manifest_url, str(m.get("scope") or "./"))
+        s_path = urlparse(start).path
+        c_path = urlparse(scope).path
+        ok2 = s_path.startswith("/laoyoufen/") and c_path.startswith("/laoyoufen/") and c_path.endswith("/")
+        out.append(
+            (
+                "manifest_scope",
+                ok2,
+                f"start_url -> {s_path} · scope -> {c_path}"
+                + ("" if ok2 else "（scope 必须以 /laoyoufen/ 开头并以 / 结尾，否则会盖住同机别的站）"),
+            )
+        )
+
+        # ---- ③ display 必须是 Chrome 认的那三个之一（P558） ----
+        disp = str(m.get("display") or "")
+        ok3 = disp in ("fullscreen", "standalone", "minimal-ui")
+        out.append(("manifest_display", ok3, f"display={disp or '(空)'}" + ("" if ok3 else "（Chrome 不认，不会出现安装入口）")))
+
+        # ---- ④ id 必须是绝对路径（P558；相对写法会被解析到 origin 根，跟 scope 打架） ----
+        mid = str(m.get("id") or "")
+        ok4 = mid.startswith("/")
+        out.append(("manifest_id", ok4, f"id={mid or '(未写，Chrome 回落到 start_url)'}" + ("" if ok4 else "（相对写法会落到 /）")))
 
     for name in ICONS:
         c, b, h, _ = run(f"{base}/laoyoufen/icons/{name}")

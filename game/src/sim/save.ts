@@ -18,6 +18,7 @@ import { BOWL_BY_ID, DEFAULT_BOWL_ID } from "../data/bowl";
 import { CHANNEL_BY_ID, RETAILS, type ChannelId } from "../data/retail";
 import { defaultRetail } from "./retail";
 import { RIVAL_BY_ID } from "../data/rivals";
+import { SIGNATURE_BY_ID } from "../data/signature";
 import { perkById } from "../data/perk";
 
 /** 存档只序列化模拟状态，渲染对象（Phaser 的 Sprite/Scene）一律不进存档。 */
@@ -675,6 +676,13 @@ export function deserialize(raw: string): GameState | null {
     }
   }
   parsed.perks = perkMap;
+  // v37 之后（批 BI′）：门口挂的招牌。老档没有这一格就补空数组（一块都没挂），
+  // 认不出来的 id 丢掉 —— 只留 `SIGNATURES` 里真有的那三块，
+  // 否则手改出来的 `["bogus"]` 会一路跟着存档走（虽然不生效但会出现在面板计数里）。
+  const rawSig = (parsed as { signature?: unknown }).signature;
+  parsed.signature = Array.isArray(rawSig)
+    ? [...new Set((rawSig as unknown[]).filter((x): x is string => typeof x === "string" && SIGNATURE_BY_ID.has(x)))]
+    : [];
   return parsed;
 }
 

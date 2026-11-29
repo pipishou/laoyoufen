@@ -1,8 +1,55 @@
 {
  "url": "http://localhost:4246/",
  "allow": [],
+ "states": [
+  "setup",
+  "shop",
+  "closing"
+ ],
  "shots": {
-  "375x667.png": {
+  "setup/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    309,
+    475
+   ],
+   "baseline": [
+    309,
+    475
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "setup/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    686,
+    153
+   ],
+   "baseline": [
+    686,
+    153
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "setup/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    710,
+    153
+   ],
+   "baseline": [
+    710,
+    153
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "shop/375x667.png": {
    "size_mismatch": false,
    "now": [
     329,
@@ -16,7 +63,7 @@
    "total": 0,
    "bbox": null
   },
-  "768x1024.png": {
+  "shop/768x1024.png": {
    "size_mismatch": false,
    "now": [
     672,
@@ -30,7 +77,7 @@
    "total": 0,
    "bbox": null
   },
-  "1440x900.png": {
+  "shop/1440x900.png": {
    "size_mismatch": false,
    "now": [
     1048,
@@ -39,12 +86,54 @@
    "baseline": [
     1048,
     15291
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    127,
+    168
+   ],
+   "baseline": [
+    127,
+    168
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    316,
+    318
+   ],
+   "baseline": [
+    316,
+    318
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    494,
+    496
+   ],
+   "baseline": [
+    494,
+    496
    ],
    "outside": 0,
    "total": 0,
    "bbox": null
   }
  },
- "cheatsheet": "eye_gate 数颜色，这一份比像素",
+ "cheatsheet": "eye_gate 数颜色，这一份逐状态比像素",
  "failed": []
 }

@@ -73,6 +73,7 @@ import {  } from "./sim/score";
 import { buyUpgrade } from "./sim/shop";
 import { buyEquipment } from "./sim/equipment";
 import { buyCustom } from "./sim/custom";
+import { openSignature } from "./sim/signature";
 import { buyExpansion } from "./sim/expansion";
 import { drinkTempSummary, setDrinkTemp, sideSummary, toggleMealDeal, toggleSide } from "./sim/sides";
 import { noodleSummary, setNoodleKind } from "./sim/noodles";
@@ -301,6 +302,13 @@ panels = mountPanels(hudRoot, {
     const r = buyCustom(state, id);
     if (!r.ok && r.reason) hud.showToast(r.reason, "info");
     else hud.showToast(r.line ?? "置办好了", "info");
+    playSfx("upgrade");
+    refresh();
+  },
+  openSignature(id) {
+    const r = openSignature(state, String(id));
+    if (!r.ok && r.reason) hud.showToast(r.reason, "info");
+    else hud.showToast(r.line ?? "牌子挂上了", "like");
     playSfx("upgrade");
     refresh();
   },

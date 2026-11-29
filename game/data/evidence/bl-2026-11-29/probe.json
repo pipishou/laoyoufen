@@ -1,0 +1,136 @@
+{
+ "checks": [
+  {
+   "name": "p552_noise_api_404_is_noise",
+   "ok": true,
+   "detail": "来源 /laoyou-api/ 的 404 = 噪声"
+  },
+  {
+   "name": "p552_asset_404_is_red",
+   "ok": true,
+   "detail": "来源 assets 的 404 = 真错（第三种错写法会把它吞掉）"
+  },
+  {
+   "name": "p552_pageerror_is_red",
+   "ok": true,
+   "detail": "pageerror 无来源 = 真错"
+  },
+  {
+   "name": "p552_legacy_string_is_red",
+   "ok": true,
+   "detail": "老式字符串认不出来源 → 保守当真错，不放过"
+  },
+  {
+   "name": "p552_eye_gate_imports_it",
+   "ok": true,
+   "detail": "eye_gate 已 import is_noise"
+  },
+  {
+   "name": "p552_eye_gate_returns_4_on_noisy",
+   "ok": true,
+   "detail": "真红时返回 4（不是只 print）"
+  },
+  {
+   "name": "p552_noise_still_reported",
+   "ok": true,
+   "detail": "run.json 里噪声与真红分开记，噪声仍可见"
+  },
+  {
+   "name": "p558_wrong_icon_size_is_red",
+   "ok": true,
+   "detail": "icons/icon-192.png: 声明 192x192，实际 96x96"
+  },
+  {
+   "name": "p558_manifest_itself_still_green",
+   "ok": true,
+   "detail": "字段级那条照旧绿（两层判据不互相顶替）"
+  },
+  {
+   "name": "p558_right_icon_size_is_green",
+   "ok": true,
+   "detail": "声明与实际逐张一致 · icons/icon-192.png 192x192 / icons/icon-512.png 512x512 / icons/icon-512-maskable.png 512x512"
+  },
+  {
+   "name": "p558_scope_green_when_relative",
+   "ok": true,
+   "detail": "start_url -> /laoyoufen/ · scope -> /laoyoufen/"
+  },
+  {
+   "name": "p558_scope_escapes_subpath_is_red",
+   "ok": true,
+   "detail": "start_url -> / · scope -> /（scope 必须以 /laoyoufen/ 开头并以 / 结尾，否则会盖住同机别的站）"
+  },
+  {
+   "name": "p558_bad_display_is_red",
+   "ok": true,
+   "detail": "display=browser（Chrome 不认，不会出现安装入口）"
+  },
+  {
+   "name": "p551_has_three_states",
+   "ok": true,
+   "detail": "状态 = ['setup', 'shop', 'closing']"
+  },
+  {
+   "name": "p551_has_setup_state",
+   "ok": true,
+   "detail": "建店卡（批 BH′ 改过的那一屏，AL′ 版没拍）"
+  },
+  {
+   "name": "p551_has_closing_state",
+   "ok": true,
+   "detail": "日结单（批 BG′ 改过的那一屏，AL′ 版没拍）"
+  },
+  {
+   "name": "p551_has_shop_state",
+   "ok": true,
+   "detail": "AL′ 原来那一个，保留（老基准不用全废）"
+  },
+  {
+   "name": "p551_selectors_distinct",
+   "ok": true,
+   "detail": "['.sitegrid', \".pane[data-pane='shop']\", '.daybox']"
+  },
+  {
+   "name": "p551_identical_is_zero",
+   "ok": true,
+   "detail": "outside=0"
+  },
+  {
+   "name": "p551_one_pixel_is_red",
+   "ok": true,
+   "detail": "outside=1 bbox=(150, 100, 151, 101)"
+  },
+  {
+   "name": "p551_allow_box_absorbs_it",
+   "ok": true,
+   "detail": "outside=0"
+  },
+  {
+   "name": "p551_size_change_is_loud",
+   "ok": true,
+   "detail": "(300, 200) → (300, 199)"
+  },
+  {
+   "name": "p551_report_names_state",
+   "ok": true,
+   "detail": "报告键带状态名，红了知道是哪一屏"
+  },
+  {
+   "name": "p551_baseline_per_state",
+   "ok": true,
+   "detail": "基准按状态分目录"
+  },
+  {
+   "name": "p552_eye_gate_green_on_noise_only",
+   "ok": true,
+   "detail": "exit=0（只有 /laoyou-api/ 的 404）"
+  },
+  {
+   "name": "p552_eye_gate_red_on_real_error",
+   "ok": true,
+   "detail": "exit=4（页内 throw，来源不是 /laoyou-api/）"
+  }
+ ],
+ "passed": 26,
+ "total": 26
+}

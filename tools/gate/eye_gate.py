@@ -6,6 +6,16 @@
   2. 只有截图，没有 stamp 的，算「没评估」不算「通过」。
   3. 截图之后源文件又被改过，证据就旧了 —— 报 CHANGED / GONE，回落 NOT_ASSESSED。
   4. 截图是空白（纯色）说明这一跑其实没渲染，也必须报出来，不能当成「页面很干净」。
+  5. **控制台 error 要真判红**（批 BL′，解 P552）—— 见下。
+
+批 BL′ 之前，第 5 条是假的：本文件 `if console_errors: print(...)` 只打印不返回失败，
+而每一次跑都必然有 10 条（`vite preview` 里没有后端，前端那句 `GET /laoyou-api/line`
+必然 404）—— 于是「控制台干净」这条验收项其实从来没有被检查过。
+
+现在改成看**来源**：只有真的红（来源不是 `/laoyou-api/`）才让整条门失败，
+判定逻辑复用 `probe_console.py` 的 `is_noise`（那份文件是批 BB1′ 为这件事写的，
+注释里把三种错写法都记下来了）。用 `--allow-console` 显式给一条白名单，
+白名单之外仍然红 —— 白名单必须写在命令行上，不能藏在代码里。
 
 用法（仓库根目录）：
     python tools/gate/eye_gate.py shot --slug dualend-skeleton --build
@@ -24,6 +34,18 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+# 批 BL′（解 P552）：控制台那条从「只打印」改成「真判红」。来源判定复用 probe_console，
+# 它就是为了这件事写的（`is_noise` = 来源是 /laoyou-api/ 的 404 才算噪声）。
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from probe_console import is_noise, texts  # noqa: E402
+except ImportError:  # pragma: no cover - 单独拷走本文件时退化成保守判定
+    def is_noise(entry) -> bool:  # type: ignore[misc]
+        return "/laoyou-api/" in str(entry.get("url", "") if isinstance(entry, dict) else entry)
+
+    def texts(entries) -> list:  # type: ignore[misc]
+        return [e.get("text", "") if isinstance(e, dict) else str(e) for e in entries]
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
@@ -167,7 +189,9 @@ def cmd_shot(args: argparse.Namespace) -> int:
         return 2
 
     results = []
-    console_errors: list[str] = []
+    # 每条形如 {"text": ..., "url": ..., "kind": "console|pageerror|http"}
+    # —— 带 url 是批 BL′ 的关键：`probe_console.is_noise` 只认来源，不认文字。
+    console_errors: list[dict] = []
     browser_name = "?"
     try:
         with sync_playwright() as pw:
@@ -181,13 +205,27 @@ def cmd_shot(args: argparse.Namespace) -> int:
                     has_touch=touch,
                 )
                 page = ctx.new_page()
-                page.on("console", lambda m: console_errors.append(f"{m.type}: {m.text}") if m.type == "error" else None)
-                page.on("pageerror", lambda e: console_errors.append(f"pageerror: {e}"))
+
+                def on_console(m, _name=name):  # noqa: ANN001 - playwright 的 ConsoleMessage
+                    if m.type != "error":
+                        return
+                    loc = getattr(m, "location", None) or {}
+                    url = loc.get("url", "") if isinstance(loc, dict) else ""
+                    console_errors.append({"kind": "console", "text": m.text, "url": url, "viewport": _name})
+
+                def on_pageerror(e, _name=name):  # noqa: ANN001
+                    console_errors.append({"kind": "pageerror", "text": str(e), "url": "", "viewport": _name})
+
+                def on_response(r, _name=name):  # noqa: ANN001
+                    if r.status >= 400:
+                        console_errors.append(
+                            {"kind": "http", "text": f"http {r.status}", "url": r.url, "viewport": _name}
+                        )
+
+                page.on("console", on_console)
+                page.on("pageerror", on_pageerror)
                 # 只记「哪条资源 404」：控制台只说 status 404，不说 URL，等于没报
-                page.on(
-                    "response",
-                    lambda r: console_errors.append(f"http {r.status}: {r.url}") if r.status >= 400 else None,
-                )
+                page.on("response", on_response)
                 page.goto(url, wait_until="load", timeout=30000)
                 page.wait_for_selector("#game canvas", timeout=15000)
                 page.wait_for_timeout(1200)  # 等首帧与 HUD 首渲染
@@ -212,6 +250,17 @@ def cmd_shot(args: argparse.Namespace) -> int:
     head = git("rev-parse", "HEAD")
     stamp.write_text("\n".join(lines + [f"# HEAD {head}", f"# slug {slug}"]) + "\n", encoding="utf-8")
 
+    noisy = [e for e in console_errors if not is_noise(e)]
+    allowed: list[dict] = []
+    if args.allow_console:
+        keep: list[dict] = []
+        for e in noisy:
+            if any(a in e["text"] or a in e["url"] for a in args.allow_console):
+                allowed.append(e)
+            else:
+                keep.append(e)
+        noisy = keep
+
     (out_dir / "run.json").write_text(
         json.dumps(
             {
@@ -221,7 +270,10 @@ def cmd_shot(args: argparse.Namespace) -> int:
                 "head": head,
                 "stamped": [f.relative_to(ROOT).as_posix() for f in files if f.is_file()],
                 "shots": results,
-                "console_errors": console_errors[:20],
+                # 三条分开记：噪声（/laoyou-api/ 的 404）、命令行白名单放过的、真红
+                "console_noise": [f"{e['kind']}: {e['text']} ({e['url']})" for e in console_errors if is_noise(e)],
+                "console_allowed": [f"{e['kind']}: {e['text']} ({e['url']})" for e in allowed],
+                "console_errors": [f"{e['kind']}: {e['text']} ({e['url']})" for e in noisy],
                 "blank_shots": [r["viewport"] for r in results if r["blank"]],
             },
             ensure_ascii=False,
@@ -231,13 +283,20 @@ def cmd_shot(args: argparse.Namespace) -> int:
     )
 
     bad = [r["viewport"] for r in results if r["blank"]]
+    noise_n = sum(1 for e in console_errors if is_noise(e))
     print(f"[eye] 证据 {len(results)} 张 → {out_dir}")
     print(f"[eye] stamp {len(lines)} 条 → {stamp.name}")
-    if console_errors:
-        print(f"[eye] 控制台 error {len(console_errors)} 条（见 run.json）")
+    print(f"[eye] 控制台：噪声 {noise_n} 条（/laoyou-api/ 的 404，preview 没后端）· 白名单 {len(allowed)} · 真红 {len(noisy)}")
+    if noisy:
+        print("[eye] 真红那几条（来源不是 /laoyou-api/）：")
+        for e in noisy[:8]:
+            print(f"       [{e['viewport']}] {e['kind']}: {e['text']}  ← {e['url'] or '(无来源)'}")
     if bad:
         print(f"[eye] 空白视口 {bad} → 整格 NOT_ASSESSED")
         return 3
+    if noisy:
+        print(f"[eye] 控制台真红 {len(noisy)} 条 → 门不过（要么修，要么 --allow-console 写进命令行，见文件头第 5 条）")
+        return 4
     return 0
 
 
@@ -281,6 +340,12 @@ def main() -> int:
     s.add_argument("--url", default="", help="已有服务则直接给 URL，否则自己起 vite preview")
     s.add_argument("--build", action="store_true", help="先跑 vite build（对 dist 预览）")
     s.add_argument("--files", default="", help="逗号分隔的要盖戳文件；默认取 git 改动的前端源文件")
+    s.add_argument(
+        "--allow-console",
+        action="append",
+        default=[],
+        help="控制台真红的白名单（子串匹配 text 或 url），可重复。必须写在命令行上，不许藏进代码",
+    )
     s.set_defaults(fn=cmd_shot)
 
     c = sub.add_parser("check", help="检查 stamp 是否过期")

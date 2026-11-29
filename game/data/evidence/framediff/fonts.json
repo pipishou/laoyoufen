@@ -1,0 +1,47 @@
+[
+ {
+  "state": "setup",
+  "viewport": "375x667",
+  "fonts_loaded": true
+ },
+ {
+  "state": "shop",
+  "viewport": "375x667",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing",
+  "viewport": "375x667",
+  "fonts_loaded": true
+ },
+ {
+  "state": "setup",
+  "viewport": "768x1024",
+  "fonts_loaded": true
+ },
+ {
+  "state": "shop",
+  "viewport": "768x1024",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing",
+  "viewport": "768x1024",
+  "fonts_loaded": true
+ },
+ {
+  "state": "setup",
+  "viewport": "1440x900",
+  "fonts_loaded": true
+ },
+ {
+  "state": "shop",
+  "viewport": "1440x900",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing",
+  "viewport": "1440x900",
+  "fonts_loaded": true
+ }
+]

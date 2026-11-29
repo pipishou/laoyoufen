@@ -648,6 +648,14 @@ export interface GameState {
    * 老档缺省当一级都没买（两个出口都是恒等）。
    */
   custom?: Record<string, number>;
+  /**
+   * 挂上的招牌（批 BI′，见 `data/signature.ts`）：门口立着的那几块木牌的 id。
+   *
+   * 与 `custom` / `investments` 一样是**可选**字段：老档没有这一格，就当一块都没挂
+   * （两个结算出口 `signatureDailyBowls` / `signatureDrawBonus` 都返回 0）。
+   * 挂的那一刻 `state.capacity` 已经按 `extraBowls` 抬高过，所以这份名单只记「挂了哪几块」。
+   */
+  signature?: string[];
   /** 浇头熟练度（批 A′）：每份料做过的碗数。等级与出口见 `sim/topping-xp.ts` */
   ingredientXp: Record<string, number>;
   /** 前三十天十二幕：已经讲过哪几幕（批 U′；可选，老档没有就当空表） */
@@ -940,6 +948,7 @@ export function createInitialState(playerId: string, seed: number): GameState {
     gear: [],
     pack: false,
     custom: {},
+    signature: [],
     quality: DEFAULT_QUALITY,
     ingredientXp: {},
     script: { seen: [] },
