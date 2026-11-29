@@ -40,7 +40,13 @@ export interface SignatureDef {
   minGrade: number;
   /** 一口气付清的价钱 */
   openCostYuan: number;
-  /** 说给人听的「每天多卖约 N 碗」——**不进任何闸**，真正的机制见 sim/signature.ts */
+  /**
+   * 说给人听的「摊分约 N 碗」——**不进任何闸**，真正的机制见 `sim/signature.ts`。
+   *
+   * 批 BN′（P559）把口径写死在这里：6 / 7 / 8 是**三块合计 21 碗的摊分**，
+   * 不是「挂一块就多 6 碗、再挂一块再加 7 碗」的边际。界面上必须带着
+   * 「（三块合计 21 碗）」一起出现，否则玩家会把摊分读成加量。
+   */
   extraBowls: number;
   /** 到店率 +N（0.03 = +3%） */
   drawBonus: number;
@@ -80,6 +86,16 @@ export const SIGNATURES: readonly SignatureDef[] = [
 ] as const;
 
 export const SIGNATURE_TOTAL = SIGNATURES.length;
+
+/**
+ * 三块挂满合计「多卖」多少碗（6 + 7 + 8 = 21）——**摊分的分母**。
+ *
+ * 批 BN′（P559）：`extraBowls` 三个数是把这 21 碗按档位摊下来的份额，
+ * 不是每块的边际；界面与钩子说到单块时，必须同时说清这个合计
+ * （`sim/signature.ts` 的 `signatureWords` / `signatureSummary` 已按这个口径写死）。
+ * 用 `reduce` 从表里数出来，改表不会漏改这里。
+ */
+export const SIGNATURE_BOWLS_TOTAL = SIGNATURES.reduce((n, d) => n + d.extraBowls, 0);
 
 export const SIGNATURE_BY_ID: ReadonlyMap<string, SignatureDef> = new Map(SIGNATURES.map((d) => [d.id, d]));
 

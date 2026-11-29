@@ -3,7 +3,7 @@ import { retailLines, retailSummary, channelOf, retailThroughput, retailBowlLoad
 import { goodsSummary, goodsViews, goodWords } from "../sim/goods";
 import { perkFamilies, perkPoints, perkSummary, perkViews } from "../sim/perk";
 import { investSlotsWords, investSummary, investViews, investWords } from "../sim/invest";
-import { signatureSummary, signatureViews, signatureWords } from "../sim/signature";
+import { SIGNATURE_SCOPE_WORDS, signatureSummary, signatureViews, signatureWords } from "../sim/signature";
 import { CHANNELS, PRICE_FLOOR, PRICE_CEIL } from "../data/retail";
 import { BOWL } from "../data/anchors";
 import { CUSTOMER_ARCHETYPES, LIKE_DIMS_ORDER, LIKE_LABELS, likeValueLabel } from "../data/customers";
@@ -344,6 +344,7 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
               <div class="sechd">${icon("bowl")}进货 · 米与骨<span class="sechint" data-gradesum></span></div>
               <div class="grades" data-grades></div>
               <div class="sechd">${icon("star")}招牌 · 门口立一块<span class="sechint" data-sigsum></span></div>
+              <div class="lmeta" data-sigscope>${SIGNATURE_SCOPE_WORDS}</div>
               <div data-signature></div>
               <div class="sechd">${icon("coin")}售价 · 客单价</div>
               <label class="sl"><span class="slk">每碗</span><input type="range" min="6" max="25" step="1" data-price><b data-pricev>12</b></label>

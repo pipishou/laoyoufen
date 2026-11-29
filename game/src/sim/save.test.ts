@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { deserialize, serialize } from "./save";
+import { signatureDailyBowls, signatureDrawBonus, signatureTakeawayEvery } from "./signature";
 import { createInitialState, makeConnectCode, SAVE_VERSION } from "./state";
 
 describe("save", () => {
@@ -43,5 +44,35 @@ describe("save", () => {
     expect(code).toMatch(/^[2-9A-HJ-NP-Z]{6}$/);
     expect(makeConnectCode("player-fixed")).toBe(code);
     expect(makeConnectCode("player-other")).not.toBe(code);
+  });
+
+  // 批 BN′（P561）：招牌那一条兜底已经写在 `save.ts` 里，但一直没人测
+  // 「存进去 → 读回来」之后三个结算出口还对不对。招牌是纯函数读
+  // `state.signature` 的，所以只要这个数组原样回来，端走密度 / 合计碗数 / 到店率
+  // 就都回来了 —— 这条测的就是「原样回来」这件事，不绕 `openSignature`（那要摆段位与钱）。
+  it("招牌：存三块 → 读回仍是三块，端走密度与合计碗数都还原（P561）", () => {
+    const s = createInitialState("player-sig", 7);
+    s.gradeLevel = 10;
+    s.signature = ["chaofen", "yajiao", "niunan"];
+    const back = deserialize(serialize(s));
+    expect(back).not.toBeNull();
+    // 顺序也要一致：`openedSignatures` 按表顺序读，但存回来的是玩家挂的先后
+    expect(back?.signature).toEqual(["chaofen", "yajiao", "niunan"]);
+    expect(signatureTakeawayEvery(back!)).toBe(4);
+    expect(signatureDailyBowls(back!)).toBe(21);
+    expect(signatureDrawBonus(back!)).toBeCloseTo(0.12, 10);
+  });
+
+  it("老档没有 signature 字段：读回是一块都没挂，端走密度仍是 10（P561）", () => {
+    const s = createInitialState("player-oldsave", 9);
+    const obj = JSON.parse(serialize(s)) as Record<string, unknown>;
+    delete obj.signature;
+    const back = deserialize(JSON.stringify(obj));
+    expect(back).not.toBeNull();
+    expect(back?.signature).toEqual([]);
+    // 10 = 没挂招牌的基础密度；「兜底成 []」不许比没挂时更紧
+    expect(signatureTakeawayEvery(back!)).toBe(10);
+    expect(signatureDailyBowls(back!)).toBe(0);
+    expect(signatureDrawBonus(back!)).toBe(0);
   });
 });
