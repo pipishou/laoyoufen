@@ -68,7 +68,7 @@
   {
    "name": "p551_has_three_states",
    "ok": true,
-   "detail": "状态 = ['setup', 'shop', 'closing']"
+   "detail": "状态 = ['setup', 'shop', 'closing', 'recipe']"
   },
   {
    "name": "p551_has_setup_state",
@@ -86,9 +86,19 @@
    "detail": "AL′ 原来那一个，保留（老基准不用全废）"
   },
   {
+   "name": "p551_has_recipe_state",
+   "ok": true,
+   "detail": "配方页（批 BI′ 改过的那一屏，镜头必须对准 [data-signature]）"
+  },
+  {
+   "name": "p551_recipe_selector_is_signature_block",
+   "ok": true,
+   "detail": "recipe 选择器 = '[data-signature]'；整页 .pane 高 2608px，招牌落在不可见区域，截整屏是一片空白"
+  },
+  {
    "name": "p551_selectors_distinct",
    "ok": true,
-   "detail": "['.sitegrid', \".pane[data-pane='shop']\", '.daybox']"
+   "detail": "['.sitegrid', \".pane[data-pane='shop']\", '.daybox', '[data-signature]']"
   },
   {
    "name": "p551_identical_is_zero",
@@ -131,6 +141,6 @@
    "detail": "exit=4（页内 throw，来源不是 /laoyou-api/）"
   }
  ],
- "passed": 26,
- "total": 26
+ "passed": 28,
+ "total": 28
 }

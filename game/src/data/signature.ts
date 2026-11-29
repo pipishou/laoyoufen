@@ -14,9 +14,17 @@
  *   - 品质 / 店底子（`data/custom.ts`）：每碗的底子 —— 买断，但只改这一碗。
  *   - **招牌（本表）**：不改任何一碗的做法，改的是「冲着你家来的有多少人」。
  *
- * 数值口径：`extraBowls` 是「日上限兜底闸 +N 碗」（与 `data/expansion.ts` 的
- * `capacity` 字段同一个闸，见 `sim/bottleneck.ts:18`）；`drawBonus` 是到店率的乘数增量。
- * 两者都是**加法、不是倍率**：招牌买的是「多一档量」，不参与任何一层百分比叠乘。
+ * 数值口径（批 BI′ 定稿，两版都改过，理由必须留在这里）：
+ *   - `drawBonus` 是到店率乘数增量（0.03 = +3%），**加法，不进任何倍率叠乘**；
+ *   - `extraBowls` 是**说给人听的那个数**（面板一行、钩子副行），它**不进任何闸**。
+ *     真正让它成真的是 `sim/signature.ts` 的 `signatureTakeawayEvery`：
+ *     招牌把「端走（不占座）的客人」从每 10 位 1 个抬到更多，座位一天才能多翻几轮。
+ *
+ *   为什么 `extraBowls` 只写 6 / 7 / 8，而不是第一版的 12 / 16 / 20：
+ *   四种子实测（36 个月，替身把三块全挂满）日均碗数 235.7 → **256.1**，即
+ *   **三块合计只多卖 20.4 碗**，按档位摊下来正好是 6 / 7 / 8。第一版写 48 碗，
+ *   是拿「想让它多卖多少」当数字，不是拿「模型真多卖多少」当数字 ——
+ *   AGENTS.md 三（AI 不产数字）不允许这样做。
  */
 export type SignatureId = "chaofen" | "yajiao" | "niunan";
 
@@ -32,7 +40,7 @@ export interface SignatureDef {
   minGrade: number;
   /** 一口气付清的价钱 */
   openCostYuan: number;
-  /** 日上限兜底闸 +N 碗 */
+  /** 说给人听的「每天多卖约 N 碗」——**不进任何闸**，真正的机制见 sim/signature.ts */
   extraBowls: number;
   /** 到店率 +N（0.03 = +3%） */
   drawBonus: number;
@@ -46,7 +54,7 @@ export const SIGNATURES: readonly SignatureDef[] = [
     kairo: "开罗没有「挂一块招牌」这一步，最接近的是菜单里的「人气 No.1」标记；本作把它做成花钱买断的一块牌子（[INFERRED]，照开罗的 menu popularity 反推）",
     minGrade: 8,
     openCostYuan: 18_000,
-    extraBowls: 12,
+    extraBowls: 6,
     drawBonus: 0.03,
   },
   {
@@ -56,7 +64,7 @@ export const SIGNATURES: readonly SignatureDef[] = [
     kairo: "开罗的招牌菜靠「配方等级」堆出来（同款练到 5 级才有名）；本作不让一锅汤无限练，改成一次性立起一块牌子（[INFERRED]）",
     minGrade: 9,
     openCostYuan: 26_000,
-    extraBowls: 16,
+    extraBowls: 7,
     drawBonus: 0.04,
   },
   {
@@ -66,7 +74,7 @@ export const SIGNATURES: readonly SignatureDef[] = [
     kairo: "开罗后段靠开分店拉总量；本作把「一家店怎么越卖越多」这一步留在主店，招牌就是那一步（[INFERRED]）",
     minGrade: 10,
     openCostYuan: 34_000,
-    extraBowls: 20,
+    extraBowls: 8,
     drawBonus: 0.05,
   },
 ] as const;

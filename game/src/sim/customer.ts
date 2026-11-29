@@ -29,7 +29,7 @@ import { stageMinutes } from "./equipment";
 import { gearAttractMult, gearCostFactor, gearPatienceMult, gearSatBonus, gearServeFactor } from "./gear";
 import { marketAttractMult, marketCostFactor, marketPatienceMult, marketWalletMult } from "./market";
 import { investAttractMult } from "./invest";
-import { signatureDrawMult } from "./signature";
+import { signatureDrawMult, signatureTakeawayEvery } from "./signature";
 import { goodsAttractMult, goodsPatienceMult } from "./goods";
 import { slotPatienceMult } from "./slots";
 import { slotAttractMult } from "./slots";
@@ -364,9 +364,14 @@ const MAX_BATCHES_PER_MINUTE = 6;
  * （见那里的长注释），多掷一次会让整条 rng 流错位、36 个月全变 —— 那时我们以为在调
  * 打包窗口，其实在掷骰子。客人 id 是单调递增的，取模十就够「一成」，且同一份存档
  * 跑两遍结果一样。
+ *
+ * **批 BI′：招牌把这一成加宽**。挂在门口的招牌把「端走」从每 10 位 1 个抬到更多
+ * （`signatureTakeawayEvery`：挂一块每 8 位 1 个、两块 6 位、三块 4 位）。
+ * 没挂招牌时那个函数原样返回 10 ⇒ 老档、四种子在挂招牌之前逐位不变。
+ * 这是招牌真正起作用的唯一一条路径 —— 抬产能闸没用（见 `sim/signature.ts` 的长注释）。
  */
 export function isTakeawayGuest(state: GameState, c: QueueCustomer): boolean {
-  return isUnlocked(state, "takeaway") && c.id % 10 === 0;
+  return isUnlocked(state, "takeaway") && c.id % signatureTakeawayEvery(state) === 0;
 }
 
 /**

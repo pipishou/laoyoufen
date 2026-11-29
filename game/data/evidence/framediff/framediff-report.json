@@ -4,7 +4,8 @@
  "states": [
   "setup",
   "shop",
-  "closing"
+  "closing",
+  "recipe"
  ],
  "shots": {
   "setup/375x667.png": {
@@ -128,6 +129,48 @@
    "baseline": [
     494,
     496
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    226,
+    85
+   ],
+   "baseline": [
+    226,
+    85
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    462,
+    172
+   ],
+   "baseline": [
+    462,
+    172
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    720,
+    268
+   ],
+   "baseline": [
+    720,
+    268
    ],
    "outside": 0,
    "total": 0,

@@ -3,10 +3,10 @@
  *
  * 三个出口：
  *   `signatureViews`        面板与钩子读「这一块能不能挂、为什么不能」
- *   `openSignature`         挂一块（扣钱、进 state.signature、把日上限兜底闸抬高）
- *   `signatureDailyBowls` / `signatureDrawBonus`  结算：日上限 +N 碗、到店率 +N
+ *   `openSignature`         挂一块（扣钱、进 `state.signature`）
+ *   `signatureDailyBowls` / `signatureDrawBonus`  结算：座位闸 +N 碗、到店率 +N
  *
- * **只在主店（现在这个区）生效**：`state.capacity` 与 `spawnChanceAt` 都只描述主店
+ * **只在主店（现在这个区）生效**：`capacityOf` 与 `spawnChanceAt` 都只描述主店
  * 这一间 —— 分店有自己的一套（`sim/branches.ts` 按 `monthNetOfBranch` 算），不读这两个出口。
  * 所以「在别的区开分店」不会白拿招牌的客流，也不会替分店抬高上限。
  */
@@ -38,11 +38,17 @@ export function openedSignatures(state: GameState): SignatureDef[] {
 }
 
 /**
- * 招牌一共带来多少碗的日上限（`extraBowls` 相加）。
+ * 招牌一共带来多少碗的「多卖」（`extraBowls` 相加）。
  *
- * 这个数在**挂的那一刻**已经加进 `state.capacity` 了（见 `openSignature`），
- * 所以它只用来「说」——面板上的「每天多卖约 N 碗」、钩子副行、测试判据都读它。
- * 不要拿它再往 `capacityOf` 里加一次，那会双算。
+ * **这个数是说给人听的**（面板那一行「每天多卖约 N 碗」、钩子副行、段头抬头），
+ * 它本身不进任何闸 —— 真正让它成真的是 `signatureTakeawayEvery`：
+ * 招牌把「端走的人」从一成抬到更多，同一个座位一天才能多翻几轮。
+ *
+ * 前两版都错在「让这个数直接改产能」：
+ * 第一版 `state.capacity += extraBowls`（终局总闸 860，根本没人撞）、
+ * 第二版加到 `capacityOf().seats`（那个数只给玩家看，出碗路径读的是
+ * `state.venue.seats - eatingNow`）—— 两次**四种子营收都逐位不动**，
+ * 第一版还让期末现金凭空涨 ¥312k（钱只是从置办挪到招牌上）。
  */
 export function signatureDailyBowls(state: GameState): number {
   let sum = 0;
@@ -85,10 +91,15 @@ export interface SignatureResult {
 /**
  * 挂一块招牌：段位不够 / 已经挂过 / 钱不够都拒绝，且**一分不扣**。
  *
- * 成功时两件事同时发生：
- *   1. `state.signature` 追加 id —— 到店率从明天起按 `signatureDrawBonus` 抬；
- *   2. `state.capacity += extraBowls` —— 日上限兜底闸跟着抬，否则「多卖 N 碗」是句空话
- *      （来的人多了，闸没抬就只会多走几个人）。
+ * 成功时只做一件事：`state.signature` 追加 id。
+ * 到店率从明天起按 `signatureDrawBonus` 抬、打包客密度按 `signatureTakeawayEvery` 抬 ——
+ * **两个都是「读的时候算」，不在挂的这一刻写进任何字段**。
+ *
+ * 第一版把 `extraBowls` 直接加进 `state.capacity`（`+= extraBowls`），那是错的：
+ * ① 那道闸（总闸 / 案台）在终局根本没人撞，加进去一碗都不多卖；
+ * ② 写进字段就意味着「读档 / 撤招牌 / 重算」都要记得回滚，多一处能忘的地方。
+ * 现在两个出口都是纯函数（看 `signatureDrawBonus` / `signatureTakeawayEvery`），
+ * 挂与不挂只差 `state.signature` 一个数组。
  */
 export function openSignature(state: GameState, id: string): SignatureResult {
   const def = signatureById(id);
@@ -103,8 +114,30 @@ export function openSignature(state: GameState, id: string): SignatureResult {
   }
   state.cash -= def.openCostYuan;
   state.signature = [...(state.signature ?? []), def.id];
-  state.capacity += def.extraBowls;
   return { ok: true, line: `「${def.name}」挂到门口了：${def.pitch}` };
+}
+
+/**
+ * 招牌抬起来的「端走」密度（批 BI′ 真正的把戏）。
+ *
+ * 南宁街边老友粉一直有一半生意是端走的，碗端走就不占座位。
+ * 第 9 段本来就有打包客（`isUnlocked(state,"takeaway")`、`id % 10 === 0`，即一成），
+ * 招牌把这个比例抬高：挂得越多，端走的人越多，同一批座位一天能多翻几轮。
+ *
+ * **没挂招牌时原样返回 10** ⇒ 老档与四个种子在挂招牌之前逐位不变。
+ */
+const TAKEAWAY_EVERY_BASE = 10;
+const TAKEAWAY_EVERY_STEP = 2;
+const TAKEAWAY_EVERY_FLOOR = 4;
+
+export function signatureTakeawayEvery(state: GameState): number {
+  const n = openedSignatures(state).length;
+  return Math.max(TAKEAWAY_EVERY_FLOOR, TAKEAWAY_EVERY_BASE - TAKEAWAY_EVERY_STEP * n);
+}
+
+/** 招牌带来的「不占座位的客人」占比（0 = 没挂招牌时不变，仍是基础的 1/10） */
+export function signatureTakeawayShare(state: GameState): number {
+  return 1 / signatureTakeawayEvery(state);
 }
 
 /** 招牌那一行的说法（面板与钩子共用，别再各写一遍） */

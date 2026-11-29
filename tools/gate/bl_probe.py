@@ -206,6 +206,15 @@ def probe_state_matrix() -> None:
     ok("p551_has_setup_state", "setup" in names, "建店卡（批 BH′ 改过的那一屏，AL′ 版没拍）")
     ok("p551_has_closing_state", "closing" in names, "日结单（批 BG′ 改过的那一屏，AL′ 版没拍）")
     ok("p551_has_shop_state", "shop" in names, "AL′ 原来那一个，保留（老基准不用全废）")
+    # 批 BI′ 加了「招牌」那一段之后发现的第四个漏洞：状态矩阵里没有配方页，
+    # 于是招牌被改坏了也照样 0 px（与 P551 是同一类错，只是发生在下一批）。
+    ok("p551_has_recipe_state", "recipe" in names, "配方页（批 BI′ 改过的那一屏，镜头必须对准 [data-signature]）")
+    recipe_sel = dict((s[0], s[2]) for s in framediff_probe.STATES).get("recipe")
+    ok(
+        "p551_recipe_selector_is_signature_block",
+        recipe_sel == "[data-signature]",
+        f"recipe 选择器 = {recipe_sel!r}；整页 .pane 高 2608px，招牌落在不可见区域，截整屏是一片空白",
+    )
     selectors = [s[2] for s in framediff_probe.STATES]
     ok("p551_selectors_distinct", len(set(selectors)) == len(selectors), f"{selectors}")
 

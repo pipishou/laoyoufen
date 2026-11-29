@@ -28,7 +28,7 @@ import { arenaViews } from "./arena";
 import { gearViews } from "./gear";
 import { streetViews } from "./streets";
 import { EQUIPMENT, STATION_EQUIP, type EquipId, type StationId } from "../data/equipment";
-import { signatureViews } from "./signature";
+import { signatureViews, signatureWords } from "./signature";
 import { GEARS } from "../data/gear";
 import { hasGear } from "./gear";
 import { equipLevel, equipMaxLevel, equipNextCost } from "./equipment";
@@ -359,7 +359,9 @@ export function nextHook(state: GameState): HookPlan {
   if (sig && !capacityGain(state).demandBlocked) {
     return {
       text: `挂上「${sig.def.name}」这块招牌（${yuan(sig.def.openCostYuan)}）`,
-      why: `${sig.def.pitch}｜每天多卖约 ${sig.def.extraBowls} 碗`,
+      // 说法与 `signatureWords` 同源：招牌真正的用处是「端走的人多一成」，
+      // 不是凭空多出锅来 —— 抬产能闸那条路四种子证明走不通（见 sim/signature.ts）
+      why: `${sig.def.pitch}｜${signatureWords(sig.def)}`,
       kind: "menu",
       key: `menu:${sig.def.id}`,
       urgency: "normal",

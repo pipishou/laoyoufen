@@ -15,6 +15,11 @@
   "fonts_loaded": true
  },
  {
+  "state": "recipe",
+  "viewport": "375x667",
+  "fonts_loaded": true
+ },
+ {
   "state": "setup",
   "viewport": "768x1024",
   "fonts_loaded": true
@@ -30,6 +35,11 @@
   "fonts_loaded": true
  },
  {
+  "state": "recipe",
+  "viewport": "768x1024",
+  "fonts_loaded": true
+ },
+ {
   "state": "setup",
   "viewport": "1440x900",
   "fonts_loaded": true
@@ -41,6 +51,11 @@
  },
  {
   "state": "closing",
+  "viewport": "1440x900",
+  "fonts_loaded": true
+ },
+ {
+  "state": "recipe",
   "viewport": "1440x900",
   "fonts_loaded": true
  }

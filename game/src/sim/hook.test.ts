@@ -141,7 +141,7 @@ describe("招牌（批 BI′）", () => {
     expect(hook.key).toBe("menu:chaofen");
     expect(hook.text).toContain("老友炒粉");
     expect(hook.text).toContain("¥18,000");
-    expect(hook.ref).toEqual({ cost: 18_000, gain: 12 });
+    expect(hook.ref).toEqual({ cost: 18_000, gain: 6 });
     // 三块都挂上之后，这句话就不再出现（退回到家当/街面/落场那条老路）
     for (const def of SIGNATURES) openSignature(s, def.id);
     expect(nextHook(s).kind).not.toBe("menu");

@@ -139,6 +139,36 @@ STATES: list[tuple[str, str, str | None]] = [
         """,
         ".daybox",
     ),
+    (
+        # ④ 配方页：批 BI′ 在这一屏加了「招牌 · 门口立一块」那一段
+        #    （`panels.ts:346-347` 的 `.sechd[data-sigsum]` + `[data-signature]`）
+        #
+        # 为什么必须单列一个状态：P551 的教训原话是「帧差 0 px 只在没动界面时才算证据」。
+        # BI′ 改的正是这一屏，而 setup / shop / closing 三屏都不含那一段 ——
+        # 只跑那三个，招牌那段被改坏了也照样 0 px（那就是又写了一次假绿）。
+        #
+        # 段位摆到第 10 段、钱摆到 20 万：三块全部「够段位 + 买得起」，
+        # 行上有价钱、有按钮、段头有抬头，是信息最全的一屏。
+        # 停在第 1 段的话三行全是「第 N 段才做」，也稳，但稳得没有信息。
+        "recipe",
+        r"""
+        (() => {
+          const s = window.__laoyou && window.__laoyou.state;
+          if (!s) return false;
+          s.gradeLevel = 10;
+          s.cash = 200000;
+          window.__laoyou.refresh();
+          const box = document.getElementById("toasts");
+          if (box) { box.innerHTML = ""; box.style.display = "none"; }
+          return true;
+        })()
+        """,
+        # 只截招牌那一段本身（`[data-signature]`），不截整个 `.pane[data-pane='recipe']`：
+        # 配方页整屏高 2608px，但只有上半截有内容，招牌与售价那两块落在
+        # `.pane` 的不可见区域里 —— 截整屏会得到一大片空白，招牌被改坏了也看不出来。
+        # Playwright 的元素截图会先把目标滚进视口，所以这一段能被拍到。
+        "[data-signature]",
+    ),
 ]
 
 
@@ -240,11 +270,13 @@ def capture(url: str, out: Path, states: list[tuple[str, str, str | None]]) -> s
                 ready = wait_fonts(page)
                 font_ready.append({"state": state, "viewport": f"{w}x{h}", "fonts_loaded": ready})
                 enter_and_pin(page, state)
-                if state == "shop":
-                    # 面板要单独打开并切到「店里」页 —— 这一段是纯 DOM，最稳
+                if state in ("shop", "recipe"):
+                    # 这两个状态都在面板里：先跑状态脚本摆好数据，再开面板切页
+                    page.evaluate(script)
+                    page.wait_for_timeout(250)
                     page.evaluate("() => document.querySelector('[data-tab=\"recipe\"]')?.click()")
                     page.wait_for_timeout(300)
-                    page.evaluate("() => document.querySelector('[data-tab2=\"shop\"]')?.click()")
+                    page.evaluate(f"() => document.querySelector('[data-tab2=\"{state}\"]')?.click()")
                     page.wait_for_timeout(450)
                 else:
                     page.evaluate(script)
