@@ -146,7 +146,16 @@ export function initViewport(onChange?: (info: ViewportInfo) => void): () => voi
 
   const apply = (): void => {
     const info = computeViewport();
-    const key = `${info.vw}x${info.vh}`;
+    /**
+     * 缓存的 key 里必须带 scale，不能只有 vw×vh。
+     *
+     * 批 BP′ 踩到的：横屏底栏一出现，body 多了 `padding-bottom: var(--dock-h)`
+     * （见 hud.responsive.css），可用高度从 375 掉到 259，`fitScale()` 算出 0.337；
+     * 但视口尺寸一点没变（还是 667×375），只比 vw×vh 的 key 直接 return，
+     * 舞台停在 0.488 —— 结果 375 高的舞台塞进 259 的可用区，上下各被裁掉 58px。
+     * 把 scale 放进 key：尺寸没变但可用区变了，也会真重算一次。
+     */
+    const key = `${info.vw}x${info.vh}@${info.scale.toFixed(4)}`;
     if (key === lastKey) return;
     lastKey = key;
     root.style.setProperty("--stage-scale", info.scale.toFixed(4));

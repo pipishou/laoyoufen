@@ -1,5 +1,5 @@
 /**
- * 手机专用 HUD 底座（批 BM′，解 P555）。
+ * 手机 / 平板专用 HUD 底座（批 BM′ 建，批 BP′ 扩成三形态 + 两行条 + 可收起）。
  *
  * ## 为什么不能只改 CSS
  * `#hud` 整个活在 `#stage`（1024×768）里，跟着 `transform: scale(var(--stage-scale))`
@@ -9,27 +9,96 @@
  * `.pill` 29×16、`.btn` 34×29）就是这么来的：**不是忘了加内边距，是坐标系算不过来**。
  *
  * ## 所以换坐标系
- * 竖屏手机时，把按钮从 `#stage` 里**搬**到 `document.body` 上的一条底栏
- * （屏幕坐标系，44 就是 44）。竖屏 375×667 舞台只占 281 高、上下各留约 190px 黑边，
- * 底下那块黑边正好放得下三行 44px 的按钮。
+ * 把按钮从 `#stage` 里**搬**到 `document.body` 上的一条底栏（屏幕坐标系，44 就是 44），
+ * 退出这个形态时再搬回原位。
  *
- * ## 三条纪律
+ * ## 三种形态（批 BP′ 从一种扩到三种）
+ * `dockModeFor()` 是唯一判据，`hud.responsive.css` 里两段 `@media` 必须与它一致：
+ *
+ * | 形态 | 条件 | 布局 | 为什么 |
+ * | --- | --- | --- | --- |
+ * | `docked` | `pointer: coarse` 且竖屏 且宽 ≤ 1279 | 四行竖排 | 舞台上下都是黑边，底栏从下面那块里吃（手机 + 平板） |
+ * | `strip` | 粗指针 且横屏 且高 ≤ 500 且宽 ≤ 1023 | **两行**（页签并进状态行） | 横屏没有纵向黑边，只能从舞台高度里让出一条；两行是为了少让 |
+ * | `off` | 其余 | 无底栏 | 桌面；平板横屏（舞台已占满整高，让不出条） |
+ *
+ * - **P565**（横屏手机 667×375）：原来这六类只有 10–16px —— 舞台占满整高（500×375），
+ *   底下没地方。现在走 `strip`，让出约 110px，舞台等比缩到约 344×258，
+ *   **按钮第一次点得着**（44 屏幕像素），代价是画面小了。这是这一批唯一诚实的换法：
+ *   不给纵向空间就没有 44px，除非把按钮叠在画面上。
+ * - **P566**（平板竖屏 768×1024）：原来 `modeOf()` 把 ≥768 判成 tablet、而 BM′ 的底栏
+ *   上限是 767px，于是 iPad 既没有底栏、舞台里 44 舞台像素又只剩 33 屏幕像素。
+ *   现在 `docked` 上限提到 1279，平板竖屏走同一条路。放得下：舞台 576 高 + 底栏 234
+ *   = 810 < 1024。
+ * - **P567**（底栏可收起）：`[data-dock-toggle]` 一按，只留状态行（约 59px）。
+ *   这个按钮由本模块自己造 —— 它在 `#stage` 里没有原位置，也就没有「搬回去」的问题。
+ *
+ * ## 四条纪律
  * 1. **搬同一个 DOM 节点，不克隆**。`appendChild` 是「移动」，节点上已注册的监听
  *    （onToggleTopping / onOpenTab / onSpeed / openpill / prefs / audio）原样跟着走；
  *    克隆会丢监听，还会造出第二份状态（禁用态、`.on` 高亮、熟练度角标 `b.xl`）
  *    需要同步 —— 这个仓库为「面板缓存键」已经踩过 13 次，不给自己再造一个。
- * 2. **必须可逆**。记下原父节点与原下一个兄弟，退出竖屏时逆序插回原位。
+ * 2. **必须可逆**。记下原父节点与原下一个兄弟，退出时逆序插回原位。
  *    否则在 iPad 上转一次屏，浇头格就永远空了。
- * 3. **只在竖屏开**。横屏 667×375 时舞台占满整个高度（500×375，左右 83px 黑边），
- *    底下没有地方放三行底栏。判定条件与 hud.responsive.css 里的 `@media` 一字不差。
+ * 3. **形态切换也走「先还回去再搬过来」**。`docked` ↔ `strip` 之间节点要换行，
+ *    但 `origin` 永远是最初那一份 —— 这样回位不依赖上一次搬成什么样。
+ * 4. **底栏高度一变就要叫 viewport 重算**。BM′ 时舞台是宽度受限的（375 竖屏宽度先撞墙），
+ *    底栏多高都不改 scale；`strip` 不一样：高度才是瓶颈，`--dock-h` 一变 `fitScale()`
+ *    的结果就变 —— 而 `viewport.ts` 的 `apply()` 只在 resize 时跑，所以这里量完高度
+ *    要 `dispatchEvent(new Event("resize"))` 主动叫一次（它看到 scale 变了才会重算）。
  */
 
-/** 四行里各放什么 —— 顺序就是屏幕上的上下顺序 */
+/** 四行容器 —— 顺序就是竖屏时屏幕上的上下顺序 */
 const ROWS = ["pd-status", "pd-speed", "pd-chips", "pd-tabs"] as const;
 type RowName = (typeof ROWS)[number];
 
+/** 竖屏底栏的宽度上限。`viewport.ts` 的 tablet 断点从 768 起，这里盖住 phone + tablet。 */
+export const DOCK_PORTRAIT_MAX_W = 1279;
+/** 横屏条的高度上限：375 / 390 / 414 / 428 / 430 这些手机横屏都在里面，平板 768 不在。 */
+export const DOCK_LANDSCAPE_MAX_H = 500;
+/** 横屏条的宽度上限：926（iPhone 14 Pro Max 横屏）在内，1024（平板横屏）在外。 */
+export const DOCK_LANDSCAPE_MAX_W = 1023;
+
+export type DockMode = "off" | "docked" | "strip";
+
+/**
+ * 唯一判据。抽成纯函数是为了能写单测 —— 断点散在两个文件（这里 + CSS）里，
+ * 先把这里钉死，CSS 那侧由 `bp_probe.py` 在边界视口（1279 / 1280、1024×768）实测。
+ */
+export function dockModeFor(v: { coarse: boolean; vw: number; vh: number }): DockMode {
+  if (!v.coarse) return "off";
+  if (v.vh >= v.vw) return v.vw <= DOCK_PORTRAIT_MAX_W ? "docked" : "off";
+  if (v.vh <= DOCK_LANDSCAPE_MAX_H && v.vw <= DOCK_LANDSCAPE_MAX_W) return "strip";
+  return "off";
+}
+
+/**
+ * 每种形态里，四组按钮各去哪一行。
+ *
+ * `strip` 把页签并进状态行、把浇头并进倍速行，于是只剩**两行**
+ * （第 1 行：收起 + 开门 + 设置 + 音乐 + 六个页签 = 十枚 44，667 宽里 476+间距放得下；
+ *   第 2 行：四档倍速 + 21 个浇头，整行横滚）。
+ * 两行 = 103px；四行 = 234px。省下的 131px 全给舞台 —— 横屏是**高度受限**的，
+ * 每一像素都从画面里扣。空的 `pd-chips` / `pd-tabs` 行由 CSS 的 `.pd-row:empty` 收掉。
+ */
+const LAYOUT: Record<Exclude<DockMode, "off">, Record<RowName, RowName>> = {
+  docked: {
+    "pd-status": "pd-status",
+    "pd-speed": "pd-speed",
+    "pd-chips": "pd-chips",
+    "pd-tabs": "pd-tabs",
+  },
+  strip: {
+    "pd-status": "pd-status",
+    "pd-speed": "pd-speed",
+    // 浇头并进倍速那一行（整行横滚）
+    "pd-chips": "pd-speed",
+    // 页签并进状态行（排在「收起」后面）
+    "pd-tabs": "pd-status",
+  },
+};
+
 export interface PhoneDockParts {
-  /** 四行：状态行（开门/设置/音乐）、倍速行、浇头行、页签行 */
+  /** 四组：状态（开门/设置/音乐）、倍速、浇头、页签 */
   rows: Record<RowName, HTMLElement[]>;
 }
 
@@ -37,18 +106,17 @@ export interface PhoneDock {
   el: HTMLElement;
   /** 按当前匹配状态重算一次（幂等，重复调不做事） */
   sync(): void;
+  /** 收起 / 展开（P567）。返回收起后的状态。 */
+  setCollapsed(next: boolean): boolean;
+  /** 当前是否收起 */
+  isCollapsed(): boolean;
+  /** 当前形态（`off` 表示按钮都在舞台里） */
+  mode(): DockMode;
   /** 拆除：节点插回原位、底栏移除、body 上的类清掉 */
   destroy(): void;
 }
 
 const DOCK_ID = "phone-dock";
-
-/**
- * 与 hud.responsive.css 里 `body.has-dock` 的媒体条件必须一字不差。
- * `pointer: coarse` 挡掉桌面浏览器缩窗口；`max-width: 767px` 与 viewport.ts 的
- * phone 断点一致；`orientation: portrait` 挡掉横屏（横屏没地方放）。
- */
-const DOCK_QUERY = "(pointer: coarse) and (max-width: 767px) and (orientation: portrait)";
 
 interface Origin {
   node: HTMLElement;
@@ -57,7 +125,7 @@ interface Origin {
 }
 
 /**
- * 底栏实际高度写进 `--dock-h`，让 CSS 把舞台往上让。
+ * 底栏实际高度写进 `--dock-h`，让 CSS 把舞台让开。
  *
  * 为什么必须让：竖屏 375×667 时舞台高 281、上下各留约 193px，而底栏四行要 222–234px
  * （「● 营业中 · 06:04（还剩 N 分）」这行比「● 开门营业」长，高度会随状态变）。
@@ -95,13 +163,23 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
     dock.appendChild(row);
   }
 
+  // 收起按钮（P567）。它由本模块自己造 —— 在 `#stage` 里没有原位置，
+  // 也就不需要「搬回去」；底栏整块 remove 时它跟着消失。
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "pd-toggle";
+  toggle.dataset.dockToggle = "";
+  toggle.setAttribute("aria-expanded", "true");
+  toggle.textContent = "▾";
+
   const groups = ROWS.map((name) => {
     const nodes = parts.rows[name];
     return { name, nodes, origin: remember(nodes) };
   });
 
-  const mq = window.matchMedia(DOCK_QUERY);
-  let docked = false;
+  const mqCoarse = window.matchMedia("(pointer: coarse)");
+  let current: DockMode = "off";
+  let collapsed = false;
 
   const putBack = (): void => {
     // 逆序插回：`next` 是移动前记下的下一个兄弟，正序插会让后面的插到前面去
@@ -113,24 +191,70 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
     }
   };
 
-  const sync = (): void => {
-    const want = mq.matches;
-    if (want === docked) return;
-    docked = want;
-    if (want) {
-      for (const g of groups) {
-        for (const node of g.nodes) rows[g.name].appendChild(node);
-      }
-      document.body.appendChild(dock);
-      document.body.classList.add("has-dock");
-      // 先挂上去再量：挂在 body 上才有布局，量到的才是真实高度
-      setDockHeight(dock.getBoundingClientRect().height);
-    } else {
-      putBack();
-      dock.remove();
-      document.body.classList.remove("has-dock");
-      setDockHeight(0);
+  /** 按形态把四组按钮摆进对应的行。只碰本模块自己造的四个 `.pd-row` 容器。 */
+  const place = (mode: Exclude<DockMode, "off">): void => {
+    const map = LAYOUT[mode];
+    for (const name of ROWS) rows[name].replaceChildren();
+    // 收起按钮永远在状态行最前（收起之后它是唯一还看得见的那一行里的东西）
+    rows["pd-status"].appendChild(toggle);
+    for (const g of groups) {
+      const target = rows[map[g.name]];
+      for (const node of g.nodes) target.appendChild(node);
     }
+  };
+
+  /**
+   * 量高度 → 写 `--dock-h` → 叫 viewport 重算 scale。
+   * 第三步在 `strip` 形态是必须的：横屏舞台是高度受限的，底栏一变高，
+   * 舞台该跟着变小（否则会被 `padding-bottom` 挤出去、只能看见一半）。
+   * 竖屏时它无害：375 宽先撞墙，scale 不变，`viewport.ts` 的 key 里有 scale，
+   * 值不变就直接 return。
+   */
+  const measure = (): void => {
+    setDockHeight(dock.getBoundingClientRect().height);
+    window.dispatchEvent(new Event("resize"));
+  };
+
+  const applyCollapsed = (): void => {
+    const on = collapsed && current !== "off";
+    document.body.classList.toggle("dock-collapsed", on);
+    toggle.textContent = collapsed ? "▴" : "▾";
+    toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    toggle.setAttribute(
+      "aria-label",
+      collapsed ? "展开操作栏（现在是收起状态）" : "收起操作栏",
+    );
+    if (current !== "off") measure();
+  };
+
+  const sync = (): void => {
+    const mode = dockModeFor({
+      coarse: mqCoarse.matches,
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+    });
+    if (mode === current) return;
+    // 先放回原位再换形态：docked ↔ strip 之间节点要换行，
+    // 但 origin 永远是最初那一份，回位不依赖上一次搬成什么样。
+    if (current !== "off") putBack();
+    current = mode;
+    if (mode === "off") {
+      dock.remove();
+      document.body.classList.remove("has-dock", "dock-collapsed");
+      setDockHeight(0);
+      window.dispatchEvent(new Event("resize"));
+      return;
+    }
+    place(mode);
+    // 形态写给 CSS 看：hud.responsive.css 的规则全部挂在 `#phone-dock[data-mode="…"]` 上，
+    // 断点只在这里一处（dockModeFor），CSS 不再硬抄 767/1023 那些数字 ——
+    // BM′ 那条「两边必须一字不差」的坑就是两份断点迟早会漂。
+    dock.dataset.mode = mode;
+    document.body.appendChild(dock);
+    document.body.classList.add("has-dock");
+    document.body.classList.toggle("dock-collapsed", collapsed);
+    // 先挂上去再量：挂在 body 上才有布局，量到的才是真实高度
+    measure();
   };
 
   /**
@@ -141,26 +265,44 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
   let ro: ResizeObserver | null = null;
   if (typeof ResizeObserver === "function") {
     ro = new ResizeObserver(() => {
-      if (docked) setDockHeight(dock.getBoundingClientRect().height);
+      if (current !== "off") measure();
     });
     ro.observe(dock);
   }
 
   sync();
   // Safari 14 之前只有 addListener；两个都挂上，重复触发由 sync 的幂等挡掉
-  if (typeof mq.addEventListener === "function") mq.addEventListener("change", sync);
-  else (mq as MediaQueryList & { addListener?: (f: () => void) => void }).addListener?.(sync);
+  if (typeof mqCoarse.addEventListener === "function") mqCoarse.addEventListener("change", sync);
+  else
+    (mqCoarse as MediaQueryList & { addListener?: (f: () => void) => void }).addListener?.(sync);
+  // 形态还取决于视口宽高（CSS 的 @media 用的是布局视口，与 innerWidth/innerHeight 同源）
+  window.addEventListener("resize", sync);
+  window.addEventListener("orientationchange", sync);
+
+  toggle.addEventListener("click", () => {
+    collapsed = !collapsed;
+    applyCollapsed();
+  });
 
   return {
     el: dock,
     sync,
+    setCollapsed: (next: boolean) => {
+      collapsed = next;
+      applyCollapsed();
+      return collapsed;
+    },
+    isCollapsed: () => collapsed,
+    mode: () => current,
     destroy: () => {
       ro?.disconnect();
-      if (docked) putBack();
+      if (current !== "off") putBack();
       dock.remove();
-      docked = false;
-      document.body.classList.remove("has-dock");
+      current = "off";
+      document.body.classList.remove("has-dock", "dock-collapsed");
       setDockHeight(0);
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("orientationchange", sync);
     },
   };
 }
