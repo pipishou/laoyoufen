@@ -14,6 +14,8 @@ import { checkGrade } from "./grade";
 import { buyGear } from "./gear";
 import { buyStreet } from "./streets";
 import { GRADES } from "./grade";
+import { openSignature } from "./signature";
+import { SIGNATURES } from "../data/signature";
 
 function fresh(): GameState {
   const s = createInitialState("hook-player", 11);
@@ -122,7 +124,37 @@ describe("打烊单的「明天」", () => {
     s.tally.arenaRuns = 99;
     s.arenaDay = s.month * 100 + s.day;
     s.arenaRuns = 99;
+    // 批 BI′：招牌也是「可做的事」，三块都挂上之后才算真的什么都做完了
+    for (const def of SIGNATURES) expect(openSignature(s, def.id).ok).toBe(true);
     expect(nextHookOf(s)).toBe("");
+  });
+});
+
+describe("招牌（批 BI′）", () => {
+  it("段位打满 + 有招牌可开 + 钱够：先推招牌，排在家当与街面之前", () => {
+    const s = fresh();
+    s.gradeLevel = 11;
+    s.cash = 1_000_000;
+    // 家当与街面都还买得起 —— 招牌仍要排在它们前面（这是「中期没有新决策」的补丁）
+    const hook = nextHook(s);
+    expect(hook.kind).toBe("menu");
+    expect(hook.key).toBe("menu:chaofen");
+    expect(hook.text).toContain("老友炒粉");
+    expect(hook.text).toContain("¥18,000");
+    expect(hook.ref).toEqual({ cost: 18_000, gain: 12 });
+    // 三块都挂上之后，这句话就不再出现（退回到家当/街面/落场那条老路）
+    for (const def of SIGNATURES) openSignature(s, def.id);
+    expect(nextHook(s).kind).not.toBe("menu");
+  });
+
+  it("段位没到第 8 段：不推招牌（这一层锁在段位上）", () => {
+    const s = fresh();
+    s.gradeLevel = 7;
+    s.cash = 1_000_000;
+    expect(nextHook(s).kind).not.toBe("menu");
+    // 钱够了但段位差一段，就仍然什么都不说（它还没到「可开」）
+    s.gradeLevel = 8;
+    expect(nextHook(s).kind).toBe("menu");
   });
 });
 

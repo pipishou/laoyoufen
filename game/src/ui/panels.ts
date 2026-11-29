@@ -3,6 +3,7 @@ import { retailLines, retailSummary, channelOf, retailThroughput, retailBowlLoad
 import { goodsSummary, goodsViews, goodWords } from "../sim/goods";
 import { perkFamilies, perkPoints, perkSummary, perkViews } from "../sim/perk";
 import { investSlotsWords, investSummary, investViews, investWords } from "../sim/invest";
+import { signatureSummary, signatureViews, signatureWords } from "../sim/signature";
 import { CHANNELS, PRICE_FLOOR, PRICE_CEIL } from "../data/retail";
 import { BOWL } from "../data/anchors";
 import { CUSTOMER_ARCHETYPES, LIKE_DIMS_ORDER, LIKE_LABELS, likeValueLabel } from "../data/customers";
@@ -251,6 +252,8 @@ export interface PanelActions {
   setSoupBase(id: string): void;
   /** 新开一局：清存档、回建店界面（I-20） */
   restart(): void;
+  /** 挂一块招牌（批 BI′）：钱不够/段位不够/已挂过都会拒绝，且不扣钱 */
+  openSignature(id: string): void;
   dismissReport(): void;
 }
 
@@ -273,6 +276,36 @@ function sliderRows(group: "soup" | "noodle", defs: readonly ParamDef[]): string
         `<input type="range" min="${d.min}" max="${d.max}" step="${d.step}" data-param="${group}:${i}">` +
         `<b data-slval="${group}:${i}">0</b></label>`,
     )
+    .join("");
+}
+
+/**
+ * 招牌那一段的行（批 BI′）。
+ *
+ * 界面三条（`game-ui-ux` 的规矩，与设备 / 店底子同一条）：
+ *   ① 一行只说一件事 —— 角标给「挂没挂 / 第几段才做」，价钱在按钮上；
+ *   ② 三态写死：已挂上（无按钮）/ 挂得起（标价）/ 段位不够（写「段位不够」，点了会说第几段）；
+ *   ③ 不写死像素，复用 `lrow` / `lname` / `tag2` / `lmeta` / `lbtns`，这一页不加新样式。
+ */
+function signatureRowsHtml(s: GameState): string {
+  return signatureViews(s)
+    .map((v) => {
+      const tag = v.opened
+        ? `<span class="tag2 on" data-sig-tag>已挂上</span>`
+        : v.gradeOk
+          ? ``
+          : `<span class="tag2" data-sig-tag>第 ${v.def.minGrade} 段才做</span>`;
+      const btn = v.opened
+        ? `<span class="tag2">挂在门口</span>`
+        : `<button type="button" data-act="opensig" data-id="${v.def.id}" ${v.canOpen ? "" : "disabled"}>${
+            v.gradeOk ? money(v.def.openCostYuan) : "段位不够"
+          }</button>`;
+      return `<div class="lrow" data-sig-row="${v.def.id}">
+        <div class="lname">${v.def.name}${tag}</div>
+        <div class="lmeta">${v.def.pitch}｜${signatureWords(v.def)}｜评到第 ${v.def.minGrade} 段才能挂</div>
+        <div class="lbtns">${btn}</div>
+      </div>`;
+    })
     .join("");
 }
 
@@ -310,6 +343,8 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
               <div class="sliders" data-sliders="noodle">${sliderRows("noodle", NOODLE_DEFS)}</div>
               <div class="sechd">${icon("bowl")}进货 · 米与骨<span class="sechint" data-gradesum></span></div>
               <div class="grades" data-grades></div>
+              <div class="sechd">${icon("star")}招牌 · 门口立一块<span class="sechint" data-sigsum></span></div>
+              <div data-signature></div>
               <div class="sechd">${icon("coin")}售价 · 客单价</div>
               <label class="sl"><span class="slk">每碗</span><input type="range" min="6" max="25" step="1" data-price><b data-pricev>12</b></label>
             </div>
@@ -348,6 +383,10 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
   const qualityEl = wrap.querySelector("[data-quality]") as HTMLElement;
   const gradesEl = wrap.querySelector("[data-grades]") as HTMLElement;
   const gradeSumEl = wrap.querySelector("[data-gradesum]") as HTMLElement;
+  /** 招牌段（批 BI′）：行由 `signatureRows()` 生成，缓存键是「挂了几块 + 段位 + 钱档」 */
+  const sigEl = wrap.querySelector("[data-signature]") as HTMLElement;
+  const sigSumEl = wrap.querySelector("[data-sigsum]") as HTMLElement;
+  let sigKey = "";
   const noodlesEl = wrap.querySelector("[data-noodles]") as HTMLElement;
   const noodleSumEl = wrap.querySelector("[data-noodlesum]") as HTMLElement;
   const mainsEl = wrap.querySelector("[data-mains]") as HTMLElement;
@@ -463,6 +502,9 @@ let lastGradeKey = "";
         break;
       case "buycustom":
         actions.buyCustom(id);
+        break;
+      case "opensig":
+        actions.openSignature(String(id));
         break;
       case "buildexpand":
         actions.buyExpand();
@@ -2303,6 +2345,14 @@ function collectionHtml(s: GameState): string {
         lastGradeKey = gKey;
         gradesEl.innerHTML = gradesHtml(s);
         gradeSumEl.textContent = ` ${gradeSummary(s)}`;
+      }
+      // 招牌（批 BI′）：挂了几块 / 段位 / 钱档三样都读 —— 挂上那一刻与「钱终于够了」
+      // 那一刻都要重画（缓存键自己一个变量，不占 `keys.recipe`，那是子项的分）。
+      const sigK = `${(s.signature ?? []).join(",")}|${s.gradeLevel}|${Math.floor(s.cash / 100)}`;
+      if (sigK !== sigKey) {
+        sigKey = sigK;
+        sigEl.innerHTML = signatureRowsHtml(s);
+        sigSumEl.textContent = ` ${signatureSummary(s)}`;
       }
       const fKey = `${s.noodle}|${s.recipe.toppings.join(",")}`;
       if (fKey !== lastFlavorKey) {

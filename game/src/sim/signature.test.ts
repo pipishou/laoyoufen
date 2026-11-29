@@ -1,0 +1,164 @@
+import { describe, expect, it } from "vitest";
+import { createInitialState, type GameState } from "./state";
+import { openForBusiness } from "./setup";
+import {
+  hasSignature,
+  openSignature,
+  openedSignatures,
+  signatureDailyBowls,
+  signatureDrawBonus,
+  signatureDrawMult,
+  signatureSummary,
+  signatureViews,
+  signatureWords,
+} from "./signature";
+import { SIGNATURES, SIGNATURE_BY_ID, SIGNATURE_TOTAL, signatureById } from "../data/signature";
+import { capacityOf } from "./bottleneck";
+import { spawnChanceAt } from "./customer";
+
+function fresh(): GameState {
+  const s = createInitialState("sig-player", 11);
+  expect(openForBusiness(s, "alley", "测试老友粉").ok).toBe(true);
+  return s;
+}
+
+/** 段位与钱都摆好（这两样是这个系统的唯一两道闸） */
+function ready(grade = 10, cash = 200_000): GameState {
+  const s = fresh();
+  s.gradeLevel = grade;
+  s.cash = cash;
+  return s;
+}
+
+describe("招牌表（批 BI′）", () => {
+  it("三块，段位 8 / 9 / 10，价钱与效果逐档抬高", () => {
+    expect(SIGNATURE_TOTAL).toBe(3);
+    expect(SIGNATURES.map((d) => d.id)).toEqual(["chaofen", "yajiao", "niunan"]);
+    expect(SIGNATURES.map((d) => d.minGrade)).toEqual([8, 9, 10]);
+    expect(SIGNATURES.map((d) => d.openCostYuan)).toEqual([18_000, 26_000, 34_000]);
+    expect(SIGNATURES.map((d) => d.extraBowls)).toEqual([12, 16, 20]);
+    expect(SIGNATURES.map((d) => d.drawBonus)).toEqual([0.03, 0.04, 0.05]);
+    // 越往后越贵、越好：不许出现「后一块更便宜」这种倒挂
+    for (let i = 1; i < SIGNATURES.length; i += 1) {
+      expect(SIGNATURES[i]!.openCostYuan).toBeGreaterThan(SIGNATURES[i - 1]!.openCostYuan);
+      expect(SIGNATURES[i]!.extraBowls).toBeGreaterThan(SIGNATURES[i - 1]!.extraBowls);
+      expect(SIGNATURES[i]!.drawBonus).toBeGreaterThan(SIGNATURES[i - 1]!.drawBonus);
+    }
+    expect(SIGNATURE_BY_ID.size).toBe(3);
+    expect(signatureById("chaofen")?.name).toBe("老友炒粉");
+    expect(signatureById("nope")).toBeUndefined();
+  });
+
+  it("一块都没挂时三个出口都是恒等：0 碗、+0%、乘数恰好 1（老档逐位不变）", () => {
+    const s = ready();
+    expect(openedSignatures(s)).toEqual([]);
+    expect(signatureDailyBowls(s)).toBe(0);
+    expect(signatureDrawBonus(s)).toBe(0);
+    expect(signatureDrawMult(s)).toBe(1);
+    expect(signatureSummary(s)).toContain("一块都没挂");
+    // 老档读进来没有这一格（undefined）也是同一个结果
+    delete s.signature;
+    expect(signatureDailyBowls(s)).toBe(0);
+    expect(signatureDrawMult(s)).toBe(1);
+    expect(hasSignature(s, "chaofen")).toBe(false);
+  });
+
+  it("段位不够：拒绝、说清第几段、一分不扣", () => {
+    const s = ready(7);
+    const before = s.cash;
+    const r = openSignature(s, "chaofen");
+    expect(r.ok).toBe(false);
+    expect(r.reason).toContain("第 8 段");
+    expect(s.cash).toBe(before);
+    expect(s.signature ?? []).toEqual([]);
+  });
+
+  it("钱不够：拒绝、说还差多少、一分不扣", () => {
+    const s = ready(10, 18_000 - 1);
+    const r = openSignature(s, "chaofen");
+    expect(r.ok).toBe(false);
+    expect(r.reason).toContain("还差");
+    expect(s.cash).toBe(18_000 - 1);
+    expect(s.signature ?? []).toEqual([]);
+  });
+
+  it("挂成一块：扣钱、进名单、日上限 +12 碗、到店率 +3%（三个数同源）", () => {
+    const s = ready(10, 200_000);
+    const capBefore = s.capacity;
+    const r = openSignature(s, "chaofen");
+    expect(r.ok).toBe(true);
+    expect(r.line).toContain("老友炒粉");
+    expect(s.cash).toBe(200_000 - 18_000);
+    expect(s.signature).toEqual(["chaofen"]);
+    expect(s.capacity).toBe(capBefore + 12);
+    expect(signatureDailyBowls(s)).toBe(12);
+    expect(signatureDrawBonus(s)).toBe(0.03);
+    expect(signatureDrawMult(s)).toBeCloseTo(1.03, 10);
+    expect(signatureWords(SIGNATURES[0]!)).toContain("每天多卖约 12 碗");
+  });
+
+  it("同一块挂第二次：拒绝并说已经挂上，不重复扣钱、也不重复加碗", () => {
+    const s = ready(10, 200_000);
+    expect(openSignature(s, "chaofen").ok).toBe(true);
+    const capOnce = s.capacity;
+    const r = openSignature(s, "chaofen");
+    expect(r.ok).toBe(false);
+    expect(r.reason).toContain("已经挂上");
+    expect(s.cash).toBe(200_000 - 18_000);
+    expect(s.capacity).toBe(capOnce);
+    expect(signatureDailyBowls(s)).toBe(12);
+  });
+
+  it("三块全挂：碗数与到店率相加（48 碗 · +12%），日上限一次加够不双算", () => {
+    const s = ready(11, 500_000);
+    const capBefore = s.capacity;
+    for (const d of SIGNATURES) expect(openSignature(s, d.id).ok).toBe(true);
+    expect(s.signature).toEqual(["chaofen", "yajiao", "niunan"]);
+    expect(s.cash).toBe(500_000 - (18_000 + 26_000 + 34_000));
+    expect(s.capacity).toBe(capBefore + 48);
+    expect(signatureDailyBowls(s)).toBe(48);
+    expect(signatureDrawBonus(s)).toBeCloseTo(0.12, 10);
+    // 二次结算不再往 capacity 上加（`openSignature` 是唯一加的地方）
+    expect(signatureDailyBowls(s)).toBe(48);
+    expect(signatureSummary(s)).toContain("每天多卖约 48 碗");
+    expect(signatureSummary(s)).toContain("牛腩粉");
+  });
+
+  it("到店率真的按 +3% 走，日上限那道闸也真的抬了 12 碗", () => {
+    const s = ready(10, 200_000);
+    const before = spawnChanceAt(s, 1);
+    const capBefore = capacityOf(s).cap;
+    expect(openSignature(s, "chaofen").ok).toBe(true);
+    // 乘数只多这一层 ⇒ 比值恰好是 1.03（其它乘数都没动）
+    expect(spawnChanceAt(s, 1) / before).toBeCloseTo(1.03, 10);
+    // 案台那道闸（`capacity` 是它的底）也真的抬了 12 碗
+    expect(capacityOf(s).cap - capBefore).toBe(12);
+  });
+
+  it("三态 reason：已挂上 / 第 N 段才做 / 还差多少，canOpen 只在三条都过时为真", () => {
+    const s = ready(8, 18_000);
+    const v0 = signatureViews(s);
+    expect(v0).toHaveLength(3);
+    const chaofen = v0.find((v) => v.def.id === "chaofen")!;
+    expect(chaofen.canOpen).toBe(true);
+    expect(chaofen.reason).toBeUndefined();
+    // 第 9 段的还挂不了
+    expect(v0.find((v) => v.def.id === "yajiao")!.reason).toContain("第 9 段");
+    // 钱刚好够第一块，第三块连段位都不够
+    expect(v0.find((v) => v.def.id === "niunan")!.gradeOk).toBe(false);
+    // 挂上之后变成「已挂上」
+    expect(openSignature(s, "chaofen").ok).toBe(true);
+    const after = signatureViews(s).find((v) => v.def.id === "chaofen")!;
+    expect(after.opened).toBe(true);
+    expect(after.canOpen).toBe(false);
+    expect(after.reason).toBe("已挂上");
+  });
+
+  it("不认的 id：拒绝，说店里没有这块招牌", () => {
+    const s = ready(11);
+    const r = openSignature(s, "bogus");
+    expect(r.ok).toBe(false);
+    expect(r.reason).toContain("没有这块招牌");
+    expect(s.cash).toBe(200_000);
+  });
+});

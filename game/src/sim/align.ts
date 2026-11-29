@@ -42,6 +42,8 @@ export type FocusSec =
   | "price"
   | "street"
   | "arena"
+  /** 批 BI′：门口的招牌 —— 落在配方页那一段，不是家当也不是街面 */
+  | "menu"
   | "none";
 
 export interface Focus {
@@ -98,6 +100,7 @@ const SEC_WORD: Record<FocusSec, string> = {
   price: "价签",
   street: "街上",
   arena: "落场",
+  menu: "招牌",
   none: "店里的事",
 };
 
@@ -134,6 +137,8 @@ export function todayFocus(state: GameState): Focus {
   if (plan.kind === "grade") return { ...head, sec: "grade" };
   if (plan.kind === "street") return { ...head, sec: "street" };
   if (plan.kind === "arena") return { ...head, sec: "arena" };
+  // 批 BI′：招牌在配方页那一段（`panels.ts` 的「招牌 · 门口立一块」），不在家当也不在街面
+  if (plan.kind === "menu") return { ...head, sec: "menu" };
   return { ...head, sec: "none" };
 }
 

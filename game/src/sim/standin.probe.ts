@@ -18,6 +18,7 @@ import { applyGrade, checkGrade } from "./grade";
 import { districtOptions, homeEnergyOf, moveShop } from "./district";
 import { buyEquipment, equipLevel, equipNextCost } from "./equipment";
 import { buyCustom, customViews } from "./custom";
+import { openSignature, signatureViews } from "./signature";
 import { auditPlaytest, verdictLabel } from "./playtest";
 import { nextFloat } from "./rng";
 import { noodleKindOf, noodleViews, setNoodleKind, currentSeason } from "./noodles";
@@ -245,6 +246,8 @@ function play(seed: number): GameState {
   let equips = 0;
   /** 店底子（批 BA′）：买断了几级 —— 期末现金该往下走的那一格里，钱花到哪去了 */
   let customs = 0;
+  /** 招牌（批 BI′）：挂了几块 —— 这一批唯一会让营收往上走的买断 */
+  let sigs = 0;
 let gears = 0;
   /** 上月试涨价时的价与营收（这月用来判断该不该退） */
   let trialPrice = 0;
@@ -380,6 +383,22 @@ spendFavor(s);
        *      营收 / 碗数 / 流失三个数与批 AZ′ **逐位相同**，只有现金少 ¥657,500 ——
        *      这一批要的就是这个形状：置办只吃现金，不许偷偷改经济。
        */
+      /**
+       * 招牌（批 BI′）：段位到了、钱也够就挂 —— 它是**加法不是倍率**
+       * （日上限 +N 碗、到店率 +N），挂上就一直在，没有「等更划算的时机」这回事。
+       *
+       * 排在这里（扩建之后、店底子之前）：扩建是「座位不够」时的硬需求，
+       * 招牌是「段位到了就该立起来」的长期项，比置办优先 —— 置办只吃现金，
+       * 招牌是这三十个月里唯一会让**营收**往上走的买断。
+       *
+       * 守卫只留 ¥40,000（约一个月工资加料钱）：不留这条，钱全锁进牌子，
+       * 当月该买的设备就买不动了 —— 与置办那条同样是从「先别把钱花干净」起算的。
+       */
+      const sigPick = signatureViews(s).find((v) => v.canOpen);
+      if (sigPick && s.cash >= sigPick.def.openCostYuan + 40_000) {
+        if (openSignature(s, sigPick.def.id).ok) sigs += 1;
+      }
+
       const customPick = customViews(s)
         .filter((v) => !v.maxed)
         .sort((a, b) => a.nextCost - b.nextCost)[0];
@@ -519,7 +538,7 @@ spendFavor(s);
   const sc = scoreOf(s);
   console.log(
     `\n=== 种子 ${seed} · 味道 ${sc.total} · 粉 ${noodleKindOf(s)} · 期末现金 ¥${Math.round(s.cash).toLocaleString("zh-CN")}` +
-      ` · 扩建 ${expands} 次 · 雇人 ${hires} 人 · 买设备 ${equips} 次 · 置办 ${customs} 级 · 家当 ${gears} 件 · 换底 ${baseSwitches} 次 · 袋装线 ${packsOpened} 次 · 搭配 ${activeCombos(s).length} 组 · 人情 ${favorsUsed} 次 · 转手 ${recipesSold} 款 · 赛事 ${tourneysPlayed} 场 · 成就 ${(s.trophies ?? []).length} 枚 ===`,
+      ` · 扩建 ${expands} 次 · 雇人 ${hires} 人 · 买设备 ${equips} 次 · 置办 ${customs} 级 · 招牌 ${sigs} 块 · 家当 ${gears} 件 · 换底 ${baseSwitches} 次 · 袋装线 ${packsOpened} 次 · 搭配 ${activeCombos(s).length} 组 · 人情 ${favorsUsed} 次 · 转手 ${recipesSold} 款 · 赛事 ${tourneysPlayed} 场 · 成就 ${(s.trophies ?? []).length} 枚 ===`,
   );
   for (const line of log) console.log(line);
 

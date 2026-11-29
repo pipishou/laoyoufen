@@ -29,6 +29,7 @@ import { stageMinutes } from "./equipment";
 import { gearAttractMult, gearCostFactor, gearPatienceMult, gearSatBonus, gearServeFactor } from "./gear";
 import { marketAttractMult, marketCostFactor, marketPatienceMult, marketWalletMult } from "./market";
 import { investAttractMult } from "./invest";
+import { signatureDrawMult } from "./signature";
 import { goodsAttractMult, goodsPatienceMult } from "./goods";
 import { slotPatienceMult } from "./slots";
 import { slotAttractMult } from "./slots";
@@ -261,6 +262,10 @@ export function spawnChanceAt(state: GameState, part: number): number {
     goodsAttractMult(state) *
     // 成套度（批 J′）：门面齐了，巷口一眼看得见这家
     slotAttractMult(state) *
+    // 招牌（批 BI′）：门口立着一块自己的牌子，冲着名字来的人多几成。
+    // **只算主店**：这个函数只算主店这一间的到店率，分店走 `sim/branches.ts`；
+    // 没挂招牌时它是 1（老档逐位不变）。
+    signatureDrawMult(state) *
     FLOW.spawnScale *
     // 开局分流（P67）：前七天别把产能压垮
     spawnScaleByDay(state)

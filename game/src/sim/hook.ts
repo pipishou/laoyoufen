@@ -28,6 +28,7 @@ import { arenaViews } from "./arena";
 import { gearViews } from "./gear";
 import { streetViews } from "./streets";
 import { EQUIPMENT, STATION_EQUIP, type EquipId, type StationId } from "../data/equipment";
+import { signatureViews } from "./signature";
 import { GEARS } from "../data/gear";
 import { hasGear } from "./gear";
 import { equipLevel, equipMaxLevel, equipNextCost } from "./equipment";
@@ -58,7 +59,7 @@ export const CAPACITY_LOST_RATE = 0.45;
  */
 const MIN_SAMPLE = 5;
 
-export type HookKind = "capacity" | "price" | "grade" | "gear" | "street" | "arena" | "none";
+export type HookKind = "capacity" | "price" | "grade" | "gear" | "street" | "arena" | "menu" | "none";
 
 export interface HookPlan {
   /** 打烊单上那一行字（含本地算出的数字） */
@@ -345,6 +346,27 @@ export function nextHook(state: GameState): HookPlan {
     }
   }
 
+  /**
+   * ⓪·五 招牌（批 BI′）：段位快打满时，四类日常事（产能 / 段位 / 家当 / 街面）都会
+   * 在某一刻全部落空 —— 那时候玩家打开面板看到的是「没有可做的事」，于是关掉游戏。
+   *
+   * 位置说明：排在 ⓪ 产能**之后**（今天已经漏客就先接客，别去挂木牌）、①段位
+   * **之前**（段位是阶段目标，招牌是下一阶段的第一个动作，比家当/街面更该先说）。
+   * 段位没到、已挂过、钱不够时 `canOpen` 是 false，这一支自然不出。
+   * 来客天花板本身就是闸时（`demandBlocked`）也不提：挂招牌只会让更多人挤在门口走掉。
+   */
+  const sig = signatureViews(state).find((v) => v.canOpen);
+  if (sig && !capacityGain(state).demandBlocked) {
+    return {
+      text: `挂上「${sig.def.name}」这块招牌（${yuan(sig.def.openCostYuan)}）`,
+      why: `${sig.def.pitch}｜每天多卖约 ${sig.def.extraBowls} 碗`,
+      kind: "menu",
+      key: `menu:${sig.def.id}`,
+      urgency: "normal",
+      ref: { cost: sig.def.openCostYuan, gain: sig.def.extraBowls },
+    };
+  }
+
   // ① 段位：唯一「一次性换阶段」的目标
   const g = checkGrade(state);
   if (g.next) {
@@ -437,6 +459,7 @@ const VOICE_HINT: Record<string, string> = {
   gear: "店里的旧家当",
   street: "街上的事",
   arena: "落场",
+  menu: "门口新立的那块牌子",
   none: "",
 };
 
