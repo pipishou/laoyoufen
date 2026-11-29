@@ -31,6 +31,7 @@ import { demandCapOf } from "../sim/district";
 import { hedgedMarketIds, investSlotsWords, leanedMarketIds } from "../sim/invest";
 import { frenzyActive, frenzyLeftMinutes } from "../sim/frenzy";
 import { isContestMonth, monthsToContest } from "../sim/calendar";
+import { mountPhoneDock } from "./phoneDock";
 
 /** 成就进度显示：上万用「1.2万」，避免长串数字把成就条挤爆 */
 function fmtProgress(n: number): string {
@@ -456,19 +457,41 @@ let lastMarketKey = "";
     });
   });
 
-  root.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((btn) => {
+  const tabsEls = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-tab]"));
+  tabsEls.forEach((btn) => {
     btn.addEventListener("click", () => {
       const tab = btn.dataset.tab;
       if (tab) opts.onOpenTab?.(tab);
     });
   });
-
   const speedEls = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-speed]"));
   speedEls.forEach((btn) => {
     btn.addEventListener("click", () => {
       const v = Number(btn.dataset.speed);
       if (Number.isFinite(v) && v > 0) opts.onSpeed?.(v);
     });
+  });
+
+  /**
+   * 手机底栏（批 BM′，解 P555）：竖屏时把这几类按钮搬到 body 上，
+   * 横屏/平板自动搬回来。搬的是同一批节点，上面绑的监听全部保留。
+   * 详见 ./phoneDock.ts 的文件头。
+   *
+   * 这里不接返回值：底栏自己管自己的媒体查询，转屏时会自己搬。
+   * 而且 mountHud 一旦重跑就会整块换掉 #hud 的 innerHTML，旧节点已不存在，
+   * 没有「谁来 destroy」的问题。重复挂载由 phoneDock 内按 id 清旧的那句兜住。
+   */
+  mountPhoneDock({
+    rows: {
+      "pd-status": [
+        q<HTMLButtonElement>("[data-openpill]"),
+        q<HTMLButtonElement>("[data-prefs]"),
+        q<HTMLButtonElement>("[data-audio]"),
+      ],
+      "pd-speed": speedEls,
+      "pd-chips": chipEls,
+      "pd-tabs": tabsEls,
+    },
   });
 
 

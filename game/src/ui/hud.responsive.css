@@ -92,7 +92,9 @@ body {
     gap: 6px;
   }
 
-  /* 这两类虽然密集，但只有 3–4 个，拉间距 + 加点内边距就够点 */
+  /* 这两类虽然密集，但只有 3–4 个，拉间距 + 加点内边距就够点。
+     注意：这一段只在**没有**手机底栏时才有意义（横屏、平板）。
+     竖屏真机上它们已经被 phoneDock.ts 搬进底栏，那里的尺寸另有规矩。 */
   #hud .chip,
   #hud .spd {
     padding: 7px 8px 6px;
@@ -177,3 +179,198 @@ body {
 body.hint-rotate #stage {
   transform: scale(var(--stage-scale)) translateY(-8%);
 }
+
+/* ================= 手机底栏（批 BM′，解 P555） =================
+
+   P555 的原文是「顶栏与底栏六类小按钮真实热区只有 10–16 屏幕像素」。
+   病根不是内边距，是坐标系：#hud 在 #stage 里跟着 scale(0.366) 一起缩，
+   想让按钮有 44 真实像素就得写 120 舞台像素，而顶栏只有 52 高、底栏只有 100 高。
+
+   做法：竖屏时 phoneDock.ts 把这六类按钮**搬**到 body 上这条底栏里
+   （屏幕坐标系，44 就是 44），退出竖屏时再搬回原位。搬的是同一个 DOM 节点，
+   所以 hud.ts 里绑的监听、render 写的禁用态与 .on 高亮全都还在。
+
+   为什么竖屏能放得下：375×667 时舞台只占 281 高（y≈163..444），
+   上下各留约 190px 纯黑；底栏三行 44 + 6 间距 + 安全区 ≈ 160，正好塞进下面那块。
+
+   为什么横屏不开：667×375 时舞台占满整个高度（500×375），底下没有空。
+   横屏的按钮本来也比竖屏大（scale 0.488 vs 0.366），先用 #stage 里那套改法顶着。
+
+   媒体条件与 phoneDock.ts 的 DOCK_QUERY 必须一字不差 —— 两边不一致会出现
+   「节点搬走了但样式没生效」或者反过来（按钮搬进底栏却还带着舞台里的小字号）。 */
+
+#phone-dock {
+  display: none;
+}
+
+@media (pointer: coarse) and (max-width: 767px) and (orientation: portrait) {
+  /* 底栏出现时收掉舞台里空掉的两块：
+     #tray 的 24 个浇头整块搬走了，只剩一个空标题；
+     #bottombar 的页签与倍速搬走了，只剩「时间」标签和存档码。
+     用 body.has-dock 而不是给这两块加类 —— 类名要 JS 同步，选择器不用。 */
+  body.has-dock #tray,
+  body.has-dock #bottombar .speedbox {
+    display: none;
+  }
+
+  #phone-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9000; /* 低于 .setup(10000) 与 .rotatehint(9999)，高于舞台内的一切 */
+    padding: 6px calc(8px + var(--safe-right)) calc(6px + var(--safe-bottom))
+      calc(8px + var(--safe-left));
+    background: var(--paper);
+    border-top: 3px solid var(--ink);
+    pointer-events: auto;
+  }
+
+  .pd-row {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  /* ---------- 第一行：开门 / 设置 / 音乐 ---------- */
+  .pd-status .pill {
+    flex: 1 1 auto;
+    min-height: 44px;
+    min-width: 44px;
+    margin: 0;
+    font-size: 14px;
+    padding: 6px 10px;
+    border: 3px solid var(--ink);
+    background: var(--bamboo);
+    color: var(--paper);
+    box-shadow: 3px 3px 0 var(--shadow);
+    /* 舞台里那条 pillbreathe 动画在屏幕坐标系下会显得太跳，关掉呼吸 */
+    animation: none;
+  }
+
+  .pd-status .prefsbtn,
+  .pd-status .audio {
+    flex: 0 0 auto;
+    min-height: 44px;
+    min-width: 60px;
+    margin: 0;
+    font-size: 14px;
+    padding: 6px 10px;
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--shadow);
+  }
+
+  .pd-status .prefsbtn {
+    background: var(--paper);
+  }
+
+  .pd-status .audio {
+    background: var(--mustard);
+  }
+
+  /* ---------- 第二行：四档倍速，等分 ---------- */
+  .pd-speed .spd {
+    flex: 1 1 0;
+    min-height: 44px;
+    min-width: 44px;
+    margin: 0;
+    font-size: 14px;
+    padding: 6px 8px;
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--shadow);
+    background: var(--paper);
+  }
+
+  .pd-speed .spd.on {
+    background: var(--mustard);
+  }
+
+  /* ---------- 第三行：24 个浇头，横向滚动 ---------- */
+  /* 24 个 44×44 在 375 宽里放不下（24 × 50 = 1200），所以横向滚动。
+     纵向不滚：一行正好，滚起来不会误触。 */
+  .pd-chips {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .pd-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pd-chips .chip {
+    flex: 0 0 auto;
+    min-height: 44px;
+    min-width: 44px;
+    scroll-snap-align: start;
+    font-size: 14px;
+    padding: 6px 10px;
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--shadow);
+    white-space: nowrap;
+  }
+
+  /* 熟练度角标：舞台里是 top/right:-4px，在屏幕坐标系里要往外挪一点 */
+  .pd-chips .chip .xl {
+    top: -6px;
+    right: -6px;
+    font-size: 11px;
+  }
+
+  /* ---------- 第三行：六个页签，等分 ---------- */
+  .pd-tabs {
+    gap: 4px;
+  }
+
+  .pd-tabs .btn {
+    flex: 1 1 0;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    min-width: 0;
+    gap: 2px;
+    font-size: 12px;
+    padding: 4px 2px 3px;
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--shadow);
+  }
+
+  /* 页签里的图标在手机底栏里缩到 20，否则六个挤不下 */
+  .pd-tabs .btn .ico {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* 底栏出现时把「点我一键横屏」再往上抬 —— 否则它压在底栏第一行上。
+   抬多少不再写死 168：底栏高度会随 [data-openpill] 那行文字长短变（222 ↔ 234），
+   由 phoneDock.ts 量完写进 --dock-h（见那里的 setDockHeight）。 */
+@media (pointer: coarse) and (max-width: 767px) and (orientation: portrait) {
+  /* 舞台让位：body 是 flex + align-items:center，加多少下内边距，舞台就往上抬多少。
+     只贴底框不动舞台，实测压住舞台底部 6px（正是「存档 / 接续码」那两行字的下缘）。
+     用 padding 而不是给 #stage 再加位移：body.hint-rotate 那条已经有 translateY(-8%)，
+     两条 transform 叠在一起会让阶差算不清，也就不用重存帧差基准。 */
+  body.has-dock {
+    padding-bottom: var(--dock-h, 0px);
+  }
+
+  /* 底栏一出现，`body.hint-rotate` 那条 translateY(-8%) 就该停用 ——
+     它当初存在的唯一理由是「底部黑边太窄，横屏按钮要挤一块地方」，
+     现在底栏已经让出 234px，再往上顶就变成上半屏 53px 黑边、下半屏 99px 黑边。
+     `#stage` 只留等比缩放，居中交给 body 的 flex。
+     帧差门跑的是桌面语义（没有 pointer:coarse），碰不到这条，基准不用重存。 */
+  body.has-dock.hint-rotate #stage {
+    transform: scale(var(--stage-scale));
+  }
+
+  body.has-dock .rotatehint {
+    bottom: calc(var(--dock-h, 168px) + 10px + var(--safe-bottom));
+  }
+}
+

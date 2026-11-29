@@ -1,0 +1,430 @@
+{
+  "ok": true,
+  "checks": {
+    "enter_pill_opens": true,
+    "portrait_dock_visible": true,
+    "portrait_body_has_dock": true,
+    "portrait_row_pd-status": true,
+    "portrait_row_pd-speed": true,
+    "portrait_row_pd-chips": true,
+    "portrait_row_pd-tabs": true,
+    "portrait_tray_hidden": true,
+    "portrait_speedbox_hidden": true,
+    "portrait_chip_moved": true,
+    "portrait_tab_moved": true,
+    "portrait_pill_moved": true,
+    "portrait_no_hscroll": true,
+    "portrait_dock_does_not_cover_stage": true,
+    "portrait_dock_sets_var": true,
+    "tap44_pill": true,
+    "tap44_prefsbtn": true,
+    "tap44_audio": true,
+    "tap44_spd": true,
+    "tap44_chip": true,
+    "tap44_btn": true,
+    "dock_chip_clickable": true,
+    "dock_spd_clickable": true,
+    "dock_tab_clickable": true,
+    "landscape_dock_gone": true,
+    "landscape_body_no_dock": true,
+    "landscape_tray_back": true,
+    "landscape_speedbox_back": true,
+    "landscape_chip_back": true,
+    "landscape_tab_back": true,
+    "landscape_pill_back": true,
+    "landscape_order_intact": true,
+    "again_dock_visible": true,
+    "again_tap44": true,
+    "again_order_intact": true,
+    "desktop_no_dock": true,
+    "desktop_tray_visible": true,
+    "desktop_speedbox_visible": true,
+    "desktop_no_hscroll": true,
+    "desktop_chip_clickable": true,
+    "no_pageerror": true
+  },
+  "detail": {
+    "enter": {
+      "steps": {
+        "card": true,
+        "chip": true,
+        "open": true,
+        "guide": true,
+        "pill": true
+      },
+      "phaseBefore": "prep",
+      "phaseAfter": "open"
+    },
+    "notes": {
+      "enter_pill_opens": "prep → open",
+      "portrait_row_pd-status": "kids=3",
+      "portrait_row_pd-speed": "kids=4",
+      "portrait_row_pd-chips": "kids=21",
+      "portrait_row_pd-tabs": "kids=6",
+      "portrait_no_hscroll": "scrollW=375 clientW=375",
+      "portrait_dock_does_not_cover_stage": "stage bottom=357 dock top=433",
+      "portrait_dock_sets_var": "--dock-h='234px' dockH=234",
+      "tap44_pill": "227x56 @ pd-row pd-status",
+      "tap44_prefsbtn": "60x56 @ pd-row pd-status",
+      "tap44_audio": "60x56 @ pd-row pd-status",
+      "tap44_spd": "85x44 @ pd-row pd-speed",
+      "tap44_chip": "54x44 @ pd-row pd-chips",
+      "tap44_btn": "57x55 @ pd-row pd-tabs",
+      "dock_chip_clickable": "0 → 1",
+      "dock_spd_clickable": "['1']",
+      "dock_tab_clickable": "pane=True active=recipe",
+      "landscape_chip_back": "chips",
+      "landscape_order_intact": "chips 21 / tabs 6 / speeds 4",
+      "again_tap44": "{'pill': 56, 'prefsbtn': 56, 'audio': 56, 'spd': 44, 'chip': 44, 'btn': 55}",
+      "desktop_no_hscroll": "scrollW=1440 clientW=1440",
+      "no_pageerror": "0 条"
+    },
+    "portrait_dock": {
+      "dockExists": true,
+      "dockVisible": true,
+      "dockRect": {
+        "w": 375,
+        "h": 234,
+        "y": 433
+      },
+      "dockH": 234,
+      "dockVar": "234px",
+      "stageRect": {
+        "w": 375,
+        "h": 281,
+        "y": 76
+      },
+      "rows": {
+        "pd-status": {
+          "exists": true,
+          "visible": true,
+          "kids": 3
+        },
+        "pd-speed": {
+          "exists": true,
+          "visible": true,
+          "kids": 4
+        },
+        "pd-chips": {
+          "exists": true,
+          "visible": true,
+          "kids": 21
+        },
+        "pd-tabs": {
+          "exists": true,
+          "visible": true,
+          "kids": 6
+        }
+      },
+      "trayVisible": false,
+      "speedboxVisible": false,
+      "bodyHasDock": true,
+      "chipParent": "pd-row pd-chips",
+      "tabParent": "pd-row pd-tabs",
+      "pillParent": "pd-row pd-status",
+      "scrollW": 375,
+      "clientW": 375,
+      "vw": 375,
+      "vh": 667
+    },
+    "portrait_six": {
+      "pill": {
+        "w": 227,
+        "h": 56,
+        "x": 8,
+        "y": 442,
+        "visible": true,
+        "text": "● 营业中 · 06:04（还剩",
+        "parentId": "",
+        "parentClass": "pd-row pd-status"
+      },
+      "prefsbtn": {
+        "w": 60,
+        "h": 56,
+        "x": 241,
+        "y": 442,
+        "visible": true,
+        "text": "设置",
+        "parentId": "",
+        "parentClass": "pd-row pd-status"
+      },
+      "audio": {
+        "w": 60,
+        "h": 56,
+        "x": 307,
+        "y": 442,
+        "visible": true,
+        "text": "音乐",
+        "parentId": "",
+        "parentClass": "pd-row pd-status"
+      },
+      "spd": {
+        "w": 85,
+        "h": 44,
+        "x": 8,
+        "y": 504,
+        "visible": true,
+        "text": "×1",
+        "parentId": "",
+        "parentClass": "pd-row pd-speed"
+      },
+      "chip": {
+        "w": 54,
+        "h": 44,
+        "x": 8,
+        "y": 554,
+        "visible": true,
+        "text": "酸笋",
+        "parentId": "",
+        "parentClass": "pd-row pd-chips"
+      },
+      "btn": {
+        "w": 57,
+        "h": 55,
+        "x": 8,
+        "y": 606,
+        "visible": true,
+        "text": "配方",
+        "parentId": "",
+        "parentClass": "pd-row pd-tabs"
+      }
+    },
+    "tap_dock": {
+      "chipInDock": 21,
+      "toppingsBefore": 0,
+      "toppingsAfter": 1,
+      "spdOn": [
+        "1"
+      ],
+      "paneOpen": true,
+      "panelActiveTab": "recipe"
+    },
+    "order_portrait": {
+      "chips": [
+        "top.sourbamboo",
+        "top.douchi",
+        "top.chili",
+        "top.tomato",
+        "top.shengcai",
+        "top.douya",
+        "top.scallion",
+        "top.offal",
+        "top.pigchitterling",
+        "top.pigflower",
+        "top.pigstomach",
+        "top.pigliver",
+        "top.pork",
+        "top.lean",
+        "top.mince",
+        "top.beef",
+        "top.brisket",
+        "top.friedegg",
+        "top.egg",
+        "top.quail",
+        "top.youtiao"
+      ],
+      "tabs": [
+        "recipe",
+        "staff",
+        "shop",
+        "contest",
+        "collection",
+        "ledger"
+      ],
+      "speeds": [
+        "1",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    "landscape_dock": {
+      "dockExists": false,
+      "dockVisible": false,
+      "dockRect": null,
+      "dockH": 0,
+      "dockVar": "0px",
+      "stageRect": {
+        "w": 500,
+        "h": 375,
+        "y": -0.0
+      },
+      "rows": {
+        "pd-status": {
+          "exists": false,
+          "visible": false,
+          "kids": 0
+        },
+        "pd-speed": {
+          "exists": false,
+          "visible": false,
+          "kids": 0
+        },
+        "pd-chips": {
+          "exists": false,
+          "visible": false,
+          "kids": 0
+        },
+        "pd-tabs": {
+          "exists": false,
+          "visible": false,
+          "kids": 0
+        }
+      },
+      "trayVisible": true,
+      "speedboxVisible": true,
+      "bodyHasDock": false,
+      "chipParent": "chips",
+      "tabParent": "",
+      "pillParent": "",
+      "scrollW": 667,
+      "clientW": 667,
+      "vw": 667,
+      "vh": 375
+    },
+    "order_landscape": {
+      "chips": [
+        "top.sourbamboo",
+        "top.douchi",
+        "top.chili",
+        "top.tomato",
+        "top.shengcai",
+        "top.douya",
+        "top.scallion",
+        "top.offal",
+        "top.pigchitterling",
+        "top.pigflower",
+        "top.pigstomach",
+        "top.pigliver",
+        "top.pork",
+        "top.lean",
+        "top.mince",
+        "top.beef",
+        "top.brisket",
+        "top.friedegg",
+        "top.egg",
+        "top.quail",
+        "top.youtiao"
+      ],
+      "tabs": [
+        "recipe",
+        "staff",
+        "shop",
+        "contest",
+        "collection",
+        "ledger"
+      ],
+      "speeds": [
+        "1",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    "portrait_again": {
+      "dockExists": true,
+      "dockVisible": true,
+      "dockRect": {
+        "w": 375,
+        "h": 234,
+        "y": 433
+      },
+      "dockH": 234,
+      "dockVar": "234px",
+      "stageRect": {
+        "w": 375,
+        "h": 281,
+        "y": 76
+      },
+      "rows": {
+        "pd-status": {
+          "exists": true,
+          "visible": true,
+          "kids": 3
+        },
+        "pd-speed": {
+          "exists": true,
+          "visible": true,
+          "kids": 4
+        },
+        "pd-chips": {
+          "exists": true,
+          "visible": true,
+          "kids": 21
+        },
+        "pd-tabs": {
+          "exists": true,
+          "visible": true,
+          "kids": 6
+        }
+      },
+      "trayVisible": false,
+      "speedboxVisible": false,
+      "bodyHasDock": true,
+      "chipParent": "pd-row pd-chips",
+      "tabParent": "pd-row pd-tabs",
+      "pillParent": "pd-row pd-status",
+      "scrollW": 375,
+      "clientW": 375,
+      "vw": 375,
+      "vh": 667
+    },
+    "portrait_six_again": {
+      "pill": 56,
+      "prefsbtn": 56,
+      "audio": 56,
+      "spd": 44,
+      "chip": 44,
+      "btn": 55
+    },
+    "desktop_dock": {
+      "dockExists": false,
+      "dockVisible": false,
+      "dockRect": null,
+      "dockH": 0,
+      "dockVar": "",
+      "stageRect": {
+        "w": 1200,
+        "h": 900,
+        "y": -0.0
+      },
+      "rows": {
+        "pd-status": {
+          "exists": false,
+          "visible": false,
+          "kids": 0
+        },
+        "pd-speed": {
+          "exists": false,
+          "visible": false,
+          "kids": 0
+        },
+        "pd-chips": {
+          "exists": false,
+          "visible": false,
+          "kids": 0
+        },
+        "pd-tabs": {
+          "exists": false,
+          "visible": false,
+          "kids": 0
+        }
+      },
+      "trayVisible": true,
+      "speedboxVisible": true,
+      "bodyHasDock": false,
+      "chipParent": "chips",
+      "tabParent": "",
+      "pillParent": "",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "vw": 1440,
+      "vh": 900
+    },
+    "desktop_tap": {
+      "before": 0,
+      "after": 1
+    }
+  },
+  "pageerrors": []
+}
