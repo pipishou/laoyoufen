@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """批 BL′ 的探针：证明「三道门」真的会红（P551 / P552 / P558）。
+批 BQ′ 追加三组（P562 / P563 / P564）：帧差门的「一屏一份说法」、站级门的资产缓存头、
+配方页那两块没人看着的地方。
 
 ## 为什么探针要考「门会不会红」，而不是考「游戏对不对」
 
@@ -43,7 +45,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GATE = ROOT / "tools" / "gate"
-EVIDENCE = ROOT / "game" / "data" / "evidence" / "bl-2026-11-29"
+# 批 BQ′ 起单独一个目录：BL′ 那份 `bl-2026-11-29/probe.json` 是上一批的证据，别再覆盖它。
+EVIDENCE = ROOT / "game" / "data" / "evidence" / "bq-gate-debt"
 
 sys.path.insert(0, str(GATE))
 
@@ -250,6 +253,181 @@ def probe_state_matrix() -> None:
     ok("p551_baseline_per_state", 'BASELINE / state' in src, "基准按状态分目录")
 
 
+# ------------------------------------------------ P562 声明与真跑的一致性
+def probe_framediff_pin() -> None:
+    """P562：一屏的段位与现金只能有**一份说法**，而且那份说法要能被逐格核对、偏了要红。
+
+    修之前：`PIN` 里写死 `s.cash = 30000` / `s.gradeLevel = 1`，`recipe` 的到达脚本里又写
+    `gradeLevel = 10` / `cash = 200000`；两处都 `refresh()` ⇒ 一屏刷两遍。想知道「这一屏
+    到底钉在第几段」得读两段脚本、按执行顺序心算，改了一处忘了另一处**门照样绿**。
+    """
+    pin = framediff_probe.PIN
+    ok("p562_pin_has_no_grade_level", "gradeLevel" not in pin, "PIN 里不写段位（原来写死 1，与 recipe 的 10 是两份说法）")
+    ok("p562_pin_has_no_cash", "cash" not in pin, "PIN 里不写现金（原来写死 30000，与 recipe 的 200000 是两份说法）")
+    ok("p562_pin_has_no_refresh", "refresh" not in pin, "PIN 里不刷新（原来 PIN 刷一次 + 状态脚本刷一次 = 一屏刷两遍）")
+
+    states = framediff_probe.STATES
+    need = {"gradeLevel", "cash"}
+    silent = [s.name for s in states if s.name != "setup" and not need.issubset(s.own)]
+    ok("p562_every_state_declares_owns", not silent, f"没声明自己段位/现金的状态 = {silent or '（无）'}")
+
+    # 声明必须**写进这一屏自己的到达脚本**（只写在 Python 那侧测不出「脚本与声明写岔」）
+    not_in_script = [s.name for s in states if s.name != "setup" and "s.gradeLevel" not in s.script]
+    ok("p562_declared_in_arrival_script", not not_in_script, f"脚本里没有 s.gradeLevel 的状态 = {not_in_script or '（无）'}")
+
+    # 纯函数会红：喂一组「段位差一段 + 刷了两遍」
+    bad = framediff_probe.pin_mismatches(
+        {"gradeLevel": 10, "cash": 200000}, {"gradeLevel": 9, "cash": 200000, "refresh": 2}, 2
+    )
+    ok(
+        "p562_mismatch_names_cell",
+        any("gradeLevel" in b and "10" in b and "9" in b for b in bad),
+        "差异里点名哪一格、声明几、实际几：" + "；".join(bad),
+    )
+    ok("p562_mismatch_counts_refresh", any("refresh" in b for b in bad), "刷两遍也会被点名")
+    ok(
+        "p562_matching_is_quiet",
+        framediff_probe.pin_mismatches(
+            {"gradeLevel": 10, "cash": 200000}, {"gradeLevel": 10, "cash": 200000, "refresh": 1}, 1
+        )
+        == [],
+        "对上了就一条不报（否则每次都是红的，门就没人看了）",
+    )
+
+    # 门真的会用它：capture() 读回、main() 在「存基准」之前判红
+    src = (GATE / "framediff_probe.py").read_text(encoding="utf-8")
+    ok("p562_capture_reads_back", "READ_PIN" in src and "pin_mismatches(st.own" in src, "capture() 每屏读回实际值并逐格比")
+    ok(
+        "p562_gate_red_before_baseline",
+        "if pin_bad:" in src and src.find("if pin_bad:") < src.find("if args.save_baseline:"),
+        "main() 先判 PIN 再存基准 —— 偏了就不存（不让基准照着错的那一屏落盘）",
+    )
+    ok("p562_pin_report_written", '"pin.json"' in src, "每跑一次都落 pin.json（每屏声明值 / 实际值 / 刷新次数）")
+
+
+# ------------------------------------------------ P564 配方页三格镜头
+def probe_recipe_split() -> None:
+    """P564：同一张配方页上，「招牌 / 售价 / 实时评分」三块各有一格镜头。
+
+    修之前只有 `recipe` 一格，镜头只框住 `[data-signature]`；售价滑条就在它下面几像素，
+    却完全在画面外 —— 有人把滑条删了、把「每碗」改成别的字，帧差照样 0 px。
+    """
+    by = {s.name: s for s in framediff_probe.STATES}
+    for name in ("recipe", "recipe-price", "recipe-score"):
+        ok(f"p564_has_{name.replace('-', '_')}", name in by, f"STATES 里有 {name}")
+
+    old_sel = by["recipe"].selector if "recipe" in by else None
+    ok(
+        "p564_recipe_still_signature",
+        old_sel == "[data-signature]",
+        f"老的 recipe 那格镜头一个字没动（老基准仍然有效）：{old_sel!r}",
+    )
+    price_sel = by["recipe-price"].selector if "recipe-price" in by else ""
+    ok(
+        "p564_price_selector_has_slider",
+        "data-price" in (price_sel or ""),
+        f"售价格 = {price_sel!r}（框住「每碗」+ 滑条 + 数字，不是空心的 <input>）",
+    )
+    score_sel = by["recipe-score"].selector if "recipe-score" in by else ""
+    ok("p564_score_selector_is_scorebig", "scorebig" in (score_sel or ""), f"评分格 = {score_sel!r}")
+    sels = [s.selector for s in framediff_probe.STATES]
+    ok("p564_selectors_distinct", len(set(sels)) == len(sels), "六格镜头互不相同（同一块地截两次会互相掩盖）")
+    shots = len(framediff_probe.STATES) * len(framediff_probe.VIEWPORTS)
+    ok("p564_matrix_is_18", shots == 18, f"{len(framediff_probe.STATES)} 状态 × {len(framediff_probe.VIEWPORTS)} 视口 = {shots} 张")
+    pane = framediff_probe.PANE_OF
+    ok(
+        "p564_panel_states_have_pane",
+        pane.get("recipe-price") == "recipe" and pane.get("recipe-score") == "recipe" and pane.get("shop") == "shop",
+        f"面板里的状态都有页签映射：{pane}（写错会截到一张没画的空面板）",
+    )
+
+
+# ------------------------------------------------ P563 资产长缓存头
+def serve_assets(dirpath: Path, cache: str | None) -> tuple[ThreadingHTTPServer, str]:
+    """带 `Cache-Control` 的假服务器。
+
+    `serve()`（BL′ 那份）只会发 `Last-Modified`，够不着 `check_assets` 里那句
+    `ok = "max-age" in cache` —— 要证明那条断言有判别力，必须能自己发缓存头。
+    """
+
+    class Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, *a, **k):  # noqa: ANN001, D401
+            pass
+
+        def end_headers(self):  # noqa: D102
+            if cache and self.path.endswith((".js", ".css")):
+                self.send_header("Cache-Control", cache)
+            super().end_headers()
+
+    handler = partial(Quiet, directory=str(dirpath))
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+
+
+def write_asset_site(root: Path, asset: str, *, html_asset: str | None = None) -> None:
+    """摆一个最小的站：`/laoyoufen/index.html` 引用 `./assets/<html_asset>`，文件落 `asset`。"""
+    d = root / "laoyoufen"
+    (d / "assets").mkdir(parents=True, exist_ok=True)
+    ref = html_asset or asset
+    (d / "index.html").write_text(
+        "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
+        "<title>老友粉店</title>"
+        f'<script type="module" src="./assets/{ref}"></script></head>'
+        '<body><div id="game"></div></body></html>',
+        encoding="utf-8",
+    )
+    # >1000 B：`check_assets` 的另一条断言是 len(body) > 1000，太短会先被它拦下
+    (d / "assets" / asset).write_text("const a = 1;\n" * 200, encoding="utf-8")
+
+
+def probe_asset_cache() -> None:
+    """P563：`check_assets` 的「长缓存头」那条断言从来没人喂过坏输入。
+
+    现状（BL′ 之前）：`bl_probe` 只在四处验 `check_manifest`，**零处** `check_assets`。
+    于是把 nginx 的 `expires`/`Cache-Control` 改没了，站点门照样 27/27 —— 而线上表现是
+    「每次打开都重新下 1.7 MB 的 js」。
+    """
+
+    def rows_for(cache: str | None, asset: str = "index-abc123.js", html_asset: str | None = None) -> dict:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_asset_site(root, asset, html_asset=html_asset)
+            srv, base = serve_assets(root, cache)
+            try:
+                return {n: (o, det) for n, o, det in site_gate.check_assets(base)}
+            finally:
+                srv.shutdown()
+
+    def first_asset(rows: dict) -> tuple[bool, str]:
+        for name, (passed, detail) in rows.items():
+            if name.startswith("game_asset "):
+                return passed, detail
+        return False, "（一条 game_asset 都没产出）"
+
+    bad_ok, bad_detail = first_asset(rows_for("no-store"))
+    ok(
+        "p563_bad_cache_is_red",
+        bad_ok is False and "no-store" in bad_detail,
+        f"Cache-Control: no-store ⇒ 必须红，且 detail 看得见是缓存头：{bad_detail[-70:]}",
+    )
+
+    good_ok, good_detail = first_asset(rows_for("public, max-age=31536000, immutable"))
+    ok("p563_good_cache_is_green", good_ok is True, f"public, max-age=31536000, immutable ⇒ 绿：{good_detail[-70:]}")
+
+    plain_ok, plain_detail = first_asset(rows_for("public, max-age=31536000, immutable", asset="bundle.js"))
+    ok(
+        "p563_checks_header_not_name",
+        plain_ok is True,
+        f"没有 hash 的文件名 + 正确缓存头仍是绿（证明它验的是头不是名字）：{plain_detail[-70:]}",
+    )
+
+    miss_ok, miss_detail = first_asset(
+        rows_for("public, max-age=31536000, immutable", asset="present.js", html_asset="missing.js")
+    )
+    ok("p563_missing_file_is_red", miss_ok is False and "404" in miss_detail, f"引用一个不存在的资产 ⇒ 红：{miss_detail[-70:]}")
+
+
 # ------------------------------------------------- P552 真跑层（要浏览器）
 def probe_eye_gate_real(port: int) -> None:
     """起一个本地静态页：一个只有噪声（必须绿）、一个带真错（必须红）。"""
@@ -299,6 +477,12 @@ def main() -> int:
     probe_manifest_pixels()
     print("[bl] P551 · 帧差状态矩阵（改一像素层）")
     probe_state_matrix()
+    print("[bq] P562 · 一屏一份说法：段位 / 现金 / 刷新次数（纯函数 + 源码层）")
+    probe_framediff_pin()
+    print("[bq] P564 · 配方页三格镜头（源码层）")
+    probe_recipe_split()
+    print("[bq] P563 · 资产长缓存头（假服务器层）")
+    probe_asset_cache()
     print("[bl] P552 · 眼睛绿真跑（要浏览器，慢一些）")
     probe_eye_gate_real(0)
 

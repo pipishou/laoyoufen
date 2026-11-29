@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""帧差回归门（批 AL′，2026-11-25；批 BL′ 扩成状态矩阵，解 P551）。
+"""帧差回归门（批 AL′，2026-11-25；批 BL′ 扩成状态矩阵，解 P551；批 BQ′ 解 P562/P564）。
 
 来历：`eye_gate` 数的是「这一屏用了多少种颜色」（五视口 727 · 778 … 色 + 一个 stamp），
 它挡得住「把配色改崩」，**挡不住「颜色数没变、但东西整块挪了」**：
@@ -14,6 +14,26 @@
 
 现在改成**状态矩阵**：每个状态各自一份基准，逐个比。新增状态就是往 `STATES` 里加一项，
 `--save-baseline` 会按状态建子目录（`baseline/<state>/<w>x<h>.png`）。
+
+**批 BQ′ 修的两件事（P562 / P564）**：
+
+一、**一格一份说法**。原来一屏的段位与现金有两份来源：
+- `PIN` 里写死 `s.gradeLevel = 1; s.cash = 30000;`（所有状态共用）；
+- `recipe` 的到达脚本里又写 `s.gradeLevel = 10; s.cash = 200000;`。
+两处不一致时门照样绿，而且谁也不知道某一屏实际被钉在第几段（要读两段脚本、按执行顺序心算）；
+`PIN` 里那次 `refresh()` 与状态脚本那次 `refresh()` 又让一屏刷了**两遍**。
+
+现在：`PIN` 只钉「与状态无关的公共帧」（月份、客流、座位、候选人…），每个状态在自己的到达
+脚本里声明它要的 `gradeLevel` / `cash`，同一份声明**同时**写进 `State.own`（机器可读）。
+`capture()` 每屏只 `refresh()` 一次，跑完把「声明的值 vs 真跑出来的值」逐格比
+（`pin_mismatches`），差一格就红 —— 红的报告里写清哪一格、期望几、实际几。
+判据落盘：`game/data/evidence/framediff/pin.json`（每屏的实际值 + 差异清单）。
+判红发生在 `--save-baseline` **之前**：偏了就不存基准，不让基准照着错的那一屏落盘。
+
+二、**把同一屏的另外两块也框进镜头**（P564）。`recipe` 那格只截 `[data-signature]`，
+售价滑条就在它下面 6 px、右栏实时评分在另一列 —— 两块都不在画面里，被删了也照样 0 px。
+新增 `recipe-price` / `recipe-score` 两格，老 `recipe` 那格的镜头与基准**一个字没动**。
+全门现在 6 状态 × 3 视口 = 18 张。
 
 怎么用：
 
@@ -41,6 +61,7 @@ import argparse
 import json
 import shutil
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
@@ -50,14 +71,32 @@ BASELINE = EVIDENCE / "baseline"
 # 三个视口：手机、平板、桌面。与 eye_gate 的取法一致，便于两把尺子对得上。
 VIEWPORTS = [(375, 667), (768, 1024), (1440, 900)]
 
-# 钉死状态：这些字段都只影响面板上的字，不会引起模拟推进（phase 停在 prep）
+
+class State(NamedTuple):
+    """一个要截的状态。
+
+    `own`（批 BQ′ / P562）：这一屏**自己声明**的、直接决定屏幕内容的两个字段
+    `gradeLevel` 与 `cash`。`PIN` 里不许再出现这两样 —— 一屏是第几段、多少钱只能有
+    一份说法，而且必须落在「这一屏自己的到达脚本」里，才能被 `capture()` 逐格核对。
+    声明与脚本写岔了（例如脚本写 10、own 写 9）时门会红，红的报告里写清哪一格偏了。
+    """
+
+    name: str
+    script: str
+    selector: str | None  # None = 整页
+    own: dict[str, int]
+
+
+# 钉死状态：**只钉与「是哪一屏」无关的公共帧**（批 BQ′ / P562 把这层剥出来了）。
+# 这些字段都只影响面板上的字，不会引起模拟推进（phase 停在 prep）。
+# 段位 / 现金**不在这里** —— 它们是每一屏自己的事，见下面每个状态的脚本与 `own`。
 PIN = r"""
 (() => {
   const s = window.__laoyou && window.__laoyou.state;
   if (!s) return false;
   s.phase = "prep";
   s.month = 3; s.day = 12;
-  s.cash = 30000; s.reputation = 62; s.price = 10;
+  s.reputation = 62; s.price = 10;
   s.totalCustomers = 420; s.todayCustomers = 12;
   s.flow.minuteOfDay = 8 * 60;
   s.flow.servedToday = 7; s.flow.lostToday = 3;
@@ -68,51 +107,134 @@ PIN = r"""
   // 灶 2 口、掌勺 1 个人 → 会多出「灶位」那一块。候选人是开局随机挑的（姓名与日薪都不同），
   // 不清掉这一块里的价钱句每跑都不一样 —— 清空候选后它固定说「今天没有煮粉的来问工」。
   s.staff.candidates = [];
-  s.gradeLevel = 1;
   s.shopName = "老友粉店";
-  window.__laoyou.refresh();
-  // 开场那条 toast 上的店名是开局随机取的（秀灵／中山路…），不清掉画面每跑都不一样。
-  const box = document.getElementById("toasts");
-  if (box) { box.innerHTML = ""; box.style.display = "none"; }
   return true;
 })()
 """
 
-# 建店那一步没法用 PIN（它发生在选铺位之前），所以状态自带一段「怎么到达这里」的脚本。
-# 每一项：(状态名, 到达脚本, 截图目标选择器 / None 表示整页)
-STATES: list[tuple[str, str, str | None]] = [
-    (
+# 只 `refresh()` 一次（P562 判据 5）。原来 PIN 里刷一次、状态脚本里又刷一次，
+# 一屏刷两遍 —— 第一遍把「半成品状态」画出来，第二遍才是最终画面，白屏/闪烁的余量
+# 全压在这一步上。现在由 capture() 在「PIN + 状态脚本」都摆完之后统一刷一次。
+REFRESH_ONCE = "() => { window.__laoyou.refresh(); }"
+
+# 计数包装：把 refresh 换成会计数的壳（原函数挂在 __blOrigRefresh 上）。
+# 每个状态开工前把计数清零，跑完读回来 —— 这一条就是「一屏刷两遍」的直接证据。
+COUNT_REFRESH = r"""
+(() => {
+  const app = window.__laoyou;
+  if (!app || typeof app.refresh !== "function") return false;
+  if (!app.__blOrigRefresh) {
+    app.__blOrigRefresh = app.refresh;
+    app.refresh = function () {
+      window.__blRefreshCount = (window.__blRefreshCount || 0) + 1;
+      return app.__blOrigRefresh.apply(this, arguments);
+    };
+  }
+  window.__blRefreshCount = 0;
+  return true;
+})()
+"""
+
+# 刷完之后收尾（与状态无关、都必须发生）：
+#   ① 开场那条 toast 上的店名是开局随机取的（秀灵／中山路…），不清掉画面每跑都不一样；
+#   ② 日结单的遮罩本来是 rgba(36,28,20,.46)，底下是有动画的 canvas，元素截图会带上
+#      边界那 1–2 px 的「边框色 × 遮罩 × 画面」混色（实测 closing/1440x900 差 166 px）。
+#      现在放在 refresh 之后执行，避免被重绘覆盖。
+AFTER_REFRESH = r"""
+(() => {
+  const box = document.getElementById("toasts");
+  if (box) { box.innerHTML = ""; box.style.display = "none"; }
+  const m = document.querySelector(".dayreport");
+  if (m) m.style.background = "#241c14";
+  return true;
+})()
+"""
+
+# 读回「这一屏真跑出来是什么样」：段位、现金、刷了几遍。
+READ_PIN = r"""
+(() => {
+  const s = window.__laoyou && window.__laoyou.state;
+  return {
+    gradeLevel: s ? s.gradeLevel : null,
+    cash: s ? s.cash : null,
+    refresh: window.__blRefreshCount || 0,
+  };
+})()
+"""
+
+# 配方页三格（招牌 / 售价 / 实时评分）共用同一份状态：第 10 段、20 万，
+# 三块招牌全部「够段位 + 买得起」，行上有价钱、有按钮、段头有抬头，是信息最全的一屏。
+RECIPE_PIN = r"""
+(() => {
+  const s = window.__laoyou && window.__laoyou.state;
+  if (!s) return false;
+  s.gradeLevel = 10;
+  s.cash = 200000;
+  return true;
+})()
+"""
+RECIPE_OWN = {"gradeLevel": 10, "cash": 200000}
+
+
+def pin_mismatches(own: dict[str, int], actual: dict, refresh_count: int) -> list[str]:
+    """把「声明的值」与「真跑出来的值」逐格比，返回人话的差异清单（空 = 对上）。
+
+    纯函数，不碰浏览器：`capture()` 每跑一屏调一次；`bl_probe.py` 也拿它喂一组
+    「故意写错」的数据，证明它真的会红（只会说 true 的判据不算判据）。
+    """
+    out: list[str] = []
+    for key in sorted(own):
+        want = own[key]
+        got = actual.get(key)
+        if got != want:
+            out.append(f"{key}: 声明 {want} · 实际 {got}")
+    if refresh_count != 1:
+        out.append(f"refresh 次数: 声明 1 · 实际 {refresh_count}")
+    return out
+
+
+STATES: list[State] = [
+    State(
         # ① 建店卡：三张铺位卡（批 BH′ 在这一屏加了「一天最多约 N 碗」）
         #
         # 只截 `.sitegrid` 而不是整个 `.setupbox`：名字候选是用 `Date.now()` 做种子生成的
         # （`ui/setup.ts:55 const seed = `${Date.now()}``），每跑一次 chips 上的字都不一样。
         # 整屏截会因为「换一批」那几个名字而永远红 —— 那是随机数，不是回归。
         # 这一屏要钉的是三张卡（座位/灶/月租/日产能/起步档），名字区与它无关。
-        "setup",
-        r"""
+        #
+        # `own` 是空的：这一屏在「开张」之前，游戏状态还没进店（段位 0、现金是起始的
+        # ¥30,000），卡片上也没有段位/现金两行字 —— 它不宣告、也不该被 PIN 塞值。
+        name="setup",
+        script=r"""
         (() => {
           const box = document.getElementById("toasts");
           if (box) { box.innerHTML = ""; box.style.display = "none"; }
           return !!document.querySelector(".sitegrid");
         })()
         """,
-        ".sitegrid",
+        selector=".sitegrid",
+        own={},
     ),
-    (
+    State(
         # ② 店铺页：AL′ 原来的那一个状态，原样保留（否则老基准全废，看不出「只多了两个状态」）
-        "shop",
-        r"""
+        name="shop",
+        script=r"""
         (() => {
           document.querySelector('.sitecard[data-site="alley"]')?.click();
+          const s = window.__laoyou && window.__laoyou.state;
+          if (!s) return false;
+          s.gradeLevel = 1;
+          s.cash = 30000;
           return true;
         })()
         """,
-        ".pane[data-pane='shop']",
+        selector=".pane[data-pane='shop']",
+        own={"gradeLevel": 1, "cash": 30000},
     ),
-    (
+    State(
         # ③ 日结单：批 BG′ 把流失原因从一句字符串改成三条计数，这一屏是它的唯一出口
-        "closing",
-        r"""
+        name="closing",
+        script=r"""
         (() => {
           const s = window.__laoyou && window.__laoyou.state;
           if (!s) return false;
@@ -124,59 +246,85 @@ STATES: list[tuple[str, str, str | None]] = [
             lostQueue: q, lostPrice: p, lostWait: w,
           };
           s.flow.lostQueue = q; s.flow.lostPrice = p; s.flow.lostWait = w;
-          window.__laoyou.refresh();
-          const box = document.getElementById("toasts");
-          if (box) { box.innerHTML = ""; box.style.display = "none"; }
-          // 遮罩改成不透明：`.dayreport` 的 background 本来是 rgba(36,28,20,.46)，
-          // 底下是有动画的 Phaser canvas。元素截图会带上元素边界那 1–2 px 的
-          // 「边框色 × 遮罩 × 画面」混色，画面每帧都在动 ⇒ 那条边每次都不同
-          // （实测：1440×900 的 `closing` 只差 166 个像素，全在这一圈上，最大通道差 53）。
-          // 截「这张单子」时遮罩本来就该是背景，不是内容。
-          const m = document.querySelector(".dayreport");
-          if (m) m.style.background = "#241c14";
+          s.gradeLevel = 1;
+          s.cash = 30000;
           return true;
         })()
         """,
-        ".daybox",
+        selector=".daybox",
+        own={"gradeLevel": 1, "cash": 30000},
     ),
-    (
-        # ④ 配方页：批 BI′ 在这一屏加了「招牌 · 门口立一块」那一段
-        #    （`panels.ts:346-347` 的 `.sechd[data-sigsum]` + `[data-signature]`）
+    State(
+        # ④ 配方页 · 招牌段：批 BI′ 在这一屏加了「招牌 · 门口立一块」
+        #    （`panels.ts:346-348` 的 `.sechd[data-sigsum]` + `[data-sigscope]` + `[data-signature]`）
         #
         # 为什么必须单列一个状态：P551 的教训原话是「帧差 0 px 只在没动界面时才算证据」。
         # BI′ 改的正是这一屏，而 setup / shop / closing 三屏都不含那一段 ——
         # 只跑那三个，招牌那段被改坏了也照样 0 px（那就是又写了一次假绿）。
         #
-        # 段位摆到第 10 段、钱摆到 20 万：三块全部「够段位 + 买得起」，
-        # 行上有价钱、有按钮、段头有抬头，是信息最全的一屏。
-        # 停在第 1 段的话三行全是「第 N 段才做」，也稳，但稳得没有信息。
-        "recipe",
-        r"""
-        (() => {
-          const s = window.__laoyou && window.__laoyou.state;
-          if (!s) return false;
-          s.gradeLevel = 10;
-          s.cash = 200000;
-          window.__laoyou.refresh();
-          const box = document.getElementById("toasts");
-          if (box) { box.innerHTML = ""; box.style.display = "none"; }
-          return true;
-        })()
-        """,
+        # **这一格的选择器一个字都不许动**：它是老基准 `baseline/recipe/` 的镜头。
+        # 批 BQ′ 解 P564（同一屏的另外两块也在动）走的是**加两格**，不是改这一格。
+        name="recipe",
+        script=RECIPE_PIN,
         # 只截招牌那一段本身（`[data-signature]`），不截整个 `.pane[data-pane='recipe']`：
         # 配方页整屏高 2608px，但只有上半截有内容，招牌与售价那两块落在
         # `.pane` 的不可见区域里 —— 截整屏会得到一大片空白，招牌被改坏了也看不出来。
         # Playwright 的元素截图会先把目标滚进视口，所以这一段能被拍到。
-        "[data-signature]",
+        selector="[data-signature]",
+        own=dict(RECIPE_OWN),
+    ),
+    State(
+        # ⑤（批 BQ′ 新增，解 P564）配方页 · 售价块：`每碗 [滑条] 12`
+        #
+        # 为什么不接着用 ④：④ 的镜头只框住招牌那一段（`[data-signature]`），
+        # 售价滑条就在它下面 6 px 处，却完全在画面外 —— 有人把滑条删了、把「每碗」
+        # 改成别的字、把数字 `<b data-pricev>` 拿掉，④ 都照样 0 px。
+        #
+        # 为什么截 `label.sl` 而不是 `input[data-price]`：Chromium 里截一个
+        # `<input type=range>` 元素，落盘常常是**空心的**（原生控件画在合成层，
+        # 元素截图拿不到轨道与滑块）。它的外层 `<label class="sl">` 把「每碗」、
+        # 轨道、数字 `<b data-pricev>` 包在一起，是一块能独立说清的区域。
+        # `:has()` 只挑「里面含 data-price 的那个 .sl」，因为汤底/米粉的滑条也用 `.sl`。
+        name="recipe-price",
+        script=RECIPE_PIN,
+        selector="label.sl:has(input[data-price])",
+        own=dict(RECIPE_OWN),
+    ),
+    State(
+        # ⑥（批 BQ′ 新增，解 P564）配方页 · 右栏实时评分：大分数 + 段位字母
+        #
+        # `.scorebig` 里是 `<b data-scorebig>` 与 `<span data-grade>`；它是整页里
+        # 唯一会因为「改配方」而变的一块，也是玩家判断「这碗值不值」的依据。
+        # 截它的容器而不是 `<b data-scorebig>` 单个节点：段位字母不在 `<b>` 里面。
+        name="recipe-score",
+        script=RECIPE_PIN,
+        selector=".scorebig",
+        own=dict(RECIPE_OWN),
     ),
 ]
 
+# 哪些状态活在面板里（要先把面板打开才截得到）。值是**面板页签 id**，不是状态名 ——
+# `recipe-price` / `recipe-score` 与 `recipe` 同在配方页（`data-tab2="recipe"`），
+# 只是镜头各自框一小块。写错这里的话截图会落在一张没画的空面板上（整块透明），
+# 而基准也会照着那张空图存下来 —— 那种假绿正是这一批要堵的。
+PANE_OF: dict[str, str] = {
+    "shop": "shop",
+    "recipe": "recipe",
+    "recipe-price": "recipe",
+    "recipe-score": "recipe",
+}
+
 
 def enter_and_pin(page, state: str) -> None:
-    """走到某个状态。建店那一屏必须在选铺位**之前**截，所以它不点 sitecard。"""
+    """走到某个状态。建店那一屏必须在选铺位**之前**截，所以它不点 sitecard。
+
+    批 BQ′ / P562：这个函数**不再**钉状态了（原来它末尾 `page.evaluate(PIN)`）。
+    「开门」是一件事，「这屏钉在第几段、多少钱」是另一件事 —— 后者搬回 `capture()`，
+    紧挨着各状态自己的脚本，才能被逐格核对（见 `pin_mismatches`）。
+    """
     if state == "setup":
         page.wait_for_timeout(1200)
-        page.evaluate(STATES[0][1])
+        page.evaluate(STATES[0].script)
         page.wait_for_timeout(300)
         return
 
@@ -189,8 +337,6 @@ def enter_and_pin(page, state: str) -> None:
     page.wait_for_timeout(400)
     page.evaluate("() => document.querySelector('.gbtn.ghost')?.click()")
     page.wait_for_timeout(600)
-    page.evaluate(PIN)
-    page.wait_for_timeout(300)
 
 
 def wait_fonts(page, timeout_ms: int = 4000) -> bool:
@@ -218,12 +364,13 @@ def wait_fonts(page, timeout_ms: int = 4000) -> bool:
         return False
 
 
-def capture(url: str, out: Path, states: list[tuple[str, str, str | None]]) -> str:
+def capture(url: str, out: Path, states: list[State]) -> tuple[str, list[dict]]:
     from playwright.sync_api import sync_playwright
 
     out.mkdir(parents=True, exist_ok=True)
     browser_name = ""
     font_ready: list[dict] = []
+    pin_rows: list[dict] = []
     with sync_playwright() as pw:
         browser = None
         # 批 BL′：这三条启动参数是「帧差门跨 run 不稳」的第二个病根。
@@ -260,7 +407,7 @@ def capture(url: str, out: Path, states: list[tuple[str, str, str | None]]) -> s
             raise RuntimeError("无可用浏览器")
 
         for w, h in VIEWPORTS:
-            for state, script, selector in states:
+            for st in states:
                 ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
                 page = ctx.new_page()
                 page.goto(url, wait_until="load", timeout=30000)
@@ -268,24 +415,61 @@ def capture(url: str, out: Path, states: list[tuple[str, str, str | None]]) -> s
                 page.wait_for_timeout(1200)
                 # 批 BL′：先等像素字体真上屏，再走状态 —— 见 wait_fonts 的注释
                 ready = wait_fonts(page)
-                font_ready.append({"state": state, "viewport": f"{w}x{h}", "fonts_loaded": ready})
-                enter_and_pin(page, state)
-                if state in ("shop", "recipe"):
-                    # 这两个状态都在面板里：先跑状态脚本摆好数据，再开面板切页
-                    page.evaluate(script)
-                    page.wait_for_timeout(250)
-                    page.evaluate("() => document.querySelector('[data-tab=\"recipe\"]')?.click()")
-                    page.wait_for_timeout(300)
-                    page.evaluate(f"() => document.querySelector('[data-tab2=\"{state}\"]')?.click()")
+                font_ready.append({"state": st.name, "viewport": f"{w}x{h}", "fonts_loaded": ready})
+                enter_and_pin(page, st.name)
+
+                if st.name == "setup":
+                    # 建店那一屏在开张之前，没有「第几段 / 多少钱」可钉（`own` 是空的），
+                    # 它也不该被刷新 —— 记一行 skipped，让报告里能看出「这一格是跳过的，
+                    # 不是对上了」。
+                    page.evaluate(st.script)
                     page.wait_for_timeout(450)
+                    pin_rows.append(
+                        {
+                            "state": st.name,
+                            "viewport": f"{w}x{h}",
+                            "skipped": True,
+                            "own": st.own,
+                            "actual": None,
+                            "refresh": None,
+                            "mismatches": [],
+                        }
+                    )
                 else:
-                    page.evaluate(script)
-                    page.wait_for_timeout(450)
+                    # 顺序（批 BQ′ / P562）：装计数器 → 公共帧 → 这一屏自己的声明 →
+                    # **刷一次** → 收尾（清 toast / 压平日结单遮罩）→ 读回实际值。
+                    page.evaluate(COUNT_REFRESH)
+                    page.evaluate(PIN)
+                    page.wait_for_timeout(200)
+                    page.evaluate(st.script)
+                    page.wait_for_timeout(200)
+                    page.evaluate(REFRESH_ONCE)
+                    page.wait_for_timeout(300)
+                    page.evaluate(AFTER_REFRESH)
+                    got = page.evaluate(READ_PIN) or {}
+                    row = {
+                        "state": st.name,
+                        "viewport": f"{w}x{h}",
+                        "skipped": False,
+                        "own": st.own,
+                        "actual": {"gradeLevel": got.get("gradeLevel"), "cash": got.get("cash")},
+                        "refresh": got.get("refresh"),
+                        "mismatches": pin_mismatches(st.own, got, int(got.get("refresh") or 0)),
+                    }
+                    pin_rows.append(row)
+
+                    pane = PANE_OF.get(st.name)
+                    if pane:
+                        # 面板里的状态：数据已经摆好，现在开面板切到那一页（面板打开时才画）。
+                        page.evaluate("() => document.querySelector('[data-tab=\"recipe\"]')?.click()")
+                        page.wait_for_timeout(300)
+                        page.evaluate(f"() => document.querySelector('[data-tab2=\"{pane}\"]')?.click()")
+                        page.wait_for_timeout(450)
 
                 # 换完面板文字会再触发一次排版，字体状态可能又变了 —— 再等一次（便宜）
                 wait_fonts(page, 1500)
-                target = (page.query_selector(selector) if selector else None) or page
-                sub = out / state
+                target = (page.query_selector(st.selector) if st.selector else None) or page
+                sub = out / st.name
                 sub.mkdir(parents=True, exist_ok=True)
                 target.screenshot(path=str(sub / f"{w}x{h}.png"))
                 ctx.close()
@@ -293,7 +477,7 @@ def capture(url: str, out: Path, states: list[tuple[str, str, str | None]]) -> s
     (out.parent / "fonts.json").write_text(
         json.dumps(font_ready, ensure_ascii=False, indent=1), encoding="utf-8"
     )
-    return browser_name
+    return browser_name, pin_rows
 
 
 def diff(now: Path, base: Path, boxes: list[tuple[int, int, int, int]]):
@@ -340,21 +524,49 @@ def main() -> int:
             return 2
         boxes.append(tuple(parts))  # type: ignore[arg-type]
 
-    states = [s for s in STATES if not args.only or s[0] in args.only]
+    states = [s for s in STATES if not args.only or s.name in args.only]
     if not states:
-        print(f"[framediff] --only 没有匹配的状态；可选：{[s[0] for s in STATES]}")
+        print(f"[framediff] --only 没有匹配的状态；可选：{[s.name for s in STATES]}")
         return 2
 
     shots = EVIDENCE / "shots"
     if shots.exists():
         shutil.rmtree(shots)
-    browser = capture(args.url, shots, states)
-    print(f"[framediff] 浏览器 {browser} · 状态 {[s[0] for s in states]} × 视口 {len(VIEWPORTS)} → {shots}")
+    browser, pin_rows = capture(args.url, shots, states)
+    print(f"[framediff] 浏览器 {browser} · 状态 {[s.name for s in states]} × 视口 {len(VIEWPORTS)} → {shots}")
+
+    # 批 BQ′ / P562：段位与现金由每一屏自己声明，这里核对「真跑出来的值 == 声明」，
+    # 顺便核对每屏只 `refresh()` 一次。偏一格就**不存基准、不判绿** ——
+    # 否则基准会照着「与声明不符的那一屏」存下去，下一次跑就是绿的假象。
+    pin_bad = [r for r in pin_rows if r["mismatches"]]
+    (EVIDENCE / "pin.json").write_text(
+        json.dumps(
+            {
+                "url": args.url,
+                "states": [s.name for s in states],
+                "declared": {s.name: s.own for s in states},
+                "rows": pin_rows,
+                "mismatches": [
+                    {"state": r["state"], "viewport": r["viewport"], "detail": r["mismatches"]} for r in pin_bad
+                ],
+                "ok": not pin_bad,
+            },
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+    if pin_bad:
+        for r in pin_bad:
+            print(f"[framediff] PIN 偏了 {r['state']}/{r['viewport']}：" + "；".join(r["mismatches"]))
+        print(f"[framediff] 声明与真跑不一致（细目 {EVIDENCE / 'pin.json'}）—— 门红，基准未动")
+        return 1
+    print(f"[framediff] PIN 逐格对上（{len(pin_rows)} 行 = 状态 × 视口，setup 那格 skipped）")
 
     if args.save_baseline:
-        for state, _, _ in states:
-            src = shots / state
-            dst = BASELINE / state
+        for st in states:
+            src = shots / st.name
+            dst = BASELINE / st.name
             if dst.exists():
                 shutil.rmtree(dst)
             shutil.copytree(src, dst)
@@ -368,17 +580,21 @@ def main() -> int:
     report: dict = {
         "url": args.url,
         "allow": boxes,
-        "states": [s[0] for s in states],
+        "states": [s.name for s in states],
         "shots": {},
         "cheatsheet": "eye_gate 数颜色，这一份逐状态比像素",
     }
     failed: list[str] = []
     checked = 0
-    for state, _, _ in states:
+    for st in states:
         for w, h in VIEWPORTS:
+            # 报告键与基准路径都按「状态名/视口」排：红了第一眼就知道是哪一屏
+            # （`bl_probe.py` 的 p551_report_names_state / p551_baseline_per_state
+            #  是照这两行字面查的 —— 别把它们改成 f-string 内联，否则门会假红）
+            state = st.name
             name = f"{state}/{w}x{h}.png"
             now = shots / name
-            base = BASELINE / name
+            base = BASELINE / state / f"{w}x{h}.png"
             if not base.exists():
                 print(f"[framediff] 基准里没有 {name}（基准是旧的？重跑一次 --save-baseline）")
                 return 2
