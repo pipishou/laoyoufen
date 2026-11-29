@@ -9,8 +9,13 @@
  * **只在主店（现在这个区）生效**：`capacityOf` 与 `spawnChanceAt` 都只描述主店
  * 这一间 —— 分店有自己的一套（`sim/branches.ts` 按 `monthNetOfBranch` 算），不读这两个出口。
  * 所以「在别的区开分店」不会白拿招牌的客流，也不会替分店抬高上限。
+ * 界面上必须有一句「只算本店这一间」，见 `SIGNATURE_SCOPE_WORDS`（批 BN′ / P560）。
+ *
+ * **6 / 7 / 8 是摊分不是边际**（批 BN′ / P559）：三块挂满合计 21 碗，
+ * 那三个数是这 21 碗按档位摊下来的份额。所以 `signatureWords` 说单块时
+ * 一定带着「（三块合计 21 碗）」，`signatureSummary` 说合计时一定说清「已挂 N 块」。
  */
-import { SIGNATURES, signatureById, type SignatureDef } from "../data/signature";
+import { SIGNATURE_BOWLS_TOTAL, SIGNATURES, signatureById, type SignatureDef } from "../data/signature";
 import type { GameState } from "./state";
 
 export interface SignatureView {
@@ -140,14 +145,40 @@ export function signatureTakeawayShare(state: GameState): number {
   return 1 / signatureTakeawayEvery(state);
 }
 
-/** 招牌那一行的说法（面板与钩子共用，别再各写一遍） */
+/**
+ * 招牌那一行的说法（面板与钩子共用，别再各写一遍）。
+ *
+ * 批 BN′（P559）：括号里那句**不能省**。三个 `extraBowls` 是三块合计
+ * `SIGNATURE_BOWLS_TOTAL` 碗的摊分，单独报一个「多卖 6 碗」会被读成
+ * 「再挂第二块又能多 7 碗」。
+ */
 export function signatureWords(def: SignatureDef): string {
-  return `每天多卖约 ${def.extraBowls} 碗 · 进店多 ${Math.round(def.drawBonus * 100)}% · 管一辈子`;
+  return `摊分约 ${def.extraBowls} 碗（三块合计 ${SIGNATURE_BOWLS_TOTAL} 碗） · 进店多 ${Math.round(
+    def.drawBonus * 100,
+  )}% · 管一辈子`;
 }
 
-/** 门路位那种「N / M」式的抬头（面板段头用） */
+/**
+ * 只算本店这一间（批 BN′ / P560）。
+ *
+ * 机制上 `signatureTakeawayEvery` 读的是主店 `venue.seats`、`signatureDrawMult` 也只在
+ * `spawnChanceAt` 里；分店走 `runBranchDay` 那一套，一块招牌也不认。
+ * 这句话是给玩家看的：分店第 8–11 段就解锁，那时不能让人以为挂一块全城受益。
+ */
+export const SIGNATURE_SCOPE_WORDS = "只算本店这一间，分店另算（分店的账在街面那边算）";
+
+/**
+ * 段头那句抬头（面板段头用）。
+ *
+ * 批 BN′（P559）改口径：**每一档都说清「合计」这件事**——
+ * 一块都没挂时先给三块的总量（21 碗），挂上一两块时说「已挂 N 块 · 合计多卖约 M 碗」
+ * 再补一句「三块挂满约 21 碗」，挂满就只说合计。
+ * 不再罗列已经挂了哪几块：名字就写在下面每一行里，段头重复一遍只会把口径挤掉。
+ */
 export function signatureSummary(state: GameState): string {
   const opened = openedSignatures(state);
-  if (opened.length === 0) return `一块都没挂 · ${SIGNATURES.length} 块可选`;
-  return `${opened.map((d) => d.name).join("、")} · 每天多卖约 ${signatureDailyBowls(state)} 碗`;
+  if (opened.length === 0) return `一块都没挂 · ${SIGNATURES.length} 块可选 · 三块合计约 ${SIGNATURE_BOWLS_TOTAL} 碗`;
+  const sum = signatureDailyBowls(state);
+  if (opened.length >= SIGNATURES.length) return `已挂 ${opened.length} 块 · 合计多卖约 ${sum} 碗`;
+  return `已挂 ${opened.length} 块 · 合计多卖约 ${sum} 碗 · 三块挂满约 ${SIGNATURE_BOWLS_TOTAL} 碗`;
 }

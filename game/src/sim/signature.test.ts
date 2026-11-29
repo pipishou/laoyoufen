@@ -12,8 +12,9 @@ import {
   signatureTakeawayEvery,
   signatureViews,
   signatureWords,
+  SIGNATURE_SCOPE_WORDS,
 } from "./signature";
-import { SIGNATURES, SIGNATURE_BY_ID, SIGNATURE_TOTAL, signatureById } from "../data/signature";
+import { SIGNATURES, SIGNATURE_BOWLS_TOTAL, SIGNATURE_BY_ID, SIGNATURE_TOTAL, signatureById } from "../data/signature";
 import { spawnChanceAt } from "./customer";
 
 function fresh(): GameState {
@@ -56,6 +57,9 @@ describe("招牌表（批 BI′）", () => {
     expect(signatureDrawBonus(s)).toBe(0);
     expect(signatureDrawMult(s)).toBe(1);
     expect(signatureSummary(s)).toContain("一块都没挂");
+    // 批 BN′（P559）：一块都没挂时就要说清「三块合计」这个分母
+    expect(signatureSummary(s)).toContain(`三块合计约 ${SIGNATURE_BOWLS_TOTAL} 碗`);
+    expect(SIGNATURE_BOWLS_TOTAL).toBe(21);
     // 老档读进来没有这一格（undefined）也是同一个结果
     delete s.signature;
     expect(signatureDailyBowls(s)).toBe(0);
@@ -99,7 +103,10 @@ describe("招牌表（批 BI′）", () => {
     expect(signatureDailyBowls(s)).toBe(6);
     expect(signatureDrawBonus(s)).toBe(0.03);
     expect(signatureDrawMult(s)).toBeCloseTo(1.03, 10);
-    expect(signatureWords(SIGNATURES[0]!)).toContain("每天多卖约 6 碗");
+    // 批 BN′（P559）：单块那个数是摊分，说的时候必须带合计
+    expect(signatureWords(SIGNATURES[0]!)).toContain("摊分约 6 碗");
+    expect(signatureWords(SIGNATURES[0]!)).toContain("三块合计 21 碗");
+    expect(signatureWords(SIGNATURES[0]!)).not.toContain("每天多卖");
   });
 
   it("同一块挂第二次：拒绝并说已经挂上，不重复扣钱、也不重复加碗", () => {
@@ -129,8 +136,22 @@ describe("招牌表（批 BI′）", () => {
     expect(signatureDrawBonus(s)).toBeCloseTo(0.12, 10);
     // 纯函数，读多少次都是 4
     expect(signatureTakeawayEvery(s)).toBe(4);
-    expect(signatureSummary(s)).toContain("每天多卖约 21 碗");
-    expect(signatureSummary(s)).toContain("牛腩粉");
+    // 批 BN′（P559）：挂满时只说合计，不再补「三块挂满」那句（已经在合计里了）
+    expect(signatureSummary(s)).toContain("已挂 3 块 · 合计多卖约 21 碗");
+    expect(signatureSummary(s)).not.toContain("挂满约");
+  });
+
+  it("说法口径（批 BN′ / P559 + P560）：挂一块就说「已挂 1 块 · 合计」，并且有一句「只算本店这一间」", () => {
+    const s = ready(10, 200_000);
+    expect(openSignature(s, "chaofen").ok).toBe(true);
+    const one = signatureSummary(s);
+    expect(one).toContain("已挂 1 块");
+    expect(one).toContain("合计多卖约 6 碗");
+    // 一块的时候必须把「三块挂满是多少」一起说出来，否则 6 会被读成边际
+    expect(one).toContain("三块挂满约 21 碗");
+    // 分店那句是常量，面板直接渲染它（P560）
+    expect(SIGNATURE_SCOPE_WORDS).toContain("只算本店这一间");
+    expect(SIGNATURE_SCOPE_WORDS).toContain("分店");
   });
 
   it("到店率真的按 +3% 走，端走的人也从每 10 位 1 个变成每 8 位 1 个", () => {
