@@ -1,0 +1,36 @@
+{
+  "url": "https://8-134-86-249.sslip.io/laoyoufen/",
+  "checks": {
+    "no_cert_warning": true,
+    "pages_https": true,
+    "is_secure_context": true,
+    "sw_available": true,
+    "manifest_link": true,
+    "manifest_fetch_ok": true,
+    "manifest_display_ok": true,
+    "manifest_icons_https": true,
+    "start_url_in_scope": true,
+    "theme_color": true,
+    "apple_touch_icon_https": true,
+    "no_pageerror": true,
+    "ip_cert_or_gap": false
+  },
+  "notes": {
+    "no_cert_warning": "goto 成功（证书被信任）",
+    "info": "{\"href\": \"https://8-134-86-249.sslip.io/laoyoufen/\", \"protocol\": \"https:\", \"secure\": true, \"sw\": true, \"manifest\": \"https://8-134-86-249.sslip.io/laoyoufen/manifest.json\", \"apple\": \"https://8-134-86-249.sslip.io/laoyoufen/icons/icon-192.png\", \"theme\": \"#2f2118\", \"title\": \"老友粉店\"}",
+    "pages_https": "https://8-134-86-249.sslip.io/laoyoufen/",
+    "is_secure_context": "isSecureContext=True",
+    "sw_available": "serviceWorker in navigator = True",
+    "manifest_link": "manifest href=https://8-134-86-249.sslip.io/laoyoufen/manifest.json",
+    "manifest_fetch_ok": "status=200 · 919 B",
+    "manifest_display_ok": "display=fullscreen",
+    "manifest_icons_https": "4 张 · 全 https=True · 192/512 取到=[200, 200, 200] · sizes=['192x192', '32x32', '512x512']",
+    "start_url_in_scope": "start_url=https://8-134-86-249.sslip.io/laoyoufen/ · scope=https://8-134-86-249.sslip.io/laoyoufen/",
+    "theme_color": "theme-color=#2f2118",
+    "apple_touch_icon_https": "href=https://8-134-86-249.sslip.io/laoyoufen/icons/icon-192.png · status=200",
+    "no_pageerror": "0 条 pageerror",
+    "ip_cert_or_gap": "curl 200 · 浏览器 http://8.134.86.249/laoyoufen/ · goto_err=无"
+  },
+  "skipped": {},
+  "page_errors": []
+}

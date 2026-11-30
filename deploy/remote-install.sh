@@ -92,6 +92,77 @@ fi
   echo "# managed by laoyoufen deploy $(date +%Y-%m-%d)"
   sed -n '/^    location = \/laoyoufen/,$p' "$STAGE/deploy/nginx-laoyoufen.conf" | sed '$d'
 } > /etc/nginx/default.d/laoyoufen.conf
+
+# 6b) 443 上也要有本站的 location（P556 / 批 BR′）
+#
+# 只写 default.d 是不够的：443 的 server 块**不会自动** include 它。
+# 2026-11-30 的真因就是这个 —— `https://8-134-86-249.sslip.io/laoyoufen/` 一直 404，
+# 于是站点只有 http（不是安全上下文），Android 只给一个快捷方式、不给「安装应用」。
+#
+# 这段是幂等的：已经 include 过就跳过。改完 `nginx -t` 不过就整批回滚 ——
+# 这是别人也在用的 nginx，宁可本机 404 也不能让它起不来。
+python3 - <<'PYEOF'
+import glob, os, re, shutil, subprocess, sys, time
+
+INC = "include /etc/nginx/default.d/laoyoufen.conf;"
+stamp = time.strftime("%Y%m%d%H%M")
+changed, backups = [], []
+
+for path in sorted(glob.glob("/etc/nginx/conf.d/*.conf")):
+    try:
+        text = open(path, encoding="utf-8", errors="replace").read()
+    except OSError as e:
+        print(f"  [443] {path}: 读不了（{e}），跳过")
+        continue
+    if "443" not in text or "ssl" not in text or "server" not in text:
+        continue
+    if "default.d/laoyoufen.conf" in text:
+        print(f"  [443] {os.path.basename(path)}: 已经 include 过，跳过")
+        continue
+
+    lines = text.splitlines()
+    idx = None
+    for i, ln in enumerate(lines):
+        if re.match(r"\s*include\s+", ln):
+            idx = i
+    if idx is None:
+        for i, ln in enumerate(lines):
+            if re.match(r"\s*server\s*\{", ln):
+                idx = i
+                break
+    if idx is None:
+        print(f"  [443] {os.path.basename(path)}: 没找到 server{{ 或 include 行，跳过")
+        continue
+
+    lines[idx + 1:idx + 1] = [
+        "    # P556（批 BR′）：443 也要带上本站的 location —— default.d 不会自动进来。",
+        "    " + INC,
+    ]
+    bak = f"{path}.bak.{stamp}"
+    shutil.copy2(path, bak)
+    backups.append((path, bak))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    changed.append(path)
+    print(f"  [443] {os.path.basename(path)}: 已加 include（备份 {os.path.basename(bak)}）")
+
+if not changed:
+    print("  [443] 没有需要改的 server 块")
+    sys.exit(0)
+
+r = subprocess.run(["nginx", "-t"], capture_output=True, text=True)
+print((r.stderr or "").strip())
+if r.returncode != 0:
+    for path, bak in backups:
+        shutil.copy2(bak, path)
+    print("  ✗ nginx -t 不过，已把上面这些文件逐份回滚")
+    sys.exit(8)
+PYEOF
+RC=$?
+if [ "$RC" != "0" ]; then
+  log "✗ 443 的 include 没接上（$RC）。nginx 配置已回滚，443 上本站仍是 404 —— 见上面原文"
+  exit "$RC"
+fi
 nginx -t
 systemctl reload nginx
 log "nginx reloaded"
@@ -136,6 +207,26 @@ fi
 BW=$(curl -sS -k -o /dev/null -m 8 -w '%{http_code}' -H "Host: 8-134-86-249.sslip.io" https://127.0.0.1/x7k2beta/ || echo 000)
 echo "  https /x7k2beta/ -> $BW"
 [ "$BW" = "200" ] || log "⚠ 443 上 beta 返回 $BW（不是本站的事，但同机共享 nginx，提醒去看一眼）"
+
+# d) HTTPS 上本站真的是可用的（P556）：证书要**被系统信任**，所以不加 -k。
+#    用 --resolve 把域名钉到本机，绕开 DNS，验的仍是「这张证书认不认这个域名」。
+DOMAIN="8-134-86-249.sslip.io"
+HG=$(curl -sS -o /dev/null -m 10 -w '%{http_code}' \
+     --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/laoyoufen/" 2>/dev/null || echo 000)
+echo "  https /laoyoufen/ (no -k) -> $HG"
+if [ "$HG" != "200" ]; then
+  log "✗ https://$DOMAIN/laoyoufen/ 不加 -k 得到 $HG。"
+  log "  证书不被信任（或 443 上本站 location 没挂上）—— 安卓就不会出现「安装应用」。"
+  log "  查：curl -v --resolve $DOMAIN:443:127.0.0.1 https://$DOMAIN/laoyoufen/"
+  log "  再查：grep -n 'default.d/laoyoufen.conf' /etc/nginx/conf.d/*.conf"
+  exit 9
+fi
+
+HA=$(curl -sS -m 10 --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/laoyou-api/health" 2>/dev/null || echo '{}')
+case "$HA" in
+  *'"ok": true'*|*'"ok":true'*) echo "  https /laoyou-api/health -> ok" ;;
+  *) log "✗ https 上的 /laoyou-api/health 不像话：${HA:0:160}"; exit 9 ;;
+esac
 
 echo
 log "done. 外网检查： http://8.134.86.249/laoyoufen/  与  http://8.134.86.249/laoyou-api/health"
