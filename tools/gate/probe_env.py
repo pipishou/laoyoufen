@@ -45,13 +45,18 @@ def pw_url(port: "int | str | None" = None) -> str:
     批 BT′ 的 codemod 把它们统一成 `pw_url()`；留 str 分支是为了「想指别处」时不用改签名）。
     返回值一定以 `/` 结尾，方便直接拼 `laoyou-api/health`。
     """
-    env = os.environ.get("PW_URL", "").strip()
-    if env:
-        return env if env.endswith("/") else env + "/"
+    # 顺序：**显式参数赢**，`PW_URL` 只是默认值。
+    # 批 BS′ 改：原来是 `PW_URL` 在前，于是 `pw_url("http://localhost:4301/")`
+    # 在 `PW_URL` 被设时会返回 `PW_URL` —— 调用方说「我要这个地址」，拿回来的是另一个，
+    # 而且 `bt_probe` 的 p520 断言刚好要求「显式参数赢」，两者自相矛盾（它自己跑绿，
+    # 是因为它跑的时候没设 PW_URL）。跨窗口覆盖请只调不带参数的 `pw_url()`。
     if isinstance(port, str) and "://" in port:
         return port if port.endswith("/") else port + "/"
     if port:
         return "http://localhost:%s/" % port
+    env = os.environ.get("PW_URL", "").strip()
+    if env:
+        return env if env.endswith("/") else env + "/"
     return DEFAULT_URL
 
 

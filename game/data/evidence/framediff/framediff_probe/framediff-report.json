@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4246/",
  "allow": [],
  "states": [
   "setup",
@@ -267,14 +267,14 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-6kywHnnc.js",
-  "sha256": "ccdd396b93030066b9bfd71c9b518cb8d3ee7e02050581d333e1bc85bc6d9573",
-  "bytes": 1774710,
-  "built_at": "2026-11-30T15:16:00",
-  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork7",
-  "head": "d776160",
-  "slug": "bt",
-  "written_at": "2026-11-30T15:16:46",
+  "asset": "assets/index-TgGVMk9-.js",
+  "sha256": "43accaae92d97b2da49320acc05881c80d7ada1a6bacbd310dc16f383c0ee3e1",
+  "bytes": 1775889,
+  "built_at": "2026-11-30T15:51:24",
+  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
+  "head": "bbb7008",
+  "slug": "",
+  "written_at": "2026-11-30T17:22:54",
   "derived": false
  },
  "states_redness": {

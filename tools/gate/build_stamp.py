@@ -99,7 +99,9 @@ def words(snap: dict) -> str:
     """一行字：给探针报告用。"""
     if snap.get("missing"):
         return "dist 不存在（先 npm run -s build）"
-    return "%s · %s B · sha %s · built %s · HEAD %s%s" % (
+    # 前缀 dist/ 是给 P527 用的：指纹必须自己说清「我量的是哪一份产物」，
+    # 而不是让读的人自己去猜（批 BS′ 复跑时 bt_probe 就要求这行里有 dist）。
+    return "dist/%s · %s B · sha %s · built %s · HEAD %s%s" % (
         snap.get("asset", "?"),
         snap.get("bytes", 0),
         (snap.get("sha256") or "")[:12],

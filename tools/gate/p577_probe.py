@@ -37,7 +37,7 @@ from playwright.sync_api import sync_playwright
 
 URL = os.environ.get("PW_URL", "http://localhost:4246/")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "game", "data", "evidence", "p577-2026-11-30")
+OUT = os.path.join(ROOT, "game", "data", "evidence", "p577-2026-11-30", "p577_probe")
 os.makedirs(OUT, exist_ok=True)
 
 # 竖屏舞台里六类按钮各挑一个代表。**不带 #phone-dock 前缀** ——
@@ -243,6 +243,7 @@ CUST_VIEW = """() => {
   });
   return {
     rows: rows.length, visRows: visRows.length,
+    listH: Math.round(list.clientHeight), rowH: rows.length ? Math.round(rows[0].getBoundingClientRect().height) : null,
     scrollable: right.scrollHeight > right.clientHeight + 2,
     listScroll: list.scrollHeight > list.clientHeight + 2,
   };
@@ -455,10 +456,19 @@ def main() -> int:
            f'scrollbar-width={tray.get("sbWidth")}')
 
         # P585：候餐列表能一眼看出还有几位
+        # **先等第一位客人**：这一条判的是「有客人时看不看得见」，不是「店里有没有人」。
+        # 批 BS′ 首跑绿、合并后复跑红（rows=0），根因就是开门之后立刻量 —— 那时还没人。
+        try:
+            page.wait_for_function(
+                "() => document.querySelectorAll('#right .custlist .cust').length > 0",
+                timeout=30000)
+        except Exception as exc:  # 真没客人来也是一种信息，别吞掉
+            detail["cust_wait"] = f"{type(exc).__name__}"
         cust = page.evaluate(CUST_VIEW)
         detail["cust"] = cust
         ok("cust_can_see_rows", int(cust.get("visRows") or 0) >= 1,
-           f'列表里 {cust.get("rows")} 位，块内完整可见 {cust.get("visRows")} 位')
+           f'列表里 {cust.get("rows")} 位，块内完整可见 {cust.get("visRows")} 位'
+           f'（块高 {cust.get("listH")} 舞台像素，一行 {cust.get("rowH")}）')
         ok("cust_scrollable", cust.get("scrollable") is True or cust.get("listScroll") is True,
            f'整块可滚={cust.get("scrollable")} 列表可滚={cust.get("listScroll")}')
 

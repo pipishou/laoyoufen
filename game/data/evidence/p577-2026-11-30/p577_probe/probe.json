@@ -142,7 +142,7 @@
       "tray_scrollable": "scrollW=1992 clientW=542 max=1450",
       "tray_scroll_hint": "标题右侧提示='\"左右滑 →\"'",
       "tray_scrollbar_visible": "scrollbar-width=thin",
-      "cust_can_see_rows": "列表里 1 位，块内完整可见 1 位",
+      "cust_can_see_rows": "列表里 1 位，块内完整可见 1 位（块高 40 舞台像素，一行 25）",
       "cust_scrollable": "整块可滚=True 列表可滚=False",
       "focus_ring_walk": "按 Tab 走了 37 步，有环 37，没环 0",
       "667x375_stage_kind": "kind='landscape'",
@@ -701,6 +701,8 @@
     "cust": {
       "rows": 1,
       "visRows": 1,
+      "listH": 40,
+      "rowH": 25,
       "scrollable": true,
       "listScroll": false
     },

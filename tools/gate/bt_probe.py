@@ -100,13 +100,22 @@ def main() -> int:
     env = load("probe_env")
 
     # ── P520 / P524 / P496：底座与端口 ─────────────────────────────────────────
+    # 这一条只测 `probe_env` 自己的语义，不许受「当前这台机器有没有 export PW_URL」影响。
+    _saved = os.environ.pop("PW_URL", None)
+    try:
+        _p520_ok = (
+            env.DEFAULT_PORT == 4246
+            and env.LOOPBACK == "127.0.0.1"
+            and env.pw_url() == "http://localhost:4246/"
+            and env.pw_url("http://localhost:4301/") == "http://localhost:4301/"
+            and env.port_of("http://localhost:4301/x") == 4301
+        )
+    finally:
+        if _saved is not None:
+            os.environ["PW_URL"] = _saved
     ok(
         "p520_probe_env_api",
-        env.DEFAULT_PORT == 4246
-        and env.LOOPBACK == "127.0.0.1"
-        and env.pw_url() == "http://localhost:4246/"
-        and env.pw_url("http://localhost:4301/") == "http://localhost:4301/"
-        and env.port_of("http://localhost:4301/x") == 4301,
+        _p520_ok,
         f"DEFAULT_PORT={env.DEFAULT_PORT} pw_url()={env.pw_url()}",
     )
 
