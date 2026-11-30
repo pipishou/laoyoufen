@@ -1,0 +1,313 @@
+{
+ "url": "http://localhost:4247/",
+ "allow": [],
+ "states": [
+  "setup",
+  "shop",
+  "closing",
+  "recipe",
+  "recipe-price",
+  "recipe-score"
+ ],
+ "shots": {
+  "setup/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    309,
+    475
+   ],
+   "baseline": [
+    309,
+    475
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "setup/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    686,
+    153
+   ],
+   "baseline": [
+    686,
+    153
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "setup/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    710,
+    153
+   ],
+   "baseline": [
+    710,
+    153
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "shop/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    359,
+    8774
+   ],
+   "baseline": [
+    359,
+    8774
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "shop/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    672,
+    9786
+   ],
+   "baseline": [
+    672,
+    9786
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "shop/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    1048,
+    15291
+   ],
+   "baseline": [
+    1048,
+    15291
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    225,
+    299
+   ],
+   "baseline": [
+    225,
+    299
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    316,
+    318
+   ],
+   "baseline": [
+    316,
+    318
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    494,
+    496
+   ],
+   "baseline": [
+    494,
+    496
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    177,
+    204
+   ],
+   "baseline": [
+    177,
+    204
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    462,
+    182
+   ],
+   "baseline": [
+    462,
+    182
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    720,
+    285
+   ],
+   "baseline": [
+    720,
+    285
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-price/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    177,
+    14
+   ],
+   "baseline": [
+    177,
+    14
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-price/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    462,
+    16
+   ],
+   "baseline": [
+    462,
+    16
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-price/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    720,
+    24
+   ],
+   "baseline": [
+    720,
+    24
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-score/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    163,
+    31
+   ],
+   "baseline": [
+    163,
+    31
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-score/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    187,
+    36
+   ],
+   "baseline": [
+    187,
+    36
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-score/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    292,
+    56
+   ],
+   "baseline": [
+    292,
+    56
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  }
+ },
+ "cheatsheet": "eye_gate 数颜色，这一份逐状态比像素",
+ "failed": [],
+ "build": {
+  "missing": false,
+  "asset": "assets/index-6kywHnnc.js",
+  "sha256": "ccdd396b93030066b9bfd71c9b518cb8d3ee7e02050581d333e1bc85bc6d9573",
+  "bytes": 1774710,
+  "built_at": "2026-11-30T15:16:00",
+  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork7",
+  "head": "d776160",
+  "slug": "bt",
+  "written_at": "2026-11-30T15:16:46",
+  "derived": false
+ },
+ "states_redness": {
+  "setup": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "shop": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe-price": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe-score": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  }
+ },
+ "stale": []
+}

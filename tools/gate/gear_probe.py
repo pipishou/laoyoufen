@@ -6,8 +6,9 @@ import json
 import os
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = "http://127.0.0.1:4185/"
+URL = pw_url()
 OUT = os.path.join("game", "data", "evidence", "m3")
 os.makedirs(OUT, exist_ok=True)
 

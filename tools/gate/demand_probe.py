@@ -18,8 +18,9 @@ import os
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import pw_url
 
-URL = os.environ.get("PW_URL", "http://localhost:4246/")
+URL = pw_url()
 OUT = os.path.join("game", "data", "evidence", "demand")
 os.makedirs(OUT, exist_ok=True)
 

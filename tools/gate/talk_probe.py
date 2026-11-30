@@ -16,11 +16,12 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import LOOPBACK, pw_url
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "game" / "data" / "evidence" / "a12"
 PORT = 4203
-URL = f"http://127.0.0.1:{PORT}/"
+URL = pw_url(PORT)
 
 SETUP = """() => {
   const s = window.__laoyou.state;
@@ -56,7 +57,7 @@ def wait_port(proc, port, timeout=40.0):
     end = time.time() + timeout
     while time.time() < end:
         try:
-            with socket.create_connection(("127.0.0.1", port), timeout=0.4):
+            with socket.create_connection((LOOPBACK, port), timeout=0.4):
                 return True
         except OSError:
             time.sleep(0.25)
@@ -66,7 +67,7 @@ def wait_port(proc, port, timeout=40.0):
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     proc = subprocess.Popen(
-        ["npx.cmd", "vite", "preview", "--port", str(PORT), "--strictPort", "--host", "127.0.0.1"],
+        ["npx.cmd", "vite", "preview", "--port", str(PORT), "--strictPort", "--host", LOOPBACK],
         cwd=str(ROOT / "game"),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,

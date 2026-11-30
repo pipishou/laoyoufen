@@ -12,8 +12,9 @@ import sys
 import time
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = "http://127.0.0.1:4202/"
+URL = pw_url()
 OUT = pathlib.Path(r"D:\项目\REA\REA\重构\老友粉店\game\data\evidence\a11")
 OUT.mkdir(parents=True, exist_ok=True)
 

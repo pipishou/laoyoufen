@@ -9,12 +9,13 @@ import pathlib
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import pw_url
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 OUT = REPO / "game" / "data" / "evidence" / "pack"
 OUT.mkdir(parents=True, exist_ok=True)
-URL = os.environ.get("PW_URL", "http://localhost:4238/")
+URL = pw_url()
 
 CHECKS: dict[str, bool] = {}
 

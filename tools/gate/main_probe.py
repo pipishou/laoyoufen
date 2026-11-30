@@ -11,8 +11,9 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = "http://127.0.0.1:4180/"
+URL = pw_url()
 OUT = Path(__file__).resolve().parents[2] / "game" / "data" / "evidence" / "p46"
 
 

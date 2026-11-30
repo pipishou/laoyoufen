@@ -29,6 +29,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -41,6 +43,7 @@ EVIDENCE = GAME / "data" / "evidence" / "playthrough"
 # 复用评估脚本里的契约注入（同一份 INIT，免得两处走散）
 sys.path.insert(0, str(HERE))
 from autoplay_probe import INIT  # noqa: E402  —— 路径要先插进去
+from probe_env import pw_url
 
 # 控制台噪音白名单：预览环境没有后端，接口 404 是良性的；别的 error 一律算账
 ERROR_ALLOW = (
@@ -68,9 +71,48 @@ def launch(pw):
     raise RuntimeError("无可用浏览器")
 
 
+def busy_neighbours() -> list[str]:
+    """批 BT′ / P526：找会抢主线程的邻居进程（替身就是最典型的那一个）。
+
+    批 BD′ 踩过：替身是纯 CPU 单核拉满 8–10 分钟，同时跑长跑门首跑就是 `fps_min 29.0`（门槛 30），
+    替身一停单跑 56.0 —— 假红一次要重跑 5 分钟，所以要**开跑前**先看一眼。
+    只认命令行里的关键字（`probe:standin` / `standin.probe` / `vitest`），不认进程名。
+    """
+    if os.name != "nt":
+        return []
+    script = (
+        "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | "
+        "Select-Object -ExpandProperty CommandLine"
+    )
+    try:
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+            capture_output=True,
+            text=True,
+            timeout=20,
+        ).stdout
+    except Exception:  # noqa: BLE001 —— 查不到就当没有，别把门卡死
+        return []
+    keys = ("standin.probe", "probe:standin", "vitest")
+    hits = [line.strip() for line in out.splitlines() if line.strip() and any(k in line for k in keys)]
+    return hits[:4]
+
+
+def wait_quiet(seconds: float, step: float = 5.0) -> list[str]:
+    """等邻居跑完；返回等完之后还赖着的那些。"""
+    left = busy_neighbours()
+    waited = 0.0
+    while left and waited < seconds:
+        print(f"[playthrough] 有 {len(left)} 个占 CPU 的邻居在跑，等 {step:g} 秒再看：{left[0][:120]}")
+        time.sleep(step)
+        waited += step
+        left = busy_neighbours()
+    return left
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://localhost:4246/")
+    ap.add_argument("--url", default=pw_url())
     ap.add_argument("--minutes", type=float, default=5.0)
     ap.add_argument("--min-days", type=int, default=20)
     ap.add_argument("--min-fps", type=float, default=30.0)
@@ -78,17 +120,41 @@ def main() -> int:
     ap.add_argument("--max-api-per-day", type=float, default=3.0, help="一天最多打几次一句话接口（P429 的判据）")
     ap.add_argument("--heap-growth", type=float, default=0.6)
     ap.add_argument("--keep-open", action="store_true")
+    ap.add_argument(
+        "--strategy",
+        choices=("a", "b"),
+        default="a",
+        help="a = 每一拍都按量尺动手（现状）；b = 只等客：只在掉出 playing 或每 25 拍才动一次手（P439）",
+    )
+    ap.add_argument("--wait-seconds", type=float, default=30.0, help="有邻居占 CPU 时先等多久再重检（P526）")
+    ap.add_argument("--allow-busy", action="store_true", help="邻居还赖着也照跑（P526 的逃生门，日志里会记一笔）")
     args = ap.parse_args()
 
+    # 批 BT′ / P526：先看有没有替身在跑 —— 否则量到的 fps 是**邻居的**，不是游戏的。
+    busy = busy_neighbours()
+    if busy:
+        busy = wait_quiet(args.wait_seconds)
+    if busy:
+        if args.allow_busy:
+            print(f"[playthrough] 注意：仍有 {len(busy)} 个邻居在跑，fps 会被拉低（--allow-busy）")
+        else:
+            print(f"[playthrough] 还有占 CPU 的邻居没跑完：{busy[0][:160]}")
+            print("[playthrough] 长跑门量的是 fps，邻居会把主线程抢走（批 BD′ 出过 fps_min 29.0 的假红）")
+            print("[playthrough] 等它跑完再来；确实要现在就跑，加 --allow-busy")
+            return 4
+
     EVIDENCE.mkdir(parents=True, exist_ok=True)
-    for old in EVIDENCE.glob("*.png"):
+    # 批 BT′ / P439：两条策略的截图与 run.json 分开留，否则后跑的那条会把前一条的证据盖掉。
+    tag = "" if args.strategy == "a" else "b-"
+    run_name = "run.json" if args.strategy == "a" else f"run-{args.strategy}.json"
+    for old in EVIDENCE.glob(f"{tag}*.png"):
         old.unlink()
 
     from playwright.sync_api import sync_playwright
 
     errors: list[str] = []
     bad_http: list[str] = []
-    report: dict = {"url": args.url, "minutes": args.minutes, "checks": {}}
+    report = {"url": args.url, "minutes": args.minutes, "strategy": args.strategy, "checks": {}}
 
     with sync_playwright() as pw:
         browser, name = launch(pw)
@@ -112,13 +178,14 @@ def main() -> int:
         page.wait_for_timeout(400)
         page.evaluate("() => document.querySelector('.gbtn.ghost')?.click()")
         page.wait_for_timeout(600)
-        page.screenshot(path=str(EVIDENCE / "01-start.png"))
+        page.screenshot(path=str(EVIDENCE / f"{tag}01-start.png"))
 
         fps: list[float] = []
         heaps: list[int] = []
         actions: dict[str, int] = {}
         days = 0
         stuck = 0
+        tick = 0
         started = time.time()
         next_heap = started
         mid_done = False
@@ -133,8 +200,15 @@ def main() -> int:
             stuck = stuck + 1 if state.get("phase") != "playing" else 0
             left_playing = stuck >= 40
             days = max(days, int(state.get("time") or 0))
-            act = page.evaluate("() => window.__autoplay(window.__gameState())")
-            actions[act] = actions.get(act, 0) + 1
+            # 批 BT′ / P439：策略 b 只等客 —— 只在「不是 playing」（报账/升级/事件弹窗挡着）
+            # 或每 25 拍（约 2.5 秒）时才动手，其余时间让客人自己排队、吃、走。
+            # 两种策略都要跑到 `--min-days`，否则「只等客」这条就等于没验。
+            tick += 1
+            if args.strategy == "a" or state.get("phase") != "playing" or tick % 25 == 0:
+                act = page.evaluate("() => window.__autoplay(window.__gameState())")
+                actions[act] = actions.get(act, 0) + 1
+            else:
+                actions["(等客)"] = actions.get("(等客)", 0) + 1
             now = time.time()
             if now >= next_heap:
                 h = heap_now(page)
@@ -142,11 +216,11 @@ def main() -> int:
                     heaps.append(h)
                 next_heap = now + max(15.0, budget / 12.0)
             if not mid_done and now - started > budget / 2:
-                page.screenshot(path=str(EVIDENCE / "02-mid.png"))
+                page.screenshot(path=str(EVIDENCE / f"{tag}02-mid.png"))
                 mid_done = True
             page.wait_for_timeout(100)
 
-        page.screenshot(path=str(EVIDENCE / "03-end.png"))
+        page.screenshot(path=str(EVIDENCE / f"{tag}03-end.png"))
         hud = page.evaluate(
             """() => ({
               cash: document.querySelector('[data-cash]')?.textContent ?? '',
@@ -203,9 +277,9 @@ def main() -> int:
             "hud": hud,
         }
     )
-    (EVIDENCE / "run.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    (EVIDENCE / run_name).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    print(f"[playthrough] 跑了 {args.minutes:g} 分钟 · 到第 {days} 天 · 动作 {actions}")
+    print(f"[playthrough] 跑了 {args.minutes:g} 分钟 · 策略 {args.strategy} · 到第 {days} 天 · 动作 {actions}")
     print(f"[playthrough] fps min {fps_min} / avg {fps_avg}（采样 {len(fps)} 次）")
     print(f"[playthrough] 堆采样 {len(heaps)} 次 · 增长 {heap_growth if heap_growth is not None else '未量到'}")
     print(f"[playthrough] 一句话接口 {len(line_calls)} 次（{per_day} 次/天，上限 {args.max_api_per_day}）")

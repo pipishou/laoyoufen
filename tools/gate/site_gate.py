@@ -386,14 +386,14 @@ def check_https(host: str = HTTPS_NAME) -> list[tuple[str, bool, str]]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default=DEFAULT_HOST)
-    ap.add_argument("--local", action="store_true", help="打 127.0.0.1（在服务器上跑）")
+    ap.add_argument("--local", action="store_true", help="打 localhost（在服务器上跑）")
     ap.add_argument("--port", type=int, default=0, help="换端口（配合 --local 打临时 nginx 实例）")
     ap.add_argument("--https-host", default=HTTPS_NAME,
                     help=f"443 组打哪个域名（默认 {HTTPS_NAME}）。指向 http:// 或一个不存在的域名，这一组必须变红 —— 那是它的判别力证明")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
 
-    host = "127.0.0.1" if a.local else a.host
+    host = "localhost" if a.local else a.host
     if a.port:
         host = f"{host}:{a.port}"
     http_base = f"http://{host}"

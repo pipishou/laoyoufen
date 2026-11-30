@@ -11,8 +11,9 @@ import re
 import sys
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import pw_url
 
-URL = os.environ.get("PW_URL", "http://localhost:4241/")
+URL = pw_url()
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                    "game", "data", "evidence", "soupbase")
 checks = {}

@@ -17,6 +17,7 @@ import argparse
 import json
 import time
 from pathlib import Path
+from probe_env import pw_url
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
@@ -100,7 +101,7 @@ INIT = r"""
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://localhost:4244/")
+    ap.add_argument("--url", default=pw_url())
     ap.add_argument("--seconds", type=int, default=60)
     ap.add_argument("--keep-open", action="store_true", help="跑完不关浏览器（调试用）")
     args = ap.parse_args()

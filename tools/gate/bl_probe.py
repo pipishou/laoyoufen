@@ -46,13 +46,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 GATE = ROOT / "tools" / "gate"
 # 批 BQ′ 起单独一个目录：BL′ 那份 `bl-2026-11-29/probe.json` 是上一批的证据，别再覆盖它。
-EVIDENCE = ROOT / "game" / "data" / "evidence" / "bq-gate-debt"
+EVIDENCE = ROOT / "game" / "data" / "evidence" / "bq-gate-debt" / "bl_probe"
 
 sys.path.insert(0, str(GATE))
 
 import framediff_probe  # noqa: E402
 import probe_console  # noqa: E402
 import site_gate  # noqa: E402
+from probe_env import LOOPBACK
 
 checks: list[dict] = []
 
@@ -106,9 +107,9 @@ def serve(dirpath: Path) -> tuple[ThreadingHTTPServer, str]:
             pass
 
     handler = partial(Quiet, directory=str(dirpath))
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    srv = ThreadingHTTPServer((LOOPBACK, 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+    return srv, f"http://{LOOPBACK}:{srv.server_address[1]}"
 
 
 def write_manifest(root: Path, *, icons: list[dict], display: str = "fullscreen", start_url: str = "./", scope: str = "./") -> None:
@@ -360,9 +361,9 @@ def serve_assets(dirpath: Path, cache: str | None) -> tuple[ThreadingHTTPServer,
             super().end_headers()
 
     handler = partial(Quiet, directory=str(dirpath))
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    srv = ThreadingHTTPServer((LOOPBACK, 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+    return srv, f"http://{LOOPBACK}:{srv.server_address[1]}"
 
 
 def write_asset_site(root: Path, asset: str, *, html_asset: str | None = None) -> None:

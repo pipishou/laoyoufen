@@ -26,8 +26,9 @@ import re
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import pw_url
 
-URL = os.environ.get("PW_URL", "http://localhost:4218/")
+URL = pw_url()
 OUT = "game/data/evidence/invest"
 
 READ = """() => {

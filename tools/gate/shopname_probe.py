@@ -16,8 +16,9 @@ import os
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import pw_url
 
-URL = os.environ.get("PW_URL", "http://localhost:4240/")
+URL = pw_url()
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EVID = os.path.join(ROOT, "game", "data", "evidence", "shopname")
 os.makedirs(EVID, exist_ok=True)

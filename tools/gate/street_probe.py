@@ -10,9 +10,10 @@ import json
 import pathlib
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-URL = "http://127.0.0.1:4183/"
+URL = pw_url()
 SHOT_DIR = ROOT / "game" / "data" / "evidence" / "m1"
 OUT: dict[str, object] = {}
 

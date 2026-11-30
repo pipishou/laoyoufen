@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -34,6 +35,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from probe_env import LOOPBACK, pw_url
 
 # 批 BL′（解 P552）：控制台那条从「只打印」改成「真判红」。来源判定复用 probe_console，
 # 它就是为了这件事写的（`is_noise` = 来源是 /laoyou-api/ 的 404 才算噪声）。
@@ -50,8 +52,10 @@ except ImportError:  # pragma: no cover - 单独拷走本文件时退化成保�
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
 EVIDENCE = ROOT / "game" / "data" / "evidence"
-PORT = 4173
-URL = f"http://127.0.0.1:{PORT}/"
+SHOT_SUBDIR = "eye_gate"  # 批 BT′ / P588：截图落 EVIDENCE/<slug>/eye_gate/，stamp 仍在 slug 根
+# 批 BT′ / P520：地址统一走 `probe_env.pw_url()`（原来写死 4173）；`PW_PORT` 只在
+# 「想临时换一个端口」时用，`PW_URL` 仍然优先。
+URL = pw_url(int(os.environ["PW_PORT"]) if os.environ.get("PW_PORT") else None)
 
 # 四档视口对应 hud.responsive.css 的断点：手机小/手机标准/平板竖/桌面
 VIEWPORTS = [
@@ -142,13 +146,36 @@ def launch_browser(pw):
     raise RuntimeError("无可用浏览器：" + "; ".join(errors))
 
 
+def prune_pngs(out_dir: Path) -> tuple[int, list[str]]:
+    """递归清掉某一批证据目录下的所有 png；返回（删了几张，还剩哪些）。
+
+    批 BT′（P588）：抽成函数是为了让 `bt_probe.py` 能**真的跑一次**验证「递归」这件事
+    （造一个子目录、塞一张图、看它被清掉），而不是只 grep 源码里有没有 `rglob`。
+    """
+    removed = 0
+    for old in out_dir.rglob("*.png"):
+        old.unlink()
+        removed += 1
+    left = sorted(p.relative_to(out_dir).as_posix() for p in out_dir.rglob("*.png"))
+    return removed, left
+
+
 def cmd_shot(args: argparse.Namespace) -> int:
     slug = args.slug
     out_dir = EVIDENCE / slug
     out_dir.mkdir(parents=True, exist_ok=True)
-    # 先清旧图：视口增删后残留的 NN-*.png 会变成「看着有证据、其实不是这次拍的」
-    for old in out_dir.glob("*.png"):
-        old.unlink()
+    # 截图的落点（批 BT′ / P588）：探针改成 `EVIDENCE/<slug>/<探针名>/` 之后，四张视口图
+    # 也搬进自己的子目录，别和别的窗抢 `01-`/`02-` 这两个前缀。
+    shot_dir = out_dir / SHOT_SUBDIR
+    shot_dir.mkdir(parents=True, exist_ok=True)
+    # 先清旧图：视口增删后残留的 NN-*.png 会变成「看着有证据、其实不是这次拍的」。
+    # 清理是**递归**的 —— 只清顶层的话，子目录里的旧图会一直留着冒充本批证据。
+    # 清完必须把「还剩哪些 png」打出来，否则松绑之后没人知道哪张是上一批的。
+    removed, left = prune_pngs(out_dir)
+    print(
+        f"[eye] 清完 {slug}/ 下的旧图（递归，删了 {removed} 张）；还剩 {len(left)} 张 png"
+        + (f"：{left[:6]}" if left else "")
+    )
 
     if args.build:
         print("[eye] vite build …")
@@ -166,7 +193,7 @@ def cmd_shot(args: argparse.Namespace) -> int:
         log = out_dir / "preview.log"
         fh = open(log, "w", encoding="utf-8")
         server = subprocess.Popen(
-            [npx, "vite", "preview", "--port", str(PORT), "--strictPort", "--host", "127.0.0.1"],
+            [npx, "vite", "preview", "--port", str(PORT), "--strictPort", "--host", LOOPBACK],
             cwd=GAME,
             stdout=fh,
             stderr=subprocess.STDOUT,
@@ -229,7 +256,7 @@ def cmd_shot(args: argparse.Namespace) -> int:
                 page.goto(url, wait_until="load", timeout=30000)
                 page.wait_for_selector("#game canvas", timeout=15000)
                 page.wait_for_timeout(1200)  # 等首帧与 HUD 首渲染
-                png = out_dir / f"{i:02d}-{name}.png"
+                png = shot_dir / f"{i:02d}-{name}.png"
                 page.screenshot(path=str(png))
                 blank, note = is_blank(png)
                 results.append({"viewport": name, "png": png.name, "blank": blank, "note": note})
@@ -284,7 +311,7 @@ def cmd_shot(args: argparse.Namespace) -> int:
 
     bad = [r["viewport"] for r in results if r["blank"]]
     noise_n = sum(1 for e in console_errors if is_noise(e))
-    print(f"[eye] 证据 {len(results)} 张 → {out_dir}")
+    print(f"[eye] 证据 {len(results)} 张 → {shot_dir}")
     print(f"[eye] stamp {len(lines)} 条 → {stamp.name}")
     print(f"[eye] 控制台：噪声 {noise_n} 条（/laoyou-api/ 的 404，preview 没后端）· 白名单 {len(allowed)} · 真红 {len(noisy)}")
     if noisy:

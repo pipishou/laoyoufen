@@ -15,9 +15,10 @@ import pathlib
 from probe_console import on_console, noisy, texts
 import os
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-URL = os.environ.get("PW_URL", "http://127.0.0.1:4173/")
+URL = pw_url()
 SHOT_DIR = ROOT / "game" / "data" / "evidence" / "p43"
 OUT: dict[str, object] = {}
 

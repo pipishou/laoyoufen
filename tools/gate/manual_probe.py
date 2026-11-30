@@ -25,8 +25,9 @@ import re
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
 from probe_source import MANUAL_SECTIONS, MANUAL_TOTAL
+from probe_env import pw_url
 
-URL = os.environ.get("PW_URL", "http://localhost:4229/")
+URL = pw_url()
 OUT = "game/data/evidence/manual"
 
 READ = """() => {
