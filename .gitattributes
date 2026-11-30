@@ -1,0 +1,22 @@
+# 换行符归属，按「谁来执行它」定，不按平台定。
+#
+# 为什么非要这份文件（批 BR′ 踩到的真事故）：
+# 这台开发机 `git config core.autocrlf` 是 **true**，于是 `git checkout` 会把仓库里
+# 所有文本文件在工作区转成 CRLF。对 TS / CSS / MD 无害（工具链都吃得下），对
+# **在 Linux 上用 bash 执行的脚本是致命的**：
+#
+#   $ bash deploy/remote-install.sh
+#   /path/remote-install.sh: line 4: set: pipefail: invalid option name
+#
+# bash 读到的第 4 行是 `set -euo pipefail\r`，`\r` 被当成 option 的一部分 ⇒ 用错，
+# `set -e` 当场退出 ⇒ **整个安装步骤一个字都没执行**。而 `deploy-cli.ps1` 第 5 步
+# 只验线上状态码（旧部署照样 200）⇒ 它照样打印 7/7 成功。表现是「部署说成功、
+# 线上还是上一批的产物」，与 P549 同型（门只验「站点还活着」，验不了「这次装进去了」）。
+#
+# 所以：凡是被 `sh` / `bash` 执行的，一律钉死 LF，且不随平台变。
+
+*.sh            text eol=lf
+*.bash          text eol=lf
+*.service       text eol=lf
+*.timer         text eol=lf
+Dockerfile      text eol=lf

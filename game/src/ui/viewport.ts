@@ -13,7 +13,22 @@
 const STAGE_W = 1024;
 const STAGE_H = 768;
 
+/**
+ * 竖屏专用舞台尺寸（批 BR′，解 P577）。
+ *
+ * 为什么必须换尺寸：4:3 塞 9:16 是几何死局 —— 375 宽只能推出 375×281 的舞台，
+ * 281/667 = 42%，而且 44 屏幕像素要 120 舞台像素，顶栏 52 高根本塞不下（P555 的根）。
+ * 换成 576×1024（9:16）之后，375×667 下 scale = 375/576 = 0.6510，
+ * 舞台占满整屏（667 高），44 屏幕像素只要 68 舞台像素 —— 底栏 100 高就够，
+ * 于是「把按钮搬到 body 上」那套临时办法在竖屏可以退休了。
+ *
+ * 为什么是 576 而不是 512：576/1024 = 9:16，与 375×667 同比例 ⇒ 零黑边。
+ */
+const PORTRAIT_W = 576;
+const PORTRAIT_H = 1024;
+
 export type ViewportMode = "desktop" | "tablet" | "phone";
+export type StageKind = "landscape" | "portrait";
 
 export interface ViewportInfo {
   scale: number;
@@ -21,12 +36,32 @@ export interface ViewportInfo {
   portrait: boolean;
   vw: number;
   vh: number;
+  /** 舞台逻辑尺寸（1024×768 或 576×1024） */
+  stageW: number;
+  stageH: number;
+  stage: StageKind;
 }
 
 function modeOf(vw: number): ViewportMode {
   if (vw >= 1280) return "desktop";
   if (vw >= 768) return "tablet";
   return "phone";
+}
+
+/**
+ * 竖屏要不要换舞台（纯函数，可单测）。
+ *
+ * 判据不是「窄」而是「宽高比」：竖屏且窄于 768 —— 也就是手机竖握。
+ * 平板竖屏（768×1024）保持 1024×768 舞台：scale 0.75 时舞台 768×576，
+ * 1024 高的屏装得下，上面还有 448 给别的，没必要为它做第二套布局。
+ */
+export function stageKindFor(vw: number, vh: number): StageKind {
+  return vh > vw && vw < 768 ? "portrait" : "landscape";
+}
+
+/** 某形态的舞台逻辑尺寸 */
+export function stageSizeOf(kind: StageKind): { w: number; h: number } {
+  return kind === "portrait" ? { w: PORTRAIT_W, h: PORTRAIT_H } : { w: STAGE_W, h: STAGE_H };
 }
 
 /** 用 visualViewport 的尺寸（移动端地址栏收起时 innerHeight 会滞后） */
@@ -66,17 +101,35 @@ function bodyPadding(): { padX: number; padY: number } {
  *
  * 下限 0.2 防止极端小窗算出 0 导致不可见；上限 3 防止超宽屏把像素糊成马赛克。
  */
-export function fitScale(vw: number, vh: number, padX = 0, padY = 0): number {
+export function fitScale(
+  vw: number,
+  vh: number,
+  padX = 0,
+  padY = 0,
+  stageW = STAGE_W,
+  stageH = STAGE_H,
+): number {
   const availW = Math.max(1, vw - padX);
   const availH = Math.max(1, vh - padY);
-  const raw = Math.min(availW / STAGE_W, availH / STAGE_H);
+  const raw = Math.min(availW / stageW, availH / stageH);
   return Math.max(0.2, Math.min(raw, 3));
 }
 
 export function computeViewport(): ViewportInfo {
   const { vw, vh } = viewportSize();
   const { padX, padY } = bodyPadding();
-  return { scale: fitScale(vw, vh, padX, padY), mode: modeOf(vw), portrait: vh > vw, vw, vh };
+  const stage = stageKindFor(vw, vh);
+  const { w, h } = stageSizeOf(stage);
+  return {
+    scale: fitScale(vw, vh, padX, padY, w, h),
+    mode: modeOf(vw),
+    portrait: vh > vw,
+    vw,
+    vh,
+    stageW: w,
+    stageH: h,
+    stage,
+  };
 }
 
 /**
@@ -113,28 +166,21 @@ export async function enterFullscreenLandscape(): Promise<boolean> {
   return locked || document.fullscreenElement !== null;
 }
 
-/**
- * 竖屏时顶部那枚「点我一键横屏」的按钮（P550）。
+/*
+ * 「点我一键横屏」已退役（批 BR′，解 P577）。
  *
- * 为什么要有它：竖屏 9:16 里塞 4:3 的舞台，只能用 42% 的屏高（实测 375×667
- * 舞台只有 375×281，上下各留 170px 黑）。原先这里是一条 `::after` 假提示，
- * 位置固定在底部、正好压在配菜格与灶台上 —— 既没帮上忙，又挡了信息。
+ * 它当初存在的唯一理由是：竖屏 9:16 里塞 4:3 的舞台，只能用 42% 的屏高
+ * （375×667 舞台只有 375×281，上下各 170px 黑），所以劝玩家转横屏把画面放大。
  *
- * 为什么挂在 document.body 而不是 #hud 里：#hud 整体在 #stage 内部，
- * 会跟着 `transform: scale()` 一起缩；按钮若在里面，44px 又会被缩成 16px。
- * 挂 body 上它就是「屏幕坐标系」，44px 真的是 44px。
+ * 批 BR′ 之后手机竖屏换成了自己的 576×1024 竖版舞台（`stageKindFor()`）：
+ * 舞台铺满整屏、按钮全是 44 真实像素、纵向重排的 HUD 一屏说得清 —— 再劝人
+ * 转屏就是打扰。更要紧的是它带着 `body.hint-rotate #stage { translateY(-8%) }`
+ * （见 hud.responsive.css）：舞台从 42% 变成 100% 之后，这条位移直接把舞台
+ * 顶出屏幕 53px（实测 `getBoundingClientRect().y = -53`），顶栏被裁掉一截。
+ *
+ * `enterFullscreenLandscape()` 留着不动：它是「请求全屏 + 锁横屏」的通用能力，
+ * 以后要给别的入口（比如设置页里的「全屏」）用得上。
  */
-function mountRotateHint(): HTMLButtonElement {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "rotatehint";
-  btn.textContent = "点我一键横屏";
-  btn.addEventListener("click", () => {
-    void enterFullscreenLandscape();
-  });
-  document.body.appendChild(btn);
-  return btn;
-}
 
 /**
  * 挂上适配：返回一个「立即重算」函数，方便在 HUD 重建后手动触发。
@@ -142,34 +188,31 @@ function mountRotateHint(): HTMLButtonElement {
 export function initViewport(onChange?: (info: ViewportInfo) => void): () => void {
   const root = document.documentElement;
   let lastKey = "";
-  let hintBtn: HTMLButtonElement | null = null;
 
   const apply = (): void => {
     const info = computeViewport();
     /**
-     * 缓存的 key 里必须带 scale，不能只有 vw×vh。
+     * 缓存的 key 里必须带 scale、形态与舞台尺寸，不能只有 vw×vh。
      *
      * 批 BP′ 踩到的：横屏底栏一出现，body 多了 `padding-bottom: var(--dock-h)`
      * （见 hud.responsive.css），可用高度从 375 掉到 259，`fitScale()` 算出 0.337；
      * 但视口尺寸一点没变（还是 667×375），只比 vw×vh 的 key 直接 return，
      * 舞台停在 0.488 —— 结果 375 高的舞台塞进 259 的可用区，上下各被裁掉 58px。
-     * 把 scale 放进 key：尺寸没变但可用区变了，也会真重算一次。
+     *
+     * 批 BR′ 又把 stage 形态与舞台尺寸放进来：375×667 切到竖屏舞台（576×1024）时，
+     * 视口尺寸同样没变，若 key 还只比 vw×vh 就会漏掉这一次换装。
      */
-    const key = `${info.vw}x${info.vh}@${info.scale.toFixed(4)}`;
+    const key = `${info.vw}x${info.vh}@${info.scale.toFixed(4)}#${info.stage}${info.stageW}x${info.stageH}`;
     if (key === lastKey) return;
     lastKey = key;
     root.style.setProperty("--stage-scale", info.scale.toFixed(4));
+    root.style.setProperty("--stage-w", `${info.stageW}px`);
+    root.style.setProperty("--stage-h", `${info.stageH}px`);
     root.dataset.viewport = info.mode;
     root.dataset.orientation = info.portrait ? "portrait" : "landscape";
-    // 竖屏手机才提示横屏；平板竖屏空间够用，不打扰
-    const hint = info.mode === "phone" && info.portrait;
-    document.body.classList.toggle("hint-rotate", hint);
-    if (hint) {
-      hintBtn ??= mountRotateHint();
-      hintBtn.hidden = false;
-    } else if (hintBtn) {
-      hintBtn.hidden = true;
-    }
+    root.dataset.stage = info.stage;
+    // 见文件上方那条注释：批 BR′ 起不再劝横屏，`body.hint-rotate` 也一并撤掉
+    document.body.classList.remove("hint-rotate");
     onChange?.(info);
   };
 

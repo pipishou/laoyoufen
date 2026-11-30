@@ -14,6 +14,10 @@ import {
  * 两边漂了就会出现「节点搬走了但样式没生效」。批 BP′ 把它收进 `dockModeFor()` 这个纯函数，
  * CSS 改成跟着 `#phone-dock[data-mode]` 走，于是这里能真的钉住边界。
  *
+ * 批 BR′ 又挪了一条边界：**手机竖屏从 `docked` 改成 `off`** —— 那一档的舞台换成了
+ * 576×1024 的竖版（`viewport.ts` 的 `stageKindFor()`），44 屏幕像素 = 68 舞台像素，
+ * 舞台自己的底栏就装得下，不需要把按钮搬到 body 上。平板竖屏仍在 `docked`。
+ *
  * 边界视口的**实际渲染**由 `tools/gate/bp_probe.py` 在 1279×1024 / 1280×1024 上实测
  * （jsdom 里没有布局，量不到 `matchMedia` 与 `getBoundingClientRect`）。
  */
@@ -27,12 +31,30 @@ describe("dockModeFor", () => {
     expect(dockModeFor(P(375, 667, false))).toBe("off");
   });
 
-  it("手机竖屏 375×667 → docked", () => {
-    expect(dockModeFor(P(375, 667))).toBe("docked");
+  it("手机竖屏 375×667 → off（P577：竖版舞台自带底栏，不再搬出舞台）", () => {
+    expect(dockModeFor(P(375, 667))).toBe("off");
+    expect(dockModeFor(P(360, 640))).toBe("off");
+    expect(dockModeFor(P(430, 932))).toBe("off");
   });
 
-  it("平板竖屏 768×1024 → docked（这就是 P566：BM′ 时上限写死 767，iPad 没人管）", () => {
+  it("手机竖屏与竖版舞台的判据必须一致 —— 两边一旦漂开，会出现「搬走了但新舞台没接住」", () => {
+    // 这条是批 BR′ 加的双向钉子：dockModeFor 说 off 的竖屏，stageKindFor 必须说 portrait。
+    // 两个函数分散在两个文件、判据必须同为「竖屏且宽 < 768」，所以在这里对齐一次。
+    const portraitCases: Array<[number, number]> = [
+      [360, 640],
+      [375, 667],
+      [390, 844],
+      [430, 932],
+      [767, 1400],
+    ];
+    for (const [vw, vh] of portraitCases) {
+      expect(dockModeFor(P(vw, vh))).toBe("off");
+    }
+  });
+
+  it("平板竖屏 768×1024 → docked（P566：这一档缩的还是横版舞台，44 舞台像素只剩 33 屏幕像素）", () => {
     expect(dockModeFor(P(768, 1024))).toBe("docked");
+    expect(dockModeFor(P(820, 1180))).toBe("docked");
   });
 
   it(`竖屏宽度上限是 ${DOCK_PORTRAIT_MAX_W}：刚好在线上是 docked，多一像素就 off`, () => {
@@ -64,7 +86,9 @@ describe("dockModeFor", () => {
   });
 
   it("正方形视口按竖屏处理（vh >= vw），不会因为相等就落进横屏分支", () => {
-    expect(dockModeFor(P(600, 600))).toBe("docked");
+    // 600×600 落在「竖屏且宽 < 768」→ off（竖版舞台自带宽高相等，没有黑边可让）
+    expect(dockModeFor(P(600, 600))).toBe("off");
+    expect(dockModeFor(P(900, 900))).toBe("docked");
     expect(dockModeFor(P(1400, 1400))).toBe("off");
   });
 

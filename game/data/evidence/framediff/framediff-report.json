@@ -55,12 +55,12 @@
   "shop/375x667.png": {
    "size_mismatch": false,
    "now": [
-    329,
-    4778
+    359,
+    8774
    ],
    "baseline": [
-    329,
-    4778
+    359,
+    8774
    ],
    "outside": 0,
    "total": 0,
@@ -97,12 +97,12 @@
   "closing/375x667.png": {
    "size_mismatch": false,
    "now": [
-    127,
-    168
+    225,
+    299
    ],
    "baseline": [
-    127,
-    168
+    225,
+    299
    ],
    "outside": 0,
    "total": 0,
@@ -139,12 +139,12 @@
   "recipe/375x667.png": {
    "size_mismatch": false,
    "now": [
-    226,
-    90
+    177,
+    204
    ],
    "baseline": [
-    226,
-    90
+    177,
+    204
    ],
    "outside": 0,
    "total": 0,
@@ -181,12 +181,12 @@
   "recipe-price/375x667.png": {
    "size_mismatch": false,
    "now": [
-    226,
-    8
+    177,
+    14
    ],
    "baseline": [
-    226,
-    8
+    177,
+    14
    ],
    "outside": 0,
    "total": 0,
@@ -223,12 +223,12 @@
   "recipe-score/375x667.png": {
    "size_mismatch": false,
    "now": [
-    92,
-    18
+    163,
+    31
    ],
    "baseline": [
-    92,
-    18
+    163,
+    31
    ],
    "outside": 0,
    "total": 0,

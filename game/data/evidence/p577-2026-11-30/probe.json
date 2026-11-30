@@ -1,0 +1,926 @@
+{
+  "ok": true,
+  "checks": {
+    "enter_pill_opens": true,
+    "375x667_stage_kind": true,
+    "375x667_stage_var": true,
+    "375x667_no_dock": true,
+    "375x667_stage_edge_filled": true,
+    "375x667_stage_area_ratio": true,
+    "375x667_stage_fits_viewport": true,
+    "375x667_blocks_no_overlap": true,
+    "375x667_blocks_fill_stage": true,
+    "375x667_tap44_pill": true,
+    "375x667_tap44_prefsbtn": true,
+    "375x667_tap44_audio": true,
+    "375x667_tap44_spd": true,
+    "375x667_tap44_chip": true,
+    "375x667_tap44_btn": true,
+    "375x667_no_hscroll": true,
+    "375x667_no_vscroll": true,
+    "360x640_stage_kind": true,
+    "360x640_stage_var": true,
+    "360x640_no_dock": true,
+    "360x640_stage_edge_filled": true,
+    "360x640_stage_area_ratio": true,
+    "360x640_stage_fits_viewport": true,
+    "360x640_blocks_no_overlap": true,
+    "360x640_blocks_fill_stage": true,
+    "360x640_tap44_pill": true,
+    "360x640_tap44_prefsbtn": true,
+    "360x640_tap44_audio": true,
+    "360x640_tap44_spd": true,
+    "360x640_tap44_chip": true,
+    "360x640_tap44_btn": true,
+    "360x640_no_hscroll": true,
+    "360x640_no_vscroll": true,
+    "390x844_stage_kind": true,
+    "390x844_stage_var": true,
+    "390x844_no_dock": true,
+    "390x844_stage_edge_filled": true,
+    "390x844_stage_area_ratio": true,
+    "390x844_stage_fits_viewport": true,
+    "390x844_blocks_no_overlap": true,
+    "390x844_blocks_fill_stage": true,
+    "390x844_tap44_pill": true,
+    "390x844_tap44_prefsbtn": true,
+    "390x844_tap44_audio": true,
+    "390x844_tap44_spd": true,
+    "390x844_tap44_chip": true,
+    "390x844_tap44_btn": true,
+    "390x844_no_hscroll": true,
+    "390x844_no_vscroll": true,
+    "667x375_stage_kind": true,
+    "667x375_stage_var": true,
+    "667x375_left_visible": true,
+    "667x375_no_hscroll": true,
+    "1440x900_stage_kind": true,
+    "1440x900_stage_var": true,
+    "1440x900_left_visible": true,
+    "1440x900_no_hscroll": true,
+    "no_pageerror": true
+  },
+  "detail": {
+    "enter_375x667": {
+      "steps": {
+        "card": true,
+        "chip": true,
+        "open": true,
+        "guide": true,
+        "pill": true
+      },
+      "phaseBefore": "prep",
+      "phaseAfter": "open"
+    },
+    "notes": {
+      "enter_pill_opens": "prep → open",
+      "375x667_stage_kind": "kind='portrait'",
+      "375x667_stage_var": "576px × 1024px",
+      "375x667_no_dock": "exists=False",
+      "375x667_stage_edge_filled": "舞台 375×667 视口 375×667",
+      "375x667_stage_area_ratio": "面积 0.9994 / 几何上限 0.9995",
+      "375x667_stage_fits_viewport": "stage={'w': 375, 'h': 667, 'x': 0, 'y': 0} vw=375 vh=667",
+      "375x667_blocks_fill_stage": "最低一行底边 = 1024（舞台 1024）",
+      "375x667_tap44_pill": "336x68 舞台 / 44 屏幕",
+      "375x667_tap44_prefsbtn": "112x68 舞台 / 44 屏幕",
+      "375x667_tap44_audio": "112x68 舞台 / 44 屏幕",
+      "375x667_tap44_spd": "68x68 舞台 / 44 屏幕",
+      "375x667_tap44_chip": "46x68 舞台 / 44 屏幕",
+      "375x667_tap44_btn": "25x68 舞台 / 44 屏幕",
+      "375x667_no_hscroll": "scrollW=375 clientW=375",
+      "375x667_no_vscroll": "scrollH=667 clientH=667",
+      "360x640_stage_kind": "kind='portrait'",
+      "360x640_stage_var": "576px × 1024px",
+      "360x640_no_dock": "exists=False",
+      "360x640_stage_edge_filled": "舞台 360×640 视口 360×640",
+      "360x640_stage_area_ratio": "面积 1 / 几何上限 1.0",
+      "360x640_stage_fits_viewport": "stage={'w': 360, 'h': 640, 'x': 0, 'y': 0} vw=360 vh=640",
+      "360x640_blocks_fill_stage": "最低一行底边 = 1024（舞台 1024）",
+      "360x640_tap44_pill": "336x70 舞台 / 44 屏幕",
+      "360x640_tap44_prefsbtn": "112x70 舞台 / 44 屏幕",
+      "360x640_tap44_audio": "112x70 舞台 / 44 屏幕",
+      "360x640_tap44_spd": "70x70 舞台 / 44 屏幕",
+      "360x640_tap44_chip": "46x70 舞台 / 44 屏幕",
+      "360x640_tap44_btn": "23x70 舞台 / 44 屏幕",
+      "360x640_no_hscroll": "scrollW=360 clientW=360",
+      "360x640_no_vscroll": "scrollH=640 clientH=640",
+      "390x844_stage_kind": "kind='portrait'",
+      "390x844_stage_var": "576px × 1024px",
+      "390x844_no_dock": "exists=False",
+      "390x844_stage_edge_filled": "舞台 390×693 视口 390×844",
+      "390x844_stage_area_ratio": "面积 0.8215 / 几何上限 0.8215",
+      "390x844_stage_fits_viewport": "stage={'w': 390, 'h': 693, 'x': -0.0, 'y': 75} vw=390 vh=844",
+      "390x844_blocks_fill_stage": "最低一行底边 = 1024（舞台 1024）",
+      "390x844_tap44_pill": "336x65 舞台 / 44 屏幕",
+      "390x844_tap44_prefsbtn": "112x65 舞台 / 44 屏幕",
+      "390x844_tap44_audio": "112x65 舞台 / 44 屏幕",
+      "390x844_tap44_spd": "65x65 舞台 / 44 屏幕",
+      "390x844_tap44_chip": "46x65 舞台 / 44 屏幕",
+      "390x844_tap44_btn": "27x65 舞台 / 44 屏幕",
+      "390x844_no_hscroll": "scrollW=390 clientW=390",
+      "390x844_no_vscroll": "scrollH=844 clientH=844",
+      "667x375_stage_kind": "kind='landscape'",
+      "667x375_stage_var": "1024px × 768px",
+      "667x375_left_visible": "竖屏才藏侧栏，横屏/桌面必须还在",
+      "667x375_no_hscroll": "scrollW=667 clientW=667",
+      "1440x900_stage_kind": "kind='landscape'",
+      "1440x900_stage_var": "1024px × 768px",
+      "1440x900_left_visible": "竖屏才藏侧栏，横屏/桌面必须还在",
+      "1440x900_no_hscroll": "scrollW=1440 clientW=1440",
+      "no_pageerror": "0 条"
+    },
+    "portrait_375x667": {
+      "vw": 375,
+      "vh": 667,
+      "stageKind": "portrait",
+      "stageW": "576px",
+      "stageH": "1024px",
+      "stageScale": "0.6510",
+      "stageScreen": {
+        "w": 375,
+        "h": 667,
+        "x": 0,
+        "y": 0
+      },
+      "stageAreaRatio": 0.9994,
+      "stageHeightRatio": 0.9994,
+      "blocks": {
+        "topbar": {
+          "visible": true,
+          "rect": {
+            "w": 576,
+            "h": 148,
+            "x": 0,
+            "y": 0,
+            "sw": 375,
+            "sh": 96,
+            "sx": 0,
+            "sy": 0
+          }
+        },
+        "game": {
+          "visible": true,
+          "rect": {
+            "w": 576,
+            "h": 432,
+            "x": 0,
+            "y": 148,
+            "sw": 375,
+            "sh": 281,
+            "sx": 0,
+            "sy": 97
+          }
+        },
+        "cook": {
+          "visible": true,
+          "rect": {
+            "w": 280,
+            "h": 84,
+            "x": 8,
+            "y": 580,
+            "sw": 182,
+            "sh": 55,
+            "sx": 5,
+            "sy": 378
+          }
+        },
+        "float": {
+          "visible": true,
+          "rect": {
+            "w": 280,
+            "h": 84,
+            "x": 288,
+            "y": 580,
+            "sw": 182,
+            "sh": 55,
+            "sx": 188,
+            "sy": 378
+          }
+        },
+        "right": {
+          "visible": true,
+          "rect": {
+            "w": 560,
+            "h": 120,
+            "x": 8,
+            "y": 664,
+            "sw": 365,
+            "sh": 78,
+            "sx": 5,
+            "sy": 432
+          }
+        },
+        "tray": {
+          "visible": true,
+          "rect": {
+            "w": 560,
+            "h": 84,
+            "x": 8,
+            "y": 788,
+            "sw": 365,
+            "sh": 55,
+            "sx": 5,
+            "sy": 513
+          }
+        },
+        "bottombar": {
+          "visible": true,
+          "rect": {
+            "w": 576,
+            "h": 152,
+            "x": 0,
+            "y": 872,
+            "sw": 375,
+            "sh": 99,
+            "sx": 0,
+            "sy": 568
+          }
+        }
+      },
+      "six": {
+        "pill": {
+          "w": 336,
+          "h": 68,
+          "sh": 44
+        },
+        "prefsbtn": {
+          "w": 112,
+          "h": 68,
+          "sh": 44
+        },
+        "audio": {
+          "w": 112,
+          "h": 68,
+          "sh": 44
+        },
+        "spd": {
+          "w": 68,
+          "h": 68,
+          "sh": 44
+        },
+        "chip": {
+          "w": 46,
+          "h": 68,
+          "sh": 44
+        },
+        "btn": {
+          "w": 25,
+          "h": 68,
+          "sh": 44
+        }
+      },
+      "dockExists": false,
+      "leftVisible": false,
+      "scrollW": 375,
+      "clientW": 375,
+      "scrollH": 667,
+      "clientH": 667
+    },
+    "375x667_order": [
+      "topbar",
+      "game",
+      "cook",
+      "float",
+      "right",
+      "tray",
+      "bottombar"
+    ],
+    "375x667_six": {
+      "pill": 44,
+      "prefsbtn": 44,
+      "audio": 44,
+      "spd": 44,
+      "chip": 44,
+      "btn": 44
+    },
+    "enter_360x640": {
+      "steps": {
+        "card": true,
+        "chip": true,
+        "open": true,
+        "guide": true,
+        "pill": true
+      },
+      "phaseBefore": "prep",
+      "phaseAfter": "open"
+    },
+    "portrait_360x640": {
+      "vw": 360,
+      "vh": 640,
+      "stageKind": "portrait",
+      "stageW": "576px",
+      "stageH": "1024px",
+      "stageScale": "0.6250",
+      "stageScreen": {
+        "w": 360,
+        "h": 640,
+        "x": 0,
+        "y": 0
+      },
+      "stageAreaRatio": 1,
+      "stageHeightRatio": 1,
+      "blocks": {
+        "topbar": {
+          "visible": true,
+          "rect": {
+            "w": 576,
+            "h": 148,
+            "x": 0,
+            "y": 0,
+            "sw": 360,
+            "sh": 93,
+            "sx": 0,
+            "sy": 0
+          }
+        },
+        "game": {
+          "visible": true,
+          "rect": {
+            "w": 576,
+            "h": 432,
+            "x": 0,
+            "y": 148,
+            "sw": 360,
+            "sh": 270,
+            "sx": 0,
+            "sy": 93
+          }
+        },
+        "cook": {
+          "visible": true,
+          "rect": {
+            "w": 280,
+            "h": 84,
+            "x": 8,
+            "y": 580,
+            "sw": 175,
+            "sh": 53,
+            "sx": 5,
+            "sy": 363
+          }
+        },
+        "float": {
+          "visible": true,
+          "rect": {
+            "w": 280,
+            "h": 84,
+            "x": 288,
+            "y": 580,
+            "sw": 175,
+            "sh": 53,
+            "sx": 180,
+            "sy": 363
+          }
+        },
+        "right": {
+          "visible": true,
+          "rect": {
+            "w": 560,
+            "h": 120,
+            "x": 8,
+            "y": 664,
+            "sw": 350,
+            "sh": 75,
+            "sx": 5,
+            "sy": 415
+          }
+        },
+        "tray": {
+          "visible": true,
+          "rect": {
+            "w": 560,
+            "h": 84,
+            "x": 8,
+            "y": 788,
+            "sw": 350,
+            "sh": 53,
+            "sx": 5,
+            "sy": 493
+          }
+        },
+        "bottombar": {
+          "visible": true,
+          "rect": {
+            "w": 576,
+            "h": 152,
+            "x": 0,
+            "y": 872,
+            "sw": 360,
+            "sh": 95,
+            "sx": 0,
+            "sy": 545
+          }
+        }
+      },
+      "six": {
+        "pill": {
+          "w": 336,
+          "h": 70,
+          "sh": 44
+        },
+        "prefsbtn": {
+          "w": 112,
+          "h": 70,
+          "sh": 44
+        },
+        "audio": {
+          "w": 112,
+          "h": 70,
+          "sh": 44
+        },
+        "spd": {
+          "w": 70,
+          "h": 70,
+          "sh": 44
+        },
+        "chip": {
+          "w": 46,
+          "h": 70,
+          "sh": 44
+        },
+        "btn": {
+          "w": 23,
+          "h": 70,
+          "sh": 44
+        }
+      },
+      "dockExists": false,
+      "leftVisible": false,
+      "scrollW": 360,
+      "clientW": 360,
+      "scrollH": 640,
+      "clientH": 640
+    },
+    "360x640_order": [
+      "topbar",
+      "game",
+      "cook",
+      "float",
+      "right",
+      "tray",
+      "bottombar"
+    ],
+    "360x640_six": {
+      "pill": 44,
+      "prefsbtn": 44,
+      "audio": 44,
+      "spd": 44,
+      "chip": 44,
+      "btn": 44
+    },
+    "enter_390x844": {
+      "steps": {
+        "card": true,
+        "chip": true,
+        "open": true,
+        "guide": true,
+        "pill": true
+      },
+      "phaseBefore": "prep",
+      "phaseAfter": "open"
+    },
+    "portrait_390x844": {
+      "vw": 390,
+      "vh": 844,
+      "stageKind": "portrait",
+      "stageW": "576px",
+      "stageH": "1024px",
+      "stageScale": "0.6771",
+      "stageScreen": {
+        "w": 390,
+        "h": 693,
+        "x": -0.0,
+        "y": 75
+      },
+      "stageAreaRatio": 0.8215,
+      "stageHeightRatio": 0.8215,
+      "blocks": {
+        "topbar": {
+          "visible": true,
+          "rect": {
+            "w": 576,
+            "h": 148,
+            "x": 0,
+            "y": 0,
+            "sw": 390,
+            "sh": 100,
+            "sx": -0.0,
+            "sy": 75
+          }
+        },
+        "game": {
+          "visible": true,
+          "rect": {
+            "w": 576,
+            "h": 432,
+            "x": 0,
+            "y": 148,
+            "sw": 390,
+            "sh": 293,
+            "sx": -0.0,
+            "sy": 176
+          }
+        },
+        "cook": {
+          "visible": true,
+          "rect": {
+            "w": 280,
+            "h": 84,
+            "x": 8,
+            "y": 580,
+            "sw": 190,
+            "sh": 57,
+            "sx": 5,
+            "sy": 468
+          }
+        },
+        "float": {
+          "visible": true,
+          "rect": {
+            "w": 280,
+            "h": 84,
+            "x": 288,
+            "y": 580,
+            "sw": 190,
+            "sh": 57,
+            "sx": 195,
+            "sy": 468
+          }
+        },
+        "right": {
+          "visible": true,
+          "rect": {
+            "w": 560,
+            "h": 120,
+            "x": 8,
+            "y": 664,
+            "sw": 379,
+            "sh": 81,
+            "sx": 5,
+            "sy": 525
+          }
+        },
+        "tray": {
+          "visible": true,
+          "rect": {
+            "w": 560,
+            "h": 84,
+            "x": 8,
+            "y": 788,
+            "sw": 379,
+            "sh": 57,
+            "sx": 5,
+            "sy": 609
+          }
+        },
+        "bottombar": {
+          "visible": true,
+          "rect": {
+            "w": 576,
+            "h": 152,
+            "x": 0,
+            "y": 872,
+            "sw": 390,
+            "sh": 103,
+            "sx": -0.0,
+            "sy": 666
+          }
+        }
+      },
+      "six": {
+        "pill": {
+          "w": 336,
+          "h": 65,
+          "sh": 44
+        },
+        "prefsbtn": {
+          "w": 112,
+          "h": 65,
+          "sh": 44
+        },
+        "audio": {
+          "w": 112,
+          "h": 65,
+          "sh": 44
+        },
+        "spd": {
+          "w": 65,
+          "h": 65,
+          "sh": 44
+        },
+        "chip": {
+          "w": 46,
+          "h": 65,
+          "sh": 44
+        },
+        "btn": {
+          "w": 27,
+          "h": 65,
+          "sh": 44
+        }
+      },
+      "dockExists": false,
+      "leftVisible": false,
+      "scrollW": 390,
+      "clientW": 390,
+      "scrollH": 844,
+      "clientH": 844
+    },
+    "390x844_order": [
+      "topbar",
+      "game",
+      "cook",
+      "float",
+      "right",
+      "tray",
+      "bottombar"
+    ],
+    "390x844_six": {
+      "pill": 44,
+      "prefsbtn": 44,
+      "audio": 44,
+      "spd": 44,
+      "chip": 44,
+      "btn": 44
+    },
+    "landscape_667x375": {
+      "vw": 667,
+      "vh": 375,
+      "stageKind": "landscape",
+      "stageW": "1024px",
+      "stageH": "768px",
+      "stageScale": "0.3372",
+      "stageScreen": {
+        "w": 345,
+        "h": 259,
+        "x": 161,
+        "y": 0
+      },
+      "stageAreaRatio": 0.3575,
+      "stageHeightRatio": 0.6906,
+      "blocks": {
+        "topbar": {
+          "visible": true,
+          "rect": {
+            "w": 1024,
+            "h": 52,
+            "x": 0,
+            "y": 0,
+            "sw": 345,
+            "sh": 18,
+            "sx": 161,
+            "sy": 0
+          }
+        },
+        "game": {
+          "visible": true,
+          "rect": {
+            "w": 1024,
+            "h": 768,
+            "x": 0,
+            "y": 0,
+            "sw": 345,
+            "sh": 259,
+            "sx": 161,
+            "sy": 0
+          }
+        },
+        "cook": {
+          "visible": true,
+          "rect": {
+            "w": 176,
+            "h": 103,
+            "x": 8,
+            "y": 396,
+            "sw": 59,
+            "sh": 35,
+            "sx": 164,
+            "sy": 134
+          }
+        },
+        "float": {
+          "visible": true,
+          "rect": {
+            "w": 190,
+            "h": 138,
+            "x": 584,
+            "y": 64,
+            "sw": 64,
+            "sh": 46,
+            "sx": 358,
+            "sy": 22
+          }
+        },
+        "right": {
+          "visible": true,
+          "rect": {
+            "w": 176,
+            "h": 353,
+            "x": 840,
+            "y": 62,
+            "sw": 59,
+            "sh": 119,
+            "sx": 444,
+            "sy": 21
+          }
+        },
+        "tray": {
+          "visible": false,
+          "rect": {
+            "w": 0,
+            "h": 0,
+            "x": -477,
+            "y": -0.0,
+            "sw": 0,
+            "sh": 0,
+            "sx": 0,
+            "sy": 0
+          }
+        },
+        "bottombar": {
+          "visible": true,
+          "rect": {
+            "w": 1024,
+            "h": 100,
+            "x": 0,
+            "y": 668,
+            "sw": 345,
+            "sh": 34,
+            "sx": 161,
+            "sy": 225
+          }
+        }
+      },
+      "six": {
+        "pill": null,
+        "prefsbtn": null,
+        "audio": null,
+        "spd": null,
+        "chip": null,
+        "btn": null
+      },
+      "dockExists": true,
+      "leftVisible": true,
+      "scrollW": 667,
+      "clientW": 667,
+      "scrollH": 375,
+      "clientH": 375
+    },
+    "landscape_1440x900": {
+      "vw": 1440,
+      "vh": 900,
+      "stageKind": "landscape",
+      "stageW": "1024px",
+      "stageH": "768px",
+      "stageScale": "1.1719",
+      "stageScreen": {
+        "w": 1200,
+        "h": 900,
+        "x": 120,
+        "y": -0.0
+      },
+      "stageAreaRatio": 0.8334,
+      "stageHeightRatio": 1,
+      "blocks": {
+        "topbar": {
+          "visible": true,
+          "rect": {
+            "w": 1024,
+            "h": 52,
+            "x": 0,
+            "y": 0,
+            "sw": 1200,
+            "sh": 61,
+            "sx": 120,
+            "sy": -0.0
+          }
+        },
+        "game": {
+          "visible": true,
+          "rect": {
+            "w": 1024,
+            "h": 768,
+            "x": 0,
+            "y": 0,
+            "sw": 1200,
+            "sh": 900,
+            "sx": 120,
+            "sy": -0.0
+          }
+        },
+        "cook": {
+          "visible": true,
+          "rect": {
+            "w": 176,
+            "h": 103,
+            "x": 8,
+            "y": 396,
+            "sw": 206,
+            "sh": 121,
+            "sx": 129,
+            "sy": 464
+          }
+        },
+        "float": {
+          "visible": true,
+          "rect": {
+            "w": 190,
+            "h": 138,
+            "x": 584,
+            "y": 64,
+            "sw": 223,
+            "sh": 161,
+            "sx": 804,
+            "sy": 75
+          }
+        },
+        "right": {
+          "visible": true,
+          "rect": {
+            "w": 176,
+            "h": 302,
+            "x": 840,
+            "y": 62,
+            "sw": 206,
+            "sh": 354,
+            "sx": 1104,
+            "sy": 73
+          }
+        },
+        "tray": {
+          "visible": true,
+          "rect": {
+            "w": 628,
+            "h": 95,
+            "x": 200,
+            "y": 567,
+            "sw": 736,
+            "sh": 111,
+            "sx": 354,
+            "sy": 664
+          }
+        },
+        "bottombar": {
+          "visible": true,
+          "rect": {
+            "w": 1024,
+            "h": 100,
+            "x": 0,
+            "y": 668,
+            "sw": 1200,
+            "sh": 117,
+            "sx": 120,
+            "sy": 783
+          }
+        }
+      },
+      "six": {
+        "pill": {
+          "w": 154,
+          "h": 45,
+          "sh": 53
+        },
+        "prefsbtn": {
+          "w": 36,
+          "h": 43,
+          "sh": 50
+        },
+        "audio": {
+          "w": 36,
+          "h": 43,
+          "sh": 50
+        },
+        "spd": {
+          "w": 29,
+          "h": 21,
+          "sh": 25
+        },
+        "chip": {
+          "w": 46,
+          "h": 26,
+          "sh": 30
+        },
+        "btn": {
+          "w": 92,
+          "h": 78,
+          "sh": 91
+        }
+      },
+      "dockExists": false,
+      "leftVisible": true,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 900,
+      "clientH": 900
+    }
+  },
+  "shots": [
+    "01-portrait-375x667.png",
+    "02-portrait-360x640.png",
+    "03-portrait-390x844.png",
+    "04-667x375.png",
+    "05-1440x900.png"
+  ],
+  "pageerrors": [],
+  "noise": []
+}

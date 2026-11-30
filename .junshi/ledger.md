@@ -1795,3 +1795,80 @@ GAP 四轮第四节 B 条只剩这一半。BB′ 让玩家能「花钱把坏事�
 - **新缺口 P577–P581**：P577 竖屏舞台仍 42.1%（要 55% 得纵向重排 + 新美术，与 P557 同源）/ P578 `strip` 只实测过三档（667×375、844×390、926×428）/ P579 收起状态不持久化（刷新又展开）/ P580 `▾▴` 是字符不是图标 / P581 底栏无焦点管理（P568 的延续）。
 - **一句判定**：上一批把按钮搬出了舞台，这一批让它在**横屏和平板上也搬得动**，还给了个 `▾` 能收起来；但**竖屏舞台还是只占 42%**，而且这次我们把「42% 是几何上限、不是偷懒」这件事算清楚写进了探针产物 —— 上一批是「按钮点得着了」，这一批是「换块屏幕也还点得着」，下一批才是「画面能更大」。
 - **多窗教训**：两窗并行第三次。真正能并行的唯一理由仍是「零文件重叠」——这一批主窗改 UI 四个文件、-2 窗改 tools 两个文件，连一次冲突都没有。反例是上一轮 -2 窗提议的切法（抽屉要入口按钮、按钮挂在它改的那一行）自相矛盾，被我否掉。另一个新教训来自 -2 窗：**未提交时撤实验改动只能用 `edit`，不能用 `git checkout --`**（它第二次把整份 `framediff_probe.py` 冲掉了，靠读过的原文逐段重写回去）。
+
+### 行 176 · 2026-11-30 · 两窗并行第四批：BR′ 竖屏换舞台 + HTTPS 真开得开（解 P577 / P556）
+
+- **这一批一句话**：前几批一直在同一条死路上打转 —— 批 BM′ 把按钮搬出舞台、批 BP′ 把断点提成三形态，全是在 1024×768 的世界里想办法；这一批**把舞台本身换了**。竖屏不再等比缩 1024×768，而是换成一块 **576×1024 的竖版舞台**（9:16，与 375×667 同比 ⇒ 零黑边），`scale = 375/576 = 0.6510` ⇒ 舞台就是整块屏幕。375×667 这档从**占屏 42.1% 变成 99.94%**。
+- **两个窗口怎么拆的**：主窗 BR′-A 只碰 `game/src/ui/{viewport.ts,hud.css,hud.responsive.css,phoneDock.ts,viewport.test.ts,phoneDock.test.ts}` + 新建 `tools/gate/p577_probe.py`；-2 窗 BR′-B 只碰 `deploy/{remote-install.sh,nginx-laoyoufen.conf}` + `tools/gate/{site_gate.py,br_probe.py}`。**零文件重叠**，`git merge --no-ff` 一次过、零冲突（`260d4e5`）。这是能真并行的第四次。
+
+## 一、P577 竖屏舞台
+
+- **根因**：`#stage` 是死的 1024×768，整体只做一次 `transform: scale(--stage-scale)`。375 视口下 scale 只有 0.3662 ⇒ 4:3 塞 9:16 **宽度先撞墙**，舞台只剩 375×281 = 42.1%；同时 44 屏幕像素要写成 **120 舞台像素**，顶栏只有 52 高、底栏 100，塞不下 —— 这就是批 BM′ 当年「把按钮搬出舞台」的真正原因。
+- **做法**：`viewport.ts` 新增 `PORTRAIT_W = 576` / `PORTRAIT_H = 1024`、`StageKind`、`stageKindFor(vw, vh)`（`vh > vw && vw < 768` ⇒ portrait，平板竖屏 768×1024 仍 landscape，scale 0.75 装得下）、`stageSizeOf(kind)`；`fitScale` 多两个**有默认值**的参数（老的 7 条单测一个字没改）。`hud.css` 的 `#stage` 与 `#game canvas` 改成读 `--stage-w` / `--stage-h`（竖屏画布 576×432 = 512×384 × 1.125）。`hud.responsive.css` 末尾新增一整段 `html[data-stage="portrait"] …`。
+- **纵向预算 1024 一格不剩**（预算同时写进注释与 `p577_probe.py`）：`0..148` 顶栏（三行：店名+日期 / 五个统计 / 三枚操作）· `148..580` 画布 576×432 · `580..664` 现炒+这一碗并排（280+280）· `664..784` 候餐顾客 · `784..872` 浇头横滚 · `872..1024` 底栏（六页签 + 四倍速）。`#left`（本月热潮侧栏）`display:none` ⇒ 记 **P582**。
+- **三形态各归其位**：`dockModeFor` 里手机竖屏那一支直接返回 `"off"` ⇒ **手机竖屏 = off（舞台内底栏）/ 平板竖屏 = docked / 手机横屏 = strip**。批 BP′ 那套「收起 / 展开」判据跟着搬到 `bp_probe.py` 的平板段。
+
+## 二、三个真缺陷（都不是「没优化」，是「之前的判断错了」）
+
+1. **顶栏第一版用 `flex-wrap` + `order` 撑杆分三行，实测全重叠**：五枚 `.stat` 各只拿到 **33 屏幕像素宽**（应为 73），且与第三行按钮 `y` 叠在一起。根因是 `.stat` 的 `flex-basis` 是 0 靠 `flex-grow` 长开，而 wrap 的「行」按**假设主尺寸**算 —— 撑杆把行断开之后，剩下的项并不均分。改成 grid（`repeat(5,1fr)` + `grid-template-rows: 24px 48px 68px`）后实测 `logo x=5 w=52 y=1` / `date x=223 w=147 y=5` / 五枚 `.stat` 各 `w=73` 于 `x=5/78/151/224/297` / `prefsbtn x=5 w=73 h=44 y=50` / `audio x=78` / `pill x=151 w=219 h=44`，**无一重叠**。取证靠临时脚本 `game/.tmp_topbar.py`（量 `#topbar` 每个直接子元素，用完即删）。
+2. **批 BJ′ 那条 `body.hint-rotate #stage { translateY(-8%) }` 把铺满的舞台顶出屏幕 53px**：实测 `stageScreen {x:0,y:-53}`，`stageFitsViewport` 与 `blocks_no_overlap` 都红。它当初存在的唯一理由是「底部黑边太窄、横屏按钮要挤一块地方」，竖版舞台铺满之后理由消失、位移成害。处置：`mountRotateHint()` 整个删掉、`apply()` 里只剩 `document.body.classList.remove("hint-rotate")` 兜底、`.rotatehint` 四条 CSS 规则整段删除（715 → 683 行）、`bj_probe` 那两条换成 `portrait_rotatehint_retired`（`rot is None`）+ `portrait_no_hint_rotate_class`。`enterFullscreenLandscape()` **留着**（设置页全屏要用）。
+3. **P577 的原判据「舞台占屏 ≥55%」是错的**（第二次撞上同一件事，第一次是批 BP′ 的 P567）：4:3 塞 9:16 的几何上限就是 `375×0.75/667 = 42.1%`，要 55% 得 489 宽 > 375。判据改成**按几何上限判**：`stage_edge_filled`（至少一个方向 ≥99.9%）+ `stage_area_ratio >= best*0.99`，其中 `best = (576·s)·(1024·s)/(vw·vh)`、`s = min(vw/576, vh/1024)`。实测 375×667 **0.9994** / 360×640 **1.0** / 390×844 **0.8215**（它比 9:16 更细长，剩下 151px 只能是黑边，把画布拉长会变形）。
+
+## 三、探针
+
+- **新建 `tools/gate/p577_probe.py` 58 条 ALL PASS**：`STATE` 把 `getBoundingClientRect` **换算回舞台内部坐标**（乘 `--stage-w / stageRect.width`），`ENTER` 是建店→开门真实点击。四组：换装 6 / 纵向预算 2×3 / 六类 44 六类×三档 / 无溢出 2×3，+ 横屏 667×375 与桌面 1440×900 回归 6（`stageKind=landscape` / `stageW=1024px` / `#left` 仍可见）。
+- **`bp_probe.py` 因「竖屏不再有底栏」整批重写（63 → 65 条）**：首跑 25/63 红，判断是「探针跟着批 BR′ 过期了」不是界面坏了。常量拆 `SIX_STAGE`（竖屏，量舞台那一份）/ `SIX_DOCK`（平板/横屏，带 `#phone-dock` 前缀）；`STATE` 从硬编码 `const SIX` 改成由 Python 传表 `(SIX) => {…}` 并多返回一个 `six,`（第一版忘了，24 条全红 —— **红的是探针**）；① 段改成断言 `mode == "off"`；P555/P567 的收起展开判据搬到 ③ 平板段；`stage_ratio_note` 改成诚实记账（写明「批 BR′ 已解 P577」+「旧判据 55% 当初就是错的」）。
+- **三个探针写法坑**：① 占屏判据不能写死一个数；② `blocks_no_overlap` 必须**按行分组**（`#cook`/`#float` 是并排两卡，逐块比 y 会把「并排」误判成「重叠」）；③ 截图编号不能用 `len(detail)`（会跳号成 05/09/013/914），用独立的 `shots` 列表递增。
+- **`docs/FLAKY.md` 新增一条**：`no_pageerror` 偶发 `Framebuffer status: Framebuffer Unsupported`（headless Chromium 的 WebGL 有时拿不到 framebuffer，与游戏代码无关）⇒ 探针里当环境噪声过滤（`NOISE` 正则），控制台仍原样打印；**不要把 `no_pageerror` 整条删掉，它是拦真错的唯一一道**。
+
+## 四、画面变了，帧差基准整份重存 + 一处抖动靠钉夹具
+
+- 首跑 FAIL 5 格（都在 375×667）：`recipe (226,90)→(177,204)`、`recipe-price (226,8)→(177,14)`、`recipe-score (92,18)→(163,31)`、`shop`/`closing` 同样尺寸变 —— 竖版舞台的必然结果。`--save-baseline` 按**状态**粒度，所以六个状态一起重存。
+- 重存后又 FAIL 一格：`shop/375x667.png 允许外变化 139 px · 边界 (333,473,359,480)`。连拍两张逐像素 diff 得同一 bbox，裁图放大看是底栏「接续码 XXXXXX」那 6 个字符 —— `playerId` 是开局随机 UUID（`game/src/sim/state.ts:770 makeConnectCode` 由它派生），每跑都不同；旧基准 226×90 根本没截到底栏，竖版舞台后才第一次进镜头。
+- **解法不是 `--allow` 抹平**，是在 `framediff_probe.py` 的 `PIN` 里钉死测试夹具（与既有 `s.staff.candidates = []` 同一思路）：`s.playerId = "framediff-fixture-player"; s.connectCode = "TESTCD";`。再全量重存 → 复跑**两次**都 18 张全通过。
+
+## 五、-2 窗那半：真根因和原文不一样
+
+- **P556 原文写「明文 HTTP ⇒ 装不成，且证书无 IP SAN」，现场勘查后真根因是「443 上根本没有本站的 location」**：`/etc/nginx/conf.d/x7k2beta-ssl.conf` 是 443 上唯一的 server 块，只 include 它自己那份 `default.d/x7k2beta.conf`，兜底 `location / { return 404; }` ⇒ `https://8-134-86-249.sslip.io/laoyoufen/` 一律 404。
+- **腿 A（必须）**：加 `include /etc/nginx/default.d/laoyoufen.conf;`（先 `cp -a` 备份、`nginx -t` 过才 reload）；`remote-install.sh` 第 6b 步让新机器幂等照样插（`nginx -t` 不过逐份回滚）。**必须写进 conf.d 而不是只写 default.d**，否则主窗一部署就被 `remote-install.sh:86-97` 冲掉。
+- **腿 B（加分，也做成了）**：IP SAN 证书。默认 profile 被 LE 拒 `rejectedIdentifier`（"Default profile does not permit IP address identifiers"），**加 `--cert-profile shortlived` 就发下来**（acme.sh 3.1.7 支持 `--certificate-profile`）；SAN `IP Address:8.134.86.249`（critical）、**6 天有效**、cron 每天 4 次按 ARI 续。IP 不做 SNI ⇒ 新建 `conf.d/laoyoufen-ip.conf` 作 443 的 `default_server`。
+- 只 reload 没 restart，x7k2beta / aimicro 一行没动。判别力三条都验过：`site_gate --https-host br-discriminant.invalid` → **19/26 exit 1**、期望 `is_secure_context` 翻 False → **11/12**、`BR_IP_URL=http://…` → **12/13**。
+- `site_gate` **19 → 26 条**（新增 7 条 https 组，含 `https_cert_valid` **不许加 `-k`**）；新建 `br_probe.py` **13/13 true · 0 skipped**（`ip_cert_or_gap` 真跑 `curl 200` + 浏览器进得去，不写 `skipped_with_reason` 混过去）。
+
+## 六、这一批最值钱的一条：门说「成功」可能一个字都没做（记 P583）
+
+- **第一次部署**：`deploy_exit=0`、`[5/5] verify` 七条 200 全绿，**而线上仍是上一批的 `index-BryhERap.js`**。输出里夹着一行 `/tmp/lfd/deploy/remote-install.sh: line 4: set: pipefail: invalid option name`。
+- **根因**：这台机 `git config core.autocrlf = true` 且仓库**没有 `.gitattributes`** ⇒ checkout 把 `deploy/remote-install.sh` 转成 **CRLF**（`len=10284 CR=232`）⇒ 远端 bash 读到第 4 行 `set -euo pipefail\r`，`\r` 被当成 option 的一部分 ⇒ `set -e` 当场退出 ⇒ **第 4 步 install 整段一个字没执行**。而第 5 步 verify 只验线上状态码，**旧部署照样七条 200** ⇒ 门没拦住（与 P549 同型：门只验「站点还活着」，验不了「这次装进去了」）。
+- **修法三处**：① 新建仓库根 `.gitattributes`（`*.sh` / `*.bash` / `*.service` / `*.timer` / `Dockerfile` 一律 `eol=lf`，文件头写清这次事故的完整链路）；② `remote-install.sh` 转 LF；③ `deploy-cli.ps1` 加两条断言 —— **install 非 0 就 `exit 1`**（错误信息点名 CRLF 根因 + 排查命令 `git ls-files --eol deploy/`），以及**线上产物版本一致性**（本地 `dist/index.html` 的 `assets/index-*.js|css` 必须与线上 index.html 一字不差）。**判别力已证明**：修之前手跑那段逻辑得 `localJs=assets/index-6kywHnnc.js` / `liveJs=assets/index-BryhERap.js` / `一致？ False`。
+- **第二个事故：`deploy-cli.ps1` 被写成无 BOM UTF-8，PowerShell 5.1 解析全炸** —— 报 `标记"&&"不是此版本中的有效语句分隔符` + 中文全成乱码（`瀹夎姝ラ澶辫触`）。根因：`edit` 工具把 `.ps1` 写成**无 BOM UTF-8**，而 PowerShell 5.1 对无 BOM `.ps1` 按 **ANSI** 解析 ⇒ 中文注释变乱码 ⇒ 引号配对错乱。原文件是 **UTF-16-LE + BOM**。修法：`[IO.File]::WriteAllText(p, $t, [Text.Encoding]::Unicode)` 转回，再用 `[System.Management.Automation.Language.Parser]::ParseFile(...)` 验语法。**本仓 `.ps1` 一律 UTF-16-LE + BOM，改完必须转回并验语法。**
+- 修好后重部署：`tar md5 = aee41ca2ff195c2bd8fbe2cb84d64e9f`、`chunks = 426`、`[5/5] verify` 打印 **`ok 线上产物版本 assets/index-6kywHnnc.js（与本地 dist 一致）`**、服务器本机 5 条自检全 200（含 `https /laoyoufen/ (no -k) -> 200`）、外网 7/7 ok。
+
+## 七、验收
+
+- **`npx tsc --noEmit`** → 0。
+- **`npx vitest run --no-file-parallelism`** → **116 文件 1189 用例全过**（98.16 s；基 1180 ⇒ +9，全是 `viewport.test.ts` 新增的舞台形态那组）。第一次后台跑因 `node.exe` 报 `System.OutOfMemoryException`（当时并发 5 个 dsh web）失败，前台重跑即通 ⇒ 环境内存紧张，不是回归。
+- **`p577_probe` 58/58 · `bp_probe` 65/65 · `bl_probe` 52/52 · `br_probe` 13/13 · `framediff` 18 张 0 px · `site_gate` 26/26**。
+- **`copy_gate` ok；`debug_exit_gate` 4/4；`audit_counts` 56 文件 679 条；`audit_pixel` 字面色值 0**。
+- **`eye_gate shot --slug br-2026-11-30`** → 五视口 **900 · 734 · 574 · 1463 · 1511** 色、stamp **185**、噪声 10 条 · 白名单 0 · **真红 0**（竖屏两格色数从 838/636 涨到 900/574 是竖版舞台重排的结果）。
+- **`ai_gate`** → exit 0、各阶段 `pageerrors: []`；跑完 rebuild。
+- **长跑门 `--minutes 5`** → **9/9**（第 37 天、`fps min 51.0 / avg 59.8`、堆增长 0.0、一句话接口 7 次 0.19/天）。**首跑 `fps min 16.0` 是别人的负载**：`Get-CimInstance Win32_Process` 查到同机 6 个 dsh web + 3 个别人的 vite preview（cwd 也是本仓 `game`）+ 2 个 headless chrome 在跑 site-template-factory 的 `segment.mjs`/`pipeline.mjs`，CPU 39%。**与批 BM′ 同一结论：`fps min` 是单帧窗口瞬时值，被别人的负载抢走；不许靠重跑过关，但要看它跟什么同时在跑。**
+- **四种子逐位不变**（只改界面 + 只改运维 ⇒ 必须不变）：均值 `¥139,942 · 250.2 碗 · 28.8% · ¥506,216`，四个种子各自的营收 / 工资 / 碗数 / 流失 / 热卖 / 加购 / 换底 / 期末现金**一个字都没动**。
+- **构建** `index-6kywHnnc.js` **1,774.71 kB**（gzip 536.69）+ `index-BabqkND6.css` 63.23 kB（gzip 13.05）。
+- **线上与本地逐字节相同（SHA256）**：`index-6kywHnnc.js` 两边都 1,774,710 B / `CCDD396B93030066B9BFD71C9B518CB8D3EE7E02050581D333E1BC85BC6D9573`；`index-BabqkND6.css` 两边都 63,239 B / `41D708094CCF979DCDD9CAACCDF7B573257BAF1CBCD22F5C139E5495CE3CC725`。
+- **HTTPS 现状**：`https://8-134-86-249.sslip.io/laoyoufen/` **200**（之前 404）、`https://8.134.86.249/laoyoufen/` 用 IP SAN 证书也进得去、浏览器 `is_secure_context = True` ⇒ **安卓可以装到桌面了**。
+
+## 八、新缺口（P582–P587）
+
+- **P582** 竖版舞台把「本月热潮」侧栏整个 `display:none` 了 —— 玩家看不到本月营收参考线、看不到下一目标与段位进度。判据：竖屏下仍能看到两者（收进抽屉 / 换成一行摘要均可）。不做：纵向预算一格不剩，砍画布还是做抽屉是产品决定，得和 P567 的抽屉一起设计。
+- **P583** **门只验「站点还活着」，验不了「这次装进去了」**。判据：任何部署类脚本都必须有一条「产物版本 / 内容指纹与本地一致」的判据，且能被证明会红。不做：本批只给 `deploy-cli.ps1` 补了，`site_gate` 与 `remote-install.sh` 的自检仍只看状态码。
+- **P584** 竖屏 `#tray` 浇头 21 枚靠横向滚动，**没有「还有更多」的提示**。不做：要新做滚动指示器，属美术活。
+- **P585** 竖屏 `#right` 候餐顾客 `.custlist` 只留 42px 高（滚一层），**排队一长就看不出有几个人**。不做：与 P582 是同一笔空间账。
+- **P586** **390×844 那档仍有 151px 黑边** —— 9:16 不是所有手机。不做：拉长会变形，裁切要重算安全区，属美术活。
+- **P587** `p577_probe` 只跑三档竖屏，没跑过 iPad Mini（744×1133）、折叠屏展开（884×1104）。不做：先看主流机型够不够。
+
+## 九、一句判定
+
+**上一批让按钮在三种形态下都点得着，这一批让竖屏真的铺满整块屏幕** —— 从「按钮够大了」到「画面够大了」。而且这一批逮到的两个门级教训比界面本身更值钱：**判据本身会算错（55% 那条第二次撞上）**、**门说成功可能一个字都没做（.sh 被转成 CRLF，部署对着旧部署验了七条 200）**。前者已经改成「按几何上限判」，后者装了 `.gitattributes` + 两道断言。
+
+- **多窗教训**：两窗并行第四次，**零冲突**，唯一理由仍是零文件重叠。新记两条：① **原文的诊断只是线索，动手前先用现场事实校准** —— P556 原文说「证书没有 IP SAN」，实测真根因是「443 上没有本站的 location」，先修那个才叫解；② **改 `.ps1` 会改掉编码**（`edit`/`write` 写无 BOM UTF-8 ⇒ PowerShell 5.1 按 ANSI 解析 ⇒ 中文乱码 ⇒ 满屏语法错），本仓 `.ps1` 一律 UTF-16-LE + BOM，改完用 `Parser::ParseFile` 验。
+- **收尾**：`git worktree remove .agents\worktrees\fork6 --force` + `git branch -D batch/https-pwa`（was `cc4fafe`）+ 关 4246 preview + 删 `game/.tmp_rc.ps1` / `.tmp_topbar.py` / `.tmp_acc_br.py` / `.tmp_find.py` / `.tmp_standin_br.log`。

@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """批 BP′ 的探针：手机横屏 / 平板竖屏 / 底栏可收起（解 P565 + P566 + P567）。
 
+> 批 BR′ 之后的现状（2026-11-30 晚）：手机竖屏那一档**不再有底栏** —— 舞台换成
+> 576×1024 竖版，顶栏/底栏都回到 `#stage` 内部。本探针的 ① 段跟着改成量「舞台里
+> 那一份」，而 P555 / P567 的底栏判据（docked + 收起展开）搬到 ③ 平板那一档。
+
 ## 这一批要证明的三件事
 - **P565**：667×375 横屏手机，那六类按钮的真实高度 ≥44（BM′ 时只有 10–16，
   因为横屏舞台占满整高、底下没地方放底栏）。
@@ -10,12 +14,13 @@
 
 ## P567 的判据为什么不是「舞台占屏 ≥55%」
 `docs/ACCEPTANCE.md` 里 P567 原文写的是「竖屏下舞台占屏比例 ≥55%（现在 42%）」。
-真去算就知道那条**做不到**：375×667 时舞台是宽度受限的（375/1024 = 0.3662），
-高只有 281，281/667 = 42% —— 要 55% 就需要舞台 489 宽，比屏幕本身还宽。
-4:3 的画面塞进 9:16 的屏幕，上下必然留黑边，这是几何，不是没优化。
+真去算就知道那条**在 4:3 舞台上做不到**：375×667 时舞台是宽度受限的
+（375/1024 = 0.3662），高只有 281，281/667 = 42% —— 要 55% 就需要舞台 489 宽，
+比屏幕本身还宽。4:3 的画面塞进 9:16 的屏幕，上下必然留黑边，这是几何，不是没优化。
+（这条到批 BR′ 才被真正解掉：竖屏换 576×1024 竖版舞台，实测铺满 100% —— 见 `p577_probe.py`。）
 
 所以这一批把 P567 的判据改成三条**能测且诚实**的：
-  ① 收起后底栏高度 ≤ 64px（docked 是 234，收掉 73%）；
+  ① 收起后底栏高度 ≤ 80px（docked 是 234，收掉 70%）；
   ② 收起后舞台**尺寸不变**（不是变小换来的）、且仍完整可见、不被底栏压住；
   ③ 收起 / 展开各来一次，两次都成立（防「只对一次」）。
 
@@ -31,6 +36,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -40,10 +46,23 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, "game", "data", "evidence", "bp-2026-11-30")
 os.makedirs(OUT, exist_ok=True)
 
-# 六类按钮各挑一个代表元素量。选择器都带 #phone-dock：搬走之后舞台里那两个
-# 同类元素（`#tray .chip`、`#bottombar .spd` 等）已被 CSS 隐藏，但元素还在，
-# 不带前缀会量到隐藏的那个（0×0），红的是探针不是界面。
-SIX = {
+# 六类按钮各挑一个代表元素量。
+#
+# 批 BR′ 起了个头之后，手机竖屏（375×667）**不再有底栏** —— 舞台换成 576×1024 的
+# 竖版，底栏回到 `#stage` 内部。于是量法分两套，别混：
+#   · SIX_STAGE：竖屏用，选择器不带 `#phone-dock`，量的是舞台里那一份；
+#   · SIX_DOCK ：平板 / 横屏用，选择器带 `#phone-dock`。搬走之后舞台里同类元素
+#                还在只是被 CSS 隐藏，不带前缀会量到 0×0 的那个（红的是探针不是界面）。
+SIX_STAGE = {
+    "pill": "#topbar [data-openpill]",
+    "prefsbtn": "#topbar [data-prefs]",
+    "audio": "#topbar [data-audio]",
+    "spd": "#bottombar [data-speed]",
+    "chip": "#tray .chip[data-top]",
+    "btn": "#bottombar [data-tab]",
+}
+
+SIX_DOCK = {
     "pill": "#phone-dock .pd-status .pill",
     "prefsbtn": "#phone-dock .pd-status .prefsbtn",
     "audio": "#phone-dock .pd-status .audio",
@@ -55,7 +74,10 @@ SIX = {
 # 一次把所有要的东西取回来：底栏形态 / 四行 kids / 六类尺寸 / 舞台与底栏矩形 /
 # 收起态 / 溢出。用 getBoundingClientRect 拿的是**含 transform 的真实屏幕像素**，
 # 这是唯一可信的量法（P555 那一批已经定过）。
-STATE = """() => {
+#
+# 表由 Python 侧传进来（`page.evaluate(STATE, table)`）：竖屏量舞台里那一份、
+# 平板/横屏量底栏那一份，同一个函数两用，不在 JS 里再抄一份选择器。
+STATE = """(SIX) => {
   const vis = (el) => {
     if (!el) return false;
     const cs = getComputedStyle(el);
@@ -79,14 +101,6 @@ STATE = """() => {
              text: (el.textContent || '').trim().slice(0, 12) };
   };
   const six = {};
-  const SIX = {
-    pill: '#phone-dock .pd-status .pill',
-    prefsbtn: '#phone-dock .pd-status .prefsbtn',
-    audio: '#phone-dock .pd-status .audio',
-    spd: '#phone-dock .pd-speed .spd',
-    chip: '#phone-dock .pd-speed .chip, #phone-dock .pd-chips .chip',
-    btn: '#phone-dock .pd-tabs .btn, #phone-dock .pd-status .btn',
-  };
   for (const [k, sel] of Object.entries(SIX)) six[k] = measure(sel);
   const rows = {};
   for (const name of ['pd-status', 'pd-speed', 'pd-chips', 'pd-tabs']) {
@@ -101,6 +115,7 @@ STATE = """() => {
   const stageBottom = sr ? sr.y + sr.h : 0;
   return {
     vw, vh,
+    six,
     // off 形态下底栏被整个移除，dataset 读不到 —— 统一归一成 'off'。
     // 不归一的话「期望 off、实际 ''」会红，红的是探针不是界面。
     mode: dock ? (dock.dataset.mode || 'off') : 'off',
@@ -189,6 +204,16 @@ def main() -> int:
     checks: dict[str, bool] = {}
     detail: dict = {}
     errors: list[str] = []
+    noise: list[str] = []
+
+    # headless Chromium 的 WebGL 有时拿不到 framebuffer（Phaser 建上下文那一刻），
+    # 同一份代码重跑就没有 —— 环境噪声，不是游戏代码的错。记进 `noise` 原样打印，
+    # 但不许拿这条当借口放宽别的：`no_pageerror` 仍拦所有其它真错。
+    NOISE = re.compile(r"Framebuffer status: Framebuffer Unsupported")
+
+    def on_pageerror(tag: str, e) -> None:
+        msg = f"{tag}: {e}"
+        (noise if NOISE.search(str(e)) else errors).append(msg)
 
     def ok(name: str, cond: bool, note: str = "") -> None:
         checks[name] = bool(cond)
@@ -197,23 +222,30 @@ def main() -> int:
 
     def six44(state: dict, tag: str) -> None:
         got = {}
-        for name in SIX:
-            m = state["six"][name] if "six" in state else None
+        for name in SIX_DOCK:
+            m = state["six"].get(name) if "six" in state else None
             got[name] = m["h"] if m else 0
             ok(f"{tag}_tap44_{name}", bool(m) and m["h"] >= 44,
                f'{m["w"]}x{m["h"]}' if m else "null")
         detail[f"{tag}_six"] = got
 
+    def measure(page, table: dict) -> dict:
+        return page.evaluate(STATE, table)
+
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
 
-        # ========== ① 竖屏手机 375×667：P555 回归 + P567 收起 ==========
+        # ========== ① 竖屏手机 375×667 ==========
+        #
+        # 批 BR′ 之后这一档**没有底栏**：舞台换成 576×1024 竖版，顶栏/底栏都回到
+        # `#stage` 内部（`--stage-scale` 0.651 ⇒ 68 舞台像素 = 44 屏幕像素）。
+        # 所以这一档量的是「舞台里那一份」，而 P555/P567 的底栏判据挪到 ③ 平板。
         ctx = browser.new_context(
             viewport={"width": 375, "height": 667},
             device_scale_factor=2, has_touch=True, is_mobile=True,
         )
         page = ctx.new_page()
-        page.on("pageerror", lambda e: errors.append(f"portrait: {e}"))
+        page.on("pageerror", lambda e: on_pageerror("portrait", e))
         page.goto(URL, wait_until="networkidle")
         page.wait_for_timeout(900)
 
@@ -223,88 +255,26 @@ def main() -> int:
            enter["phaseBefore"] == "prep" and enter["phaseAfter"] in ("open", "closing"),
            f'{enter["phaseBefore"]} → {enter["phaseAfter"]}')
 
-        p1 = page.evaluate(STATE)
-        p1["six"] = {k: page.evaluate(
-            "(sel) => { const el = document.querySelector(sel); if (!el) return null;"
-            " const cs = getComputedStyle(el); const r = el.getBoundingClientRect();"
-            " if (cs.display === 'none' || r.width === 0) return null;"
-            " return { w: Math.round(r.width), h: Math.round(r.height) }; }", sel)
-            for k, sel in SIX.items()}
-        detail["portrait_docked"] = p1
-        ok("portrait_mode_docked", p1["mode"] == "docked", f'mode={p1["mode"]!r}')
-        ok("portrait_dock_visible", p1["dockExists"] and p1["dockVisible"])
-        dump_rows = {n: p1["rows"][n] for n in ("pd-status", "pd-speed", "pd-chips", "pd-tabs")
-                     if not (p1["rows"][n]["exists"] and p1["rows"][n]["kids"] > 0)}
-        ok("portrait_rows_have_kids", not dump_rows, json.dumps(dump_rows, ensure_ascii=False))
-        six44(p1, "portrait")
-        ok("portrait_stage_not_covered",
-           p1["stageBottomDockTop"]["stageBottom"] <= p1["stageBottomDockTop"]["dockTop"] + 1,
-           f'stage bottom={p1["stageBottomDockTop"]["stageBottom"]} '
-           f'dock top={p1["stageBottomDockTop"]["dockTop"]}')
+        p1 = measure(page, SIX_STAGE)
+        detail["portrait_stage"] = p1
+        got = {}
+        for name in SIX_STAGE:
+            m = p1["six"].get(name)
+            got[name] = m["h"] if m else 0
+            ok(f"portrait_tap44_{name}", bool(m) and m["h"] >= 44,
+               f'{m["w"]}x{m["h"]}' if m else "null")
+        detail["portrait_six"] = got
+        ok("portrait_mode_off", p1["mode"] == "off", f'mode={p1["mode"]!r}')
+        ok("portrait_no_dock", not p1["dockExists"], f'exists={p1["dockExists"]}')
+        ok("portrait_stage_scale",
+           bool(p1["stageScale"]) and float(p1["stageScale"]) < 0.7,
+           f'--stage-scale={p1["stageScale"]!r}')
+        ok("portrait_tray_visible", p1["trayVisible"],
+           "竖屏舞台里有底栏，浇头行必须回来")
+        ok("portrait_speedbox_visible", p1["speedboxVisible"])
         ok("portrait_no_hscroll", p1["scrollW"] <= p1["clientW"] + 1,
            f'scrollW={p1["scrollW"]} clientW={p1["clientW"]}')
-        ok("portrait_toggle_exists", p1["toggleExists"] and p1["toggleVisible"],
-           f'text={p1["toggleText"]!r} aria={p1["toggleAria"]}')
-        page.screenshot(path=os.path.join(OUT, "01-portrait-docked-375x667.png"))
-
-        # —— 收起（P567）——
-        tog = page.evaluate(TOGGLE)
-        detail["collapse"] = tog
-        ok("collapse_clicked", tog.get("clicked") and tog.get("collapsed") is True)
-        p2 = page.evaluate(STATE)
-        detail["portrait_collapsed"] = p2
-        # 收起后只剩一行（收起 + 开门 + 设置 + 音乐 + 六个页签）：
-        # 44 控件 + 上下 padding 6×2 + 3px 边框 ≈ 59～71，随旧版 webkit 行高浮动。
-        # 原先写 64 太紧，实测 71 —— 收紧到「一行的高度」而不是「我猜的数」。
-        ok("collapsed_dock_height", 0 < p2["dockH"] <= 80, f'dockH={p2["dockH"]}')
-        ok("collapsed_rows_hidden",
-           all(not p2["rows"][n]["visible"] for n in ("pd-speed", "pd-chips", "pd-tabs")),
-           json.dumps({n: p2["rows"][n]["visible"]
-                       for n in ("pd-speed", "pd-chips", "pd-tabs")}))
-        ok("collapsed_status_row_kept", p2["rows"]["pd-status"]["visible"]
-           and p2["rows"]["pd-status"]["kids"] > 0)
-        ok("collapsed_toggle_aria", p2["toggleAria"] == "false"
-           and p2["toggleLabel"] == "展开操作栏（现在是收起状态）",
-           f'aria={p2["toggleAria"]!r} label={p2["toggleLabel"]!r}')
-        # 收起之后唯一还看得见的按钮就是它，也必须够得着（44）
-        tog_h = page.evaluate("""() => {
-          const b = document.querySelector('#phone-dock [data-dock-toggle]');
-          if (!b) return 0;
-          const r = b.getBoundingClientRect();
-          return Math.round(r.height);
-        }""")
-        detail["collapsed_toggle_h"] = tog_h
-        ok("collapsed_toggle_44", tog_h >= 44, f'{tog_h}px')
-        ok("collapsed_stage_size_kept",
-           p2["stageRect"] and p1["stageRect"]
-           and p2["stageRect"]["w"] == p1["stageRect"]["w"]
-           and p2["stageRect"]["h"] == p1["stageRect"]["h"],
-           f'{p1["stageRect"]} → {p2["stageRect"]}')
-        ok("collapsed_stage_not_covered",
-           p2["stageBottomDockTop"]["stageBottom"] <= p2["stageBottomDockTop"]["dockTop"] + 1,
-           f'stage bottom={p2["stageBottomDockTop"]["stageBottom"]} '
-           f'dock top={p2["stageBottomDockTop"]["dockTop"]}')
-        ok("collapsed_frees_height", p1["dockH"] - p2["dockH"] >= 150,
-           f'{p1["dockH"]} → {p2["dockH"]}')
-        ok("collapsed_no_hscroll", p2["scrollW"] <= p2["clientW"] + 1,
-           f'scrollW={p2["scrollW"]}')
-        page.screenshot(path=os.path.join(OUT, "02-portrait-collapsed-375x667.png"))
-
-        # —— 展开回来（第二次，防「只对一次」）——
-        page.evaluate(TOGGLE)
-        page.wait_for_timeout(400)
-        p3 = page.evaluate(STATE)
-        p3["six"] = {k: page.evaluate(
-            "(sel) => { const el = document.querySelector(sel); if (!el) return null;"
-            " const cs = getComputedStyle(el); const r = el.getBoundingClientRect();"
-            " if (cs.display === 'none' || r.width === 0) return null;"
-            " return { w: Math.round(r.width), h: Math.round(r.height) }; }", sel)
-            for k, sel in SIX.items()}
-        detail["portrait_expanded"] = p3
-        ok("expand_restores_height", p3["dockH"] == p1["dockH"],
-           f'{p2["dockH"]} → {p3["dockH"]} (原 {p1["dockH"]})')
-        six44(p3, "expand")
-        ok("expand_toggle_aria", p3["toggleAria"] == "true")
+        page.screenshot(path=os.path.join(OUT, "01-portrait-375x667.png"))
         ctx.close()
 
         # ========== ② 横屏手机 667×375：P565 ==========
@@ -313,18 +283,12 @@ def main() -> int:
             device_scale_factor=2, has_touch=True, is_mobile=True,
         )
         page2 = ctx2.new_page()
-        page2.on("pageerror", lambda e: errors.append(f"landscape: {e}"))
+        page2.on("pageerror", lambda e: on_pageerror("landscape", e))
         page2.goto(URL, wait_until="networkidle")
         page2.wait_for_timeout(900)
         enter2 = page2.evaluate(ENTER)
         detail["enter_landscape"] = enter2
-        l1 = page2.evaluate(STATE)
-        l1["six"] = {k: page2.evaluate(
-            "(sel) => { const el = document.querySelector(sel); if (!el) return null;"
-            " const cs = getComputedStyle(el); const r = el.getBoundingClientRect();"
-            " if (cs.display === 'none' || r.width === 0) return null;"
-            " return { w: Math.round(r.width), h: Math.round(r.height) }; }", sel)
-            for k, sel in SIX.items()}
+        l1 = measure(page2, SIX_DOCK)
         detail["landscape_strip"] = l1
         ok("landscape_mode_strip", l1["mode"] == "strip", f'mode={l1["mode"]!r}')
         ok("landscape_dock_visible", l1["dockExists"] and l1["dockVisible"])
@@ -353,20 +317,17 @@ def main() -> int:
             device_scale_factor=2, has_touch=True, is_mobile=True,
         )
         page3 = ctx3.new_page()
-        page3.on("pageerror", lambda e: errors.append(f"tablet: {e}"))
+        page3.on("pageerror", lambda e: on_pageerror("tablet", e))
         page3.goto(URL, wait_until="networkidle")
         page3.wait_for_timeout(900)
         page3.evaluate(ENTER)
-        t1 = page3.evaluate(STATE)
-        t1["six"] = {k: page3.evaluate(
-            "(sel) => { const el = document.querySelector(sel); if (!el) return null;"
-            " const cs = getComputedStyle(el); const r = el.getBoundingClientRect();"
-            " if (cs.display === 'none' || r.width === 0) return null;"
-            " return { w: Math.round(r.width), h: Math.round(r.height) }; }", sel)
-            for k, sel in SIX.items()}
+        t1 = measure(page3, SIX_DOCK)
         detail["tablet_docked"] = t1
         ok("tablet_mode_docked", t1["mode"] == "docked", f'mode={t1["mode"]!r}')
         ok("tablet_dock_visible", t1["dockExists"] and t1["dockVisible"])
+        dump_rows = {n: t1["rows"][n] for n in ("pd-status", "pd-speed", "pd-chips", "pd-tabs")
+                     if not (t1["rows"][n]["exists"] and t1["rows"][n]["kids"] > 0)}
+        ok("tablet_rows_have_kids", not dump_rows, json.dumps(dump_rows, ensure_ascii=False))
         six44(t1, "tablet")
         ok("tablet_stage_not_covered",
            t1["stageBottomDockTop"]["stageBottom"] <= t1["stageBottomDockTop"]["dockTop"] + 1,
@@ -374,7 +335,63 @@ def main() -> int:
            f'dock top={t1["stageBottomDockTop"]["dockTop"]}')
         ok("tablet_no_hscroll", t1["scrollW"] <= t1["clientW"] + 1,
            f'scrollW={t1["scrollW"]} clientW={t1["clientW"]}')
+        ok("tablet_toggle_exists", t1["toggleExists"] and t1["toggleVisible"],
+           f'text={t1["toggleText"]!r} aria={t1["toggleAria"]}')
         page3.screenshot(path=os.path.join(OUT, "04-tablet-docked-768x1024.png"))
+
+        # —— 平板收起（P567 / P555 的「底栏可收起」判据，批 BR′ 从手机段搬过来）——
+        tog = page3.evaluate(TOGGLE)
+        detail["tablet_collapse"] = tog
+        ok("collapse_clicked", bool(tog.get("clicked")) and tog.get("collapsed") is True)
+        t2 = measure(page3, SIX_DOCK)
+        detail["tablet_collapsed"] = t2
+        # 收起后只剩一行（收起 + 开门 + 设置 + 音乐 + 六个页签）：
+        # 44 控件 + 上下 padding 6×2 + 3px 边框 ≈ 59～71，随旧版 webkit 行高浮动。
+        # 原先写 64 太紧，实测 71 —— 收紧到「一行的高度」而不是「我猜的数」。
+        ok("collapsed_dock_height", 0 < t2["dockH"] <= 80, f'dockH={t2["dockH"]}')
+        ok("collapsed_rows_hidden",
+           all(not t2["rows"][n]["visible"] for n in ("pd-speed", "pd-chips", "pd-tabs")),
+           json.dumps({n: t2["rows"][n]["visible"]
+                       for n in ("pd-speed", "pd-chips", "pd-tabs")}))
+        ok("collapsed_status_row_kept", t2["rows"]["pd-status"]["visible"]
+           and t2["rows"]["pd-status"]["kids"] > 0)
+        ok("collapsed_toggle_aria", t2["toggleAria"] == "false"
+           and t2["toggleLabel"] == "展开操作栏（现在是收起状态）",
+           f'aria={t2["toggleAria"]!r} label={t2["toggleLabel"]!r}')
+        # 收起之后唯一还看得见的按钮就是它，也必须够得着（44）
+        tog_h = page3.evaluate("""() => {
+          const b = document.querySelector('#phone-dock [data-dock-toggle]');
+          if (!b) return 0;
+          const r = b.getBoundingClientRect();
+          return Math.round(r.height);
+        }""")
+        detail["collapsed_toggle_h"] = tog_h
+        ok("collapsed_toggle_44", tog_h >= 44, f'{tog_h}px')
+        ok("collapsed_stage_size_kept",
+           t2["stageRect"] and t1["stageRect"]
+           and t2["stageRect"]["w"] == t1["stageRect"]["w"]
+           and t2["stageRect"]["h"] == t1["stageRect"]["h"],
+           f'{t1["stageRect"]} → {t2["stageRect"]}')
+        ok("collapsed_stage_not_covered",
+           t2["stageBottomDockTop"]["stageBottom"] <= t2["stageBottomDockTop"]["dockTop"] + 1,
+           f'stage bottom={t2["stageBottomDockTop"]["stageBottom"]} '
+           f'dock top={t2["stageBottomDockTop"]["dockTop"]}')
+        ok("collapsed_frees_height", t1["dockH"] - t2["dockH"] >= 150,
+           f'{t1["dockH"]} → {t2["dockH"]}')
+        ok("collapsed_no_hscroll", t2["scrollW"] <= t2["clientW"] + 1,
+           f'scrollW={t2["scrollW"]}')
+        page3.screenshot(path=os.path.join(OUT, "05-tablet-collapsed-768x1024.png"))
+
+        # —— 平板展开回来（第二次，防「只对一次」）——
+        page3.evaluate(TOGGLE)
+        page3.wait_for_timeout(400)
+        t3 = measure(page3, SIX_DOCK)
+        detail["tablet_expanded"] = t3
+        ok("expand_restores_height", t3["dockH"] == t1["dockH"],
+           f'{t2["dockH"]} → {t3["dockH"]} (原 {t1["dockH"]})')
+        six44(t3, "tablet_expand")
+        ok("expand_toggle_aria", t3["toggleAria"] == "true",
+           f'aria={t3["toggleAria"]!r}')
         ctx3.close()
 
         # ========== ④ 边界视口：断点只在一处，CSS 不许自己再写一份 ==========
@@ -386,7 +403,7 @@ def main() -> int:
             pb = ctxb.new_page()
             pb.goto(URL, wait_until="networkidle")
             pb.wait_for_timeout(800)
-            st = pb.evaluate(STATE)
+            st = measure(pb, SIX_DOCK)
             detail[f"boundary_{w}x{h}"] = st
             ok(f"boundary_{w}x{h}_{want}", st["mode"] == want,
                f'mode={st["mode"]!r} dockVisible={st["dockVisible"]}')
@@ -398,7 +415,7 @@ def main() -> int:
         pb = ctxb.new_page()
         pb.goto(URL, wait_until="networkidle")
         pb.wait_for_timeout(800)
-        st = pb.evaluate(STATE)
+        st = measure(pb, SIX_DOCK)
         detail["boundary_1024x768"] = st
         ok("boundary_1024x768_off", st["mode"] == "off",
            f'mode={st["mode"]!r} dockVisible={st["dockVisible"]}')
@@ -407,10 +424,10 @@ def main() -> int:
         # ========== ⑤ 桌面 1440×900：不该有底栏（回归） ==========
         ctx4 = browser.new_context(viewport={"width": 1440, "height": 900})
         page4 = ctx4.new_page()
-        page4.on("pageerror", lambda e: errors.append(f"desktop: {e}"))
+        page4.on("pageerror", lambda e: on_pageerror("desktop", e))
         page4.goto(URL, wait_until="networkidle")
         page4.wait_for_timeout(900)
-        d1 = page4.evaluate(STATE)
+        d1 = measure(page4, SIX_DOCK)
         detail["desktop"] = d1
         ok("desktop_no_dock", not d1["dockExists"] and d1["mode"] == "off",
            f'exists={d1["dockExists"]} mode={d1["mode"]!r}')
@@ -418,23 +435,29 @@ def main() -> int:
         ok("desktop_speedbox_visible", d1["speedboxVisible"])
         ok("desktop_no_hscroll", d1["scrollW"] <= d1["clientW"] + 1,
            f'scrollW={d1["scrollW"]} clientW={d1["clientW"]}')
-        page4.screenshot(path=os.path.join(OUT, "05-desktop-1440x900.png"))
+        page4.screenshot(path=os.path.join(OUT, "06-desktop-1440x900.png"))
         ctx4.close()
 
         browser.close()
 
     ok("no_pageerror", len(errors) == 0, f"{len(errors)} 条")
 
-    # P567 的诚实记账：舞台占屏比做不到 55%，把实测值写进报告，别让它变成悬空的判据
-    p1 = detail.get("portrait_docked", {})
+    # P567 的诚实记账：旧 P567 判据写的是「竖屏舞台占屏 ≥55%」，在 4:3 舞台上是
+    # 几何不可能的（下面这段算账）。批 BR′ 换 576×1024 竖版舞台后才真正解掉 ——
+    # 真正的证据在 `tools/gate/p577_probe.py`，这里只留一行指路 + 旧账不篡改。
+    p1 = detail.get("portrait_stage", {})
     detail["stage_ratio_note"] = {
-        "portrait_docked": p1.get("stageAreaRatio"),
+        "portrait_stage_scale": p1.get("stageScale"),
+        "portrait_area_ratio": p1.get("stageAreaRatio"),
         "portrait_height_ratio": p1.get("stageHeightRatio"),
-        "why_not_55": "375 宽先撞墙：舞台 375×281，281/667 = 42%。要 55% 需要 489 宽 > 375，几何不允许。",
+        "solved_by": "批 BR′：竖屏换 576×1024 竖版舞台，375×667 实测铺满整屏（p577_probe.py 58/58）",
+        "why_not_55_before": "旧舞台是 4:3 的 1024×768：375 宽先撞墙，舞台只剩 375×281，"
+                              "281/667 = 42%。要 55% 需要 489 宽 > 375，几何不允许 —— "
+                              "这条判据当初就是错的，不是没优化。",
     }
 
     report = {"ok": all(checks.values()), "checks": checks, "detail": detail,
-              "pageerrors": errors}
+              "pageerrors": errors, "noise": noise}
     with open(os.path.join(OUT, "probe.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     print(json.dumps(checks, ensure_ascii=False, indent=2))

@@ -18,6 +18,7 @@
 | `tools/gate/fold_probe.py` 的「窄屏只留两条」 | 首跑读到 4 行、判据红 | 之前那段把折叠点开过（`whyOpen` 记在 prefs 里，跨 `refresh()` 还在） | 先点一次收回，再 `set_viewport_size` + `refresh()` |
 | `tools/gate/framediff_probe.py` 的三视口 | 首跑基准与比对「同一份代码也差 1269–5293 px」 | 开局那条 toast 上的店名是**随机**取的（`秀灵老友粉铺` / `中山路…`），截图时还在屏幕上 | PIN 脚本里清空 `#toasts` 并隐藏容器（已修，现为逐点相同） |
 | `tools/gate/eye_gate.py` | 跑完探针的截图证据全没了 | 它按 slug 清 `game/data/evidence/<slug>` | `eye_gate` 之后再重跑对应探针补证据（写进 `AGENTS.md`） |
+| `tools/gate/bp_probe.py` / `p577_probe.py` 的 `no_pageerror` | 偶发一条 `Framebuffer status: Framebuffer Unsupported` | headless Chromium 的 WebGL 有时拿不到 framebuffer（Phaser 建上下文那一刻），与游戏代码无关；同一份代码重跑就没有 | 探针里把这条当环境噪声过滤掉（`NOISE` 正则），控制台里仍原样打印出来。**不要**把 `no_pageerror` 整条删掉 —— 它是拦真错的唯一一道 |
 
 ## 不算飘、但会被误当成飘的三件
 

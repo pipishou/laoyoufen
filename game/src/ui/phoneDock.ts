@@ -63,10 +63,21 @@ export type DockMode = "off" | "docked" | "strip";
 /**
  * 唯一判据。抽成纯函数是为了能写单测 —— 断点散在两个文件（这里 + CSS）里，
  * 先把这里钉死，CSS 那侧由 `bp_probe.py` 在边界视口（1279 / 1280、1024×768）实测。
+ *
+ * **批 BR′ 起，手机竖屏不再走 `docked`**（P577）：那块舞台换成了 576×1024 的
+ * 竖版（`viewport.ts` 的 `stageKindFor()`，判据一模一样是「竖屏且宽 < 768」），
+ * 375 宽下 scale 0.651，44 屏幕像素 = 68 舞台像素，舞台自己的顶栏/底栏就装得下 ——
+ * 把按钮搬到 body 上这个临时办法在手机上退休了。
+ *
+ * 平板竖屏（768–1279）仍然要搬：那一档缩的还是 1024×768 横版舞台，
+ * scale 0.75 时 44 舞台像素只剩 33 屏幕像素。
  */
 export function dockModeFor(v: { coarse: boolean; vw: number; vh: number }): DockMode {
   if (!v.coarse) return "off";
-  if (v.vh >= v.vw) return v.vw <= DOCK_PORTRAIT_MAX_W ? "docked" : "off";
+  if (v.vh >= v.vw) {
+    if (v.vw < 768) return "off"; // 手机竖屏 → 竖版舞台，舞台内自带底栏
+    return v.vw <= DOCK_PORTRAIT_MAX_W ? "docked" : "off";
+  }
   if (v.vh <= DOCK_LANDSCAPE_MAX_H && v.vw <= DOCK_LANDSCAPE_MAX_W) return "strip";
   return "off";
 }

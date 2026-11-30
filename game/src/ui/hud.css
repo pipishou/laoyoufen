@@ -48,11 +48,12 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* 1024×768 固定舞台：内部一律按 1024 坐标排，Canvas 是 512 逻辑像素 ×2 */
+/* 舞台尺寸由 viewport.ts 写进 --stage-w / --stage-h（批 BR′）：
+   横屏 1024×768，手机竖屏 576×1024。内部一切坐标仍按这两个数排。 */
 #stage {
   position: relative;
-  width: 1024px;
-  height: 768px;
+  width: var(--stage-w, 1024px);
+  height: var(--stage-h, 768px);
   overflow: hidden;
   background: var(--paper);
   box-shadow: 0 0 0 3px var(--ink);
@@ -63,10 +64,13 @@ body {
   inset: 0;
 }
 
+/* Canvas 是 512×384 逻辑像素（world.ts 的 VIEW_W/VIEW_H），CSS 固定按 4:3 放大：
+   横屏 1024×768（×2），竖屏 576×432（×1.125）。竖屏时舞台更高，
+   多出来的高度留给纵向重排的 HUD（hud.responsive.css 的 [data-stage="portrait"] 段）。 */
 #game canvas {
   display: block;
-  width: 1024px !important;
-  height: 768px !important;
+  width: var(--stage-w, 1024px) !important;
+  height: calc(var(--stage-w, 1024px) * 0.75) !important;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }

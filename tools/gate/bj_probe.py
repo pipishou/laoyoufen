@@ -254,11 +254,14 @@ def main() -> int:
         checks["body_no_scroll"] = root_vars["bodyOverflow"] == "hidden" and \
             root_vars["htmlOverflow"] == "hidden"
 
-        # 竖屏那枚一键横屏按钮
+        # 「点我一键横屏」已于批 BR′ 退役（解 P577）：竖屏有了自己的 576×1024
+        # 舞台，铺满整屏，没有再劝人转屏的理由；而它那条 `translateY(-8%)`
+        # 会把新舞台顶出屏幕 53px。所以竖屏判「必须没有它」。
         rot = page.evaluate(MEASURE, ".rotatehint")
         detail["rotatehint_portrait"] = rot
-        checks["portrait_rotatehint_visible"] = bool(rot and rot["visible"])
-        checks["portrait_rotatehint_44"] = bool(rot and rot["h"] >= 44)
+        checks["portrait_rotatehint_retired"] = rot is None
+        checks["portrait_no_hint_rotate_class"] = page.evaluate(
+            "() => !document.body.classList.contains('hint-rotate')")
 
         # 建店卡那一屏：开张营业按钮
         sbtn = page.evaluate(MEASURE, ".sbtn.main")

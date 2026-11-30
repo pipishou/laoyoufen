@@ -133,52 +133,20 @@ body {
   }
 }
 
-/* ---------- 竖屏时那枚「点我一键横屏」按钮（P550） ----------
-   由 viewport.ts 的 mountRotateHint() 插到 body 上，不在 #stage 里 ——
-   在里面会跟着 transform 一起缩，44px 又只剩 16px。
+/* ---------- 「点我一键横屏」已退役（批 BR′，解 P577） ----------
 
-   位置放**底部**：竖屏 360×640 实测舞台占 y=163..433（含上面那条 -8% 偏移），
-   按钮实测 y=586..630，两者不相交。以前那条假提示钉在底部
-   却盖着画面中心，正好压在配菜格与灶台上 —— 换个位置就解决了。
+   这一块原本是三个东西：`.rotatehint` 按钮本身、`body.hint-rotate #stage`
+   那条 `translateY(-8%)` 让位、以及底栏出现时的两条豁免。
 
-   z-index 故意低于建店浮层（.setup 是 10000）：建店/日结这些是普通表单，
-   竖屏本来就看得清，不需要劝横屏；按钮掉到浮层后面等于自动隐身，
-   不用 JS 同步状态，也不会挡住主按钮。 */
-.rotatehint {
-  position: fixed;
-  left: 50%;
-  bottom: calc(10px + var(--safe-bottom));
-  transform: translateX(-50%);
-  z-index: 9999;
-  min-height: 44px;
-  min-width: 140px;
-  padding: 8px 18px;
-  font-family: inherit;
-  font-size: 14px;
-  letter-spacing: 1px;
-  color: var(--ink);
-  background: var(--mustard);
-  border: 3px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  cursor: pointer;
-}
+   批 BR′ 之后手机竖屏换成了自己的 576×1024 竖版舞台（375 宽下 scale 0.651，
+   舞台铺满 375×667 整屏），原来「劝人转横屏」的理由没了；而那条 -8% 位移
+   反而把舞台顶出屏幕 53px（实测 `getBoundingClientRect().y = -53`）。
+   于是 `viewport.ts` 不再置 `body.hint-rotate`，这里的样式一并删干净 ——
+   留着死规则只会让下一次改动的人以为还有人在用它。
 
-.rotatehint[hidden] {
-  display: none;
-}
-
-.rotatehint:active {
-  transform: translateX(-50%) translate(2px, 2px);
-  box-shadow: none;
-}
-
-/* 竖屏：舞台往上挪 8%，把下面那条黑边让宽一点 ——
-   「点我一键横屏」钉在底部（bottom:10px，44 高），挪过之后两者离得更远。
-   这条偏移是上一版为躲假提示加的，删掉它画面会位移 1px、帧差基准要重存；
-   而它带来的效果（底部黑边更宽）恰好是这版需要的，所以留着。 */
-body.hint-rotate #stage {
-  transform: scale(var(--stage-scale)) translateY(-8%);
-}
+   帧差门跑的是桌面语义（没有 `pointer: coarse`、mode 也不是 phone），
+   从来碰不到这三条，所以删掉不用重存基准。
+   详见 `docs/竖屏舞台与HTTPS-BR′-2026-11-30.md`。 */
 
 
 /* ---------- 批 BP′：三形态 ----------
@@ -206,7 +174,7 @@ body.hint-rotate #stage {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 9000; /* 低于 .setup(10000) 与 .rotatehint(9999)，高于舞台内的一切 */
+    z-index: 9000; /* 低于 .setup(10000)，高于舞台内的一切 */
     padding: 6px calc(8px + var(--safe-right)) calc(6px + var(--safe-bottom))
       calc(8px + var(--safe-left));
     background: var(--paper);
@@ -431,24 +399,277 @@ body.hint-rotate #stage {
 @media (pointer: coarse) {
   /* 舞台让位：body 是 flex + align-items:center，加多少下内边距，舞台就往上抬多少。
      只贴底框不动舞台，实测压住舞台底部 6px（正是「存档 / 接续码」那两行字的下缘）。
-     用 padding 而不是给 #stage 再加位移：body.hint-rotate 那条已经有 translateY(-8%)，
-     两条 transform 叠在一起会让阶差算不清，也就不用重存帧差基准。 */
+     批 BR′ 把 `body.hint-rotate` 那条 translateY(-8%) 删掉了，这里现在只跟 padding
+     打交道，不会再和别的 transform 叠在一起。 */
   body.has-dock {
     padding-bottom: var(--dock-h, 0px);
   }
+}
+/* ================= 竖屏舞台：纵向重排（批 BR′，解 P577） =================
 
-  /* 底栏一出现，`body.hint-rotate` 那条 translateY(-8%) 就该停用 ——
-     它当初存在的唯一理由是「底部黑边太窄，横屏按钮要挤一块地方」，
-     现在底栏已经把下面让出来了，再往上顶就变成上半屏黑边多、下半屏少。
-     帧差门跑的是桌面语义（没有 pointer:coarse），碰不到这条，基准不用重存。 */
-  body.has-dock.hint-rotate #stage {
-    transform: scale(var(--stage-scale));
-  }
+   从批 BR′ 起，手机竖屏不再缩 1024×768 的横版舞台，而是换成一块
+   576×1024 的竖版舞台（`viewport.ts` 的 `stageKindFor()` / `stageSizeOf()`，
+   尺寸由它写进 `--stage-w` / `--stage-h`）。
 
-  /* 「点我一键横屏」要抬到底栏之上，否则压在底栏第一行上。
-     抬多少不写死：底栏高度会随 [data-openpill] 那行文字长短变（222 ↔ 234），
-     由 phoneDock.ts 量完写进 --dock-h。 */
-  body.has-dock .rotatehint {
-    bottom: calc(var(--dock-h, 168px) + 10px + var(--safe-bottom));
-  }
+   375×667 下 scale = 375/576 = **0.6510** —— 宽度先撞墙，正好铺满整屏，
+   舞台占屏从批 BP′ 的 42.1% 变成 **100%**（667 高全用上，左右各 0 黑边）。
+
+   于是 44 真实像素 = 44 / 0.6510 = 67.6 **舞台像素**，正好是 `--tap-min`
+   （`44px / var(--stage-scale)`）。这块舞台上每一枚可点控件都写
+   `min-height: var(--tap-min)`，不再是「44 舞台像素换算出 16 屏幕像素」。
+
+   **底栏（phoneDock）在竖屏退休**：它是为「舞台里塞不下 44」准备的临时办法
+   （批 BM′ 建、批 BP′ 扩三形态），现在舞台自己有纵向空间了，不需要把按钮
+   搬到 body 上。`dockModeFor()` 对手机竖屏返回 `off`，平板竖屏（768–1279）
+   仍然 `docked` —— 那档还缩的是横版舞台。
+
+   纵向预算（576×1024，单位舞台像素）：
+     0     .. 148   顶栏（三行：招牌+日期 / 五个指标 / 三枚操作按钮）
+     148   .. 580   画布（576×432，512×384 逻辑像素 ×1.125）
+     580   .. 664   现炒工序（左 280）+ 这一碗（右 280）
+     664   .. 784   候餐顾客
+     784   .. 872   浇头（一行横滚）
+     872   .. 1024  底栏（两行：六个页签 / 四档倍速 + 存档）
+   合计 1024，一格不剩 —— 所以竖屏不再显示「本月热潮」那块侧栏（P582）。
+*/
+
+html[data-stage="portrait"] #topbar {
+  width: 576px;
+  height: 148px;
+  padding: 4px 8px;
+  overflow: hidden;
+  /* 顶栏在竖屏改成 grid，三行写死 —— flex-wrap + order 撑杆那套在这里是靠不住的：
+     五枚 `.stat` 的 flex-basis 是 0，靠 flex-grow 才长开，而 wrap 的「行」是按
+     假设主尺寸算的，实测它们各自只拿到 50 舞台像素宽、还和第三行按钮叠在一起
+     （探针 `blocks_no_overlap` 与截图都看见了）。grid 里每一格的位置是显式写死的，
+     不存在「谁先算行高」这种先后关系。 */
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: 24px 48px 68px;
+  align-items: center;
+  gap: 0;
+}
+
+html[data-stage="portrait"] #topbar .logo {
+  grid-row: 1;
+  grid-column: 1 / span 2;
+  font-size: 13px;
+  padding: 4px 7px 3px;
+  max-width: 150px;
+  justify-self: start;
+}
+
+html[data-stage="portrait"] #topbar .date {
+  grid-row: 1;
+  grid-column: 3 / span 3;
+  font-size: 13px;
+  justify-self: end;
+}
+
+html[data-stage="portrait"] #topbar .date b {
+  font-size: 15px;
+}
+
+/* 一条满宽的零高撑杆在 grid 里没用，留着只会占掉一个格子 —— 直接收掉 */
+html[data-stage="portrait"] #topbar .spacer {
+  display: none;
+}
+
+/* 第二行：五个指标平分 —— 自动排进 5 个格子，每格 1fr */
+html[data-stage="portrait"] #topbar .stat {
+  grid-row: 2;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  font-size: 11px;
+  line-height: 1.15;
+}
+
+html[data-stage="portrait"] #topbar .stat .k {
+  font-size: 9px;
+}
+
+html[data-stage="portrait"] #topbar .stat .v {
+  font-size: 12px;
+}
+
+html[data-stage="portrait"] #topbar .bar-mini {
+  display: none;
+}
+
+/* 第三行：三枚操作按钮，68 舞台像素 = 44 屏幕像素 */
+html[data-stage="portrait"] #topbar .prefsbtn,
+html[data-stage="portrait"] #topbar .audio,
+html[data-stage="portrait"] #topbar .pill {
+  grid-row: 3;
+  min-height: var(--tap-min);
+  margin: 0;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+html[data-stage="portrait"] #topbar .prefsbtn {
+  grid-column: 1;
+}
+
+html[data-stage="portrait"] #topbar .audio {
+  grid-column: 2;
+}
+
+html[data-stage="portrait"] #topbar .pill {
+  grid-column: 3 / span 3;
+}
+
+/* 本月热潮那块侧栏：竖版舞台的纵向预算一格不剩（1024 = 148+432+84+120+84+152），
+   它在 4:3 里靠「左边一条 176 宽」占位，竖屏没有这条边可以站。
+   数据本身没丢：营收/目标在顶栏指标里，成就条在账本与设备页里都在。
+   记成 P582，下一批要么给它一个抽屉，要么并进「账本」页签。 */
+html[data-stage="portrait"] #left {
+  display: none;
+}
+
+/* ---------- 画布：顶栏之下，576×432 ---------- */
+html[data-stage="portrait"] #game {
+  top: 148px;
+  height: 432px;
+}
+
+/* ---------- 现炒工序 + 这一碗：并排两卡 ---------- */
+html[data-stage="portrait"] #cook {
+  left: 8px;
+  top: 580px;
+  width: 280px;
+  height: 84px;
+  padding: 0 0 4px;
+}
+
+html[data-stage="portrait"] #float {
+  left: 288px;
+  top: 580px;
+  width: 280px;
+  height: 84px;
+  padding: 5px 7px;
+  gap: 6px;
+}
+
+html[data-stage="portrait"] #float .t2 {
+  font-size: 9px;
+}
+
+/* ---------- 候餐顾客 ---------- */
+html[data-stage="portrait"] #right {
+  left: 8px;
+  right: 8px;
+  top: 664px;
+  width: auto;
+  height: 120px;
+  overflow: hidden;
+}
+
+html[data-stage="portrait"] #right .custlist {
+  max-height: 42px;
+  overflow-y: auto;
+}
+
+/* 产能那行（座位 · 出餐分/碗）在竖屏让位给顾客列表；设备页里有同一个数 */
+html[data-stage="portrait"] #right .caprow {
+  display: none;
+}
+
+/* ---------- 浇头：一行横滚，68 高 ---------- */
+html[data-stage="portrait"] #tray {
+  left: 8px;
+  right: 8px;
+  top: 788px;
+  bottom: auto;
+  height: 84px;
+  padding: 4px 6px 5px;
+  overflow: hidden;
+}
+
+html[data-stage="portrait"] #tray .trayttl {
+  font-size: 10px;
+  margin-bottom: 3px;
+}
+
+html[data-stage="portrait"] #tray .chips {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+html[data-stage="portrait"] #tray .chips::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-stage="portrait"] #tray .chip {
+  flex: 0 0 auto;
+  min-height: var(--tap-min);
+  font-size: 12px;
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+
+/* ---------- 底栏：两行 ---------- */
+html[data-stage="portrait"] #bottombar {
+  width: 576px;
+  height: 152px;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  overflow: hidden;
+}
+
+html[data-stage="portrait"] #bottombar .btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: var(--tap-min);
+  font-size: 12px;
+  letter-spacing: 1px;
+  gap: 2px;
+  padding: 4px 2px;
+}
+
+html[data-stage="portrait"] #bottombar .btn .ico {
+  width: 20px;
+  height: 20px;
+}
+
+/* 倍速那块：标题收掉，四个倍速按钮与存档码共用一行 */
+html[data-stage="portrait"] #bottombar .speedbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+}
+
+html[data-stage="portrait"] #bottombar .speedttl {
+  display: none;
+}
+
+html[data-stage="portrait"] #bottombar .speedbtns {
+  display: flex;
+  gap: 6px;
+}
+
+html[data-stage="portrait"] #bottombar .spd {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+html[data-stage="portrait"] #bottombar .status {
+  margin-left: auto;
+  font-size: 9px;
+  line-height: 1.4;
 }

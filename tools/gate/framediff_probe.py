@@ -108,6 +108,13 @@ PIN = r"""
   // 不清掉这一块里的价钱句每跑都不一样 —— 清空候选后它固定说「今天没有煮粉的来问工」。
   s.staff.candidates = [];
   s.shopName = "老友粉店";
+  // 接续码是由 playerId 派生的（`state.ts:770 makeConnectCode`），playerId 是开局
+  // 随机 UUID ⇒ 每跑都是新码，底栏那格每次都不一样。批 BR′ 换成 576×1024 竖版舞台后，
+  // 面板整元素截图第一次把底栏纳进镜头（旧基准 226×90 根本没截到它），于是 shop/375x667
+  // 每次差 (333,473)-(359,480) 那 6 个字符。跟 `staff.candidates` 同理：钉死它，
+  // 不拿 --allow 抹平 —— 那一格是**测试夹具**，不是画面的一部分。
+  s.playerId = "framediff-fixture-player";
+  s.connectCode = "TESTCD";
   return true;
 })()
 """
