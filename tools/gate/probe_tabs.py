@@ -10,8 +10,9 @@ panels 的 show() 只切 hidden、不重绘，所以这些页签应当是空的�
 import json
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = "http://127.0.0.1:4182/"
+URL = pw_url()
 OUT = "game/data/evidence/playtest-eval"
 
 

@@ -13,9 +13,10 @@ from probe_console import on_console, noisy, texts
 from probe_source import SIDE_DRINK_IDS, SIDE_TOP_IDS
 import os
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-URL = os.environ.get("PW_URL", "http://127.0.0.1:4173/")
+URL = pw_url()
 DEV_URL = URL + ("&" if "?" in URL else "?") + "dev=1"  # 出处（kairo）只在 ?dev=1 下渲染，见 ui/dev.ts
 SHOT_DIR = ROOT / "game" / "data" / "evidence" / "p41"
 SIDE_IDS = SIDE_TOP_IDS + SIDE_DRINK_IDS

@@ -21,8 +21,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import pw_url
 
-URL = os.environ.get("REVIEW_URL", "http://127.0.0.1:4208/")
+URL = os.environ.get("REVIEW_URL") or pw_url()
 OUT = Path("game/data/evidence/review")
 OUT.mkdir(parents=True, exist_ok=True)
 

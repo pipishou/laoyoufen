@@ -17,8 +17,9 @@ import json
 import pathlib
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = "http://127.0.0.1:4201/"
+URL = pw_url()
 OUT = pathlib.Path("game/data/evidence/master")
 
 

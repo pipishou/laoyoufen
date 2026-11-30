@@ -9,8 +9,9 @@
 import json
 import sys
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = "http://127.0.0.1:4173/"
+URL = pw_url()
 OUT = {"posts": [], "console_errors": []}
 
 with sync_playwright() as pw:

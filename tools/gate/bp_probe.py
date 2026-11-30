@@ -40,10 +40,11 @@ import re
 import sys
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = os.environ.get("PW_URL", "http://localhost:4246/")
+URL = pw_url()
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "game", "data", "evidence", "bp-2026-11-30")
+OUT = os.path.join(ROOT, "game", "data", "evidence", "bp-2026-11-30", "bp_probe")
 os.makedirs(OUT, exist_ok=True)
 
 # 六类按钮各挑一个代表元素量。

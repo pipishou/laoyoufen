@@ -50,7 +50,7 @@ URL = f"https://{NAME}/laoyoufen/"
 # 所以这是「另一张证书 + 另一个 server 块」，必须单独验。
 IP_URL = os.environ.get("BR_IP_URL", "https://8.134.86.249/laoyoufen/")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "game", "data", "evidence", "br-2026-11-30")
+OUT = os.path.join(ROOT, "game", "data", "evidence", "br-2026-11-30", "br_probe")
 os.makedirs(OUT, exist_ok=True)
 
 # 页面里要拿的东西一次取回：协议 / 安全上下文 / SW / manifest 链接 / 两个 meta

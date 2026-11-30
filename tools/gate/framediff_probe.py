@@ -59,14 +59,21 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
+from datetime import datetime
 from pathlib import Path
 from typing import NamedTuple
 
+from build_stamp import read as read_stamp
+from build_stamp import words as stamp_words
+from probe_env import pw_url
+
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
-EVIDENCE = GAME / "data" / "evidence" / "framediff"
+EVIDENCE = GAME / "data" / "evidence" / "framediff" / "framediff_probe"
 BASELINE = EVIDENCE / "baseline"
+LAST_RUN = EVIDENCE / "last-run.json"
 
 # 三个视口：手机、平板、桌面。与 eye_gate 的取法一致，便于两把尺子对得上。
 VIEWPORTS = [(375, 667), (768, 1024), (1440, 900)]
@@ -515,13 +522,64 @@ def diff(now: Path, base: Path, boxes: list[tuple[int, int, int, int]]):
     }
 
 
+def state_redness(report: dict) -> dict:
+    """把报告折成「每个状态有几张视口全红」（批 BT′ / P442）。
+
+    「全红」= 这张图的所有变化像素都在允许框**外面**且总变化 > 0 —— 那不是「改了几个字」，
+    那是「整张图对不上」，最可能的原因是基准已经过期（例如舞台比例改了、基准还是旧的）。
+    """
+    out: dict = {}
+    for name, r in report.get("shots", {}).items():
+        state = name.split("/")[0]
+        slot = out.setdefault(state, {"viewports": 0, "fully_red": 0, "red": 0})
+        slot["viewports"] += 1
+        if r.get("size_mismatch"):
+            slot["fully_red"] += 1
+            slot["red"] += 1
+            continue
+        total = r.get("total") or 0
+        outside = r.get("outside") or 0
+        if outside > 0:
+            slot["red"] += 1
+        if total > 0 and outside == total:
+            slot["fully_red"] += 1
+    return out
+
+
+def stale_states(now: dict, prev: dict) -> list:
+    """连续两次都「所有视口全红」的状态 —— 基准可能该重存了（P442）。
+
+    只提醒、不改判定：红还是红，判定权在 `--allow` 与重存基准这两步人手里。
+    """
+    out = []
+    for state, info in now.items():
+        p = prev.get(state) or {}
+        if not p.get("viewports") or not info.get("viewports"):
+            continue
+        if info["fully_red"] == info["viewports"] and p.get("fully_red") == p.get("viewports"):
+            out.append(state)
+    return out
+
+
+def load_last_run() -> dict:
+    try:
+        return json.loads(LAST_RUN.read_text(encoding="utf-8")).get("states", {})
+    except Exception:  # noqa: BLE001 —— 第一次跑没有这份文件
+        return {}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://localhost:4246/")
+    ap.add_argument("--url", default=pw_url())
     ap.add_argument("--save-baseline", action="store_true", help="把这次截图存成基准（改了外观且确认没问题时才用）")
     ap.add_argument("--allow", action="append", default=[], help='允许变化的矩形："x,y,w,h"（CSS 像素），可重复')
     ap.add_argument("--only", action="append", default=[], help="只跑这些状态（可重复），默认全跑")
     args = ap.parse_args()
+
+    # 批 BT′ / P527：两个窗口共享一个 game/dist，先报清「这次比的是哪一份包」。
+    stamp = read_stamp()
+    print(f"[framediff] 包：{stamp_words(stamp)}")
+    print(f"[framediff] 目标：{args.url}")
 
     boxes: list[tuple[int, int, int, int]] = []
     for spec in args.allow:
@@ -571,6 +629,28 @@ def main() -> int:
     print(f"[framediff] PIN 逐格对上（{len(pin_rows)} 行 = 状态 × 视口，setup 那格 skipped）")
 
     if args.save_baseline:
+        # 批 BT′ / P525：重存基准是**不可挽回**的一步（老基准一删，「昨天什么样」就没了），
+        # 所以先把它整套挪到 baseline.prev.<时间戳>/，再把「谁在这一步覆盖了谁」写在台面上。
+        if BASELINE.exists():
+            try:
+                old_owner = json.loads((BASELINE / "owner.json").read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001 —— 老基准没有 owner.json 是常态
+                old_owner = {}
+            prev = EVIDENCE / ("baseline.prev." + datetime.now().strftime("%Y%m%d%H%M%S"))
+            shutil.move(str(BASELINE), str(prev))
+            who = old_owner.get("cwd") or "（没写 owner.json 的旧基准）"
+            print(f"[framediff] 旧基准已挪走 → {prev.name}")
+            print(f"[framediff]   上一份是 {who} 在 {old_owner.get('at', '?')} 存的；要退回去：")
+            print(f"[framediff]   rm -rf {BASELINE} && mv {prev} {BASELINE}")
+        BASELINE.mkdir(parents=True, exist_ok=True)
+        owner = {
+            "at": datetime.now().isoformat(timespec="seconds"),
+            "cwd": os.getcwd(),
+            "url": args.url,
+            "states": [s.name for s in states],
+            "build": stamp,
+        }
+        (BASELINE / "owner.json").write_text(json.dumps(owner, ensure_ascii=False, indent=1), encoding="utf-8")
         for st in states:
             src = shots / st.name
             dst = BASELINE / st.name
@@ -618,7 +698,30 @@ def main() -> int:
             print(f"  {mark} {name}: 允许外变化 {r['outside']} px · 总变化 {r['total']} px · 边界 {r['bbox']}")
 
     report["failed"] = failed
+    report["build"] = stamp
+
+    # 批 BT′ / P442：把「这次每个状态红了几张」留下来，下一次跑才有东西可对照。
+    # 连续两次「所有视口全红」= 整张图对不上，最可能是基准过期（不是这次改坏了），
+    # 这时给出**一步到位**的提示，而不是让人自己去猜该不该重存基准。
+    now_red = state_redness(report)
+    prev_red = load_last_run()
+    stale = stale_states(now_red, prev_red)
+    report["states_redness"] = now_red
+    report["stale"] = stale
+    LAST_RUN.parent.mkdir(parents=True, exist_ok=True)
+    LAST_RUN.write_text(
+        json.dumps(
+            {"at": datetime.now().isoformat(timespec="seconds"), "url": args.url, "states": now_red},
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
     (EVIDENCE / "framediff-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    if stale:
+        print(f"[framediff] 注意：{', '.join(stale)} 连续两次「所有视口全红」—— 基准可能过期了。")
+        print("[framediff]   先确认是基准旧了还是这次改坏了；确认是基准旧了才重存：")
+        print(f"[framediff]   python -X utf8 tools/gate/framediff_probe.py --url {args.url} --only {stale[0]} --save-baseline")
     if failed:
         print(f"[framediff] 不通过：{', '.join(failed)} —— 要么把变化圈进 --allow，要么确认后重存基准")
         return 1

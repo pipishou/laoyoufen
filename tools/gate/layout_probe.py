@@ -22,12 +22,31 @@ from __future__ import annotations
 
 import json
 import os
+import re
+from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import pw_url
 
-URL = os.environ.get("PW_URL", "http://127.0.0.1:4215/")
-OUT = "game/data/evidence/layout10"
+URL = pw_url()
+OUT = "game/data/evidence/layout10/layout_probe"
+ROOT = Path(__file__).resolve().parents[2]
+SLOTS_TS = ROOT / "game" / "src" / "data" / "slots.ts"
+GRID_COLS = 12  # `.g96` = 12 列 × 8 行；格子的索引 = y * 12 + x
+
+
+def stove_table() -> list:
+    """从 `game/src/data/slots.ts` 读灶格坐标（批 BT′ / P498）。
+
+    读不到就返回空表 —— 空表会让下面的断言红，而不是悄悄跳过：位置这件事，
+    「没读到表」和「位置对」必须能区分开。
+    """
+    try:
+        src = SLOTS_TS.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    return [(int(x), int(y)) for x, y in re.findall(r'\{\s*kind:\s*"stove",\s*x:\s*(\d+),\s*y:\s*(\d+)\s*\}', src)]
 
 READ = """() => {
   const grid = document.querySelector('.g96');
@@ -36,6 +55,21 @@ READ = """() => {
   const hint = box ? (box.querySelector('.sechint')?.textContent || '').replace(/\\s+/g, ' ').trim() : '';
   const cells = grid ? [...grid.querySelectorAll('.gc')] : [];
   const on = cells.filter((c) => c.classList.contains('on'));
+  // 批 BT′ / P498：灶格的**位置**（不只是数量）。坐标相对格子框，用来对 `data/slots.ts` 的
+  // `BASE_SLOTS`（灶在后墙 y=0、x=0/2/4/6/8/10）。数量对、位置错，就是「图上顺手画的」而不是「照表画的」。
+  const gbox = grid ? grid.getBoundingClientRect() : null;
+  const stoveAt = gbox
+    ? cells
+        .filter((c) => c.classList.contains('on') && c.classList.contains('stove'))
+        .map((c) => {
+          const r = c.getBoundingClientRect();
+          return {
+            idx: cells.indexOf(c),
+            x: Math.round(r.left - gbox.left),
+            y: Math.round(r.top - gbox.top),
+          };
+        })
+    : [];
   return {
     found: !!box,
     head,
@@ -45,6 +79,7 @@ READ = """() => {
     onTitles: on.map((c) => c.getAttribute('title') || ''),
     onKinds: on.map((c) => [...c.classList].filter((k) => k !== 'gc' && k !== 'on').join(',')),
     slotOnly: cells.filter((c) => c.classList.contains('slot')).length,
+    stoveAt,
     saveVersion: JSON.parse(localStorage.getItem('laoyou.save.v4') || '{}').saveVersion ?? -1,
   };
 }"""
@@ -133,6 +168,20 @@ def main() -> int:
         golden = page.evaluate(READ)
         checks["stove_six"] = sum(1 for t in golden["onTitles"] if t.startswith("灶")) == 6
         checks["stove_head_full"] = "炒锅 6/6" in golden["head"]
+
+        # 批 BT′ / P498：位置也要对上表 —— 数量对而位置错，说明格子是「顺手画的」，
+        # 哪天表里挪了一格，图会悄悄跟着错而不报。
+        table = stove_table()
+        checks["stove_table_read"] = len(table) == 6
+        checks["stove_positions_match_table"] = [c["idx"] for c in golden["stoveAt"]] == [
+            y * GRID_COLS + x for x, y in table
+        ]
+        xs = [c["x"] for c in golden["stoveAt"]]
+        ys = {c["y"] for c in golden["stoveAt"]}
+        checks["stove_positions_in_one_row"] = len(ys) == 1
+        checks["stove_positions_even"] = len(xs) >= 2 and all(
+            xs[i + 1] > xs[i] and abs((xs[i + 1] - xs[i]) - (xs[1] - xs[0])) <= 1 for i in range(len(xs) - 1)
+        )
         page.screenshot(path=f"{OUT}/03-layout-golden.png")
 
         page.evaluate(SET, {"style": "yeshi"})
@@ -154,6 +203,7 @@ def main() -> int:
     print("BASE:", json.dumps({k: base[k] for k in ("head", "hint", "total", "on", "slotOnly")}, ensure_ascii=False))
     print("AFTER:", json.dumps({k: after[k] for k in ("head", "on")}, ensure_ascii=False))
     print("STOVE:", json.dumps({k: stove[k] for k in ("head", "on", "onTitles")}, ensure_ascii=False))
+    print("STOVE_AT:", json.dumps(golden["stoveAt"], ensure_ascii=False), "TABLE:", table)
     print("CHECKS:", json.dumps(checks, ensure_ascii=False))
     print("CONSOLE:", noisy[:5])
     print("ok:", ok)

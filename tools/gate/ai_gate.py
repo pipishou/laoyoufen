@@ -21,6 +21,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.sync_api import sync_playwright
+from probe_env import LOOPBACK
 
 GAME = os.path.join("game")
 OUT = os.path.join("game", "data", "evidence", "ai")
@@ -76,7 +77,7 @@ class FakeProxy(BaseHTTPRequestHandler):
 def port_open(port: int, timeout: float = 0.3) -> bool:
     with socket.socket() as s:
         s.settimeout(timeout)
-        return s.connect_ex(("127.0.0.1", port)) == 0
+        return s.connect_ex((LOOPBACK, port)) == 0
 
 
 def wait_port(port: int, seconds: float = 40) -> bool:
@@ -105,7 +106,7 @@ def build(line_url: str) -> None:
 
 def start_preview():
     proc = subprocess.Popen(
-        ["npx.cmd", "vite", "preview", "--port", str(PORT), "--strictPort", "--host", "127.0.0.1"],
+        ["npx.cmd", "vite", "preview", "--port", str(PORT), "--strictPort", "--host", LOOPBACK],
         cwd=GAME,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -158,7 +159,7 @@ def run_stage(name: str, line_url: str, expect: str) -> dict:
             browser = pw.chromium.launch(channel="msedge", headless=True)
             page = browser.new_page(viewport={"width": 1440, "height": 900})
             page.on("pageerror", lambda e: errors.append(f"{type(e).__name__}: {e}"))
-            page.goto(f"http://127.0.0.1:{PORT}/", wait_until="load")
+            page.goto(f"http://{LOOPBACK}:{PORT}/", wait_until="load")
             page.wait_for_timeout(1200)
             enter_shop(page)
             panel = read_panel(page)
@@ -261,16 +262,16 @@ def main() -> int:
     report: dict = {"ok": False, "stages": []}
 
     # ① offline：代理根本连不上（高位端口，避开浏览器屏蔽的 9 号端口）
-    report["stages"].append(run_stage("01-offline", "http://127.0.0.1:45999/line", "local"))
+    report["stages"].append(run_stage("01-offline", "http://localhost:45999/line", "local"))
 
     # ②/③ 起假代理
-    proxy = ThreadingHTTPServer(("127.0.0.1", FAKE_PORT), FakeProxy)
+    proxy = ThreadingHTTPServer((LOOPBACK, FAKE_PORT), FakeProxy)
     threading.Thread(target=proxy.serve_forever, daemon=True).start()
     try:
         FakeProxy.mode = "online"
-        report["stages"].append(run_stage("02-online", f"http://127.0.0.1:{FAKE_PORT}/line", "remote"))
+        report["stages"].append(run_stage("02-online", f"http://{LOOPBACK}:{FAKE_PORT}/line", "remote"))
         FakeProxy.mode = "digits"
-        report["stages"].append(run_stage("03-digits", f"http://127.0.0.1:{FAKE_PORT}/line", "digits"))
+        report["stages"].append(run_stage("03-digits", f"http://{LOOPBACK}:{FAKE_PORT}/line", "digits"))
     finally:
         proxy.shutdown()
 

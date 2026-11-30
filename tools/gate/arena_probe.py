@@ -12,8 +12,9 @@ import pathlib
 import sys
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = "http://127.0.0.1:4187/"
+URL = pw_url()
 OUT = pathlib.Path("game/data/evidence/m4")
 OUT.mkdir(parents=True, exist_ok=True)
 

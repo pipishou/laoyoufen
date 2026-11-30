@@ -14,8 +14,9 @@ import json
 import sys
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = "http://127.0.0.1:4204/"
+URL = pw_url()
 OUT = "game/data/evidence/loss"
 
 READ = """() => {

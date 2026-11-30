@@ -17,8 +17,9 @@ import os
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import pw_url
 
-URL = "http://127.0.0.1:4205/"
+URL = pw_url()
 OUT = "game/data/evidence/tier"
 
 READ = """() => {

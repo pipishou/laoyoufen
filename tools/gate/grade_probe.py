@@ -18,8 +18,9 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from probe_env import pw_url
 
-URL = os.environ.get("GRADE_URL", "http://127.0.0.1:4200/")
+URL = os.environ.get("GRADE_URL") or pw_url()
 OUT = Path("game/data/evidence/a5")
 OUT.mkdir(parents=True, exist_ok=True)
 

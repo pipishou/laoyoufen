@@ -12,8 +12,9 @@ import sys
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
+from probe_env import pw_url
 
-URL = os.environ.get("PW_URL", "http://localhost:4244/")
+URL = pw_url()
 OUT = os.path.join(
     "D:", os.sep, "项目", "REA", "REA", "重构", "老友粉店", "game", "data", "evidence", "accept"
 )

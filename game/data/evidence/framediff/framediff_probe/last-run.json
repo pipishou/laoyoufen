@@ -1,0 +1,36 @@
+{
+ "at": "2026-11-30T15:30:14",
+ "url": "http://localhost:4247/",
+ "states": {
+  "setup": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "shop": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe-price": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe-score": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  }
+ }
+}
