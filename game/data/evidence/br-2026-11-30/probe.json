@@ -13,7 +13,7 @@
     "theme_color": true,
     "apple_touch_icon_https": true,
     "no_pageerror": true,
-    "ip_cert_or_gap": false
+    "ip_cert_or_gap": true
   },
   "notes": {
     "no_cert_warning": "goto 成功（证书被信任）",
@@ -29,7 +29,7 @@
     "theme_color": "theme-color=#2f2118",
     "apple_touch_icon_https": "href=https://8-134-86-249.sslip.io/laoyoufen/icons/icon-192.png · status=200",
     "no_pageerror": "0 条 pageerror",
-    "ip_cert_or_gap": "curl 200 · 浏览器 http://8.134.86.249/laoyoufen/ · goto_err=无"
+    "ip_cert_or_gap": "curl 200 · 浏览器也进去了（未跳过证书校验）· title='老友粉店' · https://8.134.86.249/laoyoufen/"
   },
   "skipped": {},
   "page_errors": []
