@@ -53,6 +53,11 @@ print("  prefers-reduced-motion", css_all.count("prefers-reduced-motion"))
 print("  steps( 硬切帧", css_all.count("steps("))
 
 print("\n== 5. 面板与页签 ==")
-pn = io.open(UI / "panels.ts", encoding="utf-8").read()
+# 批 BV′ 把 panels.ts 拆成 panels.ts（装配）+ panels/*.ts（七个页签）之后，
+# 只读 panels.ts 会让下面三条**静默归零**（本次实测 sechd 62→0、icon( 58→0、data-act 50→0）。
+# 归零不是「变好了」，是「看不见了」——必须连拆出来的目录一起读。
+PN_FILES = [UI / "panels.ts"] + sorted((UI / "panels").glob("*.ts")) if (UI / "panels").is_dir() else [UI / "panels.ts"]
+pn = "".join(io.open(p, encoding="utf-8").read() for p in PN_FILES)
+print("  读数来源", len(PN_FILES), "个文件", [p.name for p in PN_FILES])
 print("  sechd 段数", pn.count('class="sechd'), "| icon( 调用", pn.count("icon("))
 print("  data-act 种类", len(set(re.findall(r'data-act="([a-z]+)"', pn))))

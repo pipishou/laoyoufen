@@ -1,0 +1,352 @@
+{
+ "landscape-phone": {
+  "scale": 0.4883,
+  "count": 123,
+  "min": 9.77,
+  "median": 9.77,
+  "lowCount": 123,
+  "low": [
+   {
+    "path": ".logo/div",
+    "text": "水街老友粉店",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".date/div",
+    "text": "第",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": "/b",
+    "text": "1",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".date/div",
+    "text": "年 ·",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": "/b",
+    "text": "1",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".date/div",
+    "text": "月 ·",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": "/b",
+    "text": "1",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".date/div",
+    "text": "日",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".clock/span",
+    "text": "06:04",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".k/span",
+    "text": "现金",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".v/span",
+    "text": "¥15,000",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".k/span",
+    "text": "评价",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".stars/span",
+    "text": "★★★☆☆",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".v/span",
+    "text": "3.0",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".k/span",
+    "text": "今日客流",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".v.bump/span",
+    "text": "0",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".k/span",
+    "text": "/200",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".k/span",
+    "text": "常客",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".v/span",
+    "text": "0",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".k/span",
+    "text": "喜好",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".v/span",
+    "text": "0/72",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".k/span",
+    "text": "员工",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".v/span",
+    "text": "0",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".prefsbtn/button",
+    "text": "设置",
+    "stagePx": 20,
+    "real": 9.77
+   },
+   {
+    "path": ".audio/button",
+    "text": "音乐",
+    "stagePx": 20,
+    "real": 9.77
+   }
+  ]
+ },
+ "landscape-phone-wide": {
+  "scale": 0.5078,
+  "count": 123,
+  "min": 10.16,
+  "median": 10.16,
+  "lowCount": 123,
+  "low": [
+   {
+    "path": ".logo/div",
+    "text": "老友老友粉铺",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".date/div",
+    "text": "第",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": "/b",
+    "text": "1",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".date/div",
+    "text": "年 ·",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": "/b",
+    "text": "1",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".date/div",
+    "text": "月 ·",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": "/b",
+    "text": "1",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".date/div",
+    "text": "日",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".clock/span",
+    "text": "06:04",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".k/span",
+    "text": "现金",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".v/span",
+    "text": "¥15,000",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".k/span",
+    "text": "评价",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".stars/span",
+    "text": "★★★☆☆",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".v/span",
+    "text": "3.0",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".k/span",
+    "text": "今日客流",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".v.bump/span",
+    "text": "0",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".k/span",
+    "text": "/200",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".k/span",
+    "text": "常客",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".v/span",
+    "text": "0",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".k/span",
+    "text": "喜好",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".v/span",
+    "text": "0/72",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".k/span",
+    "text": "员工",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".v/span",
+    "text": "0",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".prefsbtn/button",
+    "text": "设置",
+    "stagePx": 20,
+    "real": 10.16
+   },
+   {
+    "path": ".audio/button",
+    "text": "音乐",
+    "stagePx": 20,
+    "real": 10.16
+   }
+  ]
+ },
+ "landscape-tablet": {
+  "scale": 1,
+  "count": 123,
+  "min": 13.5,
+  "median": 13.5,
+  "lowCount": 0,
+  "low": []
+ },
+ "portrait-tablet": {
+  "scale": 0.75,
+  "count": 126,
+  "min": 13.5,
+  "median": 13.5,
+  "lowCount": 0,
+  "low": []
+ },
+ "desktop": {
+  "scale": 1.1719,
+  "count": 127,
+  "min": 14.06,
+  "median": 14.06,
+  "lowCount": 0,
+  "low": []
+ },
+ "portrait-phone": {
+  "scale": 0.651,
+  "count": 97,
+  "min": 14,
+  "median": 14,
+  "lowCount": 0,
+  "low": []
+ }
+}
