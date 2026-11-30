@@ -1,0 +1,167 @@
+<section class="pane" data-pane="recipe">
+          <div class="rgrid">
+            <div class="rcol">
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-bowl"></use></svg>菜单 · 今天卖几款<span class="sechint" data-menusum=""> 1/1 款在架 · 累计卖出 0 碗</span></div>
+              <div class="menucards" data-menu=""><div class="dcard on editing">
+          <button type="button" class="dhead" data-act="pickdish" data-id="0">
+            <span class="nname">老友粉</span>
+            <b class="dprice">¥9</b>
+          </button>
+          <label class="drename" title="自己起个名，八个字以内；留空改回系统名"><span>叫</span><input type="text" maxlength="8" data-rename="1" value="老友粉"></label>
+          
+          <span class="dbase muted" title="这一款打底：骨汤 + 酸笋">骨汤+酸笋</span>
+          <span class="nfit">味道 68 · B · 还没开张</span>
+          <span class="ntier" title="四维九档：客人怎么评价这一碗">味 五 · 镬 七 · 饱 四 · 相 三</span>
+          <div class="dacts">
+            <button type="button" class="dbtn on" data-act="toggledish" data-id="0" disabled="">在架</button>
+            <button type="button" class="dbtn" data-act="sellrecipe" data-id="0" disabled="" title="转手给别人，换人情">转手</button>
+          </div>
+          <div class="macts"><span class="mlead" title="师傅定的方子一锅只能定一条，定了不能改">请师傅定</span><button type="button" class="mact" data-act="master" data-id="0|taste_set" disabled="" title="火候定死：这款的味道锁在今天这个分数，滑条再动也不影响它（要 人情 8）"><span class="mseal">火</span></button><button type="button" class="mact" data-act="master" data-id="0|cost_set" disabled="" title="料钱定死：这款每碗料钱 −8%（要 人情 12 · ¥200）"><span class="mseal">料</span></button><button type="button" class="mact" data-act="master" data-id="0|serve_set" disabled="" title="出碗定死：这款每锅出碗快 6%（要 人情 12 · ¥300）"><span class="mseal">碗</span></button><button type="button" class="mact" data-act="master" data-id="0|price_set" disabled="" title="售价顶住：这款卖贵两块钱也不容易被嫌（要 人情 10）"><span class="mseal">价</span></button></div>
+        </div><button type="button" class="dcard add" data-act="adddish" disabled="">菜单位满了（1/1）· 评到第 2 段再挂一款</button></div>
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-pot"></use></svg>汤底 · 骨汤打底，再加一味<span class="sechint" data-basesum="" title="番茄底还差 120 位、猪脚底还差 400 位"> 骨头汤 + 酸笋</span></div>
+              <div class="lmeta" data-broth="">骨头汤打底 · 吊骨汤 → 爆香 → 冲汤下粉</div>
+              <div class="bases" data-bases=""><button type="button" class="ncard bcard on" data-act="setbase" data-id="laoyou" title="老友粉的立身之本就在那一爆：酸笋、豆豉、蒜、辣椒下热油，再冲骨汤下粉。酸笋是标配，所以零偏移。">
+          <span class="nname">老友底</span>
+          <span class="btag">骨汤 + 酸笋</span>
+          <span class="nfit">汤底不动 · 料钱不动</span>
+          <span class="nline">吊好的骨汤，爆香时下酸笋、豆豉、蒜末与辣椒，冲汤就是这一锅</span>
+        </button><button type="button" class="ncard bcard locked" data-act="setbase" data-id="tomato" disabled="" title="南宁有些老店在骨汤之外再加番茄：多一道番茄要钱也要火候，换来的是开胃 —— 所以贵四毛、汤底分高三点。">
+          <span class="nname">番茄底</span>
+          <span class="btag">骨汤 + 番茄</span>
+          <span class="nfit">还差 120 位客人</span>
+          <span class="nline">骨汤照吊，番茄先炒到出沙再并进汤里，酸笋最后压一勺</span>
+        </button><button type="button" class="ncard bcard locked" data-act="setbase" data-id="piglioo" disabled="" title="有的店拿骨头汤加猪脚卤水吊底，胶质让汤「厚」；代价是猪脚钱比骨头贵，所以一碗多七毛、汤底分高五点。">
+          <span class="nname">猪脚底</span>
+          <span class="btag">骨汤 + 猪脚卤水</span>
+          <span class="nfit">还差 400 位客人</span>
+          <span class="nline">骨汤里再吊一锅猪脚卤水，汤面挂一层胶质，爆香照旧</span>
+        </button></div>
+              <div class="lmeta" data-basedelta="" hidden=""></div>
+              <div class="lmeta" data-stepheld="">爆香 1 口 2.2 分 · 吊骨汤 1 口 2.2 分 · 冲汤下粉 1 筒 1.6 分 —— 卡在「爆香」</div>
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-pan"></use></svg>汤底 · 8 参</div>
+              <div class="sliders" data-sliders="soup"><label class="sl"><span class="slk">酸笋发酵</span><input type="range" min="0" max="100" step="1" data-param="soup:0"><b data-slval="soup:0">40</b></label><label class="sl"><span class="slk">豆豉量</span><input type="range" min="0" max="100" step="1" data-param="soup:1"><b data-slval="soup:1">45</b></label><label class="sl"><span class="slk">猪骨浓度</span><input type="range" min="0" max="100" step="1" data-param="soup:2"><b data-slval="soup:2">55</b></label><label class="sl"><span class="slk">咸度</span><input type="range" min="0" max="100" step="1" data-param="soup:3"><b data-slval="soup:3">50</b></label><label class="sl"><span class="slk">鲜度</span><input type="range" min="0" max="100" step="1" data-param="soup:4"><b data-slval="soup:4">50</b></label><label class="sl"><span class="slk">辣度</span><input type="range" min="0" max="100" step="1" data-param="soup:5"><b data-slval="soup:5">45</b></label><label class="sl"><span class="slk">蒜香</span><input type="range" min="0" max="100" step="1" data-param="soup:6"><b data-slval="soup:6">40</b></label><label class="sl"><span class="slk">汤浊度</span><input type="range" min="0" max="100" step="1" data-param="soup:7"><b data-slval="soup:7">55</b></label></div>
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-pan"></use></svg>主料 · 这碗是什么肉<span class="sechint" data-mainsum=""> 碎肉 · 料钱 ¥4.8/碗 · 建议卖 ¥10</span></div>
+              <div class="mains" data-mains=""><button type="button" class="ncard mcard on" data-act="setmain" data-id="pork">
+          <span class="nname">碎肉</span>
+          <b class="ntag all">基础</b>
+          <span class="nfit">不额外花料钱 · 建议价照旧</span>
+          <span class="nline">老友粉的本分：碎肉、酸笋、豆豉一起下锅爆。</span>
+        </button><button type="button" class="ncard mcard locked" data-act="setmain" data-id="offal" disabled="">
+          <span class="nname">猪杂</span>
+          <b class="ntag hot">满意 +2</b>
+          <span class="nfit">还差 120 位客人</span>
+          <span class="nline">粉肠、猪肝、生肠，南宁人点得最多的一碗。</span>
+        </button><button type="button" class="ncard mcard locked" data-act="setmain" data-id="beef" disabled="">
+          <span class="nname">牛肉</span>
+          <b class="ntag hot">满意 +3</b>
+          <span class="nfit">还差 300 位客人</span>
+          <span class="nline">牛肉要逆纹切薄，烫七秒就起，老了就柴。</span>
+        </button><button type="button" class="ncard mcard locked" data-act="setmain" data-id="beefOffal" disabled="">
+          <span class="nname">牛杂</span>
+          <b class="ntag hot">满意 +3</b>
+          <span class="nfit">还差 500 位客人</span>
+          <span class="nline">牛肚、牛肠、牛百叶，锅要一直滚着。</span>
+        </button><button type="button" class="ncard mcard locked" data-act="setmain" data-id="trotter" disabled="">
+          <span class="nname">猪脚</span>
+          <b class="ntag hot">满意 +3</b>
+          <span class="nfit">还差 700 位客人</span>
+          <span class="nline">猪脚先炖到起胶，一碗汤都是黏的。</span>
+        </button><button type="button" class="ncard mcard locked" data-act="setmain" data-id="duck" disabled="">
+          <span class="nname">烧鸭</span>
+          <b class="ntag hot">满意 +3</b>
+          <span class="nfit">还差 900 位客人</span>
+          <span class="nline">隔壁烧腊档斩的，皮要脆，不能泡太久。</span>
+        </button><button type="button" class="ncard mcard locked" data-act="setmain" data-id="brisket" disabled="">
+          <span class="nname">牛腩</span>
+          <b class="ntag hot">满意 +4</b>
+          <span class="nfit">还差 1200 位客人</span>
+          <span class="nline">牛腩要炖两小时，越晚来越软。</span>
+        </button><button type="button" class="ncard mcard locked" data-act="setmain" data-id="threeFresh" disabled="">
+          <span class="nname">三鲜</span>
+          <b class="ntag hot">满意 +2</b>
+          <span class="nfit">还差 250 位客人</span>
+          <span class="nline">肉片、猪肝、粉肠各一点，什么都能尝到。</span>
+        </button><button type="button" class="ncard mcard locked" data-act="setmain" data-id="fish" disabled="">
+          <span class="nname">鱼片</span>
+          <b class="ntag hot">满意 +2</b>
+          <span class="nfit">还差 1500 位客人</span>
+          <span class="nline">鱼片要现片，烫到刚白就起，腥一点就毁一锅。</span>
+        </button><button type="button" class="ncard mcard" data-act="setmain" data-id="veg">
+          <span class="nname">素粉</span>
+          <b class="ntag all">基础</b>
+          <span class="nfit">料钱 −¥0.8 · 建议加价 −¥1</span>
+          <span class="nline">只有酸笋、豆豉、青菜，斋得干净。</span>
+        </button></div>
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-grade"></use></svg>份量 · 二两还是三两<span class="sechint" data-portionsum=""> 二两 · 成本 ¥4.8</span></div>
+              <div class="portions" data-portions=""><button type="button" class="pbtn on" data-act="setportion" data-id="2">
+        <b>二两</b><span>菜单价就是这个</span>
+      </button><button type="button" class="pbtn" data-act="setportion" data-id="3">
+        <b>三两</b><span>成本 +¥1.2 · 卖价 +¥2 · 出碗慢 10%</span>
+      </button></div>
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-bowl"></use></svg>粉型 · 卖哪种粉<span class="sechint" data-noodlesum=""> 切粉（宽扁） · 契合 100%</span></div>
+              <div class="noodles" data-noodles=""><button type="button" class="ncard on" data-act="setnoodle" data-id="flat">
+          <span class="nname">切粉（宽扁）</span>
+          <b class="ntag all">全年</b>
+          <span class="nfit">契合 <b>100%</b></span>
+          <span class="nline">宽扁的切粉，汤挂得住，这是老友粉的正统。</span>
+        </button><button type="button" class="ncard locked" data-act="setnoodle" data-id="round" disabled="">
+          <span class="nname">圆粉（细圆）</span>
+          <b class="ntag all">全年</b>
+          <span class="nfit">还差 60 位客人</span>
+          <span class="nline">细圆的粉，滑是滑，但吸汤少 —— 汤要够味才压得住。</span>
+        </button><button type="button" class="ncard locked" data-act="setnoodle" data-id="yifu" disabled="">
+          <span class="nname">伊面</span>
+          <b class="ntag all">全年</b>
+          <span class="nfit">还差 300 位客人</span>
+          <span class="nline">先炸后泡，一口汤全吸进去；汤薄了就寡得慌。</span>
+        </button><button type="button" class="ncard locked" data-act="setnoodle" data-id="wetchow" disabled="">
+          <span class="nname">湿面（碱水）</span>
+          <b class="ntag all">全年</b>
+          <span class="nfit">还差 700 位客人</span>
+          <span class="nline">碱水味爽口，但压酸 —— 酸笋别下太狠。</span>
+        </button><button type="button" class="ncard locked" data-act="setnoodle" data-id="dry" disabled="">
+          <span class="nname">干捞老友粉</span>
+          <b class="ntag cold">反季 ×0.85</b>
+          <span class="nfit">还差 1200 位客人</span>
+          <span class="nline">南宁的夏天，粉过冷水捞起来，全靠豆豉辣椒提味。</span>
+        </button><button type="button" class="ncard locked" data-act="setnoodle" data-id="claypot" disabled="">
+          <span class="nname">砂锅老友粉</span>
+          <b class="ntag hot">当季 ×1.15</b>
+          <span class="nfit">还差 1800 位客人</span>
+          <span class="nline">冬天滚着上桌，汤浓蒜香，吃到最后一口还是烫的。</span>
+        </button></div>
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-pan"></use></svg>米粉 · 5 参</div>
+              <div class="sliders" data-sliders="noodle"><label class="sl"><span class="slk">米种陈度</span><input type="range" min="0" max="100" step="1" data-param="noodle:0"><b data-slval="noodle:0">50</b></label><label class="sl"><span class="slk">发酵酸度</span><input type="range" min="0" max="100" step="1" data-param="noodle:1"><b data-slval="noodle:1">40</b></label><label class="sl"><span class="slk">米香</span><input type="range" min="0" max="100" step="1" data-param="noodle:2"><b data-slval="noodle:2">55</b></label><label class="sl"><span class="slk">韧性</span><input type="range" min="0" max="100" step="1" data-param="noodle:3"><b data-slval="noodle:3">50</b></label><label class="sl"><span class="slk">汤水比</span><input type="range" min="20" max="50" step="1" data-param="noodle:4"><b data-slval="noodle:4">35</b></label></div>
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-bowl"></use></svg>进货 · 米与骨<span class="sechint" data-gradesum=""> 晚籼米 · 脊骨 · 料钱不动</span></div>
+              <div class="grades" data-grades=""><div class="grow"><span class="gk">米</span><button class="mbtn on" data-act="setrice" data-id="late" title="支链淀粉多，做出来的粉韧、不易断条，是鲜切粉最常用的一档；代价是出粉率低、米价高。｜出处：百家号《广西名小吃——生榨米粉制作工艺》"><b>晚籼米</b><i>料钱不动</i></button><button class="mbtn" data-act="setrice" data-id="early" title="直链淀粉高，出粉率高、便宜、成条好，但粉质硬、易回生，嗦起来少了那口软滑。｜出处：米粉加工原理与技术（直链/支链淀粉对米粉品质的影响）"><b>早籼米</b><i>每碗 −¥0.35 · 粉 -3</i></button><button class="mbtn" data-act="setrice" data-id="aged" title="放了一两年的老籼米，水分低、价最低，很多小店在用；断条多，口感也糙。｜出处：今日头条《做蒸米粉、肠粉选哪种大米？》"><b>陈米</b><i>每碗 −¥0.65 · 粉 -5</i></button></div><div class="grow"><span class="gk">骨</span><button class="mbtn on" data-act="setbone" data-id="spine" title="脊骨（脊椎骨）汤清甜、不腻，是本作的基础档 —— 价格与效果都取中间，其余两档围着它上下。｜出处：今日头条《深剖猪杂、猪骨，火锅、粉面汤底的制作工艺与配方》"><b>脊骨</b><i>料钱不动</i></button><button class="mbtn" data-act="setbone" data-id="tube" title="筒骨胶原多，熬足四个小时汤色奶白，是最讲究的一档；贵，而且浮油多、偏腻。｜出处：微信《非遗的味道 | 老友粉》"><b>筒骨</b><i>每碗 +¥0.50 · 汤 +3</i></button><button class="mbtn" data-act="setbone" data-id="head" title="头骨清甜、成本最低，开店的人天天算的就是这个账；缺点是骨油香不够，汤撑不起厚味。｜出处：今日头条《深剖猪杂、猪骨……》"><b>猪头骨</b><i>每碗 −¥0.35 · 汤 -2</i></button></div><div class="gnote">粉身软韧，断条少｜汤清、带甜</div></div>
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>招牌 · 门口立一块<span class="sechint" data-sigsum=""> 一块都没挂 · 3 块可选 · 三块合计约 21 碗</span></div>
+              <div class="lmeta" data-sigscope="">只算本店这一间，分店另算（分店的账在街面那边算）</div>
+              <div data-signature=""><div class="lrow" data-sig-row="chaofen">
+        <div class="lname">老友炒粉<span class="tag2" data-sig-tag="">第 8 段才做</span></div>
+        <div class="lmeta">镬气足、出锅快，专治「今天不想等」的人｜摊分约 6 碗（三块合计 21 碗） · 进店多 3% · 管一辈子｜评到第 8 段才能挂</div>
+        <div class="lbtns"><button type="button" data-act="opensig" data-id="chaofen" disabled="">段位不够</button></div>
+      </div><div class="lrow" data-sig-row="yajiao">
+        <div class="lname">酸笋鸭脚粉<span class="tag2" data-sig-tag="">第 9 段才做</span></div>
+        <div class="lmeta">酸得人记路，一条街只有你家做得出这个味｜摊分约 7 碗（三块合计 21 碗） · 进店多 4% · 管一辈子｜评到第 9 段才能挂</div>
+        <div class="lbtns"><button type="button" data-act="opensig" data-id="yajiao" disabled="">段位不够</button></div>
+      </div><div class="lrow" data-sig-row="niunan">
+        <div class="lname">牛腩粉<span class="tag2" data-sig-tag="">第 10 段才做</span></div>
+        <div class="lmeta">料重价实，中午肯专门绕路来的那批人认这个｜摊分约 8 碗（三块合计 21 碗） · 进店多 5% · 管一辈子｜评到第 10 段才能挂</div>
+        <div class="lbtns"><button type="button" data-act="opensig" data-id="niunan" disabled="">段位不够</button></div>
+      </div></div>
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-coin"></use></svg>售价 · 客单价</div>
+              <label class="sl"><span class="slk">每碗</span><input type="range" min="6" max="25" step="1" data-price=""><b data-pricev="">¥9</b></label>
+            </div>
+            <div class="rcol narrow">
+              <div class="sechd"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>实时评分</div>
+              <div class="dishname" data-dishname="">老友粉</div>
+              <div class="dishnote" data-dishnote="">酸笋够镬气 —— 锅气足，酸笋的酸是炒出来的，不是泡出来的。</div>
+              <div class="scorebig"><b data-scorebig="">68</b><span data-grade="" class="grade gB">B</span></div>
+              <div class="subs" data-sub-list=""><div class="subrow"><span>酸香</span><span class="sbar"><i class="soup" style="width:70%"></i></span><b>70</b></div><div class="subrow"><span>豆豉咸鲜</span><span class="sbar"><i class="soup" style="width:90%"></i></span><b>90</b></div><div class="subrow"><span>汤厚</span><span class="sbar"><i class="soup" style="width:30%"></i></span><b>30</b></div><div class="subrow"><span>咸度</span><span class="sbar"><i class="soup" style="width:90%"></i></span><b>90</b></div><div class="subrow"><span>鲜度</span><span class="sbar"><i class="soup" style="width:50%"></i></span><b>50</b></div><div class="subrow"><span>辣度</span><span class="sbar"><i class="soup" style="width:18%"></i></span><b>18</b></div><div class="subrow"><span>蒜香</span><span class="sbar"><i class="soup" style="width:40%"></i></span><b>40</b></div><div class="subrow"><span>发酵酸</span><span class="sbar"><i class="noodle" style="width:100%"></i></span><b>100</b></div><div class="subrow"><span>米香</span><span class="sbar"><i class="noodle" style="width:55%"></i></span><b>55</b></div><div class="subrow"><span>韧性</span><span class="sbar"><i class="noodle" style="width:50%"></i></span><b>50</b></div><div class="subrow"><span>汤水比</span><span class="sbar"><i class="noodle" style="width:100%"></i></span><b>100</b></div><div class="subrow"><span>粉宽</span><span class="sbar"><i class="noodle" style="width:100%"></i></span><b>100</b></div><div class="subrow"><span>粉型</span><span class="sbar"><i class="noodle" style="width:100%"></i></span><b>100</b></div></div>
+              <div class="econ2" data-econ2="">魅力 <b>30</b> · 性价比 <b>100</b><br>成本 ¥4.8 · 实收 ¥9 · 毛利 ¥4.2<br>建议卖 ¥10<br>门店吸引力 <b>66</b></div>
+              <div class="qbox" data-quality=""><div class="qhd">进货 · 平常货 · 料钱照旧<span class="sechint">档口送什么用什么，最省料钱</span></div><div class="qlist"><span class="qb on" data-act="quality" data-id="plain" title="档口送什么就用什么｜最省料钱的一档。酸笋是当天大桶里捞的，猪杂是拼盘的，处理得干净但不出彩。｜出处：蜗食记《南宁老友粉》">平常货<b>正在用</b></span><span class="qb" data-act="quality" data-id="good" title="清早自己去挑，不将就｜自己起早去市场挑：酸笋挑坛子清的，猪杂挑当天的。料钱接近翻倍，卖相与分量感明显起来。｜出处：百度百科《南宁老友粉》">靓货<i>料钱 ×1.8</i></span><span class="qb" data-act="quality" data-id="top" title="托熟人留的那一份｜托熟人从档口留头一份：粉肠要脆、猪肝要黄沙、酸笋要新坛。料钱接近三倍，但端出去那一碗不一样。｜出处：新华网《南宁老友粉：人因此味「粉」邕州》">头手货<i>料钱 ×2.6</i></span></div></div>
+              <div class="flavorbox" data-flavors=""><div class="flavhd"><svg class="ic" aria-hidden="true"><use href="#ic-pan"></use></svg>这锅的味道 · 没凑成（0/7）</div><div class="flavlist"><span class="flav" title="全年基本盘｜老友粉之所以叫老友，就是这三味在热油里爆出来的那股香。｜出处：南宁日报《把冬天酿成暖暖的甜》；《秋天的第一碗老友粉，还有驱寒的作用？》">老友三味<i>还差酸笋、豆豉、酸辣椒</i></span><span class="flav" title="天热没胃口的时候｜南宁有些老店的老友粉底就是番茄配酸笋，酸甜开胃，夏天最好卖。｜出处：搜狐《南宁的人气砂锅粉……灵魂酸辣椒》；下厨房《猪杂老友粉》">番茄入汤<i>还差西红柿、酸笋、豆豉</i></span><span class="flav" title="早市与平价客｜豆芽是老友粉的标配底菜，猪杂粉尤其要有它压住油气。｜出处：《北山｜正宗老友粉，宠粉价⑦元》；下厨房《南宁老友粉》">豆芽垫底<i>还差豆芽、猪杂</i></span><span class="flav" title="晚市与宵夜，客人要重口｜老友猪杂粉就是猪肝、粉肠、瘦肉一起下，南宁人认这个料足。｜出处：《北山｜正宗老友粉，宠粉价⑦元》；下厨房《南宁老友粉》">猪杂三样<i>还差猪肝、猪粉肠、猪杂</i></span><span class="flav" title="下酒、宵夜、想吃脆口的｜这是南宁粉店的招牌写法：兴宁区解放路桂邕天福香老友粉店的招牌就叫「三大脆」，三件就是花肠、粉肠、猪肚。｜出处：《老友兴宁丨老友「三大脆」，带你体验味浓脆香老友粉！》；街街网《在兴宁，嗦老友，一口嗦进灵魂里！》；搜狐《这老友粉里的粉肠嘎吱脆，凭的就是三十年的真功夫》">老友三大脆<i>还差猪花肠、猪粉肠、猪肚</i></span><span class="flav" title="夏天 6–9 月，越热越好卖｜天热没人想喝滚汤，粉过冷水一捞，靠肉末跟豆豉把味提起来。｜出处：大众点评《南宁老友粉》；《秋天的第一碗老友粉……》">干捞肉末<i>还差碎肉</i></span><span class="flav" title="冬天 11–2 月，冷到发抖的日子｜南宁一入冬，砂锅粉就是刚需 —— 砂锅能保温，一碗吃到出汗。｜出处：今日头条《在南宁，每年入冬必吃的砂锅粉》；南国早报《10℃ 以下的冬天，南宁人都靠这些东西御寒》">砂锅猪杂<i>还差猪杂</i></span></div></div>
+              <div class="pairbox" data-pairs=""><div class="flavhd"><svg class="ic" aria-hidden="true"><use href="#ic-bowl"></use></svg>这一碗的搭配 · 凑成 0 / 20 搭<span class="sechint">还有 20 搭要换别的配料</span></div><div class="flavlist"><span class="flav"><i>这一碗还没凑成任何一搭</i></span></div></div>
+            </div>
+          </div>
+        </section>

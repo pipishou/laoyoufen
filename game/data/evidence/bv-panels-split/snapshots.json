@@ -1,0 +1,59 @@
+{
+  "mode": "same save (localStorage laoyou.save.v4, phase=prep) -> byte-for-byte + sha256",
+  "baseline_build": "index-TgGVMk9-.js (worktree fork8-base @8f61285)",
+  "after_build": "index-BcG6FQGQ.js",
+  "tabs": {
+    "recipe": {
+      "sha256_before": "b1e34c2f6d59ff1f236240a5af8c0e1f7b41e353975c9a701cf43954ec35170d",
+      "sha256_after": "b1e34c2f6d59ff1f236240a5af8c0e1f7b41e353975c9a701cf43954ec35170d",
+      "bytes_before": 24793,
+      "bytes_after": 24793,
+      "equal": true
+    },
+    "staff": {
+      "sha256_before": "2f9250b21de15fe27a476d085c41fd0009d7e8a61314f49837a9ae0938063ec8",
+      "sha256_after": "2f9250b21de15fe27a476d085c41fd0009d7e8a61314f49837a9ae0938063ec8",
+      "bytes_before": 1971,
+      "bytes_after": 1971,
+      "equal": true
+    },
+    "shop": {
+      "sha256_before": "d0c536c76cd15c3dcab846bcaae164ec69efaa01ed2332335d2815b530be27b1",
+      "sha256_after": "d0c536c76cd15c3dcab846bcaae164ec69efaa01ed2332335d2815b530be27b1",
+      "bytes_before": 105808,
+      "bytes_after": 105808,
+      "equal": true
+    },
+    "perk": {
+      "sha256_before": "dc598672998b061e3dc1d6388928a0580a031270121a11a1822584e4703f0e7e",
+      "sha256_after": "dc598672998b061e3dc1d6388928a0580a031270121a11a1822584e4703f0e7e",
+      "bytes_before": 87,
+      "bytes_after": 87,
+      "equal": true
+    },
+    "contest": {
+      "sha256_before": "f95aea61098c6957cf59b601d8f72cc791f3ff1f5bd49e3ea57a25bed6682c5a",
+      "sha256_after": "f95aea61098c6957cf59b601d8f72cc791f3ff1f5bd49e3ea57a25bed6682c5a",
+      "bytes_before": 17813,
+      "bytes_after": 17813,
+      "equal": true
+    },
+    "collection": {
+      "sha256_before": "c34da1be1018270c9aee0fe21aa94c3234aa64e090ad5ed7930712fdb73c2212",
+      "sha256_after": "c34da1be1018270c9aee0fe21aa94c3234aa64e090ad5ed7930712fdb73c2212",
+      "bytes_before": 28572,
+      "bytes_after": 28572,
+      "equal": true
+    },
+    "ledger": {
+      "sha256_before": "000b67e6205fee3e73db54c2b17bda0ec25acb525655aecdefbf1a9902194a9e",
+      "sha256_after": "000b67e6205fee3e73db54c2b17bda0ec25acb525655aecdefbf1a9902194a9e",
+      "bytes_before": 713,
+      "bytes_after": 713,
+      "equal": true
+    }
+  },
+  "equal_count": 7,
+  "total": 7,
+  "note_perk": "perk 页签在 HUD 里没有入口（hud.ts MENU_ITEMS 只有 6 项），两侧都是 87 B 空壳；它的零漂移靠整段搬运 + tsc，不靠快照。"
+}
