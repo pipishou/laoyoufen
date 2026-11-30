@@ -160,6 +160,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <div class="spacer"></div>
     <button type="button" class="prefsbtn" data-prefs title="设置：音乐、音效、音量、高对比、大字">设置</button>
     <button type="button" class="audio" data-audio title="背景音乐与音效">音乐</button>
+    <button type="button" class="morebtn" data-more title="本月热潮：营收与参考线、下一个成就">热潮</button>
     <button type="button" class="pill prep" data-openpill title="营业时间 06:00–14:00，开门后才开始走时间">● 开门营业</button>
   </div>
 
@@ -414,6 +415,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     cooknow: q("[data-cooknow]"),
     audio: q<HTMLButtonElement>("[data-audio]"),
     prefsbtn: q<HTMLButtonElement>("[data-prefs]"),
+    morebtn: q<HTMLButtonElement>("[data-more]"),
     clock: q("[data-clock]"),
     shopname: q("[data-shopname]"),
     openpill: q<HTMLButtonElement>("[data-openpill]"),
@@ -608,6 +610,32 @@ let lastMarketKey = "";
   el.openpill.addEventListener("click", () => {
     opts.onOpenShop?.();
   });
+
+  /**
+   * 本月热潮抽屉（批 BS′，解 P582）。
+   *
+   * 批 BR′ 给竖版舞台排纵向预算时一格不剩，就把 `#left` 整块 `display:none` 了，
+   * 玩家从此在竖屏上看不到「本月卖了多少 / 离参考线还差多少 / 下一个成就是什么」。
+   * 这里给顶栏第三行加一枚「热潮」，点开给 `body` 挂 `pd-more` 类，
+   * 由 hud.responsive.css 把 `#left` 变成压在现炒/候餐上的浮层卡（数据一条没删）。
+   *
+   * 收起只有一条路：**再点一次这枚键**。没做成假按钮压在卡片上 ——
+   * 竖屏顶栏与卡片之间没有安全距离，44px 的关闭键会盖住第一行数字。
+   */
+  const moreWrap = root.querySelector("[data-more]") as HTMLButtonElement | null;
+  if (moreWrap) {
+    const setMore = (on: boolean): void => {
+      document.body.classList.toggle("pd-more", on);
+      moreWrap.classList.toggle("on", on);
+      moreWrap.setAttribute("aria-expanded", on ? "true" : "false");
+    };
+    moreWrap.setAttribute("aria-expanded", "false");
+    moreWrap.addEventListener("click", () => setMore(!document.body.classList.contains("pd-more")));
+    // 退出竖版舞台时把这个类摘掉 —— 它是 body 上的，不会随 #hud 重建消失
+    window.addEventListener("resize", () => {
+      if (document.documentElement.dataset.stage !== "portrait") setMore(false);
+    });
+  }
 
   // 点一下排队里的人，他说一句（A12）：本地句立刻上屏，在线句随后替换
   el.custlist.addEventListener("click", (ev) => {

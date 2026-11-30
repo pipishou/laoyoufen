@@ -14,7 +14,7 @@ const STAGE_W = 1024;
 const STAGE_H = 768;
 
 /**
- * 竖屏专用舞台尺寸（批 BR′，解 P577）。
+ * 竖屏专用舞台尺寸（批 BR′，解 P577；批 BS′ 改成按视口比例，解 P586）。
  *
  * 为什么必须换尺寸：4:3 塞 9:16 是几何死局 —— 375 宽只能推出 375×281 的舞台，
  * 281/667 = 42%，而且 44 屏幕像素要 120 舞台像素，顶栏 52 高根本塞不下（P555 的根）。
@@ -23,9 +23,22 @@ const STAGE_H = 768;
  * 于是「把按钮搬到 body 上」那套临时办法在竖屏可以退休了。
  *
  * 为什么是 576 而不是 512：576/1024 = 9:16，与 375×667 同比例 ⇒ 零黑边。
+ *
+ * **批 BS′ 改成按视口比例算（解 P586）**：写死 1024 只在 9:16 的屏上贴边。
+ * 390×844（19.5:9，越来越常见）等比放大后高只有 693/844 = 82%，
+ * 剩下 151px 只能是黑边 —— 批 BR′ 当时把它记成「几何上限」，其实是**常量写死了**。
+ * 现在高度 = `576 × vh / vw`（向下取整，让宽度先撞墙、余量留在底部），
+ * 于是任何竖屏都贴边。上限夹在 9:21（`PORTRAIT_MAX_H`）：再细长的屏（带地址栏、
+ * 折叠屏展开）确实需要让一点黑边，否则画布会被挤成一条。
+ *
+ * 高度**不影响画布**：画布永远是 576×432（512×384 逻辑像素 ×1.125），
+ * 多出来的高度全部给 HUD 的纵向预算（见 hud.responsive.css 的 `--pd-*` 那组变量）。
  */
 const PORTRAIT_W = 576;
+/** 9:16，也就是 iPhone SE / 8 / 大部分安卓的基准比例 */
 const PORTRAIT_H = 1024;
+/** 9:21，iPhone 数字系列竖屏（含地址栏）那一档；再细长就让它黑边 */
+const PORTRAIT_MAX_H = 1344;
 
 export type ViewportMode = "desktop" | "tablet" | "phone";
 export type StageKind = "landscape" | "portrait";
@@ -59,9 +72,27 @@ export function stageKindFor(vw: number, vh: number): StageKind {
   return vh > vw && vw < 768 ? "portrait" : "landscape";
 }
 
-/** 某形态的舞台逻辑尺寸 */
-export function stageSizeOf(kind: StageKind): { w: number; h: number } {
-  return kind === "portrait" ? { w: PORTRAIT_W, h: PORTRAIT_H } : { w: STAGE_W, h: STAGE_H };
+/**
+ * 某形态的舞台逻辑尺寸。
+ *
+ * 竖屏按视口比例算（批 BS′，解 P586）：`w = 576` 固定，`h = 576 × vh / vw`。
+ * 这样宽度永远先撞墙、高度正好用满，任何竖屏都贴边，不再是「只有 9:16 才贴边」。
+ * 夹在 `[PORTRAIT_W, PORTRAIT_MAX_H]` —— 下限 576（1:1）防止算出比正方形还矮的舞台，
+ * 上限 9:21 防止折叠屏展开那档把画布挤成一条。
+ *
+ * **取整用 floor 不用 round**：375×667 算出来是 1024.512，round 会得到 1025，
+ * 舞台比视口高 1 逻辑像素 ⇒ `fitScale` 改成高度先撞墙、`390×844` 那档 scale 也从
+ * 390/576 掉到 844/1247（差 0.00026，肉眼看不见但单测会红，而且 375×667 的老截图会位移）。
+ * floor 之后 375×667 → 1024（与批 BR′ 写死的数一字不差）、390×844 → 1246。
+ *
+ * 不传 vw/vh（或传的是横屏数）时退回 576×1024，这样老单测与调用方不用改。
+ */
+export function stageSizeOf(kind: StageKind, vw = 0, vh = 0): { w: number; h: number } {
+  if (kind === "landscape") return { w: STAGE_W, h: STAGE_H };
+  const w = PORTRAIT_W;
+  if (vw <= 0 || vh <= vw) return { w, h: PORTRAIT_H };
+  const raw = Math.floor((PORTRAIT_W * vh) / vw);
+  return { w, h: Math.max(PORTRAIT_W, Math.min(raw, PORTRAIT_MAX_H)) };
 }
 
 /** 用 visualViewport 的尺寸（移动端地址栏收起时 innerHeight 会滞后） */
@@ -119,7 +150,8 @@ export function computeViewport(): ViewportInfo {
   const { vw, vh } = viewportSize();
   const { padX, padY } = bodyPadding();
   const stage = stageKindFor(vw, vh);
-  const { w, h } = stageSizeOf(stage);
+  // 竖屏的舞台高度是随视口算的（解 P586），所以这里必须把 vw/vh 传进去
+  const { w, h } = stageSizeOf(stage, vw, vh);
   return {
     scale: fitScale(vw, vh, padX, padY, w, h),
     mode: modeOf(vw),
@@ -208,6 +240,15 @@ export function initViewport(onChange?: (info: ViewportInfo) => void): () => voi
     root.style.setProperty("--stage-scale", info.scale.toFixed(4));
     root.style.setProperty("--stage-w", `${info.stageW}px`);
     root.style.setProperty("--stage-h", `${info.stageH}px`);
+    /**
+     * `--stage-inv` = 1 / scale。
+     *
+     * 批 BS′ 解 P569 用的：竖屏的字号判据是「折算成**真实像素** ≥ 14」，
+     * 而真实像素 = 舞台像素 × scale ⇒ 舞台像素 = 真实像素 × (1/scale)。
+     * CSS 里 `calc(14px / var(--stage-scale))` 的除数是变量、被除数是长度，
+     * 老 Safari 不认；乘一个预先算好的倒数是稳的。
+     */
+    root.style.setProperty("--stage-inv", (1 / info.scale).toFixed(4));
     root.dataset.viewport = info.mode;
     root.dataset.orientation = info.portrait ? "portrait" : "landscape";
     root.dataset.stage = info.stage;

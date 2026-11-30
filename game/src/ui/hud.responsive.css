@@ -209,20 +209,36 @@ body {
   /* 它由 phoneDock.ts 自己造（在 #stage 里没有原位置，不需要「搬回去」），
      永远排在状态行最前，收起之后它是留白里唯一还看得见的东西。 */
   #phone-dock .pd-toggle {
-    flex: 0 0 auto;
-    min-height: 44px;
-    min-width: 44px;
-    margin: 0;
-    padding: 0 6px;
-    font-family: inherit;
-    font-size: 16px;
-    line-height: 1;
-    color: var(--ink);
-    background: var(--paper);
-    border: 3px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--shadow);
-    cursor: pointer;
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
+  cursor: pointer;
+}
+
+/* 收起时图标原地转 180°（解 P580）。只转图标不换 DOM ——
+   换 innerHTML 会让那一格短暂没有内容，量高度会闪一下。 */
+#phone-dock .pd-toggle .pd-ico {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.12s ease-out;
+}
+
+#phone-dock .pd-toggle.is-collapsed .pd-ico {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #phone-dock .pd-toggle .pd-ico {
+    transition: none;
   }
+}
 
   #phone-dock .pd-toggle:active {
     box-shadow: none;
@@ -405,47 +421,119 @@ body {
     padding-bottom: var(--dock-h, 0px);
   }
 }
-/* ================= 竖屏舞台：纵向重排（批 BR′，解 P577） =================
+/* ================= 竖屏舞台：纵向重排（批 BR′ 建，批 BS′ 比例化，解 P577/P586） =================
 
-   从批 BR′ 起，手机竖屏不再缩 1024×768 的横版舞台，而是换成一块
-   576×1024 的竖版舞台（`viewport.ts` 的 `stageKindFor()` / `stageSizeOf()`，
-   尺寸由它写进 `--stage-w` / `--stage-h`）。
+   从批 BR′ 起，手机竖屏不再缩 1024×768 的横版舞台，而是换成一块竖版舞台
+   （`viewport.ts` 的 `stageKindFor()` / `stageSizeOf()`，尺寸由它写进
+   `--stage-w` / `--stage-h`）。
 
-   375×667 下 scale = 375/576 = **0.6510** —— 宽度先撞墙，正好铺满整屏，
-   舞台占屏从批 BP′ 的 42.1% 变成 **100%**（667 高全用上，左右各 0 黑边）。
+   批 BR′ 把高度**写死成 1024**（375×667 正好铺满），到了 390×844 那种
+   19.5:9 的屏上，等比放大只能吃到 693/844 = 82%，剩下 **151px 黑边**（P586）。
+   批 BS′ 改成：宽度锁 576（9:16 的窄边），**高度 = 576 × 视口高/视口宽**，
+   夹在 [576, 1344]（`PORTRAIT_MAX_H`）。375×667 → 1024，390×844 → 1246。
 
-   于是 44 真实像素 = 44 / 0.6510 = 67.6 **舞台像素**，正好是 `--tap-min`
-   （`44px / var(--stage-scale)`）。这块舞台上每一枚可点控件都写
-   `min-height: var(--tap-min)`，不再是「44 舞台像素换算出 16 屏幕像素」。
+   高度一变，「纵向预算」就不能再是常量表了。这一段的规矩：
 
-   **底栏（phoneDock）在竖屏退休**：它是为「舞台里塞不下 44」准备的临时办法
-   （批 BM′ 建、批 BP′ 扩三形态），现在舞台自己有纵向空间了，不需要把按钮
-   搬到 body 上。`dockModeFor()` 对手机竖屏返回 `off`，平板竖屏（768–1279）
-   仍然 `docked` —— 那档还缩的是横版舞台。
-
-   纵向预算（576×1024，单位舞台像素）：
-     0     .. 148   顶栏（三行：招牌+日期 / 五个指标 / 三枚操作按钮）
-     148   .. 580   画布（576×432，512×384 逻辑像素 ×1.125）
-     580   .. 664   现炒工序（左 280）+ 这一碗（右 280）
-     664   .. 784   候餐顾客
-     784   .. 872   浇头（一行横滚）
-     872   .. 1024  底栏（两行：六个页签 / 四档倍速 + 存档）
-   合计 1024，一格不剩 —— 所以竖屏不再显示「本月热潮」那块侧栏（P582）。
+     · **横轴一律 px** —— 舞台宽度恒为 576，`calc(N / 576 * var(--stage-w))`
+       永远是 N，写 N 更好读。横向不会因为屏变长而变形。
+     · **画布高度也是 px** —— canvas 是 512×384 逻辑像素按 576 宽放大，
+       `576 × 0.75 = 432`，与屏高无关（画面不许拉长，拉长等于改美术）。
+     · **只有纵向的 HUD 余量按比例分** ——
+       `--pd-hud-h = 舞台高 − 432`，五块按 25% / 14.2% / 20.3% / 14.2% / 26.3% 切。
+       1024 高时正好还原成批 BR′ 的 148 / 84 / 120 / 84 / 152；
+       1246 高时每块等比长 22%，不出现黑边也不出现挤压。
+     · **字号同理按 `--stage-h` 算** —— 竖屏 scale ≈ 0.65，13 真实像素需要
+       20 舞台像素。批 BR′ 那套 9~13px 是**舞台像素**，换算成真实像素只有
+       6~8px（P569 的根源），这里全部换成 `--pd-fs*`。
 */
 
+html[data-stage="portrait"] {
+  --pd-canvas-h: calc(var(--stage-w) * 0.75);
+  /* HUD 能用的纵向余量：舞台高减去画布高。375×667 → 1024−432 = 592，
+     390×844 → 1246−432 = 814。五块按下面这组份额切，合计 1.000。 */
+  --pd-hud-h: calc(var(--stage-h) - var(--stage-w) * 0.75);
+
+  /* 五块的纵向份额（合计 1.0000）：顶栏 / 现炒 / 候餐 / 浇头 / 底栏 */
+  /* 批 BS′ 重新配了一次份额（解 P569：字号抬到真实像素 14 之上，
+     三块文字各自长高，原来那组 148/84/120/84/152 放不下了）：
+     顶栏要三行（招牌行 / 指标两行 / 按钮 ≥44 真实像素）；
+     现炒与候餐各留一行标题 + 两行内容；底栏两行按钮。合计仍为 1.000。 */
+  --pd-top: calc(var(--pd-hud-h) * 0.262);
+  --pd-cook: calc(var(--pd-hud-h) * 0.152);
+  --pd-right: calc(var(--pd-hud-h) * 0.220);
+  --pd-tray: calc(var(--pd-hud-h) * 0.130);
+  --pd-bottom: calc(var(--pd-hud-h) * 0.236);
+
+  /* 累计纵坐标：一格不剩，最后一块的底边正好落在舞台底边 */
+  --pd-y-game: var(--pd-top);
+  --pd-y-cook: calc(var(--pd-y-game) + var(--pd-canvas-h));
+  --pd-y-right: calc(var(--pd-y-cook) + var(--pd-cook));
+  --pd-y-tray: calc(var(--pd-y-right) + var(--pd-right));
+  --pd-y-bottom: calc(var(--pd-y-tray) + var(--pd-tray));
+
+  /* 字号：**跟宽度走，不跟屏高走** —— 竖屏 scale = 视口宽/576 ≈ 0.65，
+     手机变长只变高、不变宽，字号跟高度绑会让 390×844 那档凭空大 22%。
+
+     批 BR′ 那套 9~13 是**舞台像素**，换算成真实像素只有 6~8px —— 这就是 P569
+     「同一屏两套字号」的根源：底栏挂在 body 上写 14px（真实像素），舞台里写 9px
+     （舞台像素，缩小后 6px），玩家的眼睛要在同一屏里适应两个尺度。
+
+     批 BS′ 把判据翻过来：**按真实像素定，再用 scale 换算回舞台像素**。
+     真实像素 = 舞台像素 × --stage-scale ⇒ 舞台像素 = 真实像素 ÷ --stage-scale。
+     `--stage-inv` 就是 `1/scale`，由 `viewport.ts` 每次 apply 写进 `:root`
+     （0.6510 → 1.5361）；这里用乘法而不是 `calc(14px / var(--stage-scale))`，
+     因为被除数不是长度时除法的支持面更窄，乘一个数最稳。 */
+  --pd-fs-xs: calc(14px * var(--stage-inv, 1.5361));
+  --pd-fs-s: calc(16px * var(--stage-inv, 1.5361));
+  --pd-fs: calc(18px * var(--stage-inv, 1.5361));
+  --pd-fs-l: calc(21px * var(--stage-inv, 1.5361));
+  --pd-gap: 6px;
+  --pd-pad: 8px;
+}
+
+/* 热潮抽屉的入口按钮（批 BS′，解 P582）：只在竖版舞台存在。
+   横/平板还是 4:3 那套左侧栏，不需要这枚键 —— 藏起来是为了不动横屏顶栏
+   （横屏顶栏高度锁死 52px，多一枚就挤）。 */
+#topbar .morebtn {
+  display: none;
+  font-family: inherit;
+  letter-spacing: 1px;
+  color: var(--ink);
+  background: var(--paper2);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+html[data-stage="portrait"] #topbar .morebtn {
+  display: block;
+}
+
+#topbar .morebtn.on {
+  background: var(--mustard);
+}
+
+#topbar .morebtn:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+/* ---------- 顶栏：三行（招牌+日期 / 五个指标 / 四枚操作按钮） ---------- */
 html[data-stage="portrait"] #topbar {
   width: 576px;
-  height: 148px;
-  padding: 4px 8px;
+  height: var(--pd-top);
+  padding: 4px var(--pd-pad);
   overflow: hidden;
   /* 顶栏在竖屏改成 grid，三行写死 —— flex-wrap + order 撑杆那套在这里是靠不住的：
      五枚 `.stat` 的 flex-basis 是 0，靠 flex-grow 才长开，而 wrap 的「行」是按
      假设主尺寸算的，实测它们各自只拿到 50 舞台像素宽、还和第三行按钮叠在一起
      （探针 `blocks_no_overlap` 与截图都看见了）。grid 里每一格的位置是显式写死的，
-     不存在「谁先算行高」这种先后关系。 */
+     不存在「谁先算行高」这种先后关系。
+     行高用 `fr`：内容高度由 `height` 定死，三行按 24:48:68 自己分，屏变高时一起长。 */
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: 24px 48px 68px;
+  grid-template-rows: 24fr 48fr 68fr;
   align-items: center;
   gap: 0;
 }
@@ -453,7 +541,7 @@ html[data-stage="portrait"] #topbar {
 html[data-stage="portrait"] #topbar .logo {
   grid-row: 1;
   grid-column: 1 / span 2;
-  font-size: 13px;
+  font-size: var(--pd-fs-s);
   padding: 4px 7px 3px;
   max-width: 150px;
   justify-self: start;
@@ -462,15 +550,16 @@ html[data-stage="portrait"] #topbar .logo {
 html[data-stage="portrait"] #topbar .date {
   grid-row: 1;
   grid-column: 3 / span 3;
-  font-size: 13px;
   justify-self: end;
+  font-size: var(--pd-fs-s);
+  white-space: nowrap;
 }
 
-html[data-stage="portrait"] #topbar .date b {
-  font-size: 15px;
+html[data-stage="portrait"] #topbar .date .clock {
+  margin-left: 4px;
+  font-size: var(--pd-fs-s);
 }
 
-/* 一条满宽的零高撑杆在 grid 里没用，留着只会占掉一个格子 —— 直接收掉 */
 html[data-stage="portrait"] #topbar .spacer {
   display: none;
 }
@@ -483,31 +572,33 @@ html[data-stage="portrait"] #topbar .stat {
   align-items: center;
   justify-content: center;
   gap: 0;
-  font-size: 11px;
+  font-size: var(--pd-fs-s);
   line-height: 1.15;
 }
 
 html[data-stage="portrait"] #topbar .stat .k {
-  font-size: 9px;
+  font-size: var(--pd-fs-xs);
 }
 
 html[data-stage="portrait"] #topbar .stat .v {
-  font-size: 12px;
+  font-size: var(--pd-fs);
 }
 
 html[data-stage="portrait"] #topbar .bar-mini {
   display: none;
 }
 
-/* 第三行：三枚操作按钮，68 舞台像素 = 44 屏幕像素 */
+/* 第三行：四枚操作按钮（设置 / 音乐 / 开门 / 热潮抽屉） */
 html[data-stage="portrait"] #topbar .prefsbtn,
 html[data-stage="portrait"] #topbar .audio,
-html[data-stage="portrait"] #topbar .pill {
+html[data-stage="portrait"] #topbar .pill,
+html[data-stage="portrait"] #topbar .morebtn {
   grid-row: 3;
   min-height: var(--tap-min);
   margin: 0;
-  font-size: 13px;
-  padding: 6px 10px;
+  font-size: var(--pd-fs);
+  padding: 6px 8px;
+  align-self: center;
 }
 
 html[data-stage="portrait"] #topbar .prefsbtn {
@@ -518,59 +609,121 @@ html[data-stage="portrait"] #topbar .audio {
   grid-column: 2;
 }
 
-html[data-stage="portrait"] #topbar .pill {
-  grid-column: 3 / span 3;
+html[data-stage="portrait"] #topbar .morebtn {
+  grid-column: 3;
 }
 
-/* 本月热潮那块侧栏：竖版舞台的纵向预算一格不剩（1024 = 148+432+84+120+84+152），
-   它在 4:3 里靠「左边一条 176 宽」占位，竖屏没有这条边可以站。
-   数据本身没丢：营收/目标在顶栏指标里，成就条在账本与设备页里都在。
-   记成 P582，下一批要么给它一个抽屉，要么并进「账本」页签。 */
+html[data-stage="portrait"] #topbar .pill {
+  grid-column: 4 / span 2;
+}
+
+/* ---------- 本月热潮：抽屉（解 P582） ----------
+
+   批 BR′ 把这块 `display:none` 掉了 —— 竖版舞台的纵向预算一格不剩，它在 4:3
+   里靠「左边一条 176 宽」占位，竖屏没有那条边可以站。但丢掉之后玩家看不到
+   「本月卖了多少碗 / 离目标还差多少」，只能进账本翻。
+   批 BS′ 改成抽屉：顶栏第三行多一枚「热潮」，点开 `body.pd-more`，
+   `#left` 从 4:3 的左侧栏变成本竖屏的一张浮层卡，压在现炒+候餐那两块上面，
+   再点一次或点卡片右上角收起来。数据一个字没删，只是不再常驻。 */
 html[data-stage="portrait"] #left {
   display: none;
 }
 
-/* ---------- 画布：顶栏之下，576×432 ---------- */
+body.pd-more html[data-stage="portrait"] #left,
+html[data-stage="portrait"] body.pd-more #left {
+  display: block;
+  left: 8px;
+  right: 8px;
+  top: var(--pd-y-cook);
+  width: auto;
+  max-height: calc(var(--pd-cook) + var(--pd-right) + var(--pd-tray));
+  z-index: 70;
+  overflow-y: auto;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+html[data-stage="portrait"] body.pd-more #left .row {
+  font-size: var(--pd-fs-s);
+}
+
+html[data-stage="portrait"] body.pd-more #left .goal {
+  margin-top: var(--pd-gap);
+}
+
+/* 抽屉开着的时候，被压住那三块降一点亮度，提示「后面还有人」 */
+html[data-stage="portrait"] body.pd-more #cook,
+html[data-stage="portrait"] body.pd-more #float,
+html[data-stage="portrait"] body.pd-more #right,
+html[data-stage="portrait"] body.pd-more #tray {
+  opacity: 0.35;
+}
+
+/* 抽屉的收起提示：`#left` 模板里没有按钮位，用伪元素给一行说明。
+   真关掉靠再点一次顶栏那枚「热潮」（`data-more`，见 hud.ts），
+   所以这里 `pointer-events: none`，不做成假按钮。 */
+html[data-stage="portrait"] body.pd-more #left .ttl::after {
+  content: "再点一次「热潮」收起";
+  float: right;
+  opacity: 0.6;
+  font-size: var(--pd-fs-xs);
+  pointer-events: none;
+}
+
+/* ---------- 画布：顶栏之下，576×432（与屏高无关，画面不许拉长） ---------- */
 html[data-stage="portrait"] #game {
-  top: 148px;
-  height: 432px;
+  top: var(--pd-y-game);
+  height: var(--pd-canvas-h);
 }
 
 /* ---------- 现炒工序 + 这一碗：并排两卡 ---------- */
 html[data-stage="portrait"] #cook {
   left: 8px;
-  top: 580px;
+  top: var(--pd-y-cook);
   width: 280px;
-  height: 84px;
+  height: var(--pd-cook);
   padding: 0 0 4px;
 }
 
 html[data-stage="portrait"] #float {
   left: 288px;
-  top: 580px;
+  top: var(--pd-y-cook);
   width: 280px;
-  height: 84px;
+  height: var(--pd-cook);
   padding: 5px 7px;
   gap: 6px;
 }
 
+html[data-stage="portrait"] #cook .cookttl,
+html[data-stage="portrait"] #float .t1 {
+  font-size: var(--pd-fs-s);
+}
+
+html[data-stage="portrait"] #cook .cooknow,
 html[data-stage="portrait"] #float .t2 {
-  font-size: 9px;
+  font-size: var(--pd-fs-xs);
 }
 
 /* ---------- 候餐顾客 ---------- */
 html[data-stage="portrait"] #right {
   left: 8px;
   right: 8px;
-  top: 664px;
+  top: var(--pd-y-right);
   width: auto;
-  height: 120px;
+  height: var(--pd-right);
   overflow: hidden;
 }
 
+/* 批 BR′ 只给了 42px，实测刚好一行半 —— 第 2 位顾客被切掉半个名字（P585）。
+   现在把这块余量的六成交给列表，标题行与队列行各留一行高。 */
 html[data-stage="portrait"] #right .custlist {
-  max-height: 42px;
+  max-height: calc(var(--pd-right) * 0.62);
   overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+html[data-stage="portrait"] #right .custlist .cust {
+  font-size: var(--pd-fs-s);
 }
 
 /* 产能那行（座位 · 出餐分/碗）在竖屏让位给顾客列表；设备页里有同一个数 */
@@ -578,39 +731,57 @@ html[data-stage="portrait"] #right .caprow {
   display: none;
 }
 
-/* ---------- 浇头：一行横滚，68 高 ---------- */
+/* ---------- 浇头：一行横滚 ---------- */
 html[data-stage="portrait"] #tray {
   left: 8px;
   right: 8px;
-  top: 788px;
+  top: var(--pd-y-tray);
   bottom: auto;
-  height: 84px;
+  height: var(--pd-tray);
   padding: 4px 6px 5px;
   overflow: hidden;
 }
 
 html[data-stage="portrait"] #tray .trayttl {
-  font-size: 10px;
+  font-size: var(--pd-fs-xs);
   margin-bottom: 3px;
+}
+
+/* 横滚指示（解 P584）：21 枚浇头 ≈ 1134 舞台像素装不进 560，
+   批 BR′ 把滚动条 `display:none` 掉了，玩家不知道右边还有东西。
+   现在留一条 6px 的可见细条，标题右边再给一个「左右滑 →」提示。 */
+html[data-stage="portrait"] #tray .trayttl::after {
+  content: "左右滑 →";
+  float: right;
+  opacity: 0.6;
 }
 
 html[data-stage="portrait"] #tray .chips {
   flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
-  gap: 6px;
-  scrollbar-width: none;
+  gap: var(--pd-gap);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
   -webkit-overflow-scrolling: touch;
 }
 
 html[data-stage="portrait"] #tray .chips::-webkit-scrollbar {
-  display: none;
+  height: 6px;
+}
+
+html[data-stage="portrait"] #tray .chips::-webkit-scrollbar-thumb {
+  background: var(--ink);
+}
+
+html[data-stage="portrait"] #tray .chips::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 html[data-stage="portrait"] #tray .chip {
   flex: 0 0 auto;
   min-height: var(--tap-min);
-  font-size: 12px;
+  font-size: var(--pd-fs);
   padding: 6px 9px;
   white-space: nowrap;
 }
@@ -618,11 +789,11 @@ html[data-stage="portrait"] #tray .chip {
 /* ---------- 底栏：两行 ---------- */
 html[data-stage="portrait"] #bottombar {
   width: 576px;
-  height: 152px;
+  height: var(--pd-bottom);
   flex-wrap: wrap;
   align-content: center;
-  gap: 6px;
-  padding: 6px 8px;
+  gap: var(--pd-gap);
+  padding: 6px var(--pd-pad);
   overflow: hidden;
 }
 
@@ -631,7 +802,7 @@ html[data-stage="portrait"] #bottombar .btn {
   width: auto;
   min-width: 0;
   height: var(--tap-min);
-  font-size: 12px;
+  font-size: var(--pd-fs-s);
   letter-spacing: 1px;
   gap: 2px;
   padding: 4px 2px;
@@ -646,7 +817,7 @@ html[data-stage="portrait"] #bottombar .btn .ico {
 html[data-stage="portrait"] #bottombar .speedbox {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--pd-gap);
   margin-left: 0;
   padding: 0;
   border: 0;
@@ -658,18 +829,164 @@ html[data-stage="portrait"] #bottombar .speedttl {
 
 html[data-stage="portrait"] #bottombar .speedbtns {
   display: flex;
-  gap: 6px;
+  gap: var(--pd-gap);
 }
 
 html[data-stage="portrait"] #bottombar .spd {
   min-width: var(--tap-min);
   min-height: var(--tap-min);
   padding: 6px 8px;
-  font-size: 13px;
+  font-size: var(--pd-fs);
 }
 
 html[data-stage="portrait"] #bottombar .status {
   margin-left: auto;
-  font-size: 9px;
+  font-size: var(--pd-fs-xs);
   line-height: 1.4;
+}
+
+
+/* ================= 字号地板（批 BS′，解 P569） =================
+
+   判据：竖屏下**所有玩家可见文字**折算成真实像素 ≥ 14
+   （`game-ui-ux` 的字号地板是 1080p 下 PC 18px，手机按物理尺寸折算约 14px）。
+
+   真实像素 = 舞台像素 × `--stage-scale`，所以舞台像素地板 = `14px × --stage-inv`。
+   下面这一组是批 BR′ 遗留下来的 9~12 **舞台像素**（`hud.css` 里原本就写这么小），
+   换算成真实像素只有 5.9~7.8 —— 与底栏那排 14px 真实像素并列在一屏里，
+   就是 P569 说的「两套字号」。这里一律抬到 `--pd-fs-xs`（= 14 真实像素）。
+
+   抬字号必然撑高，两块的解决办法不同：
+     · `#float`（这一碗）信息最长（标题 + 两行口味 + 段位行 + 市场行），
+       给 `overflow-y: auto` 让它自己滚，不砍字。
+     · `#right`（候餐顾客）本来就要滚（`.custlist`），把整块也放开纵向滚动，
+       队列/满意两行与热卖槽都不会被切。
+   两块都进了 `blocks_no_overlap` 的判据里：滚动不影响外框高度，判据照旧成立。 */
+html[data-stage="portrait"] #cook .cookstage span,
+html[data-stage="portrait"] #cook .cooknow,
+html[data-stage="portrait"] #float .tdim,
+html[data-stage="portrait"] #float .tword,
+html[data-stage="portrait"] #float .mktrow,
+html[data-stage="portrait"] #right .empty,
+html[data-stage="portrait"] #right .row .nm,
+html[data-stage="portrait"] #right .pct,
+html[data-stage="portrait"] #right .frenzy .fztxt,
+html[data-stage="portrait"] #bottombar .status,
+html[data-stage="portrait"] #bottombar .status b,
+html[data-stage="portrait"] #toasts .toast,
+html[data-stage="portrait"] #hud .guiderestore,
+html[data-stage="portrait"] #tray .trayttl span {
+  font-size: var(--pd-fs-xs);
+}
+
+html[data-stage="portrait"] #left .ttl,
+html[data-stage="portrait"] #right .ttl,
+html[data-stage="portrait"] #tray .trayttl {
+  font-size: var(--pd-fs-s);
+}
+
+/* 候餐那张卡里还有一层更小的：`.cd`（一句话念叨）、`.ct`（口味标签）、
+   `.tag.eating`（状态角标）、`.cw`（愿意付多少）、`.cn`（名字）、`.stars`（评价星级）、
+   以及 `.goal b` / `.caprow b` 里的数字。实测折算成真实像素只有 5.9~12.4 —— 全抬到地板。 */
+html[data-stage="portrait"] #right .custlist .cd,
+html[data-stage="portrait"] #right .custlist .ct,
+html[data-stage="portrait"] #right .custlist .cn,
+html[data-stage="portrait"] #right .custlist .cw,
+html[data-stage="portrait"] #right .custlist .tag,
+html[data-stage="portrait"] #right .custlist .stars,
+html[data-stage="portrait"] #right .caprow,
+html[data-stage="portrait"] #left .goal b,
+html[data-stage="portrait"] #left .goal .ach {
+  font-size: var(--pd-fs-xs);
+}
+
+/* 星级是一串实心/空心星，字号抬上去会把一行撑成两行 —— 竖屏只留三颗的宽度，
+   超出的用 `nowrap` 顶住，不再折行。 */
+html[data-stage="portrait"] #right .custlist .stars {
+  white-space: nowrap;
+}
+
+/* 最后一层：顶栏的星级与日期数字、这一碗的总口味分。
+   它们不是「叶子文字」就是「b 里塞数字」，前一轮只抬了父级，子级仍按
+   元素默认字号继承 —— 实测 9.1 / 12.4 / 9.8 真实像素。 */
+html[data-stage="portrait"] #topbar .stat .stars,
+html[data-stage="portrait"] #topbar .stat .v,
+html[data-stage="portrait"] #topbar .date,
+html[data-stage="portrait"] #topbar .date b,
+html[data-stage="portrait"] #float .t1,
+html[data-stage="portrait"] #float .t1 b {
+  font-size: var(--pd-fs-xs);
+}
+
+/* 日期那一行原本靠 9px 才塞得下「第 1 年 · 1 月 · 1 日 06:00」，
+   抬到地板之后要给它一点呼吸，否则会和 logo 撞在一起。 */
+html[data-stage="portrait"] #topbar .date {
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 两块内容长的放开纵向滚动（不是砍字，是让玩家自己翻） */
+html[data-stage="portrait"] #float {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+html[data-stage="portrait"] #right {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* `.custlist` 自己已经滚了，外层再滚会嵌套两个滚动条 —— 竖屏只留外层那一条 */
+html[data-stage="portrait"] #right .custlist {
+  max-height: none;
+  overflow: visible;
+}
+
+
+/* ================= 焦点环（批 BS′，解 P568 / P581） =================
+
+   `game-ui-ux` 的要求是「每屏要有初始焦点」「键盘/手柄能走完一屏」。
+   本仓 HUD 一直是鼠标优先：`outline` 从没设过，浏览器默认那圈在深色卡上几乎看不见，
+   而 `#hud` 是 `pointer-events: none`（见 hud.css），按钮靠各自 `pointer-events: auto`
+   才点得到 —— 焦点能不能看见从没验证过（`p577_probe` 的 `focus_ring_everywhere` 现在补上）。
+
+   规矩三条：
+     1. 环用 `outline` 不用 `box-shadow` —— box-shadow 本仓到处在用（卡片投影），
+        焦点环与它同属性会互相覆盖；outline 不占布局、不参与盒模型。
+     2. 颜色用 `--mustard`（本仓的强调色），外加 `outline-offset: 2px` 让它离开边框 3px 之外，
+        避免与 `border: 3px solid var(--ink)` 糊成一片。
+     3. 只在 `:focus-visible` 上画 —— 鼠标点一下不该留一圈黄（那是 2005 年的做法）。 */
+#hud button:focus-visible,
+#hud .chip:focus-visible,
+#hud [tabindex]:focus-visible,
+/* 批 BS′：`#float` 与 `#right` 加 `overflow-y: auto` 之后，Chromium 会把
+   **可滚容器自动变成可聚焦**（不写 tabindex 也一样），Tab 会在它们身上停一格。
+   它们没有类名带 button，第一版没覆盖到，实测那两格只有浏览器默认的 auto/1px
+   （= 探针报 `hasRing: false`）。这里是给「可滚卡片」补的环。 */
+#hud .card:focus-visible,
+#hud .panel:focus-visible,
+.modal button:focus-visible,
+.setup button:focus-visible,
+.arena button:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 2px;
+}
+
+/* 兜底：有些老浏览器不认 `:focus-visible`，那就在纯 `:focus` 上也画 ——
+   宁可鼠标点完留一圈，也不让键盘玩家看不见自己在哪。 */
+@supports not selector(:focus-visible) {
+  #hud button:focus,
+  #hud .chip:focus,
+  .modal button:focus,
+  .setup button:focus,
+  .arena button:focus {
+    outline: 3px solid var(--mustard);
+    outline-offset: 2px;
+  }
+}
+
+/* 底栏（横屏 strip 与平板 docked）里那枚收起键：它更靠边，环要往里收一点 */
+#phone-dock .pd-toggle:focus-visible {
+  outline-offset: -6px;
 }

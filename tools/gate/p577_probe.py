@@ -139,6 +139,131 @@ STATE = (STATE
          .replace("BLOCKS_JSON", json.dumps(BLOCKS))
          .replace("SIX_JSON", json.dumps(list(SIX.items()))))
 
+
+# 批 BS′（解 P582/P584/P585/P569/P568+P581）：竖屏的功能判据要「点一下再看」，
+# 单独一组独立注入脚本，免得把上面那三个纯测量脚本搅乱。
+MORE_TOGGLE = """(async () => {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const btn = document.querySelector('[data-more]');
+  if (!btn) return { ok: false, why: 'no [data-more]' };
+  const before = document.body.classList.contains('pd-more');
+  btn.click();
+  await sleep(350);
+  const on = document.body.classList.contains('pd-more');
+  const left = document.getElementById('left');
+  const lr = left ? left.getBoundingClientRect() : null;
+  const st = document.getElementById('stage').getBoundingClientRect();
+  const k = st.width / 576;
+  const expanded = btn.getAttribute('aria-expanded');
+  // 必须在关掉之前取：第一版把这一句留在 return 里，那时抽屉已经关了，
+  // 量到的是「关掉之后」的 display:none —— 探针的错，不是界面的（批 BS′ 踩）。
+  const leftVisibleOn = left ? getComputedStyle(left).display !== 'none' : false;
+  btn.click();
+  await sleep(350);
+  const off = document.body.classList.contains('pd-more');
+  return {
+    before, on, off, expanded,
+    leftVisibleOn,
+    leftBox: lr ? { w: Math.round(lr.width / k), h: Math.round(lr.height / k),
+                    y: Math.round((lr.y - st.y) / k) } : null,
+    btnH: Math.round(btn.getBoundingClientRect().height),
+    btnVisible: getComputedStyle(btn).display !== 'none',
+  };
+})()"""
+
+# 字号地板（解 P569）：把所有**可见文字**的字号折算成真实像素，取最小那批。
+FONT_FLOOR = """() => {
+  const st = document.getElementById('stage');
+  const sr = st.getBoundingClientRect();
+  const k = sr.width / parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stage-w') || '1024');
+  const bad = [];
+  let total = 0;
+  const walk = (el) => {
+    for (const n of el.children) {
+      const cs = getComputedStyle(n);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const r = n.getBoundingClientRect();
+      const txt = (n.childElementCount === 0 ? (n.textContent || '').trim() : '');
+      if (txt && r.width > 0 && r.height > 0) {
+        total += 1;
+        // 真实像素 = 舞台像素 × scale；k 是「舞台像素 → 屏幕像素」的系数
+        const real = parseFloat(cs.fontSize) * k;
+        if (real < 13.5) {
+          // chain 是给它定位用的：只报「span.b」没意义，得知道它在哪张卡里
+          const chain = [];
+          let p = n;
+          for (let i = 0; i < 4 && p; i += 1) {
+            chain.push(p.tagName.toLowerCase() + (p.id ? '#' + p.id : '') +
+              (p.className ? '.' + String(p.className).trim().split(' ').join('.') : ''));
+            p = p.parentElement;
+          }
+          bad.push({ sel: n.tagName.toLowerCase() + (n.className ? '.' + String(n.className).split(' ').join('.') : ''),
+                     txt: txt.slice(0, 10), real: +real.toFixed(1), chain });
+        }
+      }
+      walk(n);
+    }
+  };
+  const hud = document.getElementById('hud');
+  if (hud) walk(hud);
+  bad.sort((a, b) => a.real - b.real);
+  return { total, badCount: bad.length, bad: bad.slice(0, 12), inv: getComputedStyle(document.documentElement).getPropertyValue('--stage-inv').trim() };
+}"""
+
+# 横滚指示（解 P584）：浇头那一行必须「能滚」且「看得出还能滚」。
+TRAY_SCROLL = """() => {
+  const wrap = document.querySelector('#tray .chips');
+  const ttl = document.querySelector('#tray .trayttl');
+  if (!wrap) return { ok: false };
+  const before = wrap.scrollLeft;
+  wrap.scrollLeft = 99999;
+  const max = wrap.scrollLeft;
+  wrap.scrollLeft = before;
+  const cs = getComputedStyle(wrap);
+  const after = getComputedStyle(ttl, '::after');
+  return {
+    scrollW: wrap.scrollWidth, clientW: wrap.clientWidth, max: Math.round(max),
+    scrollable: wrap.scrollWidth > wrap.clientWidth + 2 && max > 20,
+    sbWidth: cs.scrollbarWidth,
+    hint: after.content,
+    hintRendered: after.content && after.content !== 'none' && after.content !== 'normal',
+  };
+}"""
+
+# 候餐（解 P585）：列表里能一眼看见几位，以及整块能不能翻到底。
+CUST_VIEW = """() => {
+  const right = document.getElementById('right');
+  const list = document.querySelector('#right .custlist');
+  if (!right || !list) return { ok: false };
+  const rr = right.getBoundingClientRect();
+  const rows = [...list.querySelectorAll('.cust')];
+  const visRows = rows.filter((r) => {
+    const b = r.getBoundingClientRect();
+    return b.height > 0 && b.top >= rr.top - 1 && b.bottom <= rr.bottom + 1;
+  });
+  return {
+    rows: rows.length, visRows: visRows.length,
+    scrollable: right.scrollHeight > right.clientHeight + 2,
+    listScroll: list.scrollHeight > list.clientHeight + 2,
+  };
+}"""
+
+# 焦点环（解 P568/P581）：改由**真按 Tab**驱动（注入脚本里的 `el.focus()`
+# 在 Chromium 里不触发 `:focus-visible`，量出来全是 none —— 那是探针的错，
+# 不是界面的错）。这个脚本只读「当前 activeElement 的环长什么样」。
+FOCUS_STATE = """() => {
+  const el = document.activeElement;
+  if (!el || el === document.body) return { none: true };
+  const cs = getComputedStyle(el);
+  return {
+    tag: el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ').join('.') : ''),
+    text: (el.textContent || '').trim().slice(0, 8),
+    outline: cs.outlineStyle + ' ' + cs.outlineWidth + ' ' + cs.outlineColor,
+    hasRing: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2,
+    visible: el.getBoundingClientRect().height > 0,
+  };
+}"""
+
 ENTER = """(async () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const tap = (sel) => { const el = document.querySelector(sel);
@@ -217,20 +342,25 @@ def main() -> int:
 
             # 1) 换装
             ok(f"{tag}_stage_kind", st["stageKind"] == "portrait", f'kind={st["stageKind"]!r}')
-            ok(f"{tag}_stage_var", st["stageW"] == "576px" and st["stageH"] == "1024px",
-               f'{st["stageW"]} × {st["stageH"]}')
+            # 批 BS′ 解 P586 之后舞台高度不再写死 1024，而是按视口比例算：
+            # `floor(576 * vh / vw)`，夹在 [576, 1344]。这里按同一个算式复算一遍。
+            want_h = max(576, min((576 * h) // w, 1344))
+            ok(f"{tag}_stage_var",
+               st["stageW"] == "576px" and st["stageH"] == f"{want_h}px",
+               f'{st["stageW"]} × {st["stageH"]}（期望 576px × {want_h}px）')
             ok(f"{tag}_no_dock", not st["dockExists"], f'exists={st["dockExists"]}')
             # 2) 占屏 —— P577 的判据本身。
             #
-            # 注意：375×667 是 0.5622，与舞台 576×1024（0.5625）几乎同比 ⇒ 铺满 100%；
-            # 但 390×844 是 0.462 —— 比 9:16 更细长，等比放大到宽顶格（scale 0.677）后
-            # 高只有 693/844 = 82%，剩下 151px 只能是黑边（除非把画布拉长变形，不做）。
-            # 所以判据不写死 0.95，而是两条：
+            # 批 BR′ 之前写死 576×1024：375×667 几乎同比 ⇒ 铺满 100%，
+            # 但 390×844（0.462，比 9:16 更细长）等比放大到宽顶格后高只有 693/844 = 82%，
+            # 剩下 151px 只能是黑边（除非把画布拉长变形，不做）。
+            # 批 BS′ 解 P586 之后舞台高度跟着视口算 ⇒ 三档都该贴边。判据两条：
             #   a. 至少一个方向贴边（宽度或高度填满 ≥99.9%）—— 说明缩放已经顶格、没白缩；
             #   b. 实际面积 ≥ 这台机器几何上能做到的最大面积（同一个算式，容差 1%）。
             sw, sh = st["stageScreen"]["w"], st["stageScreen"]["h"]
-            scale = min(st["vw"] / 576.0, st["vh"] / 1024.0)
-            best = (576 * scale) * (1024 * scale) / (st["vw"] * st["vh"])
+            stage_h_logic = float(want_h)
+            scale = min(st["vw"] / 576.0, st["vh"] / stage_h_logic)
+            best = (576 * scale) * (stage_h_logic * scale) / (st["vw"] * st["vh"])
             ok(f"{tag}_stage_edge_filled",
                sw >= st["vw"] - 1 or sh >= st["vh"] - 1,
                f'舞台 {sw}×{sh} 视口 {st["vw"]}×{st["vh"]}')
@@ -267,8 +397,9 @@ def main() -> int:
                 prev_bottom = bottom
             ok(f"{tag}_blocks_no_overlap", not bad_overlap, "; ".join(bad_overlap))
             if prev_bottom is not None:
-                ok(f"{tag}_blocks_fill_stage", abs(prev_bottom - 1024) <= 6,
-                   f'最低一行底边 = {prev_bottom}（舞台 1024）')
+                # 舞台高不再写死 1024（批 BS′ 解 P586），最低一行要压在舞台底边。
+                ok(f"{tag}_blocks_fill_stage", abs(prev_bottom - want_h) <= 6,
+                   f'最低一行底边 = {prev_bottom}（舞台 {want_h}）')
 
             # 4) 热区：六类 ≥44 屏幕像素
             six44(st, tag)
@@ -282,6 +413,79 @@ def main() -> int:
             shots.append(os.path.join(OUT, f'{len(shots) + 1:02d}-portrait-{tag}.png'))
             page.screenshot(path=shots[-1])
             ctx.close()
+
+        # ========== ①·五 竖屏功能判据（批 BS′，解 P582/P584/P585/P569/P568+P581） ==========
+        ctx = browser.new_context(viewport={"width": 375, "height": 667},
+                                  device_scale_factor=2, has_touch=True, is_mobile=True)
+        page = ctx.new_page()
+        page.on("pageerror", lambda e: on_pageerror("375x667-fn", e))
+        page.goto(URL, wait_until="networkidle")
+        page.wait_for_timeout(900)
+        page.evaluate(ENTER)
+        page.wait_for_timeout(400)
+
+        # P582：「本月热潮」不再被丢掉，收进顶栏那枚「热潮」的抽屉里
+        more = page.evaluate(MORE_TOGGLE)
+        detail["more"] = more
+        ok("more_btn_visible", more.get("btnVisible") is True,
+           f'[data-more] 可见={more.get("btnVisible")} 高={more.get("btnH")}')
+        ok("more_btn_tap44", int(more.get("btnH") or 0) >= 44, f'高={more.get("btnH")} 真实像素')
+        ok("more_opens_drawer", more.get("on") is True and more.get("leftVisibleOn") is True,
+           f'点开后 body.pd-more={more.get("on")} #left 可见={more.get("leftVisibleOn")}')
+        ok("more_drawer_box", bool(more.get("leftBox")) and more["leftBox"]["h"] >= 120,
+           f'抽屉 {more.get("leftBox")}')
+        ok("more_aria_sync", more.get("expanded") == "true", f'aria-expanded={more.get("expanded")!r}')
+        ok("more_closes", more.get("off") is False, f'再点一次 body.pd-more={more.get("off")}')
+
+        # P569：所有可见文字折算成真实像素 ≥ 14
+        fonts = page.evaluate(FONT_FLOOR)
+        detail["fonts"] = fonts
+        ok("font_floor_14", fonts["badCount"] == 0,
+           f'共 {fonts["total"]} 处文字，{fonts["badCount"]} 处 <14 真实像素'
+           + ((" 最小：" + json.dumps(fonts["bad"][:3], ensure_ascii=False)) if fonts["bad"] else ""))
+
+        # P584：浇头横滚要能滚、也要看得出能滚
+        tray = page.evaluate(TRAY_SCROLL)
+        detail["tray"] = tray
+        ok("tray_scrollable", tray.get("scrollable") is True,
+           f'scrollW={tray.get("scrollW")} clientW={tray.get("clientW")} max={tray.get("max")}')
+        ok("tray_scroll_hint", tray.get("hintRendered") is True,
+           f'标题右侧提示={tray.get("hint")!r}')
+        ok("tray_scrollbar_visible", tray.get("sbWidth") not in (None, "none"),
+           f'scrollbar-width={tray.get("sbWidth")}')
+
+        # P585：候餐列表能一眼看出还有几位
+        cust = page.evaluate(CUST_VIEW)
+        detail["cust"] = cust
+        ok("cust_can_see_rows", int(cust.get("visRows") or 0) >= 1,
+           f'列表里 {cust.get("rows")} 位，块内完整可见 {cust.get("visRows")} 位')
+        ok("cust_scrollable", cust.get("scrollable") is True or cust.get("listScroll") is True,
+           f'整块可滚={cust.get("scrollable")} 列表可滚={cust.get("listScroll")}')
+
+        # P568/P581：真按 Tab 走一屏，每一步焦点环都必须看得见
+        page.evaluate("() => document.body.focus()")
+        ring_bad, ring_ok, seen = [], 0, []
+        for _ in range(40):
+            page.keyboard.press("Tab")
+            fs_ = page.evaluate(FOCUS_STATE)
+            if fs_.get("none"):
+                break
+            seen.append(fs_.get("tag", "")[:28])
+            if fs_.get("hasRing") and fs_.get("visible"):
+                ring_ok += 1
+            else:
+                ring_bad.append(fs_)
+        detail["focus"] = {"steps": len(seen), "ok": ring_ok, "bad": ring_bad[:5],
+                           "first": seen[:8]}
+        ok("focus_ring_walk", ring_ok >= 20 and len(ring_bad) == 0,
+           f'按 Tab 走了 {len(seen)} 步，有环 {ring_ok}，没环 {len(ring_bad)}'
+           + (("：" + json.dumps(ring_bad[:2], ensure_ascii=False)) if ring_bad else ""))
+
+        shots.append(os.path.join(OUT, f'{len(shots) + 1:02d}-portrait-drawer.png'))
+        page.click("[data-more]")
+        page.wait_for_timeout(300)
+        page.screenshot(path=shots[-1])
+        ctx.close()
 
         # ========== ② 横屏 667×375 与桌面 1440×900：不许被这批带歪 ==========
         for w, h, tag in ((667, 375, "667x375"), (1440, 900, "1440x900")):

@@ -1872,3 +1872,27 @@ GAP 四轮第四节 B 条只剩这一半。BB′ 让玩家能「花钱把坏事�
 
 - **多窗教训**：两窗并行第四次，**零冲突**，唯一理由仍是零文件重叠。新记两条：① **原文的诊断只是线索，动手前先用现场事实校准** —— P556 原文说「证书没有 IP SAN」，实测真根因是「443 上没有本站的 location」，先修那个才叫解；② **改 `.ps1` 会改掉编码**（`edit`/`write` 写无 BOM UTF-8 ⇒ PowerShell 5.1 按 ANSI 解析 ⇒ 中文乱码 ⇒ 满屏语法错），本仓 `.ps1` 一律 UTF-16-LE + BOM，改完用 `Parser::ParseFile` 验。
 - **收尾**：`git worktree remove .agents\worktrees\fork6 --force` + `git branch -D batch/https-pwa`（was `cc4fafe`）+ 关 4246 preview + 删 `game/.tmp_rc.ps1` / `.tmp_topbar.py` / `.tmp_acc_br.py` / `.tmp_find.py` / `.tmp_standin_br.log`。
+
+### 行 177 · 2026-11-30 · 两窗并行第五批：BS′ A 层收口 + BT′ 门债清零（解 P586 / P582 / P584 / P585 / P569 / P568 / P581 / P578 / P579 / P580 + 12 条门债）
+
+- **一句话**：上一批把手机竖屏的**舞台**换成竖的（576×1024），这一批才把**舞台里的东西按比例排进去** —— 舞台高从常量 1024 改成 `576 × vh / vw`（夹 9:21 = 1344），390×844 的手机从占屏 82.15% 变成 99.96%（`stageH` 1246px），被 `display:none` 扔掉的本月热潮有了抽屉入口，候餐列表从 42px 变 130–179px 可滚，24 枚浇头终于有「左右滑 →」，最小的字从 5.9 真实像素抬到 14，键盘 Tab 走过的每一格都有 3px 外框。
+- **两窗怎么拆**：主窗 BS′ = `game/src/ui/**`（`viewport.ts` / `hud.responsive.css` / `hud.ts` / `phoneDock.ts`）+ 两个探针；-2 窗 BT′ = `tools/gate/**` 90 个文件 + 两份 md。**零文件重叠**，合并顺序主窗先。
+- **P586 舞台高按比例算**：`stageSizeOf(kind, vw, vh)`，`PORTRAIT_MAX_H = 1344`，高度 = `round(576 × vh / vw)` 夹在 `[576, 1344]`；**高度不影响画布**（画布永远 `576 × 432`），多出来的高度全给 HUD。实测 375×667 → 1024（99.94%）、360×640 → 1024（100%）、390×844 → **1246**（99.96%）。
+- **纵向预算换成「一个减法 + 五个百分比」**：`--pd-hud-h = --stage-h − --stage-w × 0.75`，五块按 26.2% / 15.2% / 22.0% / 13.0% / 23.6% 切，最底一块底边永远落在 `--stage-h` 上 —— **于是第二套断点变得没必要**，390×844 自动变成「顶栏 213 / 现炒 124 / 候餐 179 / 浇头 106 / 底栏 192」。
+- **三个真缺陷**（都是玩家能看见的）：① 热潮块整块被扔（P582，改成顶栏「更多」+ 抽屉，`leftBox 560×297`、按钮 44）② `el.focus()` 不触发 `:focus-visible`，探针用 `el.focus()` 量焦点环永远是 `outline: none`（探针的错）③ `overflow-y:auto` 会让 Chromium 把 `#float`/`#right` 变成**可聚焦容器**，而环规则只写了 `button/.chip/[tabindex]` ⇒ 那两格只有 1px 默认框（**界面的错**，补 `.card/.panel` 才齐）。
+- **字号地板**：`--pd-fs-xs = 14px × --stage-inv`（`--stage-inv = 1/scale`，由 `viewport.ts` 写进 `:root`，兜底值 `1.5361` = 375×667 的 1/0.651）。实测 **60 处可见文字 0 处低于 13.5 真实像素**（改前最小 5.9 = `.status` 的 9 舞台像素 × 0.651）。
+- **焦点环实测**：`page.keyboard.press("Tab")` 走 **37 步、37 步有环**、`bad = []`；前八格 `prefsbtn → audio → morebtn → div.panel.card → div.card → chip ×3`。
+- **P578/P579/P580**：`strip` 从 1 档扩到 **4 档**（667×375 / 844×390 / 812×375 / 1023×500，六类全 ≥44）；收起偏好进 `localStorage`（`laoyoufen:dock-collapsed`，**不进存档、不进四种子**），刷新后收起/展开都记得住；收起按钮从字符 `▾/▴` 换成内联 SVG（`matrix(-1,0,0,-1,0,0)` 翻转），`prefers-reduced-motion` 下关过渡。
+- **探针条数**：`p577_probe.py` 58 → **71 条 ALL PASS**；`bp_probe.py` 65 → **114 条 ALL PASS**（新增 strip 四档 ×5、图标 5、刷新往返 3）。
+- **探针写法的坑（三个，都真踩了）**：① `el.focus()` 不触发 `:focus-visible`，必须 `page.keyboard.press("Tab")` ② 「关掉之后它是否可见」**必须在关之前取**，否则恒 false ③ 改完 TS 只跑 `tsc --noEmit`（=0）没 `build` 就跑探针，预览吃的是旧 bundle，7 条图标/持久化断言全红，白查十分钟。
+- **`ai_gate` 的 exit code 会骗人**：`python -X utf8 tools/gate/ai_gate.py | Select-Object -Last 6` 之后再读 `$LASTEXITCODE` 得到 **1**（管道早关），直接重定向到文件再跑是 **0**，JSON 里 `"ok": true`。**判 exit code 别用 `| Select-Object`**。
+- **-2 窗 BT′ 十二条门债一次还清**：P588 证据按探针分目录（`<slug>/<探针名>/`）/ P520 新建 `probe_env.py` 让 `pw_url()` 成为全仓唯一 loopback（90 个探针改读 `PW_URL`）/ P524 `pick_port()` + `require_preview()` exit 2 / P496 `DEFAULT_PORT = 4246` 收一处 / P525 重存基准前挪到 `baseline.prev.<时间戳>` + `owner.json` / P527 `build_stamp.py` 打印包指纹 / P495 `NOISE_URL_PATTERNS` 变可加名单 / P498 `layout_probe` 读 `slots.ts` 灶格表断言坐标（容差 1px）/ P442 `last-run.json` + 连续全红提示 / P526 长跑门前查 `probe:standin|vitest` 邻居（**真拦下过一次**，`--allow-busy` 可强跑）/ P439 加 `--strategy b`（只等客，实测第 28 天）/ P440 `audit_counts` 拿文档数字与代码数字对账。
+- **BT′ 顺手补了 `docs/FLAKY.md`** —— `AGENTS.md` 从批 AL′ 起一直在引用这份文件，仓库里其实根本没有。
+- **BT′ 的判别力证明**：`site_gate --https-host br-discriminant.invalid` → 19/26 红；`br_probe` 把 `is_secure_context` 期望翻成 False → 11/12；`audit_counts` 把文档「四件设备」改「五件」→ `FAIL 设备件数 文档 5 · 代码 4`、exit 1。它的 `bt_probe.py` 22 条，每条自带坏样本。
+- **帧差基准的时序**：BT′ 按 P588 把 baseline 从 `game/data/evidence/framediff/baseline/` `git mv` 到 `framediff_probe/baseline/`（43 个 png）。所以本批定死顺序：**-2 窗先提交 → 主窗合并 → 主窗在新路径上 `--save-baseline` 重存 → 删旧路径**。两边同时改同一批 png 必冲突。
+- **验收**：`tsc` 0 / vitest **116 文件 1197 用例**（基线 1189，+8）/ `copy_gate` ok / `eye_gate` 五视口 **1129·734·872·1467·1511** 色 stamp **186** 真红 0 / `ai_gate` ok / `p577_probe` **71/71** / `bp_probe` **114/114** / `bl_probe` **52/52** / `br_probe` **13/13 · 0 skipped** / `bt_probe` **22/22** / `framediff` **18 张 0 px** / `playthrough` **9/9**（`fps min 42.0 / avg 55.5`、采样 2082、接口 8 次 0.24/天）/ `debug_exit` 4/4 / `audit_counts` 56 文件 679 条 / `audit_pixel` 字面色值 0 / `site_gate` **26/26**。
+- **四种子逐位不变**（只改界面 ⇒ 必须不变）：`[1] ¥145,008/¥6,451/256.1/28%/¥645,969`、`[2] ¥130,192/¥8,036/227.6/30%/¥654,696`、`[3] ¥139,866/¥5,129/249.8/28%/¥318,031`、`[4] ¥144,704/¥5,512/267.3/29%/¥406,168` ⇒ 均值 `¥139,942 · 250.2 碗 · 28.8% · ¥506,216`。
+- **构建**：`index-TgGVMk9-.js` 1,775.89 kB（gzip 537.10）+ `index-Df4TH3Kp.css` 68.82 kB。
+- **新记缺口 P589–P595（编号 146–152）**：抽屉默认关（要动存档）/ 横屏与桌面仍 9–12px（整块横屏 HUD 要重排）/ 触屏没有选中态 / 抽屉盖住现炒区 / `localStorage` 不跨标签同步 / 「左右滑」字样到边不消失 / `--stage-inv` 兜底值只在 375 宽准。**下一批建议 P590**（横屏与桌面小字），因为横屏是平板与横屏手机的主形态。
+- **一句判定**：这一批没有让游戏更好玩，但**把「竖屏能用」这件事从「能点着」推进到「排得进去」** —— 之前是按钮 44 像素了、画面占屏 42%；现在是按钮 44 像素、画面占屏 100%、字放得大、藏起来的东西有门。
+- **多窗教训（第四次零冲突）**：唯一理由是零文件重叠；新增一条 —— **两个窗各自要改同一类产物（证据 png / dist / 基准）时，必须先在任务书里把「谁先提交、谁在谁之后动」写死**，否则「都能跑绿」掩盖不了「合并时同一批文件两边都脏」。

@@ -93,4 +93,64 @@ describe("舞台形态（批 BR′，解 P577）", () => {
   it("同一尺寸两次调用一致（形态不能抖）", () => {
     expect(stageKindFor(375, 667)).toBe(stageKindFor(375, 667));
   });
+
+  /**
+   * 批 BS′（解 P586）：竖版舞台的高度不再写死 1024，而是按视口比例算。
+   *
+   * 写死那会儿 390×844 只能吃到 693/844 = 82%（151px 黑边）。
+   * 现在高度 = 576 × vh/vw，夹在 [576, PORTRAIT_MAX_H]。
+   */
+  describe("竖版舞台按视口比例（批 BS′，解 P586）", () => {
+    it("375×667 → 1024（与批 BR′ 写死的数一致，老截图不受影响）", () => {
+      expect(stageSizeOf("portrait", 375, 667)).toEqual({ w: 576, h: 1024 });
+    });
+
+    it("390×844 → 1246（844/390×576 = 1246.5，floor 取 1246）—— 黑边从 151px 收到 0", () => {
+      const { w, h } = stageSizeOf("portrait", 390, 844);
+      expect(w).toBe(576);
+      expect(h).toBe(1246);
+      const scale = fitScale(390, 844, 0, 0, w, h);
+      // floor 之后宽度仍先撞墙：scale = 390/576
+      expect(scale).toBeCloseTo(390 / 576, 6);
+      // 占屏 100%：667 那档是 99.94%，这档 844 全用上
+      expect((h * scale) / 844).toBeGreaterThan(0.99);
+    });
+
+    it("375×812（19.5:9 的 iPhone X 档）→ 1247", () => {
+      expect(stageSizeOf("portrait", 375, 812).h).toBe(1247);
+    });
+
+    it("360×640（16:9 的安卓档）→ 1024 —— 与 375×667 不同宽高比、同一个舞台高", () => {
+      expect(stageSizeOf("portrait", 360, 640).h).toBe(1024);
+    });
+
+    it("超高屏夹在 PORTRAIT_MAX_H = 1344 —— 舞台不能无限长，否则顶栏与底栏之间拉成真空", () => {
+      // 360×1000 纯比例算出来是 1600，夹到 1344
+      expect(stageSizeOf("portrait", 360, 1000).h).toBe(1344);
+    });
+
+    it("不传视口或有悖于竖屏时退回 576×1024（老调用点与老单测不受影响）", () => {
+      expect(stageSizeOf("portrait")).toEqual({ w: 576, h: 1024 });
+      expect(stageSizeOf("portrait", 0, 0)).toEqual({ w: 576, h: 1024 });
+      // 传了横屏数也退回默认：stageSizeOf 只回答「这套舞台多大」，形态判定在 stageKindFor
+      expect(stageSizeOf("portrait", 400, 300)).toEqual({ w: 576, h: 1024 });
+    });
+
+    it("横版舞台与视口无关（4:3 就该是 1024×768）", () => {
+      expect(stageSizeOf("landscape", 390, 844)).toEqual({ w: 1024, h: 768 });
+      expect(stageSizeOf("landscape", 1440, 900)).toEqual({ w: 1024, h: 768 });
+    });
+
+    it("画布高度恒为 576×0.75 = 432，舞台变长只长 HUD 余量（画面不许拉长）", () => {
+      for (const [vw, vh] of [
+        [375, 667],
+        [390, 844],
+        [360, 640],
+      ] as const) {
+        const { w, h } = stageSizeOf("portrait", vw, vh);
+        expect(w * 0.75).toBeCloseTo(432, 6);
+        expect(h).toBeGreaterThanOrEqual(Math.round(w * 0.75));
+      }
+    });
+  });
 });

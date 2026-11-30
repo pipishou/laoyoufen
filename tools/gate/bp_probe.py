@@ -421,6 +421,100 @@ def main() -> int:
            f'mode={st["mode"]!r} dockVisible={st["dockVisible"]}')
         ctxb.close()
 
+        # ========== ④·五 strip 四档 + 收起偏好 + 图标（解 P578 / P579 / P580） ==========
+        # P578：批 BP′ 只实测了 667×375 一档，另两档常驻机型（844×390 / 812×375）与
+        # 「上限 1023×500」从来没被测过 —— 判据写在 dockModeFor() 里，但没人证明它真生效。
+        for w, h, tag in ((667, 375, "667x375"), (844, 390, "844x390"),
+                          (812, 375, "812x375"), (1023, 500, "1023x500")):
+            ctxs = browser.new_context(viewport={"width": w, "height": h},
+                                       has_touch=True, is_mobile=True)
+            ps = ctxs.new_page()
+            ps.on("pageerror", lambda e, t=tag: on_pageerror(t, e))
+            ps.goto(URL, wait_until="networkidle")
+            ps.wait_for_timeout(700)
+            ps.evaluate(ENTER)
+            ps.wait_for_timeout(300)
+            s1 = measure(ps, SIX_DOCK)
+            detail[f"strip_{tag}"] = s1
+            ok(f"strip_{tag}_mode", s1["mode"] == "strip", f'mode={s1["mode"]!r}')
+            ok(f"strip_{tag}_two_rows",
+               s1["rows"]["pd-status"]["kids"] > 0 and s1["rows"]["pd-speed"]["kids"] > 0,
+               f'status={s1["rows"]["pd-status"]["kids"]} '
+               f'speed={s1["rows"]["pd-speed"]["kids"]}')
+            six44(s1, f"strip_{tag}")
+            ok(f"strip_{tag}_no_hscroll", s1["scrollW"] <= s1["clientW"] + 1,
+               f'scrollW={s1["scrollW"]} clientW={s1["clientW"]}')
+            ok(f"strip_{tag}_stage_not_covered",
+               s1["stageBottomDockTop"]["stageBottom"]
+               <= s1["stageBottomDockTop"]["dockTop"] + 1,
+               f'stage bottom={s1["stageBottomDockTop"]["stageBottom"]} '
+               f'dock top={s1["stageBottomDockTop"]["dockTop"]}')
+            if tag == "844x390":
+                ps.screenshot(path=os.path.join(OUT, "07-strip-844x390.png"))
+            ctxs.close()
+
+        # P580：收起图标是同规格 SVG，不是 `▾/▴` 两个字符（字符落在哪个回退字体上不可控）
+        ctxg = browser.new_context(viewport={"width": 768, "height": 1024},
+                                   has_touch=True, is_mobile=True)
+        pg = ctxg.new_page()
+        pg.on("pageerror", lambda e: on_pageerror("icon", e))
+        pg.goto(URL, wait_until="networkidle")
+        pg.wait_for_timeout(700)
+
+        ICON = """() => {
+          const t = document.querySelector('#phone-dock [data-dock-toggle]');
+          if (!t) return { ok: false };
+          const svg = t.querySelector('svg.pd-ico');
+          return {
+            ok: true,
+            hasSvg: !!svg,
+            text: (t.textContent || '').trim(),
+            cls: t.className,
+            rot: svg ? getComputedStyle(svg).transform : '',
+            w: svg ? Math.round(svg.getBoundingClientRect().width) : 0,
+          };
+        }"""
+
+        i0 = pg.evaluate(ICON)
+        detail["icon_expanded"] = i0
+        ok("toggle_icon_is_svg", i0.get("hasSvg") is True,
+           f'hasSvg={i0.get("hasSvg")} text={i0.get("text")!r}')
+        ok("toggle_icon_no_glyph_text", i0.get("text") == "",
+           f'text={i0.get("text")!r}（字符箭头会在这里露出来）')
+        ok("toggle_icon_size", i0.get("w", 0) >= 18, f'{i0.get("w")}px')
+
+        pg.screenshot(path=os.path.join(OUT, "08-tablet-toggle-expanded.png"))
+        pg.evaluate(TOGGLE)
+        pg.wait_for_timeout(300)
+        i1 = pg.evaluate(ICON)
+        detail["icon_collapsed"] = i1
+        ok("toggle_icon_rotates", "matrix" in (i1.get("rot") or "")
+           and (i1.get("rot") or "") != "none",
+           f'rot={i1.get("rot")!r}')
+        ok("toggle_icon_collapsed_class", "is-collapsed" in (i1.get("cls") or ""),
+           f'cls={i1.get("cls")!r}')
+        pg.screenshot(path=os.path.join(OUT, "09-tablet-toggle-collapsed.png"))
+
+        # P579：收起是**玩家偏好**，刷新之后必须还在（localStorage，不进存档、不进四种子）
+        ok("collapsed_before_reload", measure(pg, SIX_DOCK)["collapsed"] is True)
+        pg.reload(wait_until="networkidle")
+        pg.wait_for_timeout(800)
+        r1 = measure(pg, SIX_DOCK)
+        detail["after_reload_collapsed"] = r1
+        ok("collapsed_survives_reload", r1["collapsed"] is True,
+           f'collapsed={r1["collapsed"]} dockH={r1["dockH"]}')
+        ok("collapsed_reload_dock_short", 0 < r1["dockH"] <= 80, f'dockH={r1["dockH"]}')
+        # 再点一次展开 → 刷新 → 必须还是展开（只测「记得住收起」等于没测）
+        pg.evaluate(TOGGLE)
+        pg.wait_for_timeout(300)
+        pg.reload(wait_until="networkidle")
+        pg.wait_for_timeout(800)
+        r2 = measure(pg, SIX_DOCK)
+        detail["after_reload_expanded"] = r2
+        ok("expanded_survives_reload", r2["collapsed"] is False,
+           f'collapsed={r2["collapsed"]} dockH={r2["dockH"]}')
+        ctxg.close()
+
         # ========== ⑤ 桌面 1440×900：不该有底栏（回归） ==========
         ctx4 = browser.new_context(viewport={"width": 1440, "height": 900})
         page4 = ctx4.new_page()

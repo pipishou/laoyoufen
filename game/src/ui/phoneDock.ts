@@ -129,6 +129,44 @@ export interface PhoneDock {
 
 const DOCK_ID = "phone-dock";
 
+/**
+ * 收起状态的存储键（解 P579）。
+ * 存的是「玩家自己的偏好」，不是存档数据 —— 所以走 `localStorage` 而不是 `save.ts`：
+ * 它不该进四种子基线，也不该被「读档」覆盖。键名带作品前缀，避免同域共存时撞名。
+ */
+const COLLAPSED_KEY = "laoyoufen:dock-collapsed";
+
+/** 读偏好。`localStorage` 在隐私模式/被禁时会抛，读不到就当没设置过。 */
+function readCollapsed(): boolean {
+  try {
+    return window.localStorage.getItem(COLLAPSED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** 写偏好。写失败无所谓（下次进游戏回到默认展开），不要把异常抛给调用方。 */
+function writeCollapsed(on: boolean): void {
+  try {
+    if (on) window.localStorage.setItem(COLLAPSED_KEY, "1");
+    else window.localStorage.removeItem(COLLAPSED_KEY);
+  } catch {
+    /* 隐私模式下写不进去，忽略 */
+  }
+}
+
+/**
+ * 收起/展开的图标（解 P580）。
+ * 原来写的是 `▾` / `▴` 两个字符 —— 它们落在字体回退链的哪个字体上不可控，
+ * 实测在部分安卓 WebView 里被渲染成方块，而且与 `.btn .ico` 那套 20×20 线性图标
+ * 完全不是一个语汇。这里改成同规格的行内 SVG，收起时用 CSS 转 180°，
+ * 只换一个 class，不换 DOM。
+ */
+const CHEVRON_SVG =
+  '<svg class="pd-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" ' +
+  'fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" ' +
+  'stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>';
+
 interface Origin {
   node: HTMLElement;
   parent: Node;
@@ -181,7 +219,7 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
   toggle.className = "pd-toggle";
   toggle.dataset.dockToggle = "";
   toggle.setAttribute("aria-expanded", "true");
-  toggle.textContent = "▾";
+  toggle.innerHTML = CHEVRON_SVG;
 
   const groups = ROWS.map((name) => {
     const nodes = parts.rows[name];
@@ -190,7 +228,7 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
 
   const mqCoarse = window.matchMedia("(pointer: coarse)");
   let current: DockMode = "off";
-  let collapsed = false;
+  let collapsed = readCollapsed();
 
   const putBack = (): void => {
     // 逆序插回：`next` 是移动前记下的下一个兄弟，正序插会让后面的插到前面去
@@ -229,7 +267,7 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
   const applyCollapsed = (): void => {
     const on = collapsed && current !== "off";
     document.body.classList.toggle("dock-collapsed", on);
-    toggle.textContent = collapsed ? "▴" : "▾";
+    toggle.classList.toggle("is-collapsed", collapsed);
     toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
     toggle.setAttribute(
       "aria-label",
@@ -292,6 +330,7 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
 
   toggle.addEventListener("click", () => {
     collapsed = !collapsed;
+    writeCollapsed(collapsed);
     applyCollapsed();
   });
 
@@ -300,6 +339,7 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
     sync,
     setCollapsed: (next: boolean) => {
       collapsed = next;
+      writeCollapsed(collapsed);
       applyCollapsed();
       return collapsed;
     },

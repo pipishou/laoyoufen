@@ -50,6 +50,19 @@
     "390x844_tap44_btn": true,
     "390x844_no_hscroll": true,
     "390x844_no_vscroll": true,
+    "more_btn_visible": true,
+    "more_btn_tap44": true,
+    "more_opens_drawer": true,
+    "more_drawer_box": true,
+    "more_aria_sync": true,
+    "more_closes": true,
+    "font_floor_14": true,
+    "tray_scrollable": true,
+    "tray_scroll_hint": true,
+    "tray_scrollbar_visible": true,
+    "cust_can_see_rows": true,
+    "cust_scrollable": true,
+    "focus_ring_walk": true,
     "667x375_stage_kind": true,
     "667x375_stage_var": true,
     "667x375_left_visible": true,
@@ -75,50 +88,63 @@
     "notes": {
       "enter_pill_opens": "prep → open",
       "375x667_stage_kind": "kind='portrait'",
-      "375x667_stage_var": "576px × 1024px",
+      "375x667_stage_var": "576px × 1024px（期望 576px × 1024px）",
       "375x667_no_dock": "exists=False",
       "375x667_stage_edge_filled": "舞台 375×667 视口 375×667",
       "375x667_stage_area_ratio": "面积 0.9994 / 几何上限 0.9995",
       "375x667_stage_fits_viewport": "stage={'w': 375, 'h': 667, 'x': 0, 'y': 0} vw=375 vh=667",
       "375x667_blocks_fill_stage": "最低一行底边 = 1024（舞台 1024）",
-      "375x667_tap44_pill": "336x68 舞台 / 44 屏幕",
+      "375x667_tap44_pill": "224x129 舞台 / 84 屏幕",
       "375x667_tap44_prefsbtn": "112x68 舞台 / 44 屏幕",
       "375x667_tap44_audio": "112x68 舞台 / 44 屏幕",
       "375x667_tap44_spd": "68x68 舞台 / 44 屏幕",
-      "375x667_tap44_chip": "46x68 舞台 / 44 屏幕",
-      "375x667_tap44_btn": "25x68 舞台 / 44 屏幕",
+      "375x667_tap44_chip": "77x68 舞台 / 44 屏幕",
+      "375x667_tap44_btn": "11x68 舞台 / 44 屏幕",
       "375x667_no_hscroll": "scrollW=375 clientW=375",
       "375x667_no_vscroll": "scrollH=667 clientH=667",
       "360x640_stage_kind": "kind='portrait'",
-      "360x640_stage_var": "576px × 1024px",
+      "360x640_stage_var": "576px × 1024px（期望 576px × 1024px）",
       "360x640_no_dock": "exists=False",
       "360x640_stage_edge_filled": "舞台 360×640 视口 360×640",
       "360x640_stage_area_ratio": "面积 1 / 几何上限 1.0",
       "360x640_stage_fits_viewport": "stage={'w': 360, 'h': 640, 'x': 0, 'y': 0} vw=360 vh=640",
       "360x640_blocks_fill_stage": "最低一行底边 = 1024（舞台 1024）",
-      "360x640_tap44_pill": "336x70 舞台 / 44 屏幕",
+      "360x640_tap44_pill": "224x132 舞台 / 83 屏幕",
       "360x640_tap44_prefsbtn": "112x70 舞台 / 44 屏幕",
       "360x640_tap44_audio": "112x70 舞台 / 44 屏幕",
       "360x640_tap44_spd": "70x70 舞台 / 44 屏幕",
-      "360x640_tap44_chip": "46x70 舞台 / 44 屏幕",
-      "360x640_tap44_btn": "23x70 舞台 / 44 屏幕",
+      "360x640_tap44_chip": "80x70 舞台 / 44 屏幕",
+      "360x640_tap44_btn": "36x70 舞台 / 44 屏幕",
       "360x640_no_hscroll": "scrollW=360 clientW=360",
       "360x640_no_vscroll": "scrollH=640 clientH=640",
       "390x844_stage_kind": "kind='portrait'",
-      "390x844_stage_var": "576px × 1024px",
+      "390x844_stage_var": "576px × 1246px（期望 576px × 1246px）",
       "390x844_no_dock": "exists=False",
-      "390x844_stage_edge_filled": "舞台 390×693 视口 390×844",
-      "390x844_stage_area_ratio": "面积 0.8215 / 几何上限 0.8215",
-      "390x844_stage_fits_viewport": "stage={'w': 390, 'h': 693, 'x': -0.0, 'y': 75} vw=390 vh=844",
-      "390x844_blocks_fill_stage": "最低一行底边 = 1024（舞台 1024）",
-      "390x844_tap44_pill": "336x65 舞台 / 44 屏幕",
+      "390x844_stage_edge_filled": "舞台 390×844 视口 390×844",
+      "390x844_stage_area_ratio": "面积 0.9996 / 几何上限 0.9996",
+      "390x844_stage_fits_viewport": "stage={'w': 390, 'h': 844, 'x': -0.0, 'y': 0} vw=390 vh=844",
+      "390x844_blocks_fill_stage": "最低一行底边 = 1246（舞台 1246）",
+      "390x844_tap44_pill": "224x126 舞台 / 85 屏幕",
       "390x844_tap44_prefsbtn": "112x65 舞台 / 44 屏幕",
       "390x844_tap44_audio": "112x65 舞台 / 44 屏幕",
       "390x844_tap44_spd": "65x65 舞台 / 44 屏幕",
-      "390x844_tap44_chip": "46x65 舞台 / 44 屏幕",
-      "390x844_tap44_btn": "27x65 舞台 / 44 屏幕",
+      "390x844_tap44_chip": "75x65 舞台 / 44 屏幕",
+      "390x844_tap44_btn": "14x65 舞台 / 44 屏幕",
       "390x844_no_hscroll": "scrollW=390 clientW=390",
       "390x844_no_vscroll": "scrollH=844 clientH=844",
+      "more_btn_visible": "[data-more] 可见=True 高=44",
+      "more_btn_tap44": "高=44 真实像素",
+      "more_opens_drawer": "点开后 body.pd-more=True #left 可见=True",
+      "more_drawer_box": "抽屉 {'w': 560, 'h': 297, 'y': 587}",
+      "more_aria_sync": "aria-expanded='true'",
+      "more_closes": "再点一次 body.pd-more=False",
+      "font_floor_14": "共 60 处文字，0 处 <14 真实像素",
+      "tray_scrollable": "scrollW=1992 clientW=542 max=1450",
+      "tray_scroll_hint": "标题右侧提示='\"左右滑 →\"'",
+      "tray_scrollbar_visible": "scrollbar-width=thin",
+      "cust_can_see_rows": "列表里 1 位，块内完整可见 1 位",
+      "cust_scrollable": "整块可滚=True 列表可滚=False",
+      "focus_ring_walk": "按 Tab 走了 37 步，有环 37，没环 0",
       "667x375_stage_kind": "kind='landscape'",
       "667x375_stage_var": "1024px × 768px",
       "667x375_left_visible": "竖屏才藏侧栏，横屏/桌面必须还在",
@@ -149,11 +175,11 @@
           "visible": true,
           "rect": {
             "w": 576,
-            "h": 148,
+            "h": 155,
             "x": 0,
             "y": 0,
             "sw": 375,
-            "sh": 96,
+            "sh": 101,
             "sx": 0,
             "sy": 0
           }
@@ -164,84 +190,84 @@
             "w": 576,
             "h": 432,
             "x": 0,
-            "y": 148,
+            "y": 155,
             "sw": 375,
             "sh": 281,
             "sx": 0,
-            "sy": 97
+            "sy": 101
           }
         },
         "cook": {
           "visible": true,
           "rect": {
             "w": 280,
-            "h": 84,
+            "h": 90,
             "x": 8,
-            "y": 580,
+            "y": 587,
             "sw": 182,
-            "sh": 55,
+            "sh": 59,
             "sx": 5,
-            "sy": 378
+            "sy": 382
           }
         },
         "float": {
           "visible": true,
           "rect": {
             "w": 280,
-            "h": 84,
+            "h": 90,
             "x": 288,
-            "y": 580,
+            "y": 587,
             "sw": 182,
-            "sh": 55,
+            "sh": 59,
             "sx": 188,
-            "sy": 378
+            "sy": 382
           }
         },
         "right": {
           "visible": true,
           "rect": {
             "w": 560,
-            "h": 120,
+            "h": 130,
             "x": 8,
-            "y": 664,
+            "y": 677,
             "sw": 365,
-            "sh": 78,
+            "sh": 85,
             "sx": 5,
-            "sy": 432
+            "sy": 441
           }
         },
         "tray": {
           "visible": true,
           "rect": {
             "w": 560,
-            "h": 84,
+            "h": 77,
             "x": 8,
-            "y": 788,
+            "y": 807,
             "sw": 365,
-            "sh": 55,
+            "sh": 50,
             "sx": 5,
-            "sy": 513
+            "sy": 526
           }
         },
         "bottombar": {
           "visible": true,
           "rect": {
             "w": 576,
-            "h": 152,
+            "h": 140,
             "x": 0,
-            "y": 872,
+            "y": 884,
             "sw": 375,
-            "sh": 99,
+            "sh": 91,
             "sx": 0,
-            "sy": 568
+            "sy": 576
           }
         }
       },
       "six": {
         "pill": {
-          "w": 336,
-          "h": 68,
-          "sh": 44
+          "w": 224,
+          "h": 129,
+          "sh": 84
         },
         "prefsbtn": {
           "w": 112,
@@ -259,12 +285,12 @@
           "sh": 44
         },
         "chip": {
-          "w": 46,
+          "w": 77,
           "h": 68,
           "sh": 44
         },
         "btn": {
-          "w": 25,
+          "w": 11,
           "h": 68,
           "sh": 44
         }
@@ -286,7 +312,7 @@
       "bottombar"
     ],
     "375x667_six": {
-      "pill": 44,
+      "pill": 84,
       "prefsbtn": 44,
       "audio": 44,
       "spd": 44,
@@ -324,11 +350,11 @@
           "visible": true,
           "rect": {
             "w": 576,
-            "h": 148,
+            "h": 155,
             "x": 0,
             "y": 0,
             "sw": 360,
-            "sh": 93,
+            "sh": 97,
             "sx": 0,
             "sy": 0
           }
@@ -339,84 +365,84 @@
             "w": 576,
             "h": 432,
             "x": 0,
-            "y": 148,
+            "y": 155,
             "sw": 360,
             "sh": 270,
             "sx": 0,
-            "sy": 93
+            "sy": 97
           }
         },
         "cook": {
           "visible": true,
           "rect": {
             "w": 280,
-            "h": 84,
+            "h": 90,
             "x": 8,
-            "y": 580,
+            "y": 587,
             "sw": 175,
-            "sh": 53,
+            "sh": 56,
             "sx": 5,
-            "sy": 363
+            "sy": 367
           }
         },
         "float": {
           "visible": true,
           "rect": {
             "w": 280,
-            "h": 84,
+            "h": 90,
             "x": 288,
-            "y": 580,
+            "y": 587,
             "sw": 175,
-            "sh": 53,
+            "sh": 56,
             "sx": 180,
-            "sy": 363
+            "sy": 367
           }
         },
         "right": {
           "visible": true,
           "rect": {
             "w": 560,
-            "h": 120,
+            "h": 130,
             "x": 8,
-            "y": 664,
+            "y": 677,
             "sw": 350,
-            "sh": 75,
+            "sh": 81,
             "sx": 5,
-            "sy": 415
+            "sy": 423
           }
         },
         "tray": {
           "visible": true,
           "rect": {
             "w": 560,
-            "h": 84,
+            "h": 77,
             "x": 8,
-            "y": 788,
+            "y": 807,
             "sw": 350,
-            "sh": 53,
+            "sh": 48,
             "sx": 5,
-            "sy": 493
+            "sy": 505
           }
         },
         "bottombar": {
           "visible": true,
           "rect": {
             "w": 576,
-            "h": 152,
+            "h": 140,
             "x": 0,
-            "y": 872,
+            "y": 884,
             "sw": 360,
-            "sh": 95,
+            "sh": 87,
             "sx": 0,
-            "sy": 545
+            "sy": 553
           }
         }
       },
       "six": {
         "pill": {
-          "w": 336,
-          "h": 70,
-          "sh": 44
+          "w": 224,
+          "h": 132,
+          "sh": 83
         },
         "prefsbtn": {
           "w": 112,
@@ -434,12 +460,12 @@
           "sh": 44
         },
         "chip": {
-          "w": 46,
+          "w": 80,
           "h": 70,
           "sh": 44
         },
         "btn": {
-          "w": 23,
+          "w": 36,
           "h": 70,
           "sh": 44
         }
@@ -461,7 +487,7 @@
       "bottombar"
     ],
     "360x640_six": {
-      "pill": 44,
+      "pill": 83,
       "prefsbtn": 44,
       "audio": 44,
       "spd": 44,
@@ -484,28 +510,28 @@
       "vh": 844,
       "stageKind": "portrait",
       "stageW": "576px",
-      "stageH": "1024px",
+      "stageH": "1246px",
       "stageScale": "0.6771",
       "stageScreen": {
         "w": 390,
-        "h": 693,
+        "h": 844,
         "x": -0.0,
-        "y": 75
+        "y": 0
       },
-      "stageAreaRatio": 0.8215,
-      "stageHeightRatio": 0.8215,
+      "stageAreaRatio": 0.9996,
+      "stageHeightRatio": 0.9996,
       "blocks": {
         "topbar": {
           "visible": true,
           "rect": {
             "w": 576,
-            "h": 148,
+            "h": 213,
             "x": 0,
             "y": 0,
             "sw": 390,
-            "sh": 100,
+            "sh": 144,
             "sx": -0.0,
-            "sy": 75
+            "sy": 0
           }
         },
         "game": {
@@ -514,84 +540,84 @@
             "w": 576,
             "h": 432,
             "x": 0,
-            "y": 148,
+            "y": 213,
             "sw": 390,
             "sh": 293,
             "sx": -0.0,
-            "sy": 176
+            "sy": 145
           }
         },
         "cook": {
           "visible": true,
           "rect": {
             "w": 280,
-            "h": 84,
+            "h": 124,
             "x": 8,
-            "y": 580,
+            "y": 645,
             "sw": 190,
-            "sh": 57,
+            "sh": 84,
             "sx": 5,
-            "sy": 468
+            "sy": 437
           }
         },
         "float": {
           "visible": true,
           "rect": {
             "w": 280,
-            "h": 84,
+            "h": 124,
             "x": 288,
-            "y": 580,
+            "y": 645,
             "sw": 190,
-            "sh": 57,
+            "sh": 84,
             "sx": 195,
-            "sy": 468
+            "sy": 437
           }
         },
         "right": {
           "visible": true,
           "rect": {
             "w": 560,
-            "h": 120,
+            "h": 179,
             "x": 8,
-            "y": 664,
+            "y": 769,
             "sw": 379,
-            "sh": 81,
+            "sh": 121,
             "sx": 5,
-            "sy": 525
+            "sy": 521
           }
         },
         "tray": {
           "visible": true,
           "rect": {
             "w": 560,
-            "h": 84,
+            "h": 106,
             "x": 8,
-            "y": 788,
+            "y": 948,
             "sw": 379,
-            "sh": 57,
+            "sh": 72,
             "sx": 5,
-            "sy": 609
+            "sy": 642
           }
         },
         "bottombar": {
           "visible": true,
           "rect": {
             "w": 576,
-            "h": 152,
+            "h": 192,
             "x": 0,
-            "y": 872,
+            "y": 1054,
             "sw": 390,
-            "sh": 103,
+            "sh": 130,
             "sx": -0.0,
-            "sy": 666
+            "sy": 714
           }
         }
       },
       "six": {
         "pill": {
-          "w": 336,
-          "h": 65,
-          "sh": 44
+          "w": 224,
+          "h": 126,
+          "sh": 85
         },
         "prefsbtn": {
           "w": 112,
@@ -609,12 +635,12 @@
           "sh": 44
         },
         "chip": {
-          "w": 46,
+          "w": 75,
           "h": 65,
           "sh": 44
         },
         "btn": {
-          "w": 27,
+          "w": 14,
           "h": 65,
           "sh": 44
         }
@@ -636,12 +662,62 @@
       "bottombar"
     ],
     "390x844_six": {
-      "pill": 44,
+      "pill": 85,
       "prefsbtn": 44,
       "audio": 44,
       "spd": 44,
       "chip": 44,
       "btn": 44
+    },
+    "more": {
+      "before": false,
+      "on": true,
+      "off": false,
+      "expanded": "true",
+      "leftVisibleOn": true,
+      "leftBox": {
+        "w": 560,
+        "h": 297,
+        "y": 587
+      },
+      "btnH": 44,
+      "btnVisible": true
+    },
+    "fonts": {
+      "total": 60,
+      "badCount": 0,
+      "bad": [],
+      "inv": "1.5360"
+    },
+    "tray": {
+      "scrollW": 1992,
+      "clientW": 542,
+      "max": 1450,
+      "scrollable": true,
+      "sbWidth": "thin",
+      "hint": "\"左右滑 →\"",
+      "hintRendered": true
+    },
+    "cust": {
+      "rows": 1,
+      "visRows": 1,
+      "scrollable": true,
+      "listScroll": false
+    },
+    "focus": {
+      "steps": 37,
+      "ok": 37,
+      "bad": [],
+      "first": [
+        "button.prefsbtn",
+        "button.audio",
+        "button.morebtn",
+        "div.panel.card",
+        "div.card",
+        "button.chip",
+        "button.chip",
+        "button.chip"
+      ]
     },
     "landscape_667x375": {
       "vw": 667,
@@ -876,17 +952,17 @@
       },
       "six": {
         "pill": {
-          "w": 154,
+          "w": 158,
           "h": 45,
           "sh": 53
         },
         "prefsbtn": {
-          "w": 36,
+          "w": 37,
           "h": 43,
           "sh": 50
         },
         "audio": {
-          "w": 36,
+          "w": 37,
           "h": 43,
           "sh": 50
         },
@@ -918,8 +994,9 @@
     "01-portrait-375x667.png",
     "02-portrait-360x640.png",
     "03-portrait-390x844.png",
-    "04-667x375.png",
-    "05-1440x900.png"
+    "04-portrait-drawer.png",
+    "05-667x375.png",
+    "06-1440x900.png"
   ],
   "pageerrors": [],
   "noise": []
