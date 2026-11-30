@@ -990,3 +990,192 @@ html[data-stage="portrait"] #right .custlist {
 #phone-dock .pd-toggle:focus-visible {
   outline-offset: -6px;
 }
+/* ================= 非竖屏的字号地板（批 BU′，解 P590） =================
+   舞台是 1024×768 等比缩到屏幕上，`落屏像素 = 舞台像素 × --stage-scale`。
+   要「落屏 ≥ 13.5 像素」，舞台像素就得 ≥ 13.5 ÷ scale = 13.5 × --stage-inv。
+   `--stage-inv = 1 / --stage-scale`，由 viewport.ts 每次布局写进 :root（批 BS′ 加的）。
+
+   所以这不是「把字调大一号」，而是把地板钉在落屏像素上：
+
+       --fs-floor = min(20px, max(12px, 13.5px × --stage-inv))
+
+   本来就够大的字不动，只有小字被抬起来。实测（`.tmp_font_scan.py`，可见文字逐节点量）：
+
+       视口            scale    改前最小/中位    改后最小/中位   低于 13.5
+       1024×768 平板   1.0000   9  / 12          13.5 / 13.5     108 → 0
+       768×1024 平板   0.7500   6.75 / 9         13.5 / 13.5     120 → 0
+       1440×900 桌面   1.1719   10.55 / 14.06    14.06 / 14.06    56 → 0
+       844×390 手机横  0.5078   4.57 / 6.09      10.16 / 10.16   123 → 123（撞封顶）
+       667×375 手机横  0.4883   4.39 / 5.86      9.77 / 9.77     123 → 123（撞封顶）
+
+   **为什么手机横屏只到 9.77 就不再往上抬**：它 scale 0.488，13.5 落屏要 27.7 舞台 px。
+   52 高的顶栏里塞 5 个统计 + 3 个按钮，一行 27.7 的字根本放不下（现在封顶 20 已经让
+   `#topbar` 的 `overflow:hidden` 吃掉了一部分）。这不是字号问题，是「4:3 舞台塞进
+   16:9 屏」的几何问题 —— 记 **P596**，要改就得给手机横屏另做一套 HUD，不在这一批。
+
+   **为什么逐条列选择器、不用一条通配**：`max()` 只能拿到「自己声明的值」或「继承来的值」，
+   通配会用继承值覆盖掉元素本来更大的字号（`.logo` 17px 会被压到 11.5）。所以是「清单」，
+   不是「规则」—— 清单之外的字号仍然没人管，这也是 P590 只算「解了」不算「清零」。
+
+   **为什么不用 `@media (min-width: 768px)`**：手机横屏（844×390、667×375）宽度不足 768，
+   会被整段跳过，回来还是 4.4 像素。竖屏手机靠 `:not([data-stage="portrait"])` 排除
+   —— 竖屏有自己那套 `--pd-fs-*`（批 BS′），两套互不重叠。
+   -------------------------------------------------------------------------- */
+
+@media all {  /* 竖屏手机靠 [data-stage="portrait"] 的 :not() 排除，这里不再按宽度筛 */
+  html:not([data-stage="portrait"]) {
+    /* 上限 20 舞台 px：手机横屏（844×390 也 ≥768 宽）scale 只有 0.508，
+       13.5 ÷ 0.508 = 26.6 舞台 px，一行 26.6 的字塞不进 52 高的顶栏。
+       封顶 20 之后手机横屏落在 20×0.508 ≈ 10.2 落屏像素 —— 比原来 4.4 好一倍，
+       但仍不达标，这就是 P596 说的「几何问题」。 */
+    --fs-floor: min(20px, max(12px, calc(13.5px * var(--stage-inv, 1))));
+  }
+
+  /* —— 顶栏 —— */
+  html:not([data-stage="portrait"]) #topbar .logo,
+  html:not([data-stage="portrait"]) #topbar .date,
+  html:not([data-stage="portrait"]) #topbar .date b,
+  html:not([data-stage="portrait"]) #topbar .clock,
+  html:not([data-stage="portrait"]) #topbar .stat .k,
+  html:not([data-stage="portrait"]) #topbar .stat .v,
+  html:not([data-stage="portrait"]) #topbar .prefsbtn,
+  html:not([data-stage="portrait"]) #topbar .audio,
+  html:not([data-stage="portrait"]) #topbar .pill {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 左栏：标题 / 趋势行 / 两块目标 —— */
+  html:not([data-stage="portrait"]) #left .ttl,
+  html:not([data-stage="portrait"]) #left .goal,
+  html:not([data-stage="portrait"]) #left .row .nm,
+  html:not([data-stage="portrait"]) #left .row .pct {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 现炒卡：标题 / 四步 / 当前状态 —— */
+  html:not([data-stage="portrait"]) #cook .cookttl,
+  html:not([data-stage="portrait"]) #cook .cookstage span,
+  html:not([data-stage="portrait"]) #cook .cooknow {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 右栏：标题 / 候餐名单 / 两条队列 / 产能 / 热卖槽 —— */
+  html:not([data-stage="portrait"]) #right .ttl,
+  html:not([data-stage="portrait"]) #right .cust .cd,
+  html:not([data-stage="portrait"]) #right .cust .ct,
+  html:not([data-stage="portrait"]) #right .cust .cw,
+  html:not([data-stage="portrait"]) #right .cust .tag,
+  html:not([data-stage="portrait"]) #right .custlist .empty,
+  html:not([data-stage="portrait"]) #right .row .nm,
+  html:not([data-stage="portrait"]) #right .row .pct,
+  html:not([data-stage="portrait"]) #right .caprow,
+  html:not([data-stage="portrait"]) #right .fztxt {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 这一碗：口味 / 三项 / 价格成本 / 档位与市场 —— */
+  html:not([data-stage="portrait"]) #float .t1,
+  html:not([data-stage="portrait"]) #float .t2,
+  html:not([data-stage="portrait"]) #float .tdim,
+  html:not([data-stage="portrait"]) #float .tword,
+  html:not([data-stage="portrait"]) #float .tierrow,
+  html:not([data-stage="portrait"]) #float .mktrow {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 浇头行与底栏 —— */
+  html:not([data-stage="portrait"]) #tray .trayttl,
+  html:not([data-stage="portrait"]) #tray .chip,
+  html:not([data-stage="portrait"]) #bottombar .btn,
+  html:not([data-stage="portrait"]) #bottombar .spd,
+  html:not([data-stage="portrait"]) #bottombar .speedttl,
+  html:not([data-stage="portrait"]) #bottombar .status {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 第二组：实测仍在 11–12 舞台 px 的「小字」清单（批 BU′ 复量后补的） ——
+     这些元素原本各在各的 CSS 里写 11–12，抬它们不会有布局风险：
+     它们都住在「本来就留了行高」的格子（建店屏的 3×N 网格、底栏状态、名单行）。 */
+  html:not([data-stage="portrait"]) .lab,
+  html:not([data-stage="portrait"]) .an,
+  html:not([data-stage="portrait"]) .av,
+  html:not([data-stage="portrait"]) .num,
+  html:not([data-stage="portrait"]) .cn,
+  html:not([data-stage="portrait"]) .gbtn,
+  html:not([data-stage="portrait"]) .sbtn,
+  html:not([data-stage="portrait"]) .abtn,
+  html:not([data-stage="portrait"]) .setup .chip,
+  html:not([data-stage="portrait"]) #bottombar .status b,
+  html:not([data-stage="portrait"]) #right .cust .cn {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 第三组：建店屏的概况小卡、引导卡、评分星（批 BU′ 复量后补的第二轮） —— */
+  html:not([data-stage=portrait]) .chip.people,
+  html:not([data-stage=portrait]) .chip.bowl,
+  html:not([data-stage=portrait]) .chip.flow,
+  html:not([data-stage=portrait]) .chip.favor,
+  html:not([data-stage=portrait]) .chip.grade,
+  html:not([data-stage=portrait]) .gbtn,
+  html:not([data-stage=portrait]) .gstep,
+  html:not([data-stage=portrait]) .gtitle,
+  html:not([data-stage=portrait]) .gbody,
+  html:not([data-stage=portrait]) .stars {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 第四组：guide.css 里的引导卡 ——
+     guide.css 在 index.html 里**排在 hud.responsive.css 之后**加载，
+     所以同样的选择器它会盖住我；guide.css 自己写的是 .guide .gbtn.ghost（3 个类），
+     这里必须用「属性选择器 + .guide + 两个类」压过去（4 个类级）。 */
+  html:not([data-stage=portrait]) .guide .gtitle,
+  html:not([data-stage=portrait]) .guide .gstep,
+  html:not([data-stage=portrait]) .guide .gbtn,
+  html:not([data-stage=portrait]) .guide .gbtn.ghost,
+  html:not([data-stage=portrait]) .guide .gbody,
+  html:not([data-stage=portrait]) .guide .gbody b,
+  html:not([data-stage=portrait]) .guide b {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 第五组：被地板父元素「带进来」但自己又降了一档的 <b> ——
+     .goal .num 已经抬到 18 了，可它里面的 <b> 自己声明 14px，于是又掉下去。 */
+  html:not([data-stage=portrait]) #left .goal b,
+  html:not([data-stage=portrait]) #float .t1 b,
+  html:not([data-stage=portrait]) #float .t2 b {
+    font-size: var(--fs-floor);
+  }
+
+  /* —— 建店屏 / 擂台 / 提示条：它们挂在 body 上，但同一块舞台坐标系 —— */
+  html:not([data-stage="portrait"]) .setup .lab,
+  html:not([data-stage="portrait"]) .setup .num,
+  html:not([data-stage="portrait"]) .setup .an,
+  html:not([data-stage="portrait"]) .setup .av,
+  html:not([data-stage="portrait"]) .setup .chip,
+  html:not([data-stage="portrait"]) .setup .gbtn,
+  html:not([data-stage="portrait"]) .setup .sbtn,
+  html:not([data-stage="portrait"]) .arena .abtn,
+  html:not([data-stage="portrait"]) .arena .lab,
+  html:not([data-stage="portrait"]) #toasts .toast {
+    font-size: var(--fs-floor);
+  }
+}
+
+
+/* ================= 竖屏的 guide 卡（批 BU′ 补） =================
+   BS′ 的竖屏地板只扫了 `#stage` 里那 60 处文字，**引导卡漏了** ——
+   它挂在 body 上、由 guide.css 画，自己写 `.guide { font-size: 11px }`。
+   竖屏 scale 0.651 时那是 7.16 落屏像素，比改前的横屏还小。
+
+   guide.css 在 `index.html` 里排在 `hud.responsive.css` **之后**加载，
+   同样的类数它会赢；这里用「属性选择器 + .guide + 两个类」压过去。
+   ------------------------------------------------------------------ */
+html[data-stage="portrait"] .guide .gtitle,
+html[data-stage="portrait"] .guide .gstep,
+html[data-stage="portrait"] .guide .gbtn,
+html[data-stage="portrait"] .guide .gbtn.ghost,
+html[data-stage="portrait"] .guide .gbody,
+html[data-stage="portrait"] .guide .gbody b,
+html[data-stage="portrait"] .guide b {
+  font-size: var(--pd-fs-xs);
+}
