@@ -1,0 +1,77 @@
+{
+  "batch": "CA′",
+  "date": "2026-12-01",
+  "checks": [
+    {
+      "name": "event_months_are_natural",
+      "ok": true,
+      "detail": "带月份的赛季事件 19 条（期望 ≥19），越界 0 条 []"
+    },
+    {
+      "name": "no_legacy_season_field",
+      "ok": true,
+      "detail": "events/events-more 里 season: 0 处（期望 0）"
+    },
+    {
+      "name": "sim_uses_calendar_month",
+      "ok": true,
+      "detail": "calendarMonthOf(state.month) 1 处（期望 1），旧写法残留 0 处（期望 0）"
+    },
+    {
+      "name": "no_month_require",
+      "ok": true,
+      "detail": "v.month 出现在事件数据里 0 处（期望 0）"
+    },
+    {
+      "name": "months_module",
+      "ok": true,
+      "detail": "导出 MonthSet,calendarMonthOf,inMonthSet,monthSetWords；含 % 12"
+    },
+    {
+      "name": "market_uses_same_name",
+      "ok": true,
+      "detail": "market.ts 无 season 字段=True，months?: MonthSet=True"
+    },
+    {
+      "name": "market_months_are_natural",
+      "ok": true,
+      "detail": "带月份的行情 9 条（期望 9），越界 0 条"
+    },
+    {
+      "name": "regression_tests_present",
+      "ok": true,
+      "detail": "缺 无"
+    }
+  ],
+  "info": {
+    "event_seasonal": 19,
+    "event_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "market_seasonal": 9,
+    "market_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12
+    ]
+  },
+  "all_ok": true
+}

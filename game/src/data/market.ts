@@ -1,3 +1,5 @@
+import type { MonthSet } from "./months";
+
 export type MarketId =
   | "huiNanTian"
   | "storm"
@@ -56,10 +58,10 @@ export interface MarketDef {
    * 两份真相各写一遍，改一处另一处不会跟着变（`schoolOpen` 就是这么漂成「只写九月、
    * 实则三月也来」的）。现在月份是**数据**：`sim/market.ts` 只负责读它。
    *
-   * 与 `data/events.ts` 的 `season` 是同一个概念、两个名字（事件那边先起的），
-   * 这一批不合并，已记进缺口。
+   * 与 `data/events.ts` 的 `months` 现在是**同一个名字、同一套口径**（批 CA′，解 P618）：
+   * 类型都走 `MonthSet`（1–12），换算都走 `calendarMonthOf()`。
    */
-  months?: readonly number[];
+  months?: MonthSet;
   /** 老板视角的一句解释 */
   line: string;
   effect: MarketEffect;

@@ -48,11 +48,14 @@ describe("八十件事（批 N′）", () => {
 
   it("新增的四十八条里，带季节窗口的只在合理的月份", () => {
     for (const e of EVENTS_MORE) {
-      if (!e.season) continue;
-      expect(e.season.length).toBeGreaterThan(0);
-      for (const m of e.season) {
-        expect(m).toBeGreaterThanOrEqual(0);
-        expect(m).toBeLessThanOrEqual(11);
+      if (!e.months) continue;
+      expect(e.months.length).toBeGreaterThan(0);
+      // 批 CA′：口径从 0–11 换成 1–12（见 data/months.ts）。这条断言因此从 0..11
+      // 改成 1..12 —— 它以前对「0 起的月份」是绿，但那正是 bug 的一半。
+      for (const m of e.months) {
+        expect(m).toBeGreaterThanOrEqual(1);
+        expect(m).toBeLessThanOrEqual(12);
+        expect(Number.isInteger(m)).toBe(true);
       }
     }
   });

@@ -305,7 +305,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "附近庙会，路上全是人，卖香火的、卖糖画的，也卖粉的。",
     weight: 6,
     cooldownDays: 26,
-    season: [1, 2],
+    months: [2, 3],
     choices: [
       { label: "推车出去", summary: "¥-160 · 口碑 +0.26", result: "一天卖光三筐粉，收摊时手抖得端不住碗。", effects: [{ kind: "cash", amount: -160 }, { kind: "reputation", amount: 0.26 }] },
       { label: "守店", summary: "无", result: "店里反倒清静，几个老客吃得从容。", effects: [] },
@@ -317,7 +317,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "清明前后，巷子里多了很多外地牌照的车，都是回来上坟的。",
     weight: 7,
     cooldownDays: 30,
-    season: [3],
+    months: [4],
     choices: [
       { label: "多备料", summary: "¥-120 · 口碑 +0.16", result: "有几桌是三代人一起来的，说小时候就在这吃。", effects: [{ kind: "cash", amount: -120 }, { kind: "reputation", amount: 0.16 }] },
       { label: "照常", summary: "无", result: "卖完就收，来晚的只能看卷闸门。", effects: [] },
@@ -329,7 +329,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "江上有龙舟赛，岸边人挤人。有人问你家能不能送两百个粽子搭着卖。",
     weight: 6,
     cooldownDays: 30,
-    season: [4, 5],
+    months: [5, 6],
     choices: [
       { label: "搭着卖", summary: "¥-180 · 口碑 +0.2", result: "粽子比粉卖得快，江风里全是箬叶味。", effects: [{ kind: "cash", amount: -180 }, { kind: "reputation", amount: 0.2 }] },
       { label: "只卖粉", summary: "¥+40", result: "专一做粉，也不亏。", effects: [{ kind: "cash", amount: 40 }] },
@@ -341,7 +341,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "六月，学生成群结队来吃「散伙饭」，一桌桌地加粉加蛋。",
     weight: 7,
     cooldownDays: 24,
-    season: [5, 6],
+    months: [6, 7],
     choices: [
       { label: "送每人一个蛋", summary: "¥-60 · 口碑 +0.22", result: "有人在留言本上写「明年回来还吃这家」。", effects: [{ kind: "cash", amount: -60 }, { kind: "reputation", amount: 0.22 }] },
       { label: "照价", summary: "¥+30", result: "结账时他们凑钱凑了半天，笑着走了。", effects: [{ kind: "cash", amount: 30 }] },
@@ -353,7 +353,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "九月，军训完的学生黑了一圈，一进门就要冰豆奶。",
     weight: 7,
     cooldownDays: 22,
-    season: [8, 9],
+    months: [9, 10],
     choices: [
       { label: "冰一箱豆奶", summary: "¥-70 · 口碑 +0.18", result: "冰柜空了一半，学生的笑声把屋子填满。", effects: [{ kind: "cash", amount: -70 }, { kind: "reputation", amount: 0.18 }] },
       { label: "只有热汤", summary: "口碑 -0.05", result: "有人嘟囔了一句「这么热还喝汤」。", effects: [{ kind: "reputation", amount: -0.05 }] },
@@ -365,7 +365,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "台风擦着过，雨大得看不清对面。招牌在风里晃。",
     weight: 5,
     cooldownDays: 30,
-    season: [6, 7, 8],
+    months: [7, 8, 9],
     choices: [
       { label: "加固招牌，照开", summary: "¥-110 · 口碑 +0.1", result: "风里挂着绳，还是有熟客打着伞来了。", effects: [{ kind: "cash", amount: -110 }, { kind: "reputation", amount: 0.1 }] },
       { label: "歇一天", summary: "¥-140", result: "卷闸门拉下来，屋里只听见雨。", effects: [{ kind: "cash", amount: -140 }] },
@@ -377,7 +377,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "回南天，墙上全是水，地砖滑得站不住。粉筐的纸箱软了。",
     weight: 7,
     cooldownDays: 20,
-    season: [1, 2, 3],
+    months: [2, 3, 4],
     choices: [
       { label: "开抽湿机", summary: "¥-90 · 口碑 +0.08", result: "地上终于干了，客人进门不用扶墙。", effects: [{ kind: "cash", amount: -90 }, { kind: "reputation", amount: 0.08 }] },
       { label: "铺纸板顶着", summary: "口碑 -0.06", result: "有位客人差点滑倒，你扶了一把。", effects: [{ kind: "reputation", amount: -0.06 }] },
@@ -389,7 +389,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "三十八度，灶前一站就是一身汗。风扇吹出来的都是热风。",
     weight: 8,
     cooldownDays: 18,
-    season: [6, 7],
+    months: [7, 8],
     choices: [
       { label: "加一台冷风机", summary: "¥-260 · 口碑 +0.16", result: "灶台边终于能站人，出碗也顺了。", effects: [{ kind: "cash", amount: -260 }, { kind: "reputation", amount: 0.16 }] },
       { label: "多备凉茶", summary: "¥-50 · 口碑 +0.08", result: "客人一杯，师傅一杯，人人都在灌。", effects: [{ kind: "cash", amount: -50 }, { kind: "reputation", amount: 0.08 }] },
@@ -401,7 +401,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "空调外机响了两声就停了，修的人说压缩机老化，得换。",
     weight: 6,
     cooldownDays: 26,
-    season: [5, 6, 7, 8],
+    months: [6, 7, 8, 9],
     choices: [
       { label: "换新的", summary: "¥-900 · 口碑 +0.2", result: "装好那天，屋里凉得像换了季节。", effects: [{ kind: "cash", amount: -900 }, { kind: "reputation", amount: 0.2 }] },
       { label: "先修凑合", summary: "¥-200 · 口碑 -0.04", result: "能转了，就是声音大，客人说话要抬高音量。", effects: [{ kind: "cash", amount: -200 }, { kind: "reputation", amount: -0.04 }] },

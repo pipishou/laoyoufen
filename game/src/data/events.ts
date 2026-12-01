@@ -13,6 +13,7 @@
  */
 
 import { EVENTS_MORE } from "./events-more";
+import type { MonthSet } from "./months";
 
 export type TrendKey = "sourBamboo" | "douchi" | "porkOffal" | "broth";
 
@@ -62,8 +63,15 @@ export interface GameEventDef {
   /** 开档第几天之后才进入池子（绝对日，0 起） */
   minDay?: number;
   require?: (v: EventView) => boolean;
-  /** 时令月份（0 起）：硬窗口，不在这些月份就不进池（对应开罗 economy 表的 month_） */
-  season?: readonly number[];
+  /**
+   * 月份窗口（**1–12**，见 `data/months.ts`）：硬窗口，不在这些月份就不进池
+   * （对应开罗 economy 表的 month_）。不写 = 全年。
+   *
+   * 批 CA′ 之前这个字段叫 `season`、写的是 0–11，读取处又拿它跟 `state.month`
+   * （0–35 的绝对月）比 —— 第二三年所有季节事件都进不了池。改名 + 换口径 +
+   * 读取处走 `calendarMonthOf()`，三件事一起做才算修好。
+   */
+  months?: MonthSet;
   choices: readonly EventChoice[];
 }
 
@@ -407,8 +415,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "三月三，歌圩散场，街上全是穿壮锦的人。有人探头问：店里有五色糯米饭吗？",
     weight: 9,
     cooldownDays: 20,
-    season: [2, 3],
-    require: (v) => v.month === 2 || v.month === 3,
+    months: [3, 4],
     choices: [
       {
         label: "连夜蒸五色糯米饭",
@@ -434,8 +441,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "东博会期间，几个外地客商顺着导航找过来，说要尝尝「本地人自己吃的粉」。",
     weight: 8,
     cooldownDays: 20,
-    season: [8],
-    require: (v) => v.month === 8,
+    months: [9],
     choices: [
       {
         label: "延长营业到凌晨",
@@ -461,8 +467,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "台风预警挂上了，骑楼下的招牌被风吹得哐哐响。房东打电话问你要不要先加固。",
     weight: 7,
     cooldownDays: 15,
-    season: [6, 7, 8],
-    require: (v) => v.month === 6 || v.month === 7 || v.month === 8,
+    months: [7, 8, 9],
     choices: [
       {
         label: "加固顶棚和招牌",
@@ -617,8 +622,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "三四月大头笋集中上市，酸笋坊问你要不要一次订够大半年的量。笋价眼下最便宜，坛子却要占掉半间后屋。",
     weight: 8,
     cooldownDays: 40,
-    season: [2, 3, 4],
-    require: (v) => v.month === 2 || v.month === 3 || v.month === 4,
+    months: [3, 4, 5],
     choices: [
       {
         label: "订满一年",
@@ -748,7 +752,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "一位横州来的花农放下小半袋茉莉花茶样，说今年花期好，窨了几道，香气压得住。他问：粉店要不要搭一杯，吃粉配茶，解腻。",
     weight: 6,
     cooldownDays: 22,
-    season: [4, 5, 6, 7],
+    months: [5, 6, 7, 8],
     choices: [
       {
         label: "进一批，做粉茶套餐",
@@ -783,7 +787,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "武鸣来的果农把三轮车停在门口，车斗里码着小山一样的沃柑。他说今年集中上市，收购价压得极低，问能不能在店里代卖，「卖掉的你抽一成，卖不掉我拉走」。",
     weight: 7,
     cooldownDays: 20,
-    season: [0, 1, 2],
+    months: [1, 2, 3],
     choices: [
       {
         label: "门口摆一筐代卖",
@@ -817,7 +821,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "榨季到了，拉蔗的大车从早到晚堵在路口，车厢缝里漏下的蔗渣铺了一路，踩上去黏鞋。糖厂的业务员顺路进来，说白糖要涨，问要不要先订一季的量。",
     weight: 7,
     cooldownDays: 30,
-    season: [10, 11, 0],
+    months: [11, 12, 1],
     choices: [
       {
         label: "订一季的量",
@@ -842,7 +846,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "北部湾开海，第一船海鲜当天就上了岸。相熟的水产摊主拎来一筐花蟹和小虾，说价便宜，问你要不要加一道海鲜老友粉——酸笋和蟹，他自己在家试过。",
     weight: 7,
     cooldownDays: 25,
-    season: [7],
+    months: [8],
     choices: [
       {
         label: "加一道花蟹老友粉",
@@ -872,7 +876,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     weight: 7,
     cooldownDays: 24,
     minDay: 20,
-    season: [5, 6],
+    months: [6, 7],
     choices: [
       {
         label: "收下，切盘送客人",
@@ -953,7 +957,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "午后一场暴雨，巷子积水漫过脚踝。食客进不来，外卖骑手在门口犹豫，汤锅的热气把玻璃糊成一片白。",
     weight: 7,
     cooldownDays: 15,
-    season: [4, 5, 6],
+    months: [5, 6, 7],
     choices: [
       {
         label: "蹚水送外卖",

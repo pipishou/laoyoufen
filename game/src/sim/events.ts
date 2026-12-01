@@ -1,4 +1,5 @@
 import { EVENTS, EVENTS_BY_ID, type EventEffect, type EventView, type GameEventDef } from "../data/events";
+import { calendarMonthOf, inMonthSet } from "../data/months";
 import { scriptActById } from "../data/script-days";
 import { dayIndex } from "./calendar";
 import { favoriteArchetypes } from "./regulars";
@@ -87,7 +88,10 @@ export function eventEligible(state: GameState, def: GameEventDef, today: number
   const seen = state.events.seen;
   if (def.once && seen.includes(def.id)) return false;
   // 开罗 economy 表的 month_ 是硬窗口：不在当月就不进池，不是「优先」。
-  if (def.season && !def.season.includes(state.month)) return false;
+  // 批 CA′：这里原来写 `def.season.includes(state.month)` —— 数据是 0–11、state.month 是
+  // 0–35 的绝对月，两个错叠在一起，第二三年所有季节事件都进不了池。现在一律走
+  // calendarMonthOf() 换成自然月（1–12）再比。
+  if (!inMonthSet(def.months, calendarMonthOf(state.month))) return false;
   // 压迫型的两条线是「与」的关系：既不能早于它自己的门槛，也不能早于三十天
   if (isPressureEvent(def) && today < PRESSURE_MIN_DAY) return false;
   if (def.minDay !== undefined && today < def.minDay) return false;
