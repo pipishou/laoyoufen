@@ -1,0 +1,354 @@
+{
+  "batch": "BZ′",
+  "slug": "bz-2026-12-01",
+  "markets": [
+    {
+      "id": "huiNanTian",
+      "name": "回南天",
+      "months": [
+        2,
+        3
+      ],
+      "explicit": true,
+      "when": "二三月，墙在冒水的那几天"
+    },
+    {
+      "id": "storm",
+      "name": "台风外围",
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "explicit": true,
+      "when": "七到九月，气象台挂黄色预警的日子"
+    },
+    {
+      "id": "heat",
+      "name": "高温天",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "explicit": true,
+      "when": "六到八月，午后三十七度"
+    },
+    {
+      "id": "coldSnap",
+      "name": "寒潮",
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "explicit": true,
+      "when": "十二到二月，北方下来的那几股冷空气"
+    },
+    {
+      "id": "marketRush",
+      "name": "赶圩日",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicit": false,
+      "when": "逢圩的日子，早市那条街挤不进人"
+    },
+    {
+      "id": "inspection",
+      "name": "创城检查",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicit": false,
+      "when": "不定期的两三天，街口站着戴红袖章的"
+    },
+    {
+      "id": "porkUp",
+      "name": "猪肉起价",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicit": false,
+      "when": "说不准，猪价一动就是半个月"
+    },
+    {
+      "id": "schoolOpen",
+      "name": "开学",
+      "months": [
+        3,
+        9
+      ],
+      "explicit": true,
+      "when": "三月和九月开学那两周"
+    },
+    {
+      "id": "qingming",
+      "name": "清明",
+      "months": [
+        4
+      ],
+      "explicit": true,
+      "when": "四月初那几天，出城扫墓的人多"
+    },
+    {
+      "id": "dragonBoat",
+      "name": "端午",
+      "months": [
+        5,
+        6
+      ],
+      "explicit": true,
+      "when": "五六月，江边赛龙舟那天"
+    },
+    {
+      "id": "summerBreak",
+      "name": "放暑假",
+      "months": [
+        7,
+        8
+      ],
+      "explicit": true,
+      "when": "七八月，学校空了，学生回了老家"
+    },
+    {
+      "id": "payday",
+      "name": "发薪日",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicit": false,
+      "when": "每月十号前后，厂里和公司都在这几天发钱"
+    },
+    {
+      "id": "waterCut",
+      "name": "停水",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicit": false,
+      "when": "说不准，老城区管网一修就停半天"
+    },
+    {
+      "id": "gasUp",
+      "name": "气价上调",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicit": false,
+      "when": "说不准，一调就是整个季度"
+    },
+    {
+      "id": "roadWork",
+      "name": "修路围挡",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicit": false,
+      "when": "常年都有，家门口那条路说挖就挖"
+    },
+    {
+      "id": "expoSeason",
+      "name": "东博会",
+      "months": [
+        9
+      ],
+      "explicit": true,
+      "when": "九月，会展中心那边一开就是几天"
+    }
+  ],
+  "sweep": {
+    "hits": 497,
+    "out_of_season": 0,
+    "pair_days": 159,
+    "pair_missing": 39,
+    "pair_effective": 120,
+    "pair_cross": 0,
+    "fallback_sample": [
+      "1/4:roadWork→不配",
+      "4/4:roadWork→不配",
+      "4/5:roadWork→不配",
+      "4/11:roadWork→不配",
+      "4/21:roadWork→不配",
+      "5/7:roadWork→不配",
+      "5/8:roadWork→不配",
+      "5/27:roadWork→不配",
+      "8/9:roadWork→不配",
+      "10/8:roadWork→不配"
+    ]
+  },
+  "always_sweep": {
+    "hits": 497,
+    "out_of_season": 226,
+    "pair_days": 85,
+    "pair_missing": 26,
+    "pair_effective": 59,
+    "pair_cross": 0,
+    "fallback_sample": [
+      "4/4:roadWork→不配",
+      "4/5:roadWork→不配",
+      "4/11:roadWork→不配",
+      "4/21:roadWork→不配",
+      "11/30:roadWork→不配",
+      "12/21:roadWork→不配",
+      "6/3:roadWork→不配",
+      "7/1:roadWork→不配",
+      "8/1:roadWork→不配",
+      "10/1:roadWork→不配"
+    ]
+  },
+  "checks": [
+    {
+      "name": "sixteen_markets",
+      "ok": true,
+      "note": "16 条"
+    },
+    {
+      "name": "nine_seasonal_seven_all_year",
+      "ok": true,
+      "note": "有月份 9 条 · 不写月份 7 条"
+    },
+    {
+      "name": "sim_exports_pure_functions",
+      "ok": true,
+      "note": "sim/market.ts 里有 isMarketInSeason / seasonMonthsOf"
+    },
+    {
+      "name": "sim_has_no_handwritten_season",
+      "ok": true,
+      "note": "sim 里不再有手写的 SEASON 字面量（改成从 MARKETS 派生）"
+    },
+    {
+      "name": "sim_derives_season_from_data",
+      "ok": true,
+      "note": "SEASON 由 MARKETS.map 派生"
+    },
+    {
+      "name": "copy_matches_months",
+      "ok": true,
+      "note": "16 条逐条一致"
+    },
+    {
+      "name": "school_open_copy_fixed",
+      "ok": true,
+      "note": "schoolOpen.when = 「三月和九月开学那两周」· months = [3, 9]"
+    },
+    {
+      "name": "out_of_season_zero",
+      "ok": true,
+      "note": "497 次抽中里季节外 0 次"
+    },
+    {
+      "name": "pair_cross_season_zero",
+      "ok": true,
+      "note": "候选 159 天 · 生效 120 天 · 跨季 0 天 · 因为配对那条不在季而不配 39 天"
+    },
+    {
+      "name": "red_proof_season_check_bites",
+      "ok": true,
+      "note": "把判定换成恒真后季节外抽中 226 次（>0 ⇒ 第 2 条不是恒真）"
+    },
+    {
+      "name": "red_proof_copy_guard_bites",
+      "ok": true,
+      "note": "把 schoolOpen 的 months 改成 [9] 后，文案仍写「三月和九月」⇒ 第 1 条会红"
+    }
+  ],
+  "notes": {
+    "month_rows": [
+      "huiNanTian months=[2,3] 抽中=[2,3]",
+      "storm months=[7,8,9] 抽中=[7,8,9]",
+      "heat months=[6,7,8] 抽中=[6,7,8]",
+      "coldSnap months=[12,1,2] 抽中=[1,2,12]",
+      "marketRush months=[1,2,3,4,5,6,7,8,9,10,11,12] 抽中=[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "inspection months=[1,2,3,4,5,6,7,8,9,10,11,12] 抽中=[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "porkUp months=[1,2,3,4,5,6,7,8,9,10,11,12] 抽中=[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "schoolOpen months=[3,9] 抽中=[3,9]",
+      "qingming months=[4] 抽中=[4]",
+      "dragonBoat months=[5,6] 抽中=[5,6]",
+      "summerBreak months=[7,8] 抽中=[7,8]",
+      "payday months=[1,2,3,4,5,6,7,8,9,10,11,12] 抽中=[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "waterCut months=[1,2,3,4,5,6,7,8,9,10,11,12] 抽中=[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "gasUp months=[1,2,3,4,5,6,7,8,9,10,11,12] 抽中=[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "roadWork months=[1,2,3,4,5,6,7,8,9,10,11,12] 抽中=[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "expoSeason months=[9] 抽中=[9]"
+    ]
+  }
+}

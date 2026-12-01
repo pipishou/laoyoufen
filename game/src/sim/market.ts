@@ -7,30 +7,36 @@ import type { GameState } from "./state";
 /** 行情乘数相加之后的硬上限：任何一天的效果都夹在 ±35% 内（账本 P154 的要求） */
 export const MARKET_CAP = 0.35;
 
+/** 一年十二个月，给「不写 months = 全年」用 */
+const ALL_MONTHS: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
 /**
- * 每条行情能在哪些月份出现。
+ * 这条行情能在哪几个月出现（不写 `months` 就是全年）。
  *
- * 这不是「随机抽天气」—— 南宁的天气是有季节的：回南天在二三月，
- * 台风在七到九月，寒潮在十二到二月。抽到不该来的月份，比没有行情更假。
+ * 批 BZ′ 之前这张表就在 `game/src/data/market.ts` 里那个 `when` 文案旁边，
+ * 但它是**另一份**手写数组（`SEASON`），跟 `when` 各写一遍 ——
+ * 两条真相会漂：`schoolOpen` 的闸是 `[3, 9]`，文案却只写「九月一号前后」，
+ * 三月真会来，玩家看不到。现在月份只有一份（`data/market.ts` 的 `months`），
+ * 这里只负责读。
  */
-const SEASON: Record<MarketId, readonly number[]> = {
-  huiNanTian: [2, 3],
-  storm: [7, 8, 9],
-  heat: [6, 7, 8],
-  coldSnap: [12, 1, 2],
-  marketRush: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-  inspection: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-  porkUp: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-  schoolOpen: [3, 9],
-  qingming: [4],
-  dragonBoat: [5, 6],
-  summerBreak: [7, 8],
-  payday: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-  waterCut: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-  gasUp: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-  roadWork: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-  expoSeason: [9],
-};
+export function seasonMonthsOf(def: MarketDef): readonly number[] {
+  return def.months && def.months.length > 0 ? def.months : ALL_MONTHS;
+}
+
+/** 这条行情这个月会不会来 */
+export function isMarketInSeason(def: MarketDef, month: number): boolean {
+  return seasonMonthsOf(def).includes(month);
+}
+
+/**
+ * 每条行情能在哪些月份出现（按 id 查）。
+ *
+ * 保留这个导出名，是因为它是批次三起的公开说法；现在它**派生自数据**，
+ * 不再手写 —— 谁要按 id 问「这条几月来」，答案与 `MARKETS[i].months` 永远一致。
+ */
+export const SEASON: Record<MarketId, readonly number[]> = Object.fromEntries(
+  MARKETS.map((m) => [m.id, seasonMonthsOf(m)]),
+) as Record<MarketId, readonly number[]>;
 
 /** 每天有行情的概率：太平凡了就不叫「行情」（每三天来一天左右） */
 const MARKET_CHANCE = 0.34;
@@ -49,8 +55,18 @@ function roll(state: GameState, salt: string): number {
  */
 const PAIR_WEIGHT = 0.6;
 
-/** 配对的兜底：开学有月份限制，别的月份撞上修路就配赶圩 */
-const PAIR_FALLBACK: MarketId = "marketRush";
+/**
+ * 配对那条不在季的时候，不配（批 BZ′ 改的，原来是「退回赶圩」）。
+ *
+ * 原来的兜底写的是 `PAIR_FALLBACK = "marketRush"`：修路撞上八月（开学在三月和九月），
+ * 就硬把「赶圩日」摁上去当那件好事。理由站不住 —— 玩家看到的是「修路围挡 · 好在今天还赶圩日」，
+ * 可那天根本不是圩日：文案在替一个不存在的街面背书。
+ *
+ * 换了之后：配对那行直接不出现（`marketPairWords` 返回空串），那天的坏处照全额吃。
+ * 12 个月 × 31 天 × 4 个种子实测：159 个配对日里有 39 天（24.5%）走这条兜底，
+ * 全是「修路 → 赶圩」；改完这 39 天少一份 `+28% × 0.6 = +16.8%` 的进店，
+ * 也就是四种子里的营收会往下掉一点 —— 这是本批唯一动经济的地方，掉多少见交接。
+ */
 
 function hasMarketAt(month: number, day: number, seed: string): boolean {
   return hashString(`${seed}:market:${month}:${day}:has`) / 4294967296 <= MARKET_CHANCE;
@@ -78,7 +94,7 @@ function pickMarketAt(
   hedged: ReadonlySet<MarketId> = new Set(),
   leaned: ReadonlySet<MarketId> = new Set(),
 ): MarketDef | null {
-  const pool = MARKETS.filter((m) => SEASON[m.id].includes(month));
+  const pool = MARKETS.filter((m) => isMarketInSeason(m, month));
   if (pool.length === 0) return null;
   const r = hashString(`${seed}:market:${month}:${day}:pick`) / 4294967296;
   let picked = pool[Math.floor(r * pool.length) % pool.length] ?? null;
@@ -112,7 +128,7 @@ export function marketOnDay(state: GameState, month: number, day: number): Marke
 
 export function todayMarket(state: GameState): MarketDef | null {
   if (roll(state, "has") > MARKET_CHANCE) return null;
-  const pool = MARKETS.filter((m) => SEASON[m.id].includes(state.month));
+  const pool = MARKETS.filter((m) => isMarketInSeason(m, state.month));
   if (pool.length === 0) return null;
   const idx = Math.floor(roll(state, "pick") * pool.length) % pool.length;
   let picked = pool[idx] ?? null;
@@ -140,14 +156,14 @@ export function marketOf(state: GameState): MarketDef | null {
  * 今天跟坏事配在一起的那件好事（批 B″，解 P320）。
  *
  * 只给填了 `pair` 的行情算；配对那条要是当月不在季（比如八月撞上修路，
- * 「开学」还没到），退回赶圩 —— 街上总有摊子，别让配对空着。
+ * 「开学」在三月和九月），**就不配** —— 见上面那段「为什么不退回赶圩」。
  */
 export function pairedMarketOf(state: GameState): MarketDef | null {
   const m = marketOf(state);
   if (!m || !m.pair) return null;
   const def = MARKET_BY_ID.get(m.pair);
-  if (def && SEASON[def.id]?.includes(state.month)) return def;
-  return MARKET_BY_ID.get(PAIR_FALLBACK) ?? null;
+  if (!def || !isMarketInSeason(def, state.month)) return null;
+  return def;
 }
 
 /**
@@ -162,15 +178,15 @@ export function tomorrowMarketOf(state: GameState): MarketDef | null {
   return marketOnDay(state, month, day > 30 ? 1 : day);
 }
 
-/** 明天那条行情配的好事（配对那条不在季就按兜底走） */
+/** 明天那条行情配的好事（配对那条不在季就不配，同今天） */
 export function tomorrowPairOf(state: GameState): MarketDef | null {
   const day = state.day + 1;
   const month = day > 30 ? state.month + 1 : state.month;
   const m = tomorrowMarketOf(state);
   if (!m || !m.pair) return null;
   const def = MARKET_BY_ID.get(m.pair);
-  if (def && SEASON[def.id]?.includes(month)) return def;
-  return MARKET_BY_ID.get(PAIR_FALLBACK) ?? null;
+  if (!def || !isMarketInSeason(def, month)) return null;
+  return def;
 }
 
 /** 「明天：停水（配发薪日）」—— 没有就返回空串 */
