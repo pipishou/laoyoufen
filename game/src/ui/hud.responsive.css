@@ -64,6 +64,36 @@ body {
         「44 / 0.366 ≈ 120」舞台像素的按钮 —— 所以**只给放得下的**改，
         放不下的记成 P555（要专门一套手机版 HUD，不是这批能解的）。 */
 
+  /* 面板抽屉的页签条（批 BY′，解 P602）。
+
+     实测（改前，390×844 竖屏）：七枚页签每枚只有 **30×18 屏幕 px**（= 20×12 真实触控尺寸），
+     667×375 横屏更小（**15×9**，真实 5×3）。原因是 `.mtabs button` 只写了
+     `font-size: 11px; padding: 4px 8px 3px`，从头到尾没吃到 `--tap-min` ——
+     而 `--tap-min` 正是为「44 屏幕 px」反算过的（`calc(44px / var(--stage-scale))`）。
+     后果不只是点不中：七枚在 221 屏幕像素宽的条里排到 326（舞台值），
+     **第四枚「手艺」正好落在可视区外**，而这条闸的判据是「三步内打开手艺页」。
+
+     两处一起改：这里给够触控尺寸，`panels.ts` 里把当前页签 `scrollIntoView`。 */
+  .mtabs {
+    gap: 4px;
+    padding: 2px 2px 3px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mtabs button {
+    flex: 0 0 auto;
+    min-height: var(--tap-min);
+    min-width: calc(var(--tap-min) * 1.4);
+    padding: 6px 10px 5px;
+    /* 文字跟着舞台一起缩，横屏 0.34 的缩放下 11 舞台像素只有 3.7 屏幕像素，读不出来。
+       用和 BU′ 字号地板同一套写法，但**封顶比那边高**：BU′ 封 20 是因为顶栏只有 52 舞台
+       像素高，而这里页签自己被 `--tap-min` 撑到 128 舞台像素高，20 的封顶会把横屏文字
+       压到 6.8 屏幕像素（`by_probe` 首次跑就红在这一点）。封 40 舞台像素 ⇒ 横屏 13.7。 */
+    font-size: min(40px, max(12px, calc(13px / var(--stage-scale, 1))));
+    scroll-snap-align: start;
+  }
+
   /* A. 屏幕坐标系的浮层：44 就是 44 */
   .setup .sbtn,
   .arena .abtn {

@@ -45,6 +45,33 @@ const TABS: readonly { id: PanelTab; label: string }[] = [
 
 export type { PanelActions, PanelTab, Panels };
 
+/**
+ * 把一枚页签横向居中到它自己的条子里（批 BY′，解 P602）。
+ *
+ * 手机上七枚页签排到条子外面去，「手艺」正好落在可视区外，点不到。只改
+ * `scrollLeft`、不动纵向：`scrollIntoView` 会连带把祖先容器上下滚一下，帧差门
+ * 在 768×1024 抓到过整块 pane 位移（顶部 800 px 全变）。条子已经装得下就什么都不做，
+ * 桌面端因此零变化。
+ */
+function centerTab(strip: HTMLElement | null, btn: HTMLElement): void {
+  if (!strip) return;
+  const box = strip.getBoundingClientRect();
+  const me = btn.getBoundingClientRect();
+  if (!(box.width > 0) || !(me.width > 0)) return;
+  // 条子末尾还跟着关闭键（`.x`）等兄弟节点，它们也占条子的宽度：
+  // 只按 box.right 判会把最后一枚页签推到关闭键底下（横屏 667 实测差 24 px）。
+  let tail = 0;
+  for (let sib = btn.nextElementSibling; sib; sib = sib.nextElementSibling) {
+    const r = sib.getBoundingClientRect();
+    if (r.width > 0) tail += r.width + 6;
+  }
+  const rightLimit = box.right - tail;
+  if (me.left >= box.left && me.right <= rightLimit) return;
+  // 挪最小距离，不强行居中：居中会把已经看得见的那几枚推出去。
+  if (me.right > rightLimit) strip.scrollLeft += me.right - rightLimit + 6;
+  else strip.scrollLeft += me.left - box.left - 6;
+}
+
 export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
   const wrap = document.createElement("div");
   wrap.className = "modal";
@@ -166,7 +193,22 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       p.hidden = p.dataset.pane !== tab;
     });
     wrap.querySelectorAll<HTMLElement>("[data-tab2]").forEach((b) => {
-      b.classList.toggle("on", b.dataset.tab2 === tab);
+      const on = b.dataset.tab2 === tab;
+      b.classList.toggle("on", on);
+      // 批 BY′（解 P602）：条子在手机上会横向溢出（七枚、每枚至少 --tap-min 宽），
+      // 第四枚「手艺」原本正好落在可视区外，点不到。只动条子自己的 scrollLeft，
+      // 不用 scrollIntoView —— 那个会连带把祖先容器上下滚一下，帧差门在 768×1024
+      // 抓到过整块 pane 位移（顶 800 px 全变），而这次改动本来不该动纵向。
+      if (on) {
+        // 只动条子自己的 scrollLeft，不用 scrollIntoView —— 那个会连带把祖先容器
+        // 上下滚一下，帧差门在 768×1024 抓到过整块 pane 位移（顶 800 px 全变），
+        // 而这次改动本来不该动纵向。
+        // 跑两遍：`show()` 后面还会重建 pane 内容 / 改 hidden，第一遍量到的几何
+        // 可能立刻被浏览器按新布局重算（喂探针时实测第一遍的 scrollLeft 没留下来）。
+        const strip = b.parentElement;
+        centerTab(strip, b);
+        if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => centerTab(strip, b));
+      }
     });
     title.textContent = TAB_TITLE[tab];
     // 试玩 11-21：配方页留下的滚动位置会被店铺接着用，栏目标题（和红标）跑到视野外。
