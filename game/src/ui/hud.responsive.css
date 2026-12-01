@@ -218,18 +218,12 @@ body {
 
   /* 横屏条：内边距与间距收到最小 —— 每省 4px 都是舞台的高度 */
   /* 批 DA′：`#phone-dock` 是 `position: fixed` 挂在**舞台外面**的（屏幕坐标系），
-     而 `--t-0…--t-5` 是**舞台像素**（跟着 `--stage-inv` 放大到封顶）。不在这里重新
+     而 `--t-0…--t-5` 是**舞台像素**（跟着 `--stage-inv` 放大到封顶）。不在别处重新
      赋值，dock 里的 11px 字会变成 20px：实测 667×375 两行 dock 从 130 涨到 139，
      `bp_probe` 的 `landscape_dock_two_rows`（判据 ≤130）当场红。
-     所以这里把六档按「屏幕像素」重给一遍 —— 值就是迁移前那几个字面量。 */
-  #phone-dock {
-    --t-0: 13.5px;
-    --t-1: 15px;
-    --t-2: 17px;
-    --t-3: 20px;
-    --t-4: 22px;
-    --t-5: 34px;
-  }
+     所以屏幕坐标系的三层（`.setup` / `.arena` / `#phone-dock`）在 `type-scale.css`
+     里统一按屏幕像素重给了六档 —— 这里不再重复定义（判据 `tokens_defined_once`
+     就是这个口径：六个档只许在 `type-scale.css` 里出现）。 */
 
   #phone-dock[data-mode="strip"] {
     gap: 4px;

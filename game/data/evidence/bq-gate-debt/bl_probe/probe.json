@@ -233,22 +233,22 @@
   {
    "name": "p563_bad_cache_is_red",
    "ok": true,
-   "detail": "Cache-Control: no-store ⇒ 必须红，且 detail 看得见是缓存头：200 · 2801 B · application/javascript · no-store"
+   "detail": "Cache-Control: no-store ⇒ 必须红，且 detail 看得见是缓存头：200 · 2800 B · application/javascript · no-store"
   },
   {
    "name": "p563_good_cache_is_green",
    "ok": true,
-   "detail": "public, max-age=31536000, immutable ⇒ 绿： 2801 B · application/javascript · public, max-age=31536000, immutable"
+   "detail": "public, max-age=31536000, immutable ⇒ 绿： 2800 B · application/javascript · public, max-age=31536000, immutable"
   },
   {
    "name": "p563_checks_header_not_name",
    "ok": true,
-   "detail": "没有 hash 的文件名 + 正确缓存头仍是绿（证明它验的是头不是名字）： 2801 B · application/javascript · public, max-age=31536000, immutable"
+   "detail": "没有 hash 的文件名 + 正确缓存头仍是绿（证明它验的是头不是名字）： 2800 B · application/javascript · public, max-age=31536000, immutable"
   },
   {
    "name": "p563_missing_file_is_red",
    "ok": true,
-   "detail": "引用一个不存在的资产 ⇒ 红： 470 B · text/html;charset=utf-8 · public, max-age=31536000, immutable"
+   "detail": "引用一个不存在的资产 ⇒ 红： 469 B · text/html;charset=utf-8 · public, max-age=31536000, immutable"
   },
   {
    "name": "p552_eye_gate_green_on_noise_only",

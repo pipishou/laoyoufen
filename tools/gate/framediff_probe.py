@@ -218,11 +218,24 @@ STATES: list[State] = [
         #
         # `own` 是空的：这一屏在「开张」之前，游戏状态还没进店（段位 0、现金是起始的
         # ¥30,000），卡片上也没有段位/现金两行字 —— 它不宣告、也不该被 PIN 塞值。
+        #
+        # 但**接续码要钉**（批 DA′ 才暴露）：`.sitegrid` 的矩形右下角压着底栏那一格
+        # 「接续码 XXXXXX」，而它由 `playerId` 派生（`state.ts:771 makeConnectCode`），
+        # playerId 是开局随机 UUID ⇒ 每跑都是新码，实测每次差 176–195 px、边界恒在
+        # `(287,627)-(309,638)`（第二个铺位卡说明行右侧）。跟 shop 状态一样：钉死夹具，
+        # 不拿 `--allow` 抹平 —— 那 6 个字符是测试夹具，不是画面的一部分。
         name="setup",
         script=r"""
         (() => {
           const box = document.getElementById("toasts");
           if (box) { box.innerHTML = ""; box.style.display = "none"; }
+          const api = window.__laoyou;
+          const s = api && api.state;
+          if (s && s.connectCode !== "TESTCD") {
+            s.playerId = "framediff-fixture-player";
+            s.connectCode = "TESTCD";
+            if (typeof api.refresh === "function") api.refresh();
+          }
           return !!document.querySelector(".sitegrid");
         })()
         """,
@@ -631,33 +644,48 @@ def main() -> int:
     if args.save_baseline:
         # 批 BT′ / P525：重存基准是**不可挽回**的一步（老基准一删，「昨天什么样」就没了），
         # 所以先把它整套挪到 baseline.prev.<时间戳>/，再把「谁在这一步覆盖了谁」写在台面上。
+        old_owner: dict = {}
+        subset = len(states) < len(STATES)
         if BASELINE.exists():
             try:
                 old_owner = json.loads((BASELINE / "owner.json").read_text(encoding="utf-8"))
             except Exception:  # noqa: BLE001 —— 老基准没有 owner.json 是常态
                 old_owner = {}
             prev = EVIDENCE / ("baseline.prev." + datetime.now().strftime("%Y%m%d%H%M%S"))
-            shutil.move(str(BASELINE), str(prev))
+            # 批 DA′（新记 P628）：`--only setup --save-baseline` 以前会把 BASELINE 整套 mv 走、
+            # 再只写回 setup 一个状态 —— 其余五份基准当场消失（实测：目录里只剩 setup/ 与
+            # owner.json）。重存是「不可挽回」的一步，误传一个 --only 就丢五份，这个口子必须堵。
+            # 现在：**先整套复制**到 baseline.prev.*（可回滚），再就地只覆盖本次挑中的状态；
+            # 只有「本次就是全部状态」时才走 mv（那是语义上的整份换代）。
+            if subset:
+                shutil.copytree(str(BASELINE), str(prev))
+            else:
+                shutil.move(str(BASELINE), str(prev))
             who = old_owner.get("cwd") or "（没写 owner.json 的旧基准）"
-            print(f"[framediff] 旧基准已挪走 → {prev.name}")
+            action = "已备份（只覆盖本次挑中的状态）" if subset else "已挪走"
+            print(f"[framediff] 旧基准{action} → {prev.name}")
             print(f"[framediff]   上一份是 {who} 在 {old_owner.get('at', '?')} 存的；要退回去：")
             print(f"[framediff]   rm -rf {BASELINE} && mv {prev} {BASELINE}")
         BASELINE.mkdir(parents=True, exist_ok=True)
-        owner = {
-            "at": datetime.now().isoformat(timespec="seconds"),
-            "cwd": os.getcwd(),
-            "url": args.url,
-            "states": [s.name for s in states],
-            "build": stamp,
-        }
-        (BASELINE / "owner.json").write_text(json.dumps(owner, ensure_ascii=False, indent=1), encoding="utf-8")
         for st in states:
             src = shots / st.name
             dst = BASELINE / st.name
             if dst.exists():
                 shutil.rmtree(dst)
             shutil.copytree(src, dst)
-        print(f"[framediff] 基准已更新 → {BASELINE}（{len(states)} 个状态）")
+        # 状态清单**在复制之后**按目录实况重算（`kept` 那一步按 `is_dir()` 过滤，
+        # 整份换代时目录已被挪走、过滤完是空的 —— 第一版就是这么把 owner.json 写成
+        # `states: []` 的，实测打印「目录里共 0 个」）。
+        names = sorted(p.name for p in BASELINE.iterdir() if p.is_dir())
+        owner = {
+            "at": datetime.now().isoformat(timespec="seconds"),
+            "cwd": os.getcwd(),
+            "url": args.url,
+            "states": names,
+            "build": stamp,
+        }
+        (BASELINE / "owner.json").write_text(json.dumps(owner, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"[framediff] 基准已更新 → {BASELINE}（本次重存 {len(states)} 个状态，目录里共 {len(names)} 个）")
         return 0
 
     if not BASELINE.exists():

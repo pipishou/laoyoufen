@@ -74,12 +74,12 @@
    ],
    "viewportMeta": "width=device-width,initial-scale=1,viewport-fit=cover",
    "sheetHrefs": [
-    "http://localhost:4246/assets/index-Di6VxOHP.css"
+    "http://localhost:4246/assets/index-BM4aomEf.css"
    ],
    "coarseBlocks": 2,
    "coarseHasCallout": true,
    "coarseHasTouchAction": true,
-   "cssLen": 73044
+   "cssLen": 73148
   },
   "geometry": {
    "stage": "portrait",
@@ -104,7 +104,7 @@
     "bufH": 384,
     "imageRendering": "pixelated"
    },
-   "textCount": 533
+   "textCount": 552
   },
   "layout": {
    "k": 1.477,
@@ -133,7 +133,7 @@
     {
      "sel": "#right",
      "ch": 162,
-     "sh": 198,
+     "sh": 233,
      "oy": "auto",
      "scrollable": true
     },
@@ -194,7 +194,7 @@
   "wechat": {
    "sw": false,
    "stage": "portrait",
-   "text": 534,
+   "text": 563,
    "errors": []
   },
   "desktop": {
@@ -262,7 +262,7 @@
   {
    "name": "offline_shell_boots",
    "ok": true,
-   "note": "断网重载后可见文字 533 字、stage=portrait"
+   "note": "断网重载后可见文字 507 字、stage=portrait"
   },
   {
    "name": "coarse_callout_none",
@@ -347,7 +347,7 @@
   {
    "name": "wechat_without_sw_boots",
    "ok": true,
-   "note": "`navigator.serviceWorker` 抹掉后：stage=portrait、可见文字 534 字、pageerror 0 条"
+   "note": "`navigator.serviceWorker` 抹掉后：stage=portrait、可见文字 563 字、pageerror 0 条"
   },
   {
    "name": "wechat_portrait_stage",

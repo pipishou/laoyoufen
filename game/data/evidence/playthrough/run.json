@@ -1,10 +1,10 @@
 {
  "url": "http://localhost:4246/",
- "minutes": 5.0,
+ "minutes": 1.0,
  "strategy": "a",
  "checks": {
   "hud_alive": true,
-  "days_reached": true,
+  "days_reached": false,
   "phase_playing": true,
   "fps_min": true,
   "fps_avg": true,
@@ -14,23 +14,17 @@
   "heap_bounded": true
  },
  "browser": "bundled-chromium",
- "failed": [],
- "days": 37,
+ "failed": [
+  "days_reached"
+ ],
+ "days": 8,
  "fps": {
   "min": 60.0,
   "avg": 60.0,
-  "n": 2576
+  "n": 513
  },
  "heap": {
   "samples": [
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
    18200000,
    18200000,
    18200000,
@@ -39,14 +33,6 @@
   "growth": 0.0
  },
  "errors": [
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
@@ -69,28 +55,20 @@
   "404 http://localhost:4246/laoyou-api/line",
   "404 http://localhost:4246/laoyou-api/line",
   "404 http://localhost:4246/laoyou-api/line",
-  "404 http://localhost:4246/laoyou-api/line",
-  "404 http://localhost:4246/laoyou-api/event",
-  "404 http://localhost:4246/laoyou-api/event",
-  "404 http://localhost:4246/laoyou-api/playtest",
-  "404 http://localhost:4246/laoyou-api/event",
-  "404 http://localhost:4246/laoyou-api/event",
-  "404 http://localhost:4246/laoyou-api/event",
-  "404 http://localhost:4246/laoyou-api/playtest",
-  "404 http://localhost:4246/laoyou-api/event"
+  "404 http://localhost:4246/laoyou-api/line"
  ],
  "off_api": [],
  "actions": {
-  "open": 37,
-  "wait": 2495,
-  "next-day": 36,
-  "event": 8
+  "open": 8,
+  "wait": 496,
+  "next-day": 7,
+  "event": 2
  },
  "line_calls": 7,
- "line_per_day": 0.19,
+ "line_per_day": 0.88,
  "hud": {
-  "cash": "¥40,516",
-  "date": "第 1 年 · 2 月 · 7 日11:48",
+  "cash": "¥27,392",
+  "date": "第 1 年 · 1 月 · 8 日08:52",
   "canvas": true
  }
 }

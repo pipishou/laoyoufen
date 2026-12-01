@@ -48,6 +48,7 @@ EXEMPT = {
     "ai_gate.py": "自己起 4190 的 preview 与假代理，地址必须钉在自己那一份",
     "ca_probe.py": "只读源码数月份口径，不开页面",
     "bz_probe.py": "只读源码与文档验行情季节闸，不开页面",
+    "db_probe.py": "纯 Python 复刻抽签，验行情日子窗，不开页面",
 }
 
 checks: dict = {}

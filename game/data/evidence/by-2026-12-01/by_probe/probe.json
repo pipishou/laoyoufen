@@ -85,7 +85,7 @@
   {
    "name": "phone-landscape-667x375 · tabs_text_readable",
    "ok": true,
-   "note": "最小有效字号 12.3 屏幕像素（要 ≥11）"
+   "note": "最小有效字号 13 屏幕像素（要 ≥11）"
   },
   {
    "name": "phone-landscape-667x375 · perk_tab_in_view",
@@ -100,7 +100,7 @@
   {
    "name": "phone-landscape-667x375 · last_tab_scrolled_into_view",
    "ok": true,
-   "note": "账本 399..461 / 条右边界 462"
+   "note": "账本 412..474 / 条右边界 475"
   },
   {
    "name": "phone-landscape-667x375 · no_pageerror",
@@ -135,7 +135,7 @@
   {
    "name": "phone-landscape-844x390 · last_tab_scrolled_into_view",
    "ok": true,
-   "note": "账本 504..566 / 条右边界 566"
+   "note": "账本 509..571 / 条右边界 571"
   },
   {
    "name": "phone-landscape-844x390 · no_pageerror",
@@ -302,59 +302,59 @@
    "tabs": {
     "has": true,
     "drawerShown": true,
-    "boxW": 256,
-    "scrollW": 1431,
+    "boxW": 282,
+    "scrollW": 1302,
     "clientW": 834,
     "overflowX": "auto",
-    "scale": 0.3073,
+    "scale": 0.3385,
     "tabs": [
      {
       "id": "recipe",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 12.3,
+      "fontScreen": 13,
       "fullyInside": false
      },
      {
       "id": "staff",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 12.3,
+      "fontScreen": 13,
       "fullyInside": false
      },
      {
       "id": "shop",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 12.3,
+      "fontScreen": 13,
       "fullyInside": false
      },
      {
       "id": "perk",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 12.3,
+      "fontScreen": 13,
       "fullyInside": true
      },
      {
       "id": "contest",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 12.3,
+      "fontScreen": 13,
       "fullyInside": true
      },
      {
       "id": "collection",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 12.3,
+      "fontScreen": 13,
       "fullyInside": true
      },
      {
       "id": "ledger",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 12.3,
+      "fontScreen": 13,
       "fullyInside": true
      }
     ]
@@ -370,11 +370,11 @@
    "tabs": {
     "has": true,
     "drawerShown": true,
-    "boxW": 289,
-    "scrollW": 1273,
+    "boxW": 299,
+    "scrollW": 1232,
     "clientW": 834,
     "overflowX": "auto",
-    "scale": 0.3464,
+    "scale": 0.3581,
     "tabs": [
      {
       "id": "recipe",

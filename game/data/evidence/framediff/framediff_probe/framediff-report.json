@@ -14,11 +14,11 @@
    "size_mismatch": false,
    "now": [
     309,
-    475
+    522
    ],
    "baseline": [
     309,
-    475
+    522
    ],
    "outside": 0,
    "total": 0,
@@ -28,11 +28,11 @@
    "size_mismatch": false,
    "now": [
     686,
-    153
+    219
    ],
    "baseline": [
     686,
-    153
+    219
    ],
    "outside": 0,
    "total": 0,
@@ -42,11 +42,11 @@
    "size_mismatch": false,
    "now": [
     710,
-    153
+    219
    ],
    "baseline": [
     710,
-    153
+    219
    ],
    "outside": 0,
    "total": 0,
@@ -56,11 +56,11 @@
    "size_mismatch": false,
    "now": [
     359,
-    15023
+    17131
    ],
    "baseline": [
     359,
-    15023
+    17131
    ],
    "outside": 0,
    "total": 0,
@@ -70,11 +70,11 @@
    "size_mismatch": false,
    "now": [
     672,
-    13047
+    14683
    ],
    "baseline": [
     672,
-    13047
+    14683
    ],
    "outside": 0,
    "total": 0,
@@ -84,11 +84,11 @@
    "size_mismatch": false,
    "now": [
     1048,
-    15718
+    18391
    ],
    "baseline": [
     1048,
-    15718
+    18391
    ],
    "outside": 0,
    "total": 0,
@@ -98,11 +98,11 @@
    "size_mismatch": false,
    "now": [
     225,
-    299
+    659
    ],
    "baseline": [
     225,
-    299
+    659
    ],
    "outside": 0,
    "total": 0,
@@ -112,11 +112,11 @@
    "size_mismatch": false,
    "now": [
     316,
-    318
+    512
    ],
    "baseline": [
     316,
-    318
+    512
    ],
    "outside": 0,
    "total": 0,
@@ -126,11 +126,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    496
+    570
    ],
    "baseline": [
     494,
-    496
+    570
    ],
    "outside": 0,
    "total": 0,
@@ -140,11 +140,11 @@
    "size_mismatch": false,
    "now": [
     177,
-    396
+    436
    ],
    "baseline": [
     177,
-    396
+    436
    ],
    "outside": 0,
    "total": 0,
@@ -154,11 +154,11 @@
    "size_mismatch": false,
    "now": [
     462,
-    259
+    292
    ],
    "baseline": [
     462,
-    259
+    292
    ],
    "outside": 0,
    "total": 0,
@@ -168,11 +168,11 @@
    "size_mismatch": false,
    "now": [
     720,
-    285
+    363
    ],
    "baseline": [
     720,
-    285
+    363
    ],
    "outside": 0,
    "total": 0,
@@ -182,11 +182,11 @@
    "size_mismatch": false,
    "now": [
     177,
-    14
+    22
    ],
    "baseline": [
     177,
-    14
+    22
    ],
    "outside": 0,
    "total": 0,
@@ -196,11 +196,11 @@
    "size_mismatch": false,
    "now": [
     462,
-    16
+    22
    ],
    "baseline": [
     462,
-    16
+    22
    ],
    "outside": 0,
    "total": 0,
@@ -210,11 +210,11 @@
    "size_mismatch": false,
    "now": [
     720,
-    24
+    27
    ],
    "baseline": [
     720,
-    24
+    27
    ],
    "outside": 0,
    "total": 0,
@@ -238,11 +238,11 @@
    "size_mismatch": false,
    "now": [
     187,
-    36
+    37
    ],
    "baseline": [
     187,
-    36
+    37
    ],
    "outside": 0,
    "total": 0,
@@ -267,12 +267,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-DaDrnRvC.js",
-  "sha256": "0d914fa7ebefc6b02214f1bb9d59ee210e7bc8fabfc74759620b317924d7affd",
-  "bytes": 1780757,
-  "built_at": "2026-12-01T19:21:38",
+  "asset": "assets/index-MhS7yQdM.js",
+  "sha256": "76e4d75831157762f73e00899f020b79dbff892e20cc812881ae524dc739be9a",
+  "bytes": 1781453,
+  "built_at": "2026-12-02T00:00:39",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "58af378",
+  "head": "017a250",
   "derived": true
  },
  "states_redness": {

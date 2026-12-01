@@ -153,21 +153,31 @@ for name in CSS_FILES + ["type-scale.css"]:
 ts = defs["--t-0"]
 only_ts = all(all(d.startswith("type-scale.css") for d in v) for v in defs.values())
 counts = [sum(int(d.split("×")[1]) for d in v) for v in defs.values()]
-WANT = {"type-scale.css": 2, "hud.responsive.css": 1}  # :root / portrait / #phone-dock（屏幕像素）
+WANT = {"type-scale.css": 3}  # :root / portrait / 屏幕坐标系的层（.setup .arena #phone-dock）
 layout_ok = all(
     {d.split("×")[0]: int(d.split("×")[1]) for d in v} == WANT for v in defs.values()
 )
 ok("tokens_defined_once", layout_ok,
    f"六档定义位置 " + " ".join(f"{k}x{sum(int(d.split('×')[1]) for d in v)}" for k, v in defs.items()))
 
-# `#phone-dock` 在舞台外面（屏幕坐标系），六档要在它上面按**屏幕像素**重给一遍，
-# 否则 dock 里的 11px 字会变成 20px（实测两行 dock 130 → 139，bp_probe 当场红）。
-dock_text = io.open(os.path.join(UI, "hud.responsive.css"), encoding="utf-8").read()
-# 文件里有**两处** `#phone-dock {`（布局的与重给 token 的），要挨个看，不能只取第一处。
-dock_blocks = re.findall(r"#phone-dock\s*\{([^}]*)\}", dock_text)
-dock_ok = any(all(re.search(r"--t-%d\s*:\s*[0-9.]+px" % i, b) for i in range(6)) for b in dock_blocks)
-ok("dock_uses_screen_tokens", dock_ok,
-   "`#phone-dock` 六档按屏幕像素重给了" if dock_ok else "`#phone-dock` 没有屏幕像素的六档")
+# 屏幕坐标系的三层（`.setup` 建店屏 / `.arena` 比赛屏 / `#phone-dock` 手机底栏）是
+# `position: fixed` 挂在**舞台外面**的，六档必须在它们上面按**屏幕像素**重给一遍：
+# 给舞台像素的话，手机竖屏（`--stage-scale` 0.651）建店卡标题会从 14.5 涨到 22，
+# 三张铺位卡只剩一张半（批 DA′ 交付后自查抓到的第五个 bug，`eye_gate` 色数 1133 → 5250）。
+# 判据：`type-scale.css` 里有一个选择器同时点名三层，且该块给出六档 px 值。
+scale_text = io.open(os.path.join(UI, "type-scale.css"), encoding="utf-8").read()
+# 去掉注释再找 —— 说明文字里也写了选择器名。
+scale_code = re.sub(r"/\*.*?\*/", "", scale_text, flags=re.S)
+screen_blocks = re.findall(r"([^{}]*)\{([^}]*--t-0[^}]*)\}", scale_code)
+screen_ok = False
+for sel, body in screen_blocks:
+    names = sel.replace("\n", " ")
+    if ".setup" in names and ".arena" in names and "#phone-dock" in names:
+        if all(re.search(r"--t-%d\s*:\s*[0-9.]+px" % i, body) for i in range(6)):
+            screen_ok = True
+ok("screen_layers_use_screen_tokens", screen_ok,
+   "`.setup` / `.arena` / `#phone-dock` 六档按屏幕像素给了" if screen_ok
+   else "屏幕坐标系的三层没有按屏幕像素重给六档")
 
 # 别名里也不许藏 px：`--pane-fs-s: calc(11.6px * …)` 这种写法躲得过上面两条判据（第一次跑就是它）。
 FONT_VAR = re.compile(r"(--[\w-]*(?:fs|font)[\w-]*)\s*:\s*([^;}]+)")
