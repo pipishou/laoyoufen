@@ -1116,3 +1116,83 @@ html[data-stage="portrait"] .guide .gbody b,
 html[data-stage="portrait"] .guide b {
   font-size: var(--pd-fs-xs);
 }
+
+
+/* ================= 横屏顶栏：五枚数据排成一行（批 EB′ 解 P617） =================
+   舞台宽 1024、高 52（`#game` 的 top 依赖这 52，本批不动），而横屏能用的最大
+   字号是 `--t-0` 的封顶 20 舞台 px（type-scale.css，P596 留下的几何上限）。
+   把顶栏十一项按自然宽度诚实排一遍要 1715.6 舞台 px（实测，见
+   docs/横屏顶栏EB′-2026-12-02.md 的「几何」一节），比 1024 宽 40% ——
+   所以之前是靠压缩 + 折行硬塞的：标签折成两三行、互相压、日期被挤到只剩时钟。
+
+   这里做四件事，缺一条就又会折行：
+     ① 摘掉装饰：招牌名（标题页/账本/存档里都有）、评价星级（数值还在）、
+        客流小条（数值还在，小条只是装饰）、占位 spacer；
+     ② 日期里「第」「·」这些字放进字号 0 的文本里（不占宽），三个单位用 ::after 补；
+     ③ 五枚数据与三个按钮一律 `flex: 0 0 auto` + `nowrap`：宁可顶出去也不折行；
+     ④ **日期是唯一的余量**：数值长大后先让日期吃省略号，而不是把
+        「● 开门营业」顶到框外。
+   实测（667×375 与 844×390 的舞台同型）：起始状态右边界 923.5、日期完整；
+   中期（¥312,480 / 员工 6 / 常客 12）右边界 993.5、日期仍完整；
+   极端（¥1,234,567 / 员工 12 / 12 月 30 日 23:59）右边界 1020、日期省略
+   约一个字 —— 这是「1024 舞台 px 装不下后期数值」的边界，记在缺口 P631。
+   改前同一状态：行高 97（52 的顶栏装三行）、标签 2.25 行、五枚数据互相压。
+   ------------------------------------------------------------------ */
+@media (max-height: 500px) {
+  #topbar { gap: 4px; padding: 0 4px; }
+
+  /* ① 装饰 */
+  #topbar > .logo,
+  #topbar .stat .stars,
+  #topbar .bar-mini,
+  #topbar > .spacer { display: none; }
+
+  /* ② 日期：间隔字不占宽 */
+  #topbar .date {
+    flex: 0 0 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  #topbar .date b { font-size: var(--t-0); }
+  #topbar .date b[data-year]::after { content: "年"; }
+  #topbar .date b[data-month]::after { content: "月"; }
+  #topbar .date b[data-day]::after { content: "日"; }
+  #topbar .date .clock { font-size: var(--t-0); margin-left: 4px; }
+
+  /* 营业中那枚按钮自己写着「● 营业中 · 06:04（还剩 1 小时 56 分）」（实测 346
+     舞台 px，是顶栏最宽的一项），所以营业中就把日期里的时钟让出去 —— 同一个
+     时间在按钮里已经有了，日期只留年月日。 */
+  #topbar:has(.pill.live) .date .clock { display: none; }
+
+  /* ③ 数据与按钮：不折行、不压缩 */
+  #topbar .stat { flex: 0 0 auto; gap: 3px; }
+  #topbar .stat .k,
+  #topbar .stat .v { white-space: nowrap; }
+
+  /* 两个次要按钮在横屏里退成图标，省下的宽度留给日期与数据（文字仍在 DOM 里，
+     读屏与 title 都还在，只是字号 0） */
+  #topbar .prefsbtn,
+  #topbar .audio {
+    font-size: 0;
+    letter-spacing: 0;
+    padding: 2px 4px 1px;
+  }
+  #topbar .prefsbtn::before { content: "\2699"; font-size: var(--t-0); }
+  #topbar .audio::before { content: "\266A"; font-size: var(--t-0); }
+
+  #topbar .pill {
+    /* 唯一可缩的一项：营业中那串「● 营业中 · 06:04（还剩 1 小时 56 分）」最长，
+       数值再长大时让它先吃掉自己的尾巴（省略号），而不是把日期或数据挤折行 */
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: 0;
+    padding: 2px 5px 1px;
+  }
+}
