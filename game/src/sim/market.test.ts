@@ -4,6 +4,8 @@ import { goodFixesApplied } from "./goods";
 import {
   MARKET_CAP,
   MARKET_TOTAL,
+  SEASON,
+  isMarketInSeason,
   marketAttractMult,
   marketById as marketByIdSim,
   marketCostFactor,
@@ -14,6 +16,7 @@ import {
   marketWalletMult,
   marketWords,
   pairedMarketOf,
+  seasonMonthsOf,
 } from "./market";
 import { createInitialState, type GameState } from "./state";
 
@@ -173,5 +176,88 @@ describe("sim/market 四个乘数", () => {
     } else {
       expect(text).toBe("今天街上没什么特别的");
     }
+  });
+});
+
+describe("季节闸（批 BZ′ / P601 更正后）", () => {
+  it("季节是数据：同名导出 SEASON 派生自 MARKETS，不再另写一份", () => {
+    for (const m of MARKETS) {
+      expect(SEASON[m.id]).toEqual(seasonMonthsOf(m));
+      expect(SEASON[m.id]).toEqual(m.months ?? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    }
+  });
+
+  it("没写 months 就是全年（seasonMonthsOf 返回 1..12）", () => {
+    const allYear = MARKETS.filter((m) => !m.months);
+    expect(allYear.length).toBeGreaterThanOrEqual(1);
+    for (const m of allYear) expect([...seasonMonthsOf(m)]).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    const fake = { ...MARKETS[0], months: undefined };
+    expect([...seasonMonthsOf(fake)]).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  });
+
+  it("清明只在四月，发薪日全年，说不准的那几条全年", () => {
+    const qm = MARKET_BY_ID.get("qingming")!;
+    expect(isMarketInSeason(qm, 4)).toBe(true);
+    for (const m of [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12]) expect(isMarketInSeason(qm, m)).toBe(false);
+    const pay = MARKET_BY_ID.get("payday")!;
+    for (let month = 1; month <= 12; month++) expect(isMarketInSeason(pay, month)).toBe(true);
+    for (const id of ["porkUp", "waterCut", "roadWork", "gasUp", "inspection", "marketRush"]) {
+      const def = MARKET_BY_ID.get(id)!;
+      expect(seasonMonthsOf(def)).toHaveLength(12);
+    }
+  });
+
+  it("12 个月 × 31 天 × 4 个种子：抽到的行情一次都不在季外", () => {
+    let outOfSeason = 0;
+    let hits = 0;
+    for (const seed of ["bz-1", "bz-2", "bz-3", "bz-4"]) {
+      for (let month = 1; month <= 12; month++) {
+        for (let day = 1; day <= 31; day++) {
+          const m = marketOf(at(month, day, seed));
+          if (!m) continue;
+          hits += 1;
+          if (!isMarketInSeason(m, month)) outOfSeason += 1;
+        }
+      }
+    }
+    expect(hits).toBeGreaterThan(0);
+    expect(outOfSeason).toBe(0);
+  });
+
+  it("配对不跨季：修路在九月配开学，在四月不配（原来是硬配赶圩）", () => {
+    // 九月：开学在季
+    let sep: GameState | null = null;
+    for (let day = 1; day <= 31 && !sep; day++) {
+      const s = at(9, day, `pair-sep-${day}`);
+      if (marketOf(s)?.id === "roadWork") sep = s;
+    }
+    // 四月：开学不在季
+    let apr: GameState | null = null;
+    for (let day = 1; day <= 31 && !apr; day++) {
+      const s = at(4, day, `pair-apr-${day}`);
+      if (marketOf(s)?.id === "roadWork") apr = s;
+    }
+    expect(sep).not.toBeNull();
+    expect(apr).not.toBeNull();
+    expect(pairedMarketOf(sep!)?.id).toBe("schoolOpen");
+    expect(pairedMarketOf(apr!)).toBeNull();
+  });
+
+  it("文案与月份一致：有月份的 nine 条 when 里写了月份，全年的七条一个「N月」都不写", () => {
+    const seasonal = MARKETS.filter((m) => m.months && m.months.length < 12);
+    expect(seasonal).toHaveLength(9);
+    for (const m of seasonal) {
+      // 「十二到二月」这种写法也要认：至少出现一个中文月份字样
+      expect(/(一|二|三|四|五|六|七|八|九|十|十一|十二)月/.test(m.when)).toBe(true);
+    }
+    const allYear = MARKETS.filter((m) => !m.months || m.months.length === 12);
+    expect(allYear).toHaveLength(7);
+    for (const m of allYear) {
+      // 全年来的行情不许在文案里许诺某个月份（「半个月」不算月份）
+      expect(/(一|二|三|四|五|六|七|八|九|十|十一|十二)月/.test(m.when)).toBe(false);
+    }
+    // 漂过的那一条单独钉死
+    expect(MARKET_BY_ID.get("schoolOpen")!.when).toContain("三月");
+    expect(MARKET_BY_ID.get("schoolOpen")!.when).toContain("九月");
   });
 });
