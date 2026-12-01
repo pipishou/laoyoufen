@@ -63,12 +63,12 @@
     {
       "name": "sim_uses_day_gate",
       "ok": true,
-      "note": "sim/market.ts 里 isMarketOnDay( 出现 9 次（抽签 2 + 配对 2）"
+      "note": "sim/market.ts 里 marketOnDayAt( 9 次 + isMarketOnDay( 2 次（抽签 2 + 配对 2）"
     },
     {
-      "name": "p627_gap_recorded",
+      "name": "p627_fixed",
       "ok": true,
-      "note": "绝对月 0（一月）能进池的行情 0 条；sim/market.ts 里 calendarMonthOf( 出现 0 次 —— 本批不修，记 P627"
+      "note": "绝对月 0（一月）能进池的行情 8 条；sim/market.ts 里 calendarMonthOf( 出现 1 次"
     }
   ],
   "windowed": {

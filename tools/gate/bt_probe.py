@@ -49,6 +49,7 @@ EXEMPT = {
     "ca_probe.py": "只读源码数月份口径，不开页面",
     "bz_probe.py": "只读源码与文档验行情季节闸，不开页面",
     "db_probe.py": "纯 Python 复刻抽签，验行情日子窗，不开页面",
+    "ea_probe.py": "只读源码 + 自己把 36 个绝对月算一遍 + 跑一个单测文件，不开页面",
 }
 
 checks: dict = {}

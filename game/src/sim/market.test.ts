@@ -1,18 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { MARKETS, MARKET_BY_ID, marketById } from "../data/market";
+import { calendarMonthOf } from "../data/months";
 import { goodFixesApplied } from "./goods";
 import {
   MARKET_CAP,
   MARKET_TOTAL,
   SEASON,
   isMarketInSeason,
-  isMarketOnDay,
   marketAttractMult,
   marketById as marketByIdSim,
   marketCostFactor,
   marketDayWindow,
+  marketInSeasonAt,
   marketOf,
   marketOnDay,
+  marketOnDayAt,
   marketPatienceMult,
   marketSummary,
   marketTotals,
@@ -31,13 +33,19 @@ function at(month: number, day: number, playerId = "p-market"): GameState {
   return s;
 }
 
-/** 一年里所有出现的行情（够跑出分布） */
-function scan(): Array<{ month: number; day: number; id: string }> {
-  const out: Array<{ month: number; day: number; id: string }> = [];
-  for (let month = 1; month <= 12; month++) {
+/**
+ * 三年里所有出现的行情（够跑出分布）。
+ *
+ * 批 EA′（P627）：这里原来扫的是绝对月 1–12 并把读到的数当自然月用 ——
+ * 与当时的 bug 自洽，所以从来没扫到第二年、也没发现「节日型行情整体偏一个月」。
+ * 现在扫 0–35，记录**绝对月**，断言一律经 `calendarMonthOf()` 换成自然月再比。
+ */
+function scan(): Array<{ abs: number; day: number; id: string }> {
+  const out: Array<{ abs: number; day: number; id: string }> = [];
+  for (let abs = 0; abs < 36; abs++) {
     for (let day = 1; day <= 30; day++) {
-      const m = marketOf(at(month, day, `scan-${month}-${day}`));
-      if (m) out.push({ month, day, id: m.id });
+      const m = marketOf(at(abs, day, `scan-${abs}-${day}`));
+      if (m) out.push({ abs, day, id: m.id });
     }
   }
   return out;
@@ -83,11 +91,16 @@ describe("sim/market 什么时候来", () => {
     const seen = scan();
     expect(seen.length).toBeGreaterThan(0);
     const monthOf = (id: string): number[] =>
-      seen.filter((x) => x.id === id).map((x) => x.month);
+      seen.filter((x) => x.id === id).map((x) => calendarMonthOf(x.abs));
     expect(monthOf("huiNanTian").every((m) => m === 2 || m === 3)).toBe(true);
     expect(monthOf("storm").every((m) => m === 7 || m === 8 || m === 9)).toBe(true);
     expect(monthOf("coldSnap").every((m) => m === 1 || m === 2 || m === 12)).toBe(true);
     expect(monthOf("schoolOpen").every((m) => m === 3 || m === 9)).toBe(true);
+    // 三年都扫到过（这条就是 P627 的正面陈述：不是只有第一年有四季）
+    for (const id of ["huiNanTian", "storm", "coldSnap", "schoolOpen"]) {
+      const years = new Set(seen.filter((x) => x.id === id).map((x) => Math.floor(x.abs / 12)));
+      expect({ id, years: [...years] }).toEqual({ id, years: [0, 1, 2] });
+    }
   });
 
   it("同一天问几次都同一条（不靠 Math.random）", () => {
@@ -110,7 +123,9 @@ describe("sim/market 什么时候来", () => {
 
   it("有行情的日子占一成到六成（太平凡就不叫行情）", () => {
     const seen = scan();
-    const ratio = seen.length / (12 * 30);
+    // 批 EA′：scan() 现在扫三年（36 个月），分母跟着改 —— 这不是放宽判据，
+    // 原来分母写死 12 × 30 是因为只扫了一年。
+    const ratio = seen.length / (36 * 30);
     expect(ratio).toBeGreaterThan(0.1);
     expect(ratio).toBeLessThan(0.6);
   });
@@ -141,7 +156,7 @@ describe("sim/market 四个乘数", () => {
     const seen = scan();
     expect(seen.length).toBeGreaterThan(0);
     for (const x of seen.slice(0, 24)) {
-      const s = at(x.month, x.day, `scan-${x.month}-${x.day}`);
+      const s = at(x.abs, x.day, `scan-${x.abs}-${x.day}`);
       const m = marketOf(s)!;
       const pair = pairedMarketOf(s);
       const t = marketTotals(s);
@@ -211,15 +226,18 @@ describe("季节闸（批 BZ′ / P601 更正后）", () => {
   });
 
   it("12 个月 × 31 天 × 4 个种子：抽到的行情一次都不在季外", () => {
+    // 批 EA′（P627）之后这里必须喂**绝对月**（0–11 = 第一年一月到十二月），
+    // 校验用 `marketOnDayAt`。原来喂的是 1–12 并且拿自然月的 `isMarketInSeason` 校验，
+    // 两头都错同一个方向，所以一直是绿的。
     let outOfSeason = 0;
     let hits = 0;
     for (const seed of ["bz-1", "bz-2", "bz-3", "bz-4"]) {
-      for (let month = 1; month <= 12; month++) {
+      for (let abs = 0; abs < 36; abs++) {
         for (let day = 1; day <= 31; day++) {
-          const m = marketOf(at(month, day, seed));
+          const m = marketOf(at(abs, day, seed));
           if (!m) continue;
           hits += 1;
-          if (!isMarketInSeason(m, month)) outOfSeason += 1;
+          if (!marketOnDayAt(m, abs, day)) outOfSeason += 1;
         }
       }
     }
@@ -228,16 +246,16 @@ describe("季节闸（批 BZ′ / P601 更正后）", () => {
   });
 
   it("配对不跨季：修路在九月配开学，在四月不配（原来是硬配赶圩）", () => {
-    // 九月：开学在季
+    // 绝对月 8 = 九月（开学在季）、3 = 四月（开学不在季）。批 EA′ 之前这里写的是 9 与 4，
+    // 也就是把「九月」当成绝对月 9（= 十月）在扫 —— 扫出来的其实是十月。
     let sep: GameState | null = null;
     for (let day = 1; day <= 31 && !sep; day++) {
-      const s = at(9, day, `pair-sep-${day}`);
+      const s = at(8, day, `pair-sep-${day}`);
       if (marketOf(s)?.id === "roadWork") sep = s;
     }
-    // 四月：开学不在季
     let apr: GameState | null = null;
     for (let day = 1; day <= 31 && !apr; day++) {
-      const s = at(4, day, `pair-apr-${day}`);
+      const s = at(3, day, `pair-apr-${day}`);
       if (marketOf(s)?.id === "roadWork") apr = s;
     }
     expect(sep).not.toBeNull();
@@ -270,18 +288,21 @@ describe("季节闸（批 BZ′ / P601 更正后）", () => {
  *
  * 这一组钉的是「哪天来」，**不是**「倍率多少」：改窗口不许顺手改乘数。
  * 扫全量时用 `marketOnDay(state, month, day)` 而不是 `marketOf(at(month, day))`：
- * 前者接受显式的自然月参数，后者要经过 `state.month`（0–35 的绝对月）——
- * 那个换算在本批之前就有问题（记在 P627），不该混进日子闸的判据里。
+ * 前者能显式给月份，后者要经过 `state.month`。
+ *
+ * 批 EA′（P627）之后两者的月份都必须是**绝对月**（0–35），校验一律走
+ * `marketOnDayAt`。原来这里传的是 1–12 并按自然月校验 —— 与当时那个 bug
+ * 自洽，所以扫了三年也没发现二三年整片空掉。
  */
 describe("日子闸（批 DB′ / P615）", () => {
-  /** 12 个自然月 × 30 天，用 `marketOnDay` 逐日问一次 */
-  function scanDays(seed: string): Array<{ month: number; day: number; id: string }> {
-    const s = at(1, 1, seed);
-    const out: Array<{ month: number; day: number; id: string }> = [];
-    for (let month = 1; month <= 12; month++) {
+  /** 36 个绝对月 × 30 天，用 `marketOnDay` 逐日问一次 */
+  function scanDays(seed: string): Array<{ abs: number; day: number; id: string }> {
+    const s = at(0, 1, seed);
+    const out: Array<{ abs: number; day: number; id: string }> = [];
+    for (let abs = 0; abs < 36; abs++) {
       for (let day = 1; day <= 30; day++) {
-        const m = marketOnDay(s, month, day);
-        if (m) out.push({ month, day, id: m.id });
+        const m = marketOnDay(s, abs, day);
+        if (m) out.push({ abs, day, id: m.id });
       }
     }
     return out;
@@ -306,17 +327,17 @@ describe("日子闸（批 DB′ / P615）", () => {
     expect(marketDayWindow(MARKET_BY_ID.get("storm")!)).toEqual([1, 30]);
   });
 
-  it("窗口内每一天闸都放行，窗口外每一天都拦住（12 个月 × 30 天全量）", () => {
+  it("窗口内每一天闸都放行，窗口外每一天都拦住（36 个绝对月 × 30 天全量）", () => {
     for (const id of ["payday", "qingming", "dragonBoat"]) {
       const def = MARKET_BY_ID.get(id)!;
       const [from, to] = windowOf(id);
       let inside = 0;
       let outside = 0;
-      for (let month = 1; month <= 12; month++) {
+      for (let abs = 0; abs < 36; abs++) {
         for (let day = 1; day <= 30; day++) {
-          const ok = isMarketOnDay(def, month, day);
-          const wantIn = isMarketInSeason(def, month) && day >= from && day <= to;
-          expect({ id, month, day, ok }).toEqual({ id, month, day, ok: wantIn });
+          const ok = marketOnDayAt(def, abs, day);
+          const wantIn = marketInSeasonAt(def, abs) && day >= from && day <= to;
+          expect({ id, abs, day, ok }).toEqual({ id, abs, day, ok: wantIn });
           if (ok) inside += 1;
           else outside += 1;
         }
@@ -326,7 +347,7 @@ describe("日子闸（批 DB′ / P615）", () => {
     }
   });
 
-  it("窗口外一次都不出现、窗口内确实会出现（4 个种子 × 12 月 × 30 天）", () => {
+  it("窗口外一次都不出现、窗口内确实会出现（4 个种子 × 36 月 × 30 天）", () => {
     const hits: Record<string, number> = { payday: 0, qingming: 0, dragonBoat: 0 };
     let outOfWindow = 0;
     for (const seed of ["db-1", "db-2", "db-3", "db-4"]) {
@@ -334,37 +355,38 @@ describe("日子闸（批 DB′ / P615）", () => {
         const def = MARKET_BY_ID.get(h.id)!;
         if (!def.dayWindow) continue;
         hits[h.id] = (hits[h.id] ?? 0) + 1;
-        if (!isMarketOnDay(def, h.month, h.day)) outOfWindow += 1;
+        if (!marketOnDayAt(def, h.abs, h.day)) outOfWindow += 1;
       }
     }
     expect(outOfWindow).toBe(0);
     for (const id of ["payday", "qingming", "dragonBoat"]) expect({ id, hits: hits[id] > 0 }).toEqual({ id, hits: true });
   });
 
-  it("跨年不掉天：十二月十号与一月十号都是发薪日", () => {
+  it("跨年不掉天：绝对月 11（十二月）十号与 0（一月）十号都是发薪日", () => {
     const pay = MARKET_BY_ID.get("payday")!;
-    expect(isMarketOnDay(pay, 12, 10)).toBe(true);
-    expect(isMarketOnDay(pay, 1, 10)).toBe(true);
-    expect(isMarketOnDay(pay, 12, 1)).toBe(false);
+    expect(marketOnDayAt(pay, 11, 10)).toBe(true);
+    expect(marketOnDayAt(pay, 0, 10)).toBe(true);
+    expect(marketOnDayAt(pay, 23, 10)).toBe(true); // 第二年十二月
+    expect(marketOnDayAt(pay, 11, 1)).toBe(false);
     // 合成一条跨年季节的行情：月份 [12,1,2]、日子 5–7，三个月都要认
     const fake = { ...pay, months: [12, 1, 2] as const, dayWindow: [5, 7] as const };
-    for (const month of [12, 1, 2]) {
-      expect(isMarketOnDay(fake, month, 6)).toBe(true);
-      expect(isMarketOnDay(fake, month, 4)).toBe(false);
+    for (const abs of [11, 0, 1, 23, 12, 13]) {
+      expect(marketOnDayAt(fake, abs, 6)).toBe(true);
+      expect(marketOnDayAt(fake, abs, 4)).toBe(false);
     }
-    expect(isMarketOnDay(fake, 3, 6)).toBe(false);
+    expect(marketOnDayAt(fake, 2, 6)).toBe(false);
   });
 
   it("配对那条也要过日子闸：配上的日子一定在它自己的窗口里", () => {
     let pairs = 0;
     for (const seed of ["pair-db-1", "pair-db-2"]) {
-      for (let month = 1; month <= 11; month++) {
+      for (let abs = 0; abs < 36; abs++) {
         for (let day = 1; day <= 30; day++) {
-          const s = at(month, day, `${seed}-${month}-${day}`);
+          const s = at(abs, day, `${seed}-${abs}-${day}`);
           const pair = pairedMarketOf(s);
           if (!pair) continue;
           pairs += 1;
-          expect({ id: pair.id, ok: isMarketOnDay(pair, month, day) }).toEqual({ id: pair.id, ok: true });
+          expect({ id: pair.id, ok: marketOnDayAt(pair, abs, day) }).toEqual({ id: pair.id, ok: true });
         }
       }
     }

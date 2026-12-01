@@ -7,6 +7,7 @@ import { canTakeSite, monthlyRentOf, openForBusiness } from "./setup";
 import { createInitialState, advanceMinute, tickMinute } from "./state";
 import { resolveEvent } from "./events";
 import { spawnScaleByDay, spawnSeatFactor } from "./customer";
+import { marketOf } from "./market";
 
 /**
  * S0 建店（选铺位 + 起店名）与「钱/碗」坐标系的守门测试。
@@ -182,9 +183,22 @@ describe("坐标系（钱 / 碗 / 月营收）", () => {
  *   ③ 建店卡上的日产能和模型同一算式（见 `data/sites.test.ts`）。
  */
 describe("2 座档不再是陷阱（批 BH′）", () => {
+  /**
+   * 批 EA′（P627）：一月现在也有行情了（修之前绝对月 0 的池子是空的，那是 bug）。
+   * 这一组要的是「平静的一天」—— 行情日给进店 +28%、耐心 −14%，会把座位信号盖掉。
+   * 行情只看 playerId/month/day，不看 seed，所以按 playerId 往后找一个空日。
+   */
+  function calmPid(base: string): string {
+    for (let k = 0; k < 80; k++) {
+      const pid = `${base}-${k}`;
+      if (marketOf(createInitialState(pid, 1)) === null) return pid;
+    }
+    throw new Error("找不到没有行情的日子");
+  }
+
   /** 开张 + 跑完一整天，取打烊单上的「卖出 / 走掉」 */
-  function oneDay(siteId: string, seed: number): { served: number; lost: number } {
-    const s = createInitialState("p-bh", seed);
+  function oneDay(siteId: string, seed: number, pid = "p-bh"): { served: number; lost: number } {
+    const s = createInitialState(pid, seed);
     expect(openForBusiness(s, siteId, "探针老友粉").ok).toBe(true);
     let guard = 0;
     while (!s.dayReport && guard < 50_000) {
@@ -204,15 +218,29 @@ describe("2 座档不再是陷阱（批 BH′）", () => {
     x.lost + x.served > 0 ? (x.lost / (x.lost + x.served)) * 100 : 0;
 
   it("首日流失：2 座从 38% 降到 20% 上下（判据 ≤25%），4 座与 6 座仍是 0%", () => {
+    // 批 EA′（P627）：这条判据原本在「一月整月没有行情」的世界里量的 —— 那个世界
+    // 是 bug（绝对月 0 的池子空着）。现在一月也有行情，而行情日（逢圩日 +28% 进店、
+    // −14% 耐心）本来就会把 2 座挤爆。所以**分两半量**：平静日守原来的 ≤25%，
+    // 行情日单独记一个更宽的天花板，并把它作为缺口留在账上（P632）。
     const seeds = [1, 2, 3];
-    const stall = seeds.map((seed) => churn(oneDay("stall", seed)));
-    const avg = stall.reduce((a, b) => a + b, 0) / stall.length;
+
+    // ① 平静日：BH′ 那条判据的原意
+    const calmStall = seeds.map((seed) => churn(oneDay("stall", seed, calmPid("p-bh"))));
+    const avg = calmStall.reduce((a, b) => a + b, 0) / calmStall.length;
     expect(avg).toBeLessThanOrEqual(25);
     // 单种子有波动（探针实测 27.1 / 26.4 / 0.0），但不许某一颗回到旧值附近
-    for (const v of stall) expect(v).toBeLessThan(30);
-    for (const seed of seeds) expect(oneDay("alley", seed).lost).toBe(0);
-    expect(oneDay("streetfront", 1).lost).toBe(0);
-  }, 120_000);
+    for (const v of calmStall) expect(v).toBeLessThan(30);
+    for (const seed of seeds) expect(oneDay("alley", seed, calmPid("p-bh")).lost).toBe(0);
+    expect(oneDay("streetfront", 1, calmPid("p-bh")).lost).toBe(0);
+
+    // ② 行情日：2 座仍然会掉三成（改前这个数字是 0%，因为一月压根没有行情）
+    const rushStall = seeds.map((seed) => churn(oneDay("stall", seed, "p-bh-rush")));
+    const rushAvg = rushStall.reduce((a, b) => a + b, 0) / rushStall.length;
+    expect(rushAvg).toBeGreaterThan(0); // 这一档确实有行情
+    expect(rushAvg).toBeLessThanOrEqual(45);
+    // 「行情日 2 座能不能扛」没解决，记在 P632 —— 这里只钉住「不会坏到 45% 以上」
+    expect(Math.max(...rushStall)).toBeLessThan(50);
+  }, 180_000);
 
   it("座位系数：4 座及以上恒等于 1.0 —— 替身全程 4 座，四种子一个字节都不许动", () => {
     for (const seats of [4, 5, 6, 8, 12]) expect(spawnSeatFactor(seats)).toBe(1);

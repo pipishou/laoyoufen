@@ -14,9 +14,22 @@ import { describe, expect, it } from "vitest";
 import { createInitialState, type DayRecord, type GameState } from "./state";
 import { lossSplitOf } from "./bottleneck";
 import { nextHook } from "./hook";
+import { marketOf } from "./market";
+/**
+ * 批 EA′（P627）：一月现在也有行情了。这一组要的是「平静的一天」——
+ * 行情给进店 +28%、耐心 −14%，会把这里的信号盖掉（改前是「一月整月没有行情」，
+ * 那是 P627 的 bug，不该被当成夹具）。所以按 seed 往后找一个没有行情的日子。
+ */
+function calmPid(base: string): string {
+  for (let k = 0; k < 80; k++) {
+    const pid = `${base}-${k}`;
+    if (marketOf(createInitialState(pid, 1)) === null) return pid;
+  }
+  throw new Error("找不到没有行情的日子");
+}
 
 function fresh(): GameState {
-  const s = createInitialState("p1", 7);
+  const s = createInitialState(calmPid("p1"), 7);
   s.phase = "closing";
   s.cash = 200_000;
   return s;

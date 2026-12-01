@@ -1,4 +1,5 @@
 import { MARKET_BY_ID, MARKETS, type MarketDef, type MarketId } from "../data/market";
+import { calendarMonthOf } from "../data/months";
 import { goodFixesApplied } from "./goods";
 import { hedgedMarketIds, leanedMarketIds } from "./invest";
 import { hashString } from "./rng";
@@ -23,9 +24,26 @@ export function seasonMonthsOf(def: MarketDef): readonly number[] {
   return def.months && def.months.length > 0 ? def.months : ALL_MONTHS;
 }
 
-/** 这条行情这个月会不会来 */
+/** 这条行情这个**自然月**（1–12）会不会来 */
 export function isMarketInSeason(def: MarketDef, month: number): boolean {
   return seasonMonthsOf(def).includes(month);
+}
+
+/**
+ * 这条行情在这个**绝对月**会不会来（`state.month` 是 0–35，直接喂进来）。
+ *
+ * 批 EA′ 修的 P627：这一族函数原来只是 `isMarketInSeason(def, state.month)` ——
+ * 拿 0–35 的绝对月去比 1–12 的月份表。第一年还能对上（0 比 1 之外的月份全 false，
+ * 但 `months` 里总有…见下），从第二年起整张表都对不上：
+ * 绝对月 12 起，`includes()` 只剩「12 月」那一条能中，一月的池子直接空掉 ——
+ * 玩家第二年一月会遇到「街上什么都没发生」，之后只有寒潮这一条。
+ *
+ * 和批 CA′ 在 `sim/events.ts` 修的是同一个错（那边也漏过、也修过）。
+ * 这次把「换算」收成 `At` 后缀的两个函数，`sim/market.ts` 里**不许**再直接调
+ * `isMarketInSeason(` / `isMarketOnDay(` —— 由 `tools/gate/ea_probe.py` 盯着。
+ */
+export function marketInSeasonAt(def: MarketDef, month: number): boolean {
+  return isMarketInSeason(def, calendarMonthOf(month));
 }
 
 /** 不写 `dayWindow` 就是整月都可能（1–30，与 `state.day` 同口径） */
@@ -47,10 +65,28 @@ export function marketDayWindow(def: MarketDef): readonly [number, number] {
  * 每一天的下标都会整体错位（连与日子无关的那些天也换行情），
  * 那样就说不清「四种子为什么变」了。窗口外抽到的那一天，结果是「今天没行情」。
  */
-export function isMarketOnDay(def: MarketDef, month: number, day: number): boolean {
-  if (!isMarketInSeason(def, month)) return false;
+/** 这一号在不在它的日子窗口里（不看月份） */
+function inDayWindow(def: MarketDef, day: number): boolean {
   const [from, to] = marketDayWindow(def);
   return day >= from && day <= to;
+}
+
+/** 这条行情这个**自然月**的这一天会不会来 */
+export function isMarketOnDay(def: MarketDef, month: number, day: number): boolean {
+  if (!isMarketInSeason(def, month)) return false;
+  return inDayWindow(def, day);
+}
+
+/**
+ * 这条行情在这**个绝对月的这一天**会不会来（`state.month` / `state.day` 直接喂进来）。
+ *
+ * 与 `marketInSeasonAt` 同一件事的日用版：月份先换算成自然月，日子与 `state.day` 同口径（1–30）。
+ * 注意这里**只管「来不来」**，不碰池子也不碰抽签的盐（`hasMarketAt` / `roll` 里那句
+ * `${month}:${day}` 一个字没改）—— 盐一变，每一天的下标整体错位，就说不清四种子为什么变了。
+ */
+export function marketOnDayAt(def: MarketDef, month: number, day: number): boolean {
+  if (!marketInSeasonAt(def, month)) return false;
+  return inDayWindow(def, day);
 }
 
 /**
@@ -119,13 +155,13 @@ function pickMarketAt(
   hedged: ReadonlySet<MarketId> = new Set(),
   leaned: ReadonlySet<MarketId> = new Set(),
 ): MarketDef | null {
-  const pool = MARKETS.filter((m) => isMarketInSeason(m, month));
+  const pool = MARKETS.filter((m) => marketInSeasonAt(m, month));
   if (pool.length === 0) return null;
   const r = hashString(`${seed}:market:${month}:${day}:pick`) / 4294967296;
   let picked = pool[Math.floor(r * pool.length) % pool.length] ?? null;
   if (picked && hedged.has(picked.id)) {
     // 抽中了被买断的那条：从剩下的里再抽一次（换一个盐，免得与原来同一条）
-    const rest = pool.filter((m) => !hedged.has(m.id) && isMarketOnDay(m, month, day));
+    const rest = pool.filter((m) => !hedged.has(m.id) && marketOnDayAt(m, month, day));
     if (rest.length === 0) return null;
     const r2 = hashString(`${seed}:market:${month}:${day}:hedge`) / 4294967296;
     picked = rest[Math.floor(r2 * rest.length) % rest.length] ?? null;
@@ -133,11 +169,11 @@ function pickMarketAt(
   // 日子闸（批 DB′）：池子与抽签盐都没动，只在最后判「这一号到底来不来」。
   // 排在趁势之前：那天抽到的是窗口外的行情，今天本来就该没行情 ——
   // 趁势买的是「本来有行情的那天，摁成这条」，不能把没行情的日子复活。
-  if (picked && !isMarketOnDay(picked, month, day)) return null;
+  if (picked && !marketOnDayAt(picked, month, day)) return null;
   if (picked && leaned.size > 0) {
     // 趁势买的是「一定来」：可它要是那几天才有的行情（发薪日、清明、端午），
     // 今天不在它的日子窗口里，就摁不上去 —— 摁上去等于替一个不存在的日子背书。
-    const wanted = pool.find((m) => leaned.has(m.id) && isMarketOnDay(m, month, day));
+    const wanted = pool.find((m) => leaned.has(m.id) && marketOnDayAt(m, month, day));
     if (wanted) picked = wanted;
   }
   return picked;
@@ -159,13 +195,13 @@ export function marketOnDay(state: GameState, month: number, day: number): Marke
 
 export function todayMarket(state: GameState): MarketDef | null {
   if (roll(state, "has") > MARKET_CHANCE) return null;
-  const pool = MARKETS.filter((m) => isMarketInSeason(m, state.month));
+  const pool = MARKETS.filter((m) => marketInSeasonAt(m, state.month));
   if (pool.length === 0) return null;
   const idx = Math.floor(roll(state, "pick") * pool.length) % pool.length;
   let picked = pool[idx] ?? null;
   const hedged = hedgedMarketIds(state);
   if (picked && hedged.has(picked.id)) {
-    const rest = pool.filter((m) => !hedged.has(m.id) && isMarketOnDay(m, state.month, state.day));
+    const rest = pool.filter((m) => !hedged.has(m.id) && marketOnDayAt(m, state.month, state.day));
     if (rest.length === 0) return null;
     const idx2 = Math.floor(roll(state, "hedge") * rest.length) % rest.length;
     picked = rest[idx2] ?? null;
@@ -173,9 +209,9 @@ export function todayMarket(state: GameState): MarketDef | null {
   const leaned = leanedMarketIds(state);
   // 日子闸（批 DB′）：同 `pickMarketAt` —— 窗口外抽到，今天就是没行情；
   // 顺序也照它，闸在趁势之前（不然花钱买的「一定来」会把没行情的日子复活）。
-  if (picked && !isMarketOnDay(picked, state.month, state.day)) return null;
+  if (picked && !marketOnDayAt(picked, state.month, state.day)) return null;
   if (picked && leaned.size > 0) {
-    const wanted = pool.find((m) => leaned.has(m.id) && isMarketOnDay(m, state.month, state.day));
+    const wanted = pool.find((m) => leaned.has(m.id) && marketOnDayAt(m, state.month, state.day));
     if (wanted) picked = wanted;
   }
   return picked;
@@ -196,7 +232,7 @@ export function pairedMarketOf(state: GameState): MarketDef | null {
   const m = marketOf(state);
   if (!m || !m.pair) return null;
   const def = MARKET_BY_ID.get(m.pair);
-  if (!def || !isMarketOnDay(def, state.month, state.day)) return null;
+  if (!def || !marketOnDayAt(def, state.month, state.day)) return null;
   return def;
 }
 
@@ -219,7 +255,7 @@ export function tomorrowPairOf(state: GameState): MarketDef | null {
   const m = tomorrowMarketOf(state);
   if (!m || !m.pair) return null;
   const def = MARKET_BY_ID.get(m.pair);
-  if (!def || !isMarketOnDay(def, month, day > 30 ? 1 : day)) return null;
+  if (!def || !marketOnDayAt(def, month, day > 30 ? 1 : day)) return null;
   return def;
 }
 

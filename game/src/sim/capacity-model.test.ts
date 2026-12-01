@@ -3,6 +3,19 @@ import { capacityGain, capacityOf, tightWords } from "./bottleneck";
 import type { GameState } from "./state";
 import { createInitialState } from "./state";
 import { FLOW } from "../data/balance";
+import { marketOf } from "./market";
+/**
+ * 批 EA′（P627）：一月现在也有行情了。这一组要的是「平静的一天」——
+ * 行情给进店 +28%、耐心 −14%，会把这里的信号盖掉（改前是「一月整月没有行情」，
+ * 那是 P627 的 bug，不该被当成夹具）。所以按 seed 往后找一个没有行情的日子。
+ */
+function calmPid(base: string): string {
+  for (let k = 0; k < 80; k++) {
+    const pid = `${base}-${k}`;
+    if (marketOf(createInitialState(pid, 1)) === null) return pid;
+  }
+  throw new Error("找不到没有行情的日子");
+}
 
 /**
  * 容量模型对实测（批 AN′，P443 / P444 / P445）。
@@ -26,7 +39,7 @@ const MEASURED: ReadonlyArray<{ seats: number; bowls: number }> = [
 ];
 
 function withSeats(seats: number): GameState {
-  const s = createInitialState("cap-model", 1);
+  const s = createInitialState(calmPid("cap-model"), 1);
   s.venue.seats = seats;
   return s;
 }

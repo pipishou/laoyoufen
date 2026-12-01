@@ -12,7 +12,7 @@
 外加三条本批自己加的：
   - `effects_untouched`：三条日子行情的四个乘数一个字没动（「只改哪天，不改倍率」）；
   - `sim_uses_day_gate`：`sim/market.ts` 里 `isMarketOnDay(` 真的被抽签与配对用到；
-  - `p627_gap_recorded`：顺手记下**月份调用口径**的老毛病（`state.month` 是 0–35 绝对月，
+  - `p627_fixed`：钉住**月份调用口径**已换自然月（批 EA′ 修好 P627 之前这一条是反的）（`state.month` 是 0–35 绝对月，
     而 `isMarketInSeason` 拿它直接比 1–12）—— 本批不修，只钉住它确实存在。
 
 不连浏览器：这套判据是纯数据 + 纯哈希，照 `sim/rng.ts` 的 FNV-1a 与
@@ -102,6 +102,11 @@ def season_months(m):
 
 def day_window(m):
     return m["dayWindow"] if m["dayWindow"] else [1, 30]
+
+
+def abs_to_natural(month):
+    """绝对月（0 起）→ 自然月（1–12），与 game/src/data/months.ts 的 calendarMonthOf 同款"""
+    return (month % 12) + 1
 
 
 def in_season(m, month):
@@ -306,16 +311,26 @@ def main():
 
     # ⑪ 闸真的接在抽签与配对上
     sim = SIM_TS.read_text(encoding="utf-8")
-    uses = len(re.findall(r"isMarketOnDay\(", sim))
-    ok("sim_uses_day_gate", uses >= 4, f"sim/market.ts 里 isMarketOnDay( 出现 {uses} 次（抽签 2 + 配对 2）")
+    # 批 EA′（P627）：业务点改走 `marketOnDayAt(`（先换自然月再过余地闸），
+    # 老的 `isMarketOnDay(` 只剩定义。所以这里同时数两个名字，要求合计 ≥ 4。
+    uses_at = len(re.findall(r"marketOnDayAt\(", sim))
+    uses_old = len(re.findall(r"(?<!At)\bisMarketOnDay\(", sim))
+    ok(
+        "sim_uses_day_gate",
+        uses_at + uses_old >= 4,
+        f"sim/market.ts 里 marketOnDayAt( {uses_at} 次 + isMarketOnDay( {uses_old} 次（抽签 2 + 配对 2）",
+    )
 
     # ⑫ 顺手记下的老毛病：月份调用口径
-    abs_zero_pool = [m["id"] for m in MARKETS if in_season(m, 0)]
+    # 批 EA′（P627）已修：这一条从「记缺口」翻成「钉住修复」——
+    # 旧写法下绝对月 0（一月）池子是空的、`calendarMonthOf(` 一次都不出现；
+    # 现在反过来：一月必须有行情能进池，且 sim 里必须用自然月换算。
+    abs_zero_pool = [m["id"] for m in MARKETS if in_season(m, abs_to_natural(0))]
     uses_cal = len(re.findall(r"calendarMonthOf\(", sim))
     ok(
-        "p627_gap_recorded",
-        abs_zero_pool == [] and uses_cal == 0,
-        f"绝对月 0（一月）能进池的行情 {len(abs_zero_pool)} 条；sim/market.ts 里 calendarMonthOf( 出现 {uses_cal} 次 —— 本批不修，记 P627",
+        "p627_fixed",
+        len(abs_zero_pool) > 0 and uses_cal >= 1,
+        f"绝对月 0（一月）能进池的行情 {len(abs_zero_pool)} 条；sim/market.ts 里 calendarMonthOf( 出现 {uses_cal} 次",
     )
 
     total = len(CHECKS)
