@@ -113,7 +113,7 @@ img,
   color: var(--ink);
   font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: var(--t-0);
   line-height: 16px;
 }
 .pchip.money {

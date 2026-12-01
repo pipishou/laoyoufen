@@ -142,43 +142,43 @@
       "portrait_tray_visible": "竖屏舞台里有底栏，浇头行必须回来",
       "portrait_no_hscroll": "scrollW=375 clientW=375",
       "landscape_mode_strip": "mode='strip'",
-      "landscape_tap44_pill": "199x56",
-      "landscape_tap44_prefsbtn": "56x56",
-      "landscape_tap44_audio": "56x56",
+      "landscape_tap44_pill": "195x58",
+      "landscape_tap44_prefsbtn": "58x58",
+      "landscape_tap44_audio": "58x58",
       "landscape_tap44_spd": "54x44",
-      "landscape_tap44_chip": "48x44",
-      "landscape_tap44_btn": "44x56",
-      "landscape_stage_not_covered": "stage bottom=259 dock top=259",
-      "landscape_stage_fits_viewport": "stage={'w': 345, 'h': 259, 'x': 161, 'y': 0} vh=375",
+      "landscape_tap44_chip": "49x44",
+      "landscape_tap44_btn": "44x58",
+      "landscape_stage_not_covered": "stage bottom=257 dock top=257",
+      "landscape_stage_fits_viewport": "stage={'w': 343, 'h': 257, 'x': 162, 'y': 0} vh=375",
       "landscape_no_hscroll": "scrollW=667 clientW=667",
-      "landscape_dock_two_rows": "dockH=116",
+      "landscape_dock_two_rows": "dockH=118",
       "landscape_spd_clickable": "{'clicked': True, 'wanted': '1', 'on': ['1']}",
       "tablet_mode_docked": "mode='docked'",
       "tablet_rows_have_kids": "{}",
-      "tablet_tap44_pill": "578x44",
-      "tablet_tap44_prefsbtn": "56x44",
-      "tablet_tap44_audio": "56x44",
+      "tablet_tap44_pill": "574x44",
+      "tablet_tap44_prefsbtn": "58x44",
+      "tablet_tap44_audio": "58x44",
       "tablet_tap44_spd": "184x44",
-      "tablet_tap44_chip": "54x44",
-      "tablet_tap44_btn": "122x55",
-      "tablet_stage_not_covered": "stage bottom=689 dock top=802",
+      "tablet_tap44_chip": "56x44",
+      "tablet_tap44_btn": "122x57",
+      "tablet_stage_not_covered": "stage bottom=688 dock top=800",
       "tablet_no_hscroll": "scrollW=768 clientW=768",
       "tablet_toggle_exists": "text='' aria=true",
       "collapsed_dock_height": "dockH=59",
       "collapsed_rows_hidden": "{\"pd-speed\": false, \"pd-chips\": false, \"pd-tabs\": false}",
       "collapsed_toggle_aria": "aria='false' label='展开操作栏（现在是收起状态）'",
       "collapsed_toggle_44": "44px",
-      "collapsed_stage_size_kept": "{'w': 768, 'h': 576, 'x': 0, 'y': 113} → {'w': 768, 'h': 576, 'x': 0, 'y': 195}",
+      "collapsed_stage_size_kept": "{'w': 768, 'h': 576, 'x': 0, 'y': 112} → {'w': 768, 'h': 576, 'x': 0, 'y': 195}",
       "collapsed_stage_not_covered": "stage bottom=771 dock top=965",
-      "collapsed_frees_height": "222 → 59",
+      "collapsed_frees_height": "224 → 59",
       "collapsed_no_hscroll": "scrollW=768",
-      "expand_restores_height": "59 → 222 (原 222)",
-      "tablet_expand_tap44_pill": "578x44",
-      "tablet_expand_tap44_prefsbtn": "56x44",
-      "tablet_expand_tap44_audio": "56x44",
+      "expand_restores_height": "59 → 224 (原 224)",
+      "tablet_expand_tap44_pill": "574x44",
+      "tablet_expand_tap44_prefsbtn": "58x44",
+      "tablet_expand_tap44_audio": "58x44",
       "tablet_expand_tap44_spd": "184x44",
-      "tablet_expand_tap44_chip": "54x44",
-      "tablet_expand_tap44_btn": "122x55",
+      "tablet_expand_tap44_chip": "56x44",
+      "tablet_expand_tap44_btn": "122x57",
       "expand_toggle_aria": "aria='true'",
       "boundary_1279x1600_docked": "mode='docked' dockVisible=True",
       "boundary_1280x1600_off": "mode='off' dockVisible=False",
@@ -186,44 +186,44 @@
       "boundary_1024x768_off": "mode='off' dockVisible=False",
       "strip_667x375_mode": "mode='strip'",
       "strip_667x375_two_rows": "status=10 speed=25",
-      "strip_667x375_tap44_pill": "199x56",
-      "strip_667x375_tap44_prefsbtn": "56x56",
-      "strip_667x375_tap44_audio": "56x56",
+      "strip_667x375_tap44_pill": "195x58",
+      "strip_667x375_tap44_prefsbtn": "58x58",
+      "strip_667x375_tap44_audio": "58x58",
       "strip_667x375_tap44_spd": "54x44",
-      "strip_667x375_tap44_chip": "48x44",
-      "strip_667x375_tap44_btn": "44x56",
+      "strip_667x375_tap44_chip": "49x44",
+      "strip_667x375_tap44_btn": "44x58",
       "strip_667x375_no_hscroll": "scrollW=667 clientW=667",
-      "strip_667x375_stage_not_covered": "stage bottom=259 dock top=259",
+      "strip_667x375_stage_not_covered": "stage bottom=257 dock top=257",
       "strip_844x390_mode": "mode='strip'",
       "strip_844x390_two_rows": "status=10 speed=25",
-      "strip_844x390_tap44_pill": "376x52",
-      "strip_844x390_tap44_prefsbtn": "56x52",
-      "strip_844x390_tap44_audio": "56x52",
+      "strip_844x390_tap44_pill": "372x55",
+      "strip_844x390_tap44_prefsbtn": "58x55",
+      "strip_844x390_tap44_audio": "58x55",
       "strip_844x390_tap44_spd": "54x44",
-      "strip_844x390_tap44_chip": "48x44",
-      "strip_844x390_tap44_btn": "44x52",
+      "strip_844x390_tap44_chip": "49x44",
+      "strip_844x390_tap44_btn": "44x55",
       "strip_844x390_no_hscroll": "scrollW=844 clientW=844",
-      "strip_844x390_stage_not_covered": "stage bottom=278 dock top=278",
+      "strip_844x390_stage_not_covered": "stage bottom=275 dock top=275",
       "strip_812x375_mode": "mode='strip'",
       "strip_812x375_two_rows": "status=10 speed=25",
-      "strip_812x375_tap44_pill": "344x52",
-      "strip_812x375_tap44_prefsbtn": "56x52",
-      "strip_812x375_tap44_audio": "56x52",
+      "strip_812x375_tap44_pill": "340x55",
+      "strip_812x375_tap44_prefsbtn": "58x55",
+      "strip_812x375_tap44_audio": "58x55",
       "strip_812x375_tap44_spd": "54x44",
-      "strip_812x375_tap44_chip": "48x44",
-      "strip_812x375_tap44_btn": "44x52",
+      "strip_812x375_tap44_chip": "49x44",
+      "strip_812x375_tap44_btn": "44x55",
       "strip_812x375_no_hscroll": "scrollW=812 clientW=812",
-      "strip_812x375_stage_not_covered": "stage bottom=263 dock top=263",
+      "strip_812x375_stage_not_covered": "stage bottom=260 dock top=260",
       "strip_1023x500_mode": "mode='strip'",
       "strip_1023x500_two_rows": "status=10 speed=25",
-      "strip_1023x500_tap44_pill": "555x52",
-      "strip_1023x500_tap44_prefsbtn": "56x52",
-      "strip_1023x500_tap44_audio": "56x52",
+      "strip_1023x500_tap44_pill": "551x55",
+      "strip_1023x500_tap44_prefsbtn": "58x55",
+      "strip_1023x500_tap44_audio": "58x55",
       "strip_1023x500_tap44_spd": "54x44",
-      "strip_1023x500_tap44_chip": "48x44",
-      "strip_1023x500_tap44_btn": "44x52",
+      "strip_1023x500_tap44_chip": "49x44",
+      "strip_1023x500_tap44_btn": "44x55",
       "strip_1023x500_no_hscroll": "scrollW=1023 clientW=1023",
-      "strip_1023x500_stage_not_covered": "stage bottom=388 dock top=388",
+      "strip_1023x500_stage_not_covered": "stage bottom=385 dock top=385",
       "toggle_icon_is_svg": "hasSvg=True text=''",
       "toggle_icon_no_glyph_text": "text=''（字符箭头会在这里露出来）",
       "toggle_icon_size": "20px",
@@ -231,7 +231,7 @@
       "toggle_icon_collapsed_class": "cls='pd-toggle is-collapsed'",
       "collapsed_survives_reload": "collapsed=True dockH=59",
       "collapsed_reload_dock_short": "dockH=59",
-      "expanded_survives_reload": "collapsed=False dockH=222",
+      "expanded_survives_reload": "collapsed=False dockH=224",
       "desktop_no_dock": "exists=False mode='off'",
       "desktop_no_hscroll": "scrollW=1440 clientW=1440",
       "no_pageerror": "0 条"
@@ -350,18 +350,18 @@
       "vh": 375,
       "six": {
         "pill": {
-          "w": 199,
-          "h": 56,
+          "w": 195,
+          "h": 58,
           "text": "● 营业中 · 06:0"
         },
         "prefsbtn": {
-          "w": 56,
-          "h": 56,
+          "w": 58,
+          "h": 58,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
-          "h": 56,
+          "w": 58,
+          "h": 58,
           "text": "音乐"
         },
         "spd": {
@@ -370,13 +370,13 @@
           "text": "×1"
         },
         "chip": {
-          "w": 48,
+          "w": 49,
           "h": 44,
           "text": "酸笋"
         },
         "btn": {
           "w": 44,
-          "h": 56,
+          "h": 58,
           "text": "配方"
         }
       },
@@ -385,24 +385,24 @@
       "dockVisible": true,
       "dockRect": {
         "w": 667,
-        "h": 116,
+        "h": 118,
         "x": 0,
-        "y": 259
+        "y": 257
       },
-      "dockH": 116,
-      "dockVar": "116px",
+      "dockH": 118,
+      "dockVar": "118px",
       "stageRect": {
-        "w": 345,
-        "h": 259,
-        "x": 161,
+        "w": 343,
+        "h": 257,
+        "x": 162,
         "y": 0
       },
       "stageBottomDockTop": {
-        "stageBottom": 259,
-        "dockTop": 259
+        "stageBottom": 257,
+        "dockTop": 257
       },
-      "stageAreaRatio": 0.3572,
-      "stageHeightRatio": 0.6907,
+      "stageAreaRatio": 0.3524,
+      "stageHeightRatio": 0.6853,
       "rows": {
         "pd-status": {
           "exists": true,
@@ -438,15 +438,15 @@
       "pillParent": "pd-row pd-status",
       "scrollW": 667,
       "clientW": 667,
-      "stageScale": "0.3372"
+      "stageScale": "0.3346"
     },
     "landscape_six": {
-      "pill": 56,
-      "prefsbtn": 56,
-      "audio": 56,
+      "pill": 58,
+      "prefsbtn": 58,
+      "audio": 58,
       "spd": 44,
       "chip": 44,
-      "btn": 56
+      "btn": 58
     },
     "landscape_tap": {
       "clicked": true,
@@ -460,17 +460,17 @@
       "vh": 1024,
       "six": {
         "pill": {
-          "w": 578,
+          "w": 574,
           "h": 44,
           "text": "● 营业中 · 06:0"
         },
         "prefsbtn": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "音乐"
         },
@@ -480,13 +480,13 @@
           "text": "×1"
         },
         "chip": {
-          "w": 54,
+          "w": 56,
           "h": 44,
           "text": "酸笋"
         },
         "btn": {
           "w": 122,
-          "h": 55,
+          "h": 57,
           "text": "配方"
         }
       },
@@ -495,21 +495,21 @@
       "dockVisible": true,
       "dockRect": {
         "w": 768,
-        "h": 222,
+        "h": 224,
         "x": 0,
-        "y": 802
+        "y": 800
       },
-      "dockH": 222,
-      "dockVar": "222px",
+      "dockH": 224,
+      "dockVar": "224px",
       "stageRect": {
         "w": 768,
         "h": 576,
         "x": 0,
-        "y": 113
+        "y": 112
       },
       "stageBottomDockTop": {
-        "stageBottom": 689,
-        "dockTop": 802
+        "stageBottom": 688,
+        "dockTop": 800
       },
       "stageAreaRatio": 0.5625,
       "stageHeightRatio": 0.5625,
@@ -556,7 +556,7 @@
       "audio": 44,
       "spd": 44,
       "chip": 44,
-      "btn": 55
+      "btn": 57
     },
     "tablet_collapse": {
       "clicked": true,
@@ -567,17 +567,17 @@
       "vh": 1024,
       "six": {
         "pill": {
-          "w": 578,
+          "w": 574,
           "h": 44,
           "text": "● 营业中 · 06:0"
         },
         "prefsbtn": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "音乐"
         },
@@ -651,17 +651,17 @@
       "vh": 1024,
       "six": {
         "pill": {
-          "w": 578,
+          "w": 574,
           "h": 44,
           "text": "● 营业中 · 06:0"
         },
         "prefsbtn": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "音乐"
         },
@@ -671,13 +671,13 @@
           "text": "×1"
         },
         "chip": {
-          "w": 54,
+          "w": 56,
           "h": 44,
           "text": "酸笋"
         },
         "btn": {
           "w": 122,
-          "h": 55,
+          "h": 57,
           "text": "配方"
         }
       },
@@ -686,21 +686,21 @@
       "dockVisible": true,
       "dockRect": {
         "w": 768,
-        "h": 222,
+        "h": 224,
         "x": 0,
-        "y": 802
+        "y": 800
       },
-      "dockH": 222,
-      "dockVar": "222px",
+      "dockH": 224,
+      "dockVar": "224px",
       "stageRect": {
         "w": 768,
         "h": 576,
         "x": 0,
-        "y": 113
+        "y": 112
       },
       "stageBottomDockTop": {
-        "stageBottom": 689,
-        "dockTop": 802
+        "stageBottom": 688,
+        "dockTop": 800
       },
       "stageAreaRatio": 0.5625,
       "stageHeightRatio": 0.5625,
@@ -747,24 +747,24 @@
       "audio": 44,
       "spd": 44,
       "chip": 44,
-      "btn": 55
+      "btn": 57
     },
     "boundary_1279x1600": {
       "vw": 1279,
       "vh": 1600,
       "six": {
         "pill": {
-          "w": 1089,
+          "w": 1085,
           "h": 44,
           "text": "● 还没开张"
         },
         "prefsbtn": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "音乐"
         },
@@ -774,13 +774,13 @@
           "text": "×1"
         },
         "chip": {
-          "w": 54,
+          "w": 56,
           "h": 44,
           "text": "酸笋"
         },
         "btn": {
           "w": 207,
-          "h": 55,
+          "h": 57,
           "text": "配方"
         }
       },
@@ -789,21 +789,21 @@
       "dockVisible": true,
       "dockRect": {
         "w": 1279,
-        "h": 222,
+        "h": 224,
         "x": 0,
-        "y": 1378
+        "y": 1376
       },
-      "dockH": 222,
-      "dockVar": "222px",
+      "dockH": 224,
+      "dockVar": "224px",
       "stageRect": {
         "w": 1279,
         "h": 959,
         "x": 0,
-        "y": 209
+        "y": 208
       },
       "stageBottomDockTop": {
-        "stageBottom": 1168,
-        "dockTop": 1378
+        "stageBottom": 1167,
+        "dockTop": 1376
       },
       "stageAreaRatio": 0.5994,
       "stageHeightRatio": 0.5994,
@@ -1047,18 +1047,18 @@
       "vh": 375,
       "six": {
         "pill": {
-          "w": 199,
-          "h": 56,
+          "w": 195,
+          "h": 58,
           "text": "● 营业中 · 06:0"
         },
         "prefsbtn": {
-          "w": 56,
-          "h": 56,
+          "w": 58,
+          "h": 58,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
-          "h": 56,
+          "w": 58,
+          "h": 58,
           "text": "音乐"
         },
         "spd": {
@@ -1067,13 +1067,13 @@
           "text": "×1"
         },
         "chip": {
-          "w": 48,
+          "w": 49,
           "h": 44,
           "text": "酸笋"
         },
         "btn": {
           "w": 44,
-          "h": 56,
+          "h": 58,
           "text": "配方"
         }
       },
@@ -1082,24 +1082,24 @@
       "dockVisible": true,
       "dockRect": {
         "w": 667,
-        "h": 116,
+        "h": 118,
         "x": 0,
-        "y": 259
+        "y": 257
       },
-      "dockH": 116,
-      "dockVar": "116px",
+      "dockH": 118,
+      "dockVar": "118px",
       "stageRect": {
-        "w": 345,
-        "h": 259,
-        "x": 161,
+        "w": 343,
+        "h": 257,
+        "x": 162,
         "y": 0
       },
       "stageBottomDockTop": {
-        "stageBottom": 259,
-        "dockTop": 259
+        "stageBottom": 257,
+        "dockTop": 257
       },
-      "stageAreaRatio": 0.3572,
-      "stageHeightRatio": 0.6907,
+      "stageAreaRatio": 0.3524,
+      "stageHeightRatio": 0.6853,
       "rows": {
         "pd-status": {
           "exists": true,
@@ -1135,33 +1135,33 @@
       "pillParent": "pd-row pd-status",
       "scrollW": 667,
       "clientW": 667,
-      "stageScale": "0.3372"
+      "stageScale": "0.3346"
     },
     "strip_667x375_six": {
-      "pill": 56,
-      "prefsbtn": 56,
-      "audio": 56,
+      "pill": 58,
+      "prefsbtn": 58,
+      "audio": 58,
       "spd": 44,
       "chip": 44,
-      "btn": 56
+      "btn": 58
     },
     "strip_844x390": {
       "vw": 844,
       "vh": 390,
       "six": {
         "pill": {
-          "w": 376,
-          "h": 52,
+          "w": 372,
+          "h": 55,
           "text": "● 营业中 · 06:0"
         },
         "prefsbtn": {
-          "w": 56,
-          "h": 52,
+          "w": 58,
+          "h": 55,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
-          "h": 52,
+          "w": 58,
+          "h": 55,
           "text": "音乐"
         },
         "spd": {
@@ -1170,13 +1170,13 @@
           "text": "×1"
         },
         "chip": {
-          "w": 48,
+          "w": 49,
           "h": 44,
           "text": "酸笋"
         },
         "btn": {
           "w": 44,
-          "h": 52,
+          "h": 55,
           "text": "配方"
         }
       },
@@ -1185,24 +1185,24 @@
       "dockVisible": true,
       "dockRect": {
         "w": 844,
-        "h": 112,
+        "h": 115,
         "x": 0,
-        "y": 278
+        "y": 275
       },
-      "dockH": 112,
-      "dockVar": "112px",
+      "dockH": 115,
+      "dockVar": "115px",
       "stageRect": {
-        "w": 371,
-        "h": 278,
-        "x": 237,
+        "w": 367,
+        "h": 275,
+        "x": 239,
         "y": -0.0
       },
       "stageBottomDockTop": {
-        "stageBottom": 278,
-        "dockTop": 278
+        "stageBottom": 275,
+        "dockTop": 275
       },
-      "stageAreaRatio": 0.3133,
-      "stageHeightRatio": 0.7128,
+      "stageAreaRatio": 0.3066,
+      "stageHeightRatio": 0.7051,
       "rows": {
         "pd-status": {
           "exists": true,
@@ -1238,33 +1238,33 @@
       "pillParent": "pd-row pd-status",
       "scrollW": 844,
       "clientW": 844,
-      "stageScale": "0.3620"
+      "stageScale": "0.3581"
     },
     "strip_844x390_six": {
-      "pill": 52,
-      "prefsbtn": 52,
-      "audio": 52,
+      "pill": 55,
+      "prefsbtn": 55,
+      "audio": 55,
       "spd": 44,
       "chip": 44,
-      "btn": 52
+      "btn": 55
     },
     "strip_812x375": {
       "vw": 812,
       "vh": 375,
       "six": {
         "pill": {
-          "w": 344,
-          "h": 52,
+          "w": 340,
+          "h": 55,
           "text": "● 营业中 · 06:0"
         },
         "prefsbtn": {
-          "w": 56,
-          "h": 52,
+          "w": 58,
+          "h": 55,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
-          "h": 52,
+          "w": 58,
+          "h": 55,
           "text": "音乐"
         },
         "spd": {
@@ -1273,13 +1273,13 @@
           "text": "×1"
         },
         "chip": {
-          "w": 48,
+          "w": 49,
           "h": 44,
           "text": "酸笋"
         },
         "btn": {
           "w": 44,
-          "h": 52,
+          "h": 55,
           "text": "配方"
         }
       },
@@ -1288,24 +1288,24 @@
       "dockVisible": true,
       "dockRect": {
         "w": 812,
-        "h": 112,
+        "h": 115,
         "x": 0,
-        "y": 263
+        "y": 260
       },
-      "dockH": 112,
-      "dockVar": "112px",
+      "dockH": 115,
+      "dockVar": "115px",
       "stageRect": {
-        "w": 351,
-        "h": 263,
-        "x": 231,
+        "w": 347,
+        "h": 260,
+        "x": 233,
         "y": 0
       },
       "stageBottomDockTop": {
-        "stageBottom": 263,
-        "dockTop": 263
+        "stageBottom": 260,
+        "dockTop": 260
       },
-      "stageAreaRatio": 0.3032,
-      "stageHeightRatio": 0.7013,
+      "stageAreaRatio": 0.2963,
+      "stageHeightRatio": 0.6933,
       "rows": {
         "pd-status": {
           "exists": true,
@@ -1341,33 +1341,33 @@
       "pillParent": "pd-row pd-status",
       "scrollW": 812,
       "clientW": 812,
-      "stageScale": "0.3424"
+      "stageScale": "0.3385"
     },
     "strip_812x375_six": {
-      "pill": 52,
-      "prefsbtn": 52,
-      "audio": 52,
+      "pill": 55,
+      "prefsbtn": 55,
+      "audio": 55,
       "spd": 44,
       "chip": 44,
-      "btn": 52
+      "btn": 55
     },
     "strip_1023x500": {
       "vw": 1023,
       "vh": 500,
       "six": {
         "pill": {
-          "w": 555,
-          "h": 52,
+          "w": 551,
+          "h": 55,
           "text": "● 营业中 · 06:0"
         },
         "prefsbtn": {
-          "w": 56,
-          "h": 52,
+          "w": 58,
+          "h": 55,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
-          "h": 52,
+          "w": 58,
+          "h": 55,
           "text": "音乐"
         },
         "spd": {
@@ -1376,13 +1376,13 @@
           "text": "×1"
         },
         "chip": {
-          "w": 48,
+          "w": 49,
           "h": 44,
           "text": "酸笋"
         },
         "btn": {
           "w": 44,
-          "h": 52,
+          "h": 55,
           "text": "配方"
         }
       },
@@ -1391,24 +1391,24 @@
       "dockVisible": true,
       "dockRect": {
         "w": 1023,
-        "h": 112,
+        "h": 115,
         "x": 0,
-        "y": 388
+        "y": 385
       },
-      "dockH": 112,
-      "dockVar": "112px",
+      "dockH": 115,
+      "dockVar": "115px",
       "stageRect": {
-        "w": 517,
-        "h": 388,
-        "x": 253,
+        "w": 513,
+        "h": 385,
+        "x": 255,
         "y": 0
       },
       "stageBottomDockTop": {
-        "stageBottom": 388,
-        "dockTop": 388
+        "stageBottom": 385,
+        "dockTop": 385
       },
-      "stageAreaRatio": 0.3922,
-      "stageHeightRatio": 0.776,
+      "stageAreaRatio": 0.3861,
+      "stageHeightRatio": 0.77,
       "rows": {
         "pd-status": {
           "exists": true,
@@ -1444,15 +1444,15 @@
       "pillParent": "pd-row pd-status",
       "scrollW": 1023,
       "clientW": 1023,
-      "stageScale": "0.5052"
+      "stageScale": "0.5013"
     },
     "strip_1023x500_six": {
-      "pill": 52,
-      "prefsbtn": 52,
-      "audio": 52,
+      "pill": 55,
+      "prefsbtn": 55,
+      "audio": 55,
       "spd": 44,
       "chip": 44,
-      "btn": 52
+      "btn": 55
     },
     "icon_expanded": {
       "ok": true,
@@ -1475,17 +1475,17 @@
       "vh": 1024,
       "six": {
         "pill": {
-          "w": 578,
+          "w": 574,
           "h": 44,
           "text": "● 还没开张"
         },
         "prefsbtn": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "音乐"
         },
@@ -1558,17 +1558,17 @@
       "vh": 1024,
       "six": {
         "pill": {
-          "w": 578,
+          "w": 574,
           "h": 44,
           "text": "● 还没开张"
         },
         "prefsbtn": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "设置"
         },
         "audio": {
-          "w": 56,
+          "w": 58,
           "h": 44,
           "text": "音乐"
         },
@@ -1578,13 +1578,13 @@
           "text": "×1"
         },
         "chip": {
-          "w": 54,
+          "w": 56,
           "h": 44,
           "text": "酸笋"
         },
         "btn": {
           "w": 122,
-          "h": 55,
+          "h": 57,
           "text": "配方"
         }
       },
@@ -1593,21 +1593,21 @@
       "dockVisible": true,
       "dockRect": {
         "w": 768,
-        "h": 222,
+        "h": 224,
         "x": 0,
-        "y": 802
+        "y": 800
       },
-      "dockH": 222,
-      "dockVar": "222px",
+      "dockH": 224,
+      "dockVar": "224px",
       "stageRect": {
         "w": 768,
         "h": 576,
         "x": 0,
-        "y": 113
+        "y": 112
       },
       "stageBottomDockTop": {
-        "stageBottom": 689,
-        "dockTop": 802
+        "stageBottom": 688,
+        "dockTop": 800
       },
       "stageAreaRatio": 0.5625,
       "stageHeightRatio": 0.5625,

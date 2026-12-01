@@ -14,7 +14,9 @@
   border:3px solid var(--ink);
   box-shadow:5px 5px 0 rgba(59,43,29,.4);
   padding:10px 12px 9px;
-  font:13px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:var(--t-0);   /* 批 DA′：原来是 `font:13px/1.6` 简写，按 font-size 扫的字面量判据会漏 */
+  line-height:1.6;
   color:var(--ink);
   pointer-events:auto;
 }
@@ -27,7 +29,7 @@
   margin-bottom:4px;
 }
 .guide .gtitle{
-  font-size:16px;
+  font-size: var(--t-2);
   font-weight:800;
   letter-spacing:.3px;
 }
@@ -42,7 +44,7 @@
   border-top:1px dashed rgba(59,43,29,.35);
 }
 .guide .gstep{
-  font-size:12.5px;
+  font-size: var(--t-0);
   color:var(--wood);
   letter-spacing:.5px;
   flex:0 0 auto;
@@ -53,7 +55,7 @@
   background:var(--paper2);
   color:var(--ink);
   font:inherit;
-  font-size:13px;
+  font-size: var(--t-0);
   padding:5px 12px;
   min-height:34px;
   cursor:pointer;
@@ -66,7 +68,7 @@
   border-color:rgba(59,43,29,.45);
   color:var(--wood);
   box-shadow:none;
-  font-size:12px;
+  font-size: var(--t-0);
   padding:4px 9px;
 }
 .guide .gbtn.ghost:hover{background:var(--cream);color:var(--ink)}
@@ -86,7 +88,9 @@
   border:2px solid var(--ink);
   background:var(--paper2);
   color:var(--ink);
-  font:12px/1 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:var(--t-0);   /* 批 DA′ 同上：简写里的字号必须拆出来，否则躲得过判据 */
+  line-height:1;
   padding:7px 10px;
   min-height:32px;
   cursor:pointer;
@@ -119,13 +123,13 @@
     max-height:70px;
     padding:5px 7px 4px;
     overflow:auto;
-    font-size:11px;
+    font-size: var(--t-0);
     line-height:1.45;
   }
-  .guide .gtitle{font-size:12.5px}
+  .guide .gtitle{font-size: var(--t-0)}
   .guide .gfoot{margin-top:3px;padding-top:3px}
-  .guide .gbtn{min-height:22px;padding:2px 8px;font-size:11px}
-  .guide .gtitle{font-size:14.5px}
+  .guide .gbtn{min-height:22px;padding:2px 8px;font-size: var(--t-0)}
+  .guide .gtitle{font-size: var(--t-1)}
   .guiderestore{
     right:8px;
     bottom:auto;

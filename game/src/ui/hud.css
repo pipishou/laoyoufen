@@ -89,7 +89,7 @@ body {
 }
 
 .ttl {
-  font-size: 12px;
+  font-size: var(--t-0);
   line-height: 1;
   padding: 7px 8px 6px;
   background: var(--ink);
@@ -118,7 +118,7 @@ body {
   color: var(--paper);
   border: 3px solid var(--ink);
   padding: 5px 9px 4px;
-  font-size: 14px;
+  font-size: var(--t-1);
   letter-spacing: 2px;
   box-shadow: 3px 3px 0 var(--shadow);
   /* 4–8 字店名不许折成两行（I-15）：宁可裁掉末字，招牌折行最出戏 */
@@ -129,7 +129,7 @@ body {
 
 /* 还没起店名时的招牌：淡一点，提示这是占位 */
 .dhint {
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--wood);
   max-width: 190px;
   line-height: 1.35;
@@ -137,7 +137,7 @@ body {
 
 .devnote {
   color: var(--muted, var(--wood));
-  font-size: 12px;
+  font-size: var(--t-0);
   opacity: 0.85;
 }
 
@@ -147,28 +147,28 @@ body {
 }
 
 .date {
-  font-size: 16px;
+  font-size: var(--t-2);
   letter-spacing: 1px;
 }
 
 .date b {
-  font-size: 19px;
+  font-size: var(--t-3);
 }
 
 .stat {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
+  font-size: var(--t-0);
 }
 
 .stat .k {
   color: var(--wood);
-  font-size: 11px;
+  font-size: var(--t-0);
 }
 
 .stat .v {
-  font-size: 15px;
+  font-size: var(--t-1);
   font-weight: bold;
 }
 
@@ -203,7 +203,7 @@ body {
 
 .stars {
   color: var(--mustard);
-  font-size: 14px;
+  font-size: var(--t-1);
   letter-spacing: 0;
   text-shadow: 1px 1px 0 var(--ink);
 }
@@ -216,7 +216,7 @@ body {
   border: 3px solid var(--ink);
   background: var(--bamboo);
   color: var(--paper);
-  font-size: 12px;
+  font-size: var(--t-0);
   padding: 4px 8px 3px;
   letter-spacing: 1px;
   box-shadow: 3px 3px 0 var(--shadow);
@@ -262,7 +262,7 @@ button.pill[disabled] {
 /* 顶栏钟面：营业中走时，准备/打烊时变灰 */
 .clock {
   margin-left: 8px;
-  font-size: 14px;
+  font-size: var(--t-1);
   letter-spacing: 1px;
   color: var(--ink);
 }
@@ -274,7 +274,7 @@ button.pill[disabled] {
 /* ---------- 音频开关 ---------- */
 .audio {
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--t-0);
   padding: 4px 8px 3px;
   border: 3px solid var(--ink);
   background: var(--mustard);
@@ -301,7 +301,7 @@ button.pill[disabled] {
 }
 
 .cookttl {
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1;
   padding: 6px 8px 5px;
   background: var(--ink);
@@ -318,7 +318,7 @@ button.pill[disabled] {
 .cookstage span {
   flex: 1;
   text-align: center;
-  font-size: 9px;
+  font-size: var(--t-0);
   line-height: 1;
   padding: 3px 0 2px;
   border: 2px solid var(--shadow);
@@ -365,7 +365,7 @@ button.pill[disabled] {
 }
 
 .cooknow {
-  font-size: 10px;
+  font-size: var(--t-0);
   line-height: 1.5;
   color: var(--wood);
   padding: 3px 8px 0;
@@ -401,7 +401,7 @@ button.pill[disabled] {
 
 .row .nm {
   width: 52px;
-  font-size: 12px;
+  font-size: var(--t-0);
   flex: 0 0 52px;
 }
 
@@ -433,7 +433,7 @@ button.pill[disabled] {
 .pct {
   width: 32px;
   text-align: right;
-  font-size: 11px;
+  font-size: var(--t-0);
   flex: 0 0 32px;
 }
 
@@ -443,18 +443,18 @@ button.pill[disabled] {
 }
 
 .goal .lab {
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--wood);
   margin-bottom: 4px;
 }
 
 .goal .num {
-  font-size: 12px;
+  font-size: var(--t-0);
   margin-bottom: 4px;
 }
 
 .goal .num b {
-  font-size: 14px;
+  font-size: var(--t-1);
 }
 
 .track.big {
@@ -477,7 +477,7 @@ button.pill[disabled] {
   grid-template-columns: 1fr auto;
   grid-template-areas: "an av" "abar abar";
   gap: 2px 6px;
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1.25;
 }
 
@@ -514,7 +514,7 @@ button.pill[disabled] {
 /* 右栏：B2 之前只有空态 */
 .empty {
   padding: 10px 8px 12px;
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1.7;
   color: var(--wood);
   border-bottom: 2px dashed var(--shadow);
@@ -529,7 +529,7 @@ button.pill[disabled] {
   width: auto;
   flex: 0 0 auto;
   color: var(--wood);
-  font-size: 11px;
+  font-size: var(--t-0);
 }
 
 /* ---------- 候餐顾客列表 ---------- */
@@ -543,7 +543,7 @@ button.pill[disabled] {
   align-items: center;
   gap: 4px;
   padding: 3px 7px;
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1.4;
   border-bottom: 1px dotted rgba(195, 173, 132, 0.6);
 }
@@ -557,7 +557,7 @@ button.pill[disabled] {
   height: 16px;
   line-height: 14px;
   text-align: center;
-  font-size: 10px;
+  font-size: var(--t-0);
   color: var(--paper);
   border: 2px solid var(--ink);
   background: var(--bamboo);
@@ -569,13 +569,13 @@ button.pill[disabled] {
 
 .cust .cn {
   flex: 0 0 auto;
-  font-size: 11px;
+  font-size: var(--t-0);
 }
 
 /* 钱包：定价决策的唯一依据，必须常显 */
 .cust .cw {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: var(--t-0);
   font-weight: 700;
   color: var(--ink2);
   background: var(--cream);
@@ -600,7 +600,7 @@ button.pill[disabled] {
   white-space: nowrap;
   text-overflow: ellipsis;
   color: var(--wood);
-  font-size: 9px;
+  font-size: var(--t-0);
 }
 
 /* ---------- 悬浮卡 ---------- */
@@ -616,22 +616,22 @@ button.pill[disabled] {
 }
 
 #float .t1 b {
-  font-size: 15px;
+  font-size: var(--t-1);
   letter-spacing: 0;
 }
 
 #float .big {
-  font-size: 22px;
+  font-size: var(--t-4);
   line-height: 1;
 }
 
 #float .t1 {
-  font-size: 12px;
+  font-size: var(--t-0);
   line-height: 1.3;
 }
 
 #float .t2 {
-  font-size: 10px;
+  font-size: var(--t-0);
   color: var(--wood);
   line-height: 1.3;
 }
@@ -646,7 +646,7 @@ button.pill[disabled] {
 }
 
 .trayttl {
-  font-size: 10px;
+  font-size: var(--t-0);
   color: var(--wood);
   letter-spacing: 2px;
   border-bottom: 2px solid var(--shadow);
@@ -668,7 +668,7 @@ button.pill[disabled] {
 
 .chip {
   font-family: inherit;
-  font-size: 10px;
+  font-size: var(--t-0);
   line-height: 1;
   padding: 4px 6px;
   color: var(--ink);
@@ -745,7 +745,7 @@ button.pill[disabled] {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: var(--t-0);
   letter-spacing: 2px;
 }
 
@@ -762,7 +762,7 @@ button.pill[disabled] {
 .status {
   margin-left: auto;
   text-align: right;
-  font-size: 10px;
+  font-size: var(--t-0);
   color: var(--wood);
   line-height: 1.7;
   padding-right: 4px;
@@ -770,7 +770,7 @@ button.pill[disabled] {
 
 .status b {
   color: var(--bamboo);
-  font-size: 11px;
+  font-size: var(--t-0);
   letter-spacing: 1px;
 }
 
@@ -794,7 +794,7 @@ button.pill[disabled] {
 }
 
 .speedttl {
-  font-size: 9px;
+  font-size: var(--t-0);
   color: var(--wood);
   letter-spacing: 2px;
   margin-bottom: 3px;
@@ -807,7 +807,7 @@ button.pill[disabled] {
 
 .spd {
   font-family: inherit;
-  font-size: 10px;
+  font-size: var(--t-0);
   padding: 3px 5px;
   border: 2px solid var(--ink);
   background: var(--paper);
@@ -856,7 +856,7 @@ button.pill[disabled] {
 
 .mtitle {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--t-0);
   letter-spacing: 2px;
 }
 
@@ -867,7 +867,7 @@ button.pill[disabled] {
 
 .mtabs button {
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--t-0);
   padding: 4px 8px 3px;
   border: 2px solid var(--paper);
   background: transparent;
@@ -886,7 +886,7 @@ button.pill[disabled] {
   width: 26px;
   height: 26px;
   font-family: inherit;
-  font-size: 18px;
+  font-size: var(--t-3);
   line-height: 1;
   border: 2px solid var(--paper);
   background: var(--brick);
@@ -923,7 +923,7 @@ button.pill[disabled] {
 }
 
 .sechd {
-  font-size: 11px;
+  font-size: var(--t-0);
   background: var(--paper2);
   border-left: 4px solid var(--brick);
   padding: 4px 6px;
@@ -951,7 +951,7 @@ button.pill[disabled] {
 }
 
 .slk {
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--ink);
 }
 
@@ -962,7 +962,7 @@ button.pill[disabled] {
 }
 
 .sl b {
-  font-size: 11px;
+  font-size: var(--t-0);
   text-align: right;
 }
 
@@ -976,7 +976,7 @@ button.pill[disabled] {
 /* 这碗粉叫什么（P43）—— 招牌名挂在分数上面，字号别抢分数的风头 */
 .dishname {
   margin-top: 2px;
-  font-size: 19px;
+  font-size: var(--t-3);
   font-weight: 700;
   letter-spacing: 0.5px;
   color: var(--ink);
@@ -985,7 +985,7 @@ button.pill[disabled] {
 
 .dishnote {
   margin-bottom: 2px;
-  font-size: 12px;
+  font-size: var(--t-0);
   color: var(--wood);
   line-height: 1.5;
 }
@@ -998,7 +998,7 @@ button.pill[disabled] {
 }
 
 .scorebig b {
-  font-size: 34px;
+  font-size: var(--t-5);
   line-height: 1;
 }
 
@@ -1006,7 +1006,7 @@ button.pill[disabled] {
   display: inline-block;
   min-width: 22px;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--t-0);
   padding: 1px 5px;
   border: 2px solid var(--ink);
   color: var(--paper);
@@ -1042,7 +1042,7 @@ button.pill[disabled] {
   grid-template-columns: 92px 1fr 26px;
   gap: 4px;
   align-items: center;
-  font-size: 10px;
+  font-size: var(--t-0);
   padding: 1px 0;
 }
 
@@ -1071,7 +1071,7 @@ button.pill[disabled] {
   margin-top: 8px;
   padding-top: 6px;
   border-top: 2px dashed var(--shadow);
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1.9;
   color: var(--ink2);
 }
@@ -1105,7 +1105,7 @@ button.pill[disabled] {
    换成六张能点的粉，每张直接写「跟现在的汤配不配 / 当季还是反季 / 还差几人」。 */
 .sechint {
   margin-left: 6px;
-  font-size: 12px;
+  font-size: var(--t-0);
   font-weight: 400;
   opacity: 0.72;
 }
@@ -1153,11 +1153,11 @@ button.pill[disabled] {
 
 .nname {
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--t-1);
 }
 
 .ntag {
-  font-size: 11px;
+  font-size: var(--t-0);
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 999px;
@@ -1180,12 +1180,12 @@ button.pill[disabled] {
 }
 
 .nfit {
-  font-size: 12px;
+  font-size: var(--t-0);
   opacity: 0.85;
 }
 
 .nline {
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1.35;
   opacity: 0.62;
 }
@@ -1226,11 +1226,11 @@ button.pill[disabled] {
 }
 
 .pbtn b {
-  font-size: 15px;
+  font-size: var(--t-1);
 }
 
 .pbtn span {
-  font-size: 11.5px;
+  font-size: var(--t-0);
   line-height: 1.35;
   opacity: 0.7;
 }
@@ -1264,18 +1264,18 @@ button.pill[disabled] {
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--t-0);
   line-height: 1.2;
   cursor: pointer;
   transition: border-color 0.12s ease;
 }
 
 .dpick b {
-  font-size: 13px;
+  font-size: var(--t-0);
 }
 
 .dpick span {
-  font-size: 10px;
+  font-size: var(--t-0);
   opacity: 0.7;
 }
 
@@ -1291,19 +1291,19 @@ button.pill[disabled] {
 
 .dpick.here b::after {
   content: " · 本区";
-  font-size: 10px;
+  font-size: var(--t-0);
   font-weight: 400;
   opacity: 0.7;
 }
 
 .lname {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--t-0);
 }
 
 .lmeta {
   flex: 1 0 100%;
-  font-size: 10px;
+  font-size: var(--t-0);
   color: var(--wood);
 }
 
@@ -1315,7 +1315,7 @@ button.pill[disabled] {
 .lbtns button,
 .widebtn {
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--t-0);
   padding: 4px 8px;
   border: 2px solid var(--ink);
   background: var(--paper);
@@ -1338,7 +1338,7 @@ button.pill[disabled] {
 .widebtn {
   width: 100%;
   padding: 8px 10px;
-  font-size: 13px;
+  font-size: var(--t-0);
   letter-spacing: 2px;
   background: var(--mustard);
 }
@@ -1346,7 +1346,7 @@ button.pill[disabled] {
 .tag2 {
   display: inline-block;
   margin-left: 5px;
-  font-size: 9px;
+  font-size: var(--t-0);
   padding: 1px 4px;
   border: 1px solid var(--wood);
   color: var(--wood);
@@ -1389,13 +1389,13 @@ button.pill[disabled] {
 }
 
 .hint {
-  font-size: 10px;
+  font-size: var(--t-0);
   color: var(--wood);
   padding: 5px 2px 0;
 }
 
 .empty2 {
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--wood);
   padding: 10px 6px;
   border-bottom: 1px dotted rgba(195, 173, 132, 0.75);
@@ -1414,7 +1414,7 @@ button.pill[disabled] {
 }
 
 .cchip {
-  font-size: 10px;
+  font-size: var(--t-0);
   padding: 3px 6px;
   border: 2px solid var(--shadow);
   background: var(--cream);
@@ -1444,7 +1444,7 @@ button.pill[disabled] {
 }
 
 .tgname {
-  font-size: 10px;
+  font-size: var(--t-0);
   color: var(--sand);
   letter-spacing: 1px;
   padding-left: 2px;
@@ -1454,7 +1454,7 @@ button.pill[disabled] {
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
-  font-size: 10px;
+  font-size: var(--t-0);
   padding: 3px 6px;
   border: 2px dashed var(--shadow);
   background: transparent;
@@ -1474,11 +1474,11 @@ button.pill[disabled] {
 .tcard.on::before {
   content: "★";
   color: var(--mustard);
-  font-size: 9px;
+  font-size: var(--t-0);
 }
 
 .tcard .tprog {
-  font-size: 9px;
+  font-size: var(--t-0);
   font-weight: 400;
   color: var(--wood);
   font-variant-numeric: tabular-nums;
@@ -1493,7 +1493,7 @@ button.pill[disabled] {
 }
 
 .report .rt {
-  font-size: 15px;
+  font-size: var(--t-1);
   letter-spacing: 2px;
   margin-bottom: 6px;
   display: flex;
@@ -1502,7 +1502,7 @@ button.pill[disabled] {
 }
 
 .report .rline {
-  font-size: 12px;
+  font-size: var(--t-0);
   line-height: 1.9;
 }
 
@@ -1533,7 +1533,7 @@ button.pill[disabled] {
   display: inline-block;
   margin: 10px 0 0 12px;
   padding: 2px 7px 1px;
-  font-size: 10px;
+  font-size: var(--t-0);
   letter-spacing: 2px;
   color: var(--paper);
   background: var(--brick);
@@ -1541,13 +1541,13 @@ button.pill[disabled] {
 }
 
 .eventtitle {
-  font-size: 18px;
+  font-size: var(--t-3);
   letter-spacing: 3px;
   padding: 6px 14px 4px;
 }
 
 .eventbody {
-  font-size: 12px;
+  font-size: var(--t-0);
   line-height: 1.9;
   color: var(--ink2);
   padding: 0 14px 10px;
@@ -1557,7 +1557,7 @@ button.pill[disabled] {
 
 .evtsrc {
   margin: -4px 16px 8px;
-  font-size: 9px;
+  font-size: var(--t-0);
   letter-spacing: 1px;
   color: var(--sand);
 }
@@ -1593,13 +1593,13 @@ button.pill[disabled] {
 }
 
 .evtbtn b {
-  font-size: 13px;
+  font-size: var(--t-0);
   letter-spacing: 1px;
   flex: 0 0 auto;
 }
 
 .evtbtn span {
-  font-size: 10px;
+  font-size: var(--t-0);
   color: var(--wood);
   margin-left: auto;
 }
@@ -1620,7 +1620,7 @@ button.pill[disabled] {
 
 .toast {
   max-width: 560px;
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1.6;
   padding: 5px 11px;
   color: var(--paper);
@@ -1661,7 +1661,7 @@ button.pill[disabled] {
   margin-top:2px;
   padding-top:5px;
   border-top:1px dashed rgba(59,43,29,.3);
-  font-size:10px;
+  font-size: var(--t-0);
   color:var(--wood);
   letter-spacing:.2px;
 }
@@ -1685,7 +1685,7 @@ button.pill[disabled] {
 }
 .frenzy .fztxt{
   margin-top:3px;
-  font-size:10px;
+  font-size: var(--t-0);
   color:var(--wood);
   letter-spacing:.2px;
 }
@@ -1727,12 +1727,12 @@ button.pill[disabled] {
 }
 
 .dttl {
-  font-size: 16px;
+  font-size: var(--t-2);
   letter-spacing: 3px;
 }
 
 .ddate {
-  font-size: 10px;
+  font-size: var(--t-0);
   letter-spacing: 1px;
   color: var(--wood);
 }
@@ -1754,19 +1754,19 @@ button.pill[disabled] {
 }
 
 .dk {
-  font-size: 10px;
+  font-size: var(--t-0);
   letter-spacing: 1px;
   color: var(--wood);
 }
 
 .dv {
-  font-size: 16px;
+  font-size: var(--t-2);
   font-weight: bold;
 }
 
 .daynote {
   padding: 10px 16px 6px;
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1.8;
   color: var(--ink2);
 }
@@ -1775,7 +1775,7 @@ button.pill[disabled] {
 .dayhook {
   margin: 2px 14px 6px;
   padding: 7px 10px;
-  font-size: 12px;
+  font-size: var(--t-0);
   line-height: 1.6;
   color: var(--ink);
   background: var(--paper2);
@@ -1804,7 +1804,7 @@ button.pill[disabled] {
 .dayhook .hookwhy {
   display: block;
   margin-top: 1px;
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--red);
 }
 .dayhook .hookwhy:empty {
@@ -1813,7 +1813,7 @@ button.pill[disabled] {
 .dayhook .hookline {
   display: block;
   margin-top: 2px;
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--wood);
 }
 .dayhook .hookline:empty {
@@ -1828,7 +1828,7 @@ button.pill[disabled] {
 }
 
 .dcash {
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--wood);
 }
 
@@ -1838,7 +1838,7 @@ button.pill[disabled] {
  * 玩家一关面板就忘了自己还有没有位子，打烊这一刻正好是决定明天买不买的时候。
  */
 .dslots {
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--wood);
   opacity: 0.85;
   margin-left: 10px;
@@ -1850,7 +1850,7 @@ button.pill[disabled] {
 
 .daybtn {
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--t-0);
   letter-spacing: 2px;
   padding: 8px 16px;
   border: 3px solid var(--ink);
@@ -1870,11 +1870,11 @@ button.pill[disabled] {
 .dcard{border:2px solid var(--cream);background:var(--paper);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;text-align:left}
 .dcard.on{border-color:var(--green)}
 .dcard.editing{box-shadow:0 0 0 1px var(--green) inset;background:var(--paper)}
-.dcard.add{justify-content:center;align-items:center;color:var(--wood);font-size:12px;border-style:dashed;cursor:pointer}
+.dcard.add{justify-content:center;align-items:center;color:var(--wood);font-size: var(--t-0);border-style:dashed;cursor:pointer}
 .dhead{display:flex;justify-content:space-between;align-items:baseline;gap:6px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .dprice{color:var(--gold);font-weight:700}
 .dacts{display:flex;gap:6px;margin-top:2px}
-.dbtn{flex:1;font-size:11px;padding:3px 6px;border:1px solid var(--cream);background:var(--paper);border-radius:4px;cursor:pointer}
+.dbtn{flex:1;font-size: var(--t-0);padding:3px 6px;border:1px solid var(--cream);background:var(--paper);border-radius:4px;cursor:pointer}
 .dbtn.on{border-color:var(--green);color:var(--green);background:var(--paper)}
 
 /* ── M2 街面小地图：16×16 的像素格子，一格一个色块 ── */
@@ -1949,7 +1949,7 @@ button.pill[disabled] {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
-  font-size: 12px;
+  font-size: var(--t-0);
   color: var(--wood);
   margin-bottom: 8px;
 }
@@ -2002,7 +2002,7 @@ button.pill[disabled] {
 /* 同行传闻（落点②）：一行小字，本地有兜底，配了代理会换成在线版 */
 .lmeta.rumour {
   color: var(--wood);
-  font-size: 12px;
+  font-size: var(--t-0);
   opacity: .9;
   border-left: 2px solid var(--cream);
   padding-left: 6px;
@@ -2052,7 +2052,7 @@ button.pill[disabled] {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 5px;
-  font-size: 12px;
+  font-size: var(--t-0);
   color: var(--ink2);
 }
 .flavhd .ic {
@@ -2075,7 +2075,7 @@ button.pill[disabled] {
   align-items: baseline;
   gap: 5px;
   padding: 3px 6px;
-  font-size: 11.5px;
+  font-size: var(--t-0);
   border: 1px dashed var(--sand);
   background: var(--paper2);
   color: var(--wood);
@@ -2089,12 +2089,12 @@ button.pill[disabled] {
 }
 .flav b {
   font-weight: 400;
-  font-size: 10.5px;
+  font-size: var(--t-0);
   color: var(--green);
 }
 .flav i {
   font-style: normal;
-  font-size: 10.5px;
+  font-size: var(--t-0);
   color: var(--wood);
   opacity: 0.8;
 }
@@ -2118,7 +2118,7 @@ button.pill[disabled] {
 .gk {
   flex: 0 0 18px;
   align-self: center;
-  font-size: 12px;
+  font-size: var(--t-0);
   font-weight: 700;
   color: var(--wood);
 }
@@ -2141,12 +2141,12 @@ button.pill[disabled] {
 }
 
 .grades .mbtn b {
-  font-size: 13px;
+  font-size: var(--t-0);
 }
 
 .grades .mbtn i {
   font-style: normal;
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--ink2);
   opacity: 0.85;
 }
@@ -2167,23 +2167,23 @@ button.pill[disabled] {
 }
 
 .gnote {
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--wood);
   line-height: 1.5;
 }
 
 /* 老师傅的方子（A6）：卡片底下一行小印章 */
 .macts{display:flex;align-items:center;gap:3px;margin-top:4px}
-.macts .mlead{font-size:10px;color:var(--wood);opacity:.85}
+.macts .mlead{font-size: var(--t-0);color:var(--wood);opacity:.85}
 .macts .mact{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;background:var(--paper2);border:2px solid var(--ink2);box-shadow:0 1px 0 var(--wood);cursor:pointer}
 .macts .mact:hover{border-color:var(--red)}
 .macts .mact:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-.macts .mseal{font-size:11px;line-height:1;color:var(--red);font-weight:700}
+.macts .mseal{font-size: var(--t-0);line-height:1;color:var(--red);font-weight:700}
 .macts.done{gap:4px;padding:2px 5px;background:var(--paper2);border-left:3px solid var(--red)}
-.macts.done .mname{font-size:10px;color:var(--ink2)}
+.macts.done .mname{font-size: var(--t-0);color:var(--ink2)}
 
 /* 街坊报（A11）：像撕下来的一角报纸，竖线分隔日期与正文 */
-.nrow{display:flex;gap:8px;padding:6px 2px;border-bottom:1px dashed var(--sand);font-size:12px;line-height:1.55}
+.nrow{display:flex;gap:8px;padding:6px 2px;border-bottom:1px dashed var(--sand);font-size: var(--t-0);line-height:1.55}
 .nrow:last-child{border-bottom:0}
 .nrow .ndate{flex:0 0 auto;color:var(--wood);font-variant-numeric:tabular-nums}
 .nrow .ntext{flex:1 1 auto;color:var(--ink2)}
@@ -2193,7 +2193,7 @@ button.pill[disabled] {
 .cust .ct {
   flex: 0 0 auto;
   padding: 0 3px;
-  font-size: 9px;
+  font-size: var(--t-0);
   line-height: 12px;
   color: var(--wood);
   border: 1px solid var(--sand);
@@ -2216,7 +2216,7 @@ button.pill[disabled] {
   border: 1px solid var(--sand);
   background: var(--paper2);
   color: var(--wood);
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1;
   display: flex;
   align-items: center;
@@ -2228,7 +2228,7 @@ button.pill[disabled] {
   top: 1px;
   right: 2px;
   font-style: normal;
-  font-size: 9px;
+  font-size: var(--t-0);
   color: var(--red);
 }
 .mcell .mhere,
@@ -2236,7 +2236,7 @@ button.pill[disabled] {
   position: absolute;
   bottom: 1px;
   left: 2px;
-  font-size: 8px;
+  font-size: var(--t-0);
   letter-spacing: 0;
 }
 .mcell.here {
@@ -2271,7 +2271,7 @@ button.pill[disabled] {
   display: flex;
   align-items: center;
   gap: 3px;
-  font-size: 10px;
+  font-size: var(--t-0);
   line-height: 1;
 }
 #float .tdim {
@@ -2301,14 +2301,14 @@ button.pill[disabled] {
 }
 #float .tword {
   color: var(--wood);
-  font-size: 9px;
+  font-size: var(--t-0);
   flex: 0 0 auto;
 }
 
 /* 菜单卡片上的四维一行（批次一）：比「味道 62」好读，也短 */
 .ntier {
   display: block;
-  font-size: 10px;
+  font-size: var(--t-0);
   color: var(--wood);
   letter-spacing: .5px;
   margin-top: 1px;
@@ -2319,7 +2319,7 @@ button.pill[disabled] {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: var(--t-0);
 }
 .tdim2 {
   flex: 0 0 auto;
@@ -2337,7 +2337,7 @@ button.pill[disabled] {
 }
 .twhat {
   color: var(--wood);
-  font-size: 10px;
+  font-size: var(--t-0);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2347,7 +2347,7 @@ button.pill[disabled] {
 #float .mktrow {
   display: none;
   margin-top: 3px;
-  font-size: 10px;
+  font-size: var(--t-0);
   line-height: 1.35;
   color: var(--wood);
 }
@@ -2361,18 +2361,18 @@ button.pill[disabled] {
 
 /* 进货档（批次五）：三枚小签，正在用的写成实心，其余写在料钱乘数 */
 .rcol .qbox { margin-top: 4px; }
-.rcol .qhd { font-size: 11px; color: var(--ink2); margin-bottom: 3px; }
-.rcol .qhd .sechint { margin-left: 6px; font-size: 10px; color: var(--wood); }
+.rcol .qhd { font-size: var(--t-0); color: var(--ink2); margin-bottom: 3px; }
+.rcol .qhd .sechint { margin-left: 6px; font-size: var(--t-0); color: var(--wood); }
 .rcol .qlist { display: flex; gap: 4px; flex-wrap: wrap; }
 .rcol .qb {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 2px 6px; font-size: 11px; cursor: pointer;
+  padding: 2px 6px; font-size: var(--t-0); cursor: pointer;
   color: var(--ink2); background: var(--paper2);
   border: 1px solid var(--sand); border-radius: 2px;
 }
 .rcol .qb:hover { border-color: var(--wood); }
-.rcol .qb b { color: var(--green); font-size: 10px; }
-.rcol .qb i { color: var(--wood); font-style: normal; font-size: 10px; }
+.rcol .qb b { color: var(--green); font-size: var(--t-0); }
+.rcol .qb i { color: var(--wood); font-style: normal; font-size: var(--t-0); }
 .rcol .qb.on { color: var(--ink); border-color: var(--green); background: var(--cream); }
 
 /* 手上的功夫（批次 6）：三个小方块表示练到第几级 */
@@ -2382,19 +2382,19 @@ button.pill[disabled] {
 
 /* 阿婆的笔记本（批次八）：像一本线装册子 —— 虚线分隔、标题木色、正文墨色偏淡 */
 .pane .ngroup{margin-top:8px}
-.pane .nghd{font-size:11px;color:var(--wood);margin-bottom:3px}
+.pane .nghd{font-size: var(--t-0);color:var(--wood);margin-bottom:3px}
 .pane .nrow2{padding:5px 0;border-bottom:1px dashed var(--sand)}
 .pane .nrow2:last-child{border-bottom:0}
-.pane .ntitle{font-size:12px;color:var(--ink);font-weight:700}
-.pane .nbody{font-size:11px;line-height:1.6;color:var(--ink2);margin-top:2px}
+.pane .ntitle{font-size: var(--t-0);color:var(--ink);font-weight:700}
+.pane .nbody{font-size: var(--t-0);line-height:1.6;color:var(--ink2);margin-top:2px}
 .pane .nrow2.locked .ntitle{color:var(--wood)}
 .pane .nrow2.locked .nbody{color:var(--wood);opacity:.85;font-style:italic}
 
 /* 批次九：锁住的格子与物产小字 */
 .mmap .mcell.lock{background:transparent;border:1px dashed var(--sand);opacity:.7}
-.mmap .mcell.lock b{color:var(--sand);font-size:12px}
-.mmap .mcell .mlock{display:block;font-size:8px;color:var(--wood);line-height:1.1}
-.mmap .mcell .mprod{font-style:normal;display:block;font-size:8px;color:var(--green);line-height:1.1}
+.mmap .mcell.lock b{color:var(--sand);font-size: var(--t-0)}
+.mmap .mcell .mlock{display:block;font-size: var(--t-0);color:var(--wood);line-height:1.1}
+.mmap .mcell .mprod{font-style:normal;display:block;font-size: var(--t-0);color:var(--green);line-height:1.1}
 
 /* 批次十：店里九十六格（只画不玩） */
 .pane .g96{display:grid;grid-template-columns:repeat(var(--gw),9px);grid-template-rows:repeat(var(--gh),9px);gap:1px;margin:6px 0 2px}
@@ -2409,7 +2409,7 @@ button.pill[disabled] {
 
 /* 浇头熟练度（批 A′）：角标只写等级数字，1/2/3；生手不写，免得托盘变花 */
 #tray .chip .xl{position:absolute;top:-4px;right:-4px;display:none;min-width:9px;height:9px;
-  line-height:9px;text-align:center;font-size:7px;font-weight:700;
+  line-height:9px;text-align:center;font-size: var(--t-0);font-weight:700;
   color:var(--cream);background:var(--green);border:1px solid var(--ink);border-radius:2px}
 #tray .chip .xl:not(:empty){display:block}
 #tray .chip{position:relative}
@@ -2419,7 +2419,7 @@ button.pill[disabled] {
 .daywhy {
   margin: 0 14px 6px;
   padding: 0 10px;
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1.7;
   color: var(--ink2);
 }
@@ -2442,38 +2442,38 @@ button.pill[disabled] {
    试玩 11-22-2109 第 5 条：红标、最慢、评定三处一起抢眼，读者不知道该动哪件。
    现在只留这一条（红边、12px），其余降成读数。 */
 .pane .todaybox{margin:0 0 8px;padding:6px 8px;border:1px solid var(--red);border-left:3px solid var(--red);background:color-mix(in srgb, var(--paper) 88%, var(--red) 6%)}
-.pane .todaybox .tmain{font-size:12px;font-weight:700;color:var(--ink);line-height:1.4}
-.pane .todaybox .tdetail{font-size:10px;color:var(--ink2);line-height:1.5;margin-top:2px}
-.pane .todaybox .tvoice{font-size:10px;color:var(--wood);line-height:1.45;margin-top:2px}
+.pane .todaybox .tmain{font-size: var(--t-0);font-weight:700;color:var(--ink);line-height:1.4}
+.pane .todaybox .tdetail{font-size: var(--t-0);color:var(--ink2);line-height:1.5;margin-top:2px}
+.pane .todaybox .tvoice{font-size: var(--t-0);color:var(--wood);line-height:1.45;margin-top:2px}
 .pane .todaybox .tvoice:empty{display:none}
 .pane .lrow.hotrow::before{content:"→ ";color:var(--red);font-weight:700}
 .pane .lrow.hotrow{background:color-mix(in srgb, var(--paper) 92%, var(--gold) 8%)}
-.pane .lmeta.tightline{font-size:10px;color:var(--wood)}
+.pane .lmeta.tightline{font-size: var(--t-0);color:var(--wood)}
 
 /* ── 批 G′：设置（音乐 / 音效 / 音量 / 高对比 / 大字）─────────────
    开罗把这几项放在标题菜单里；我们放顶栏，因为音量是随时想改的东西。 */
-.prefsbtn{font-family:inherit;padding:4px 8px 3px;font-size:11px;letter-spacing:1px;color:var(--ink);background:var(--paper2);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);cursor:pointer;pointer-events:auto}
+.prefsbtn{font-family:inherit;padding:4px 8px 3px;font-size: var(--t-0);letter-spacing:1px;color:var(--ink);background:var(--paper2);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);cursor:pointer;pointer-events:auto}
 .prefsbtn:hover{background:var(--cream)}
 .prefmodal .prefbox{width:min(360px,92vw);background:var(--paper);border:2px solid var(--ink2)}
 .prefmodal .prefhd{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:2px solid var(--sand)}
 .prefmodal .prefbody{padding:6px 10px}
 .prefmodal .prefrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--sand)}
 .prefmodal .prefrow:last-child{border-bottom:0}
-.prefmodal .prefname{font-size:12px;color:var(--ink);font-weight:700}
-.prefmodal .prefhint{font-size:10px;color:var(--wood);margin-top:1px}
-.prefmodal .prefval{min-width:44px;padding:3px 8px;font-size:11px;color:var(--ink);background:var(--cream);border:1px solid var(--sand);border-radius:3px;cursor:pointer}
+.prefmodal .prefname{font-size: var(--t-0);color:var(--ink);font-weight:700}
+.prefmodal .prefhint{font-size: var(--t-0);color:var(--wood);margin-top:1px}
+.prefmodal .prefval{min-width:44px;padding:3px 8px;font-size: var(--t-0);color:var(--ink);background:var(--cream);border:1px solid var(--sand);border-radius:3px;cursor:pointer}
 .prefmodal .prefval.off{color:var(--wood);background:var(--paper2)}
 .prefmodal .prefval.step{background:var(--cream)}
-.prefmodal .preffoot{padding:6px 10px 10px;font-size:9px;color:var(--wood);line-height:1.5}
+.prefmodal .preffoot{padding:6px 10px 10px;font-size: var(--t-0);color:var(--wood);line-height:1.5}
 
 /* 高对比：只换色板，不动版式（像素风的深浅两色在亮屏下最容易糊） */
 
 /* 大字：只放大顶栏与浮层里那几个「一眼要看」的数字 */
-html.prefs-big #hud .stat .v{font-size:18px}
-html.prefs-big #hud .stat .k{font-size:12px}
-html.prefs-big #float .k{font-size:12px}
-html.prefs-big #float .v{font-size:17px}
-html.prefs-big #hud .clock{font-size:17px}
+html.prefs-big #hud .stat .v{font-size: var(--t-3)}
+html.prefs-big #hud .stat .k{font-size: var(--t-0)}
+html.prefs-big #float .k{font-size: var(--t-0)}
+html.prefs-big #float .v{font-size: var(--t-2)}
+html.prefs-big #hud .clock{font-size: var(--t-2)}
 
 .pane .prefrow.prefreset{margin-top:6px;border-top:1px dashed var(--sand);padding-top:6px}
 
@@ -2487,11 +2487,11 @@ html.prefs-big #hud .clock{font-size:17px}
    四条线各用已有色（镬气红 / 刀工金 / 记性绿 / 人情蓝），不新增色板；
    一格 28px，正好是 PX(4) 的七倍，边框 2px 也是像素整数。 */
 .pane .pblock{margin:6px 0 8px}
-.pane .phead{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;gap:6px;align-items:baseline}
-.pane .phead .tag2{font-size:10px;color:var(--wood)}
+.pane .phead{font-size: var(--t-0);font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;gap:6px;align-items:baseline}
+.pane .phead .tag2{font-size: var(--t-0);color:var(--wood)}
 .pane .ptree{display:grid;grid-template-columns:repeat(4,28px);gap:4px}
 .pane .pc{
-  width:28px;height:28px;font-family:inherit;font-size:9px;line-height:1.05;
+  width:28px;height:28px;font-family:inherit;font-size: var(--t-0);line-height:1.05;
   padding:0;border:2px dashed var(--sand);background:var(--paper);color:var(--wood);
   cursor:default;image-rendering:pixelated;letter-spacing:0;
 }
@@ -2502,7 +2502,7 @@ html.prefs-big #hud .clock{font-size:17px}
 .pane .pc.blue.can{border-color:var(--blue)}
 .pane .pc.on{animation:perkpop .18s steps(2)}
 @keyframes perkpop{from{transform:translateY(2px)}to{transform:translateY(0)}}
-.pane .ppoints{font-size:11px;color:var(--ink2);margin:2px 0 4px}
+.pane .ppoints{font-size: var(--t-0);color:var(--ink2);margin:2px 0 4px}
 .pane .ppoints b{color:var(--red)}
 .mtabs{overflow-x:auto;scrollbar-width:none}
 .mtabs::-webkit-scrollbar{display:none}
@@ -2510,22 +2510,22 @@ html.prefs-big #hud .clock{font-size:17px}
 @media (prefers-reduced-motion: reduce){.pane .pc.on{animation:none}}
 
 /* 菜单改名（批 M'）：卡片里一行小输入框，改了才生效 */
-.pane .dcard .drename{display:flex;align-items:center;gap:3px;margin:2px 0 1px;font-size:10px;color:var(--wood)}
-.pane .dcard .drename input{flex:1 1 auto;min-width:0;font-family:inherit;font-size:11px;padding:1px 4px;color:var(--ink);background:var(--cream);border:2px solid var(--sand);border-radius:0}
+.pane .dcard .drename{display:flex;align-items:center;gap:3px;margin:2px 0 1px;font-size: var(--t-0);color:var(--wood)}
+.pane .dcard .drename input{flex:1 1 auto;min-width:0;font-family:inherit;font-size: var(--t-0);padding:1px 4px;color:var(--ink);background:var(--cream);border:2px solid var(--sand);border-radius:0}
 .pane .dcard .drename input:focus{outline:none;border-color:var(--red)}
 
 /* ── 批 N′：一格一个地名（地图）与手册十二页 ── */
-.pane .mcell .mplace{display:block;font-size:8px;line-height:1.15;color:var(--wood);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pane .mcell .mplace{display:block;font-size: var(--t-0);line-height:1.15;color:var(--wood);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pane .mcell.lock .mplace{display:none}
 .pane .mgroup{margin:6px 0 2px}
-.pane .mghd{font-size:9px;letter-spacing:1px;color:var(--wood);margin:6px 0 3px}
+.pane .mghd{font-size: var(--t-0);letter-spacing:1px;color:var(--wood);margin:6px 0 3px}
 .pane .mpage{border-top:1px dashed var(--sand);padding:3px 0}
-.pane .mpage summary{font-size:11px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none}
+.pane .mpage summary{font-size: var(--t-0);font-weight:700;color:var(--ink);cursor:pointer;list-style:none}
 .pane .mpage summary::-webkit-details-marker{display:none}
 .pane .mpage summary::before{content:"▸ ";color:var(--red)}
 .pane .mpage[open] summary::before{content:"▾ "}
-.pane .mpage .mgist{font-size:9px;color:var(--wood);margin:2px 0 3px}
-.pane .mpage .mbody{font-size:10px;line-height:1.6;color:var(--ink2);margin-bottom:4px}
+.pane .mpage .mgist{font-size: var(--t-0);color:var(--wood);margin:2px 0 3px}
+.pane .mpage .mbody{font-size: var(--t-0);line-height:1.6;color:var(--ink2);margin-bottom:4px}
 
 /* 成套凑齐（批 P′）：金色勾 + 名字上色，仍然是 2px 像素语言，不新增颜色 */
 .pane .lrow.setdone .lname::before{content:"✔ ";color:var(--gold)}
@@ -2537,14 +2537,14 @@ html.prefs-big #hud .clock{font-size:17px}
 
 /* 手艺：每族标一条「先点这个」（批 Q′，解 P306） */
 .pane .prefhelp{border-top:1px dashed var(--sand);margin-top:6px;padding:6px 10px 10px}
-.pane .prefhelp .prefhd2{font-size:11px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.pane .prefhelp .prefhd2{font-size: var(--t-0);font-weight:700;color:var(--ink);margin-bottom:4px}
 .pane .prefhelp .prefrow{padding:3px 0}
-.pane .prefhelp .prefhint{font-size:9px;color:var(--wood)}
+.pane .prefhelp .prefhint{font-size: var(--t-0);color:var(--wood)}
 .pane .shopname{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 6px}
-.pane .shopname label{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--ink)}
-.pane .shopname input{font-family:inherit;font-size:11px;padding:2px 4px;width:118px;color:var(--ink);background:var(--cream);border:2px solid var(--sand)}
+.pane .shopname label{display:flex;align-items:center;gap:3px;font-size: var(--t-0);color:var(--ink)}
+.pane .shopname input{font-family:inherit;font-size: var(--t-0);padding:2px 4px;width:118px;color:var(--ink);background:var(--cream);border:2px solid var(--sand)}
 .pane .shopname input:focus{outline:none;border-color:var(--red)}
-.pane .shopname .tag2{font-size:9px;color:var(--wood)}
+.pane .shopname .tag2{font-size: var(--t-0);color:var(--wood)}
 .pane .pc.blk{opacity:.62;border-style:dotted;cursor:default}
 .pane .pc.rec{outline:2px dashed var(--wood);outline-offset:1px}
 .daywhy [data-invest-line]::before{content:"到点 · "}
@@ -2560,7 +2560,7 @@ html.prefs-big #hud .clock{font-size:17px}
 .daywhy [data-why-fold]{
   margin-top:2px;
   color:var(--red);
-  font-size:10px;
+  font-size: var(--t-0);
   letter-spacing:1px;
   cursor:pointer;
   text-decoration:underline dotted;
@@ -2572,7 +2572,7 @@ html.prefs-big #hud .clock{font-size:17px}
 .pane .mpage .mread{
   margin-left:6px;
   padding:0 4px;
-  font-size:9px;
+  font-size: var(--t-0);
   letter-spacing:1px;
   color:var(--paper);
   background:var(--wood);
@@ -2584,7 +2584,7 @@ html.prefs-big #hud .clock{font-size:17px}
   display:inline-block;
   margin:0 0 2px;
   padding:1px 5px 0;
-  font-size:9px;
+  font-size: var(--t-0);
   letter-spacing:1px;
   color:var(--cream);
   background:var(--red);
@@ -2616,8 +2616,8 @@ html.prefs-big #hud .clock{font-size:17px}
 .bcard .nline {
   color: var(--wood);
 }
-.bases .bcard .btag{display:inline-block;margin:0 0 2px;padding:0 3px;font-size:9px;letter-spacing:1px;color:var(--wood);background:var(--paper2);border:2px solid var(--sand)}
-.pane .dcard .dbase{display:inline-block;margin:0 0 2px 3px;padding:1px 5px 0;font-size:9px;letter-spacing:1px;color:var(--ink);background:var(--sand);border:2px solid var(--ink)}
+.bases .bcard .btag{display:inline-block;margin:0 0 2px;padding:0 3px;font-size: var(--t-0);letter-spacing:1px;color:var(--wood);background:var(--paper2);border:2px solid var(--sand)}
+.pane .dcard .dbase{display:inline-block;margin:0 0 2px 3px;padding:1px 5px 0;font-size: var(--t-0);letter-spacing:1px;color:var(--ink);background:var(--sand);border:2px solid var(--ink)}
 .pane .dcard .dbase.muted{color:var(--wood);background:var(--paper2);border-color:var(--sand)}
 
 /* 操作一览可以点开（批 AG′，解 P413）—— 点过的盖一枚「翻过」，与图鉴页手册同一本账 */
@@ -2626,7 +2626,7 @@ html.prefs-big #hud .clock{font-size:17px}
 .prefmodal .prefhelp .mread{
   margin-left:6px;
   padding:0 4px;
-  font-size:9px;
+  font-size: var(--t-0);
   letter-spacing:1px;
   color:var(--paper);
   background:var(--wood);
@@ -2634,7 +2634,7 @@ html.prefs-big #hud .clock{font-size:17px}
 }
 
 /* 批 AK′（解 P430）：今天只亮一处。其余三处退成灰字 —— 能点，但不喊。 */
-.pane .todaybox .tdemoted{margin-top:3px;padding-top:3px;border-top:1px dashed var(--sand);font-size:10px;color:var(--wood);line-height:1.55}
+.pane .todaybox .tdemoted{margin-top:3px;padding-top:3px;border-top:1px dashed var(--sand);font-size: var(--t-0);color:var(--wood);line-height:1.55}
 .pane .sechd .tag2.soft{color:var(--wood);opacity:.75;font-weight:400}
 .pane .lbtns button.soft{border-style:dashed;color:var(--wood);background:var(--paper2)}
 
@@ -2660,9 +2660,12 @@ html.prefs-big #hud .clock{font-size:17px}
    不用 `!important`：将来想单独放大某一条时，写在更后面即可覆盖。 */
 @media (max-width: 1000px), (max-height: 800px) {
   .pane {
-    --pane-fs-l: calc(15px * var(--stage-inv, 1));
-    --pane-fs: calc(12px * var(--stage-inv, 1));
-    --pane-fs-s: calc(11.6px * var(--stage-inv, 1));
+    /* 批 DA′：这三档原来是**第四套字号**（15 / 12 / 11.6 真实像素，只在这一块里定义），
+       与 `--pd-fs-*`（竖屏）、`--fs-floor`（非竖屏地板）、`--t-*`（字号阶）四套并行。
+       现在统一成 token 别名，阶变成 17 / 15 / 13.5 真实像素 —— 比原来的 15/12/11.6
+       各抬一点，换来的是**同一套上下限**（原来 12 与 11.6 都低于 13.5 地板，只因为
+       这块是元胞只好低半档；token 之后全仓只有一条下限）。
+       注意：文件里是 CRLF，所以上一版的换行拼接没匹配上。 */
     --pane-cell: max(28px, calc(46px * var(--stage-inv, 1)));
   }
 
@@ -2671,7 +2674,7 @@ html.prefs-big #hud .clock{font-size:17px}
   .pane .phead, .pane .phead b,
   .pane .todaybox .tmain, .pane .ntitle, .pane .lname, .pane .eventtitle,
   .pane .prefhelp .prefhd2, .pane .mpage summary {
-    font-size: var(--pane-fs-l);
+    font-size: var(--t-pane-l);
   }
 
   /* ② 正文（原来 10–12 舞台 px，含几个全局类在抽屉里的实例） */
@@ -2681,7 +2684,7 @@ html.prefs-big #hud .clock{font-size:17px}
   .pane .ppoints, .pane .phead .tag2, .pane .tag2,
   .pane .dcard .drename, .pane .dcard .drename input,
   .pane .mpage .mbody, .pane .shopname label, .pane .shopname input, .pane .chip {
-    font-size: var(--pane-fs);
+    font-size: var(--t-pane);
   }
 
   /* ③ 最小那一撮（原来 8–9 舞台 px）—— 地板低半档，免得挤破格子 */
@@ -2689,7 +2692,7 @@ html.prefs-big #hud .clock{font-size:17px}
   .pane .mcell .mplace, .pane .mghd, .pane .mpage .mgist, .pane .mpage .mread,
   .pane .prefhelp .prefhint, .pane .shopname .tag2,
   .pane .dcard .dmine, .pane .dcard .dbase {
-    font-size: var(--pane-fs-s);
+    font-size: var(--t-pane-s);
   }
 
   /* 手艺十六格：从「4 列 28 舞台 px 的方点」改成「4 列 46 屏幕像素的两行格」。

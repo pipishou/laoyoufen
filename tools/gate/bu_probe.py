@@ -238,7 +238,9 @@ def main() -> int:
         page.evaluate(ENTER)
         page.wait_for_timeout(400)
         before = page.evaluate(MEASURE)
-        page.add_style_tag(content="html { --fs-floor: 4px !important; }")
+        # 批 DA′：`--fs-floor` 已退役（字号改由 `type-scale.css` 的 `--t-0` 兜底）。
+        # 这条判据要证明的是「最小字号确实由某个机制撑着」，所以打坏对象换成 `--t-0`。
+        page.add_style_tag(content=":root { --t-0: 4px !important; }")
         page.wait_for_timeout(250)
         after = page.evaluate(MEASURE)
         page.screenshot(path=os.path.join(OUT, "broken-floor-1024x768.png"))

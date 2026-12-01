@@ -1,0 +1,292 @@
+{
+  "url": "http://localhost:4246/",
+  "passed": 57,
+  "total": 57,
+  "checks": [
+    {
+      "name": "css_no_literal_px",
+      "ok": true,
+      "note": "六个 UI CSS 里 font-size 字面量 px 0 条"
+    },
+    {
+      "name": "css_all_tokens",
+      "ok": true,
+      "note": "非 token 写法 0 条"
+    },
+    {
+      "name": "tokens_defined_once",
+      "ok": true,
+      "note": "六档定义位置 --t-0x3 --t-1x3 --t-2x3 --t-3x3 --t-4x3 --t-5x3"
+    },
+    {
+      "name": "dock_uses_screen_tokens",
+      "ok": true,
+      "note": "`#phone-dock` 六档按屏幕像素重给了"
+    },
+    {
+      "name": "no_other_font_vars",
+      "ok": true,
+      "note": "自定义属性里藏 px 的 0 条"
+    },
+    {
+      "name": "guard_selftest",
+      "ok": true,
+      "note": "干净样本不红；`font-size:9px`、行内字面量、`font:12px/1` 简写三者各自判红"
+    },
+    {
+      "name": "tablet-landscape_stage_kind",
+      "ok": true,
+      "note": "landscape · scale 1 · inv 1"
+    },
+    {
+      "name": "tablet-landscape_has_text",
+      "ok": true,
+      "note": "可见文字 126 处"
+    },
+    {
+      "name": "tablet-landscape_min_font",
+      "ok": true,
+      "note": "最小 13.5 落屏像素（门槛 13.5）· 档数 4"
+    },
+    {
+      "name": "tablet-landscape_no_orphan_small",
+      "ok": true,
+      "note": "低于 9.5 的 0 处"
+    },
+    {
+      "name": "tablet-landscape_steps_increasing",
+      "ok": true,
+      "note": "前 6 档实测 13.5 / 15 / 17 / 20 / 22 / 34"
+    },
+    {
+      "name": "tablet-landscape_no_hscroll",
+      "ok": true,
+      "note": "横向溢出 0px"
+    },
+    {
+      "name": "tablet-landscape_topbar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "tablet-landscape_bottombar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "tablet-portrait_stage_kind",
+      "ok": true,
+      "note": "landscape · scale 0.75 · inv 1.3333"
+    },
+    {
+      "name": "tablet-portrait_has_text",
+      "ok": true,
+      "note": "可见文字 124 处"
+    },
+    {
+      "name": "tablet-portrait_min_font",
+      "ok": true,
+      "note": "最小 13.5 落屏像素（门槛 13.5）· 档数 4"
+    },
+    {
+      "name": "tablet-portrait_no_orphan_small",
+      "ok": true,
+      "note": "低于 9.5 的 0 处"
+    },
+    {
+      "name": "tablet-portrait_steps_increasing",
+      "ok": true,
+      "note": "前 6 档实测 18 / 20 / 22.67 / 26.67 / 29.33 / 34"
+    },
+    {
+      "name": "tablet-portrait_no_hscroll",
+      "ok": true,
+      "note": "横向溢出 0px"
+    },
+    {
+      "name": "tablet-portrait_topbar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "tablet-portrait_bottombar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "desktop_stage_kind",
+      "ok": true,
+      "note": "landscape · scale 1.1719 · inv 0.8533"
+    },
+    {
+      "name": "desktop_has_text",
+      "ok": true,
+      "note": "可见文字 124 处"
+    },
+    {
+      "name": "desktop_min_font",
+      "ok": true,
+      "note": "最小 15.82 落屏像素（门槛 13.5）· 档数 4"
+    },
+    {
+      "name": "desktop_no_orphan_small",
+      "ok": true,
+      "note": "低于 9.5 的 0 处"
+    },
+    {
+      "name": "desktop_steps_increasing",
+      "ok": true,
+      "note": "前 6 档实测 13.5 / 15 / 17 / 20 / 22 / 34"
+    },
+    {
+      "name": "desktop_no_hscroll",
+      "ok": true,
+      "note": "横向溢出 0px"
+    },
+    {
+      "name": "desktop_topbar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "desktop_bottombar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "phone-landscape-wide_stage_kind",
+      "ok": true,
+      "note": "landscape · scale 0.5078 · inv 1.9692"
+    },
+    {
+      "name": "phone-landscape-wide_has_text",
+      "ok": true,
+      "note": "可见文字 132 处"
+    },
+    {
+      "name": "phone-landscape-wide_min_font",
+      "ok": true,
+      "note": "最小 10.16 落屏像素（门槛 9.5）· 档数 4"
+    },
+    {
+      "name": "phone-landscape-wide_no_orphan_small",
+      "ok": true,
+      "note": "低于 9.5 的 0 处"
+    },
+    {
+      "name": "phone-landscape-wide_steps_increasing",
+      "ok": true,
+      "note": "前 6 档实测 20 / 22 / 25 / 30 / 32 / 34"
+    },
+    {
+      "name": "phone-landscape-wide_no_hscroll",
+      "ok": true,
+      "note": "横向溢出 0px"
+    },
+    {
+      "name": "phone-landscape-wide_topbar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "phone-landscape-wide_bottombar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "phone-landscape_stage_kind",
+      "ok": true,
+      "note": "landscape · scale 0.4883 · inv 2.048"
+    },
+    {
+      "name": "phone-landscape_has_text",
+      "ok": true,
+      "note": "可见文字 136 处"
+    },
+    {
+      "name": "phone-landscape_min_font",
+      "ok": true,
+      "note": "最小 9.77 落屏像素（门槛 9.5）· 档数 4"
+    },
+    {
+      "name": "phone-landscape_no_orphan_small",
+      "ok": true,
+      "note": "低于 9.5 的 0 处"
+    },
+    {
+      "name": "phone-landscape_steps_increasing",
+      "ok": true,
+      "note": "前 6 档实测 20 / 22 / 25 / 30 / 32 / 34"
+    },
+    {
+      "name": "phone-landscape_no_hscroll",
+      "ok": true,
+      "note": "横向溢出 0px"
+    },
+    {
+      "name": "phone-landscape_topbar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "phone-landscape_bottombar_fits",
+      "ok": true,
+      "note": "scrollWidth 1024 / clientWidth 1024"
+    },
+    {
+      "name": "phone-portrait_stage_kind",
+      "ok": true,
+      "note": "portrait · scale 0.651 · inv 1.536"
+    },
+    {
+      "name": "phone-portrait_has_text",
+      "ok": true,
+      "note": "可见文字 117 处"
+    },
+    {
+      "name": "phone-portrait_min_font",
+      "ok": true,
+      "note": "最小 14 落屏像素（门槛 14.0）· 档数 3"
+    },
+    {
+      "name": "phone-portrait_no_orphan_small",
+      "ok": true,
+      "note": "低于 9.5 的 0 处"
+    },
+    {
+      "name": "phone-portrait_steps_increasing",
+      "ok": true,
+      "note": "前 4 档实测 21.5 / 24.58 / 27.65 / 32.26"
+    },
+    {
+      "name": "phone-portrait_no_hscroll",
+      "ok": true,
+      "note": "横向溢出 0px"
+    },
+    {
+      "name": "phone-portrait_topbar_fits",
+      "ok": true,
+      "note": "scrollWidth 576 / clientWidth 576"
+    },
+    {
+      "name": "phone-portrait_bottombar_fits",
+      "ok": true,
+      "note": "scrollWidth 576 / clientWidth 576"
+    },
+    {
+      "name": "steps_used_4plus",
+      "ok": true,
+      "note": "各档实际用到的字号档数 [('tablet-landscape', 4), ('tablet-portrait', 4), ('desktop', 4), ('phone-landscape-wide', 4), ('phone-landscape', 4), ('phone-portrait', 3)]（非竖屏要求 ≥4，竖屏 ≥3）"
+    },
+    {
+      "name": "discriminative_broken_floor",
+      "ok": true,
+      "note": "注入 --t-0:4px 后最小 4（改前 ≥13.5）⇒ 第 2 组不是恒真"
+    },
+    {
+      "name": "no_pageerror",
+      "ok": true,
+      "note": "0 条 []"
+    }
+  ]
+}

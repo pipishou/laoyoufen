@@ -30,13 +30,13 @@
 
 .shead { margin-bottom: 12px; }
 .sttl {
-  font-size: 22px;
+  font-size: var(--t-4);
   letter-spacing: 6px;
   font-weight: 700;
 }
 .ssub {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: var(--t-0);
   line-height: 1.7;
   color: var(--ink2);
 }
@@ -80,11 +80,11 @@
   justify-content: space-between;
   gap: 6px;
 }
-.sname { font-size: 15px; font-weight: 700; }
-.sfee { font-size: 11px; color: var(--red); }
+.sname { font-size: var(--t-1); font-weight: 700; }
+.sfee { font-size: var(--t-0); color: var(--red); }
 .spitch {
   margin-top: 6px;
-  font-size: 11px;
+  font-size: var(--t-0);
   line-height: 1.6;
   color: var(--ink2);
   min-height: 34px;
@@ -94,7 +94,7 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 8px;
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--ink2);
 }
 .sstats span {
@@ -112,7 +112,7 @@
   font-weight: 700;
   color: var(--ink);
 }
-.sbadge { margin-top: 6px; font-size: 11px; color: var(--red); min-height: 14px; }
+.sbadge { margin-top: 6px; font-size: var(--t-0); color: var(--red); min-height: 14px; }
 
 .namerow {
   display: flex;
@@ -120,13 +120,13 @@
   gap: 8px;
   margin-top: 14px;
 }
-.nlabel { font-size: 13px; }
+.nlabel { font-size: var(--t-0); }
 .ninput {
   flex: 1 1 auto;
   min-width: 0;
   padding: 6px 8px;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--t-1);
   color: var(--ink);
   background: var(--paper);
   border: 2px solid var(--ink);
@@ -143,7 +143,7 @@
 .chip {
   padding: 3px 9px;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--t-0);
   color: var(--ink);
   background: var(--cream);
   border: 2px solid var(--sand);
@@ -161,11 +161,11 @@
   padding-top: 12px;
   border-top: 2px dashed var(--sand);
 }
-.scash { font-size: 12px; color: var(--ink2); }
+.scash { font-size: var(--t-0); color: var(--ink2); }
 
 .sbtn {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--t-0);
   padding: 7px 14px;
   color: var(--ink);
   background: var(--cream);
@@ -177,7 +177,7 @@
 .sbtn.main {
   background: var(--red);
   color: var(--paper2);
-  font-size: 15px;
+  font-size: var(--t-1);
   padding: 9px 20px;
   letter-spacing: 2px;
 }
@@ -191,14 +191,14 @@
 .snote {
   margin-top: 8px;
   min-height: 16px;
-  font-size: 11px;
+  font-size: var(--t-0);
   color: var(--red);
 }
 
 @media (max-width: 720px) {
   .sitegrid { grid-template-columns: 1fr; }
   .setupbox { padding: 14px 14px 12px; }
-  .sttl { font-size: 18px; letter-spacing: 4px; }
+  .sttl { font-size: var(--t-3); letter-spacing: 4px; }
   .sfoot { flex-direction: column; align-items: stretch; }
   .sbtn.main { width: 100%; }
 }

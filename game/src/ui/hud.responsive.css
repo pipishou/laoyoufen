@@ -68,7 +68,7 @@ body {
 
      实测（改前，390×844 竖屏）：七枚页签每枚只有 **30×18 屏幕 px**（= 20×12 真实触控尺寸），
      667×375 横屏更小（**15×9**，真实 5×3）。原因是 `.mtabs button` 只写了
-     `font-size: 11px; padding: 4px 8px 3px`，从头到尾没吃到 `--tap-min` ——
+     `font-size: var(--t-0); padding: 4px 8px 3px`，从头到尾没吃到 `--tap-min` ——
      而 `--tap-min` 正是为「44 屏幕 px」反算过的（`calc(44px / var(--stage-scale))`）。
      后果不只是点不中：七枚在 221 屏幕像素宽的条里排到 326（舞台值），
      **第四枚「手艺」正好落在可视区外**，而这条闸的判据是「三步内打开手艺页」。
@@ -90,7 +90,7 @@ body {
        用和 BU′ 字号地板同一套写法，但**封顶比那边高**：BU′ 封 20 是因为顶栏只有 52 舞台
        像素高，而这里页签自己被 `--tap-min` 撑到 128 舞台像素高，20 的封顶会把横屏文字
        压到 6.8 屏幕像素（`by_probe` 首次跑就红在这一点）。封 40 舞台像素 ⇒ 横屏 13.7。 */
-    font-size: min(40px, max(12px, calc(13px / var(--stage-scale, 1))));
+    font-size: var(--t-tab);
     scroll-snap-align: start;
   }
 
@@ -217,6 +217,20 @@ body {
   }
 
   /* 横屏条：内边距与间距收到最小 —— 每省 4px 都是舞台的高度 */
+  /* 批 DA′：`#phone-dock` 是 `position: fixed` 挂在**舞台外面**的（屏幕坐标系），
+     而 `--t-0…--t-5` 是**舞台像素**（跟着 `--stage-inv` 放大到封顶）。不在这里重新
+     赋值，dock 里的 11px 字会变成 20px：实测 667×375 两行 dock 从 130 涨到 139，
+     `bp_probe` 的 `landscape_dock_two_rows`（判据 ≤130）当场红。
+     所以这里把六档按「屏幕像素」重给一遍 —— 值就是迁移前那几个字面量。 */
+  #phone-dock {
+    --t-0: 13.5px;
+    --t-1: 15px;
+    --t-2: 17px;
+    --t-3: 20px;
+    --t-4: 22px;
+    --t-5: 34px;
+  }
+
   #phone-dock[data-mode="strip"] {
     gap: 4px;
     padding: 4px calc(6px + var(--safe-right)) calc(4px + var(--safe-bottom))
@@ -290,7 +304,7 @@ body {
     min-height: 44px;
     min-width: 44px;
     margin: 0;
-    font-size: 14px;
+    font-size: var(--t-1);
     padding: 6px 10px;
     border: 3px solid var(--ink);
     background: var(--bamboo);
@@ -306,7 +320,7 @@ body {
     min-height: 44px;
     min-width: 56px;
     margin: 0;
-    font-size: 14px;
+    font-size: var(--t-1);
     padding: 6px 10px;
     border: 3px solid var(--ink);
     box-shadow: 3px 3px 0 var(--shadow);
@@ -326,7 +340,7 @@ body {
     min-height: 44px;
     min-width: 44px;
     margin: 0;
-    font-size: 14px;
+    font-size: var(--t-1);
     padding: 6px 8px;
     border: 3px solid var(--ink);
     box-shadow: 3px 3px 0 var(--shadow);
@@ -343,7 +357,7 @@ body {
     min-height: 44px;
     min-width: 44px;
     scroll-snap-align: start;
-    font-size: 14px;
+    font-size: var(--t-1);
     padding: 6px 10px;
     border: 3px solid var(--ink);
     box-shadow: 3px 3px 0 var(--shadow);
@@ -354,7 +368,7 @@ body {
   #phone-dock .chip .xl {
     top: -6px;
     right: -6px;
-    font-size: 11px;
+    font-size: var(--t-0);
   }
 
   /* ---------- 页签 ---------- */
@@ -365,7 +379,7 @@ body {
     min-height: 44px;
     min-width: 0;
     gap: 2px;
-    font-size: 12px;
+    font-size: var(--t-0);
     padding: 4px 2px 3px;
     border: 3px solid var(--ink);
     box-shadow: 3px 3px 0 var(--shadow);
@@ -418,19 +432,19 @@ body {
   #phone-dock[data-mode="strip"] .spd {
     flex: 0 0 auto;
     min-width: 54px;
-    font-size: 13px;
+    font-size: var(--t-0);
     padding: 6px 6px;
   }
 
   #phone-dock[data-mode="strip"] .chip {
-    font-size: 13px;
+    font-size: var(--t-0);
     padding: 6px 8px;
   }
 
   #phone-dock[data-mode="strip"] .btn {
     flex: 0 0 auto;
     min-width: 44px;
-    font-size: 11px;
+    font-size: var(--t-0);
     padding: 3px 2px 2px;
   }
 
@@ -440,7 +454,7 @@ body {
   }
 
   #phone-dock[data-mode="strip"] .pd-toggle {
-    font-size: 14px;
+    font-size: var(--t-1);
     padding: 0 4px;
   }
 }
@@ -520,10 +534,10 @@ html[data-stage="portrait"] {
      `--stage-inv` 就是 `1/scale`，由 `viewport.ts` 每次 apply 写进 `:root`
      （0.6510 → 1.5361）；这里用乘法而不是 `calc(14px / var(--stage-scale))`，
      因为被除数不是长度时除法的支持面更窄，乘一个数最稳。 */
-  --pd-fs-xs: calc(14px * var(--stage-inv, 1.5361));
-  --pd-fs-s: calc(16px * var(--stage-inv, 1.5361));
-  --pd-fs: calc(18px * var(--stage-inv, 1.5361));
-  --pd-fs-l: calc(21px * var(--stage-inv, 1.5361));
+  --pd-fs-xs: var(--t-0);
+  --pd-fs-s: var(--t-1);
+  --pd-fs: var(--t-2);
+  --pd-fs-l: var(--t-3);
   --pd-gap: 6px;
   --pd-pad: 8px;
 }
@@ -1080,181 +1094,20 @@ html[data-stage="portrait"] #right .custlist {
 #phone-dock .pd-toggle:focus-visible {
   outline-offset: -6px;
 }
-/* ================= 非竖屏的字号地板（批 BU′，解 P590） =================
-   舞台是 1024×768 等比缩到屏幕上，`落屏像素 = 舞台像素 × --stage-scale`。
-   要「落屏 ≥ 13.5 像素」，舞台像素就得 ≥ 13.5 ÷ scale = 13.5 × --stage-inv。
-   `--stage-inv = 1 / --stage-scale`，由 viewport.ts 每次布局写进 :root（批 BS′ 加的）。
+/* ================= 字号阶（批 DA′，解 P622 / P623） =================
+   这一段原来是 157 行的「字号地板选择器清单」（`--fs-floor`）。批 DA′ 起
+   字号只由 `game/src/ui/type-scale.css` 的六个 token 决定，六个 UI CSS 里
+   **不允许再出现 `font-size: <数字>px`**（`tools/gate/fs_probe.py` 的源码判据守着）。
 
-   所以这不是「把字调大一号」，而是把地板钉在落屏像素上：
-
-       --fs-floor = min(20px, max(12px, 13.5px × --stage-inv))
-
-   本来就够大的字不动，只有小字被抬起来。实测（`.tmp_font_scan.py`，可见文字逐节点量）：
-
-       视口            scale    改前最小/中位    改后最小/中位   低于 13.5
-       1024×768 平板   1.0000   9  / 12          13.5 / 13.5     108 → 0
-       768×1024 平板   0.7500   6.75 / 9         13.5 / 13.5     120 → 0
-       1440×900 桌面   1.1719   10.55 / 14.06    14.06 / 14.06    56 → 0
-       844×390 手机横  0.5078   4.57 / 6.09      10.16 / 10.16   123 → 123（撞封顶）
-       667×375 手机横  0.4883   4.39 / 5.86      9.77 / 9.77     123 → 123（撞封顶）
-
-   **为什么手机横屏只到 9.77 就不再往上抬**：它 scale 0.488，13.5 落屏要 27.7 舞台 px。
-   52 高的顶栏里塞 5 个统计 + 3 个按钮，一行 27.7 的字根本放不下（现在封顶 20 已经让
-   `#topbar` 的 `overflow:hidden` 吃掉了一部分）。这不是字号问题，是「4:3 舞台塞进
-   16:9 屏」的几何问题 —— 记 **P596**，要改就得给手机横屏另做一套 HUD，不在这一批。
-
-   **为什么逐条列选择器、不用一条通配**：`max()` 只能拿到「自己声明的值」或「继承来的值」，
-   通配会用继承值覆盖掉元素本来更大的字号（`.logo` 17px 会被压到 11.5）。所以是「清单」，
-   不是「规则」—— 清单之外的字号仍然没人管，这也是 P590 只算「解了」不算「清零」。
-
-   **为什么不用 `@media (min-width: 768px)`**：手机横屏（844×390、667×375）宽度不足 768，
-   会被整段跳过，回来还是 4.4 像素。竖屏手机靠 `:not([data-stage="portrait"])` 排除
-   —— 竖屏有自己那套 `--pd-fs-*`（批 BS′），两套互不重叠。
-   -------------------------------------------------------------------------- */
-
-@media all {  /* 竖屏手机靠 [data-stage="portrait"] 的 :not() 排除，这里不再按宽度筛 */
-  html:not([data-stage="portrait"]) {
-    /* 上限 20 舞台 px：手机横屏（844×390 也 ≥768 宽）scale 只有 0.508，
-       13.5 ÷ 0.508 = 26.6 舞台 px，一行 26.6 的字塞不进 52 高的顶栏。
-       封顶 20 之后手机横屏落在 20×0.508 ≈ 10.2 落屏像素 —— 比原来 4.4 好一倍，
-       但仍不达标，这就是 P596 说的「几何问题」。 */
-    --fs-floor: min(20px, max(12px, calc(13.5px * var(--stage-inv, 1))));
-  }
-
-  /* —— 顶栏 —— */
-  html:not([data-stage="portrait"]) #topbar .logo,
-  html:not([data-stage="portrait"]) #topbar .date,
-  html:not([data-stage="portrait"]) #topbar .date b,
-  html:not([data-stage="portrait"]) #topbar .clock,
-  html:not([data-stage="portrait"]) #topbar .stat .k,
-  html:not([data-stage="portrait"]) #topbar .stat .v,
-  html:not([data-stage="portrait"]) #topbar .prefsbtn,
-  html:not([data-stage="portrait"]) #topbar .audio,
-  html:not([data-stage="portrait"]) #topbar .pill {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 左栏：标题 / 趋势行 / 两块目标 —— */
-  html:not([data-stage="portrait"]) #left .ttl,
-  html:not([data-stage="portrait"]) #left .goal,
-  html:not([data-stage="portrait"]) #left .row .nm,
-  html:not([data-stage="portrait"]) #left .row .pct {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 现炒卡：标题 / 四步 / 当前状态 —— */
-  html:not([data-stage="portrait"]) #cook .cookttl,
-  html:not([data-stage="portrait"]) #cook .cookstage span,
-  html:not([data-stage="portrait"]) #cook .cooknow {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 右栏：标题 / 候餐名单 / 两条队列 / 产能 / 热卖槽 —— */
-  html:not([data-stage="portrait"]) #right .ttl,
-  html:not([data-stage="portrait"]) #right .cust .cd,
-  html:not([data-stage="portrait"]) #right .cust .ct,
-  html:not([data-stage="portrait"]) #right .cust .cw,
-  html:not([data-stage="portrait"]) #right .cust .tag,
-  html:not([data-stage="portrait"]) #right .custlist .empty,
-  html:not([data-stage="portrait"]) #right .row .nm,
-  html:not([data-stage="portrait"]) #right .row .pct,
-  html:not([data-stage="portrait"]) #right .caprow,
-  html:not([data-stage="portrait"]) #right .fztxt {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 这一碗：口味 / 三项 / 价格成本 / 档位与市场 —— */
-  html:not([data-stage="portrait"]) #float .t1,
-  html:not([data-stage="portrait"]) #float .t2,
-  html:not([data-stage="portrait"]) #float .tdim,
-  html:not([data-stage="portrait"]) #float .tword,
-  html:not([data-stage="portrait"]) #float .tierrow,
-  html:not([data-stage="portrait"]) #float .mktrow {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 浇头行与底栏 —— */
-  html:not([data-stage="portrait"]) #tray .trayttl,
-  html:not([data-stage="portrait"]) #tray .chip,
-  html:not([data-stage="portrait"]) #bottombar .btn,
-  html:not([data-stage="portrait"]) #bottombar .spd,
-  html:not([data-stage="portrait"]) #bottombar .speedttl,
-  html:not([data-stage="portrait"]) #bottombar .status {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 第二组：实测仍在 11–12 舞台 px 的「小字」清单（批 BU′ 复量后补的） ——
-     这些元素原本各在各的 CSS 里写 11–12，抬它们不会有布局风险：
-     它们都住在「本来就留了行高」的格子（建店屏的 3×N 网格、底栏状态、名单行）。 */
-  html:not([data-stage="portrait"]) .lab,
-  html:not([data-stage="portrait"]) .an,
-  html:not([data-stage="portrait"]) .av,
-  html:not([data-stage="portrait"]) .num,
-  html:not([data-stage="portrait"]) .cn,
-  html:not([data-stage="portrait"]) .gbtn,
-  html:not([data-stage="portrait"]) .sbtn,
-  html:not([data-stage="portrait"]) .abtn,
-  html:not([data-stage="portrait"]) .setup .chip,
-  html:not([data-stage="portrait"]) #bottombar .status b,
-  html:not([data-stage="portrait"]) #right .cust .cn {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 第三组：建店屏的概况小卡、引导卡、评分星（批 BU′ 复量后补的第二轮） —— */
-  html:not([data-stage=portrait]) .chip.people,
-  html:not([data-stage=portrait]) .chip.bowl,
-  html:not([data-stage=portrait]) .chip.flow,
-  html:not([data-stage=portrait]) .chip.favor,
-  html:not([data-stage=portrait]) .chip.grade,
-  html:not([data-stage=portrait]) .gbtn,
-  html:not([data-stage=portrait]) .gstep,
-  html:not([data-stage=portrait]) .gtitle,
-  html:not([data-stage=portrait]) .gbody,
-  html:not([data-stage=portrait]) .stars {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 第四组：guide.css 里的引导卡 ——
-     guide.css 在 index.html 里**排在 hud.responsive.css 之后**加载，
-     所以同样的选择器它会盖住我；guide.css 自己写的是 .guide .gbtn.ghost（3 个类），
-     这里必须用「属性选择器 + .guide + 两个类」压过去（4 个类级）。 */
-  html:not([data-stage=portrait]) .guide .gtitle,
-  html:not([data-stage=portrait]) .guide .gstep,
-  html:not([data-stage=portrait]) .guide .gbtn,
-  html:not([data-stage=portrait]) .guide .gbtn.ghost,
-  html:not([data-stage=portrait]) .guide .gbody,
-  html:not([data-stage=portrait]) .guide .gbody b,
-  html:not([data-stage=portrait]) .guide b {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 第五组：被地板父元素「带进来」但自己又降了一档的 <b> ——
-     .goal .num 已经抬到 18 了，可它里面的 <b> 自己声明 14px，于是又掉下去。 */
-  html:not([data-stage=portrait]) #left .goal b,
-  html:not([data-stage=portrait]) #float .t1 b,
-  html:not([data-stage=portrait]) #float .t2 b {
-    font-size: var(--fs-floor);
-  }
-
-  /* —— 建店屏 / 擂台 / 提示条：它们挂在 body 上，但同一块舞台坐标系 —— */
-  html:not([data-stage="portrait"]) .setup .lab,
-  html:not([data-stage="portrait"]) .setup .num,
-  html:not([data-stage="portrait"]) .setup .an,
-  html:not([data-stage="portrait"]) .setup .av,
-  html:not([data-stage="portrait"]) .setup .chip,
-  html:not([data-stage="portrait"]) .setup .gbtn,
-  html:not([data-stage="portrait"]) .setup .sbtn,
-  html:not([data-stage="portrait"]) .arena .abtn,
-  html:not([data-stage="portrait"]) .arena .lab,
-  html:not([data-stage="portrait"]) #toasts .toast {
-    font-size: var(--fs-floor);
-  }
-}
+   为什么清单可以删：token 的每一档都自带下限（非竖屏 t-0 下限 13.5 舞台 px，
+   与旧地板的 13.5 同值），所以「清单里那些选择器被抬到地板」这件事**由构造成立**，
+   不需要再逐条列一遍 —— 而清单之外的字号也不再是无人区。
+   ------------------------------------------------------------------ */
 
 
 /* ================= 竖屏的 guide 卡（批 BU′ 补） =================
    BS′ 的竖屏地板只扫了 `#stage` 里那 60 处文字，**引导卡漏了** ——
-   它挂在 body 上、由 guide.css 画，自己写 `.guide { font-size: 11px }`。
+   它挂在 body 上、由 guide.css 画，自己写 `.guide { font-size: var(--t-0) }`。
    竖屏 scale 0.651 时那是 7.16 落屏像素，比改前的横屏还小。
 
    guide.css 在 `index.html` 里排在 `hud.responsive.css` **之后**加载，

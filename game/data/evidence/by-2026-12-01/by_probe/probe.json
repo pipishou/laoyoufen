@@ -30,7 +30,7 @@
   {
    "name": "phone-portrait-390x844 · last_tab_scrolled_into_view",
    "ok": true,
-   "note": "账本 355..416 / 条右边界 418"
+   "note": "账本 357..419 / 条右边界 420"
   },
   {
    "name": "phone-portrait-390x844 · no_pageerror",
@@ -65,7 +65,7 @@
   {
    "name": "phone-portrait-430x932 · last_tab_scrolled_into_view",
    "ok": true,
-   "note": "账本 375..437 / 条右边界 438"
+   "note": "账本 377..439 / 条右边界 441"
   },
   {
    "name": "phone-portrait-430x932 · no_pageerror",
@@ -85,7 +85,7 @@
   {
    "name": "phone-landscape-667x375 · tabs_text_readable",
    "ok": true,
-   "note": "最小有效字号 13 屏幕像素（要 ≥11）"
+   "note": "最小有效字号 12.3 屏幕像素（要 ≥11）"
   },
   {
    "name": "phone-landscape-667x375 · perk_tab_in_view",
@@ -100,7 +100,7 @@
   {
    "name": "phone-landscape-667x375 · last_tab_scrolled_into_view",
    "ok": true,
-   "note": "账本 415..477 / 条右边界 478"
+   "note": "账本 399..461 / 条右边界 462"
   },
   {
    "name": "phone-landscape-667x375 · no_pageerror",
@@ -135,7 +135,7 @@
   {
    "name": "phone-landscape-844x390 · last_tab_scrolled_into_view",
    "ok": true,
-   "note": "账本 512..574 / 条右边界 574"
+   "note": "账本 504..566 / 条右边界 566"
   },
   {
    "name": "phone-landscape-844x390 · no_pageerror",
@@ -145,7 +145,7 @@
   {
    "name": "desktop-1440x900 · desktop_tabs_stay_compact",
    "ok": true,
-   "note": "最高 30.5（桌面不该被这批撑到 ≥44）"
+   "note": "最高 34（桌面不该被这批撑到 ≥44）"
   },
   {
    "name": "desktop-1440x900 · desktop_perk_opens",
@@ -302,60 +302,60 @@
    "tabs": {
     "has": true,
     "drawerShown": true,
-    "boxW": 289,
-    "scrollW": 1287,
-    "clientW": 845,
+    "boxW": 256,
+    "scrollW": 1431,
+    "clientW": 834,
     "overflowX": "auto",
-    "scale": 0.3424,
+    "scale": 0.3073,
     "tabs": [
      {
       "id": "recipe",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 13,
+      "fontScreen": 12.3,
       "fullyInside": false
      },
      {
       "id": "staff",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 13,
+      "fontScreen": 12.3,
       "fullyInside": false
      },
      {
       "id": "shop",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 13,
-      "fullyInside": true
+      "fontScreen": 12.3,
+      "fullyInside": false
      },
      {
       "id": "perk",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 13,
+      "fontScreen": 12.3,
       "fullyInside": true
      },
      {
       "id": "contest",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 13,
+      "fontScreen": 12.3,
       "fullyInside": true
      },
      {
       "id": "collection",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 13,
+      "fontScreen": 12.3,
       "fullyInside": true
      },
      {
       "id": "ledger",
       "w": 61.6,
       "h": 44,
-      "fontScreen": 13,
-      "fullyInside": false
+      "fontScreen": 12.3,
+      "fullyInside": true
      }
     ]
    },
@@ -370,11 +370,11 @@
    "tabs": {
     "has": true,
     "drawerShown": true,
-    "boxW": 306,
-    "scrollW": 1219,
-    "clientW": 845,
+    "boxW": 289,
+    "scrollW": 1273,
+    "clientW": 834,
     "overflowX": "auto",
-    "scale": 0.362,
+    "scale": 0.3464,
     "tabs": [
      {
       "id": "recipe",
@@ -395,7 +395,7 @@
       "w": 61.6,
       "h": 44,
       "fontScreen": 13,
-      "fullyInside": true
+      "fullyInside": false
      },
      {
       "id": "perk",
@@ -423,7 +423,7 @@
       "w": 61.6,
       "h": 44,
       "fontScreen": 13,
-      "fullyInside": false
+      "fullyInside": true
      }
     ]
    },
@@ -438,59 +438,59 @@
    "tabs": {
     "has": true,
     "drawerShown": true,
-    "boxW": 382,
-    "scrollW": 326,
-    "clientW": 326,
+    "boxW": 423,
+    "scrollW": 361,
+    "clientW": 361,
     "overflowX": "auto",
     "scale": 1.1719,
     "tabs": [
      {
       "id": "recipe",
-      "w": 51.6,
-      "h": 30.5,
-      "fontScreen": 12.9,
+      "w": 57.4,
+      "h": 34,
+      "fontScreen": 15.8,
       "fullyInside": true
      },
      {
       "id": "staff",
-      "w": 51.6,
-      "h": 30.5,
-      "fontScreen": 12.9,
+      "w": 57.4,
+      "h": 34,
+      "fontScreen": 15.8,
       "fullyInside": true
      },
      {
       "id": "shop",
-      "w": 51.6,
-      "h": 30.5,
-      "fontScreen": 12.9,
+      "w": 57.4,
+      "h": 34,
+      "fontScreen": 15.8,
       "fullyInside": true
      },
      {
       "id": "perk",
-      "w": 51.6,
-      "h": 30.5,
-      "fontScreen": 12.9,
+      "w": 57.4,
+      "h": 34,
+      "fontScreen": 15.8,
       "fullyInside": true
      },
      {
       "id": "contest",
-      "w": 51.6,
-      "h": 30.5,
-      "fontScreen": 12.9,
+      "w": 57.4,
+      "h": 34,
+      "fontScreen": 15.8,
       "fullyInside": true
      },
      {
       "id": "collection",
-      "w": 51.6,
-      "h": 30.5,
-      "fontScreen": 12.9,
+      "w": 57.4,
+      "h": 34,
+      "fontScreen": 15.8,
       "fullyInside": true
      },
      {
       "id": "ledger",
-      "w": 51.6,
-      "h": 30.5,
-      "fontScreen": 12.9,
+      "w": 57.4,
+      "h": 34,
+      "fontScreen": 15.8,
       "fullyInside": true
      }
     ]

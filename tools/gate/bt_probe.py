@@ -46,6 +46,8 @@ EXEMPT = {
     "live_play_probe.py": "验线上站点",
     "site_gate.py": "验线上主机（`--local` 时才指本机）",
     "ai_gate.py": "自己起 4190 的 preview 与假代理，地址必须钉在自己那一份",
+    "ca_probe.py": "只读源码数月份口径，不开页面",
+    "bz_probe.py": "只读源码与文档验行情季节闸，不开页面",
 }
 
 checks: dict = {}

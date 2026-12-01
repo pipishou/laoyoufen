@@ -67,9 +67,15 @@ function centerTab(strip: HTMLElement | null, btn: HTMLElement): void {
   }
   const rightLimit = box.right - tail;
   if (me.left >= box.left && me.right <= rightLimit) return;
+  // 单位坑（批 DA′ 修）：舞台整体是 CSS transform 缩放的，`getBoundingClientRect()` 给的是
+  // **缩放后**的屏幕 px，而 `scrollLeft` 是**缩放前**的布局 px，两者差一个 scale。
+  // 667×375（scale 0.4883）实测：还差 56 屏幕 px，直接 `scrollLeft += 56` 只挪了 56 布局 px
+  // ＝ 27 屏幕 px，末枚页签仍旧出界（`by_probe` 报 `账本 457..518 / 条右边界 462`）。
+  const k = strip.offsetWidth > 0 && box.width > 0 ? box.width / strip.offsetWidth : 1;
+  const scale = k > 0 ? k : 1;
   // 挪最小距离，不强行居中：居中会把已经看得见的那几枚推出去。
-  if (me.right > rightLimit) strip.scrollLeft += me.right - rightLimit + 6;
-  else strip.scrollLeft += me.left - box.left - 6;
+  if (me.right > rightLimit) strip.scrollLeft += (me.right - rightLimit + 6) / scale;
+  else strip.scrollLeft += (me.left - box.left - 6) / scale;
 }
 
 export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
