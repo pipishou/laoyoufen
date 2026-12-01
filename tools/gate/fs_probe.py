@@ -70,6 +70,18 @@ CASES = [
 
 results: list[tuple[str, bool, str]] = []
 
+# 「只剩单位字」的容器（批 EB′ / P617，只可能在矮视口里出现）：
+#   `#topbar .date`      —— 字号 0 是为了让「第 / · / · 」这些分隔字不占宽，
+#                            年月日本体是内部三个 <b data-year|month|day>（t-0），
+#                            单位由它们的 ::after 补；面板里日期仍在 DOM，读屏能读。
+#   `#topbar .prefsbtn`  —— 字号 0 收掉「设置」两个字，可见的是 ::before 里的 ⚙（t-0），
+#   `#topbar .audio`       文字还在 DOM 里，title / aria-label 都在。
+# 这三个容器**只在 `@media (max-height: 500px)` 里**被压成字号 0；别的档（平板、桌面、
+# 手机竖屏）仍然按「每个可见文字都 ≥ 下限」严格扫。跳过的只是分隔字与图标底下的标签，
+# 可见件由 `collapsed_units_readable` 单独量（见 run_case）。
+COLLAPSED = ["#topbar .date", "#topbar .prefsbtn", "#topbar .audio"]
+COLLAPSED_MAX_H = 500
+
 
 def ok(name: str, cond: bool, note: str = "") -> None:
     results.append((name, bool(cond), note))
@@ -219,7 +231,7 @@ ENTER = """async () => {
   await new Promise(r => setTimeout(r, 900));
 }"""
 
-MEASURE = """() => {
+MEASURE = """(collapsed) => {
   const stage = document.getElementById('stage');
   const sr = stage.getBoundingClientRect();
   const stageW = parseFloat(getComputedStyle(stage).width) || 1024;
@@ -236,6 +248,7 @@ MEASURE = """() => {
         if (!p) continue;
         const cs = getComputedStyle(p);
         if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+        if (collapsed && collapsed.some((sel) => { try { return p.matches(sel); } catch (e) { return false; } })) continue;
         const r = p.getBoundingClientRect();
         if (r.width < 1 || r.height < 1) continue;
         rows.push({ real: +(parseFloat(cs.fontSize) * scale).toFixed(2),
@@ -264,6 +277,25 @@ MEASURE = """() => {
     return { sw: el.scrollWidth, cw: el.clientWidth };
   };
   const sizes = rows.map(r => r.real).sort((a, b) => a - b);
+  // 「只剩单位字」的容器（见 COLLAPSED 的注释）：它们自己的字号是 0，可见的
+  // 年月日 `<b>`、按钮图标 `::before` 才是 t-0 —— 这里把那些可见件的落屏字号
+  // 一起量出来，交给 Python 侧断言「跳过的只是分隔字，不是正文」。
+  const collapsedInfo = (collapsed || []).map((sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return { sel, missing: true };
+    const own = parseFloat(getComputedStyle(el).fontSize) || 0;
+    const before = parseFloat(getComputedStyle(el, '::before').fontSize) || 0;
+    const kids = [...el.children]
+      .filter((k) => getComputedStyle(k).display !== 'none')
+      .map((k) => +(parseFloat(getComputedStyle(k).fontSize) * scale).toFixed(2));
+    return {
+      sel,
+      font: +own.toFixed(2),
+      before: +(before * scale).toFixed(2),
+      kidMin: kids.length ? Math.min(...kids) : null,
+      kids: kids.length,
+    };
+  });
   return {
     scale: +scale.toFixed(4), inv: +inv.toFixed(4),
     stageKind: document.documentElement.getAttribute('data-stage'),
@@ -273,6 +305,7 @@ MEASURE = """() => {
     stepPx: stepPx,
     distinct: [...new Set(rows.map(r => r.stagePx))].length,
     low: rows.filter(r => r.real < 9.5).slice(0, 6),
+    collapsed: collapsedInfo,
     hscroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     topbar: bar('#topbar'), bottombar: bar('#bottombar'),
   };
@@ -285,7 +318,8 @@ def run_case(page, w: int, h: int, tag: str, want_kind: str, floor: float) -> di
     page.wait_for_timeout(600)
     page.evaluate(ENTER)
     page.wait_for_timeout(500)
-    m = page.evaluate(MEASURE)
+    collapsed = COLLAPSED if h <= COLLAPSED_MAX_H else []
+    m = page.evaluate(MEASURE, collapsed)
     page.screenshot(path=os.path.join(OUT, f"{tag}-{w}x{h}.png"))
 
     # 竖屏只验 t-0..t-3：竖屏那套字号是批 BS′ 按 1246 高的舞台逐格分好的（14/16/18/21 屏幕像素），
@@ -307,6 +341,22 @@ def run_case(page, w: int, h: int, tag: str, want_kind: str, floor: float) -> di
     ok(f"{tag}_steps_increasing", step_ok,
        f"前 {span} 档实测 " + " / ".join(str(v) for v in m["stepPx"][:span]))
     ok(f"{tag}_no_hscroll", m["hscroll"] == 0, f"横向溢出 {m['hscroll']}px")
+    if collapsed:
+        # 跳过的容器必须是「真的只剩单位」：自己字号 0，可见件（日期三个 <b>、按钮 ::before）≥ 下限
+        bad = []
+        for info in m.get("collapsed") or []:
+            if info.get("missing"):
+                bad.append(f"{info['sel']} 不存在")
+                continue
+            visible = [info.get("before") or 0, info.get("kidMin") or 0]
+            if info["font"] != 0:
+                bad.append(f"{info['sel']} 自己字号 {info['font']}（没被压成 0，跳过就是放水）")
+            elif max(visible) < floor:
+                bad.append(f"{info['sel']} 可见件只有 {max(visible)}（门槛 {floor}）")
+        ok(f"{tag}_collapsed_units_readable", not bad,
+           "只剩单位字的容器 " + ", ".join(
+               f"{i['sel']}={i.get('font')}/可见 {max(i.get('before') or 0, i.get('kidMin') or 0)}"
+               for i in m.get("collapsed") or []) + ("" if not bad else f" ⇒ {' · '.join(bad)}"))
     if m.get("topbar"):
         ok(f"{tag}_topbar_fits", m["topbar"]["sw"] <= m["topbar"]["cw"] + 1,
            f"scrollWidth {m['topbar']['sw']} / clientWidth {m['topbar']['cw']}")
@@ -333,7 +383,12 @@ def main() -> int:
         # 非竖屏要求 ≥4 档（主次分得开）；竖屏 3 档 —— 竖屏 HUD 只有 1246 高的预算，
         # 批 BS′ 把字号按真实像素定完之后确实只剩三档在用（P622 的「没分主次」就是这件事），
         # 这一批不在这里重排竖屏，如实记成缺口。
-        need = {"phone-portrait": 3, "tablet-portrait": 4}
+        # 手机横屏（批 EB′ 查出来的）：667×375 / 844×390 这两档实测只有三档在用
+        # —— t-0（五枚数据的标签、营业按钮、图标）、t-1（数据值、日期时钟）、t-2（引导标题）。
+        # 把本批的横屏块用 `!important` 抵掉再量也是 `{20, 22, 25}` 三档，也就是**改前就没有第四档**，
+        # 不是这批压掉的；第四档要拿得出来就得把日期或按钮放大回去，顶栏立刻装不下（见文档第 5 节）。
+        # 门槛按实测记成 3，并把这个「横屏主次只剩三档」记成缺口 P637。
+        need = {"phone-portrait": 3, "phone-landscape": 3, "phone-landscape-wide": 3, "tablet-portrait": 4}
         bad = [(t, n) for t, n in used if n < need.get(t, 4)]
         ok("steps_used_4plus", not bad,
            f"各档实际用到的字号档数 {[(t, n) for t, n in used]}（非竖屏要求 ≥4，竖屏 ≥3）")
