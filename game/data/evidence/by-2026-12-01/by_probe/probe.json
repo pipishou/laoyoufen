@@ -25,7 +25,7 @@
   {
    "name": "phone-portrait-390x844 · perk_opens_in_two_taps",
    "ok": true,
-   "note": "正文 332 字"
+   "note": "正文 453 字"
   },
   {
    "name": "phone-portrait-390x844 · last_tab_scrolled_into_view",
@@ -60,7 +60,7 @@
   {
    "name": "phone-portrait-430x932 · perk_opens_in_two_taps",
    "ok": true,
-   "note": "正文 332 字"
+   "note": "正文 453 字"
   },
   {
    "name": "phone-portrait-430x932 · last_tab_scrolled_into_view",
@@ -95,7 +95,7 @@
   {
    "name": "phone-landscape-667x375 · perk_opens_in_two_taps",
    "ok": true,
-   "note": "正文 332 字"
+   "note": "正文 453 字"
   },
   {
    "name": "phone-landscape-667x375 · last_tab_scrolled_into_view",
@@ -130,7 +130,7 @@
   {
    "name": "phone-landscape-844x390 · perk_opens_in_two_taps",
    "ok": true,
-   "note": "正文 332 字"
+   "note": "正文 453 字"
   },
   {
    "name": "phone-landscape-844x390 · last_tab_scrolled_into_view",
@@ -150,7 +150,7 @@
   {
    "name": "desktop-1440x900 · desktop_perk_opens",
    "ok": true,
-   "note": "正文 332 字"
+   "note": "正文 453 字"
   },
   {
    "name": "discriminative_small_tabs",
@@ -225,7 +225,7 @@
    },
    "pane": {
     "shown": true,
-    "len": 332
+    "len": 453
    },
    "errors": []
   },
@@ -293,7 +293,7 @@
    },
    "pane": {
     "shown": true,
-    "len": 332
+    "len": 453
    },
    "errors": []
   },
@@ -361,7 +361,7 @@
    },
    "pane": {
     "shown": true,
-    "len": 332
+    "len": 453
    },
    "errors": []
   },
@@ -429,7 +429,7 @@
    },
    "pane": {
     "shown": true,
-    "len": 332
+    "len": 453
    },
    "errors": []
   },
@@ -497,7 +497,7 @@
    },
    "pane": {
     "shown": true,
-    "len": 332
+    "len": 453
    },
    "errors": []
   },

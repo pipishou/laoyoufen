@@ -165,7 +165,7 @@ a3aa7cd40a2eeb567f4705fd0b4bf6c997a8cc04325c2d4f3a15d659532eba71  game/src/ui/ar
 80d2c0699a2ae088a6e575bc4c32b817ca7a40fd9c0bf4e796f1e3dfebad0d69  game/src/ui/dev.ts
 63f30f11c31fa59af5fbb42e4b214f95b6c49d96f8d87559c29fac1a204712b8  game/src/ui/guide.css
 53d4fee621ab0a0af3b8cf9227e0ec2ca2a9cd0694f2e630d45979bf7c806f1d  game/src/ui/guide.ts
-82109f673e2e61188e27c9e25dca5014556171ccc5f5ad468ce819af6a9ae220  game/src/ui/hud.css
+315b9cff4d14c62c161e137dafc70a91a2d72270028fa0820526e61d3f1e03c4  game/src/ui/hud.css
 3f6266a6d5b3d3e46fb1d4a51f617ee6b39cd5afd91bd3df4683edad76dfdb52  game/src/ui/hud.responsive.css
 8672fa87221dc984f8ea7f6b4d9061f6507bb2b5caf53f640c02646ffe35d80a  game/src/ui/hud.ts
 1bb324ca73cda7d80107730ce60e6c1d6ce1495272638f6679d51b5d5576f051  game/src/ui/icons.ts
@@ -174,7 +174,7 @@ a3aa7cd40a2eeb567f4705fd0b4bf6c997a8cc04325c2d4f3a15d659532eba71  game/src/ui/ar
 fbc7fb1f488edc726fb919eca1f9b3d8da4c83b138613aabfa567fd11bd0a79b  game/src/ui/panels/contest.ts
 d19bb54ea70da711b1b42d43ee6d833a44fa1e3ccbb536fca6b6ef097baf525f  game/src/ui/panels/dispatch.ts
 ead593d5850ed489424d0363d0bf9a5c11093ec74f48f47988c0b4e176b6a8c2  game/src/ui/panels/ledger.ts
-7c7ac23ad0752f0e27516b0bbcf20b3b439375616fe8ba88324451d1307fc229  game/src/ui/panels/perk.ts
+2752ac23dc0d14e920a9c5df299724770e2a0567e27fa5fe8ca1c46e4f88990d  game/src/ui/panels/perk.ts
 5f75d638e24a75cfa4b0360613603f080f9f9d097056e684555542328bdee727  game/src/ui/panels/recipe-boxes.ts
 a2ef0ea430ba46626edc62e4159eae97250724299a07d83a332b7faed635d82e  game/src/ui/panels/recipe.ts
 b7a33e7cc910cd9220555378e90994f1f9c5545144027e41784c6fb15d3e998b  game/src/ui/panels/shared.ts
@@ -198,5 +198,5 @@ bd33cadcdb8f3c5f46be9eb8769ce81589c5aca4d625555b3131e3376798a63a  game/tools/ser
 8a659f3bb160f943c54137bcbba793b9688216d6da311dac2a11239f1607a0d2  game/vite.config.ts
 393680b00f2ab37f714b24ea5564f29ad434440c329eee2149648d48d75c95a3  game/vitest.gen.config.ts
 33f3e793452eefa86feafecad5c5de31535f6ebc43f2582c1b805eacaa28a10d  game/vitest.probe.config.ts
-# HEAD d699261f8d71d9813e7804d2978047fc2a1517cb
+# HEAD 58af378ffc1e904485eb39862ee3ac25db501e6a
 # slug ca-2026-12-01

@@ -138,7 +138,7 @@
       "more_drawer_box": "抽屉 {'w': 560, 'h': 289, 'y': 595}",
       "more_aria_sync": "aria-expanded='true'",
       "more_closes": "再点一次 body.pd-more=False",
-      "font_floor_14": "共 56 处文字，0 处 <14 真实像素",
+      "font_floor_14": "共 60 处文字，0 处 <14 真实像素",
       "tray_scrollable": "scrollW=1992 clientW=542 max=1450",
       "tray_scroll_hint": "标题右侧提示='\"左右滑 →\"'",
       "tray_scrollbar_visible": "scrollbar-width=thin",
@@ -684,7 +684,7 @@
       "btnVisible": true
     },
     "fonts": {
-      "total": 56,
+      "total": 60,
       "badCount": 0,
       "bad": [],
       "inv": "1.5360"
@@ -954,17 +954,17 @@
       },
       "six": {
         "pill": {
-          "w": 179,
+          "w": 183,
           "h": 45,
           "sh": 53
         },
         "prefsbtn": {
-          "w": 40,
+          "w": 41,
           "h": 45,
           "sh": 53
         },
         "audio": {
-          "w": 40,
+          "w": 41,
           "h": 45,
           "sh": 53
         },
