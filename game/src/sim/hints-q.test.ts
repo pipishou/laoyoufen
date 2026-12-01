@@ -7,6 +7,7 @@ import {
   todayMarket,
   tomorrowMarketOf,
   tomorrowMarketWords,
+  tomorrowPairOf,
 } from "./market";
 import { dayIndexOf, buyInvest, investDoneToday } from "./invest";
 import { perkFamilies } from "./perk";
@@ -72,6 +73,9 @@ describe("明天的预告（批 Q′，解 P339）", () => {
         s.day = day;
         const tmr = tomorrowMarketOf(s);
         if (!tmr || !tmr.pair) continue;
+        // 批 DB′：配对那条也有日子闸（发薪日只在九到十一号），日子不对就不配，
+        // 预告里也不该出现「（配 …」—— 所以只挑「配得上」的那一天来核这句话。
+        if (!tomorrowPairOf(s)) continue;
         const words = tomorrowMarketWords(s);
         expect(words).toContain("（配");
         checked = true;
