@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PERK_FAMILY_NAMES, PERKS } from "../../data/perk";
 import { buyPerk, perkPoints } from "../../sim/perk";
 import { createInitialState } from "../../sim/state";
-import { perkHtml } from "./perk";
+import { perkGainBadge, perkHtml } from "./perk";
 import { shopHtml } from "./shop";
 
 /**
@@ -90,5 +90,57 @@ describe("手艺 · 点数树（批 BX′ 接进店铺页）", () => {
     expect(craft).toBeGreaterThan(-1);
     expect(perk).toBeGreaterThan(craft);
     expect(restart).toBeGreaterThan(perk);
+  });
+});
+
+/**
+ * 批 CB′（解 P616）：手艺十六格原来只有「四字名字」，效果只写在 `title` 里 ——
+ * 触屏没有 hover，格面又是 19×19 屏幕像素（横屏 9.6），既点不准也读不到给了什么。
+ * 这一批把格面改成「名字 + 短效果」两行，短效果用 `perkGainBadge` 统一生成，
+ * 上面再补一行图例解释四个缩写。这里钉的是「生成的 HTML 真的这么长」。
+ */
+describe("手艺格面（批 CB′：名字 + 短效果）", () => {
+  // 整格（含 `<button …>` 开标签，因为 title 写在属性上）
+  const cellOf = (html: string, id: string): string | null => {
+    const re = new RegExp(`data-act="buyperk" data-id="${id}"[\\s\\S]*?</button>`);
+    const m = html.match(re);
+    return m ? m[0] : null;
+  };
+
+  it("十六格都带 pcgain，而且和 perkGainBadge 逐条对得上", () => {
+    const html = perkHtml(fresh());
+    expect((html.match(/class="pcgain"/g) ?? []).length).toBe(PERKS.length);
+    for (const p of PERKS) {
+      const cell = cellOf(html, p.id);
+      expect(cell, p.id).not.toBeNull();
+      expect(cell as string).toContain(`<span class="pcname">${p.name}</span>`);
+      expect(cell as string).toContain(`<span class="pcgain">${perkGainBadge(p.effect)}</span>`);
+    }
+  });
+
+  it("短效果只四种写法，不超过 6 个字（格面只有 46 屏幕像素宽）", () => {
+    for (const p of PERKS) {
+      const badge = perkGainBadge(p.effect);
+      expect(badge, p.id).toMatch(/^(味|浇|碗|人情)[+−]\d/);
+      expect(badge.length).toBeLessThanOrEqual(6);
+    }
+  });
+
+  it("整句效果仍然留在 title 里（桌面 hover 还能看全）", () => {
+    const html = perkHtml(fresh());
+    expect((html.match(/title="[^"]*｜[^"]*"/g) ?? []).length).toBe(PERKS.length);
+    for (const p of PERKS) {
+      const cell = cellOf(html, p.id);
+      expect(cell as string).toContain("｜");
+      expect(cell as string).toContain(p.name);
+    }
+  });
+
+  it("图例把四个缩写都解释了（否则格面就是黑话）", () => {
+    const html = perkHtml(fresh());
+    expect(html).toContain("data-perk-legend");
+    for (const word of ["味+N", "浇+N", "碗−0.1", "人情+N"]) {
+      expect(html).toContain(word);
+    }
   });
 });

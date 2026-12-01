@@ -2644,3 +2644,74 @@ html.prefs-big #hud .clock{font-size:17px}
 .pane .crewbox .crewline{color:var(--ink)}
 .pane .crewbox .crewwhy{color:var(--red)}
 .pane .crewbox .crewcost{color:var(--wood)}
+
+/* ── 批 CB′（解 P603 / P616）：手机档的抽屉正文地板 + 手艺格重排 ─────────────
+   判据（`tools/gate/cb_probe.py`）：
+     ① `.pane` 内所有可见文字**落屏 ≥ 11 屏幕像素**（与 `by_probe.py` 的 READ_MIN 同口径）；
+     ② 手艺十六格 ≥ 44×44 屏幕像素（`--tap-min` 同口径），且格面上能读到效果；
+     ③ 桌面 1440×900 与平板 1024×768 的抽屉正文**不许变小** —— 这一整块只在「窄屏或矮屏」生效。
+
+   做法：把舞台 px 换成「真实 px × --stage-inv」（`viewport.ts` 每次 apply 写 1/scale，
+   竖屏 390 宽 → 1.4769）。原来 `.pane .pc` 是 9 舞台 px ⇒ 竖屏 6.1、横屏 3.1 屏幕像素，
+   判据要 11，所以三档地板取 15 / 12 / 11.6 真实 px。
+
+   **这块必须留在文件最后**：同权重后写的赢，而 `.pane .dcard .drename` 这类
+   （0,3,0）规则在文件里排得很靠后；插在中间会被它们压回去（第一版就是这么失效的）。
+   不用 `!important`：将来想单独放大某一条时，写在更后面即可覆盖。 */
+@media (max-width: 1000px), (max-height: 800px) {
+  .pane {
+    --pane-fs-l: calc(15px * var(--stage-inv, 1));
+    --pane-fs: calc(12px * var(--stage-inv, 1));
+    --pane-fs-s: calc(11.6px * var(--stage-inv, 1));
+    --pane-cell: max(28px, calc(46px * var(--stage-inv, 1)));
+  }
+
+  /* ① 标题与行首（原来 11–18 舞台 px） */
+  .pane .sechd, .pane .sechd b, .pane .sechint,
+  .pane .phead, .pane .phead b,
+  .pane .todaybox .tmain, .pane .ntitle, .pane .lname, .pane .eventtitle,
+  .pane .prefhelp .prefhd2, .pane .mpage summary {
+    font-size: var(--pane-fs-l);
+  }
+
+  /* ② 正文（原来 10–12 舞台 px，含几个全局类在抽屉里的实例） */
+  .pane .nghd, .pane .nbody, .pane .lrow,
+  .pane .todaybox .tdetail, .pane .todaybox .tvoice, .pane .todaybox .tdemoted,
+  .pane .lmeta, .pane .lmeta.tightline, .pane .lmeta.rumour,
+  .pane .ppoints, .pane .phead .tag2, .pane .tag2,
+  .pane .dcard .drename, .pane .dcard .drename input,
+  .pane .mpage .mbody, .pane .shopname label, .pane .shopname input, .pane .chip {
+    font-size: var(--pane-fs);
+  }
+
+  /* ③ 最小那一撮（原来 8–9 舞台 px）—— 地板低半档，免得挤破格子 */
+  .pane .pc,
+  .pane .mcell .mplace, .pane .mghd, .pane .mpage .mgist, .pane .mpage .mread,
+  .pane .prefhelp .prefhint, .pane .shopname .tag2,
+  .pane .dcard .dmine, .pane .dcard .dbase {
+    font-size: var(--pane-fs-s);
+  }
+
+  /* 手艺十六格：从「4 列 28 舞台 px 的方点」改成「4 列 46 屏幕像素的两行格」。
+     28 舞台 px 在竖屏只有 12.8 屏幕像素，格面放不下「名字 + 效果」两行。 */
+  .pane .ptree {
+    grid-template-columns: repeat(4, var(--pane-cell));
+    gap: 4px;
+  }
+  .pane .pc {
+    width: var(--pane-cell);
+    height: auto;
+    min-height: var(--pane-cell);
+    padding: 2px 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .pane .pc .pcname { display: block; }
+  .pane .pc .pcgain { display: block; font-weight: 700; }
+}

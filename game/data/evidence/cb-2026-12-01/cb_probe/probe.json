@@ -1,0 +1,1539 @@
+{
+ "url": "http://localhost:4247/",
+ "read_min": 11.0,
+ "tap_min": 44.0,
+ "desktop_font_before": 10.5,
+ "desktop_cell_before": 32.8,
+ "results": [
+  {
+   "name": "phone-portrait-390x844 · drawer_opens",
+   "ok": true,
+   "note": "十六格 = 16 格；点数行「还剩 0 点手艺」"
+  },
+  {
+   "name": "phone-portrait-390x844 · drawer_body_readable",
+   "ok": true,
+   "note": "最小落屏 11.6 屏幕像素（要 ≥11）· 最挤的是「爆得透」"
+  },
+  {
+   "name": "phone-portrait-390x844 · drawer_no_hscroll",
+   "ok": true,
+   "note": "抽屉横向溢出 0px · 整页横向溢出 0px"
+  },
+  {
+   "name": "phone-portrait-390x844 · perk_cells_show_effect",
+   "ok": true,
+   "note": "十六格都读到「名字 + 效果」"
+  },
+  {
+   "name": "phone-portrait-390x844 · perk_cells_not_clipped",
+   "ok": true,
+   "note": "最小 46×46.1（要 ≥44）"
+  },
+  {
+   "name": "phone-portrait-390x844 · no_pageerror",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "phone-portrait-430x932 · drawer_opens",
+   "ok": true,
+   "note": "十六格 = 16 格；点数行「还剩 0 点手艺」"
+  },
+  {
+   "name": "phone-portrait-430x932 · drawer_body_readable",
+   "ok": true,
+   "note": "最小落屏 11.6 屏幕像素（要 ≥11）· 最挤的是「爆得透」"
+  },
+  {
+   "name": "phone-portrait-430x932 · drawer_no_hscroll",
+   "ok": true,
+   "note": "抽屉横向溢出 0px · 整页横向溢出 0px"
+  },
+  {
+   "name": "phone-portrait-430x932 · perk_cells_show_effect",
+   "ok": true,
+   "note": "十六格都读到「名字 + 效果」"
+  },
+  {
+   "name": "phone-portrait-430x932 · perk_cells_not_clipped",
+   "ok": true,
+   "note": "最小 46×46.7（要 ≥44）"
+  },
+  {
+   "name": "phone-portrait-430x932 · no_pageerror",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "phone-landscape-667x375 · drawer_opens",
+   "ok": true,
+   "note": "十六格 = 16 格；点数行「还剩 0 点手艺」"
+  },
+  {
+   "name": "phone-landscape-667x375 · drawer_body_readable",
+   "ok": true,
+   "note": "最小落屏 11.6 屏幕像素（要 ≥11）· 最挤的是「爆得透」"
+  },
+  {
+   "name": "phone-landscape-667x375 · drawer_no_hscroll",
+   "ok": true,
+   "note": "抽屉横向溢出 0px · 整页横向溢出 0px"
+  },
+  {
+   "name": "phone-landscape-667x375 · perk_cells_show_effect",
+   "ok": true,
+   "note": "十六格都读到「名字 + 效果」"
+  },
+  {
+   "name": "phone-landscape-667x375 · perk_cells_not_clipped",
+   "ok": true,
+   "note": "最小 46×46（要 ≥44）"
+  },
+  {
+   "name": "phone-landscape-667x375 · no_pageerror",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "phone-landscape-844x390 · drawer_opens",
+   "ok": true,
+   "note": "十六格 = 16 格；点数行「还剩 0 点手艺」"
+  },
+  {
+   "name": "phone-landscape-844x390 · drawer_body_readable",
+   "ok": true,
+   "note": "最小落屏 11.6 屏幕像素（要 ≥11）· 最挤的是「爆得透」"
+  },
+  {
+   "name": "phone-landscape-844x390 · drawer_no_hscroll",
+   "ok": true,
+   "note": "抽屉横向溢出 0px · 整页横向溢出 0px"
+  },
+  {
+   "name": "phone-landscape-844x390 · perk_cells_show_effect",
+   "ok": true,
+   "note": "十六格都读到「名字 + 效果」"
+  },
+  {
+   "name": "phone-landscape-844x390 · perk_cells_not_clipped",
+   "ok": true,
+   "note": "最小 46×46（要 ≥44）"
+  },
+  {
+   "name": "phone-landscape-844x390 · no_pageerror",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "desktop-1440x900 · desktop_font_not_shrunk",
+   "ok": true,
+   "note": "最小落屏 10.5（改前 10.5，只许不小于它）"
+  },
+  {
+   "name": "desktop-1440x900 · desktop_cell_not_resized",
+   "ok": true,
+   "note": "十六格 32.8×32.8（改前 32.8 屏幕像素）"
+  },
+  {
+   "name": "desktop-1440x900 · desktop_perk_opens",
+   "ok": true,
+   "note": "十六格 = 16 格"
+  },
+  {
+   "name": "legend_explains_abbrev",
+   "ok": true,
+   "note": "图例「格面第二行是效果：味+N 味道末段 · 浇+N 加购多一个浇头 · 碗−0.1 …」"
+  },
+  {
+   "name": "perk_state_kept",
+   "ok": true,
+   "note": "第 12 段：可点 4 · 已点 0 · 锁着 12 · 「还剩 64 点手艺」"
+  },
+  {
+   "name": "perk_buy_from_drawer",
+   "ok": true,
+   "note": "点掉 heat_taste_1 ⇒ 已点 1 · 「还剩 61 点手艺」 · 抬头「四条线下一项：镬气「锅气不散」｜刀工」"
+  },
+  {
+   "name": "discriminative_small_text",
+   "ok": true,
+   "note": "注入 4px 后最小落屏 2.7 屏幕像素（<11 ⇒ drawer_body_readable 判红） · 连带 58 处不达标"
+  }
+ ],
+ "passed": 31,
+ "total": 31,
+ "dump": {
+  "phone-portrait-390x844": {
+   "case": "phone-portrait-390x844",
+   "read": {
+    "has": true,
+    "scale": 0.677,
+    "min": 11.6,
+    "minText": "爆得透",
+    "bad": [],
+    "badCount": 0,
+    "cells": [
+     {
+      "id": "heat_taste_1",
+      "w": 46,
+      "h": 46.1,
+      "left": -48,
+      "top": 457.9,
+      "name": "爆得透",
+      "gain": "味+2",
+      "text": "爆得透 味+2",
+      "clipped": false,
+      "cls": "pc rec red"
+     },
+     {
+      "id": "heat_taste_2",
+      "w": 46,
+      "h": 46.1,
+      "left": 0.7,
+      "top": 457.9,
+      "name": "锅气不散",
+      "gain": "味+2",
+      "text": "锅气不散 味+2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_1",
+      "w": 46,
+      "h": 46.1,
+      "left": 49.4,
+      "top": 457.9,
+      "name": "两锅轮着来",
+      "gain": "碗−0.1",
+      "text": "两锅轮着来 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_2",
+      "w": 46,
+      "h": 46.1,
+      "left": 98.1,
+      "top": 457.9,
+      "name": "火不熄",
+      "gain": "碗−0.2",
+      "text": "火不熄 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "knife_slot_1",
+      "w": 46,
+      "h": 46.1,
+      "left": -48,
+      "top": 532.4,
+      "name": "切得薄",
+      "gain": "浇+1",
+      "text": "切得薄 浇+1",
+      "clipped": false,
+      "cls": "pc rec gold"
+     },
+     {
+      "id": "knife_taste_1",
+      "w": 46,
+      "h": 46.1,
+      "left": 0.7,
+      "top": 532.4,
+      "name": "丝切得匀",
+      "gain": "味+2",
+      "text": "丝切得匀 味+2",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_serve_1",
+      "w": 46,
+      "h": 46.1,
+      "left": 49.4,
+      "top": 532.4,
+      "name": "粉抖得开",
+      "gain": "碗−0.1",
+      "text": "粉抖得开 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_slot_2",
+      "w": 46,
+      "h": 46.1,
+      "left": 98.1,
+      "top": 532.4,
+      "name": "码得齐",
+      "gain": "浇+1",
+      "text": "码得齐 浇+1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "memory_favor_1",
+      "w": 46,
+      "h": 46.1,
+      "left": -48,
+      "top": 606.9,
+      "name": "记得住脸",
+      "gain": "人情+2",
+      "text": "记得住脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec green"
+     },
+     {
+      "id": "memory_taste_1",
+      "w": 46,
+      "h": 46.1,
+      "left": 0.7,
+      "top": 606.9,
+      "name": "记得住火候",
+      "gain": "味+2",
+      "text": "记得住火候 味+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_favor_2",
+      "w": 46,
+      "h": 46.1,
+      "left": 49.4,
+      "top": 606.9,
+      "name": "记得住口味",
+      "gain": "人情+2",
+      "text": "记得住口味 人情+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_slot_1",
+      "w": 46,
+      "h": 46.1,
+      "left": 98.1,
+      "top": 606.9,
+      "name": "记得住搭法",
+      "gain": "浇+1",
+      "text": "记得住搭法 浇+1",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "human_favor_1",
+      "w": 46,
+      "h": 46.1,
+      "left": -48,
+      "top": 681.5,
+      "name": "门口有张熟脸",
+      "gain": "人情+2",
+      "text": "门口有张熟脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec blue"
+     },
+     {
+      "id": "human_taste_1",
+      "w": 46,
+      "h": 46.1,
+      "left": 0.7,
+      "top": 681.5,
+      "name": "肯听劝",
+      "gain": "味+2",
+      "text": "肯听劝 味+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_favor_2",
+      "w": 46,
+      "h": 46.1,
+      "left": 49.4,
+      "top": 681.5,
+      "name": "肯赊一碗",
+      "gain": "人情+2",
+      "text": "肯赊一碗 人情+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_serve_1",
+      "w": 46,
+      "h": 46.1,
+      "left": 98.1,
+      "top": 681.5,
+      "name": "帮手肯搭手",
+      "gain": "碗−0.2",
+      "text": "帮手肯搭手 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     }
+    ],
+    "cellCount": 16,
+    "hscroll": 0,
+    "docScroll": 0,
+    "legend": "格面第二行是效果：味+N 味道末段 · 浇+N 加购多一个浇头 · 碗−0.1 出碗分 · 人情+N 人情日上限",
+    "points": "还剩 0 点手艺"
+   },
+   "errors": []
+  },
+  "phone-portrait-430x932": {
+   "case": "phone-portrait-430x932",
+   "read": {
+    "has": true,
+    "scale": 0.747,
+    "min": 11.6,
+    "minText": "爆得透",
+    "bad": [],
+    "badCount": 0,
+    "cells": [
+     {
+      "id": "heat_taste_1",
+      "w": 46,
+      "h": 46.7,
+      "left": -30.8,
+      "top": 489.1,
+      "name": "爆得透",
+      "gain": "味+2",
+      "text": "爆得透 味+2",
+      "clipped": false,
+      "cls": "pc rec red"
+     },
+     {
+      "id": "heat_taste_2",
+      "w": 46,
+      "h": 46.7,
+      "left": 18.2,
+      "top": 489.1,
+      "name": "锅气不散",
+      "gain": "味+2",
+      "text": "锅气不散 味+2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_1",
+      "w": 46,
+      "h": 46.7,
+      "left": 67.1,
+      "top": 489.1,
+      "name": "两锅轮着来",
+      "gain": "碗−0.1",
+      "text": "两锅轮着来 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_2",
+      "w": 46,
+      "h": 46.7,
+      "left": 116.1,
+      "top": 489.1,
+      "name": "火不熄",
+      "gain": "碗−0.2",
+      "text": "火不熄 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "knife_slot_1",
+      "w": 46,
+      "h": 46.7,
+      "left": -30.8,
+      "top": 565,
+      "name": "切得薄",
+      "gain": "浇+1",
+      "text": "切得薄 浇+1",
+      "clipped": false,
+      "cls": "pc rec gold"
+     },
+     {
+      "id": "knife_taste_1",
+      "w": 46,
+      "h": 46.7,
+      "left": 18.2,
+      "top": 565,
+      "name": "丝切得匀",
+      "gain": "味+2",
+      "text": "丝切得匀 味+2",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_serve_1",
+      "w": 46,
+      "h": 46.7,
+      "left": 67.1,
+      "top": 565,
+      "name": "粉抖得开",
+      "gain": "碗−0.1",
+      "text": "粉抖得开 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_slot_2",
+      "w": 46,
+      "h": 46.7,
+      "left": 116.1,
+      "top": 565,
+      "name": "码得齐",
+      "gain": "浇+1",
+      "text": "码得齐 浇+1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "memory_favor_1",
+      "w": 46,
+      "h": 46.7,
+      "left": -30.8,
+      "top": 640.8,
+      "name": "记得住脸",
+      "gain": "人情+2",
+      "text": "记得住脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec green"
+     },
+     {
+      "id": "memory_taste_1",
+      "w": 46,
+      "h": 46.7,
+      "left": 18.2,
+      "top": 640.8,
+      "name": "记得住火候",
+      "gain": "味+2",
+      "text": "记得住火候 味+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_favor_2",
+      "w": 46,
+      "h": 46.7,
+      "left": 67.1,
+      "top": 640.8,
+      "name": "记得住口味",
+      "gain": "人情+2",
+      "text": "记得住口味 人情+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_slot_1",
+      "w": 46,
+      "h": 46.7,
+      "left": 116.1,
+      "top": 640.8,
+      "name": "记得住搭法",
+      "gain": "浇+1",
+      "text": "记得住搭法 浇+1",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "human_favor_1",
+      "w": 46,
+      "h": 46.7,
+      "left": -30.8,
+      "top": 716.6,
+      "name": "门口有张熟脸",
+      "gain": "人情+2",
+      "text": "门口有张熟脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec blue"
+     },
+     {
+      "id": "human_taste_1",
+      "w": 46,
+      "h": 46.7,
+      "left": 18.2,
+      "top": 716.6,
+      "name": "肯听劝",
+      "gain": "味+2",
+      "text": "肯听劝 味+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_favor_2",
+      "w": 46,
+      "h": 46.7,
+      "left": 67.1,
+      "top": 716.6,
+      "name": "肯赊一碗",
+      "gain": "人情+2",
+      "text": "肯赊一碗 人情+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_serve_1",
+      "w": 46,
+      "h": 46.7,
+      "left": 116.1,
+      "top": 716.6,
+      "name": "帮手肯搭手",
+      "gain": "碗−0.2",
+      "text": "帮手肯搭手 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     }
+    ],
+    "cellCount": 16,
+    "hscroll": 0,
+    "docScroll": 0,
+    "legend": "格面第二行是效果：味+N 味道末段 · 浇+N 加购多一个浇头 · 碗−0.1 出碗分 · 人情+N 人情日上限",
+    "points": "还剩 0 点手艺"
+   },
+   "errors": []
+  },
+  "phone-landscape-667x375": {
+   "case": "phone-landscape-667x375",
+   "read": {
+    "has": true,
+    "scale": 0.342,
+    "min": 11.6,
+    "minText": "爆得透",
+    "bad": [],
+    "badCount": 0,
+    "cells": [
+     {
+      "id": "heat_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 180.4,
+      "top": 273.1,
+      "name": "爆得透",
+      "gain": "味+2",
+      "text": "爆得透 味+2",
+      "clipped": false,
+      "cls": "pc rec red"
+     },
+     {
+      "id": "heat_taste_2",
+      "w": 46,
+      "h": 46,
+      "left": 227.8,
+      "top": 273.1,
+      "name": "锅气不散",
+      "gain": "味+2",
+      "text": "锅气不散 味+2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_1",
+      "w": 46,
+      "h": 46,
+      "left": 275.2,
+      "top": 273.1,
+      "name": "两锅轮着来",
+      "gain": "碗−0.1",
+      "text": "两锅轮着来 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_2",
+      "w": 46,
+      "h": 46,
+      "left": 322.5,
+      "top": 273.1,
+      "name": "火不熄",
+      "gain": "碗−0.2",
+      "text": "火不熄 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "knife_slot_1",
+      "w": 46,
+      "h": 46,
+      "left": 180.4,
+      "top": 343,
+      "name": "切得薄",
+      "gain": "浇+1",
+      "text": "切得薄 浇+1",
+      "clipped": false,
+      "cls": "pc rec gold"
+     },
+     {
+      "id": "knife_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 227.8,
+      "top": 343,
+      "name": "丝切得匀",
+      "gain": "味+2",
+      "text": "丝切得匀 味+2",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_serve_1",
+      "w": 46,
+      "h": 46,
+      "left": 275.2,
+      "top": 343,
+      "name": "粉抖得开",
+      "gain": "碗−0.1",
+      "text": "粉抖得开 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_slot_2",
+      "w": 46,
+      "h": 46,
+      "left": 322.5,
+      "top": 343,
+      "name": "码得齐",
+      "gain": "浇+1",
+      "text": "码得齐 浇+1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "memory_favor_1",
+      "w": 46,
+      "h": 46,
+      "left": 180.4,
+      "top": 413,
+      "name": "记得住脸",
+      "gain": "人情+2",
+      "text": "记得住脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec green"
+     },
+     {
+      "id": "memory_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 227.8,
+      "top": 413,
+      "name": "记得住火候",
+      "gain": "味+2",
+      "text": "记得住火候 味+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_favor_2",
+      "w": 46,
+      "h": 46,
+      "left": 275.2,
+      "top": 413,
+      "name": "记得住口味",
+      "gain": "人情+2",
+      "text": "记得住口味 人情+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_slot_1",
+      "w": 46,
+      "h": 46,
+      "left": 322.5,
+      "top": 413,
+      "name": "记得住搭法",
+      "gain": "浇+1",
+      "text": "记得住搭法 浇+1",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "human_favor_1",
+      "w": 46,
+      "h": 46,
+      "left": 180.4,
+      "top": 483,
+      "name": "门口有张熟脸",
+      "gain": "人情+2",
+      "text": "门口有张熟脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec blue"
+     },
+     {
+      "id": "human_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 227.8,
+      "top": 483,
+      "name": "肯听劝",
+      "gain": "味+2",
+      "text": "肯听劝 味+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_favor_2",
+      "w": 46,
+      "h": 46,
+      "left": 275.2,
+      "top": 483,
+      "name": "肯赊一碗",
+      "gain": "人情+2",
+      "text": "肯赊一碗 人情+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_serve_1",
+      "w": 46,
+      "h": 46,
+      "left": 322.5,
+      "top": 483,
+      "name": "帮手肯搭手",
+      "gain": "碗−0.2",
+      "text": "帮手肯搭手 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     }
+    ],
+    "cellCount": 16,
+    "hscroll": 0,
+    "docScroll": 0,
+    "legend": "格面第二行是效果：味+N 味道末段 · 浇+N 加购多一个浇头 · 碗−0.1 出碗分 · 人情+N 人情日上限",
+    "points": "还剩 0 点手艺"
+   },
+   "errors": []
+  },
+  "phone-landscape-844x390": {
+   "case": "phone-landscape-844x390",
+   "read": {
+    "has": true,
+    "scale": 0.362,
+    "min": 11.6,
+    "minText": "爆得透",
+    "bad": [],
+    "badCount": 0,
+    "cells": [
+     {
+      "id": "heat_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 260.2,
+      "top": 275.7,
+      "name": "爆得透",
+      "gain": "味+2",
+      "text": "爆得透 味+2",
+      "clipped": false,
+      "cls": "pc rec red"
+     },
+     {
+      "id": "heat_taste_2",
+      "w": 46,
+      "h": 46,
+      "left": 307.6,
+      "top": 275.7,
+      "name": "锅气不散",
+      "gain": "味+2",
+      "text": "锅气不散 味+2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_1",
+      "w": 46,
+      "h": 46,
+      "left": 355.1,
+      "top": 275.7,
+      "name": "两锅轮着来",
+      "gain": "碗−0.1",
+      "text": "两锅轮着来 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_2",
+      "w": 46,
+      "h": 46,
+      "left": 402.5,
+      "top": 275.7,
+      "name": "火不熄",
+      "gain": "碗−0.2",
+      "text": "火不熄 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "knife_slot_1",
+      "w": 46,
+      "h": 46,
+      "left": 260.2,
+      "top": 345.9,
+      "name": "切得薄",
+      "gain": "浇+1",
+      "text": "切得薄 浇+1",
+      "clipped": false,
+      "cls": "pc rec gold"
+     },
+     {
+      "id": "knife_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 307.6,
+      "top": 345.9,
+      "name": "丝切得匀",
+      "gain": "味+2",
+      "text": "丝切得匀 味+2",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_serve_1",
+      "w": 46,
+      "h": 46,
+      "left": 355.1,
+      "top": 345.9,
+      "name": "粉抖得开",
+      "gain": "碗−0.1",
+      "text": "粉抖得开 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_slot_2",
+      "w": 46,
+      "h": 46,
+      "left": 402.5,
+      "top": 345.9,
+      "name": "码得齐",
+      "gain": "浇+1",
+      "text": "码得齐 浇+1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "memory_favor_1",
+      "w": 46,
+      "h": 46,
+      "left": 260.2,
+      "top": 416.2,
+      "name": "记得住脸",
+      "gain": "人情+2",
+      "text": "记得住脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec green"
+     },
+     {
+      "id": "memory_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 307.6,
+      "top": 416.2,
+      "name": "记得住火候",
+      "gain": "味+2",
+      "text": "记得住火候 味+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_favor_2",
+      "w": 46,
+      "h": 46,
+      "left": 355.1,
+      "top": 416.2,
+      "name": "记得住口味",
+      "gain": "人情+2",
+      "text": "记得住口味 人情+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_slot_1",
+      "w": 46,
+      "h": 46,
+      "left": 402.5,
+      "top": 416.2,
+      "name": "记得住搭法",
+      "gain": "浇+1",
+      "text": "记得住搭法 浇+1",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "human_favor_1",
+      "w": 46,
+      "h": 46,
+      "left": 260.2,
+      "top": 486.4,
+      "name": "门口有张熟脸",
+      "gain": "人情+2",
+      "text": "门口有张熟脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec blue"
+     },
+     {
+      "id": "human_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 307.6,
+      "top": 486.4,
+      "name": "肯听劝",
+      "gain": "味+2",
+      "text": "肯听劝 味+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_favor_2",
+      "w": 46,
+      "h": 46,
+      "left": 355.1,
+      "top": 486.4,
+      "name": "肯赊一碗",
+      "gain": "人情+2",
+      "text": "肯赊一碗 人情+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_serve_1",
+      "w": 46,
+      "h": 46,
+      "left": 402.5,
+      "top": 486.4,
+      "name": "帮手肯搭手",
+      "gain": "碗−0.2",
+      "text": "帮手肯搭手 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     }
+    ],
+    "cellCount": 16,
+    "hscroll": 0,
+    "docScroll": 0,
+    "legend": "格面第二行是效果：味+N 味道末段 · 浇+N 加购多一个浇头 · 碗−0.1 出碗分 · 人情+N 人情日上限",
+    "points": "还剩 0 点手艺"
+   },
+   "errors": []
+  },
+  "desktop": {
+   "case": "desktop-1440x900",
+   "read": {
+    "has": true,
+    "scale": 1.172,
+    "min": 10.5,
+    "minText": "爆得透",
+    "bad": [
+     {
+      "tag": "span",
+      "cls": "pcname",
+      "t": "爆得透",
+      "screen": 10.5
+     },
+     {
+      "tag": "span",
+      "cls": "pcgain",
+      "t": "味+2",
+      "screen": 10.5
+     },
+     {
+      "tag": "span",
+      "cls": "pcname",
+      "t": "锅气不散",
+      "screen": 10.5
+     },
+     {
+      "tag": "span",
+      "cls": "pcgain",
+      "t": "味+2",
+      "screen": 10.5
+     },
+     {
+      "tag": "span",
+      "cls": "pcname",
+      "t": "两锅轮着来",
+      "screen": 10.5
+     },
+     {
+      "tag": "span",
+      "cls": "pcgain",
+      "t": "碗−0.1",
+      "screen": 10.5
+     }
+    ],
+    "badCount": 32,
+    "cells": [
+     {
+      "id": "heat_taste_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 196.2,
+      "top": 403.7,
+      "name": "爆得透",
+      "gain": "味+2",
+      "text": "爆得透味+2",
+      "clipped": true,
+      "cls": "pc rec red"
+     },
+     {
+      "id": "heat_taste_2",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 233.7,
+      "top": 403.7,
+      "name": "锅气不散",
+      "gain": "味+2",
+      "text": "锅气不散味+2",
+      "clipped": true,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 271.2,
+      "top": 403.7,
+      "name": "两锅轮着来",
+      "gain": "碗−0.1",
+      "text": "两锅轮着来碗−0.1",
+      "clipped": true,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_2",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 308.7,
+      "top": 403.7,
+      "name": "火不熄",
+      "gain": "碗−0.2",
+      "text": "火不熄碗−0.2",
+      "clipped": true,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "knife_slot_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 196.2,
+      "top": 470.5,
+      "name": "切得薄",
+      "gain": "浇+1",
+      "text": "切得薄浇+1",
+      "clipped": true,
+      "cls": "pc rec gold"
+     },
+     {
+      "id": "knife_taste_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 233.7,
+      "top": 470.5,
+      "name": "丝切得匀",
+      "gain": "味+2",
+      "text": "丝切得匀味+2",
+      "clipped": true,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_serve_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 271.2,
+      "top": 470.5,
+      "name": "粉抖得开",
+      "gain": "碗−0.1",
+      "text": "粉抖得开碗−0.1",
+      "clipped": true,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_slot_2",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 308.7,
+      "top": 470.5,
+      "name": "码得齐",
+      "gain": "浇+1",
+      "text": "码得齐浇+1",
+      "clipped": true,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "memory_favor_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 196.2,
+      "top": 537.3,
+      "name": "记得住脸",
+      "gain": "人情+2",
+      "text": "记得住脸人情+2",
+      "clipped": true,
+      "cls": "pc rec green"
+     },
+     {
+      "id": "memory_taste_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 233.7,
+      "top": 537.3,
+      "name": "记得住火候",
+      "gain": "味+2",
+      "text": "记得住火候味+2",
+      "clipped": true,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_favor_2",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 271.2,
+      "top": 537.3,
+      "name": "记得住口味",
+      "gain": "人情+2",
+      "text": "记得住口味人情+2",
+      "clipped": true,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_slot_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 308.7,
+      "top": 537.3,
+      "name": "记得住搭法",
+      "gain": "浇+1",
+      "text": "记得住搭法浇+1",
+      "clipped": true,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "human_favor_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 196.2,
+      "top": 604.1,
+      "name": "门口有张熟脸",
+      "gain": "人情+2",
+      "text": "门口有张熟脸人情+2",
+      "clipped": true,
+      "cls": "pc rec blue"
+     },
+     {
+      "id": "human_taste_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 233.7,
+      "top": 604.1,
+      "name": "肯听劝",
+      "gain": "味+2",
+      "text": "肯听劝味+2",
+      "clipped": true,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_favor_2",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 271.2,
+      "top": 604.1,
+      "name": "肯赊一碗",
+      "gain": "人情+2",
+      "text": "肯赊一碗人情+2",
+      "clipped": true,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_serve_1",
+      "w": 32.8,
+      "h": 32.8,
+      "left": 308.7,
+      "top": 604.1,
+      "name": "帮手肯搭手",
+      "gain": "碗−0.2",
+      "text": "帮手肯搭手碗−0.2",
+      "clipped": true,
+      "cls": "pc blk blue"
+     }
+    ],
+    "cellCount": 16,
+    "hscroll": 0,
+    "docScroll": 0,
+    "legend": "格面第二行是效果：味+N 味道末段 · 浇+N 加购多一个浇头 · 碗−0.1 出碗分 · 人情+N 人情日上限",
+    "points": "还剩 0 点手艺"
+   },
+   "errors": []
+  },
+  "legend": {
+   "legend": "格面第二行是效果：味+N 味道末段 · 浇+N 加购多一个浇头 · 碗−0.1 出碗分 · 人情+N 人情日上限",
+   "miss": []
+  },
+  "state": {
+   "patch": {
+    "patched": true,
+    "grade": 12
+   },
+   "before": {
+    "has": true,
+    "on": 0,
+    "can": 4,
+    "blk": 12,
+    "cells": 16,
+    "points": "还剩 64 点手艺",
+    "head": "四条线下一项：镬气「爆得透」｜刀工「切得薄」｜记性「记得住脸」｜人情「门口有张熟脸」"
+   },
+   "after": {
+    "has": true,
+    "on": 1,
+    "can": 4,
+    "blk": 11,
+    "cells": 16,
+    "points": "还剩 61 点手艺",
+    "head": "四条线下一项：镬气「锅气不散」｜刀工「切得薄」｜记性「记得住脸」｜人情「门口有张熟脸」"
+   },
+   "bought": {
+    "clicked": true,
+    "id": "heat_taste_1"
+   }
+  },
+  "discriminative": {
+   "case": "discriminative",
+   "read": {
+    "has": true,
+    "scale": 0.677,
+    "min": 2.7,
+    "minText": "手艺 · 点了 0 / ",
+    "bad": [
+     {
+      "tag": "div",
+      "cls": "sechd",
+      "t": "手艺 · 点了 0 / ",
+      "screen": 2.7
+     },
+     {
+      "tag": "div",
+      "cls": "sechint",
+      "t": "段位每升一级发手艺点，一",
+      "screen": 2.7
+     },
+     {
+      "tag": "b",
+      "cls": "",
+      "t": "点了就退不回来",
+      "screen": 2.7
+     },
+     {
+      "tag": "div",
+      "cls": "sechint",
+      "t": "，四条线各管一头：镬气管",
+      "screen": 2.7
+     },
+     {
+      "tag": "div",
+      "cls": "ppoints",
+      "t": "还剩",
+      "screen": 2.7
+     },
+     {
+      "tag": "b",
+      "cls": "",
+      "t": "0",
+      "screen": 2.7
+     }
+    ],
+    "badCount": 58,
+    "cells": [
+     {
+      "id": "heat_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": -48,
+      "top": 362.2,
+      "name": "爆得透",
+      "gain": "味+2",
+      "text": "爆得透 味+2",
+      "clipped": false,
+      "cls": "pc rec red"
+     },
+     {
+      "id": "heat_taste_2",
+      "w": 46,
+      "h": 46,
+      "left": 0.7,
+      "top": 362.2,
+      "name": "锅气不散",
+      "gain": "味+2",
+      "text": "锅气不散 味+2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_1",
+      "w": 46,
+      "h": 46,
+      "left": 49.4,
+      "top": 362.2,
+      "name": "两锅轮着来",
+      "gain": "碗−0.1",
+      "text": "两锅轮着来 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "heat_serve_2",
+      "w": 46,
+      "h": 46,
+      "left": 98.1,
+      "top": 362.2,
+      "name": "火不熄",
+      "gain": "碗−0.2",
+      "text": "火不熄 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk red"
+     },
+     {
+      "id": "knife_slot_1",
+      "w": 46,
+      "h": 46,
+      "left": -48,
+      "top": 422.4,
+      "name": "切得薄",
+      "gain": "浇+1",
+      "text": "切得薄 浇+1",
+      "clipped": false,
+      "cls": "pc rec gold"
+     },
+     {
+      "id": "knife_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 0.7,
+      "top": 422.4,
+      "name": "丝切得匀",
+      "gain": "味+2",
+      "text": "丝切得匀 味+2",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_serve_1",
+      "w": 46,
+      "h": 46,
+      "left": 49.4,
+      "top": 422.4,
+      "name": "粉抖得开",
+      "gain": "碗−0.1",
+      "text": "粉抖得开 碗−0.1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "knife_slot_2",
+      "w": 46,
+      "h": 46,
+      "left": 98.1,
+      "top": 422.4,
+      "name": "码得齐",
+      "gain": "浇+1",
+      "text": "码得齐 浇+1",
+      "clipped": false,
+      "cls": "pc blk gold"
+     },
+     {
+      "id": "memory_favor_1",
+      "w": 46,
+      "h": 46,
+      "left": -48,
+      "top": 482.6,
+      "name": "记得住脸",
+      "gain": "人情+2",
+      "text": "记得住脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec green"
+     },
+     {
+      "id": "memory_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 0.7,
+      "top": 482.6,
+      "name": "记得住火候",
+      "gain": "味+2",
+      "text": "记得住火候 味+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_favor_2",
+      "w": 46,
+      "h": 46,
+      "left": 49.4,
+      "top": 482.6,
+      "name": "记得住口味",
+      "gain": "人情+2",
+      "text": "记得住口味 人情+2",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "memory_slot_1",
+      "w": 46,
+      "h": 46,
+      "left": 98.1,
+      "top": 482.6,
+      "name": "记得住搭法",
+      "gain": "浇+1",
+      "text": "记得住搭法 浇+1",
+      "clipped": false,
+      "cls": "pc blk green"
+     },
+     {
+      "id": "human_favor_1",
+      "w": 46,
+      "h": 46,
+      "left": -48,
+      "top": 542.8,
+      "name": "门口有张熟脸",
+      "gain": "人情+2",
+      "text": "门口有张熟脸 人情+2",
+      "clipped": false,
+      "cls": "pc rec blue"
+     },
+     {
+      "id": "human_taste_1",
+      "w": 46,
+      "h": 46,
+      "left": 0.7,
+      "top": 542.8,
+      "name": "肯听劝",
+      "gain": "味+2",
+      "text": "肯听劝 味+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_favor_2",
+      "w": 46,
+      "h": 46,
+      "left": 49.4,
+      "top": 542.8,
+      "name": "肯赊一碗",
+      "gain": "人情+2",
+      "text": "肯赊一碗 人情+2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     },
+     {
+      "id": "human_serve_1",
+      "w": 46,
+      "h": 46,
+      "left": 98.1,
+      "top": 542.8,
+      "name": "帮手肯搭手",
+      "gain": "碗−0.2",
+      "text": "帮手肯搭手 碗−0.2",
+      "clipped": false,
+      "cls": "pc blk blue"
+     }
+    ],
+    "cellCount": 16,
+    "hscroll": 0,
+    "docScroll": 0,
+    "legend": "格面第二行是效果：味+N 味道末段 · 浇+N 加购多一个浇头 · 碗−0.1 出碗分 · 人情+N 人情日上限",
+    "points": "还剩 0 点手艺"
+   }
+  }
+ }
+}
