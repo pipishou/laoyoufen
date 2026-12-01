@@ -29,6 +29,17 @@ export function perkHtml(s: GameState): string {
         return `<div class="pblock"><div class="phead">${fam.name}<span class="tag2">${fam.owned} / ${fam.total}</span></div><div class="ptree">${cells}</div></div>`;
       })
       .join("");
+    // 批 BX′（P591 落地时的顺手一修）：每一条线的「下一项为什么还不能点」
+    // 原来说在按钮的 `title` 里 —— 触屏上没有 hover，等于没说。
+    // 这里把四条线各自的下一项摊成一行可见的字（不加新 CSS 类，用现成 .lmeta）。
+    const nextWords = fams
+      .map((fam) => {
+        const nx = fam.rows.find((v) => !v.owned);
+        if (!nx) return "";
+        return `${fam.name}「${nx.def.name}」${nx.reason ? `：${nx.reason}` : ""}`;
+      })
+      .filter((x) => x !== "")
+      .join("｜");
     return `
   <div class="sec">
     <div class="sechd">${icon("star")}${perkSummary(s)}</div>
@@ -36,5 +47,6 @@ export function perkHtml(s: GameState): string {
     <div class="ppoints">还剩 <b>${pts}</b> 点手艺</div>
     ${blocks}
     <div class="lmeta">${views.filter((v) => v.owned).length} / ${views.length} 项已经点上</div>
+    ${nextWords ? `<div class="lmeta" data-perk-next>四条线下一项：${nextWords}</div>` : ""}
   </div>`;
   }

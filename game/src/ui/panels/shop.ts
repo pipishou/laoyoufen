@@ -19,6 +19,7 @@ import { expansionLevel, expansionLockReason, nextExpansion } from "../../sim/ex
 import { favorSummary, favorViews } from "../../sim/favor";
 import { gearSummary, gearViews, hasGear } from "../../sim/gear";
 import { checkGrade } from "../../sim/grade";
+import { perkHtml } from "./perk";
 import { shopMap, shopMapSummary } from "../../sim/shopmap";
 import { soupStagesWords } from "../../sim/soupbase";
 import { bowlMinutes } from "../../sim/staff";
@@ -235,6 +236,23 @@ export function shopHtml(s: GameState, branchPick: string): string {
   const sidesSec = A.sidesSec;
   const gradeSec = A.gradeSec;
   const craftSec = A.craftSec;
+  /**
+   * 批 BX′（解 P591）：手艺点树接进店铺页。
+   *
+   * **为什么落在这里、不是底栏第七枚**：底栏那六枚是 `hud.ts` 里的 `MENU_ITEMS`，
+   * 而手机横屏的 `strip` 形态把六枚页签并进状态行（`phoneDock.ts` 的注释写着
+   * 「十枚 44，667 宽里放得下」）—— 加第七枚实测 `dockH` 涨到三行，
+   * `bp_probe` 的 `landscape_dock_two_rows`（`dockH <= 130`）当场红。
+   * 那是 BW′（手机端）的地盘，不在这批的白名单里。
+   *
+   * 放在店铺页也**更对**：开罗把这块叫 Rank Bonuses，就在店铺菜单里
+   * （取证 `_help.txt` 第 153 行：「You can use rank bonus points to get bonuses
+   * that will help you manage your shop.」），跟段位、技法同一格，不是第七个并列的东西。
+   *
+   * 代价写在账上：底栏那枚 `perk` 页签仍然是死的（P591 只解了一半）——
+   * 现在玩家从「店铺」页能看见并点它，但从页签走不到。
+   */
+  const perkSec = perkHtml(s);
   const districtSec = A.districtSec;
   const streetSec = A.streetSec;
   const blockSec = A.blockSec;
@@ -313,6 +331,7 @@ ${layoutSec}${packSec}  ${retailSec}
       ${gradeSec}
       ${skillSec}
       ${craftSec}
+      ${perkSec}
       ${streetSec}
       ${blockSec}
       ${branchSec}
