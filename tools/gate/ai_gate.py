@@ -21,7 +21,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.sync_api import sync_playwright
-from probe_env import LOOPBACK
+from probe_env import LOOPBACK, kill_port
 
 GAME = os.path.join("game")
 OUT = os.path.join("game", "data", "evidence", "ai")
@@ -105,6 +105,12 @@ def build(line_url: str) -> None:
 
 
 def start_preview():
+    # 批 BW′：先把占着 4190 的旧进程清掉。`proc.kill()` 只杀 npx 包装，底下真正
+    # LISTENING 的 node 会活下来 —— 上一个 stage 的 preview 还在，`--strictPort`
+    # 让新的直接退出，而 `wait_port` 看见端口开着就以为起好了 ⇒ 验的是上一份 dist。
+    stale = kill_port(PORT)
+    if stale:
+        print(f"[ai] 清掉占着 {PORT} 的旧进程 {stale}")
     proc = subprocess.Popen(
         ["npx.cmd", "vite", "preview", "--port", str(PORT), "--strictPort", "--host", LOOPBACK],
         cwd=GAME,
@@ -252,6 +258,8 @@ def run_stage(name: str, line_url: str, expect: str) -> dict:
             browser.close()
     finally:
         proc.kill()
+        # 包装杀掉了不代表端口放开了：连下面的 node 一起收（见 start_preview 的注释）
+        kill_port(PORT)
         time.sleep(1.0)
     return result
 

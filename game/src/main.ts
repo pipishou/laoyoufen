@@ -97,6 +97,7 @@ import { applyPalette } from "./ui/palette";
 import { mountIcons } from "./ui/icons";
 import { mountPanels, type Panels, type PanelTab } from "./ui/panels";
 import { initViewport } from "./ui/viewport";
+import { installMobileShell } from "./pwa";
 
 const hudRoot = document.getElementById("hud");
 const gameRoot = document.getElementById("game");
@@ -105,6 +106,10 @@ if (!hudRoot || !gameRoot) throw new Error("页面缺 #hud / #game 容器");
 // 双端骨架：算 --stage-scale 并挂 resize/横竖屏监听。必须在 Phaser 建游戏前跑，
 // 否则首帧会以桌面尺寸渲染一帧再被缩放，手机上有可见的跳一下。
 initViewport();
+
+// 手机浏览器外壳（批 BW′）：长按菜单/双指缩放抑制 + Service Worker。
+// 同步部分（事件抑制）立刻装；SW 等 load 之后再注册，不抢首屏带宽。
+installMobileShell();
 
 function newPlayerId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();

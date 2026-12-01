@@ -35,7 +35,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from probe_env import LOOPBACK, pw_url
+from probe_env import LOOPBACK, port_of, pw_url
 
 # 批 BL′（解 P552）：控制台那条从「只打印」改成「真判红」。来源判定复用 probe_console，
 # 它就是为了这件事写的（`is_noise` = 来源是 /laoyou-api/ 的 404 才算噪声）。

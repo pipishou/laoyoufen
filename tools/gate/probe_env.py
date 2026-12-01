@@ -19,7 +19,9 @@ from __future__ import annotations
 import os
 import re
 import socket
+import subprocess
 import sys
+import time
 from urllib.parse import urlparse
 
 # 仓库根（tools/gate/probe_env.py → 上两级）
@@ -79,6 +81,64 @@ def port_is_free(port: int) -> bool:
         return False
     finally:
         s.close()
+
+
+def pids_on_port(port: int) -> set[int]:
+    """谁在 LISTEN 这个端口（只认 LISTENING，不管 TIME_WAIT）。"""
+    pids: set[int] = set()
+    if os.name == "nt":
+        out = subprocess.run(
+            ["netstat", "-ano", "-p", "tcp"], capture_output=True, text=True, encoding="utf-8", errors="replace"
+        ).stdout
+        for line in out.splitlines():
+            parts = line.split()
+            if len(parts) >= 5 and parts[0].upper() == "TCP" and parts[3].upper() == "LISTENING":
+                if parts[1].endswith(":%d" % port):
+                    try:
+                        pids.add(int(parts[4]))
+                    except ValueError:
+                        pass
+        return pids
+    out = subprocess.run(
+        ["sh", "-c", "command -v lsof >/dev/null && lsof -ti tcp:%d -sTCP:LISTEN || true" % port],
+        capture_output=True,
+        text=True,
+    ).stdout
+    for word in out.split():
+        try:
+            pids.add(int(word))
+        except ValueError:
+            pass
+    return pids
+
+
+def kill_port(port: int, timeout: float = 6.0) -> list[int]:
+    """把占着这个端口的进程连子进程一起杀掉，返回杀掉的 PID。
+
+    **为什么需要它**（批 BW′ 抓到，2026-12-01）：`subprocess.Popen(["npx.cmd", ...]).kill()`
+    杀掉的只是 npx 包装，真正 LISTENING 的是它下面的 `node` —— 那个会活着，端口不释放。
+    于是下一个 `--strictPort` 的 preview 根本起不来，而 `wait_port()` 看见端口还开着就认为
+    「起好了」，**探针验的是上一个 stage 的 dist**。
+
+    现场：`ai_gate.py` 三个 stage 各 build 一次再各起一个 preview，`02-online` 拿到的是
+    `01-offline` 那份构建（代理地址指向一个没人听的端口），文案全是本地回落句，看起来
+    像「AI 不通」，其实一份代码都没错。查的时候机器上同时挂着 4190/4246/4247 各两个孤儿。
+    """
+    before = pids_on_port(port)
+    for pid in before:
+        if pid == os.getpid():
+            continue
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, text=True)
+        else:
+            try:
+                os.kill(pid, 9)
+            except OSError:
+                pass
+    end = time.time() + timeout
+    while time.time() < end and not port_is_free(port):
+        time.sleep(0.2)
+    return sorted(before)
 
 
 def pick_port(preferred: int | None = None, span: int = 40) -> int:

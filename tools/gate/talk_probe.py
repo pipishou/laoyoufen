@@ -16,7 +16,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
-from probe_env import LOOPBACK, pw_url
+from probe_env import LOOPBACK, kill_port, pw_url
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "game" / "data" / "evidence" / "a12"
@@ -66,6 +66,11 @@ def wait_port(proc, port, timeout=40.0):
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
+    # 批 BW′：先清掉占着端口的旧 preview。`proc.terminate()` 只收 npx 包装，
+    # 下面真正 LISTENING 的 node 会活下来 ⇒ 下一次探针验的是上一份 dist。
+    stale = kill_port(PORT)
+    if stale:
+        print(f"[talk] 清掉占着 {PORT} 的旧进程 {stale}")
     proc = subprocess.Popen(
         ["npx.cmd", "vite", "preview", "--port", str(PORT), "--strictPort", "--host", LOOPBACK],
         cwd=str(ROOT / "game"),
@@ -153,6 +158,7 @@ def main() -> int:
             proc.wait(timeout=8)
         except Exception:
             proc.kill()
+        kill_port(PORT)
 
     ok = all(s["ok"] for s in steps) and not errors
     report = {"ok": ok, "steps": steps, "console_errors": errors}

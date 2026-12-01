@@ -1,0 +1,258 @@
+{
+ "url": "http://localhost:4246/",
+ "detail": {
+  "url": "http://localhost:4246/",
+  "manifest": {
+   "display": "standalone",
+   "orientation": "any",
+   "start_url": "./",
+   "scope": "./",
+   "id": "/laoyoufen/"
+  },
+  "sw_script": {
+   "status": 200,
+   "ct": "text/javascript",
+   "len": 2836
+  },
+  "sw": {
+   "supported": true,
+   "hasReg": true,
+   "scope": "http://localhost:4246/",
+   "active": "activated",
+   "controller": true
+  },
+  "cache": {
+   "keys": [
+    "laoyoufen-v1"
+   ],
+   "mine": [
+    "laoyoufen-v1"
+   ],
+   "count": 9,
+   "shell": 4,
+   "assets": 3,
+   "sample": [
+    "http://localhost:4246/index.html",
+    "http://localhost:4246/icons/icon-192.png",
+    "http://localhost:4246/icons/icon-512.png",
+    "http://localhost:4246/manifest.json",
+    "http://localhost:4246/sw.js",
+    "http://localhost:4246/"
+   ]
+  },
+  "gesture": {
+   "stagePrevented": true,
+   "inputPrevented": false,
+   "gesturePrevented": true,
+   "touchAction": "manipulation",
+   "userSelect": "none"
+  },
+  "css": {
+   "safeVars": [
+    [
+     "--safe-top",
+     "0px"
+    ],
+    [
+     "--safe-right",
+     "0px"
+    ],
+    [
+     "--safe-bottom",
+     "0px"
+    ],
+    [
+     "--safe-left",
+     "0px"
+    ]
+   ],
+   "bodyPad": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "viewportMeta": "width=device-width,initial-scale=1,viewport-fit=cover",
+   "sheetHrefs": [
+    "http://localhost:4246/assets/index-MERauPu9.css"
+   ],
+   "coarseBlocks": 2,
+   "coarseHasCallout": true,
+   "coarseHasTouchAction": true,
+   "cssLen": 72726
+  },
+  "geometry": {
+   "stage": "portrait",
+   "stageW": 576,
+   "stageH": 1246,
+   "rect": {
+    "x": -0.0048065185546875,
+    "y": 0.16668701171875,
+    "w": 390.0096435546875,
+    "h": 843.6666259765625,
+    "right": 390.0048370361328,
+    "bottom": 843.8333129882812
+   },
+   "vw": 390,
+   "vh": 844,
+   "hscroll": 0,
+   "vscroll": 0,
+   "canvas": {
+    "cssW": 390.0096435546875,
+    "cssH": 292.5072021484375,
+    "bufW": 512,
+    "bufH": 384,
+    "imageRendering": "pixelated"
+   },
+   "textCount": 540
+  },
+  "wechat": {
+   "sw": false,
+   "stage": "portrait",
+   "text": 575,
+   "errors": []
+  },
+  "desktop": {
+   "stage": "landscape",
+   "stageW": 1024,
+   "errors": []
+  }
+ },
+ "results": [
+  {
+   "name": "manifest_orientation_any",
+   "ok": true,
+   "note": "orientation=any"
+  },
+  {
+   "name": "manifest_display_ok",
+   "ok": true,
+   "note": "display=standalone"
+  },
+  {
+   "name": "sw_script_reachable",
+   "ok": true,
+   "note": "200 · text/javascript"
+  },
+  {
+   "name": "sw_guards_api",
+   "ok": true,
+   "note": "sw.js 里有 /laoyou-api/ 直通分支（接口不进缓存）"
+  },
+  {
+   "name": "sw_supported",
+   "ok": true,
+   "note": "navigator.serviceWorker 存在（安全上下文）"
+  },
+  {
+   "name": "sw_registered",
+   "ok": true,
+   "note": "scope=http://localhost:4246/"
+  },
+  {
+   "name": "sw_activated",
+   "ok": true,
+   "note": "state=activated"
+  },
+  {
+   "name": "sw_controls_page",
+   "ok": true,
+   "note": "已接管当前页面（clients.claim 或二次加载）"
+  },
+  {
+   "name": "sw_precached_shell",
+   "ok": true,
+   "note": "外壳 4 个：['index.html', 'icon-192.png', 'icon-512.png', 'manifest.json']"
+  },
+  {
+   "name": "sw_caches_assets",
+   "ok": true,
+   "note": "assets 3 个（带 hash ⇒ 可永久缓存）"
+  },
+  {
+   "name": "sw_no_api_in_cache",
+   "ok": true,
+   "note": "缓存 9 条里没有接口请求"
+  },
+  {
+   "name": "offline_shell_boots",
+   "ok": true,
+   "note": "断网重载后可见文字 540 字、stage=portrait"
+  },
+  {
+   "name": "coarse_callout_none",
+   "ok": true,
+   "note": "@media(pointer:coarse) 块 2 个、含 -webkit-touch-callout:none=True（Chromium 的 CSSOM 会丢掉这条不认识的属性，所以查产物原文；iOS 靠它）"
+  },
+  {
+   "name": "coarse_touch_action",
+   "ok": true,
+   "note": "body touch-action=manipulation"
+  },
+  {
+   "name": "contextmenu_blocked_on_stage",
+   "ok": true,
+   "note": "#stage 上的 contextmenu 被 preventDefault"
+  },
+  {
+   "name": "contextmenu_allowed_in_input",
+   "ok": true,
+   "note": "输入框上的 contextmenu 没被拦（长按粘贴店名是刚需）"
+  },
+  {
+   "name": "gesturestart_blocked",
+   "ok": true,
+   "note": "iOS 双指缩放被拦"
+  },
+  {
+   "name": "viewport_meta_cover",
+   "ok": true,
+   "note": "width=device-width,initial-scale=1,viewport-fit=cover"
+  },
+  {
+   "name": "safe_area_declared",
+   "ok": true,
+   "note": "四个 --safe-* 都有声明：--safe-top=0px · --safe-right=0px · --safe-bottom=0px · --safe-left=0px；无刘海时 body padding 解析 0px"
+  },
+  {
+   "name": "stage_portrait_fits",
+   "ok": true,
+   "note": "stage=portrait 576×1246 落屏 390.0×843.7 占屏 100.0%"
+  },
+  {
+   "name": "no_overflow",
+   "ok": true,
+   "note": "横向溢出 0px、纵向 0px"
+  },
+  {
+   "name": "canvas_pixelated",
+   "ok": true,
+   "note": "image-rendering=pixelated · 缓冲 512×384 → CSS 390.0×292.5"
+  },
+  {
+   "name": "no_pageerror_iphone",
+   "ok": true,
+   "note": "pageerror 0 条"
+  },
+  {
+   "name": "wechat_without_sw_boots",
+   "ok": true,
+   "note": "`navigator.serviceWorker` 抹掉后：stage=portrait、可见文字 575 字、pageerror 0 条"
+  },
+  {
+   "name": "wechat_portrait_stage",
+   "ok": true,
+   "note": "微信 UA 下 stage=portrait"
+  },
+  {
+   "name": "desktop_regression",
+   "ok": true,
+   "note": "1440×900：stage=landscape 1024 宽、pageerror 0 条"
+  },
+  {
+   "name": "discriminative_offline_needs_sw",
+   "ok": true,
+   "note": "拦掉 sw.js 后：注册=False、断网重载可见文字 0 字（<40 ⇒ 证明 offline_shell_boots 是 SW 挣来的，不是恒真）"
+  }
+ ]
+}

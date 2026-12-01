@@ -49,6 +49,10 @@ body {
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior: none;
+    /* iOS 长按弹「存储图像 / 拷贝」（批 BW′）：`user-select` 挡不住图片与 canvas，
+       必须显式写 `-webkit-touch-callout`。`contextmenu` 的 JS 兜底在 src/pwa.ts，
+       两处配合：输入框与建店屏由那边放行（老板要给店起名字，长按粘贴是刚需）。 */
+    -webkit-touch-callout: none;
   }
 
   /* 触摸热区（P550）。分两类处理，因为坐标系不同：

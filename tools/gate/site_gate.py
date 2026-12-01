@@ -292,6 +292,14 @@ def check_manifest(base: str) -> list[tuple[str, bool, str]]:
         ok4 = mid.startswith("/")
         out.append(("manifest_id", ok4, f"id={mid or '(未写，Chrome 回落到 start_url)'}" + ("" if ok4 else "（相对写法会落到 /）")))
 
+        # ---- ⑤ orientation 必须是 any（批 BW′，P601） ----
+        # 原来写 `landscape`：竖屏手机装成应用后会被**锁成横屏**，与 BS′ 的竖版舞台
+        # 直接矛盾（竖着拿手机，画面被转 90°）。`orientation` 是安装**之后**生效的，
+        # 所以在浏览器里怎么看都发现不了，只有查 manifest 原文。
+        ori = str(m.get("orientation") or "(未写=any)")
+        ok5 = ori in ("any", "(未写=any)")
+        out.append(("manifest_orientation", ok5, f"orientation={ori}" + ("" if ok5 else "（装成应用后会把竖屏手机锁成横屏）")))
+
     for name in ICONS:
         c, b, h, _ = run(f"{base}/laoyoufen/icons/{name}")
         ct = h.get("content-type", "")
@@ -380,6 +388,17 @@ def check_https(host: str = HTTPS_NAME) -> list[tuple[str, bool, str]]:
     # ⑦ 回归：同机邻居 x7k2beta 没被弄坏（带 -k，只验路由）
     c, _, _, _, err = run_raw(base + "/x7k2beta/", ["-k"])
     out.append(("https_beta_still_ok", c == 200, f"{c}"))
+
+    # ⑧ Service Worker（批 BW′）：200 + js 类型 + **不许被长缓存**
+    # 为什么单列：sw.js 被缓存住，玩家就永远拿不到新版 SW —— 换版要等 24 小时，
+    # 而它是「断网能玩」和「安装横幅」的前提。它落在 `location /laoyoufen/` 里，
+    # 那块本来就有 `add_header cache-control "no-cache"`，这条是防以后有人把它挪进
+    # `location ~ ^/laoyoufen/assets/` 的长缓存正则。
+    c, b, h, _, err = run_raw(base + "/laoyoufen/sw.js")
+    ct = h.get("content-type", "")
+    cache = h.get("cache-control", "")
+    ok = c == 200 and "javascript" in ct.lower() and len(b) > 500 and ("no-cache" in cache or "no-store" in cache)
+    out.append(("https_sw", ok, f"{c} · {ct or '(无 Content-Type)'} · {len(b)} B · {cache or '(无缓存头)'}"))
     return out
 
 
