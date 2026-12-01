@@ -28,6 +28,31 @@ export function isMarketInSeason(def: MarketDef, month: number): boolean {
   return seasonMonthsOf(def).includes(month);
 }
 
+/** 不写 `dayWindow` 就是整月都可能（1–30，与 `state.day` 同口径） */
+const ALL_DAYS: readonly [number, number] = [1, 30];
+
+/** 这条行情在这个月的那几号来（闭区间） */
+export function marketDayWindow(def: MarketDef): readonly [number, number] {
+  return def.dayWindow ?? ALL_DAYS;
+}
+
+/**
+ * 这条行情今天会不会来 —— 月份闸与日子闸**两半都要过**（批 DB′，解 P615）。
+ *
+ * 为什么要有第二半：`payday` 的文案从批次三起就写「每月十号前后」，
+ * 可代码里只有月份闸（全年），于是整月任何一天都可能抽到它 ——
+ * 玩家记不住哪天是发薪日，也没法提前把料备好。`qingming`、`dragonBoat` 同理。
+ *
+ * 只判「这一号在不在窗口里」，**不动池子也不动抽签的盐**：池子一变，
+ * 每一天的下标都会整体错位（连与日子无关的那些天也换行情），
+ * 那样就说不清「四种子为什么变」了。窗口外抽到的那一天，结果是「今天没行情」。
+ */
+export function isMarketOnDay(def: MarketDef, month: number, day: number): boolean {
+  if (!isMarketInSeason(def, month)) return false;
+  const [from, to] = marketDayWindow(def);
+  return day >= from && day <= to;
+}
+
 /**
  * 每条行情能在哪些月份出现（按 id 查）。
  *
@@ -100,13 +125,19 @@ function pickMarketAt(
   let picked = pool[Math.floor(r * pool.length) % pool.length] ?? null;
   if (picked && hedged.has(picked.id)) {
     // 抽中了被买断的那条：从剩下的里再抽一次（换一个盐，免得与原来同一条）
-    const rest = pool.filter((m) => !hedged.has(m.id));
+    const rest = pool.filter((m) => !hedged.has(m.id) && isMarketOnDay(m, month, day));
     if (rest.length === 0) return null;
     const r2 = hashString(`${seed}:market:${month}:${day}:hedge`) / 4294967296;
     picked = rest[Math.floor(r2 * rest.length) % rest.length] ?? null;
   }
+  // 日子闸（批 DB′）：池子与抽签盐都没动，只在最后判「这一号到底来不来」。
+  // 排在趁势之前：那天抽到的是窗口外的行情，今天本来就该没行情 ——
+  // 趁势买的是「本来有行情的那天，摁成这条」，不能把没行情的日子复活。
+  if (picked && !isMarketOnDay(picked, month, day)) return null;
   if (picked && leaned.size > 0) {
-    const wanted = pool.find((m) => leaned.has(m.id));
+    // 趁势买的是「一定来」：可它要是那几天才有的行情（发薪日、清明、端午），
+    // 今天不在它的日子窗口里，就摁不上去 —— 摁上去等于替一个不存在的日子背书。
+    const wanted = pool.find((m) => leaned.has(m.id) && isMarketOnDay(m, month, day));
     if (wanted) picked = wanted;
   }
   return picked;
@@ -134,14 +165,17 @@ export function todayMarket(state: GameState): MarketDef | null {
   let picked = pool[idx] ?? null;
   const hedged = hedgedMarketIds(state);
   if (picked && hedged.has(picked.id)) {
-    const rest = pool.filter((m) => !hedged.has(m.id));
+    const rest = pool.filter((m) => !hedged.has(m.id) && isMarketOnDay(m, state.month, state.day));
     if (rest.length === 0) return null;
     const idx2 = Math.floor(roll(state, "hedge") * rest.length) % rest.length;
     picked = rest[idx2] ?? null;
   }
   const leaned = leanedMarketIds(state);
+  // 日子闸（批 DB′）：同 `pickMarketAt` —— 窗口外抽到，今天就是没行情；
+  // 顺序也照它，闸在趁势之前（不然花钱买的「一定来」会把没行情的日子复活）。
+  if (picked && !isMarketOnDay(picked, state.month, state.day)) return null;
   if (picked && leaned.size > 0) {
-    const wanted = pool.find((m) => leaned.has(m.id));
+    const wanted = pool.find((m) => leaned.has(m.id) && isMarketOnDay(m, state.month, state.day));
     if (wanted) picked = wanted;
   }
   return picked;
@@ -162,7 +196,7 @@ export function pairedMarketOf(state: GameState): MarketDef | null {
   const m = marketOf(state);
   if (!m || !m.pair) return null;
   const def = MARKET_BY_ID.get(m.pair);
-  if (!def || !isMarketInSeason(def, state.month)) return null;
+  if (!def || !isMarketOnDay(def, state.month, state.day)) return null;
   return def;
 }
 
@@ -185,7 +219,7 @@ export function tomorrowPairOf(state: GameState): MarketDef | null {
   const m = tomorrowMarketOf(state);
   if (!m || !m.pair) return null;
   const def = MARKET_BY_ID.get(m.pair);
-  if (!def || !isMarketInSeason(def, month)) return null;
+  if (!def || !isMarketOnDay(def, month, day > 30 ? 1 : day)) return null;
   return def;
 }
 

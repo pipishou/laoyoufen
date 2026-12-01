@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "name": "three_windowed_markets",
+      "ok": true,
+      "note": "带 dayWindow 的：qingming=[1, 8]、dragonBoat=[1, 10]、payday=[9, 11]"
+    },
+    {
+      "name": "thirteen_plain",
+      "ok": true,
+      "note": "不带日子闸的 13 条"
+    },
+    {
+      "name": "window_outside_zero",
+      "ok": true,
+      "note": "qingming: 窗口内 2 次 / 窗口外 0 次；dragonBoat: 窗口内 4 次 / 窗口外 0 次；payday: 窗口内 7 次 / 窗口外 0 次（4 个种子合计 461 天有行情）"
+    },
+    {
+      "name": "window_inside_hit",
+      "ok": true,
+      "note": "qingming 2、dragonBoat 4、payday 7"
+    },
+    {
+      "name": "gate_deterministic",
+      "ok": true,
+      "note": "3 条 × 12 月 × 30 天逐格对账，错 0 格"
+    },
+    {
+      "name": "year_cross",
+      "ok": true,
+      "note": "12 月 10 号 true · 1 月 10 号 true · 12 月 1 号 false（没有 month%12 掉天）"
+    },
+    {
+      "name": "copy_days_match",
+      "ok": true,
+      "note": "三条 when 的日子集合 === dayWindow"
+    },
+    {
+      "name": "copy_months_match",
+      "ok": true,
+      "note": "月份写法仍然对得上（十号不是十月）"
+    },
+    {
+      "name": "plain_markets_unchanged",
+      "ok": true,
+      "note": "闸开/闸关两次扫描，13 条非日子行情命中次数逐条相同"
+    },
+    {
+      "name": "red_proof_gate_off",
+      "ok": true,
+      "note": "闸关掉后，三条行情在窗口外共命中 60 次"
+    },
+    {
+      "name": "red_proof_window_widened",
+      "ok": true,
+      "note": "清明窗口改成整月后，4 月 9–30 号命中 7 次"
+    },
+    {
+      "name": "effects_untouched",
+      "ok": true,
+      "note": "三条的乘数与批前一致"
+    },
+    {
+      "name": "sim_uses_day_gate",
+      "ok": true,
+      "note": "sim/market.ts 里 isMarketOnDay( 出现 9 次（抽签 2 + 配对 2）"
+    },
+    {
+      "name": "p627_gap_recorded",
+      "ok": true,
+      "note": "绝对月 0（一月）能进池的行情 0 条；sim/market.ts 里 calendarMonthOf( 出现 0 次 —— 本批不修，记 P627"
+    }
+  ],
+  "windowed": {
+    "qingming": [
+      1,
+      8
+    ],
+    "dragonBoat": [
+      1,
+      10
+    ],
+    "payday": [
+      9,
+      11
+    ]
+  },
+  "hits": {
+    "qingming": {
+      "in": 2,
+      "out": 0
+    },
+    "dragonBoat": {
+      "in": 4,
+      "out": 0
+    },
+    "payday": {
+      "in": 7,
+      "out": 0
+    }
+  },
+  "plain_before": {
+    "payday": 55,
+    "waterCut": 62,
+    "roadWork": 72,
+    "porkUp": 69,
+    "coldSnap": 10,
+    "marketRush": 65,
+    "inspection": 61,
+    "gasUp": 54,
+    "huiNanTian": 9,
+    "schoolOpen": 8,
+    "qingming": 9,
+    "dragonBoat": 9,
+    "heat": 11,
+    "storm": 13,
+    "summerBreak": 11,
+    "expoSeason": 3
+  },
+  "plain_after": {
+    "waterCut": 62,
+    "roadWork": 72,
+    "porkUp": 69,
+    "coldSnap": 10,
+    "marketRush": 65,
+    "inspection": 61,
+    "gasUp": 54,
+    "huiNanTian": 9,
+    "schoolOpen": 8,
+    "qingming": 2,
+    "dragonBoat": 4,
+    "heat": 11,
+    "storm": 13,
+    "summerBreak": 11,
+    "payday": 7,
+    "expoSeason": 3
+  },
+  "seeds": [
+    "db-1",
+    "db-2",
+    "db-3",
+    "db-4"
+  ]
+}

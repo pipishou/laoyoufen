@@ -6,10 +6,13 @@ import {
   MARKET_TOTAL,
   SEASON,
   isMarketInSeason,
+  isMarketOnDay,
   marketAttractMult,
   marketById as marketByIdSim,
   marketCostFactor,
+  marketDayWindow,
   marketOf,
+  marketOnDay,
   marketPatienceMult,
   marketSummary,
   marketTotals,
@@ -259,5 +262,112 @@ describe("季节闸（批 BZ′ / P601 更正后）", () => {
     // 漂过的那一条单独钉死
     expect(MARKET_BY_ID.get("schoolOpen")!.when).toContain("三月");
     expect(MARKET_BY_ID.get("schoolOpen")!.when).toContain("九月");
+  });
+});
+
+/**
+ * 日子闸（批 DB′，解 P615）。
+ *
+ * 这一组钉的是「哪天来」，**不是**「倍率多少」：改窗口不许顺手改乘数。
+ * 扫全量时用 `marketOnDay(state, month, day)` 而不是 `marketOf(at(month, day))`：
+ * 前者接受显式的自然月参数，后者要经过 `state.month`（0–35 的绝对月）——
+ * 那个换算在本批之前就有问题（记在 P627），不该混进日子闸的判据里。
+ */
+describe("日子闸（批 DB′ / P615）", () => {
+  /** 12 个自然月 × 30 天，用 `marketOnDay` 逐日问一次 */
+  function scanDays(seed: string): Array<{ month: number; day: number; id: string }> {
+    const s = at(1, 1, seed);
+    const out: Array<{ month: number; day: number; id: string }> = [];
+    for (let month = 1; month <= 12; month++) {
+      for (let day = 1; day <= 30; day++) {
+        const m = marketOnDay(s, month, day);
+        if (m) out.push({ month, day, id: m.id });
+      }
+    }
+    return out;
+  }
+
+  const windowOf = (id: string): readonly [number, number] => marketDayWindow(MARKET_BY_ID.get(id)!);
+
+  it("三条行情有自己的日子窗口，其余十三条没有", () => {
+    const windowed = MARKETS.filter((m) => m.dayWindow);
+    expect(windowed.map((m) => m.id).sort()).toEqual(["dragonBoat", "payday", "qingming"]);
+    expect(windowOf("payday")).toEqual([9, 11]);
+    expect(windowOf("qingming")).toEqual([1, 8]);
+    expect(windowOf("dragonBoat")).toEqual([1, 10]);
+    for (const m of MARKETS) {
+      if (!m.dayWindow) continue;
+      const [from, to] = m.dayWindow;
+      expect(from).toBeGreaterThanOrEqual(1);
+      expect(to).toBeLessThanOrEqual(30);
+      expect(from).toBeLessThanOrEqual(to);
+    }
+    // 不写就是整月（1–30）
+    expect(marketDayWindow(MARKET_BY_ID.get("storm")!)).toEqual([1, 30]);
+  });
+
+  it("窗口内每一天闸都放行，窗口外每一天都拦住（12 个月 × 30 天全量）", () => {
+    for (const id of ["payday", "qingming", "dragonBoat"]) {
+      const def = MARKET_BY_ID.get(id)!;
+      const [from, to] = windowOf(id);
+      let inside = 0;
+      let outside = 0;
+      for (let month = 1; month <= 12; month++) {
+        for (let day = 1; day <= 30; day++) {
+          const ok = isMarketOnDay(def, month, day);
+          const wantIn = isMarketInSeason(def, month) && day >= from && day <= to;
+          expect({ id, month, day, ok }).toEqual({ id, month, day, ok: wantIn });
+          if (ok) inside += 1;
+          else outside += 1;
+        }
+      }
+      expect(inside).toBeGreaterThan(0);
+      expect(outside).toBeGreaterThan(0);
+    }
+  });
+
+  it("窗口外一次都不出现、窗口内确实会出现（4 个种子 × 12 月 × 30 天）", () => {
+    const hits: Record<string, number> = { payday: 0, qingming: 0, dragonBoat: 0 };
+    let outOfWindow = 0;
+    for (const seed of ["db-1", "db-2", "db-3", "db-4"]) {
+      for (const h of scanDays(seed)) {
+        const def = MARKET_BY_ID.get(h.id)!;
+        if (!def.dayWindow) continue;
+        hits[h.id] = (hits[h.id] ?? 0) + 1;
+        if (!isMarketOnDay(def, h.month, h.day)) outOfWindow += 1;
+      }
+    }
+    expect(outOfWindow).toBe(0);
+    for (const id of ["payday", "qingming", "dragonBoat"]) expect({ id, hits: hits[id] > 0 }).toEqual({ id, hits: true });
+  });
+
+  it("跨年不掉天：十二月十号与一月十号都是发薪日", () => {
+    const pay = MARKET_BY_ID.get("payday")!;
+    expect(isMarketOnDay(pay, 12, 10)).toBe(true);
+    expect(isMarketOnDay(pay, 1, 10)).toBe(true);
+    expect(isMarketOnDay(pay, 12, 1)).toBe(false);
+    // 合成一条跨年季节的行情：月份 [12,1,2]、日子 5–7，三个月都要认
+    const fake = { ...pay, months: [12, 1, 2] as const, dayWindow: [5, 7] as const };
+    for (const month of [12, 1, 2]) {
+      expect(isMarketOnDay(fake, month, 6)).toBe(true);
+      expect(isMarketOnDay(fake, month, 4)).toBe(false);
+    }
+    expect(isMarketOnDay(fake, 3, 6)).toBe(false);
+  });
+
+  it("配对那条也要过日子闸：配上的日子一定在它自己的窗口里", () => {
+    let pairs = 0;
+    for (const seed of ["pair-db-1", "pair-db-2"]) {
+      for (let month = 1; month <= 11; month++) {
+        for (let day = 1; day <= 30; day++) {
+          const s = at(month, day, `${seed}-${month}-${day}`);
+          const pair = pairedMarketOf(s);
+          if (!pair) continue;
+          pairs += 1;
+          expect({ id: pair.id, ok: isMarketOnDay(pair, month, day) }).toEqual({ id: pair.id, ok: true });
+        }
+      }
+    }
+    expect(pairs).toBeGreaterThan(0);
   });
 });

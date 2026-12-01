@@ -105,13 +105,24 @@ describe("批 BD′：买一段好行情（第四类门路）", () => {
     expect(leanedMarketIds(s).has("payday")).toBe(true);
     expect(leanedMarketIds(s).has("marketRush")).toBe(false);
 
+    // 批 DB′（解 P615）之后「发薪日」只在每月九到十一号，所以这里要分两半核：
+    // ① 摁上去的日子必须落在窗口里（窗口外摁不上去 —— 替不存在的日子背书）；
+    // ② 窗口外那天要是本来有行情，来的只能是别的行情，绝不能是发薪日。
+    let lifted = 0;
     let wrong = 0;
-    for (let d = 1; d <= 30; d++) {
-      setDay(s, 6, d);
-      const m = marketOf(s);
-      if (m && m.id !== "payday") wrong += 1;
+    for (let month = 0; month < 12; month++) {
+      for (let d = 1; d <= 30; d++) {
+        setDay(s, month, d);
+        const m = marketOf(s);
+        if (!m) continue;
+        if (m.id === "payday") {
+          lifted += 1;
+          if (d < 9 || d > 11) wrong += 1;
+        }
+      }
     }
     expect(wrong).toBe(0);
+    expect(lifted, "十二个月里总得有一天被摁成发薪日").toBeGreaterThan(0);
   });
 
   it("到点那天打烊单报一句，说的是「那条好行情一定来」", () => {
