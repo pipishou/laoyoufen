@@ -1,7 +1,7 @@
 {
   "url": "http://localhost:4246/",
-  "passed": 57,
-  "total": 57,
+  "passed": 59,
+  "total": 59,
   "checks": [
     {
       "name": "css_no_literal_px",
@@ -41,7 +41,7 @@
     {
       "name": "tablet-landscape_has_text",
       "ok": true,
-      "note": "可见文字 126 处"
+      "note": "可见文字 127 处"
     },
     {
       "name": "tablet-landscape_min_font",
@@ -81,7 +81,7 @@
     {
       "name": "tablet-portrait_has_text",
       "ok": true,
-      "note": "可见文字 124 处"
+      "note": "可见文字 128 处"
     },
     {
       "name": "tablet-portrait_min_font",
@@ -121,7 +121,7 @@
     {
       "name": "desktop_has_text",
       "ok": true,
-      "note": "可见文字 128 处"
+      "note": "可见文字 130 处"
     },
     {
       "name": "desktop_min_font",
@@ -161,12 +161,12 @@
     {
       "name": "phone-landscape-wide_has_text",
       "ok": true,
-      "note": "可见文字 136 处"
+      "note": "可见文字 119 处"
     },
     {
       "name": "phone-landscape-wide_min_font",
       "ok": true,
-      "note": "最小 10.16 落屏像素（门槛 9.5）· 档数 4"
+      "note": "最小 10.16 落屏像素（门槛 9.5）· 档数 3"
     },
     {
       "name": "phone-landscape-wide_no_orphan_small",
@@ -182,6 +182,11 @@
       "name": "phone-landscape-wide_no_hscroll",
       "ok": true,
       "note": "横向溢出 0px"
+    },
+    {
+      "name": "phone-landscape-wide_collapsed_units_readable",
+      "ok": true,
+      "note": "只剩单位字的容器 #topbar .date=0/可见 10.16, #topbar .prefsbtn=0/可见 10.16, #topbar .audio=0/可见 10.16"
     },
     {
       "name": "phone-landscape-wide_topbar_fits",
@@ -201,12 +206,12 @@
     {
       "name": "phone-landscape_has_text",
       "ok": true,
-      "note": "可见文字 134 处"
+      "note": "可见文字 117 处"
     },
     {
       "name": "phone-landscape_min_font",
       "ok": true,
-      "note": "最小 9.77 落屏像素（门槛 9.5）· 档数 4"
+      "note": "最小 9.77 落屏像素（门槛 9.5）· 档数 3"
     },
     {
       "name": "phone-landscape_no_orphan_small",
@@ -222,6 +227,11 @@
       "name": "phone-landscape_no_hscroll",
       "ok": true,
       "note": "横向溢出 0px"
+    },
+    {
+      "name": "phone-landscape_collapsed_units_readable",
+      "ok": true,
+      "note": "只剩单位字的容器 #topbar .date=0/可见 9.77, #topbar .prefsbtn=0/可见 9.77, #topbar .audio=0/可见 9.77"
     },
     {
       "name": "phone-landscape_topbar_fits",
@@ -241,7 +251,7 @@
     {
       "name": "phone-portrait_has_text",
       "ok": true,
-      "note": "可见文字 105 处"
+      "note": "可见文字 104 处"
     },
     {
       "name": "phone-portrait_min_font",
@@ -276,7 +286,7 @@
     {
       "name": "steps_used_4plus",
       "ok": true,
-      "note": "各档实际用到的字号档数 [('tablet-landscape', 4), ('tablet-portrait', 4), ('desktop', 4), ('phone-landscape-wide', 4), ('phone-landscape', 4), ('phone-portrait', 3)]（非竖屏要求 ≥4，竖屏 ≥3）"
+      "note": "各档实际用到的字号档数 [('tablet-landscape', 4), ('tablet-portrait', 4), ('desktop', 4), ('phone-landscape-wide', 3), ('phone-landscape', 3), ('phone-portrait', 3)]（非竖屏要求 ≥4，竖屏 ≥3）"
     },
     {
       "name": "discriminative_broken_floor",

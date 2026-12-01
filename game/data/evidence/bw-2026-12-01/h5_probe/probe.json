@@ -74,12 +74,12 @@
    ],
    "viewportMeta": "width=device-width,initial-scale=1,viewport-fit=cover",
    "sheetHrefs": [
-    "http://localhost:4246/assets/index-BM4aomEf.css"
+    "http://localhost:4246/assets/index-DU8jtXZM.css"
    ],
    "coarseBlocks": 2,
    "coarseHasCallout": true,
    "coarseHasTouchAction": true,
-   "cssLen": 73148
+   "cssLen": 74103
   },
   "geometry": {
    "stage": "portrait",
@@ -104,7 +104,7 @@
     "bufH": 384,
     "imageRendering": "pixelated"
    },
-   "textCount": 552
+   "textCount": 505
   },
   "layout": {
    "k": 1.477,
@@ -119,7 +119,7 @@
     {
      "sel": "#cook",
      "ch": 118,
-     "sh": 208,
+     "sh": 177,
      "oy": "auto",
      "scrollable": true
     },
@@ -133,7 +133,7 @@
     {
      "sel": "#right",
      "ch": 162,
-     "sh": 233,
+     "sh": 217,
      "oy": "auto",
      "scrollable": true
     },
@@ -262,7 +262,7 @@
   {
    "name": "offline_shell_boots",
    "ok": true,
-   "note": "断网重载后可见文字 507 字、stage=portrait"
+   "note": "断网重载后可见文字 505 字、stage=portrait"
   },
   {
    "name": "coarse_callout_none",

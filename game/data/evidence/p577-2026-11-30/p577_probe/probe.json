@@ -138,11 +138,11 @@
       "more_drawer_box": "抽屉 {'w': 560, 'h': 289, 'y': 595}",
       "more_aria_sync": "aria-expanded='true'",
       "more_closes": "再点一次 body.pd-more=False",
-      "font_floor_14": "共 60 处文字，0 处 <14 真实像素",
+      "font_floor_14": "共 65 处文字，0 处 <14 真实像素",
       "tray_scrollable": "scrollW=1992 clientW=542 max=1450",
       "tray_scroll_hint": "标题右侧提示='\"左右滑 →\"'",
       "tray_scrollbar_visible": "scrollbar-width=thin",
-      "cust_can_see_rows": "列表里 1 位，块内完整可见 1 位（块高 40 舞台像素，一行 25）",
+      "cust_can_see_rows": "列表里 2 位，块内完整可见 2 位（块高 77 舞台像素，一行 25）",
       "cust_scrollable": "整块可滚=True 列表可滚=False",
       "focus_ring_walk": "按 Tab 走了 38 步，有环 38，没环 0",
       "667x375_stage_kind": "kind='landscape'",
@@ -684,7 +684,7 @@
       "btnVisible": true
     },
     "fonts": {
-      "total": 60,
+      "total": 65,
       "badCount": 0,
       "bad": [],
       "inv": "1.5360"
@@ -699,9 +699,9 @@
       "hintRendered": true
     },
     "cust": {
-      "rows": 1,
-      "visRows": 1,
-      "listH": 40,
+      "rows": 2,
+      "visRows": 2,
+      "listH": 77,
       "rowH": 25,
       "scrollable": true,
       "listScroll": false
@@ -903,11 +903,11 @@
           "visible": true,
           "rect": {
             "w": 190,
-            "h": 170,
+            "h": 227,
             "x": 584,
             "y": 64,
             "sw": 223,
-            "sh": 199,
+            "sh": 266,
             "sx": 804,
             "sy": 75
           }
@@ -954,7 +954,7 @@
       },
       "six": {
         "pill": {
-          "w": 148,
+          "w": 144,
           "h": 67,
           "sh": 79
         },
