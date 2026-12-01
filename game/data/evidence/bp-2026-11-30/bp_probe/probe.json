@@ -130,12 +130,12 @@
     },
     "notes": {
       "enter_pill_opens": "prep → open",
-      "portrait_tap44_pill": "146x84",
+      "portrait_tap44_pill": "146x44",
       "portrait_tap44_prefsbtn": "73x44",
       "portrait_tap44_audio": "73x44",
       "portrait_tap44_spd": "44x44",
       "portrait_tap44_chip": "50x44",
-      "portrait_tap44_btn": "7x44",
+      "portrait_tap44_btn": "59x44",
       "portrait_mode_off": "mode='off'",
       "portrait_no_dock": "exists=False",
       "portrait_stage_scale": "--stage-scale='0.6510'",
@@ -242,8 +242,8 @@
       "six": {
         "pill": {
           "w": 146,
-          "h": 84,
-          "text": "● 营业中 · 06:0"
+          "h": 44,
+          "text": "● 营业中 06:00"
         },
         "prefsbtn": {
           "w": 73,
@@ -266,7 +266,7 @@
           "text": "酸笋"
         },
         "btn": {
-          "w": 7,
+          "w": 59,
           "h": 44,
           "text": "配方"
         }
@@ -327,7 +327,7 @@
       "stageScale": "0.6510"
     },
     "portrait_six": {
-      "pill": 84,
+      "pill": 44,
       "prefsbtn": 44,
       "audio": 44,
       "spd": 44,

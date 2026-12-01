@@ -125,6 +125,75 @@ CSS_TEXT = """async (hrefs) => {
   return out.join('\\n');
 }"""
 
+# 竖屏布局：每块「自己装不装得下内容」+ 栏内兄弟不许压 + 页签点得中（批 BW′，解 P613）。
+# 390x844 实测过的四个原样：顶栏 scrollHeight 230 > clientHeight 210（胶囊被切）、
+# `.stat` 与 `.pill` 相交 2621 舞台像素²、六枚页签各只剩 13.8 舞台像素宽、
+# 现炒/这一碗/候餐/浇头四块内容 177/175/217/113 全被 overflow:hidden 切掉。
+LAYOUT = """() => {
+  const stage = document.getElementById('stage');
+  const sr = stage.getBoundingClientRect();
+  const k = (parseFloat(getComputedStyle(stage).width) || 1) / (sr.width || 1);
+  const box = (el) => {
+    const r = el.getBoundingClientRect();
+    return {x: (r.left - sr.left) * k, y: (r.top - sr.top) * k,
+            w: r.width * k, h: r.height * k,
+            x2: (r.right - sr.left) * k, y2: (r.bottom - sr.top) * k};
+  };
+  const vis = (el) => {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return r.width > 1 && r.height > 1 && s.visibility !== 'hidden'
+      && s.display !== 'none' && +s.opacity > 0.05;
+  };
+  const inter = (a, b) => {
+    const w = Math.min(a.x2, b.x2) - Math.max(a.x, b.x);
+    const h = Math.min(a.y2, b.y2) - Math.max(a.y, b.y);
+    return w > 1 && h > 1 ? w * h : 0;
+  };
+  const clipOf = (sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return null;
+    const s = getComputedStyle(el);
+    return {sel, ch: el.clientHeight, sh: el.scrollHeight,
+            oy: s.overflowY,
+            scrollable: s.overflowY === 'auto' || s.overflowY === 'scroll'};
+  };
+  const pairs = [];
+  for (const sel of ['#topbar', '#bottombar']) {
+    const el = document.querySelector(sel);
+    if (!el) continue;
+    const kids = [...el.children].filter(vis).map((c) => ({
+      tag: c.tagName.toLowerCase() + (c.className ? '.' + String(c.className).split(' ')[0] : ''),
+      r: box(c),
+    }));
+    for (let i = 0; i < kids.length; i++) {
+      for (let j = i + 1; j < kids.length; j++) {
+        const a = inter(kids[i].r, kids[j].r);
+        if (a > 40) pairs.push({where: sel, a: kids[i].tag, b: kids[j].tag, area: Math.round(a)});
+      }
+    }
+  }
+  const tabs = [...document.querySelectorAll('#bottombar .btn')].filter(vis).map((b) => {
+    const r = box(b);
+    return {txt: (b.textContent || '').trim().slice(0, 6), w: +r.w.toFixed(1), h: +r.h.toFixed(1)};
+  });
+  const g = document.querySelector('.guide');
+  const guide = g && vis(g) ? box(g) : null;
+  const top = document.querySelector('#topbar');
+  const bot = document.querySelector('#bottombar');
+  return {
+    k: +k.toFixed(3),
+    clips: ['#topbar', '#cook', '#float', '#right', '#tray', '#bottombar']
+      .map(clipOf).filter(Boolean),
+    pairs,
+    tabs,
+    guide: guide ? {y: +guide.y.toFixed(1), h: +guide.h.toFixed(1)} : null,
+    guideHitsBars: guide
+      ? Math.round(inter(guide, box(top)) + inter(guide, box(bot)))
+      : 0,
+  };
+}"""
+
 # 舞台/canvas 几何
 GEOMETRY = """() => {
   const stage = document.getElementById('stage');
@@ -317,6 +386,32 @@ def main() -> int:
            f"{gm['rect']['w']:.1f}×{gm['rect']['h']:.1f} 占屏 {area * 100:.1f}%")
         ok("no_overflow", gm["hscroll"] <= 1 and gm["vscroll"] <= 1,
            f"横向溢出 {gm['hscroll']}px、纵向 {gm['vscroll']}px")
+        lay = page.evaluate(LAYOUT)
+        detail["layout"] = lay
+        bar = {c["sel"]: c for c in lay["clips"]}
+        top = bar["#topbar"]
+        ok("topbar_fits_content", top["sh"] <= top["ch"] + 4,
+           f"#topbar 内容 {top['sh']} / 可视 {top['ch']} 舞台像素"
+           f"（差 {top['sh'] - top['ch']}）—— 溢出就是招牌行往上、胶囊往下被切")
+        bad = [p for p in lay["pairs"] if p["where"] == "#topbar"]
+        ok("topbar_no_overlap", not bad,
+           "顶栏内兄弟无相交" if not bad else
+           "相交：" + " · ".join(f"{p['a']}×{p['b']} {p['area']}px²" for p in bad[:3]))
+        tabs = lay["tabs"]
+        small = [t for t in tabs if t["w"] < 72 or t["h"] < 60]
+        ok("bottombar_tabs_usable", len(tabs) >= 6 and not small,
+           f"{len(tabs)} 枚页签，最窄 {min((t['w'] for t in tabs), default=0):.1f} 舞台像素"
+           f"（要 ≥72，44 真实像素）、最矮 {min((t['h'] for t in tabs), default=0):.1f}（要 ≥60）"
+           + ("" if not small else "；不合格：" + "、".join(f"{t['txt']} {t['w']}×{t['h']}" for t in small[:3])))
+        cut = [c for c in lay["clips"]
+               if c["sel"] in ("#cook", "#float", "#right", "#tray")
+               and c["sh"] > c["ch"] + 4 and not c["scrollable"]]
+        ok("lower_blocks_reachable", not cut,
+           "四块内容都能看全或能滚" if not cut else
+           "切掉且不可滚：" + "、".join(f"{c['sel']} {c['sh']}>{c['ch']} oy={c['oy']}" for c in cut))
+        ok("guide_clear_of_bars", lay["guideHitsBars"] == 0,
+           (f"引导卡 y={lay['guide']['y']} h={lay['guide']['h']}，与顶/底栏相交面积 "
+            f"{lay['guideHitsBars']}px²" if lay["guide"] else "此刻没有引导卡（跳过重合判定）"))
         cv = gm["canvas"] or {}
         ok("canvas_pixelated", cv.get("imageRendering") == "pixelated",
            f"image-rendering={cv.get('imageRendering')} · 缓冲 {cv.get('bufW')}×{cv.get('bufH')}"

@@ -74,12 +74,12 @@
    ],
    "viewportMeta": "width=device-width,initial-scale=1,viewport-fit=cover",
    "sheetHrefs": [
-    "http://localhost:4246/assets/index-MERauPu9.css"
+    "http://localhost:4246/assets/index-CCgzIIMj.css"
    ],
    "coarseBlocks": 2,
    "coarseHasCallout": true,
    "coarseHasTouchAction": true,
-   "cssLen": 72726
+   "cssLen": 73219
   },
   "geometry": {
    "stage": "portrait",
@@ -104,12 +104,97 @@
     "bufH": 384,
     "imageRendering": "pixelated"
    },
-   "textCount": 548
+   "textCount": 532
+  },
+  "layout": {
+   "k": 1.477,
+   "clips": [
+    {
+     "sel": "#topbar",
+     "ch": 221,
+     "sh": 221,
+     "oy": "hidden",
+     "scrollable": false
+    },
+    {
+     "sel": "#cook",
+     "ch": 118,
+     "sh": 208,
+     "oy": "auto",
+     "scrollable": true
+    },
+    {
+     "sel": "#float",
+     "ch": 118,
+     "sh": 175,
+     "oy": "auto",
+     "scrollable": true
+    },
+    {
+     "sel": "#right",
+     "ch": 162,
+     "sh": 198,
+     "oy": "auto",
+     "scrollable": true
+    },
+    {
+     "sel": "#tray",
+     "ch": 100,
+     "sh": 113,
+     "oy": "auto",
+     "scrollable": true
+    },
+    {
+     "sel": "#bottombar",
+     "ch": 189,
+     "sh": 189,
+     "oy": "hidden",
+     "scrollable": false
+    }
+   ],
+   "pairs": [],
+   "tabs": [
+    {
+     "txt": "配方",
+     "w": 90,
+     "h": 65
+    },
+    {
+     "txt": "员工",
+     "w": 90,
+     "h": 65
+    },
+    {
+     "txt": "店铺",
+     "w": 90,
+     "h": 65
+    },
+    {
+     "txt": "比赛",
+     "w": 90,
+     "h": 65
+    },
+    {
+     "txt": "图鉴",
+     "w": 90,
+     "h": 65
+    },
+    {
+     "txt": "账本",
+     "w": 90,
+     "h": 65
+    }
+   ],
+   "guide": {
+    "y": 233.8,
+    "h": 70
+   },
+   "guideHitsBars": 0
   },
   "wechat": {
    "sw": false,
    "stage": "portrait",
-   "text": 550,
+   "text": 536,
    "errors": []
   },
   "desktop": {
@@ -177,7 +262,7 @@
   {
    "name": "offline_shell_boots",
    "ok": true,
-   "note": "断网重载后可见文字 518 字、stage=portrait"
+   "note": "断网重载后可见文字 505 字、stage=portrait"
   },
   {
    "name": "coarse_callout_none",
@@ -225,6 +310,31 @@
    "note": "横向溢出 0px、纵向 0px"
   },
   {
+   "name": "topbar_fits_content",
+   "ok": true,
+   "note": "#topbar 内容 221 / 可视 221 舞台像素（差 0）—— 溢出就是招牌行往上、胶囊往下被切"
+  },
+  {
+   "name": "topbar_no_overlap",
+   "ok": true,
+   "note": "顶栏内兄弟无相交"
+  },
+  {
+   "name": "bottombar_tabs_usable",
+   "ok": true,
+   "note": "6 枚页签，最窄 90.0 舞台像素（要 ≥72，44 真实像素）、最矮 65.0（要 ≥60）"
+  },
+  {
+   "name": "lower_blocks_reachable",
+   "ok": true,
+   "note": "四块内容都能看全或能滚"
+  },
+  {
+   "name": "guide_clear_of_bars",
+   "ok": true,
+   "note": "引导卡 y=233.8 h=70，与顶/底栏相交面积 0px²"
+  },
+  {
    "name": "canvas_pixelated",
    "ok": true,
    "note": "image-rendering=pixelated · 缓冲 512×384 → CSS 390.0×292.5"
@@ -237,7 +347,7 @@
   {
    "name": "wechat_without_sw_boots",
    "ok": true,
-   "note": "`navigator.serviceWorker` 抹掉后：stage=portrait、可见文字 550 字、pageerror 0 条"
+   "note": "`navigator.serviceWorker` 抹掉后：stage=portrait、可见文字 536 字、pageerror 0 条"
   },
   {
    "name": "wechat_portrait_stage",

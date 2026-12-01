@@ -94,6 +94,11 @@ def run_raw(url: str, extra: list[str] | None = None) -> tuple[int, bytes, dict[
         head, _, tail = raw.rpartition(b"__META__ ")
         raw = head
         meta = tail.decode("utf-8", "replace").strip()
+    # `-w "\n__META__ …"` 里那个前导 \n 会跟在 body 后面，rpartition 之后它留在 head 末尾
+    # ⇒ 不剥掉的话每个 len(body) 都比真实文件大 1 字节（2026-12-01 对 SHA256 才发现：
+    # 公网说 1778830 B、本地 1778829 B）。只剥这一个字节，不会动 body 自己的结尾换行。
+    if raw.endswith(b"\n"):
+        raw = raw[:-1]
     parts = meta.split()
     code = int(parts[0]) if parts and parts[0].isdigit() else 0
     effective = parts[1] if len(parts) > 1 else url

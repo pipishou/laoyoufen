@@ -21,6 +21,7 @@ import { tierBoard, tierCells } from "../sim/tier";
 import { lossWhyOf, menuLineOf } from "../sim/advice";
 import { manualSections } from "../data/manual";
 import { manualRead } from "../sim/manual";
+import { isPortrait, openPillText } from "./pillText";
 import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
 import { priceTolerance, SERVE_MINUTES } from "../sim/customer";
@@ -713,7 +714,11 @@ const render = (s: GameState, score: RecipeScore): void => {
       el.openpill.className = "pill prep";
       el.openpill.disabled = false;
     } else if (phase === "open") {
-      el.openpill.textContent = `● 营业中 · ${clockOf(s.flow.minuteOfDay)}（还剩 ${minutesLeft(s.flow.minuteOfDay)} 分）`;
+      el.openpill.textContent = openPillText(
+        clockOf(s.flow.minuteOfDay),
+        minutesLeft(s.flow.minuteOfDay),
+        isPortrait(),
+      );
       el.openpill.className = "pill live";
       el.openpill.disabled = true;
     } else {
