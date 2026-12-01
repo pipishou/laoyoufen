@@ -56,11 +56,11 @@
    "size_mismatch": false,
    "now": [
     359,
-    8774
+    9020
    ],
    "baseline": [
     359,
-    8774
+    9020
    ],
    "outside": 0,
    "total": 0,
@@ -70,11 +70,11 @@
    "size_mismatch": false,
    "now": [
     672,
-    9786
+    10046
    ],
    "baseline": [
     672,
-    9786
+    10046
    ],
    "outside": 0,
    "total": 0,
@@ -84,11 +84,11 @@
    "size_mismatch": false,
    "now": [
     1048,
-    15291
+    15697
    ],
    "baseline": [
     1048,
-    15291
+    15697
    ],
    "outside": 0,
    "total": 0,
@@ -267,12 +267,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-CD_3jO3Z.js",
-  "sha256": "c9e315ef1bdf759dddf6206e3c6278991e5203f27b78044563d3e2e4a7f64c89",
-  "bytes": 1778363,
-  "built_at": "2026-12-01T10:12:26",
+  "asset": "assets/index-DHHwVCUu.js",
+  "sha256": "8cfb5695f8ac0d85204bc4cfa2c4bce353a4cea23117332912998441670a1d3e",
+  "bytes": 1778658,
+  "built_at": "2026-12-01T10:46:09",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "be173fc",
+  "head": "5353ac9",
   "derived": true
  },
  "states_redness": {

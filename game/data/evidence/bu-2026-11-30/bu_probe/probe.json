@@ -12,7 +12,7 @@
    "floorRaw": "min(20px, max(12px, calc(13.5px * 1.0000)))",
    "invRaw": "1.0000",
    "capBound": 13.5,
-   "count": 126,
+   "count": 127,
    "min": 13.5,
    "median": 13.5,
    "lowCount": 0,
@@ -61,7 +61,7 @@
    "floorRaw": "min(20px, max(12px, calc(13.5px * 1.3333)))",
    "invRaw": "1.3333",
    "capBound": 18,
-   "count": 126,
+   "count": 123,
    "min": 13.5,
    "median": 13.5,
    "lowCount": 0,
@@ -159,14 +159,14 @@
    "floorRaw": "min(20px, max(12px, calc(13.5px * 1.9692)))",
    "invRaw": "1.9692",
    "capBound": 26.58,
-   "count": 126,
+   "count": 123,
    "min": 10.16,
    "median": 10.16,
-   "lowCount": 126,
+   "lowCount": 123,
    "low": [
     {
      "path": ".logo/div",
-     "text": "邕江粉店",
+     "text": "五里亭粉店",
      "real": 10.16,
      "stagePx": 20
     },
@@ -264,7 +264,7 @@
    "low": [
     {
      "path": ".logo/div",
-     "text": "建政粉铺",
+     "text": "水街老友粉店",
      "real": 9.77,
      "stagePx": 20
     },
@@ -315,7 +315,7 @@
    "topbar": {
     "sw": 1024,
     "cw": 1024,
-    "sh": 97,
+    "sh": 108,
     "ch": 49
    },
    "bottombar": {
@@ -355,7 +355,7 @@
    "floorRaw": "",
    "invRaw": "1.5360",
    "capBound": 20.74,
-   "count": 97,
+   "count": 101,
    "min": 14,
    "median": 14,
    "lowCount": 0,
@@ -398,7 +398,7 @@
    "before": 13.5,
    "after": 4,
    "before_low": 0,
-   "after_low": 123
+   "after_low": 132
   }
  },
  "results": [
@@ -410,7 +410,7 @@
   {
    "name": "tablet-landscape_has_text",
    "ok": true,
-   "note": "可见文字 126 处"
+   "note": "可见文字 127 处"
   },
   {
    "name": "tablet-landscape_min_font",
@@ -450,7 +450,7 @@
   {
    "name": "tablet-portrait_has_text",
    "ok": true,
-   "note": "可见文字 126 处"
+   "note": "可见文字 123 处"
   },
   {
    "name": "tablet-portrait_min_font",
@@ -530,12 +530,12 @@
   {
    "name": "phone-landscape-wide_has_text",
    "ok": true,
-   "note": "可见文字 126 处"
+   "note": "可见文字 123 处"
   },
   {
    "name": "phone-landscape-wide_min_font",
    "ok": true,
-   "note": "最小 10.16 px（门槛 9.5） · 最低项 .logo/div '邕江粉店'"
+   "note": "最小 10.16 px（门槛 9.5） · 最低项 .logo/div '五里亭粉店'"
   },
   {
    "name": "phone-landscape-wide_no_hscroll",
@@ -580,7 +580,7 @@
   {
    "name": "phone-landscape_min_font",
    "ok": true,
-   "note": "最小 9.77 px（门槛 9.5） · 最低项 .logo/div '建政粉铺'"
+   "note": "最小 9.77 px（门槛 9.5） · 最低项 .logo/div '水街老友粉店'"
   },
   {
    "name": "phone-landscape_no_hscroll",
@@ -620,7 +620,7 @@
   {
    "name": "phone-portrait_has_text",
    "ok": true,
-   "note": "可见文字 97 处"
+   "note": "可见文字 101 处"
   },
   {
    "name": "phone-portrait_min_font",

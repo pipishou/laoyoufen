@@ -57,6 +57,9 @@ print("\n== 5. 面板与页签 ==")
 # 只读 panels.ts 会让下面三条**静默归零**（本次实测 sechd 62→0、icon( 58→0、data-act 50→0）。
 # 归零不是「变好了」，是「看不见了」——必须连拆出来的目录一起读。
 PN_FILES = [UI / "panels.ts"] + sorted((UI / "panels").glob("*.ts")) if (UI / "panels").is_dir() else [UI / "panels.ts"]
+# 批 BW′：`*.test.ts` 不是面板代码。批 BX′ 加了 `panels/perk.test.ts` 之后这里从 14 个文件
+# 变 15 个 —— 计数没变，但「读数来源」的口径被测试文件稀释了，等于给下一次静默归零留了口子。
+PN_FILES = [p for p in PN_FILES if not p.name.endswith(".test.ts")]
 pn = "".join(io.open(p, encoding="utf-8").read() for p in PN_FILES)
 print("  读数来源", len(PN_FILES), "个文件", [p.name for p in PN_FILES])
 print("  sechd 段数", pn.count('class="sechd'), "| icon( 调用", pn.count("icon("))

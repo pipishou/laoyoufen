@@ -104,12 +104,12 @@
     "bufH": 384,
     "imageRendering": "pixelated"
    },
-   "textCount": 540
+   "textCount": 548
   },
   "wechat": {
    "sw": false,
    "stage": "portrait",
-   "text": 575,
+   "text": 550,
    "errors": []
   },
   "desktop": {
@@ -177,7 +177,7 @@
   {
    "name": "offline_shell_boots",
    "ok": true,
-   "note": "断网重载后可见文字 540 字、stage=portrait"
+   "note": "断网重载后可见文字 518 字、stage=portrait"
   },
   {
    "name": "coarse_callout_none",
@@ -237,7 +237,7 @@
   {
    "name": "wechat_without_sw_boots",
    "ok": true,
-   "note": "`navigator.serviceWorker` 抹掉后：stage=portrait、可见文字 575 字、pageerror 0 条"
+   "note": "`navigator.serviceWorker` 抹掉后：stage=portrait、可见文字 550 字、pageerror 0 条"
   },
   {
    "name": "wechat_portrait_stage",
