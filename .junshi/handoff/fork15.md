@@ -139,3 +139,54 @@ note: 你认为主窗合并时要注意什么
 - `:has()` 是四年新的选择器，老安卓（Chrome <105，2022 年及以前的机器）上顶栏会破 —— 这是**真用户**会碰到的，不是洁癖。
 - 极端数值被裁，是「玩到后期才发现」的那类 bug，最伤口碑。
 - P635 如果是假的，证伪本身也有价值：说明上一批的取舍比记账时以为的更窄。
+
+---
+
+## 9. 批 FB′ 交付块
+
+```text
+branch: batch/topbar-fallback | commit: 8788199
+files:
+  game/src/ui/hud.ts:142  export function topbarNeedsTight(scrollWidth, clientWidth): scrollWidth > clientWidth + 2（2 舞台 px 抖动余量）
+  game/src/ui/hud.ts:147  export const TOPBAR_TIGHT_GIVES_UP = ["年份","时钟","间距 4→2","内边距 4→2"]
+  game/src/ui/hud.ts:442-449  el 查询表加 topbar / date；新增 let lastTopbarText = ""（只在文字变了才量）
+  game/src/ui/hud.ts:757  el.topbar.toggleAttribute("data-live", phase === "open")（P633：替掉 :has()）
+  game/src/ui/hud.ts:762-767  先摘 data-tight 再量，量出「装不下」才打回去（P631）
+  game/src/ui/hud.responsive.css:1175  #topbar[data-live] .date .clock { display: none }（原 :1169 的 :has() 版已删）
+  game/src/ui/hud.responsive.css:1206  .pill { min-width: 120px }（极端数值下的地板）
+  game/src/ui/hud.responsive.css:1219-1221  #topbar[data-tight] 让出 gap/padding/年份/时钟
+  game/src/ui/hud.test.ts（新建，EXTRA，任务书外：白名单只到 hud.ts 与 CSS）3 例钉阈值与四样
+  tools/gate/fb_probe.py（新建，45 条）· tools/gate/eb_probe.py（27→40 条，P637 两档）
+  docs/横屏顶栏FB′-2026-12-02.md（在主检出，未跟踪 —— 同 EB′ 的做法，交付靠 present）
+checks: tsc=0 | vitest=124 文件 / 1259 用例（基线 123/1256 ⇒ +1 文件 +3 例）| build=index-yk5QonIb.js 1,781.85 kB / index-DKOyxD0T.css 74.36 kB | eb_probe=40/40 | fb_probe=45/45 | fs_probe=59/59 | bp_probe=114 ALL PASS | h5_probe=32 ALL PASS | copy_gate=ok
+cards:
+  no_has=选择器里 0 处（全文 3 次都在注释里）· 运行时：营业中抹掉 data-live ⇒ 时钟回来、顶栏 1024→1079 溢出；打回去 ⇒ 藏住、1024
+  fallback=营业中 date 里的时钟 display:none 且顶栏 scrollWidth 1024 == clientWidth 1024（时钟回来就是 1079）
+  extreme=（667×375 与 844×390 各一组）不紧 1114（开张前）/1055（营业中）溢出 → 紧档 scrollWidth 1024、pill 135（地板 120）、被裁 211、`.k`/`.v` 1.13 行、最小落屏 9.77/10.16、高 52
+  desktop=1440×900 与 768×1024 的 .logo display=block（P635 证伪，没改代码）；768×1024 `.k` 2.22 行（data-stage 被 viewport.ts:72 判成 landscape —— 任务书那句「平板本来就单行」不成立）
+  four_viewports=667×375 1.13 行 · 844×390 1.12 行 · 390×844 1.0 行 · 768×1024 2.22 行（钉 ≤2.3）
+proof:
+  proof_without_tight_overflows：不紧档 scrollWidth 1055 > clientWidth 1024（溢出 31）⇒ 紧档不是装饰
+  proof_pill_floor_matters：不紧档 + 拆掉 min-width ⇒ pill 84.6（有地板 120）—— 第一版在紧档下拆，读数 135（地板没被触发）判红，已改
+  discriminative_old_rules_fold：注入 EB′ 之前的规则（.stat{flex:1 1 auto;min-width:0} + 允许折行）⇒ 行数 2.25，≤1.35 判据立刻红
+  css_no_has_selector：选择器 0 处（注释里 3 处不算）· js_measures_before_marks：removeAttribute(@30501) 早于 setAttribute(@30651)
+untouched:
+  竖屏 375×667：h 162.8 / pillW 224 / dateW 318.9（钉 ±2）、`.k`/`.v` 1.0 行、scrollWidth 576 == clientWidth 576、营业中时钟与年份仍显示
+  竖屏 390×844：1.0 行、576/576、时钟与年份仍显示
+  git diff 只动了 hud.responsive.css 的横屏块与 hud.ts 的 render —— 竖屏块（:492-736）一个字节没改
+gaps:
+  P638 极端数值下 pill 被裁 211 舞台 px，只露「● 营业中…」；判据=1024 宽里腾出 211 px；现在做不到（紧档只腾得出 31）
+  P639 data-tight 在 @media (max-height:500px) 里 ⇒ 平板 768×1024 极端 1074 溢出救不了；判据=那档 0 溢出；先要定平板排布（P640）
+  P640 viewport.ts:72 的 vw<768 严格小于 ⇒ 768 宽平板竖屏被判 landscape、`.k` 2.22 行；判据=平板竖屏单行；改判定要重标定 h5/bp 多档
+  P641 紧档量测在 render 里，现金/客流每秒变 ⇒ 每秒一次强制回流；判据=ResizeObserver 或按分钟降频；先在真机看掉帧
+  P642 hud.test.ts 只能测纯函数（无 jsdom、无 node 类型）⇒ 源码契约靠 Python 探针，两套尺子靠人守
+  P643 TOPBAR_TIGHT_GIVES_UP 只是文案，CSS 里那四条没有机器校验「恰好等于这四样」
+conflict: 0（没碰 game/src/sim/**、game/src/data/**、panels/**、ACCEPTANCE、ledger、deploy、别人的探针）
+note:
+  1) 合并顺序照旧主窗先；本分支只动 hud.ts / hud.responsive.css 与两个探针，`fs_probe.py` 没改（COLLAPSED 那套照旧生效）。
+  2) `data-tight` 是**运行时**判据：静态看 CSS 看不出它会不会被触发 —— 要验就 `fb_probe.py`，别只看截图。
+  3) 平板 768×1024 那档的 2.22 行是**现状**（不是本批引入），探针按 ≤2.3 钉住；要修得先解 P640。
+  4) 极端数值夹具只改 DOM 文本（¥1,234,567 / 员工 12 / 12月30日 23:59），没动存档；注入与读数必须在同一次 JS 执行里，否则 render 每秒会把文本改回去（EB′ 那版有这风险）。
+```
+
+---
