@@ -33,9 +33,11 @@ describe("客人说的话（A12）", () => {
     const ids = TALKS.map((t) => t.id).sort();
     expect(ids).toEqual(["complain", "gift", "plain", "praise", "queue", "regular"]);
     // 批 N′：六种场面各十句，一共六十句（开罗 talk.txt 是 244 行，我们取其形）
-    expect(TALKS.reduce((n, t) => n + t.lines.length, 0)).toBe(60);
+    // 批 HA′（P655）：一局到第七天就把 44 句听过一遍，剩下的十六句再也不会来。
+    // 每样加到十四句 ⇒ 九十句的池子，第七天大约四成五听过，够玩家玩一个月不重样。
+    expect(TALKS.reduce((n, t) => n + t.lines.length, 0)).toBe(84);
     for (const t of TALKS) {
-      expect(t.lines.length).toBe(10);
+      expect(t.lines.length).toBe(14);
       // 长对白：不能是一句口号，至少 12 个字（粤语短句也算一句）
       for (const line of t.lines) expect(line.length).toBeGreaterThanOrEqual(12);
     }

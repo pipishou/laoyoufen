@@ -172,6 +172,12 @@ export interface CustomerFlow {
   lastLikeFound: string | null;
   /** 最近一次「熟客回礼」的提示文案，HUD 读完即消费 */
   lastGift: string | null;
+  /** 今天熟客回礼一共给了多少钱（批 HA′，解 P653；日结单要念出来） */
+  giftTodayYuan?: number;
+  /** 今天最后一位回礼的常客原型 id */
+  giftTodayWho?: string;
+  /** 今天最后一位回礼的常客说的那句（`sim/talk.ts` 的 `giftTalkOf`） */
+  giftTodayLine?: string;
   /** 最近一次「为什么跑了」的提示（目前只有看价牌走人），HUD 读完即消费 */
   lastLostReason: string | null;
   /**
@@ -449,6 +455,19 @@ export interface DayRecord {
   marketId?: string;
   /** 当天跟它配在一起的那件好事（`gasUp` 配赶圩这种）；没有配对就是 undefined */
   pairId?: string;
+
+  /**
+   * 今天熟客回礼一共给了多少钱（批 HA′，解 P653）。
+   *
+   * 以前回礼只在 `cash` 上静默加一笔，玩家**看不见是谁送的、也听不到那句谢**，
+   * 十句回礼台词整整一个月 0 次触发。现在打烊这一刻钉进日结单，日注会念出来。
+   * 老存档没有这三格 ⇒ 日注不提回礼（与批 FA′ 之前逐字相同）。
+   */
+  giftYuan?: number;
+  /** 最近一位回礼的常客原型 id（日注用它查名字） */
+  giftWho?: string;
+  /** 他说的是哪一句（`sim/talk.ts` 的 `giftTalkOf`，取自 `data/talk.ts` 的 gift 场面） */
+  giftLine?: string;
 
 
   /** 今日平均满意度，0 位顾客时为 -1 */
@@ -1024,6 +1043,10 @@ function endDay(state: GameState): void {
   state.flow.servedToday = 0;
   state.flow.takeawayToday = 0;
   state.flow.thickToday = 0;
+  // 批 HA′：回礼的三格按天清零（日结单已经把它们钉进 DayRecord 了）
+  state.flow.giftTodayYuan = 0;
+  state.flow.giftTodayWho = undefined;
+  state.flow.giftTodayLine = undefined;
   state.flow.lostToday = 0;
   state.flow.lostQueue = 0;
   state.flow.lostPrice = 0;
@@ -1128,6 +1151,10 @@ function recordDay(state: GameState, taste: number): void {
     takeaway: f.takeawayToday,
     marketId: marketOf(state)?.id,
     pairId: pairedMarketOf(state)?.id,
+    // 批 HA′（解 P653）：回礼的三格随日结单一起钉住；今天没人回礼就都不写
+    giftYuan: (f.giftTodayYuan ?? 0) > 0 ? Math.round(f.giftTodayYuan ?? 0) : undefined,
+    giftWho: (f.giftTodayYuan ?? 0) > 0 ? f.giftTodayWho : undefined,
+    giftLine: (f.giftTodayYuan ?? 0) > 0 ? f.giftTodayLine : undefined,
     avgSat: f.satCountToday > 0 ? Math.round(f.satSumToday / f.satCountToday) : -1,
     price: state.price,
     taste: Math.round(taste),

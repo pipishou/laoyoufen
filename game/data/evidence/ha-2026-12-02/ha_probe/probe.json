@@ -1,0 +1,125 @@
+{
+  "batch": "HA′",
+  "slug": "ha-2026-12-02",
+  "passed": 16,
+  "total": 16,
+  "measurement": {
+    "note": "回礼触发次数由 GD′ 审计量出（一整局一个月 gift = 0 次）；这一批只接线不改钱",
+    "gift_audit_before": {
+      "kind": "gift",
+      "triggers_in_a_month": 0,
+      "lines": 10
+    },
+    "pool_before": {
+      "kinds": 6,
+      "lines_per_kind": 10,
+      "total": 60
+    },
+    "pool_after": {
+      "kinds": 6,
+      "lines_per_kind": 14,
+      "total": 84
+    },
+    "line_saturation_before": {
+      "day7": "44/60",
+      "note": "第七天就听过四成五，剩下的再不来"
+    },
+    "seeds": {
+      "before": [
+        144863,
+        139036,
+        150944,
+        102917
+      ],
+      "after": [
+        144863,
+        139036,
+        150944,
+        102917
+      ],
+      "verdict": "只改文案与记账，四种子必须逐位不变（本批实测：不变）"
+    }
+  },
+  "results": [
+    {
+      "name": "gift_has_an_exit",
+      "ok": true,
+      "detail": "回礼句有独立出口 giftTalkOf()，从 gift 池里取（不再指望 talkKindOf 返回 gift）"
+    },
+    {
+      "name": "kind_never_says_gift",
+      "ok": true,
+      "detail": "talkKindOf 仍然只说五种在店场面 —— 回礼不靠处境猜，靠结账那一刻直接取"
+    },
+    {
+      "name": "gift_talk_no_rng",
+      "ok": true,
+      "detail": "giftTalkOf 走哈希（盐 `:gift`），不动 state.rng"
+    },
+    {
+      "name": "gift_wiring",
+      "ok": true,
+      "detail": "结账那一刻取一句、并把金额/人选/台词记到 flow 上（P653 的病根就在这里断了）"
+    },
+    {
+      "name": "record_carries_gift",
+      "ok": true,
+      "detail": "recordDay 把三格钉进日结单（打烊后才算的拿不到：那时客人早走了）"
+    },
+    {
+      "name": "end_day_clears_gift",
+      "ok": true,
+      "detail": "endDay 清零三格 —— 昨天的回礼不许跟着今天的日结再报一遍"
+    },
+    {
+      "name": "note_reports_gift",
+      "ok": true,
+      "detail": "日结单句尾挂上「熟客「谁」回礼 ¥N：「那句话」」（没有回礼时逐字不变）"
+    },
+    {
+      "name": "pool_is_thicker",
+      "ok": true,
+      "detail": "六个场面各十四句、共八十四句（批 N′ 是各十句/共六十句）"
+    },
+    {
+      "name": "talk_tests_green",
+      "ok": true,
+      "detail": "六种场面 / 取句确定 / 不消耗随机数 · exit=0 · 8/8 例"
+    },
+    {
+      "name": "all_lines_reachable",
+      "ok": true,
+      "detail": "**八十四句全部可达**：200 玩家 × 40 天 × 8 位客人把六个池子铺满 · exit=0 · 4/4 例"
+    },
+    {
+      "name": "record_gift_tests_green",
+      "ok": true,
+      "detail": "日结单记回礼 / 没回礼不留字段 / 清零在钉住之后 · exit=0 · 3/3 例"
+    },
+    {
+      "name": "note_gift_tests_green",
+      "ok": true,
+      "detail": "句尾挂台词 / 老档逐字不变 · exit=0 · 20/20 例"
+    },
+    {
+      "name": "discriminative_wiring",
+      "ok": true,
+      "detail": "把这一批的接线退回批 GC′ 那版（只加钱、不说那句）⇒ `gift_wiring` 必红"
+    },
+    {
+      "name": "discriminative_note",
+      "ok": true,
+      "detail": "把日结句退回批 GA′ 那版（不提回礼）⇒ `note_reports_gift` 必红"
+    },
+    {
+      "name": "discriminative_rng",
+      "ok": true,
+      "detail": "把取句换成掷骰子 ⇒ `gift_talk_no_rng` 必红（36 个月的随机流会整体错位）"
+    },
+    {
+      "name": "no_stool_or_econ_touch",
+      "ok": true,
+      "detail": "没有把批 FA′ 量掉的那条「排队位 +2」偷回来，也没在回礼里动手脚"
+    }
+  ]
+}

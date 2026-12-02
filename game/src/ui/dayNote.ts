@@ -10,6 +10,7 @@
  * 玩家看到「走了 20 位」却看不到「因为我挂的是赶圩日、人一下涌进来接不住」，
  * 于是把行情读成惩罚。这里把行情名补在原因后面，后半句给的是**能做的动作**。
  */
+import { ARCHETYPE_BY_ID } from "../data/customers";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
 import type { DayRecord } from "../sim/state";
 
@@ -65,11 +66,32 @@ function marketClause(hint: DayMarketHint | null): string {
  * - 有「进店加成」的行情、且流失超三成时，句子里必须有这条行情的名字；
  * - 只有钱袋子效果的行情，不进这个句子。
  */
+/**
+ * 回礼那一句（批 HA′，解 P653）。
+ *
+ * 为什么放在日注里：回礼发生在结账那一刻，客人随后离店，点开排队里的人永远问不到他；
+ * 这句台词在批 N′ 落地之后**整整一个月 0 次触发**（批 GC′ 的 GD′ 审计）。
+ * 打烊单是玩家一定会看的一屏，把它挂在这里，十句话才第一次真的被说出来。
+ *
+ * 没有回礼 ⇒ 返回空串 ⇒ 四句话与批 FA′ / GA′ **逐字相同**（`dayNote.test.ts` 回归守着）。
+ */
+function giftClause(rep: DayRecord): string {
+  const yuan = rep.giftYuan ?? 0;
+  if (yuan <= 0) return "";
+  const name = rep.giftWho ? (ARCHETYPE_BY_ID.get(rep.giftWho)?.name ?? "熟客") : "熟客";
+  const line = rep.giftLine ? `：「${rep.giftLine}」` : "";
+  return ` 熟客「${name}」回礼 ¥${yuan}${line}`;
+}
+
 export function dayNoteOf(
   rep: DayRecord,
   margin: number,
   hint: DayMarketHint | null = marketHintOf(rep.marketId, rep.pairId),
 ): string {
+  return dayNoteBody(rep, margin, hint) + giftClause(rep);
+}
+
+function dayNoteBody(rep: DayRecord, margin: number, hint: DayMarketHint | null): string {
   const visited = rep.served + rep.lost;
   if (rep.served === 0) {
     return "一碗都没卖出去：先回去把味道调上去、把价降到街坊掏得出的数，再开门。";

@@ -115,6 +115,39 @@ describe("dayNoteOf：好日子里说清「为什么好」（批 GA′，解 P64
   });
 });
 
+describe("dayNoteOf：回礼那句（批 HA′，解 P653）", () => {
+  it("有人回礼：句尾挂上名字、金额与他说的那句", () => {
+    expect(
+      dayNoteOf(rec({ served: 40, lost: 10, giftYuan: 160, giftWho: "student", giftLine: "呢袋花生我地自己炒的，你收住先。" }), 6.25),
+    ).toBe(
+      "今天站住了：一碗毛利约 ¥6.3，明天试试多卖几碗。 熟客「学生仔」回礼 ¥160：「呢袋花生我地自己炒的，你收住先。」",
+    );
+  });
+
+  it("回礼但没有台词（老存档 / 池子取空）：只报钱，不编话", () => {
+    expect(dayNoteOf(rec({ served: 40, lost: 10, giftYuan: 80 }), 6.25)).toBe(
+      "今天站住了：一碗毛利约 ¥6.3，明天试试多卖几碗。 熟客「熟客」回礼 ¥80",
+    );
+  });
+
+  it("回礼也照样接在行情那句后面（两件事不互相顶掉）", () => {
+    expect(
+      dayNoteOf(
+        rec({ marketId: "marketRush", served: 48, lost: 6, lostQueue: 4, lostPrice: 0, lostWait: 2, takeaway: 7, giftYuan: 120, giftWho: "worker", giftLine: "得闲过嚟饮茶。" }),
+        6.25,
+      ),
+    ).toBe(
+      "今天站住了：一碗毛利约 ¥6.3。今天赶圩日，打包带走 7 份 —— 这些不占座，桌子才翻得过来。 熟客「工地大哥」回礼 ¥120：「得闲过嚟饮茶。」",
+    );
+  });
+
+  it("没有回礼（giftYuan 缺省或 0）⇒ 与批 FA′ / GA′ 逐字相同", () => {
+    const plain = "今天站住了：一碗毛利约 ¥6.3，明天试试多卖几碗。";
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25)).toBe(plain);
+    expect(dayNoteOf(rec({ served: 40, lost: 10, giftYuan: 0, giftWho: "student" }), 6.25)).toBe(plain);
+  });
+});
+
 describe("marketHintOf：配对那条也要算进来", () => {
   it("气价上调本身不看客流，但它配的是赶圩日 —— 说赶圩", () => {
     const hint = marketHintOf("gasUp", "marketRush");

@@ -23,6 +23,7 @@ import { shopAttractMultiplier, shopCharmBonus, shopPatienceMultiplier } from ".
 import { demandCapOf, districtEnergy } from "./district";
 import { streetAttractMult, streetGiftMult, streetPatienceMult } from "./streets";
 import { tierRemark } from "./tier";
+import { giftTalkOf } from "./talk";
 import { noteTick, rememberNoodle } from "./notebook";
 import { rememberToppings, xpPickyEase } from "./topping-xp";
 import { stageMinutes } from "./equipment";
@@ -766,6 +767,15 @@ function settle(state: GameState, c: QueueCustomer): void {
   if (gift > 0) {
     state.cash += gift;
     state.flow.lastGift = `${arch?.name ?? "熟客"}回礼：+${gift} 元`;
+    // 批 HA′（解 P653）：回礼要有人说话。以前这里只加钱，「gift」那十句台词
+    // 因为判定只认「还在店里的人」而整整一个月 0 次触发（批 GC′ 的 GD′ 审计逮到）。
+    // 现在取一句跟着回礼一起进日结单（DayRecord.giftLine），玩家当天就看得到。
+    const line = giftTalkOf(state, c);
+    state.flow.giftTodayYuan = (state.flow.giftTodayYuan ?? 0) + gift;
+    if (line) {
+      state.flow.giftTodayWho = c.archetypeId;
+      state.flow.giftTodayLine = line;
+    }
     // 熟客回礼顺带攒一点人情（开罗 Customers 2：喂对味会有回礼）
     addFavorFree(state, FAVOR_GAIN.gift);
   }
