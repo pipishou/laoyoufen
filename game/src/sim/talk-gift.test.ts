@@ -72,7 +72,6 @@ describe("回礼那句（P653）", () => {
   });
 
   it("八十四句全部可达 —— 没有一句是死代码", () => {
-    const s = fresh();
     const seen = new Map<string, Set<string>>();
     for (const t of TALKS) seen.set(t.id, new Set<string>());
     const giftSeen = seen.get("gift")!;

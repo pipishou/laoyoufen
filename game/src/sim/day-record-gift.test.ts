@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { resolveEvent } from "./events";
 import { openForBusiness } from "./setup";
-import { advanceMinute, createInitialState, type GameState } from "./state";
+import { advanceMinute, createInitialState, type DayRecord, type GameState } from "./state";
 
 /**
  * 日结单里那条回礼（批 HA′，解 P653 的接线判据）。
@@ -35,6 +35,27 @@ interface GiftDay {
 }
 
 /**
+ * 清掉今天那张日结单，好接着跑第二天。
+ *
+ * 不能直接写 `s.dayReport = null` —— TypeScript 会把属性的可见类型收窄成 `null`，
+ * 后面再读 `s.dayReport` 就只剩 `never`（这一批第一版就是这么把自己写红的）。
+ */
+function clearReport(s: GameState): void {
+  (s as unknown as { dayReport: DayRecord | null }).dayReport = null;
+}
+
+/**
+ * 读今天那张日结单。
+ *
+ * 为什么要绕一层函数：TypeScript 会把 `s.dayReport` 在 `while (!s.dayReport)` 之后
+ * **一直收窄成 `null`**（它不认为 `runDay(s)` 会改属性），于是 `s.dayReport` 的可见类型变成 `never`。
+ * 走一次函数调用，收窄就断了（这一批第一版就是这么把自己写红的）。
+ */
+function reportOf(s: GameState): DayRecord | null {
+  return s.dayReport;
+}
+
+/**
  * 往后找第一个「当天真的有人回礼」的玩家。
  *
  * 回礼要看常客、满意度与 `collectGift` 的档位 —— 它不会每天都有，
@@ -46,13 +67,13 @@ function findGiftDay(): GiftDay {
     const s = createInitialState(pid, 1);
     s.gradeLevel = 9; // 段 9：常客与口碑都起来了，回礼才可能出现
     expect(openForBusiness(s, "stall", "量尺老友粉").ok).toBe(true);
-    for (let d = 0; d < 6 && !s.dayReport; d += 1) {
+    for (let d = 0; d < 6 && !reportOf(s); d += 1) {
       runDay(s);
-      const rep = s.dayReport;
+      const rep = reportOf(s);
       if (rep && (rep.giftYuan ?? 0) > 0) {
         return { pid, yuan: rep.giftYuan ?? 0, who: rep.giftWho, line: rep.giftLine, day: rep.day };
       }
-      s.dayReport = null;
+      clearReport(s);
     }
   }
   throw new Error("六十个玩家六天里一次回礼都没有 —— 回礼这条路断了");
@@ -75,14 +96,14 @@ describe("日结单带着当天那笔回礼（P653）", () => {
     for (let k = 0; k < 40 && !found; k += 1) {
       const s = createInitialState(`ha-gift-plain-${k}`, 1);
       expect(openForBusiness(s, "stall", "量尺老友粉").ok).toBe(true);
-      for (let d = 0; d < 6 && !s.dayReport; d += 1) {
+      for (let d = 0; d < 6 && !reportOf(s); d += 1) {
         runDay(s);
-        const rep = s.dayReport;
+        const rep = reportOf(s);
         if (rep && (rep.giftYuan ?? 0) === 0) {
           found = { yuan: rep.giftYuan, who: rep.giftWho, line: rep.giftLine };
           break;
         }
-        s.dayReport = null;
+        clearReport(s);
       }
     }
     if (!found) throw new Error("四十个玩家六天里没有一天是「没人回礼」—— 数据不对劲");

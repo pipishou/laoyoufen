@@ -3,7 +3,8 @@
 > **这一份是唯一的「现在算什么算过关」入口。** 以后每跑一次整体验收，只改这一份里的日期、数字与文档链接，不再新开一份 `三维度整体验收-*.md`（解 P415：验收文档越攒越多，谁也说不清哪份是当期）。
 
 ## 一、当期是哪一份
-- **当期最后一批**：[设置面板对照GC′-2026-12-02](设置面板对照GC′-2026-12-02.md) + [内容对照GD′-2026-12-02](内容对照GD′-2026-12-02.md)（**两窗并行第十四批**：主窗 **GC′ 把「设置」对着开罗逐行取证并补一条真落地** —— 开罗的设置在文本表里只有**六项**：画質(高/中/低) · ｽﾋﾟｰﾄﾞ **Perf.**(普通/高速) · BGM(ON/OFF) · 効果音(ON/OFF) · 音量 · 画面回転(自動/固定)（`English.lproj__text.txt:281-303`），其中 Perf. 的说明句是「速度優先にすると一部の演出や表示が削除されます」、**并且要通关才给改**（`:299`）。我们原来五项（音乐/音效/音量/高对比/大字），这一批补第 6 项 **省电**（`prefs.lean`，默认跟系统 `prefers-reduced-motion`），对应开罗 Perf. 的本土化：**只关六处一直在动的装饰**（引导卡箭头、营业呼吸、灶头脉冲、狂热条、店里两位顾客的跳动），**不删任何信息**，也不动字号阶。顺带修两个小账：`renderPrefs` 的 `words[i]` 按行下标取词（加一行就错位，改成 `prefValueWord(prefs, key)`）、`prefs.ts` 文件头那句「开罗七项含中断续玩」是错的（取证里没有这一项，那是存档）。**判据 20 条**（`tools/gate/gc_probe.py`），两个探针自己的坑也写进了文档：量具插进活页面后被 `.arena`（`position:fixed; inset:0`）盖住导致 `page.click` 重试 51 次超时 ⇒ 量具整体 `pointer-events:none`；`.shopmap` 的跳动挂在 `::after` 上、元素本身 `animation-name` 是 `none` ⇒ 基线要分「查元素」与「查伪元素」两种取法。-2 窗 **GD′ 做内容侧只读取证**（`game/src/data` 与 `game/src/sim` **零改动**）—— 三个答案：① **台词量级确实不够**：我们 `talk.ts` 6 场面 × 10 句 = 60 条，一局见 28/44/47 条（第一天/前七天/一个月），开罗 `English.lproj__talk.txt` 244 行 = **734 句 / 29,697 字**，且 `gift` 那 10 句整月 **0 次触发**；② **「奖杯缺 9 条」这个说法不成立**：开罗 39 行是 **11 个模板家族**，我们 30 条六组 ⇒ 整族缺 6 族（23 行）、有但不够 5 族（16 行），23+16=39；③ **三赛场权重确实逐场不同**（`.40/.15/.30/.15` · `.25/.40/.10/.25` · `.30/.20/.20/.30`），而开罗的「按场不同」不在 `contest.txt`（3 行 × 5 档阶梯），在 `ramencalc.txt` 的**门号 0–3 换常数**（30/50 → 40/60 一类）。`gd_probe.py` **17 / 17**，含 `no_data_files_touched` 自证。新记缺口 **P651–P656**（最该看 **P653**：`gift` 十句话永不触发 —— 数据在、通道没接）
+- **当期最后一批**：[回礼那句HA′-2026-12-02](回礼那句HA′-2026-12-02.md) + [设置可达性HB′-2026-12-02](设置可达性HB′-2026-12-02.md)（**两窗并行第十五批**：主窗 **HA′ 把「回礼那句」接上，并加厚台词池** —— 批 GD′ 量出来 `talkKindOf()` 永远返回不了 `"gift"`，`game/src/data/talk.ts` 里那十句回礼台词**整月 0 次触发**，而回礼的钱一直静默加着（`flow.lastGift` 注释写「HUD 读完即消费」，全仓无人读）。这一批给回礼一条真出口：`giftTalkOf()`（不消耗 `state.rng`，哈希盐加 `:gift`）+ 日结单三格（`giftYuan / giftWho / giftLine`，`endDay` 清零、`recordDay` 钉住）⇒ 打烊单会念「熟客「学生仔」回礼 ¥22：「…」」；台词池 6 场面 × 10 → **14 句（60 → 84）**，并加了一条「八十四句一句都不许是死代码」的哈希覆盖判据。-2 窗 **HB′ 把设置面板做成能用的**：`lean` 从布尔升级成三态 `LeanPref = auto|on|off`（`auto` 跟系统、显式 on/off 压过系统、老档 `{lean:true}→on` 自动迁移），行里显示「跟系统（现在：开/关）」；键盘可达：打开后焦点落第一行开关、`Esc` 关、关掉焦点回「设置」按钮、`Tab` 在 16 个控件里循环、焦点环 `outline:3px`。**合并后有三个探针的判据反而要改**（这一批最值钱的教训）：`gc_probe` 的 `lean` 六条按布尔写死、`ga_probe`/`fa_probe` 钉死例数、`gd_probe` 钉死「60 句」，邻居批次的**合法改动**把它们撞红了 —— 统一改成「只增不减」的下限或三态语义；`hb_probe` 的两条元判据从「扫工作树」改成「读本批自己的两个 commit」。新记缺口 **P657–P666**（最该看 **P657**：回礼只在日结单出现，白天看不到；**P661**：省电三态的语义边界要写进玩家能懂的话）
+- **上一批**：(设置面板对照GC′-2026-12-02.md) + [内容对照GD′-2026-12-02](内容对照GD′-2026-12-02.md)（**两窗并行第十四批**：主窗 **GC′ 把「设置」对着开罗逐行取证并补一条真落地** —— 开罗的设置在文本表里只有**六项**：画質(高/中/低) · ｽﾋﾟｰﾄﾞ **Perf.**(普通/高速) · BGM(ON/OFF) · 効果音(ON/OFF) · 音量 · 画面回転(自動/固定)（`English.lproj__text.txt:281-303`），其中 Perf. 的说明句是「速度優先にすると一部の演出や表示が削除されます」、**并且要通关才给改**（`:299`）。我们原来五项（音乐/音效/音量/高对比/大字），这一批补第 6 项 **省电**（`prefs.lean`，默认跟系统 `prefers-reduced-motion`），对应开罗 Perf. 的本土化：**只关六处一直在动的装饰**（引导卡箭头、营业呼吸、灶头脉冲、狂热条、店里两位顾客的跳动），**不删任何信息**，也不动字号阶。顺带修两个小账：`renderPrefs` 的 `words[i]` 按行下标取词（加一行就错位，改成 `prefValueWord(prefs, key)`）、`prefs.ts` 文件头那句「开罗七项含中断续玩」是错的（取证里没有这一项，那是存档）。**判据 20 条**（`tools/gate/gc_probe.py`），两个探针自己的坑也写进了文档：量具插进活页面后被 `.arena`（`position:fixed; inset:0`）盖住导致 `page.click` 重试 51 次超时 ⇒ 量具整体 `pointer-events:none`；`.shopmap` 的跳动挂在 `::after` 上、元素本身 `animation-name` 是 `none` ⇒ 基线要分「查元素」与「查伪元素」两种取法。-2 窗 **GD′ 做内容侧只读取证**（`game/src/data` 与 `game/src/sim` **零改动**）—— 三个答案：① **台词量级确实不够**：我们 `talk.ts` 6 场面 × 10 句 = 60 条，一局见 28/44/47 条（第一天/前七天/一个月），开罗 `English.lproj__talk.txt` 244 行 = **734 句 / 29,697 字**，且 `gift` 那 10 句整月 **0 次触发**；② **「奖杯缺 9 条」这个说法不成立**：开罗 39 行是 **11 个模板家族**，我们 30 条六组 ⇒ 整族缺 6 族（23 行）、有但不够 5 族（16 行），23+16=39；③ **三赛场权重确实逐场不同**（`.40/.15/.30/.15` · `.25/.40/.10/.25` · `.30/.20/.20/.30`），而开罗的「按场不同」不在 `contest.txt`（3 行 × 5 档阶梯），在 `ramencalc.txt` 的**门号 0–3 换常数**（30/50 → 40/60 一类）。`gd_probe.py` **17 / 17**，含 `no_data_files_touched` 自证。新记缺口 **P651–P656**（最该看 **P653**：`gift` 十句话永不触发 —— 数据在、通道没接）
 - **上一批**：[门外那笔账GA′-2026-12-02](门外那笔账GA′-2026-12-02.md)（**主窗单批第十三批**：批 GA′ —— 行情日多开一档打包（解 P638 / P639 / P640），四种子换基线；-2 窗 GB′ 未交付，停在原处）。
 - **上一批**：[日结说清行情FA′-2026-12-02](日结说清行情FA′-2026-12-02.md) + [横屏顶栏FB′-2026-12-02](横屏顶栏FB′-2026-12-02.md)（**两窗并行第十二批**：主窗 **FA′ 解 P632 的「说不清」那一半** —— 先把上一批那个数改正：37.3 / 36.7 / 11.1 是拿**两个不同 `playerId`**（`p-bh` 与 `p-bh-rush`）比出来的，而 `playerId` 决定整条 rng 流，行情与骰子分不开。改成同口径（120 个 pid、同一天、只按「这天有没有进店加成」分组）：2 座档 **36.37% vs 26.68%（+9.69pp）**、4 座档 **22.0% vs 0.0%（+22.0pp）**，构成是「队满」—— 现象成立，量法以前是错的。然后**顺手量掉一条假修法**：行情日排队位 +2（`marketQueueBonus`）把 churn 从 36.37% 压到 34.61%，可 **served 37.0 → 37.0 一碗没变**，只是把「队满 13.2」改名叫「等不及 10.2」⇒ 未进仓，并用 `fa_probe` 的 `no_stool_bandaid` 反向钉死。真正落地的是**让它自己说出原因**：`game/src/sim/state.ts` 的 `DayRecord` 钉 `marketId` / `pairId`（打烊那一刻钉住 —— 之后 `state.month/day` 已翻页、对冲与趁势还会改抽签，界面事后重算就会说错天），新建 `game/src/ui/dayNote.ts` 把那四句老文案从 `hud.ts` 搬出来并在「流失超三成」三支句尾补一句：进店加成 →「今天赶圩日，来的人比平时多；想全接住得加座或加灶。」、进店为负 →「今天台风外围，街上本来就冷清。」；**只动钱包的行情（猪肉起价 / 气价上调）不进日结** ——它不解释人来不来。-2 窗 **FB′ 解 P633 / P631 的一半 / P635 / P637** —— `:has()` 换成 JS 打属性（`#topbar[data-live] .date .clock{display:none}` + render 里 `toggleAttribute('data-live', …)`，双向证明：抹掉属性 ⇒ 时钟回来、顶栏 1024→**1079** 溢出）；极端数值下加运行时判据 `topbarNeedsTight(sw, cw) = sw > cw + 2` 与 `data-tight` 紧档（667×375 从 `scrollWidth 1114` 收到 **1024 = clientWidth**、pill 135、落屏字号没降）；**P635 先证伪**（`.logo` 在 1440×900 与 768×1024 都 `display:block`，那条规则整块在 `@media (max-height: 500px)` 里 —— 没改代码，探针钉住）；`eb_probe` 27→**40 条** + 新建 `fb_probe` **45 条**（P637）。**两半判据这一批第一次同向**：都只改说法/界面 ⇒ 四种子**必须逐位不变**，实测与 EA′ 基线一字不差。新记缺口 **P638–P646**（最该看 **P638 / P639**：2 座档行情日 36.37%、4 座档行情日 22.0% 且**全是队满** —— 都是产能）
 - **上一批**：[行情三年都有四季EA′
@@ -60,22 +61,24 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 `--no-file-parallelism` 不是可选项：并行跑时 `customer.test.ts` / `events.test.ts` 会因超时假红。
 `eye_gate` 会清 `game/data/evidence/<slug>`，跑完要把探针重跑一遍补截图。
 
-## 三、当期数字（2026-12-02，批 GC′ + GD′ 之后）
+## 三、当期数字（2026-12-02，批 HA′ + HB′ 之后）
 
 > 这一批两半的判据**相反**，第一次同时成立：主窗只改界面（设置多一项开关、CSS 多一条 `html.prefs-lean` 规则）⇒ 四种子**必须逐位不变**；-2 窗只读不写（`data/` 与 `sim/` 零改动，探针自证）⇒ 四种子同样**必须逐位不变**。实测两半都是**一字不差**：`[1] ¥144,863 · 267.3 碗 · 29% · ¥373,585`／`[2] ¥139,036 · 247.7 · 29% · ¥553,492`／`[3] ¥150,944 · 262.3 · 29% · ¥545,995`／`[4] ¥102,917 · 210.9 · 35% · ¥438,065` ⇒ 均值 **¥134,440 · 247.1 碗 · 30.5% · ¥477,784**。
 > - **设置项的取舍是「抄什么、不抄什么」写清楚**，不是照抄六行：画质三档**不抄**（我们是像素风、只有一个画质）、Perf. 抄一半（**删装饰不删信息**，也不设「通关后解锁」—— 那条在开罗是奖励，在我们这儿省电是刚需）、BGM/SFX 我们本来就有、音量抄（三档）、画面回転不抄（我们用 `data-stage` 三形态自适应，比「固定/自动」更细）。另外自加两项：高对比、大字（无障碍）。
 > - **省电只关六处、刻意不关四类**：关的是 `guidetarget` / `pillbreathe` / `cookpulse` / `fzbreathe` / `smbob`（顾客与店员两位）这类**一直在动**的装饰；不关 `astep`（帧动画，走路与出碗靠它）、`toastin`/`toastout`（一次性，关了怕卡住不消失）、`perkpop`/`bump`/`knock`/`act-*`（一次性反馈与工序演出）。这条清单直接写在 `hud.css` 那段规则上方，改的人不用猜。
 > - **两个探针自己先错了**（都写进文档）：① 量具插进活页面后 `.arena`（`position:fixed; inset:0`）把设置面板盖住 ⇒ `page.click` 报 `subtree intercepts pointer events`、重试 51 次 30 s 超时；修法是量具整体 `pointer-events:none` + `#gc-probe-host *{pointer-events:none!important}`。② `.shopmap .sm-cust/.sm-staff` 的跳动挂在 `::after` 上、元素本身 `animation-name` 是 `none` ⇒ 基线要分两种取法（四个查元素、两个查 `::after`），另建 `PSEUDO_SELECTORS` 常量。
-> - **-2 窗这次真交付了，而且是纯只读**：`docs/内容对照GD′-2026-12-02.md`（188 行）+ `tools/gate/gd_probe.py`（322 行 / **17 条**）+ `probe.json`，`game/src/{data,sim}` 一个字节没动。合并后**只有一处要修**：它按「仓库根往回爬五级」推算取证目录（在 worktree 里刚好对，因为仓库根深三层），到主检出爬到 `D:\逆向\...` ⇒ 探针直接红；改成 `_find_evi()` 逐级往上找，`KAIRO_EVI` 仍可顶掉。
-> - **本条也要记一笔老坑复发**：批 BT′ 修过的 `eye_gate.py:196` 的 `str(PORT)` 被批 BL′「基于旧版改本文件」时冲回去了 ⇒ 不带 `--url` 跑 `eye_gate shot --slug X` 直接 `NameError`。这一批重新钉住并写了注释：**端口一律从 `URL` 反推（`port_of(URL)`），别再引入 `PORT` 常量**。
+> - **两半判据相反，这一批又验了一次**：主窗 HA′ 只改文案与记账（**钱一分没动**）⇒ 四种子必须**逐位不变**；它确实逐位不变（144,863 / 139,036 / 150,944 / 102,917，现金 373,585 / 553,492 / 545,995 / 438,065）。
+> - **判据要问「本批动了什么」，不是「工作树干净不干净」**：这一批有三个探针因为邻居的合法改动变红 —— `gc_probe` 的 `lean` 六条按布尔写死（HB′ 改成三态）、`ga_probe`/`fa_probe` 钉死例数（HA′ 加了几例）、`gd_probe` 钉死「60 句」（HA′ 扩到 84）。修法统一成两类：**只增不减的下限** 与 **读本批自己的 commit**，并把「为什么」写进探针注释 —— 判据红的时候先问「红的是代码，还是尺子的射程」。
+> - **帧差这次是真证据**：HA′ 给日结句加了回礼那一句、HB′ 动了设置弹窗，但帧差夹具的日结那天**没有回礼**、设置弹窗也不在夹具里 ⇒ 18 张仍逐点相同（未重存基准）。
+> - **-2 窗 HB′ 一次交到位**：`hb_probe` 20 条（含两条判别力：`applyPrefs` 改恒真 ⇒ 18/20、`Esc`→`EscapeTMP` ⇒ 16/20），`settings_probe` 21/21；缺口号与主窗撞车（它从 P657 起、主窗也占了 P657–P660）⇒ 合并时把它的 P657–P662 整体后移到 **P661–P666**（降序替换，只动它自己的文档与任务书，探针 0 处）。
 
 | 项 | 值 |
 | --- | --- |
 | 类型检查 `npx tsc --noEmit` | `0` |
-| 全量测试 `npx vitest run --no-file-parallelism` | **127 文件 1283 用例全过**（96.99 s，合并后复跑）—— GC′ 新增 `prefs.test.ts` 2 例（省电开关、按 key 取词、翻面）；GD′ 只加文档与探针，不增用例—— GA′ 新增 `takeaway-rush.test.ts` 2 例、`day-record-market.test.ts` 2→4 例、`dayNote.test.ts` 12→16 例；临时量尺 `zz-ga-probe.test.ts` 已删（在盘时会多 1 文件 2 例） |
+| 全量测试 `npx vitest run --no-file-parallelism` | **129 文件 1298 用例全过**（81.02 s，合并后复跑）—— GC′ 新增 `prefs.test.ts` 2 例（省电开关、按 key 取词、翻面）；GD′ 只加文档与探针，不增用例—— GA′ 新增 `takeaway-rush.test.ts` 2 例、`day-record-market.test.ts` 2→4 例、`dayNote.test.ts` 12→16 例；临时量尺 `zz-ga-probe.test.ts` 已删（在盘时会多 1 文件 2 例） |
 | 条目清单 `npm run -s gen:server` | 未跑（`months` 只是字段改名与基数修正，条目条数没变） |
 | 文案红线 `copy_gate.py` | `ok —— 玩家可见文案 0 处别的作品名` |
-| 截图门 `eye_gate.py shot --slug gc-2026-12-02` | 五视口 **866 · 421 · 784 · 1254 · 1370** 色 / stamp **202** 条 / 控制台噪声 10 条 · 白名单 0 · **真红 0**（跑完已重跑 `ga_probe` 补产物） |
+| 截图门 `eye_gate.py shot --slug gc-2026-12-02` | 五视口 **866 · 421 · 795 · 1250 · 1371** 色 / stamp **202** 条 / 控制台噪声 10 条 · 白名单 0 · **真红 0**（跑完已重跑 `ga_probe` 补产物） |
 | AI 落点 `ai_gate.py` | `ok: true`，三阶段 `pageerrors: []`（跑完已 rebuild，dist 为最终产物） |
 | **月份口径探针 `ca_probe.py`**（本批新建） | **8 / 8 true**（源码判据：19 条赛季事件值域 1–12 · 无 `season:` 残留 · 读取处只有 `calendarMonthOf(state.month)` · 无 `v.month` 重复 require · `months.ts` 四导出齐 · `market.ts` 同名同类型 · 9 条季节行情值域 · 三个回归测试在场）—— 两条红是探针自己的错（把注释里的旧写法当残留、断言了不存在的字面量），已修 |
 | **抽屉/手艺探针 `cb_probe.py`**（-2 窗本批新建） | **31 / 31 true**（四档手机 × 6 条 + 桌面 3 条 + 判别力 1 条；正文最小落屏 **11.6**、十六格 **46×46**、格面读得到效果、双层反证：注入 `4px` ⇒ 最小 2.7 且 58 处不达标） |
@@ -100,8 +103,8 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | 像素审计 `audit_pixel.py` | `sechd` 62 · `icon(` 58 · `data-act` 50（读数来源 **14 个文件**） |
 | 替身四种子 | **改了经济 ⇒ 必须变，实测变了，且归因到一处** —— `[1] ¥144,863 · 267.3 碗 · 29% · ¥373,585`／`[2] ¥139,036 · 247.7 · 29% · ¥553,492`／`[3] ¥150,944 · 262.3 · 29% · ¥545,995`／`[4] ¥102,917 · 210.9 · 35% · ¥438,065`；均值 **¥134,440 · 247.1 碗 · 30.5% · ¥477,784**。`// TMP-GA-AB` 反事实逐位回到上一批基线 ⇒ 变动只由「行情日打包密度 1/10 → 1/4」引起。**另记一条错误记录**：第一次替身是在「排队位 +2」的版本上跑的（`[4] ¥139,998`），那条修法随后被量掉，那个数字作废 |
 | 构建 | `index-Bfnt_gDv.js` **1,782,797 B**（gzip 540.34）+ `index-DKOyxD0T.css` **74,362 B**（gzip 14.74）+ `sw.js` 3,787 B + `manifest.json` 991 B（CSS 未变：这一批没动样式） |
-| 站级门 `site_gate.py` | **28 / 28 true**（部署成功后复跑；这一批没撞 DNS —— `md5 = a245a1a30f71f30284941d476e454a6b`、`chunks = 428`、10 files、`[5/5] verify` 打印 `ok 线上产物版本 assets/index-1dyJFa1u.js（与本地 dist 一致）`；`https_sw 200 · application/javascript · 3,787 B · no-cache`、`https_assets_long_cache 200 · 1,782,992 B · immutable`、`https_cert_valid` 未加 `-k` 也 200） |
-| 线上逐字节 | `assets/index-1dyJFa1u.js` **1,782,992 B** / `C55242C30BDBABD1…`；`assets/index-DY8PTFuh.css` **74,730 B** / `A28388B51603B5F0…`；`sw.js` **3,787 B** / `EF098FD761B2F4BF…`；`manifest.json` **991 B** / `02DDD0642AA53DD8…` —— **四个文件与本地 SHA256 逐字节相同**（`sw.js` 与 `manifest.json` 这一批没碰，与上一批相同是应该的） |
+| 站级门 `site_gate.py` | **28 / 28 true**（HA′ + HB′ 部署后复跑；`md5 = 697d70e3d5e3c0b238036adeaceb0b9f`、`chunks = 429`、`static -> /usr/share/nginx/html/laoyoufen (10 files)`、`[5/5] verify` 八条全 ok，其中 `ok 线上产物版本 assets/index-BVy4hdv4.js（与本地 dist 一致）`；第一次部署撞 `oauth.aliyun.com` DNS 抖动，原样重跑即过） |
+| 线上逐字节 | `assets/index-BVy4hdv4.js` **1,786,956 B** / `437AD81643971518…`；`assets/index-DZWtJyc9.css` **74,978 B** / `8CE2B2FCB5DDCB76…`；`sw.js` **3,787 B** / `EF098FD761B2F4BF…`；`manifest.json` **991 B** / `02DDD0642AA53DD8…` —— 四个全 SAME（脚本按 URL 逐文件下回来算的，不是抄本地） |
 
 ## 四、探针清单（每个都对应一个真判据）
 
@@ -133,6 +136,8 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | **H5 适配探针 `h5_probe.py`**（批 BW′ 新建） | 端口随 `probe_env.pw_url()` | **32 条**，两档 UA（iPhone 17_5 Safari / 微信 `MicroMessenger/8.0.49`）+ 桌面回归。十二组：可安装字段 2 / Service Worker 7 / 离线 2 / 接口不许进缓存 1 / 手感 5 / 视口与安全区 3 / **布局 7（其中 5 条是 P613 之后补的）** / 微信 3 / 桌面 2 / **判别力 1**。**三个写法坑**：① 断网必须 `ctx.set_offline(True)` 之后再 `goto`，先 goto 再断网读的是内存里的页面（会假绿）；② `contextmenu` 要用 `page.evaluate` 派发并读 `defaultPrevented`，不能只看「没弹菜单」（headless 本来就不弹）；③ 抹掉 SW 要用 `Object.defineProperty(navigator, 'serviceWorker', {value: undefined})`，`delete` 在某些内核上删不掉 |
 | `fa_probe.py` | —（不开浏览器） | **日结单说清当天行情**（批 FA′ 新建）：源码 6 条（`DayRecord` 带 `marketId`/`pairId` 且 `recordDay` 钉住 · 措辞在 `ui/dayNote.ts` · 只动钱包的行情不进日结 · 加成那句给动作 · **`no_stool_bandaid`** 把否掉的排队位补丁钉死 · `marketRush` 的 0.28/−0.14 没被调松）+ 行为 2 条（跑两个测试文件）+ 判别力 2 条（去掉 `pairId` / 把 `attractPct===0` 改 999，同一条判据立刻红）= **10 / 10** |
 | `fb_probe.py` | 4246（读 `PW_URL`） | **顶栏兜底与极端数值**（-2 窗 FB′ 新建，45 条）：`data-live` 双向（抹掉 ⇒ 时钟回来、1079 溢出）· `data-tight` 紧档（`scrollWidth == clientWidth`、pill 135、落屏 9.77 没降）· 四档视口 + 375×667 竖屏 rect 钉死 ±2 · 三条反证 = **45 / 45** |
+| **回礼探针 `ha_probe.py`**（本批新建） | —（源码 + 跑四个测试文件，不开浏览器） | **16 / 16 true**：源码 8 条（`gift_has_an_exit`（`giftTalkOf` 存在且被 `customer.ts` 调用）· `kind_never_says_gift`（`talkKindOf` 不许返回 `gift`）· `gift_talk_no_rng`（取句不消耗 `state.rng`）· `gift_wiring`（三格写入）· `record_carries_gift` · `end_day_clears_gift` · `note_reports_gift` · `pool_is_thicker`（每场 ≥14 句））+ 行为 4 条（`talk` 8 例 / `talk-gift` 4 例 / `day-record-gift` 3 例 / `dayNote` 20 例，**取下限**）+ 判别力 3 条（摘掉 `giftTalkOf` 调用、删掉日结那条、让取句吃 rng ⇒ 各自判红）+ `no_stool_or_econ_touch`（经济常量指纹） |
+| **设置可达性探针 `hb_probe.py`**（-2 窗本批新建） | 4246（读 `PW_URL`） | **20 / 20 true**：三态 6（`prefs_type_is_tristate` · `legacy_bool_migrates`（`{lean:true}`→行「开」/ `{lean:false}`→行「关」）· `auto_reads_system` · `row_shows_system_state` · `explicit_off_beats_system` · `cycle_order`（auto→on→off→auto））+ 键盘 8（`focus_enters_modal` · `focus_ring_visible`（3px solid）· `tab_stays_inside`（16 控件）· `shift_tab_stays_inside` · `focus_survives_toggle` · `esc_closes` · `focus_returns_to_button` · `click_close_returns_focus`）+ 判别力 2（`discriminative_lean_off` · `discriminative_no_esc`）+ 元判据 3（`only_ui_files_touched` / `no_econ_touch`（改成读本批两个 commit `4c61b0f` + `e75b492`）/ `no_pageerror`）+ `phone_modal_opens_and_esc`（390×844） |
 | **行情日产能探针 `ga_probe.py`**（本批新建） | —（源码 + 跑三个测试文件，不开浏览器） | **13 / 13 true**：源码 7 条（`rush_every_constant` = 4 · `rush_needs_attract` 只看 `marketTotals().attract > 0` · `widening_only_after_unlock`（`isUnlocked("takeaway")` 必须在加宽之前）· `no_extra_rng`（`isTakeawayGuest` 体内不许出现 `rng`/`Math.random`）· `every_once_per_minute`（`tickCustomers` 里只算一次）· `record_counts_takeaway`（`DayRecord.takeaway` 有写入）· `note_reports_takeaway`）+ 行为 3 条（`takeaway-rush` 2 例 / `day-record-market` 4 例 / `dayNote` 16 例）+ 判别力 3 条（动 rng、把加宽挪到解锁之前、把日结句里的份数删掉 ⇒ 各自判红） |
 
 | **设置面板探针 `gc_probe.py`**（本批新建） | 4246（读 `PW_URL`，真点开设置） | **20 / 20 true**：六行 + 恢复默认 · 点省电后 `html.prefs-lean` 在 · 六个装饰选择器的 `animation-name` 变 `none`（四个查元素、两个查 `::after`）· `astep` 仍在动 · toast 仍会消失 · `localStorage` 里 `lean: true` · 重开还在 · 恢复默认回默认 · 判别力（去掉类 ⇒ 回到 keyframe 名）· `no_econ_change`（`sim/` 与 `data/` 0 个文件改动） |
@@ -201,12 +206,23 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 37. **P649** **行情日加宽只看 `attract > 0`，且 `Math.min(base, 4)` 会把招牌梯子抹平**：`signatureTakeawayEvery = Math.max(4, 10 - 2n)` 在 n≥3 时已经是 4 ⇒ 行情日对所有招牌等级都是 1/4，招牌越高越吃亏（相对收益变小）。判据：要么行情日改成「`base` 再砍一成」，要么把 `TAKEAWAY_RUSH_EVERY` 改成跟着 `base` 走；现在不做：动它会改四种子，等 P648 的拍板一起做。
 
 38. **P651** `prefs.ts` 文件头原来写着「开罗七项设置（含中断续玩）」—— 取证里**没有「中断续玩」这一项**（那是存档 `RSSYS_AUTO1/2`），开罗设置就是六项。本批已把注释改对并列出六项与出处；判据：文件头与 `English.lproj__text.txt:281-303` 逐项对得上。**已完成，留档防回退**。
-39. **P652** 设置项**没有「跟系统」的显式指示**：省电默认跟 `prefers-reduced-motion`，但玩家看不到「现在是跟着系统」这件事（开罗也没有，它是硬开关）。判据：开关旁能显示「跟系统 / 已手动」两态；现在不做：多一个状态就要多一条持久化语义（用户手动关掉以后系统再变要不要跟？），属交互设计，先按「默认跟系统、点一次即固化」记账。
+39. ~~**P652** 设置项**没有「跟系统」的显式指示**~~ —— **已解（批 HB′，2026-12-02）**：`lean` 已成三态 `LeanPref = auto|on|off`，`auto` 跟系统且系统改变时即时跟随，显式 `on/off` 压过系统；行里直接写「跟系统（现在：开/关）」；老档 `{lean:true}` / `{lean:false}` 自动迁成 `on` / `off`；`hb_probe` 有 6 条三态判据钉着。原文：省电默认跟 `prefers-reduced-motion`，但玩家看不到「现在是跟着系统」这件事（开罗也没有，它是硬开关）。判据：开关旁能显示「跟系统 / 已手动」两态；现在不做：多一个状态就要多一条持久化语义（用户手动关掉以后系统再变要不要跟？），属交互设计，先按「默认跟系统、点一次即固化」记账。
 40. **P653** **`gift` 那十句话永不触发**（批 GD′ 量出来：整月 0 次）：数据在 `game/src/data/talk.ts` 里、通道没接。判据：一个月里 `gift` 场面至少出现 1 次，或把这十句并入别的场面（并在数据里写清）。现在不做：接通道要动 `talk.ts` 的挑选逻辑与 `sim` 侧触发条件，会动四种子，得单独一批做归因。
 41. **P654** `trophies.ts` 两处 `kairo:` 注记指向 `trophy.txt` 里**不存在的模板**（`Trophy: Earn <0>` / `Serve <0>`）—— 取证时查无此模板。判据：每条 `kairo:` 注记都能在取证文本里 grep 到；现在不做：改注记要逐条核 30 条奖杯，属文档一致性，等下次动奖杯表时一起收。
 42. **P655** 台词池**第 7 天饱和**（44/60 = 73%，一个月也只到 47）—— 判据：一个月见到的不同台词 ≥ 池子的 90%，或按场面分别给下限；现在不做：补表要写 30–50 句中文（**AI 不产数字，但产文字可以**），属内容产能，排在 P653 之后。
 43. **P656** 开罗 `ramencalc.txt` 的**门号 0–3 → 赛场/权重映射未解出**（只看出常数 30/50 → 40/60 一类）。判据：能把三赛场与门号对上并写进文档；现在不做：要读 IL2CPP dump 的调用点，属逆向取证，比这一批的收益低。38. **P650** **端走份数没有实时反馈**：`flow.takeawayToday` 只在日结单里出现，白天看不到「今天端走了几份」。判据：底栏或店铺页给一个「今日端走 N 份」的读点（不许进 HUD 主视线）；现在不做：先看玩家会不会自己数碗。
 
+
+44. **P657** **回礼只在日结单出现，白天看不到**：`flow.giftTodayYuan` 已逐笔累加，但只有打烊那一刻才念出来；白天收到回礼只能从现金变化里猜。判据：有人回礼的那一分钟，底栏或店铺页出现一次不打断操作的读点（如「熟客回礼 +¥22」）；现在不做：先看打烊单这一句够不够，别再往 HUD 主视线里塞东西。
+45. **P658** **`flow.lastGift` 是死字段**：注释写「HUD 读完即消费」，全仓无人读、也无人清。判据：要么接上 UI 并消费（读完清空），要么连注释一起删；现在不做：这一批已用日结单回答「谁回礼」，留它与 P657 一起处置。
+46. **P659** **新台词的地域味不均衡**：新加 24 句里 `gift` / `regular` 偏「自家做的小东西」，`complain` 只有 4 句新词、抱怨口径仍单一（汤腥、出餐慢）。判据：`complain` 至少覆盖三类不同抱怨（味 / 等 / 价）；现在不做：补表是内容产能，等 P655 的「一个月见到 ≥90% 池子」先稳定。
+47. **P660** **台词与客人原型只绑一层**：`talkFor` 按 `archetypeId` 取池，同一原型的所有客人共用 14 句；开罗 `talk.txt` 同场面按角色分多套。判据：至少两个原型各有专属句（不靠人称差异）；现在不做：要重排数据表结构，收益低于先把句数补够。
+48. **P661** **省电三态的语义边界要写成玩家能懂的话**：系统在游戏中途变化（手机切省电模式）时，`auto` 立刻跟随、`on/off` 不跟随 —— 界面上只有「跟系统（现在：开/关）」一行字。判据：设置里能读到「手动选择后不再跟系统」；现在不做：属文案打磨，等第一批试玩反馈。
+49. **P662** **键盘可达只覆盖桌面**：手机没有 Tab / Esc，目前靠点遮罩关闭。判据：手机上有关闭按钮且 ≥44×44；现在不做：右上角已有「×」，尺寸与位置还没量。
+50. **P663** **焦点环颜色只在深色底上验过**：`outline:3px solid` 用主题色，`prefs-contrast` 高对比主题下没量过对比度。判据：两套主题下焦点环与相邻色对比度都 ≥3:1；现在不做：等配色那批一起量。
+51. **P664** **`renderPrefs` 重绘后的焦点恢复按 `data-pref` 找**，但行若被条件隐藏会漂。判据：恢复按 key 且不依赖 DOM 序号；现在不做：当前 6 行恒显示，漂不了。
+52. **P665** **`hb_probe` 的两条元判据钉死了本批两个 commit**（`4c61b0f` / `e75b492`）：历史重写或 squash 之后会红。判据：改成读 `<base>..HEAD` 区间并允许主线合并；现在不做：本仓不做 rebase，钉 commit 更直白。
+53. **P666** **`settings_probe` 与 `hb_probe` 有重叠**（都查六行与持久化），两处口径将来会漂。判据：合并成一个探针或明确分工（一个查静态、一个查交互）；现在不做：两者都绿，先记账。
 
 ## 五·四十四、两窗并行的第十一批：自然月与横屏顶栏（EA′ + EB′，2026-12-02）
 
@@ -840,6 +856,16 @@ P556 原文写「线上明文 HTTP ⇒ 装不成，且现有证书无 IP SAN」�
 - **判据清单写进 CSS 注释，比写进文档更难被绕过。** 「只关这六处、刻意不关 `astep`/`toast`/一次性反馈」那段注释就在规则上方 —— 下一个改界面的人必须先读它才能改。
 - **探针自己会犯错，而且是同一类错犯两次。** 这一批两个坑：量具插进活页面被 `.arena`（`position:fixed; inset:0`）盖住（`page.click` 重试 51 次超时）；`.shopmap` 的跳动挂在 `::after` 上、元素本身 `animation-name` 是 `none`。**共同点：探针假设了「看得见 = 点得到」与「元素自己有动画」。** 写探针时先问一句「我这个假设在真浏览器里成立吗」。
 - **「修过的 bug 会被下一次合并冲回去」。** `eye_gate.py:196` 的 `str(PORT)` 在批 BT′ 修过一次，批 BL′ 基于旧版改同一文件时把它冲回原样，直到这一批跑 `eye_gate shot --slug` 才 `NameError` 暴露。**教训：跨批次的单行修复，要在代码里留一句「口径钉住」的注释，而不是只在文档里写。**
+
+## 五·四十九、两窗并行的第十五批：回礼那句 + 设置能用（HA′ + HB′，2026-12-02）
+
+五条经验：
+
+1. **「数据在、通道没接」是这一仓最贵的一类 bug**：`gift` 十句话写好了、回礼的钱也一直在加，就是没人取那句 —— 而且**没有任何测试会红**，因为死代码不报错。判据要长成「每一句台词都必须可达」（`talk-gift.test.ts` 的哈希覆盖扫描 + `ha_probe`），否则下一批还会有第二个 `gift`。
+2. **并行两窗时，探针的元判据最容易互相撞红**：`only_ui_files_touched`、`no_econ_touch`、`no_data_files_touched` 这类「扫工作树」的判据，在邻居批次合法改动时会红。修法不是加白名单，而是**把判据改成问「本批动了什么」**（读本批 commit / 经济常量指纹）。
+3. **钉死例数是负债**：`run_vitest(file, 12)` 每加一个用例就要回来改一次。仓库规矩是「用例数只增不减」⇒ 判据就该写成下限（`n >= want`），并把「为什么是下限」写在旁边。
+4. **CRLF 与 TS 收窄是两个老坑**：`game/src/sim/customer.ts` / `state.ts` 是 CRLF（`\n` 拼的多行 anchor 命中 0 次）；`for (...; !s.dayReport; ...)` 之后 TS 把 `s.dayReport` 收窄成 `null`，读字段报「不存在于 never」——用一次函数调用（`reportOf(s)`）断开收窄。
+5. **缺口号在合并时必须重排**：这次两窗都从 P657 起 ⇒ 合并后把 -2 窗的整体后移到 P661–P666，做法是**降序替换**（662→666 先做），只改它的文档与任务书、不动探针。
 
 ## 六、维护规矩
 

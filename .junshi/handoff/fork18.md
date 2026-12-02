@@ -74,7 +74,7 @@
 4. `cd .agents\worktrees\fork18\game` 之后再跑 `npx tsc --noEmit`（在 worktree 根跑会假绿）。
 5. 改 `.ts` / `.css` 一律用 `edit` / `write` 工具；**不要**用 PowerShell 里 `python -X utf8 -c "…"`（中文引号必坏）。
 6. 每 30 分钟必须落盘一次（`git status` 里能看到改动），别攒到最后。
-7. 新缺口编号**从 P657 起**（主窗占 P653 / P655，P654 已存在）。
+7. 新缺口编号**从 P661 起**（主窗占 P653 / P655，P654 已存在）。
 8. 四种子：你只改界面 ⇒ **必须逐位不变**，但**你不用跑**（主窗统一跑）。你在文档里写清「本批只动 `ui/`，四种子由主窗统一验」。
 
 ## 4. 必跑命令
@@ -139,7 +139,7 @@ lean_tristate: auto→on→off 循环实测读数
 focus: 打开后 activeElement=… | Esc 后=… | Tab 循环=…（写实测值）
 legacy: {lean:true}→…  {lean:false}→…  老档读进来不判废
 red_proof: discriminative_lean_off=… | discriminative_no_esc=…
-gaps: P657–P…
+gaps: P661–P…
 ```
 
 ## 8. 为什么值得做
@@ -177,10 +177,10 @@ red_proof: discriminative_lean_off=临时把 applyPrefs 判定改恒真 ⇒ 18/2
              esc_closes / focus_returns_to_button / discriminative_no_esc / phone_modal_opens_and_esc 四条红
              （读数为「Esc 后 .prefbox 可见=True」「activeElement=<button>「关」」）；
            改回后重跑 20/20，TMP-HB-RED 残留 0 处
-gaps: P657 aria-labelledby 缺失（只有 aria-label）· P658 Tab 环第一站是 ×（打开时靠 JS 跳第一行）·
-      P659 系统 change 只更新 class 与那一行，已开的动画靠 CSS 自己跟 · P660 commitPrefs 保焦点只认
-      [data-pref]，[data-how] 行重绘后仍丢焦点 · P661 弹窗开着时鼠标能点背后 HUD（没有 inert/遮罩）·
-      P662 settings_probe 的 modal_closes 只看 .prefbox 可见性，不看 prefsWrap.hidden
+gaps: P661 aria-labelledby 缺失（只有 aria-label）· P662 Tab 环第一站是 ×（打开时靠 JS 跳第一行）·
+      P663 系统 change 只更新 class 与那一行，已开的动画靠 CSS 自己跟 · P664 commitPrefs 保焦点只认
+      [data-pref]，[data-how] 行重绘后仍丢焦点 · P665 弹窗开着时鼠标能点背后 HUD（没有 inert/遮罩）·
+      P666 settings_probe 的 modal_closes 只看 .prefbox 可见性，不看 prefsWrap.hidden
 ```
 
 **没做什么**：没跑四种子（本批只动 `ui/`，由主窗统一验，必须逐位不变）；没跑 `probe:standin` / `framediff --save-baseline` /

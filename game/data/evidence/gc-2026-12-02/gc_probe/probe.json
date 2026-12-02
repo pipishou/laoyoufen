@@ -6,12 +6,12 @@
     {
       "id": "lean_field",
       "ok": true,
-      "note": "Prefs 里有 lean 字段"
+      "note": "Prefs 里有 lean 字段，且是三态 LeanPref（auto / on / off）"
     },
     {
       "id": "lean_class_toggled",
       "ok": true,
-      "note": "applyPrefs 把 lean 落到 html.prefs-lean"
+      "note": "applyPrefs 把 effectiveLean 落到 html.prefs-lean（显式开关压过系统）"
     },
     {
       "id": "default_follows_system",
@@ -46,7 +46,7 @@
     {
       "id": "lean_row_word",
       "ok": true,
-      "note": "省电当前字 = 关"
+      "note": "省电当前字 = 跟系统（现在：关）"
     },
     {
       "id": "decor_animate_at_baseline",
@@ -56,12 +56,12 @@
     {
       "id": "lean_on_class",
       "ok": true,
-      "note": "html.class 含 prefs-lean"
+      "note": "html.class 含 prefs-lean（点到显式开）"
     },
     {
       "id": "lean_on_stored",
       "ok": true,
-      "note": "localStorage 里 lean=true"
+      "note": "localStorage 里 lean=\"on\"（当前=on）"
     },
     {
       "id": "decor_all_stopped",
@@ -91,7 +91,7 @@
     {
       "id": "reset_returns_default",
       "ok": true,
-      "note": "恢复默认后 lean=false 且 class 已摘（lean=False）"
+      "note": "恢复默认后 lean=\"auto\" 且 class 已摘（lean=auto）"
     },
     {
       "id": "console_clean",
@@ -101,7 +101,7 @@
     {
       "id": "no_econ_change",
       "ok": true,
-      "note": "sim/ 与 data/ 未被改动（0 个文件）"
+      "note": "经济常量指纹没变（排队位 12 / 耐心 1.5 / 行情 0.34 / 上限 0.35）"
     }
   ],
   "measure": {

@@ -35,12 +35,12 @@
     {
       "name": "day_record_tests_green",
       "ok": true,
-      "detail": "src\\sim\\day-record-market.test.ts exit=0 通过 2 例（要 2）"
+      "detail": "src\\sim\\day-record-market.test.ts exit=0 通过 4 例（下限 2）"
     },
     {
       "name": "day_note_tests_green",
       "ok": true,
-      "detail": "src\\ui\\dayNote.test.ts exit=0 通过 12 例（要 12）"
+      "detail": "src\\ui\\dayNote.test.ts exit=0 通过 20 例（下限 12）"
     },
     {
       "name": "discriminative_record",

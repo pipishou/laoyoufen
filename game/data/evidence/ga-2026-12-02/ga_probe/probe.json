@@ -81,17 +81,17 @@
     {
       "name": "throughput_tests_green",
       "ok": true,
-      "detail": "段 9 行情日：端走发生、churn 掉、产量涨 · exit=0 · 2/2 例"
+      "detail": "段 9 行情日：端走发生、churn 掉、产量涨 · exit=0 · 2 例（下限 2）"
     },
     {
       "name": "record_tests_green",
       "ok": true,
-      "detail": "日结单钉住当天行情 + 记下端走份数 · exit=0 · 4/4 例"
+      "detail": "日结单钉住当天行情 + 记下端走份数 · exit=0 · 4 例（下限 4）"
     },
     {
       "name": "note_tests_green",
       "ok": true,
-      "detail": "好日子/坏日子/老存档的句子 · exit=0 · 16/16 例"
+      "detail": "好日子/坏日子/老存档的句子 · exit=0 · 20 例（下限 20）"
     },
     {
       "name": "discriminative_rng",

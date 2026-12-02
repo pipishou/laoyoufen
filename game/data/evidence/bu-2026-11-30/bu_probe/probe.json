@@ -12,7 +12,7 @@
    "floorRaw": "",
    "invRaw": "1.0000",
    "capBound": 13.5,
-   "count": 123,
+   "count": 125,
    "min": 13.5,
    "median": 13.5,
    "lowCount": 0,
@@ -61,7 +61,7 @@
    "floorRaw": "",
    "invRaw": "1.3333",
    "capBound": 18,
-   "count": 125,
+   "count": 123,
    "min": 13.5,
    "median": 13.5,
    "lowCount": 0,
@@ -110,7 +110,7 @@
    "floorRaw": "",
    "invRaw": "0.8533",
    "capBound": 11.52,
-   "count": 126,
+   "count": 123,
    "min": 15.82,
    "median": 15.82,
    "lowCount": 0,
@@ -159,10 +159,10 @@
    "floorRaw": "",
    "invRaw": "1.9692",
    "capBound": 26.58,
-   "count": 117,
+   "count": 116,
    "min": 10.16,
    "median": 10.16,
-   "lowCount": 117,
+   "lowCount": 116,
    "low": [
     {
      "path": "/b",
@@ -355,7 +355,7 @@
    "floorRaw": "",
    "invRaw": "1.5360",
    "capBound": 20.74,
-   "count": 97,
+   "count": 99,
    "min": 14,
    "median": 14,
    "lowCount": 0,
@@ -398,7 +398,7 @@
    "before": 13.5,
    "after": 4,
    "before_low": 0,
-   "after_low": 106
+   "after_low": 110
   }
  },
  "results": [
@@ -410,7 +410,7 @@
   {
    "name": "tablet-landscape_has_text",
    "ok": true,
-   "note": "可见文字 123 处"
+   "note": "可见文字 125 处"
   },
   {
    "name": "tablet-landscape_min_font",
@@ -450,7 +450,7 @@
   {
    "name": "tablet-portrait_has_text",
    "ok": true,
-   "note": "可见文字 125 处"
+   "note": "可见文字 123 处"
   },
   {
    "name": "tablet-portrait_min_font",
@@ -490,7 +490,7 @@
   {
    "name": "desktop_has_text",
    "ok": true,
-   "note": "可见文字 126 处"
+   "note": "可见文字 123 处"
   },
   {
    "name": "desktop_min_font",
@@ -530,7 +530,7 @@
   {
    "name": "phone-landscape-wide_has_text",
    "ok": true,
-   "note": "可见文字 117 处"
+   "note": "可见文字 116 处"
   },
   {
    "name": "phone-landscape-wide_min_font",
@@ -620,7 +620,7 @@
   {
    "name": "phone-portrait_has_text",
    "ok": true,
-   "note": "可见文字 97 处"
+   "note": "可见文字 99 处"
   },
   {
    "name": "phone-portrait_min_font",

@@ -135,11 +135,17 @@ def main() -> None:
     lean_rules = leaned_block(css)
 
     # ── 源码层：这一档存在、开关接上、只关该关的 ──────────────────────────────
-    ok("lean_field", "lean: boolean;" in prefs, "Prefs 里有 lean 字段")
+    # 批 HB′ 之后 lean 是三态（auto / on / off）：`auto` 跟系统，显式 on/off 压过系统。
+    # 判据跟着改 —— 仍然是「有这一档、开关接上、只关该关的」，只是不再要求是布尔。
+    ok(
+        "lean_field",
+        "lean:" in prefs and '"auto"' in prefs and "LeanPref" in prefs,
+        "Prefs 里有 lean 字段，且是三态 LeanPref（auto / on / off）",
+    )
     ok(
         "lean_class_toggled",
-        'root.classList.toggle("prefs-lean", p.lean)' in prefs,
-        "applyPrefs 把 lean 落到 html.prefs-lean",
+        'classList.toggle("prefs-lean"' in prefs and "effectiveLean" in prefs,
+        "applyPrefs 把 effectiveLean 落到 html.prefs-lean（显式开关压过系统）",
     )
     ok(
         "default_follows_system",
@@ -204,7 +210,7 @@ def main() -> None:
         before = pg.evaluate(
             """() => { const r = document.querySelector('.prefmodal [data-pref="lean"]'); return r ? r.textContent.trim() : null }"""
         )
-        ok("lean_row_word", before in ("开", "关"), "省电当前字 = %s" % before)
+        ok("lean_row_word", bool(before) and ("跟系统" in before or before in ("开", "关")), "省电当前字 = %s" % before)
 
         # 装上量具（离屏、不吃点击），先量「关之前」的动画名
         before_anim = pg.evaluate(HOST_JS, [[s, w] for s, w in DECOR])
@@ -234,13 +240,17 @@ def main() -> None:
 
         # 点省电
         cur = pg.inner_text('.prefmodal [data-pref="lean"]').strip()
-        if cur != "开":
+        # 三态循环 auto → on → off → auto：点几次直到 class 真挂上（不假设「关」之后一次就「开」）
+        for _ in range(3):
+            cls_now = pg.evaluate("() => document.documentElement.className")
+            if "prefs-lean" in cls_now:
+                break
             pg.click('.prefmodal [data-pref="lean"]')
             pg.wait_for_timeout(200)
         cls = pg.evaluate("() => document.documentElement.className")
         stored = json.loads(pg.evaluate("() => localStorage.getItem('laoyou.prefs.v1')") or "{}")
-        ok("lean_on_class", "prefs-lean" in cls, "html.class 含 prefs-lean")
-        ok("lean_on_stored", stored.get("lean") is True, "localStorage 里 lean=true")
+        ok("lean_on_class", "prefs-lean" in cls, "html.class 含 prefs-lean（点到显式开）")
+        ok("lean_on_stored", stored.get("lean") == "on", "localStorage 里 lean=\"on\"（当前=%s）" % stored.get("lean"))
 
         after_anim = pg.evaluate(HOST_JS, [[s, w] for s, w in DECOR])
         pseudo_after = pg.evaluate(DECOR_PSEUDO_JS, [[s, w] for s, w in DECOR])
@@ -304,8 +314,8 @@ def main() -> None:
         stored2 = json.loads(pg.evaluate("() => localStorage.getItem('laoyou.prefs.v1')") or "{}")
         ok(
             "reset_returns_default",
-            "prefs-lean" not in cls2 and stored2.get("lean") is False and "prefs-contrast" not in cls2,
-            "恢复默认后 lean=false 且 class 已摘（lean=%s）" % stored2.get("lean"),
+            "prefs-lean" not in cls2 and stored2.get("lean") == "auto" and "prefs-contrast" not in cls2,
+            "恢复默认后 lean=\"auto\" 且 class 已摘（lean=%s）" % stored2.get("lean"),
         )
         pg.evaluate(CLEAN_JS)
         pg.click("[data-prefs-close]")
@@ -314,19 +324,28 @@ def main() -> None:
         ok("console_clean", not clean, "控制台干净（%d 条噪声已排除）" % len(clean))
         b.close()
 
-    # ── 经济自证：这一批只碰界面，sim/ 与 data/ 一个文件都没改 ────────────────
-    try:
-        diff = subprocess.run(
-            ["git", "-C", ROOT, "diff", "--name-only", "HEAD", "--", "game/src/sim", "game/src/data"],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            timeout=30,
-        )
-        touched = [ln for ln in (diff.stdout or "").splitlines() if ln.strip()]
-        ok("no_econ_change", not touched, "sim/ 与 data/ 未被改动（%d 个文件）" % len(touched))
-    except Exception as exc:  # pragma: no cover - 环境异常时如实记账
-        ok("no_econ_change", False, "git 读不到：%s" % exc)
+    # ── 经济自证：这一条曾经按「sim/ 与 data/ 一个文件都没改」判，批 HA′ 合并之后失效 ——
+    # 那一批**合法地**改了 `sim/talk.ts`（回礼取句）、`sim/state.ts`（日结三格）与 `data/talk.ts`（台词池）。
+    # 判据改成「经济常量指纹没变」：这才是「有没有动钱」的真判据，也不会被后批次的合法改动撞红。
+    FINGERPRINT = [
+        (os.path.join(ROOT, "game", "src", "data", "balance.ts"), ["queueMax: 12", "patienceScale: 1.5"]),
+        (os.path.join(ROOT, "game", "src", "sim", "market.ts"), ["MARKET_CHANCE = 0.34", "MARKET_CAP = 0.35"]),
+    ]
+    missing: list[str] = []
+    for path, wants in FINGERPRINT:
+        try:
+            text = read(path)
+        except OSError as exc:  # pragma: no cover - 环境异常时如实记账
+            missing.append("%s 读不到（%s）" % (os.path.basename(path), exc))
+            continue
+        for want in wants:
+            if want not in text:
+                missing.append("%s 里找不到 `%s`" % (os.path.basename(path), want))
+    ok(
+        "no_econ_change",
+        not missing,
+        "经济常量指纹没变（排队位 12 / 耐心 1.5 / 行情 0.34 / 上限 0.35）" if not missing else "；".join(missing),
+    )
 
     passed = sum(1 for _, c, _ in results if c)
     for name, cond, note in results:

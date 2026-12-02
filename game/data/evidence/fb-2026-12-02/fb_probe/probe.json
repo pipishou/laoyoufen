@@ -128,7 +128,7 @@
   {
    "name": "desktop-1440x900 · date_complete",
    "ok": true,
-   "note": "日期宽 138.2 舞台 px · 被裁 0 ·「第 1 年 · 1 月 · 1 日06:04」"
+   "note": "日期宽 141.8 舞台 px · 被裁 0 ·「第 1 年 · 1 月 · 1 日06:04」"
   },
   {
    "name": "tablet-768x1024 · logo_still_visible",
@@ -143,7 +143,7 @@
   {
    "name": "tablet-768x1024 · date_complete",
    "ok": true,
-   "note": "日期宽 93.1 舞台 px · 被裁 0 ·「第 1 年 · 1 月 · 1 日06:04」"
+   "note": "日期宽 95.7 舞台 px · 被裁 0 ·「第 1 年 · 1 月 · 1 日06:04」"
   },
   {
    "name": "tablet-768x1024 · topbar_one_row",
@@ -228,7 +228,7 @@
   {
    "name": "js_measures_before_marks",
    "ok": true,
-   "note": "`hud.ts` 里先 `removeAttribute(\"data-tight\")`（@ 29693）再 `setAttribute`（@ 29843） —— 否则量的宽度是自己紧过的，永远不会松回去"
+   "note": "`hud.ts` 里先 `removeAttribute(\"data-tight\")`（@ 32965）再 `setAttribute`（@ 33115） —— 否则量的宽度是自己紧过的，永远不会松回去"
   }
  ],
  "passed": 45,
@@ -679,10 +679,10 @@
    "sw": 1024,
    "cw": 1024,
    "h": 52,
-   "pillW": 147.5,
+   "pillW": 150.8,
    "pillClip": 0,
    "pillText": "● 营业中 · 06:04（还剩 119 分）",
-   "dateW": 138.2,
+   "dateW": 141.8,
    "dateClip": 0,
    "dateText": "第 1 年 · 1 月 · 1 日06:04",
    "stats": [
@@ -733,10 +733,10 @@
    "sw": 1024,
    "cw": 1024,
    "h": 52,
-   "pillW": 107.5,
+   "pillW": 110,
    "pillClip": 0,
    "pillText": "● 营业中 · 06:04（还剩 119 分）",
-   "dateW": 93.1,
+   "dateW": 95.7,
    "dateClip": 0,
    "dateText": "第 1 年 · 1 月 · 1 日06:04",
    "stats": [

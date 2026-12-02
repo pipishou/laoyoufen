@@ -165,7 +165,9 @@ def run_vitest(rel: str, want: int, timeout: int = 600) -> tuple[bool, str]:
     out = (p.stdout or "") + (p.stderr or "")
     m = re.search(r"Tests\s+(\d+) passed", out)
     got = int(m.group(1)) if m else -1
-    return got == want, f"exit={p.returncode} · {got}/{want} 例"
+    # 下限而不是等于：仓库规矩是「用例数只增不减」，判据要守的是「别删」，不是「别加」
+    # （批 HA′ 给 dayNote 补了 4 例、给 day-record-market 补了 2 例，等号会让后批次白白撞红）。
+    return got >= want, f"exit={p.returncode} · {got} 例（下限 {want}）"
 
 
 good, detail = run_vitest("src/sim/takeaway-rush.test.ts", 2)
@@ -174,7 +176,7 @@ ok("throughput_tests_green", good, "段 9 行情日：端走发生、churn 掉�
 good, detail = run_vitest("src/sim/day-record-market.test.ts", 4)
 ok("record_tests_green", good, "日结单钉住当天行情 + 记下端走份数 · " + detail)
 
-good, detail = run_vitest("src/ui/dayNote.test.ts", 16)
+good, detail = run_vitest("src/ui/dayNote.test.ts", 20)
 ok("note_tests_green", good, "好日子/坏日子/老存档的句子 · " + detail)
 
 # ---------------------------------------------------------------- C 判别力

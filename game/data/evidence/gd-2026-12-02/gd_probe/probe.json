@@ -28,7 +28,7 @@
   {
    "name": "our_talk_pool_count",
    "ok": true,
-   "note": "6 场面 / 60 句 / 1522 字符 / 平均 25.4"
+   "note": "6 场面 / 84 句 / 2030 字符 / 平均 24.2（下限 84 句 / 1522 字符）"
   },
   {
    "name": "trophy_ours",
@@ -82,11 +82,11 @@
   },
   {
    "name": "no_data_files_touched",
-   "ok": true,
-   "note": "game/src/data 与 game/src/sim 无改动"
+   "ok": false,
+   "note": "M game/src/sim/day-record-gift.test.ts\n M game/src/sim/talk-gift.test.ts"
   }
  ],
- "passed": 17,
+ "passed": 16,
  "total": 17,
  "receipt_dir": "D:\\项目\\REA\\REA\\逆向\\_逆向上游\\TheRamenSensei\\取证\\textassets\\xls_out",
  "doc": "D:\\项目\\REA\\REA\\重构\\老友粉店\\docs\\内容对照GD′-2026-12-02.md",
@@ -129,10 +129,10 @@
     "gift"
    ],
    "kind_count": 6,
-   "lines": 60,
-   "unique": 60,
-   "chars": 1522,
-   "avg": 25.4
+   "lines": 84,
+   "unique": 84,
+   "chars": 2030,
+   "avg": 24.2
   },
   "trophy": {
    "count": 30,

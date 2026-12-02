@@ -1141,7 +1141,7 @@
     "has": true,
     "scale": 0.75,
     "scroll": {
-     "sh": 90,
+     "sh": 84,
      "sw": 1024,
      "ch": 49,
      "cw": 1024
@@ -1203,10 +1203,10 @@
      }
     ],
     "overlaps": [],
-    "dateW": 93.1,
+    "dateW": 95.7,
     "dateClipped": 0,
     "dateText": "第 1 年 · 1 月 · 1 日06:04",
-    "pillW": 107.5,
+    "pillW": 110,
     "pillClipped": 0,
     "pillClass": "pill live",
     "pillText": "● 营业中 · 06:04（还剩 119 分）",

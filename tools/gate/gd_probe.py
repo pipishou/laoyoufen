@@ -225,8 +225,11 @@ def main() -> int:
        "contest.txt %d 行 / 每行阶梯 %s" % (len(contest), ladders))
 
     # ---------- B 本作侧 ----------
-    ok("our_talk_pool_count", mine["kind_count"] == 6 and mine["lines"] == 60 and mine["chars"] == 1522,
-       "%d 场面 / %d 句 / %d 字符 / 平均 %.1f"
+    # 批 HA′ 把台词池从 60 句扩到 84 句（P655）：判据改成「只增不减」的下限 + 每场面至少 14 句，
+    # 否则后批次每加一句都要来改这一行。字符数取下限 1522 即可守住「别把长句换成短句」。
+    ok("our_talk_pool_count", mine["kind_count"] == 6 and mine["lines"] >= 84
+       and mine["chars"] >= 1522 and mine["avg"] >= 18,
+       "%d 场面 / %d 句 / %d 字符 / 平均 %.1f（下限 84 句 / 1522 字符）"
        % (mine["kind_count"], mine["lines"], mine["chars"], mine["avg"]))
     ok("trophy_ours", tro["count"] == 30
        and tro["groups"] == {"business": 6, "craft": 6, "long": 4, "rival": 4, "start": 5, "street": 5},

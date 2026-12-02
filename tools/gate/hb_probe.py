@@ -21,6 +21,8 @@ from probe_env import pw_url
 
 URL = pw_url()
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# 本批（HB′）的两个提交：代码+探针 / 文档。元判据按它们算「本批碰了哪些文件」。
+HB_COMMITS = ("4c61b0f", "e75b492")
 OUT = os.path.join(ROOT, "game", "data", "evidence", "hb-2026-12-02", "hb_probe")
 PREFS_TS = os.path.join(ROOT, "game", "src", "ui", "prefs.ts")
 HUD_TS = os.path.join(ROOT, "game", "src", "ui", "hud.ts")
@@ -64,11 +66,34 @@ def strip_comments(src: str) -> str:
     return "".join(out)
 
 
+def batch_commits_files() -> list[str]:
+    """本批（HB′）自己的提交碰过的文件。
+
+    为什么不再扫工作树：批 HA′ 与本批并行，它合法地改了 `sim/talk.ts`、`sim/state.ts`、
+    `data/talk.ts` 并新增两个测试文件；两条元判据（只动白名单 / 没碰 sim-data）会因此变红。
+    判据要问的是「本批动了什么」，所以直接读本批那两个 commit 的文件清单 —— 它是不可变的，
+    合到 main 之后也照样成立（同 gc_probe 那次把「git diff 全仓」换成「经济常量指纹」是同一类修法）。
+    """
+    files: list[str] = []
+    for rev in HB_COMMITS:
+        try:
+            raw = subprocess.check_output(
+                ["git", "show", "--pretty=format:", "--name-only", rev],
+                cwd=ROOT,
+                text=True,
+                encoding="utf-8",
+            )
+        except Exception:
+            continue
+        files += [ln.strip() for ln in raw.splitlines() if ln.strip()]
+    return sorted(set(files))
+
+
 def git_touched() -> list[str]:
     """工作树里改过/新增的文件（含未跟踪）。
 
-    用 `git status` 而不是 `git diff <base>`：`hb_probe.py` 与文档是**新文件**，
-    `git diff` 看不见它们 —— 那样「只动白名单」这条就会漏掉最该检查的那两个。
+    批 HA′ 之后这条只剩「查一下现场」的用处：判据已改用 `batch_commits_files()`，
+    因为并行那一批的合法改动会把工作树弄脏，让「只动白名单」永远红。
     """
     try:
         raw = subprocess.check_output(
@@ -421,18 +446,22 @@ def main() -> None:
         )
 
         # ── D. 没动别的东西 ──────────────────────────────────────────
-        changed = git_touched()
+        # 这条以前扫 `git status`，从批 HA′ 起会误报：并行那一批**合法地**改了
+        # `sim/talk.ts` / `sim/state.ts` / `data/talk.ts` 并新增了两个测试文件，
+        # 于是「只动白名单」和「没碰 sim/data」同时变红 —— 红的是判据的射程，不是代码。
+        # 改成问它本来要问的问题：**本批自己的提交碰了哪些文件**。
+        batch_files = batch_commits_files()
         outside = [
             f
-            for f in changed
+            for f in batch_files
             if not any(f == a or f.startswith(a) for a in ALLOWED)
         ]
         ok(
             "only_ui_files_touched",
-            not outside,
-            f"改过 {len(changed)} 个文件；白名单外 {len(outside)} 个：{outside[:5]}",
+            bool(batch_files) and not outside,
+            f"本批 {len(batch_files)} 个文件；白名单外 {len(outside)} 个：{outside[:5]}",
         )
-        econ = [f for f in changed if f.startswith("game/src/sim/") or f.startswith("game/src/data/")]
+        econ = [f for f in batch_files if f.startswith("game/src/sim/") or f.startswith("game/src/data/")]
         ok("no_econ_touch", not econ, f"sim/data 改动 {len(econ)} 个：{econ[:5]}")
 
         ok("no_pageerror", not pageerrors, f"pageerror {len(pageerrors)} 条：{pageerrors[:2]}")

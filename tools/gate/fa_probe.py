@@ -138,7 +138,9 @@ def run_tests(rel: str, want: int) -> tuple[bool, str]:
     tail = (rv.stdout or "") + (rv.stderr or "")
     m = re.search(r"Tests\s+(\d+) passed", tail)
     n = int(m.group(1)) if m else -1
-    return rv.returncode == 0 and n == want, f"{rel} exit={rv.returncode} 通过 {n} 例（要 {want}）"
+    # 判据是「别把这几条删了」，不是「一条都不许多」：批 HA′ 给 dayNote / day-record-market
+    # 各加了几例，钉死等号会让后批次白白撞红。仓库规矩本来就是「用例数只增不减」，所以取下限。
+    return rv.returncode == 0 and n >= want, f"{rel} exit={rv.returncode} 通过 {n} 例（下限 {want}）"
 
 
 good, detail = run_tests(os.path.join("src", "sim", "day-record-market.test.ts"), 2)

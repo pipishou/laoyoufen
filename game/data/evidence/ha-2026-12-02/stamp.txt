@@ -166,9 +166,9 @@ c105b06d68441a9833c57cb901dd1aeaae1f9bbed0100ee30deb19218f4a3b9c  game/src/ui/da
 80d2c0699a2ae088a6e575bc4c32b817ca7a40fd9c0bf4e796f1e3dfebad0d69  game/src/ui/dev.ts
 99d07bfac3ab8a4400a7f84e1784ea70e42e01426a420315fedfeae496202468  game/src/ui/guide.css
 53d4fee621ab0a0af3b8cf9227e0ec2ca2a9cd0694f2e630d45979bf7c806f1d  game/src/ui/guide.ts
-04f7938de06441e700fe7684dbe1b752b73b78bc14522e72460a35c2d6777e37  game/src/ui/hud.css
+bc13acd47fd7a2bac2c3eb68ade96f180dc78cb98a1269a72e07da26f78af229  game/src/ui/hud.css
 1e10cf8efff9a04dae6b152343ae1ee38903e9584181d7703d55abf5350720a6  game/src/ui/hud.responsive.css
-905553c64755de3dd2523e751ed97c1cf871a87f4bcca56ae99ed646fdc97ef5  game/src/ui/hud.ts
+0962dd3eb2230aedb445a12bee2f695ded76745f630b8d1d899ceca407c68beb  game/src/ui/hud.ts
 1bb324ca73cda7d80107730ce60e6c1d6ce1495272638f6679d51b5d5576f051  game/src/ui/icons.ts
 6a8fec62f2f3eb8cca42a156c441a67e98b39afa5367952bb35bb35e8b45a39a  game/src/ui/palette.ts
 3680dbb56b8872a4c587c6359041539237fd50f3122d981788c121ecfdd02c43  game/src/ui/panels/collection.ts
@@ -188,7 +188,7 @@ b7a33e7cc910cd9220555378e90994f1f9c5545144027e41784c6fb15d3e998b  game/src/ui/pa
 110a0b49ccde5f37d482e863670eea1adf6a1dc12e16560f3823004412bab60c  game/src/ui/phoneDock.ts
 745bbf5dee425df6a80f81436d95dbec2f6a51506f8f345f5ba3ac9652cecf11  game/src/ui/pillText.ts
 770cac0ab12ddea7cb12c4848933c3a96f79af7cbb254ead25f6868209a81e4c  game/src/ui/pixel.css
-49b8855fb8052374f434262a4079a034c1fcce004e7f5de651d632e6ca1b6744  game/src/ui/prefs.ts
+daa18b2b54e578b7d99f6323bdb773c81fa6310c0469048f0d0ae2a02f70328c  game/src/ui/prefs.ts
 56ee511c756e838e0394bac20462f6cfbc095ab66dd4b0ab62e2c92deedaeef9  game/src/ui/setup.css
 d1994e1a297eadbe485cbcdee9bc164edfa2394a7fecbe3f404e5217b07135fd  game/src/ui/setup.ts
 9547aca90a9d1f4a0fad3dadee95832cbe12bbac86977e4754047647c53db0dc  game/src/ui/type-scale.css
@@ -200,5 +200,5 @@ bd33cadcdb8f3c5f46be9eb8769ce81589c5aca4d625555b3131e3376798a63a  game/tools/ser
 8a659f3bb160f943c54137bcbba793b9688216d6da311dac2a11239f1607a0d2  game/vite.config.ts
 393680b00f2ab37f714b24ea5564f29ad434440c329eee2149648d48d75c95a3  game/vitest.gen.config.ts
 33f3e793452eefa86feafecad5c5de31535f6ebc43f2582c1b805eacaa28a10d  game/vitest.probe.config.ts
-# HEAD 94b980fa922c1a4feee40c8f3c90fb086366dfd7
+# HEAD 3ed563cf4b546a950196183b18327b064681e681
 # slug ha-2026-12-02
