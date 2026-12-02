@@ -81,7 +81,7 @@
     {
       "name": "tablet-portrait_has_text",
       "ok": true,
-      "note": "可见文字 128 处"
+      "note": "可见文字 124 处"
     },
     {
       "name": "tablet-portrait_min_font",
@@ -121,7 +121,7 @@
     {
       "name": "desktop_has_text",
       "ok": true,
-      "note": "可见文字 130 处"
+      "note": "可见文字 129 处"
     },
     {
       "name": "desktop_min_font",
@@ -161,7 +161,7 @@
     {
       "name": "phone-landscape-wide_has_text",
       "ok": true,
-      "note": "可见文字 119 处"
+      "note": "可见文字 117 处"
     },
     {
       "name": "phone-landscape-wide_min_font",
@@ -206,7 +206,7 @@
     {
       "name": "phone-landscape_has_text",
       "ok": true,
-      "note": "可见文字 117 处"
+      "note": "可见文字 115 处"
     },
     {
       "name": "phone-landscape_min_font",
@@ -251,7 +251,7 @@
     {
       "name": "phone-portrait_has_text",
       "ok": true,
-      "note": "可见文字 104 处"
+      "note": "可见文字 105 处"
     },
     {
       "name": "phone-portrait_min_font",

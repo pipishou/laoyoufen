@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4246/",
  "stage_w": 1024.0,
  "bar_h": 52.0,
  "line_max": 1.35,
@@ -464,10 +464,10 @@
      }
     ],
     "overlaps": [],
-    "dateW": 141.8,
+    "dateW": 138.2,
     "dateClipped": 0,
     "dateText": "第 1 年 · 1 月 · 1 日06:04",
-    "pillW": 150.8,
+    "pillW": 147.5,
     "pillClipped": 0,
     "pillClass": "pill live",
     "pillText": "● 营业中 · 06:04（还剩 119 分）",
@@ -1141,7 +1141,7 @@
     "has": true,
     "scale": 0.75,
     "scroll": {
-     "sh": 84,
+     "sh": 90,
      "sw": 1024,
      "ch": 49,
      "cw": 1024
@@ -1203,10 +1203,10 @@
      }
     ],
     "overlaps": [],
-    "dateW": 95.7,
+    "dateW": 93.1,
     "dateClipped": 0,
     "dateText": "第 1 年 · 1 月 · 1 日06:04",
-    "pillW": 110,
+    "pillW": 107.5,
     "pillClipped": 0,
     "pillClass": "pill live",
     "pillText": "● 营业中 · 06:04（还剩 119 分）",

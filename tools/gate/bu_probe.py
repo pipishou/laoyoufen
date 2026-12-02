@@ -96,6 +96,16 @@ MEASURE = """() => {
         if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
         const r = p.getBoundingClientRect();
         if (r.width < 1 || r.height < 1) continue;
+        // 批 FA′ 追加：量的是**这段文字自己**占多大地方，不是它父元素的盒子。
+        // 起因：批 EB′/FB′ 把 `.date` 写成 `font-size: 0`，数字在 `<b>` 里、单位由 `b::after` 画，
+        // 于是「第」「年」「·」这些字面文本节点是**看不见的**（宽度 0），可父元素 `.date`
+        // 因为有可见的 <b> 而宽高都 > 1 —— 老写法把看不见的文本按 0px 计入，直接判红四条。
+        // 判据要的是「玩家看得见的最小字」，所以不可见的文本节点不该进样本；
+        // `::after` 画出来的单位由 fs_probe 的 `collapsed_units_readable` 单独守。
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        const tr = range.getBoundingClientRect();
+        if (tr.width < 0.5 || tr.height < 0.5) continue;
         const real = parseFloat(cs.fontSize) * scale;
         const path = (p.id ? '#' + p.id : '')
           + (p.className && typeof p.className === 'string'
