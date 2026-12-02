@@ -127,6 +127,25 @@ function trendClass(v: number): string {
   return "";
 }
 
+/**
+ * 顶栏「紧」档的门槛（批 FB′ 解 P631）。
+ *
+ * 横屏顶栏（`hud.responsive.css` 的 `@media (max-height: 500px)` 块）舞台宽 1024，
+ * 正常数值下刚好排得下；到后期（¥1,234,567 / 客流 1,234/1,234 / 常客 999 喜好 999/999）
+ * 按自然宽度要 1266，比 1024 多 242 —— 那时营业按钮会被压到 85 舞台 px，比
+ * 「● 营业中」四个字还短。所以数值顶出容器时给 `#topbar` 打 `data-tight`，
+ * CSS 里那档把年份、时钟、间距、内边距让出去，保住按钮 120 的底线。
+ *
+ * 这两个函数是纯的，便于单测；真正的量测在 `mountHud` 的 render 里（量之前先摘掉
+ * `data-tight`，所以判据与属性无关，不会来回抖）。
+ */
+export function topbarNeedsTight(scrollWidth: number, clientWidth: number): boolean {
+  return scrollWidth > clientWidth + 2;
+}
+
+/** 「紧」档要摘掉哪些东西（写在这里是为了让单测与 CSS 注释对得上同一份账） */
+export const TOPBAR_TIGHT_GIVES_UP = ["年份", "时钟", "间距 4→2", "内边距 4→2"] as const;
+
 /** HUD 是 DOM 覆盖层，Canvas 里不画字（规范 §6）。模板只建一次，之后按 state 打补丁。 */
 export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const trendRows = TREND_ROWS.map(
@@ -420,10 +439,14 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     clock: q("[data-clock]"),
     shopname: q("[data-shopname]"),
     openpill: q<HTMLButtonElement>("[data-openpill]"),
+    topbar: q<HTMLElement>("#topbar"),
+    date: q(".date"),
   };
 
   let lastToday = -1;
   let lastCustKey = "";
+  /** 顶栏文字的上一版：只有它变了才重新量「挤不挤」（批 FB′，别每帧强制回流） */
+  let lastTopbarText = "";
 /** 四维九档的渲染缓存键：只在档位变了才重建（悬停提示否则会一直闪） */
 let lastTierKey = "";
 let lastMarketKey = "";
@@ -725,6 +748,23 @@ const render = (s: GameState, score: RecipeScore): void => {
       el.openpill.textContent = "○ 已打烊";
       el.openpill.className = "pill done";
       el.openpill.disabled = true;
+    }
+
+    // 顶栏「营业中」标记（批 FB′ 解 P633）：横屏那条「营业中把日期里的时钟让给
+    // 营业按钮」的规则原来写成 `#topbar:has(.pill.live) .date .clock`，而 `:has()`
+    // 要 Chrome ≥105 —— 老安卓上时钟会回来，把顶栏顶出 1079（溢出 55）。改成在这里
+    // 打属性，CSS 只认属性，不依赖任何新选择器。
+    el.topbar.toggleAttribute("data-live", phase === "open");
+
+    // 顶栏「紧」档（批 FB′ 解 P631）：数值变化后量一次「不紧时还差多少」。
+    // 先摘掉 data-tight 再量 —— 判据只跟内容有关，所以不会「打上就够、摘掉就超」地来回抖。
+    // 只在文字变了才量，避免每帧强制回流（长跑门量 fps）。
+    if (el.topbar.textContent !== lastTopbarText) {
+      lastTopbarText = el.topbar.textContent;
+      const tight = el.topbar.hasAttribute("data-tight");
+      if (tight) el.topbar.removeAttribute("data-tight");
+      const wantTight = topbarNeedsTight(el.topbar.scrollWidth, el.topbar.clientWidth);
+      if (wantTight) el.topbar.setAttribute("data-tight", "");
     }
 
     const rep = s.dayReport;

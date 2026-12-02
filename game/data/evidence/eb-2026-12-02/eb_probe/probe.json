@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4246/",
+ "url": "http://localhost:4247/",
  "stage_w": 1024.0,
  "bar_h": 52.0,
  "line_max": 1.35,
@@ -122,14 +122,44 @@
    "note": "三个 ::after = ['年', '月', '日']（字号 0 的「第 / · 」不占宽，单位靠它补回来）"
   },
   {
+   "name": "live_attr_set",
+   "ok": true,
+   "note": "营业中 `#topbar` 的 data-live = True（hud.ts 每次 render 都 toggle）"
+  },
+  {
+   "name": "live_clock_hidden",
+   "ok": true,
+   "note": "营业中日期里的时钟是否隐藏 = True（时间在营业按钮里）"
+  },
+  {
+   "name": "prep_attr_clear_clock_back",
+   "ok": true,
+   "note": "开张前 data-live = False · 时钟显示 = True（同一条规则的两个方向）"
+  },
+  {
+   "name": "css_no_has_selector",
+   "ok": true,
+   "note": "`hud.responsive.css` 的选择器里 `:has(` 出现 0 次（全文 3 次，其余在注释里；老安卓 WebView < 105 不认 `:has()`）"
+  },
+  {
    "name": "extreme_one_row",
    "ok": true,
-   "note": "后期数值：五枚数据都单行"
+   "note": "后期数值（紧档）：五枚数据都单行"
+  },
+  {
+   "name": "extreme_rule_wants_tight",
+   "ok": true,
+   "note": "不紧时 scrollWidth 1055 vs clientWidth 1024 ⇒ 规则判「装不下」= True（hud.ts 的 topbarNeedsTight 同一条）"
   },
   {
    "name": "extreme_bar_not_overflow",
    "ok": true,
-   "note": "顶栏 scrollWidth 1024 vs clientWidth 1024 · 日期被裁 0 舞台 px（余量给日期吃，不许顶出边框）"
+   "note": "紧档下顶栏 scrollWidth 1024 vs clientWidth 1024（不紧时是 1055）· 日期被裁 0 舞台 px"
+  },
+  {
+   "name": "extreme_pill_ge_120",
+   "ok": true,
+   "note": "紧档下营业按钮宽 135 舞台 px（地板 120）· 被裁 211（不紧时 120 / 被裁 226）"
   },
   {
    "name": "discriminative_folded_labels",
@@ -140,10 +170,45 @@
    "name": "discriminative_big_label",
    "ok": true,
    "note": "标签顶到 24px：右边界 1020 · scrollWidth 1024 vs 1024 · 营业按钮被裁 128（基线 64） ⇒ 顶栏不溢出的代价全落在营业按钮上，`pill_keeps_state_and_time` 的余量变薄"
+  },
+  {
+   "name": "portrait-390x844 · topbar_one_row",
+   "ok": true,
+   "note": "`.k`/`.v` 最多 1 行（判据 ≤ 1.35）"
+  },
+  {
+   "name": "portrait-390x844 · topbar_fits",
+   "ok": true,
+   "note": "scrollWidth 576 vs clientWidth 576"
+  },
+  {
+   "name": "portrait-390x844 · no_pageerror",
+   "ok": true,
+   "note": "pageerror 0 条"
+  },
+  {
+   "name": "tablet-768x1024 · topbar_one_row",
+   "ok": true,
+   "note": "`.k`/`.v` 最多 2.22 行（判据 ≤ 2.3）"
+  },
+  {
+   "name": "tablet-768x1024 · topbar_fits",
+   "ok": true,
+   "note": "scrollWidth 1024 vs clientWidth 1024"
+  },
+  {
+   "name": "tablet-768x1024 · topbar_height",
+   "ok": true,
+   "note": "顶栏高 52 舞台 px"
+  },
+  {
+   "name": "tablet-768x1024 · no_pageerror",
+   "ok": true,
+   "note": "pageerror 0 条"
   }
  ],
- "passed": 27,
- "total": 27,
+ "passed": 40,
+ "total": 40,
  "dump": {
   "phone-landscape-667x375": {
    "case": "phone-landscape-667x375",
@@ -228,7 +293,13 @@
      "logo": "none",
      "stars": "none",
      "barMini": "none"
-    }
+    },
+    "attrs": {
+     "live": true,
+     "tight": false
+    },
+    "clockShown": false,
+    "yearShown": true
    },
    "errors": []
   },
@@ -315,7 +386,13 @@
      "logo": "none",
      "stars": "none",
      "barMini": "none"
-    }
+    },
+    "attrs": {
+     "live": true,
+     "tight": false
+    },
+    "clockShown": false,
+    "yearShown": true
    },
    "errors": []
   },
@@ -387,10 +464,10 @@
      }
     ],
     "overlaps": [],
-    "dateW": 138.2,
+    "dateW": 141.8,
     "dateClipped": 0,
     "dateText": "第 1 年 · 1 月 · 1 日06:04",
-    "pillW": 147.5,
+    "pillW": 150.8,
     "pillClipped": 0,
     "pillClass": "pill live",
     "pillText": "● 营业中 · 06:04（还剩 119 分）",
@@ -403,7 +480,13 @@
      "logo": "block",
      "stars": "block",
      "barMini": "block"
-    }
+    },
+    "attrs": {
+     "live": true,
+     "tight": false
+    },
+    "clockShown": true,
+    "yearShown": true
    },
    "errors": []
   },
@@ -489,12 +572,15 @@
      "logo": "none",
      "stars": "none",
      "barMini": "none"
-    }
+    },
+    "attrs": {
+     "live": true,
+     "tight": false
+    },
+    "clockShown": false,
+    "yearShown": true
    },
-   "errors": []
-  },
-  "extreme": {
-   "read": {
+   "prep": {
     "has": true,
     "scale": 0.488,
     "scroll": {
@@ -504,7 +590,99 @@
      "cw": 1024
     },
     "h": 52,
-    "right": 1020,
+    "right": 923.5,
+    "items": [
+     "date",
+     "stat",
+     "stat",
+     "stat",
+     "stat",
+     "stat",
+     "prefsbtn",
+     "audio",
+     "pill"
+    ],
+    "stats": [
+     {
+      "text": "现金¥15,000",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     },
+     {
+      "text": "评价★★★☆☆3.0",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     },
+     {
+      "text": "今日客流0/200",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     },
+     {
+      "text": "常客0喜好0/72",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     },
+     {
+      "text": "员工0",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     }
+    ],
+    "overlaps": [],
+    "dateW": 150.2,
+    "dateClipped": 0,
+    "dateText": "第 1 年 · 1 月 · 1 日06:00",
+    "pillW": 126,
+    "pillClipped": 0,
+    "pillClass": "pill prep",
+    "pillText": "● 开门营业",
+    "dateUnits": [
+     "年",
+     "月",
+     "日"
+    ],
+    "display": {
+     "logo": "none",
+     "stars": "none",
+     "barMini": "none"
+    },
+    "attrs": {
+     "live": false,
+     "tight": false
+    },
+    "clockShown": true,
+    "yearShown": true
+   },
+   "errors": []
+  },
+  "extreme": {
+   "loose": {
+    "has": true,
+    "scale": 0.488,
+    "scroll": {
+     "sh": 49,
+     "sw": 1055,
+     "ch": 49,
+     "cw": 1024
+    },
+    "h": 52,
+    "right": 1055.4,
     "items": [
      "date",
      "stat",
@@ -534,7 +712,7 @@
       "flex": "0 0 auto"
      },
      {
-      "text": "今日客流100/200",
+      "text": "今日客流1,234/1,234",
       "kLines": 1.13,
       "vLines": 0.95,
       "kLanded": 9.77,
@@ -542,7 +720,7 @@
       "flex": "0 0 auto"
      },
      {
-      "text": "常客12喜好12/72",
+      "text": "常客999喜好999/999",
       "kLines": 1.13,
       "vLines": 0.95,
       "kLanded": 9.77,
@@ -562,8 +740,8 @@
     "dateW": 112,
     "dateClipped": 0,
     "dateText": "第 3 年 · 12 月 · 30 日",
-    "pillW": 165.3,
-    "pillClipped": 181,
+    "pillW": 120,
+    "pillClipped": 226,
     "pillClass": "pill live",
     "pillText": "● 营业中 · 06:04（还剩 119 分）",
     "dateUnits": [
@@ -575,8 +753,104 @@
      "logo": "none",
      "stars": "none",
      "barMini": "none"
-    }
+    },
+    "attrs": {
+     "live": true,
+     "tight": false
+    },
+    "clockShown": false,
+    "yearShown": true
    },
+   "tight": {
+    "has": true,
+    "scale": 0.488,
+    "scroll": {
+     "sh": 49,
+     "sw": 1024,
+     "ch": 49,
+     "cw": 1024
+    },
+    "h": 52,
+    "right": 1022,
+    "items": [
+     "date",
+     "stat",
+     "stat",
+     "stat",
+     "stat",
+     "stat",
+     "prefsbtn",
+     "audio",
+     "pill"
+    ],
+    "stats": [
+     {
+      "text": "现金¥1,234,567",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     },
+     {
+      "text": "评价★★★☆☆4.9",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     },
+     {
+      "text": "今日客流1,234/1,234",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     },
+     {
+      "text": "常客999喜好999/999",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     },
+     {
+      "text": "员工12",
+      "kLines": 1.13,
+      "vLines": 0.95,
+      "kLanded": 9.77,
+      "vLanded": 10.74,
+      "flex": "0 0 auto"
+     }
+    ],
+    "overlaps": [],
+    "dateW": 81.6,
+    "dateClipped": 0,
+    "dateText": "第 年 · 12 月 · 30 日",
+    "pillW": 135,
+    "pillClipped": 211,
+    "pillClass": "pill live",
+    "pillText": "● 营业中 · 06:04（还剩 119 分）",
+    "dateUnits": [
+     "年",
+     "月",
+     "日"
+    ],
+    "display": {
+     "logo": "none",
+     "stars": "none",
+     "barMini": "none"
+    },
+    "attrs": {
+     "live": true,
+     "tight": true
+    },
+    "clockShown": false,
+    "yearShown": false
+   },
+   "want_tight": true,
    "errors": []
   },
   "discriminative": {
@@ -662,7 +936,13 @@
       "logo": "none",
       "stars": "none",
       "barMini": "none"
-     }
+     },
+     "attrs": {
+      "live": true,
+      "tight": false
+     },
+     "clockShown": false,
+     "yearShown": true
     },
     "errors": []
    },
@@ -748,11 +1028,206 @@
       "logo": "none",
       "stars": "none",
       "barMini": "none"
-     }
+     },
+     "attrs": {
+      "live": true,
+      "tight": false
+     },
+     "clockShown": false,
+     "yearShown": true
     },
     "base_pill_clipped": 64,
     "errors": []
    }
+  },
+  "portrait-390x844": {
+   "case": "portrait-390x844",
+   "read": {
+    "has": true,
+    "scale": 0.677,
+    "scroll": {
+     "sh": 221,
+     "sw": 576,
+     "ch": 221,
+     "cw": 576
+    },
+    "h": 223.8,
+    "right": 568,
+    "items": [
+     "logo",
+     "date",
+     "stat",
+     "stat",
+     "stat",
+     "stat",
+     "stat",
+     "prefsbtn",
+     "audio",
+     "morebtn",
+     "pill"
+    ],
+    "stats": [
+     {
+      "text": "现金¥15,000",
+      "kLines": 1,
+      "vLines": 1,
+      "kLanded": 14,
+      "vLanded": 14,
+      "flex": "0 1 auto"
+     },
+     {
+      "text": "评价★★★☆☆3.0",
+      "kLines": 1,
+      "vLines": 1,
+      "kLanded": 14,
+      "vLanded": 14,
+      "flex": "0 1 auto"
+     },
+     {
+      "text": "今日客流0/200",
+      "kLines": 1,
+      "vLines": 1,
+      "kLanded": 14,
+      "vLanded": 14,
+      "flex": "0 1 auto"
+     },
+     {
+      "text": "常客0喜好0/72",
+      "kLines": 1,
+      "vLines": 1,
+      "kLanded": 14,
+      "vLanded": 14,
+      "flex": "0 1 auto"
+     },
+     {
+      "text": "员工0",
+      "kLines": 1,
+      "vLines": 1,
+      "kLanded": 14,
+      "vLanded": 14,
+      "flex": "0 1 auto"
+     }
+    ],
+    "overlaps": [],
+    "dateW": 307.1,
+    "dateClipped": 0,
+    "dateText": "第 1 年 · 1 月 · 1 日06:04",
+    "pillW": 224,
+    "pillClipped": 0,
+    "pillClass": "pill live",
+    "pillText": "● 营业中 06:04",
+    "dateUnits": [
+     "none",
+     "none",
+     "none"
+    ],
+    "display": {
+     "logo": "block",
+     "stars": "block",
+     "barMini": "none"
+    },
+    "attrs": {
+     "live": true,
+     "tight": false
+    },
+    "clockShown": true,
+    "yearShown": true
+   },
+   "errors": []
+  },
+  "tablet-768x1024": {
+   "case": "tablet-768x1024",
+   "read": {
+    "has": true,
+    "scale": 0.75,
+    "scroll": {
+     "sh": 84,
+     "sw": 1024,
+     "ch": 49,
+     "cw": 1024
+    },
+    "h": 52,
+    "right": 1014,
+    "items": [
+     "logo",
+     "date",
+     "stat",
+     "stat",
+     "stat",
+     "stat",
+     "stat",
+     "prefsbtn",
+     "audio",
+     "pill"
+    ],
+    "stats": [
+     {
+      "text": "现金¥15,000",
+      "kLines": 2.22,
+      "vLines": 0.96,
+      "kLanded": 13.5,
+      "vLanded": 15,
+      "flex": "0 1 auto"
+     },
+     {
+      "text": "评价★★★☆☆3.0",
+      "kLines": 2.22,
+      "vLines": 0.96,
+      "kLanded": 13.5,
+      "vLanded": 15,
+      "flex": "0 1 auto"
+     },
+     {
+      "text": "今日客流0/200",
+      "kLines": 2.22,
+      "vLines": 0.96,
+      "kLanded": 13.5,
+      "vLanded": 15,
+      "flex": "0 1 auto"
+     },
+     {
+      "text": "常客0喜好0/72",
+      "kLines": 2.22,
+      "vLines": 0.96,
+      "kLanded": 13.5,
+      "vLanded": 15,
+      "flex": "0 1 auto"
+     },
+     {
+      "text": "员工0",
+      "kLines": 2.22,
+      "vLines": 0.96,
+      "kLanded": 13.5,
+      "vLanded": 15,
+      "flex": "0 1 auto"
+     }
+    ],
+    "overlaps": [],
+    "dateW": 95.7,
+    "dateClipped": 0,
+    "dateText": "第 1 年 · 1 月 · 1 日06:04",
+    "pillW": 110,
+    "pillClipped": 0,
+    "pillClass": "pill live",
+    "pillText": "● 营业中 · 06:04（还剩 119 分）",
+    "dateUnits": [
+     "none",
+     "none",
+     "none"
+    ],
+    "display": {
+     "logo": "block",
+     "stars": "block",
+     "barMini": "block"
+    },
+    "attrs": {
+     "live": true,
+     "tight": false
+    },
+    "clockShown": true,
+    "yearShown": true
+   },
+   "errors": []
   }
  }
 }
