@@ -366,6 +366,10 @@ def main() -> None:
             f"Esc 后 activeElement = <{a_after['tag']}>「{a_after['text']}」isTrigger={a_after['isTrigger']}",
         )
         pg.screenshot(path=os.path.join(OUT, "02-esc-back-to-button.png"))
+        if modal_visible:
+            # Esc 没关（红的时候就是这样）：用 × 收尾再往下跑，别让后面的每条都跟着崩
+            pg.click("[data-prefs-close]")
+            pg.wait_for_timeout(220)
 
         # 鼠标点 × 也走同一条收尾路径
         open_prefs(pg)
@@ -436,6 +440,9 @@ def main() -> None:
         # 竖屏也看一眼（弹窗在手机上要能开、能 Esc 关）
         pg.set_viewport_size({"width": 390, "height": 844})
         pg.wait_for_timeout(300)
+        if pg.is_visible(".prefmodal .prefbox"):  # 上一步 Esc 没关（红）时先收尾
+            pg.click("[data-prefs-close]")
+            pg.wait_for_timeout(200)
         pg.click("[data-prefs]")
         pg.wait_for_timeout(260)
         phone_open = pg.is_visible(".prefmodal .prefbox")
