@@ -1,17 +1,30 @@
 /**
- * 设置（批 G′）：照开罗 `text.txt` 的七项设置做本土化选择。
+ * 设置（批 G′，批 GC′ 校正过对开罗的描述）：照开罗的设置做本土化选择。
  *
- * 开罗原文（`English.lproj__text.txt` 1173 行里能读到的设置项）只有七条：
- * 画质（高/中/低）、性能（普通/高速）、音乐、音效、音量、画面旋转（自动/固定）、
- * 中断续玩。前三项是渲染与机型适配，本作是固定 2D 像素画面，没有对应物；
- * 「中断续玩」我们本来就有（每回合自动存档）。
+ * 开罗设置的真身在 `取证\textassets\xls_out\English.lproj__text.txt` **第 281–303 行**，
+ * 一共六项，逐项抄在下面（行号是取证文件里的行号）：
+ * - 画質 Graphics：高/中/低（281 / 286-288）
+ * - ｽﾋﾟｰﾄﾞ Perf.：普通/高速（282 / 289-290）—— 说明句在 296-297：
+ *   「速度優先にすると一部の演出や表示が削除されます」（选性能优先会**删掉一部分演出与显示**），
+ *   而且 299 行写着「ｹﾞｰﾑをｸﾘｱすると変更できます」（**通关之后才能改**）
+ * - BGM：ON/OFF（283 / 291-292）
+ * - 効果音 SFX：ON/OFF（284 / 291-292）
+ * - 音量：说明句在 300-301（没有档位文字，只有「调整游戏中音量」）
+ * - 画面回転 Rotation：自動/固定（285 / 293-294）
  *
- * 所以这里做了四项真能改变体验的，加上一项我们自己需要的：
+ * **批 GC′ 更正**：这里原来写着「开罗有七项，含中断续玩」—— 那是错的。取证里**没有**「中断续玩」
+ * 这一项，续玩是存档功能（`AppData` 的 `RSSYS_AUTO1/2`），不是设置项。
+ *
+ * 本作是固定 2D 像素画面，没有画质/旋转的对应物，所以做六项：
  * 1. 音乐开/关（`bgm.ts` 的循环曲子，玩家常在后期关掉）
  * 2. 音效开/关（出碗、进账的短音）
- * 3. 音量三档（低/中/高 —— 手机的媒体音量之外还要一档，开罗也是三档思路）
+ * 3. 音量三档（低/中/高 —— 手机媒体音量之外还要一档，开罗也只给三档的心思）
  * 4. 高对比（像素风的老读者在亮屏下看不清 `--wood` 与 `--sand` 的差别）
  * 5. 大字（HUD 那三行关键数字放大，不改整站字号 —— 铺开会动版式）
+ * 6. 省电（批 GC′）：把「一直在动的循环装饰」关掉 —— 这是开罗 `Perf.` 那一档的本土化。
+ *    开罗的代价是「删掉一部分演出与显示」，我们这一档**只删循环动效**（呼吸描边、灶台脉冲、
+ *    热潮条呼吸、店里小人的上下浮动），不删信息、不改布局；帧动画与一次性反馈照旧。
+ *    默认值跟系统 `prefers-reduced-motion` 走（前庭功能敏感的人开机就不晃）。
  *
  * 存 `localStorage`，不进存档：换设备就该重新选，且不占 `SAVE_VERSION`。
  */
@@ -27,6 +40,17 @@ export interface Prefs {
   volume: VolumeStep;
   contrast: boolean;
   bigText: boolean;
+  /**
+   * 省电：关掉「一直在动的循环装饰」（批 GC′）。
+   *
+   * 只关六处循环动画（当前步骤的呼吸描边、现炒按钮的呼吸、灶台步骤的脉冲、热潮条的呼吸、
+   * 店里两个小人的上下浮动），**不删信息、不改布局**；帧动画（`astep`）与一次性反馈
+   * （`toastin/toastout`、`perkpop`、`bump`、`knock`）一律不动 —— 那些关掉会让动作变成静止帧、
+   * 或者让浮层停在屏幕上不消失。
+   *
+   * 默认值跟系统 `prefers-reduced-motion`（见 `defaultPrefs`）：前庭功能敏感的人开机就不晃。
+   */
+  lean: boolean;
   /**
    * 打烊单那几行是不是展开着（批 AH′，解 P412）。
    * 这不是开罗的东西 —— 是玩家自己点开的习惯，关掉游戏再回来该还开着。
@@ -52,8 +76,34 @@ export const VOLUME_WORDS: Readonly<Record<VolumeStep, string>> = {
 
 const VOLUME_ORDER: readonly VolumeStep[] = ["low", "mid", "high"];
 
+/**
+ * 系统是不是要求「少动效」。
+ *
+ * 批 GC′ 的默认值来源：开罗的 `Perf.` 档是给「机器吃力」的人开的，本作是像素画面不吃 GPU，
+ * 但**前庭功能敏感的人**确实会被无限循环的呼吸/跳动搞难受。系统的 `prefers-reduced-motion`
+ * 就是这种人已经表达过的偏好，开机直接沿用，他不用自己找开关。
+ *
+ * 单测跑在 node 里没有 `matchMedia`，所以这里必须 guard（否则 `defaultPrefs()` 一调就抛）。
+ */
+export function systemPrefersLessMotion(): boolean {
+  try {
+    if (typeof matchMedia !== "function") return false;
+    return matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+}
+
 export function defaultPrefs(): Prefs {
-  return { music: true, sfx: true, volume: "mid", contrast: false, bigText: false, whyOpen: false };
+  return {
+    music: true,
+    sfx: true,
+    volume: "mid",
+    contrast: false,
+    bigText: false,
+    lean: systemPrefersLessMotion(),
+    whyOpen: false,
+  };
 }
 
 /** 坏值一律退回默认，不让一个手改过的 localStorage 把界面搞白 */
@@ -67,6 +117,7 @@ export function normalizePrefs(raw: unknown): Prefs {
     volume: VOLUME_ORDER.includes(v.volume as VolumeStep) ? (v.volume as VolumeStep) : base.volume,
     contrast: typeof v.contrast === "boolean" ? v.contrast : base.contrast,
     bigText: typeof v.bigText === "boolean" ? v.bigText : base.bigText,
+    lean: typeof v.lean === "boolean" ? v.lean : base.lean,
     whyOpen: typeof v.whyOpen === "boolean" ? v.whyOpen : base.whyOpen,
   };
 }
@@ -105,6 +156,8 @@ export function applyPrefs(p: Prefs): void {
     const root = document.documentElement;
     root.classList.toggle("prefs-contrast", p.contrast);
     root.classList.toggle("prefs-big", p.bigText);
+    // 批 GC′：省电只挂一个 class，具体关哪几处写在 `hud.css` 末尾（判据在 `gc_probe` 里）
+    root.classList.toggle("prefs-lean", p.lean);
     applyContrastPalette(root, p.contrast);
   }
   // sfx 开关读到的是引擎里的值，这里再核一遍，防止外部改过
@@ -157,7 +210,21 @@ function applyContrastPalette(root: HTMLElement, on: boolean): void {
   savedPalette = null;
 }
 
-export type ToggleKey = "music" | "sfx" | "contrast" | "bigText";
+export type ToggleKey = "music" | "sfx" | "contrast" | "bigText" | "lean";
+
+/** 设置面板里一行的 key（`volume` 是三档循环，其余是开关） */
+export type PrefRowKey = "music" | "sfx" | "volume" | "contrast" | "bigText" | "lean";
+
+/**
+ * 某个 key 现在的字（`开` / `关` / `低` / `中` / `高`）。
+ *
+ * 批 GC′ 加的：面板原来用 `words[i]`（`prefWords()` 的第 i 条）取词 —— 只要 rows 里插一行，
+ * 后面所有行就整体错位一位，而且 `i` 越界会直接抛。改成按 key 取，加行不用改取词逻辑。
+ */
+export function prefValueWord(p: Prefs, key: PrefRowKey): string {
+  if (key === "volume") return VOLUME_WORDS[p.volume];
+  return p[key] ? "开" : "关";
+}
 
 export function togglePref(p: Prefs, key: ToggleKey): Prefs {
   return { ...p, [key]: !p[key] };
@@ -178,6 +245,7 @@ export function prefWords(p: Prefs): string[] {
     `音量 ${VOLUME_WORDS[p.volume]}`,
     `高对比 ${p.contrast ? "开" : "关"}`,
     `大字 ${p.bigText ? "开" : "关"}`,
+    `省电 ${p.lean ? "开" : "关"}`,
   ];
 }
 

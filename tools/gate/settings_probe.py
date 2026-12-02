@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""探针：设置页（批 G′）—— 五项都在、改了立刻存、重开还在、高对比真的换色板。
+"""探针：设置页（批 G′，批 GC′ 同步成六项）—— 六项都在、改了立刻存、重开还在、高对比真的换色板。
+
+批 GC′ 加了第六项「省电」；这一条的行为判据在 `gc_probe.py` 里（那里量的是动画名），
+这里只保证行数与行名没被挤掉。
 
 用法：
     npx vite preview --port 4223
@@ -38,15 +41,15 @@ def main() -> None:
         pg.click("[data-open]")
         pg.wait_for_timeout(500)
 
-        # 1) 顶栏有「设置」，点开有五行
+        # 1) 顶栏有「设置」，点开有六行（批 GC′ 起：音乐/音效/音量/高对比/大字/省电）+ 恢复默认
         btn = pg.query_selector("[data-prefs]")
         checks["button_present"] = bool(btn and btn.is_visible())
         btn.click()
         pg.wait_for_timeout(220)
         rows = pg.query_selector_all("[data-prefs-body] .prefrow")
-        checks["six_rows"] = len(rows) == 6
+        checks["rows_6_plus_reset"] = len(rows) == 7
         names = [r.query_selector(".prefname").inner_text() for r in rows]
-        checks["names_cn"] = names == ["音乐", "音效", "音量", "高对比", "大字", "恢复默认"]
+        checks["names_cn"] = names == ["音乐", "音效", "音量", "高对比", "大字", "省电", "恢复默认"]
         pg.screenshot(path=os.path.join(EVID, "01-settings-open.png"))
 
         # 2) 关音乐 → localStorage 立刻变

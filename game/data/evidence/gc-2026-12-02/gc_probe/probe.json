@@ -1,0 +1,225 @@
+{
+  "ok": true,
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "id": "lean_field",
+      "ok": true,
+      "note": "Prefs 里有 lean 字段"
+    },
+    {
+      "id": "lean_class_toggled",
+      "ok": true,
+      "note": "applyPrefs 把 lean 落到 html.prefs-lean"
+    },
+    {
+      "id": "default_follows_system",
+      "ok": true,
+      "note": "默认值跟系统 prefers-reduced-motion"
+    },
+    {
+      "id": "six_decor_have_rule",
+      "ok": true,
+      "note": "六处装饰都在 html.prefs-lean 的规则里"
+    },
+    {
+      "id": "keep_alive_not_in_rule",
+      "ok": true,
+      "note": "astep / toastin / toastout 没被这一档关掉"
+    },
+    {
+      "id": "row_words_by_key",
+      "ok": true,
+      "note": "面板取词按 key（不再按行下标，插行不会错位）"
+    },
+    {
+      "id": "panel_seven_rows",
+      "ok": true,
+      "note": "面板行名 = 音乐/音效/音量/高对比/大字/省电/恢复默认（实测 音乐·音效·音量·高对比·大字·省电·恢复默认）"
+    },
+    {
+      "id": "lean_hint_says_what_it_does",
+      "ok": true,
+      "note": "省电那行的说明写清「关掉一直在动的效果、不删信息」（实测：关掉呼吸、跳动这类一直在动的效果；不删信息，只让画面静下来）"
+    },
+    {
+      "id": "lean_row_word",
+      "ok": true,
+      "note": "省电当前字 = 关"
+    },
+    {
+      "id": "decor_animate_at_baseline",
+      "ok": true,
+      "note": "关之前六处都在动：.guide-target=guidetarget，button.pill.prep=pillbreathe，.cookstage span.on=cookpulse，.frenzy.live .fzbar i=fzbreathe，.shopmap .sm-cust=smbob，.shopmap .sm-staff=smbob"
+    },
+    {
+      "id": "lean_on_class",
+      "ok": true,
+      "note": "html.class 含 prefs-lean"
+    },
+    {
+      "id": "lean_on_stored",
+      "ok": true,
+      "note": "localStorage 里 lean=true"
+    },
+    {
+      "id": "decor_all_stopped",
+      "ok": true,
+      "note": "开省电后六处全 none（含两个 ::after）：.guide-target=none，button.pill.prep=none，.cookstage span.on=none，.frenzy.live .fzbar i=none，.shopmap .sm-cust=none，.shopmap .sm-staff=none"
+    },
+    {
+      "id": "frame_anim_alive",
+      "ok": true,
+      "note": "省电开着时 astep 仍在（astep）"
+    },
+    {
+      "id": "toast_anim_alive",
+      "ok": true,
+      "note": "省电开着时 toast 进出场仍在（toastin, toastout）"
+    },
+    {
+      "id": "discriminative_class_does_it",
+      "ok": true,
+      "note": "摘掉 class 后 ::after 回到 smbob（证明不是别的东西关的）"
+    },
+    {
+      "id": "survives_reload",
+      "ok": true,
+      "note": "刷新后 prefs-lean 仍在（存本机）"
+    },
+    {
+      "id": "reset_returns_default",
+      "ok": true,
+      "note": "恢复默认后 lean=false 且 class 已摘（lean=False）"
+    },
+    {
+      "id": "console_clean",
+      "ok": true,
+      "note": "控制台干净（0 条噪声已排除）"
+    },
+    {
+      "id": "no_econ_change",
+      "ok": true,
+      "note": "sim/ 与 data/ 未被改动（0 个文件）"
+    }
+  ],
+  "measure": {
+    "decor": [
+      ".guide-target",
+      "button.pill.prep",
+      ".cookstage span.on",
+      ".frenzy.live .fzbar i",
+      ".shopmap .sm-cust",
+      ".shopmap .sm-staff"
+    ],
+    "keep": [
+      ".arena .arunner .fig",
+      ".toast"
+    ],
+    "before": {
+      ".guide-target": {
+        "name": "guidetarget",
+        "want": "guidetarget"
+      },
+      "button.pill.prep": {
+        "name": "pillbreathe",
+        "want": "pillbreathe"
+      },
+      ".cookstage span.on": {
+        "name": "cookpulse",
+        "want": "cookpulse"
+      },
+      ".frenzy.live .fzbar i": {
+        "name": "fzbreathe",
+        "want": "fzbreathe"
+      },
+      ".shopmap .sm-cust": {
+        "name": "none",
+        "want": "smbob"
+      },
+      ".shopmap .sm-staff": {
+        "name": "none",
+        "want": "smbob"
+      }
+    },
+    "after": {
+      ".guide-target": {
+        "name": "none",
+        "want": "guidetarget"
+      },
+      "button.pill.prep": {
+        "name": "none",
+        "want": "pillbreathe"
+      },
+      ".cookstage span.on": {
+        "name": "none",
+        "want": "cookpulse"
+      },
+      ".frenzy.live .fzbar i": {
+        "name": "none",
+        "want": "fzbreathe"
+      },
+      ".shopmap .sm-cust": {
+        "name": "none",
+        "want": "smbob"
+      },
+      ".shopmap .sm-staff": {
+        "name": "none",
+        "want": "smbob"
+      }
+    },
+    "pseudo_before": {
+      ".guide-target": {
+        "name": "none",
+        "want": "guidetarget"
+      },
+      "button.pill.prep": {
+        "name": "none",
+        "want": "pillbreathe"
+      },
+      ".cookstage span.on": {
+        "name": "none",
+        "want": "cookpulse"
+      },
+      ".frenzy.live .fzbar i": {
+        "name": "none",
+        "want": "fzbreathe"
+      },
+      ".shopmap .sm-cust": {
+        "name": "smbob",
+        "want": "smbob"
+      },
+      ".shopmap .sm-staff": {
+        "name": "smbob",
+        "want": "smbob"
+      }
+    },
+    "pseudo_after": {
+      ".guide-target": {
+        "name": "none",
+        "want": "guidetarget"
+      },
+      "button.pill.prep": {
+        "name": "none",
+        "want": "pillbreathe"
+      },
+      ".cookstage span.on": {
+        "name": "none",
+        "want": "cookpulse"
+      },
+      ".frenzy.live .fzbar i": {
+        "name": "none",
+        "want": "fzbreathe"
+      },
+      ".shopmap .sm-cust": {
+        "name": "none",
+        "want": "smbob"
+      },
+      ".shopmap .sm-staff": {
+        "name": "none",
+        "want": "smbob"
+      }
+    }
+  }
+}

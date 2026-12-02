@@ -1,6 +1,6 @@
 import type { EventNarrative } from "../ai/director";
 import { playSfx } from "../audio/sfx";
-import { applyPrefs, defaultPrefs, loadPrefs, nextVolume, prefWords, savePrefs, togglePref, type Prefs } from "./prefs";
+import { applyPrefs, defaultPrefs, loadPrefs, nextVolume, prefValueWord, savePrefs, togglePref, type Prefs } from "./prefs";
 import { ARCHETYPE_BY_ID } from "../data/customers";
 import { EVENTS_BY_ID } from "../data/events";
 import { isPressureEvent } from "../sim/events";
@@ -179,7 +179,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <div class="stat" title="顾客的酸 / 辣 / 浓 / 淡偏好，对上几维就记几维；偏好发现得越多，常客回访越勤"><span class="k">常客</span><span class="v" data-regs>0</span><span class="k">喜好</span><span class="v" data-likes>0/${LIKES_TOTAL}</span></div>
     <div class="stat"><span class="k">员工</span><span class="v" data-staffn>0</span></div>
     <div class="spacer"></div>
-    <button type="button" class="prefsbtn" data-prefs title="设置：音乐、音效、音量、高对比、大字">设置</button>
+    <button type="button" class="prefsbtn" data-prefs title="设置：音乐、音效、音量、高对比、大字、省电">设置</button>
     <button type="button" class="audio" data-audio title="背景音乐与音效">音乐</button>
     <button type="button" class="morebtn" data-more title="本月热潮：营收与参考线、下一个成就">热潮</button>
     <button type="button" class="pill prep" data-openpill title="营业时间 06:00–14:00，开门后才开始走时间">● 开门营业</button>
@@ -563,19 +563,21 @@ let lastMarketKey = "";
   const prefsBody = prefsWrap.querySelector("[data-prefs-body]") as HTMLElement;
 
   const renderPrefs = (): void => {
-    const rows: readonly { key: "music" | "sfx" | "contrast" | "bigText" | "volume"; name: string; hint: string }[] = [
+    // 批 GC′：加了第六行「省电」（开罗 `Perf.` 那一档的本土化）。取词改成按 key 走
+    // （原先是 `prefWords()` 的第 i 条，插一行就整排错位、i 越界会直接抛）。
+    const rows: readonly { key: "music" | "sfx" | "contrast" | "bigText" | "lean" | "volume"; name: string; hint: string }[] = [
       { key: "music", name: "音乐", hint: "循环的那支曲子" },
       { key: "sfx", name: "音效", hint: "出碗、进账、门口的短音" },
       { key: "volume", name: "音量", hint: "低 / 中 / 高三档" },
       { key: "contrast", name: "高对比", hint: "亮屏下分不清深浅时开" },
       { key: "bigText", name: "大字", hint: "顶栏那几行数字放大" },
+      { key: "lean", name: "省电", hint: "关掉呼吸、跳动这类一直在动的效果；不删信息，只让画面静下来" },
     ];
-    const words = prefWords(prefs);
     const howList = prefsWrap.querySelector("[data-how-list]") as HTMLElement | null;
     if (howList) howList.innerHTML = howHtml();
     prefsBody.innerHTML = rows
-      .map((r, i) => {
-        const text = r.key === "volume" ? words[i]!.split(" ")[1]! : prefs[r.key] ? "开" : "关";
+      .map((r) => {
+        const text = prefValueWord(prefs, r.key);
         const cls = r.key === "volume" ? " step" : text === "关" ? " off" : "";
         return `<div class="prefrow">
           <div class="preftext"><div class="prefname">${r.name}</div><div class="prefhint">${r.hint}</div></div>
@@ -583,7 +585,7 @@ let lastMarketKey = "";
         </div>`;
       })
       .join("") + `<div class="prefrow prefreset">
-          <div class="preftext"><div class="prefname">恢复默认</div><div class="prefhint">音乐音效全开、音量中、高对比与大字关</div></div>
+          <div class="preftext"><div class="prefname">恢复默认</div><div class="prefhint">音乐音效全开、音量中、高对比与大字关；省电跟系统（系统要求少动效就开）</div></div>
           <button type="button" class="prefval step" data-pref="reset">恢复</button>
         </div>`;
   };
@@ -622,7 +624,7 @@ let lastMarketKey = "";
     const key = String(btn.dataset.pref ?? "");
     if (key === "volume") commitPrefs(nextVolume(prefs, 1));
     else if (key === "reset") commitPrefs(defaultPrefs());
-    else if (key === "music" || key === "sfx" || key === "contrast" || key === "bigText") commitPrefs(togglePref(prefs, key));
+    else if (key === "music" || key === "sfx" || key === "contrast" || key === "bigText" || key === "lean") commitPrefs(togglePref(prefs, key));
   });
 
   el.audio.addEventListener("click", () => {

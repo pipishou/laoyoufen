@@ -2718,3 +2718,39 @@ html.prefs-big #hud .clock{font-size: var(--t-2)}
   .pane .pc .pcname { display: block; }
   .pane .pc .pcgain { display: block; font-weight: 700; }
 }
+
+/* 批 GC′ · 省电（设置里的第六项）
+   开罗的 `Perf./Turbo` 档写在 `English.lproj__text.txt:282 / 289-290`，说明句在 296-297：
+   「速度優先にすると一部の演出や表示が削除されます」—— 选性能优先会**删掉一部分演出与显示**。
+   本作不吃 GPU，所以这一档不换画质，只做同一件事的另一半：**让一直在动的装饰停下来**。
+
+   只关六处「无限循环」的装饰：
+   1. `.guide-target`              当前这一步要点的按钮，呼吸式描边（guide.css:104）
+   2. `button.pill.prep`           「现炒」按钮的呼吸（hud.css:232）
+   3. `.cookstage span.on`         灶台当前步骤的脉冲（hud.css:329）
+   4. `.frenzy.live .fzbar i`      热潮条在烧的时候的呼吸（hud.css:1692）
+   5. `.shopmap .sm-cust::after`   店里客人小人的上下浮动（hud.css:2022）
+   6. `.shopmap .sm-staff::after`  店伙计小人的上下浮动（hud.css:2025）
+
+   **刻意不关的**（关掉会坏功能，不是为了省事）：
+   - `astep`（帧动画）：走路/出碗靠它逐帧推进，关掉人物会定在原地、动作像卡住；
+   - `toastin` / `toastout`：一次性进场/退场，退场动画被砍掉时浮层可能停在屏幕上不消失；
+   - `perkpop` / `bump` / `knock` / `act-show` / `act-pot` / `act-holler`：一次性反馈与工序演出，
+     只在事件发生那一下播，不占持续算力，关掉等于把反馈删了。
+   所以「省电」= 省电 + 不晃眼，不等于「把动画全关」。
+   ---------------------------------------------------------------------------------------- */
+html.prefs-lean .guide-target,
+html.prefs-lean button.pill.prep,
+html.prefs-lean .cookstage span.on,
+html.prefs-lean .frenzy.live .fzbar i,
+html.prefs-lean .shopmap .sm-cust::after,
+html.prefs-lean .shopmap .sm-staff::after {
+  animation: none !important;
+}
+
+/* 抽屉开关与页签条在省电下也不做过渡（它们是一次性过渡，但会跟手指数打架） */
+html.prefs-lean #phone-dock .pd-toggle .pd-ico,
+html.prefs-lean .mtabs,
+html.prefs-lean .mtabs button {
+  transition: none !important;
+}
