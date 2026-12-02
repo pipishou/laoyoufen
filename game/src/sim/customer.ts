@@ -27,7 +27,13 @@ import { noteTick, rememberNoodle } from "./notebook";
 import { rememberToppings, xpPickyEase } from "./topping-xp";
 import { stageMinutes } from "./equipment";
 import { gearAttractMult, gearCostFactor, gearPatienceMult, gearSatBonus, gearServeFactor } from "./gear";
-import { marketAttractMult, marketCostFactor, marketPatienceMult, marketWalletMult } from "./market";
+import {
+  marketAttractMult,
+  marketCostFactor,
+  marketPatienceMult,
+  marketTotals,
+  marketWalletMult,
+} from "./market";
 import { investAttractMult } from "./invest";
 import { signatureDrawMult, signatureTakeawayEvery } from "./signature";
 import { goodsAttractMult, goodsPatienceMult } from "./goods";
@@ -370,8 +376,38 @@ const MAX_BATCHES_PER_MINUTE = 6;
  * 没挂招牌时那个函数原样返回 10 ⇒ 老档、四种子在挂招牌之前逐位不变。
  * 这是招牌真正起作用的唯一一条路径 —— 抬产能闸没用（见 `sim/signature.ts` 的长注释）。
  */
-export function isTakeawayGuest(state: GameState, c: QueueCustomer): boolean {
-  return isUnlocked(state, "takeaway") && c.id % signatureTakeawayEvery(state) === 0;
+/**
+ * 行情日（有进店加成的那天）的「端走」密度（批 GA′，解 P638 / P639 的一半）。
+ *
+ * 量出来的事实（40 个玩家 × 4 座档 × 行情日，第一天）：
+ * - 第 9 段之前没有打包窗口：churn **22.02%**、served 67.8、队满流失 19.2、等超时 **0**
+ * - 第 9 段之后（一成打包）：churn **3.76%**、served **76.9**、队满流失 2.0
+ * - 座位加到 6 / 8：churn 2.52% / 0.00%、served 85.6 / 92.7
+ * ⇒ 4 座档的门满不是「耐心不够」，是**座位这一侧到顶**；而「端走」是唯一不改座位、
+ * 真能抬产量的通道（他站在窗口拿走，不占桌）。
+ *
+ * 圩日街上的人本来就行色匆匆，端走的比平日多。所以行情日把密度从 1/10 抬到 1/4
+ * （**只在打包窗口解锁后**生效；没解锁时一位都不算，老档与前期逐位不变）。
+ *
+ * 为什么用 `id % every` 而不是掷骰子：`arriveOne` 的纪律是「来一个人固定消耗 4 个随机数」，
+ * 这里多掷一次会让整条 rng 流错位、36 个月全变（见 `isTakeawayGuest` 的长注释）。
+ * 客人 id 单调递增，取模是确定性的，同一份存档跑两遍一样。
+ */
+export const TAKEAWAY_RUSH_EVERY = 4;
+
+/** 今天每几位里有 1 位端走（招牌抬密度 → 行情日再抬一档） */
+export function takeawayEveryOf(state: GameState): number {
+  const base = signatureTakeawayEvery(state);
+  if (!isUnlocked(state, "takeaway")) return base;
+  return marketTotals(state).attract > 0 ? Math.min(base, TAKEAWAY_RUSH_EVERY) : base;
+}
+
+export function isTakeawayGuest(
+  state: GameState,
+  c: QueueCustomer,
+  every = takeawayEveryOf(state),
+): boolean {
+  return isUnlocked(state, "takeaway") && every > 0 && c.id % every === 0;
 }
 
 /**
@@ -753,6 +789,8 @@ export function tickCustomers(state: GameState): void {
 
   const waiting = flow.customers.reduce((n, c) => n + (c.status === "waiting" ? 1 : 0), 0);
   if (waiting > state.tally.maxQueue) state.tally.maxQueue = waiting; // K1 成就：排队峰值
+  // 批 GA′：这一分钟的「端走密度」只算一次（行情日 1/4，平日看招牌）
+  const taEvery = takeawayEveryOf(state);
   // 开罗 Popularity 影响「来访率」：来客是**每分钟一批**，不是一个个来。
   // 旧实现每分钟最多 1 人 → 一天上限 120 人，这个天花板比座位/灶位/人手都硬（P35）：
   // 8 座满编实测也只有 63 碗/日，扩建与雇人全被这道天花板吃掉。
@@ -779,7 +817,7 @@ export function tickCustomers(state: GameState): void {
         continue;
       }
       // 批 AZ′：打包客吃的是路，不是座位 —— 他不在 `eatingNow` 里
-      if (!isTakeawayGuest(state, c)) eatingNow += 1;
+      if (!isTakeawayGuest(state, c, taEvery)) eatingNow += 1;
     }
     staying.push(c);
   }
@@ -817,12 +855,16 @@ export function tickCustomers(state: GameState): void {
       const headGuest = flow.customers.find((c) => c.status === "waiting");
       if (!headGuest) break;
       let next = headGuest;
-      if (!isTakeawayGuest(state, headGuest) && state.venue.seats - eatingNow <= 0) {
-        const packed = flow.customers.find((c) => c.status === "waiting" && isTakeawayGuest(state, c));
+      if (!isTakeawayGuest(state, headGuest, taEvery) && state.venue.seats - eatingNow <= 0) {
+        const packed = flow.customers.find(
+          (c) => c.status === "waiting" && isTakeawayGuest(state, c, taEvery),
+        );
         if (!packed) break;
         next = packed;
       }
-      const carryOut = isTakeawayGuest(state, next);
+      const carryOut = isTakeawayGuest(state, next, taEvery);
+      // 批 GA′：记下今天端走了几份 —— 日结单要能说「这些不占座」
+      if (carryOut) flow.takeawayToday += 1;
       const dish = state.menu.find((d) => d.id === next.dishId);
       serveFactorSum += serveFactorOfKind(dish?.noodle ?? state.noodle);
       serveFactorCount += 1;

@@ -18,10 +18,12 @@ interface Ran {
   openMarketId: string | null;
   openPairId: string | null;
   attract: number;
+  takeaway: number;
 }
 
-function runFirstDay(pid: string, site = "stall"): Ran {
+function runFirstDay(pid: string, site = "stall", grade = 0): Ran {
   const s = createInitialState(pid, 1);
+  s.gradeLevel = grade;
   expect(openForBusiness(s, site, "量尺老友粉").ok).toBe(true);
   const openMarketId = marketOf(s)?.id ?? null;
   const openPairId = pairedMarketOf(s)?.id ?? null;
@@ -37,7 +39,7 @@ function runFirstDay(pid: string, site = "stall"): Ran {
   }
   const rep = s.dayReport;
   if (!rep) throw new Error(`第一天没跑完：${pid}`);
-  return { marketId: rep.marketId, pairId: rep.pairId, openMarketId, openPairId, attract };
+  return { marketId: rep.marketId, pairId: rep.pairId, openMarketId, openPairId, attract, takeaway: rep.takeaway ?? 0 };
 }
 
 /** 往后找第一个「进店加成 > 0」的玩家（行情只看 playerId/month/day，不看 seed） */
@@ -77,5 +79,16 @@ describe("日结单带着当天那条行情", () => {
     const r = runFirstDay(calmPid());
     expect(r.marketId).toBeUndefined();
     expect(r.pairId).toBeUndefined();
+  });
+
+  it("打包窗口没解锁时，端走一口都不算（前期与老档逐位不变）", () => {
+    expect(runFirstDay(rushPid(), "stall", 0).takeaway).toBe(0);
+  });
+
+  it("打包窗口解锁后，日结单记下当天端走几份", () => {
+    // 段 9 解锁打包窗口（`takeaway`）—— 判据只要求「记了、且是个正整数」，
+    // 具体份数依赖数值，钉死数字会让这条测试变成数值的复印件。
+    const r = runFirstDay(rushPid(), "stall", 9);
+    expect(r.takeaway).toBeGreaterThan(0);
   });
 });

@@ -15,11 +15,11 @@
  },
  "browser": "bundled-chromium",
  "failed": [],
- "days": 36,
+ "days": 37,
  "fps": {
-  "min": 42.0,
-  "avg": 58.2,
-  "n": 2320
+  "min": 58.0,
+  "avg": 60.0,
+  "n": 2541
  },
  "heap": {
   "samples": [
@@ -70,10 +70,10 @@
   "404 http://localhost:4246/laoyou-api/line",
   "404 http://localhost:4246/laoyou-api/line",
   "404 http://localhost:4246/laoyou-api/line",
-  "404 http://localhost:4246/laoyou-api/line",
   "404 http://localhost:4246/laoyou-api/event",
   "404 http://localhost:4246/laoyou-api/event",
   "404 http://localhost:4246/laoyou-api/playtest",
+  "404 http://localhost:4246/laoyou-api/event",
   "404 http://localhost:4246/laoyou-api/event",
   "404 http://localhost:4246/laoyou-api/event",
   "404 http://localhost:4246/laoyou-api/playtest",
@@ -81,16 +81,16 @@
  ],
  "off_api": [],
  "actions": {
-  "open": 36,
-  "wait": 2242,
-  "next-day": 35,
-  "event": 7
+  "open": 37,
+  "wait": 2460,
+  "next-day": 36,
+  "event": 8
  },
- "line_calls": 8,
- "line_per_day": 0.22,
+ "line_calls": 7,
+ "line_per_day": 0.19,
  "hud": {
-  "cash": "¥39,825",
-  "date": "第 1 年 · 2 月 · 6 日09:36",
+  "cash": "¥39,988",
+  "date": "第 1 年 · 2 月 · 7 日12:12",
   "canvas": true
  }
 }

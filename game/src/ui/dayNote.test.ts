@@ -91,6 +91,30 @@ describe("dayNoteOf：行情日要点名行情", () => {
   });
 });
 
+describe("dayNoteOf：好日子里说清「为什么好」（批 GA′，解 P640）", () => {
+  it("行情日 + 有端走：点名行情，并把端走的份数报出来", () => {
+    expect(
+      dayNoteOf(rec({ marketId: "marketRush", served: 48, lost: 6, lostQueue: 4, lostPrice: 0, lostWait: 2, takeaway: 7 }), 6.25),
+    ).toBe("今天站住了：一碗毛利约 ¥6.3。今天赶圩日，打包带走 7 份 —— 这些不占座，桌子才翻得过来。");
+  });
+
+  it("行情日 + 没人端走（打包窗口没解锁）：只点名行情，不编数字", () => {
+    expect(dayNoteOf(rec({ marketId: "marketRush", served: 48, lost: 6, lostQueue: 4, lostPrice: 0, lostWait: 2 }), 6.25)).toBe(
+      "今天站住了：一碗毛利约 ¥6.3。今天赶圩日，坐满了一轮接一轮。",
+    );
+  });
+
+  it("冷清的行情 + 好日子不硬塞正面话（−22% 那天不该夸生意）", () => {
+    expect(dayNoteOf(rec({ marketId: "storm", served: 40, lost: 10, takeaway: 3 }), 6.25)).toBe(
+      "今天站住了：一碗毛利约 ¥6.3，明天试试多卖几碗。",
+    );
+  });
+
+  it("老存档（没有 marketId、没有 takeaway）逐字不变", () => {
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25)).toBe("今天站住了：一碗毛利约 ¥6.3，明天试试多卖几碗。");
+  });
+});
+
 describe("marketHintOf：配对那条也要算进来", () => {
   it("气价上调本身不看客流，但它配的是赶圩日 —— 说赶圩", () => {
     const hint = marketHintOf("gasUp", "marketRush");

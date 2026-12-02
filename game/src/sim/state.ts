@@ -152,6 +152,8 @@ export interface CustomerFlow {
   /** 灶台冷却：一人一锅，出碗要时间。0 表示可以接下一单 */
   serveCooldown: number;
   servedToday: number;
+  /** 今天有多少碗是打包端走的（批 GA′）：不占座位，日结单要报出来 */
+  takeawayToday: number;
   /** 今天有多少碗用的是猪脚卤水（批 AB′，解 P397：胶质的窄出口，只记账） */
   thickToday?: number;
   lostToday: number;
@@ -433,6 +435,8 @@ export interface DayRecord {
   lostQueue?: number;
   lostPrice?: number;
   lostWait?: number;
+  /** 今天端走几份（不占座位；批 GA′） */
+  takeaway?: number;
   /**
    * 今天挂的是哪条行情（没有就是 null）。
    *
@@ -885,6 +889,7 @@ export function createInitialState(playerId: string, seed: number): GameState {
       customers: [],
       serveCooldown: 0,
       servedToday: 0,
+      takeawayToday: 0,
       thickToday: 0,
       lostToday: 0,
       revenueToday: 0,
@@ -1017,6 +1022,7 @@ function endDay(state: GameState): void {
   state.flow.customers = [];
   state.flow.serveCooldown = 0;
   state.flow.servedToday = 0;
+  state.flow.takeawayToday = 0;
   state.flow.thickToday = 0;
   state.flow.lostToday = 0;
   state.flow.lostQueue = 0;
@@ -1119,6 +1125,7 @@ function recordDay(state: GameState, taste: number): void {
     lostQueue: f.lostQueue,
     lostPrice: f.lostPrice,
     lostWait: f.lostWait,
+    takeaway: f.takeawayToday,
     marketId: marketOf(state)?.id,
     pairId: pairedMarketOf(state)?.id,
     avgSat: f.satCountToday > 0 ? Math.round(f.satSumToday / f.satCountToday) : -1,

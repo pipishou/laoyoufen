@@ -1,0 +1,112 @@
+{
+  "batch": "GA′",
+  "slug": "ga-2026-12-02",
+  "passed": 13,
+  "total": 13,
+  "measurement": {
+    "note": "40 个玩家 × 行情日 × 第一天；段 0 与段 9 对照；本批只改端走密度",
+    "alley4_g0": {
+      "churn": "22.02%",
+      "served": 67.8,
+      "q": 19.2,
+      "w": 0.0,
+      "takeaway": 0.0
+    },
+    "alley4_g9_before": {
+      "churn": "3.76%",
+      "served": 76.9,
+      "q": 2.0,
+      "w": 1.0
+    },
+    "alley4_g9_after": {
+      "churn": "0.00%",
+      "served": 85.4,
+      "takeaway": 25.1
+    },
+    "stall2_g0": {
+      "churn": "35.72%",
+      "served": 37.0,
+      "q": 12.6,
+      "w": 8.0,
+      "takeaway": 0.0
+    },
+    "stall2_g9_before": {
+      "churn": "20.78%",
+      "served": 44.7,
+      "q": 1.4,
+      "w": 10.4
+    },
+    "stall2_g9_after": {
+      "churn": "8.56%",
+      "served": 53.4,
+      "takeaway": 17.6
+    }
+  },
+  "results": [
+    {
+      "name": "rush_every_constant",
+      "ok": true,
+      "detail": "行情日的端走密度是 1/4，且只在「比招牌更密」的方向上加宽（Math.min）"
+    },
+    {
+      "name": "rush_needs_attract",
+      "ok": true,
+      "detail": "只有「进店加成 > 0」的日子才加宽（台风、停水这类冷清行情不加）"
+    },
+    {
+      "name": "widening_only_after_unlock",
+      "ok": true,
+      "detail": "解锁判在加宽之前 —— 打包窗口没解锁时一口都不算（前期与老档逐位不变）"
+    },
+    {
+      "name": "no_extra_rng",
+      "ok": true,
+      "detail": "端走按客人 id 取模，确定性；多掷一次随机数会让 36 个月整体错位"
+    },
+    {
+      "name": "every_once_per_minute",
+      "ok": true,
+      "detail": "tick 里算一次、四个调用点复用（不许按客人按分钟重算 marketTotals）"
+    },
+    {
+      "name": "record_counts_takeaway",
+      "ok": true,
+      "detail": "流水账记今天端走几份，日结单把它带出去（老档读不到就是 undefined）"
+    },
+    {
+      "name": "note_reports_takeaway",
+      "ok": true,
+      "detail": "好日子的句子点名行情并报出端走份数（只有正面行情才这么说）"
+    },
+    {
+      "name": "throughput_tests_green",
+      "ok": true,
+      "detail": "段 9 行情日：端走发生、churn 掉、产量涨 · exit=0 · 2/2 例"
+    },
+    {
+      "name": "record_tests_green",
+      "ok": true,
+      "detail": "日结单钉住当天行情 + 记下端走份数 · exit=0 · 4/4 例"
+    },
+    {
+      "name": "note_tests_green",
+      "ok": true,
+      "detail": "好日子/坏日子/老存档的句子 · exit=0 · 16/16 例"
+    },
+    {
+      "name": "discriminative_rng",
+      "ok": true,
+      "detail": "把取模换成掷骰子 ⇒ `no_extra_rng` 必红（36 个月的随机流会整体错位）"
+    },
+    {
+      "name": "discriminative_lock",
+      "ok": true,
+      "detail": "把解锁判删掉（加宽对所有人生效）⇒ `widening_only_after_unlock` 必红"
+    },
+    {
+      "name": "discriminative_note",
+      "ok": true,
+      "detail": "把好日子的句子改回 FA′ 那句 ⇒ `note_reports_takeaway` 必红"
+    }
+  ]
+}

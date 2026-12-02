@@ -84,5 +84,15 @@ export function dayNoteOf(
     if (top === "queue") return `走了 ${rep.lost} 位：${q} 位是门口站满了没进来。${tail}`;
     return `走了 ${rep.lost} 位：${w} 位是等不及 —— 出碗慢的时候，人站着就烦。${tail}`;
   }
+  // 批 GA′（解 P640）：好日子里也要说清「为什么好」。
+  // 行情日的门满不是耐心问题 —— 量出来的是 4 座档 22.0% 全是队满、等超时 0；
+  // 真正把产量抬上去的是「端走」（段 9 之后 4 座 3.76%）。所以好日子的句子点名行情，
+  // 并且在有端走的时候把那个数字报出来：玩家才会明白「门外那笔账」也是生意。
+  const takeaway = rep.takeaway ?? 0;
+  if (hint && hint.attractPct > 0) {
+    const head = `今天站住了：一碗毛利约 ¥${margin.toFixed(1)}。今天${hint.name}`;
+    if (takeaway > 0) return `${head}，打包带走 ${takeaway} 份 —— 这些不占座，桌子才翻得过来。`;
+    return `${head}，坐满了一轮接一轮。`;
+  }
   return `今天站住了：一碗毛利约 ¥${margin.toFixed(1)}，明天试试多卖几碗。`;
 }
