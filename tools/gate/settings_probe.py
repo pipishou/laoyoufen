@@ -10,6 +10,7 @@
 """
 import json
 import os
+import re
 
 from playwright.sync_api import sync_playwright
 from probe_version import SAVE_VERSION
@@ -50,6 +51,12 @@ def main() -> None:
         checks["rows_6_plus_reset"] = len(rows) == 7
         names = [r.query_selector(".prefname").inner_text() for r in rows]
         checks["names_cn"] = names == ["音乐", "音效", "音量", "高对比", "大字", "省电", "恢复默认"]
+        # 批 HB′：省电那一行现在是三态的字（开 / 关 / 跟系统（现在：X）），
+        # 不再只是「开/关」—— 这一条把口径跟着改过来，别让它退化成二态。
+        lean_word = pg.inner_text('.prefmodal [data-pref="lean"]').strip()
+        checks["lean_row_tristate"] = bool(
+            re.match(r"^(开|关|跟系统（现在：(开|关)）)$", lean_word)
+        )
         pg.screenshot(path=os.path.join(EVID, "01-settings-open.png"))
 
         # 2) 关音乐 → localStorage 立刻变
@@ -113,6 +120,8 @@ def main() -> None:
         checks["reset_back_to_mid"] = pg.inner_text('.prefmodal [data-pref="volume"]').strip() == "中"
         checks["reset_music_on"] = pg.inner_text('.prefmodal [data-pref="music"]').strip() == "开"
         checks["reset_contrast_off"] = "prefs-contrast" not in pg.evaluate("() => document.documentElement.className")
+        # 批 HB′：恢复默认之后省电回到「跟系统」（不是回到某个布尔值）
+        checks["reset_lean_auto"] = "跟系统" in pg.inner_text('.prefmodal [data-pref="lean"]')
         pg.click("[data-prefs-close]")
 
         # 8) 存档版本没被这一改动带跑

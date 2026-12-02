@@ -2754,3 +2754,22 @@ html.prefs-lean .mtabs,
 html.prefs-lean .mtabs button {
   transition: none !important;
 }
+
+/* ── 批 HB′：设置弹窗里的焦点环 ──────────────────────────────────────
+   键盘用户靠它知道「现在按的是哪一行」。三条纪律：
+   1. 用 `outline` 而不是 `box-shadow` —— 探针要量到宽度（`hb_probe` 的 `focus_ring_visible`
+      读 `outline-width`，也接受 `box-shadow`，但 outline 不受圆角裁切影响）；
+   2. **不许**用 `outline: none` 收掉（本仓已有两处 `input:focus{outline:none}`，那是输入框）；
+   3. 只对 `:focus-visible` 生效，鼠标点不闪 —— 但 `[data-how]` 那几行是 div，Safari 老版本
+      对非表单元素的 `:focus-visible` 支持不稳，所以补一条 `:focus` 兜底。
+   `--ink` 是深褐近黑，卡片底色是 `--paper`（近白），对比够。 */
+.prefmodal .prefval:focus-visible,
+.prefmodal .mclose:focus-visible,
+.prefmodal [data-how]:focus-visible,
+.prefmodal .prefval:focus,
+.prefmodal .mclose:focus,
+.prefmodal [data-how]:focus {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
