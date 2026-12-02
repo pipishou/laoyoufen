@@ -548,7 +548,7 @@ let lastMarketKey = "";
       })
       .join("");
   prefsWrap.innerHTML = `
-    <div class="prefbox card">
+    <div class="prefbox card" role="dialog" aria-modal="true" aria-label="设置">
       <div class="prefhd"><span class="dttl">设置</span><button type="button" class="mclose" data-prefs-close title="关闭">×</button></div>
       <div class="prefbody" data-prefs-body></div>
       <div class="preffoot">改了立刻生效。这份设置只记在这台机器上，不进存档；换台设备、清了缓存就回到默认。</div>
@@ -591,23 +591,108 @@ let lastMarketKey = "";
   };
 
   const commitPrefs = (next: Prefs): void => {
+    // 批 HB′：整块重绘会把手上的焦点丢掉（键盘用户按一下 Tab 就找不到自己按的是哪一行）。
+    // 记住按的是哪个 key，重绘之后把焦点还回去。
+    const active = document.activeElement as HTMLElement | null;
+    const keep = active?.closest("[data-pref]") ? String(active.dataset.pref ?? "") : "";
     prefs = next;
     savePrefs(prefs);
     applyPrefs(prefs);
     renderPrefs();
+    if (keep) prefsBody.querySelector<HTMLElement>(`[data-pref="${keep}"]`)?.focus();
     playSfx("ui");
   };
 
   renderPrefs();
 
-  el.prefsbtn.addEventListener("click", () => {
+  /**
+   * 批 HB′：设置弹窗的键盘可达性。
+   *
+   * 抄 WAI-ARIA APG 的 Dialog (Modal) 四条：**焦点移入 / 焦点困在里面 / Esc 关闭 / 关闭后回触发者**。
+   * 不抄 `<dialog>` 元素 —— 我们的弹窗是 `div.modal`，换元素会牵动 CSS 与既有探针
+   * （`settings_probe.py` 量的就是 `.prefmodal`）。
+   *
+   * 三条实现细节：
+   * - 可聚焦元素用 `getClientRects().length > 0` 判可见，**不用 `offsetParent`**：
+   *   `.modal` 是 `position: fixed`，`offsetParent` 恒为 null，用它会把整张弹窗判成「没有可聚焦元素」。
+   * - `Esc` 与 `Tab` 监听挂在 `prefsWrap` 自己身上，关掉时摘掉（坑 6：别全局常驻，会跟别的弹窗抢键）。
+   * - 关闭走同一条 `closePrefs()`，鼠标点 × / 点背景 / Esc 三个入口都一样收尾。
+   */
+  let prefsReturnFocus: HTMLElement | null = null;
+
+  const focusablesInPrefs = (): HTMLElement[] => {
+    const nodes = prefsWrap.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    );
+    return [...nodes].filter((n) => !n.hasAttribute("disabled") && n.getClientRects().length > 0);
+  };
+
+  const closePrefs = (): void => {
+    if (prefsWrap.hidden) return;
+    prefsWrap.hidden = true;
+    prefsWrap.removeEventListener("keydown", onPrefsKey);
+    const back = prefsReturnFocus ?? el.prefsbtn;
+    prefsReturnFocus = null;
+    back.focus();
+  };
+
+  function onPrefsKey(ev: KeyboardEvent): void {
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      closePrefs();
+      return;
+    }
+    if (ev.key !== "Tab") return;
+    const list = focusablesInPrefs();
+    if (list.length === 0) return;
+    const first = list[0];
+    const last = list[list.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    const inside = active ? prefsWrap.contains(active) : false;
+    if (ev.shiftKey && (!inside || active === first)) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && (!inside || active === last)) {
+      ev.preventDefault();
+      first.focus();
+    }
+  }
+
+  const openPrefs = (): void => {
+    prefsReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : el.prefsbtn;
     prefsWrap.hidden = false;
     renderPrefs();
+    prefsWrap.addEventListener("keydown", onPrefsKey);
+    // 落点选**第一行开关**，不是标题栏那颗 ×：玩家打开设置是要改东西的，
+    // 一进来就停在「关闭」上，按回车等于把面板关了。
+    const firstRow = prefsBody.querySelector<HTMLElement>("button");
+    (firstRow ?? focusablesInPrefs()[0])?.focus();
+  };
+
+  /**
+   * 系统改了「减弱动效」时，`auto` 这一档要跟着变（判据在 `hb_probe` 的 `row_shows_system_state`）。
+   * 老浏览器没有 `addEventListener` 就退化成不跟随 —— 不抛错，玩家下次开面板看到的就是最新的。
+   */
+  if (typeof matchMedia === "function") {
+    try {
+      matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", () => {
+        if (prefs.lean !== "auto") return;
+        applyPrefs(prefs);
+        if (!prefsWrap.hidden) renderPrefs();
+      });
+    } catch {
+      // 没有 addEventListener 的浏览器（或 node 里的假 matchMedia）就跳过
+    }
+  }
+
+  el.prefsbtn.addEventListener("click", () => {
+    openPrefs();
   });
   prefsWrap.addEventListener("click", (ev) => {
     const target = ev.target as HTMLElement;
     if (target.closest("[data-prefs-close]") || target === prefsWrap) {
-      prefsWrap.hidden = true;
+      closePrefs();
       return;
     }
     const how = target.closest("[data-how]") as HTMLElement | null;

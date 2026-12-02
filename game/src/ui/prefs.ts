@@ -34,6 +34,24 @@ import { startBgm, stopBgm } from "../audio/bgm";
 
 export type VolumeStep = "low" | "mid" | "high";
 
+/**
+ * 省电的三态（批 HB′，解 P652）。
+ *
+ * `auto` = 跟系统走（`prefers-reduced-motion`）；`on` / `off` = 玩家显式选的。
+ *
+ * 为什么要有第三档：批 GC′ 那一版 `lean` 是布尔，默认值直接取系统的
+ * `prefers-reduced-motion` —— 一个从来不改系统设置的人打开面板看到「省电 关」，
+ * 会以为这是我们推荐的默认，而不是「你系统没开减弱动效」。三态把这件事说出来：
+ * 行尾写「跟系统（现在：关）」，玩家一眼知道默认是从哪来的。
+ *
+ * 开罗那边对应的是 `Perf.`（普通/高速），**没有**这一档 —— 这一档是我们加的，
+ * 理由是「系统级减弱动效」是 iOS/Android 都有的无障碍开关，重复问一次玩家很烦。
+ */
+export type LeanPref = "auto" | "on" | "off";
+
+/** 三态的循环顺序：跟系统 → 开 → 关 → 跟系统（点一下走一格） */
+export const LEAN_ORDER: readonly LeanPref[] = ["auto", "on", "off"];
+
 export interface Prefs {
   music: boolean;
   sfx: boolean;
@@ -49,8 +67,11 @@ export interface Prefs {
    * 或者让浮层停在屏幕上不消失。
    *
    * 默认值跟系统 `prefers-reduced-motion`（见 `defaultPrefs`）：前庭功能敏感的人开机就不晃。
+   *
+   * 批 HB′：改成三态（`auto` / `on` / `off`）。默认是 `auto`，**不是**把系统的值抄进来 ——
+   * 抄进来之后玩家就分不清「这是系统的意思」还是「这是游戏推荐的意思」。
    */
-  lean: boolean;
+  lean: LeanPref;
   /**
    * 打烊单那几行是不是展开着（批 AH′，解 P412）。
    * 这不是开罗的东西 —— 是玩家自己点开的习惯，关掉游戏再回来该还开着。
@@ -94,6 +115,18 @@ export function systemPrefersLessMotion(): boolean {
   }
 }
 
+/**
+ * 这一局到底要不要关动画（批 HB′）。
+ *
+ * `auto` 才去问系统；显式 `on` / `off` 压过系统 —— 玩家自己选的比系统默认更权威，
+ * 不然「我明明关了，它还是跟着系统又打开」会变成没法申诉的怪行为。
+ */
+export function effectiveLean(p: Prefs, systemNow: boolean = systemPrefersLessMotion()): boolean {
+  if (p.lean === "on") return true;
+  if (p.lean === "off") return false;
+  return systemNow;
+}
+
 export function defaultPrefs(): Prefs {
   return {
     music: true,
@@ -101,9 +134,17 @@ export function defaultPrefs(): Prefs {
     volume: "mid",
     contrast: false,
     bigText: false,
-    lean: systemPrefersLessMotion(),
+    lean: "auto",
     whyOpen: false,
   };
+}
+
+/** `lean` 的三态归一：布尔是老档（批 GC′ 之前的存档），一律迁成 `on` / `off`，不判废 */
+function normalizeLean(raw: unknown, fallback: LeanPref): LeanPref {
+  if (raw === true) return "on";
+  if (raw === false) return "off";
+  if (raw === "auto" || raw === "on" || raw === "off") return raw;
+  return fallback;
 }
 
 /** 坏值一律退回默认，不让一个手改过的 localStorage 把界面搞白 */
@@ -117,7 +158,7 @@ export function normalizePrefs(raw: unknown): Prefs {
     volume: VOLUME_ORDER.includes(v.volume as VolumeStep) ? (v.volume as VolumeStep) : base.volume,
     contrast: typeof v.contrast === "boolean" ? v.contrast : base.contrast,
     bigText: typeof v.bigText === "boolean" ? v.bigText : base.bigText,
-    lean: typeof v.lean === "boolean" ? v.lean : base.lean,
+    lean: normalizeLean(v.lean, base.lean),
     whyOpen: typeof v.whyOpen === "boolean" ? v.whyOpen : base.whyOpen,
   };
 }
@@ -157,7 +198,8 @@ export function applyPrefs(p: Prefs): void {
     root.classList.toggle("prefs-contrast", p.contrast);
     root.classList.toggle("prefs-big", p.bigText);
     // 批 GC′：省电只挂一个 class，具体关哪几处写在 `hud.css` 末尾（判据在 `gc_probe` 里）
-    root.classList.toggle("prefs-lean", p.lean);
+    // 批 HB′：挂不挂由 `effectiveLean` 决定 —— `auto` 问系统，显式开关压过系统
+    root.classList.toggle("prefs-lean", effectiveLean(p));
     applyContrastPalette(root, p.contrast);
   }
   // sfx 开关读到的是引擎里的值，这里再核一遍，防止外部改过
@@ -221,12 +263,33 @@ export type PrefRowKey = "music" | "sfx" | "volume" | "contrast" | "bigText" | "
  * 批 GC′ 加的：面板原来用 `words[i]`（`prefWords()` 的第 i 条）取词 —— 只要 rows 里插一行，
  * 后面所有行就整体错位一位，而且 `i` 越界会直接抛。改成按 key 取，加行不用改取词逻辑。
  */
+/**
+ * 省电那一行末尾的字（批 HB′）。
+ *
+ * `auto` 要把「系统现在是什么」说出来 —— 否则玩家看到「关」会以为是我们推荐的默认，
+ * 而不是「你系统没开减弱动效」。`systemNow` 可注入，单测不用真的去碰 `matchMedia`。
+ */
+export function leanWord(lean: LeanPref, systemNow: boolean): string {
+  if (lean === "on") return "开";
+  if (lean === "off") return "关";
+  return `跟系统（现在：${systemNow ? "开" : "关"}）`;
+}
+
+/** 点一下走一格：跟系统 → 开 → 关 → 跟系统 */
+export function cycleLean(lean: LeanPref): LeanPref {
+  const i = LEAN_ORDER.indexOf(lean);
+  return LEAN_ORDER[(i + 1) % LEAN_ORDER.length] ?? "auto";
+}
+
 export function prefValueWord(p: Prefs, key: PrefRowKey): string {
   if (key === "volume") return VOLUME_WORDS[p.volume];
+  if (key === "lean") return leanWord(p.lean, systemPrefersLessMotion());
   return p[key] ? "开" : "关";
 }
 
 export function togglePref(p: Prefs, key: ToggleKey): Prefs {
+  // 批 HB′：省电不是翻面，是在三态里走一格
+  if (key === "lean") return { ...p, lean: cycleLean(p.lean) };
   return { ...p, [key]: !p[key] };
 }
 
@@ -245,7 +308,7 @@ export function prefWords(p: Prefs): string[] {
     `音量 ${VOLUME_WORDS[p.volume]}`,
     `高对比 ${p.contrast ? "开" : "关"}`,
     `大字 ${p.bigText ? "开" : "关"}`,
-    `省电 ${p.lean ? "开" : "关"}`,
+    `省电 ${leanWord(p.lean, systemPrefersLessMotion())}`,
   ];
 }
 

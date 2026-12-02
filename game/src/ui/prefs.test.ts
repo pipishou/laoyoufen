@@ -5,7 +5,11 @@
 import type { Prefs } from "./prefs";
 import { describe, expect, it } from "vitest";
 import {
+  cycleLean,
   defaultPrefs,
+  effectiveLean,
+  LEAN_ORDER,
+  leanWord,
   nextVolume,
   normalizePrefs,
   prefValueWord,
@@ -18,7 +22,7 @@ import {
 } from "./prefs";
 
 describe("设置（批 G′，照开罗 text.txt 六项设置的本土化）", () => {
-  it("默认值与开罗一致：音乐开、音效开、音量中、两个可访问性开关关（省电跟系统）", () => {
+  it("默认值与开罗一致：音乐开、音效开、音量中、两个可访问性开关关（省电默认跟系统）", () => {
     const p = defaultPrefs();
     expect(p).toEqual({
       music: true,
@@ -26,11 +30,12 @@ describe("设置（批 G′，照开罗 text.txt 六项设置的本土化）", (
       volume: "mid",
       contrast: false,
       bigText: false,
-      lean: systemPrefersLessMotion(),
+      lean: "auto",
       whyOpen: false,
     });
-    // node 里没有 matchMedia ⇒ 默认不省电；不能写死 false，要跟着实现走
-    expect(typeof p.lean).toBe("boolean");
+    // 批 HB′：默认是「跟系统」这个意图，不是把系统的值抄进来 —— 抄进来就分不清是谁的意思了
+    expect(p.lean).toBe("auto");
+    expect(systemPrefersLessMotion()).toBe(false); // node 里没有 matchMedia
   });
 
   it("三档音量各有增益，且低 < 中 < 高、都不越 0–1", () => {
@@ -59,18 +64,69 @@ describe("设置（批 G′，照开罗 text.txt 六项设置的本土化）", (
     });
   });
 
-  it("省电是开关：坏值退回默认，明写的 false 不会被默认值盖掉", () => {
+  it("省电是三态：坏值退回「跟系统」，三档原样收下（批 HB′，解 P652）", () => {
     const base = defaultPrefs();
     expect(normalizePrefs({ lean: "yes" }).lean).toBe(base.lean);
-    expect(normalizePrefs({ lean: false }).lean).toBe(false);
-    expect(normalizePrefs({ lean: true }).lean).toBe(true);
+    expect(normalizePrefs({ lean: "auto" }).lean).toBe("auto");
+    expect(normalizePrefs({ lean: "on" }).lean).toBe("on");
+    expect(normalizePrefs({ lean: "off" }).lean).toBe("off");
   });
 
-  it("每个 key 的字都能单独取：volume 走三档，其余是开/关（不再按行下标取）", () => {
-    const p: Prefs = { ...defaultPrefs(), volume: "high", lean: true, music: false };
+  it("老档的布尔 lean 迁成 on/off，不判废（localStorage 键名仍是 laoyou.prefs.v1）", () => {
+    expect(normalizePrefs({ lean: true }).lean).toBe("on");
+    expect(normalizePrefs({ lean: false }).lean).toBe("off");
+    // 真布尔才迁；字符串 "true" 是坏值，退回跟系统
+    expect(normalizePrefs({ lean: "true" }).lean).toBe("auto");
+    // 迁完别的字段不受影响
+    const legacy = normalizePrefs({ lean: false, volume: "high", music: false });
+    expect(legacy).toEqual({
+      music: false,
+      sfx: true,
+      volume: "high",
+      contrast: false,
+      bigText: false,
+      lean: "off",
+      whyOpen: false,
+    });
+  });
+
+  it("三态决定这一局到底关不关动画：显式开关压过系统，auto 才问系统", () => {
+    const base = defaultPrefs();
+    // 系统要求少动效时
+    expect(effectiveLean({ ...base, lean: "auto" }, true)).toBe(true);
+    expect(effectiveLean({ ...base, lean: "on" }, true)).toBe(true);
+    expect(effectiveLean({ ...base, lean: "off" }, true)).toBe(false);
+    // 系统没要求时
+    expect(effectiveLean({ ...base, lean: "auto" }, false)).toBe(false);
+    expect(effectiveLean({ ...base, lean: "on" }, false)).toBe(true);
+    expect(effectiveLean({ ...base, lean: "off" }, false)).toBe(false);
+  });
+
+  it("点一下走一格：跟系统 → 开 → 关 → 跟系统", () => {
+    expect(LEAN_ORDER).toEqual(["auto", "on", "off"]);
+    expect(cycleLean("auto")).toBe("on");
+    expect(cycleLean("on")).toBe("off");
+    expect(cycleLean("off")).toBe("auto");
+    let p = defaultPrefs();
+    for (let i = 0; i < 3; i++) p = togglePref(p, "lean");
+    expect(p.lean).toBe("auto");
+    expect(togglePref(defaultPrefs(), "lean").lean).toBe("on");
+  });
+
+  it("省电那一行的字把「系统现在是什么」说出来", () => {
+    expect(leanWord("on", false)).toBe("开");
+    expect(leanWord("off", true)).toBe("关");
+    expect(leanWord("auto", true)).toBe("跟系统（现在：开）");
+    expect(leanWord("auto", false)).toBe("跟系统（现在：关）");
+  });
+
+  it("每个 key 的字都能单独取：volume 走三档，省电走三态，其余是开/关（不再按行下标取）", () => {
+    const p: Prefs = { ...defaultPrefs(), volume: "high", lean: "on", music: false };
     expect(prefValueWord(p, "volume")).toBe("高");
     expect(prefValueWord(p, "music")).toBe("关");
     expect(prefValueWord(p, "lean")).toBe("开");
+    expect(prefValueWord({ ...p, lean: "off" }, "lean")).toBe("关");
+    expect(prefValueWord({ ...p, lean: "auto" }, "lean")).toMatch(/^跟系统（现在：(开|关)）$/);
     expect(prefValueWord(p, "contrast")).toBe("关");
     // 六个 key 一一有字，没有 undefined
     for (const k of ["music", "sfx", "volume", "contrast", "bigText", "lean"] as const) {
@@ -88,10 +144,10 @@ describe("设置（批 G′，照开罗 text.txt 六项设置的本土化）", (
       const on = defaultPrefs()[k];
       expect(togglePref(defaultPrefs(), k)[k]).toBe(!on);
     }
-    // 省电也能翻面，且翻它不动别的字段
-    const leanOff = togglePref({ ...defaultPrefs(), lean: true }, "lean");
-    expect(leanOff.lean).toBe(false);
-    expect(leanOff.music).toBe(true);
+    // 省电走三态（不是翻面），且走一格不动别的字段
+    const leanOn = togglePref({ ...defaultPrefs(), lean: "auto" }, "lean");
+    expect(leanOn.lean).toBe("on");
+    expect(leanOn.music).toBe(true);
   });
 
   it("音量按低→中→高循环，反向也一样；不越界", () => {
@@ -111,7 +167,7 @@ describe("设置（批 G′，照开罗 text.txt 六项设置的本土化）", (
     expect(words).toHaveLength(6);
     expect(words[0]).toBe("音乐 开");
     expect(words[2]).toBe("音量 中");
-    expect(words[5]).toMatch(/^省电 (开|关)$/);
+    expect(words[5]).toMatch(/^省电 (开|关|跟系统（现在：(开|关)）)$/);
     const line = prefsSummary(defaultPrefs());
     expect(line).toContain("高对比");
     expect(line).toContain("省电");
