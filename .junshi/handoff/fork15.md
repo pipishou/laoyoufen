@@ -1,0 +1,141 @@
+# fork15 任务书 · 批 FB′ · 横屏顶栏的四个遗留（P633 / P631 / P635 / P637）
+
+> 你是这一批的第二个窗口。主窗在做 **FA′ = P632（行情日 2 座掉三成）+ P615 剩下的日子随机**，动的是 `game/src/sim/**` 与数值。
+> 你动的是**顶栏那一簇界面**，两边文件不重叠，可以并行。
+
+---
+
+## 0. 开工三读（顺序不能换）
+1. `AGENTS.md`（仓库规矩；**界面改动必须加载 `game-ui-ux` 技能**）
+2. `docs/ACCEPTANCE.md` 第一节（当期是什么）与第五节（P631–P637 原文）
+3. `.junshi/ledger.md` 最后一行（行 184，上一批做了什么）
+
+再读这两份，它们是你这一批的现场：
+- `docs/横屏顶栏EB′-2026-12-02.md`（上一批 -2 窗自己写的，含**几何算式**那一节）
+- `game/src/ui/hud.responsive.css` 第 **1121–1198** 行（上一批的整块：`@media (max-height: 500px)` 里四件事）
+
+---
+
+## 1. 你要解的四条（原文照抄，别自己加戏）
+
+**P633**（最该先做）`:has()` 要 Chrome ≥105，老安卓上多出来的时钟会让顶栏溢出 1079。
+判据：**不支持 `:has()` 时也不溢出**。
+现状：`game/src/ui/hud.responsive.css:1169` 只有一处 `#topbar:has(.pill.live) .date .clock { display: none; }`。
+
+**P631** 手机横屏顶栏在**后期数值**下（`¥1,234,567` / `1,234/1,234` 这类长度）营业按钮会被裁到 165。
+判据：极端数值下 `#topbar` 仍 0 溢出。
+现状：上一批的解法是「日期吃省略号」，但极端状态下 `.pill` 被压到 165。
+
+**P635** 横屏顶栏「藏 logo / 星级 / 客流细条」是本批为腾地方做的取舍，**桌面与平板也被藏了**（同一份规则）。
+判据：桌面仍显示。
+⚠️ **先证伪再动手**：规则在 `@media (max-height: 500px)` 里，1440×900 的高度是 900、768×1024 是 1024，**按理不该命中**。请先实测（真浏览器里量 `.logo` 的 `display`），
+- 如果桌面确实还在显示 ⇒ **P635 的前提是假的**，如实记「已证伪」，别改代码；
+- 如果某档桌面/平板确实被藏 ⇒ 找出真正命中的条件（可能是窗口矮、或 `data-stage` 计算），再拆规则。
+
+**P637** `eb_probe` 只验 667×375 / 844×390 两档横屏，**390×844 与 768×1024 的顶栏没被这批改过但也没被验过**。
+判据：四档都验单行。
+（390×844 是竖屏、768×1024 是平板竖屏 —— 这两档本来就是单行，把它们钉成判据，防止以后有人为了修横屏把竖屏弄坏。）
+
+---
+
+## 2. 文件白名单（越界即返工）
+
+**可以改**
+- `game/src/ui/hud.responsive.css`（顶栏那一块）
+- `game/src/ui/hud.ts`（如果 P633 需要 JS 兜底加类名）
+- `game/src/ui/type-scale.css`（只在确实需要新 token 时）
+- `tools/gate/eb_probe.py`（加 P637 的两档）
+- 新建 `tools/gate/fb_probe.py`（本批判据，**必须新建**）
+- 新建 `docs/横屏顶栏FB′-2026-12-02.md`
+
+**禁碰**
+- `game/src/sim/**`、`game/src/data/**`（主窗在改，尤其 `market.ts`）
+- `docs/ACCEPTANCE.md`、`.junshi/ledger.md`（主窗统一改）
+- `deploy/**`、`tools/gate/site_gate.py`
+- `game/src/ui/panels/**`、`game/src/ui/hud.css` 的**字号**部分（只许动顶栏块）
+- 别人的探针（`bp_probe` / `h5_probe` / `by_probe` / `cb_probe` / `fs_probe` / `ea_probe` / `db_probe`）
+
+**不许 `git checkout --`**、不许 `git reset`、不许 deploy、不许改 `package.json` 脚本。
+
+---
+
+## 3. 硬约束
+
+- 顶栏高度 **52 舞台 px 不许改**（`#game` 的 top 依赖它）。行高、字号、间距可以动。
+- **不许把落屏字号降到 9.5 以下**（`--t-0` 的封顶 20 舞台 px 是 P596 的几何上限，别再动它）。
+- **P633 的修法不许引入新的兼容风险**：优先「JS 加类名」（`hud.ts` 里给 `#topbar` 打个 `data-live`），其次换成同级 CSS（如把时钟移出 `.date`）。
+  如果是 JS 加类，**必须在 `hud.ts` 已有的渲染路径里加**（每次状态变化都刷新），并在测试里钉住。
+- 竖屏（`html[data-stage="portrait"]`）的顶栏**一个字都不许动**。
+- 改完 `cd game` 再跑 `npx tsc --noEmit`（在 worktree 根跑会报「This is not the tsc command」但 exit 0 —— **假绿**）。
+
+---
+
+## 4. 必跑命令（在 `.agents\worktrees\fork15` 里）
+
+```powershell
+cd D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork15\game
+npx tsc --noEmit                                   # 必须 0
+npx vitest run --no-file-parallelism               # 基线 123 文件 1256 用例，只多不少
+npm run -s build
+npx vite preview --port 4247 --strictPort          # 用 run_in_background，别用 Start-Job
+cd ..
+python -X utf8 tools/gate/eb_probe.py              # 27 条（+ 你加的 P637 两档）
+python -X utf8 tools/gate/fb_probe.py              # 你新建的
+python -X utf8 tools/gate/fs_probe.py              # 59 条，字号口径别弄坏
+python -X utf8 tools/gate/copy_gate.py
+python -X utf8 tools/gate/bp_probe.py              # 114 条，顶栏动过必须复跑
+python -X utf8 tools/gate/h5_probe.py              # 32 条
+```
+
+---
+
+## 5. `tools/gate/fb_probe.py` 的判据（至少这些，每条都要能被证明会红）
+
+| 判据 | 怎么量 | 红的样子 |
+|---|---|---|
+| `no_has_in_topbar` | 源码：`hud.responsive.css` 顶栏块里 `:has(` 0 处 | 还剩 1 处 |
+| `live_class_computed` | 运行时：营业中点掉之后 `#topbar` 上有你加的类/属性 | 没有 |
+| `fallback_hides_clock` | 运行时：删掉 `:has()` 支持（`page.add_style_tag("… :has(…) { display:revert !important }")` 或直接抹类）后，时钟仍不显示且栏不溢出 | 时钟回来 + `scrollWidth > clientWidth` |
+| `extreme_values_fit` | 跑一个「后期数值」夹具（¥1,234,567 / 员工 12 / 12 月 30 日 23:59），`#topbar.scrollWidth ≤ clientWidth` 且 `.pill` 宽 ≥ 120 | 溢出或 pill 被压到 165 |
+| `desktop_keeps_decor` | 1440×900 与 768×1024：`.logo` 的 `display !== "none"`（若 P635 被证伪，这条改成断言现状并写清） | 桌面被藏 |
+| `portrait_untouched` | 375×667：竖屏顶栏与上一批逐项相同（截图哈希或关键 rect） | 变了 |
+| `four_viewports_one_row` | 667×375 / 844×390 / 390×844 / 768×1024 四档，标签行数 ≤1.2 | 折行 |
+| `discriminative` | 注入「改前的规则」（`.stat { min-width:0; flex:0 1 auto }` + 允许折行）⇒ `four_viewports_one_row` 判红 | 不红 |
+
+**探针自己也要能被证明会红**：每条判据至少留一条反证记录（把注入/破坏的读数写进 `probe.json`）。
+
+---
+
+## 6. 边界坑（踩过的，别再踩）
+
+1. `Get-Content` 打印中文会变 GBK 乱码 ⇒ 读文件用 `read` 工具或 `python -X utf8`。
+2. PowerShell 里 `python -c "…中文/引号…"` 会被吞 ⇒ 一律 `write` 落 `game/.tmp_*.py` 再跑。
+3. `npx vite preview` 只听 IPv6，URL 写 `http://localhost:PORT/`；起 preview 必须 `run_in_background: true`。
+4. `eye_gate` 会**清空** `game/data/evidence/<slug>/`，别用它存你的截图。
+5. `:has()` 在 Playwright 的 Chromium 里是支持的 —— 想验「不支持 `:has()` 的浏览器」，**不能靠换 UA**，要直接在运行时抹掉效果（改类/加覆盖样式），并在报告里写清这是模拟。
+6. `eb_probe` 的 `COLLAPSED`/字号 0 的白名单逻辑是你上一批自己加的，加 P637 两档时别把它绕过。
+
+---
+
+## 7. DELIVER 九格（照这个格式回）
+
+```text
+branch: batch/topbar-fallback | commit: <sha>
+files: <路径:行号>（改了哪些、为什么）
+checks: tsc= | vitest=（文件数 / 用例数） | build=（产物名 / 字节） | eb_probe= | fb_probe= | fs_probe= | bp_probe= | copy_gate=
+cards: no_has= | fallback= | extreme=（右边界 / pill 宽） | desktop=（logo display） | four_viewports=（四档行数）
+proof: 每条判据的反证读数
+untouched: 竖屏顶栏的对比证据
+gaps: P638 起（说明判据 / 为什么现在不做）
+conflict: 有没有碰到禁碰文件（应为 0）
+note: 你认为主窗合并时要注意什么
+```
+
+---
+
+## 8. 为什么这四条值得一个窗口
+
+上一批把顶栏从「2.25 行」救到「1.13 行」，靠的是三处**取舍**：藏装饰、把日期挤成字号 0、用 `:has()` 让时钟。取舍都记账了（P631/P633/P635/P637），这一批就是**把账还上**：
+- `:has()` 是四年新的选择器，老安卓（Chrome <105，2022 年及以前的机器）上顶栏会破 —— 这是**真用户**会碰到的，不是洁癖。
+- 极端数值被裁，是「玩到后期才发现」的那类 bug，最伤口碑。
+- P635 如果是假的，证伪本身也有价值：说明上一批的取舍比记账时以为的更窄。

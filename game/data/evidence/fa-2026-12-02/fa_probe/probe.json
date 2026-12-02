@@ -1,0 +1,83 @@
+{
+  "batch": "FA'",
+  "case": "P632 rush-day loss says its own reason + the rejected stool patch",
+  "results": [
+    {
+      "name": "record_carries_market",
+      "ok": true,
+      "detail": "DayRecord 带 marketId/pairId，且 recordDay 用 marketOf/pairedMarketOf 钉住当天那条"
+    },
+    {
+      "name": "note_module_owns_wording",
+      "ok": true,
+      "detail": "措辞在 ui/dayNote.ts（可单测），hud.ts 只递 DayRecord"
+    },
+    {
+      "name": "note_ignores_wallet_only",
+      "ok": true,
+      "detail": "marketHintOf 只认 attractPct，0 就返回 null —— 猪肉起价不解释人来不来"
+    },
+    {
+      "name": "note_gives_an_action",
+      "ok": true,
+      "detail": "进店加成那句给动作（加座或加灶），负加成那句说街上冷清"
+    },
+    {
+      "name": "no_stool_bandaid",
+      "ok": true,
+      "detail": "行情日排队位 +2 已量过是否掉的（卖出的碗数不变，只把队满改名叫等不及），不许直接加回来"
+    },
+    {
+      "name": "rush_effect_unchanged",
+      "ok": true,
+      "detail": "赶圩日仍是 进店 0.28 / 耐心 -0.14（量尺的前提，别偷偷调松）"
+    },
+    {
+      "name": "day_record_tests_green",
+      "ok": true,
+      "detail": "src\\sim\\day-record-market.test.ts exit=0 通过 2 例（要 2）"
+    },
+    {
+      "name": "day_note_tests_green",
+      "ok": true,
+      "detail": "src\\ui\\dayNote.test.ts exit=0 通过 12 例（要 12）"
+    },
+    {
+      "name": "discriminative_record",
+      "ok": true,
+      "detail": "去掉 pairId 之后同一条判据立刻红 —— 它不是恒真"
+    },
+    {
+      "name": "discriminative_wallet",
+      "ok": true,
+      "detail": "把 0 改成 999 之后同一条判据立刻红"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10
+  },
+  "measurement": {
+    "scope": "120 playerIds × day 1, site=stall / alley",
+    "stall": {
+      "rush_churn_pct": 36.37,
+      "calm_churn_pct": 26.68,
+      "gap_pp": 9.69
+    },
+    "alley": {
+      "rush_churn_pct": 22.0,
+      "calm_churn_pct": 0.0,
+      "gap_pp": 22.0
+    },
+    "stool_patch": {
+      "stall_rush_churn_pct": 34.61,
+      "served_before": 37.0,
+      "served_after": 37.0,
+      "queue_lost_without": 13.2,
+      "queue_lost_with": 9.6,
+      "wait_lost_without": 8.0,
+      "wait_lost_with": 10.2,
+      "verdict": "rejected: 碗数不变，只是把队满改名叫等不及"
+    }
+  }
+}

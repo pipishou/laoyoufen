@@ -21,12 +21,13 @@ import { tierBoard, tierCells } from "../sim/tier";
 import { lossWhyOf, menuLineOf } from "../sim/advice";
 import { manualSections } from "../data/manual";
 import { manualRead } from "../sim/manual";
+import { dayNoteOf } from "./dayNote";
 import { isPortrait, openPillText } from "./pillText";
 import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
 import { priceTolerance, SERVE_MINUTES } from "../sim/customer";
 import { favoriteArchetypes } from "../sim/regulars";
-import type { DayRecord, GameState } from "../sim/state";
+import type { GameState } from "../sim/state";
 import { nextTrophies } from "../sim/trophies";
 import { demandCapOf } from "../sim/district";
 import { hedgedMarketIds, investSlotsWords, leanedMarketIds } from "../sim/invest";
@@ -661,29 +662,6 @@ let lastMarketKey = "";
     });
   });
 
-  /**
- * 打烊单底部那行日注。
- *
- * 试玩 11-21 第 1 条：四天三家读到的都是同一句「多半是嫌贵或者等太久」——
- * 一句哪边都不得罪的话，等于没说。现在按 `lostQueue / lostPrice / lostWait`
- * 里的主因分流，玩家当天就能对上「原来他们是这样走的」。
- */
-function dayNoteOf(rep: DayRecord, margin: number): string {
-  const visited = rep.served + rep.lost;
-  if (rep.served === 0) {
-    return "一碗都没卖出去：先回去把味道调上去、把价降到街坊掏得出的数，再开门。";
-  }
-  if (visited > 0 && rep.lost / visited > 0.3) {
-    const q = rep.lostQueue ?? 0;
-    const p = rep.lostPrice ?? 0;
-    const w = rep.lostWait ?? 0;
-    const top = p >= q && p >= w ? "price" : q >= w ? "queue" : "wait";
-    if (top === "price") return `走了 ${rep.lost} 位：${p} 位是看价牌掉头的 —— 最便宜那款再低一块试试。`;
-    if (top === "queue") return `走了 ${rep.lost} 位：${q} 位是门口站满了没进来。`;
-    return `走了 ${rep.lost} 位：${w} 位是等不及 —— 出碗慢的时候，人站着就烦。`;
-  }
-  return `今天站住了：一碗毛利约 ¥${margin.toFixed(1)}，明天试试多卖几碗。`;
-}
 
 const render = (s: GameState, score: RecipeScore): void => {
     lastState = s;

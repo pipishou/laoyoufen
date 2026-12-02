@@ -1,0 +1,88 @@
+/**
+ * 打烊单底部那行日注（批 FA′ 从 `hud.ts` 里拆出来的）。
+ *
+ * 为什么单独一个文件：这几句话是**数值的翻译**，每一条都对应 `lostQueue / lostPrice / lostWait`
+ * 里的一个真计数；放在 `hud.ts` 里要验它就得起浏览器，拆出来就能在 node 里钉住。
+ * `hud.ts` 只负责把 `DayRecord` 递进来。
+ *
+ * 批 FA′ 加的一件事：**行情日要自己说出原因**。
+ * 量尺（120 个玩家，第一天）显示赶圩这类「进店加成」的日子，2 座档流失 35.0%、平静日 26.3% ——
+ * 玩家看到「走了 20 位」却看不到「因为我挂的是赶圩日、人一下涌进来接不住」，
+ * 于是把行情读成惩罚。这里把行情名补在原因后面，后半句给的是**能做的动作**。
+ */
+import { MARKET_BY_ID, type MarketDef } from "../data/market";
+import type { DayRecord } from "../sim/state";
+
+/** 日结里能用来解释客流的那部分行情（只有它会影响「来多少人」） */
+export interface DayMarketHint {
+  name: string;
+  attractPct: number;
+}
+
+/**
+ * 从当天挂的行情里取出「能不能解释客流」。
+ *
+ * 只认 `attractPct`：猪肉起价、气价上调这类只管钱袋子的行情，**不解释人来不来**，
+ * 硬写进日结会变成瞎归因。行情不在表里（老存档、改过表）就当没有。
+ *
+ * 要看两条的理由：行情是配对的（`gasUp` 配 `marketRush`、`roadWork` 配 `schoolOpen`），
+ * 气价上调那天真正把街面变热闹的是配过来的赶圩 —— 只看主行情就会在「人明明变多」的那天闭嘴。
+ * 两条都影响客流时取影响大的那条，一条名字就够，句子要塞进打烊单。
+ */
+export function marketHintOf(marketId?: string | null, pairId?: string | null): DayMarketHint | null {
+  const pick = (id?: string | null): DayMarketHint | null => {
+    if (!id) return null;
+    const def: MarketDef | undefined = MARKET_BY_ID.get(id);
+    if (!def) return null;
+    const attractPct = def.effect.attractPct ?? 0;
+    if (attractPct === 0) return null;
+    return { name: def.name, attractPct };
+  };
+  const self = pick(marketId);
+  const pair = pick(pairId);
+  if (self && pair) return Math.abs(self.attractPct) >= Math.abs(pair.attractPct) ? self : pair;
+  return self ?? pair;
+}
+
+/** 原因后面那句行情注（没有行情、或这条行情不影响客流，返回空串） */
+function marketClause(hint: DayMarketHint | null): string {
+  if (!hint) return "";
+  if (hint.attractPct > 0) {
+    return ` —— 今天${hint.name}，来的人比平时多；想全接住得加座或加灶。`;
+  }
+  return ` —— 今天${hint.name}，街上本来就冷清。`;
+}
+
+/**
+ * 打烊单底部那行日注。
+ *
+ * 试玩 11-21 第 1 条：四天三家读到的都是同一句「多半是嫌贵或者等太久」——
+ * 一句哪边都不得罪的话，等于没说。按 `lostQueue / lostPrice / lostWait` 里的主因分流，
+ * 玩家当天就能对上「原来他们是这样走的」。
+ *
+ * 判据（`tools/gate/fa_probe.py` 与 `dayNote.test.ts`）：
+ * - 没有行情时，四句话与批 FA′ 之前**逐字相同**（老存档、平静日照旧）；
+ * - 有「进店加成」的行情、且流失超三成时，句子里必须有这条行情的名字；
+ * - 只有钱袋子效果的行情，不进这个句子。
+ */
+export function dayNoteOf(
+  rep: DayRecord,
+  margin: number,
+  hint: DayMarketHint | null = marketHintOf(rep.marketId, rep.pairId),
+): string {
+  const visited = rep.served + rep.lost;
+  if (rep.served === 0) {
+    return "一碗都没卖出去：先回去把味道调上去、把价降到街坊掏得出的数，再开门。";
+  }
+  if (visited > 0 && rep.lost / visited > 0.3) {
+    const q = rep.lostQueue ?? 0;
+    const p = rep.lostPrice ?? 0;
+    const w = rep.lostWait ?? 0;
+    const top = p >= q && p >= w ? "price" : q >= w ? "queue" : "wait";
+    const tail = marketClause(hint);
+    if (top === "price") return `走了 ${rep.lost} 位：${p} 位是看价牌掉头的 —— 最便宜那款再低一块试试。${tail}`;
+    if (top === "queue") return `走了 ${rep.lost} 位：${q} 位是门口站满了没进来。${tail}`;
+    return `走了 ${rep.lost} 位：${w} 位是等不及 —— 出碗慢的时候，人站着就烦。${tail}`;
+  }
+  return `今天站住了：一碗毛利约 ¥${margin.toFixed(1)}，明天试试多卖几碗。`;
+}

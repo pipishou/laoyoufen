@@ -17,6 +17,7 @@ import { DEFAULT_PORTION, START_MAIN } from "../data/mains";
 import { runBranchDay, type BranchState } from "./branches";
 import { initRivals, type RivalState } from "./rivals";
 import type { NewsItem } from "./news";
+import { marketOf, pairedMarketOf } from "./market";
 import { pushNews } from "./news";
 import { checkTrophies } from "./trophies";
 import { settlePack } from "./pack";
@@ -432,6 +433,20 @@ export interface DayRecord {
   lostQueue?: number;
   lostPrice?: number;
   lostWait?: number;
+  /**
+   * 今天挂的是哪条行情（没有就是 null）。
+   *
+   * 批 FA′：日结底部那行日注要能说出「今天赶圩日，人来得比平时多」，
+   * 而打烊之后 `state.month/day` 已经翻到第二天、`marketOf(state)` 算的是明天的行情，
+   * 所以**当天那条必须在打烊这一刻钉进日结单**（`recordDay` 里取），
+   * 不能让界面事后重算 —— 重算会漏掉「对冲/趁势」对抽签的影响，说出一个当天没挂过的名字。
+   * 老存档没有这个字段，读出来是 undefined ⇒ 日注退回没有行情时的说法。
+   */
+  marketId?: string;
+  /** 当天跟它配在一起的那件好事（`gasUp` 配赶圩这种）；没有配对就是 undefined */
+  pairId?: string;
+
+
   /** 今日平均满意度，0 位顾客时为 -1 */
   avgSat: number;
   price: number;
@@ -1104,6 +1119,8 @@ function recordDay(state: GameState, taste: number): void {
     lostQueue: f.lostQueue,
     lostPrice: f.lostPrice,
     lostWait: f.lostWait,
+    marketId: marketOf(state)?.id,
+    pairId: pairedMarketOf(state)?.id,
     avgSat: f.satCountToday > 0 ? Math.round(f.satSumToday / f.satCountToday) : -1,
     price: state.price,
     taste: Math.round(taste),
