@@ -1,0 +1,201 @@
+{
+ "checks": [
+  {
+   "name": "kairo_talk_rows",
+   "ok": true,
+   "note": "talk.txt 244 行（stage {\"2\": 183, \"1\": 61}）"
+  },
+  {
+   "name": "kairo_talk_bulk",
+   "ok": true,
+   "note": "734 句 / 29697 字符 / 平均 40.5"
+  },
+  {
+   "name": "kairo_balloon_rows",
+   "ok": true,
+   "note": "102 条 / 1025 字符 / 平均 10.0 / flag {\"1\": 11, \"0\": 91}"
+  },
+  {
+   "name": "trophy_families",
+   "ok": true,
+   "note": "11 族 / 39 行"
+  },
+  {
+   "name": "contest_ladders",
+   "ok": true,
+   "note": "contest.txt 3 行 / 每行阶梯 [5, 5, 5]"
+  },
+  {
+   "name": "our_talk_pool_count",
+   "ok": true,
+   "note": "6 场面 / 60 句 / 1522 字符 / 平均 25.4"
+  },
+  {
+   "name": "trophy_ours",
+   "ok": true,
+   "note": "30 条 / {\"business\": 6, \"craft\": 6, \"long\": 4, \"rival\": 4, \"start\": 5, \"street\": 5}"
+  },
+  {
+   "name": "arena_weights_verdict",
+   "ok": true,
+   "note": "三组 = 0.4·0.15·0.3·0.15 | 0.25·0.4·0.1·0.25 | 0.3·0.2·0.2·0.3（两两不等，各自和为 1）"
+  },
+  {
+   "name": "talk_kinds_all_six",
+   "ok": true,
+   "note": "talk.ts 六个场面都在：queue,praise,plain,complain,regular,gift"
+  },
+  {
+   "name": "trophy_gap_count",
+   "ok": true,
+   "note": "整族缺 6 族 / 23 行；有但不够 5 族 / 16 行（23 + 16 = 39）"
+  },
+  {
+   "name": "trophy_text_matches",
+   "ok": true,
+   "note": "落进 trophy.txt 家族 2 条 · 明着借别的表 25 条 · **对不上 3 条**：Trophy: Earn <0> / Trophy: Earn <0> / Trophy: Serve <0>"
+  },
+  {
+   "name": "trophy_gap_named_in_doc",
+   "ok": true,
+   "note": "六个缺族模板在文档里逐条出现"
+  },
+  {
+   "name": "trophy_kairo_refs_mismatch",
+   "ok": true,
+   "note": "3 处自称 Trophy 但查无此模板（2 个模板：Earn <0> / Serve <0>）；另有 25 处明着借别的表"
+  },
+  {
+   "name": "lines_per_day_measured",
+   "ok": true,
+   "note": "文档里有 28 / 44 / 47 / 60 且单调（一局见 47 / 池 60）"
+  },
+  {
+   "name": "docs_have_sources",
+   "ok": true,
+   "note": "三节各自出处数 {\"问题 1\": 4, \"问题 2a\": 2, \"问题 2b\": 3}；0 句「推算」没标「不是实测」"
+  },
+  {
+   "name": "discriminative_gap",
+   "ok": true,
+   "note": "把文档里的「6 个整族（23 行）」改掉后本条即红（原文校验失败）"
+  },
+  {
+   "name": "no_data_files_touched",
+   "ok": true,
+   "note": "game/src/data 与 game/src/sim 无改动"
+  }
+ ],
+ "passed": 17,
+ "total": 17,
+ "receipt_dir": "D:\\项目\\REA\\REA\\逆向\\_逆向上游\\TheRamenSensei\\取证\\textassets\\xls_out",
+ "doc": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork17\\docs\\内容对照GD′-2026-12-02.md",
+ "kairo": {
+  "talk": {
+   "rows": 244,
+   "sentences": 734,
+   "chars": 29697,
+   "stage": {
+    "2": 183,
+    "1": 61
+   },
+   "stage_sent": {
+    "2": 587,
+    "1": 147
+   },
+   "unparsed": 0,
+   "avg": 40.5
+  },
+  "balloon": {
+   "rows": 102,
+   "chars": 1025,
+   "avg": 10.0,
+   "flags": {
+    "1": 11,
+    "0": 91
+   }
+  },
+  "trophy_families": 11,
+  "trophy_rows": 39
+ },
+ "ours": {
+  "talk": {
+   "kinds": [
+    "queue",
+    "praise",
+    "plain",
+    "complain",
+    "regular",
+    "gift"
+   ],
+   "kind_count": 6,
+   "lines": 60,
+   "unique": 60,
+   "chars": 1522,
+   "avg": 25.4
+  },
+  "trophy": {
+   "count": 30,
+   "groups": {
+    "business": 6,
+    "craft": 6,
+    "long": 4,
+    "rival": 4,
+    "start": 5,
+    "street": 5
+   },
+   "kairo": [
+    "Trophy: Get <0> customers!",
+    "Trophy: Get 100 customers!",
+    "Rank up",
+    "Item Shop",
+    "Investment",
+    "Topping combo",
+    "More Toppings: Increase max toppings.",
+    "Customer Fullness (volume)",
+    "Noodle types",
+    "Noodle types",
+    "Topping combo",
+    "Trophy: Earn <0>",
+    "Trophy: Earn <0>",
+    "Ramen Frenzy / queue",
+    "Shop reputation",
+    "Shop reputation",
+    "Rank up",
+    "Investment",
+    "Item Shop",
+    "Spirit Points",
+    "Ramen Lab: sell unneeded recipes",
+    "Buy Shop",
+    "Artisan Statue: Cuts rival effects",
+    "Rival shops close",
+    "Ramen Arena",
+    "Contest",
+    "Buy Normal Shop",
+    "Ramen Lab / menu",
+    "Region",
+    "Trophy: Serve <0>"
+   ]
+  },
+  "arena_weights": [
+   [
+    "0.4",
+    "0.15",
+    "0.3",
+    "0.15"
+   ],
+   [
+    "0.25",
+    "0.4",
+    "0.1",
+    "0.25"
+   ],
+   [
+    "0.3",
+    "0.2",
+    "0.2",
+    "0.3"
+   ]
+  ]
+ }
+}
