@@ -30,7 +30,29 @@ DOC = os.path.join(ROOT, "docs", "内容对照GD′-2026-12-02.md")
 _DEF_EVI = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(ROOT))))),
     "逆向", "_逆向上游", "TheRamenSensei", "取证", "textassets", "xls_out")
-EVI = os.environ.get("KAIRO_EVI") or _DEF_EVI
+def _find_evi(start: str) -> str:
+    """从仓库根往上逐级找取证目录（批 GC′ 合并修正）。
+
+    踩过的坑：原来按「仓库根往回爬五级」推，那在 -2 窗的 worktree 里是对的
+    （那里仓库根在 `.agents/worktrees/fork17`，深了三层），合并到主检出后同样的五级会
+    爬到 D 盘根、路径变成 `D:\逆向\...` —— 探针在主检出上直接红。
+    改成逐级试，试不到再退回推算值；`KAIRO_EVI` 仍然可以顶掉。
+    """
+    cur = os.path.abspath(start)
+    for _ in range(8):
+        cand = os.path.join(
+            cur, "逆向", "_逆向上游", "TheRamenSensei", "取证", "textassets", "xls_out"
+        )
+        if os.path.isdir(cand):
+            return cand
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+    return _DEF_EVI
+
+
+EVI = os.environ.get("KAIRO_EVI") or _find_evi(ROOT)
 
 TALK = os.path.join(EVI, "English.lproj__talk.txt")
 BALLOON = os.path.join(EVI, "English.lproj__balloon.txt")

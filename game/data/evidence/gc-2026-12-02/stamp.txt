@@ -200,5 +200,5 @@ bd33cadcdb8f3c5f46be9eb8769ce81589c5aca4d625555b3131e3376798a63a  game/tools/ser
 8a659f3bb160f943c54137bcbba793b9688216d6da311dac2a11239f1607a0d2  game/vite.config.ts
 393680b00f2ab37f714b24ea5564f29ad434440c329eee2149648d48d75c95a3  game/vitest.gen.config.ts
 33f3e793452eefa86feafecad5c5de31535f6ebc43f2582c1b805eacaa28a10d  game/vitest.probe.config.ts
-# HEAD a6ea55171fc767896855f39d658fd9b41ffa379f
+# HEAD eda0a88358d899dec2b1246efce84e403ea2808d
 # slug gc-2026-12-02

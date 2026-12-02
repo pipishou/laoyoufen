@@ -193,7 +193,12 @@ def cmd_shot(args: argparse.Namespace) -> int:
         log = out_dir / "preview.log"
         fh = open(log, "w", encoding="utf-8")
         server = subprocess.Popen(
-            [npx, "vite", "preview", "--port", str(PORT), "--strictPort", "--host", LOOPBACK],
+            # 批 BT′ 把写死的 `PORT = 4173` 换成了上面的 `URL = pw_url(...)`（P520），
+            # 这处 `str(PORT)` 当时漏改 ⇒ 不带 `--url` 时 `NameError: name 'PORT' is not defined`
+            # （三份文档写的正是 `eye_gate shot --slug X` 这种跑法）。
+            # 批 GC′ 合并后复现了一次：BL′ 改本文件（P552 控制台真判红）时基于旧版，
+            # 把这一行又冲回去了。口径钉住：端口一律从 URL 反推，别再引入 PORT 常量。
+            [npx, "vite", "preview", "--port", str(port_of(URL)), "--strictPort", "--host", LOOPBACK],
             cwd=GAME,
             stdout=fh,
             stderr=subprocess.STDOUT,
