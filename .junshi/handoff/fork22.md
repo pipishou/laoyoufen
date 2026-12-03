@@ -168,7 +168,7 @@ P689 / P690 是**说得清与听得见**：一条映射写两处早晚要漂；�
 
 ## 9. DELIVER（批 LB′ 交付块 · 2026-12-04）
 
-**branch / commit**：`batch/ring-and-probes`，commit **`33c70ea`**（**未 push**，主窗合并）。
+**branch / commit**：`batch/ring-and-probes`，commit **`a16cdbd`**（代码/探针/文档/证据一体；**未 push**，主窗合并）。
 
 **files（7 改 3 增）**
 - 改：`game/src/ui/prefs.ts`（`LEAN_LABELS` + `leanBoolWord`，`leanWord`/`leanNote` 全从词表取）、`game/src/ui/prefs.test.ts`（+1 例，14 例）、`game/src/ui/hud.ts`（`renderPrefs` 挂 `aria-describedby`/`id`）、`tools/gate/hb_probe.py`（`focus_ring_visible` 改真 Tab）、`tools/gate/kb_probe.py`（`VIEWPORTS` 三档 + `ring_ratio` 两层取最大 + 三档 B 组）
