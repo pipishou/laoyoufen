@@ -2783,13 +2783,90 @@ html.prefs-lean .mtabs button {
    3. 只对 `:focus-visible` 生效，鼠标点不闪 —— 但 `[data-how]` 那几行是 div，Safari 老版本
       对非表单元素的 `:focus-visible` 支持不稳，所以补一条 `:focus` 兜底。
    `--ink` 是深褐近黑，卡片底色是 `--paper`（近白），对比够。 */
-.prefmodal .prefval:focus-visible,
-.prefmodal .mclose:focus-visible,
-.prefmodal [data-how]:focus-visible,
-.prefmodal .prefval:focus,
-.prefmodal .mclose:focus,
-.prefmodal [data-how]:focus {
+#hud .prefmodal .prefval:focus-visible,
+#hud .prefmodal .mclose:focus-visible,
+#hud .prefmodal .prefclose:focus-visible,
+#hud .prefmodal [data-how]:focus-visible,
+#hud .prefmodal .prefval:focus,
+#hud .prefmodal .mclose:focus,
+#hud .prefmodal .prefclose:focus,
+#hud .prefmodal [data-how]:focus {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* ── 批 KB′（P661 / P662 / P663）：解释句、手机上的关闭按钮、两套主题都看得见的焦点 ──
+
+   1. `.prefnote` —— 省电那行的解释句。按钮上是「跟系统（现在：开）」这种短字，
+      边界（手动选过就不再跟系统）说不下，放下面一行小字。底色用 `--paper2`，
+      与行之间用 3px 竖条区分，不新开字号档。
+   2. `.prefclose` —— 手机没有 Esc，只能点遮罩缝才能关。这颗按钮是**足尺寸**的：
+      `min-height` 取 `44px` 与 `44px * --stage-inv` 的较大者 —— 舞台被 `scale` 缩过，
+      `getBoundingClientRect()` 出来的是屏幕像素，所以要乘 `--stage-inv` 才保住
+      **44 屏幕像素**的触控下限（手机上 scale≈0.68 ⇒ 舞台里要 65px）。
+      底色用 `--cream` 而不是 `--wood`：深底上再画深色焦点环等于没有环（P663 的教训）。
+   3. 焦点环只加了 `.prefclose` 一个选择器 —— 颜色仍是 `--ink`。
+      **但 HB′ 那版其实没生效**：本组选择器原来写 `.prefmodal .prefval:focus-visible`（权重
+      0,3,0），被 `hud.responsive.css:1058` 的 `#hud button:focus-visible`（权重 **1,1,1**，
+      带 id）压掉 —— 键盘 Tab 时量到的环是 `--mustard` `rgb(184,145,47)`，画在 `--paper`
+      `rgb(255,253,246)` 上只有 **2.89:1**，不到 3:1（探针 `focus_ring_contrast_default` 首跑
+      红的就是这条）。所以本批给八个选择器都加了 `#hud` 前缀（1,3,0 > 1,1,1）。
+      改后实测：默认主题 **15.27:1**、高对比主题 **20.8:1**。
+      注意「:focus-visible 与否」也会改变结果：程序化 `focus()` 在 Chromium 里不命中
+      `:focus-visible`，只吃 `.prefmodal ...:focus` 那条兜底 —— 探针必须用**真实 Tab**量。 */
+.prefmodal .prefnote {
+  margin-top: 6px;
+  padding: 6px 8px;
+  font-size: var(--t-0);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper2);
+  border-left: 3px solid var(--wood);
+  border-radius: 2px;
+}
+
+.prefmodal .prefclose {
+  display: block;
+  width: 100%;
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: var(--t-1);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.prefmodal .prefclose:hover {
+  background: var(--paper2);
+}
+
+/* 批 KB′（P662 的连带修复）：卡片不许长出视口 —— 长出去之后顶部那几行点不到。
+   实测：1440×900 下 `.prefbox` 1111 px 高，`.modal` 是 `align-items:center`，
+   于是第一行「音乐」的按钮被顶到 y=-30，`elementFromPoint` 直接返回 null。
+   `max-height` 用百分比：`.modal` 是 `position:absolute; inset:0`，高度就是舞台高度。 */
+.prefmodal .prefbox {
+  max-height: calc(100% - 12px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 正文与「操作一览」各自滚，标题栏与 `.preffoot`（关闭按钮在里面）不滚 */
+.prefmodal .prefbody,
+.prefmodal .prefhelp {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.prefmodal .prefbody {
+  flex: 1 1 auto;
+}
+
+.prefmodal .prefhelp {
+  flex: 0 1 auto;
 }

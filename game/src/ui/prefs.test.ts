@@ -9,6 +9,7 @@ import {
   defaultPrefs,
   effectiveLean,
   LEAN_ORDER,
+  leanNote,
   leanWord,
   nextVolume,
   normalizePrefs,
@@ -118,6 +119,33 @@ describe("设置（批 G′，照开罗 text.txt 六项设置的本土化）", (
     expect(leanWord("off", true)).toBe("关");
     expect(leanWord("auto", true)).toBe("跟系统（现在：开）");
     expect(leanWord("auto", false)).toBe("跟系统（现在：关）");
+  });
+
+  it("省电的解释句说清边界：auto 会跟着系统变，显式选过就不再跟（批 KB′，解 P661）", () => {
+    const base = defaultPrefs();
+    // auto：必须讲到「会跟着变」，且把系统现在是什么写出来
+    const autoOn = leanNote({ ...base, lean: "auto" }, true);
+    const autoOff = leanNote({ ...base, lean: "auto" }, false);
+    for (const line of [autoOn, autoOff]) {
+      expect(line).toContain("跟着变");
+      expect(line).toContain("不再跟系统");
+      expect(line).toContain("省电");
+    }
+    expect(autoOn).toContain("系统现在是「开」");
+    expect(autoOff).toContain("系统现在是「关」");
+    // 两句话必须不一样 —— 否则「现在」那半是死的（kb_probe 的判别力靠这个）
+    expect(autoOn).not.toBe(autoOff);
+    // 显式 on / off：不再跟系统，所以不许再说「会跟着变」
+    const fixedOn = leanNote({ ...base, lean: "on" }, true);
+    const fixedOff = leanNote({ ...base, lean: "off" }, false);
+    expect(fixedOn).toContain("固定成「开」");
+    expect(fixedOff).toContain("固定成「关」");
+    for (const line of [fixedOn, fixedOff]) {
+      expect(line).toContain("不再跟系统");
+      expect(line).not.toContain("跟着变");
+    }
+    // 默认参数问系统（node 里没有 matchMedia ⇒ 假）
+    expect(leanNote({ ...base, lean: "auto" })).toContain("系统现在是「关」");
   });
 
   it("每个 key 的字都能单独取：volume 走三档，省电走三态，其余是开/关（不再按行下标取）", () => {

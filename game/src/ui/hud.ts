@@ -1,6 +1,6 @@
 import type { EventNarrative } from "../ai/director";
 import { playSfx } from "../audio/sfx";
-import { applyPrefs, defaultPrefs, loadPrefs, nextVolume, prefValueWord, savePrefs, togglePref, type Prefs } from "./prefs";
+import { applyPrefs, defaultPrefs, leanNote, loadPrefs, nextVolume, prefValueWord, savePrefs, togglePref, type Prefs } from "./prefs";
 import { ARCHETYPE_BY_ID } from "../data/customers";
 import { EVENTS_BY_ID } from "../data/events";
 import { isPressureEvent } from "../sim/events";
@@ -551,7 +551,9 @@ let lastMarketKey = "";
     <div class="prefbox card" role="dialog" aria-modal="true" aria-label="设置">
       <div class="prefhd"><span class="dttl">设置</span><button type="button" class="mclose" data-prefs-close title="关闭">×</button></div>
       <div class="prefbody" data-prefs-body></div>
-      <div class="preffoot">改了立刻生效。这份设置只记在这台机器上，不进存档；换台设备、清了缓存就回到默认。</div>
+      <div class="preffoot">改了立刻生效。这份设置只记在这台机器上，不进存档；换台设备、清了缓存就回到默认。
+        <button type="button" class="prefclose" data-prefs-dismiss>关闭</button>
+      </div>
       <div class="prefhelp" data-pref-help>
         <div class="prefhd2">操作一览</div>
         <div data-how-list>${howHtml()}</div>
@@ -587,19 +589,42 @@ let lastMarketKey = "";
       .join("") + `<div class="prefrow prefreset">
           <div class="preftext"><div class="prefname">恢复默认</div><div class="prefhint">音乐音效全开、音量中、高对比与大字关；省电跟系统（系统要求少动效就开）</div></div>
           <button type="button" class="prefval step" data-pref="reset">恢复</button>
-        </div>`;
+        </div>` +
+      // 批 KB′（解 P661）：省电这一档的边界得说人话 —— 「跟系统」到底跟的是什么、
+      // 手动选过之后还会不会变。按钮上只有字（`leanWord`），这句话放下面一行小字。
+      `<div class="prefnote" data-pref-note>${leanNote(prefs)}</div>`;
+  };
+
+  /**
+   * 重绘之后把焦点放回去（批 HB′ 起，批 KB′ 补兜底 —— 解 P664）。
+   *
+   * 原来只有一句 `if (keep) querySelector(...)?.focus()`：按 `data-pref` 找得到就还回去，
+   * **找不到就什么都不做** —— 焦点掉在 `body` 上，键盘用户按 Tab 得从头开始找，
+   * 屏幕阅读器则直接跟丢。什么时候找不到：以后加行/换 key、某一行按条件隐藏、
+   * 或者点的是「操作一览」那种没有 `data-pref` 的行。
+   *
+   * 兜底顺序：同一行 → 同一页说明 → 第一行开关 → 标题栏的 ×。
+   * 最后那一步是保命的：只要弹窗还开着，焦点就必须在弹窗里（WAI-ARIA 的 modal 语义）。
+   */
+  const restorePrefsFocus = (prefKey: string, howId: string): void => {
+    const exact = prefKey ? prefsBody.querySelector<HTMLElement>(`[data-pref="${prefKey}"]`) : null;
+    const sameHow = howId ? prefsWrap.querySelector<HTMLElement>(`[data-how="${howId}"]`) : null;
+    const firstSwitch = prefsBody.querySelector<HTMLElement>("button[data-pref]");
+    const anyButton = prefsWrap.querySelector<HTMLElement>("[data-prefs-close]");
+    (exact ?? sameHow ?? firstSwitch ?? anyButton ?? focusablesInPrefs()[0])?.focus();
   };
 
   const commitPrefs = (next: Prefs): void => {
     // 批 HB′：整块重绘会把手上的焦点丢掉（键盘用户按一下 Tab 就找不到自己按的是哪一行）。
-    // 记住按的是哪个 key，重绘之后把焦点还回去。
+    // 记住按的是哪个 key，重绘之后把焦点还回去；找不到时的兜底见 restorePrefsFocus。
     const active = document.activeElement as HTMLElement | null;
     const keep = active?.closest("[data-pref]") ? String(active.dataset.pref ?? "") : "";
+    const keepHow = active?.closest("[data-how]") ? String((active as HTMLElement).dataset.how ?? "") : "";
     prefs = next;
     savePrefs(prefs);
     applyPrefs(prefs);
     renderPrefs();
-    if (keep) prefsBody.querySelector<HTMLElement>(`[data-pref="${keep}"]`)?.focus();
+    restorePrefsFocus(keep, keepHow);
     playSfx("ui");
   };
 
@@ -671,7 +696,10 @@ let lastMarketKey = "";
   };
 
   /**
-   * 系统改了「减弱动效」时，`auto` 这一档要跟着变（判据在 `hb_probe` 的 `row_shows_system_state`）。
+   * 系统改了「减弱动效」时，`auto` 这一档要跟着变。
+   * 判据：批 KB′ 起归 `settings_probe.py` 的 `lean_row_tristate`（面板内容归它）；
+   * `hb_probe.py` 只管 `html.class` 上的开关与源码契约（原来的 `row_shows_system_state`
+   * 与它重复，已按 P666 删掉）。
    * 老浏览器没有 `addEventListener` 就退化成不跟随 —— 不抛错，玩家下次开面板看到的就是最新的。
    */
   if (typeof matchMedia === "function") {
@@ -691,7 +719,9 @@ let lastMarketKey = "";
   });
   prefsWrap.addEventListener("click", (ev) => {
     const target = ev.target as HTMLElement;
-    if (target.closest("[data-prefs-close]") || target === prefsWrap) {
+    // 批 KB′（解 P662）：手机上只有键盘才有的 Esc/Tab 等于没有，所以底部补一颗
+    // 足尺寸的「关闭」按钮 —— 它和标题栏那颗 × 走**同一条** closePrefs()（焦点照样回触发者）。
+    if (target.closest("[data-prefs-close]") || target.closest("[data-prefs-dismiss]") || target === prefsWrap) {
       closePrefs();
       return;
     }

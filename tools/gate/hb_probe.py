@@ -1,11 +1,17 @@
 # -*- coding: utf-8 -*-
-"""探针：设置面板（批 HB′）—— 省电三态 + 弹窗键盘可达性。
+"""探针：设置面板的**源码契约 + 键盘与焦点 + 判别力**（批 HB′ 建，批 KB′ 划清职责）。
 
-四条要证明的东西（任务书 §5，A/B/C/D 四组）：
-- A 省电是**三态**（`auto` / `on` / `off`），老档的布尔要迁进来，行尾要写出「系统现在是什么」；
-- B 弹窗**只用键盘能用**：焦点移入、`Esc` 关、关完回按钮、`Tab` 不跑出去、焦点环看得见；
-- C 上面几条**真的会红**（两条判别力）；
-- D 没碰 `game/src/sim/**` 与 `game/src/data/**`（主窗正在改那两处）。
+## 我管什么（批 KB′，解 P666）
+- 源码契约：`lean` 是三态类型、坏值/老档怎么归一、循环顺序写在哪；
+- 键盘与焦点：打开后焦点进弹窗、`Tab`/`Shift+Tab` 不跑出去、翻面后焦点不丢、`Esc` 关、关完回按钮；
+- 判别力：上面几条**真的会红**（强制加 class / 把 Esc 打到 body 上）。
+
+## 我不管什么
+- **存下来的值对不对**（点了开关 localStorage 变没变、重开还在不在、恢复默认、大字真的变大、
+  高对比色板真的换了、存档版本没被带跑）—— 那些归 `settings_probe.py`（运行时交互契约）。
+- **画出来的东西够不够大、够不够看得见**（关闭按钮 ≥44 屏幕像素、焦点环对比度、解释句在不在）
+  —— 归 `kb_probe.py`。
+三条线不重叠：这里只回答「代码写对没有」与「键盘走不走得通」。
 
 跑法（preview 必须是**自己这份**，默认 `pw_url()` 指 4246 = 主窗的包）：
     cd game; npx vite preview --port 4247 --strictPort
@@ -21,25 +27,30 @@ from probe_env import pw_url
 
 URL = pw_url()
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# 本批（HB′）的两个提交：代码+探针 / 文档。元判据按它们算「本批碰了哪些文件」。
-HB_COMMITS = ("4c61b0f", "e75b492")
 OUT = os.path.join(ROOT, "game", "data", "evidence", "hb-2026-12-02", "hb_probe")
 PREFS_TS = os.path.join(ROOT, "game", "src", "ui", "prefs.ts")
 HUD_TS = os.path.join(ROOT, "game", "src", "ui", "hud.ts")
 CSS_TS = os.path.join(ROOT, "game", "src", "ui", "hud.css")
 PREFS_KEY = "laoyou.prefs.v1"
 
-# 白名单（任务书 §2）：这一批只许动这些
-ALLOWED = (
-    "game/src/ui/prefs.ts",
-    "game/src/ui/prefs.test.ts",
-    "game/src/ui/hud.ts",
-    "game/src/ui/hud.css",
-    "tools/gate/settings_probe.py",
-    "tools/gate/hb_probe.py",
-    "docs/设置可达性HB′-2026-12-02.md",
+# 「这一批碰过哪些文件」的白名单 —— 按**目录**划，不按某一批的 commit 清单划（解 P665）。
+#
+# 老写法是 `HB_COMMITS = ("4c61b0f", "e75b492")` + `git show --name-only`：它把「本批」
+# 钉死在批 HB′ 那两个提交上。下一批（KB′）只要动同一个文件，这两条元判据立刻变红 ——
+# 红的是「本批」这个词的射程，不是代码。批 HA′ 那次也踩过同一个坑（并行批次合法改
+# `sim/talk.ts`，让「只动白名单」永远红），当时的修法是把判据从「扫工作树」换成「读本批 commit」，
+# 只是把病推后了一批。
+#
+# 现在问的是**结构性问题**：这一批的改动只落在界面 / 探针 / 文档 / 证据里，没掉进经济与模拟核。
+# 这种问法不会随批次过期；能不能过，取决于真的改了什么。
+ALLOWED_PREFIX = (
+    "game/src/ui/",
+    "tools/gate/",
+    "docs/",
     "game/data/evidence/",
+    ".junshi/",
 )
+FORBIDDEN_PREFIX = ("game/src/sim/", "game/src/data/")
 
 
 def read_text(path: str) -> str:
@@ -66,53 +77,46 @@ def strip_comments(src: str) -> str:
     return "".join(out)
 
 
-def batch_commits_files() -> list[str]:
-    """本批（HB′）自己的提交碰过的文件。
-
-    为什么不再扫工作树：批 HA′ 与本批并行，它合法地改了 `sim/talk.ts`、`sim/state.ts`、
-    `data/talk.ts` 并新增两个测试文件；两条元判据（只动白名单 / 没碰 sim-data）会因此变红。
-    判据要问的是「本批动了什么」，所以直接读本批那两个 commit 的文件清单 —— 它是不可变的，
-    合到 main 之后也照样成立（同 gc_probe 那次把「git diff 全仓」换成「经济常量指纹」是同一类修法）。
-    """
-    files: list[str] = []
-    for rev in HB_COMMITS:
-        try:
-            raw = subprocess.check_output(
-                ["git", "show", "--pretty=format:", "--name-only", rev],
-                cwd=ROOT,
-                text=True,
-                encoding="utf-8",
-            )
-        except Exception:
-            continue
-        files += [ln.strip() for ln in raw.splitlines() if ln.strip()]
-    return sorted(set(files))
-
-
-def git_touched() -> list[str]:
-    """工作树里改过/新增的文件（含未跟踪）。
-
-    批 HA′ 之后这条只剩「查一下现场」的用处：判据已改用 `batch_commits_files()`，
-    因为并行那一批的合法改动会把工作树弄脏，让「只动白名单」永远红。
-    """
+def git_out(args: list[str]) -> str:
+    """跑一条 git 并回 stdout；失败回空串（探针不许因为 git 抽风就炸）。"""
     try:
-        raw = subprocess.check_output(
-            ["git", "status", "--porcelain", "--untracked-files=all"],
-            cwd=ROOT,
-            text=True,
-            encoding="utf-8",
+        return subprocess.check_output(
+            ["git"] + args, cwd=ROOT, text=True, encoding="utf-8", errors="replace"
         )
     except Exception:
-        return []
-    out: list[str] = []
-    for line in raw.splitlines():
-        if not line.strip():
-            continue
-        path = line[3:].strip()
-        if " -> " in path:
+        return ""
+
+
+def touched_files() -> tuple[list[str], str]:
+    """这一批改过哪些文件 —— 不依赖任何一批的 commit 号（解 P665）。
+
+    两路证据取并集，返回的 `basis` 会被原样写进判据 detail，便于复核：
+    - `git diff --name-only <merge-base(main)>..HEAD`：分支上已经落盘的部分；
+    - `git status --porcelain`：还没提交的部分（本仓一个窗口一个 worktree，
+      所以这里的脏文件就是自己的，不会混进并行批次）。
+
+    `merge-base` 拿不到（浅克隆 / 没有 main 分支）时退回 `HEAD~1`，`basis` 里标明降级 ——
+    宁可判据射程变小并说出来，也不要它悄悄变成恒真。
+    """
+    parts: list[str] = []
+    base = git_out(["merge-base", "HEAD", "main"]).strip()
+    how = "merge-base(HEAD,main)"
+    if not base:
+        base = git_out(["rev-parse", "HEAD~1"]).strip()
+        how = "HEAD~1（降级：找不到 main）"
+    if base:
+        parts += git_out(["diff", "--name-only", f"{base}..HEAD"]).splitlines()
+    parts += [ln[3:] for ln in git_out(["status", "--porcelain", "--untracked-files=all"]).splitlines() if ln.strip()]
+
+    files: list[str] = []
+    for raw in parts:
+        path = raw.strip().strip('"').replace("\\", "/")
+        if " -> " in path:  # 重命名行取新名
             path = path.split(" -> ", 1)[1]
-        out.append(path.replace("\\", "/").strip('"'))
-    return out
+        if path and path not in files:
+            files.append(path)
+    basis = f"依据 {how}（{base[:8] or '无'}）+ git status，共 {len(files)} 个文件"
+    return files, basis
 
 
 def enter_game(pg) -> None:
@@ -193,6 +197,32 @@ def focus_last(pg) -> int:
     )
 
 
+def js_click(pg, sel: str) -> bool:
+    """用 JS 点弹窗里的元素（不用 Playwright 的鼠标）。
+
+    舞台是 `transform: scale()` 过的：窄屏（390×844）下 Playwright 的 hit-test 会把 `.mclose`
+    判成「element is outside of the viewport」并重试 30 秒后超时 —— 对真人它是在的。
+    **几何**（44×44 屏幕像素、是否出视口）由 `kb_probe.py` 的 B 组负责；
+    这里只验「点了之后行为对不对」。
+
+    先 `focus()` 再 `click()`：真鼠标点是「先聚焦、再派发 click」，而 JS 的 `el.click()`
+    不聚焦 —— `openPrefs()` 记的是 `document.activeElement`（= 触发者），不先聚焦的话
+    关闭后焦点回不到「设置」按钮，`focus_returns_to_button` 会假红（本批踩过）。
+    """
+    return bool(
+        pg.evaluate(
+            """(sel) => {
+            const el = document.querySelector(sel);
+            if (!el) return false;
+            if (typeof el.focus === 'function') el.focus();
+            el.click();
+            return true;
+          }""",
+            sel,
+        )
+    )
+
+
 def focus_first(pg) -> int:
     return pg.evaluate(
         """() => {
@@ -243,7 +273,7 @@ def main() -> None:
         open_prefs(pg)
         legacy_true = pg.inner_text('.prefmodal [data-pref="lean"]').strip()
         raw_true = lean_raw(pg)
-        pg.click("[data-prefs-close]")
+        js_click(pg, "[data-prefs-close]")
         pg.wait_for_timeout(150)
 
         put_prefs(pg, {"lean": False})
@@ -267,25 +297,15 @@ def main() -> None:
             f"系统 reduce + auto ⇒ html.class =「{cls_auto_reduce}」",
         )
 
-        # 行尾写出系统现状
-        enter_game(pg)
-        open_prefs(pg)
-        row_auto_reduce = pg.inner_text('.prefmodal [data-pref="lean"]').strip()
-        pg.click("[data-prefs-close]")
-        pg.wait_for_timeout(150)
+        # 批 KB′（P666 分工）：原来这里还有一条 `row_shows_system_state`，量的是省电那行
+        # 按钮上的字（「跟系统（现在：开）」）。**删掉了** —— 那属于「面板内容」，归
+        # `settings_probe.py` 的 `lean_row_tristate`（运行时读同一个 DOM）；本探针只管
+        # 源码契约、`html` 上的 class 开关、以及「修法注入回去必红」的判别力。
+        # `kb_probe.py` 的 A 组量的是**下面那行解释句**（P661），不是按钮上的字，不重复。
         pg.emulate_media(reduced_motion="no-preference")
         put_prefs(pg, {"lean": "auto"})
         enter_game(pg)
         open_prefs(pg)
-        row_auto_free = pg.inner_text('.prefmodal [data-pref="lean"]').strip()
-        ok(
-            "row_shows_system_state",
-            "跟系统" in row_auto_reduce
-            and "现在：" in row_auto_reduce
-            and "现在：开" in row_auto_reduce
-            and "现在：关" in row_auto_free,
-            f"reduce ⇒「{row_auto_reduce}」；no-preference ⇒「{row_auto_free}」",
-        )
 
         # 显式 off 压过系统（系统 reduce 时也不能挂 prefs-lean）
         pg.emulate_media(reduced_motion="reduce")
@@ -306,7 +326,7 @@ def main() -> None:
         open_prefs(pg)
         cycle = [lean_raw(pg)]
         for _ in range(3):
-            pg.click('.prefmodal [data-pref="lean"]')
+            js_click(pg, '.prefmodal [data-pref="lean"]')
             pg.wait_for_timeout(140)
             cycle.append(lean_raw(pg))
         ok(
@@ -317,11 +337,11 @@ def main() -> None:
 
         # ── B. 焦点与键盘 ─────────────────────────────────────────────
         # 从干净档重开一次，保证焦点从「设置」按钮开始
-        pg.click("[data-prefs-close]")
+        js_click(pg, "[data-prefs-close]")
         pg.wait_for_timeout(150)
         pg.click("body", position={"x": 5, "y": 5})
         pg.wait_for_timeout(120)
-        pg.click("[data-prefs]")
+        js_click(pg, "[data-prefs]")
         pg.wait_for_timeout(250)
         a1 = active_info(pg)
         ok(
@@ -393,12 +413,12 @@ def main() -> None:
         pg.screenshot(path=os.path.join(OUT, "02-esc-back-to-button.png"))
         if modal_visible:
             # Esc 没关（红的时候就是这样）：用 × 收尾再往下跑，别让后面的每条都跟着崩
-            pg.click("[data-prefs-close]")
+            js_click(pg, "[data-prefs-close]")
             pg.wait_for_timeout(220)
 
         # 鼠标点 × 也走同一条收尾路径
         open_prefs(pg)
-        pg.click("[data-prefs-close]")
+        js_click(pg, "[data-prefs-close]")
         pg.wait_for_timeout(200)
         a_click_close = active_info(pg)
         ok(
@@ -446,23 +466,18 @@ def main() -> None:
         )
 
         # ── D. 没动别的东西 ──────────────────────────────────────────
-        # 这条以前扫 `git status`，从批 HA′ 起会误报：并行那一批**合法地**改了
-        # `sim/talk.ts` / `sim/state.ts` / `data/talk.ts` 并新增了两个测试文件，
-        # 于是「只动白名单」和「没碰 sim/data」同时变红 —— 红的是判据的射程，不是代码。
-        # 改成问它本来要问的问题：**本批自己的提交碰了哪些文件**。
-        batch_files = batch_commits_files()
-        outside = [
-            f
-            for f in batch_files
-            if not any(f == a or f.startswith(a) for a in ALLOWED)
-        ]
+        # 批 KB′（解 P665）：判据换成「结构」而不是「某一批的 commit 清单」。
+        # detail 里必须写出**判定依据**（哪条 git 命令、基准 commit、几个文件），
+        # 否则「本批只动了白名单」这句话没法复核，等于恒真。
+        touched, basis = touched_files()
+        outside = [f for f in touched if not f.startswith(ALLOWED_PREFIX)]
+        blocked = [f for f in touched if f.startswith(FORBIDDEN_PREFIX)]
         ok(
             "only_ui_files_touched",
-            bool(batch_files) and not outside,
-            f"本批 {len(batch_files)} 个文件；白名单外 {len(outside)} 个：{outside[:5]}",
+            bool(touched) and not outside,
+            f"{basis}；允许前缀外 {len(outside)} 个：{outside[:5]}",
         )
-        econ = [f for f in batch_files if f.startswith("game/src/sim/") or f.startswith("game/src/data/")]
-        ok("no_econ_touch", not econ, f"sim/data 改动 {len(econ)} 个：{econ[:5]}")
+        ok("no_econ_touch", not blocked, f"{basis}；sim/data 改动 {len(blocked)} 个：{blocked[:5]}")
 
         ok("no_pageerror", not pageerrors, f"pageerror {len(pageerrors)} 条：{pageerrors[:2]}")
 
@@ -470,9 +485,9 @@ def main() -> None:
         pg.set_viewport_size({"width": 390, "height": 844})
         pg.wait_for_timeout(300)
         if pg.is_visible(".prefmodal .prefbox"):  # 上一步 Esc 没关（红）时先收尾
-            pg.click("[data-prefs-close]")
+            js_click(pg, "[data-prefs-close]")
             pg.wait_for_timeout(200)
-        pg.click("[data-prefs]")
+        js_click(pg, "[data-prefs]")
         pg.wait_for_timeout(260)
         phone_open = pg.is_visible(".prefmodal .prefbox")
         pg.screenshot(path=os.path.join(OUT, "03-phone-390x844.png"))

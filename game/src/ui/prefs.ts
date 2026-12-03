@@ -275,6 +275,26 @@ export function leanWord(lean: LeanPref, systemNow: boolean): string {
   return `跟系统（现在：${systemNow ? "开" : "关"}）`;
 }
 
+/**
+ * 省电那一行**下面的解释句**（批 KB′，解 P661）。
+ *
+ * 任务书要的三件事：① 行面把「系统现在是什么」写出来（`leanWord` 已经写了）；
+ * ② 弹窗里还要有一句话讲清楚**边界**——「手机切到省电模式，游戏中会跟着变」只在 `auto`
+ * 成立，手动选过「开/关」就不再跟；③ 这句话要能被判据函数化（去掉「现在：X」就必红）。
+ *
+ * 为什么不塞进 `leanWord`：那是**按钮上的字**，45 个字会把 44px 的按钮撑成三行；
+ * 解释句放按钮下面一行小字（`.prefnote`），两件事各占各的位置。
+ *
+ * `systemNow` 可注入，单测不用去碰 `matchMedia`。
+ */
+export function leanNote(p: Prefs, systemNow: boolean = systemPrefersLessMotion()): string {
+  if (p.lean === "auto") {
+    return `现在跟系统走：手机切到省电模式（减弱动效）时，游戏里会跟着变。系统现在是「${systemNow ? "开" : "关"}」。点一下选「开」或「关」就固定下来，不再跟系统。`;
+  }
+  const word = p.lean === "on" ? "开" : "关";
+  return `已经固定成「${word}」，不再跟系统 —— 手机切省电模式也不会改它。再点一下回到「跟系统」。`;
+}
+
 /** 点一下走一格：跟系统 → 开 → 关 → 跟系统 */
 export function cycleLean(lean: LeanPref): LeanPref {
   const i = LEAN_ORDER.indexOf(lean);

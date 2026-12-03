@@ -1,8 +1,19 @@
 # -*- coding: utf-8 -*-
-"""探针：设置页（批 G′，批 GC′ 同步成六项）—— 六项都在、改了立刻存、重开还在、高对比真的换色板。
+"""探针：设置页的**运行时交互契约**（批 G′ 建，批 GC′ 同步成六项，批 KB′ 划清职责）。
 
-批 GC′ 加了第六项「省电」；这一条的行为判据在 `gc_probe.py` 里（那里量的是动画名），
-这里只保证行数与行名没被挤掉。
+## 我管什么（批 KB′，解 P666）
+**「点下去之后值对不对」** —— 六行在不在、行名叫什么、点一下 localStorage 变没变、
+重开还在不在、刷新之后还在不在、恢复默认回没回到该有的值、高对比色板真的换没换、
+大字真的变没变大、存档版本没被带跑、控制台干净。
+
+## 我不管什么
+- **代码写对没有**（三态类型、老档迁移、循环顺序）与**键盘走不走得通**（焦点/Esc/Tab/焦点环）
+  —— 归 `hb_probe.py`。
+- **画出来的东西够不够大、够不够看得见、解释句在不在** —— 归 `kb_probe.py`。
+
+批 KB′ 删掉了 `modal_closes`：它量的是「点 × 之后弹窗关没关」，而这件事 `hb_probe` 的
+`click_close_returns_focus`（连同焦点回触发者）与 `kb_probe` 的关闭按钮三条已经在管，
+三处各量一遍只会在将来某次改动后三处一起漂。这里保留点击动作（下一行要用），只不再断言。
 
 用法：
     npx vite preview --port 4223
@@ -97,9 +108,9 @@ def main() -> None:
         checks["bigtext_bigger"] = after > before
 
         # 6) 关掉再开，设置还在
+        # （批 KB′：`modal_closes` 那条删了 —— 关没关由 hb_probe / kb_probe 管，这里只借这一步翻页）
         pg.click("[data-prefs-close]")
         pg.wait_for_timeout(150)
-        checks["modal_closes"] = not pg.is_visible(".prefmodal .prefbox")
         pg.click("[data-prefs]")
         pg.wait_for_timeout(200)
         checks["persist_on_reopen"] = pg.inner_text('.prefmodal [data-pref="music"]').strip() == "关"
