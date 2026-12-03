@@ -269,10 +269,29 @@ export type PrefRowKey = "music" | "sfx" | "volume" | "contrast" | "bigText" | "
  * `auto` 要把「系统现在是什么」说出来 —— 否则玩家看到「关」会以为是我们推荐的默认，
  * 而不是「你系统没开减弱动效」。`systemNow` 可注入，单测不用真的去碰 `matchMedia`。
  */
+/**
+ * 三态的唯一词表（批 LB′，解 P689）。
+ *
+ * 原来 `leanWord()` 与 `leanNote()` 各写一遍「开 / 关 / 跟系统」，两处都对；但只要有人改一处，
+ * 按钮上写「开」、下面那句写「已固定成「关」」，玩家就会看到自相矛盾的两行字 —— 而且
+ * 这种漂**没有任何测试会红**（它们各自都"对"）。所以词表只留这一份，两个出口都从它派生。
+ *
+ * `leanNote` 里连「点一下选「开」或「关」」这两个字也从词表取，正文里不再出现字面量。
+ */
+export const LEAN_LABELS: Readonly<Record<LeanPref, string>> = {
+  auto: "跟系统",
+  on: "开",
+  off: "关",
+};
+
+/** 布尔 → 词表里的两个字（只在 `auto` 那一支用得上：系统现在是开还是关） */
+function leanBoolWord(systemNow: boolean): string {
+  return systemNow ? LEAN_LABELS.on : LEAN_LABELS.off;
+}
+
 export function leanWord(lean: LeanPref, systemNow: boolean): string {
-  if (lean === "on") return "开";
-  if (lean === "off") return "关";
-  return `跟系统（现在：${systemNow ? "开" : "关"}）`;
+  if (lean === "auto") return `${LEAN_LABELS.auto}（现在：${leanBoolWord(systemNow)}）`;
+  return LEAN_LABELS[lean];
 }
 
 /**
@@ -288,11 +307,12 @@ export function leanWord(lean: LeanPref, systemNow: boolean): string {
  * `systemNow` 可注入，单测不用去碰 `matchMedia`。
  */
 export function leanNote(p: Prefs, systemNow: boolean = systemPrefersLessMotion()): string {
+  // 批 LB′（解 P689）：正文里的每个「开」「关」「跟系统」都从 LEAN_LABELS 取 ——
+  // 这个函数体里**没有**开/关的字面量分支（`lb_probe` 的 `lean_mapping_single_source` 会扫）。
   if (p.lean === "auto") {
-    return `现在跟系统走：手机切到省电模式（减弱动效）时，游戏里会跟着变。系统现在是「${systemNow ? "开" : "关"}」。点一下选「开」或「关」就固定下来，不再跟系统。`;
+    return `现在${LEAN_LABELS.auto}走：手机切到省电模式（减弱动效）时，游戏里会跟着变。系统现在是「${leanBoolWord(systemNow)}」。点一下选「${LEAN_LABELS.on}」或「${LEAN_LABELS.off}」就固定下来，不再${LEAN_LABELS.auto}。`;
   }
-  const word = p.lean === "on" ? "开" : "关";
-  return `已经固定成「${word}」，不再跟系统 —— 手机切省电模式也不会改它。再点一下回到「跟系统」。`;
+  return `已经固定成「${LEAN_LABELS[p.lean]}」，不再${LEAN_LABELS.auto} —— 手机切省电模式也不会改它。再点一下回到「${LEAN_LABELS.auto}」。`;
 }
 
 /** 点一下走一格：跟系统 → 开 → 关 → 跟系统 */

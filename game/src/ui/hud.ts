@@ -581,18 +581,23 @@ let lastMarketKey = "";
       .map((r) => {
         const text = prefValueWord(prefs, r.key);
         const cls = r.key === "volume" ? " step" : text === "关" ? " off" : "";
+        // 批 LB′（解 P690）：说明句与开关要**在无障碍树里相连**，否则读屏念到「省电 跟系统」
+        // 就没了下文 —— 「手动选过就不再跟系统」那句是这行的全部信息量。
+        // 一行一个 hint id；省电那行再接上底下那句 `.prefnote`（两句一起念，先短后长）。
+        const hintId = `pref-hint-${r.key}`;
+        const described = r.key === "lean" ? `${hintId} pref-note-lean` : hintId;
         return `<div class="prefrow">
-          <div class="preftext"><div class="prefname">${r.name}</div><div class="prefhint">${r.hint}</div></div>
-          <button type="button" class="prefval${cls}" data-pref="${r.key}">${text}</button>
+          <div class="preftext"><div class="prefname">${r.name}</div><div class="prefhint" id="${hintId}">${r.hint}</div></div>
+          <button type="button" class="prefval${cls}" data-pref="${r.key}" aria-describedby="${described}">${text}</button>
         </div>`;
       })
       .join("") + `<div class="prefrow prefreset">
-          <div class="preftext"><div class="prefname">恢复默认</div><div class="prefhint">音乐音效全开、音量中、高对比与大字关；省电跟系统（系统要求少动效就开）</div></div>
-          <button type="button" class="prefval step" data-pref="reset">恢复</button>
+          <div class="preftext"><div class="prefname">恢复默认</div><div class="prefhint" id="pref-hint-reset">音乐音效全开、音量中、高对比与大字关；省电跟系统（系统要求少动效就开）</div></div>
+          <button type="button" class="prefval step" data-pref="reset" aria-describedby="pref-hint-reset">恢复</button>
         </div>` +
       // 批 KB′（解 P661）：省电这一档的边界得说人话 —— 「跟系统」到底跟的是什么、
       // 手动选过之后还会不会变。按钮上只有字（`leanWord`），这句话放下面一行小字。
-      `<div class="prefnote" data-pref-note>${leanNote(prefs)}</div>`;
+      `<div class="prefnote" id="pref-note-lean" data-pref-note>${leanNote(prefs)}</div>`;
   };
 
   /**

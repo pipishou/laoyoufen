@@ -35,7 +35,10 @@ PREFS_KEY = "laoyou.prefs.v1"
 # 判据里的两个阈值，写在这儿便于复核
 TOUCH_MIN = 44.0  # 触控下限（屏幕像素）—— WCAG 2.2 的 2.5.8 / 苹果 44pt 的地板
 RING_MIN = 3.0  # 焦点环与底色的对比度下限（WCAG 1.4.11 非文本对比）
-VIEW_W, VIEW_H = 375, 667  # 任务书点名的窄屏
+# 批 LB′（解 P691）：三档视口。320×640 是最窄的安卓机（挤爆的就是这档），
+# 375×667 是 KB′ 点名的窄屏，667×375 是横屏（高度最紧）。**四条核心读数每档都量一遍。**
+VIEWPORTS = ((320, 640), (375, 667), (667, 375))
+VIEW_W, VIEW_H = VIEWPORTS[1]
 
 
 def note_ok(text: str, want_now: str) -> bool:
@@ -104,11 +107,20 @@ def note_text(pg) -> str:
 
 
 def ring_ratio(pg) -> dict:
-    """量焦点环与**它画在什么上面**的对比度。
+    """量焦点环与**它画在什么上面**的对比度 —— 两层的最大值（批 LB′ 改口径）。
 
     环有 `outline-offset: 2px`，所以它画在父元素的底色上，不是按钮自己的底色上 ——
     这就是批 KB′ 踩到的那个坑：`.prefclose` 原来底色是 `--wood`（深），
     深色环画在它自己身上等于没有环。量父级实色（透明就继续往上找）。
+
+    ## 为什么改成「取两层最大值」（解 P688 的另一半，配合主窗 P687 的两色环）
+
+    一种颜色不可能同时在纸底与深底都 ≥3:1：`--mustard` 对纸 2.89:1、换成 `--ink` 对深底又是 1.x。
+    主窗把环改成 **`outline: 3px solid var(--ink)` + `box-shadow: 0 0 0 2px var(--paper)`**：
+    贴纸底时深环赢（15.27:1），贴深底时浅衬赢（15.27:1）。
+    所以判据必须是 **max(层A, 层B) ≥ 3**，而不是「outline 那层 ≥3」——
+    后者在深底上会把一个**看得见的**环判成红（假红），而在纸底上放行一个只有一半信息量的绿。
+    detail 里两层各自都打出来，别只报最大值。
     """
     return pg.evaluate(
         """() => {
@@ -128,21 +140,115 @@ def ring_ratio(pg) -> dict:
           }
           return [255, 255, 255];
         };
+        const ratioOf = (rgbA, rgbB) => {
+          const l1 = lum(rgbA), l2 = lum(rgbB);
+          return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        };
         const a = document.activeElement;
-        if (!a) return { tag: '', ring: '', bg: '', ratio: 0, width: 0 };
+        if (!a) return { tag: '', bg: '', best: 0, layers: 0, outline: null, shadow: null };
         const cs = getComputedStyle(a);
-        const ring = toRgb(cs.outlineColor) || [0, 0, 0];
         const bg = solidBg(a.parentElement || a);
-        const l1 = lum(ring), l2 = lum(bg);
-        const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        const layers = [];
+        // 第 1 层：outline（要真有宽度、真不是 none）
+        const ow = parseFloat(cs.outlineWidth) || 0;
+        let outline = null;
+        if (ow >= 2 && cs.outlineStyle !== 'none') {
+          const c = toRgb(cs.outlineColor) || [0, 0, 0];
+          outline = { color: cs.outlineColor, width: ow, ratio: Math.round(ratioOf(c, bg) * 100) / 100 };
+          layers.push(outline.ratio);
+        }
+        // 第 2 层：box-shadow 的第一层颜色（形如 "rgb(255, 253, 246) 0px 0px 0px 2px"）
+        let shadow = null;
+        if (cs.boxShadow && cs.boxShadow !== 'none') {
+          const m = cs.boxShadow.match(/rgba?\\([^)]+\\)/);
+          if (m) {
+            const c = toRgb(m[0]) || [0, 0, 0];
+            shadow = { color: m[0], ratio: Math.round(ratioOf(c, bg) * 100) / 100 };
+            layers.push(shadow.ratio);
+          }
+        }
         return {
           tag: a.tagName.toLowerCase(),
           pref: a.getAttribute('data-pref') || '',
-          ring: cs.outlineColor,
           bg: `rgb(${bg.join(',')})`,
-          ratio: Math.round(ratio * 100) / 100,
-          width: parseFloat(cs.outlineWidth) || 0,
+          best: layers.length ? Math.max(...layers) : 0,
+          layers: layers.length,
+          outline,
+          shadow,
         };
+      }"""
+    )
+
+
+def ring_detail(r: dict) -> str:
+    """把两层各自的读数写进 detail（只报最大值等于藏证据）。"""
+    out = r["outline"]
+    sh = r["shadow"]
+    a = f"outline {out['width']}px {out['color']} on {r['bg']} ⇒ {out['ratio']}:1" if out else "outline 无"
+    b = f"浅衬 {sh['color']} on {r['bg']} ⇒ {sh['ratio']}:1" if sh else "浅衬 无"
+    return f"{a}；{b} ⇒ 取 {r['best']}:1（{r['layers']} 层，阈值 {RING_MIN}）"
+
+
+def box_inside(pg) -> dict:
+    """设置卡片是否完整在视口内，以及解释句是否**能完整读到**（P691 的第三、四条读数）。
+
+    解释句在 `.prefbody` 末尾，窄屏上会落到折叠线以下 —— 那是正常的（设置页可以滚）。
+    所以这里量两次：`noteOkBefore` 不滚就能看到、`noteNeededScroll` 要不要滚，
+    `noteOk` = **滚到它那儿之后**完整可见（用户在设置页里滚一下是合理操作）。
+    真值写进 detail，别把「要滚」当成「看不到」。
+    """
+    return pg.evaluate(
+        """() => {
+        const box = document.querySelector('.prefmodal .prefbox');
+        const note = document.querySelector('[data-pref-note]');
+        const r = (el) => { const b = el.getBoundingClientRect(); return { t: b.top, b: b.bottom, l: b.left, r: b.right }; };
+        if (!box) return { found: false };
+        const bb = r(box);
+        const inside = bb.t >= -0.5 && bb.b <= innerHeight + 0.5 && bb.l >= -0.5 && bb.r <= innerWidth + 0.5;
+        let noteOk = false, noteOkBefore = false, noteH = 0, noteText = 0, neededScroll = false;
+        if (note) {
+          noteText = (note.textContent || '').trim().length;
+          const measure = () => {
+            const nb = note.getBoundingClientRect();
+            const cs = getComputedStyle(note);
+            const clipped = note.scrollHeight > note.clientHeight + 1 && cs.overflowY !== 'visible';
+            return noteText > 0 && nb.top >= -0.5 && nb.bottom <= innerHeight + 0.5 && nb.height > 0 && !clipped;
+          };
+          noteOkBefore = measure();
+          noteH = Math.round(note.getBoundingClientRect().height);
+          if (!noteOkBefore) {
+            note.scrollIntoView({ block: 'nearest' });
+            neededScroll = true;
+          }
+          noteOk = measure();
+          noteH = Math.round(note.getBoundingClientRect().height);
+        }
+        return {
+          found: true, inside,
+          top: Math.round(bb.t), bottom: Math.round(bb.b),
+          noteOk, noteOkBefore, noteNeededScroll: neededScroll, noteH, noteText,
+          vw: innerWidth, vh: innerHeight,
+        };
+      }"""
+    )
+
+
+def ring_on_dark(pg) -> dict:
+    """把**聚焦控件所在那一行**的底色临时压成深色，量环在深底上的两层读数（P687 的口径演示）。
+
+    为什么要模拟：本批（LB′）基线里全站焦点环还是**单色** `--mustard`（主窗正在自己的窗口里
+    改两色环），仓库里没有一个「深底 + 可聚焦」的现成组合。所以这里注入一条**只改底色**的规则
+    （不改任何环的样式），把深底这一半单独量出来；再注入主窗那两色环，对比两种口径的读数。
+    这两条读数只用于证明**探针口径**该取最大值，不代表当前 CSS 已经修好。
+    """
+    return pg.evaluate(
+        """() => {
+        const a = document.activeElement;
+        if (!a) return { ok: false, why: 'no activeElement' };
+        const row = a.closest('.prefrow') || a.parentElement;
+        if (!row) return { ok: false, why: 'no row' };
+        row.classList.add('probe-night');
+        return { ok: true, cls: row.className };
       }"""
     )
 
@@ -308,15 +414,16 @@ def main() -> None:
 
         # 焦点环：默认主题。
         # **必须用真实 Tab**：程序化 `focus()` 在 Chromium 里不命中 `:focus-visible`，
-        # 只会吃到 `.prefmodal ...:focus` 那条兜底 —— 首跑就是因此量到 `--ink` 15.27:1，
+        # 只会吃到 `.prefmodal ...:focus` 那条兜底 —— KB′ 首跑就是因此量到 `--ink` 15.27:1，
         # 而键盘用户 Tab 过去看到的是另一条规则（`#hud button:focus-visible`，`--mustard` 2.89:1）。
+        # 批 LB′（解 P688）：这条判据现在读**两层取最大**，detail 里两层都打。
         pg.keyboard.press("Tab")
         pg.wait_for_timeout(160)
         ring_default = ring_ratio(pg)
         ok(
             "focus_ring_contrast_default",
-            ring_default["width"] >= 2 and ring_default["ratio"] >= RING_MIN,
-            f"默认主题（真实 Tab，activeElement=<{ring_default['tag']}> data-pref=「{ring_default['pref']}」）：outline {ring_default['width']}px {ring_default['ring']} on {ring_default['bg']} ⇒ 对比度 {ring_default['ratio']}:1（阈值 {RING_MIN}）",
+            ((ring_default["outline"] or {}).get("width") or 0) >= 2 and ring_default["best"] >= RING_MIN,
+            f"默认主题（真实 Tab，activeElement=<{ring_default['tag']}> data-pref=「{ring_default['pref']}」）：{ring_detail(ring_default)}",
         )
         pg.screenshot(path=os.path.join(OUT, "02-focus-ring-default.png"))
 
@@ -330,35 +437,104 @@ def main() -> None:
         ok(
             "focus_ring_contrast_theme",
             ("prefs-contrast" in pg.evaluate("() => document.documentElement.className"))
-            and ring_contrast["width"] >= 2
-            and ring_contrast["ratio"] >= RING_MIN,
-            f"高对比主题（真实 Tab）：outline {ring_contrast['width']}px {ring_contrast['ring']} on {ring_contrast['bg']} ⇒ 对比度 {ring_contrast['ratio']}:1",
+            and ((ring_contrast["outline"] or {}).get("width") or 0) >= 2
+            and ring_contrast["best"] >= RING_MIN,
+            f"高对比主题（真实 Tab）：{ring_detail(ring_contrast)}",
         )
         pg.screenshot(path=os.path.join(OUT, "03-focus-ring-contrast.png"))
         pg.click('.prefmodal [data-pref="contrast"]')  # 还原主题
         pg.wait_for_timeout(180)
 
-        # ── B. 触屏可达（窄屏） ────────────────────────────────────────
-        pg.set_viewport_size({"width": VIEW_W, "height": VIEW_H})
-        pg.wait_for_timeout(320)
-        size_phone = dismiss_size(pg)
+        # ── C2. 两色环的口径（解 P688 的另一半，配合主窗 P687） ─────────
+        # 一种颜色不可能同时在纸底与深底都 ≥3:1。这里把**聚焦那一行**的底色压成深色
+        # （只改底色，不动任何环），先量单色 `--ink` 环在深底上的读数 —— 旧口径会把它判红，
+        # 但它其实看得见，因为主窗的两色环还有一圈浅衬。再注入《outline ink + 浅衬 paper》
+        # 那两行，用同一把尺量：取两层最大 ⇒ 深底也过。
+        pg.keyboard.press("Shift+Tab")  # 回到一个 .prefval 上（contrast 那行）
+        pg.wait_for_timeout(120)
+        pg.evaluate(
+            """() => {
+            if (document.getElementById('probe-night-css')) return;
+            const st = document.createElement('style');
+            st.id = 'probe-night-css';
+            st.textContent = '.prefmodal .prefrow.probe-night{background:#2f2118 !important}';
+            document.head.appendChild(st);
+          }"""
+        )
+        night = ring_on_dark(pg)
+        pg.wait_for_timeout(160)
+        dark_single = ring_ratio(pg)
+        pg.add_style_tag(
+            content=".prefmodal .prefrow.probe-night .prefval:focus,"
+            ".prefmodal .prefrow.probe-night .prefval:focus-visible"
+            "{outline-color:var(--ink) !important;box-shadow:0 0 0 2px var(--paper) !important}"
+        )
+        pg.wait_for_timeout(180)
+        dark_two = ring_ratio(pg)
         ok(
-            "dismiss_button_present",
-            size_phone["found"],
-            f"{VIEW_W}×{VIEW_H} 下 [data-prefs-dismiss] 存在={size_phone['found']}",
+            "ring_maxlayer_accepts_two_tone",
+            dark_two["best"] >= RING_MIN
+            and bool(dark_two["shadow"])
+            and dark_two["shadow"]["ratio"] >= RING_MIN
+            and dark_single["best"] < RING_MIN,
+            f"深底（{night.get('cls', '?')}）：单色环 {ring_detail(dark_single)}；注入两色环后 {ring_detail(dark_two)}",
         )
         ok(
-            "dismiss_button_touch_size",
-            size_phone["w"] >= TOUCH_MIN and size_phone["h"] >= TOUCH_MIN,
-            f"按钮 {size_phone['w']}×{size_phone['h']} 屏幕像素（下限 {TOUCH_MIN}×{TOUCH_MIN}）",
+            "discriminative_maxlayer_vs_outline_only",
+            bool(dark_two["outline"]) and dark_two["outline"]["ratio"] < RING_MIN <= dark_two["best"],
+            f"同一状态两种口径：只量 outline ⇒ {dark_two['outline']['ratio'] if dark_two['outline'] else 0}:1（会判红）；取两层最大 ⇒ {dark_two['best']}:1（判绿）",
         )
-        ok(
-            "dismiss_button_not_clipped",
-            size_phone["inside"],
-            f"矩形右下 ({size_phone['right']}, {size_phone['bottom']}) vs 视口 ({size_phone['vw']}, {size_phone['vh']})，完整在视口内={size_phone['inside']}",
+        pg.screenshot(path=os.path.join(OUT, "04-focus-ring-two-tone-dark.png"))
+        # 撤掉注入：临时样式（最后一个 <style>）+ 深底类 + 临时样式表
+        pg.evaluate(
+            """() => {
+            const st = document.getElementById('probe-night-css');
+            if (st) st.remove();
+            const row = document.querySelector('.prefmodal .prefrow.probe-night');
+            if (row) row.classList.remove('probe-night');
+            const last = [...document.querySelectorAll('style')].pop();
+            if (last && last.id !== 'probe-night-css') last.remove();
+          }"""
         )
-        pg.screenshot(path=os.path.join(OUT, "04-phone-375x667.png"))
+        pg.wait_for_timeout(160)
 
+        # ── B. 触屏可达与可读：三档视口（批 LB′，解 P691） ──────────────
+        # 320×640 = 最窄安卓机（挤爆的就是这档）；375×667 = KB′ 点名的窄屏；
+        # 667×375 = 横屏（高度最紧，卡片最容易顶出视口）。
+        vp_card: dict[str, dict] = {}
+        for vw, vh in VIEWPORTS:
+            pg.set_viewport_size({"width": vw, "height": vh})
+            pg.wait_for_timeout(320)
+            if not pg.is_visible(".prefmodal .prefbox"):
+                open_prefs(pg)
+                pg.wait_for_timeout(180)
+            tag = f"{vw}x{vh}"
+            size = dismiss_size(pg)
+            box = box_inside(pg)
+            vp_card[tag] = {"size": size, "box": box}
+            ok(
+                f"dismiss_button_touch_size[{tag}]",
+                size["found"] and size["w"] >= TOUCH_MIN and size["h"] >= TOUCH_MIN,
+                f"{tag}：按钮 {size['w']}×{size['h']} 屏幕像素（下限 {TOUCH_MIN}×{TOUCH_MIN}）",
+            )
+            ok(
+                f"dismiss_button_not_clipped[{tag}]",
+                size["inside"],
+                f"{tag}：矩形右下 ({size['right']}, {size['bottom']}) vs 视口 ({size['vw']}, {size['vh']})，完整在视口内={size['inside']}",
+            )
+            ok(
+                f"prefbox_inside[{tag}]",
+                box["found"] and box["inside"],
+                f"{tag}：.prefbox 顶 {box.get('top')} / 底 {box.get('bottom')} vs 视口高 {box.get('vh')}，完整在视口内={box.get('inside')}",
+            )
+            ok(
+                f"prefnote_fully_visible[{tag}]",
+                box["noteOk"],
+                f"{tag}：解释句 {box.get('noteText')} 字、高 {box.get('noteH')}；不滚就能看到={box.get('noteOkBefore')}、需要滚={box.get('noteNeededScroll')}、滚过去后完整可见={box.get('noteOk')}",
+            )
+            pg.screenshot(path=os.path.join(OUT, f"05-phone-{tag}.png"))
+
+        last_size = vp_card[f"{VIEWPORTS[-1][0]}x{VIEWPORTS[-1][1]}"]["size"]
         pg.evaluate("() => document.querySelector('[data-prefs-dismiss]')?.click()")
         pg.wait_for_timeout(260)
         a_after_dismiss = active_info(pg)
@@ -401,7 +577,7 @@ def main() -> None:
         )
         pg.wait_for_timeout(160)
         shrunk = dismiss_size(pg)
-        d2_before = size_phone["h"] >= TOUCH_MIN
+        d2_before = last_size["h"] >= TOUCH_MIN
         d2_after = shrunk["h"] >= TOUCH_MIN
         pg.evaluate("() => [...document.querySelectorAll('style')].pop().remove()")
         pg.wait_for_timeout(160)
@@ -409,18 +585,20 @@ def main() -> None:
         ok(
             "discriminative_dismiss_shrunk",
             d2_before and (not d2_after) and restored["h"] >= TOUCH_MIN,
-            f"压到 20px 后高度 {shrunk['h']}（原 {size_phone['h']}）；判据 {d2_before} → {d2_after}；撤掉注入后 {restored['h']}",
+            f"压到 20px 后高度 {shrunk['h']}（原 {last_size['h']}）；判据 {d2_before} → {d2_after}；撤掉注入后 {restored['h']}",
         )
 
         # D3：把焦点环改成与底色相同 ⇒ 对比度那条必红
         # （同样走「点一下 + 真实 Tab」，量的才是键盘用户看到的那一圈）
+        pg.set_viewport_size({"width": 1440, "height": 900})
+        pg.wait_for_timeout(260)
         pg.evaluate("() => document.querySelector('.prefmodal [data-pref=\\\"music\\\"]').click()")
         pg.wait_for_timeout(200)
         pg.keyboard.press("Tab")
         pg.wait_for_timeout(140)
         ok_ring = ring_ratio(pg)
         pg.add_style_tag(
-            content=".prefmodal .prefval:focus{outline-color: var(--paper) !important}"
+            content=".prefmodal .prefval:focus{outline-color: var(--paper) !important;box-shadow:none !important}"
         )
         pg.wait_for_timeout(160)
         flat_ring = ring_ratio(pg)
@@ -431,10 +609,10 @@ def main() -> None:
         back_ring = ring_ratio(pg)
         ok(
             "discriminative_ring_same_color",
-            ok_ring["ratio"] >= RING_MIN
-            and flat_ring["ratio"] < RING_MIN
-            and back_ring["ratio"] >= RING_MIN,
-            f"正常 {ok_ring['ratio']}:1；注入同色环后 {flat_ring['ratio']}:1（应 <{RING_MIN}）；撤销后 {back_ring['ratio']}:1",
+            ok_ring["best"] >= RING_MIN
+            and flat_ring["best"] < RING_MIN
+            and back_ring["best"] >= RING_MIN,
+            f"正常 {ring_detail(ok_ring)}；注入同色环后 {ring_detail(flat_ring)}（应 <{RING_MIN}）；撤销后 {ring_detail(back_ring)}",
         )
 
         ok("sw_cleared", sw["regs"] >= 0, f"注册数 {sw['regs']}，缓存 {sw['keys']}（清完再量，免得量到旧壳）")

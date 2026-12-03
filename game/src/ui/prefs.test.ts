@@ -9,6 +9,7 @@ import {
   defaultPrefs,
   effectiveLean,
   LEAN_ORDER,
+  LEAN_LABELS,
   leanNote,
   leanWord,
   nextVolume,
@@ -146,6 +147,25 @@ describe("设置（批 G′，照开罗 text.txt 六项设置的本土化）", (
     }
     // 默认参数问系统（node 里没有 matchMedia ⇒ 假）
     expect(leanNote({ ...base, lean: "auto" })).toContain("系统现在是「关」");
+  });
+
+  it("三态词表只有一处权威：按钮上的字与解释句同源（批 LB′，解 P689）", () => {
+    expect(LEAN_LABELS).toEqual({ auto: "跟系统", on: "开", off: "关" });
+    // 按钮字 = 词表；auto 只是在后面补「现在：X」
+    expect(leanWord("on", false)).toBe(LEAN_LABELS.on);
+    expect(leanWord("off", true)).toBe(LEAN_LABELS.off);
+    expect(leanWord("auto", true)).toBe(`${LEAN_LABELS.auto}（现在：${LEAN_LABELS.on}）`);
+    // 解释句里的每个词都出自同一份词表 —— 谁改一处，两句会同时变，不会自相矛盾
+    const base = defaultPrefs();
+    const auto = leanNote({ ...base, lean: "auto" }, false);
+    expect(auto).toContain(`现在${LEAN_LABELS.auto}走`);
+    expect(auto).toContain(`点一下选「${LEAN_LABELS.on}」或「${LEAN_LABELS.off}」`);
+    expect(auto).toContain(`不再${LEAN_LABELS.auto}`);
+    for (const lean of ["on", "off"] as const) {
+      const line = leanNote({ ...base, lean }, false);
+      expect(line).toContain(`固定成「${LEAN_LABELS[lean]}」`);
+      expect(line).toContain(`不再${LEAN_LABELS.auto}`);
+    }
   });
 
   it("每个 key 的字都能单独取：volume 走三档，省电走三态，其余是开/关（不再按行下标取）", () => {
