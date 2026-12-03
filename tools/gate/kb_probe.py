@@ -463,21 +463,25 @@ def main() -> None:
         )
         night = ring_on_dark(pg)
         pg.wait_for_timeout(160)
-        dark_single = ring_ratio(pg)
+        # 批 LA′ 合并后（P697 复量）：两色环已经是**产品自带的写法**，所以「注入两色环」这一步
+        # 改成「证明浅衬是承重的」—— 深底上把它抹掉（`box-shadow: none`），环只剩 ink ⇒ 1:1。
+        # 判据方向因此从「单色应以旧口径判红」翻成「抹掉浅衬必红、带着浅衬必绿」。
+        dark_two = ring_ratio(pg)
         pg.add_style_tag(
             content=".prefmodal .prefrow.probe-night .prefval:focus,"
             ".prefmodal .prefrow.probe-night .prefval:focus-visible"
-            "{outline-color:var(--ink) !important;box-shadow:0 0 0 2px var(--paper) !important}"
+            "{box-shadow:none !important}"
         )
         pg.wait_for_timeout(180)
-        dark_two = ring_ratio(pg)
+        dark_bare = ring_ratio(pg)
         ok(
             "ring_maxlayer_accepts_two_tone",
             dark_two["best"] >= RING_MIN
             and bool(dark_two["shadow"])
             and dark_two["shadow"]["ratio"] >= RING_MIN
-            and dark_single["best"] < RING_MIN,
-            f"深底（{night.get('cls', '?')}）：单色环 {ring_detail(dark_single)}；注入两色环后 {ring_detail(dark_two)}",
+            and dark_bare["best"] < RING_MIN,
+            f"深底（{night.get('cls', '?')}）：产品自带两色环 {ring_detail(dark_two)}；"
+            f"抹掉浅衬后 {ring_detail(dark_bare)}（应 <{RING_MIN}:1）",
         )
         ok(
             "discriminative_maxlayer_vs_outline_only",

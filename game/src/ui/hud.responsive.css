@@ -1054,7 +1054,20 @@ html[data-stage="portrait"] #right .custlist {
         焦点环与它同属性会互相覆盖；outline 不占布局、不参与盒模型。
      2. 颜色用 `--mustard`（本仓的强调色），外加 `outline-offset: 2px` 让它离开边框 3px 之外，
         避免与 `border: 3px solid var(--ink)` 糊成一片。
-     3. 只在 `:focus-visible` 上画 —— 鼠标点一下不该留一圈黄（那是 2005 年的做法）。 */
+     3. 只在 `:focus-visible` 上画 —— 鼠标点一下不该留一圈黄（那是 2005 年的做法）。
+
+   批 LA′（解 P687）：**颜色从 `--mustard` 改成「深环 + 浅衬」两色**。
+   原来环是 `var(--mustard)`（= `--gold` `#b8912f`），在纸色卡片上只有 **2.89:1** ——
+   KB′ 量出设置弹窗那八个选择器不达标，这一批把**全站**一起改。
+
+   为什么两色而不是换一个色：环可能落在深底（`--ink` 街景）也可能落在纸底（`--paper` 卡片），
+   一种颜色不可能同时在两边都 ≥3:1（`--gold` 对纸 2.89:1、对 ink 5.28:1；
+   换 `--ink` 就反过来）。所以画两层：`outline` 用 `--ink`（贴纸底时 15.2:1），
+   紧贴边框的 2px `box-shadow` 用 `--paper`（贴深底时 15.2:1）——
+   无论落在哪种底上，**总有一层与背景差 15 倍**。高对比色板下 `--ink #000` / `--paper #fffef9` 是 21:1。
+
+   `box-shadow` 只在 `:focus-visible` 这一刻覆盖元素自己的投影，属可接受代价（原来这条注释担心的
+   「box-shadow 与卡片投影互相覆盖」只在**同时**画的时候成立；焦点态本来就该压过装饰）。 */
 #hud button:focus-visible,
 #hud .chip:focus-visible,
 #hud [tabindex]:focus-visible,
@@ -1067,8 +1080,15 @@ html[data-stage="portrait"] #right .custlist {
 .modal button:focus-visible,
 .setup button:focus-visible,
 .arena button:focus-visible {
-  outline: 3px solid var(--mustard);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--paper);
+  /* 批 LA′（P687 连带）：`.pill.prep` 的呼吸动画（`@keyframes pillbreathe`，hud.css:246）
+     整段改写 `box-shadow` —— `0%/100%` 是 `3px 3px 0 var(--shadow)`，`50%` 多一层红晕。
+     动画值优先于声明值，浅衬会被冲成「深色投影」甚至半透明（实测 `.pill.prep` 的
+     `box-shadow` 第一层是 `--sand`、第二层是 alpha 0.28 的红晕，浅衬根本没上屏）。
+     聚焦时停掉动画：焦点态该是稳定的一帧，而不是会呼吸的一帧。 */
+  animation: none;
 }
 
 /* 兜底：有些老浏览器不认 `:focus-visible`，那就在纯 `:focus` 上也画 ——
@@ -1079,8 +1099,9 @@ html[data-stage="portrait"] #right .custlist {
   .modal button:focus,
   .setup button:focus,
   .arena button:focus {
-    outline: 3px solid var(--mustard);
+    outline: 3px solid var(--ink);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--paper);
   }
 }
 

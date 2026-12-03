@@ -835,9 +835,17 @@ button.pill[disabled] {
   display: none;
 }
 
+/* 批 LA′（解 P686）：这里原来是写死的 `max-height: 650px`。
+   650 是「1440×900 舞台（586 高）」上量出来的一件事，不是规则：在 375×667 竖屏
+   （舞台 658 高）上它等于「刚好不溢出」，而横屏 667×375（舞台约 340 高）或 320 宽
+   的小屏上整块弹窗会跑出视口 —— 而 `.modal` 是 `align-items: center`，
+   溢出的部分**上下各切一半**，顶上一半直接看不见（`elementFromPoint` 返回 null，
+   `settings_probe` 就是这么崩在 `music_off_saved` 的）。
+   改成相对值：`.modal` 是 `position: absolute; inset: 0`，百分比高度就是舞台高度。 */
 .modalbox {
   width: 920px;
-  max-height: 650px;
+  max-width: calc(100% - 16px);
+  max-height: calc(100% - 16px);
   display: flex;
   flex-direction: column;
   background: var(--paper);
@@ -2502,6 +2510,15 @@ html.prefs-big #hud .clock{font-size: var(--t-2)}
 .modal.dayreport{z-index:90}
 /* 反过来，打烊单开着时把 toast 往上挪，免得挡住「明天继续」这个按钮 */
 .dayreport:not([hidden]) ~ #toasts{bottom:auto;top:16px}
+
+/* 批 LA′（解 P686 连带，探针撞出来的）：设置弹窗被**首局引导**压住。
+   `guide.css` 把 `.guide` 抬到 `z-index: 72`「压在面板之上，否则引导被页签面板盖住（I-03）」，
+   而 `.modal` 只有 `50` —— 于是新档第一次开局时打开设置，引导卡片正好盖住「音效」那一行：
+   `elementFromPoint` 返回 `guide`，玩家手指点下去也是点到引导上（`la_probe` 的
+   `prefmodal_fits_viewports` 在 375 与 320 宽上各红一次，7 行里 1 行点不到）。
+   页签面板要继续被引导压住（I-03 的诉求没变），**设置弹窗是例外**：它是模态，
+   开着的时候底下不该有任何东西能接事件。抬到 96 —— 高于引导 72、toast 80、打烊单 90。 */
+.modal.prefmodal{z-index:96}
 
 /* ── 手艺点数树（批 K′）──────────────────────────────────────
    四条线各用已有色（镬气红 / 刀工金 / 记性绿 / 人情蓝），不新增色板；

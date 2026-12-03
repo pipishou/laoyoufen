@@ -1,0 +1,70 @@
+{
+ "passed": 13,
+ "total": 13,
+ "checks": {
+  "ai_gate_builds_through_npm": true,
+  "ai_gate_asserts_stamp": true,
+  "dist_sw_stamped_now": true,
+  "ring_two_tone_in_css": true,
+  "no_mustard_outline_left": true,
+  "modalbox_percent_height": true,
+  "ring_contrast_two_tone": true,
+  "prefmodal_fits_viewports": true,
+  "panelmodal_fits_viewports": true,
+  "discriminative_vite_only": true,
+  "rebuilt_clean_after_discriminative": true,
+  "discriminative_mustard_ring": true,
+  "no_pageerror": true
+ },
+ "notes": {
+  "ai_gate_builds_through_npm": "build() 走 npm run -s build = True；源码里还有 npx vite build = False",
+  "ai_gate_asserts_stamp": "build() 之后读 dist/sw.js，含 `__BUILD_ID__` 就 SystemExit",
+  "dist_sw_stamped_now": "dist/sw.js 3165 字符；BUILD = b2034957c0；占位符残留 = False",
+  "ring_two_tone_in_css": "环块 855 字符：ink 环 = True；纸衬 = True",
+  "no_mustard_outline_left": "仍在用 mustard 画环的行：无",
+  "modalbox_percent_height": ".modalbox 块：相对高度 = True；残留 650px = False",
+  "ring_contrast_two_tone": "默认主题 8 格最差 15.27:1（环 15.27 / 衬 1，<button> 落在 rgb(255,253,246)）；高对比 8 格最差 16.62:1（环 1.25 / 衬 16.62）",
+  "prefmodal_fits_viewports": "375x667: top 4 bottom 663 / 视口高 667 行 7/7 命中自己；667x375: top 3 bottom 372 / 视口高 375 行 7/7 命中自己；320x640: top 3 bottom 637 / 视口高 640 行 7/7 命中自己",
+  "panelmodal_fits_viewports": "375x667: 365x656 @(5,5)-(370,662) 视口 375x667 页签 7/7 命中自己；667x375: 449x367 @(109,4)-(558,371) 视口 667x375 页签 7/7 命中自己；320x640: 311x631 @(4,4)-(316,636) 视口 320x640 页签 6/6 命中自己",
+  "discriminative_vite_only": "把 build() 改回 `npx vite build` 跑一次 ⇒ dist/sw.js 出现占位符 = True、build() 抛 SystemExit = True（自检没兜住就说明 A2 是摆设）",
+  "rebuilt_clean_after_discriminative": "复原后重新 `npm run build`：占位符残留 = False",
+  "discriminative_mustard_ring": "改回单色 mustard 后 8 格最差 2.89:1（环 2.89 / 衬 0）",
+  "no_pageerror": "pageerror 0 条：[]"
+ },
+ "fit": {
+  "375x667": {
+   "found": true,
+   "top": 4,
+   "bottom": 663,
+   "h": 659,
+   "vh": 667,
+   "inside": true,
+   "rows": 7,
+   "checked": 7,
+   "bad": []
+  },
+  "667x375": {
+   "found": true,
+   "top": 3,
+   "bottom": 372,
+   "h": 369,
+   "vh": 375,
+   "inside": true,
+   "rows": 7,
+   "checked": 7,
+   "bad": []
+  },
+  "320x640": {
+   "found": true,
+   "top": 3,
+   "bottom": 637,
+   "h": 633,
+   "vh": 640,
+   "inside": true,
+   "rows": 7,
+   "checked": 7,
+   "bad": []
+  }
+ },
+ "pageerrors": []
+}

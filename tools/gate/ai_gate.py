@@ -90,10 +90,21 @@ def wait_port(port: int, seconds: float = 40) -> bool:
 
 
 def build(line_url: str) -> None:
+    """按 `npm run build` 建，**不许直接调 `vite build`**（批 LA′，解 P696）。
+
+    原来这里写 `npx.cmd vite build` —— 绕过了 `game/package.json` 里的
+    `vite build && node scripts/stamp-sw.mjs` 那半截。后果不是「日志难看」，是**产物坏了**：
+    跑完 `dist/sw.js` 又变回带 `__BUILD_ID__` 占位符的模板、`CACHE` 变成
+    `laoyoufen-__BUILD_ID__`，浏览器永远装不上新 SW（批 JA′ 的 `ja_probe.dist_sw_stamped`
+    当场抓红，记成 P696）。任何人跑完这道门再部署，线上就是坏包。
+
+    所以这里改成走脚本链，并**在 build 之后自检产物**：`dist/sw.js` 里不许剩占位符。
+    自检放在这里而不是只放在探针里 —— 门自己要能拦住自己的副作用。
+    """
     env = dict(os.environ)
     env["VITE_AI_LINE_URL"] = line_url
     r = subprocess.run(
-        ["npx.cmd", "vite", "build"],
+        ["npm.cmd", "run", "-s", "build"],
         cwd=GAME,
         env=env,
         capture_output=True,
@@ -102,6 +113,17 @@ def build(line_url: str) -> None:
     )
     if r.returncode != 0:
         raise SystemExit(f"build failed for {line_url}\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
+    sw = os.path.join(GAME, "dist", "sw.js")
+    try:
+        with open(sw, encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError as exc:
+        raise SystemExit(f"build 之后读不到 {sw}：{exc}")
+    if "__BUILD_ID__" in text:
+        raise SystemExit(
+            "build 之后 dist/sw.js 里仍有 __BUILD_ID__ 占位符 —— 说明这次 build 绕过了 "
+            "stamp-sw.mjs（P696 复发）。产物不能拿去部署。"
+        )
 
 
 def start_preview():
