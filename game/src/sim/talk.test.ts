@@ -35,11 +35,27 @@ describe("客人说的话（A12）", () => {
     // 批 N′：六种场面各十句，一共六十句（开罗 talk.txt 是 244 行，我们取其形）
     // 批 HA′（P655）：一局到第七天就把 44 句听过一遍，剩下的十六句再也不会来。
     // 每样加到十四句 ⇒ 九十句的池子，第七天大约四成五听过，够玩家玩一个月不重样。
-    expect(TALKS.reduce((n, t) => n + t.lines.length, 0)).toBe(84);
+    // 批 JB′（P659）：`complain` 补到 23 句（味 / 等 / 价 三张嘴），池子 84 → 93。
+    // 判据写下限而不是等号：邻批合法地加句时，等号会把别人的正确改动撞红（批 HA′ 合并时的教训）。
+    expect(TALKS.reduce((n, t) => n + t.lines.length, 0)).toBeGreaterThanOrEqual(90);
     for (const t of TALKS) {
-      expect(t.lines.length).toBe(14);
+      expect(t.lines.length).toBeGreaterThanOrEqual(14);
       // 长对白：不能是一句口号，至少 12 个字（粤语短句也算一句）
       for (const line of t.lines) expect(line.length).toBeGreaterThanOrEqual(12);
+    }
+  });
+
+  it("抱怨有三张嘴：味 / 等 / 价 各至少三句（P659）", () => {
+    // 关键词表与 `tools/gate/jb_probe.py` 的 KINDS 必须一致；改一处就得改两处（记在文档的新缺口里）。
+    const KINDS: Record<string, RegExp> = {
+      味: /腥|咸|淡|汤/,
+      等: /等|慢|迟/,
+      价: /贵|加价|几多钱/,
+    };
+    const lines = talkById("complain")!.lines;
+    for (const kind of Object.keys(KINDS)) {
+      const hit = lines.filter((line) => KINDS[kind]!.test(line));
+      expect({ kind, enough: hit.length >= 3 }).toEqual({ kind, enough: true });
     }
   });
 

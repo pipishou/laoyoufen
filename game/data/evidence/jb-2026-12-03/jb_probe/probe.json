@@ -1,0 +1,99 @@
+{
+  "batch": "JB'",
+  "case": "P659 抱怨三口径 + P660 两个原型专属口吻（做一半）",
+  "results": [
+    {
+      "name": "complain_has_three_kinds",
+      "ok": true,
+      "detail": "味 4 句 · 等 6 句 · 价 4 句"
+    },
+    {
+      "name": "every_line_min_length",
+      "ok": true,
+      "detail": "complain 23 句，最短 14 个汉字"
+    },
+    {
+      "name": "no_duplicate_lines",
+      "ok": true,
+      "detail": "六个池子合并 93 句、去重后 93 句"
+    },
+    {
+      "name": "pool_grew",
+      "ok": true,
+      "detail": "总 93 句（改前 84）· complain 23 句（改前 14）"
+    },
+    {
+      "name": "archetype_flavored",
+      "ok": true,
+      "detail": "worker 2 句 · student 2 句（按 `// [worker]` / `// [student]` 定位）"
+    },
+    {
+      "name": "no_logic_touched",
+      "ok": true,
+      "detail": "talkKindOf 一致（328 字符）· talkFor 一致（360 字符）"
+    },
+    {
+      "name": "tests_green",
+      "ok": true,
+      "detail": "src/sim/talk.test.ts：通过 9 例（基线 8）"
+    },
+    {
+      "name": "gift_still_reachable",
+      "ok": true,
+      "detail": "src/sim/talk-gift.test.ts：通过 4 例· 全可达断言还在"
+    },
+    {
+      "name": "kairo_note_present",
+      "ok": true,
+      "detail": "文件头仍写着 `talk.txt` 244 行（开罗取证出处）"
+    },
+    {
+      "name": "econ_untouched",
+      "ok": true,
+      "detail": "queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35 都在"
+    },
+    {
+      "name": "discriminative_kind",
+      "ok": true,
+      "detail": "删掉「价」那一类后：味 4 句 · 等 6 句 · 价 0 句 ⇒ 判据 1 变红"
+    },
+    {
+      "name": "discriminative_dup",
+      "ok": true,
+      "detail": "复制一句后：重复：我唔系想讲你，不过今日个汤真系寡 ⇒ 判据 3 变红"
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "passed": 12
+  },
+  "measurement": {
+    "pool_before": {
+      "total": 84,
+      "complain": 14
+    },
+    "pool_after": {
+      "total": 93,
+      "complain": 23,
+      "per_kind": {
+        "味": 4,
+        "等": 6,
+        "价": 4
+      }
+    },
+    "marked": {
+      "worker": [
+        "我喺工地搬咗成日砖，收工就想食碗热嘅，你碗粉冻咗，我食完仲要赶返去。",
+        "我地成班工友一齐收工，你出得咁慢，成排人坐喺度等你一碗一碗煮。"
+      ],
+      "student": [
+        "我放学得半个钟食饭，你碗粉贵咗两蚊，我零用钱唔够，下次唯有食少一碗。",
+        "我啱啱补习完赶过来，你汤淡咗少少，不过我赶住返去交作业，都系照食。"
+      ]
+    },
+    "discriminative": {
+      "kind_removed": "味 4 句 · 等 6 句 · 价 0 句",
+      "dup_added": "重复：我唔系想讲你，不过今日个汤真系寡"
+    }
+  }
+}
