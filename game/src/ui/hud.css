@@ -1820,24 +1820,41 @@ button.pill[disabled] {
   display: none;
 }
 
+/*
+ * 批 IA′（解 P667）：底行原来是不许换行的 flex —— 窄舞台上四件平均分到 20–90 舞台像素，
+ * 「门路 0 / 2 位」被挤成竖排单字、「明天继续」也被压成两行，读不出来。
+ * 现在：允许换行 + 提示句（`.dhint`）整行独占，现金与门路靠左、按钮靠右。
+ * 注意 `.dcash` / `.dslots` / `.daybtn` 必须 nowrap —— 有了换行之后，再让字内换行就会
+ * 出现「一个字一行」的老样子（判据在 `tools/gate/ia_probe.py` 的 `foot_no_squeeze`）。
+ */
 .dayfoot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 4px 10px;
   padding: 6px 14px 0;
 }
 
+.dayfoot .dhint {
+  flex: 1 1 100%;
+  order: 3;
+  max-width: none;
+  margin-top: 2px;
+}
 .dcash {
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-size: var(--t-0);
   color: var(--wood);
-}
-
-/*
+}/*
  * 批 BE′（解 P506）：门路位写进打烊单脚注。
  * 与现金同一排小字、靠左挨着现金，空着时不占位（`textContent` 被清空 ⇒ `:empty` 生效）——
  * 玩家一关面板就忘了自己还有没有位子，打烊这一刻正好是决定明天买不买的时候。
  */
 .dslots {
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-size: var(--t-0);
   color: var(--wood);
   opacity: 0.85;
@@ -1849,6 +1866,9 @@ button.pill[disabled] {
 }
 
 .daybtn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-left: auto;
   font-family: inherit;
   font-size: var(--t-0);
   letter-spacing: 2px;

@@ -271,6 +271,10 @@ STATES: list[State] = [
             month: 3, day: 12, served: 41, lost: q + p + w, revenue: 410,
             satSum: 41 * 78, satCount: 41, avgSat: 78,
             lostQueue: q, lostPrice: p, lostWait: w,
+            // 批 IA′（解 P668）：`.dayfoot` 直接念 `rep.cash`，缺这个字段就印 `¥NaN`。
+            // 真玩不会（`recordDay()` 写它），但**夹具不完整会掩盖真问题** —— 以后凡是
+            // 打烊单新读一个字段，这里都要跟着补，`pin.json` 里能读到实读值。
+            cash: 30000,
           };
           s.flow.lostQueue = q; s.flow.lostPrice = p; s.flow.lostWait = w;
           s.gradeLevel = 1;

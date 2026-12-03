@@ -1,0 +1,363 @@
+{
+  "batch": "IA'",
+  "case": "P667 打烊单底行不再竖排单字 + P668 夹具补 cash",
+  "results": [
+    {
+      "name": "dayfoot_wraps",
+      "ok": true,
+      "detail": "`.dayfoot` 允许换行（窄舞台上四件不该互相挤）"
+    },
+    {
+      "name": "foot_items_nowrap",
+      "ok": true,
+      "detail": "现金 / 门路 / 明天继续 三件都 `white-space: nowrap` —— 有了换行之后，字内再换行就会出现「一个字一行」：.dcash、.dslots、.daybtn"
+    },
+    {
+      "name": "hint_owns_a_row",
+      "ok": true,
+      "detail": "提示句整行独占（`flex: 1 1 100%` + `order: 3` + 取消 190 上限）"
+    },
+    {
+      "name": "fixture_closing_has_cash",
+      "ok": true,
+      "detail": "帧差门的 `closing` 夹具在 `dayReport` 里补了 `cash: 30000`（缺它 `.dayfoot` 就印 `¥NaN`）"
+    },
+    {
+      "name": "foot_ok_phone-390x844",
+      "ok": true,
+      "detail": "舞台 242.9×621.1（scale 0.6771）：四件各就各位"
+    },
+    {
+      "name": "foot_ok_phone-375x667",
+      "ok": true,
+      "detail": "舞台 224.6×661.9（scale 0.6510）：四件各就各位"
+    },
+    {
+      "name": "foot_ok_tablet-768x1024",
+      "ok": true,
+      "detail": "舞台 315×547.8（scale 0.7500）：四件各就各位"
+    },
+    {
+      "name": "foot_ok_desktop-1440x900",
+      "ok": true,
+      "detail": "舞台 492.2×575.5（scale 1.1719）：四件各就各位"
+    },
+    {
+      "name": "hint_full_width",
+      "ok": true,
+      "detail": "提示句吃到整行（占比 [('phone-390x844', 1.043), ('phone-375x667', 1.051), ('tablet-768x1024', 1.025), ('desktop-1440x900', 0.99)]）"
+    },
+    {
+      "name": "cash_printed",
+      "ok": true,
+      "detail": "四档现金都念得出来：{'phone-390x844': '¥30,000', 'phone-375x667': '¥30,000', 'tablet-768x1024': '¥30,000', 'desktop-1440x900': '¥30,000'}"
+    },
+    {
+      "name": "pin_json_has_cash",
+      "ok": true,
+      "detail": "帧差 `pin.json`：declared closing.cash=30000 · 三档实读=[30000, 30000, 30000] · pin 整体 ok=True"
+    },
+    {
+      "name": "discriminative_nowrap",
+      "ok": true,
+      "detail": "把 CSS 修法注入回去（nowrap + 提示句 190 上限）⇒ 同一套判据必红：dcash 折成 2 行；dslots 折成 3 行；daybtn 折成 3 行；dhint 折成 8 行；相交 [{'a': 'dhint', 'b': 'daybtn', 'area': 6.6}]"
+    },
+    {
+      "name": "no_econ_touch",
+      "ok": true,
+      "detail": "经济常量未动（queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35）"
+    }
+  ],
+  "summary": {
+    "total": 13,
+    "passed": 13
+  },
+  "measurement": {
+    "before": {
+      "phone-375x667": {
+        "dcash": "53.2 × 33.9（两行）",
+        "dslots": "22.2 × 85.9（竖排单字）",
+        "dhint": "77.5 × 94.4（四行）",
+        "daybtn": "43.0 × 102.9（两行）"
+      }
+    },
+    "after": {
+      "phone-390x844": {
+        "stage": "portrait",
+        "scale": "0.6771",
+        "box": {
+          "w": 242.9,
+          "h": 621.1
+        },
+        "contentW": 210.9,
+        "kids": [
+          {
+            "cls": "dcash",
+            "text": "现金 ¥30,000",
+            "x": 85,
+            "y": 615.6,
+            "w": 89.3,
+            "h": 18.3,
+            "fs": 20.68,
+            "lines": 1
+          },
+          {
+            "cls": "dslots",
+            "text": "门路 0 / 2 位",
+            "x": 210.6,
+            "y": 615.6,
+            "w": 94.4,
+            "h": 18.3,
+            "fs": 20.68,
+            "lines": 1
+          },
+          {
+            "cls": "dhint",
+            "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+            "x": 85,
+            "y": 684.6,
+            "w": 219.9,
+            "h": 37.8,
+            "fs": 20.68,
+            "lines": 2
+          },
+          {
+            "cls": "daybtn",
+            "text": "明天继续 ›",
+            "x": 201.1,
+            "y": 636.5,
+            "w": 103.8,
+            "h": 44,
+            "fs": 20.68,
+            "lines": 1
+          }
+        ],
+        "hit": [],
+        "outside": [],
+        "cash": "¥30,000"
+      },
+      "phone-375x667": {
+        "stage": "portrait",
+        "scale": "0.6510",
+        "box": {
+          "w": 224.6,
+          "h": 661.9
+        },
+        "contentW": 192.7,
+        "kids": [
+          {
+            "cls": "dcash",
+            "text": "现金 ¥30,000",
+            "x": 86.3,
+            "y": 548.2,
+            "w": 89.2,
+            "h": 18.2,
+            "fs": 21.5,
+            "lines": 1
+          },
+          {
+            "cls": "dslots",
+            "text": "门路 0 / 2 位",
+            "x": 194.5,
+            "y": 548.2,
+            "w": 94.2,
+            "h": 18.2,
+            "fs": 21.5,
+            "lines": 1
+          },
+          {
+            "cls": "dhint",
+            "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+            "x": 86.3,
+            "y": 616.9,
+            "w": 202.5,
+            "h": 37.8,
+            "fs": 21.5,
+            "lines": 2
+          },
+          {
+            "cls": "daybtn",
+            "text": "明天继续 ›",
+            "x": 186.2,
+            "y": 569,
+            "w": 102.5,
+            "h": 44,
+            "fs": 21.5,
+            "lines": 1
+          }
+        ],
+        "hit": [],
+        "outside": [],
+        "cash": "¥30,000"
+      },
+      "tablet-768x1024": {
+        "stage": "landscape",
+        "scale": "0.7500",
+        "box": {
+          "w": 315,
+          "h": 547.8
+        },
+        "contentW": 282.5,
+        "kids": [
+          {
+            "cls": "dcash",
+            "text": "现金 ¥30,000",
+            "x": 239.3,
+            "y": 556.7,
+            "w": 90,
+            "h": 18,
+            "fs": 18,
+            "lines": 1
+          },
+          {
+            "cls": "dslots",
+            "text": "门路 0 / 2 位",
+            "x": 437.3,
+            "y": 556.7,
+            "w": 91.5,
+            "h": 18,
+            "fs": 18,
+            "lines": 1
+          },
+          {
+            "cls": "dhint",
+            "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+            "x": 239.3,
+            "y": 626.2,
+            "w": 289.5,
+            "h": 36.4,
+            "fs": 18,
+            "lines": 2
+          },
+          {
+            "cls": "daybtn",
+            "text": "明天继续 ›",
+            "x": 423.8,
+            "y": 577.7,
+            "w": 105,
+            "h": 44,
+            "fs": 18,
+            "lines": 1
+          }
+        ],
+        "hit": [],
+        "outside": [],
+        "cash": "¥30,000"
+      },
+      "desktop-1440x900": {
+        "stage": "landscape",
+        "scale": "1.1719",
+        "box": {
+          "w": 492.2,
+          "h": 575.5
+        },
+        "contentW": 457.2,
+        "kids": [
+          {
+            "cls": "dcash",
+            "text": "现金 ¥30,000",
+            "x": 493.8,
+            "y": 657.8,
+            "w": 111.3,
+            "h": 21.1,
+            "fs": 13.5,
+            "lines": 1
+          },
+          {
+            "cls": "dslots",
+            "text": "门路 0 / 2 位",
+            "x": 628.6,
+            "y": 657.8,
+            "w": 110.7,
+            "h": 21.1,
+            "fs": 13.5,
+            "lines": 1
+          },
+          {
+            "cls": "dhint",
+            "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+            "x": 493.8,
+            "y": 698.8,
+            "w": 452.4,
+            "h": 21.4,
+            "fs": 13.5,
+            "lines": 1
+          },
+          {
+            "cls": "daybtn",
+            "text": "明天继续 ›",
+            "x": 807.9,
+            "y": 644.9,
+            "w": 138.3,
+            "h": 46.9,
+            "fs": 13.5,
+            "lines": 1
+          }
+        ],
+        "hit": [],
+        "outside": [],
+        "cash": "¥30,000"
+      }
+    },
+    "broken": {
+      "stage": "portrait",
+      "scale": "0.6510",
+      "box": {
+        "w": 224.6,
+        "h": 706.5
+      },
+      "contentW": 192.7,
+      "kids": [
+        {
+          "cls": "dcash",
+          "text": "现金 ¥30,000",
+          "x": 86.3,
+          "y": 584.5,
+          "w": 53.2,
+          "h": 33.9,
+          "fs": 21.5,
+          "lines": 2
+        },
+        {
+          "cls": "dslots",
+          "text": "门路 0 / 2 位",
+          "x": 146,
+          "y": 575.4,
+          "w": 37.6,
+          "h": 52.1,
+          "fs": 21.5,
+          "lines": 3
+        },
+        {
+          "cls": "dhint",
+          "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+          "x": 183.6,
+          "y": 525.9,
+          "w": 49.4,
+          "h": 151.1,
+          "fs": 21.5,
+          "lines": 8
+        },
+        {
+          "cls": "daybtn",
+          "text": "明天继续 ›",
+          "x": 232.9,
+          "y": 568.2,
+          "w": 55.8,
+          "h": 66.4,
+          "fs": 21.5,
+          "lines": 3
+        }
+      ],
+      "hit": [
+        {
+          "a": "dhint",
+          "b": "daybtn",
+          "area": 6.6
+        }
+      ],
+      "outside": [],
+      "cash": "¥30,000"
+    }
+  }
+}
