@@ -351,19 +351,32 @@ def main() -> None:
         )
         pg.screenshot(path=os.path.join(OUT, "01-open-focus.png"))
 
-        # 焦点环：量聚焦控件的 outline-width / box-shadow
+        # 焦点环：**必须先按一次真实 Tab 再量**（批 LB′，解 P688）。
+        # 打开弹窗时焦点是 `openPrefs()` 程序化 `focus()` 给的 —— Chromium 里那不命中
+        # `:focus-visible`，只会吃 `.prefmodal ...:focus` 那条兜底。以前就在这儿直接读属性，
+        # 等于只验了兜底：键盘用户真按 Tab 过去看到的那一圈从没被量过（实测差 5 倍：
+        # 兜底是 `--ink` 15.27:1，真 Tab 命中的是 `#hud button:focus-visible` 那圈的 `--mustard` 2.89:1）。
+        # 现在按一次 Tab 让 `:focus-visible` 命中，再读；同时把命中与否写进 detail。
+        pg.keyboard.press("Tab")
+        pg.wait_for_timeout(150)
         ring = pg.evaluate(
             """() => {
             const a = document.activeElement;
-            if (!a) return { w: 0, shadow: "none", style: "" };
+            if (!a) return { w: 0, shadow: 'none', style: '', visible: false, pref: '' };
             const cs = getComputedStyle(a);
-            return { w: parseFloat(cs.outlineWidth) || 0, shadow: cs.boxShadow, style: cs.outlineStyle };
+            return {
+              w: parseFloat(cs.outlineWidth) || 0,
+              shadow: cs.boxShadow,
+              style: cs.outlineStyle,
+              visible: a.matches(':focus-visible'),
+              pref: a.getAttribute('data-pref') || '',
+            };
           }"""
         )
         ok(
             "focus_ring_visible",
-            ring["w"] >= 2 or (ring["shadow"] not in ("none", "")),
-            f"outline-width={ring['w']}px style={ring['style']} box-shadow={ring['shadow'][:40]}",
+            ring["visible"] and (ring["w"] >= 2 or ring["shadow"] not in ("none", "")),
+            f"真实 Tab 后 data-pref=「{ring['pref']}」:focus-visible={ring['visible']}；outline {ring['w']}px {ring['style']}；box-shadow={ring['shadow'][:44]}",
         )
 
         # Tab：从最后一个控件 Tab 要回到第一个（不出弹窗）

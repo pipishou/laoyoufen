@@ -1,0 +1,35 @@
+{
+  "url": "http://localhost:4247/",
+  "ok": true,
+  "checks": {
+    "no_programmatic_focus_for_ring": true,
+    "hb_uses_real_tab": true,
+    "kb_probe_three_viewports": true,
+    "discriminative_scanner_detects": true,
+    "lean_mapping_single_source": true,
+    "lean_word_three_states": true,
+    "prefnote_described": true,
+    "lean_uses_note_id": true,
+    "keyboard_tab_matches_focus_visible": true,
+    "discriminative_aria": true,
+    "sw_cleared": true,
+    "no_pageerror": true,
+    "discriminative_lean_dup": true
+  },
+  "notes": {
+    "no_programmatic_focus_for_ring": "扫 113 个探针；没有「.focus( 之后立刻量环」的写法",
+    "hb_uses_real_tab": "hb_probe.py:377 的 focus_ring_visible，前 20 行内有 keyboard.press(\"Tab\")=True",
+    "kb_probe_three_viewports": "kb_probe.py 的 VIEWPORTS = [(320, 640), (375, 667), (667, 375)]（要 ≥3 档，且含 320×640 与 667×375）",
+    "discriminative_scanner_detects": "假违规被扫出 ['<fake-bad>:2（后面 12 行里有 outline）']；合法写法（focus 后紧跟 Tab）被误报 []",
+    "lean_mapping_single_source": "去注释后「跟系统」字面量 1 处（要 1）；leanNote 体内的字面量 无（要无 —— 只能经 LEAN_LABELS）",
+    "lean_word_three_states": "循环回 auto 之后三态的字：「跟系统（现在：关）」→「开」→「关」",
+    "prefnote_described": "（省电循环回 auto 后量）7 个开关全部连得上",
+    "lean_uses_note_id": "[data-pref-note].id=「pref-note-lean」；省电按钮的 aria-describedby=['pref-hint-lean', 'pref-note-lean']",
+    "keyboard_tab_matches_focus_visible": "真实 Tab：:focus-visible=True 读数 15.27:1；脚本 focus(「music」)：:focus-visible=True 读数 15.27:1（本机 Chromium 里脚本 focus 也命中 :focus-visible ⇒ 运行时分不出模态，只能读源码）",
+    "discriminative_aria": "原文=True；抹掉 aria-describedby 后=False（music 无 aria-describedby；sfx 无 aria-describedby；volume 无 ari）；重开弹窗后=True",
+    "sw_cleared": "注册数 0，缓存 []",
+    "no_pageerror": "pageerror 0 条：[]",
+    "discriminative_lean_dup": "原文=True；插第二处「跟系统」后=False（应为 False）；还原后=True"
+  },
+  "pageerrors": []
+}
