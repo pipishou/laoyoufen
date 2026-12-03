@@ -105,8 +105,8 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | 像素审计 `audit_pixel.py` | `sechd` 62 · `icon(` 58 · `data-act` 50（读数来源 **14 个文件**） |
 | 替身四种子 | **只改发布链路与台词文本 ⇒ 必须逐位不变，实测一字不差** —— `[1] ¥144,863 · 267.3 碗 · 29% · ¥373,585`／`[2] ¥139,036 · 247.7 · 29% · ¥553,492`／`[3] ¥150,944 · 262.3 · 29% · ¥545,995`／`[4] ¥102,917 · 210.9 · 35% · ¥438,065`；均值 **¥134,440 · 247.1 碗 · 30.5% · ¥477,784**（合并后跑一次；JB′ 按任务书禁令没自己跑，由主窗统一验） |
 | 构建 | `assets/index-sbDk-iLn.js` **1,787,834 B**（gzip 542.01）+ `assets/index-RSEdoCiA.css` **75,174 B**（gzip 14.90）+ `sw.js` **4,477 B**（旧的 3,787 B 变成带指纹那版）+ `manifest.json` 991 B；`[stamp-sw] build id = e6b3b070b1` |
-| 站级门 `site_gate.py` | **28 / 28 true**（IA′ + IB′ 部署后复跑；`md5 = d3ecd1b7773b4dfc47ec1aa30ca9e6f4`、`chunks = 429`、`static -> /usr/share/nginx/html/laoyoufen (10 files)`、`[5/5] verify` → `ok 线上产物版本 assets/index-DL42YPVJ.js（与本地 dist 一致）`） |
-| 线上逐字节 | `assets/index-DL42YPVJ.js` **1,787,011 B** / `84AA8122CC55F8E1…`；`assets/index-RSEdoCiA.css` **75,174 B** / `55248D741334DFD8…`；`sw.js` **3,787 B** / `EF098FD761B2F4BF…`；`manifest.json` **991 B** / `02DDD0642AA53DD8…` —— 四个全 SAME（按 URL 逐个下回来算的） |
+| 站级门 `site_gate.py` | **28 / 28 true**（部署后复跑；`md5 = 4039968a38bc15855355845278d3245f`、`chunks = 429`、`static -> /usr/share/nginx/html/laoyoufen (10 files)`、`[5/5] verify` → `ok 线上产物版本 assets/index-sbDk-iLn.js（与本地 dist 一致）`；`https_sw 200 · application/javascript · 4,477 B · no-cache` 这一条同时证明带指纹的 `sw.js` 上去了） |
+| 线上逐字节 | `assets/index-sbDk-iLn.js` **1,787,834 B** / `C6A58A25FDD383EB…`；`assets/index-RSEdoCiA.css` **75,174 B** / `55248D741334DFD8…`；`sw.js` **4,477 B** / `5FE85C764DD2E5E8…`；`manifest.json` **991 B** / `02DDD0642AA53DD8…` —— 四个全 SAME。`sw.js` 从 3,787 B 涨到 4,477 B 是指纹与注释；**以后每次构建它都会变**，「SHA 沿用上一批」不再是发布链路的判据** |
 
 ## 四、探针清单（每个都对应一个真判据）
 
