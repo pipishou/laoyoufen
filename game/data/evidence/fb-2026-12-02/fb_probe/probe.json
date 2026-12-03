@@ -143,7 +143,7 @@
   {
    "name": "tablet-768x1024 · date_complete",
    "ok": true,
-   "note": "日期宽 95.7 舞台 px · 被裁 0 ·「第 1 年 · 1 月 · 1 日06:04」"
+   "note": "日期宽 93.1 舞台 px · 被裁 0 ·「第 1 年 · 1 月 · 1 日06:04」"
   },
   {
    "name": "tablet-768x1024 · topbar_one_row",
@@ -733,10 +733,10 @@
    "sw": 1024,
    "cw": 1024,
    "h": 52,
-   "pillW": 110,
+   "pillW": 107.5,
    "pillClip": 0,
    "pillText": "● 营业中 · 06:04（还剩 119 分）",
-   "dateW": 95.7,
+   "dateW": 93.1,
    "dateClip": 0,
    "dateText": "第 1 年 · 1 月 · 1 日06:04",
    "stats": [

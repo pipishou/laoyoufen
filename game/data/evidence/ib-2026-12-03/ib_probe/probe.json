@@ -1,5 +1,5 @@
 {
-  "url": "http://localhost:4247/",
+  "url": "http://localhost:4246/",
   "checks": {
     "consumer_in_main": {
       "ok": true,
@@ -27,7 +27,7 @@
     },
     "only_own_files": {
       "ok": true,
-      "note": "改动 3 项，全在白名单"
+      "note": "本批 commit 2 个共改 7 个文件，全在白名单"
     },
     "sw_cleared": {
       "ok": true,
@@ -67,7 +67,7 @@
     },
     "clock_not_paused": {
       "ok": true,
-      "note": "minuteOfDay 4 → 5（回礼不暂停时钟）"
+      "note": "minuteOfDay 4 → 6（回礼不暂停时钟）"
     },
     "merge_text_one_toast": {
       "ok": true,

@@ -87,7 +87,7 @@ d7c6ca480f30f050b57a2f220e46d4995510cad62a9acf66d2ba68bd0ee3c7f6  game/src/sim/c
 ba973bb51a2c198e5ad80340944c1e532fa14c8c486cb845fcc826ec04af6078  game/src/sim/contest.ts
 77697660c5360202e5d44ef9d33a5ad6f7b8b667ef198a3884b45c8a94f7f1be  game/src/sim/crew.ts
 ee312dc5d874654cc8bfc535e3924d1df225a5db7d4631f9d5f7f2c319d08fde  game/src/sim/custom.ts
-ca077a074791ea1ccf15959c1db77f39935842257ca6cd329796d7f902745615  game/src/sim/customer.ts
+a23a40640d8305545d472ee621c9dc8d29e3ebdf846dc6198c5938263b26a718  game/src/sim/customer.ts
 923ba9e7ba68abf8509ddf10ad456839cdd092dd6e3583e0d041fd26b1f26038  game/src/sim/dish.ts
 8327b9173342f70d44fdb41e1e88e655a11db3d99862384f42d5d15466b476a1  game/src/sim/district.ts
 e84d9e5c44ed6d57a67231ffd230c99bd453716bffb8f3b5fcf49d326ec82741  game/src/sim/equipment.ts
@@ -200,5 +200,5 @@ bd33cadcdb8f3c5f46be9eb8769ce81589c5aca4d625555b3131e3376798a63a  game/tools/ser
 8a659f3bb160f943c54137bcbba793b9688216d6da311dac2a11239f1607a0d2  game/vite.config.ts
 393680b00f2ab37f714b24ea5564f29ad434440c329eee2149648d48d75c95a3  game/vitest.gen.config.ts
 33f3e793452eefa86feafecad5c5de31535f6ebc43f2582c1b805eacaa28a10d  game/vitest.probe.config.ts
-# HEAD 6a99f676337aafe1099ad8fd6ca4c5c2518385b3
+# HEAD 3bf385fa25ba89b4e836d0bdea8b663e0adbc47b
 # slug ia-2026-12-03

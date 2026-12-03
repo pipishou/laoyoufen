@@ -2081,3 +2081,20 @@ GAP 四轮第四节 B 条只剩这一半。BB′ 让玩家能「花钱把坏事�
 - **验收**：`tsc` 0 · vitest **129 文件 1298 用例全过**（81.02 s）· build `index-BVy4hdv4.js` 1,786,956 B（gzip 541.60）+ `index-DZWtJyc9.css` 74,978 B（gzip 14.85）· **帧差 18 张全 0 px（基准没重存）** —— 日结夹具那天没有回礼、设置弹窗不在夹具里 · `eye_gate --slug ha-2026-12-02` 五视口 **866 · 421 · 795 · 1250 · 1371** 色 / stamp 202 / 真红 0 · `ai_gate` 三 stage ok（跑完 rebuild）· 长跑 **9/9**（`fps min 58.0 / avg 60.0`、采样 2516）· `copy_gate ok` · `debug_exit 4/4` · `audit_counts` 96/96 · `audit_pixel` 14 文件 62/58/50。
 - **新缺口 P657–P666**：P657 回礼只在日结单出现（白天看不到，最该先做）· P658 `flow.lastGift` 死字段 · P659 抱怨口径单一 · P660 台词与原型只绑一层 · P661 三态语义要写成玩家能懂的话 · P662 键盘可达只覆盖桌面 · P663 焦点环对比度未量 · P664 焦点恢复按 `data-pref` · P665 `hb_probe` 元判据钉死两个 commit · P666 `settings_probe` 与 `hb_probe` 重叠。
 - **一句话判定**：这一批修的不是「少一句话」，而是**一条写了没人走的通道**（回礼有十句台词、有钱、没有任何人取那句），顺手把台词池加厚四成；设置那边把「省电」从一个看不见的布尔变成玩家能读懂的「跟系统 / 手动」，并且终于能用键盘关掉。
+
+### 行 189 · 2026-12-03 · 两窗并行第十六批：打烊单底行不再是竖排单字（解 P667 / P668）+ 两条旧缺口被证伪（IB′）
+
+- 主窗 **IA′**（P667 / P668）：`.dayfoot` 加 `flex-wrap: wrap; gap: 4px 10px`、三件 `white-space: nowrap`、`.dayfoot .dhint { flex: 1 1 100%; order: 3 }` ⇒ 375×667 上底行从「门路竖排 22.2 舞台像素宽 + 按钮折两行」变成「现金 + 门路 一行 / 按钮一行 / 提示句整行」。帧差 `closing` 夹具补 `cash: 30000`（P668 的 `¥NaN`）。
+- **量出来的更正**：P667 当初记的是「四件重叠」，逐件量（`getBoundingClientRect` + 文本 Range）之后是**相交 0 px²**、真身是「被压扁成竖排单字」。修法因此不是错开位置，而是允许占两行 + 禁止字内折行。**记缺口写「看到的」还是「量到的」，决定下一批修得对不对。**
+- 新建 `tools/gate/ia_probe.py`（**13 条**）：源码 4 + 运行时 6（四档 `foot_ok_*` / `hint_full_width` / `cash_printed`）+ 落盘 1（`pin_json_has_cash`）+ 判别力 2（注入旧修法 ⇒ `dcash 2 行 / dslots 3 行 / daybtn 3 行 / dhint 8 行`、`dhint × daybtn` 相交 6.6 px²）。
+- 探针自己两个错：① 行数用 `h / (fontSize × 1.35)` 估 ⇒ 按钮带 padding/border 被算成 2.57 行误红；改成数文本 Range 的「不同 top」。② `pin.json` 形状是 `{url, states, declared, rows[], mismatches, ok}`，第一版当嵌套字典解析 ⇒ 恒红。
+- 次窗 **IB′**：把上一批 P657 / P658 **证伪** —— `game/src/main.ts:937-941` 的 `tickFeedback()` 从首个提交 `bd121a2` 起就在念 `flow.lastGift` 并清空（运行时实测开张后 **984ms** 出现 toast、同帧字段变 `null`；打烊前注入 2.4 秒不出现）。**当初记错的原因**：只追到 `sim/customer.ts` 的写入点，没往 `main.ts` 的 tick 追一步。
+- IB′ 真正落地的一处：同一分钟两位熟客都回礼时前一笔被盖掉 ⇒ `customer.ts:767-775` 改成「还没被念走就并成一条、60 字封顶」（替身跑四种子时没有 HUD、没人清空，不封顶会长到月底）。**明确不往 `hud.ts` 加第二个消费者**（两个消费者互相偷话，`refresh()` 比分钟 tick 密会把 `main.ts` 那条饿死），`ib_probe` 里 `no_second_consumer` 钉住。
+- `tools/gate/ib_probe.py` **20 条**；判别力两条：`discriminative_no_tick_no_readout`、真改源码摘掉合并规则 ⇒ 19/20。**「并条」的运行时判别力缺一半**（要 `sim` 测试钩子，超白名单），IB′ 在文档里写清了，没假装有。
+- **合并后要改的又是探针**：`ib_probe.only_own_files` 扫现场 `git status`，被主窗的证据图撞红 ⇒ 改成读本批两个 commit（`git show --pretty=format: --name-only <rev>`）。**同一个坑两批踩**（上一批 `hb_probe`），这次写进 ACCEPTANCE 维护段。
+- 撞号：主窗 P670–P673、次窗 P670–P673 撞了 ⇒ 按「主窗先合」把次窗整体后移 4 位（P670→P674 … P673→P677，它的 P669 保留），脚本只动次窗文档与任务书、探针 0 处、残留 0。
+- 验收：`tsc 0`；`vitest 129 文件 1298 用例`（88.04 s）；build `index-DL42YPVJ.js` **1,787,011 B**（gzip 541.63）+ `index-RSEdoCiA.css` **75,174 B**；`ia_probe 13/13`、`ib_probe 20/20`、`gc_probe 20`、`gd_probe 17`、`hb_probe 20`、`ga_probe 13`、`fa_probe 10`、`eb_probe 40`、`fb_probe 45`、`fs_probe 59`；帧差重存一次（`baseline.prev.20261203095859`）后 **18 张全 0 px**，合并 IB′ 之后**没有再变**；`eye_gate --slug ia-2026-12-03` **872·421·784·1257·1373** 色 stamp 202 真红 0；`ai_gate` 三 stage ok；长跑 **9/9**（`fps min 60.0 / avg 60.0`，采样 2538，第 37 天）；`copy_gate ok`；`debug_exit 4/4`；`audit_counts` 全过；`audit_pixel` 14 文件 62/58/50。
+- **四种子逐位不变**（IA′ 单跑与合并 IB′ 之后各一次，两次相同）：`144,863 / 139,036 / 150,944 / 102,917`，现金 `373,585 / 553,492 / 545,995 / 438,065`，均值 **¥134,440 · 247.1 碗 · 30.5% · ¥477,784**。
+- 部署一次过：`md5 = d3ecd1b7773b4dfc47ec1aa30ca9e6f4`、`chunks = 429`、`[5/5] verify` → `ok 线上产物版本 assets/index-DL42YPVJ.js（与本地 dist 一致）`；`site_gate` **28/28**；线上与本地四文件 SHA256 全 SAME（js `84AA8122CC55F8E1…` / css `55248D741334DFD8…` / sw `EF098FD761B2F4BF…` / manifest `02DDD0642AA53DD8…`）。
+- 新缺口 **P669–P677**（最该先做 **P676**：`public/sw.js` 会把旧包缓存住，实测 `getRegistrations() = 1`、`caches.keys() = ['laoyoufen-v1']`，`build` 之后页面可能仍跑旧代码 —— IB′ 的判别力实验因此一度自相矛盾）。
+- 判据哲学：这一批出现了三种「判据与代码的距离」—— ① 主窗：注入旧修法必红（真判别力）；② 次窗：源码契约 + 一条 toast 装得下两段文本（**缺一半，写清**）；③ 合并：元判据只能读批次证据（**改了两次才稳**）。三种都要记账，别都写成「绿了」。

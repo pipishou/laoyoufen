@@ -82,11 +82,11 @@
   },
   {
    "name": "no_data_files_touched",
-   "ok": false,
-   "note": "M game/src/sim/day-record-gift.test.ts\n M game/src/sim/talk-gift.test.ts"
+   "ok": true,
+   "note": "game/src/data 与 game/src/sim 无改动"
   }
  ],
- "passed": 16,
+ "passed": 17,
  "total": 17,
  "receipt_dir": "D:\\项目\\REA\\REA\\逆向\\_逆向上游\\TheRamenSensei\\取证\\textassets\\xls_out",
  "doc": "D:\\项目\\REA\\REA\\重构\\老友粉店\\docs\\内容对照GD′-2026-12-02.md",

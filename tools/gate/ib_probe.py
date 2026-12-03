@@ -76,6 +76,28 @@ def strip_comments(src: str) -> str:
     return re.sub(r"^\s*//.*$", "", src, flags=re.M)
 
 
+IB_COMMITS = ("e67c262", "49bb98f")  # 批 IB' 的代码 + 文档两个 commit
+
+
+def batch_commits_files(revs: tuple[str, ...]) -> list[str]:
+    """本批 commit 改过哪些文件（合并后现场 status 混着别的窗，不能拿来判越界）。"""
+    rows: list[str] = []
+    for rev in revs:
+        out = subprocess.run(
+            ["git", "show", "--pretty=format:", "--name-only", rev],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        for line in (out.stdout or "").splitlines():
+            name = line.strip().strip('"')
+            if name and name not in rows:
+                rows.append(name)
+    return rows
+
+
 def git_status() -> list[str]:
     out = subprocess.run(
         ["git", "status", "--porcelain"],
@@ -138,9 +160,17 @@ def check_sources() -> None:
         econ.append(f"{name}={'在' if re.search(pat, bal + mkt) else '丢了'}")
     ok("no_econ_touch", all("在" in e for e in econ), " · ".join(econ))
 
-    rows = git_status()
+    # 批 IA′ 合并后改：现场 `git status` 里还有主窗的文件（两窗并行是常态），
+    # 拿它判「本批越界」会恒红。判据本意是「IB′ 只碰白名单」，所以问本批 commit 改了哪些文件。
+    rows = batch_commits_files(IB_COMMITS)
     bad = [r for r in rows if not any(r == own or r.startswith(own) for own in OWN_FILES)]
-    ok("only_own_files", not bad, f"改动 {len(rows)} 项，全在白名单" if not bad else "越界：" + " / ".join(bad[:6]))
+    ok(
+        "only_own_files",
+        bool(rows) and not bad,
+        f"本批 commit {len(IB_COMMITS)} 个共改 {len(rows)} 个文件，全在白名单"
+        if not bad
+        else "越界：" + " / ".join(bad[:6]),
+    )
 
 
 # ---------------------------------------------------------------- 运行时

@@ -145,10 +145,10 @@ readout:  「老陈回礼：+22 元」→ `.toast.like`（右下角，2.8 秒淡
 clear:    game/src/main.ts:940 `s.flow.lastGift = null`（念完同帧清空）；不清的条件只有一个——打烊/时钟不走时 tick 不跑，字段留着等开张
 old_save: 存档里删掉 flow.lastGift ⇒ reload 后 `null`，0 条 pageerror（save.ts:265 的老档兜底生效）
 gaps:     P669 读点最多迟 1 游戏分钟（判据：回礼当帧出现；不做：要动 main.ts，不在白名单）
-          P670 同分钟 3 笔以上仍丢（判据：lastGift 改队列；不做：要同步 save.ts 迁移与 state.ts）
-          P671 合并文本读屏当一句念、金额只报一次（判据：分条 toast 或 aria；不做：要改 showToast 签名）
-          P672 public/sw.js 缓存旧包（实测 1 个注册 + `laoyoufen-v1`），build 完可能跑旧代码（判据：版本号 + skipWaiting；不做：属发布链路）
-          P673 state.ts:174 注释写「HUD 读完即消费」，实际消费者在 main.ts 的 tickFeedback（判据：改注释；不做：避与主窗撞车）
+          P674 同分钟 3 笔以上仍丢（判据：lastGift 改队列；不做：要同步 save.ts 迁移与 state.ts）
+          P675 合并文本读屏当一句念、金额只报一次（判据：分条 toast 或 aria；不做：要改 showToast 签名）
+          P676 public/sw.js 缓存旧包（实测 1 个注册 + `laoyoufen-v1`），build 完可能跑旧代码（判据：版本号 + skipWaiting；不做：属发布链路）
+          P677 state.ts:174 注释写「HUD 读完即消费」，实际消费者在 main.ts 的 tickFeedback（判据：改注释；不做：避与主窗撞车）
 ```
 
 ### 前提纠正（这一批最重要的产出）
@@ -172,4 +172,4 @@ if (s.flow.lastGift) {
 - 没跑四种子（任务书禁）。
 - 没给 `hud.ts` 加第二个消费者（会让两条路径互相偷话，理由见文档 3.3）。
 - 没给「合并」做运行时判别力（要 sim 测试钩子，超白名单）—— 证据是「源码契约 + 一条 toast 装得下两段」，不假装有。
-- 没改 `state.ts:174` 的注释（P673，避撞车）。
+- 没改 `state.ts:174` 的注释（P677，避撞车）。
