@@ -766,7 +766,13 @@ function settle(state: GameState, c: QueueCustomer): void {
   const gift = Math.round(collectGift(state, c.archetypeId) * streetGiftMult(state));
   if (gift > 0) {
     state.cash += gift;
-    state.flow.lastGift = `${arch?.name ?? "熟客"}回礼：+${gift} 元`;
+    // 批 IB′（解 P658 的另一半）：`flow.lastGift` 是「待播的读点」，念它的人在
+    // `main.ts` 的 `tickFeedback()`（每游戏分钟一次，念完清空）。同一分钟两位熟客都回礼时，
+    // 后一位会盖掉前一位 —— 还没被念走时把两笔并成一条；并到 60 字就停（替身跑四种子时
+    // HUD 不在，不设上限这串会一路长到月底，白占内存）。
+    const giftLine = `${arch?.name ?? "熟客"}回礼：+${gift} 元`;
+    const prevGift = state.flow.lastGift;
+    state.flow.lastGift = prevGift && prevGift.length < 60 ? `${prevGift}；${giftLine}` : giftLine;
     // 批 HA′（解 P653）：回礼要有人说话。以前这里只加钱，「gift」那十句台词
     // 因为判定只认「还在店里的人」而整整一个月 0 次触发（批 GC′ 的 GD′ 审计逮到）。
     // 现在取一句跟着回礼一起进日结单（DayRecord.giftLine），玩家当天就看得到。
