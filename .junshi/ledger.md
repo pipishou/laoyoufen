@@ -2098,3 +2098,17 @@ GAP 四轮第四节 B 条只剩这一半。BB′ 让玩家能「花钱把坏事�
 - 部署一次过：`md5 = d3ecd1b7773b4dfc47ec1aa30ca9e6f4`、`chunks = 429`、`[5/5] verify` → `ok 线上产物版本 assets/index-DL42YPVJ.js（与本地 dist 一致）`；`site_gate` **28/28**；线上与本地四文件 SHA256 全 SAME（js `84AA8122CC55F8E1…` / css `55248D741334DFD8…` / sw `EF098FD761B2F4BF…` / manifest `02DDD0642AA53DD8…`）。
 - 新缺口 **P669–P677**（最该先做 **P676**：`public/sw.js` 会把旧包缓存住，实测 `getRegistrations() = 1`、`caches.keys() = ['laoyoufen-v1']`，`build` 之后页面可能仍跑旧代码 —— IB′ 的判别力实验因此一度自相矛盾）。
 - 判据哲学：这一批出现了三种「判据与代码的距离」—— ① 主窗：注入旧修法必红（真判别力）；② 次窗：源码契约 + 一条 toast 装得下两段文本（**缺一半，写清**）；③ 合并：元判据只能读批次证据（**改了两次才稳**）。三种都要记账，别都写成「绿了」。
+
+### 行 190 · 2026-12-03 · 两窗并行第十七批：缓存名接到构建指纹上（解 P676 / P677）+ 抱怨补成三种嘴（JB′）
+
+- 主窗 **JA′ = P676 + P677**：`game/public/sw.js` 的 `CACHE` 从写死 `"laoyoufen-v1"` 改成 `"laoyoufen-" + BUILD`，`BUILD` 由新建的 `game/scripts/stamp-sw.mjs` 在 `vite build` 之后算出来（`index.html` 字节 + 每个 assets 的「相对路径:字节数」，sha1 截断 10 位）盖进 `__BUILD_ID__`；模板缺占位符时脚本 **`process.exit(1)`**（不静默跳过）；`game/src/pwa.ts` 注册补 `updateViaCache: "none"`；`game/package.json` 的 `build` 串接成 `vite build && node scripts/stamp-sw.mjs`；`game/src/sim/state.ts` 两句注释指向 `main.ts` 的 `tickFeedback()`（P677）。
+- **量尺骗了自己两次，这一批最值钱的记录**：① 第一版拿 CSS **注释**当记号，vite 压缩把注释删了 ⇒ 两次 build 的 hash 一模一样，量出来「没变化」其实是「没改动」；② 第二版拿「reload 能不能拿到新包」当判据 —— 旧 SW 下**也恒真**（导航网络优先，实测 `index-BhtXU0sS.css` → rebuild → `index-CGjXW5f6.css`，reload 就是新的）。改对之后才看清 P676 的真危害是「导航失败时回落 install 那天的壳 / 旧 assets 永不清理 / `CACHE` 写死 ⇒ `sw.js` 字节不变 ⇒ 浏览器永不装新 SW ⇒ `activate` 的分支一次都不跑」，判据因此换成 `cached_shell_is_current_build` 与 `cache_key_has_build_id`。
+- 构建指纹**确定性**验过：连跑两次 `0c69625a44`，合并 JB′ 之后 `e6b3b070b1`。产物：`assets/index-sbDk-iLn.js` **1,787,834 B**（gzip 542.01）+ `index-RSEdoCiA.css` **75,174 B** + `sw.js` **4,477 B**（从 3,787 B 涨了 690 B，就是那段指纹与注释）。
+- 新建 `tools/gate/ja_probe.py` **19 / 19 PASS**：源码产品 8 条 + 运行时 6 条 + 判别力 4 条（改回写死缓存名必红 / 换回占位符必红 / 伪造指纹 ≠ 复算值 / 喂一份引用 `index-OLDVERSION.css` 的壳必红）+ `no_econ_touch`。探针自己犯两错：`state_src` 被我在替换时删掉（`NameError`，判据没跑起来不是绿）、P677 第一版「全文出现 `tickFeedback` 就算过」是恒真（改成取 `lastGift:` 上方两行）。
+- -2 窗 **JB′ = P659 + P660 一半**：`game/src/data/talk.ts` 的 `complain` 池 14 → **23 句**、总池 84 → **93**，三口径 **3 / 2 / 0 → 4 / 6 / 4**，另加 `worker`（工地大哥）与 `student`（学生仔）各 2 句专属口吻；新建 `jb_probe.py` **12 条**（判别力两条：删「价」类 ⇒ 判据 1 红；复制一句 ⇒ 判据 3 红）；文档 `docs/抱怨三口径JB′-2026-12-03.md`。
+- 合并时主检出里有一份**同名未跟踪草稿**（11,989 B vs 分支 12,169 B）挡住 merge ⇒ 删草稿后 `--no-ff` 零冲突（5 files / +660 / −2，`efe8373`）。
+- **合并后第一件事就红了**：`tools/entry-counts.test.ts` 报 `长对白句：清单写 84，代码里是 93` —— JB′ 没跑 `npm run -s gen:server`（任务书没列）⇒ 主窗补跑，清单 84 → 93 才绿。记 **P685**：内容批次的任务书模板必须带这条。
+- 全门（合并后）：`tsc` 0；vitest **129 文件 1299 用例**；`framediff` **18 张全 0 px（基准未重存）**；`eye_gate --slug ja-2026-12-03` **871 · 421 · 787 · 1257 · 1372** 色 / stamp 202 / 真红 0；`ai_gate` 三 stage ok（跑完 rebuild）；`playthrough --minutes 5` **9/9**（`fps min 50.0 / avg 60.0`、采样 2485、第 37 天、堆 0.0）；`copy_gate` ok；`debug_exit` 4/4（扫 1,787,834 B）；`audit_counts` 96/96；`audit_pixel` 14 文件 62/58/50；`ja_probe 19` / `jb_probe 12`。
+- **四种子逐位不变**：`144,863 / 139,036 / 150,944 / 102,917`，现金 `373,585 / 553,492 / 545,995 / 438,065`，均值 **¥134,440 · 247.1 碗 · 30.5% · ¥477,784**（工资 6,743 / 6,490 / 8,623 / 7,297；加购 ¥121,687 / ¥107,247 / ¥126,974 / ¥140,515）。
+- 新缺口 **P678–P685**（最该先做 **P684**：PowerShell 5.1 的 `Get-Content -Raw` + `Set-Content -Encoding utf8` 会把中文文件双重编码写坏 —— -2 窗把任务书写坏过一次；其次 P679 专属口吻不进取句规则、P681 池子配平）。
+- 判据哲学补一条：**修发布链路的判据要落成「产物属性」，不是「你有没有记得跑某个脚本」** —— `dist_sw_stamped` / `id_matches_dist`（探针里复刻 sha1 复算）/ `cache_key_has_build_id` 三条都只看产物与运行时状态，再加一条 `stamper_refuses_placeholder` 防静默跳过。

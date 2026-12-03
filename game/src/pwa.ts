@@ -62,7 +62,12 @@ export function registerServiceWorker(): void {
   const start = () => {
     // 失败一律静默：装不上 SW 只是少了离线能力，游戏必须照常能玩。
     // `./sw.js` 相对文档地址解析 ⇒ 部署在 /laoyoufen/ 下时作用域正好是 /laoyoufen/。
-    void sw.register("./sw.js", { scope: "./" }).catch(() => undefined);
+    //
+    // `updateViaCache: "none"`（批 JA′）：不写它时浏览器**可以用 HTTP 缓存里的 sw.js**
+    // 去比对字节，于是 nginx 给的那条 `no-cache` 也可能被中间层改写，新 SW 一直不装。
+    // 详见 `public/sw.js` 文件头 P676 那段：sw.js 里现在带构建指纹，字节每次都变，
+    // 这里的 none 保证「每次启动都真的去问一次服务器」，两件事缺一不可。
+    void sw.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(() => undefined);
   };
   if (document.readyState === "complete") start();
   else window.addEventListener("load", start, { once: true });

@@ -1,4 +1,4 @@
-/* 老友粉店 · Service Worker（批 BW′，2026-12-01）
+/* 老友粉店 · Service Worker（批 BW′，2026-12-01；批 JA′ 加构建指纹，2026-12-03）
  *
  * 为什么要有这一份（不是「PWA 该有」，是三条具体的账）：
  *
@@ -21,10 +21,15 @@
  *
  * **不缓存**：`/laoyou-api/*`（接口）、非 GET、跨域。
  *
- * ⚠️ 改这份文件的逻辑时要 bump `CACHE` 版本号：`activate` 会把其它 `laoyoufen-*`
- * 缓存全删掉。不改逻辑只改上面几行注释时不用 bump。
+ * ⚠️ `BUILD` 由 `scripts/stamp-sw.mjs` 在 `npm run build` 末尾换成当次构建的 10 位指纹。
+ * 为什么非要有它（P676）：浏览器只在 **sw.js 字节变了** 时才装新 SW；没有指纹时
+ * 这个文件永远是同一份 ⇒ `CACHE` 永远是 `laoyoufen-v1` ⇒ 缓存里躺着上一次构建的
+ * `index.html`，导航一失败（弱网 / preview 重启）就把旧壳回落出来，**页面静默跑回上一个版本**。
+ * 有了指纹：每次构建字节都变 ⇒ 装新 SW ⇒ 新 `CACHE` ⇒ `activate` 把旧壳连根拔掉。
+ * 改缓存策略时**仍然要**在语义上 bump（把指纹前缀从 `laoyoufen-` 改成别的前缀前先读这里）。
  */
-const CACHE = "laoyoufen-v1";
+const BUILD = "__BUILD_ID__";
+const CACHE = "laoyoufen-" + BUILD;
 /* 外壳：断网时至少能起得来。带 hash 的 assets 不列在这里（它们由运行时缓存收），
    因为 hash 是构建期才知道的，写死一份就等于每次发版都要改这个文件。 */
 const SHELL = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];

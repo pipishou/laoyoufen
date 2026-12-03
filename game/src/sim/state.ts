@@ -168,9 +168,9 @@ export interface CustomerFlow {
   revenueToday: number;
   /** 最近一位顾客的满意度，HUD 用 */
   lastSatisfaction: number;
-  /** 最近一次「发现顾客喜好」的提示文案，HUD 读完即消费 */
+  /** 最近一次「发现顾客喜好」的提示文案；`main.ts` 的 `tickFeedback()` 读完即置空（批 JA′ 改对了注释） */
   lastLikeFound: string | null;
-  /** 最近一次「熟客回礼」的提示文案，HUD 读完即消费 */
+  /** 最近一次「熟客回礼」的提示文案；同一个 `tickFeedback()` 读完即置空（批 IB′ 证伪了「没人读」） */
   lastGift: string | null;
   /** 今天熟客回礼一共给了多少钱（批 HA′，解 P653；日结单要念出来） */
   giftTodayYuan?: number;
