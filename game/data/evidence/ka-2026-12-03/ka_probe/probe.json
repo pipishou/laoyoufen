@@ -1,0 +1,201 @@
+{
+  "batch": "KA'",
+  "case": "P678 单一出处 / P679 专属口吻进取句 / P680 宽匹配改正 / P681 池子配平 / P682 下限单一来源 / P683 探针只跑一次",
+  "results": [
+    {
+      "name": "kinds_module_exists",
+      "ok": true,
+      "detail": "game\\src\\data\\talk-kinds.ts 解析出 3 类：taste=味(11 词/2 反例) · wait=等(9 词/5 反例) · price=价(5 词/2 反例)"
+    },
+    {
+      "name": "floor_single_source",
+      "ok": true,
+      "detail": "`COMPLAIN_FLOOR = 3`（每类句数下限只此一份；测试与探针都读它）"
+    },
+    {
+      "name": "tests_read_kinds_module",
+      "ok": true,
+      "detail": "`talk.test.ts` 从 `../data/talk-kinds` 取词表，且不再自带 `const KINDS` 表"
+    },
+    {
+      "name": "probe_reads_kinds_module",
+      "ok": true,
+      "detail": "`jb_probe.py` 改成解析 `talk-kinds.ts`（不再自建正则表）"
+    },
+    {
+      "name": "complain_covers_three",
+      "ok": true,
+      "detail": "味 11 句（下限 3） · 等 5 句（下限 3） · 价 4 句（下限 3）"
+    },
+    {
+      "name": "pools_balanced",
+      "ok": true,
+      "detail": "六池 {'queue': 21, 'praise': 21, 'plain': 21, 'complain': 23, 'regular': 21, 'gift': 21} · 最大最小差 2 句（上限 2）· 合计 128 句（下限 128）"
+    },
+    {
+      "name": "negative_examples_spared",
+      "ok": true,
+      "detail": "夸人/体贴的四句都不算挑刺（张老板系贵客，次…=空 · 我唔赶时间，等得…=空 · 你啲咸鱼煎得香，…=空 · 我口味淡都食得，…=空）；真挑刺三句都认出来：腥=taste · 加价=price · 慢=wait"
+    },
+    {
+      "name": "voice_registered",
+      "ok": true,
+      "detail": "worker 2 句（都在池子里） · student 2 句（都在池子里）"
+    },
+    {
+      "name": "voice_rule_in_sim",
+      "ok": true,
+      "detail": "`sim/talk.ts` 的 `talkFor` 读 `VOICE_LINES` 并用 `:voice` 盐挑专属句"
+    },
+    {
+      "name": "single_vitest_run",
+      "ok": true,
+      "detail": "本探针只起 1 次 vitest（批 JB′ 是 2 次：talk.test.ts 与 talk-gift.test.ts 各起一次）· 本次读到 {'talk.test.ts': 14, 'talk-gift.test.ts': 4}"
+    },
+    {
+      "name": "talk_tests_green",
+      "ok": true,
+      "detail": "talk.test.ts 通过 14 例（下限 14）· talk-gift.test.ts 通过 4 例 · 失败 0 例"
+    },
+    {
+      "name": "kairo_note_present",
+      "ok": true,
+      "detail": "`data/talk.ts` 文件头仍写着开罗 `talk.txt` 244 行（取证出处）"
+    },
+    {
+      "name": "econ_untouched",
+      "ok": true,
+      "detail": "queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35 都在（只改台词与取句，不动经济）"
+    },
+    {
+      "name": "discriminative_kind",
+      "ok": true,
+      "detail": "删掉「价」的词表后：taste 11 句 · wait 5 句 · price 0 句 ⇒ 覆盖判据变红"
+    },
+    {
+      "name": "discriminative_floor",
+      "ok": true,
+      "detail": "把下限从 3 抬到 99 后，最多的那一类也只有 11 句 ⇒ 判据变红"
+    },
+    {
+      "name": "discriminative_voice",
+      "ok": true,
+      "detail": "抹掉 `VOICE_LINES` / `:voice` / `def.lines.includes` 后 ⇒ 取句判据变红"
+    }
+  ],
+  "summary": {
+    "total": 16,
+    "passed": 16
+  },
+  "measurement": {
+    "pools": {
+      "queue": 21,
+      "praise": 21,
+      "plain": 21,
+      "complain": 23,
+      "regular": 21,
+      "gift": 21
+    },
+    "spread": 2,
+    "total_lines": 128,
+    "complain_per_kind": {
+      "taste": 11,
+      "wait": 5,
+      "price": 4
+    },
+    "floor": 3,
+    "kinds": {
+      "taste": {
+        "label": "味",
+        "words": [
+          "腥",
+          "有啲淡",
+          "淡咗",
+          "寡",
+          "韧",
+          "煮过龙",
+          "煮得太软",
+          "冻咗",
+          "唔够热",
+          "一口渣",
+          "冇之前咁滑"
+        ],
+        "exempt": [
+          "咸鱼",
+          "口味淡都食得"
+        ]
+      },
+      "wait": {
+        "label": "等",
+        "words": [
+          "等咗",
+          "等到",
+          "等咁耐",
+          "等得耐",
+          "出碗太慢",
+          "出得咁慢",
+          "太慢",
+          "慢都要",
+          "迟"
+        ],
+        "exempt": [
+          "等得",
+          "唔赶",
+          "唔急",
+          "宁愿等",
+          "等阵都"
+        ]
+      },
+      "price": {
+        "label": "价",
+        "words": [
+          "贵",
+          "加价",
+          "几多钱",
+          "唔值",
+          "食唔起"
+        ],
+        "exempt": [
+          "贵客",
+          "富贵"
+        ]
+      }
+    },
+    "voice": {
+      "worker": 2,
+      "student": 2
+    },
+    "vitest": {
+      "runs": 1,
+      "per_file": {
+        "talk.test.ts": 14,
+        "talk-gift.test.ts": 4
+      },
+      "talk_min": 14
+    },
+    "discriminative": {
+      "kind_removed": {
+        "taste": 11,
+        "wait": 5,
+        "price": 0
+      },
+      "floor_99_max": 11,
+      "voice_stripped": true
+    },
+    "spared": {
+      "张老板系贵客，次次都带朋友来，我点会嫌贵。": [],
+      "我唔赶时间，等得，你慢慢煮就得。": [],
+      "你啲咸鱼煎得香，我买两条返去送饭。": [],
+      "我口味淡都食得，你唔使特登落重味。": []
+    },
+    "real": {
+      "腥": [
+        "taste"
+      ],
+      "加价": [
+        "price"
+      ],
+      "慢": []
+    }
+  }
+}

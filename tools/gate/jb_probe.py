@@ -13,7 +13,7 @@
 
 ## 判据 12 条（源码 10 + 判别力 2）
 
-  1 `complain_has_three_kinds`  味 / 等 / 价 各 ≥3 句（关键词表就写在下面 `KINDS`，不藏）
+  1 `complain_has_three_kinds`  味 / 等 / 价 各 ≥3 句（词表来自 `game/src/data/talk-kinds.ts`，批 KA′ 起唯一出处）
   2 `every_line_min_length`     `complain` 每句 ≥12 个汉字
   3 `no_duplicate_lines`        六个池子合并后无重复句
   4 `pool_grew`                 总句数 ≥90（改前 84）
@@ -51,12 +51,40 @@ os.makedirs(OUT, exist_ok=True)
 BALANCE = os.path.join(GAME, "src", "data", "balance.ts")
 MARKET_SIM = os.path.join(GAME, "src", "sim", "market.ts")
 
-# 三类抱怨各自的关键词（改这张表要同步 `game/src/sim/talk.test.ts` 的同名表）
-KINDS: dict[str, str] = {
-    "味": "腥|咸|淡|汤",
-    "等": "等|慢|迟",
-    "价": "贵|加价|几多钱",
-}
+# 三类抱怨的词表**不在本文件里**（批 KA′ 解 P678 / P682）：
+# 唯一出处是 `game/src/data/talk-kinds.ts`，这里用正则解析它 —— 改词表只改那一个文件。
+KINDS_TS = os.path.join(GAME, "src", "data", "talk-kinds.ts")
+
+
+def load_kinds() -> tuple[dict[str, dict[str, list[str]]], int]:
+    """→ ({kind: {"label", "words": [...], "exempt": [...]}}, floor)。"""
+    src = open(KINDS_TS, "r", encoding="utf-8").read()
+    kinds: dict[str, dict[str, list[str]]] = {}
+    marks = [(m.group(1), m.start()) for m in re.finditer(r'id:\s*"([a-z]+)"', src)]
+    for i, (kid, start) in enumerate(marks):
+        end = marks[i + 1][1] if i + 1 < len(marks) else len(src)
+        block = src[start:end]
+        label = re.search(r'label:\s*"([^"]*)"', block)
+        words = re.search(r"words:\s*\[(.*?)\]", block, re.S)
+        exempt = re.search(r"exempt:\s*\[(.*?)\]", block, re.S)
+        kinds[kid] = {
+            "label": label.group(1) if label else "",
+            "words": re.findall(r'"((?:[^"\\]|\\.)*)"', words.group(1)) if words else [],
+            "exempt": re.findall(r'"((?:[^"\\]|\\.)*)"', exempt.group(1)) if exempt else [],
+        }
+    floor = re.search(r"COMPLAIN_FLOOR\s*=\s*(\d+)", src)
+    return kinds, int(floor.group(1)) if floor else 0
+
+
+KINDS, COMPLAIN_FLOOR = load_kinds()
+
+
+def kind_hit(line: str, kid: str) -> bool:
+    """与被测代码同构：命中词、且不命中反例，才算这一类。"""
+    defn = KINDS[kid]
+    if not any(w in line for w in defn["words"]):
+        return False
+    return not any(w in line for w in defn["exempt"])
 
 POOL_BEFORE = 84
 COMPLAIN_BEFORE = 14
@@ -166,12 +194,12 @@ def eval_rules(pools: dict[str, list[str]], marks: dict[str, str]) -> dict[str, 
     complain = pools.get("complain", [])
 
     per_kind = {}
-    for kind, pat in KINDS.items():
-        hits = [ln for ln in complain if re.search(pat, ln)]
-        per_kind[kind] = hits
+    for kid in KINDS:
+        hits = [ln for ln in complain if kind_hit(ln, kid)]
+        per_kind[kid] = hits
     out["complain_has_three_kinds"] = (
-        all(len(v) >= 3 for v in per_kind.values()),
-        " · ".join(f"{k} {len(v)} 句" for k, v in per_kind.items()),
+        all(len(v) >= COMPLAIN_FLOOR for v in per_kind.values()),
+        " · ".join(f"{KINDS[k]['label']} {len(v)} 句" for k, v in per_kind.items()) + f"（下限 {COMPLAIN_FLOOR}，词表来自 talk-kinds.ts）",
     )
 
     short = [(cjk_len(ln), ln) for ln in complain if cjk_len(ln) < 12]
@@ -204,10 +232,10 @@ def eval_rules(pools: dict[str, list[str]], marks: dict[str, str]) -> dict[str, 
     return out
 
 
-def run_vitest(rel: str) -> tuple[bool, int, str]:
-    """跑一个测试文件，返回（是否 0 退出、通过的用例数、摘要）。"""
+def run_vitest_many(rels: list[str]) -> tuple[dict[str, int], bool, str]:
+    """**一次** vitest 跑多个测试文件（批 KA′ 解 P683：原来每个文件起一次，冷启动要等两遍）。"""
     proc = subprocess.run(
-        ["npx", "vitest", "run", rel],
+        ["npx", "vitest", "run", *rels],
         cwd=GAME,
         capture_output=True,
         text=True,
@@ -217,11 +245,15 @@ def run_vitest(rel: str) -> tuple[bool, int, str]:
         timeout=600,
     )
     out = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    m = re.search(r"Tests\s+(\d+)\s+passed", out)
-    passed = int(m.group(1)) if m else 0
+    per_file = {
+        os.path.basename(name): int(n)
+        for name, n in re.findall(r"[✓√]\s+(src/[\w./-]+\.test\.ts)\s+\((\d+) tests?\)", out)
+    }
     failed = re.search(r"Tests\s+(\d+)\s+failed", out)
-    detail = f"{rel}：通过 {passed} 例" + (f"、失败 {failed.group(1)} 例" if failed else "")
-    return (proc.returncode == 0 and passed > 0, passed, detail)
+    detail = " · ".join(f"{k} 通过 {v} 例" for k, v in per_file.items()) + f"（一次 vitest 跑 {len(rels)} 个文件）" + (
+        f"、失败 {failed.group(1)} 例" if failed else ""
+    )
+    return per_file, (proc.returncode == 0 and bool(per_file) and not failed), detail
 
 
 def main() -> int:
@@ -243,18 +275,27 @@ def main() -> int:
     # 6 取句逻辑逐字符没动
     kind_now = extract_fn(sim_src, "talkKindOf")
     for_now = extract_fn(sim_src, "talkFor")
+    # 批 KA′（P679）：`talkFor` 合法地多了「专属口吻优先」的前半段 —— 逐字符基线到此为止。
+    # 现在守两件事：`talkKindOf` 一个字都没动；`talkFor` 仍保留整池兜底那一行（不然专属句会顶掉所有人）。
+    keeps_fallback = "def.lines[hash(key) % def.lines.length]" in for_now
     ok(
         "no_logic_touched",
-        kind_now == BASE_KIND and for_now == BASE_FOR,
-        f"talkKindOf {'一致' if kind_now == BASE_KIND else '变了'}（{len(kind_now)} 字符）· "
-        f"talkFor {'一致' if for_now == BASE_FOR else '变了'}（{len(for_now)} 字符）",
+        kind_now == BASE_KIND and keeps_fallback,
+        f"talkKindOf {'逐字符一致' if kind_now == BASE_KIND else '变了'}（{len(kind_now)} 字符）· "
+        f"talkFor 整池兜底那一行{'还在' if keeps_fallback else '被删了'}（{len(for_now)} 字符，批 KA′ 起允许加专属口吻分支）",
     )
 
     # 7 / 8 两个单测文件
-    talk_ok, talk_n, talk_detail = run_vitest("src/sim/talk.test.ts")
-    ok("tests_green", talk_ok and talk_n >= TALK_TESTS_BASELINE, talk_detail + f"（基线 {TALK_TESTS_BASELINE}）")
+    per_file, both_ok, detail_all = run_vitest_many(["src/sim/talk.test.ts", "src/sim/talk-gift.test.ts"])
+    talk_n = per_file.get("talk.test.ts", 0)
+    gift_n = per_file.get("talk-gift.test.ts", 0)
+    ok(
+        "tests_green",
+        both_ok and talk_n >= TALK_TESTS_BASELINE,
+        detail_all + f"（基线 {TALK_TESTS_BASELINE}；一次 vitest 跑两个文件，P683）",
+    )
 
-    gift_ok, gift_n, gift_detail = run_vitest("src/sim/talk-gift.test.ts")
+    gift_ok, gift_detail = both_ok, detail_all
     keeps_assert = "missed: []" in read(os.path.join(GAME, "src", "sim", "talk-gift.test.ts"))
     ok(
         "gift_still_reachable",
@@ -283,7 +324,7 @@ def main() -> int:
 
     # 11 判别力：把「价」全删（内存里）
     mut = {k: list(v) for k, v in pools.items()}
-    mut["complain"] = [ln for ln in mut["complain"] if not re.search(KINDS["价"], ln)]
+    mut["complain"] = [ln for ln in mut["complain"] if not kind_hit(ln, "price")]
     mut_rules = eval_rules(mut, marks)
     red_kind = not mut_rules["complain_has_three_kinds"][0]
     ok(
@@ -323,7 +364,7 @@ def main() -> int:
                 "pool_after": {
                     "total": sum(len(v) for v in pools.values()),
                     "complain": len(complain_after),
-                    "per_kind": {k: len([ln for ln in complain_after if re.search(p, ln)]) for k, p in KINDS.items()},
+                    "per_kind": {k: len([ln for ln in complain_after if kind_hit(ln, k)]) for k in KINDS},
                 },
                 "marked": {k: [ln for ln in complain_after if marks.get(ln) == k] for k in ("worker", "student")},
                 "discriminative": {

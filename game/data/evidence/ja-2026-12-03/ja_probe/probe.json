@@ -10,7 +10,7 @@
     {
       "name": "dist_sw_stamped",
       "ok": true,
-      "detail": "`dist/sw.js`：占位符剩 0 处 · BUILD=e6b3b070b1"
+      "detail": "`dist/sw.js`：占位符剩 0 处 · BUILD=2cb83df802"
     },
     {
       "name": "cache_name_versioned",
@@ -20,7 +20,7 @@
     {
       "name": "id_matches_dist",
       "ok": true,
-      "detail": "产物指纹 'e6b3b070b1' 对得上按 `dist/` 复算的 'e6b3b070b1'（算法写在 `scripts/stamp-sw.mjs`，探针复刻一份）"
+      "detail": "产物指纹 '2cb83df802' 对得上按 `dist/` 复算的 '2cb83df802'（算法写在 `scripts/stamp-sw.mjs`，探针复刻一份）"
     },
     {
       "name": "stamp_wired_into_build",
@@ -50,7 +50,7 @@
     {
       "name": "cache_key_has_build_id",
       "ok": true,
-      "detail": "运行时缓存键 ['laoyoufen-e6b3b070b1']（要求含 `laoyoufen-<指纹>`、不含 `laoyoufen-v1`）"
+      "detail": "运行时缓存键 ['laoyoufen-2cb83df802']（要求含 `laoyoufen-<指纹>`、不含 `laoyoufen-v1`）"
     },
     {
       "name": "offline_reload_boots_latest_css",
@@ -60,12 +60,12 @@
     {
       "name": "offline_reload_boots_latest_js",
       "ok": true,
-      "detail": "断网重载拿到的 JS = 'index-sbDk-iLn.js'，当前 dist 的是 'index-sbDk-iLn.js'"
+      "detail": "断网重载拿到的 JS = 'index-BBtE-FCM.js'，当前 dist 的是 'index-BBtE-FCM.js'"
     },
     {
       "name": "offline_reload_still_boots",
       "ok": true,
-      "detail": "断网重载后页面有 743 个字的文本（要求 ≥100，证明真起了而不是错误页）"
+      "detail": "断网重载后页面有 779 个字的文本（要求 ≥100，证明真起了而不是错误页）"
     },
     {
       "name": "cached_shell_is_current_build",
@@ -90,7 +90,7 @@
     {
       "name": "discriminative_id_mismatch",
       "ok": true,
-      "detail": "伪造一个指纹 '0000000000' ⇒ 与 `dist/` 复算的 'e6b3b070b1' 不同（`id_matches_dist` 会红）"
+      "detail": "伪造一个指纹 '0000000000' ⇒ 与 `dist/` 复算的 '2cb83df802' 不同（`id_matches_dist` 会红）"
     },
     {
       "name": "no_econ_touch",
@@ -103,32 +103,32 @@
     "passed": 19
   },
   "build": {
-    "id": "e6b3b070b1",
-    "want": "e6b3b070b1",
+    "id": "2cb83df802",
+    "want": "2cb83df802",
     "css": "index-RSEdoCiA.css",
-    "js": "index-sbDk-iLn.js"
+    "js": "index-BBtE-FCM.js"
   },
   "runtime": {
     "online": {
       "regs": 1,
       "script": "http://localhost:4246/sw.js",
       "keys": [
-        "laoyoufen-e6b3b070b1"
+        "laoyoufen-2cb83df802"
       ],
       "css": "index-RSEdoCiA.css",
-      "js": "index-sbDk-iLn.js",
-      "text": 745
+      "js": "index-BBtE-FCM.js",
+      "text": 774
     },
     "offline": {
       "regs": 1,
       "script": "http://localhost:4246/sw.js",
       "keys": [
-        "laoyoufen-e6b3b070b1"
+        "laoyoufen-2cb83df802"
       ],
       "css": "index-RSEdoCiA.css",
-      "js": "index-sbDk-iLn.js",
-      "text": 743
+      "js": "index-BBtE-FCM.js",
+      "text": 779
     },
-    "shellHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>老友粉店</title>\n<!-- 空 favicon：否则浏览器每次加载都 404 一次，把「控制台零 error」这条验收搅浑 -->\n<link rel=\"icon\" href=\"data:,\">\n\n<!-- 装到手机主屏（P550）。为什么是这几个：\n     1. manifest.json 用 .json 后缀而不是 .webmanifest —— nginx 的 mime.types 里\n        没有 application/manifest+json 映射，.json 走 application/json 是自古就有的，\n        不用碰服务器配置（deploy/nginx-laoyoufen.conf）。\n     2. display: \"fullscreen\" 一份值喂两端 —— Android 拿零 chrome；iOS 不实现\n        fullscreen，按回退链自动落 standalone，同样没有地址栏。\n     3. apple-mobile-web-app-status-bar-style=black-translucent 是 iOS 上「拿到满高\n        视口」的唯一开关，缺它顶部会空出 62px 的状态栏。\n     4. mobile-web-app-capable 与 apple-mobile-web-app-capable 两个都写：\n        iOS 到 2026 仍只认 apple- 前缀那个。\n     5. 图标：iOS 只认 PNG、完全忽略 SVG；192/512 两张 any + 一张 512 maskable。 -->\n<link rel=\"manifest\" href=\"./manifest.json\">\n<meta name=\"theme-color\" content=\"#2f2118\">\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n<meta name=\"apple-mobile-web-app-title\" content=\"老友粉店\">\n<link rel=\"apple-touch-icon\" href=\"./icons/icon-192.png\">\n  <script type=\"module\" crossorigin src=\"./assets/index-sbDk-iLn.js\"></script>\n  <link rel=\"stylesheet\" crossorigin href=\"./assets/index-RSEdoCiA.css\">\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"game\"></div>\n  <div id=\"hud\"></div>\n</div>\n</body>\n</html>\n"
+    "shellHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>老友粉店</title>\n<!-- 空 favicon：否则浏览器每次加载都 404 一次，把「控制台零 error」这条验收搅浑 -->\n<link rel=\"icon\" href=\"data:,\">\n\n<!-- 装到手机主屏（P550）。为什么是这几个：\n     1. manifest.json 用 .json 后缀而不是 .webmanifest —— nginx 的 mime.types 里\n        没有 application/manifest+json 映射，.json 走 application/json 是自古就有的，\n        不用碰服务器配置（deploy/nginx-laoyoufen.conf）。\n     2. display: \"fullscreen\" 一份值喂两端 —— Android 拿零 chrome；iOS 不实现\n        fullscreen，按回退链自动落 standalone，同样没有地址栏。\n     3. apple-mobile-web-app-status-bar-style=black-translucent 是 iOS 上「拿到满高\n        视口」的唯一开关，缺它顶部会空出 62px 的状态栏。\n     4. mobile-web-app-capable 与 apple-mobile-web-app-capable 两个都写：\n        iOS 到 2026 仍只认 apple- 前缀那个。\n     5. 图标：iOS 只认 PNG、完全忽略 SVG；192/512 两张 any + 一张 512 maskable。 -->\n<link rel=\"manifest\" href=\"./manifest.json\">\n<meta name=\"theme-color\" content=\"#2f2118\">\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n<meta name=\"apple-mobile-web-app-title\" content=\"老友粉店\">\n<link rel=\"apple-touch-icon\" href=\"./icons/icon-192.png\">\n  <script type=\"module\" crossorigin src=\"./assets/index-BBtE-FCM.js\"></script>\n  <link rel=\"stylesheet\" crossorigin href=\"./assets/index-RSEdoCiA.css\">\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"game\"></div>\n  <div id=\"hud\"></div>\n</div>\n</body>\n</html>\n"
   }
 }

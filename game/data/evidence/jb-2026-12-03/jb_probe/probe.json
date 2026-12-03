@@ -5,7 +5,7 @@
     {
       "name": "complain_has_three_kinds",
       "ok": true,
-      "detail": "味 4 句 · 等 6 句 · 价 4 句"
+      "detail": "味 11 句 · 等 5 句 · 价 4 句（下限 3，词表来自 talk-kinds.ts）"
     },
     {
       "name": "every_line_min_length",
@@ -15,12 +15,12 @@
     {
       "name": "no_duplicate_lines",
       "ok": true,
-      "detail": "六个池子合并 93 句、去重后 93 句"
+      "detail": "六个池子合并 128 句、去重后 128 句"
     },
     {
       "name": "pool_grew",
       "ok": true,
-      "detail": "总 93 句（改前 84）· complain 23 句（改前 14）"
+      "detail": "总 128 句（改前 84）· complain 23 句（改前 14）"
     },
     {
       "name": "archetype_flavored",
@@ -30,17 +30,17 @@
     {
       "name": "no_logic_touched",
       "ok": true,
-      "detail": "talkKindOf 一致（328 字符）· talkFor 一致（360 字符）"
+      "detail": "talkKindOf 逐字符一致（328 字符）· talkFor 整池兜底那一行还在（630 字符，批 KA′ 起允许加专属口吻分支）"
     },
     {
       "name": "tests_green",
       "ok": true,
-      "detail": "src/sim/talk.test.ts：通过 9 例（基线 8）"
+      "detail": "talk.test.ts 通过 14 例 · talk-gift.test.ts 通过 4 例（一次 vitest 跑 2 个文件）（基线 8；一次 vitest 跑两个文件，P683）"
     },
     {
       "name": "gift_still_reachable",
       "ok": true,
-      "detail": "src/sim/talk-gift.test.ts：通过 4 例· 全可达断言还在"
+      "detail": "talk.test.ts 通过 14 例 · talk-gift.test.ts 通过 4 例（一次 vitest 跑 2 个文件）· 全可达断言还在"
     },
     {
       "name": "kairo_note_present",
@@ -55,7 +55,7 @@
     {
       "name": "discriminative_kind",
       "ok": true,
-      "detail": "删掉「价」那一类后：味 4 句 · 等 6 句 · 价 0 句 ⇒ 判据 1 变红"
+      "detail": "删掉「价」那一类后：味 11 句 · 等 5 句 · 价 0 句（下限 3，词表来自 talk-kinds.ts） ⇒ 判据 1 变红"
     },
     {
       "name": "discriminative_dup",
@@ -73,12 +73,12 @@
       "complain": 14
     },
     "pool_after": {
-      "total": 93,
+      "total": 128,
       "complain": 23,
       "per_kind": {
-        "味": 4,
-        "等": 6,
-        "价": 4
+        "taste": 11,
+        "wait": 5,
+        "price": 4
       }
     },
     "marked": {
@@ -92,7 +92,7 @@
       ]
     },
     "discriminative": {
-      "kind_removed": "味 4 句 · 等 6 句 · 价 0 句",
+      "kind_removed": "味 11 句 · 等 5 句 · 价 0 句（下限 3，词表来自 talk-kinds.ts）",
       "dup_added": "重复：我唔系想讲你，不过今日个汤真系寡"
     }
   }

@@ -4,7 +4,7 @@
  * 不消耗 `state.rng` —— 同一局读档回来，同一个人说的还是同一句。
  */
 
-import { TALKS, talkById, type TalkDef, type TalkKind } from "../data/talk";
+import { TALKS, talkById, VOICE_LINES, type TalkDef, type TalkKind } from "../data/talk";
 import type { GameState, QueueCustomer } from "./state";
 
 function hash(s: string): number {
@@ -27,10 +27,23 @@ export function talkKindOf(state: GameState, c: QueueCustomer): TalkKind {
   return "plain";
 }
 
+/**
+ * 取一句：按处境选场面，再按哈希选句。
+ *
+ * 批 KA′（解 P679）：先看这位客人有没有**自己的那句**（`VOICE_LINES`，登记在 `data/talk.ts`）。
+ * 有的话，1/3 的机会优先说它 —— 键里多一段 `:voice`，仍然是同一个确定性哈希，不碰 `state.rng`。
+ * 为什么不是「每次都优先」：工地大哥三句话不离搬砖，会把人设变成单句复读；
+ * 1/3 让身份听得出来，又留 2/3 说整池通用的（这也是开罗那种「同一个人有多种口气」的做法）。
+ */
 export function talkFor(state: GameState, c: QueueCustomer): { def: TalkDef; text: string } {
   const kind = talkKindOf(state, c);
   const def = talkById(kind) ?? TALKS[0]!;
   const key = `${state.playerId}:${c.archetypeId}:${c.id}:${state.month}:${state.day}`;
+  const voice = (VOICE_LINES[c.archetypeId] ?? []).filter((ln) => def.lines.includes(ln));
+  if (voice.length > 0 && hash(`${key}:voice`) % 3 === 0) {
+    const picked = voice[hash(`${key}:voice:pick`) % voice.length] ?? voice[0]!;
+    return { def, text: picked };
+  }
   const text = def.lines[hash(key) % def.lines.length] ?? def.lines[0]!;
   return { def, text };
 }
