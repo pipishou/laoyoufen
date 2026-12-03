@@ -1,0 +1,87 @@
+{
+  "url": "http://localhost:4247/",
+  "checks": {
+    "consumer_in_main": {
+      "ok": true,
+      "note": "main.ts 的 tickFeedback 里「念一句 + 清空」在同一段（P657/P658 早就实现）"
+    },
+    "consumer_line_recorded": {
+      "ok": true,
+      "note": "消费段在 main.ts 第 900 行（源码去掉注释后的行号，供文档引用）"
+    },
+    "no_second_consumer": {
+      "ok": true,
+      "note": "hud.ts 里没有 lastGift —— 本批没有加第二个消费者"
+    },
+    "merge_rule_in_source": {
+      "ok": true,
+      "note": "customer.ts 里有「未念走就并成一条、60 字封顶」"
+    },
+    "customer_writes_amount": {
+      "ok": true,
+      "note": "customer.ts 拼的是「名字回礼：+N 元」"
+    },
+    "no_econ_touch": {
+      "ok": true,
+      "note": "queueMax: 12=在 · patienceScale: 1.5=在 · MARKET_CHANCE = 0.34=在 · MARKET_CAP = 0.35=在"
+    },
+    "only_own_files": {
+      "ok": true,
+      "note": "改动 3 项，全在白名单"
+    },
+    "sw_cleared": {
+      "ok": true,
+      "note": "摘完 SW 还剩 0 个注册（不清会跑旧包，读数不可信）"
+    },
+    "phase_prep_before_open": {
+      "ok": true,
+      "note": "开张前 phase=prep（时钟不走）"
+    },
+    "discriminative_no_tick_no_readout": {
+      "ok": true,
+      "note": "打烊前注入 2.4 秒：toast 0 条、字段仍是 '老陈回礼：+22 元' ⇒ 读点由 tick 驱动，不是别处画的"
+    },
+    "game_running": {
+      "ok": true,
+      "note": "phase=open"
+    },
+    "readout_appears_during_day": {
+      "ok": true,
+      "note": "#toasts 里念到「老陈回礼：+22 元」"
+    },
+    "readout_clears": {
+      "ok": true,
+      "note": "念完 flow.lastGift = None"
+    },
+    "readout_once": {
+      "ok": true,
+      "note": "再过 2.4 秒：1 → 0 条（同一句不重复念）"
+    },
+    "no_modal": {
+      "ok": true,
+      "note": "可见 .modal = 0"
+    },
+    "focus_kept": {
+      "ok": true,
+      "note": "activeElement = BODY"
+    },
+    "clock_not_paused": {
+      "ok": true,
+      "note": "minuteOfDay 4 → 5（回礼不暂停时钟）"
+    },
+    "merge_text_one_toast": {
+      "ok": true,
+      "note": "一条 toast 里同时有 +22 与 +18：老陈回礼：+22 元；阿珍回礼：+18 元"
+    },
+    "old_save_ok": {
+      "ok": true,
+      "note": "老档 reload 后 flow.lastGift = None"
+    },
+    "no_pageerror": {
+      "ok": true,
+      "note": "全程 0 条 pageerror"
+    }
+  },
+  "ok": 20,
+  "total": 20
+}
