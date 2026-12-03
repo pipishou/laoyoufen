@@ -38,7 +38,7 @@
     "discriminative_note_without_now": "lean 还原=auto；原文=True；删掉「系统现在是「关」。」后=False（应为 False，剩 54 字）；重开还原=True",
     "discriminative_dismiss_shrunk": "压到 20px 后高度 13（原 44）；判据 True → False；撤掉注入后 44",
     "discriminative_ring_same_color": "正常 15.27:1；注入同色环后 1:1（应 <3.0）；撤销后 15.27:1",
-    "sw_cleared": "注册数 0，缓存 []（清完再量，免得量到旧壳）",
+    "sw_cleared": "注册数 1，缓存 ['laoyoufen-7a95264af7']（清完再量，免得量到旧壳）",
     "no_pageerror": "pageerror 0 条：[]"
   },
   "pageerrors": []

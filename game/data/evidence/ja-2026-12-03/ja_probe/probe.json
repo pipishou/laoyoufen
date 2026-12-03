@@ -65,7 +65,7 @@
     {
       "name": "offline_reload_still_boots",
       "ok": true,
-      "detail": "断网重载后页面有 779 个字的文本（要求 ≥100，证明真起了而不是错误页）"
+      "detail": "断网重载后页面有 745 个字的文本（要求 ≥100，证明真起了而不是错误页）"
     },
     {
       "name": "cached_shell_is_current_build",
@@ -117,7 +117,7 @@
       ],
       "css": "index-RSEdoCiA.css",
       "js": "index-BBtE-FCM.js",
-      "text": 774
+      "text": 741
     },
     "offline": {
       "regs": 1,
@@ -127,7 +127,7 @@
       ],
       "css": "index-RSEdoCiA.css",
       "js": "index-BBtE-FCM.js",
-      "text": 779
+      "text": 745
     },
     "shellHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>老友粉店</title>\n<!-- 空 favicon：否则浏览器每次加载都 404 一次，把「控制台零 error」这条验收搅浑 -->\n<link rel=\"icon\" href=\"data:,\">\n\n<!-- 装到手机主屏（P550）。为什么是这几个：\n     1. manifest.json 用 .json 后缀而不是 .webmanifest —— nginx 的 mime.types 里\n        没有 application/manifest+json 映射，.json 走 application/json 是自古就有的，\n        不用碰服务器配置（deploy/nginx-laoyoufen.conf）。\n     2. display: \"fullscreen\" 一份值喂两端 —— Android 拿零 chrome；iOS 不实现\n        fullscreen，按回退链自动落 standalone，同样没有地址栏。\n     3. apple-mobile-web-app-status-bar-style=black-translucent 是 iOS 上「拿到满高\n        视口」的唯一开关，缺它顶部会空出 62px 的状态栏。\n     4. mobile-web-app-capable 与 apple-mobile-web-app-capable 两个都写：\n        iOS 到 2026 仍只认 apple- 前缀那个。\n     5. 图标：iOS 只认 PNG、完全忽略 SVG；192/512 两张 any + 一张 512 maskable。 -->\n<link rel=\"manifest\" href=\"./manifest.json\">\n<meta name=\"theme-color\" content=\"#2f2118\">\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n<meta name=\"apple-mobile-web-app-title\" content=\"老友粉店\">\n<link rel=\"apple-touch-icon\" href=\"./icons/icon-192.png\">\n  <script type=\"module\" crossorigin src=\"./assets/index-BBtE-FCM.js\"></script>\n  <link rel=\"stylesheet\" crossorigin href=\"./assets/index-RSEdoCiA.css\">\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"game\"></div>\n  <div id=\"hud\"></div>\n</div>\n</body>\n</html>\n"
   }
