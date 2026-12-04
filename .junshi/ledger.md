@@ -2180,3 +2180,19 @@ GAP 四轮第四节 B 条只剩这一半。BB′ 让玩家能「花钱把坏事�
 - **量尺与脚本踩的三个坑**：① 替身日志经 PowerShell `>` 变成 **UTF-16LE** 且带 ANSI，正则前必须解码 + 剥 `\[[0-9;]*[A-Za-z]`；② 改文件的实验脚本要能自动还原，`customer.ts` 是 CRLF，插入的 LF 片段会让文件在还原后仍显示 `M`（`git diff` 却是空）⇒ 最后必须 `git checkout -- ` 复核；③ 初版量尺正则把 `lines` 截错，读数一直是改前那组 ⇒ 先验证尺子能复现改前数字。
 - **文档/记账**：`docs/ACCEPTANCE.md` 的 P648 改判成「决策已做（2026-12-04）+ 四条依据 + 配套 P722」，顺手把两行写坏的四列（站级门 / 线上逐字节）修成两列，新增 `## 五·五十五、P648 决策地图` 六条经验 + 新缺口 **P720 / P721 / P722**（1016 行 / 317,550 B、CRLF、无 BOM）。
 - **本批没有改一行产品代码**（`unlocks.ts` 与 `customer.ts` 都已 `git checkout --` 复核回 HEAD，`git status` 只剩新增文档）。
+### 行 195 · 2026-12-04 · 主窗单批第二十一批：不用段位就能扩建（NA′）
+
+- **解 P722**（上一批 P648 决策地图的配套）：把「免段位两档扩建」指给玩家看。三处**只改说法与标签**，一行经济数值都没动。
+- **病灶**：`game/src/ui/panels/shop.ts` 的 `需第 N 段` 只在有门槛时才渲染 ⇒ 免段位那两档一枚标签都没有，玩家把「什么都没写」读成「一样要看段位」；打烊单说完「走了 20 位：18 位是门口站满了没进来。」之后**没有下一步**。
+- **改动 1** `game/src/sim/expansion.ts`：新增 `gradeFreeExpansions()`（只认 `minGrade === 0`）与 `nextGradeFreeExpansion(state)`（买完两档返回 `null` ⇒ 打烊单该闭嘴时闭嘴）；注释里写清开罗 `storeequip.txt` 的柜台位是拿钱买的。
+- **改动 2** `game/src/ui/panels/shop.ts`：`const freeTag = def.minGrade === 0 ? '<span class="tag2" data-exp-free-tag>不用段位</span>' : ""`，**下一档那行与「先买上面那一步」那几行都贴**（第二档在第 1 步没买前是 locked 行，只贴下一档永远看不见）；店面段开头补「前两步不看段位，钱够就能动工 —— 后巷要第 3 段、二楼要第 6 段」+ `data-exp-free`。
+- **改动 3** `game/src/ui/dayNote.ts` + `hud.ts`：`expandHintOf(state)` + `expandClause(expand)`，文案「 店铺页的「打通隔墙，多摆两张桌」不用段位，¥12,000 就能动工 —— 座位 +2。」**只挂在「主因是队满」那一支**（看价牌 / 等不及答的是别的问题）；`hud.ts` 调用改成 `dayNoteOf(rep, score.margin, undefined, expandHintOf(s))`。
+- **测试**：新建 `game/src/sim/expansion-free.test.ts` 7 例；`game/src/ui/dayNote.test.ts` 20 → **25 例**（含「行情与扩建同场：先说行情后说下一步」）。踩坑：传 `null` 会**跳过默认参数**（默认只在 `undefined` 时生效），行情那条断言改成显式 `marketHintOf("marketRush", null)`。
+- **判据** `tools/gate/na_probe.py` **14/14**：源码 7（出口只认 `minGrade === 0` / 标签贴两处 / 店面段开头有那句话 / 日注三段文案 / **这句只挂队满那一支**（其余支 0 处）/ 玩家可见文案 0 处别的作品名 / `hud.ts` 真递进去）+ 行为 3（25 例 / 7 例 / 数据表免段位的正好 hall·kitchen 而后巷 3 段、二楼 6 段）+ 判别力 3（放宽过滤 / 写反条件 / 摘掉那句，实测都红）+ 经济四常量。
+- **探针自己错三次**（首跑 11/14）：① `filter\([^)]*minGrade\s*===\s*0` 被函数体的 `(def)` 截断 ⇒ 改成先截函数体；② 数 `${freeTag}` 只有 1（下一档那行写 `: freeTag}` 不带 `$`）⇒ 分别查两种写法；③ `no_brand_in_copy` 把 `devNote("开罗：" + …)` 判越界 ⇒ 先剥 `devNote(...)`。
+- **验收**：`tsc 0`；vitest **130 文件 1322 用例**（80.18 s）；`copy_gate ok`；`framediff` 首跑 **shop 三张红**（店面段文字变高 18–21 px）⇒ `--only shop --save-baseline`（旧基准备份 `baseline.prev.20261204111405`）后 **18 张全 0 px**；`eye_gate --slug na-2026-12-04` **871·421·794·1255·1371** 色 / stamp 203 / 真红 0；`ai_gate` exit 0（跑完重跑 `npm run -s build`，产物名与指纹不变）；`playthrough` **9/9**（`fps min 32.0 / avg 59.8`、采样 2318、堆 0.0、第 37 天）；`debug_exit 4/4`（1,802,300 B）；`audit_counts` 96/96；`audit_pixel` 62/58/50。
+- **四种子逐位不变**：144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065；均值 ¥134,440 · 247.1 碗 · 30.5% · ¥477,784（`econ_untouched` 是第二道保险）。
+- **构建**：`dist/assets/index-DQ4rG8jH.js` **1,802,300 B**（gzip 547.20）+ `index-DojF8F86.css` 77,051 B + `sw.js` 4,477 B + `manifest.json` 991 B，`[stamp-sw] build id = 6693866885`。
+- **开罗依据**：`storeequip.txt` 柜台位 4-Spot 免费 / 6-Spot ¥700 / 8-Spot ¥1,750 / 12-Spot ¥7,800，灶 1-Burner ¥250 —— 产能拿钱买、不看排名；`rank.txt` 17 条里 `Ramen Hall Expansion` 反复给 7 次 = 小步反复给。本批照这个做：**不提前解锁打包（开罗没有这回事），把「拿钱买座」说到眼前**。
+- **新缺口**：**P723**（打烊单只认免段位的下一档，后巷/二楼到段位也不点名）/ **P724**（那句不说「还差多少」，现金 ¥3,000 时像在催）/ **P725**（肯定式与否定式标签混排）/ **P726**（第 3、4 步不写还差多少钱）。四条都是同一处文案，下一批一起收。
+- **文档**：新建 `docs/不用段位就能扩建NA′-2026-12-04.md`（九节：缺口原文 / 开罗取证表 / 三处改动逐字 / 14 条判据表含探针自错三处 / 验收全表 / 新缺口 / 复现命令 / 玩家看到什么 / 给老板一句话）。

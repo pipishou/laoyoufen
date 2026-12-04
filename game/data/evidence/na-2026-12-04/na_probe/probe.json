@@ -1,0 +1,78 @@
+{
+ "batch": "NA'",
+ "slug": "na-2026-12-04",
+ "passed": 14,
+ "total": 14,
+ "items": [
+  {
+   "name": "free_helper_exists",
+   "ok": true,
+   "detail": "gradeFreeExpansions=True nextGradeFreeExpansion=True body含minGrade===0=True next(def.minGrade===0)=True"
+  },
+  {
+   "name": "panel_shows_free_tag",
+   "ok": true,
+   "detail": "条件受 minGrade===0 控制=True · 下一档行=True · 后几步行=True"
+  },
+  {
+   "name": "panel_shows_summary",
+   "ok": true,
+   "detail": "带 data-exp-free=True · 写明「前两步不看段位」=True"
+  },
+  {
+   "name": "day_note_has_clause",
+   "ok": true,
+   "detail": "expandClause=True 不用段位=True 就能动工=True 座位+=True"
+  },
+  {
+   "name": "clause_only_for_queue",
+   "ok": true,
+   "detail": "队满那支挂上了=True · 挂到别支上 0 处"
+  },
+  {
+   "name": "no_brand_in_copy",
+   "ok": true,
+   "detail": "shop.ts：命中 0 处 ／ dayNote.ts：命中 0 处"
+  },
+  {
+   "name": "hud_passes_expand_hint",
+   "ok": true,
+   "detail": "hud 调用：有"
+  },
+  {
+   "name": "day_note_tests_green",
+   "ok": true,
+   "detail": "src/ui/dayNote.test.ts：25 例（下限 25）"
+  },
+  {
+   "name": "expansion_tests_green",
+   "ok": true,
+   "detail": "src/sim/expansion-free.test.ts：7 例（下限 7）"
+  },
+  {
+   "name": "table_has_two_free",
+   "ok": true,
+   "detail": "minGrade 表=backyard:3, hall:0, kitchen:0, upstairs:6 · 免段位=hall/kitchen"
+  },
+  {
+   "name": "discriminative_filter",
+   "ok": true,
+   "detail": "把过滤条件放宽成「全都要」⇒ 判据 1 红"
+  },
+  {
+   "name": "discriminative_tag",
+   "ok": true,
+   "detail": "把标签条件写反 ⇒ 判据 2 红"
+  },
+  {
+   "name": "discriminative_wiring",
+   "ok": true,
+   "detail": "把这句从句尾摘掉 ⇒ 判据 5 红"
+  },
+  {
+   "name": "econ_untouched",
+   "ok": true,
+   "detail": "原样 4/4"
+  }
+ ]
+}

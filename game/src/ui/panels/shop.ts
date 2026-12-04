@@ -180,6 +180,9 @@ export function shopHtml(s: GameState, branchPick: string): string {
         const done = idx < expLv;
         const isNext = idx === expLv;
         const lockText = def.minGrade > 0 ? `需第 ${def.minGrade} 段` : "";
+        // 批 NA′（解 P722）：免段位那两档原来一枚标签都没有 ——
+        // 「需第 N 段」只在有门槛时出现，玩家把「什么都没写」读成「一样要看段位」。
+        const freeTag = def.minGrade === 0 ? `<span class="tag2" data-exp-free-tag>不用段位</span>` : "";
         // 批 BB1′（解体检 P-B）：「灶」这个词在界面上被两件事共用 —— 扩建买的**灶位**
         // （1–3，`venue.stoves`）与设备炒锅的**口数**（1–6，`stationCount("wok")`）。
         // 九十六格那张图数的是后者，抬头改叫「炒锅」；这里与店面抬头一律叫「灶位」。
@@ -189,13 +192,13 @@ export function shopHtml(s: GameState, branchPick: string): string {
         }
         if (isNext) {
           return `<div class="lrow${expLock ? " locked" : ""}">
-          <div class="lname">${def.name}<span class="tag2">第 ${idx + 1}/4 步</span>${lockText ? `<span class="tag2">${lockText}</span>` : ""}</div>
+          <div class="lname">${def.name}<span class="tag2">第 ${idx + 1}/4 步</span>${lockText ? `<span class="tag2">${lockText}</span>` : freeTag}</div>
           <div class="lmeta">${def.desc}</div>
           <div class="lmeta">${gain}</div>
           <div class="lbtns"><button type="button" data-act="buildexpand" ${s.cash < def.costYuan || expLock ? "disabled" : ""}>${expLock ? "段位不够" : money(def.costYuan)}</button></div>
         </div>`;
         }
-        return `<div class="lrow locked"><div class="lname">${def.name}<span class="tag2">第 ${idx + 1}/4 步</span></div><div class="lmeta">先买上面那一步 · ${gain}</div></div>`;
+        return `<div class="lrow locked"><div class="lname">${def.name}<span class="tag2">第 ${idx + 1}/4 步</span>${freeTag}</div><div class="lmeta">先买上面那一步 · ${gain}</div></div>`;
       })
       .join("");
     const expRow =
@@ -270,7 +273,7 @@ export function shopHtml(s: GameState, branchPick: string): string {
   const ups = B.ups;
     return `${nameBox}${todayBox}${gc.ready ? "" : ""}<div class="sec">
         <div class="sechd${hotSeat}">${icon("shop")}店面 · 座位 ${s.venue.seats} · 灶位 ${s.venue.stoves}</div>
-        <div class="lmeta" style="padding:0 2px 8px">扩建一次要几万，等于一两个月的净利；但座位和灶位只从这里涨（灶位管几口锅能同时开火，设备那一栏管每口锅多快）。</div>
+        <div class="lmeta" data-exp-free style="padding:0 2px 8px">扩建一次要几万，等于一两个月的净利；但座位和灶位只从这里涨（灶位管几口锅能同时开火，设备那一栏管每口锅多快）。<b>前两步不看段位，钱够就能动工</b> —— 后巷要第 3 段、二楼要第 6 段。</div>
         ${expRow}
       </div>
       <div class="sec">

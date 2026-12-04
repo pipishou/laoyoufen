@@ -12,7 +12,8 @@
  */
 import { ARCHETYPE_BY_ID } from "../data/customers";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
-import type { DayRecord } from "../sim/state";
+import { nextGradeFreeExpansion } from "../sim/expansion";
+import type { DayRecord, GameState } from "../sim/state";
 
 /** 日结里能用来解释客流的那部分行情（只有它会影响「来多少人」） */
 export interface DayMarketHint {
@@ -55,6 +56,39 @@ function marketClause(hint: DayMarketHint | null): string {
 }
 
 /**
+ * 打烊单能点名的「不用段位、只要钱」的那一档扩建（批 NA′，解 P722）。
+ *
+ * 为什么打烊单要说这句：批 P648 的决策地图把「段 0–8 没有第二条产能通道」这个前提量掉了 ——
+ * `hall`（¥12,000 / +2 座）与 `kitchen`（¥35,000 / +2 座 +1 灶）`minGrade` 都是 0，
+ * 开局现金就够第一档。可是那句话只写在文档和探针里，玩家在屏幕上看到的是
+ * 「走了 20 位：18 位是门口站满了没进来」，然后**没有任何下一步**。
+ *
+ * 开罗的产能就是这个形状（取证 `storeequip.txt`：柜台位 4-Spot 免费 / 6-Spot ¥700 /
+ * 8-Spot ¥1,750 / 12-Spot ¥7,800）—— 店大不大看钱，不看排名。
+ */
+export interface DayExpandHint {
+  name: string;
+  costYuan: number;
+  seats: number;
+  stoves: number;
+}
+
+/** 从状态里取那一档（买不起也照样点名 —— 那是目标价，不是判决）；没有可买的返回 null */
+export function expandHintOf(state: GameState): DayExpandHint | null {
+  const def = nextGradeFreeExpansion(state);
+  if (!def) return null;
+  return { name: def.name, costYuan: def.costYuan, seats: def.seats, stoves: def.stoves };
+}
+
+/** 门口站满之后那句「下一步」（没有可买的免段位档、或主因不是队满时，返回空串） */
+function expandClause(expand: DayExpandHint | null): string {
+  if (!expand) return "";
+  const gain = expand.stoves > 0 ? `座位 +${expand.seats}、灶位 +${expand.stoves}` : `座位 +${expand.seats}`;
+  const price = `¥${expand.costYuan.toLocaleString("zh-CN")}`;
+  return ` 店铺页的「${expand.name}」不用段位，${price} 就能动工 —— ${gain}。`;
+}
+
+/**
  * 打烊单底部那行日注。
  *
  * 试玩 11-21 第 1 条：四天三家读到的都是同一句「多半是嫌贵或者等太久」——
@@ -87,11 +121,17 @@ export function dayNoteOf(
   rep: DayRecord,
   margin: number,
   hint: DayMarketHint | null = marketHintOf(rep.marketId, rep.pairId),
+  expand: DayExpandHint | null = null,
 ): string {
-  return dayNoteBody(rep, margin, hint) + giftClause(rep);
+  return dayNoteBody(rep, margin, hint, expand) + giftClause(rep);
 }
 
-function dayNoteBody(rep: DayRecord, margin: number, hint: DayMarketHint | null): string {
+function dayNoteBody(
+  rep: DayRecord,
+  margin: number,
+  hint: DayMarketHint | null,
+  expand: DayExpandHint | null,
+): string {
   const visited = rep.served + rep.lost;
   if (rep.served === 0) {
     return "一碗都没卖出去：先回去把味道调上去、把价降到街坊掏得出的数，再开门。";
@@ -103,7 +143,7 @@ function dayNoteBody(rep: DayRecord, margin: number, hint: DayMarketHint | null)
     const top = p >= q && p >= w ? "price" : q >= w ? "queue" : "wait";
     const tail = marketClause(hint);
     if (top === "price") return `走了 ${rep.lost} 位：${p} 位是看价牌掉头的 —— 最便宜那款再低一块试试。${tail}`;
-    if (top === "queue") return `走了 ${rep.lost} 位：${q} 位是门口站满了没进来。${tail}`;
+    if (top === "queue") return `走了 ${rep.lost} 位：${q} 位是门口站满了没进来。${tail}${expandClause(expand)}`;
     return `走了 ${rep.lost} 位：${w} 位是等不及 —— 出碗慢的时候，人站着就烦。${tail}`;
   }
   // 批 GA′（解 P640）：好日子里也要说清「为什么好」。

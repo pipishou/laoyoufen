@@ -148,8 +148,54 @@ describe("dayNoteOf：回礼那句（批 HA′，解 P653）", () => {
   });
 });
 
-describe("marketHintOf：配对那条也要算进来", () => {
-  it("气价上调本身不看客流，但它配的是赶圩日 —— 说赶圩", () => {
+describe("dayNoteOf：门口站满时点出「不用段位」的扩建（批 NA′，解 P722）", () => {
+  const hall = { name: "打通隔墙，多摆两张桌", costYuan: 12_000, seats: 2, stoves: 0 };
+  const kitchen = { name: "后厨扩容，加一口灶", costYuan: 35_000, seats: 2, stoves: 1 };
+
+  it("队满为主 + 有免段位扩建：句尾给名字、价钱、能多几张桌", () => {
+    expect(
+      dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12, lostPrice: 0, lostWait: 8 }), 3, null, hall),
+    ).toBe(
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」不用段位，¥12,000 就能动工 —— 座位 +2。",
+    );
+  });
+
+  it("带灶位的那档要把灶位也说出来", () => {
+    expect(dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12 }), 3, null, kitchen)).toBe(
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「后厨扩容，加一口灶」不用段位，¥35,000 就能动工 —— 座位 +2、灶位 +1。",
+    );
+  });
+
+  it("没有可买的免段位档（两档都买了 / 已到顶）⇒ 与批 NA′ 之前逐字相同", () => {
+    expect(dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12, lostPrice: 0, lostWait: 8 }), 3, null, null)).toBe(
+      "走了 20 位：12 位是门口站满了没进来。",
+    );
+  });
+
+  it("主因不是队满（看价牌 / 等不及）⇒ 不提扩建（那句会答错问题）", () => {
+    expect(dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 2, lostPrice: 15, lostWait: 3 }), 3, null, hall)).toBe(
+      "走了 20 位：15 位是看价牌掉头的 —— 最便宜那款再低一块试试。",
+    );
+    expect(dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 3, lostPrice: 2, lostWait: 15 }), 3, null, hall)).toBe(
+      "走了 20 位：15 位是等不及 —— 出碗慢的时候，人站着就烦。",
+    );
+  });
+
+  it("行情与扩建同时在场：先说行情、后说下一步（两件事都要说出来）", () => {
+    expect(
+      dayNoteOf(
+        rec({ marketId: "marketRush", served: 20, lost: 20, lostQueue: 14, lostPrice: 0, lostWait: 6 }),
+        3,
+        marketHintOf("marketRush", null),
+        hall,
+      ),
+    ).toBe(
+      "走了 20 位：14 位是门口站满了没进来。 —— 今天赶圩日，来的人比平时多；想全接住得加座或加灶。 店铺页的「打通隔墙，多摆两张桌」不用段位，¥12,000 就能动工 —— 座位 +2。",
+    );
+  });
+});
+
+describe("marketHintOf：配对那条也要算进来", () => {  it("气价上调本身不看客流，但它配的是赶圩日 —— 说赶圩", () => {
     const hint = marketHintOf("gasUp", "marketRush");
     expect(hint?.name).toBe("赶圩日");
     expect(hint?.attractPct).toBeGreaterThan(0);
