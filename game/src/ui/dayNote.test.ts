@@ -148,25 +148,43 @@ describe("dayNoteOf：回礼那句（批 HA′，解 P653）", () => {
   });
 });
 
-describe("dayNoteOf：门口站满时点出「不用段位」的扩建（批 NA′，解 P722）", () => {
-  const hall = { name: "打通隔墙，多摆两张桌", costYuan: 12_000, seats: 2, stoves: 0 };
-  const kitchen = { name: "后厨扩容，加一口灶", costYuan: 35_000, seats: 2, stoves: 1 };
+describe("dayNoteOf：门口站满时点出下一步扩建（批 NA′ 解 P722、批 OA′ 解 P723 / P724 / P725）", () => {
+  // 批 OA′ 起 hint 多了三格：要不要段位、门槛几段、当日现金 —— 现金用来把「就能动工」
+  // 换成「还差多少」（P724），段位用来在买到第 2 档之后继续点名后巷 / 二楼（P723）。
+  const hall = { name: "打通隔墙，多摆两张桌", costYuan: 12_000, seats: 2, stoves: 0, gradeFree: true, minGrade: 0, cashYuan: 30_000 };
+  const kitchen = { name: "后厨扩容，加一口灶", costYuan: 35_000, seats: 2, stoves: 1, gradeFree: true, minGrade: 0, cashYuan: 60_000 };
+  const backyard = { name: "后巷搭雨棚，多摆三张桌", costYuan: 60_000, seats: 3, stoves: 0, gradeFree: false, minGrade: 3, cashYuan: 90_000 };
 
   it("队满为主 + 有免段位扩建：句尾给名字、价钱、能多几张桌", () => {
     expect(
       dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12, lostPrice: 0, lostWait: 8 }), 3, null, hall),
     ).toBe(
-      "走了 20 位：12 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」不用段位，¥12,000 就能动工 —— 座位 +2。",
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2。",
     );
   });
 
   it("带灶位的那档要把灶位也说出来", () => {
     expect(dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12 }), 3, null, kitchen)).toBe(
-      "走了 20 位：12 位是门口站满了没进来。 店铺页的「后厨扩容，加一口灶」不用段位，¥35,000 就能动工 —— 座位 +2、灶位 +1。",
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「后厨扩容，加一口灶」随时能买，¥35,000 就能动工 —— 座位 +2、灶位 +1。",
     );
   });
 
-  it("没有可买的免段位档（两档都买了 / 已到顶）⇒ 与批 NA′ 之前逐字相同", () => {
+  it("钱不够时说还差多少，不说「就能动工」（P724）", () => {
+    const short = { ...hall, cashYuan: 3_000 };
+    const line = dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12 }), 3, null, short);
+    expect(line).toBe(
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」随时能买，要 ¥12,000，还差 ¥9,000 —— 座位 +2。",
+    );
+    expect(line).not.toContain("就能动工");
+  });
+
+  it("要段位的档在段位够了以后也点名（P723 / P725）", () => {
+    expect(dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12 }), 3, null, backyard)).toBe(
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「后巷搭雨棚，多摆三张桌」第 3 段解锁、你已经够段位，¥60,000 就能动工 —— 座位 +3。",
+    );
+  });
+
+  it("没有可买的档（已到顶 / 段位还不够）⇒ 与批 NA′ 之前逐字相同", () => {
     expect(dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12, lostPrice: 0, lostWait: 8 }), 3, null, null)).toBe(
       "走了 20 位：12 位是门口站满了没进来。",
     );
@@ -190,7 +208,7 @@ describe("dayNoteOf：门口站满时点出「不用段位」的扩建（批 NA�
         hall,
       ),
     ).toBe(
-      "走了 20 位：14 位是门口站满了没进来。 —— 今天赶圩日，来的人比平时多；想全接住得加座或加灶。 店铺页的「打通隔墙，多摆两张桌」不用段位，¥12,000 就能动工 —— 座位 +2。",
+      "走了 20 位：14 位是门口站满了没进来。 —— 今天赶圩日，来的人比平时多；想全接住得加座或加灶。 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2。",
     );
   });
 });

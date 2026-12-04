@@ -226,7 +226,7 @@ export function shopSectionsA(s: GameState, marks: ReturnType<typeof alignMarks>
         ${bOpts
           .map(
             (o) => `<div class="lrow${o.locked ? " locked" : ""}">
-              <div class="lname">${o.def.name}<span class="tag2">${money(o.def.openFeeYuan)}</span><span class="tag2">日做 ${o.def.dayBowls} 碗</span>${o.locked ? `<span class="tag2">需第 ${o.def.minGrade} 段</span>` : ""}</div>
+              <div class="lname">${o.def.name}<span class="tag2">${money(o.def.openFeeYuan)}</span><span class="tag2">日做 ${o.def.dayBowls} 碗</span>${o.locked ? `<span class="tag2">第 ${o.def.minGrade} 段解锁</span>` : ""}</div>
               <div class="lmeta">${o.def.pitch} · 月租 ${money(o.def.rentMonthly)} + 店长 ${money(MANAGER_MONTHLY)} · 满负荷月净 ${signed(o.monthNet)} · 约 ${o.payback} 个月回本</div>
               <div class="lbtns"><button type="button" data-act="openbranch" data-id="${o.def.id}" ${
                 o.locked || !pickName || s.cash < o.def.openFeeYuan ? "disabled" : ""

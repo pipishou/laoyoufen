@@ -51,13 +51,52 @@ export function nextGradeFreeExpansion(state: GameState): ExpansionDef | null {
   return def.minGrade === 0 ? def : null;
 }
 
-/** 这一档卡在段位上吗（钱够但段位不够）；够或不卡返回 null */
+/**
+ * 下一档「现在就能买」的扩建：不管要不要段位，只要**段位已经够**就算。
+ *
+ * 批 OA′（解 P723）：批 NA′ 的打烊单只认免段位那两档，于是玩家买到第 2 档之后
+ * 提示就消失了 —— 后巷（第 3 段）与二楼（第 6 段）在段位够了以后仍然没人提，
+ * 读起来像「扩建到此为止」。这里把判据从「minGrade === 0」放宽成
+ * 「grade >= minGrade」：门槛是可以查的，不是不能说的。
+ */
+export function nextBuyableExpansion(state: GameState): ExpansionDef | null {
+  const def = nextExpansion(state);
+  if (!def) return null;
+  const grade = state.gradeLevel ?? 0;
+  return grade >= def.minGrade ? def : null;
+}
+
+/**
+ * 从当前这一档攒到第 `stepIndex` 档要多少钱（含中间每一档）。
+ *
+ * 批 OA′（解 P726）：阶梯页第 3、4 步原来只写「先买上面那一步」，
+ * 玩家想知道「要攒多久」却只看到一个价钱。累计口径比单档价钱更接近这个问题，
+ * 也更诚实（第 4 步不是 ¥110,000，是 ¥205,000）。
+ */
+export function expansionCostTo(state: GameState, stepIndex: number): number {
+  const from = expansionLevel(state);
+  let sum = 0;
+  for (let i = from; i <= stepIndex; i += 1) {
+    const id = EXPANSION_ORDER[i];
+    const def = id ? EXPANSION_BY_ID.get(id) : null;
+    if (!def) break;
+    sum += def.costYuan;
+  }
+  return sum;
+}
+
+/**
+ * 这一档卡在段位上吗（钱够但段位不够）；够或不卡返回 null。
+ *
+ * 批 OA′（解 P725）：原来写「要评到第 N 段才准动这个」，与免段位那行的
+ * 「不用段位」两种语气混排；现在四档统一成肯定式 ——「第 N 段解锁」。
+ */
 export function expansionLockReason(state: GameState): string | null {
   const def = nextExpansion(state);
   if (!def) return null;
   const grade = state.gradeLevel ?? 0;
   if (grade >= def.minGrade) return null;
-  return `要评到第 ${def.minGrade} 段才准动这个（现在第 ${grade} 段）`;
+  return `第 ${def.minGrade} 段解锁（现在第 ${grade} 段）`;
 }
 
 /**

@@ -12,7 +12,7 @@
  */
 import { ARCHETYPE_BY_ID } from "../data/customers";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
-import { nextGradeFreeExpansion } from "../sim/expansion";
+import { nextBuyableExpansion } from "../sim/expansion";
 import type { DayRecord, GameState } from "../sim/state";
 
 /** 日结里能用来解释客流的那部分行情（只有它会影响「来多少人」） */
@@ -71,21 +71,49 @@ export interface DayExpandHint {
   costYuan: number;
   seats: number;
   stoves: number;
+  /** 这一档要不要段位；批 OA′（解 P723 / P725）：要段位的档在段位够了以后也要能点名 */
+  gradeFree: boolean;
+  minGrade: number;
+  /** 当日现金 —— 用来把「¥12,000 就能动工」换成「还差 ¥9,000」（批 OA′，解 P724） */
+  cashYuan: number;
 }
 
-/** 从状态里取那一档（买不起也照样点名 —— 那是目标价，不是判决）；没有可买的返回 null */
+/**
+ * 从状态里取那一档（买不起也照样点名 —— 那是目标价，不是判决）；没有可买的返回 null。
+ *
+ * 批 OA′（解 P723）：判据从「免段位」放宽成「段位已经够」。
+ * 后巷要第 3 段、二楼要第 6 段 —— 到了那一段还不提，玩家会以为扩建到此为止；
+ * 段位不够时仍然闭嘴（说一句当下做不到的话比不说更糟）。
+ */
 export function expandHintOf(state: GameState): DayExpandHint | null {
-  const def = nextGradeFreeExpansion(state);
+  const def = nextBuyableExpansion(state);
   if (!def) return null;
-  return { name: def.name, costYuan: def.costYuan, seats: def.seats, stoves: def.stoves };
+  return {
+    name: def.name,
+    costYuan: def.costYuan,
+    seats: def.seats,
+    stoves: def.stoves,
+    gradeFree: def.minGrade === 0,
+    minGrade: def.minGrade,
+    cashYuan: state.cash,
+  };
 }
 
-/** 门口站满之后那句「下一步」（没有可买的免段位档、或主因不是队满时，返回空串） */
+/** 门口站满之后那句「下一步」（没有可买的档、或主因不是队满时，返回空串） */
 function expandClause(expand: DayExpandHint | null): string {
   if (!expand) return "";
   const gain = expand.stoves > 0 ? `座位 +${expand.seats}、灶位 +${expand.stoves}` : `座位 +${expand.seats}`;
   const price = `¥${expand.costYuan.toLocaleString("zh-CN")}`;
-  return ` 店铺页的「${expand.name}」不用段位，${price} 就能动工 —— ${gain}。`;
+  // 批 OA′（解 P725）：四档语气统一成肯定式 ——「随时能买」/「第 N 段解锁、你已经够段位」，
+  // 不再出现「不用段位」这种否定式。
+  const gate = expand.gradeFree ? "随时能买" : `第 ${expand.minGrade} 段解锁、你已经够段位`;
+  // 批 OA′（解 P724）：钱不够时说「还差多少」，别在现金 ¥3,000 时念「¥12,000 就能动工」——
+  // 那不是报价，是催。
+  const money =
+    expand.cashYuan >= expand.costYuan
+      ? `${price} 就能动工`
+      : `要 ${price}，还差 ¥${Math.ceil(expand.costYuan - expand.cashYuan).toLocaleString("zh-CN")}`;
+  return ` 店铺页的「${expand.name}」${gate}，${money} —— ${gain}。`;
 }
 
 /**

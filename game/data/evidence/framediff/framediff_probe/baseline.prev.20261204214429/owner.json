@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-04T11:14:06",
+ "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
+ "url": "http://localhost:4246/",
+ "states": [
+  "closing",
+  "recipe",
+  "recipe-price",
+  "recipe-score",
+  "setup",
+  "shop"
+ ],
+ "build": {
+  "missing": false,
+  "asset": "assets/index-DQ4rG8jH.js",
+  "sha256": "56de38051a947cd2c1cbfe0d1470973f7b81afcb56b5917976049b1bcdf9d71b",
+  "bytes": 1802300,
+  "built_at": "2026-12-04T11:11:20",
+  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
+  "head": "4eb5c33",
+  "derived": true
+ }
+}

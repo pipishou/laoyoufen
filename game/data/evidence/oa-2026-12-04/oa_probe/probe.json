@@ -1,0 +1,94 @@
+{
+ "batch": "OA'",
+ "slug": "oa-2026-12-04",
+ "url": "http://localhost:4246/",
+ "passed": 17,
+ "total": 17,
+ "items": [
+  {
+   "name": "next_buyable_uses_grade",
+   "ok": true,
+   "detail": "出口在=True · 判据是 grade >= def.minGrade=True"
+  },
+  {
+   "name": "cost_to_is_cumulative",
+   "ok": true,
+   "detail": "出口在=True · 从 from 循环=True · 累加=True"
+  },
+  {
+   "name": "panel_labels_affirmative",
+   "ok": true,
+   "detail": "无「需第」=True · 有「段解锁」=True · 免段位标签=随时可动工:True · 条件受 minGrade===0 控制=True"
+  },
+  {
+   "name": "panel_gap_line",
+   "ok": true,
+   "detail": "data-exp-gap=True · 文案含「还差 ¥」=True · 用累计出口=True"
+  },
+  {
+   "name": "note_uses_buyable",
+   "ok": true,
+   "detail": "import 了出口=True · expandHintOf 用了它=True"
+  },
+  {
+   "name": "note_mentions_gap",
+   "ok": true,
+   "detail": "含「还差 ¥」=True · 够钱说「就能动工」=True · 读当日现金=True"
+  },
+  {
+   "name": "note_gate_wording",
+   "ok": true,
+   "detail": "含「段解锁」=True · 含「你已经够段位」=True"
+  },
+  {
+   "name": "lock_reason_affirmative",
+   "ok": true,
+   "detail": "返回「第 N 段解锁（现在第 X 段）」=True · 旧否定式已消失=True"
+  },
+  {
+   "name": "no_brand_in_copy",
+   "ok": true,
+   "detail": "shop.ts：命中 0 处 ／ dayNote.ts：命中 0 处（sim/expansion.ts 的注释允许保留取证出处：干净）"
+  },
+  {
+   "name": "day_note_tests_green",
+   "ok": true,
+   "detail": "src/ui/dayNote.test.ts：27 例（下限 27）"
+  },
+  {
+   "name": "expansion_tests_green",
+   "ok": true,
+   "detail": "src/sim/expansion-free.test.ts：15 例（下限 15）"
+  },
+  {
+   "name": "hud_passes_expand_hint",
+   "ok": true,
+   "detail": "hud 调用：有"
+  },
+  {
+   "name": "panel_runtime_labels",
+   "ok": true,
+   "detail": "免段位标签=随时可动工（2 枚）· 差额行=['还差 ¥32,000', '还差 ¥92,000', '还差 ¥202,000']（3 行）· 整页「需第」=0 处 · 阶梯行 152 条"
+  },
+  {
+   "name": "discriminative_grade",
+   "ok": true,
+   "detail": "把段位判据摘掉 ⇒ 判据 1 红"
+  },
+  {
+   "name": "discriminative_gap",
+   "ok": true,
+   "detail": "把「还差 ¥」那段摘掉 ⇒ 判据 6 红"
+  },
+  {
+   "name": "discriminative_tag",
+   "ok": true,
+   "detail": "把免段位标签条件写反 ⇒ 判据 3 红"
+  },
+  {
+   "name": "econ_untouched",
+   "ok": true,
+   "detail": "原样 4/4"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EXPANSIONS } from "../data/expansion";
 import { createInitialState } from "./state";
-import { gradeFreeExpansions, nextExpansion, nextGradeFreeExpansion } from "./expansion";
+import { expansionCostTo, gradeFreeExpansions, nextBuyableExpansion, nextExpansion, nextGradeFreeExpansion } from "./expansion";
 
 /**
  * 「不用段位、只要钱」的那两档（批 NA′，解 P722）。
@@ -61,5 +61,77 @@ describe("nextGradeFreeExpansion：跟着买到的第几档走", () => {
   it("已到顶：null（不是崩，也不是回到第一档）", () => {
     expect(nextGradeFreeExpansion(stateAt(4))).toBeNull();
     expect(nextExpansion(stateAt(4))).toBeNull();
+  });
+});
+
+/**
+ * 批 OA′（解 P723）：段位够了就要点名 —— 门槛是可以查的，不是不能说的。
+ *
+ * 批 NA′ 的 `nextGradeFreeExpansion()` 只在 `minGrade === 0` 时给东西，
+ * 于是玩家买完前两档之后打烊单就沉默了；可那时后巷（第 3 段）往往已经解锁，
+ * 「不再提」在这个语境里等于「扩建到此为止」。
+ */
+describe("nextBuyableExpansion：段位够了就点名（批 OA′，解 P723）", () => {
+  function stateAt(expansion: number, grade: number) {
+    const s = createInitialState("oa-buyable-test", 1);
+    s.venue.expansion = expansion;
+    s.gradeLevel = grade;
+    return s;
+  }
+
+  it("第 0 档、几段都一样：下一档是 hall（免段位）", () => {
+    expect(nextBuyableExpansion(stateAt(0, 0))?.id).toBe("hall");
+    expect(nextBuyableExpansion(stateAt(0, 8))?.id).toBe("hall");
+  });
+
+  it("两档买完、段位 0–2：后巷还没解锁 ⇒ 闭嘴（不说当下做不到的话）", () => {
+    expect(nextExpansion(stateAt(2, 0))?.id).toBe("backyard");
+    expect(nextBuyableExpansion(stateAt(2, 0))).toBeNull();
+    expect(nextBuyableExpansion(stateAt(2, 2))).toBeNull();
+  });
+
+  it("两档买完、段位到 3：点名后巷", () => {
+    expect(nextBuyableExpansion(stateAt(2, 3))?.id).toBe("backyard");
+    expect(nextBuyableExpansion(stateAt(3, 6))?.id).toBe("upstairs");
+  });
+
+  it("二楼要第 6 段：第 5 段仍闭嘴，第 6 段才点名", () => {
+    expect(nextBuyableExpansion(stateAt(3, 5))).toBeNull();
+    expect(nextBuyableExpansion(stateAt(3, 6))?.id).toBe("upstairs");
+  });
+
+  it("已到顶：null", () => {
+    expect(nextBuyableExpansion(stateAt(4, 11))).toBeNull();
+  });
+});
+
+/**
+ * 批 OA′（解 P726）：阶梯页第 3、4 步要回答「还得攒多久」。
+ *
+ * 单档价钱答不了这个问题：站在第 1 档时想买第 4 档，要攒的是
+ * 后厨 ¥35,000 + 后巷 ¥60,000 + 二楼 ¥110,000 = ¥205,000，不是 ¥110,000。
+ */
+describe("expansionCostTo：累计到第 N 档（批 OA′，解 P726）", () => {
+  function stateAt(expansion: number) {
+    const s = createInitialState("oa-cost-test", 1);
+    s.venue.expansion = expansion;
+    return s;
+  }
+
+  it("站在第 0 档：到第 0/1/2/3 档分别是 12,000 / 47,000 / 107,000 / 217,000", () => {
+    expect(expansionCostTo(stateAt(0), 0)).toBe(12_000);
+    expect(expansionCostTo(stateAt(0), 1)).toBe(47_000);
+    expect(expansionCostTo(stateAt(0), 2)).toBe(107_000);
+    expect(expansionCostTo(stateAt(0), 3)).toBe(217_000);
+  });
+
+  it("站在第 2 档：到第 2 档就是后巷自己的价钱", () => {
+    expect(expansionCostTo(stateAt(2), 2)).toBe(60_000);
+    expect(expansionCostTo(stateAt(2), 3)).toBe(170_000);
+  });
+
+  it("已到顶 / 越界：0（不崩、也不把旧账算回来）", () => {
+    expect(expansionCostTo(stateAt(4), 3)).toBe(0);
+    expect(expansionCostTo(stateAt(0), 9)).toBe(217_000);
   });
 });

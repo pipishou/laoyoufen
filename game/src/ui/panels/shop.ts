@@ -15,7 +15,7 @@ import { customLevel, customViews, customWords } from "../../sim/custom";
 import { SERVE_MINUTES } from "../../sim/customer";
 import { scoreOf } from "../../sim/dish";
 import { equipLevel, equipLockReason, equipMaxLevel, equipNextCost, equipServeMultiplier, slowestStation, stageMinutes, stationCount } from "../../sim/equipment";
-import { expansionLevel, expansionLockReason, nextExpansion } from "../../sim/expansion";
+import { expansionCostTo, expansionLevel, expansionLockReason, nextExpansion } from "../../sim/expansion";
 import { favorSummary, favorViews } from "../../sim/favor";
 import { gearSummary, gearViews, hasGear } from "../../sim/gear";
 import { checkGrade } from "../../sim/grade";
@@ -179,10 +179,16 @@ export function shopHtml(s: GameState, branchPick: string): string {
       .map((def, idx) => {
         const done = idx < expLv;
         const isNext = idx === expLv;
-        const lockText = def.minGrade > 0 ? `需第 ${def.minGrade} 段` : "";
+        // 批 OA′（解 P725）：四档语气统一成肯定式 ——「随时可动工」/「第 3 段解锁」。
+        // 原来写的是「不用段位」（肯定）与「需第 3 段」（否定）混排，同一列里两种语气。
+        const lockText = def.minGrade > 0 ? `第 ${def.minGrade} 段解锁` : "";
         // 批 NA′（解 P722）：免段位那两档原来一枚标签都没有 ——
-        // 「需第 N 段」只在有门槛时出现，玩家把「什么都没写」读成「一样要看段位」。
-        const freeTag = def.minGrade === 0 ? `<span class="tag2" data-exp-free-tag>不用段位</span>` : "";
+        // 「第 N 段解锁」只在有门槛时出现，玩家把「什么都没写」读成「一样要看段位」。
+        const freeTag = def.minGrade === 0 ? `<span class="tag2" data-exp-free-tag>随时可动工</span>` : "";
+        // 批 OA′（解 P726）：第 3、4 步要能回答「还得攒多久」—— 用累计口径
+        // （到这一步为止前面每一档都算上），单档价钱答不了这个问题。
+        const gapTo = Math.max(0, expansionCostTo(s, idx) - s.cash);
+        const gapText = gapTo > 0 ? `还差 ¥${gapTo.toLocaleString("zh-CN")}` : "钱够了，先买上面那一步";
         // 批 BB1′（解体检 P-B）：「灶」这个词在界面上被两件事共用 —— 扩建买的**灶位**
         // （1–3，`venue.stoves`）与设备炒锅的**口数**（1–6，`stationCount("wok")`）。
         // 九十六格那张图数的是后者，抬头改叫「炒锅」；这里与店面抬头一律叫「灶位」。
@@ -195,10 +201,10 @@ export function shopHtml(s: GameState, branchPick: string): string {
           <div class="lname">${def.name}<span class="tag2">第 ${idx + 1}/4 步</span>${lockText ? `<span class="tag2">${lockText}</span>` : freeTag}</div>
           <div class="lmeta">${def.desc}</div>
           <div class="lmeta">${gain}</div>
-          <div class="lbtns"><button type="button" data-act="buildexpand" ${s.cash < def.costYuan || expLock ? "disabled" : ""}>${expLock ? "段位不够" : money(def.costYuan)}</button></div>
+          <div class="lbtns"><button type="button" data-act="buildexpand" ${s.cash < def.costYuan || expLock ? "disabled" : ""}>${expLock ? `第 ${def.minGrade} 段解锁` : money(def.costYuan)}</button></div>
         </div>`;
         }
-        return `<div class="lrow locked"><div class="lname">${def.name}<span class="tag2">第 ${idx + 1}/4 步</span>${freeTag}</div><div class="lmeta">先买上面那一步 · ${gain}</div></div>`;
+        return `<div class="lrow locked"><div class="lname">${def.name}<span class="tag2">第 ${idx + 1}/4 步</span>${freeTag}</div><div class="lmeta">先买上面那一步 · ${gain} · <span data-exp-gap>${gapText}</span></div></div>`;
       })
       .join("");
     const expRow =
@@ -273,7 +279,7 @@ export function shopHtml(s: GameState, branchPick: string): string {
   const ups = B.ups;
     return `${nameBox}${todayBox}${gc.ready ? "" : ""}<div class="sec">
         <div class="sechd${hotSeat}">${icon("shop")}店面 · 座位 ${s.venue.seats} · 灶位 ${s.venue.stoves}</div>
-        <div class="lmeta" data-exp-free style="padding:0 2px 8px">扩建一次要几万，等于一两个月的净利；但座位和灶位只从这里涨（灶位管几口锅能同时开火，设备那一栏管每口锅多快）。<b>前两步不看段位，钱够就能动工</b> —— 后巷要第 3 段、二楼要第 6 段。</div>
+        <div class="lmeta" data-exp-free style="padding:0 2px 8px">扩建一次要几万，等于一两个月的净利；但座位和灶位只从这里涨（灶位管几口锅能同时开火，设备那一栏管每口锅多快）。<b>前两步随时可动工，钱够就行</b> —— 后巷第 3 段解锁、二楼第 6 段解锁。</div>
         ${expRow}
       </div>
       <div class="sec">

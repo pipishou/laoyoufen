@@ -16,18 +16,18 @@
 A 源码（6 条）
   1. free_helper_exists      —— `sim/expansion.ts` 有 `gradeFreeExpansions()` 与
                                `nextGradeFreeExpansion(state)`，过滤条件是 `minGrade === 0`
-  2. panel_shows_free_tag    —— `panels/shop.ts` 的两处阶梯行带 `data-exp-free-tag`「不用段位」，
+  2. panel_shows_free_tag    —— `panels/shop.ts` 的两处阶梯行带 `data-exp-free-tag`「随时可动工」，
                                且这枚标签的条件就是 `def.minGrade === 0`（不许条件写反）
-  3. panel_shows_summary     —— 店面段开头那句解释带 `data-exp-free`，并写明「前两步不看段位」
-  4. day_note_has_clause     —— `dayNote.ts` 有 `expandClause()`，文案含「不用段位」与价钱
+  3. panel_shows_summary     —— 店面段开头那句解释带 `data-exp-free`，并写明「前两步随时可动工」
+  4. day_note_has_clause     —— `dayNote.ts` 有 `expandClause()`，文案含「随时能买」与价钱
   5. clause_only_for_queue   —— 这句只挂在「主因是队满」那一支（`top === "queue"`），
                                不许挂到看价牌 / 等不及（那两支答的是别的问题）
   6. no_brand_in_copy        —— 两处玩家可见文案里没有别的作品名（`开罗` / `kairo` / `ramen` …）；
                                注释里写取证出处是允许的（与 `copy_gate` 同口径）
 
 B 行为（3 条）
-  7. day_note_tests_green    —— 跑 `src/ui/dayNote.test.ts`（≥25 例）
-  8. expansion_tests_green   —— 跑 `src/sim/expansion-free.test.ts`（≥7 例）
+  7. day_note_tests_green    —— 跑 `src/ui/dayNote.test.ts`（≥27 例）
+  8. expansion_tests_green   —— 跑 `src/sim/expansion-free.test.ts`（≥15 例）
   9. table_has_two_free      —— 用 Python 读 `data/expansion.ts`：`minGrade === 0` 的正好 hall 与 kitchen，
                                后巷 3 段、二楼 6 段（与 `sim/expansion.ts` 的出口同口径）
 
@@ -64,8 +64,8 @@ EXP_TEST = "src/sim/expansion-free.test.ts"
 OUT = os.path.join(GAME, "data", "evidence", "na-2026-12-04", "na_probe")
 os.makedirs(OUT, exist_ok=True)
 
-NOTE_TESTS_MIN = 25
-EXP_TESTS_MIN = 7
+NOTE_TESTS_MIN = 27
+EXP_TESTS_MIN = 15
 
 # 玩家可见文案里不许出现的别的作品名（与 copy_gate 的 BANNED 同源）
 BANNED = re.compile(r"ramen|ラーメン|kairosoft|kairo|开罗|rank\s*bonus", re.IGNORECASE)
@@ -125,9 +125,9 @@ def check_helper(src):
 
 
 def check_panel_tag(src):
-    """判据 2：下一档那行与「先买上面那一步」那行都带「不用段位」，条件就是 `def.minGrade === 0`。"""
+    """判据 2：下一档那行与「先买上面那一步」那行都带「随时可动工」，条件就是 `def.minGrade === 0`。"""
     defines = re.search(
-        r'const freeTag = def\.minGrade === 0 \? `<span class="tag2" data-exp-free-tag>不用段位</span>` : "";',
+        r'const freeTag = def\.minGrade === 0 \? `<span class="tag2" data-exp-free-tag>随时可动工</span>` : "";',
         src,
     ) is not None
     in_next = ": freeTag}" in src  # 下一档那行：`${lockText ? … : freeTag}`
@@ -140,20 +140,20 @@ def check_panel_tag(src):
 
 
 def check_panel_summary(src):
-    """判据 3：店面段开头那句解释要写明「前两步不看段位」。"""
+    """判据 3：店面段开头那句解释要写明「前两步随时可动工」。"""
     has_mark = "data-exp-free" in src
-    has_words = "前两步不看段位" in src
-    return has_mark and has_words, "带 data-exp-free=%s · 写明「前两步不看段位」=%s" % (has_mark, has_words)
+    has_words = "前两步随时可动工" in src
+    return has_mark and has_words, "带 data-exp-free=%s · 写明「前两步随时可动工」=%s" % (has_mark, has_words)
 
 
 def check_clause_text(src):
     """判据 4：`expandClause()` 在，文案给出名字、价钱、能多几张桌。"""
     has_fn = "function expandClause(" in src
-    has_words = "不用段位" in src and "就能动工" in src
+    has_words = "随时能买" in src and "就能动工" in src
     has_gain = "座位 +" in src
-    return has_fn and has_words and has_gain, "expandClause=%s 不用段位=%s 就能动工=%s 座位+=%s" % (
+    return has_fn and has_words and has_gain, "expandClause=%s 随时能买=%s 就能动工=%s 座位+=%s" % (
         has_fn,
-        "不用段位" in src,
+        "随时能买" in src,
         "就能动工" in src,
         "座位 +" in src,
     )
@@ -283,8 +283,8 @@ def main():
     ok("discriminative_filter", not got, "把过滤条件放宽成「全都要」⇒ 判据 1 %s" % ("红" if not got else "仍绿（恒真！）"))
 
     flipped = shop_src.replace(
-        'const freeTag = def.minGrade === 0 ? `<span class="tag2" data-exp-free-tag>不用段位</span>` : "";',
-        'const freeTag = def.minGrade > 0 ? `<span class="tag2" data-exp-free-tag>不用段位</span>` : "";',
+        'const freeTag = def.minGrade === 0 ? `<span class="tag2" data-exp-free-tag>随时可动工</span>` : "";',
+        'const freeTag = def.minGrade > 0 ? `<span class="tag2" data-exp-free-tag>随时可动工</span>` : "";',
     )
     got, _ = check_panel_tag(flipped)
     ok("discriminative_tag", not got, "把标签条件写反 ⇒ 判据 2 %s" % ("红" if not got else "仍绿（恒真！）"))

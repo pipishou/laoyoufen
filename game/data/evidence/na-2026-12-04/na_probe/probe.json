@@ -17,12 +17,12 @@
   {
    "name": "panel_shows_summary",
    "ok": true,
-   "detail": "带 data-exp-free=True · 写明「前两步不看段位」=True"
+   "detail": "带 data-exp-free=True · 写明「前两步随时可动工」=True"
   },
   {
    "name": "day_note_has_clause",
    "ok": true,
-   "detail": "expandClause=True 不用段位=True 就能动工=True 座位+=True"
+   "detail": "expandClause=True 随时能买=True 就能动工=True 座位+=True"
   },
   {
    "name": "clause_only_for_queue",
@@ -42,12 +42,12 @@
   {
    "name": "day_note_tests_green",
    "ok": true,
-   "detail": "src/ui/dayNote.test.ts：25 例（下限 25）"
+   "detail": "src/ui/dayNote.test.ts：27 例（下限 27）"
   },
   {
    "name": "expansion_tests_green",
    "ok": true,
-   "detail": "src/sim/expansion-free.test.ts：7 例（下限 7）"
+   "detail": "src/sim/expansion-free.test.ts：15 例（下限 15）"
   },
   {
    "name": "table_has_two_free",
