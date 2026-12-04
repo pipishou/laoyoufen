@@ -1,0 +1,239 @@
+{
+  "url": "http://localhost:4247/",
+  "ok": true,
+  "checks": {
+    "sw_cleared": true,
+    "long_note_is_long": true,
+    "long_note_in_three_viewports": true,
+    "close_button_hit_test": true,
+    "note_first_screen_lines": true,
+    "note_scroll_ratio": true,
+    "small_screen_hint_present": true,
+    "hint_gone_after_scroll": true,
+    "hint_absent_on_big": true,
+    "aria_live_on_value_row": true,
+    "aria_live_text_changes": true,
+    "described_hint_tracks_value": true,
+    "discriminative_no_aria_live": true,
+    "no_pageerror": true,
+    "no_econ_touch": true
+  },
+  "detail": {
+    "sw_cleared": "注册与缓存已清（免得量到旧包）",
+    "long_note_is_long": "每组实测字数 [102, 102, 102, 102, 102, 102]（下限 60）；反例（KB′ 那句 43 字）判长=False（必须 False）",
+    "long_note_in_three_viewports": "6 组读数齐；关闭按钮四边在视口内 6/6：320x640-default 150.2×44，320x640-contrast 150.2×44，375x667-default 209×44，375x667-contrast 209×44，667x375-default 164.1×44，667x375-contrast 164.1×44",
+    "close_button_hit_test": "中心 elementFromPoint 命中自己 6/6（320x640-default=BUTTON.prefclose，320x640-contrast=BUTTON.prefclose，375x667-default=BUTTON.prefclose，375x667-contrast=BUTTON.prefclose，667x375-default=BUTTON.prefclose，667x375-contrast=BUTTON.prefclose）",
+    "note_first_screen_lines": "首屏可见行数 320x640-default=10/12，320x640-contrast=10/12，375x667-default=8/8，375x667-contrast=8/8，667x375-default=7/7，667x375-contrast=7/7",
+    "note_scroll_ratio": "scrollHeight/clientHeight 320x640-default=1.26，320x640-contrast=1.26，375x667-default=1，375x667-contrast=1，667x375-default=1，667x375-contrast=1；解释句高 [258.7, 258.7, 175.8, 175.8, 108.4, 108.4]",
+    "small_screen_hint_present": "320×640：320x640-default hint=True opacity=1 首屏 10 行，320x640-contrast hint=True opacity=1 首屏 10 行",
+    "hint_gone_after_scroll": "滚到底之后提示可见性 default: opacity 0 visible=False（scrollTop=101），contrast: opacity 0 visible=False（scrollTop=101）",
+    "hint_absent_on_big": "大屏不出现提示 375x667-default=False，375x667-contrast=False，667x375-default=False，667x375-contrast=False",
+    "aria_live_on_value_row": "aria-live 出现 1 处；role=status True；aria-atomic True；挂在 .prefbody 上 False（必须 False）；标签 <span class=\"prefsr\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" data-pref-live>",
+    "aria_live_text_changes": "焦点落在 volume；播报面「」→「音量：高」→「音量：低」（第一次是空 → 非空：播报面开机就在文档里、内容是空的，文本插入本身就是变化；第二次证明它没被重绘换掉）；按钮值「中」→「低」",
+    "described_hint_tracks_value": "aria-describedby 指向的 #pref-hint-volume：「三档轮换，现在是「中」」→「三档轮换，现在是「低」」（按钮值 中→低）",
+    "discriminative_no_aria_live": "摘掉 aria-live 后 count=0（原文 1）⇒ 判据 9 变红；再塞两处 ⇒ 判红（count 必须恰好 1）",
+    "no_pageerror": "pageerror 0 条：[]",
+    "no_econ_touch": "四个常量指纹 {\"balance.patienceScale\": true, \"balance.queueMax\": true, \"market.MARKET_CAP\": true, \"market.MARKET_CHANCE\": true}"
+  },
+  "groups": [
+    {
+      "missing": false,
+      "vw": 320,
+      "vh": 640,
+      "box": {
+        "w": 164,
+        "h": 633
+      },
+      "close": {
+        "w": 150.2,
+        "h": 44,
+        "x": 84.9,
+        "y": 491.1
+      },
+      "closeInside": true,
+      "hitSelf": true,
+      "hitTag": "BUTTON.prefclose",
+      "noteText": "现在跟系统走：手机切到省电模式（也就是「减弱动态效果」）时，游戏里的呼吸、跳动这些一直在动的东西会跟着变静，但一个字的信息都不删。系统现在是「关」。点一下选「开」或「关」，就按你选的固定下来，不再跟系统。",
+      "noteLen": 102,
+      "noteLinesTotal": 12,
+      "noteLinesVisible": 10,
+      "noteH": 258.7,
+      "noteScrollRatio": 1.26,
+      "bodyScroll": {
+        "top": 0,
+        "h": 493,
+        "c": 392
+      },
+      "hintVisible": true,
+      "hintOpacity": 1,
+      "hintTag": "block/sticky",
+      "tag": "320x640-default"
+    },
+    {
+      "missing": false,
+      "vw": 320,
+      "vh": 640,
+      "box": {
+        "w": 164,
+        "h": 633
+      },
+      "close": {
+        "w": 150.2,
+        "h": 44,
+        "x": 84.9,
+        "y": 491.1
+      },
+      "closeInside": true,
+      "hitSelf": true,
+      "hitTag": "BUTTON.prefclose",
+      "noteText": "现在跟系统走：手机切到省电模式（也就是「减弱动态效果」）时，游戏里的呼吸、跳动这些一直在动的东西会跟着变静，但一个字的信息都不删。系统现在是「关」。点一下选「开」或「关」，就按你选的固定下来，不再跟系统。",
+      "noteLen": 102,
+      "noteLinesTotal": 12,
+      "noteLinesVisible": 10,
+      "noteH": 258.7,
+      "noteScrollRatio": 1.26,
+      "bodyScroll": {
+        "top": 0,
+        "h": 493,
+        "c": 392
+      },
+      "hintVisible": true,
+      "hintOpacity": 1,
+      "hintTag": "block/sticky",
+      "tag": "320x640-contrast"
+    },
+    {
+      "missing": false,
+      "vw": 375,
+      "vh": 667,
+      "box": {
+        "w": 225,
+        "h": 659
+      },
+      "close": {
+        "w": 209,
+        "h": 44,
+        "x": 83,
+        "y": 468.1
+      },
+      "closeInside": true,
+      "hitSelf": true,
+      "hitTag": "BUTTON.prefclose",
+      "noteText": "现在跟系统走：手机切到省电模式（也就是「减弱动态效果」）时，游戏里的呼吸、跳动这些一直在动的东西会跟着变静，但一个字的信息都不删。系统现在是「关」。点一下选「开」或「关」，就按你选的固定下来，不再跟系统。",
+      "noteLen": 102,
+      "noteLinesTotal": 8,
+      "noteLinesVisible": 8,
+      "noteH": 175.8,
+      "noteScrollRatio": 1,
+      "bodyScroll": {
+        "top": 0,
+        "h": 270,
+        "c": 270
+      },
+      "hintVisible": false,
+      "hintOpacity": 1,
+      "hintTag": "none/static",
+      "tag": "375x667-default"
+    },
+    {
+      "missing": false,
+      "vw": 375,
+      "vh": 667,
+      "box": {
+        "w": 225,
+        "h": 659
+      },
+      "close": {
+        "w": 209,
+        "h": 44,
+        "x": 83,
+        "y": 468.1
+      },
+      "closeInside": true,
+      "hitSelf": true,
+      "hitTag": "BUTTON.prefclose",
+      "noteText": "现在跟系统走：手机切到省电模式（也就是「减弱动态效果」）时，游戏里的呼吸、跳动这些一直在动的东西会跟着变静，但一个字的信息都不删。系统现在是「关」。点一下选「开」或「关」，就按你选的固定下来，不再跟系统。",
+      "noteLen": 102,
+      "noteLinesTotal": 8,
+      "noteLinesVisible": 8,
+      "noteH": 175.8,
+      "noteScrollRatio": 1,
+      "bodyScroll": {
+        "top": 0,
+        "h": 270,
+        "c": 270
+      },
+      "hintVisible": false,
+      "hintOpacity": 1,
+      "hintTag": "none/static",
+      "tag": "375x667-contrast"
+    },
+    {
+      "missing": false,
+      "vw": 667,
+      "vh": 375,
+      "box": {
+        "w": 176,
+        "h": 369
+      },
+      "close": {
+        "w": 164.1,
+        "h": 44,
+        "x": 251.5,
+        "y": 267.3
+      },
+      "closeInside": true,
+      "hitSelf": true,
+      "hitTag": "BUTTON.prefclose",
+      "noteText": "现在跟系统走：手机切到省电模式（也就是「减弱动态效果」）时，游戏里的呼吸、跳动这些一直在动的东西会跟着变静，但一个字的信息都不删。系统现在是「关」。点一下选「开」或「关」，就按你选的固定下来，不再跟系统。",
+      "noteLen": 102,
+      "noteLinesTotal": 7,
+      "noteLinesVisible": 7,
+      "noteH": 108.4,
+      "noteScrollRatio": 1,
+      "bodyScroll": {
+        "top": 0,
+        "h": 222,
+        "c": 222
+      },
+      "hintVisible": false,
+      "hintOpacity": 1,
+      "hintTag": "none/static",
+      "tag": "667x375-default"
+    },
+    {
+      "missing": false,
+      "vw": 667,
+      "vh": 375,
+      "box": {
+        "w": 176,
+        "h": 369
+      },
+      "close": {
+        "w": 164.1,
+        "h": 44,
+        "x": 251.5,
+        "y": 267.3
+      },
+      "closeInside": true,
+      "hitSelf": true,
+      "hitTag": "BUTTON.prefclose",
+      "noteText": "现在跟系统走：手机切到省电模式（也就是「减弱动态效果」）时，游戏里的呼吸、跳动这些一直在动的东西会跟着变静，但一个字的信息都不删。系统现在是「关」。点一下选「开」或「关」，就按你选的固定下来，不再跟系统。",
+      "noteLen": 102,
+      "noteLinesTotal": 7,
+      "noteLinesVisible": 7,
+      "noteH": 108.4,
+      "noteScrollRatio": 1,
+      "bodyScroll": {
+        "top": 0,
+        "h": 222,
+        "c": 222
+      },
+      "hintVisible": false,
+      "hintOpacity": 1,
+      "hintTag": "none/static",
+      "tag": "667x375-contrast"
+    }
+  ],
+  "errors": []
+}

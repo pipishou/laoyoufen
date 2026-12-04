@@ -14,6 +14,7 @@ import {
   leanWord,
   nextVolume,
   normalizePrefs,
+  prefAnnounce,
   prefValueWord,
   prefWords,
   prefsSummary,
@@ -220,5 +221,25 @@ describe("设置（批 G′，照开罗 text.txt 六项设置的本土化）", (
     expect(line).toContain("高对比");
     expect(line).toContain("省电");
     expect(line).not.toMatch(/[0-9]/);
+  });
+
+  // 批 MB′（解 P701）：两句都得是「长文案」，否则 667×375 上那个 164.1 宽关闭按钮
+  // 从来没被真正压过 —— 上一批量到的是 43 字的短句，等于没测。
+  it("省电的解释句两态都在 60 字以上（长文案的底）", () => {
+    const base = defaultPrefs();
+    for (const lean of ["auto", "on", "off"] as const) {
+      const line = leanNote({ ...base, lean }, false);
+      expect(line.length).toBeGreaterThanOrEqual(60);
+      // 长归长，还得是给玩家看的话：不许漏进开发术语
+      expect(line).not.toMatch(/prefers|动效|无障碍|WCAG|aria/i);
+    }
+  });
+
+  // 批 MB′（解 P702）：读屏播报那一句的拼法。纯函数，浏览器里由 `commitPrefs` 调用。
+  it("播报句只拼「名字：值」，缺一半就不念", () => {
+    expect(prefAnnounce("音乐", "关")).toBe("音乐：关");
+    expect(prefAnnounce("  音量 ", " 中 ")).toBe("音量：中");
+    expect(prefAnnounce("", "中")).toBe("");
+    expect(prefAnnounce("音乐", "   ")).toBe("");
   });
 });
