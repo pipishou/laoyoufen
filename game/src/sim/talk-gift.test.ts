@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TALKS, talkById } from "../data/talk";
+import { TALKS, talkById, VOICE_LINES } from "../data/talk";
 import { giftTalkOf, talkFor } from "./talk";
 import { createInitialState, type QueueCustomer } from "./state";
 
@@ -8,7 +8,7 @@ import { createInitialState, type QueueCustomer } from "./state";
  *
  * 这一组测试守两件事：
  * 1. 回礼那句**真的来自 gift 池**，且确定性（不消耗 rng）；
- * 2. **八十四句一句都不是死代码** —— 每个场面的每一句都能被某个玩家在某一天取到。
+ * 2. **一百八十五句一句都不是死代码** —— 每个场面的每一句都能被某个玩家在某一天取到。
  *    第 2 条是这批最关键的判据：P653 的病根不是「没写台词」，是「写了没人取」。
  */
 
@@ -71,7 +71,32 @@ describe("回礼那句（P653）", () => {
     expect(differs).toBeGreaterThan(0);
   });
 
-  it("八十四句全部可达 —— 没有一句是死代码", () => {
+  it("回礼那句也走专属桶 —— 两场话用同一条规则（P694）", () => {
+    // 批 MA′（解 P694）：`talkFor` 与 `giftTalkOf` 现在都调 `voicePickOf`，
+    // 于是「这位客人在 gift 池有没有自己的那句」和「他说不说得出来」是同一套判断。
+    // 这里挑三个在 gift 池登记过专属句的原型（office / auntie / couple）。
+    const giftLines = new Set(talkById("gift")!.lines);
+    for (const arch of ["office", "auntie", "couple"] as const) {
+      const mine = new Set(VOICE_LINES[arch] ?? []);
+      expect(mine.size).toBeGreaterThanOrEqual(2);
+      let own = 0;
+      let shared = 0;
+      for (let p = 0; p < 400; p += 1) {
+        const st = createInitialState(`giftvoice-${p}`, 1);
+        st.month = p % 12;
+        st.day = (p % 28) + 1;
+        const text = giftTalkOf(st, cust({ id: 100 + (p % 17), archetypeId: arch, regular: true }));
+        expect(giftLines.has(text)).toBe(true);
+        if (mine.has(text)) own += 1;
+        else shared += 1;
+      }
+      // 1/3 优先说专属那句 ⇒ 两个桶都非空，且专属那桶更少（不是每次都只说那句）
+      expect({ arch, own: own > 0, shared: shared > 0 }).toEqual({ arch, own: true, shared: true });
+      expect({ arch, less: own < shared }).toEqual({ arch, less: true });
+    }
+  });
+
+  it("一百八十五句全部可达 —— 没有一句是死代码", () => {
     const seen = new Map<string, Set<string>>();
     for (const t of TALKS) seen.set(t.id, new Set<string>());
     const giftSeen = seen.get("gift")!;

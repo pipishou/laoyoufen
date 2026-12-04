@@ -25,12 +25,12 @@
     {
       "name": "complain_covers_three",
       "ok": true,
-      "detail": "味 11 句（下限 3） · 等 5 句（下限 3） · 价 4 句（下限 3）"
+      "detail": "味 16 句（下限 3） · 等 8 句（下限 3） · 价 6 句（下限 3）"
     },
     {
       "name": "pools_balanced",
       "ok": true,
-      "detail": "六池 {'queue': 21, 'praise': 21, 'plain': 21, 'complain': 23, 'regular': 21, 'gift': 21} · 最大最小差 2 句（上限 2）· 合计 128 句（下限 128）"
+      "detail": "六池 {'queue': 30, 'praise': 30, 'plain': 31, 'complain': 32, 'regular': 31, 'gift': 31} · 最大最小差 2 句（上限 2）· 合计 185 句（下限 185）"
     },
     {
       "name": "negative_examples_spared",
@@ -40,7 +40,7 @@
     {
       "name": "voice_registered",
       "ok": true,
-      "detail": "worker 2 句（都在池子里） · student 2 句（都在池子里）"
+      "detail": "24 个原型，全员 ≥2 句专属且都在池子里"
     },
     {
       "name": "voice_rule_in_sim",
@@ -50,12 +50,12 @@
     {
       "name": "single_vitest_run",
       "ok": true,
-      "detail": "本探针只起 1 次 vitest（批 JB′ 是 2 次：talk.test.ts 与 talk-gift.test.ts 各起一次）· 本次读到 {'talk.test.ts': 14, 'talk-gift.test.ts': 4}"
+      "detail": "本探针只起 1 次 vitest（批 JB′ 是 2 次：talk.test.ts 与 talk-gift.test.ts 各起一次）· 本次读到 {'talk.test.ts': 15, 'talk-gift.test.ts': 5}"
     },
     {
       "name": "talk_tests_green",
       "ok": true,
-      "detail": "talk.test.ts 通过 14 例（下限 14）· talk-gift.test.ts 通过 4 例 · 失败 0 例"
+      "detail": "talk.test.ts 通过 15 例（下限 15）· talk-gift.test.ts 通过 5 例 · 失败 0 例"
     },
     {
       "name": "kairo_note_present",
@@ -70,12 +70,12 @@
     {
       "name": "discriminative_kind",
       "ok": true,
-      "detail": "删掉「价」的词表后：taste 11 句 · wait 5 句 · price 0 句 ⇒ 覆盖判据变红"
+      "detail": "删掉「价」的词表后：taste 16 句 · wait 8 句 · price 0 句 ⇒ 覆盖判据变红"
     },
     {
       "name": "discriminative_floor",
       "ok": true,
-      "detail": "把下限从 3 抬到 99 后，最多的那一类也只有 11 句 ⇒ 判据变红"
+      "detail": "把下限从 3 抬到 99 后，最多的那一类也只有 16 句 ⇒ 判据变红"
     },
     {
       "name": "discriminative_voice",
@@ -89,19 +89,19 @@
   },
   "measurement": {
     "pools": {
-      "queue": 21,
-      "praise": 21,
-      "plain": 21,
-      "complain": 23,
-      "regular": 21,
-      "gift": 21
+      "queue": 30,
+      "praise": 30,
+      "plain": 31,
+      "complain": 32,
+      "regular": 31,
+      "gift": 31
     },
     "spread": 2,
-    "total_lines": 128,
+    "total_lines": 185,
     "complain_per_kind": {
-      "taste": 11,
-      "wait": 5,
-      "price": 4
+      "taste": 16,
+      "wait": 8,
+      "price": 6
     },
     "floor": 3,
     "kinds": {
@@ -162,24 +162,46 @@
       }
     },
     "voice": {
+      "student": 2,
+      "office": 2,
+      "neighbor": 2,
+      "grandma": 2,
+      "auntie": 2,
+      "taxi": 2,
+      "nightowl": 2,
+      "tourist": 2,
+      "blogger": 2,
       "worker": 2,
-      "student": 2
+      "sanitation": 2,
+      "parent": 2,
+      "rider": 2,
+      "college": 2,
+      "boss": 2,
+      "teacher": 2,
+      "ktv": 2,
+      "vendor": 2,
+      "tripper": 2,
+      "couple": 2,
+      "fitness": 2,
+      "streamer": 2,
+      "regular": 2,
+      "shelter": 2
     },
     "vitest": {
       "runs": 1,
       "per_file": {
-        "talk.test.ts": 14,
-        "talk-gift.test.ts": 4
+        "talk.test.ts": 15,
+        "talk-gift.test.ts": 5
       },
-      "talk_min": 14
+      "talk_min": 15
     },
     "discriminative": {
       "kind_removed": {
-        "taste": 11,
-        "wait": 5,
+        "taste": 16,
+        "wait": 8,
         "price": 0
       },
-      "floor_99_max": 11,
+      "floor_99_max": 16,
       "voice_stripped": true
     },
     "spared": {

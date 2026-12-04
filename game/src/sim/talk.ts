@@ -28,6 +28,24 @@ export function talkKindOf(state: GameState, c: QueueCustomer): TalkKind {
 }
 
 /**
+ * 专属口吻的取句规则 —— **只有这一份**（批 MA′ 解 P694）。
+ *
+ * 原来 `talkFor()` 里写了一遍「有没有自己的句子 + 1/3 机会 + 两层盐」，
+ * `giftTalkOf()` 却完全不管专属桶，于是同一个客人同一分钟里，点开他听到的与回礼那句
+ * 可能一个是「工地大哥自己的」、一个是整池通用的 —— 两处各写一次，迟早漂。
+ * 现在两个出口都调这里，`key` 由调用方给（`talkFor` 不带后缀、`giftTalkOf` 带 `:gift`），
+ * 于是同一个人的两场话各按自己的哈希取，仍然是确定性、仍然不碰 `state.rng`。
+ *
+ * 返回 `null` 表示「这次说通用句」：占 2/3 —— 每次都优先会把人设变成单句复读。
+ */
+function voicePickOf(archetypeId: string, def: TalkDef, key: string): string | null {
+  const voice = (VOICE_LINES[archetypeId] ?? []).filter((ln) => def.lines.includes(ln));
+  if (voice.length === 0) return null;
+  if (hash(`${key}:voice`) % 3 !== 0) return null;
+  return voice[hash(`${key}:voice:pick`) % voice.length] ?? voice[0]!;
+}
+
+/**
  * 取一句：按处境选场面，再按哈希选句。
  *
  * 批 KA′（解 P679）：先看这位客人有没有**自己的那句**（`VOICE_LINES`，登记在 `data/talk.ts`）。
@@ -39,11 +57,8 @@ export function talkFor(state: GameState, c: QueueCustomer): { def: TalkDef; tex
   const kind = talkKindOf(state, c);
   const def = talkById(kind) ?? TALKS[0]!;
   const key = `${state.playerId}:${c.archetypeId}:${c.id}:${state.month}:${state.day}`;
-  const voice = (VOICE_LINES[c.archetypeId] ?? []).filter((ln) => def.lines.includes(ln));
-  if (voice.length > 0 && hash(`${key}:voice`) % 3 === 0) {
-    const picked = voice[hash(`${key}:voice:pick`) % voice.length] ?? voice[0]!;
-    return { def, text: picked };
-  }
+  const voice = voicePickOf(c.archetypeId, def, key);
+  if (voice !== null) return { def, text: voice };
   const text = def.lines[hash(key) % def.lines.length] ?? def.lines[0]!;
   return { def, text };
 }
@@ -57,11 +72,16 @@ export function talkFor(state: GameState, c: QueueCustomer): { def: TalkDef; tex
  *
  * 取句规则与 `talkFor()` 同一套哈希（不消耗 `state.rng`，读档回来还是同一句），
  * 只是把盐换成 `:gift` —— 否则同一天同一位常客的回礼句会跟他点开时那句一模一样。
+ *
+ * 批 MA′（解 P694）：专属口吻也走同一条规则（`voicePickOf`）—— 于是「这位客人有没有自己的
+ * 回礼句」和「点开他听不听得到」是同一套判断，1/3 的机会他说的是自己那句。
  */
 export function giftTalkOf(state: GameState, c: QueueCustomer): string {
   const def = talkById("gift");
   if (!def || def.lines.length === 0) return "";
   const key = `${state.playerId}:${c.archetypeId}:${c.id}:${state.month}:${state.day}:gift`;
+  const voice = voicePickOf(c.archetypeId, def, key);
+  if (voice !== null) return voice;
   return def.lines[hash(key) % def.lines.length] ?? def.lines[0]!;
 }
 

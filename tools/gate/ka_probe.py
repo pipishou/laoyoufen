@@ -30,15 +30,16 @@ KINDS_TS = os.path.join(GAME, "src", "data", "talk-kinds.ts")
 TALK_TS = os.path.join(GAME, "src", "data", "talk.ts")
 SIM_TS = os.path.join(GAME, "src", "sim", "talk.ts")
 TEST_TS = os.path.join(GAME, "src", "sim", "talk.test.ts")
+CUSTOMERS_TS = os.path.join(GAME, "src", "data", "customers.ts")
 JB_PROBE = os.path.join(HERE, "jb_probe.py")
 BALANCE = os.path.join(GAME, "src", "data", "balance.ts")
 MARKET_SIM = os.path.join(GAME, "src", "sim", "market.ts")
 OUT = os.path.join(GAME, "data", "evidence", "ka-2026-12-03", "ka_probe")
 os.makedirs(OUT, exist_ok=True)
 
-POOL_MIN = 21          # 批 KA′ 起每个池子的下限（P681）
-POOL_TOTAL_MIN = 128
-TALK_TESTS_MIN = 14    # `talk.test.ts` 的用例数下限（批 KA′ 从 8 → 14）
+POOL_MIN = 30          # 批 MA′ 起每个池子的下限（KA′ 是 21，MA′ 把六池拉到 30 以上，P692）
+POOL_TOTAL_MIN = 185   # KA′ 是 128；MA′ 加了 48 句专属 + 9 句通用
+TALK_TESTS_MIN = 15    # `talk.test.ts` 的用例数下限（KA′ 14 → MA′ 15，多了「每原型两句」与「按字数配平」）
 
 results = []
 
@@ -143,6 +144,7 @@ def main():
     talk_src = read(TALK_TS)
     sim_src = read(SIM_TS)
     test_src = read(TEST_TS)
+    customers_src = read(CUSTOMERS_TS)
     kinds, floor = parse_kinds(kinds_src)
     pools, voice = parse_pools(talk_src)
 
@@ -208,14 +210,20 @@ def main():
 
     # ---------------------------------------------------------- C 取句
     all_lines = set(ln for v in pools.values() for ln in v)
+    # 批 MA′（P693）：24 个原型每个都要有自己的两句 —— 判据从「worker/student 两个」放宽到全表，
+    # 原型表直接从 `data/customers.ts` 读（不在探针里手抄一份，免得两处漂）。
+    arche_ids = re.findall(r'\{\s*id:\s*"([a-z]+)"', customers_src)
     voice_ok = {}
-    for arch in ("worker", "student"):
+    for arch in arche_ids:
         lines = voice.get(arch, [])
         voice_ok[arch] = len(lines) >= 2 and all(ln in all_lines for ln in lines)
+    missing = [a for a, good in voice_ok.items() if not good]
     ok(
         "voice_registered",
-        all(voice_ok.values()),
-        " · ".join(f"{a} {len(voice.get(a, []))} 句{'（都在池子里）' if voice_ok[a] else '（有句子不在池子里）'}" for a in voice_ok),
+        bool(arche_ids) and len(arche_ids) == 24 and not missing,
+        f"{len(arche_ids)} 个原型，全员 ≥2 句专属且都在池子里"
+        if arche_ids and not missing
+        else f"缺专属句或句子不在池子里：{missing or '原型表没读出来'}",
     )
 
     def voice_in_sim(src):

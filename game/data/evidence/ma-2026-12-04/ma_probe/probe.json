@@ -1,0 +1,120 @@
+{
+  "batch": "MA'",
+  "slug": "ma-2026-12-04",
+  "pools": {
+    "queue": 30,
+    "praise": 30,
+    "plain": 31,
+    "complain": 32,
+    "regular": 31,
+    "gift": 31
+  },
+  "pool_chars_median": {
+    "queue": 24.0,
+    "praise": 23.5,
+    "plain": 21,
+    "complain": 21.0,
+    "regular": 22,
+    "gift": 21
+  },
+  "total_lines": 185,
+  "char_spread_ratio": 1.1429,
+  "archetypes": 24,
+  "voice": {
+    "student": 2,
+    "office": 2,
+    "neighbor": 2,
+    "grandma": 2,
+    "auntie": 2,
+    "taxi": 2,
+    "nightowl": 2,
+    "tourist": 2,
+    "blogger": 2,
+    "worker": 2,
+    "sanitation": 2,
+    "parent": 2,
+    "rider": 2,
+    "college": 2,
+    "boss": 2,
+    "teacher": 2,
+    "ktv": 2,
+    "vendor": 2,
+    "tripper": 2,
+    "couple": 2,
+    "fitness": 2,
+    "streamer": 2,
+    "regular": 2,
+    "shelter": 2
+  },
+  "talk_tests": 15,
+  "gift_tests": 5,
+  "passed": 13,
+  "total": 13,
+  "results": [
+    {
+      "name": "every_archetype_two_lines",
+      "ok": true,
+      "detail": "24 个原型，每个 ≥2 句专属且都在池子里（池子共 185 句）"
+    },
+    {
+      "name": "voice_keys_match_table",
+      "ok": true,
+      "detail": "`VOICE_LINES` 有 24 个键，原型表有 24 个 id —— 逐个对上"
+    },
+    {
+      "name": "pools_double_balanced",
+      "ok": true,
+      "detail": "六池 {'queue': 30, 'praise': 30, 'plain': 31, 'complain': 32, 'regular': 31, 'gift': 31} · 句数差 2（上限 2）· 合计 185 · 字数中位数 {'queue': 24.0, 'praise': 23.5, 'plain': 21, 'complain': 21.0, 'regular': 22, 'gift': 21} · 比 1.143（上限 1.2）"
+    },
+    {
+      "name": "voice_rule_single_source",
+      "ok": true,
+      "detail": "`sim/talk.ts` 里 `voicePickOf` 的 定义 1 处 · 调用 2 处（P694：两场话同一套规则）"
+    },
+    {
+      "name": "voice_chance_is_third",
+      "ok": true,
+      "detail": "取专属句的规则是 `hash(key + ':voice') % 3 !== 0 ⇒ 不说`（1/3 说自己的话）"
+    },
+    {
+      "name": "entry_counts_synced",
+      "ok": true,
+      "detail": "`entry-counts.json` 写 185，池子实际 185（对得上）"
+    },
+    {
+      "name": "kairo_note_present",
+      "ok": true,
+      "detail": "文件头写清出处：开罗 `customer.txt` 每个类型一句人设 + 本作 `customers.ts` 的 `note`"
+    },
+    {
+      "name": "talk_tests_green",
+      "ok": true,
+      "detail": "`talk.test.ts` 15 例（下限 15）· `talk-gift.test.ts` 5 例（下限 5）"
+    },
+    {
+      "name": "every_line_reachable",
+      "ok": true,
+      "detail": "`talk-gift.test.ts` 里「全部可达 —— 没有一句是死代码」那条断言还在"
+    },
+    {
+      "name": "discriminative_archetype",
+      "ok": true,
+      "detail": "抹掉 ['student', 'office'] 的专属句后 ⇒ 判据 1 变红（缺 ['student', 'office']）"
+    },
+    {
+      "name": "discriminative_chance",
+      "ok": true,
+      "detail": "把 `% 3` 改成 `% 1`（每次都先说自己的话）后 ⇒ 判据 5 变红"
+    },
+    {
+      "name": "discriminative_median",
+      "ok": true,
+      "detail": "把 `queue` 换成 30 句两个字的话（句数差仍 2）后 ⇒ 字数中位数比 23.500（上限 1.2）⇒ 判据 3 变红"
+    },
+    {
+      "name": "econ_untouched",
+      "ok": true,
+      "detail": "只改台词与取句、不动经济：queueMax: 12 / patienceScale: 1.5 / MARKET_CHANCE = 0.34 / MARKET_CAP = 0.35"
+    }
+  ]
+}
