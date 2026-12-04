@@ -2833,7 +2833,7 @@ html.prefs-lean .mtabs button {
       注意「:focus-visible 与否」也会改变结果：程序化 `focus()` 在 Chromium 里不命中
       `:focus-visible`，只吃 `.prefmodal ...:focus` 那条兜底 —— 探针必须用**真实 Tab**量。 */
 .prefmodal .prefnote {
-  margin-top: 6px;
+  margin-top: 0;
   padding: 6px 8px;
   font-size: var(--t-0);
   line-height: 1.5;
@@ -2886,4 +2886,82 @@ html.prefs-lean .mtabs button {
 
 .prefmodal .prefhelp {
   flex: 0 1 auto;
+}
+
+/* 批 MB′（解 P698）：解释句的容器 —— 页脚里自成一个可滚小框。
+   为什么不在 `.prefbody` 里：三档视口实测首屏可见行数全是 0（它排在七行之后，
+   320×640 要滚 2.64 屏）；「省电现在是什么状态」是常驻信息，不该埋在滚动区末尾。 */
+.prefmodal .prefnotewrap {
+  position: relative;
+  /* 高度上限要按**屏幕**算，所以是 `vh × --stage-inv`：舞台是 `transform: scale()` 缩过的，
+     写法里的 px 全是设计 px（320×640 上 1 设计 px ≈ 0.31 屏幕 px）。写成 `min(34%, 132px)`
+     会被整条丢掉 —— 百分比 max-height 在 `auto` 高度的父级上无效，实测框子直接长到 258 屏幕 px，
+     滚不动，「⌄ 下面还有」就永远消不掉。 */
+  max-height: calc(34vh * var(--stage-inv, 1));
+  margin-top: 6px;
+  overflow-y: auto;
+}
+
+/* 批 MB′（解 P702）：读屏播报面。**视觉上不存在，无障碍树里在**。
+   不能用 `display:none` / `visibility:hidden` —— 那样读屏器也读不到，`aria-live` 白挂。 */
+.prefmodal .prefsr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 批 MB′（解 P698）：「下面还有」的暗示。
+   只在 320 这一档出现 —— 375 与 667×375 上解释句一屏就完了（实测首屏行数够），
+   给它们挂提示属于噪声。 */
+.prefmodal .prefnote-more {
+  display: none;
+}
+
+@media (max-width: 340px) {
+  .prefmodal .prefnote-more {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    margin-top: -20px;
+    padding: 10px 0 2px;
+    font-size: var(--t-0);
+    line-height: 1.4;
+    color: var(--wood);
+    text-align: center;
+    pointer-events: none;
+    /* 上面渐隐，别把「恢复默认」那行的字压出锯齿边 */
+    background: linear-gradient(to bottom, transparent, var(--paper) 62%);
+  }
+}
+
+/* 滚到底就消失：滚动驱动的动画，`animation-range` 末段把不透明度拉到 0。
+   Chromium 115+ 支持；不支持的引擎会忽略这两条 —— 提示会一直贴着底，
+   信息仍然正确（比「闪一下就没了」安全），文档里写清这个取舍。 */
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 340px) {
+    .prefmodal .prefnote-more {
+      animation: prefmorefade linear both;
+      animation-timeline: scroll(nearest block);
+      animation-range: 88% 100%;
+    }
+  }
+}
+
+@keyframes prefmorefade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* 开了省电（关掉一直在动的效果）时不要滚动淡出 —— 那是「动画」，
+   与 `html.prefs-lean` 的承诺冲突；此时提示就常驻，仍然只是暗示。 */
+html.prefs-lean .prefmodal .prefnote-more {
+  animation: none;
 }

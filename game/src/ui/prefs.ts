@@ -309,15 +309,32 @@ export function leanWord(lean: LeanPref, systemNow: boolean): string {
 export function leanNote(p: Prefs, systemNow: boolean = systemPrefersLessMotion()): string {
   // 批 LB′（解 P689）：正文里的每个「开」「关」「跟系统」都从 LEAN_LABELS 取 ——
   // 这个函数体里**没有**开/关的字面量分支（`lb_probe` 的 `lean_mapping_single_source` 会扫）。
+  //
+  // 批 MB′（解 P701）：两句都拉到 **60 字以上** —— 原来显式那支只有 43 字，
+  // 667×375 上量出来的「关闭按钮 164.1 宽」其实没被长文案压过，等于没测。
+  // 长的代价是 320 宽上要滚（P698），所以同批给了滚动提示（`.prefnote-more`）。
+  // 措辞只用玩家能懂的话：不出现「动效」「无障碍」「prefers」这类词。
   if (p.lean === "auto") {
-    return `现在${LEAN_LABELS.auto}走：手机切到省电模式（减弱动效）时，游戏里会跟着变。系统现在是「${leanBoolWord(systemNow)}」。点一下选「${LEAN_LABELS.on}」或「${LEAN_LABELS.off}」就固定下来，不再${LEAN_LABELS.auto}。`;
+    return `现在${LEAN_LABELS.auto}走：手机切到省电模式（也就是「减弱动态效果」）时，游戏里的呼吸、跳动这些一直在动的东西会跟着变静，但一个字的信息都不删。系统现在是「${leanBoolWord(systemNow)}」。点一下选「${LEAN_LABELS.on}」或「${LEAN_LABELS.off}」，就按你选的固定下来，不再${LEAN_LABELS.auto}。`;
   }
-  return `已经固定成「${LEAN_LABELS[p.lean]}」，不再${LEAN_LABELS.auto} —— 手机切省电模式也不会改它。再点一下回到「${LEAN_LABELS.auto}」。`;
+  return `已经固定成「${LEAN_LABELS[p.lean]}」，不再${LEAN_LABELS.auto} —— 手机切到省电模式时游戏不受影响，反过来系统改主意也不会替你改这一行。想交回给系统管，再点一下回到「${LEAN_LABELS.auto}」。`;
+}
+
+/**
+ * 批 MB′（解 P702）：改档之后**读屏要念的那一句**。
+ *
+ * 只做一件事：把「哪一行」和「变成了什么」拼起来。名字与值都由调用方从 DOM / `prefValueWord`
+ * 里取，这里不维护第二份映射、也不产数字 —— 所以它是纯函数，单测不用开浏览器。
+ * 任一侧为空就返回空串（调用方据此决定「这次不播报」，比如点的是「恢复默认」）。
+ */
+export function prefAnnounce(name: string, value: string): string {
+  const n = name.trim();
+  const v = value.trim();
+  return n && v ? `${n}：${v}` : "";
 }
 
 /** 点一下走一格：跟系统 → 开 → 关 → 跟系统 */
-export function cycleLean(lean: LeanPref): LeanPref {
-  const i = LEAN_ORDER.indexOf(lean);
+export function cycleLean(lean: LeanPref): LeanPref {  const i = LEAN_ORDER.indexOf(lean);
   return LEAN_ORDER[(i + 1) % LEAN_ORDER.length] ?? "auto";
 }
 

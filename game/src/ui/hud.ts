@@ -1,6 +1,6 @@
 import type { EventNarrative } from "../ai/director";
 import { playSfx } from "../audio/sfx";
-import { applyPrefs, defaultPrefs, leanNote, loadPrefs, nextVolume, prefValueWord, savePrefs, togglePref, type Prefs } from "./prefs";
+import { applyPrefs, defaultPrefs, leanNote, loadPrefs, nextVolume, prefAnnounce, prefValueWord, savePrefs, togglePref, type Prefs } from "./prefs";
 import { ARCHETYPE_BY_ID } from "../data/customers";
 import { EVENTS_BY_ID } from "../data/events";
 import { isPressureEvent } from "../sim/events";
@@ -552,7 +552,9 @@ let lastMarketKey = "";
       <div class="prefhd"><span class="dttl">设置</span><button type="button" class="mclose" data-prefs-close title="关闭">×</button></div>
       <div class="prefbody" data-prefs-body></div>
       <div class="preffoot">改了立刻生效。这份设置只记在这台机器上，不进存档；换台设备、清了缓存就回到默认。
+        <div class="prefnotewrap" data-pref-notewrap></div>
         <button type="button" class="prefclose" data-prefs-dismiss>关闭</button>
+        <span class="prefsr" role="status" aria-live="polite" aria-atomic="true" data-pref-live></span>
       </div>
       <div class="prefhelp" data-pref-help>
         <div class="prefhd2">操作一览</div>
@@ -563,6 +565,13 @@ let lastMarketKey = "";
   root.appendChild(prefsWrap);
 
   const prefsBody = prefsWrap.querySelector("[data-prefs-body]") as HTMLElement;
+  // 批 MB′（解 P702）：读屏播报面**放在 `.preffoot` 里、只建一次**。
+  // 为什么不能放进 `renderPrefs()` 重绘的那棵子树：`aria-live` 只有在「节点已经在文档里」
+  // 之后发生的**文本变化**才会播报；整块 `innerHTML` 重建等于换了一个新节点，读屏器当它是
+  // 一段新内容直接念，或者干脆不念，改档这件事就漏了。
+  // 也不能挂在 `.prefbody` 容器上（任务书红线）：那样改一档会把七行全念一遍。
+  const prefsLive = prefsWrap.querySelector("[data-pref-live]") as HTMLElement;
+  const prefsNoteWrap = prefsWrap.querySelector("[data-pref-notewrap]") as HTMLElement;
 
   const renderPrefs = (): void => {
     // 批 GC′：加了第六行「省电」（开罗 `Perf.` 那一档的本土化）。取词改成按 key 走
@@ -586,18 +595,26 @@ let lastMarketKey = "";
         // 一行一个 hint id；省电那行再接上底下那句 `.prefnote`（两句一起念，先短后长）。
         const hintId = `pref-hint-${r.key}`;
         const described = r.key === "lean" ? `${hintId} pref-note-lean` : hintId;
+        // 批 MB′（解 P702 判据 3）：音量那一档的**当前值**要出现在 `aria-describedby`
+        // 指向的那段字里 —— 否则改了档，屏幕阅读器复读按钮说明时听到的还是「低 / 中 / 高三档」，
+        // 与按钮上的「中」对不上。这一句从 `prefValueWord` 取，不在别处再写一份映射。
+        const hint = r.key === "volume" ? `三档轮换，现在是「${text}」` : r.hint;
         return `<div class="prefrow">
-          <div class="preftext"><div class="prefname">${r.name}</div><div class="prefhint" id="${hintId}">${r.hint}</div></div>
+          <div class="preftext"><div class="prefname">${r.name}</div><div class="prefhint" id="${hintId}">${hint}</div></div>
           <button type="button" class="prefval${cls}" data-pref="${r.key}" aria-describedby="${described}">${text}</button>
         </div>`;
       })
       .join("") + `<div class="prefrow prefreset">
           <div class="preftext"><div class="prefname">恢复默认</div><div class="prefhint" id="pref-hint-reset">音乐音效全开、音量中、高对比与大字关；省电跟系统（系统要求少动效就开）</div></div>
           <button type="button" class="prefval step" data-pref="reset" aria-describedby="pref-hint-reset">恢复</button>
-        </div>` +
-      // 批 KB′（解 P661）：省电这一档的边界得说人话 —— 「跟系统」到底跟的是什么、
-      // 手动选过之后还会不会变。按钮上只有字（`leanWord`），这句话放下面一行小字。
-      `<div class="prefnote" id="pref-note-lean" data-pref-note>${leanNote(prefs)}</div>`;
+        </div>`;
+
+    // 批 MB′（解 P698 / P701）：解释句与「⌄ 下面还有」搬到页脚（`.preffoot`）里的小框中。
+    // 原来它跟在七行之后，实测三档视口首屏可见行数全是 **0**（整个在折线以下，
+    // 320×640 要滚 2.64 屏才看得到）；它讲的是「省电现在是什么状态」，属常驻信息。
+    prefsNoteWrap.innerHTML =
+      `<div class="prefnote" id="pref-note-lean" data-pref-note>${leanNote(prefs)}</div>` +
+      `<div class="prefnote-more" data-pref-more aria-hidden="true">⌄ 下面还有</div>`;
   };
 
   /**
@@ -630,6 +647,16 @@ let lastMarketKey = "";
     applyPrefs(prefs);
     renderPrefs();
     restorePrefsFocus(keep, keepHow);
+    // 批 MB′（解 P702）：改完把「哪一行、变成了什么」写进常驻的播报面。
+    // 名字与值都从刚重绘出来的 DOM 里取（第 7 行「恢复默认」不在其中），
+    // 不在 JS 里再维护第二份「key → 中文名」的表。
+    const liveName = keep
+      ? prefsBody.querySelector(`[data-pref="${keep}"]`)?.closest(".prefrow")?.querySelector(".prefname")?.textContent
+      : "";
+    const liveValue = keep
+      ? prefsBody.querySelector(`[data-pref="${keep}"]`)?.textContent
+      : "";
+    if (liveName && liveValue) prefsLive.textContent = prefAnnounce(liveName, liveValue);
     playSfx("ui");
   };
 
