@@ -17,7 +17,7 @@
     "discriminative_lean_dup": true
   },
   "notes": {
-    "no_programmatic_focus_for_ring": "扫 114 个探针；没有「.focus( 之后立刻量环」的写法",
+    "no_programmatic_focus_for_ring": "扫 116 个探针；没有「.focus( 之后立刻量环」的写法",
     "hb_uses_real_tab": "hb_probe.py:377 的 focus_ring_visible，前 20 行内有 keyboard.press(\"Tab\")=True",
     "kb_probe_three_viewports": "kb_probe.py 的 VIEWPORTS = [(320, 640), (375, 667), (667, 375)]（要 ≥3 档，且含 320×640 与 667×375）",
     "discriminative_scanner_detects": "假违规被扫出 ['<fake-bad>:2（后面 12 行里有 outline）']；合法写法（focus 后紧跟 Tab）被误报 []",

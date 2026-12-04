@@ -19,7 +19,7 @@
  "notes": {
   "ai_gate_builds_through_npm": "build() 走 npm run -s build = True；源码里还有 npx vite build = False",
   "ai_gate_asserts_stamp": "build() 之后读 dist/sw.js，含 `__BUILD_ID__` 就 SystemExit",
-  "dist_sw_stamped_now": "dist/sw.js 3165 字符；BUILD = b2034957c0；占位符残留 = False",
+  "dist_sw_stamped_now": "dist/sw.js 3165 字符；BUILD = da2a466061；占位符残留 = False",
   "ring_two_tone_in_css": "环块 855 字符：ink 环 = True；纸衬 = True",
   "no_mustard_outline_left": "仍在用 mustard 画环的行：无",
   "modalbox_percent_height": ".modalbox 块：相对高度 = True；残留 650px = False",

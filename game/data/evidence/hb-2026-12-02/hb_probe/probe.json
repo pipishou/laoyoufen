@@ -1,5 +1,5 @@
 {
-  "url": "http://localhost:4246/",
+  "url": "http://localhost:4247/",
   "ok": true,
   "checks": {
     "prefs_type_is_tristate": true,
@@ -38,8 +38,8 @@
     "click_close_returns_focus": "点 × 后 isTrigger=True",
     "discriminative_lean_off": "诚实=True · 强制加 class 后=False（应为 False）· 摘掉后=True",
     "discriminative_no_esc": "Esc 打到 body ⇒ 还开着=True；Esc 打到弹窗 ⇒ 关了=True",
-    "only_ui_files_touched": "依据 merge-base(HEAD,main)（f19aface）+ git status，共 114 个文件；允许前缀外 0 个：[]",
-    "no_econ_touch": "依据 merge-base(HEAD,main)（f19aface）+ git status，共 114 个文件；sim/data 改动 0 个：[]",
+    "only_ui_files_touched": "依据 merge-base(HEAD,main)（bc0f93ca）+ git status，共 19 个文件；允许前缀外 0 个：[]",
+    "no_econ_touch": "依据 merge-base(HEAD,main)（bc0f93ca）+ git status，共 19 个文件；sim/data 改动 0 个：[]",
     "no_pageerror": "pageerror 0 条：[]",
     "phone_modal_opens_and_esc": "390×844 打开=True，Esc 后关闭=True"
   },
