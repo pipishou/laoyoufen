@@ -1,0 +1,78 @@
+{
+  "probe": "oa2",
+  "date": "2026-12-04",
+  "passed": 14,
+  "total": 14,
+  "results": [
+    {
+      "name": "p730_wait_branch_has_clause",
+      "passed": true,
+      "detail": "wait 支有 waitClause=True · queue 支有 expandClause=True · queue 行没混进 waitClause=True"
+    },
+    {
+      "name": "p730_stove_needs_gain",
+      "passed": true,
+      "detail": "出口在=True · 有 gain < 1 的闸=True · 读 gain 与下一档价钱=True"
+    },
+    {
+      "name": "p730_ceiling_words",
+      "passed": true,
+      "detail": "灶读数=True · 座位读数=True · 给的建议=True · 灶支文案=True"
+    },
+    {
+      "name": "p727_step_in_clause",
+      "passed": true,
+      "detail": "expandClause 里有「第 step/steps 步」=True"
+    },
+    {
+      "name": "p727_hint_fills_step",
+      "passed": true,
+      "detail": "step 由 expansionLevel 算=True · steps 取表长=True · 两个 import 都在=True"
+    },
+    {
+      "name": "hud_passes_wait_hint",
+      "passed": true,
+      "detail": "调用：dayNote.textContent = dayNoteOf(rep, score.margin, undefined, expandHintOf(s), waitHintOf(s));"
+    },
+    {
+      "name": "no_brand_in_copy",
+      "passed": true,
+      "detail": "dayNote.ts：命中 0 处 ／ hud.ts：命中 0 处"
+    },
+    {
+      "name": "day_note_tests_green",
+      "passed": true,
+      "detail": "src/ui/dayNote.test.ts：32 例（下限 32）"
+    },
+    {
+      "name": "expansion_tests_green",
+      "passed": true,
+      "detail": "src/sim/expansion-free.test.ts：15 例（下限 15）"
+    },
+    {
+      "name": "premise_on_model",
+      "passed": true,
+      "detail": "用例在=True · 断言是 cap.stove / cap.seats=True"
+    },
+    {
+      "name": "discriminative_wait_removed",
+      "passed": true,
+      "detail": "改坏后：wait 支有 waitClause=False · queue 支有 expandClause=True · queue 行没混进 waitClause=True ⇒ 判据红"
+    },
+    {
+      "name": "discriminative_stove_zero",
+      "passed": true,
+      "detail": "改坏后：出口在=True · 有 gain < 1 的闸=False · 读 gain 与下一档价钱=True ⇒ 判据红"
+    },
+    {
+      "name": "discriminative_step_removed",
+      "passed": true,
+      "detail": "改坏后：expandClause 里有「第 step/steps 步」=False ⇒ 判据红"
+    },
+    {
+      "name": "econ_untouched",
+      "passed": true,
+      "detail": "原样 4/4"
+    }
+  ]
+}

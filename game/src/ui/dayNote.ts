@@ -11,8 +11,12 @@
  * 于是把行情读成惩罚。这里把行情名补在原因后面，后半句给的是**能做的动作**。
  */
 import { ARCHETYPE_BY_ID } from "../data/customers";
+import { EQUIP_BY_ID } from "../data/equipment";
+import { EXPANSION_ORDER } from "../data/expansion";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
-import { nextBuyableExpansion } from "../sim/expansion";
+import { capacityGain, capacityOf } from "../sim/bottleneck";
+import { equipNextCost } from "../sim/equipment";
+import { expansionLevel, nextBuyableExpansion } from "../sim/expansion";
 import type { DayRecord, GameState } from "../sim/state";
 
 /** 日结里能用来解释客流的那部分行情（只有它会影响「来多少人」） */
@@ -76,6 +80,15 @@ export interface DayExpandHint {
   minGrade: number;
   /** 当日现金 —— 用来把「¥12,000 就能动工」换成「还差 ¥9,000」（批 OA′，解 P724） */
   cashYuan: number;
+  /**
+   * 这是第几步（1 起）与一共几步 —— 批 OA2′（解 P727）。
+   *
+   * 为什么不写「还剩几档」而写「第 2/4 步」：阶梯页本身就是四行，玩家一眼能对上；
+   * 「还剩两档」这种话要先知道总数才懂。开罗 `rank.txt` 的 17 条奖励里
+   * `Ramen Hall Expansion` 出现 7 次 —— 进度感靠**反复小步给**，靠的正是「还差几步」看得见。
+   */
+  step: number;
+  steps: number;
 }
 
 /**
@@ -96,6 +109,8 @@ export function expandHintOf(state: GameState): DayExpandHint | null {
     gradeFree: def.minGrade === 0,
     minGrade: def.minGrade,
     cashYuan: state.cash,
+    step: expansionLevel(state) + 1,
+    steps: EXPANSION_ORDER.length,
   };
 }
 
@@ -113,7 +128,66 @@ function expandClause(expand: DayExpandHint | null): string {
     expand.cashYuan >= expand.costYuan
       ? `${price} 就能动工`
       : `要 ${price}，还差 ¥${Math.ceil(expand.costYuan - expand.cashYuan).toLocaleString("zh-CN")}`;
-  return ` 店铺页的「${expand.name}」${gate}，${money} —— ${gain}。`;
+  return ` 店铺页的「${expand.name}」${gate}，${money} —— ${gain}（第 ${expand.step}/${expand.steps} 步）。`;
+}
+
+/**
+ * 「等不及」那一支能说的事实（批 OA2′，解 P730）。
+ *
+ * **量出来的前提**（`zz-oa2.test.ts`，收尾已删；数字抄在文档 §二）：
+ * 2 / 6 / 10 座三种店跑了 216 天，「流失 > 三成」的 142 天里 **wait 当主因 0 天**；
+ * 那时的 `capacityOf().tight` 分布是 `{"seats": 120, "demand": 22}`，灶那道闸一天能出 **360 碗**，
+ * 而 2 座只坐得下 **33 碗** —— 劝人「加灶」是骗钱（P730 原话是「该说加灶」，量完发现方向反了）。
+ * 座位加到 24 / 30 / 40 座（96 天）流失干脆全在 30% 以下，wait 依旧没当过主因。
+ *
+ * 所以判据改成：**只有 `capacityGain().stove >= 1`（升一档真能多卖一碗）时才提灶**，
+ * 否则就说清「卡的不是灶，是座位翻不过来」—— 这句话模型算得出，玩家也做得到。
+ * 开罗的口径同向：`help.txt` 说店员「煮技」决定一次能下几碗、「服务」决定一次能端几碗，
+ * 香り只管排队时间 —— 三件事分开说，不混成一句「升级灶」。
+ */
+export interface DayStoveHint {
+  name: string;
+  costYuan: number;
+  /** 升这一档一天能多卖几碗（`capacityGain().stove` 取整） */
+  gainBowls: number;
+}
+
+/** 灶到底是不是那道闸；不是（或已经满级、买不起下一档）返回 null */
+export function stoveHintOf(state: GameState): DayStoveHint | null {
+  const gain = capacityGain(state).stove;
+  if (gain < 1) return null;
+  const costYuan = equipNextCost(state, "stove");
+  if (!Number.isFinite(costYuan)) return null;
+  return { name: EQUIP_BY_ID.get("stove")?.name ?? "猛火灶", costYuan, gainBowls: Math.round(gain) };
+}
+
+/** 「等不及」那一支要用的两道闸读数（座位 / 灶各能出多少碗） */
+export interface DayWaitHint {
+  stoveCeil: number;
+  seatCeil: number;
+  stove: DayStoveHint | null;
+}
+
+export function waitHintOf(state: GameState): DayWaitHint {
+  const cap = capacityOf(state);
+  return {
+    stoveCeil: Math.round(cap.stove),
+    seatCeil: Math.round(cap.seats),
+    stove: stoveHintOf(state),
+  };
+}
+
+/** 等不及那句话后面跟的动作（没有读数时返回空串，退回批 FA′ 的原句） */
+function waitClause(expand: DayExpandHint | null, wait: DayWaitHint | null): string {
+  if (!wait) return "";
+  if (wait.stove) {
+    const price = `¥${wait.stove.costYuan.toLocaleString("zh-CN")}`;
+    return ` 今天卡在灶上：店铺页的「${wait.stove.name}」${price} 升一档，一天能多卖约 ${wait.stove.gainBowls} 碗。`;
+  }
+  return (
+    ` 灶不是瓶颈 —— 加座比加灶管用（灶一天能出 ${wait.stoveCeil} 碗，座位只坐得下 ${wait.seatCeil} 碗）。` +
+    `${expandClause(expand)}`
+  );
 }
 
 /**
@@ -150,8 +224,9 @@ export function dayNoteOf(
   margin: number,
   hint: DayMarketHint | null = marketHintOf(rep.marketId, rep.pairId),
   expand: DayExpandHint | null = null,
+  wait: DayWaitHint | null = null,
 ): string {
-  return dayNoteBody(rep, margin, hint, expand) + giftClause(rep);
+  return dayNoteBody(rep, margin, hint, expand, wait) + giftClause(rep);
 }
 
 function dayNoteBody(
@@ -159,6 +234,7 @@ function dayNoteBody(
   margin: number,
   hint: DayMarketHint | null,
   expand: DayExpandHint | null,
+  wait: DayWaitHint | null,
 ): string {
   const visited = rep.served + rep.lost;
   if (rep.served === 0) {
@@ -172,7 +248,7 @@ function dayNoteBody(
     const tail = marketClause(hint);
     if (top === "price") return `走了 ${rep.lost} 位：${p} 位是看价牌掉头的 —— 最便宜那款再低一块试试。${tail}`;
     if (top === "queue") return `走了 ${rep.lost} 位：${q} 位是门口站满了没进来。${tail}${expandClause(expand)}`;
-    return `走了 ${rep.lost} 位：${w} 位是等不及 —— 出碗慢的时候，人站着就烦。${tail}`;
+    return `走了 ${rep.lost} 位：${w} 位是等不及 —— 出碗慢的时候，人站着就烦。${tail}${waitClause(expand, wait)}`;
   }
   // 批 GA′（解 P640）：好日子里也要说清「为什么好」。
   // 行情日的门满不是耐心问题 —— 量出来的是 4 座档 22.0% 全是队满、等超时 0；

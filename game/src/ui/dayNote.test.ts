@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { DayRecord } from "../sim/state";
+import { capacityOf } from "../sim/bottleneck";
+import { openForBusiness } from "../sim/setup";
+import { createInitialState, type DayRecord } from "../sim/state";
 import { dayNoteOf, marketHintOf } from "./dayNote";
 
 /**
@@ -151,21 +153,22 @@ describe("dayNoteOf：回礼那句（批 HA′，解 P653）", () => {
 describe("dayNoteOf：门口站满时点出下一步扩建（批 NA′ 解 P722、批 OA′ 解 P723 / P724 / P725）", () => {
   // 批 OA′ 起 hint 多了三格：要不要段位、门槛几段、当日现金 —— 现金用来把「就能动工」
   // 换成「还差多少」（P724），段位用来在买到第 2 档之后继续点名后巷 / 二楼（P723）。
-  const hall = { name: "打通隔墙，多摆两张桌", costYuan: 12_000, seats: 2, stoves: 0, gradeFree: true, minGrade: 0, cashYuan: 30_000 };
-  const kitchen = { name: "后厨扩容，加一口灶", costYuan: 35_000, seats: 2, stoves: 1, gradeFree: true, minGrade: 0, cashYuan: 60_000 };
-  const backyard = { name: "后巷搭雨棚，多摆三张桌", costYuan: 60_000, seats: 3, stoves: 0, gradeFree: false, minGrade: 3, cashYuan: 90_000 };
+  // 批 OA2′ 又加两格：第几步 / 共几步（P727）—— 阶梯页四行，写「第 2/4 步」比「还剩两档」好懂。
+  const hall = { name: "打通隔墙，多摆两张桌", costYuan: 12_000, seats: 2, stoves: 0, gradeFree: true, minGrade: 0, cashYuan: 30_000, step: 1, steps: 4 };
+  const kitchen = { name: "后厨扩容，加一口灶", costYuan: 35_000, seats: 2, stoves: 1, gradeFree: true, minGrade: 0, cashYuan: 60_000, step: 2, steps: 4 };
+  const backyard = { name: "后巷搭雨棚，多摆三张桌", costYuan: 60_000, seats: 3, stoves: 0, gradeFree: false, minGrade: 3, cashYuan: 90_000, step: 3, steps: 4 };
 
-  it("队满为主 + 有免段位扩建：句尾给名字、价钱、能多几张桌", () => {
+  it("队满为主 + 有免段位扩建：句尾给名字、价钱、能多几张桌、第几步（P727）", () => {
     expect(
       dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12, lostPrice: 0, lostWait: 8 }), 3, null, hall),
     ).toBe(
-      "走了 20 位：12 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2。",
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2（第 1/4 步）。",
     );
   });
 
-  it("带灶位的那档要把灶位也说出来", () => {
+  it("带灶位的那档要把灶位也说出来，步数跟着走", () => {
     expect(dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12 }), 3, null, kitchen)).toBe(
-      "走了 20 位：12 位是门口站满了没进来。 店铺页的「后厨扩容，加一口灶」随时能买，¥35,000 就能动工 —— 座位 +2、灶位 +1。",
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「后厨扩容，加一口灶」随时能买，¥35,000 就能动工 —— 座位 +2、灶位 +1（第 2/4 步）。",
     );
   });
 
@@ -173,14 +176,14 @@ describe("dayNoteOf：门口站满时点出下一步扩建（批 NA′ 解 P722�
     const short = { ...hall, cashYuan: 3_000 };
     const line = dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12 }), 3, null, short);
     expect(line).toBe(
-      "走了 20 位：12 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」随时能买，要 ¥12,000，还差 ¥9,000 —— 座位 +2。",
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」随时能买，要 ¥12,000，还差 ¥9,000 —— 座位 +2（第 1/4 步）。",
     );
     expect(line).not.toContain("就能动工");
   });
 
   it("要段位的档在段位够了以后也点名（P723 / P725）", () => {
     expect(dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 12 }), 3, null, backyard)).toBe(
-      "走了 20 位：12 位是门口站满了没进来。 店铺页的「后巷搭雨棚，多摆三张桌」第 3 段解锁、你已经够段位，¥60,000 就能动工 —— 座位 +3。",
+      "走了 20 位：12 位是门口站满了没进来。 店铺页的「后巷搭雨棚，多摆三张桌」第 3 段解锁、你已经够段位，¥60,000 就能动工 —— 座位 +3（第 3/4 步）。",
     );
   });
 
@@ -208,8 +211,66 @@ describe("dayNoteOf：门口站满时点出下一步扩建（批 NA′ 解 P722�
         hall,
       ),
     ).toBe(
-      "走了 20 位：14 位是门口站满了没进来。 —— 今天赶圩日，来的人比平时多；想全接住得加座或加灶。 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2。",
+      "走了 20 位：14 位是门口站满了没进来。 —— 今天赶圩日，来的人比平时多；想全接住得加座或加灶。 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2（第 1/4 步）。",
     );
+  });
+});
+
+/**
+ * 批 OA2′（解 P730）：「等不及」那一支原来什么都不说。
+ *
+ * 但量尺说「加灶」是错的方向（216 天里 wait 当主因 0 天，灶一天能出 360 碗、2 座只坐得下 33 碗）——
+ * 所以判据是**只有 `capacityGain().stove >= 1` 时才提灶**，否则说清「卡的不是灶」。
+ */
+describe("dayNoteOf：等不及那一支说什么（批 OA2′ 解 P730）", () => {
+  const hall = { name: "打通隔墙，多摆两张桌", costYuan: 12_000, seats: 2, stoves: 0, gradeFree: true, minGrade: 0, cashYuan: 30_000, step: 1, steps: 4 };
+  const waitRow = () => rec({ served: 20, lost: 20, lostQueue: 3, lostPrice: 2, lostWait: 15 });
+
+  it("灶不是那道闸（默认小店）：说清卡的是座位，并照旧给出扩建下一步", () => {
+    expect(dayNoteOf(waitRow(), 3, null, hall, { stoveCeil: 360, seatCeil: 33, stove: null })).toBe(
+      "走了 20 位：15 位是等不及 —— 出碗慢的时候，人站着就烦。" +
+        " 灶不是瓶颈 —— 加座比加灶管用（灶一天能出 360 碗，座位只坐得下 33 碗）。" +
+        " 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2（第 1/4 步）。",
+    );
+  });
+
+  it("灶真的是那道闸（后期 23 座以上）：才提猛火灶，并给能多卖几碗", () => {
+    const line = dayNoteOf(waitRow(), 3, null, hall, {
+      stoveCeil: 60,
+      seatCeil: 200,
+      stove: { name: "猛火灶", costYuan: 3_800, gainBowls: 12 },
+    });
+    expect(line).toContain("今天卡在灶上：店铺页的「猛火灶」¥3,800 升一档，一天能多卖约 12 碗。");
+    expect(line).not.toContain("加座比加灶管用");
+  });
+
+  it("没有读数（老存档 / 没传）⇒ 与批 FA′ 的原句逐字相同", () => {
+    expect(dayNoteOf(waitRow(), 3, null, hall)).toBe("走了 20 位：15 位是等不及 —— 出碗慢的时候，人站着就烦。");
+  });
+
+  it("看价牌那支不受影响（两件事不互相顶掉）", () => {
+    expect(
+      dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 2, lostPrice: 15, lostWait: 3 }), 3, null, hall, {
+        stoveCeil: 60,
+        seatCeil: 200,
+        stove: { name: "猛火灶", costYuan: 3_800, gainBowls: 12 },
+      }),
+    ).toBe("走了 20 位：15 位是看价牌掉头的 —— 最便宜那款再低一块试试。");
+  });
+
+  /**
+   * P730 那句「加座比加灶管用」的前提，钉在模型上而不是钉在我的印象里。
+   *
+   * 量尺（216 天）显示：2 座的小店灶一天能出 360 碗、座位只坐得下 33 碗 ——
+   * 所以「等不及」时劝人加灶是骗钱。这条断言一旦红，说明产能口径被改了，
+   * 那句话就要跟着重写（而不是把测试改绿）。
+   */
+  it("前提：2 座的小店灶不是那道闸（灶能出的碗至少是座位的 5 倍）", () => {
+    const s = createInitialState("oa2-gate-premise", 1);
+    expect(openForBusiness(s, "stall", "量尺店").ok).toBe(true);
+    const cap = capacityOf(s);
+    expect(cap.tight).toBe("seats");
+    expect(cap.stove / cap.seats).toBeGreaterThanOrEqual(5);
   });
 });
 

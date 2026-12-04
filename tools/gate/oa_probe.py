@@ -334,8 +334,11 @@ def main():
     n2, _ = run_vitest(EXP_TEST)
     ok("expansion_tests_green", n2 >= EXP_TESTS_MIN, "%s：%d 例（下限 %d）" % (EXP_TEST, n2, EXP_TESTS_MIN))
 
-    wired = "dayNoteOf(rep, score.margin, undefined, expandHintOf(s))" in hud_src
-    ok("hud_passes_expand_hint", wired, "hud 调用：%s" % ("有" if wired else "没有"))
+    # 批 OA2′ 起调用多带一个 `waitHintOf(s)`（P730）—— 判据改成「那一行里递了 expandHintOf」，
+    # 钉死整行字符串会让下一批加参数时白白撞红（账本行 196 的教训）。
+    wired_line = next((ln.strip() for ln in hud_src.splitlines() if "dayNoteOf(rep" in ln), "")
+    wired = "expandHintOf(s)" in wired_line
+    ok("hud_passes_expand_hint", wired, "hud 调用：%s" % (wired_line[:110] or "没有"))
 
     runtime_detail = ""
     try:

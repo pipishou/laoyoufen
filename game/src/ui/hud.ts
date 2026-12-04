@@ -21,7 +21,7 @@ import { tierBoard, tierCells } from "../sim/tier";
 import { lossWhyOf, menuLineOf } from "../sim/advice";
 import { manualSections } from "../data/manual";
 import { manualRead } from "../sim/manual";
-import { dayNoteOf, expandHintOf } from "./dayNote";
+import { dayNoteOf, expandHintOf, waitHintOf } from "./dayNote";
 import { isPortrait, openPillText } from "./pillText";
 import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
@@ -903,7 +903,7 @@ const render = (s: GameState, score: RecipeScore): void => {
       dayLost.textContent = `${rep.lost} 位`;
       daySat.textContent = rep.avgSat < 0 ? "--" : String(rep.avgSat);
       dayCash.textContent = formatMoney(rep.cash);
-      dayNote.textContent = dayNoteOf(rep, score.margin, undefined, expandHintOf(s));
+      dayNote.textContent = dayNoteOf(rep, score.margin, undefined, expandHintOf(s), waitHintOf(s));
       // 「明天做点什么」：一笔账不看目标就只是数字（P69）；产能跟不上时它排第一（P70）
       const plan = nextHook(s);
       hookMain.textContent = plan.text;
