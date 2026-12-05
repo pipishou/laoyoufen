@@ -138,7 +138,7 @@ python -X utf8 tools\gate\mb4b_probe.py      # 你要新建的那个，必须全
 | # | 交付物 | 落地情况 |
 | --- | --- | --- |
 | 1 | 代码 | `game/src/ui/hud.ts:298-303` 加 `.daybody[data-day-body]` 包裹层；`game/src/ui/hud.css` 五条（`.daybox` max-height/max-width/flex、`.dayhd`+`.daygrid` `flex:0 0 auto`、`.daybody` 滚动 + `min-height:0`、`.dayfoot` 钉底 + 纸底 + border-top、`.dayreport:not([hidden]) ~ #toasts{display:none}`）。`hud.responsive.css` 未动（不需要追加）。`npx tsc --noEmit` = **0**；`npx vitest run src/ui` = **7 文件 102 例全过**。 |
-| 2 | `tools\gate\mb4b_probe.py` | **61 条全 true**（A 源码 6 + B 运行时 51 + C 判别力 3 + D 1）。合计 **61 / 61 true**。判别力**真跑过**：去 max-height ⇒ **57/61**；toast 改回 `display:flex` ⇒ **54/61**；`overflow:visible` ⇒ **59/61**；三次都还原并复跑 61/61，`TMP-MB4-RED` 残留 0。 |
+| 2 | `tools\gate\mb4b_probe.py` | **67 条全 true**（A 源码 6 + B 运行时 57 + C 判别力 3 + D 1）。首版 61 条，交付后对着截图复核「按钮像压住座位行」，独立脚本量出三档重叠 **0 px²**（座位行 bottom 308.6 vs 按钮 y 310.6 = 挨着不是叠着）⇒ 追加 6 条 `foot_items_not_overlapping[*]`。判别力**真跑过**（61 条版本）：去 max-height ⇒ **57/61**；toast 改回 `display:flex` ⇒ **54/61**；`overflow:visible` ⇒ **59/61**；三次都还原并复跑到全绿，`TMP-MB4-RED` 残留 0。 |
 | 3 | 截图 | `game/data/evidence/mb4b-2026-12-05/mb4b_probe/`：三档视口 × normal/bad 首屏 6 张、bad 滚到底 3 张、`red-no-maxheight-667x375.png` / `red-toast-back-393x852.png` / `red-no-overflow-667x375.png` 3 张。 |
 | 4 | 文档 | `docs/打烊单一眼读完MB4′-2026-12-05.md` 九节（报告三条原文 / 开罗取证边界 / 改前改后逐字 / 判据 / 读数 / 新缺口 / 复现命令 / 给老板一句话 / 没做什么）。 |
 | 5 | 本地 commit | 见下一条 `wip(mb4b): …`，**未 push**。 |
