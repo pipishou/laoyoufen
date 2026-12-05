@@ -196,9 +196,37 @@
 }
 
 @media (max-width: 720px) {
-  .sitegrid { grid-template-columns: 1fr; }
-  .setupbox { padding: 14px 14px 12px; }
+  /* 批 MB5′（解 M03）：单列后三张店卡竖着叠（每张 166），加上标题/店名/页脚，
+     内容 868 而盒子只有 778 可视 ⇒ `.namerow` 与 `.sfoot`（含「开张营业」）被推到
+     滚动区外，玩家要竖滚才知道怎么开张。
+     改法：盒子改成一列 flex，**店卡区自己滚**，店名行与页脚钉在底部不滚 ——
+     进页面第一眼就看得见「店名叫什么」和「从哪儿开张」。 */
+  .setupbox {
+    padding: 12px 12px 10px;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .setupbox > .shead { flex: 0 0 auto; }
+  .sitegrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .namerow { flex: 0 0 auto; margin-top: 10px; }
+  .namechips { flex: 0 0 auto; }
+  .snote { flex: 0 0 auto; }
   .sttl { font-size: var(--t-3); letter-spacing: 4px; }
-  .sfoot { flex-direction: column; align-items: stretch; }
+  .sfoot {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 8px;
+    padding-top: 8px;
+  }
   .sbtn.main { width: 100%; }
 }
