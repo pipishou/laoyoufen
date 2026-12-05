@@ -1361,10 +1361,17 @@ button.pill[disabled] {
   background: var(--paper2);
 }
 
-/* 试玩二轮 F7：能直接提产能的家当，标一个红边「省事」 */
+/* 「省事」：能直接提产能的家当（试玩二轮 F7 起的属性标签）。
+   批 MB5′（解 P01）：**属性标签不许用红**。红色在这个界面里只有一个意思 ——
+   「今天这一件」（见 `sim/align.ts` 的 `alignMarks`）。原来这里是红边红字，
+   而 `sim/gear.ts` 的 `efficiencyGears()` 一次能列出六七件买得起的小件，
+   于是店铺页「家当」那一段同屏能出现 **6 枚红「省事」** ＋ 一个红的段头 ＋
+   一条红的行 —— 试玩报告 P01 说的「红提示叠加过强 · 家当红箭头」就是它。
+   改成木色虚线：一眼仍能挑出来（虚框和实框不同），但不再喊。 */
 .tag2.hot2 {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--wood);
+  border-style: dashed;
+  color: var(--wood);
 }
 
 /* A1 店的样子：正在用的那一套（绿边实心，和「省事」区分开） */

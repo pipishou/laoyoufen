@@ -200,7 +200,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   </div>
 
   <div id="cook" class="card">
-    <div class="cookttl">老 友 粉 · 现 炒 现 煮</div>
+    <div class="cookttl"><span class="ct-brand">老 友 粉 · </span>现 炒 现 煮</div>
     <div class="cookstage">${COOK_STAGES.map((n, i) => `<span data-cook-step="${i}">${n}</span>`).join("")}</div>
     <div class="cookbar"><i data-cookbar></i></div>
     <div class="cooknow" data-cooknow>等客落座</div>

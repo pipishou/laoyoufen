@@ -581,8 +581,11 @@ html[data-stage="portrait"] #topbar {
   /* 批 BW′：原来是 24:48:68 的「按比例猜」，实测招牌行要 46（字号 16 真实像素
      × 行高 1.4 + 内边距 + 3px 边框）、指标行 47、按钮行 65，猜出来的 34.7 / 69.4 / 98.3
      让招牌往上溢出 4.5、胶囊往下溢出 20（顶栏 scrollHeight 230 > clientHeight 210）。
-     改成两行按内容、第三行吃掉余量 —— 内容变了行高自己跟上，不再猜。 */
-  grid-template-rows: auto auto 1fr;
+     改成两行按内容、第三行吃掉余量 —— 内容变了行高自己跟上，不再猜。
+     批 MB5′（解 P749）：`auto` 在**空间不足时会被压到 min-content 以下**（375×667 上
+     第一行只剩 9 舞台像素，招牌 27.3、日期 18.2 全被挤出去，日期上沿 −11.1），
+     改成 `max-content`：内容那两行是多少就是多少，挤也是挤第三行 / 让份额说话。 */
+  grid-template-rows: max-content max-content 1fr;
   align-items: center;
   align-content: center;
   gap: 0;
@@ -790,6 +793,30 @@ html[data-stage="portrait"] #float {
 html[data-stage="portrait"] #cook .cookttl,
 html[data-stage="portrait"] #float .t1 {
   font-size: var(--pd-fs-s);
+}
+
+/* 批 MB5′（解 P750）：现炒卡抬头「老 友 粉 · 现 炒 现 煮」整行在 280 舞台像素的卡里要 274，
+   卡内只有 264 可用（卡宽 − 左右内边距）⇒ 折两行，第二行「现 煮」掉出深色标题带、压到工序行。
+   字距不是病根：收到 -1px 也只省 17，仍然差 10；字号再降就掉到地板以下。
+   ⇒ 竖屏藏掉品牌前缀「老 友 粉 · 」（同一块屏上 logo「三姐老友粉」和右卡「老友粉 · 口味」都在，
+   品牌没丢），只留「现 炒 现 煮」= 4 字 3 空，占 143 < 264，一行放得下还不降字号。
+   `white-space: nowrap` 是护栏：以后谁把前缀放回来，宁可在右边留白也不许折行压工序。 */
+html[data-stage="portrait"] #cook .cookttl {
+  white-space: nowrap;
+}
+
+html[data-stage="portrait"] #cook .cookttl .ct-brand {
+  display: none;
+}
+
+/* 同一批（P750 的另一半）：`#float` 基样式是 `display:flex; align-items:center`，
+   竖屏给了固定高度之后，`align-items:center` 把内容往中间压 —— 实测第一行「老友粉 · 口味」
+   的顶边跑到卡顶上方 33 屏幕像素（横着压在现炒卡右边那块，就是报告说的「抬头压到右侧」）。
+   竖屏改成从上往下排、宽度拉满，内容超出就让这层自己滚（BW′ 定的口径：可以超出，但要摸得到）。 */
+html[data-stage="portrait"] #float {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
 }
 
 html[data-stage="portrait"] #cook .cooknow,
@@ -1253,4 +1280,20 @@ html[data-stage="portrait"] .guide b {
   #topbar[data-tight] { gap: 2px; padding: 0 2px; }
   #topbar[data-tight] .date b[data-year] { display: none; }
   #topbar[data-tight] .date .clock { display: none; }
+}
+
+/* 批 MB5′（解 P749）：短屏竖屏顶栏那三行按内容要 208.5 舞台像素
+  （招牌 42 + 指标 98.9 + 按钮 67.6），0.275 只给 163.6 —— 375×667 上日期上沿 −11.1、
+  320×640 上 −9.2。报告里说的「日期折成两行」其实是这两行被顶出土视口（文字仍是一行）。
+  四个按钮的 44 真实像素是触屏地板（P703 定的）、指标行两行是 `.stat` 的自然高，
+  都不许压 ⇒ 只能多给顶栏。从候餐那格搬 8.5 个百分点（候餐 overflow-y:auto，
+  自带滚动，少 33 像素内容仍可达）。实测：
+  375×667 日期 5.3–23.5 / 招牌 0.7–28.1 / 胶囊 92.4–136.4；
+  320×640 6.1–24.4 / 2.2–28.3 / 94.4–138.4；
+  393×852 与 360×780 不命中这条媒体查询，与改前逐像素相同。 */
+@media (max-height: 720px) {
+  html[data-stage="portrait"] {
+    --pd-top: calc(var(--pd-hud-h) * 0.360);
+    --pd-right: calc(var(--pd-hud-h) * 0.122);
+  }
 }

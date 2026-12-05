@@ -1,0 +1,293 @@
+{
+ "url": "http://localhost:4247/",
+ "ok": true,
+ "passed": 13,
+ "total": 13,
+ "results": [
+  {
+   "group": "A",
+   "id": "source_rows_max_content",
+   "ok": true,
+   "detail": "max-content=True 仍写着 auto=False"
+  },
+  {
+   "group": "A",
+   "id": "source_short_screen_share",
+   "ok": true,
+   "detail": "top=0.36 right=0.122 合计=1.000"
+  },
+  {
+   "group": "A",
+   "id": "source_cook_title_single",
+   "ok": true,
+   "detail": "nowrap=True 藏前缀=True DOM 分包=True"
+  },
+  {
+   "group": "A",
+   "id": "source_float_column",
+   "ok": true,
+   "detail": "column=True stretch=True 共 3 段"
+  },
+  {
+   "group": "A",
+   "id": "source_tag2_not_red",
+   "ok": true,
+   "detail": "木色=True 红色=False"
+  },
+  {
+   "group": "B",
+   "id": "hud_fold_tests_green",
+   "ok": true,
+   "detail": "exit=0 passed=5"
+  },
+  {
+   "group": "C",
+   "id": "p749_date_visible",
+   "ok": true,
+   "detail": "393x852 date.t=7.4 logo.t=3 ok=True · 375x667 date.t=5.3 logo.t=0.7 ok=True · 320x640 date.t=6.1 logo.t=2.2 ok=True",
+   "393x852": {
+    "ok": true,
+    "date": [
+     179.6,
+     7.4,
+     207.9,
+     18.4
+    ],
+    "logo": [
+     5.5,
+     3,
+     102.3,
+     27.3
+    ],
+    "pill": [
+     234.7,
+     99.6,
+     152.8,
+     44
+    ],
+    "tbH": 153.1
+   },
+   "375x667": {
+    "ok": true,
+    "date": [
+     162.1,
+     5.3,
+     207.6,
+     18.2
+    ],
+    "logo": [
+     5.2,
+     0.7,
+     97.7,
+     27.3
+    ],
+    "pill": [
+     224,
+     92.4,
+     145.8,
+     44
+    ],
+    "tbH": 138.7
+   },
+   "320x640": {
+    "ok": true,
+    "date": [
+     108.7,
+     6.1,
+     206.9,
+     18.3
+    ],
+    "logo": [
+     4.4,
+     2.2,
+     78.5,
+     26.1
+    ],
+    "pill": [
+     191.1,
+     94.4,
+     124.5,
+     44
+    ],
+    "tbH": 144
+   }
+  },
+  {
+   "group": "C",
+   "id": "p750_title_and_float",
+   "ok": true,
+   "detail": "393x852 标题行数=1 前缀藏=True 首行顶=457.7 卡顶=448.1 · 375x667 标题行数=1 前缀藏=True 首行顶=429.3 卡顶=420.2 · 320x640 标题行数=1 前缀藏=True 首行顶=391.8 卡顶=384",
+   "393x852": {
+    "ok": true,
+    "ttlLines": 1,
+    "brandHidden": true,
+    "t1": [
+     203.3,
+     457.7,
+     177.4,
+     18.2
+    ],
+    "float": [
+     196.5,
+     448.1,
+     191,
+     84.6
+    ],
+    "ttl": [
+     7.5,
+     450.1,
+     187,
+     23.5
+    ]
+   },
+   "375x667": {
+    "ok": true,
+    "ttlLines": 1,
+    "brandHidden": true,
+    "t1": [
+     194,
+     429.3,
+     169.3,
+     18.2
+    ],
+    "float": [
+     187.5,
+     420.2,
+     182.3,
+     58.6
+    ],
+    "ttl": [
+     7.2,
+     422.1,
+     178.4,
+     23.2
+    ]
+   },
+   "320x640": {
+    "ok": true,
+    "ttlLines": 1,
+    "brandHidden": true,
+    "t1": [
+     165.6,
+     391.8,
+     144.5,
+     18.2
+    ],
+    "float": [
+     160,
+     384,
+     155.6,
+     60.8
+    ],
+    "ttl": [
+     6.1,
+     385.7,
+     152.2,
+     22.1
+    ]
+   }
+  },
+  {
+   "group": "C",
+   "id": "p01_red_cues_le_two",
+   "ok": true,
+   "detail": "393x852 HUD 红=0 家当那屏红=1（行数 152，滚到段头=True） · 375x667 HUD 红=0 家当那屏红=1（行数 152，滚到段头=True） · 320x640 HUD 红=0 家当那屏红=1（行数 152，滚到段头=True）",
+   "393x852": {
+    "ok": true,
+    "hud": [],
+    "shop": [
+     {
+      "sel": ".sechd.hot",
+      "txt": "家当 · 店里还都是最基础的家当",
+      "box": [
+       14.3,
+       413.7,
+       364.3,
+       25.2
+      ]
+     }
+    ],
+    "shopPane": [
+     14.3,
+     -1653.9,
+     364.3,
+     17245.8
+    ],
+    "shopRows": 152,
+    "redRgb": "rgb(181, 73, 58)"
+   },
+   "375x667": {
+    "ok": true,
+    "hud": [],
+    "shop": [
+     {
+      "sel": ".sechd.hot",
+      "txt": "家当 · 店里还都是最基础的家当",
+      "box": [
+       13.7,
+       310.4,
+       347.6,
+       45.6
+      ]
+     }
+    ],
+    "shopPane": [
+     13.7,
+     -1735.5,
+     347.6,
+     17346.3
+    ],
+    "shopRows": 152,
+    "redRgb": "rgb(181, 73, 58)"
+   },
+   "320x640": {
+    "ok": true,
+    "hud": [],
+    "shop": [
+     {
+      "sel": ".sechd.hot",
+      "txt": "家当 · 店里还都是最基础的家当",
+      "box": [
+       11.7,
+       297.9,
+       296.7,
+       44.4
+      ]
+     }
+    ],
+    "shopPane": [
+     11.7,
+     -1834.6,
+     296.7,
+     18566.5
+    ],
+    "shopRows": 152,
+    "redRgb": "rgb(181, 73, 58)"
+   }
+  },
+  {
+   "group": "D",
+   "id": "discriminative_rows",
+   "ok": true,
+   "detail": "注入前 date.t=5.3 注入后=-11.1"
+  },
+  {
+   "group": "D",
+   "id": "discriminative_title",
+   "ok": true,
+   "detail": "注入前行数=1 注入后=2"
+  },
+  {
+   "group": "D",
+   "id": "discriminative_float",
+   "ok": true,
+   "detail": "注入前首行相对卡顶=9.100000000000023 注入后=-46.19999999999999"
+  },
+  {
+   "group": "D",
+   "id": "discriminative_red_back",
+   "ok": true,
+   "detail": "改前红=1 把红还给属性标签后=3"
+  }
+ ]
+}
