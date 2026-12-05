@@ -57,7 +57,9 @@
   font:inherit;
   font-size: var(--t-0);
   padding:5px 12px;
-  min-height:34px;
+  /* 批 MB6′（解 P752）：34 舞台像素在手机上只有 29.2 真实像素，三键都点不准；
+     抬到 44 真实像素（触摸地板），成交的「下一步」与退出的「先关掉」一样高。 */
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
   cursor:pointer;
   box-shadow:2px 2px 0 rgba(59,43,29,.35);
 }
@@ -149,7 +151,11 @@
     margin-top:4px;
     padding-top:4px;
   }
-  .guide .gbtn{min-height:34px;padding:5px 10px;font-size: var(--t-0)}
+  .guide .gbtn{
+    min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+    padding:5px 10px;
+    font-size: var(--t-0);
+  }
   .guiderestore{
     right:8px;
     bottom:auto;

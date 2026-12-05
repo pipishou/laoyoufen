@@ -993,6 +993,10 @@ button.pill[disabled] {
   width: 100%;
   accent-color: var(--bamboo);
   cursor: pointer;
+  /* 批 MB6′（解 P751）：滑杆本体原来只有 10.9 真实像素高（Chrome 默认 range 的盒高），
+     手指点不中、只能瞎拖。热区抬到 44 真实像素 —— 轨道视觉仍然是细的，
+     只是可点的盒变高了。`--stage-inv` 是「1 / 舞台缩放」，乘上去才对得上**屏幕**像素。 */
+  height: max(44px, calc(44px * var(--stage-inv, 1)));
 }
 
 .sl b {
