@@ -1716,9 +1716,22 @@ button.pill[disabled] {
   background: rgba(36, 28, 20, 0.46);
 }
 
+/*
+ * 批 MB4′（解试玩 12-05 M01）：这块原来是「一张会自己长高的纸」——
+ * 高度由内容撑，`max-width:92vw` 也不封高；高流失日或矮屏（667×375）上
+ * 实测 y = −28.3（上半截在视口外）、bottom = 403.3（下半截也在视口外），
+ * 玩家看到的是中间一段，四宫格与「明天继续」都不在。
+ *
+ * 现在改成与 `.modalbox`（批 LA′ 解 P686）同一口径的**纵向 flex + 封顶**：
+ *   `.dayreport` 是 `position:absolute; inset:0` ⇒ 这里的百分比高度就是舞台高度。
+ * 三段内容（说明 / 下一步 / 为什么）包进 `.daybody` 自己滚，头与脚永远在场。
+ */
 .daybox {
   width: 420px;
-  max-width: 92vw;
+  max-width: calc(100% - 16px);
+  max-height: calc(100% - 16px);
+  display: flex;
+  flex-direction: column;
   background: var(--paper);
   border: 3px solid var(--ink);
   box-shadow: 6px 6px 0 rgba(36, 28, 20, 0.5);
@@ -1726,6 +1739,7 @@ button.pill[disabled] {
 }
 
 .dayhd {
+  flex: 0 0 auto;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -1746,10 +1760,35 @@ button.pill[disabled] {
 }
 
 .daygrid {
+  flex: 0 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding: 0 14px;
+}
+
+/*
+ * 批 MB4′（解 M01 / M06）：中段三段自己滚，头（日期）与脚（现金 + 明天继续）不跟着走。
+ * `min-height:0` 是 flex 子项能真正滚起来的门槛（不写它，`flex:1 1 auto` 的最小尺寸
+ * 会被内容顶住，`overflow:auto` 从来不触发 —— 这一条在 `.modalbox` 那批也踩过）。
+ * `overscroll-behavior:contain` 防止滚到底把打烊单背后那一屏也带着滚。
+ */
+.daybody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.daybody::-webkit-scrollbar {
+  width: 6px;
+}
+.daybody::-webkit-scrollbar-thumb {
+  background: var(--sand);
+  border-radius: 3px;
+}
+.daybody::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .dcell {
@@ -1836,6 +1875,11 @@ button.pill[disabled] {
  * 出现「一个字一行」的老样子（判据在 `tools/gate/ia_probe.py` 的 `foot_no_squeeze`）。
  */
 .dayfoot {
+  flex: 0 0 auto;
+  /* 批 MB4′（解 M01）：脚钉在纸底 —— 底色不能透明，否则中段滚上来的字会透过去；
+     border-top 让「滚到这里为止」看得见。 */
+  background: var(--paper);
+  border-top: 1px solid var(--sand);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2510,6 +2554,17 @@ html.prefs-big #hud .clock{font-size: var(--t-2)}
 .modal.dayreport{z-index:90}
 /* 反过来，打烊单开着时把 toast 往上挪，免得挡住「明天继续」这个按钮 */
 .dayreport:not([hidden]) ~ #toasts{bottom:auto;top:16px}
+/*
+ * 批 MB4′（解试玩 12-05 P04）：光靠 `z-index`（上一批把打烊单抬到 90、toast 是 80）
+ * 只是在**层序**上压住，toast 依旧在打烊单那张半透明遮罩底下亮着 —— 12-05 报告里
+ * 仍写着「第一眼被成就/气价/顾客评价 toast 挡住」。实测（三档视口，见
+ * `mb4b_probe` 的 `toast_hidden_while_closing`）：打开打烊单时 toast 会占掉纸面上方
+ * 那一条，矮屏上正好压住四宫格第一格。打烊单是这一刻唯一该读的东西，
+ * 所以**在它开着的时候把 toast 收起来**（`display:none`，不是 z-index；也不是
+ * `visibility`，因为 `visibility:hidden` 仍然占着版面，几何判据照样量得到那一块）——
+ * 回礼那笔钱不会丢：打烊单的说明句里本来就有「熟客回礼」那一句（`giftClause`）。
+ */
+.dayreport:not([hidden]) ~ #toasts{display:none}
 
 /* 批 LA′（解 P686 连带，探针撞出来的）：设置弹窗被**首局引导**压住。
    `guide.css` 把 `.guide` 抬到 `z-index: 72`「压在面板之上，否则引导被页签面板盖住（I-03）」，

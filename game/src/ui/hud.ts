@@ -295,9 +295,11 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
         <div class="dcell"><span class="dk">走了</span><span class="dv" data-day-lost>0 位</span></div>
         <div class="dcell"><span class="dk">平均满意</span><span class="dv" data-day-sat>--</span></div>
       </div>
-      <div class="daynote" data-day-note></div>
-      <div class="dayhook" data-day-hook><span class="hookmain" data-hook-main></span><span class="hookwhy" data-hook-why></span><span class="hookline" data-hook-line></span></div>
-      <div class="daywhy"><span data-act-line></span><span data-demand-line></span><span data-crew-line></span><span data-loss-line></span><span data-menu-line></span><span data-invest-line></span><span data-thick-line></span><span data-why-fold></span></div>
+      <div class="daybody" data-day-body>
+        <div class="daynote" data-day-note></div>
+        <div class="dayhook" data-day-hook><span class="hookmain" data-hook-main></span><span class="hookwhy" data-hook-why></span><span class="hookline" data-hook-line></span></div>
+        <div class="daywhy"><span data-act-line></span><span data-demand-line></span><span data-crew-line></span><span data-loss-line></span><span data-menu-line></span><span data-invest-line></span><span data-thick-line></span><span data-why-fold></span></div>
+      </div>
       <div class="dayfoot">
         <span class="dcash">现金 <b data-day-cash>¥0</b></span>
         <span class="dslots" data-invest-slots></span>

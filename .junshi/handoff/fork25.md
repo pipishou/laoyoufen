@@ -133,6 +133,22 @@ python -X utf8 tools\gate\mb4b_probe.py      # 你要新建的那个，必须全
 
 ---
 
+## 十·五、交付记录（DELIVER 九格，批 MB4′，2026-12-05）
+
+| # | 交付物 | 落地情况 |
+| --- | --- | --- |
+| 1 | 代码 | `game/src/ui/hud.ts:298-303` 加 `.daybody[data-day-body]` 包裹层；`game/src/ui/hud.css` 五条（`.daybox` max-height/max-width/flex、`.dayhd`+`.daygrid` `flex:0 0 auto`、`.daybody` 滚动 + `min-height:0`、`.dayfoot` 钉底 + 纸底 + border-top、`.dayreport:not([hidden]) ~ #toasts{display:none}`）。`hud.responsive.css` 未动（不需要追加）。`npx tsc --noEmit` = **0**；`npx vitest run src/ui` = **7 文件 102 例全过**。 |
+| 2 | `tools\gate\mb4b_probe.py` | **67 条全 true**（A 源码 6 + B 运行时 57 + C 判别力 3 + D 1）。首版 61 条，交付后对着截图复核「按钮像压住座位行」，独立脚本量出三档重叠 **0 px²**（座位行 bottom 308.6 vs 按钮 y 310.6 = 挨着不是叠着）⇒ 追加 6 条 `foot_items_not_overlapping[*]`。判别力**真跑过**（61 条版本）：去 max-height ⇒ **57/61**；toast 改回 `display:flex` ⇒ **54/61**；`overflow:visible` ⇒ **59/61**；三次都还原并复跑到全绿，`TMP-MB4-RED` 残留 0。 |
+| 3 | 截图 | `game/data/evidence/mb4b-2026-12-05/mb4b_probe/`：三档视口 × normal/bad 首屏 6 张、bad 滚到底 3 张、`red-no-maxheight-667x375.png` / `red-toast-back-393x852.png` / `red-no-overflow-667x375.png` 3 张。 |
+| 4 | 文档 | `docs/打烊单一眼读完MB4′-2026-12-05.md` 九节（报告三条原文 / 开罗取证边界 / 改前改后逐字 / 判据 / 读数 / 新缺口 / 复现命令 / 给老板一句话 / 没做什么）。 |
+| 5 | 本地 commit | 见下一条 `wip(mb4b): …`，**未 push**。 |
+| 6 | `probe.json` | 与截图同目录，`{"ok":61,"total":61}`（含每条 detail 读数）。 |
+| 7 | 新缺口 | **P743**（中段滚到底无提示）/ **P744**（667×375 四宫格压到 52 px）/ **P745**（打烊单无帧差基准）/ **P746**（打烊时连 error toast 也不显示）/ **P747**（`dayReport` 与 `phase` 两套开关）/ **P748**（探针没测极长文案状态）。 |
+| 8 | 给主窗的一句话 | **最容易被冲回去的是 `hud.css` 那五条里最不起眼的两条**：`.daybody{min-height:0}`（少了它 `overflow:auto` 只裁不滚）与 `.dayreport:not([hidden]) ~ #toasts{display:none}`（下次谁再加 toast 规则、或把这条挪到 `#toasts` 自身之后，P04 就复发）；其次是 `hud.ts` 的 `.daybody` 包裹层 —— 主窗若在 `renderDay`（897–990 行）里重写模板字符串，这一层会被整体覆盖。`hud.responsive.css` 里没有本批的规则，合并时不必担心那段。 |
+| 9 | dev server | 已 `job_kill`（4247 释放）。 |
+
+---
+
 ## 十、为什么值得做
 
 打烊单是玩家**每局唯一必然看一眼**的界面：一天卖了多少、走了几位、明天做什么。报告里 M01/M06/P04 三条全是「这一眼被切掉了」—— 数字看不见、按钮点不到、toast 盖住。三条一起修才叫「一眼读完」，只修其中一条，玩家仍然要在手机上来回滑。
