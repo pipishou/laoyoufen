@@ -163,4 +163,4 @@ python -X utf8 tools\gate\mb3_probe.py
 | `gaps` | **P735** 帧差只截 `.pane[data-pane='shop']`，打烊单没有像素基准（这次靠读 DOM 文本证明）· **P736** 老 `closing` 注释写「主因 price」，实测打出来是 queue（`q=6 > w=2`）· **P737** `demandBlockedWords("night")` 还没人接（`dayNote.ts` 是主窗的）· **P738** 基准 18 → 24 张，主窗合并后要重存一次 · **P739** `state_blocks()` 按「下一个 `name="` 」切块，以后 State 里出现别的 `name="` 会切错 · **P740** 「判据读实参而不是同名常量」只写在注释里，没固化 |
 | `note` | 两条本批踩出来的教训：① 探针第一版读的是 `const q = 3, p = 2, w = 9;` 那行，把夹具改成 `lostWait: 0` 它照样报「主因是 wait」（假绿）—— 判据必须读 `dayReport` 的**实参行**；② `rb[dominant[0]] = X if dominant else ""` 会先求下标 ⇒ `IndexError`，空列表要先判再取 |
 
-`sha`：见 `session_reply` 与 `git log --oneline -1`（提交后再填，避免 amend 改号）。
+`sha`：**`70bef90`**（`feat(gate): batch MB3' - framediff sees the wait-in-line branch, stove sentence has one home (P734, P733)`，未 push；本行是随后那次 `docs(mb3)` 提交补的，不改前面的号）。
