@@ -1,0 +1,279 @@
+{
+ "url": "http://localhost:4246/",
+ "tag": "dev",
+ "rows": [
+  {
+   "id": "p751_slider_tap_source",
+   "ok": true,
+   "detail": "写法在=True 只写 44px=False"
+  },
+  {
+   "id": "p752_guide_base_source",
+   "ok": true,
+   "detail": ".guide .gbtn{\r   appearance:none;\r   border:2px solid var(--ink);\r   background:var(--paper2);\r   color:var(--ink);\r   f"
+  },
+  {
+   "id": "p752_guide_narrow_source",
+   "ok": true,
+   "detail": "共 2 条，未抬高的 0 条"
+  },
+  {
+   "id": "guide_body_still_scrolls",
+   "ok": true,
+   "detail": "2 条规则里可滚的 1 条"
+  },
+  {
+   "id": "p757_probe_diff_self_check",
+   "ok": true,
+   "detail": "a.h: 44.0 → 10.9"
+  },
+  {
+   "id": "tap_target_tests_green",
+   "ok": true,
+   "detail": "4 passed · 4 passed (4)\n   Start at  19:50:52\n   Duration  217ms (import 39%, transform 24%, worker 20%, tests 17%, environment 1%)"
+  },
+  {
+   "id": "p751_slider_tap_44_runtime",
+   "ok": true,
+   "detail": "393x852 h=44 w=87.6 hits=['self', 'self', 'self'] · 375x667 h=44 w=83.6 hits=['self', 'self', 'self'] · 320x640 h=44 w=71.3 hits=['self', 'self', 'self']"
+  },
+  {
+   "id": "p752_guide_tap_44_runtime",
+   "ok": true,
+   "detail": "393x852 h=[44, 44, 44] inside=True body=63 · 375x667 h=[44, 44, 44] inside=True body=63 · 320x640 h=[44, 44, 44] inside=True body=84"
+  },
+  {
+   "id": "discriminative_slider_height",
+   "ok": true,
+   "detail": "44 → 10.9（1 处差异）"
+  },
+  {
+   "id": "discriminative_guide_min_height",
+   "ok": true,
+   "detail": "[44, 44, 44] → [29.2, 29.2, 30.5]（3 处差异）"
+  },
+  {
+   "id": "econ_untouched",
+   "ok": true,
+   "detail": "4/4 命中"
+  }
+ ],
+ "runtime": {
+  "393x852": {
+   "guide": {
+    "btns": [
+     {
+      "txt": "先关掉",
+      "h": 44,
+      "box": {
+       "x": 176.5,
+       "y": 257.8,
+       "w": 57,
+       "h": 44,
+       "r": 233.5,
+       "b": 301.8
+      }
+     },
+     {
+      "txt": "不用教了",
+      "h": 44,
+      "box": {
+       "x": 237.6,
+       "y": 257.8,
+       "w": 71,
+       "h": 44,
+       "r": 308.6,
+       "b": 301.8
+      }
+     },
+     {
+      "txt": "下一步 ›",
+      "h": 44,
+      "box": {
+       "x": 312.7,
+       "y": 257.8,
+       "w": 67.3,
+       "h": 44,
+       "r": 380,
+       "b": 301.8
+      }
+     }
+    ],
+    "card": {
+     "x": 5.5,
+     "y": 160.2,
+     "w": 382.1,
+     "h": 147.7,
+     "r": 387.5,
+     "b": 307.9
+    },
+    "gbody": {
+     "x": 13,
+     "y": 188.7,
+     "w": 367.1,
+     "h": 63,
+     "r": 380,
+     "b": 251.6
+    }
+   },
+   "recipe": {
+    "slider": {
+     "x": 90.7,
+     "y": 404.5,
+     "w": 87.6,
+     "h": 44,
+     "r": 178.3,
+     "b": 448.5
+    },
+    "sliders": 14,
+    "hitTop": "self",
+    "hitMid": "self",
+    "hitBottom": "self"
+   }
+  },
+  "375x667": {
+   "guide": {
+    "btns": [
+     {
+      "txt": "先关掉",
+      "h": 44,
+      "box": {
+       "x": 161.6,
+       "y": 242.4,
+       "w": 56.3,
+       "h": 44,
+       "r": 217.9,
+       "b": 286.4
+      }
+     },
+     {
+      "txt": "不用教了",
+      "h": 44,
+      "box": {
+       "x": 221.8,
+       "y": 242.4,
+       "w": 70.3,
+       "h": 44,
+       "r": 292.1,
+       "b": 286.4
+      }
+     },
+     {
+      "txt": "下一步 ›",
+      "h": 44,
+      "box": {
+       "x": 296,
+       "y": 242.4,
+       "w": 66.6,
+       "h": 44,
+       "r": 362.6,
+       "b": 286.4
+      }
+     }
+    ],
+    "card": {
+     "x": 5.2,
+     "y": 145.4,
+     "w": 364.6,
+     "h": 146.9,
+     "r": 369.8,
+     "b": 292.3
+    },
+    "gbody": {
+     "x": 12.4,
+     "y": 173.6,
+     "w": 350.2,
+     "h": 63,
+     "r": 362.6,
+     "b": 236.6
+    }
+   },
+   "recipe": {
+    "slider": {
+     "x": 86.6,
+     "y": 311.1,
+     "w": 83.6,
+     "h": 44,
+     "r": 170.2,
+     "b": 355.1
+    },
+    "sliders": 14,
+    "hitTop": "self",
+    "hitMid": "self",
+    "hitBottom": "self"
+   }
+  },
+  "320x640": {
+   "guide": {
+    "btns": [
+     {
+      "txt": "先关掉",
+      "h": 44,
+      "box": {
+       "x": 116,
+       "y": 265.6,
+       "w": 54.2,
+       "h": 44,
+       "r": 170.2,
+       "b": 309.6
+      }
+     },
+     {
+      "txt": "不用教了",
+      "h": 44,
+      "box": {
+       "x": 173.6,
+       "y": 265.6,
+       "w": 68.2,
+       "h": 44,
+       "r": 241.8,
+       "b": 309.6
+      }
+     },
+     {
+      "txt": "下一步 ›",
+      "h": 44,
+      "box": {
+       "x": 245.1,
+       "y": 265.6,
+       "w": 64.3,
+       "h": 44,
+       "r": 309.5,
+       "b": 309.6
+      }
+     }
+    ],
+    "card": {
+     "x": 4.4,
+     "y": 149.5,
+     "w": 311.1,
+     "h": 165.1,
+     "r": 315.6,
+     "b": 314.6
+    },
+    "gbody": {
+     "x": 10.5,
+     "y": 176.6,
+     "w": 298.9,
+     "h": 84,
+     "r": 309.5,
+     "b": 260.6
+    }
+   },
+   "recipe": {
+    "slider": {
+     "x": 73.9,
+     "y": 298,
+     "w": 71.3,
+     "h": 44,
+     "r": 145.2,
+     "b": 342
+    },
+    "sliders": 14,
+    "hitTop": "self",
+    "hitMid": "self",
+    "hitBottom": "self"
+   }
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4246/",
  "ok": 39,
  "total": 39,
  "checks": [
@@ -146,7 +146,7 @@
   {
    "name": "p758_same_screen_shop[320x640]",
    "ok": true,
-   "detail": "标题 {'top': -0.2, 'bottom': 44.3, 'h': 44.4} / 行 {'top': 47.1, 'bottom': 122.6, 'h': 75.6}、两者都在屏内=True、重叠=0px"
+   "detail": "标题 {'top': 0.2, 'bottom': 44.7, 'h': 44.4} / 行 {'top': 47.4, 'bottom': 123, 'h': 75.6}、两者都在屏内=True、重叠=0px"
   },
   {
    "name": "p756_ring_fits_recipe[320x640]",
@@ -156,12 +156,12 @@
   {
    "name": "p758_same_screen_day[320x640]",
    "ok": true,
-   "detail": "四宫格 {'top': 101.3, 'bottom': 210.2, 'h': 108.9} / 脚 {'top': 500.4, 'bottom': 596.5, 'h': 96.1}、两者都在屏内=True、重叠=0px"
+   "detail": "四宫格 {'top': 70.5, 'bottom': 179.4, 'h': 108.9} / 脚 {'top': 531.1, 'bottom': 627.2, 'h': 96.1}、两者都在屏内=True、重叠=0px"
   },
   {
    "name": "p756_ring_fits_day[320x640]",
    "ok": true,
-   "detail": "1 个落点、被裁 0、最大 0px"
+   "detail": "2 个落点、被裁 0、最大 0px"
   },
   {
    "name": "no_pageerror[320x640]",
