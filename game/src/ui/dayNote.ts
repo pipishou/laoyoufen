@@ -11,11 +11,9 @@
  * 于是把行情读成惩罚。这里把行情名补在原因后面，后半句给的是**能做的动作**。
  */
 import { ARCHETYPE_BY_ID } from "../data/customers";
-import { EQUIP_BY_ID } from "../data/equipment";
 import { EXPANSION_ORDER } from "../data/expansion";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
 import { capacityGain, capacityOf } from "../sim/bottleneck";
-import { equipNextCost } from "../sim/equipment";
 import { expansionLevel, nextBuyableExpansion } from "../sim/expansion";
 import type { DayRecord, GameState } from "../sim/state";
 
@@ -145,49 +143,56 @@ function expandClause(expand: DayExpandHint | null): string {
  * 开罗的口径同向：`help.txt` 说店员「煮技」决定一次能下几碗、「服务」决定一次能端几碗，
  * 香り只管排队时间 —— 三件事分开说，不混成一句「升级灶」。
  */
-export interface DayStoveHint {
-  name: string;
-  costYuan: number;
-  /** 升这一档一天能多卖几碗（`capacityGain().stove` 取整） */
-  gainBowls: number;
-}
-
-/** 灶到底是不是那道闸；不是（或已经满级、买不起下一档）返回 null */
-export function stoveHintOf(state: GameState): DayStoveHint | null {
-  const gain = capacityGain(state).stove;
-  if (gain < 1) return null;
-  const costYuan = equipNextCost(state, "stove");
-  if (!Number.isFinite(costYuan)) return null;
-  return { name: EQUIP_BY_ID.get("stove")?.name ?? "猛火灶", costYuan, gainBowls: Math.round(gain) };
-}
-
-/** 「等不及」那一支要用的两道闸读数（座位 / 灶各能出多少碗） */
 export interface DayWaitHint {
+  /** 灶那道闸一天能出多少碗 */
   stoveCeil: number;
+  /** 座位翻台一天能接多少碗 */
   seatCeil: number;
-  stove: DayStoveHint | null;
+  /** 再添一张凳一天能多卖几碗（`capacityGain().seat(1)`，取整前的原值） */
+  seatGain: number;
+  /** 今天是不是「抬哪一件都卖不动」（`capacityGain().demandBlocked`） */
+  demandBlocked: boolean;
 }
 
+/**
+ * 「等不及」那一支要用的读数（批 P732 改过一轮）。
+ *
+ * **为什么不再给「升猛火灶」这个动作**（P732 的量尺，数字抄在文档 §二）：
+ * 终局矩阵 24 格（总闸 200/400/700/900 × 座 15/20/22/24/26/30）实测 ——
+ * 灶增益要到 **座 24 + 总闸 400** 才开始 ≥ 1（32.7 碗），可那时 `capacityOf().tight`
+ * **依旧是 `demand`**：来客天花板 59–90 碗压在上面，升灶多出来的 33 碗**一碗也卖不出去**。
+ * 也就是说 `capacityGain().stove >= 1` 与「今天真能多卖」从来不同时成立 —— 上一批
+ * 那句「今天卡在灶上，一天能多卖约 N 碗」是一句**算得出来但卖不出来**的话（同 P444）。
+ *
+ * 所以这一支改成三档，全部由模型算：
+ * ① 添一张凳真能多卖 ⇒ 说「加座比加灶管用」+ 下一步扩建；
+ * ② 添什么都不多卖（`demandBlocked`）⇒ 直说「街上今晚就这么些人」；
+ * ③ 都不成立 ⇒ 不给动作（退回批 FA′ 的原句，宁可不说，也不说一句做不到的话）。
+ */
 export function waitHintOf(state: GameState): DayWaitHint {
   const cap = capacityOf(state);
+  const gain = capacityGain(state);
   return {
     stoveCeil: Math.round(cap.stove),
     seatCeil: Math.round(cap.seats),
-    stove: stoveHintOf(state),
+    seatGain: gain.seat(1),
+    demandBlocked: gain.demandBlocked,
   };
 }
 
 /** 等不及那句话后面跟的动作（没有读数时返回空串，退回批 FA′ 的原句） */
 function waitClause(expand: DayExpandHint | null, wait: DayWaitHint | null): string {
   if (!wait) return "";
-  if (wait.stove) {
-    const price = `¥${wait.stove.costYuan.toLocaleString("zh-CN")}`;
-    return ` 今天卡在灶上：店铺页的「${wait.stove.name}」${price} 升一档，一天能多卖约 ${wait.stove.gainBowls} 碗。`;
+  if (wait.seatGain >= 1) {
+    return (
+      ` 灶不是瓶颈 —— 加座比加灶管用（灶一天能出 ${wait.stoveCeil} 碗，座位只坐得下 ${wait.seatCeil} 碗）。` +
+      `${expandClause(expand)}`
+    );
   }
-  return (
-    ` 灶不是瓶颈 —— 加座比加灶管用（灶一天能出 ${wait.stoveCeil} 碗，座位只坐得下 ${wait.seatCeil} 碗）。` +
-    `${expandClause(expand)}`
-  );
+  if (wait.demandBlocked) {
+    return " 灶和座位都不是瓶颈 —— 街上今晚就这么些人，添什么都不多卖。";
+  }
+  return "";
 }
 
 /**

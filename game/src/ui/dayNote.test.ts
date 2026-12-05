@@ -222,26 +222,42 @@ describe("dayNoteOf：门口站满时点出下一步扩建（批 NA′ 解 P722�
  * 但量尺说「加灶」是错的方向（216 天里 wait 当主因 0 天，灶一天能出 360 碗、2 座只坐得下 33 碗）——
  * 所以判据是**只有 `capacityGain().stove >= 1` 时才提灶**，否则说清「卡的不是灶」。
  */
-describe("dayNoteOf：等不及那一支说什么（批 OA2′ 解 P730）", () => {
+describe("dayNoteOf：等不及那一支说什么（批 OA2′ 解 P730；批 MB3′ 按 P732 重写）", () => {
   const hall = { name: "打通隔墙，多摆两张桌", costYuan: 12_000, seats: 2, stoves: 0, gradeFree: true, minGrade: 0, cashYuan: 30_000, step: 1, steps: 4 };
   const waitRow = () => rec({ served: 20, lost: 20, lostQueue: 3, lostPrice: 2, lostWait: 15 });
 
-  it("灶不是那道闸（默认小店）：说清卡的是座位，并照旧给出扩建下一步", () => {
-    expect(dayNoteOf(waitRow(), 3, null, hall, { stoveCeil: 360, seatCeil: 33, stove: null })).toBe(
+  it("添一张凳真能多卖（默认小店）：说清卡的是座位，并照旧给出扩建下一步", () => {
+    expect(
+      dayNoteOf(waitRow(), 3, null, hall, { stoveCeil: 360, seatCeil: 33, seatGain: 6.3, demandBlocked: false }),
+    ).toBe(
       "走了 20 位：15 位是等不及 —— 出碗慢的时候，人站着就烦。" +
         " 灶不是瓶颈 —— 加座比加灶管用（灶一天能出 360 碗，座位只坐得下 33 碗）。" +
         " 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2（第 1/4 步）。",
     );
   });
 
-  it("灶真的是那道闸（后期 23 座以上）：才提猛火灶，并给能多卖几碗", () => {
+  /**
+   * P732 的量尺结论：`capacityGain().stove >= 1` 只在**座 24 + 总闸 400** 之后成立，
+   * 而那时 `tight` 依旧是 `demand` —— 升灶多出来的碗一碗也卖不出去。
+   * 所以这个分支**不再给「升猛火灶」这个动作**（给了就是让人花 ¥3,800 买 0 碗）。
+   */
+  it("添凳也不多卖（来客天花板压顶）：直说街上就这么多人，不劝任何人买东西", () => {
     const line = dayNoteOf(waitRow(), 3, null, hall, {
-      stoveCeil: 60,
-      seatCeil: 200,
-      stove: { name: "猛火灶", costYuan: 3_800, gainBowls: 12 },
+      stoveCeil: 360,
+      seatCeil: 393,
+      seatGain: 0,
+      demandBlocked: true,
     });
-    expect(line).toContain("今天卡在灶上：店铺页的「猛火灶」¥3,800 升一档，一天能多卖约 12 碗。");
+    expect(line).toContain("灶和座位都不是瓶颈 —— 街上今晚就这么些人，添什么都不多卖。");
     expect(line).not.toContain("加座比加灶管用");
+    expect(line).not.toContain("猛火灶");
+    expect(line).not.toContain("店铺页的");
+  });
+
+  it("灶和座位都算不出增益、又不是天花板压顶 ⇒ 不给动作（宁可不说话）", () => {
+    expect(
+      dayNoteOf(waitRow(), 3, null, hall, { stoveCeil: 360, seatCeil: 393, seatGain: 0, demandBlocked: false }),
+    ).toBe("走了 20 位：15 位是等不及 —— 出碗慢的时候，人站着就烦。");
   });
 
   it("没有读数（老存档 / 没传）⇒ 与批 FA′ 的原句逐字相同", () => {
@@ -253,7 +269,8 @@ describe("dayNoteOf：等不及那一支说什么（批 OA2′ 解 P730）", () 
       dayNoteOf(rec({ served: 20, lost: 20, lostQueue: 2, lostPrice: 15, lostWait: 3 }), 3, null, hall, {
         stoveCeil: 60,
         seatCeil: 200,
-        stove: { name: "猛火灶", costYuan: 3_800, gainBowls: 12 },
+        seatGain: 0,
+        demandBlocked: true,
       }),
     ).toBe("走了 20 位：15 位是看价牌掉头的 —— 最便宜那款再低一块试试。");
   });

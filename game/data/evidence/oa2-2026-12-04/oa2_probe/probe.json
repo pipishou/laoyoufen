@@ -10,14 +10,14 @@
       "detail": "wait 支有 waitClause=True · queue 支有 expandClause=True · queue 行没混进 waitClause=True"
     },
     {
-      "name": "p730_stove_needs_gain",
+      "name": "p732_no_stove_advice",
       "passed": true,
-      "detail": "出口在=True · 有 gain < 1 的闸=True · 读 gain 与下一档价钱=True"
+      "detail": "灶那句已从代码里删掉=True · 有座位档=True · 有『街上就这么多人』档=True"
     },
     {
       "name": "p730_ceiling_words",
       "passed": true,
-      "detail": "灶读数=True · 座位读数=True · 给的建议=True · 灶支文案=True"
+      "detail": "灶读数=True · 座位读数=True · 建议=True · 天花板档=True"
     },
     {
       "name": "p727_step_in_clause",
@@ -42,7 +42,7 @@
     {
       "name": "day_note_tests_green",
       "passed": true,
-      "detail": "src/ui/dayNote.test.ts：32 例（下限 32）"
+      "detail": "src/ui/dayNote.test.ts：33 例（下限 32）"
     },
     {
       "name": "expansion_tests_green",
@@ -60,9 +60,9 @@
       "detail": "改坏后：wait 支有 waitClause=False · queue 支有 expandClause=True · queue 行没混进 waitClause=True ⇒ 判据红"
     },
     {
-      "name": "discriminative_stove_zero",
+      "name": "discriminative_stove_back",
       "passed": true,
-      "detail": "改坏后：出口在=True · 有 gain < 1 的闸=False · 读 gain 与下一档价钱=True ⇒ 判据红"
+      "detail": "改坏后：灶那句已从代码里删掉=False · 有座位档=True · 有『街上就这么多人』档=True ⇒ 判据红"
     },
     {
       "name": "discriminative_step_removed",

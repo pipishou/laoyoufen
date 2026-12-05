@@ -1,0 +1,67 @@
+{
+  "total": 12,
+  "passed": 12,
+  "ok": true,
+  "results": [
+    {
+      "name": "wait_pair_test_exists",
+      "passed": true,
+      "detail": "段 0 的 tag=['g0', 'pair'] · 段 8 的 tag=['g8', 'pair'] · 同 tag 配对=True · 有大小断言=True · 写了为什么=True"
+    },
+    {
+      "name": "matrix_test_exists",
+      "passed": true,
+      "detail": "总闸四档=True · 座位六档=True · 断言 demand=True · 看灶增益=True"
+    },
+    {
+      "name": "three_tiers_in_clause",
+      "passed": true,
+      "detail": "座位档=True · 天花板档=True · 灶那句已删=True"
+    },
+    {
+      "name": "no_brand_in_copy",
+      "passed": true,
+      "detail": "命中 0 处"
+    },
+    {
+      "name": "wait_tests_green",
+      "passed": true,
+      "detail": "src/sim/wait-dominant.test.ts：3 例（下限 3，exit=0）"
+    },
+    {
+      "name": "matrix_tests_green",
+      "passed": true,
+      "detail": "src/sim/stove-gate-matrix.test.ts：3 例（下限 3，exit=0）"
+    },
+    {
+      "name": "day_note_tests_green",
+      "passed": true,
+      "detail": "src/ui/dayNote.test.ts：33 例（下限 33，exit=0）"
+    },
+    {
+      "name": "discriminative_seat_tier",
+      "passed": true,
+      "detail": "改坏后：座位档=False · 天花板档=True · 灶那句已删=True ⇒ 判据红"
+    },
+    {
+      "name": "discriminative_demand_tier",
+      "passed": true,
+      "detail": "改坏后：座位档=True · 天花板档=False · 灶那句已删=True ⇒ 判据红"
+    },
+    {
+      "name": "discriminative_matrix_assert",
+      "passed": true,
+      "detail": "改坏后：总闸四档=True · 座位六档=True · 断言 demand=False · 看灶增益=True ⇒ 判据红"
+    },
+    {
+      "name": "econ_untouched",
+      "passed": true,
+      "detail": "原样 4/4"
+    },
+    {
+      "name": "capacity_constants",
+      "passed": true,
+      "detail": "原样 2/2"
+    }
+  ]
+}

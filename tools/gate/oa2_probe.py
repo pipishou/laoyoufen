@@ -7,8 +7,11 @@
   流失 > 三成的 142 天里 `wait` 当主因 **0 天**，`capacityOf().tight` 分布是
   `{"seats": 120, "demand": 22}`；灶那道闸一天能出 **360 碗**、2 座只坐得下 **33 碗**。
   座位加到 24 / 30 / 40 座（96 天）流失干脆全在 30% 以下，`wait` 依旧没当过主因。
-  ⇒ 判据只能是「**升一档真能多卖一碗时才提灶**」（`capacityGain().stove >= 1`），
-  否则说清「卡的不是灶，是座位翻不过来」。开罗的口径同向（`help.txt`：煮技决定一次能下几碗、
+  ⇒ 批 OA2′ 当时的判据是「升一档真能多卖一碗时才提灶」；批 MB3′ 用终局矩阵（24 格：
+  座 15–30 × 产能 200–900）证明那句话**一整局也用不上** —— 灶增益 ≥ 1 的格子里
+  `tight` 全是 `demand`，升灶多出来的 33–80 碗一碗也卖不出去。所以判据反过来：
+  **「今天卡在灶上」必须不存在**，改成「座位真能多卖」（带两个读数）与
+  「街上就这么多人」（`demandBlocked`）两档。开罗的口径同向（`help.txt`：煮技决定一次能下几碗、
   服务决定一次能端几碗、香り只管排队时间）—— 三件事分开说，不混成一句「升级灶」。
 - **P727** 打烊单只说「下一档」，不说第几步；开罗 `rank.txt` 的 17 条奖励里
   `Ramen Hall Expansion` 出现 7 次 —— 进度感靠反复小步给，靠的正是「还差几步」看得见。
@@ -18,10 +21,12 @@
 A 源码（7 条）
   1. p730_wait_branch_has_clause —— `dayNote.ts` 的 wait 支挂 `waitClause(expand, wait)`，
                                     queue 支仍只挂 `expandClause(expand)`（两件事不互相顶掉）
-  2. p730_stove_needs_gain       —— `stoveHintOf()` 里 `if (gain < 1) return null;`，
-                                    读数取自 `capacityGain(state).stove` 与 `equipNextCost(state, "stove")`
-  3. p730_ceiling_words          —— 「卡的不是灶」那句带两个读数（灶一天能出 / 座位只坐得下）
-                                    与「加座比加灶管用」；灶支写「今天卡在灶上」+「升一档」
+  2. p732_no_stove_advice      —— 批 MB3′ 起：「今天卡在灶上」与 `stoveHintOf()` **都不许存在**，
+                                    取而代之是 `if (wait.seatGain >= 1)` 与 `if (wait.demandBlocked)`
+                                    两档（终局矩阵里灶增益 ≥ 1 的格子 `tight` 全是 `demand`，
+                                    多出来的 33–80 碗一碗也卖不出去）
+  3. p730_ceiling_words          —— 座位档带两个读数（灶一天能出 / 座位只坐得下）+「加座比加灶管用」；
+                                    天花板档写「街上今晚就这么些人」+「添什么都不多卖」
   4. p727_step_in_clause         —— `expandClause()` 里出现「第 ${expand.step}/${expand.steps} 步」
   5. p727_hint_fills_step        —— `expandHintOf()` 里 `step: expansionLevel(state) + 1` 与
                                     `steps: EXPANSION_ORDER.length`，两个 import 都在
@@ -36,7 +41,7 @@ B 行为（3 条）
 
 C 判别力（3 条，证明上面几条不是恒真）
  11. discriminative_wait_removed —— 把 `waitClause(expand, wait)` 摘掉 ⇒ 判据 1 必红
- 12. discriminative_stove_zero   —— 把 `if (gain < 1)` 改成 `if (gain < 0)` ⇒ 判据 2 必红
+ 12. discriminative_stove_back   —— 把「今天卡在灶上」那句塞回 `waitClause` ⇒ 判据 2 必红
  13. discriminative_step_removed —— 把「（第 … 步）」摘掉 ⇒ 判据 4 必红
 
 D 数值（1 条）
@@ -123,25 +128,33 @@ def check_wait_branch(src):
     )
 
 
-def check_stove_needs_gain(src):
-    """判据 2：只有升一档真能多卖一碗才提灶。"""
-    body = body_of(src, "export function stoveHintOf(")
-    has = bool(body)
-    guard = "if (gain < 1) return null;" in body
-    reads = ("capacityGain(state).stove" in body) and ('equipNextCost(state, "stove")' in body)
-    return has and guard and reads, "出口在=%s · 有 gain < 1 的闸=%s · 读 gain 与下一档价钱=%s" % (has, guard, reads)
+def check_no_stove_advice(src):
+    """判据 2（批 MB3′ 改写）：不再劝人升灶，改成「座位真能多卖 / 街上人不够」三档。
+
+    批 OA2′ 的写法是「灶增益 ≥ 1 才提灶」——批 MB3′ 把 24 格终局矩阵摆上桌之后发现：
+    灶增益 ≥ 1 的格子里 `tight` 全是 `demand`，多出来的 33–80 碗一碗也卖不出去。
+    所以判据反过来了：**「今天卡在灶上」必须消失**，取而代之的是座位档与「街上就这么多人」档。
+    """
+    wait = body_of(src, "function waitClause(")
+    code = strip_comments(src)  # 注释里可以写「上一批那句是什么」，玩家看不到
+    gone = "今天卡在灶上" not in code and "export function stoveHintOf(" not in code
+    seat_tier = "if (wait.seatGain >= 1)" in wait
+    demand_tier = "if (wait.demandBlocked)" in wait
+    return gone and seat_tier and demand_tier, (
+        "灶那句已从代码里删掉=%s · 有座位档=%s · 有『街上就这么多人』档=%s" % (gone, seat_tier, demand_tier)
+    )
 
 
 def check_ceiling_words(src):
-    """判据 3：「卡的不是灶」带两个读数，灶支写「今天卡在灶上」。"""
+    """判据 3（批 MB3′ 改写）：座位档带两个读数；天花板档直说街上就这么多人。"""
     body = body_of(src, "function waitClause(")
     stove_ceil = "灶一天能出" in body
     seat_ceil = "座位只坐得下" in body
     advice = "加座比加灶管用" in body
-    stove_branch = "今天卡在灶上" in body and "升一档" in body
-    return stove_ceil and seat_ceil and advice and stove_branch, (
-        "灶读数=%s · 座位读数=%s · 给的建议=%s · 灶支文案=%s"
-        % (stove_ceil, seat_ceil, advice, stove_branch)
+    demand = "街上今晚就这么些人" in body and "添什么都不多卖" in body
+    return stove_ceil and seat_ceil and advice and demand, (
+        "灶读数=%s · 座位读数=%s · 建议=%s · 天花板档=%s"
+        % (stove_ceil, seat_ceil, advice, demand)
     )
 
 
@@ -221,8 +234,12 @@ def mutate_wait(src):
     return src.replace("${waitClause(expand, wait)}", "")
 
 
-def mutate_gain(src):
-    return src.replace("if (gain < 1) return null;", "if (gain < 0) return null;")
+def mutate_stove_back(src):
+    """把「今天卡在灶上」那句塞回 waitClause —— 批 MB3′ 判它必须消失。"""
+    anchor = "if (wait.demandBlocked) {"
+    if anchor not in src:
+        return src
+    return src.replace(anchor, anchor + ' return " 今天卡在灶上：升一档就多卖。";')
 
 
 def mutate_step(src):
@@ -252,8 +269,8 @@ def main():
     got, detail = check_wait_branch(note_src)
     ok("p730_wait_branch_has_clause", got, detail)
 
-    got, detail = check_stove_needs_gain(note_src)
-    ok("p730_stove_needs_gain", got, detail)
+    got, detail = check_no_stove_advice(note_src)
+    ok("p732_no_stove_advice", got, detail)
 
     got, detail = check_ceiling_words(note_src)
     ok("p730_ceiling_words", got, detail)
@@ -280,8 +297,8 @@ def main():
 
     good, detail = discriminative(note_src, mutate_wait, check_wait_branch)
     ok("discriminative_wait_removed", good, detail)
-    good, detail = discriminative(note_src, mutate_gain, check_stove_needs_gain)
-    ok("discriminative_stove_zero", good, detail)
+    good, detail = discriminative(note_src, mutate_stove_back, check_no_stove_advice)
+    ok("discriminative_stove_back", good, detail)
     good, detail = discriminative(note_src, mutate_step, check_step_in_clause)
     ok("discriminative_step_removed", good, detail)
 
