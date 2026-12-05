@@ -1,0 +1,530 @@
+{
+ "375x667": {
+  "now": {
+   "tb": [
+    0.2,
+    106.2,
+    106
+   ],
+   "clientH": 160,
+   "scrollH": 172,
+   "rows": "9px 98.875px 67.5781px",
+   "fs": "calc(16px * 1.5360)",
+   "date": [
+    -11.1,
+    7.1,
+    18.2
+   ],
+   "pill": [
+    65.3,
+    109.3,
+    44
+   ],
+   "canvas": [
+    106.2,
+    387.4,
+    281.2
+   ],
+   "date_ok": false,
+   "pill_ok": false,
+   "no_overlap": true
+  },
+  "D2": {
+   "tb": [
+    0.2,
+    106.2,
+    106
+   ],
+   "clientH": 160,
+   "scrollH": 165,
+   "rows": "9px 84.625px 67.5781px",
+   "fs": "calc(16px * 1.5360)",
+   "date": [
+    -5.5,
+    10.8,
+    16.3
+   ],
+   "pill": [
+    60.7,
+    104.7,
+    44
+   ],
+   "canvas": [
+    106.2,
+    387.4,
+    281.2
+   ],
+   "date_ok": false,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D2E": {
+   "tb": [
+    0.2,
+    106.2,
+    106
+   ],
+   "clientH": 160,
+   "scrollH": 165,
+   "rows": "9px 84.625px 67.5781px",
+   "fs": "calc(16px * 1.5360)",
+   "date": [
+    -5,
+    10.3,
+    15.3
+   ],
+   "pill": [
+    60.7,
+    104.7,
+    44
+   ],
+   "canvas": [
+    106.2,
+    387.4,
+    281.2
+   ],
+   "date_ok": false,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D3": {
+   "tb": [
+    0.2,
+    106.2,
+    106
+   ],
+   "clientH": 160,
+   "scrollH": 163,
+   "rows": "9px 80.875px 67.5781px",
+   "fs": "calc(16px * 1.5360)",
+   "date": [
+    -3.9,
+    11.7,
+    15.6
+   ],
+   "pill": [
+    59.5,
+    103.5,
+    44
+   ],
+   "canvas": [
+    106.2,
+    387.4,
+    281.2
+   ],
+   "date_ok": false,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D3E": {
+   "tb": [
+    0.2,
+    106.2,
+    106
+   ],
+   "clientH": 160,
+   "scrollH": 163,
+   "rows": "9px 80.875px 67.5781px",
+   "fs": "calc(16px * 1.5360)",
+   "date": [
+    -3.1,
+    10.9,
+    14
+   ],
+   "pill": [
+    59.5,
+    103.5,
+    44
+   ],
+   "canvas": [
+    106.2,
+    387.4,
+    281.2
+   ],
+   "date_ok": false,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D3G": {
+   "tb": [
+    0.2,
+    106.2,
+    106
+   ],
+   "clientH": 160,
+   "scrollH": 187,
+   "rows": "30.5469px 80.875px 67.5781px",
+   "fs": "calc(16px * 1.5360)",
+   "date": [
+    5.7,
+    19.7,
+    14
+   ],
+   "pill": [
+    75.3,
+    119.3,
+    44
+   ],
+   "canvas": [
+    106.2,
+    387.4,
+    281.2
+   ],
+   "date_ok": true,
+   "pill_ok": false,
+   "no_overlap": true
+  }
+ },
+ "320x640": {
+  "now": {
+   "tb": [
+    -0.0,
+    110,
+    110
+   ],
+   "clientH": 195,
+   "scrollH": 204,
+   "rows": "9px 115.875px 79.1875px",
+   "fs": "calc(16px * 1.8000)",
+   "date": [
+    -9.2,
+    9.1,
+    18.3
+   ],
+   "pill": [
+    66.8,
+    110.8,
+    44
+   ],
+   "canvas": [
+    110,
+    350,
+    240
+   ],
+   "date_ok": false,
+   "pill_ok": false,
+   "no_overlap": true
+  },
+  "D2": {
+   "tb": [
+    -0.0,
+    110,
+    110
+   ],
+   "clientH": 195,
+   "scrollH": 195,
+   "rows": "23.1875px 84.625px 79.1875px",
+   "fs": "calc(16px * 1.8000)",
+   "date": [
+    1.7,
+    15.6,
+    13.9
+   ],
+   "pill": [
+    62.1,
+    106.1,
+    44
+   ],
+   "canvas": [
+    110,
+    350,
+    240
+   ],
+   "date_ok": false,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D2E": {
+   "tb": [
+    -0.0,
+    110,
+    110
+   ],
+   "clientH": 195,
+   "scrollH": 195,
+   "rows": "23.1875px 84.625px 79.1875px",
+   "fs": "calc(16px * 1.8000)",
+   "date": [
+    2.1,
+    15.2,
+    13.1
+   ],
+   "pill": [
+    62.1,
+    106.1,
+    44
+   ],
+   "canvas": [
+    110,
+    350,
+    240
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D3": {
+   "tb": [
+    -0.0,
+    110,
+    110
+   ],
+   "clientH": 195,
+   "scrollH": 195,
+   "rows": "26.9375px 80.875px 79.1875px",
+   "fs": "calc(16px * 1.8000)",
+   "date": [
+    3,
+    16.3,
+    13.3
+   ],
+   "pill": [
+    62.1,
+    106.1,
+    44
+   ],
+   "canvas": [
+    110,
+    350,
+    240
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D3E": {
+   "tb": [
+    -0.0,
+    110,
+    110
+   ],
+   "clientH": 195,
+   "scrollH": 195,
+   "rows": "26.9375px 80.875px 79.1875px",
+   "fs": "calc(16px * 1.8000)",
+   "date": [
+    3.7,
+    15.7,
+    12
+   ],
+   "pill": [
+    62.1,
+    106.1,
+    44
+   ],
+   "canvas": [
+    110,
+    350,
+    240
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D3G": {
+   "tb": [
+    -0.0,
+    110,
+    110
+   ],
+   "clientH": 195,
+   "scrollH": 199,
+   "rows": "30.5469px 80.875px 79.1875px",
+   "fs": "calc(16px * 1.8000)",
+   "date": [
+    4.7,
+    16.7,
+    12
+   ],
+   "pill": [
+    64.1,
+    108.1,
+    44
+   ],
+   "canvas": [
+    110,
+    350,
+    240
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  }
+ },
+ "393x852": {
+  "now": {
+   "tb": [
+    0.2,
+    153.3,
+    153.1
+   ],
+   "clientH": 221,
+   "scrollH": 221,
+   "rows": "40px 94.3125px 79.0781px",
+   "fs": "calc(16px * 1.4656)",
+   "date": [
+    7.4,
+    25.8,
+    18.4
+   ],
+   "pill": [
+    99.6,
+    143.6,
+    44
+   ],
+   "canvas": [
+    153.3,
+    448.1,
+    294.8
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D2": {
+   "tb": [
+    0.2,
+    153.3,
+    153.1
+   ],
+   "clientH": 221,
+   "scrollH": 221,
+   "rows": "40px 94.3125px 79.0781px",
+   "fs": "calc(16px * 1.4656)",
+   "date": [
+    7.4,
+    25.8,
+    18.4
+   ],
+   "pill": [
+    99.6,
+    143.6,
+    44
+   ],
+   "canvas": [
+    153.3,
+    448.1,
+    294.8
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D2E": {
+   "tb": [
+    0.2,
+    153.3,
+    153.1
+   ],
+   "clientH": 221,
+   "scrollH": 221,
+   "rows": "40px 94.3125px 79.0781px",
+   "fs": "calc(16px * 1.4656)",
+   "date": [
+    7.4,
+    25.8,
+    18.4
+   ],
+   "pill": [
+    99.6,
+    143.6,
+    44
+   ],
+   "canvas": [
+    153.3,
+    448.1,
+    294.8
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D3": {
+   "tb": [
+    0.2,
+    153.3,
+    153.1
+   ],
+   "clientH": 221,
+   "scrollH": 221,
+   "rows": "40px 94.3125px 79.0781px",
+   "fs": "calc(16px * 1.4656)",
+   "date": [
+    7.4,
+    25.8,
+    18.4
+   ],
+   "pill": [
+    99.6,
+    143.6,
+    44
+   ],
+   "canvas": [
+    153.3,
+    448.1,
+    294.8
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D3E": {
+   "tb": [
+    0.2,
+    153.3,
+    153.1
+   ],
+   "clientH": 221,
+   "scrollH": 221,
+   "rows": "40px 94.3125px 79.0781px",
+   "fs": "calc(16px * 1.4656)",
+   "date": [
+    7.4,
+    25.8,
+    18.4
+   ],
+   "pill": [
+    99.6,
+    143.6,
+    44
+   ],
+   "canvas": [
+    153.3,
+    448.1,
+    294.8
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  },
+  "D3G": {
+   "tb": [
+    0.2,
+    153.3,
+    153.1
+   ],
+   "clientH": 221,
+   "scrollH": 221,
+   "rows": "40px 94.3125px 79.0781px",
+   "fs": "calc(16px * 1.4656)",
+   "date": [
+    7.4,
+    25.8,
+    18.4
+   ],
+   "pill": [
+    99.6,
+    143.6,
+    44
+   ],
+   "canvas": [
+    153.3,
+    448.1,
+    294.8
+   ],
+   "date_ok": true,
+   "pill_ok": true,
+   "no_overlap": true
+  }
+ }
+}

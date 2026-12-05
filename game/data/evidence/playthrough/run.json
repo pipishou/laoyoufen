@@ -17,9 +17,9 @@
  "failed": [],
  "days": 37,
  "fps": {
-  "min": 59.0,
+  "min": 58.0,
   "avg": 60.0,
-  "n": 2559
+  "n": 2429
  },
  "heap": {
   "samples": [
@@ -82,15 +82,15 @@
  "off_api": [],
  "actions": {
   "open": 37,
-  "wait": 2478,
+  "wait": 2348,
   "next-day": 36,
   "event": 8
  },
  "line_calls": 7,
  "line_per_day": 0.19,
  "hud": {
-  "cash": "¥40,718",
-  "date": "第 1 年 · 2 月 · 7 日12:20",
+  "cash": "¥40,327",
+  "date": "第 1 年 · 2 月 · 7 日12:08",
   "canvas": true
  }
 }

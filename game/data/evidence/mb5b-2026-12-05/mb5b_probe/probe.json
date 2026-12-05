@@ -96,7 +96,7 @@
   {
    "ok": true,
    "name": "setup_name_first_screen[375x667]",
-   "detail": "店名 y 429.5 b 462.5（视口 667）· scrollTop 0 · 盒 sh/ch 629/629"
+   "detail": "店名 y 397.5 b 430.5（视口 667）· scrollTop 0 · 盒 sh/ch 629/629"
   },
   {
    "ok": true,
@@ -111,7 +111,7 @@
   {
    "ok": true,
    "name": "guide_visible[375x667]",
-   "detail": "卡 364.6×133 @ y 112.7"
+   "detail": "卡 364.6×133 @ y 145.4"
   },
   {
    "ok": true,
@@ -151,7 +151,7 @@
   {
    "ok": true,
    "name": "setup_name_first_screen[320x640]",
-   "detail": "店名 y 362.5 b 395.5（视口 640）· scrollTop 0 · 盒 sh/ch 602/602"
+   "detail": "店名 y 394.5 b 427.5（视口 640）· scrollTop 0 · 盒 sh/ch 602/602"
   },
   {
    "ok": true,
@@ -166,7 +166,7 @@
   {
    "ok": true,
    "name": "guide_visible[320x640]",
-   "detail": "卡 311.1×149.9 @ y 115.5"
+   "detail": "卡 311.1×149.9 @ y 149.5"
   },
   {
    "ok": true,
@@ -211,7 +211,7 @@
   {
    "ok": true,
    "name": "discriminative_setup_overflow",
-   "detail": "原文「开张营业」y 575 b 614 → 退回整盒滚动后 y 790.4 b 829.4（视口 667）"
+   "detail": "原文「开张营业」y 575 b 614 → 退回整盒滚动后 y 822.4 b 861.4（视口 667）"
   },
   {
    "ok": true,

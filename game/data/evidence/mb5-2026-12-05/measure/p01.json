@@ -1,0 +1,199 @@
+{
+ "hud": {
+  "count": 6,
+  "items": [
+   {
+    "cls": "logo",
+    "txt": "阿婆老友粉店",
+    "color": "rgb(255, 253, 246)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "rgb(201, 178, 143) 3px 3px 0px 0px",
+    "box": [
+     5,
+     3,
+     102,
+     27
+    ]
+   },
+   {
+    "cls": "pill prep",
+    "txt": "● 开门营业",
+    "color": "rgb(255, 248, 230)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "rgb(201, 178, 143) 3px 3px 0px 0px, okla",
+    "box": [
+     235,
+     100,
+     153,
+     44
+    ]
+   },
+   {
+    "cls": "on top",
+    "txt": "",
+    "color": "rgb(47, 33, 24)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "none",
+    "box": [
+     242,
+     512,
+     3,
+     5
+    ]
+   },
+   {
+    "cls": "on top",
+    "txt": "",
+    "color": "rgb(47, 33, 24)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "none",
+    "box": [
+     248,
+     527,
+     3,
+     5
+    ]
+   },
+   {
+    "cls": "on top",
+    "txt": "",
+    "color": "rgb(47, 33, 24)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "none",
+    "box": [
+     238,
+     542,
+     3,
+     5
+    ]
+   },
+   {
+    "cls": "on top",
+    "txt": "",
+    "color": "rgb(47, 33, 24)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "none",
+    "box": [
+     235,
+     556,
+     3,
+     5
+    ]
+   }
+  ]
+ },
+ "shop": {
+  "count": 7,
+  "items": [
+   {
+    "cls": "logo",
+    "txt": "阿婆老友粉店",
+    "color": "rgb(255, 253, 246)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "rgb(201, 178, 143) 3px 3px 0px 0px",
+    "box": [
+     5,
+     3,
+     102,
+     27
+    ]
+   },
+   {
+    "cls": "pill prep",
+    "txt": "● 开门营业",
+    "color": "rgb(255, 248, 230)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "rgb(201, 178, 143) 3px 3px 0px 0px, okla",
+    "box": [
+     235,
+     100,
+     153,
+     44
+    ]
+   },
+   {
+    "cls": "on top",
+    "txt": "",
+    "color": "rgb(47, 33, 24)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "none",
+    "box": [
+     242,
+     512,
+     3,
+     5
+    ]
+   },
+   {
+    "cls": "on top",
+    "txt": "",
+    "color": "rgb(47, 33, 24)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "none",
+    "box": [
+     248,
+     527,
+     3,
+     5
+    ]
+   },
+   {
+    "cls": "on top",
+    "txt": "",
+    "color": "rgb(47, 33, 24)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "none",
+    "box": [
+     238,
+     542,
+     3,
+     5
+    ]
+   },
+   {
+    "cls": "on top",
+    "txt": "",
+    "color": "rgb(47, 33, 24)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(47, 33, 24)",
+    "shadow": "none",
+    "box": [
+     235,
+     556,
+     3,
+     5
+    ]
+   },
+   {
+    "cls": "mclose",
+    "txt": "×",
+    "color": "rgb(255, 253, 246)",
+    "bg": "rgb(181, 73, 58)",
+    "border": "rgb(255, 253, 246)",
+    "shadow": "none",
+    "box": [
+     364,
+     75,
+     18,
+     18
+    ]
+   }
+  ]
+ },
+ "state": {
+  "grade": 6,
+  "seats": 2,
+  "cash": 60000
+ }
+}

@@ -15,12 +15,12 @@
   "setup/375x667.png": {
    "size_mismatch": false,
    "now": [
-    309,
-    522
+    313,
+    302
    ],
    "baseline": [
-    309,
-    522
+    313,
+    302
    ],
    "outside": 0,
    "total": 0,
@@ -225,12 +225,12 @@
   "recipe/375x667.png": {
    "size_mismatch": false,
    "now": [
-    167,
-    489
+    184,
+    436
    ],
    "baseline": [
-    167,
-    489
+    184,
+    436
    ],
    "outside": 0,
    "total": 0,
@@ -267,11 +267,11 @@
   "recipe-price/375x667.png": {
    "size_mismatch": false,
    "now": [
-    167,
+    184,
     22
    ],
    "baseline": [
-    167,
+    184,
     22
    ],
    "outside": 0,
@@ -309,11 +309,11 @@
   "recipe-score/375x667.png": {
    "size_mismatch": false,
    "now": [
-    162,
+    148,
     33
    ],
    "baseline": [
-    162,
+    148,
     33
    ],
    "outside": 0,
@@ -353,12 +353,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-DTPs-wSp.js",
-  "sha256": "71b3f34129b3944793e043c120f1110ca41c52b84f5f81c2cb0cb4a91b8a9ec7",
-  "bytes": 1803660,
-  "built_at": "2026-12-05T15:02:38",
+  "asset": "assets/index-CGggZVXs.js",
+  "sha256": "707250f4581d01e0960c536ad2cfb00e7565199844d27dde2040e688de8a7b20",
+  "bytes": 1803690,
+  "built_at": "2026-12-05T17:19:44",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "9b4b91b",
+  "head": "03eb9e8",
   "derived": true
  },
  "states_redness": {
