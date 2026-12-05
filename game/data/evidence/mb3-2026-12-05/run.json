@@ -2,7 +2,7 @@
   "slug": "mb3-2026-12-05",
   "url": "http://localhost:4246/",
   "browser": "bundled-chromium",
-  "head": "3ac7f2064dcabc1d066ea4b1a3b3e1c1cbef1a93",
+  "head": "ed6bb69505b7b10c9dd0bf0801623f2c805fb949",
   "stamped": [
     "game/index.html",
     "game/src/ai/director.ts",
@@ -14,6 +14,7 @@
     "game/src/data/anchors.ts",
     "game/src/data/arena.ts",
     "game/src/data/balance.ts",
+    "game/src/data/bottleneck-words.ts",
     "game/src/data/bowl.ts",
     "game/src/data/branches.ts",
     "game/src/data/combo.ts",
@@ -213,7 +214,7 @@
       "viewport": "375x667",
       "png": "01-375x667.png",
       "blank": false,
-      "note": "867 色"
+      "note": "876 色"
     },
     {
       "viewport": "667x375",
@@ -231,13 +232,13 @@
       "viewport": "768x1024",
       "png": "04-768x1024.png",
       "blank": false,
-      "note": "1251 色"
+      "note": "1255 色"
     },
     {
       "viewport": "1440x900",
       "png": "05-1440x900.png",
       "blank": false,
-      "note": "1371 色"
+      "note": "1368 色"
     }
   ],
   "console_noise": [

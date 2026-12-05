@@ -53,7 +53,7 @@
   {
    "name": "day_note_tests_green",
    "ok": true,
-   "detail": "src/ui/dayNote.test.ts：32 例（下限 27）"
+   "detail": "src/ui/dayNote.test.ts：33 例（下限 27）"
   },
   {
    "name": "expansion_tests_green",

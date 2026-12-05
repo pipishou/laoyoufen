@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4246/",
  "allow": [],
  "states": [
   "setup",
@@ -352,8 +352,13 @@
  "cheatsheet": "eye_gate 数颜色，这一份逐状态比像素",
  "failed": [],
  "build": {
-  "missing": true,
-  "dist": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork24\\game\\dist",
+  "missing": false,
+  "asset": "assets/index-B_q2YnCl.js",
+  "sha256": "0bb028182148fb003e528f1e21d7bb9130abf91bd41eb4acd8cf382bb7888c32",
+  "bytes": 1803516,
+  "built_at": "2026-12-05T10:01:16",
+  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
+  "head": "ed6bb69",
   "derived": true
  },
  "states_redness": {

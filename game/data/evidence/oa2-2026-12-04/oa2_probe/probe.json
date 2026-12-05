@@ -17,7 +17,7 @@
     {
       "name": "p730_ceiling_words",
       "passed": true,
-      "detail": "灶读数=True · 座位读数=True · 建议=True · 天花板档=True"
+      "detail": "灶读数=True · 座位读数=True · 建议=True · 天花板档=True · 取自唯一出处=True"
     },
     {
       "name": "p727_step_in_clause",

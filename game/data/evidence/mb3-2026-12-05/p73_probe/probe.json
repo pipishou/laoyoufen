@@ -1,6 +1,6 @@
 {
-  "total": 12,
-  "passed": 12,
+  "total": 13,
+  "passed": 13,
   "ok": true,
   "results": [
     {
@@ -17,6 +17,11 @@
       "name": "three_tiers_in_clause",
       "passed": true,
       "detail": "座位档=True · 天花板档=True · 灶那句已删=True"
+    },
+    {
+      "name": "night_register_consumed",
+      "passed": true,
+      "detail": "两个导出都 import=True · 出处是 bottleneck-words=True · 都按 night 语体调用=True"
     },
     {
       "name": "no_brand_in_copy",

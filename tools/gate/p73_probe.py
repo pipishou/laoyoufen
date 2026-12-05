@@ -24,9 +24,9 @@
 「算得出来但卖不出来」。判据落成 `game/src/sim/stove-gate-matrix.test.ts` + 把
 `waitClause` 改成三档（座位真能多卖 / 街上就这么多人 / 什么都不说）。
 
-## 判据分四组（12 条）
+## 判据分四组（13 条）
 
-A 源码（4 条）
+A 源码（5 条）
   1. wait_pair_test_exists      —— `wait-dominant.test.ts` 存在，且**同 pid 配对**（只改段位），
                                    同时断言 `queue > wait`（段 0）与 `wait > queue`（段 8）
   2. matrix_test_exists         —— `stove-gate-matrix.test.ts` 存在，含 24 格双循环，
@@ -34,23 +34,25 @@ A 源码（4 条）
   3. three_tiers_in_clause      —— `waitClause` 里 `if (wait.seatGain >= 1)` 与
                                    `if (wait.demandBlocked)` 两档都在；
                                    `strip_comments()` 之后「今天卡在灶上」与 `stoveHintOf()` 都不在
-  4. no_brand_in_copy           —— `dayNote.ts` / `hud.ts` 的玩家可见文案没有别的作品名
+  4. night_register_consumed    —— `dayNote.ts` 从 `data/bottleneck-words.ts` 取 `night` 语体
+                                   （P737：那个语体曾经没人接，等于死代码）
+  5. no_brand_in_copy           —— `dayNote.ts` / `hud.ts` 的玩家可见文案没有别的作品名
 
 B 行为（3 条）
-  5. wait_tests_green           —— 真跑 `src/sim/wait-dominant.test.ts`（≥3 例通过）
-  6. matrix_tests_green         —— 真跑 `src/sim/stove-gate-matrix.test.ts`（≥3 例通过）
-  7. day_note_tests_green       —— 真跑 `src/ui/dayNote.test.ts`（≥33 例，跨批不退化）
+  6. wait_tests_green           —— 真跑 `src/sim/wait-dominant.test.ts`（≥3 例通过）
+  7. matrix_tests_green         —— 真跑 `src/sim/stove-gate-matrix.test.ts`（≥3 例通过）
+  8. day_note_tests_green       —— 真跑 `src/ui/dayNote.test.ts`（≥33 例，跨批不退化）
 
 C 判别力（3 条，证明上面几条不是恒真）
-  8. discriminative_seat_tier   —— 把 `if (wait.seatGain >= 1)` 改成 `>= 99` ⇒ 判据 3 必红
-  9. discriminative_demand_tier —— 把 `if (wait.demandBlocked)` 摘掉 ⇒ 判据 3 必红
- 10. discriminative_matrix_assert —— 把矩阵测试里的 `toBe("demand")` 改成 `toBe("seats")`
+  9. discriminative_seat_tier   —— 把 `if (wait.seatGain >= 1)` 改成 `>= 99` ⇒ 判据 3 必红
+ 10. discriminative_demand_tier —— 把 `if (wait.demandBlocked)` 摘掉 ⇒ 判据 3 必红
+ 11. discriminative_matrix_assert —— 把矩阵测试里的 `toBe("demand")` 改成 `toBe("seats")`
                                    ⇒ 判据 2 必红
 
 D 数值（2 条）
- 11. econ_untouched            —— `queueMax: 12` / `patienceScale: 1.5` /
+ 12. econ_untouched            —— `queueMax: 12` / `patienceScale: 1.5` /
                                   `MARKET_CHANCE = 0.34` / `MARKET_CAP = 0.35` 四个常量原样
- 12. capacity_constants        —— `EAT_MINUTES = 6.6` / `SEAT_IDLE = 0.9` 原样（座位天花板的口径）
+ 13. capacity_constants        —— `EAT_MINUTES = 6.6` / `SEAT_IDLE = 0.9` 原样（座位天花板的口径）
 
 产物落 `game/data/evidence/mb3-2026-12-05/p73_probe/probe.json`。
 """
@@ -154,6 +156,17 @@ def check_three_tiers(src):
     )
 
 
+def check_night_register(note_src):
+    """判据 4（解 P737）：`night` 语体真的有人接，不是死代码。"""
+    imported = "stoveNotBindingWords" in note_src and "demandBlockedWords" in note_src
+    from_module = 'from "../data/bottleneck-words"' in note_src
+    used = 'stoveNotBindingWords("night")' in note_src and 'demandBlockedWords("night")' in note_src
+    return imported and from_module and used, (
+        "两个导出都 import=%s · 出处是 bottleneck-words=%s · 都按 night 语体调用=%s"
+        % (imported, from_module, used)
+    )
+
+
 def check_no_brand(note_src, hud_src):
     hidden = lambda s: DEV_NOTE.sub("", strip_comments(s))
     hits = []
@@ -246,6 +259,9 @@ def main():
 
     got, detail = check_three_tiers(note_src)
     ok("three_tiers_in_clause", got, detail)
+
+    got, detail = check_night_register(note_src)
+    ok("night_register_consumed", got, detail)
 
     good, detail = check_no_brand(note_src, hud_src)
     ok("no_brand_in_copy", good, detail)

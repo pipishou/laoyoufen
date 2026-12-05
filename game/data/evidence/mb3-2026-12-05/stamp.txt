@@ -8,11 +8,12 @@ c98cada19e9e98d2dfd4138a371970cc7ce2caf887eb3fc3328b0a7ad6933ffb  game/src/audio
 b7e8c9a49c084c31b21ca0a7b43a1d114791f11633ea670c93b6e6eb6ca9f1d3  game/src/data/anchors.ts
 7df8516701e2a6d1cdd60125899c8368815d2948374a67bf035bdf610b411059  game/src/data/arena.ts
 6f336a331df357db626bc1fb1f76c4130d113b3eeb281788ef07db3fecb2a470  game/src/data/balance.ts
+fdcb88080fac125b04d63a3910c690de3131b4c5cc1c1b5b012146d8ebb1fcc9  game/src/data/bottleneck-words.ts
 7473281be5954dff0a795dd897892842b2d86dd10c8067da397e1eebfb608f9a  game/src/data/bowl.ts
 edbc65e5426f62386b0a56a4d12fe6a60216aea4057063322572643c0f68ce1c  game/src/data/branches.ts
 efdb0e3a4dc40027babf4f50f3deeba9c413f803d49c2fcf86f3eb740858ccf2  game/src/data/combo.ts
 0f027d0f2c445fe062d9d26e99b1d9f7b2b0144d00ec407b2ac02f06f497c2a6  game/src/data/contest.ts
-5e8c1c741e3524d5074fe70c7911814e02251609d397094f3d3cc954552859a2  game/src/data/crew.ts
+34146df41b8777090e16ccde323352b6cddc6f14342d362643add00a9ff22b0d  game/src/data/crew.ts
 5c5905e617959aeba3d29e6f5fbbc836f5b97a505bebf76d0b0fa8d604dfce7f  game/src/data/custom.ts
 5e75a26d13239f90583be647090e8e9ad59823954fca531c565110852e160370  game/src/data/customers.ts
 46fe7fab51dce5e6a3d82b83929311770cfdad05b8330834b7a1e8f66bc794bd  game/src/data/demand.ts
@@ -163,7 +164,7 @@ ba2e02fbad6f5d7b0890bbc1260587f9d18ec44f5f74251f6cfac6af8dffb13c  game/src/sim/t
 9fc200977b8119b9b6f4dd0650f654e7f9bd8e6cc7b0a14d354b9ea7b6073edd  game/src/sim/winnable.probe.ts
 777a407ce0abe83cca36c190931017184ef3c8c6e8ce7f3d1de8cfaeba9fbbda  game/src/ui/arena.css
 a3aa7cd40a2eeb567f4705fd0b4bf6c997a8cc04325c2d4f3a15d659532eba71  game/src/ui/arena.ts
-8d22992a77ad4032a165e064ea4d0ae08b781608fc32be2f7e01d10eb6d8a204  game/src/ui/dayNote.ts
+5fff109333911e09e50039c56d881f1484cd0e7596fad4315c4863b2cd9955de  game/src/ui/dayNote.ts
 80d2c0699a2ae088a6e575bc4c32b817ca7a40fd9c0bf4e796f1e3dfebad0d69  game/src/ui/dev.ts
 99d07bfac3ab8a4400a7f84e1784ea70e42e01426a420315fedfeae496202468  game/src/ui/guide.css
 53d4fee621ab0a0af3b8cf9227e0ec2ca2a9cd0694f2e630d45979bf7c806f1d  game/src/ui/guide.ts
@@ -201,5 +202,5 @@ bd33cadcdb8f3c5f46be9eb8769ce81589c5aca4d625555b3131e3376798a63a  game/tools/ser
 8a659f3bb160f943c54137bcbba793b9688216d6da311dac2a11239f1607a0d2  game/vite.config.ts
 393680b00f2ab37f714b24ea5564f29ad434440c329eee2149648d48d75c95a3  game/vitest.gen.config.ts
 33f3e793452eefa86feafecad5c5de31535f6ebc43f2582c1b805eacaa28a10d  game/vitest.probe.config.ts
-# HEAD 3ac7f2064dcabc1d066ea4b1a3b3e1c1cbef1a93
+# HEAD ed6bb69505b7b10c9dd0bf0801623f2c805fb949
 # slug mb3-2026-12-05

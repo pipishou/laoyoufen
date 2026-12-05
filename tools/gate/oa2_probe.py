@@ -60,6 +60,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 GAME = os.path.join(ROOT, "game")
 
 NOTE_TS = os.path.join(GAME, "src", "ui", "dayNote.ts")
+WORDS_TS = os.path.join(GAME, "src", "data", "bottleneck-words.ts")
 HUD_TS = os.path.join(GAME, "src", "ui", "hud.ts")
 NOTE_TEST = "src/ui/dayNote.test.ts"
 EXP_TEST = "src/sim/expansion-free.test.ts"
@@ -145,16 +146,23 @@ def check_no_stove_advice(src):
     )
 
 
-def check_ceiling_words(src):
-    """判据 3（批 MB3′ 改写）：座位档带两个读数；天花板档直说街上就这么多人。"""
+def check_ceiling_words(src, words_src=""):
+    """判据 3（批 MB3′ 改写）：座位档带两个读数；天花板档直说街上就这么多人。
+
+    批 MB3′ 合并后（P733 / P737）：两句**骨架**搬去了唯一出处
+    `game/src/data/bottleneck-words.ts` 的 `night` 语体，`dayNote.ts` 只留两个读数与尾巴。
+    所以这里两边都认 —— 找得到就算，但**必须能找到**（骨架没了照样红）。
+    """
     body = body_of(src, "function waitClause(")
+    both = body + "\n" + words_src
     stove_ceil = "灶一天能出" in body
     seat_ceil = "座位只坐得下" in body
-    advice = "加座比加灶管用" in body
-    demand = "街上今晚就这么些人" in body and "添什么都不多卖" in body
-    return stove_ceil and seat_ceil and advice and demand, (
-        "灶读数=%s · 座位读数=%s · 建议=%s · 天花板档=%s"
-        % (stove_ceil, seat_ceil, advice, demand)
+    advice = "加座比加灶管用" in both
+    demand = "街上今晚就这么些人" in both and "添什么都不多卖" in body
+    sourced = 'stoveNotBindingWords("night")' in body and 'demandBlockedWords("night")' in body
+    return stove_ceil and seat_ceil and advice and demand and sourced, (
+        "灶读数=%s · 座位读数=%s · 建议=%s · 天花板档=%s · 取自唯一出处=%s"
+        % (stove_ceil, seat_ceil, advice, demand, sourced)
     )
 
 
@@ -261,6 +269,7 @@ def check_econ(balance_src, market_src):
 
 def main():
     note_src = read(NOTE_TS)
+    words_src = read(WORDS_TS)
     hud_src = read(HUD_TS)
     test_src = read(os.path.join(GAME, NOTE_TEST))
     balance_src = read(BALANCE)
@@ -272,7 +281,7 @@ def main():
     got, detail = check_no_stove_advice(note_src)
     ok("p732_no_stove_advice", got, detail)
 
-    got, detail = check_ceiling_words(note_src)
+    got, detail = check_ceiling_words(note_src, words_src)
     ok("p730_ceiling_words", got, detail)
 
     got, detail = check_step_in_clause(note_src)

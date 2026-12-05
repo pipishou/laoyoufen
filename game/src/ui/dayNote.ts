@@ -11,6 +11,7 @@
  * 于是把行情读成惩罚。这里把行情名补在原因后面，后半句给的是**能做的动作**。
  */
 import { ARCHETYPE_BY_ID } from "../data/customers";
+import { demandBlockedWords, stoveNotBindingWords } from "../data/bottleneck-words";
 import { EXPANSION_ORDER } from "../data/expansion";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
 import { capacityGain, capacityOf } from "../sim/bottleneck";
@@ -184,13 +185,15 @@ export function waitHintOf(state: GameState): DayWaitHint {
 function waitClause(expand: DayExpandHint | null, wait: DayWaitHint | null): string {
   if (!wait) return "";
   if (wait.seatGain >= 1) {
+    // 骨架取自唯一出处（批 MB3′ / P733 / P737）：`night` 语体只有字、没有数字，
+    // 两个读数由这里从 `capacityOf()` 算好再拼 —— 文案不产数字。
     return (
-      ` 灶不是瓶颈 —— 加座比加灶管用（灶一天能出 ${wait.stoveCeil} 碗，座位只坐得下 ${wait.seatCeil} 碗）。` +
+      ` ${stoveNotBindingWords("night")}（灶一天能出 ${wait.stoveCeil} 碗，座位只坐得下 ${wait.seatCeil} 碗）。` +
       `${expandClause(expand)}`
     );
   }
   if (wait.demandBlocked) {
-    return " 灶和座位都不是瓶颈 —— 街上今晚就这么些人，添什么都不多卖。";
+    return ` ${demandBlockedWords("night")}，添什么都不多卖。`;
   }
   return "";
 }

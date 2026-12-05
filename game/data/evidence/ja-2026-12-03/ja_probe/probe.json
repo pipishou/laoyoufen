@@ -10,7 +10,7 @@
     {
       "name": "dist_sw_stamped",
       "ok": true,
-      "detail": "`dist/sw.js`：占位符剩 0 处 · BUILD=b2034957c0"
+      "detail": "`dist/sw.js`：占位符剩 0 处 · BUILD=87536fc090"
     },
     {
       "name": "cache_name_versioned",
@@ -20,7 +20,7 @@
     {
       "name": "id_matches_dist",
       "ok": true,
-      "detail": "产物指纹 'b2034957c0' 对得上按 `dist/` 复算的 'b2034957c0'（算法写在 `scripts/stamp-sw.mjs`，探针复刻一份）"
+      "detail": "产物指纹 '87536fc090' 对得上按 `dist/` 复算的 '87536fc090'（算法写在 `scripts/stamp-sw.mjs`，探针复刻一份）"
     },
     {
       "name": "stamp_wired_into_build",
@@ -50,27 +50,27 @@
     {
       "name": "cache_key_has_build_id",
       "ok": true,
-      "detail": "运行时缓存键 ['laoyoufen-b2034957c0']（要求含 `laoyoufen-<指纹>`、不含 `laoyoufen-v1`）"
+      "detail": "运行时缓存键 ['laoyoufen-87536fc090']（要求含 `laoyoufen-<指纹>`、不含 `laoyoufen-v1`）"
     },
     {
       "name": "offline_reload_boots_latest_css",
       "ok": true,
-      "detail": "断网重载拿到的 CSS = 'index-fg0D4rsp.css'，当前 dist 的是 'index-fg0D4rsp.css'"
+      "detail": "断网重载拿到的 CSS = 'index-DojF8F86.css'，当前 dist 的是 'index-DojF8F86.css'"
     },
     {
       "name": "offline_reload_boots_latest_js",
       "ok": true,
-      "detail": "断网重载拿到的 JS = 'index-B_1CV0BS.js'，当前 dist 的是 'index-B_1CV0BS.js'"
+      "detail": "断网重载拿到的 JS = 'index-B_q2YnCl.js'，当前 dist 的是 'index-B_q2YnCl.js'"
     },
     {
       "name": "offline_reload_still_boots",
       "ok": true,
-      "detail": "断网重载后页面有 770 个字的文本（要求 ≥100，证明真起了而不是错误页）"
+      "detail": "断网重载后页面有 743 个字的文本（要求 ≥100，证明真起了而不是错误页）"
     },
     {
       "name": "cached_shell_is_current_build",
       "ok": true,
-      "detail": "缓存里 `./index.html` 引用的是当前 CSS 'index-fg0D4rsp.css'：是"
+      "detail": "缓存里 `./index.html` 引用的是当前 CSS 'index-DojF8F86.css'：是"
     },
     {
       "name": "discriminative_legacy_cache",
@@ -90,7 +90,7 @@
     {
       "name": "discriminative_id_mismatch",
       "ok": true,
-      "detail": "伪造一个指纹 '0000000000' ⇒ 与 `dist/` 复算的 'b2034957c0' 不同（`id_matches_dist` 会红）"
+      "detail": "伪造一个指纹 '0000000000' ⇒ 与 `dist/` 复算的 '87536fc090' 不同（`id_matches_dist` 会红）"
     },
     {
       "name": "no_econ_touch",
@@ -103,32 +103,32 @@
     "passed": 19
   },
   "build": {
-    "id": "b2034957c0",
-    "want": "b2034957c0",
-    "css": "index-fg0D4rsp.css",
-    "js": "index-B_1CV0BS.js"
+    "id": "87536fc090",
+    "want": "87536fc090",
+    "css": "index-DojF8F86.css",
+    "js": "index-B_q2YnCl.js"
   },
   "runtime": {
     "online": {
       "regs": 1,
       "script": "http://localhost:4246/sw.js",
       "keys": [
-        "laoyoufen-b2034957c0"
+        "laoyoufen-87536fc090"
       ],
-      "css": "index-fg0D4rsp.css",
-      "js": "index-B_1CV0BS.js",
-      "text": 763
+      "css": "index-DojF8F86.css",
+      "js": "index-B_q2YnCl.js",
+      "text": 747
     },
     "offline": {
       "regs": 1,
       "script": "http://localhost:4246/sw.js",
       "keys": [
-        "laoyoufen-b2034957c0"
+        "laoyoufen-87536fc090"
       ],
-      "css": "index-fg0D4rsp.css",
-      "js": "index-B_1CV0BS.js",
-      "text": 770
+      "css": "index-DojF8F86.css",
+      "js": "index-B_q2YnCl.js",
+      "text": 743
     },
-    "shellHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>老友粉店</title>\n<!-- 空 favicon：否则浏览器每次加载都 404 一次，把「控制台零 error」这条验收搅浑 -->\n<link rel=\"icon\" href=\"data:,\">\n\n<!-- 装到手机主屏（P550）。为什么是这几个：\n     1. manifest.json 用 .json 后缀而不是 .webmanifest —— nginx 的 mime.types 里\n        没有 application/manifest+json 映射，.json 走 application/json 是自古就有的，\n        不用碰服务器配置（deploy/nginx-laoyoufen.conf）。\n     2. display: \"fullscreen\" 一份值喂两端 —— Android 拿零 chrome；iOS 不实现\n        fullscreen，按回退链自动落 standalone，同样没有地址栏。\n     3. apple-mobile-web-app-status-bar-style=black-translucent 是 iOS 上「拿到满高\n        视口」的唯一开关，缺它顶部会空出 62px 的状态栏。\n     4. mobile-web-app-capable 与 apple-mobile-web-app-capable 两个都写：\n        iOS 到 2026 仍只认 apple- 前缀那个。\n     5. 图标：iOS 只认 PNG、完全忽略 SVG；192/512 两张 any + 一张 512 maskable。 -->\n<link rel=\"manifest\" href=\"./manifest.json\">\n<meta name=\"theme-color\" content=\"#2f2118\">\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n<meta name=\"apple-mobile-web-app-title\" content=\"老友粉店\">\n<link rel=\"apple-touch-icon\" href=\"./icons/icon-192.png\">\n  <script type=\"module\" crossorigin src=\"./assets/index-B_1CV0BS.js\"></script>\n  <link rel=\"stylesheet\" crossorigin href=\"./assets/index-fg0D4rsp.css\">\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"game\"></div>\n  <div id=\"hud\"></div>\n</div>\n</body>\n</html>\n"
+    "shellHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>老友粉店</title>\n<!-- 空 favicon：否则浏览器每次加载都 404 一次，把「控制台零 error」这条验收搅浑 -->\n<link rel=\"icon\" href=\"data:,\">\n\n<!-- 装到手机主屏（P550）。为什么是这几个：\n     1. manifest.json 用 .json 后缀而不是 .webmanifest —— nginx 的 mime.types 里\n        没有 application/manifest+json 映射，.json 走 application/json 是自古就有的，\n        不用碰服务器配置（deploy/nginx-laoyoufen.conf）。\n     2. display: \"fullscreen\" 一份值喂两端 —— Android 拿零 chrome；iOS 不实现\n        fullscreen，按回退链自动落 standalone，同样没有地址栏。\n     3. apple-mobile-web-app-status-bar-style=black-translucent 是 iOS 上「拿到满高\n        视口」的唯一开关，缺它顶部会空出 62px 的状态栏。\n     4. mobile-web-app-capable 与 apple-mobile-web-app-capable 两个都写：\n        iOS 到 2026 仍只认 apple- 前缀那个。\n     5. 图标：iOS 只认 PNG、完全忽略 SVG；192/512 两张 any + 一张 512 maskable。 -->\n<link rel=\"manifest\" href=\"./manifest.json\">\n<meta name=\"theme-color\" content=\"#2f2118\">\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n<meta name=\"apple-mobile-web-app-title\" content=\"老友粉店\">\n<link rel=\"apple-touch-icon\" href=\"./icons/icon-192.png\">\n  <script type=\"module\" crossorigin src=\"./assets/index-B_q2YnCl.js\"></script>\n  <link rel=\"stylesheet\" crossorigin href=\"./assets/index-DojF8F86.css\">\n</head>\n<body>\n<div id=\"stage\">\n  <div id=\"game\"></div>\n  <div id=\"hud\"></div>\n</div>\n</body>\n</html>\n"
   }
 }
