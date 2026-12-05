@@ -3053,3 +3053,42 @@ html.prefs-lean .mtabs button {
 html.prefs-lean .prefmodal .prefnote-more {
   animation: none;
 }
+
+/*
+ * 批 MB6′（解 P756）：窄屏焦点环被 `overflow` 裁掉。
+ *
+ * 病史：焦点环是两色的 —— `outline: 3px solid var(--ink)` + `outline-offset: 2px`
+ * + `box-shadow: 0 0 0 2px var(--paper)`。环的外沿因此要 **5 屏幕像素** 的空地，
+ * 而 `.prefbody` / `.prefhelp` / `.modalbody` 都是 `overflow:auto` 的滚动容器：
+ * 键盘 Tab 把控件「最小限度」滚进视口时，控件正好贴着裁切边 —— 实测被裁 4.7–5.4px
+ * （`mb6b_probe` 的改前读数：设置弹窗 8 个落点里 2–3 个红、配方页 14 个里 1–2 个）。
+ *
+ * 为什么不是只写 `scroll-padding`（省布局的那种）：`scroll-padding` 只在「需要滚」时
+ * 生效；设置里那几行本来就在第一屏，浏览器根本不动滚动条，环照样贴着 `padding box`
+ * 外沿被裁。所以设置区必须给真内边距（`padding: 6px 8px`），滚动区再补
+ * `scroll-padding` + 控件的 `scroll-margin`。
+ *
+ * 代价（写进文档）：`.prefbody` / `.prefhelp` 的每一行左右各内缩 8px、上下内缩 6px
+ * （设置弹窗本来就窄，实测三档 375/393/320 都还放得下，`rows_6_plus_reset` 仍是 7 行）。
+ * **没有动 `.modalbody` 的 padding** —— 它一动，帧差门在 375×667 的店铺页那批基准要重存。
+ */
+@media (max-width: 720px) {
+  #hud .prefmodal .prefbody,
+  #hud .prefmodal .prefhelp {
+    padding: 6px 8px;
+    scroll-padding: 8px;
+  }
+  #hud .modalbody,
+  #hud .daybody {
+    scroll-padding: 8px;
+  }
+  #hud .prefmodal .prefbody button,
+  #hud .prefmodal .prefbody input,
+  #hud .prefmodal .prefbody [data-how],
+  #hud .prefmodal .prefhelp [data-how],
+  #hud .modalbody button,
+  #hud .modalbody input,
+  #hud .daybody button {
+    scroll-margin: 8px;
+  }
+}

@@ -1,0 +1,202 @@
+{
+ "url": "http://localhost:4247/",
+ "ok": 39,
+ "total": 39,
+ "checks": [
+  {
+   "name": "p753_hint_markup",
+   "ok": true,
+   "detail": "setup.ts 有 data-site-more=True；setup.css 有 .sitemore=True"
+  },
+  {
+   "name": "p753_hint_only_when_scrollable",
+   "ok": true,
+   "detail": "能滚才显示=True、到底就收=True、不是 fixed=True、pointer-events:none=True"
+  },
+  {
+   "name": "p756_ring_offsets",
+   "ok": true,
+   "detail": "末尾窄屏块里：设置区真内边距=True、scroll-padding=True、scroll-margin=True"
+  },
+  {
+   "name": "p755_order_test_exists",
+   "ok": true,
+   "detail": "tap-and-hints.test.ts 存在=True；断言三键顺序=True；断言 flex-wrap=True"
+  },
+  {
+   "name": "order_tests_green",
+   "ok": true,
+   "detail": "`tools/tap-and-hints.test.ts` → passed 2"
+  },
+  {
+   "name": "guide_tests_green",
+   "ok": true,
+   "detail": "src/ui 下没有 guide*.test.ts（本仓引导是纯 DOM，无单测）——跳过"
+  },
+  {
+   "name": "p753_hint_visible[393x852]",
+   "ok": true,
+   "detail": "可滚=True（529/486）、提示可见=True、pe=none、pos=absolute、压在卡片上=False、在滚动区内=True、文案「还有 1 家 · 往下滑 ⌄」"
+  },
+  {
+   "name": "p753_hint_gone_at_bottom[393x852]",
+   "ok": true,
+   "detail": "滚到底 st=43/43、提示可见=False"
+  },
+  {
+   "name": "p756_ring_fits_setup[393x852]",
+   "ok": true,
+   "detail": "6 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "p756_ring_fits_prefs[393x852]",
+   "ok": true,
+   "detail": "8 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "p758_same_screen_shop[393x852]",
+   "ok": true,
+   "detail": "标题 {'top': -0.4, 'bottom': 24.9, 'h': 25.2} / 行 {'top': 28.3, 'bottom': 87, 'h': 58.7}、两者都在屏内=True、重叠=0px"
+  },
+  {
+   "name": "p756_ring_fits_recipe[393x852]",
+   "ok": true,
+   "detail": "14 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "p758_same_screen_day[393x852]",
+   "ok": true,
+   "detail": "四宫格 {'top': 174.9, 'bottom': 290.9, 'h': 116} / 脚 {'top': 637.2, 'bottom': 738.5, 'h': 101.2}、两者都在屏内=True、重叠=0px"
+  },
+  {
+   "name": "p756_ring_fits_day[393x852]",
+   "ok": true,
+   "detail": "1 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "no_pageerror[393x852]",
+   "ok": true,
+   "detail": "报错：无"
+  },
+  {
+   "name": "p753_hint_visible[375x667]",
+   "ok": true,
+   "detail": "可滚=True（529/301）、提示可见=True、pe=none、pos=absolute、压在卡片上=False、在滚动区内=True、文案「还有 2 家 · 往下滑 ⌄」"
+  },
+  {
+   "name": "p753_hint_gone_at_bottom[375x667]",
+   "ok": true,
+   "detail": "滚到底 st=228/228、提示可见=False"
+  },
+  {
+   "name": "p756_ring_fits_setup[375x667]",
+   "ok": true,
+   "detail": "6 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "p756_ring_fits_prefs[375x667]",
+   "ok": true,
+   "detail": "8 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "p758_same_screen_shop[375x667]",
+   "ok": true,
+   "detail": "标题 {'top': 0.1, 'bottom': 45.7, 'h': 45.6} / 行 {'top': 48.9, 'bottom': 106.9, 'h': 57.9}、两者都在屏内=True、重叠=0px"
+  },
+  {
+   "name": "p756_ring_fits_recipe[375x667]",
+   "ok": true,
+   "detail": "14 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "p758_same_screen_day[375x667]",
+   "ok": true,
+   "detail": "四宫格 {'top': 84.6, 'bottom': 197.9, 'h': 113.3} / 脚 {'top': 542.7, 'bottom': 642.3, 'h': 99.6}、两者都在屏内=True、重叠=0px"
+  },
+  {
+   "name": "p756_ring_fits_day[375x667]",
+   "ok": true,
+   "detail": "1 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "no_pageerror[375x667]",
+   "ok": true,
+   "detail": "报错：无"
+  },
+  {
+   "name": "p753_hint_visible[320x640]",
+   "ok": true,
+   "detail": "可滚=True（550/203）、提示可见=True、pe=none、pos=absolute、压在卡片上=False、在滚动区内=True、文案「还有 2 家 · 往下滑 ⌄」"
+  },
+  {
+   "name": "p753_hint_gone_at_bottom[320x640]",
+   "ok": true,
+   "detail": "滚到底 st=347/347、提示可见=False"
+  },
+  {
+   "name": "p756_ring_fits_setup[320x640]",
+   "ok": true,
+   "detail": "6 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "p756_ring_fits_prefs[320x640]",
+   "ok": true,
+   "detail": "8 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "p758_same_screen_shop[320x640]",
+   "ok": true,
+   "detail": "标题 {'top': -0.2, 'bottom': 44.3, 'h': 44.4} / 行 {'top': 47.1, 'bottom': 122.6, 'h': 75.6}、两者都在屏内=True、重叠=0px"
+  },
+  {
+   "name": "p756_ring_fits_recipe[320x640]",
+   "ok": true,
+   "detail": "14 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "p758_same_screen_day[320x640]",
+   "ok": true,
+   "detail": "四宫格 {'top': 101.3, 'bottom': 210.2, 'h': 108.9} / 脚 {'top': 500.4, 'bottom': 596.5, 'h': 96.1}、两者都在屏内=True、重叠=0px"
+  },
+  {
+   "name": "p756_ring_fits_day[320x640]",
+   "ok": true,
+   "detail": "1 个落点、被裁 0、最大 0px"
+  },
+  {
+   "name": "no_pageerror[320x640]",
+   "ok": true,
+   "detail": "报错：无"
+  },
+  {
+   "name": "discriminative_hint",
+   "ok": true,
+   "detail": "原文可见=True（「还有 2 家 · 往下滑 ⌄」）→ 注 display:none 后=False"
+  },
+  {
+   "name": "discriminative_ring_clip",
+   "ok": true,
+   "detail": "原文被裁 0 个（最大 0px）→ 抹掉内边距与 scroll-padding 后 7 个（最大 5px，例：BUTTON.prefval[data-pref=sfx]）"
+  },
+  {
+   "name": "discriminative_order",
+   "ok": true,
+   "detail": "原文顺序正确=True → 对调「先关掉」与「下一步」后=False（原位置 hide@3046 next@3202）"
+  },
+  {
+   "name": "discriminative_shop_overlap",
+   "ok": true,
+   "detail": "原文重叠 0px → 给标题注 margin-bottom:-34px 后 22.1px"
+  },
+  {
+   "name": "p757_no_tautology",
+   "ok": true,
+   "detail": "4 条注入，读数没变的：无｜hint True≠False；ring_clip 0≠7；button_order True≠False；shop_overlap 0≠22.1"
+  },
+  {
+   "name": "sw_cleared",
+   "ok": true,
+   "detail": "页面跑完摘掉 SW 注册 0 条"
+  }
+ ]
+}

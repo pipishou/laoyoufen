@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import pathlib
 import re
 import sys
 from pathlib import Path
@@ -449,8 +450,13 @@ def check_hygiene(browser: Browser, url: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    global OUT
     ap.add_argument("--url", default=os.environ.get("PW_URL", "http://localhost:4247/"))
+    # 批 MB6′（解 P754）：同一支探针要能在构建产物（preview 4246）上再验一遍。
+    # 不给 --out-dir 时仍写回原来的 dev 证据目录 —— 默认行为一个字不变。
+    ap.add_argument("--out-dir", default=str(OUT))
     args = ap.parse_args()
+    OUT = pathlib.Path(args.out_dir)
     OUT.mkdir(parents=True, exist_ok=True)
 
     check_sources()
