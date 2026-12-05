@@ -96,10 +96,10 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | 计数审计 `audit_counts.py` | 对账全过（设备 4/4 · 槽格 96/96 · 门路 12 · 招牌 3） |
 | 像素审计 `audit_pixel.py` | `sechd` 62 · `icon(` 58 · `data-act` 50（读数来源 **14 个文件**） |
 | 替身四种子 | **只改排版与一处颜色 ⇒ 必须逐位不变，实测一字不差** —— `[1] ¥144,863 · 267.3 碗 · 29% · ¥373,585`／`[2] ¥139,036 · 247.7 · 29% · ¥553,492`／`[3] ¥150,944 · 262.3 · 29% · ¥545,995`／`[4] ¥102,917 · 210.9 · 35% · ¥438,065` ⇒ 均值 **¥134,440 · 247.1 碗 · 30.5% · ¥477,784** |
-| 构建 | `assets/index-CGggZVXs.js` **1,803,690 B**（gzip 547.71 kB）+ `assets/index-B_H4MYVx.css` **78,570 B**（15.55 kB）+ `sw.js` 4,477 B + `manifest.json` 991 B，`[stamp-sw] build id = 87d95b80d2`（连跑两次同值） |
+| 构建 | `assets/index-CGggZVXs.js` **1,803,690 B**（gzip 547.71 kB）+ `assets/index-B_H4MYVx.css` **78,577 B**（15.55 kB）+ `sw.js` 4,477 B + `manifest.json` 991 B，`[stamp-sw] build id = 87d95b80d2`（连跑两次同值） |
 | 其余探针（各自批次最后一次读数，本批未动） | `ka_probe` 16 · `jb_probe` 12 · `kb_probe` 29 · `lb_probe` 13 · `la_probe` 13 · `hb_probe` 19 · `settings_probe` 20 · `ja_probe` 19 · `fs_probe` 59 · `oa_probe` 17 · `na_probe` 14 · `oa2_probe` 14 · `p73_probe` 13 · `mb3_probe` 19 · `mb4_probe` 14 · `mb4b_probe` 67 |
-| 站级门 `site_gate.py` | <!--DEPLOY1--> |
-| 线上逐字节 | <!--DEPLOY2--> |
+| 站级门 `site_gate.py` | **28 / 28 true**：`index-CGggZVXs.js` 1,803,690 B · `index-B_H4MYVx.css` 78,577 B · `sw.js` 4,477 B · `manifest.json` 991 B；四条 HTTP 与缓存头都对（`assets` 长缓存 immutable、`sw.js`/`manifest.json` no-cache） |
+| 线上逐字节 | 部署 `md5 = caeda4bee26851d83e72f0fb0f3a85dc` · `chunks = 431` · `[5/5] verify` → `ok 线上产物版本 assets/index-CGggZVXs.js（与本地 dist 一致）` · 外网 7/7 · 四文件 SHA256 **全 SAME**：`assets/index-CGggZVXs.js` 1,803,690 B / `707250F4581D01E0` · `assets/index-B_H4MYVx.css` 78,577 B / `1969814DEC04E069` · `sw.js` 4,477 B / `1A60FF3D9A1E5E08` · `manifest.json` 991 B / `02DDD0642AA53DD8` |
 
 ## 四、探针清单（每个都对应一个真判据）
 
