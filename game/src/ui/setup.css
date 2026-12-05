@@ -41,6 +41,31 @@
   color: var(--ink2);
 }
 
+/* 批 MB6′（解 P753）：「还能往下」的提示层。
+   滚动容器仍是 `.sitegrid`（上一批 9190fa2 定的），所以在它外面套一层
+   `position:relative` 的 `.sitewrap` 当定位上下文，提示贴着滚动区底边、**不跟着滚走**。
+   `pointer-events:none`：它只是提示，不能抢走卡片的点击（判据里用 `elementFromPoint` 验）。 */
+.sitewrap { position: relative; }
+
+.sitemore {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 8px 5px;
+  pointer-events: none;
+  font-size: var(--t-0);
+  letter-spacing: 1px;
+  color: var(--ink);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, var(--paper2) 62%);
+}
+
+.sitemore[hidden] { display: none; }
+
 .sitegrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -209,6 +234,16 @@
     overflow: hidden;
   }
   .setupbox > .shead { flex: 0 0 auto; }
+  /* 批 MB6′（解 P753）：滚动的那一层现在是 `.sitewrap`（包住 `.sitegrid` + 提示层），
+     所以 `flex: 1 1 auto / min-height: 0` 归外层；`.sitegrid` 只负责「自己滚」。
+     同时给滚动容器 **6px 内边距 + 8px scroll-padding**（解 P756）：焦点环外沿是
+     `outline 3px + offset 2px + 浅衬 2px = 5px`，贴着裁切边画就只剩 0.4px 看得见。 */
+  .sitewrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
   .sitegrid {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -216,7 +251,10 @@
     min-height: 0;
     overflow: auto;
     overscroll-behavior: contain;
+    padding: 6px;
+    scroll-padding: 8px;
   }
+  .sitegrid > * { scroll-margin: 8px; }
   .namerow { flex: 0 0 auto; margin-top: 10px; }
   .namechips { flex: 0 0 auto; }
   .snote { flex: 0 0 auto; }

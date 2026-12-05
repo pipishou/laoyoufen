@@ -1,0 +1,227 @@
+{
+ "url": "http://localhost:4246/",
+ "ok": 44,
+ "total": 44,
+ "checks": [
+  {
+   "ok": true,
+   "name": "guide_narrow_no_70_cap",
+   "detail": "窄屏 .guide 的 max-height = min(52%, 420px)"
+  },
+  {
+   "ok": true,
+   "name": "guide_foot_pinned",
+   "detail": "中段滚、脚不滚：是"
+  },
+  {
+   "ok": true,
+   "name": "guide_narrow_keeps_min_height_guard",
+   "detail": "min-height:0 存在（flex 子项能滚的前提）"
+  },
+  {
+   "ok": true,
+   "name": "setup_narrow_flex_column",
+   "detail": "盒子改 flex 列 + 自身不滚"
+  },
+  {
+   "ok": true,
+   "name": "setup_grid_scrolls_foot_pinned",
+   "detail": "店卡区自己滚、店名与页脚钉底"
+  },
+  {
+   "ok": true,
+   "name": "recipe_narrow_sticky",
+   "detail": "右列吸顶 + 自身封顶可滚（不然滚到售价会被容器底边顶走）"
+  },
+  {
+   "ok": true,
+   "name": "recipe_readouts_not_removed",
+   "detail": "缺：无（七个读数出口都在）"
+  },
+  {
+   "ok": true,
+   "name": "setup_name_first_screen[393x852]",
+   "detail": "店名 y 614.5 b 647.5（视口 852）· scrollTop 0 · 盒 sh/ch 814/814"
+  },
+  {
+   "ok": true,
+   "name": "setup_button_first_screen[393x852]",
+   "detail": "「开张营业」y 760 b 799 · 命中=True"
+  },
+  {
+   "ok": true,
+   "name": "setup_all_sites_reachable[393x852]",
+   "detail": "stall hit=True picked=True; alley hit=True picked=True; streetfront hit=True picked=True"
+  },
+  {
+   "ok": true,
+   "name": "guide_visible[393x852]",
+   "detail": "卡 382.1×147.7 @ y 160.2"
+  },
+  {
+   "ok": true,
+   "name": "guide_body_three_lines[393x852]",
+   "detail": "可见行 3 ≥ 3（ch 92 sh 92 lh 30.78）"
+  },
+  {
+   "ok": true,
+   "name": "guide_three_buttons_visible[393x852]",
+   "detail": "先关掉 in=True hit=True; 不用教了 in=True hit=True; 下一步 › in=True hit=True"
+  },
+  {
+   "ok": true,
+   "name": "guide_does_not_cover_target[393x852]",
+   "detail": "目标 BUTTON.btn guide-target 命中=True 与卡片重叠 0 px²"
+  },
+  {
+   "ok": true,
+   "name": "recipe_slider_and_score_same_screen[393x852]",
+   "detail": "滑杆 y 404.5 命中=True · 总分 y 246.7 命中=True（滚了 930）"
+  },
+  {
+   "ok": true,
+   "name": "recipe_score_visible_at_three_sliders[393x852]",
+   "detail": "soup: 滑杆 404.5 总分 246.7; noodle: 滑杆 403.5 总分 245.7; price: 滑杆 592.7 总分 149.7"
+  },
+  {
+   "ok": true,
+   "name": "recipe_readouts_present[393x852]",
+   "detail": "滑杆 14 条 · 四维行 2 · 搭配行 2 · 总分 68 等级 0"
+  },
+  {
+   "ok": true,
+   "name": "no_pageerror[393x852]",
+   "detail": "报错：无"
+  },
+  {
+   "ok": true,
+   "name": "setup_name_first_screen[375x667]",
+   "detail": "店名 y 429.5 b 462.5（视口 667）· scrollTop 0 · 盒 sh/ch 629/629"
+  },
+  {
+   "ok": true,
+   "name": "setup_button_first_screen[375x667]",
+   "detail": "「开张营业」y 575 b 614 · 命中=True"
+  },
+  {
+   "ok": true,
+   "name": "setup_all_sites_reachable[375x667]",
+   "detail": "stall hit=True picked=True; alley hit=True picked=True; streetfront hit=True picked=True"
+  },
+  {
+   "ok": true,
+   "name": "guide_visible[375x667]",
+   "detail": "卡 364.6×146.9 @ y 145.4"
+  },
+  {
+   "ok": true,
+   "name": "guide_body_three_lines[375x667]",
+   "detail": "可见行 3 ≥ 3（ch 97 sh 97 lh 32.26）"
+  },
+  {
+   "ok": true,
+   "name": "guide_three_buttons_visible[375x667]",
+   "detail": "先关掉 in=True hit=True; 不用教了 in=True hit=True; 下一步 › in=True hit=True"
+  },
+  {
+   "ok": true,
+   "name": "guide_does_not_cover_target[375x667]",
+   "detail": "目标 BUTTON.btn guide-target 命中=True 与卡片重叠 0 px²"
+  },
+  {
+   "ok": true,
+   "name": "recipe_slider_and_score_same_screen[375x667]",
+   "detail": "滑杆 y 311.1 命中=True · 总分 y 242.4 命中=True（滚了 1185）"
+  },
+  {
+   "ok": true,
+   "name": "recipe_score_visible_at_three_sliders[375x667]",
+   "detail": "soup: 滑杆 311.1 总分 242.4; noodle: 滑杆 311.2 总分 242.4; price: 滑杆 427.8 总分 163.4"
+  },
+  {
+   "ok": true,
+   "name": "recipe_readouts_present[375x667]",
+   "detail": "滑杆 14 条 · 四维行 2 · 搭配行 2 · 总分 68 等级 0"
+  },
+  {
+   "ok": true,
+   "name": "no_pageerror[375x667]",
+   "detail": "报错：无"
+  },
+  {
+   "ok": true,
+   "name": "setup_name_first_screen[320x640]",
+   "detail": "店名 y 362.5 b 395.5（视口 640）· scrollTop 0 · 盒 sh/ch 602/602"
+  },
+  {
+   "ok": true,
+   "name": "setup_button_first_screen[320x640]",
+   "detail": "「开张营业」y 548 b 587 · 命中=True"
+  },
+  {
+   "ok": true,
+   "name": "setup_all_sites_reachable[320x640]",
+   "detail": "stall hit=True picked=True; alley hit=True picked=True; streetfront hit=True picked=True"
+  },
+  {
+   "ok": true,
+   "name": "guide_visible[320x640]",
+   "detail": "卡 311.1×165.1 @ y 149.5"
+  },
+  {
+   "ok": true,
+   "name": "guide_body_three_lines[320x640]",
+   "detail": "可见行 4 ≥ 2（ch 151 sh 151 lh 37.8）"
+  },
+  {
+   "ok": true,
+   "name": "guide_three_buttons_visible[320x640]",
+   "detail": "先关掉 in=True hit=True; 不用教了 in=True hit=True; 下一步 › in=True hit=True"
+  },
+  {
+   "ok": true,
+   "name": "guide_does_not_cover_target[320x640]",
+   "detail": "目标 BUTTON.btn guide-target 命中=True 与卡片重叠 0 px²"
+  },
+  {
+   "ok": true,
+   "name": "recipe_slider_and_score_same_screen[320x640]",
+   "detail": "滑杆 y 298 命中=True · 总分 y 260.3 命中=True（滚了 1394）"
+  },
+  {
+   "ok": true,
+   "name": "recipe_score_visible_at_three_sliders[320x640]",
+   "detail": "soup: 滑杆 298 总分 260.3; noodle: 滑杆 298.1 总分 260.3; price: 滑杆 326.2 总分 105.3"
+  },
+  {
+   "ok": true,
+   "name": "recipe_readouts_present[320x640]",
+   "detail": "滑杆 14 条 · 四维行 2 · 搭配行 2 · 总分 68 等级 0"
+  },
+  {
+   "ok": true,
+   "name": "no_pageerror[320x640]",
+   "detail": "报错：无"
+  },
+  {
+   "ok": true,
+   "name": "discriminative_guide_cap",
+   "detail": "原文 inView 3/3 → 注入 70px 后 0/3（卡高 147.7 → 47.8）"
+  },
+  {
+   "ok": true,
+   "name": "discriminative_setup_overflow",
+   "detail": "原文「开张营业」y 575 b 614 → 退回整盒滚动后 y 790.4 b 829.4（视口 667）"
+  },
+  {
+   "ok": true,
+   "name": "discriminative_recipe_sticky",
+   "detail": "售价滑杆屏：原文总分 y 149.7（在视口）→ 撤回吸顶后 y -3742.1（出视口）"
+  },
+  {
+   "ok": true,
+   "name": "sw_cleared",
+   "detail": "进入时摘掉 Service Worker 注册 1 条"
+  }
+ ]
+}
