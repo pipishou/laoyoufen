@@ -930,6 +930,32 @@ button.pill[disabled] {
   padding: 0 8px 8px;
 }
 
+/* 批 MB5′（解 M05）：手机竖屏上 `.rgrid` 一直是两列并排，但左列有 4,500+（舞台）
+   那么长，右列只有 1,168 —— 滑杆全在 y≈1,200 以下，滚到滑杆时评分早就滚出屏幕，
+   玩家只能来回拉。把右列做成**吸顶**：`.modalbody` 是滚动容器，`position:sticky`
+   把评分块钉在容器顶部，左列的滑杆从它旁边滚过去 ⇒ 推滑杆时评分一直在眼前。
+   只改位置，四个读数（总分 / 等级 / 四维 / 价位）一个不动。
+
+   为什么还要 `max-height` + 自己滚：`sticky` 只钉顶边，元素**比滚动窗口还高**时
+   滚到左列末尾（售价滑杆那一屏）会被容器底边顶上去 —— 实测 393×852 滚到售价时
+   总分跑到 y=−435.6（三档同型）。给自己一个封顶（约 46vh）后它永远比窗口矮，
+   才能从头钉到尾；封顶后才轮到右列内部自己滚（读数一个没删，只是要多划一下）。 */
+@media (max-width: 520px) {
+  .rgrid { gap: 8px; }
+  .rcol.narrow {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    flex: 0 0 46%;
+    width: 46%;
+    max-height: min(46vh, 340px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+    z-index: 1;
+  }
+}
+
 .sechd {
   font-size: var(--t-0);
   background: var(--paper2);

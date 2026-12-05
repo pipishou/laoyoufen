@@ -110,26 +110,46 @@
 }
 
 @media (max-width:520px){
-  /* 试玩二轮 F12：窄屏的评分卡与滑条都在下半屏，引导卡压上去玩家就点不到。
-     收成右上角一小块（宽度与高度都封顶），底边永远在下半屏之上。 */
-  /* 窄屏的 stage 只有约 290px 高（1024×768 缩到 0.38），竖着放必然压住右下角的评分卡。
-     收成 stage 顶部一条窄横条：底边在 74px 以内，评分卡从 331 起，永远不相交。 */
+  /* 批 MB5′（解 M02）：这一段原来按「桌面 520 窄窗」的解法把卡片压成
+     `max-height:70px` + `overflow:auto` —— 70 舞台像素只有两行正文，
+     `.gfoot`（三个按钮那一行）整排被推到卡片可视区外，玩家看到的就是
+     「半行 + 没有按钮」。手机竖屏（393×852 舞台高约 1249）上 70 只占 5.6%，
+     这个封顶从来不是手机的约束。
+     改法：卡片贴顶但**高度跟着内容走**，只在真的过长时才封顶 + 中段自己滚；
+     头（标题/步骤）与脚（三个按钮）都不滚 —— 按钮永远看得见。 */
   .guide{
     left:4px;
     right:4px;
     top:4px;
     bottom:auto;
     width:auto;
-    max-height:70px;
-    padding:5px 7px 4px;
-    overflow:auto;
+    max-height:min(52%, 420px);
+    display:flex;
+    flex-direction:column;
+    padding:6px 8px 6px;
+    overflow:hidden;
     font-size: var(--t-0);
-    line-height:1.45;
+    line-height:1.5;
   }
-  .guide .gtitle{font-size: var(--t-0)}
-  .guide .gfoot{margin-top:3px;padding-top:3px}
-  .guide .gbtn{min-height:22px;padding:2px 8px;font-size: var(--t-0)}
+  .guide .ghead{
+    flex:0 0 auto;
+    margin-bottom:2px;
+  }
   .guide .gtitle{font-size: var(--t-1)}
+  /* `min-height:0` 是 flex 子项真的能滚的门槛（同批 `.daybody` / `.prefbody` 的教训） */
+  .guide .gbody{
+    flex:1 1 auto;
+    min-height:0;
+    overflow:auto;
+  }
+  .guide .gfoot{
+    flex:0 0 auto;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:4px;
+    padding-top:4px;
+  }
+  .guide .gbtn{min-height:34px;padding:5px 10px;font-size: var(--t-0)}
   .guiderestore{
     right:8px;
     bottom:auto;
