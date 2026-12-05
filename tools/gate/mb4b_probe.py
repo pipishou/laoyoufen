@@ -255,7 +255,15 @@ def main() -> int:
                 ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
                 page = ctx.new_page()
                 page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
-                page.on("console", lambda m: errs.append("console:" + m.type + ":" + m.text) if m.type == "error" else None)
+                # preview（静态服务）没有后端，`/laoyou-api/*` 一律 404，浏览器把每条都记成
+                # 「Failed to load resource」console error —— 与 eye_gate / playthrough 的白名单同口径：
+                # 按请求 URL 判来源，属于接口的那几条不算本页的错。
+                page.on(
+                    "console",
+                    lambda m: errs.append("console:" + m.type + ":" + m.text)
+                    if m.type == "error" and "/laoyou-api/" not in ((m.location or {}).get("url") or "")
+                    else None,
+                )
                 page.goto(url, wait_until="load", timeout=30000)
                 page.wait_for_selector("#game canvas", timeout=15000)
                 page.wait_for_timeout(900)

@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-05T09:41:26",
+ "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork24",
+ "url": "http://localhost:4247/",
+ "states": [
+  "closing",
+  "closing-queue",
+  "closing-wait",
+  "recipe",
+  "recipe-price",
+  "recipe-score",
+  "setup",
+  "shop"
+ ],
+ "build": {
+  "missing": true,
+  "dist": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork24\\game\\dist",
+  "derived": true
+ }
+}

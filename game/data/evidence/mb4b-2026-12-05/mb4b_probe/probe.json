@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4246/",
  "checks": {
   "daybox_max_height_relative": true,
   "daybody_scrolls": true,
@@ -77,7 +77,7 @@
   "toast_suppressed_in_source": "命中 display:none: display:none · 全部规则 ['bottom:auto;top:16px', 'display:none']",
   "daybody_does_not_contain_foot": "`.daybody` 声明块与模板片段里都没有 .dayfoot",
   "discriminative_no_max_height": "去掉 max-height 后 667x375：box.top=-36.6 bottom=411.6 视口高 375 · box 在视口内=False · 四宫格在视口内=True · 按钮在视口内=True",
-  "discriminative_toast_covers": "恢复显示后 667x375：toast 1 条、与纸面重叠 4612.5 px²（本批没压住时基线：0 条 / 0 px²）",
+  "discriminative_toast_covers": "恢复显示后 667x375：toast 1 条、与纸面重叠 4455 px²（本批没压住时基线：0 条 / 0 px²）",
   "discriminative_no_overflow": "去掉 overflow 后 667x375：body {'sh': 493, 'ch': 493} · 按钮在视口内=True · 纸面在视口内=False",
   "grid_first_cell_inside[393x852-normal]": "cell={'x': 64.8, 'y': 174.9, 'w': 129, 'h': 55.3, 'right': 193.8, 'bottom': 230.2} 视口 393x852",
   "next_button_inside[393x852-normal]": "next={'x': 224.1, 'y': 663.1, 'w': 104.1, 'h': 33.4, 'right': 328.2, 'bottom': 696.6}",
@@ -115,7 +115,7 @@
   "toast_hidden_while_closing[375x667-bad]": "#toasts display=none · 有尺寸的 toast 0 条",
   "fixture_report_kept[375x667-bad]": "量到的 dayReport={'served': 18, 'lost': 24}（应为 served 18 / lost 24）",
   "bad_hook_clears_numbers[375x667-bad]": "红标=True · 红字与四宫格重叠 0 px²",
-  "body_scrolls_if_needed[375x667-bad]": "sh=664 ch=559 · 需滚=True · 滚后 top=105",
+  "body_scrolls_if_needed[375x667-bad]": "sh=565 ch=559 · 需滚=True · 滚后 top=6",
   "foot_pinned_while_scrolled[375x667-bad]": "脚钉住=True 脚可见=True",
   "grid_first_cell_inside[667x375-normal]": "cell={'x': 239.3, 'y': 52.2, 'w': 92.3, 'h': 38.1, 'right': 331.5, 'bottom': 90.3} 视口 667x375",
   "next_button_inside[667x375-normal]": "next={'x': 354.5, 'y': 310.6, 'w': 73.2, 'h': 23.9, 'right': 427.7, 'bottom': 334.5}",
@@ -594,11 +594,11 @@
     },
     "hook": {
      "x": 61.9,
-     "y": 300.8,
+     "y": 376.3,
      "w": 251.3,
-     "h": 145.4,
+     "h": 100.6,
      "right": 313.1,
-     "bottom": 446.2
+     "bottom": 477
     },
     "inside": {
      "box": true,
@@ -665,14 +665,14 @@
      "overBox": 0
     },
     "scroll": {
-     "sh": 664,
+     "sh": 565,
      "ch": 559,
      "top": 0
     },
     "scrollRun": {
      "moved": 1,
-     "top": 105,
-     "sh": 664,
+     "top": 6,
+     "sh": 565,
      "ch": 559,
      "footPinned": true,
      "footVisible": true
