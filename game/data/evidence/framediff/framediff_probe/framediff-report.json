@@ -1,10 +1,12 @@
 {
- "url": "http://localhost:4246/",
+ "url": "http://localhost:4247/",
  "allow": [],
  "states": [
   "setup",
   "shop",
   "closing",
+  "closing-wait",
+  "closing-queue",
   "recipe",
   "recipe-price",
   "recipe-score"
@@ -131,6 +133,90 @@
    "baseline": [
     494,
     576
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-wait/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    225,
+    803
+   ],
+   "baseline": [
+    225,
+    803
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-wait/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    316,
+    614
+   ],
+   "baseline": [
+    316,
+    614
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-wait/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    494,
+    690
+   ],
+   "baseline": [
+    494,
+    690
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-queue/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    225,
+    727
+   ],
+   "baseline": [
+    225,
+    727
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-queue/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    316,
+    588
+   ],
+   "baseline": [
+    316,
+    588
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-queue/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    494,
+    634
+   ],
+   "baseline": [
+    494,
+    634
    ],
    "outside": 0,
    "total": 0,
@@ -266,13 +352,8 @@
  "cheatsheet": "eye_gate 数颜色，这一份逐状态比像素",
  "failed": [],
  "build": {
-  "missing": false,
-  "asset": "assets/index-Cc_zZ-dk.js",
-  "sha256": "580568aa52bdb1620d2c31b9274a6d6e5a5366eee5ea718235cfef8eb4bbe5ea",
-  "bytes": 1803372,
-  "built_at": "2026-12-05T09:47:32",
-  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "3ac7f20",
+  "missing": true,
+  "dist": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork24\\game\\dist",
   "derived": true
  },
  "states_redness": {
@@ -287,6 +368,16 @@
    "red": 0
   },
   "closing": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-wait": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-queue": {
    "viewports": 3,
    "fully_red": 0,
    "red": 0
