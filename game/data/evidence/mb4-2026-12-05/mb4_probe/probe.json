@@ -1,0 +1,85 @@
+{
+ "passed": 14,
+ "total": 14,
+ "checks": {
+  "sync_after_endday": true,
+  "sync_sets_display_cash": true,
+  "record_snapshot_kept": true,
+  "pill_two_lines_source": true,
+  "pill_no_clock_in_compact": true,
+  "pill_preline_css": true,
+  "day_cash_tests_green": true,
+  "pill_tests_green": true,
+  "pill_two_lines_runtime": true,
+  "pill_fits_runtime": true,
+  "date_clock_still_shown": true,
+  "discriminative_no_sync": true,
+  "discriminative_clock_back": true,
+  "no_pageerror": true
+ },
+ "notes": {
+  "sync_after_endday": "advanceMinute 打烊分支顺序 recordDay → endDay → syncClosingCash = True",
+  "sync_sets_display_cash": "syncClosingCash 只写 dayReport.cash，不加减 state.cash",
+  "record_snapshot_kept": "recordDay 里仍有中途快照 = True；注释写明「中途快照」= True",
+  "pill_two_lines_source": "PILL_LINE_BREAK 导出 = True；compact 两行 = True",
+  "pill_no_clock_in_compact": "compact 分支不再抄钟面",
+  "pill_preline_css": "竖屏 .pill 块 889 字符：pre-line = True；仍写 nowrap = False",
+  "day_cash_tests_green": "day-cash-sync.test.ts exit=0 · 4 passed",
+  "pill_tests_green": "pillText.test.ts exit=0 · 8 passed",
+  "pill_two_lines_runtime": "393x852: lines=2 text='● 营业中\\n还剩 78 分' · 375x667: lines=2 text='● 营业中\\n还剩 78 分' · 320x640: lines=2 text='● 营业中\\n还剩 78 分'",
+  "pill_fits_runtime": "393x852: pill 218/218 topbar 576/576 · 375x667: pill 218/218 topbar 576/576 · 320x640: pill 218/218 topbar 576/576",
+  "date_clock_still_shown": "393x852: clock display=inline · 375x667: clock display=inline · 320x640: clock display=inline",
+  "discriminative_no_sync": "注释掉 syncClosingCash 后 exit=1 · 0 passed",
+  "discriminative_clock_back": "把钟面塞回 compact 后 exit=1 · 0 passed",
+  "no_pageerror": "pageerror 0 条：[]"
+ },
+ "pill": {
+  "393x852": {
+   "text": "● 营业中\n还剩 78 分",
+   "lines": 2,
+   "clientW": 218,
+   "scrollW": 218,
+   "pillH": 48,
+   "topbarScroll": 576,
+   "topbarClient": 576,
+   "clockDisplay": "inline",
+   "whiteSpace": "pre-line",
+   "stage": "portrait"
+  },
+  "375x667": {
+   "text": "● 营业中\n还剩 78 分",
+   "lines": 2,
+   "clientW": 218,
+   "scrollW": 218,
+   "pillH": 48,
+   "topbarScroll": 576,
+   "topbarClient": 576,
+   "clockDisplay": "inline",
+   "whiteSpace": "pre-line",
+   "stage": "portrait"
+  },
+  "320x640": {
+   "text": "● 营业中\n还剩 78 分",
+   "lines": 2,
+   "clientW": 218,
+   "scrollW": 218,
+   "pillH": 46,
+   "topbarScroll": 576,
+   "topbarClient": 576,
+   "clockDisplay": "inline",
+   "whiteSpace": "pre-line",
+   "stage": "portrait"
+  }
+ },
+ "restored": {
+  "day_cash": {
+   "ok": true,
+   "note": "exit=0 · 4 passed"
+  },
+  "pill": {
+   "ok": true,
+   "note": "exit=0 · 8 passed"
+  }
+ },
+ "pageerrors": []
+}

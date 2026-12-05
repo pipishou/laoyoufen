@@ -1099,6 +1099,10 @@ export function advanceMinute(state: GameState): void {
     // 这里不能再写 prep，否则日结单永远等不到玩家确认（原本的 bug）
     recordDay(state, bestTaste(state));
     endDay(state);
+    // 批 MB4′（解 B01）：日结单上的现金必须就是玩家此刻在顶栏看到的现金。
+    // `recordDay` 里那次赋值是中途快照 —— 它之后还有 settlePack / settleRetail 进账、
+    // `endDay` 里还有成就奖金与月底结算。
+    syncClosingCash(state);
   }
 }
 
@@ -1246,6 +1250,34 @@ export function ackDayReport(state: GameState): boolean {
   state.dayReport = null;
   state.phase = "prep";
   return true;
+}
+
+/**
+ * 把日结单上的现金对齐到「玩家此刻看到的现金」（批 MB4′，解 B01）。
+ *
+ * 症状（2026-12-05 真机试玩报告 B01）：单内现金与顶栏现金常差 100+ ——
+ * PC 阿兰第 1 天 单内 ¥30,432 / 顶栏 ¥30,551。
+ *
+ * 根因：`recordDay` 的 `cash: Math.round(state.cash)` 是**中途快照**，之后
+ * 同一个函数里 `settlePack` / `settleRetail` 还会把净额加进 `state.cash`
+ * （营业额那两行跟着加了，现金那格没跟着加），而 `endDay` 里
+ * `checkTrophies` 会发成就奖金、月底 `closeMonth` 会扣房租与工资。
+ *
+ * 量出来的三种差（`zz-b01` 量尺，40 天，零售开着）：
+ *  - 普通日 **+119 / +120**（零售与袋装线的净额，钱进了 cash 没进 cash 那格）
+ *  - 成就日 **+1,119**（第 8 天，1000 奖金）、**+5,119**（第 28 天，5000 奖金）
+ *  - 月底 **−1,381**（closeMonth 扣完房租工资，顶栏反而比单内低）
+ *
+ * 为什么保留 `recordDay` 里那次赋值：`settlePack` / `settleRetail` 之前就有人读
+ * `dayReport` 的形状（袋装线还原度读的就是当天那碗粉），而且中途读到的现金是
+ * 「结袋装线之前」的数，语义上仍成立。**但它不是玩家看到的那个数** ——
+ * 以这里为准：打烊序列（recordDay → endDay）跑完再钉一次。
+ *
+ * 注意：全程不碰 rng、不碰任何经济量，只改一个展示字段，
+ * 所以四种子（144,863 / 139,036 / 150,944 / 102,917）必须逐位不变。
+ */
+export function syncClosingCash(state: GameState): void {
+  if (state.dayReport) state.dayReport.cash = Math.round(state.cash);
 }
 
 /**
