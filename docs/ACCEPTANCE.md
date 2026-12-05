@@ -100,8 +100,8 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | 替身四种子 | **逐位不变** —— `[1] ¥144,863 · 267.3 碗 · 29% · ¥373,585`／`[2] ¥139,036 · 247.7 · 29% · ¥553,492`／`[3] ¥150,944 · 262.3 · 29% · ¥545,995`／`[4] ¥102,917 · 210.9 · 35% · ¥438,065`（本批只动可点面积 / 滚动容器 / 内边距，一行模拟代码都没碰） |
 | 构建 | `assets/index-DvcIhycL.js` **1,804,271 B**（gzip 547.89 kB）+ `assets/index-BKByDj4G.css` **79,555 B** + `sw.js` 4,477 B + `manifest.json` 991 B + `fusion-pixel…woff2` 694,824 B，`[stamp-sw] build id = 81f448e8a7` |
 | 其余探针（各自批次最后一次读数，本批未动） | `ka_probe` 16 · `jb_probe` 12 · `kb_probe` 29 · `lb_probe` 13 · `la_probe` 13 · `hb_probe` 19 · `settings_probe` 20 · `ja_probe` 19 · `fs_probe` 59 · `ma_probe` 13 · `mb_probe` 15 · `oa_probe` 17 · `oa2_probe` 14 · `p73_probe` 13 · `mb3_probe` 19 · `mb4_probe` 14 · `mb4b_probe` 67 · `mb5_probe` 13 |
-<!--DEPLOY1-->
-<!--DEPLOY2-->
+| 站级门 `site_gate.py` | **28 / 28 true**：`assets/index-DvcIhycL.js` 1,804,271 B · `index-BKByDj4G.css` 79,555 B · `sw.js` 4,477 B · `manifest.json` 991 B；四条 HTTP 与缓存头都对（`immutable` / `no-cache` / 证书被系统信任） |
+| 线上逐字节 | 部署 `md5 = 578ac9c018eea4d2c596bf14ef098546` · `chunks = 431` · `[5/5] verify` → `ok 线上产物版本 assets/index-DvcIhycL.js（与本地 dist 一致）` · 外网 7/7 · 四文件 SHA256 与本地全 SAME：`assets/index-DvcIhycL.js` 1,804,271 B / `386B7AF6D43FE811`、`assets/index-BKByDj4G.css` 79,555 B / `F682FF1DA2A1AF94`、`sw.js` 4,477 B / `F427DAE11C6D6D1A`、`manifest.json` 991 B / `02DDD0642AA53DD8`（站点根是 `http://8.134.86.249/laoyoufen/`；`/x7k2beta/assets/…` 是 404 错误页，会让人误判「哈希全一样」） |
 
 ## 四、探针清单（每个都对应一个真判据）
 
