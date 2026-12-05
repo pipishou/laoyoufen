@@ -115,8 +115,12 @@ RUN = """
   const snap = () => {
     const box = q(".daybox"), grid = q(".daygrid"), cell = q(".daygrid .dcell");
     const next = q("[data-day-next]"), body = q(".daybody"), foot = q(".dayfoot"), hook = q(".dayhook");
+    const cash = q(".dcash"), slots = q(".dslots"), hint = q(".dhint");
     const wrap = q("#toasts");
     const tRects = Array.from(document.querySelectorAll("#toasts .toast")).map(rect).filter((r) => r.w > 0);
+    // 脚里四件（现金 / 座位 / 提示 / 按钮）互不重叠：截图肉眼看着像被按钮压住时，
+    // 靠这条判据区分「真的叠了」与「只是挨着」。667×375 上座位行 bottom 308.6、按钮 y 310.6。
+    const footItems = {cash: rect(cash), slots: rect(slots), hint: rect(hint), next: rect(next)};
     return {
       vw: innerWidth, vh: innerHeight,
       open: !!q(".dayreport") && !q(".dayreport").hidden,
@@ -127,6 +131,11 @@ RUN = """
       hit: {cell: hit(cell), next: hit(next)},
       hookBad: hook ? hook.classList.contains("bad") : null,
       hookOverGrid: inter(rect(hook), rect(grid)),
+      footItems,
+      footOverlap: {cashSlots: inter(footItems.cash, footItems.slots),
+                    cashNext: inter(footItems.cash, footItems.next),
+                    slotsNext: inter(footItems.slots, footItems.next),
+                    hintNext: inter(footItems.hint, footItems.next)},
       toasts: {wrapDisplay: wrap ? getComputedStyle(wrap).display : null,
                count: tRects.length, overBox: tRects.reduce((acc, r) => acc + inter(r, rect(box)), 0)},
       scroll: body ? {sh: body.scrollHeight, ch: body.clientHeight, top: body.scrollTop} : null,
@@ -331,6 +340,11 @@ def main() -> int:
             ok(f"daybox_inside[{key}]", d["inside"]["box"], f"box={d['box']}")
             ok(f"next_not_covered[{key}]", d["hit"]["next"]["ok"], f"命中 {d['hit']['next']['hit']}")
             ok(f"cell_not_covered[{key}]", d["hit"]["cell"]["ok"], f"命中 {d['hit']['cell']['hit']}")
+            fo = d.get("footOverlap") or {}
+            ok(f"foot_items_not_overlapping[{key}]",
+               all((fo.get(k) or 0) == 0 for k in ("cashSlots", "cashNext", "slotsNext", "hintNext")),
+               f"现金/座位={fo.get('cashSlots')} 现金/按钮={fo.get('cashNext')}"
+               f" 座位/按钮={fo.get('slotsNext')} 提示/按钮={fo.get('hintNext')} px²")
             ok(f"toast_hidden_while_closing[{key}]",
                d["toasts"]["wrapDisplay"] == "none" and d["toasts"]["count"] == 0,
                f"#toasts display={d['toasts']['wrapDisplay']} · 有尺寸的 toast {d['toasts']['count']} 条")

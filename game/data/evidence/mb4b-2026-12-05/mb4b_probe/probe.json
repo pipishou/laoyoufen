@@ -15,6 +15,7 @@
   "daybox_inside[393x852-normal]": true,
   "next_not_covered[393x852-normal]": true,
   "cell_not_covered[393x852-normal]": true,
+  "foot_items_not_overlapping[393x852-normal]": true,
   "toast_hidden_while_closing[393x852-normal]": true,
   "fixture_report_kept[393x852-normal]": true,
   "grid_first_cell_inside[393x852-bad]": true,
@@ -22,6 +23,7 @@
   "daybox_inside[393x852-bad]": true,
   "next_not_covered[393x852-bad]": true,
   "cell_not_covered[393x852-bad]": true,
+  "foot_items_not_overlapping[393x852-bad]": true,
   "toast_hidden_while_closing[393x852-bad]": true,
   "fixture_report_kept[393x852-bad]": true,
   "bad_hook_clears_numbers[393x852-bad]": true,
@@ -32,6 +34,7 @@
   "daybox_inside[375x667-normal]": true,
   "next_not_covered[375x667-normal]": true,
   "cell_not_covered[375x667-normal]": true,
+  "foot_items_not_overlapping[375x667-normal]": true,
   "toast_hidden_while_closing[375x667-normal]": true,
   "fixture_report_kept[375x667-normal]": true,
   "grid_first_cell_inside[375x667-bad]": true,
@@ -39,6 +42,7 @@
   "daybox_inside[375x667-bad]": true,
   "next_not_covered[375x667-bad]": true,
   "cell_not_covered[375x667-bad]": true,
+  "foot_items_not_overlapping[375x667-bad]": true,
   "toast_hidden_while_closing[375x667-bad]": true,
   "fixture_report_kept[375x667-bad]": true,
   "bad_hook_clears_numbers[375x667-bad]": true,
@@ -49,6 +53,7 @@
   "daybox_inside[667x375-normal]": true,
   "next_not_covered[667x375-normal]": true,
   "cell_not_covered[667x375-normal]": true,
+  "foot_items_not_overlapping[667x375-normal]": true,
   "toast_hidden_while_closing[667x375-normal]": true,
   "fixture_report_kept[667x375-normal]": true,
   "grid_first_cell_inside[667x375-bad]": true,
@@ -56,6 +61,7 @@
   "daybox_inside[667x375-bad]": true,
   "next_not_covered[667x375-bad]": true,
   "cell_not_covered[667x375-bad]": true,
+  "foot_items_not_overlapping[667x375-bad]": true,
   "toast_hidden_while_closing[667x375-bad]": true,
   "fixture_report_kept[667x375-bad]": true,
   "bad_hook_clears_numbers[667x375-bad]": true,
@@ -71,13 +77,14 @@
   "toast_suppressed_in_source": "命中 display:none: display:none · 全部规则 ['bottom:auto;top:16px', 'display:none']",
   "daybody_does_not_contain_foot": "`.daybody` 声明块与模板片段里都没有 .dayfoot",
   "discriminative_no_max_height": "去掉 max-height 后 667x375：box.top=-36.6 bottom=411.6 视口高 375 · box 在视口内=False · 四宫格在视口内=True · 按钮在视口内=True",
-  "discriminative_toast_covers": "恢复显示后 667x375：toast 2 条、与纸面重叠 9204.5 px²（本批没压住时基线：0 条 / 0 px²）",
+  "discriminative_toast_covers": "恢复显示后 667x375：toast 1 条、与纸面重叠 4612.5 px²（本批没压住时基线：0 条 / 0 px²）",
   "discriminative_no_overflow": "去掉 overflow 后 667x375：body {'sh': 493, 'ch': 493} · 按钮在视口内=True · 纸面在视口内=False",
   "grid_first_cell_inside[393x852-normal]": "cell={'x': 64.8, 'y': 174.9, 'w': 129, 'h': 55.3, 'right': 193.8, 'bottom': 230.2} 视口 393x852",
   "next_button_inside[393x852-normal]": "next={'x': 224.1, 'y': 663.1, 'w': 104.1, 'h': 33.4, 'right': 328.2, 'bottom': 696.6}",
   "daybox_inside[393x852-normal]": "box={'x': 53.2, 'y': 103.3, 'w': 286.6, 'h': 645.4, 'right': 339.8, 'bottom': 748.7}",
   "next_not_covered[393x852-normal]": "命中 daybtn",
   "cell_not_covered[393x852-normal]": "命中 dv",
+  "foot_items_not_overlapping[393x852-normal]": "现金/座位=0 现金/按钮=0 座位/按钮=0 提示/按钮=0 px²",
   "toast_hidden_while_closing[393x852-normal]": "#toasts display=none · 有尺寸的 toast 0 条",
   "fixture_report_kept[393x852-normal]": "量到的 dayReport={'served': 30, 'lost': 14}（应为 served 30 / lost 14）",
   "grid_first_cell_inside[393x852-bad]": "cell={'x': 64.8, 'y': 163.4, 'w': 129, 'h': 55.3, 'right': 193.8, 'bottom': 218.7} 视口 393x852",
@@ -85,6 +92,7 @@
   "daybox_inside[393x852-bad]": "box={'x': 53.2, 'y': 91.8, 'w': 286.6, 'h': 668.5, 'right': 339.8, 'bottom': 760.2}",
   "next_not_covered[393x852-bad]": "命中 daybtn",
   "cell_not_covered[393x852-bad]": "命中 dv",
+  "foot_items_not_overlapping[393x852-bad]": "现金/座位=0 现金/按钮=0 座位/按钮=0 提示/按钮=0 px²",
   "toast_hidden_while_closing[393x852-bad]": "#toasts display=none · 有尺寸的 toast 0 条",
   "fixture_report_kept[393x852-bad]": "量到的 dayReport={'served': 18, 'lost': 24}（应为 served 18 / lost 24）",
   "bad_hook_clears_numbers[393x852-bad]": "红标=True · 红字与四宫格重叠 0 px²",
@@ -95,6 +103,7 @@
   "daybox_inside[375x667-normal]": "box={'x': 50.8, 'y': 14.9, 'w': 273.4, 'h': 637.1, 'right': 324.2, 'bottom': 652.1}",
   "next_not_covered[375x667-normal]": "命中 daybtn",
   "cell_not_covered[375x667-normal]": "命中 dv",
+  "foot_items_not_overlapping[375x667-normal]": "现金/座位=0 现金/按钮=0 座位/按钮=0 提示/按钮=0 px²",
   "toast_hidden_while_closing[375x667-normal]": "#toasts display=none · 有尺寸的 toast 0 条",
   "fixture_report_kept[375x667-normal]": "量到的 dayReport={'served': 30, 'lost': 14}（应为 served 30 / lost 14）",
   "grid_first_cell_inside[375x667-bad]": "cell={'x': 61.9, 'y': 75.1, 'w': 123, 'h': 54, 'right': 184.9, 'bottom': 129.1} 视口 375x667",
@@ -102,16 +111,18 @@
   "daybox_inside[375x667-bad]": "box={'x': 50.8, 'y': 5.4, 'w': 273.4, 'h': 656.2, 'right': 324.2, 'bottom': 661.6}",
   "next_not_covered[375x667-bad]": "命中 daybtn",
   "cell_not_covered[375x667-bad]": "命中 dv",
+  "foot_items_not_overlapping[375x667-bad]": "现金/座位=0 现金/按钮=0 座位/按钮=0 提示/按钮=0 px²",
   "toast_hidden_while_closing[375x667-bad]": "#toasts display=none · 有尺寸的 toast 0 条",
   "fixture_report_kept[375x667-bad]": "量到的 dayReport={'served': 18, 'lost': 24}（应为 served 18 / lost 24）",
   "bad_hook_clears_numbers[375x667-bad]": "红标=True · 红字与四宫格重叠 0 px²",
-  "body_scrolls_if_needed[375x667-bad]": "sh=565 ch=559 · 需滚=True · 滚后 top=6",
+  "body_scrolls_if_needed[375x667-bad]": "sh=664 ch=559 · 需滚=True · 滚后 top=105",
   "foot_pinned_while_scrolled[375x667-bad]": "脚钉住=True 脚可见=True",
   "grid_first_cell_inside[667x375-normal]": "cell={'x': 239.3, 'y': 52.2, 'w': 92.3, 'h': 38.1, 'right': 331.5, 'bottom': 90.3} 视口 667x375",
   "next_button_inside[667x375-normal]": "next={'x': 354.5, 'y': 310.6, 'w': 73.2, 'h': 23.9, 'right': 427.7, 'bottom': 334.5}",
   "daybox_inside[667x375-normal]": "box={'x': 231, 'y': 3.9, 'w': 205.1, 'h': 367.2, 'right': 436, 'bottom': 371.1}",
   "next_not_covered[667x375-normal]": "命中 daybtn",
   "cell_not_covered[667x375-normal]": "命中 dv",
+  "foot_items_not_overlapping[667x375-normal]": "现金/座位=0 现金/按钮=0 座位/按钮=0 提示/按钮=0 px²",
   "toast_hidden_while_closing[667x375-normal]": "#toasts display=none · 有尺寸的 toast 0 条",
   "fixture_report_kept[667x375-normal]": "量到的 dayReport={'served': 30, 'lost': 14}（应为 served 30 / lost 14）",
   "grid_first_cell_inside[667x375-bad]": "cell={'x': 239.3, 'y': 52.2, 'w': 92.3, 'h': 38.1, 'right': 331.5, 'bottom': 90.3} 视口 667x375",
@@ -119,6 +130,7 @@
   "daybox_inside[667x375-bad]": "box={'x': 231, 'y': 3.9, 'w': 205.1, 'h': 367.2, 'right': 436, 'bottom': 371.1}",
   "next_not_covered[667x375-bad]": "命中 daybtn",
   "cell_not_covered[667x375-bad]": "命中 dv",
+  "foot_items_not_overlapping[667x375-bad]": "现金/座位=0 现金/按钮=0 座位/按钮=0 提示/按钮=0 px²",
   "toast_hidden_while_closing[667x375-bad]": "#toasts display=none · 有尺寸的 toast 0 条",
   "fixture_report_kept[667x375-bad]": "量到的 dayReport={'served': 18, 'lost': 24}（应为 served 18 / lost 24）",
   "bad_hook_clears_numbers[667x375-bad]": "红标=True · 红字与四宫格重叠 0 px²",
@@ -203,6 +215,46 @@
     },
     "hookBad": false,
     "hookOverGrid": 0,
+    "footItems": {
+     "cash": {
+      "x": 64.8,
+      "y": 642,
+      "w": 89.3,
+      "h": 18.4,
+      "right": 154.1,
+      "bottom": 660.4
+     },
+     "slots": {
+      "x": 233.8,
+      "y": 642,
+      "w": 94.4,
+      "h": 18.4,
+      "right": 328.2,
+      "bottom": 660.4
+     },
+     "hint": {
+      "x": 64.8,
+      "y": 700.7,
+      "w": 263.4,
+      "h": 37.8,
+      "right": 328.2,
+      "bottom": 738.5
+     },
+     "next": {
+      "x": 224.1,
+      "y": 663.1,
+      "w": 104.1,
+      "h": 33.4,
+      "right": 328.2,
+      "bottom": 696.6
+     }
+    },
+    "footOverlap": {
+     "cashSlots": 0,
+     "cashNext": 0,
+     "slotsNext": 0,
+     "hintNext": 0
+    },
     "toasts": {
      "wrapDisplay": "none",
      "count": 0,
@@ -297,6 +349,46 @@
     },
     "hookBad": true,
     "hookOverGrid": 0,
+    "footItems": {
+     "cash": {
+      "x": 64.8,
+      "y": 653.5,
+      "w": 89.3,
+      "h": 18.4,
+      "right": 154.1,
+      "bottom": 671.9
+     },
+     "slots": {
+      "x": 233.8,
+      "y": 653.5,
+      "w": 94.4,
+      "h": 18.4,
+      "right": 328.2,
+      "bottom": 671.9
+     },
+     "hint": {
+      "x": 64.8,
+      "y": 712.2,
+      "w": 263.4,
+      "h": 37.8,
+      "right": 328.2,
+      "bottom": 750
+     },
+     "next": {
+      "x": 224.1,
+      "y": 674.7,
+      "w": 104.1,
+      "h": 33.4,
+      "right": 328.2,
+      "bottom": 708.1
+     }
+    },
+    "footOverlap": {
+     "cashSlots": 0,
+     "cashNext": 0,
+     "slotsNext": 0,
+     "hintNext": 0
+    },
     "toasts": {
      "wrapDisplay": "none",
      "count": 0,
@@ -393,6 +485,46 @@
     },
     "hookBad": false,
     "hookOverGrid": 0,
+    "footItems": {
+     "cash": {
+      "x": 61.9,
+      "y": 547.2,
+      "w": 89.2,
+      "h": 18.2,
+      "right": 151,
+      "bottom": 565.4
+     },
+     "slots": {
+      "x": 218.9,
+      "y": 547.2,
+      "w": 94.2,
+      "h": 18.2,
+      "right": 313.1,
+      "bottom": 565.4
+     },
+     "hint": {
+      "x": 61.9,
+      "y": 604.5,
+      "w": 251.3,
+      "h": 37.8,
+      "right": 313.1,
+      "bottom": 642.3
+     },
+     "next": {
+      "x": 210.6,
+      "y": 568.1,
+      "w": 102.5,
+      "h": 32.5,
+      "right": 313.1,
+      "bottom": 600.6
+     }
+    },
+    "footOverlap": {
+     "cashSlots": 0,
+     "cashNext": 0,
+     "slotsNext": 0,
+     "hintNext": 0
+    },
     "toasts": {
      "wrapDisplay": "none",
      "count": 0,
@@ -462,11 +594,11 @@
     },
     "hook": {
      "x": 61.9,
-     "y": 376.3,
+     "y": 300.8,
      "w": 251.3,
-     "h": 100.6,
+     "h": 145.4,
      "right": 313.1,
-     "bottom": 477
+     "bottom": 446.2
     },
     "inside": {
      "box": true,
@@ -487,20 +619,60 @@
     },
     "hookBad": true,
     "hookOverGrid": 0,
+    "footItems": {
+     "cash": {
+      "x": 61.9,
+      "y": 556.8,
+      "w": 89.2,
+      "h": 18.2,
+      "right": 151,
+      "bottom": 575
+     },
+     "slots": {
+      "x": 218.9,
+      "y": 556.8,
+      "w": 94.2,
+      "h": 18.2,
+      "right": 313.1,
+      "bottom": 575
+     },
+     "hint": {
+      "x": 61.9,
+      "y": 614.1,
+      "w": 251.3,
+      "h": 37.8,
+      "right": 313.1,
+      "bottom": 651.8
+     },
+     "next": {
+      "x": 210.6,
+      "y": 577.6,
+      "w": 102.5,
+      "h": 32.5,
+      "right": 313.1,
+      "bottom": 610.2
+     }
+    },
+    "footOverlap": {
+     "cashSlots": 0,
+     "cashNext": 0,
+     "slotsNext": 0,
+     "hintNext": 0
+    },
     "toasts": {
      "wrapDisplay": "none",
      "count": 0,
      "overBox": 0
     },
     "scroll": {
-     "sh": 565,
+     "sh": 664,
      "ch": 559,
      "top": 0
     },
     "scrollRun": {
      "moved": 1,
-     "top": 6,
-     "sh": 565,
+     "top": 105,
+     "sh": 664,
      "ch": 559,
      "footPinned": true,
      "footVisible": true
@@ -583,6 +755,46 @@
     },
     "hookBad": false,
     "hookOverGrid": 0,
+    "footItems": {
+     "cash": {
+      "x": 239.3,
+      "y": 295.4,
+      "w": 62.4,
+      "h": 13.2,
+      "right": 301.6,
+      "bottom": 308.6
+     },
+     "slots": {
+      "x": 361.8,
+      "y": 295.4,
+      "w": 65.9,
+      "h": 13.2,
+      "right": 427.7,
+      "bottom": 308.6
+     },
+     "hint": {
+      "x": 239.3,
+      "y": 337.4,
+      "w": 188.5,
+      "h": 26.4,
+      "right": 427.7,
+      "bottom": 363.8
+     },
+     "next": {
+      "x": 354.5,
+      "y": 310.6,
+      "w": 73.2,
+      "h": 23.9,
+      "right": 427.7,
+      "bottom": 334.5
+     }
+    },
+    "footOverlap": {
+     "cashSlots": 0,
+     "cashNext": 0,
+     "slotsNext": 0,
+     "hintNext": 0
+    },
     "toasts": {
      "wrapDisplay": "none",
      "count": 0,
@@ -677,6 +889,46 @@
     },
     "hookBad": true,
     "hookOverGrid": 0,
+    "footItems": {
+     "cash": {
+      "x": 239.3,
+      "y": 295.4,
+      "w": 62.4,
+      "h": 13.2,
+      "right": 301.6,
+      "bottom": 308.6
+     },
+     "slots": {
+      "x": 361.8,
+      "y": 295.4,
+      "w": 65.9,
+      "h": 13.2,
+      "right": 427.7,
+      "bottom": 308.6
+     },
+     "hint": {
+      "x": 239.3,
+      "y": 337.4,
+      "w": 188.5,
+      "h": 26.4,
+      "right": 427.7,
+      "bottom": 363.8
+     },
+     "next": {
+      "x": 354.5,
+      "y": 310.6,
+      "w": 73.2,
+      "h": 23.9,
+      "right": 427.7,
+      "bottom": 334.5
+     }
+    },
+    "footOverlap": {
+     "cashSlots": 0,
+     "cashNext": 0,
+     "slotsNext": 0,
+     "hintNext": 0
+    },
     "toasts": {
      "wrapDisplay": "none",
      "count": 0,
@@ -698,6 +950,6 @@
    }
   }
  },
- "ok": 61,
- "total": 61
+ "ok": 67,
+ "total": 67
 }
