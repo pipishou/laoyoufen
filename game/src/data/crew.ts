@@ -15,8 +15,13 @@
  * 文案不产数字（AGENTS.md 三、数值纪律）。
  *
  * 配 `game/tools/crew-literal.test.ts` 扫源码：除了本文件，别处不许再写
- * 「口起没人看」「每一口灶都烧得上」「今天卡的不是灶」「今天有人来问工」。
+ * 「口起没人看」「每一口灶都烧得上」「今天有人来问工」。
+ *
+ * 批 MB3′（解 P733）：副句里「不过今天卡的不是灶」那一支**搬去了**
+ * `src/data/bottleneck-words.ts` —— 打烊单的 `waitClause` 说的是同一件事，两处各写一遍
+ * 就是复发型缺口。本文件只调 `stoveNotBindingWords("panel")`，不再持有那句话的字面量。
  */
+import { stoveNotBindingWords } from "./bottleneck-words";
 
 import { BOWL_EPSILON } from "./balance";
 import { FAVOR_BY_ID } from "./favor";
@@ -88,7 +93,8 @@ export function crewWhyWords(
   cookSkill: number | null = null,
 ): string {
   if (!kitchenBinds) {
-    return "不过今天卡的不是灶：座位和街上的人先顶着天花板，多开一口火也不会多卖。";
+    // 批 MB3′（解 P733）：字面量在 `src/data/bottleneck-words.ts`，这里只取。
+    return stoveNotBindingWords("panel");
   }
   // 批 AX′（解 P476）：卡是卡在灶，可补上这位也抬不动 —— 这时候再报一个数字就是假的。
   // 「约多卖 不到 1 碗」这种话是批 AW′ 留下的缝：`bowlGainWords` 诚实地写成「不到 1 碗」，

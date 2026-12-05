@@ -1,6 +1,6 @@
 {
- "at": "2026-12-04T22:45:01",
- "url": "http://localhost:4246/",
+ "at": "2026-12-05T09:43:39",
+ "url": "http://localhost:4247/",
  "states": {
   "setup": {
    "viewports": 3,
@@ -13,6 +13,16 @@
    "red": 0
   },
   "closing": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-wait": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-queue": {
    "viewports": 3,
    "fully_red": 0,
    "red": 0

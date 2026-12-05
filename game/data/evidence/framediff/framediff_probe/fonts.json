@@ -15,6 +15,16 @@
   "fonts_loaded": true
  },
  {
+  "state": "closing-wait",
+  "viewport": "375x667",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing-queue",
+  "viewport": "375x667",
+  "fonts_loaded": true
+ },
+ {
   "state": "recipe",
   "viewport": "375x667",
   "fonts_loaded": true
@@ -45,6 +55,16 @@
   "fonts_loaded": true
  },
  {
+  "state": "closing-wait",
+  "viewport": "768x1024",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing-queue",
+  "viewport": "768x1024",
+  "fonts_loaded": true
+ },
+ {
   "state": "recipe",
   "viewport": "768x1024",
   "fonts_loaded": true
@@ -71,6 +91,16 @@
  },
  {
   "state": "closing",
+  "viewport": "1440x900",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing-wait",
+  "viewport": "1440x900",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing-queue",
   "viewport": "1440x900",
   "fonts_loaded": true
  },

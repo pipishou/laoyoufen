@@ -1,9 +1,11 @@
 {
- "at": "2026-12-04T21:44:29",
- "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
- "url": "http://localhost:4246/",
+ "at": "2026-12-05T09:41:26",
+ "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork24",
+ "url": "http://localhost:4247/",
  "states": [
   "closing",
+  "closing-queue",
+  "closing-wait",
   "recipe",
   "recipe-price",
   "recipe-score",
@@ -11,13 +13,8 @@
   "shop"
  ],
  "build": {
-  "missing": false,
-  "asset": "assets/index-BmHNUftJ.js",
-  "sha256": "649e1f6231a95f7bb8629cc30f18b4fa843cd624845658b98a7b24d7b63f08ff",
-  "bytes": 1802838,
-  "built_at": "2026-12-04T21:40:00",
-  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "8acdcde",
+  "missing": true,
+  "dist": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork24\\game\\dist",
   "derived": true
  }
 }

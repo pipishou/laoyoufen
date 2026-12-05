@@ -10,7 +10,8 @@
  *    长短两种语体共用 `headWords`，不是两段手写的数字拼接；
  * ④ 打烊单短句与面板长句共用同一个核心（去掉尾巴就相等）；
  * ⑤ **副句与价钱句同样收进来**（P467）：`今天卡的不是灶` / `今天有人来问工` /
- *    `人手槽还差` / `今天没有煮粉的来问工` 四句只许在 `data/crew.ts`；
+ *    `人手槽还差` / `今天没有煮粉的来问工` 四句各只许有一处出处
+ *    （`今天卡的不是灶` 自批 MB3′ / P733 起在 `src/data/bottleneck-words.ts`，其余在 `data/crew.ts`）；
  * ⑥ 这些句子都不带「买 / 推荐 / 划算」这类劝购词，价钱只在 `cost` 里
  *    （数字只来自确定性模拟，文案不产数字）。
  *
@@ -31,10 +32,17 @@ import {
   crewNoHandsWords,
   crewWhyWords,
 } from "../src/data/crew";
+import { demandBlockedWords, stoveNotBindingWords } from "../src/data/bottleneck-words";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SRC = resolve(HERE, "..", "src");
 const SELF = resolve(SRC, "data", "crew.ts");
+/**
+ * 批 MB3′（解 P733）：「灶不是那道闸」那句话搬去了 `bottleneck-words.ts`（唯一出处）。
+ * 从此**两个家**都算「模板所在处」，别处再出现字面量就算抄写。
+ */
+const WORDS = resolve(SRC, "data", "bottleneck-words.ts");
+const HOMES = [SELF, WORDS];
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -54,7 +62,7 @@ function codeOnly(text: string): string {
     .join("\n");
 }
 
-const FILES = walk(SRC).filter((p) => p !== SELF && !p.endsWith(".test.ts"));
+const FILES = walk(SRC).filter((p) => !HOMES.includes(p) && !p.endsWith(".test.ts"));
 
 /** 哪几个文件里出现了这句话（空数组 = 只有一处出处） */
 function copiedElsewhere(sentence: string): string[] {
@@ -107,6 +115,30 @@ describe("灶位那句话只有一个出处（P462 / P465 / P467）", () => {
     expect(crewWhyWords(false, 0)).toContain("今天卡的不是灶");
     expect(crewGateWords({ need: 800, short: 500 })).toContain("人手槽还差 500 位累计接待");
     expect(crewNoneWords()).toBe("今天没有煮粉的来问工");
+  });
+
+  it("「灶不是那道闸」搬到了 bottleneck-words.ts：crew.ts 里一个字都不许留（P733）", () => {
+    // 批 MB3′：同一句事实以前在 `crew.ts` 与打烊单的 `waitClause` 各写一遍。
+    // 现在字面量只许在 `bottleneck-words.ts` 出现一次，`crew.ts` 只许调函数。
+    const crewCode = codeOnly(readFileSync(SELF, "utf8"));
+    expect(crewCode.includes("今天卡的不是灶"), "crew.ts 里还留着那句话的字面量").toBe(false);
+    expect(crewCode.includes("多开一口火也不会多卖"), "crew.ts 里还留着那句话的字面量").toBe(
+      false,
+    );
+    // 新家：那句话只抄了一次，且面板语体与批 AV′ 的原文逐字相同
+    const wordsCode = codeOnly(readFileSync(WORDS, "utf8"));
+    expect(wordsCode.split("今天卡的不是灶").length - 1).toBe(1);
+    expect(stoveNotBindingWords("panel")).toBe(
+      "不过今天卡的不是灶：座位和街上的人先顶着天花板，多开一口火也不会多卖。",
+    );
+    // 调用点真的从新家取（不是自己又写了一遍）
+    expect(crewWhyWords(false, 0)).toBe(stoveNotBindingWords("panel"));
+    // 打烊单那一档只给骨架：不许带数字（读数由调用方拼，AGENTS.md 三）
+    expect(stoveNotBindingWords("night")).not.toMatch(/\d/);
+    expect(stoveNotBindingWords("night")).toContain("加座比加灶管用");
+    expect(demandBlockedWords("night")).not.toMatch(/\d/);
+    // 「街上就这么多人」那一句仍旧只有 `demand.ts` 一个出处（本模块只是引用常量）
+    expect(demandBlockedWords("panel")).toBe("街上就这么多人 —— 店里再添什么也卖不动");
   });
 
   it("厨房不是最紧那道时，价钱后面带前提（P466）", () => {

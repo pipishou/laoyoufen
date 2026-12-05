@@ -286,6 +286,68 @@ STATES: list[State] = [
         own={"gradeLevel": 1, "cash": 30000},
     ),
     State(
+        # ③b 日结单 · 「等不及」为主因（批 MB3′，解 P734）
+        #
+        # 为什么必须单列：上面那个 `closing` 夹具的流失主因是 `price`（6/3/2 里 p 与 q 打平但
+        # `top` 先判 price），`top === "wait"` 那一支**永远走不到** ⇒ 批 OA2′ 新增的
+        # 「N 位是等不及 —— …」与它后面的 `waitClause` 在帧差里一张都拍不到，18 张全 0 px 是
+        # 「门对那一支是盲的」，不是「改得好」。这一格把 `lostWait` 写成主因。
+        #
+        # 口径：`dayNoteBody()` 要先过 `lost / (served + lost) > 0.3`，再按
+        # `top = p >= q && p >= w ? "price" : q >= w ? "queue" : "wait"` 分流 ⇒ 这里
+        # served 30 / lost 14（31.8%）、w 9 > q 3 > p 2 才落在 wait 那一支。
+        # 不带 `marketId`：行情句会插在「等不及」后面，让这一格同时测两件事，红的时候分不清。
+        name="closing-wait",
+        script=r"""
+        (() => {
+          const s = window.__laoyou && window.__laoyou.state;
+          if (!s) return false;
+          const q = 3, p = 2, w = 9;
+          s.phase = "closing";
+          s.dayReport = {
+            month: 5, day: 8, served: 30, lost: q + p + w, revenue: 300,
+            satSum: 30 * 72, satCount: 30, avgSat: 72,
+            lostQueue: q, lostPrice: p, lostWait: w,
+            cash: 30000,
+          };
+          s.flow.lostQueue = q; s.flow.lostPrice = p; s.flow.lostWait = w;
+          s.gradeLevel = 1;
+          s.cash = 30000;
+          return true;
+        })()
+        """,
+        selector=".daybox",
+        own={"gradeLevel": 1, "cash": 30000},
+    ),
+    State(
+        # ③c 日结单 · 「门口站满了」为主因（批 MB3′，解 P734）
+        #
+        # 与 ③b 成对：`queue` 那一支同样从来拍不到（老夹具主因是 price）。两格一起加，
+        # 流失主因的三个分支里就有两个在门里有画面了；`price` 那支由老 `closing` 覆盖。
+        # 口径：q 11 > w 3 ⇒ `top === "queue"`；served 34 / lost 16 = 32% > 30%。
+        name="closing-queue",
+        script=r"""
+        (() => {
+          const s = window.__laoyou && window.__laoyou.state;
+          if (!s) return false;
+          const q = 11, p = 2, w = 3;
+          s.phase = "closing";
+          s.dayReport = {
+            month: 7, day: 21, served: 34, lost: q + p + w, revenue: 340,
+            satSum: 34 * 74, satCount: 34, avgSat: 74,
+            lostQueue: q, lostPrice: p, lostWait: w,
+            cash: 30000,
+          };
+          s.flow.lostQueue = q; s.flow.lostPrice = p; s.flow.lostWait = w;
+          s.gradeLevel = 1;
+          s.cash = 30000;
+          return true;
+        })()
+        """,
+        selector=".daybox",
+        own={"gradeLevel": 1, "cash": 30000},
+    ),
+    State(
         # ④ 配方页 · 招牌段：批 BI′ 在这一屏加了「招牌 · 门口立一块」
         #    （`panels.ts:346-348` 的 `.sechd[data-sigsum]` + `[data-sigscope]` + `[data-signature]`）
         #
