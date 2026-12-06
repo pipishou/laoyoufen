@@ -140,8 +140,16 @@ function trendClass(v: number): string {
  * 这两个函数是纯的，便于单测；真正的量测在 `mountHud` 的 render 里（量之前先摘掉
  * `data-tight`，所以判据与属性无关，不会来回抖）。
  */
-export function topbarNeedsTight(scrollWidth: number, clientWidth: number): boolean {
-  return scrollWidth > clientWidth + 2;
+export function topbarNeedsTight(
+  scrollWidth: number,
+  clientWidth: number,
+  pillOverflow = 0,
+): boolean {
+  // 批 MB8′（解 P770）：只看顶栏不够 —— 营业胶囊自己是 `overflow: hidden`，
+  // 顶栏 `scrollWidth` 与 `clientWidth` 仍然相等（1024×500 实测 1024 / 1024），
+  // 于是 5 位数的现金就已经把「（还剩 119 分）」截掉，9 位数更短（228 / 340）。
+  // 胶囊量出来的溢出必须一起算进来，紧档才会真的触发。
+  return scrollWidth > clientWidth + 2 || pillOverflow > 2;
 }
 
 /**
@@ -477,11 +485,25 @@ let lastMarketKey = "";
    * 判据只跟内容有关，所以先摘再量 —— 不会「打上就够、摘掉就超」地来回抖。
    * 档位真的翻转时把签名清空，逼下一帧再量一次确认稳定（最多多量一次，不会循环）。
    */
+  /** 紧档收起了哪几项，得有个可查的说法（批 MB8′ 解 P771） */
+  let tightTold = false;
+  const TIGHT_NOTE =
+    "窄屏：年份、常客与喜好先收起（时间在营业胶囊里，常客在图鉴里能看全）";
+  const announceTight = (): void => {
+    if (el.date) el.date.title = TIGHT_NOTE;
+    if (tightTold) return;
+    tightTold = true;
+    showToast(TIGHT_NOTE, "info");
+  };
+
   const measureTopbar = (): void => {
     const had = el.topbar.hasAttribute("data-tight");
     if (had) el.topbar.removeAttribute("data-tight");
-    const want = topbarNeedsTight(el.topbar.scrollWidth, el.topbar.clientWidth);
+    // 批 MB8′（解 P770）：胶囊自己的溢出也要算进「紧」（详见 `topbarNeedsTight`）
+    const pillOver = el.openpill ? el.openpill.scrollWidth - el.openpill.clientWidth : 0;
+    const want = topbarNeedsTight(el.topbar.scrollWidth, el.topbar.clientWidth, pillOver);
     if (want) el.topbar.setAttribute("data-tight", "");
+    if (!had && want) announceTight();
     if (had !== want) lastTopbarSig = "";
   };
 

@@ -1,0 +1,212 @@
+{
+ "1024x500": {
+  "base": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "vp": [
+    1024,
+    500
+   ],
+   "btn": null,
+   "pill": {
+    "x": 697.9,
+    "r": 779.9,
+    "w": 82,
+    "h": 23.4,
+    "text": "● 还没开张",
+    "sw": 120,
+    "cw": 120,
+    "clipped": false,
+    "overflow": "hidden",
+    "white": "nowrap",
+    "lines": NaN
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥30,000",
+   "clock": "06:00"
+  },
+  "extreme": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "vp": [
+    1024,
+    500
+   ],
+   "btn": null,
+   "pill": {
+    "x": 728.9,
+    "r": 811,
+    "w": 82,
+    "h": 23.4,
+    "text": "● 还没开张",
+    "sw": 120,
+    "cw": 120,
+    "clipped": false,
+    "overflow": "hidden",
+    "white": "nowrap",
+    "lines": NaN
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥99,999,999",
+   "clock": "06:00"
+  }
+ },
+ "800x480": {
+  "base": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "vp": [
+    800,
+    480
+   ],
+   "btn": null,
+   "pill": {
+    "x": 578.4,
+    "r": 657.2,
+    "w": 78.8,
+    "h": 22.5,
+    "text": "● 还没开张",
+    "sw": 120,
+    "cw": 120,
+    "clipped": false,
+    "overflow": "hidden",
+    "white": "nowrap",
+    "lines": NaN
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥30,000",
+   "clock": "06:00"
+  },
+  "extreme": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "vp": [
+    800,
+    480
+   ],
+   "btn": null,
+   "pill": {
+    "x": 608.3,
+    "r": 687,
+    "w": 78.8,
+    "h": 22.5,
+    "text": "● 还没开张",
+    "sw": 120,
+    "cw": 120,
+    "clipped": false,
+    "overflow": "hidden",
+    "white": "nowrap",
+    "lines": NaN
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥99,999,999",
+   "clock": "06:00"
+  }
+ },
+ "1440x900": {
+  "base": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "vp": [
+    1440,
+    900
+   ],
+   "btn": null,
+   "pill": {
+    "x": 1216.7,
+    "r": 1308.3,
+    "w": 91.6,
+    "h": 57.4,
+    "text": "● 还没开张",
+    "sw": 72,
+    "cw": 72,
+    "clipped": false,
+    "overflow": "visible",
+    "white": "normal",
+    "lines": NaN
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥30,000",
+   "clock": "06:00"
+  },
+  "extreme": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "vp": [
+    1440,
+    900
+   ],
+   "btn": null,
+   "pill": {
+    "x": 1223.9,
+    "r": 1308.3,
+    "w": 84.4,
+    "h": 57.4,
+    "text": "● 还没开张",
+    "sw": 66,
+    "cw": 66,
+    "clipped": false,
+    "overflow": "visible",
+    "white": "normal",
+    "lines": NaN
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥99,999,999",
+   "clock": "06:00"
+  }
+ }
+}

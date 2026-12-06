@@ -916,6 +916,12 @@ html[data-stage="portrait"] #tray .chip {
 html[data-stage="portrait"] #bottombar {
   width: 576px;
   height: var(--pd-bottom);
+  /* 批 MB8′（解 M07）：速度行原来被 `overflow: hidden` 裁掉一截（375×667 上
+     下沿 673.6 > 视口 667、320×640 上 642 > 640），玩家按「倍速」时点到的其实是
+     被裁掉的那几像素；再赶上双击缩放的坐标漂移，就有一次落在了上一行的页签上
+     （试玩报告 M07「点倍速误开员工面板」）。两件事一起收：纵向内边距 6→4、
+     行距 6→4 让两行真的装得下；`touch-action: manipulation` 把双击缩放关掉。 */
+  touch-action: manipulation;
   /* 批 BW′：flex + `flex: 1 1 0` 在 390 宽下被 speedbox(286) 与 status(149)
      挤到每枚页签只剩 13.8 舞台像素宽（= 9.4 真实像素），六个页签的字互相压成
      一坨黑块、也点不中（截图左下角那团糊字）。改成 grid：第一行六列平分，
@@ -925,8 +931,12 @@ html[data-stage="portrait"] #bottombar {
   grid-template-rows: 1fr 1fr;
   align-items: center;
   column-gap: 4px;
-  row-gap: var(--pd-gap);
-  padding: 6px var(--pd-pad);
+  /* 批 MB8′（解 M07）：两行各要 var(--tap-min)（= 44 / stage-scale 的 layout px），
+     375×667 上 67.58×2 + gap 6 + padding 12 = 153.2 而份额只给 141 ⇒ 速度行被
+     `overflow: hidden` 切掉 7.8 屏幕像素，玩家按的就是那条缝。gap 与纵向 padding
+     各收到 2：135.16 + 2 + 4 = 141.2，配上本文件末尾短屏块把份额提到 0.244 就装得下。 */
+  row-gap: 2px;
+  padding: 2px var(--pd-pad);
   overflow: hidden;
 }
 
@@ -1310,5 +1320,10 @@ html[data-stage="portrait"] .guide b {
   html[data-stage="portrait"] {
     --pd-top: calc(var(--pd-hud-h) * 0.360);
     --pd-right: calc(var(--pd-hud-h) * 0.122);
+    /* 批 MB8′（解 M07）：底栏两行要 2×var(--tap-min) + 行距 + 纵向内边距。375×667 上
+       2×67.58 + 2 + 4 = 141.2，0.236 只给 141 ⇒ 差一点点就切；补 0.008 给底栏、从浇头
+       那格拿（浇头本来就是一行 chips、内部可滚）。五块合计仍 1.0000。 */
+    --pd-bottom: calc(var(--pd-hud-h) * 0.244);
+    --pd-tray: calc(var(--pd-hud-h) * 0.122);
   }
 }

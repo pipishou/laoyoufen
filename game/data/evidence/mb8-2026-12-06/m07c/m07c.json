@@ -1,0 +1,215 @@
+{
+ "393x852": {
+  "bar": {
+   "x": -0.0,
+   "y": 720.4,
+   "r": 393,
+   "b": 851.8,
+   "w": 393,
+   "h": 131.4
+  },
+  "scroll": [
+   576,
+   576,
+   190,
+   190
+  ],
+  "css": {
+   "overflow": "hidden",
+   "touchAction": "manipulation",
+   "rowGap": "2px",
+   "paddingTop": "2px",
+   "paddingBottom": "2px",
+   "rows": "91.7812px 91.7812px"
+  },
+  "spd": [
+   {
+    "kind": "spd:1",
+    "x": 5.5,
+    "y": 797.1,
+    "r": 49.5,
+    "b": 841.1,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "kind": "spd:4",
+    "x": 53.5,
+    "y": 797.1,
+    "r": 97.5,
+    "b": 841.1,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "kind": "spd:8",
+    "x": 101.6,
+    "y": 797.1,
+    "r": 145.6,
+    "b": 841.1,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "kind": "spd:16",
+    "x": 149.7,
+    "y": 797.1,
+    "r": 199.4,
+    "b": 841.1,
+    "w": 49.6,
+    "h": 44
+   }
+  ],
+  "tabCount": 6,
+  "spdInsideBar": true,
+  "spdInsideViewport": true,
+  "spdTabOverlap": 0,
+  "rowGap": 20.0,
+  "overflowY": 0,
+  "taps": 48,
+  "opened": [],
+  "misses": 0
+ },
+ "375x667": {
+  "bar": {
+   "x": 0,
+   "y": 572.8,
+   "r": 375,
+   "b": 666.8,
+   "w": 375,
+   "h": 94
+  },
+  "scroll": [
+   576,
+   576,
+   141,
+   141
+  ],
+  "css": {
+   "overflow": "hidden",
+   "touchAction": "manipulation",
+   "rowGap": "2px",
+   "paddingTop": "2px",
+   "paddingBottom": "2px",
+   "rows": "67.7188px 67.7188px"
+  },
+  "spd": [
+   {
+    "kind": "spd:1",
+    "x": 5.2,
+    "y": 621.5,
+    "r": 49.2,
+    "b": 665.5,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "kind": "spd:4",
+    "x": 53.1,
+    "y": 621.5,
+    "r": 97.1,
+    "b": 665.5,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "kind": "spd:8",
+    "x": 101,
+    "y": 621.5,
+    "r": 145,
+    "b": 665.5,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "kind": "spd:16",
+    "x": 148.9,
+    "y": 621.5,
+    "r": 197.9,
+    "b": 665.5,
+    "w": 49,
+    "h": 44
+   }
+  ],
+  "tabCount": 6,
+  "spdInsideBar": true,
+  "spdInsideViewport": true,
+  "spdTabOverlap": 0,
+  "rowGap": 1.4,
+  "overflowY": 0,
+  "taps": 48,
+  "opened": [],
+  "misses": 0
+ },
+ "320x640": {
+  "bar": {
+   "x": -0.0,
+   "y": 542.4,
+   "r": 320,
+   "b": 640,
+   "w": 320,
+   "h": 97.6
+  },
+  "scroll": [
+   576,
+   576,
+   173,
+   173
+  ],
+  "css": {
+   "overflow": "hidden",
+   "touchAction": "manipulation",
+   "rowGap": "2px",
+   "paddingTop": "2px",
+   "paddingBottom": "2px",
+   "rows": "83.3281px 83.3438px"
+  },
+  "spd": [
+   {
+    "kind": "spd:1",
+    "x": 4.4,
+    "y": 593.8,
+    "r": 48.4,
+    "b": 637.8,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "kind": "spd:4",
+    "x": 51.8,
+    "y": 593.8,
+    "r": 95.8,
+    "b": 637.8,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "kind": "spd:8",
+    "x": 99.1,
+    "y": 593.8,
+    "r": 143.1,
+    "b": 637.8,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "kind": "spd:16",
+    "x": 146.4,
+    "y": 593.8,
+    "r": 193.5,
+    "b": 637.8,
+    "w": 47.1,
+    "h": 44
+   }
+  ],
+  "tabCount": 6,
+  "spdInsideBar": true,
+  "spdInsideViewport": true,
+  "spdTabOverlap": 0,
+  "rowGap": 3.5,
+  "overflowY": 0,
+  "taps": 48,
+  "opened": [],
+  "misses": 0
+ }
+}

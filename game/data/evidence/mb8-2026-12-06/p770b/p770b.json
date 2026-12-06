@@ -1,0 +1,266 @@
+{
+ "1024x500": {
+  "open": {
+   "tight": true,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "scale": 0.651,
+   "vp": [
+    1024,
+    500
+   ],
+   "pill": {
+    "w": 225.2,
+    "h": 23.4,
+    "text": "● 营业中 · 06:00（还剩 120 分）",
+    "sw": 340,
+    "cw": 340,
+    "clipped": false,
+    "overflow": "hidden",
+    "white": "nowrap",
+    "insideBar": true
+   },
+   "shown": {
+    "year": false,
+    "clock": false,
+    "regs": false,
+    "statAll": 4
+   },
+   "cash": "¥30,000",
+   "clockText": "06:00"
+  },
+  "nine": {
+   "tight": true,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "scale": 0.651,
+   "vp": [
+    1024,
+    500
+   ],
+   "pill": {
+    "w": 225.2,
+    "h": 23.4,
+    "text": "● 营业中 · 06:04（还剩 119 分）",
+    "sw": 340,
+    "cw": 340,
+    "clipped": false,
+    "overflow": "hidden",
+    "white": "nowrap",
+    "insideBar": true
+   },
+   "shown": {
+    "year": false,
+    "clock": false,
+    "regs": false,
+    "statAll": 4
+   },
+   "cash": "¥99,999,999",
+   "clockText": "06:04"
+  }
+ },
+ "800x480": {
+  "open": {
+   "tight": true,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "scale": 0.625,
+   "vp": [
+    800,
+    480
+   ],
+   "pill": {
+    "w": 216.3,
+    "h": 22.5,
+    "text": "● 营业中 · 06:00（还剩 120 分）",
+    "sw": 340,
+    "cw": 340,
+    "clipped": false,
+    "overflow": "hidden",
+    "white": "nowrap",
+    "insideBar": true
+   },
+   "shown": {
+    "year": false,
+    "clock": false,
+    "regs": false,
+    "statAll": 4
+   },
+   "cash": "¥30,000",
+   "clockText": "06:00"
+  },
+  "nine": {
+   "tight": true,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "scale": 0.625,
+   "vp": [
+    800,
+    480
+   ],
+   "pill": {
+    "w": 216.3,
+    "h": 22.5,
+    "text": "● 营业中 · 06:04（还剩 119 分）",
+    "sw": 340,
+    "cw": 340,
+    "clipped": false,
+    "overflow": "hidden",
+    "white": "nowrap",
+    "insideBar": true
+   },
+   "shown": {
+    "year": false,
+    "clock": false,
+    "regs": false,
+    "statAll": 4
+   },
+   "cash": "¥99,999,999",
+   "clockText": "06:04"
+  }
+ },
+ "1440x900": {
+  "open": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "scale": 1.1719,
+   "vp": [
+    1440,
+    900
+   ],
+   "pill": {
+    "w": 176.7,
+    "h": 78.5,
+    "text": "● 营业中 · 06:00（还剩 120 分）",
+    "sw": 145,
+    "cw": 145,
+    "clipped": false,
+    "overflow": "visible",
+    "white": "normal",
+    "insideBar": true
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥30,000",
+   "clockText": "06:00"
+  },
+  "nine": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "scale": 1.1719,
+   "vp": [
+    1440,
+    900
+   ],
+   "pill": {
+    "w": 158.4,
+    "h": 78.5,
+    "text": "● 营业中 · 06:04（还剩 119 分）",
+    "sw": 129,
+    "cw": 129,
+    "clipped": false,
+    "overflow": "visible",
+    "white": "normal",
+    "insideBar": true
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥99,999,999",
+   "clockText": "06:04"
+  }
+ },
+ "1280x800": {
+  "open": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "scale": 1.0417,
+   "vp": [
+    1280,
+    800
+   ],
+   "pill": {
+    "w": 157.1,
+    "h": 69.8,
+    "text": "● 营业中 · 06:00（还剩 120 分）",
+    "sw": 145,
+    "cw": 145,
+    "clipped": false,
+    "overflow": "visible",
+    "white": "normal",
+    "insideBar": true
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥30,000",
+   "clockText": "06:00"
+  },
+  "nine": {
+   "tight": false,
+   "bar": [
+    1024,
+    1024
+   ],
+   "overflow": 0,
+   "scale": 1.0417,
+   "vp": [
+    1280,
+    800
+   ],
+   "pill": {
+    "w": 140.8,
+    "h": 69.8,
+    "text": "● 营业中 · 06:04（还剩 119 分）",
+    "sw": 129,
+    "cw": 129,
+    "clipped": false,
+    "overflow": "visible",
+    "white": "normal",
+    "insideBar": true
+   },
+   "shown": {
+    "year": true,
+    "clock": true,
+    "regs": true,
+    "statAll": 5
+   },
+   "cash": "¥99,999,999",
+   "clockText": "06:04"
+  }
+ }
+}
