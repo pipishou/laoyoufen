@@ -1,0 +1,102 @@
+[
+  {
+    "name": "source_tap_floor",
+    "ok": true,
+    "detail": "hud.css 里 .prefval/.mclose 用 max(44px, calc(44px * var(--stage-inv, 1)))（设计 px 换成屏幕 px）"
+  },
+  {
+    "name": "source_steps_single_source",
+    "ok": true,
+    "detail": "剥注释后「档，共 」出现 1 次（只许 1 次），且在 prefAriaText 体内"
+  },
+  {
+    "name": "source_aria_attr",
+    "ok": true,
+    "detail": "装饰器把 prefAriaText 的结果写进 aria-label（aria-valuetext 对 button 角色无效，不算等价）"
+  },
+  {
+    "name": "source_no_forbidden",
+    "ok": true,
+    "detail": "新块里没有 :has( / position:fixed / !important"
+  },
+  {
+    "name": "struct_tests_green",
+    "ok": true,
+    "detail": "vitest src/ui/prefs.test.ts tools/gap-a11y.test.ts ⇒ 24 passed（基线 24：prefs 16 + gap-a11y 8）"
+  },
+  {
+    "name": "tap_floor_three_viewports",
+    "ok": true,
+    "detail": "320x640: 全部 ≥44; 375x667: 全部 ≥44; 393x852: 全部 ≥44"
+  },
+  {
+    "name": "prefs_no_scroll_320",
+    "ok": true,
+    "detail": "320×640 卡片 1098/1098、正文 600/600；点不到：无"
+  },
+  {
+    "name": "prefs_no_scroll_three_viewports",
+    "ok": true,
+    "detail": "320x640: box=ok body=ok miss=无; 375x667: box=ok body=ok miss=无; 393x852: box=ok body=ok miss=无"
+  },
+  {
+    "name": "prefs_all_hit_320",
+    "ok": true,
+    "detail": "320×640 命中 9/9：['mclose', 'music', 'sfx', 'volume', 'contrast', 'bigText', 'lean', 'reset', 'prefclose']"
+  },
+  {
+    "name": "aria_steps_present_before_focus",
+    "ok": true,
+    "detail": "六个开关未聚焦前 aria-label 齐=True；「共 2 档」4 条、「共 3 档」2 条；例：音量，现在是「中」，第 2 档，共 3 档"
+  },
+  {
+    "name": "aria_steps_when_focused",
+    "ok": true,
+    "detail": "聚焦到 lean，aria-label=「省电，现在是「跟系统（现在：关）」，第 1 档，共 3 档」，按钮字「跟系统（现在：关）」"
+  },
+  {
+    "name": "tap_survey_written",
+    "ok": true,
+    "detail": "普查 430 条（guide 27 条/0 不达标、hud 315 条/0 不达标、modal 51 条/45 不达标、prefmodal 37 条/0 不达标）；白名单不达标 0 条 ⇒ tap-survey.md"
+  },
+  {
+    "name": "no_pageerror",
+    "ok": true,
+    "detail": "控制台/页面无错误"
+  },
+  {
+    "name": "discriminative_tap_floor",
+    "ok": true,
+    "detail": "改前不足：无 ⇒ 注入 min-height:auto 后不足：['mclose 14.45', 'music 23.34', 'sfx 23.34', 'volume 23.34', 'contrast 23.34', 'bigText 23.34', 'lean 42.23', 'reset 23.34']（同一页面两次量，判据从绿变红）"
+  },
+  {
+    "name": "discriminative_narrow_fold",
+    "ok": true,
+    "detail": "改前正文 600/600 不用滚、9/9 命中 ⇒ 把说明句放回来之后正文 923/308（滚=True）、点不到：['contrast', 'bigText', 'lean', 'reset']"
+  },
+  {
+    "name": "discriminative_aria_steps",
+    "ok": true,
+    "detail": "把 prefAriaText 的档位那半句删掉后，aria-label = ['音乐，现在是「开」', '音量，现在是「中」', '省电，现在是「跟系统（现在：关）」']（不含「共」即判红）"
+  },
+  {
+    "name": "after_restore_tap_floor",
+    "ok": true,
+    "detail": "还原后仍全部 ≥44（不足：无）"
+  },
+  {
+    "name": "after_restore_no_scroll_320",
+    "ok": true,
+    "detail": "还原后 320 正文 600/600，点不到：无"
+  },
+  {
+    "name": "after_restore_aria_steps",
+    "ok": true,
+    "detail": "还原后 aria-label 又含档位：['音乐，现在是「开」，第 2 档，共 2 档', '音量，现在是「中」，第 2 档，共 3 档', '省电，现在是「跟系统（现在：关）」，第 1 档，共 3 档']"
+  },
+  {
+    "name": "sw_cleared",
+    "ok": true,
+    "detail": "Service Worker 注册 0 个、缓存 0 个"
+  }
+]
