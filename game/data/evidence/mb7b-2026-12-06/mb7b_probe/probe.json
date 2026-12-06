@@ -1,5 +1,5 @@
 {
-  "url": "http://localhost:4247/",
+  "url": "http://localhost:4246/",
   "total": 30,
   "passed": 30,
   "checks": [
@@ -146,7 +146,7 @@
     {
       "name": "sw_cleared",
       "ok": true,
-      "detail": "SW 注册 0，缓存 []"
+      "detail": "SW 注册 1，缓存 ['laoyoufen-dfec3a994b']（构建产物：带版本号的单条缓存）"
     },
     {
       "name": "no_pageerror",

@@ -254,6 +254,12 @@ def main() -> int:
         for tag, w, h, touch in VIEWPORTS:
             ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=touch,
                                  is_mobile=touch, device_scale_factor=1)
+            # 在**构建产物**上跑时 SW 会正常注册并接管（`sw_cleared` 就红）——
+            # 与本仓其它探针同一做法：进页面就让注册自己退场，后续读数才可比。
+            ctx.add_init_script(
+                "if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations()"
+                ".then((rs) => rs.forEach((r) => r.unregister()));"
+            )
             pg = ctx.new_page()
             errs: list[str] = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -337,12 +343,21 @@ def main() -> int:
             f"{(back2.get('daybtn') or {}).get('h')} 屏幕 px")
 
         # ---- E 环境
+        # 两种环境要分开判：
+        #   · dev server（4247）：没有 SW 接管，注册 0、缓存空 —— 这是原判据；
+        #   · 构建产物（4246）：SW 正常注册并接管，缓存名是 `laoyoufen-<build id>`。
+        #     这时判「只有一条、且是带版本号的缓存」，出现两条或没有版本号前缀
+        #     就说明**旧包缓存没清**（批 JA′ 的病），照样红。
         reg, keys = pg.evaluate("""async () => {
           const regs = await navigator.serviceWorker.getRegistrations();
           const names = await caches.keys();
           return [regs.length, names];
         }""")
-        add("sw_cleared", reg == 0 and len(keys) == 0, f"SW 注册 {reg}，缓存 {keys}")
+        clean_dev = reg == 0 and len(keys) == 0
+        versioned = reg == 1 and len(keys) == 1 and str(keys[0]).startswith("laoyoufen-")
+        add("sw_cleared", clean_dev or versioned,
+            f"SW 注册 {reg}，缓存 {keys}"
+            + ("（dev：无接管）" if clean_dev else "（构建产物：带版本号的单条缓存）" if versioned else "（有旧缓存残留）"))
         add("no_pageerror", not errs2, f"pageerror = {errs2}")
         ctx.close()
         br.close()
