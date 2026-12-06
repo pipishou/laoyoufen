@@ -1,0 +1,287 @@
+{
+  "url": "http://localhost:4247/",
+  "total": 30,
+  "passed": 30,
+  "checks": [
+    {
+      "name": "source_min_height_floor",
+      "ok": true,
+      "detail": "`.daybtn` 规则体 =  min-height: max(44px, var(--tap-min)); flex: 0 0 auto; white-space: nowrap; margin-left: auto; font-family: inherit; font-size: var(--t-0); letter-spacing: 2px"
+    },
+    {
+      "name": "source_no_pointer_dependency",
+      "ok": true,
+      "detail": "`.daybtn` 在 hud.css 的偏移 29288，落在 `@media (pointer: coarse)` 里 = False"
+    },
+    {
+      "name": "source_tap_min_on_root",
+      "ok": true,
+      "detail": ":root 的 --tap-min = --tap-min: calc(44px / var(--stage-scale, 1))"
+    },
+    {
+      "name": "source_evtbtn_floor",
+      "ok": true,
+      "detail": "`.evtbtn` 规则体 =  min-height: max(44px, var(--tap-min)); display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; font-family: inherit; padding: 8px 10px;"
+    },
+    {
+      "name": "source_no_fixed_or_important",
+      "ok": true,
+      "detail": "违规选择器 = []"
+    },
+    {
+      "name": "struct_test_green",
+      "ok": true,
+      "detail": "tools/mb7b.test.ts 通过 5 例（地板 ≥5）"
+    },
+    {
+      "name": "hit_44_375x667-fine",
+      "ok": true,
+      "detail": "进店=True 钉打烊=True 开=True 高=44 屏幕 px（scale=0.3662，min-height=67.5883px，coarse=False）"
+    },
+    {
+      "name": "element_from_point_self_375x667-fine",
+      "ok": true,
+      "detail": "中心点命中自己 = True"
+    },
+    {
+      "name": "inside_viewport_375x667-fine",
+      "ok": true,
+      "detail": "按钮 {'x': 210.6, 'y': 562.3, 'w': 102.5, 'h': 44, 'right': 313.1, 'bottom': 606.3} vs 视口 375x667"
+    },
+    {
+      "name": "body_still_scrolls_375x667-fine",
+      "ok": true,
+      "detail": ".daybody overflowY=auto sh=530 ch=530"
+    },
+    {
+      "name": "hit_44_375x667-coarse",
+      "ok": true,
+      "detail": "进店=True 钉打烊=True 开=True 高=44 屏幕 px（scale=0.3662，min-height=67.5883px，coarse=True）"
+    },
+    {
+      "name": "element_from_point_self_375x667-coarse",
+      "ok": true,
+      "detail": "中心点命中自己 = True"
+    },
+    {
+      "name": "inside_viewport_375x667-coarse",
+      "ok": true,
+      "detail": "按钮 {'x': 210.6, 'y': 562.3, 'w': 102.5, 'h': 44, 'right': 313.1, 'bottom': 606.3} vs 视口 375x667"
+    },
+    {
+      "name": "body_still_scrolls_375x667-coarse",
+      "ok": true,
+      "detail": ".daybody overflowY=auto sh=530 ch=530"
+    },
+    {
+      "name": "hit_44_393x852",
+      "ok": true,
+      "detail": "进店=True 钉打烊=True 开=True 高=44 屏幕 px（scale=0.3838，min-height=64.4878px，coarse=False）"
+    },
+    {
+      "name": "element_from_point_self_393x852",
+      "ok": true,
+      "detail": "中心点命中自己 = True"
+    },
+    {
+      "name": "inside_viewport_393x852",
+      "ok": true,
+      "detail": "按钮 {'x': 224.1, 'y': 657.9, 'w': 104.1, 'h': 44, 'right': 328.2, 'bottom': 701.9} vs 视口 393x852"
+    },
+    {
+      "name": "body_still_scrolls_393x852",
+      "ok": true,
+      "detail": ".daybody overflowY=auto sh=508 ch=508"
+    },
+    {
+      "name": "hit_44_320x640",
+      "ok": true,
+      "detail": "进店=True 钉打烊=True 开=True 高=44 屏幕 px（scale=0.3125，min-height=79.1937px，coarse=False）"
+    },
+    {
+      "name": "element_from_point_self_320x640",
+      "ok": true,
+      "detail": "中心点命中自己 = True"
+    },
+    {
+      "name": "inside_viewport_320x640",
+      "ok": true,
+      "detail": "按钮 {'x': 169.4, 'y': 542.1, 'w': 97.8, 'h': 44, 'right': 267.2, 'bottom': 586.1} vs 视口 320x640"
+    },
+    {
+      "name": "body_still_scrolls_320x640",
+      "ok": true,
+      "detail": ".daybody overflowY=auto sh=658 ch=609"
+    },
+    {
+      "name": "hit_44_1024x500",
+      "ok": true,
+      "detail": "进店=True 钉打烊=True 开=True 高=44 屏幕 px（scale=0.651，min-height=67.5883px，coarse=False）"
+    },
+    {
+      "name": "element_from_point_self_1024x500",
+      "ok": true,
+      "detail": "中心点命中自己 = True"
+    },
+    {
+      "name": "inside_viewport_1024x500",
+      "ok": true,
+      "detail": "按钮 {'x': 540, 'y': 402, 'w': 97.6, 'h': 44, 'right': 637.6, 'bottom': 446} vs 视口 1024x500"
+    },
+    {
+      "name": "body_still_scrolls_1024x500",
+      "ok": true,
+      "detail": ".daybody overflowY=auto sh=460 ch=308"
+    },
+    {
+      "name": "discriminative_no_floor",
+      "ok": true,
+      "detail": "原文 44 → 注掉地板 32.5（min-height=auto） → 撤销 44"
+    },
+    {
+      "name": "discriminative_tap_min_unscaled",
+      "ok": true,
+      "detail": "scale=0.3662：原文 44 → `--tap-min:44px` 舞台像素后 32.5 → 撤销 44 屏幕 px"
+    },
+    {
+      "name": "sw_cleared",
+      "ok": true,
+      "detail": "SW 注册 0，缓存 []"
+    },
+    {
+      "name": "no_pageerror",
+      "ok": true,
+      "detail": "pageerror = []"
+    }
+  ],
+  "readings": {
+    "375x667-fine": {
+      "vw": 375,
+      "vh": 667,
+      "scale": 0.3662,
+      "open": true,
+      "daybtn": {
+        "x": 210.6,
+        "y": 562.3,
+        "w": 102.5,
+        "h": 44,
+        "right": 313.1,
+        "bottom": 606.3
+      },
+      "hitSelf": true,
+      "inside": true,
+      "bodyScroll": {
+        "sh": 530,
+        "ch": 530,
+        "oy": "auto"
+      },
+      "minHeight": "67.5883px",
+      "coarse": false
+    },
+    "375x667-coarse": {
+      "vw": 375,
+      "vh": 667,
+      "scale": 0.3662,
+      "open": true,
+      "daybtn": {
+        "x": 210.6,
+        "y": 562.3,
+        "w": 102.5,
+        "h": 44,
+        "right": 313.1,
+        "bottom": 606.3
+      },
+      "hitSelf": true,
+      "inside": true,
+      "bodyScroll": {
+        "sh": 530,
+        "ch": 530,
+        "oy": "auto"
+      },
+      "minHeight": "67.5883px",
+      "coarse": true
+    },
+    "393x852": {
+      "vw": 393,
+      "vh": 852,
+      "scale": 0.3838,
+      "open": true,
+      "daybtn": {
+        "x": 224.1,
+        "y": 657.9,
+        "w": 104.1,
+        "h": 44,
+        "right": 328.2,
+        "bottom": 701.9
+      },
+      "hitSelf": true,
+      "inside": true,
+      "bodyScroll": {
+        "sh": 508,
+        "ch": 508,
+        "oy": "auto"
+      },
+      "minHeight": "64.4878px",
+      "coarse": false
+    },
+    "320x640": {
+      "vw": 320,
+      "vh": 640,
+      "scale": 0.3125,
+      "open": true,
+      "daybtn": {
+        "x": 169.4,
+        "y": 542.1,
+        "w": 97.8,
+        "h": 44,
+        "right": 267.2,
+        "bottom": 586.1
+      },
+      "hitSelf": true,
+      "inside": true,
+      "bodyScroll": {
+        "sh": 658,
+        "ch": 609,
+        "oy": "auto"
+      },
+      "minHeight": "79.1937px",
+      "coarse": false
+    },
+    "1024x500": {
+      "vw": 1024,
+      "vh": 500,
+      "scale": 0.651,
+      "open": true,
+      "daybtn": {
+        "x": 540,
+        "y": 402,
+        "w": 97.6,
+        "h": 44,
+        "right": 637.6,
+        "bottom": 446
+      },
+      "hitSelf": true,
+      "inside": true,
+      "bodyScroll": {
+        "sh": 460,
+        "ch": 308,
+        "oy": "auto"
+      },
+      "minHeight": "67.5883px",
+      "coarse": false
+    },
+    "discriminative_no_floor": {
+      "before": 44,
+      "red": 32.5,
+      "after": 44,
+      "minHeight_red": "auto"
+    },
+    "discriminative_tap_min_unscaled": {
+      "scale": 0.3662,
+      "before": 44,
+      "red": 32.5,
+      "after": 44,
+      "minHeight_red": "44px"
+    }
+  }
+}

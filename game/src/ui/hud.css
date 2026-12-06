@@ -1619,6 +1619,8 @@ button.pill[disabled] {
 }
 
 .evtbtn {
+  /* P672（批 MB7′）：同理给选项按钮同一地板 —— 它是打烊单/事件弹窗里唯一的点击目标。 */
+  min-height: max(44px, var(--tap-min));
   display: flex;
   align-items: baseline;
   gap: 10px;
@@ -1955,6 +1957,11 @@ button.pill[disabled] {
 }
 
 .daybtn {
+  /* P672（批 MB7′）：44 屏幕像素地板。`--tap-min` 是 `calc(44px / var(--stage-scale))`，
+     在 :root 上；这条不再依赖 `@media (pointer: coarse)` —— 桌面窗口、DevTools 手机模拟、
+     375×667 的 fine 指针原来都吃不到 hud.responsive.css 那条媒体查询，实测只有 30.6–33.4
+     屏幕像素。舞台缩放越大，这里换算出的舞台像素越多；缩放 1 时正好 44。 */
+  min-height: max(44px, var(--tap-min));
   flex: 0 0 auto;
   white-space: nowrap;
   margin-left: auto;
