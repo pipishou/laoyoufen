@@ -100,8 +100,8 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | **四种子（`probe:standin`）** | **逐位不变**：144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065 |
 | 构建 | `dist/assets/index-Dh23uScb.js` **1,804,813 B**（gzip 548.03）+ `index-dqK3O5Nt.css` **79,671 B** + `sw.js` 4,477 B，`[stamp-sw] build id = dfec3a994b`（连跑两次同值） |
 | 其余探针（各自批次最后一次读数，本批未动它们、未复跑） | `mb6_probe 11` · `mb6b_probe 39` · `mb5_probe 13` · `mb4b_probe 67` · `mb4_probe 14` · `mb3_probe 19` · `p73_probe 13` · `oa2_probe 14` · `oa_probe 17` · `na_probe 14` · `ka_probe 16` · `kb_probe 29` · `lb_probe 13` · `la_probe 13` · `ja_probe 19` · `jb_probe 12` · `fs_probe 59` · `settings_probe 20` · `hb_probe 19` |
-| 站级门 | <!--DEPLOY1--> |
-| 线上逐字节 | <!--DEPLOY2--> |
+| 站级门 | 站级门 `site_gate.py` **28 / 28 true**（`https_assets_long_cache` 200 · **1,804,813 B** · `public, max-age=31536000, immutable`；`https_sw` 200 · 4,477 B · `no-cache`；证书未加 `-k` 也 200） |
+| 线上逐字节 | 线上四文件与本地 `game/dist` **SHA256 全 SAME**：`assets/index-Dh23uScb.js` 1,804,813 B / `823AF559249CA0AC`、`assets/index-dqK3O5Nt.css` 79,671 B / `EAAC1C8CE786DFED`、`sw.js` 4,477 B / `71AAACEA2A75A625`、`manifest.json` 991 B / `02DDD0642AA53DD8`（`curl.exe -s -o` 落盘再算；站点根 `http://8.134.86.249/laoyoufen/`） |
 
 ## 四、探针清单（每个都对应一个真判据）
 
@@ -1158,6 +1158,7 @@ P556 原文写「线上明文 HTTP ⇒ 装不成，且现有证书无 IP SAN」�
 - **P773**（主窗记）`ResizeObserver` 与 `document.fonts` 两条触发在桌面 Chromium 里无法分辨谁起作用。**判据**：单独关掉一条仍能量到。**现在不做**：需要可注入开关。
 - **P774**（次窗记，原记 P770）`mb7b_probe` 只在 dev server 验过。 —— **已解（批 MB7′）**：探针加 `--url`，在**构建产物 4246** 上跑 **30 / 30 true**；`sw_cleared` 改成两分支（dev 要「注册 0 + 缓存空」，构建产物要「注册 1 + 缓存只有一条且以 `laoyoufen-` 开头」）。
 - **P775**（次窗记，原记 P771）Shadow DOM 里的按钮拿不到 `--tap-min`。**判据**：把地板写进每一处可点元素自己的声明。**现在不做**：全站还没有 Shadow DOM，先记着。
+- **P776**（主窗记）构建不是逐位可复现：本批 deploy 前 `dist` 里出现过一次 **`index-Cvq9Msz4.js` / 1,804,765 B**（比最终产物小 **48 B**，时间戳 16:52），随后连跑三次 build 都是 `index-Dh23uScb.js` / 1,804,813 B / id `dfec3a994b`。**判据**：连续两次 build 的产物名与字节完全相同（现在这条只在「同一批次内」成立）。**现在不做**：48 B 的差还没定位到是哪个输入变了 —— 先记着，若再出现一次就查 `game/dist` 之外的构建输入。
 
 ## 五·六十三、两窗并行的第二十七批：把「点得中」和「门自己讲理」一起收（MB6′，2026-12-05）
 
