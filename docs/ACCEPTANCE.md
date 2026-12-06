@@ -100,8 +100,8 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | **四种子（`probe:standin`）** | **逐位不变**（合并前后各跑一遍）：144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065 |
 | 构建 | `dist/assets/index-CTEmp0CU.js` **1,806,119 B**（gzip 548.63）+ `index-hbtE9HI3.css` **80,385 B**（gzip 15.84）+ `sw.js` 3,262 B（`[stamp-sw] build id = 25677cb85d`，连跑两次同值同名） |
 | 其余探针（各自批次最后一次读数，本批未动它们、未复跑） | `mb7_probe 15` · `mb7b_probe 30` · `mb6_probe 11` · `mb6b_probe 39` · `mb5b_probe 44` · `mb5_probe 13` · `oa2_probe 14` · `p73_probe 13` · `mb3_probe 19` · `oa_probe 17` · `ja_probe 19` |
-| 站级门 | <!--DEPLOY-STAGE--> |
-| 线上逐字节 | <!--DEPLOY-SHA--> |
+| 站级门 | 站级门 `site_gate.py` **28 / 28 true**（`https_assets_long_cache` 200 · **1,806,119 B** · `public, max-age=31536000, immutable`；`https_sw` 200 · 4,477 B · `no-cache`；`https_cert_valid` 不加 `-k` 也 200） |
+| 线上逐字节 | 线上四文件与本地 `game/dist` **SHA256 全 SAME**：`assets/index-CTEmp0CU.js` 1,806,119 B / `32D542A85AD5B20A`、`assets/index-hbtE9HI3.css` 80,385 B / `8FBA99EC2A84FC99`、`sw.js` 4,477 B / `8D2E230898CF596F`、`manifest.json` 991 B / `02DDD0642AA53DD8`（`curl.exe -s -o` 落盘再算，四行全 SAME） |
 
 ## 四、探针清单（每个都对应一个真判据）
 
