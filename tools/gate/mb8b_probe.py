@@ -220,7 +220,15 @@ def runtime_checks(browser, url: str) -> None:
         ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
         pg = ctx.new_page()
         pg.on("pageerror", lambda e: errors.append(f"{tag}: {e}"))
-        pg.on("console", lambda m: errors.append(f"{tag}: console.{m.type} {m.text}") if m.type == "error" and "laoyou-api" not in m.text else None)
+        def _on_console(m, _tag=tag):
+            if m.type != "error":
+                return
+            loc = (m.location or {}).get("url", "") if isinstance(m.location, dict) else ""
+            if "laoyou-api" in m.text or "laoyou-api" in loc:
+                return
+            errors.append(f"{_tag}: console.{m.type} {m.text}")
+
+        pg.on("console", _on_console)
         pg.goto(url, wait_until="load")
         pg.evaluate("() => { try { navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())); caches.keys().then(ks => ks.forEach(k => caches.delete(k))); } catch (e) {} localStorage.removeItem('laoyou.save.v4'); localStorage.removeItem('laoyou.prefs.v1'); }")
         pg.reload(wait_until="load")
@@ -405,6 +413,51 @@ def discriminative(browser, url: str) -> None:
     ctx.close()
 
     # D3 档位文案注掉（真改源码）⇒ aria-label 不含「共」
+    probe_ctx = browser.new_context(viewport={"width": 375, "height": 667}, device_scale_factor=1)
+    probe_pg = probe_ctx.new_page()
+    probe_pg.goto(url, wait_until="load")
+    res_urls = probe_pg.evaluate("() => performance.getEntriesByType('resource').map(e => e.name)")
+    probe_ctx.close()
+    is_build = not any("/src/ui/prefs.ts" in u for u in res_urls)
+
+    if is_build:
+        # 构建产物里源码注入不可达（bundle 已打包）⇒ 用同一条判据对 DOM 做注入自检：
+        # 先把 aria-label 的「第 X 档，共 Y 档」摘掉，判据必须翻红；再 reload 确认复原。
+        ctx = browser.new_context(viewport={"width": 375, "height": 667}, device_scale_factor=1)
+        pg = ctx.new_page()
+        pg.goto(url, wait_until="load")
+        pg.evaluate("() => { localStorage.removeItem('laoyou.save.v4'); localStorage.removeItem('laoyou.prefs.v1'); }")
+        pg.reload(wait_until="load")
+        enter(pg)
+        open_prefs(pg)
+        ok_before = pg.evaluate(MEASURE)
+        ok_aria = [i["aria"] for i in ok_before["items"] if i["key"] in ("music", "volume", "lean")]
+        pg.evaluate(
+            """() => {
+              document.querySelectorAll('[data-prefs-body] .prefval').forEach((el) => {
+                const a = el.getAttribute('aria-label') || '';
+                el.setAttribute('aria-label', a.replace(/，第 \d+ 档，共 \d+ 档$/, ''));
+              });
+            }"""
+        )
+        pg.wait_for_timeout(120)
+        red_build = pg.evaluate(MEASURE)
+        pg.screenshot(path=str(OUT / "red-no-steps-build.png"))
+        red_aria = [i["aria"] for i in red_build["items"] if i["key"] in ("music", "volume", "lean")]
+        pg.reload(wait_until="load")
+        pg.wait_for_selector("[data-prefs]", timeout=20000)
+        open_prefs(pg)
+        back_aria = [i["aria"] for i in pg.evaluate(MEASURE)["items"] if i["key"] in ("music", "volume", "lean")]
+        ctx.close()
+        add(
+            "discriminative_aria_steps",
+            any(a and "共 " in a for a in ok_aria)
+            and not any(a and "共 " in a for a in red_aria)
+            and any(a and "共 " in a for a in back_aria),
+            f"构建产物：源码注入不可达 ⇒ 改对 DOM 注入自检。改前 {ok_aria} ⇒ 摘掉档位半句 {red_aria} ⇒ reload 复原 {back_aria}",
+        )
+        return
+
     src = UI / "prefs.ts"
     original = src.read_text(encoding="utf-8")
     broken = original.replace(
