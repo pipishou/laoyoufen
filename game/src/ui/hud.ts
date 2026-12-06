@@ -144,8 +144,24 @@ export function topbarNeedsTight(scrollWidth: number, clientWidth: number): bool
   return scrollWidth > clientWidth + 2;
 }
 
+/**
+ * 顶栏量测的签名（批 MB7′ 解 P644）：只记**每项文字的长度**。
+ *
+ * 为什么不记整串文字：时钟每秒都变（`06:04 → 06:05`），整串比较等于每秒量一次
+ * layout；而宽度真正会变的时刻只有「字符数变了」（`¥9,999 → ¥10,000`）或
+ * 「缩放变了」（那由 `resize` / `ResizeObserver` 负责，见 `queueTopbarMeasure`）。
+ */
+export function widthSignatureOf(texts: readonly string[]): string {
+  return texts.map((t) => t.length).join(",");
+}
+
+/** 取真实顶栏的签名 —— `widthSignatureOf` 的 DOM 版，顺序与 DOM 一致 */
+export function topbarWidthSignature(root: HTMLElement): string {
+  return widthSignatureOf(Array.from(root.children, (c) => c.textContent ?? ""));
+}
+
 /** 「紧」档要摘掉哪些东西（写在这里是为了让单测与 CSS 注释对得上同一份账） */
-export const TOPBAR_TIGHT_GIVES_UP = ["年份", "时钟", "间距 4→2", "内边距 4→2"] as const;
+export const TOPBAR_TIGHT_GIVES_UP = ["年份", "时钟", "常客与喜好", "间距 4→2", "内边距 4→2"] as const;
 
 /** HUD 是 DOM 覆盖层，Canvas 里不画字（规范 §6）。模板只建一次，之后按 state 打补丁。 */
 export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
@@ -176,7 +192,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <div class="stat"><span class="k">现金</span><span class="v" data-cash>¥0</span></div>
     <div class="stat"><span class="k">评价</span><span class="stars" data-stars>☆☆☆☆☆</span><span class="v" data-rep>0.0</span></div>
     <div class="stat"><span class="k">今日客流</span><span class="v" data-today>0</span><span class="k" data-cap>/40</span><span class="bar-mini"><i data-flowbar></i></span></div>
-    <div class="stat" title="顾客的酸 / 辣 / 浓 / 淡偏好，对上几维就记几维；偏好发现得越多，常客回访越勤"><span class="k">常客</span><span class="v" data-regs>0</span><span class="k">喜好</span><span class="v" data-likes>0/${LIKES_TOTAL}</span></div>
+    <div class="stat" data-regs-stat title="顾客的酸 / 辣 / 浓 / 淡偏好，对上几维就记几维；偏好发现得越多，常客回访越勤"><span class="k">常客</span><span class="v" data-regs>0</span><span class="k">喜好</span><span class="v" data-likes>0/${LIKES_TOTAL}</span></div>
     <div class="stat"><span class="k">员工</span><span class="v" data-staffn>0</span></div>
     <div class="spacer"></div>
     <button type="button" class="prefsbtn" data-prefs title="设置：音乐、音效、音量、高对比、大字、省电">设置</button>
@@ -448,11 +464,51 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
 
   let lastToday = -1;
   let lastCustKey = "";
-  /** 顶栏文字的上一版：只有它变了才重新量「挤不挤」（批 FB′，别每帧强制回流） */
-  let lastTopbarText = "";
+  /** 顶栏签名的上一版（长度签名，见 `widthSignatureOf`）：只有它变了才重量一次 */
+  let lastTopbarSig = "";
+  /** 同一帧里只量一次的 rAF 句柄（resize / 观察器可能连着来好几次） */
+  let topbarRaf = 0;
 /** 四维九档的渲染缓存键：只在档位变了才重建（悬停提示否则会一直闪） */
 let lastTierKey = "";
 let lastMarketKey = "";
+
+  /**
+   * 量一次「摘掉 data-tight 时挤不挤」（批 FB′ 解 P631 的判据）。
+   * 判据只跟内容有关，所以先摘再量 —— 不会「打上就够、摘掉就超」地来回抖。
+   * 档位真的翻转时把签名清空，逼下一帧再量一次确认稳定（最多多量一次，不会循环）。
+   */
+  const measureTopbar = (): void => {
+    const had = el.topbar.hasAttribute("data-tight");
+    if (had) el.topbar.removeAttribute("data-tight");
+    const want = topbarNeedsTight(el.topbar.scrollWidth, el.topbar.clientWidth);
+    if (want) el.topbar.setAttribute("data-tight", "");
+    if (had !== want) lastTopbarSig = "";
+  };
+
+  /** 一帧只量一次：换屏、观察器、字体就绪都走这里（批 MB7′ 解 P644） */
+  const queueTopbarMeasure = (): void => {
+    if (topbarRaf !== 0) return;
+    topbarRaf = requestAnimationFrame(() => {
+      topbarRaf = 0;
+      measureTopbar();
+    });
+  };
+
+  /**
+   * 文字长度不变的「宽度变化」只能靠观察器发现（批 MB7′ 解 P644）：
+   *   · 窗口缩放 / 换屏 —— 舞台缩放变了，顶栏每项的真实像素都变；
+   *   · 字体就绪 —— 像素字体换上去以后同一串字的宽度会变。
+   * 这两件事以前都靠「文字变了就量」顺带发现，现在文字长度稳定了，必须显式盯。
+   */
+  if (typeof ResizeObserver === "function") {
+    const ro = new ResizeObserver(() => queueTopbarMeasure());
+    ro.observe(el.topbar);
+  }
+  window.addEventListener("resize", queueTopbarMeasure);
+  window.addEventListener("orientationchange", queueTopbarMeasure);
+  if (typeof document !== "undefined" && document.fonts && typeof document.fonts.addEventListener === "function") {
+    document.fonts.addEventListener("loadingdone", queueTopbarMeasure);
+  }
 
   const chipEls = Array.from(root.querySelectorAll<HTMLButtonElement>(".chip"));
   /** 浇头熟练度（批 A′）：chip 是常量模板，等级只能每次渲染时贴上去 */
@@ -885,15 +941,13 @@ const render = (s: GameState, score: RecipeScore): void => {
     // 打属性，CSS 只认属性，不依赖任何新选择器。
     el.topbar.toggleAttribute("data-live", phase === "open");
 
-    // 顶栏「紧」档（批 FB′ 解 P631）：数值变化后量一次「不紧时还差多少」。
-    // 先摘掉 data-tight 再量 —— 判据只跟内容有关，所以不会「打上就够、摘掉就超」地来回抖。
-    // 只在文字变了才量，避免每帧强制回流（长跑门量 fps）。
-    if (el.topbar.textContent !== lastTopbarText) {
-      lastTopbarText = el.topbar.textContent;
-      const tight = el.topbar.hasAttribute("data-tight");
-      if (tight) el.topbar.removeAttribute("data-tight");
-      const wantTight = topbarNeedsTight(el.topbar.scrollWidth, el.topbar.clientWidth);
-      if (wantTight) el.topbar.setAttribute("data-tight", "");
+    // 顶栏「紧」档（批 FB′ 解 P631；批 MB7′ 解 P644 换了触发条件）：
+    // 只有**字符数**变了才重量（时钟每秒在跳，但长度不变 ⇒ 不重量），
+    // 于是这里从「每秒一次强制回流」降到「跨位数时才一次」。
+    const topbarSig = topbarWidthSignature(el.topbar);
+    if (topbarSig !== lastTopbarSig) {
+      lastTopbarSig = topbarSig;
+      measureTopbar();
     }
 
     const rep = s.dayReport;

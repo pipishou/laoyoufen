@@ -1280,6 +1280,21 @@ html[data-stage="portrait"] .guide b {
   #topbar[data-tight] { gap: 2px; padding: 0 2px; }
   #topbar[data-tight] .date b[data-year] { display: none; }
   #topbar[data-tight] .date .clock { display: none; }
+
+  /* ⑥ 「紧」到要摘项时，第一个让位的是常客/喜好（批 MB7′ 解 P641）。
+
+     量出来的账（1024×500、后期数值 ¥1,234,567 / 1,234/1,234 / 999 喜好 999/999）：
+     营业按钮里那串字要 **320 舞台 px**，而它的地板只有 114（min-width 120 − 边框 6），
+     差 **206** —— 表现就是「● 营业中…」，倒计时被省略号吃掉。
+     这一项正好占 **210 舞台 px**（136.9 CSS ÷ 0.651），摘掉后还剩约 120 余量。
+
+     为什么是它：现金 / 评价 / 今日客流是「今天要做决定」用的，员工是发工资前要看的；
+     常客与喜好是长线成就，图鉴页的「口味喜好 x/y」与常客档案一直在
+     （`panels/collection.ts`），这里摘掉的只是顶栏这一份副本。
+
+     不用 `:has()`：老安卓 WebView（90 上下）不认，批 FB′ 解 P633 已经踩过一次，
+     所以 `hud.ts` 的模板上挂的是 `data-regs-stat` 属性。 */
+  #topbar[data-tight] .stat[data-regs-stat] { display: none; }
 }
 
 /* 批 MB5′（解 P749）：短屏竖屏顶栏那三行按内容要 208.5 舞台像素
