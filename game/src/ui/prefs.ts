@@ -204,6 +204,12 @@ export function applyPrefs(p: Prefs): void {
   }
   // sfx 开关读到的是引擎里的值，这里再核一遍，防止外部改过
   if (isSfxOn() !== p.sfx) setSfxOn(p.sfx);
+  // 批 MB8′（解 P711）：记住当前值，并把「第几档 / 共几档」补到设置弹窗的开关上。
+  // 顺序很关键：`commitPrefs` 是「applyPrefs → renderPrefs」，所以这里补的是**旧**那棵
+  // 子树，新子树由 `.prefbody` 的 childList 观察器补（同一 tick 内完成，读屏与探针都等得到）。
+  latestAppliedPrefs = p;
+  installPrefsA11y();
+  decoratePrefsA11y();
 }
 
 /**
@@ -338,11 +344,125 @@ export function cycleLean(lean: LeanPref): LeanPref {  const i = LEAN_ORDER.inde
   return LEAN_ORDER[(i + 1) % LEAN_ORDER.length] ?? "auto";
 }
 
-export function prefValueWord(p: Prefs, key: PrefRowKey): string {
-  if (key === "volume") return VOLUME_WORDS[p.volume];
-  if (key === "lean") return leanWord(p.lean, systemPrefersLessMotion());
-  return p[key] ? "开" : "关";
+/**
+ * 一行现在处在第几档、一共几档（批 MB8′，解 P711 + P712）。
+ *
+ * 为什么要有这个结构：按钮上只写「开 / 中 / 跟系统」，读屏的人听到「省电 跟系统」时
+ * 不知道自己还能按几下、按了会到哪；而「第几档 / 共几档」这件事**必须和按钮上的字同源**，
+ * 否则又是一处「改一处、另一处不动」的漂移（P689/P712 都是这么来的）。
+ *
+ * 顺序表就是循环用的那两张（`VOLUME_ORDER` / `LEAN_ORDER`），开关是「关=1、开=2」——
+ * 与 `togglePref` 的翻面语义一致，不另造一张表。
+ */
+export interface PrefStepInfo {
+  /** 按钮上那个字，与 `prefValueWord` 完全一致 */
+  word: string;
+  /** 现在第几档（1 起） */
+  index: number;
+  /** 这一行一共几档 */
+  total: number;
 }
+
+export function prefStepInfo(p: Prefs, key: PrefRowKey): PrefStepInfo {
+  if (key === "volume") {
+    const i = VOLUME_ORDER.indexOf(p.volume);
+    return { word: VOLUME_WORDS[p.volume], index: i + 1, total: VOLUME_ORDER.length };
+  }
+  if (key === "lean") {
+    const i = LEAN_ORDER.indexOf(p.lean);
+    return { word: leanWord(p.lean, systemPrefersLessMotion()), index: i + 1, total: LEAN_ORDER.length };
+  }
+  const on = p[key];
+  return { word: on ? "开" : "关", index: on ? 2 : 1, total: 2 };
+}
+
+export function prefValueWord(p: Prefs, key: PrefRowKey): string {
+  return prefStepInfo(p, key).word;
+}
+
+/**
+ * 读屏念一个开关时该听到的整句（批 MB8′，解 P711）。
+ *
+ * 形如「音效，现在是「开」，第 2 档，共 2 档」。`name` 由调用方从 DOM 的 `.prefname` 取
+ * —— 中文名只有 `hud.ts` 那一份，这里**不维护第二张 key→中文名 的表**。
+ *
+ * 全仓「第 N 档 / 共 M 档」这句话只在这个函数里拼（`gap-a11y.test.ts` 会扫源码守这一条）。
+ */
+export function prefAriaText(p: Prefs, key: PrefRowKey, name: string): string {
+  const info = prefStepInfo(p, key);
+  const n = name.trim();
+  if (!n) return "";
+  return `${n}，现在是「${info.word}」，第 ${info.index} 档，共 ${info.total} 档`;
+}
+
+/**
+ * 把上面那句写进设置弹窗里每个开关的 `aria-label`（批 MB8′）。
+ *
+ * 为什么是 `aria-label` 而不是 `aria-valuetext`：`aria-valuetext` 只对
+ * `slider` / `spinbutton` 这类**有值范围**的角色有意义，挂在 `button` 上 Chromium 与
+ * VoiceOver 都会直接忽略 —— 写了等于没写。按钮的无障碍名才是读屏聚焦时念的那一段，
+ * 所以这里覆盖 `aria-label`；`aria-describedby` 指向的说明句仍然保留（两个都会念）。
+ *
+ * 为什么由 `prefs.ts` 来写、而不是在 `hud.ts` 的模板里直接加属性：本批是次窗，
+ * `hud.ts` 归主窗（顶栏/底栏在改），碰不得。这里用「`applyPrefs` 时补一遍 +
+ * `.prefbody` 的 childList 观察补后续重绘」的方式挂上去；等主窗腾出 `hud.ts`，
+ * 这段应当搬回 `renderPrefs()` 的模板里，并删掉观察器（记在 P780）。
+ *
+ * node 里（vitest）没有 `document`，直接返回 0，不开浏览器也能单测纯函数。
+ */
+let a11yInstalled = false;
+let a11yObserver: MutationObserver | null = null;
+
+export function decoratePrefsA11y(scope?: ParentNode): number {
+  if (typeof document === "undefined") return 0;
+  const root = scope ?? document;
+  const nodes = root.querySelectorAll<HTMLElement>(".prefmodal [data-pref]");
+  if (!nodes.length) return 0;
+  const p = latestAppliedPrefs;
+  if (!p) return 0;
+  let n = 0;
+  nodes.forEach((el) => {
+    const key = el.dataset.pref;
+    if (!key) return;
+    if (!(key in STEP_KEYS)) return;
+    const name = el.closest(".prefrow")?.querySelector(".prefname")?.textContent ?? "";
+    const text = prefAriaText(p, key as PrefRowKey, name);
+    if (!text) return;
+    el.setAttribute("aria-label", text);
+    n += 1;
+  });
+  return n;
+}
+
+const STEP_KEYS: Readonly<Record<string, true>> = {
+  music: true,
+  sfx: true,
+  volume: true,
+  contrast: true,
+  bigText: true,
+  lean: true,
+};
+
+/** 装一次就够：`applyPrefs` 每次都会调，重复装会挂一串观察器 */
+function installPrefsA11y(): void {
+  if (a11yInstalled || typeof document === "undefined") return;
+  const body = document.querySelector("[data-prefs-body]");
+  if (!body) return; // 还没 mount，下一次 applyPrefs 再试
+  a11yInstalled = true;
+  decoratePrefsA11y();
+  if (typeof MutationObserver !== "function") return;
+  // 只观察 `.prefbody` 这一棵（七行的小容器），不观察全文档 —— HUD 每 tick 都在改，
+  // 挂 `documentElement` 的 subtree 观察器会跟着空转。
+  try {
+    a11yObserver = new MutationObserver(() => decoratePrefsA11y());
+    a11yObserver.observe(body, { childList: true });
+  } catch {
+    a11yObserver = null;
+  }
+}
+
+/** 最近一次落盘的设置值；装饰器据此算「第几档」 */
+let latestAppliedPrefs: Prefs | null = null;
 
 export function togglePref(p: Prefs, key: ToggleKey): Prefs {
   // 批 HB′：省电不是翻面，是在三态里走一格

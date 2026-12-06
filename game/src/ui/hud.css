@@ -3103,3 +3103,65 @@ html.prefs-lean .prefmodal .prefnote-more {
     scroll-margin: 8px;
   }
 }
+
+/*
+ * 批 MB8′（P766）：设置弹窗里**所有可点控件**的热区按屏幕像素给足 44。
+ *
+ * 病史：`.prefval` 只有 `min-width:44px; padding:3px 8px`，`min-width` 那个 44 是
+ * **设计 px**；320×640 上 `--stage-inv` = 3.2，于是按钮量出来只有 24.4×23.3 屏幕像素，
+ * 手指按下去十次有三次落在缝里（`mb8b_probe` 改前读数：320 档 9 个落点里 4 个 < 44）。
+ * 标题栏的 `×` 更小（26 设计 px ⇒ 14.4 屏幕 px）。
+ *
+ * 为什么写 `max(44px, calc(44px * var(--stage-inv, 1)))`：`--stage-inv` 是 `1/--stage-scale`
+ * （`viewport.ts` 写在 `html` 上），舞台整体 `transform: scale()` 缩过 —— 设计 px 乘它
+ * 才等于屏幕 px。`max()` 的左边那项是**没缩放时**的下限（桌面上 inv=1，两项相等）。
+ *
+ * 只改 `padding` 不改字号：字号地板（真实像素 ≥14）是这个仓的红线，热区只能往外长。
+ */
+.prefmodal .prefval {
+  min-width: max(44px, calc(44px * var(--stage-inv, 1)));
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+}
+
+.prefmodal .mclose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: max(44px, calc(44px * var(--stage-inv, 1)));
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+}
+
+/*
+ * 批 MB8′（P713）：320 宽一屏放下七行 + 关闭按钮。
+ *
+ * 改前实测（320×640，dev server）：`.prefbox` 633 屏幕 px 高，但 `.prefbody` 只有
+ * 241 px 可视、内容 981 px（滚 1.26 屏），七个开关里四个点不到（`elementFromPoint`
+ * 落在 `.prefrow` 的说明字上）。
+ *
+ * 做法是任务书给的 A 案：**说明句视觉上收掉**（不是删掉）—— `.prefhint` 仍然在 DOM 里，
+ * 仍是 `aria-describedby` 的指向，读屏照样念；只是 320 这一档不再拿它占视觉高度。
+ * 连带把解释句小框与「操作一览」各压到 1/3 上下（两者本来就能各自滚）。
+ *
+ * 为什么阈值是 420：375×667 上不改也已经全部命中（b6 的改前读数 8/9 命中），
+ * 但 320 与 393（主流安卓宽）两档改前分别有 5 个和 2 个落点点不到；420 这一刀把
+ * 三档手机宽度收进同一套「名字 + 值一行、说明交给读屏」的排法，桌面上半宽窗不受影响。
+ */
+@media (max-width: 420px) {
+  #hud .prefmodal .prefbody .prefhint {
+    display: none;
+  }
+  #hud .prefmodal .prefrow {
+    padding: 2px 0;
+    gap: 4px;
+  }
+  #hud .prefmodal .prefnotewrap {
+    max-height: calc(8vh * var(--stage-inv, 1));
+  }
+  #hud .prefmodal .prefhelp {
+    max-height: calc(6vh * var(--stage-inv, 1));
+  }
+  #hud .prefmodal .preffoot {
+    padding: 4px 8px 6px;
+    line-height: 1.35;
+  }
+}
