@@ -44,7 +44,10 @@ COLLECT = r"""
   const TAGS = new Set(['button','a','input','select','textarea']);
   const sel = 'button, [role="button"], a[href], input[type="range"], input[type="checkbox"], [data-act], [data-tab], [data-pref], [data-mact]';
   const out = [];
+  let idx = 0;                       // 身份 = DOM 序号（P810：文字里的数字会变，序号不会）
   for (const el of document.querySelectorAll(sel)) {
+    el.setAttribute('data-tap-id', String(idx));
+    idx += 1;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
     const cs = getComputedStyle(el);
@@ -53,7 +56,8 @@ COLLECT = r"""
     if (!(r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth)) continue;
     const act = el.getAttribute('data-act') || el.getAttribute('data-tab') || el.getAttribute('data-pref') || el.getAttribute('data-mact') || '';
     if (!TAGS.has(el.tagName.toLowerCase()) && !act) continue;
-    out.push({ cls: (el.className && el.className.toString ? el.className.toString() : '').split(/\s+/).slice(0,2).join('.'),
+    out.push({ id: el.getAttribute('data-tap-id'),
+               cls: (el.className && el.className.toString ? el.className.toString() : '').split(/\s+/).slice(0,2).join('.'),
                act, w: Math.round(r.width*10)/10, h: Math.round(r.height*10)/10,
                text: (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,16) });
   }
@@ -76,33 +80,46 @@ SCROLLER = r"""
 """
 
 
-def violations(rows, floor=None, touch=None):
-    """返回不达标的行（去重后）。
+def key_of(row):
+    """去重键：`(cls, act, id)` —— id 是 DOM 序号，**不带尺寸、也不带文字**。
 
-    去重键是 `(cls, act, text, w, h)`：滚动会把同一枚按钮采很多次，
-    不去重会把「不达标 12 条」这种数虚报成「不达标 200 条」。
+    批 MB12′（解 P810）：原来键里有 `w`/`h`，可尺寸是会被动画取整、被悬停态改变的 ——
+    同一枚按钮在同一档连跑两次，枚数会差 1–2（`c_survey_*` 那条判据因此不敢断言等值）。
+    现在键只看「它是谁」，不看「它此刻多大」；同一枚在多次采集里尺寸不同，
+    由下面两条按「取最坏 / 取最好」的规则收敛，读数才可重复。
+    """
+    # id 优先（DOM 序号）；老 dump 里没有 id 时退回 (cls, act, text)，仍可用。
+    return (row.get("cls", ""), row.get("act", ""), row.get("id") or row.get("text", ""))
+
+
+def violations(rows, floor=None, touch=None):
+    """返回不达标的行（按元素去重，保留**最小**那一次读数）。
+
+    保留最小读数是有意的：同一枚元素若在一次采集里量到 44、另一次量到 20，
+    我们该按坏的报，而不是按碰巧量到的那次报。
     """
     if floor is None:
         floor = floor_for(bool(touch))
     hmin, wmin = floor
     bad = [r for r in rows if r["h"] < hmin - 0.01 or r["w"] < wmin - 0.01]
-    uniq, seen = [], set()
+    worst = {}
     for r in bad:
-        k = (r["cls"], r["act"], r["text"], r["w"], r["h"])
-        if k in seen:
-            continue
-        seen.add(k)
-        uniq.append(r)
-    return uniq
+        k = key_of(r)
+        cur = worst.get(k)
+        if cur is None or (r["w"] * r["h"]) < (cur["w"] * cur["h"]):
+            worst[k] = r
+    return list(worst.values())
 
 
 def dedupe(rows):
-    """整批去重（用于统计「采到多少枚」这个数）。"""
-    uniq, seen = [], set()
+    """整批去重（统计「采到多少枚」用）：同一元素保留**最大**那一次读数。
+
+    取最大是为了让枚数与采集时机无关 —— 同一档跑两次得到同一个数（P810 的判据）。
+    """
+    best = {}
     for r in rows:
-        k = (r["cls"], r["act"], r["text"], r["w"], r["h"])
-        if k in seen:
-            continue
-        seen.add(k)
-        uniq.append(r)
-    return uniq
+        k = key_of(r)
+        cur = best.get(k)
+        if cur is None or (r["w"] * r["h"]) > (cur["w"] * cur["h"]):
+            best[k] = r
+    return list(best.values())

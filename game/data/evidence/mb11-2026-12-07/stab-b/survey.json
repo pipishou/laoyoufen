@@ -1,0 +1,79 @@
+{
+ "url": "http://localhost:4246/",
+ "tag": "stab-b",
+ "views": [
+  "guide",
+  "hud",
+  "prefs",
+  "shop",
+  "recipe",
+  "dayreport"
+ ],
+ "floors": {
+  "touch": [
+   43.5,
+   27.5
+  ],
+  "fine": [
+   23.5,
+   23.5
+  ]
+ },
+ "viewports": {
+  "375x667": {
+   "viewport": "375x667",
+   "touch": true,
+   "views": {
+    "guide": {
+     "view": "guide",
+     "total": 24,
+     "bad": 0,
+     "sample": []
+    },
+    "hud": {
+     "view": "hud",
+     "total": 21,
+     "bad": 0,
+     "sample": []
+    },
+    "prefs": {
+     "view": "prefs",
+     "total": 31,
+     "bad": 0,
+     "sample": []
+    },
+    "shop": {
+     "view": "shop",
+     "total": 292,
+     "bad": 0,
+     "sample": []
+    },
+    "recipe": {
+     "view": "recipe",
+     "total": 305,
+     "bad": 0,
+     "sample": []
+    },
+    "dayreport": {
+     "view": "dayreport",
+     "total": 185,
+     "synthetic": false,
+     "bad": 0,
+     "sample": []
+    }
+   },
+   "scope": {
+    "shadowHosts": 0,
+    "iframes": 0
+   },
+   "dayreport_real": true
+  }
+ },
+ "startedAt": "2026-12-07T17:21:42",
+ "ok": true,
+ "fails": [],
+ "dayreport_synthetic": [],
+ "consoleErrors": [],
+ "scope_bad": [],
+ "scope_note": "普查范围：主文档（含打开中的 .modal / .pane / .prefbox / .daybox），不含 Shadow DOM 与 iframe；两者必须为 0，否则 exit 5。"
+}

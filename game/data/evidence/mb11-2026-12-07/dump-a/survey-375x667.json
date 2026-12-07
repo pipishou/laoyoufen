@@ -1,0 +1,16 @@
+{
+ "viewport": "375x667",
+ "touch": true,
+ "views": {
+  "shop": {
+   "view": "shop",
+   "total": 320,
+   "bad": 0,
+   "sample": []
+  }
+ },
+ "scope": {
+  "shadowHosts": 0,
+  "iframes": 0
+ }
+}

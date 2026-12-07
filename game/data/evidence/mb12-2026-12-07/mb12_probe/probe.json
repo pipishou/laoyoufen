@@ -1,0 +1,67 @@
+{
+ "url": "http://localhost:4246/",
+ "ok": [
+  "a_dayfoot_pad",
+  "a_shots_flag",
+  "a_scope_note",
+  "a_key_no_dims",
+  "b_mb12_tests",
+  "c_p807_gap",
+  "c_survey_stable",
+  "c_shots_written",
+  "c_scope_zero",
+  "c_survey_all_green",
+  "d_pad_back",
+  "d_identity_by_dom",
+  "d_scope_detects",
+  "e_econ_untouched",
+  "f_no_pageerror"
+ ],
+ "fail": [],
+ "detail": {
+  "a_dayfoot_pad": "base='flex: 0 0 auto;\\n  \\n  background: var(--p' narrow='gap: 4px 6px;\\n    \\n    padding: 6px 10px'",
+  "a_shots_flag": "shot_of 调用 7 处",
+  "a_scope_note": "范围声明 + scope_bad_of + exit 5",
+  "a_key_no_dims": "身份 = DOM 序号，键不含 w/h",
+  "b_mb12_tests": "passed 10",
+  "c_p807_gap": "393x852 gap=14.1 pad=16px · 375x667 gap=13.3 pad=16px · 320x640 gap=10.9 pad=16px",
+  "c_survey_stable": "total {'shop': (51, 51), 'recipe': (79, 79)} · raw {'shop': (298, 298), 'recipe': (323, 323)} · rc 0/0",
+  "c_shots_written": "2 张，>5KB 2",
+  "c_scope_zero": "scope={'shadowHosts': 0, 'iframes': 0} scope_bad=[]",
+  "c_survey_all_green": "rc=0 bad={'shop': 0, 'recipe': 0}",
+  "d_pad_back": "注回 padding-bottom:0 ⇒ gap 13.3 → 2.9（降 10.4）",
+  "d_identity_by_dom": "3 行（同一枚两次 + 另一枚）→ 2 枚 · 键相同=True",
+  "d_scope_detects": "scope_bad_of=['320x640'] 真页面 iframe=1",
+  "e_econ_untouched": "4 项一致",
+  "f_no_pageerror": "0 条"
+ },
+ "gaps": {
+  "393x852": {
+   "gap": 14.1,
+   "gapFootBox": 3.1,
+   "innerBottom": 729.1,
+   "lowest": 715,
+   "padBottom": "16px",
+   "boxOverflow": -278.8,
+   "day": 2
+  },
+  "375x667": {
+   "gap": 13.3,
+   "gapFootBox": 2.9,
+   "innerBottom": 693.1,
+   "lowest": 679.8,
+   "padBottom": "16px",
+   "boxOverflow": -382.8,
+   "day": 2
+  },
+  "320x640": {
+   "gap": 10.9,
+   "gapFootBox": 2,
+   "innerBottom": 635.3,
+   "lowest": 624.5,
+   "padBottom": "16px",
+   "boxOverflow": -503.3,
+   "day": 2
+  }
+ }
+}

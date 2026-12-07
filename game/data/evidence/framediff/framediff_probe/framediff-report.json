@@ -100,11 +100,11 @@
    "size_mismatch": false,
    "now": [
     275,
-    509
+    515
    ],
    "baseline": [
     275,
-    509
+    515
    ],
    "outside": 0,
    "total": 0,
@@ -114,11 +114,11 @@
    "size_mismatch": false,
    "now": [
     316,
-    488
+    492
    ],
    "baseline": [
     316,
-    488
+    492
    ],
    "outside": 0,
    "total": 0,
@@ -128,11 +128,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    554
+    560
    ],
    "baseline": [
     494,
-    554
+    560
    ],
    "outside": 0,
    "total": 0,
@@ -142,11 +142,11 @@
    "size_mismatch": false,
    "now": [
     275,
-    635
+    641
    ],
    "baseline": [
     275,
-    635
+    641
    ],
    "outside": 0,
    "total": 0,
@@ -156,11 +156,11 @@
    "size_mismatch": false,
    "now": [
     316,
-    562
+    566
    ],
    "baseline": [
     316,
-    562
+    566
    ],
    "outside": 0,
    "total": 0,
@@ -170,11 +170,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    668
+    674
    ],
    "baseline": [
     494,
-    668
+    674
    ],
    "outside": 0,
    "total": 0,
@@ -184,11 +184,11 @@
    "size_mismatch": false,
    "now": [
     275,
-    559
+    565
    ],
    "baseline": [
     275,
-    559
+    565
    ],
    "outside": 0,
    "total": 0,
@@ -198,11 +198,11 @@
    "size_mismatch": false,
    "now": [
     316,
-    536
+    540
    ],
    "baseline": [
     316,
-    536
+    540
    ],
    "outside": 0,
    "total": 0,
@@ -212,11 +212,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    610
+    618
    ],
    "baseline": [
     494,
-    610
+    618
    ],
    "outside": 0,
    "total": 0,
@@ -353,12 +353,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-D6sOpzxU.js",
+  "asset": "assets/index-DjdZy3R7.js",
   "sha256": "5de97465b66e0fb4c4aadebad4376837e89228ade53315c915b30794a86eeb0c",
   "bytes": 1805747,
-  "built_at": "2026-12-07T11:49:59",
+  "built_at": "2026-12-07T17:50:53",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "b41ee65",
+  "head": "c4d1c63",
   "derived": true
  },
  "states_redness": {

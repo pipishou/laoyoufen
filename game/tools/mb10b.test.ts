@@ -99,9 +99,12 @@ describe("打烊单脚注（P670 / P671）", () => {
     expect(narrow).toMatch(/\.dayfoot \.dcashlab \{[\s\S]*?clip-path: inset\(50%\)/);
     // 2. 门路左间距收到 4px（原 10px 在 320 档多占 2.2 屏幕像素，正好顶掉一行）
     expect(ruleOf(narrow, ".dayfoot .dslots")).toContain("margin-left: 4px");
-    // 3. 脚注自己收缝：左右内边距 14→10、列间距 6
+    // 3. 脚注自己收缝：左右内边距 14→10、列间距 6；下内边距 0→16（批 MB12′ 解 P807：
+    //    原先这一行把基样式的下内边距又打回 0，脚注最后一行的底离卡片内底只剩 2.9 屏幕像素，
+    //    改后三档 13.3 / 10.9 / 14.1；这里钉住「下内边距不许再是 0」。）
     const foot = ruleOf(narrow, ".dayfoot");
-    expect(foot).toContain("padding: 6px 10px 0");
+    expect(foot).toContain("padding: 6px 10px 16px");
+    expect(foot, "窄屏下内边距不许退回 0（P807）").not.toMatch(/padding: 6px 10px 0(?!\d)/);
     expect(foot).toContain("gap: 4px 6px");
   });
 

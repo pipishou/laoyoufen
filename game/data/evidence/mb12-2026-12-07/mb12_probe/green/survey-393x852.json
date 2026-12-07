@@ -1,0 +1,24 @@
+{
+ "viewport": "393x852",
+ "touch": true,
+ "views": {
+  "shop": {
+   "view": "shop",
+   "total": 70,
+   "raw": 336,
+   "bad": 0,
+   "sample": []
+  },
+  "recipe": {
+   "view": "recipe",
+   "total": 84,
+   "raw": 372,
+   "bad": 0,
+   "sample": []
+  }
+ },
+ "scope": {
+  "shadowHosts": 0,
+  "iframes": 0
+ }
+}

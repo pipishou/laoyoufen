@@ -1,0 +1,172 @@
+{
+ "375x667": {
+  "box": {
+   "y": 31.1,
+   "h": 604.9,
+   "b": 635.9,
+   "padB": "6px",
+   "padT": "0px",
+   "borderB": "3px",
+   "margin": "0px",
+   "flex": "0 1 auto",
+   "overflow": "visible",
+   "display": "block"
+  },
+  "foot": {
+   "y": 529.4,
+   "h": 100.7,
+   "b": 630.1,
+   "padB": "16px",
+   "padT": "6px",
+   "borderB": "0px",
+   "margin": "0px",
+   "flex": "0 0 auto",
+   "overflow": "visible",
+   "display": "flex"
+  },
+  "kids": [
+   {
+    "cls": "dayhd",
+    "y": 33,
+    "h": 61.2,
+    "b": 94.2,
+    "padB": "8px",
+    "padT": "10px",
+    "borderB": "2px",
+    "margin": "0px 4px 10px",
+    "flex": "0 0 auto",
+    "overflow": "visible",
+    "display": "flex"
+   },
+   {
+    "cls": "daygrid",
+    "y": 100.7,
+    "h": 113.3,
+    "b": 214,
+    "padB": "0px",
+    "padT": "0px",
+    "borderB": "0px",
+    "margin": "0px",
+    "flex": "0 0 auto",
+    "overflow": "visible",
+    "display": "grid"
+   },
+   {
+    "cls": "daybody",
+    "y": 214,
+    "h": 315.4,
+    "b": 529.4,
+    "padB": "0px",
+    "padT": "0px",
+    "borderB": "0px",
+    "margin": "0px",
+    "flex": "1 1 auto",
+    "overflow": "auto",
+    "display": "block"
+   },
+   {
+    "cls": "dayfoot",
+    "y": 529.4,
+    "h": 100.7,
+    "b": 630.1,
+    "padB": "16px",
+    "padT": "6px",
+    "borderB": "0px",
+    "margin": "0px",
+    "flex": "0 0 auto",
+    "overflow": "visible",
+    "display": "flex"
+   }
+  ],
+  "parentOfFoot": "daybox card",
+  "boxScroll": [
+   923,
+   923
+  ]
+ },
+ "375-inject": {
+  "box": {
+   "y": 36.3,
+   "h": 594.4,
+   "b": 630.7,
+   "padB": "6px",
+   "padT": "0px",
+   "borderB": "3px",
+   "margin": "0px",
+   "flex": "0 1 auto",
+   "overflow": "visible",
+   "display": "block"
+  },
+  "foot": {
+   "y": 534.6,
+   "h": 90.2,
+   "b": 624.9,
+   "padB": "0px",
+   "padT": "6px",
+   "borderB": "0px",
+   "margin": "0px",
+   "flex": "0 0 auto",
+   "overflow": "visible",
+   "display": "flex"
+  },
+  "kids": [
+   {
+    "cls": "dayhd",
+    "y": 38.2,
+    "h": 61.2,
+    "b": 99.4,
+    "padB": "8px",
+    "padT": "10px",
+    "borderB": "2px",
+    "margin": "0px 4px 10px",
+    "flex": "0 0 auto",
+    "overflow": "visible",
+    "display": "flex"
+   },
+   {
+    "cls": "daygrid",
+    "y": 105.9,
+    "h": 113.3,
+    "b": 219.2,
+    "padB": "0px",
+    "padT": "0px",
+    "borderB": "0px",
+    "margin": "0px",
+    "flex": "0 0 auto",
+    "overflow": "visible",
+    "display": "grid"
+   },
+   {
+    "cls": "daybody",
+    "y": 219.2,
+    "h": 315.4,
+    "b": 534.6,
+    "padB": "0px",
+    "padT": "0px",
+    "borderB": "0px",
+    "margin": "0px",
+    "flex": "1 1 auto",
+    "overflow": "auto",
+    "display": "block"
+   },
+   {
+    "cls": "dayfoot",
+    "y": 534.6,
+    "h": 90.2,
+    "b": 624.9,
+    "padB": "0px",
+    "padT": "6px",
+    "borderB": "0px",
+    "margin": "0px",
+    "flex": "0 0 auto",
+    "overflow": "visible",
+    "display": "flex"
+   }
+  ],
+  "parentOfFoot": "daybox card",
+  "boxScroll": [
+   907,
+   907
+  ]
+ }
+}

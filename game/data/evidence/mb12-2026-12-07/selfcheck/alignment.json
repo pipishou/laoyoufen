@@ -1,0 +1,1005 @@
+{
+ "rows": [
+  {
+   "table": "text",
+   "rows": "1173",
+   "what": "全部界面文本",
+   "verdict": "part",
+   "note": "文案分散在 data/*，没有单一大表；数量少于原表但不影响玩法",
+   "modules": [
+    {
+     "path": "src/data/dish-name.ts",
+     "bytes": 5137,
+     "lines": 115,
+     "exports": 9
+    },
+    {
+     "path": "src/data/market.ts",
+     "bytes": 13701,
+     "lines": 266,
+     "exports": 7
+    },
+    {
+     "path": "src/data/talk.ts",
+     "bytes": 30215,
+     "lines": 416,
+     "exports": 7
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "fixevent",
+   "rows": "500",
+   "what": "固定条件事件",
+   "verdict": "part",
+   "note": "本作 40+ 条手写事件，原表 500 条是 26 年长线内容",
+   "modules": [
+    {
+     "path": "src/data/events.ts",
+     "bytes": 33645,
+     "lines": 988,
+     "exports": 7
+    },
+    {
+     "path": "src/data/events-more.ts",
+     "bytes": 31715,
+     "lines": 602,
+     "exports": 1
+    },
+    {
+     "path": "src/sim/events.ts",
+     "bytes": 9280,
+     "lines": 212,
+     "exports": 12
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "talk",
+   "rows": "244",
+   "what": "对白脚本",
+   "verdict": "part",
+   "note": "顾客一句话 + AI 七落点，无长对白",
+   "modules": [
+    {
+     "path": "src/data/talk.ts",
+     "bytes": 30215,
+     "lines": 416,
+     "exports": 7
+    },
+    {
+     "path": "src/data/talk-kinds.ts",
+     "bytes": 3015,
+     "lines": 67,
+     "exports": 5
+    },
+    {
+     "path": "src/sim/talk.ts",
+     "bytes": 4716,
+     "lines": 94,
+     "exports": 4
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "mapchip",
+   "rows": "218",
+   "what": "城镇地图图块",
+   "verdict": "skip",
+   "note": "16×16 小地图纯展示，明确不做可走地图",
+   "modules": [
+    {
+     "path": "src/data/map.ts",
+     "bytes": 3987,
+     "lines": 130,
+     "exports": 12
+    },
+    {
+     "path": "src/sim/map.ts",
+     "bytes": 3666,
+     "lines": 101,
+     "exports": 6
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "casket",
+   "rows": "14×227",
+   "what": "陈设组合大表",
+   "verdict": "part",
+   "note": "槽位 + 组合简化成 96 格，不再是 227 列全组合",
+   "modules": [
+    {
+     "path": "src/data/slots.ts",
+     "bytes": 11891,
+     "lines": 266,
+     "exports": 18
+    },
+    {
+     "path": "src/sim/slots.ts",
+     "bytes": 7905,
+     "lines": 236,
+     "exports": 13
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "enemy_store",
+   "rows": "115",
+   "what": "对手店",
+   "verdict": "part",
+   "note": "8 家对手店（带招牌菜）",
+   "modules": [
+    {
+     "path": "src/data/rivals.ts",
+     "bytes": 13083,
+     "lines": 363,
+     "exports": 14
+    },
+    {
+     "path": "src/sim/rivals.ts",
+     "bytes": 10353,
+     "lines": 285,
+     "exports": 16
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "clerk",
+   "rows": "114",
+   "what": "店员候选",
+   "verdict": "part",
+   "note": "12 名店员",
+   "modules": [
+    {
+     "path": "src/data/staff.ts",
+     "bytes": 5250,
+     "lines": 107,
+     "exports": 14
+    },
+    {
+     "path": "src/sim/staff.ts",
+     "bytes": 14339,
+     "lines": 319,
+     "exports": 18
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "investment",
+   "rows": "111",
+   "what": "街区投资",
+   "verdict": "part",
+   "note": "12 件投资物",
+   "modules": [
+    {
+     "path": "src/data/invest.ts",
+     "bytes": 20935,
+     "lines": 445,
+     "exports": 9
+    },
+    {
+     "path": "src/sim/invest.ts",
+     "bytes": 16815,
+     "lines": 383,
+     "exports": 26
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "balloon",
+   "rows": "102",
+   "what": "气泡对话",
+   "verdict": "skip",
+   "note": "用 toast 提示代替气泡层（移动端 toast 不挡操作）",
+   "modules": [],
+   "all_present": true
+  },
+  {
+   "table": "customer",
+   "rows": "90",
+   "what": "顾客原型",
+   "verdict": "part",
+   "note": "24 类顾客 + 常客分档",
+   "modules": [
+    {
+     "path": "src/data/customers.ts",
+     "bytes": 7478,
+     "lines": 100,
+     "exports": 11
+    },
+    {
+     "path": "src/data/guest-tier.ts",
+     "bytes": 2530,
+     "lines": 81,
+     "exports": 6
+    },
+    {
+     "path": "src/sim/customer.ts",
+     "bytes": 47459,
+     "lines": 947,
+     "exports": 21
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "rally",
+   "rows": "54",
+   "what": "赛事场次",
+   "verdict": "full",
+   "note": "14 场赛事 + 集市场次",
+   "modules": [
+    {
+     "path": "src/data/rally.ts",
+     "bytes": 3660,
+     "lines": 102,
+     "exports": 6
+    },
+    {
+     "path": "src/sim/rally.ts",
+     "bytes": 4935,
+     "lines": 143,
+     "exports": 8
+    },
+    {
+     "path": "src/data/tourneys.ts",
+     "bytes": 10126,
+     "lines": 363,
+     "exports": 10
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "ramen_skill",
+   "rows": "45",
+   "what": "拉面技能",
+   "verdict": "full",
+   "note": "技法树（含 node 消耗与解锁）",
+   "modules": [
+    {
+     "path": "src/data/skill.ts",
+     "bytes": 9354,
+     "lines": 224,
+     "exports": 10
+    },
+    {
+     "path": "src/sim/skill.ts",
+     "bytes": 6558,
+     "lines": 169,
+     "exports": 17
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "itemdata",
+   "rows": "44",
+   "what": "道具",
+   "verdict": "skip",
+   "note": "不做独立道具层，人情三样落在既有系统上",
+   "modules": [
+    {
+     "path": "src/data/favor.ts",
+     "bytes": 4498,
+     "lines": 113,
+     "exports": 10
+    },
+    {
+     "path": "src/sim/favor.ts",
+     "bytes": 5657,
+     "lines": 150,
+     "exports": 11
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "topping",
+   "rows": "44",
+   "what": "浇头",
+   "verdict": "full",
+   "note": "主料 10 + 浇头 35",
+   "modules": [
+    {
+     "path": "src/data/mains.ts",
+     "bytes": 7059,
+     "lines": 233,
+     "exports": 16
+    },
+    {
+     "path": "src/data/sides.ts",
+     "bytes": 9497,
+     "lines": 321,
+     "exports": 18
+    },
+    {
+     "path": "src/sim/mains.ts",
+     "bytes": 2997,
+     "lines": 90,
+     "exports": 10
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "soupmaterial",
+   "rows": "41",
+   "what": "汤料",
+   "verdict": "part",
+   "note": "8 个汤参数滑块，无材料分级",
+   "modules": [
+    {
+     "path": "src/data/soupbase.ts",
+     "bytes": 6582,
+     "lines": 173,
+     "exports": 12
+    },
+    {
+     "path": "src/data/ingredients.ts",
+     "bytes": 19953,
+     "lines": 364,
+     "exports": 11
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "trophy",
+   "rows": "39",
+   "what": "成就",
+   "verdict": "full",
+   "note": "30 条成就",
+   "modules": [
+    {
+     "path": "src/data/trophies.ts",
+     "bytes": 14561,
+     "lines": 422,
+     "exports": 9
+    },
+    {
+     "path": "src/sim/trophies.ts",
+     "bytes": 5457,
+     "lines": 160,
+     "exports": 12
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "topping_combo",
+   "rows": "38",
+   "what": "配料组合",
+   "verdict": "full",
+   "note": "相容 / 相冲矩阵",
+   "modules": [
+    {
+     "path": "src/data/pairing.ts",
+     "bytes": 15972,
+     "lines": 359,
+     "exports": 7
+    },
+    {
+     "path": "src/sim/pairing.ts",
+     "bytes": 4206,
+     "lines": 128,
+     "exports": 14
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "build_combo",
+   "rows": "38",
+   "what": "摆件组合",
+   "verdict": "full",
+   "note": "8 组摆件搭配",
+   "modules": [
+    {
+     "path": "src/data/combo.ts",
+     "bytes": 4532,
+     "lines": 132,
+     "exports": 7
+    },
+    {
+     "path": "src/sim/combo.ts",
+     "bytes": 4043,
+     "lines": 112,
+     "exports": 8
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "storeparts",
+   "rows": "34",
+   "what": "店内构件",
+   "verdict": "part",
+   "note": "与店面风格合并成一套",
+   "modules": [
+    {
+     "path": "src/data/style.ts",
+     "bytes": 6924,
+     "lines": 150,
+     "exports": 10
+    },
+    {
+     "path": "src/sim/style.ts",
+     "bytes": 4350,
+     "lines": 116,
+     "exports": 12
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "store_data",
+   "rows": "30",
+   "what": "店铺种类",
+   "verdict": "full",
+   "note": "主店 4 档扩建 + 四种分店",
+   "modules": [
+    {
+     "path": "src/data/branches.ts",
+     "bytes": 4988,
+     "lines": 145,
+     "exports": 13
+    },
+    {
+     "path": "src/sim/branches.ts",
+     "bytes": 9447,
+     "lines": 258,
+     "exports": 16
+    },
+    {
+     "path": "src/data/expansion.ts",
+     "bytes": 3328,
+     "lines": 97,
+     "exports": 5
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "soupaffinity",
+   "rows": "28",
+   "what": "汤底协同",
+   "verdict": "full",
+   "note": "四轴风味 + 协同/冲撞",
+   "modules": [
+    {
+     "path": "src/data/flavor.ts",
+     "bytes": 10330,
+     "lines": 238,
+     "exports": 8
+    },
+    {
+     "path": "src/sim/flavor.ts",
+     "bytes": 5151,
+     "lines": 137,
+     "exports": 14
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "economy",
+   "rows": "26",
+   "what": "经济事件",
+   "verdict": "part",
+   "note": "钱包升降并进事件系统，无独立经济层",
+   "modules": [
+    {
+     "path": "src/data/events.ts",
+     "bytes": 33645,
+     "lines": 988,
+     "exports": 7
+    },
+    {
+     "path": "src/data/money.ts",
+     "bytes": 5334,
+     "lines": 159,
+     "exports": 7
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "storeequip",
+   "rows": "24",
+   "what": "店内设施",
+   "verdict": "full",
+   "note": "12 件设施 + 设备档",
+   "modules": [
+    {
+     "path": "src/data/gear.ts",
+     "bytes": 8242,
+     "lines": 246,
+     "exports": 13
+    },
+    {
+     "path": "src/data/equipment.ts",
+     "bytes": 5684,
+     "lines": 132,
+     "exports": 15
+    },
+    {
+     "path": "src/sim/equipment.ts",
+     "bytes": 8283,
+     "lines": 187,
+     "exports": 14
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "news",
+   "rows": "24",
+   "what": "报纸",
+   "verdict": "full",
+   "note": "把教学伪装成简讯",
+   "modules": [
+    {
+     "path": "src/data/news.ts",
+     "bytes": 4563,
+     "lines": 67,
+     "exports": 7
+    },
+    {
+     "path": "src/sim/news.ts",
+     "bytes": 4919,
+     "lines": 134,
+     "exports": 9
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "instant_soup",
+   "rows": "22",
+   "what": "速食汤",
+   "verdict": "full",
+   "note": "并入袋装线",
+   "modules": [
+    {
+     "path": "src/data/pack.ts",
+     "bytes": 5743,
+     "lines": 146,
+     "exports": 7
+    },
+    {
+     "path": "src/sim/pack.ts",
+     "bytes": 5338,
+     "lines": 145,
+     "exports": 15
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "clerk_skill",
+   "rows": "21",
+   "what": "店员技能",
+   "verdict": "full",
+   "note": "店员成长树",
+   "modules": [
+    {
+     "path": "src/data/staff-skill.ts",
+     "bytes": 13090,
+     "lines": 384,
+     "exports": 20
+    },
+    {
+     "path": "src/sim/staff-grow.ts",
+     "bytes": 6923,
+     "lines": 206,
+     "exports": 14
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "instant_noodles",
+   "rows": "20",
+   "what": "袋装面",
+   "verdict": "full",
+   "note": "袋装线 + 零售渠道",
+   "modules": [
+    {
+     "path": "src/data/pack.ts",
+     "bytes": 5743,
+     "lines": 146,
+     "exports": 7
+    },
+    {
+     "path": "src/sim/retail.ts",
+     "bytes": 7579,
+     "lines": 212,
+     "exports": 20
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "ev_message",
+   "rows": "20",
+   "what": "事件播报",
+   "verdict": "part",
+   "note": "播报走 toast，模板不如原表多",
+   "modules": [
+    {
+     "path": "src/data/events.ts",
+     "bytes": 33645,
+     "lines": 988,
+     "exports": 7
+    },
+    {
+     "path": "src/ui/hud.ts",
+     "bytes": 69694,
+     "lines": 1343,
+     "exports": 7
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "noodlesmaterial",
+   "rows": "14",
+   "what": "面粉/碱水",
+   "verdict": "part",
+   "note": "七种粉型，无材料分级",
+   "modules": [
+    {
+     "path": "src/data/noodles.ts",
+     "bytes": 3786,
+     "lines": 120,
+     "exports": 9
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "rank",
+   "rows": "17",
+   "what": "升级奖励线",
+   "verdict": "full",
+   "note": "11 段奖励",
+   "modules": [
+    {
+     "path": "src/data/perk.ts",
+     "bytes": 9730,
+     "lines": 273,
+     "exports": 14
+    },
+    {
+     "path": "src/data/unlocks.ts",
+     "bytes": 7183,
+     "lines": 171,
+     "exports": 4
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "region",
+   "rows": "7",
+   "what": "区域",
+   "verdict": "part",
+   "note": "12 区县（更多）但不可走",
+   "modules": [
+    {
+     "path": "src/data/nanning.ts",
+     "bytes": 9865,
+     "lines": 204,
+     "exports": 18
+    },
+    {
+     "path": "src/data/streets.ts",
+     "bytes": 6553,
+     "lines": 193,
+     "exports": 8
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "hidearea",
+   "rows": "14",
+   "what": "隐藏区",
+   "verdict": "skip",
+   "note": "不做可走地图 ⇒ 无隐藏区",
+   "modules": [],
+   "all_present": true
+  },
+  {
+   "table": "grade_review",
+   "rows": "11",
+   "what": "评段",
+   "verdict": "full",
+   "note": "11 级评定（费用/门槛/奖励）",
+   "modules": [
+    {
+     "path": "src/sim/grade.ts",
+     "bytes": 7530,
+     "lines": 138,
+     "exports": 8
+    },
+    {
+     "path": "src/data/grades.ts",
+     "bytes": 6215,
+     "lines": 148,
+     "exports": 12
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "finishskill",
+   "rows": "11",
+   "what": "收尾技能",
+   "verdict": "full",
+   "note": "并入技法树",
+   "modules": [
+    {
+     "path": "src/data/skill.ts",
+     "bytes": 9354,
+     "lines": 224,
+     "exports": 10
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "boiltime",
+   "rows": "9",
+   "what": "煮制时间系数",
+   "verdict": "full",
+   "note": "粉型 × 工序时间",
+   "modules": [
+    {
+     "path": "src/sim/noodles.ts",
+     "bytes": 5163,
+     "lines": 166,
+     "exports": 16
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "topics",
+   "rows": "9",
+   "what": "提示词条",
+   "verdict": "full",
+   "note": "手册 + 手记",
+   "modules": [
+    {
+     "path": "src/data/manual.ts",
+     "bytes": 10106,
+     "lines": 188,
+     "exports": 6
+    },
+    {
+     "path": "src/data/notebook.ts",
+     "bytes": 8006,
+     "lines": 172,
+     "exports": 9
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "ramencalc",
+   "rows": "8",
+   "what": "配方公式",
+   "verdict": "full",
+   "note": "味/鲜/汤/韧 四轴打分",
+   "modules": [
+    {
+     "path": "src/data/ramen-calc.ts",
+     "bytes": 3037,
+     "lines": 126,
+     "exports": 3
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "storepattern",
+   "rows": "6",
+   "what": "店面风格",
+   "verdict": "full",
+   "note": "并入 style",
+   "modules": [
+    {
+     "path": "src/data/style.ts",
+     "bytes": 6924,
+     "lines": 150,
+     "exports": 10
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "bowl",
+   "rows": "5",
+   "what": "碗/器皿",
+   "verdict": "full",
+   "note": "各 boost 一轴",
+   "modules": [
+    {
+     "path": "src/data/bowl.ts",
+     "bytes": 8916,
+     "lines": 202,
+     "exports": 9
+    },
+    {
+     "path": "src/sim/bowl.ts",
+     "bytes": 4416,
+     "lines": 138,
+     "exports": 13
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "custom",
+   "rows": "4×5",
+   "what": "研究改良",
+   "verdict": "full",
+   "note": "四类 × 五级",
+   "modules": [
+    {
+     "path": "src/data/custom.ts",
+     "bytes": 7679,
+     "lines": 187,
+     "exports": 14
+    },
+    {
+     "path": "src/sim/custom.ts",
+     "bytes": 6846,
+     "lines": 173,
+     "exports": 10
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "eat_comment",
+   "rows": "4×9",
+   "what": "吃完评语",
+   "verdict": "part",
+   "note": "五档评语，少于 4×9",
+   "modules": [
+    {
+     "path": "src/data/talk.ts",
+     "bytes": 30215,
+     "lines": 416,
+     "exports": 7
+    },
+    {
+     "path": "src/data/dish-name.ts",
+     "bytes": 5137,
+     "lines": 115,
+     "exports": 9
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "compatibility",
+   "rows": "12",
+   "what": "兼容矩阵",
+   "verdict": "full",
+   "note": "并入 flavor 的相冲表",
+   "modules": [
+    {
+     "path": "src/data/flavor.ts",
+     "bytes": 10330,
+     "lines": 238,
+     "exports": 8
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "contest",
+   "rows": "3",
+   "what": "赛事评分",
+   "verdict": "full",
+   "note": "三种评分口径",
+   "modules": [
+    {
+     "path": "src/data/contest.ts",
+     "bytes": 7474,
+     "lines": 150,
+     "exports": 12
+    },
+    {
+     "path": "src/sim/contest.ts",
+     "bytes": 8017,
+     "lines": 220,
+     "exports": 9
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "softkey",
+   "rows": "63",
+   "what": "软键",
+   "verdict": "part",
+   "note": "键位不同（触屏 + 键盘），不是抄软键盘",
+   "modules": [
+    {
+     "path": "src/ui/setup.css",
+     "bytes": 7233,
+     "lines": 271,
+     "exports": 0
+    },
+    {
+     "path": "src/ui/hud.ts",
+     "bytes": 69694,
+     "lines": 1343,
+     "exports": 7
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "help",
+   "rows": "1",
+   "what": "帮助文字",
+   "verdict": "full",
+   "note": "手册 + 五步引导",
+   "modules": [
+    {
+     "path": "src/data/manual.ts",
+     "bytes": 10106,
+     "lines": 188,
+     "exports": 6
+    },
+    {
+     "path": "src/ui/guide.ts",
+     "bytes": 8935,
+     "lines": 289,
+     "exports": 3
+    }
+   ],
+   "all_present": true
+  },
+  {
+   "table": "master",
+   "rows": "0",
+   "what": "空表",
+   "verdict": "skip",
+   "note": "原表为空，无需对应",
+   "modules": [],
+   "all_present": true
+  },
+  {
+   "table": "review",
+   "rows": "0",
+   "what": "空表",
+   "verdict": "skip",
+   "note": "原表为空，无需对应",
+   "modules": [],
+   "all_present": true
+  }
+ ],
+ "missing_modules": [],
+ "counts": {
+  "full": 25,
+  "part": 16,
+  "skip": 6,
+  "none": 0
+ }
+}

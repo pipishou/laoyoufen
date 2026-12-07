@@ -1,0 +1,54 @@
+{
+ "viewport": "1440x900",
+ "touch": false,
+ "views": {
+  "guide": {
+   "view": "guide",
+   "total": 37,
+   "raw": 37,
+   "bad": 0,
+   "sample": []
+  },
+  "hud": {
+   "view": "hud",
+   "total": 34,
+   "raw": 34,
+   "bad": 0,
+   "sample": []
+  },
+  "prefs": {
+   "view": "prefs",
+   "total": 44,
+   "raw": 226,
+   "bad": 0,
+   "sample": []
+  },
+  "shop": {
+   "view": "shop",
+   "total": 81,
+   "raw": 439,
+   "bad": 0,
+   "sample": []
+  },
+  "recipe": {
+   "view": "recipe",
+   "total": 83,
+   "raw": 495,
+   "bad": 0,
+   "sample": []
+  },
+  "dayreport": {
+   "view": "dayreport",
+   "total": 82,
+   "raw": 290,
+   "synthetic": false,
+   "bad": 0,
+   "sample": []
+  }
+ },
+ "scope": {
+  "shadowHosts": 0,
+  "iframes": 0
+ },
+ "dayreport_real": true
+}

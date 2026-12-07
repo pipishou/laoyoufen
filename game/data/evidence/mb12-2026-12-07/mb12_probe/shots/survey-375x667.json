@@ -1,0 +1,24 @@
+{
+ "viewport": "375x667",
+ "touch": true,
+ "views": {
+  "guide": {
+   "view": "guide",
+   "total": 24,
+   "raw": 24,
+   "bad": 0,
+   "sample": []
+  },
+  "shop": {
+   "view": "shop",
+   "total": 59,
+   "raw": 293,
+   "bad": 0,
+   "sample": []
+  }
+ },
+ "scope": {
+  "shadowHosts": 0,
+  "iframes": 0
+ }
+}

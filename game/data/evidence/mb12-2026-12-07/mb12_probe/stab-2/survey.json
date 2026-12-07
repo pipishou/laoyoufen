@@ -1,0 +1,51 @@
+{
+ "url": "http://localhost:4246/",
+ "tag": "stab-2",
+ "views": [
+  "shop",
+  "recipe"
+ ],
+ "floors": {
+  "touch": [
+   43.5,
+   27.5
+  ],
+  "fine": [
+   23.5,
+   23.5
+  ]
+ },
+ "viewports": {
+  "320x640": {
+   "viewport": "320x640",
+   "touch": true,
+   "views": {
+    "shop": {
+     "view": "shop",
+     "total": 51,
+     "raw": 298,
+     "bad": 0,
+     "sample": []
+    },
+    "recipe": {
+     "view": "recipe",
+     "total": 79,
+     "raw": 323,
+     "bad": 0,
+     "sample": []
+    }
+   },
+   "scope": {
+    "shadowHosts": 0,
+    "iframes": 0
+   }
+  }
+ },
+ "startedAt": "2026-12-07T17:57:42",
+ "ok": true,
+ "fails": [],
+ "dayreport_synthetic": [],
+ "consoleErrors": [],
+ "scope_bad": [],
+ "scope_note": "普查范围：主文档（含打开中的 .modal / .pane / .prefbox / .daybox），不含 Shadow DOM 与 iframe；两者必须为 0，否则 exit 5。"
+}

@@ -1,0 +1,17 @@
+{
+ "viewport": "320x640",
+ "touch": true,
+ "views": {
+  "hud": {
+   "view": "hud",
+   "total": 23,
+   "raw": 23,
+   "bad": 0,
+   "sample": []
+  }
+ },
+ "scope": {
+  "shadowHosts": 0,
+  "iframes": 0
+ }
+}

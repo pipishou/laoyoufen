@@ -1783,13 +1783,12 @@ button.pill[disabled] {
 .daybox {
   width: 420px;
   max-width: calc(100% - 16px);
-  max-height: calc(100% - 16px);
-  display: flex;
-  flex-direction: column;
-  background: var(--paper);
-  border: 3px solid var(--ink);
   box-shadow: 6px 6px 0 rgba(36, 28, 20, 0.5);
-  padding: 0 0 12px;
+  /* 批 MB12′（解 P807）：底内边距从 12 收到 6 —— 那 12px 原本是「脚注的呼吸位」，
+     但脚注自己在 `.dayfoot` 里没有下内边距，实测 393/375/320 三档脚注底分别
+     溢出内容底 4.8 / 5.2 / 6.6 px（真机上就是贴着 3px 深边框，2× 缩略图像被划一道线）。
+     呼吸位改由 `.dayfoot` 的下内边距承担，卡片这边只留 6px 收口。 */
+  padding: 0 0 6px;
 }
 
 .dayhd {
@@ -1939,7 +1938,11 @@ button.pill[disabled] {
   align-items: center;
   justify-content: space-between;
   gap: 4px 10px;
-  padding: 6px 14px 0;
+  /* 批 MB12′（解 P807）：下内边距 0 → 12。填的是 P807 量出来的那道缺口：
+     脚注最后一行原来压在卡片 3px 深边框上（溢出内容底 4.8–6.6 px）。
+     12px 加卡片那 6px 之后，脚注底距卡片外底 18px、距边框内沿 15px，
+     2× 缩略图也不会再看着像被划线。判据见 `tools/gate/mb12_probe.py` 的 `p807_*`。 */
+  padding: 6px 14px 12px;
 }
 
 .dayfoot .dhint {
@@ -2022,7 +2025,10 @@ button.pill[disabled] {
 @media (max-width: 420px) {
   .dayfoot {
     gap: 4px 6px;
-    padding: 6px 10px 0;
+    /* 批 MB12′（解 P807）：这里原来写 `padding: 6px 10px 0` —— 一条窄屏覆盖把基样式的
+       下内边距又打回 0，脚注仍贴着卡片边框（实测溢出内容底 2.9–4.0 px）。
+       窄屏只该收左右与缝，不该把底边余量收掉。 */
+    padding: 6px 10px 16px;
   }
 
   /* `.dslots` 基样式给的是 10px 左间距（舞台像素）。320 档换算成 5.6 屏幕像素，
