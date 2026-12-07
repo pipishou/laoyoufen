@@ -1,0 +1,55 @@
+{
+ "viewport": "375x667",
+ "touch": true,
+ "views": {
+  "shop": {
+   "view": "shop",
+   "total": 317,
+   "bad": 17,
+   "sample": [
+    {
+     "cls": "",
+     "act": "buildexpand",
+     "w": 62,
+     "h": 23.4,
+     "text": "¥12,000"
+    },
+    {
+     "cls": "",
+     "act": "buystyle",
+     "w": 41,
+     "h": 23.4,
+     "text": "¥400"
+    },
+    {
+     "cls": "",
+     "act": "buystyle",
+     "w": 41,
+     "h": 23.4,
+     "text": "¥900"
+    },
+    {
+     "cls": "pickbtn",
+     "act": "buyinvest",
+     "w": 44,
+     "h": 23.4,
+     "text": "¥50"
+    },
+    {
+     "cls": "pickbtn",
+     "act": "buyinvest",
+     "w": 44,
+     "h": 23.4,
+     "text": "¥120"
+    },
+    {
+     "cls": "pickbtn",
+     "act": "buyinvest",
+     "w": 44,
+     "h": 23.4,
+     "text": "¥400"
+    }
+   ]
+  }
+ }
+}

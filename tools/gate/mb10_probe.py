@@ -29,9 +29,12 @@ RESP = os.path.join(GAME, "src", "ui", "hud.responsive.css")
 BALANCE = os.path.join(GAME, "src", "data", "balance.ts")
 MARKET = os.path.join(GAME, "src", "sim", "market.ts")
 
+# 批 MB11′（P802）：地板 / 采集 / 去重只从 tap_floor 取，这里不再各写一份。
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tap_floor import COLLECT, FINE_FLOOR, SCROLLER, TOUCH_FLOOR, strip_comments  # noqa: E402
+from tap_floor import violations as _violations  # noqa: E402
+
 OK, FAIL, DETAIL = [], [], {}
-TOUCH_FLOOR = (44.0, 28.0)
-FINE_FLOOR = (24.0, 24.0)
 
 
 def check(name, fn):
@@ -56,11 +59,6 @@ def read(path):
     return io.open(path, encoding="utf-8", newline="").read().replace("\r\n", "\n")
 
 
-def strip_comments(src):
-    src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
-    return re.sub(r"(?<!:)//[^\n]*", "", src)
-
-
 def run_vitest(rel):
     p = subprocess.run(
         ["npx.cmd", "vitest", "run", "--no-file-parallelism", rel],
@@ -72,40 +70,6 @@ def run_vitest(rel):
 
 
 # ---------- 页面侧脚本 ----------
-
-COLLECT = r"""
-() => {
-  const TAGS = new Set(['button','a','input','select','textarea']);
-  const sel = 'button, [role="button"], a[href], input[type="range"], input[type="checkbox"], [data-act], [data-tab], [data-pref], [data-mact]';
-  const out = [];
-  for (const el of document.querySelectorAll(sel)) {
-    const r = el.getBoundingClientRect();
-    if (r.width < 1 || r.height < 1) continue;
-    const cs = getComputedStyle(el);
-    if (cs.visibility === 'hidden' || cs.display === 'none' || cs.opacity === '0') continue;
-    if (el.closest('[hidden]')) continue;
-    if (!(r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth)) continue;
-    const act = el.getAttribute('data-act') || el.getAttribute('data-tab') || el.getAttribute('data-pref') || el.getAttribute('data-mact') || '';
-    if (!TAGS.has(el.tagName.toLowerCase()) && !act) continue;
-    out.push({ cls: (el.className && el.className.toString ? el.className.toString() : '').split(/\s+/).slice(0,2).join('.'),
-               act, w: Math.round(r.width*10)/10, h: Math.round(r.height*10)/10,
-               text: (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,16) });
-  }
-  return out;
-}
-"""
-
-SCROLLER = r"""
-() => {
-  const cands = Array.from(document.querySelectorAll('.modalbody, .pane:not([hidden]), .prefbody, .body, .rgrid'));
-  const box = cands.map(el => ({ el, r: el.getBoundingClientRect() }))
-    .filter(o => o.r.height > 40 && o.el.scrollHeight > o.el.clientHeight + 4)
-    .sort((a, b) => b.r.height - a.r.height)[0];
-  if (!box) return null;
-  box.el.scrollTop += Math.max(140, (box.el.scrollHeight - box.el.clientHeight) / 5);
-  return box.el.scrollTop;
-}
-"""
 
 DOCK = r"""
 () => {
@@ -169,16 +133,8 @@ def collect_views(pg):
 
 
 def violations(rows, floor):
-    hmin, wmin = floor
-    bad = [r for r in rows if r["h"] < hmin - 0.01 or r["w"] < wmin - 0.01]
-    uniq, seen = [], set()
-    for r in bad:
-        k = (r["cls"], r["act"], r["text"], r["w"], r["h"])
-        if k in seen:
-            continue
-        seen.add(k)
-        uniq.append(r)
-    return uniq
+    """去重口径在 tap_floor，这里只保留调用点（批 MB11′ P802）。"""
+    return _violations(rows, floor)
 
 
 def survey(browser, w, h, touch, inject=None):

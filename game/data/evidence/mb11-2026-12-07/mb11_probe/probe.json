@@ -1,0 +1,198 @@
+{
+ "url": "http://localhost:4246/",
+ "ok": [
+  "a_floor_single_def",
+  "a_mb10_imports",
+  "a_survey_imports",
+  "a_dayreport_real",
+  "a_views_six",
+  "b_mb11_tests",
+  "c_survey_375",
+  "c_dayreport_375",
+  "c_survey_320",
+  "c_dayreport_320",
+  "c_survey_1440",
+  "c_dayreport_1440",
+  "d_floor_injected",
+  "d_dayreport_missing",
+  "e_econ_untouched",
+  "f_no_pageerror"
+ ],
+ "fail": [],
+ "detail": {
+  "a_floor_single_def": "tap_floor 定义了 · 别处另定义 0 个",
+  "a_mb10_imports": "mb10_probe 走 tap_floor（无本地常量）",
+  "a_survey_imports": "tap_survey 走 tap_floor",
+  "a_dayreport_real": "命中 4/4",
+  "a_views_six": "['guide', 'hud', 'prefs', 'shop', 'recipe', 'dayreport']",
+  "b_mb11_tests": "8 passed",
+  "c_survey_375": "触屏最常用档 · 6 屏 859 枚 · 不达标 0",
+  "c_dayreport_375": "185 行 · real=True · synthetic=False",
+  "c_survey_320": "最窄档 · 6 屏 821 枚 · 不达标 0",
+  "c_dayreport_320": "181 行 · real=True · synthetic=False",
+  "c_survey_1440": "鼠标档 · 6 屏 1521 枚 · 不达标 0",
+  "c_dayreport_1440": "290 行 · real=True · synthetic=False",
+  "d_floor_injected": "注入后店铺屏不达标 17 条（exit 2，应 ≥8 / 2）",
+  "d_dayreport_missing": "不开门 ⇒ synthetic=True · exit 3（应 True / 3）",
+  "e_econ_untouched": "queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35",
+  "f_no_pageerror": "0 条"
+ },
+ "readings": {
+  "survey-375": {
+   "exit": 0,
+   "viewports": {
+    "375x667": {
+     "viewport": "375x667",
+     "touch": true,
+     "views": {
+      "guide": {
+       "view": "guide",
+       "total": 24,
+       "bad": 0,
+       "sample": []
+      },
+      "hud": {
+       "view": "hud",
+       "total": 21,
+       "bad": 0,
+       "sample": []
+      },
+      "prefs": {
+       "view": "prefs",
+       "total": 31,
+       "bad": 0,
+       "sample": []
+      },
+      "shop": {
+       "view": "shop",
+       "total": 293,
+       "bad": 0,
+       "sample": []
+      },
+      "recipe": {
+       "view": "recipe",
+       "total": 305,
+       "bad": 0,
+       "sample": []
+      },
+      "dayreport": {
+       "view": "dayreport",
+       "total": 185,
+       "synthetic": false,
+       "bad": 0,
+       "sample": []
+      }
+     },
+     "dayreport_real": true
+    }
+   }
+  },
+  "survey-320": {
+   "exit": 0,
+   "viewports": {
+    "320x640": {
+     "viewport": "320x640",
+     "touch": true,
+     "views": {
+      "guide": {
+       "view": "guide",
+       "total": 23,
+       "bad": 0,
+       "sample": []
+      },
+      "hud": {
+       "view": "hud",
+       "total": 20,
+       "bad": 0,
+       "sample": []
+      },
+      "prefs": {
+       "view": "prefs",
+       "total": 30,
+       "bad": 0,
+       "sample": []
+      },
+      "shop": {
+       "view": "shop",
+       "total": 271,
+       "bad": 0,
+       "sample": []
+      },
+      "recipe": {
+       "view": "recipe",
+       "total": 296,
+       "bad": 0,
+       "sample": []
+      },
+      "dayreport": {
+       "view": "dayreport",
+       "total": 181,
+       "synthetic": false,
+       "bad": 0,
+       "sample": []
+      }
+     },
+     "dayreport_real": true
+    }
+   }
+  },
+  "survey-1440": {
+   "exit": 0,
+   "viewports": {
+    "1440x900": {
+     "viewport": "1440x900",
+     "touch": false,
+     "views": {
+      "guide": {
+       "view": "guide",
+       "total": 37,
+       "bad": 0,
+       "sample": []
+      },
+      "hud": {
+       "view": "hud",
+       "total": 34,
+       "bad": 0,
+       "sample": []
+      },
+      "prefs": {
+       "view": "prefs",
+       "total": 226,
+       "bad": 0,
+       "sample": []
+      },
+      "shop": {
+       "view": "shop",
+       "total": 439,
+       "bad": 0,
+       "sample": []
+      },
+      "recipe": {
+       "view": "recipe",
+       "total": 495,
+       "bad": 0,
+       "sample": []
+      },
+      "dayreport": {
+       "view": "dayreport",
+       "total": 290,
+       "synthetic": false,
+       "bad": 0,
+       "sample": []
+      }
+     },
+     "dayreport_real": true
+    }
+   }
+  },
+  "inject-shop": {
+   "exit": 2,
+   "bad": 17
+  },
+  "no-speed": {
+   "exit": 3,
+   "synthetic": true,
+   "total": 25
+  }
+ }
+}

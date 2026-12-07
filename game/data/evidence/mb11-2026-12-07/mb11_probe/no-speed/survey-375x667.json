@@ -1,0 +1,15 @@
+{
+ "viewport": "375x667",
+ "touch": true,
+ "views": {
+  "dayreport": {
+   "view": "dayreport",
+   "total": 25,
+   "synthetic": true,
+   "bad": 0,
+   "sample": []
+  }
+ },
+ "dayreport_note": "关掉了开门（--no-speed）",
+ "dayreport_real": false
+}

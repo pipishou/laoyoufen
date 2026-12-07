@@ -1,0 +1,73 @@
+{
+ "url": "http://localhost:4246/",
+ "tag": "survey-1440",
+ "views": [
+  "guide",
+  "hud",
+  "prefs",
+  "shop",
+  "recipe",
+  "dayreport"
+ ],
+ "floors": {
+  "touch": [
+   43.5,
+   27.5
+  ],
+  "fine": [
+   23.5,
+   23.5
+  ]
+ },
+ "viewports": {
+  "1440x900": {
+   "viewport": "1440x900",
+   "touch": false,
+   "views": {
+    "guide": {
+     "view": "guide",
+     "total": 37,
+     "bad": 0,
+     "sample": []
+    },
+    "hud": {
+     "view": "hud",
+     "total": 34,
+     "bad": 0,
+     "sample": []
+    },
+    "prefs": {
+     "view": "prefs",
+     "total": 226,
+     "bad": 0,
+     "sample": []
+    },
+    "shop": {
+     "view": "shop",
+     "total": 439,
+     "bad": 0,
+     "sample": []
+    },
+    "recipe": {
+     "view": "recipe",
+     "total": 495,
+     "bad": 0,
+     "sample": []
+    },
+    "dayreport": {
+     "view": "dayreport",
+     "total": 290,
+     "synthetic": false,
+     "bad": 0,
+     "sample": []
+    }
+   },
+   "dayreport_real": true
+  }
+ },
+ "startedAt": "2026-12-07T16:00:07",
+ "ok": true,
+ "fails": [],
+ "dayreport_synthetic": [],
+ "consoleErrors": []
+}
