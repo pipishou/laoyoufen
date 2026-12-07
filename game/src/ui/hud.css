@@ -3185,3 +3185,65 @@ html.prefs-lean .prefmodal .prefnote-more {
     line-height: 1.35;
   }
 }
+
+/* ===== 批 MB10′（P788）：面板里的触摸地板 =====
+   病根：`.pickbtn` 在 CSS 里**根本没有规则**（普查 393 档 20.7×24.6 屏幕 px，全靠浏览器默认样式），
+   而 `.pbtn` / `.dpick` / `.qb` / `.chip` / `.spd` 只有内边距推算的高度（24.6–41）。
+   地板变量在 `hud.responsive.css` 里：`--tap-floor: max(44px, var(--tap-min))`，
+   竖屏舞台缩到 0.68 时 `--tap-min` 会算出 64.7 CSS px，正好还原成 44 屏幕像素。
+
+   这里**追加**而不是改原规则：同特异性、后写的赢，只覆盖尺寸与内边距，
+   原来的配色/布局一律不动。桌面（scale 1）也一并按 44 走 —— 比 WCAG 2.5.8 的 24 更严，
+   不做「两套数字」，免得以后又分叉。 */
+.pane .pickbtn,
+.pane .pbtn,
+.pane .dpick,
+.pane .qb,
+.pane .grades .mbtn,
+.pane button,
+.modalhd button,
+.prefbox button {
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+}
+
+.pane .pickbtn,
+.modalhd .mclose,
+.pane .macts .mact {
+  min-width: var(--tap-floor, max(44px, var(--tap-min)));
+}
+
+/* `.pickbtn` 之前没有任何样式（浏览器默认按钮），这里给它一套和 `.pbtn` 同族的壳 */
+.pickbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: var(--t-0);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--cream);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pickbtn:hover {
+  border-color: var(--gold);
+}
+
+.pickbtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pickbtn.ghost {
+  background: transparent;
+}
+
+/* `.qb`（份量档）是 span，不在 `.pane button` 里，单独补 */
+.pane .qb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+}

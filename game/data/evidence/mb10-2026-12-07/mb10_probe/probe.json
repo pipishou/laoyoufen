@@ -1,0 +1,637 @@
+{
+ "url": "http://localhost:4248/",
+ "ok": [
+  "a_pickbtn_rule",
+  "a_floor_list",
+  "a_single_def",
+  "a_dock_no_bare",
+  "a_dock_reachable_note",
+  "b_mb10_tests",
+  "c_phone_floor",
+  "c_fine_floor",
+  "c_dock_docked",
+  "c_dock_strip",
+  "d_floor_collapse",
+  "d_net_removed",
+  "d_dock_collapse",
+  "e_econ_untouched",
+  "f_no_pageerror"
+ ],
+ "fail": [],
+ "detail": {
+  "a_pickbtn_rule": "`.pickbtn` 原来一条规则都没有，现在有壳",
+  "a_floor_list": "地板名单命中 3/3",
+  "a_single_def": "定义 1 处",
+  "a_dock_no_bare": "裸 44px 0 处 · 吃变量 13 处",
+  "a_dock_reachable_note": "细指针下 dock 按设计不出现（判据要按这个写）",
+  "b_mb10_tests": "7 passed",
+  "c_phone_floor": "393x852 561/0 · 375x667 511/0 · 320x640 475/0",
+  "c_fine_floor": "802/0",
+  "c_dock_docked": "mode=docked · 35 枚 · 不达标 0",
+  "c_dock_strip": "mode=strip · 35 枚 · 不达标 0",
+  "d_floor_collapse": "注入 --tap-floor:0 ⇒ 不达标 43 条（应 ≥8）",
+  "d_net_removed": "摘掉兜底规则 ⇒ 不达标 23 条（应 ≥8）",
+  "d_dock_collapse": "摘掉 dock 地板 ⇒ 不达标 29 枚（应 ≥3）",
+  "e_econ_untouched": "queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35",
+  "f_no_pageerror": "0 条"
+ },
+ "readings": {
+  "393x852": {
+   "total": 561,
+   "bad": 0,
+   "sample": [],
+   "errs": []
+  },
+  "375x667": {
+   "total": 511,
+   "bad": 0,
+   "sample": [],
+   "errs": []
+  },
+  "320x640": {
+   "total": 475,
+   "bad": 0,
+   "sample": [],
+   "errs": []
+  },
+  "1440x900": {
+   "total": 802,
+   "bad": 0,
+   "sample": [],
+   "errs": []
+  },
+  "dock-768x1024": {
+   "present": true,
+   "mode": "docked",
+   "display": "flex",
+   "btns": [
+    {
+     "cls": "pd-toggle",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "pill prep",
+     "w": 558,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "prefsbtn",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "audio",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "spd on",
+     "w": 183.5,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "spd",
+     "w": 183.5,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "spd",
+     "w": 183.5,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "spd",
+     "w": 183.5,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 71,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 71,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 71,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 71,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 71,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 71,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 71,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 71,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 71,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "chip",
+     "w": 58.7,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "58.6667px"
+    },
+    {
+     "cls": "btn",
+     "w": 122,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "0px"
+    },
+    {
+     "cls": "btn",
+     "w": 122,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "0px"
+    },
+    {
+     "cls": "btn",
+     "w": 122,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "0px"
+    },
+    {
+     "cls": "btn",
+     "w": 122,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "0px"
+    },
+    {
+     "cls": "btn",
+     "w": 122,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "0px"
+    },
+    {
+     "cls": "btn",
+     "w": 122,
+     "h": 58.7,
+     "minH": "58.6667px",
+     "minW": "0px"
+    }
+   ]
+  },
+  "dock-667x375": {
+   "present": true,
+   "mode": "strip",
+   "display": "flex",
+   "btns": [
+    {
+     "cls": "pd-toggle",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "pill prep",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "prefsbtn",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "audio",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "btn",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "btn",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "btn",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "btn",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "btn",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "btn",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "spd on",
+     "w": 54,
+     "h": 220,
+     "minH": "220px",
+     "minW": "54px"
+    },
+    {
+     "cls": "spd",
+     "w": 54,
+     "h": 220,
+     "minH": "220px",
+     "minW": "54px"
+    },
+    {
+     "cls": "spd",
+     "w": 54,
+     "h": 220,
+     "minH": "220px",
+     "minW": "54px"
+    },
+    {
+     "cls": "spd",
+     "w": 54,
+     "h": 220,
+     "minH": "220px",
+     "minW": "54px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    },
+    {
+     "cls": "chip",
+     "w": 220,
+     "h": 220,
+     "minH": "220px",
+     "minW": "220px"
+    }
+   ]
+  },
+  "inject-floor-0": {
+   "bad": 43,
+   "sample": [
+    {
+     "cls": "prefsbtn",
+     "act": "",
+     "w": 72.9,
+     "h": 35.8,
+     "text": "设置"
+    },
+    {
+     "cls": "audio",
+     "act": "",
+     "w": 72.9,
+     "h": 35.8,
+     "text": "音乐"
+    },
+    {
+     "cls": "morebtn",
+     "act": "",
+     "w": 72.9,
+     "h": 35.8,
+     "text": "热潮"
+    },
+    {
+     "cls": "pill.prep",
+     "act": "",
+     "w": 145.8,
+     "h": 28.3,
+     "text": "● 开门营业"
+    }
+   ]
+  },
+  "inject-net-off": {
+   "bad": 23,
+   "sample": [
+    {
+     "cls": "",
+     "act": "buildexpand",
+     "w": 62.6,
+     "h": 24.6,
+     "text": "¥12,000"
+    },
+    {
+     "cls": "",
+     "act": "buystyle",
+     "w": 41.6,
+     "h": 24.6,
+     "text": "¥400"
+    },
+    {
+     "cls": "",
+     "act": "buystyle",
+     "w": 41.6,
+     "h": 24.6,
+     "text": "¥900"
+    },
+    {
+     "cls": "",
+     "act": "buystyle",
+     "w": 55.6,
+     "h": 24.6,
+     "text": "¥1,600"
+    }
+   ]
+  },
+  "inject-dock": {
+   "bad": 29
+  }
+ }
+}

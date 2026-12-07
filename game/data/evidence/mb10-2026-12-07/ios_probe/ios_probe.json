@@ -1,0 +1,838 @@
+{
+ "hud": {
+  "taps": [
+   {
+    "cls": "prefsbtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "audio",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "morebtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "pill prep",
+    "act": "",
+    "w": 152.8,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "recipe",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "staff",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "shop",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "contest",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "collection",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "ledger",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "spd on",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 49.6,
+    "h": 44
+   }
+  ],
+  "pill": {
+   "text": "● 开门营业",
+   "w": 152.8,
+   "h": 44,
+   "x": 234.7,
+   "y": 99.6,
+   "ws": "pre-line",
+   "lines": 2,
+   "overflow": 0
+  },
+  "bar": {
+   "w": 393,
+   "h": 131.4,
+   "x": -0.0,
+   "y": 720.4,
+   "scrollH": 190,
+   "clientH": 190,
+   "overflowY": "hidden"
+  },
+  "foot": {
+   "cash": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "slots": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "btn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "overlapCS": 0,
+   "overlapSB": 0,
+   "oneLine": true,
+   "height": 0
+  },
+  "anim": {
+   "animationTimeline": true,
+   "dvh": true,
+   "safeArea": true
+  },
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+ },
+ "prefs": {
+  "taps": [
+   {
+    "cls": "prefsbtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "audio",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "morebtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "pill prep",
+    "act": "",
+    "w": 152.8,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "recipe",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "staff",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "shop",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "contest",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "collection",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "ledger",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "spd on",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 49.6,
+    "h": 44
+   },
+   {
+    "cls": "mclose",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval",
+    "act": "music",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval",
+    "act": "sfx",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "volume",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval off",
+    "act": "contrast",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval off",
+    "act": "bigText",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval",
+    "act": "lean",
+    "w": 138.3,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "reset",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefclose",
+    "act": "",
+    "w": 232,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "",
+    "w": 47.7,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "",
+    "w": 44,
+    "h": 44
+   }
+  ],
+  "pill": {
+   "text": "● 开门营业",
+   "w": 152.8,
+   "h": 44,
+   "x": 234.7,
+   "y": 99.6,
+   "ws": "pre-line",
+   "lines": 2,
+   "overflow": 0
+  },
+  "bar": {
+   "w": 393,
+   "h": 131.4,
+   "x": -0.0,
+   "y": 720.4,
+   "scrollH": 190,
+   "clientH": 190,
+   "overflowY": "hidden"
+  },
+  "foot": {
+   "cash": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "slots": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "btn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "overlapCS": 0,
+   "overlapSB": 0,
+   "oneLine": true,
+   "height": 0
+  },
+  "anim": {
+   "animationTimeline": true,
+   "dvh": true,
+   "safeArea": true
+  },
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+ },
+ "dayreport": {
+  "taps": [
+   {
+    "cls": "prefsbtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "audio",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "morebtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "pill prep",
+    "act": "",
+    "w": 152.8,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "recipe",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "staff",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "shop",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "contest",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "collection",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "ledger",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "spd on",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 49.6,
+    "h": 44
+   },
+   {
+    "cls": "daybtn",
+    "act": "",
+    "w": 104.1,
+    "h": 44
+   }
+  ],
+  "pill": {
+   "text": "● 开门营业",
+   "w": 152.8,
+   "h": 44,
+   "x": 234.7,
+   "y": 99.6,
+   "ws": "pre-line",
+   "lines": 2,
+   "overflow": 0
+  },
+  "bar": {
+   "w": 393,
+   "h": 131.4,
+   "x": -0.0,
+   "y": 720.4,
+   "scrollH": 190,
+   "clientH": 190,
+   "overflowY": "hidden"
+  },
+  "foot": {
+   "cash": {
+    "w": 89.3,
+    "h": 18.4,
+    "x": 64.8,
+    "y": 536
+   },
+   "slots": {
+    "w": 94.4,
+    "h": 18.4,
+    "x": 233.8,
+    "y": 536
+   },
+   "btn": {
+    "w": 104.1,
+    "h": 44,
+    "x": 224.1,
+    "y": 557.1
+   },
+   "overlapCS": 18.4,
+   "overlapSB": -2.7,
+   "oneLine": true,
+   "height": 111.8
+  },
+  "anim": {
+   "animationTimeline": true,
+   "dvh": true,
+   "safeArea": true
+  },
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+ },
+ "reduced": {
+  "taps": [
+   {
+    "cls": "prefsbtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "audio",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "morebtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "pill prep",
+    "act": "",
+    "w": 152.8,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "recipe",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "staff",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "shop",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "contest",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "collection",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "ledger",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "spd on",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 49.6,
+    "h": 44
+   }
+  ],
+  "pill": {
+   "text": "● 开门营业",
+   "w": 152.8,
+   "h": 44,
+   "x": 234.7,
+   "y": 99.6,
+   "ws": "pre-line",
+   "lines": 2,
+   "overflow": 0
+  },
+  "bar": {
+   "w": 393,
+   "h": 131.4,
+   "x": -0.0,
+   "y": 720.4,
+   "scrollH": 190,
+   "clientH": 190,
+   "overflowY": "hidden"
+  },
+  "foot": {
+   "cash": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "slots": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "btn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "overlapCS": 0,
+   "overlapSB": 0,
+   "oneLine": true,
+   "height": 0
+  },
+  "anim": {
+   "animationTimeline": true,
+   "dvh": true,
+   "safeArea": true
+  },
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+ },
+ "verdicts": {
+  "tap_floor[hud]": {
+   "ok": true,
+   "note": "21 枚 · 不达标 0"
+  },
+  "tap_floor[prefs]": {
+   "ok": true,
+   "note": "33 枚 · 不达标 0"
+  },
+  "tap_floor[dayreport]": {
+   "ok": true,
+   "note": "22 枚 · 不达标 0"
+  },
+  "tap_floor[reduced]": {
+   "ok": true,
+   "note": "21 枚 · 不达标 0"
+  },
+  "pill_two_lines[hud]": {
+   "ok": true,
+   "note": "{'text': '● 开门营业', 'w': 152.8, 'h': 44, 'x': 234.7, 'y': 99.6, 'ws': 'pre-line', 'lines': 2, 'overflow': 0}"
+  },
+  "bar_no_overflow[hud]": {
+   "ok": true,
+   "note": "scroll 190 / client 190 · overflow-y hidden"
+  },
+  "pill_two_lines[reduced]": {
+   "ok": true,
+   "note": "{'text': '● 开门营业', 'w': 152.8, 'h': 44, 'x': 234.7, 'y': 99.6, 'ws': 'pre-line', 'lines': 2, 'overflow': 0}"
+  },
+  "bar_no_overflow[reduced]": {
+   "ok": true,
+   "note": "scroll 190 / client 190 · overflow-y hidden"
+  },
+  "dayfoot_one_line": {
+   "ok": false,
+   "note": "{'cash': {'w': 89.3, 'h': 18.4, 'x': 64.8, 'y': 536}, 'slots': {'w': 94.4, 'h': 18.4, 'x': 233.8, 'y': 536}, 'btn': {'w': 104.1, 'h': 44, 'x': 224.1, 'y': 557.1}, 'overlapCS': 18.4, 'overlapSB': -2.7, 'oneLine': True, 'height': 111.8}"
+  },
+  "anim_fallback": {
+   "ok": true,
+   "note": "animation-timeline=True · dvh=True · env(safe-area)=True"
+  }
+ }
+}
