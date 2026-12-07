@@ -1,0 +1,77 @@
+[
+  {
+    "name": "source_floor_on_five",
+    "ok": true,
+    "detail": "五类控件的规则里都有 `var(--tap-floor, max(44px, var(--tap-min)))`；缺：无"
+  },
+  {
+    "name": "source_mact_real_size",
+    "ok": true,
+    "detail": "`.mact` 用真尺寸（没有 ::after 撑命中区、没有 transform）"
+  },
+  {
+    "name": "source_no_forbidden",
+    "ok": true,
+    "detail": "新块里没有 :has( / position:fixed / !important / transform:scale；命中：无"
+  },
+  {
+    "name": "source_macts_wraps",
+    "ok": true,
+    "detail": "`.macts` 允许折行（窄屏四枚地板放不下时不会溢出）"
+  },
+  {
+    "name": "struct_tests_green",
+    "ok": true,
+    "detail": "vitest src/ui + tools/mb9b.test.ts ⇒ 107 passed（基线 87）"
+  },
+  {
+    "name": "five_controls_44_393x852",
+    "ok": true,
+    "detail": "393x852（stage 0.6823）不达标：无"
+  },
+  {
+    "name": "five_controls_44_375x667",
+    "ok": true,
+    "detail": "375x667（stage 0.6510）不达标：无"
+  },
+  {
+    "name": "five_controls_44_320x640",
+    "ok": true,
+    "detail": "320x640（stage 0.5556）不达标：无"
+  },
+  {
+    "name": "no_new_overflow",
+    "ok": true,
+    "detail": "三档字号 ≥9.5、面板本体不出新溢出；问题：无"
+  },
+  {
+    "name": "tabs_strip_scrolls",
+    "ok": true,
+    "detail": "页签条仍可横滑（sw/cw）：393x852: 469/435, 375x667: 491/431, 320x640: 572/416"
+  },
+  {
+    "name": "no_pageerror",
+    "ok": true,
+    "detail": "控制台/页面无错误"
+  },
+  {
+    "name": "discriminative_old_floor",
+    "ok": true,
+    "detail": "320 档改前不达标「无」⇒ 注入旧值后 33 条不达标：['mtabs rect 40.2×24.4', 'mtabs hit 42×26', 'mtabs rect 40.2×24.4', 'mtabs hit 42×26', 'mtabs rect 40.2×24.4', 'mtabs hit 42×26']"
+  },
+  {
+    "name": "discriminative_mact_shrink",
+    "ok": true,
+    "detail": "注入旧值后 `.mact` rect = ['10×10', '10×10', '10×10', '10×10']（旧值 18 设计 px）"
+  },
+  {
+    "name": "sw_cleared",
+    "ok": true,
+    "detail": "Service Worker 注册 0 个、缓存 0 个（已清）"
+  },
+  {
+    "name": "econ_untouched",
+    "ok": true,
+    "detail": "经济常数没动（queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35）；缺：无"
+  }
+]

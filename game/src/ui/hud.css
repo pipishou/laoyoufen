@@ -882,6 +882,14 @@ button.pill[disabled] {
   color: var(--paper);
   cursor: pointer;
   letter-spacing: 1px;
+  /* 批 MB9′（解 P777）：页签要 44 **屏幕** px。--tap-floor 是主窗统一地板
+     （max(44px, 44px / --stage-scale)）；它还没合并时退回 --tap-min 的写法。
+     40.2×24.4 → 44 起，实测见 docs/配方面板热区MB9′-2026-12-07.md。 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+  min-width: var(--tap-floor, max(44px, var(--tap-min)));
 }
 
 .mtabs button.on {
@@ -900,6 +908,13 @@ button.pill[disabled] {
   background: var(--brick);
   color: var(--paper);
   cursor: pointer;
+  /* 批 MB9′（解 P777）：× 原来 14.4×14.4 屏幕 px。宽高是「看得见」的，
+     这里直接让看得见的方块也到地板——比只撑命中区更不容易被后人改回去。 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-floor, max(44px, var(--tap-min)));
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
 }
 
 .modalbody {
@@ -1987,10 +2002,10 @@ button.pill[disabled] {
 .dcard.on{border-color:var(--green)}
 .dcard.editing{box-shadow:0 0 0 1px var(--green) inset;background:var(--paper)}
 .dcard.add{justify-content:center;align-items:center;color:var(--wood);font-size: var(--t-0);border-style:dashed;cursor:pointer}
-.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:6px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:var(--tap-floor, max(44px, var(--tap-min)))}
 .dprice{color:var(--gold);font-weight:700}
 .dacts{display:flex;gap:6px;margin-top:2px}
-.dbtn{flex:1;font-size: var(--t-0);padding:3px 6px;border:1px solid var(--cream);background:var(--paper);border-radius:4px;cursor:pointer}
+.dbtn{flex:1;font-size: var(--t-0);padding:3px 6px;border:1px solid var(--cream);background:var(--paper);border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap-floor, max(44px, var(--tap-min)))}
 .dbtn.on{border-color:var(--green);color:var(--green);background:var(--paper)}
 
 /* ── M2 街面小地图：16×16 的像素格子，一格一个色块 ── */
@@ -2289,9 +2304,14 @@ button.pill[disabled] {
 }
 
 /* 老师傅的方子（A6）：卡片底下一行小印章 */
-.macts{display:flex;align-items:center;gap:3px;margin-top:4px}
+.macts{display:flex;align-items:center;gap:3px;row-gap:3px;flex-wrap:wrap;margin-top:4px}
 .macts .mlead{font-size: var(--t-0);color:var(--wood);opacity:.85}
-.macts .mact{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;background:var(--paper2);border:2px solid var(--ink2);box-shadow:0 1px 0 var(--wood);cursor:pointer}
+/* 批 MB9′（解 P777）：「请师傅定」那四枚小方块原来 18×18 设计 px（320 上 10×10 屏幕 px，
+   9 点命中只中 6 点）。这里选「a」：直接长到地板，不放宽命中区——
+   ::after 撑开会让四枚的命中区互相压住（gap 只有 3），边界上 elementFromPoint 会判给后一枚。
+   宽度账见 docs/配方面板热区MB9′-2026-12-07.md：320 档面板正文约 525 设计 px，
+   四枚 × 79.2 + 三个 gap 9 + 「请师傅定」约 72 ≈ 398，放得下；再窄就靠 flex-wrap 折行。 */
+.macts .mact{display:inline-flex;align-items:center;justify-content:center;width:var(--tap-floor, max(44px, var(--tap-min)));height:var(--tap-floor, max(44px, var(--tap-min)));padding:0;background:var(--paper2);border:2px solid var(--ink2);box-shadow:0 1px 0 var(--wood);cursor:pointer}
 .macts .mact:hover{border-color:var(--red)}
 .macts .mact:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .macts .mseal{font-size: var(--t-0);line-height:1;color:var(--red);font-weight:700}
