@@ -1,0 +1,1102 @@
+[
+ {
+  "run": 1,
+  "first": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ },
+ {
+  "run": 2,
+  "first": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ },
+ {
+  "run": 3,
+  "first": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ },
+ {
+  "run": 4,
+  "first": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ },
+ {
+  "run": 5,
+  "first": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ },
+ {
+  "run": 6,
+  "first": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ },
+ {
+  "run": 7,
+  "first": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ },
+ {
+  "run": 8,
+  "first": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ },
+ {
+  "run": 9,
+  "first": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 286.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ },
+ {
+  "run": 10,
+  "first": {
+   "grid": 254.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "afterFontsWait": {
+   "grid": 254.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "after600": {
+   "grid": 254.13,
+   "cards": [
+    {
+     "h": 168.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。",
+     "statsText": "2 座1 口灶月租约 ¥1,500\n        一天最多约 33 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "建政路巷子里，四张桌；街坊天天来，房租按月给。",
+     "statsText": "4 座1 口灶月租约 ¥4,600\n        一天最多约 65 碗"
+    },
+    {
+     "h": 166.19,
+     "pitchH": 43.19,
+     "pitchLines": 2,
+     "pitchText": "民族大道边，六张桌、两口灶；租金贵，过路客多。",
+     "statsText": "6 座2 口灶月租约 ¥7,600\n        一天最多约 98 碗"
+    }
+   ],
+   "fontsStatus": "loaded",
+   "fontCount": 1,
+   "pixelOk": true,
+   "woff": [
+    "http://localhost:4246/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2"
+   ],
+   "gridFF": "\"Fusion Pixel 12px Monospaced\", Zpix, ui-monospace, monospace"
+  },
+  "fontsWaited": true,
+  "faces": [
+   {
+    "family": "Laoyou Pixel",
+    "status": "loaded",
+    "weight": "normal"
+   }
+  ]
+ }
+]

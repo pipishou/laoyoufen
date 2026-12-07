@@ -78,6 +78,70 @@ LAST_RUN = EVIDENCE / "last-run.json"
 # 三个视口：手机、平板、桌面。与 eye_gate 的取法一致，便于两把尺子对得上。
 VIEWPORTS = [(375, 667), (768, 1024), (1440, 900)]
 
+# ── 批 MB13′ / P820：`setup/375x667` 偶发「尺寸变了」的病根与两把新尺子 ────────────
+#
+# 症状：连跑 20 次 `--only setup`，其中 3 次报
+#   `FAIL setup/375x667.png: 尺寸变了 (313, 287) → (313, 255)`
+# 不是像素漂移，是**元素截图的尺寸本身变了 32 px**。全量跑偶尔撞上、单跑又常常绿，
+# 所以一直被当成「随机抖动」。
+#
+# 定位过程（`game/.tmp_mb13_diag.py` / `_diag2.py` / `_pick.py` 三支诊断脚本）：
+#   ① 三张铺位卡的高度在两种情况下**逐像素相同**（168.19 / 166.19 / 166.19）；
+#   ② 变的是 `.sitegrid` 自己的高度（286.13 vs 254.13）—— 它是 `flex:1 1 auto; min-height:0`
+#      的滚动容器，会把兄弟节点多出来的高度**全吃掉**；
+#   ③ 把 `.setupbox` 的直接子节点全量一遍，只有 `.namechips` 在变：**58 px ↔ 90 px**；
+#   ④ `.namechips` 里五个店名来自 `ui/setup.ts:50 const seed = \`${Date.now()}\`` ——
+#      每次开页都是新种子，五个名字里只要有一个长到换行，就多一行（32 px）。
+# 结论：不是字体、不是动画、不是截图时机，是**夹具里混进了随机数**（跟批 DA′ 的接续码同源问题）。
+#
+# 修法照老规矩：钉死夹具，不拿 `--allow` 抹平。
+#   · `SEED_PIN`：把 `Date.now()` 钉成常数 ⇒ 名字固定 ⇒ chips 行数固定。
+#     选 `1765000000000` 是因为它生成的名字与**现有基准同一行数**（chipsH 58 / grid 286.13），
+#     所以不必为一个夹具改动去重存八份基准。`--no-seed-pin` 只为判别力留的后门。
+#   · `settle()`：截图前的三条纪律（字体就绪 → 暂停动画/过渡 → 连续两次布局签名一致），
+#     任何一条不满足都记进报告。它**不是**这次 32 px 的修法（那是种子），但同一批里
+#     这两类病以前混在一起分不清 —— 现在分开归因、分开记账。
+SEED_PIN_MS = 1765000000000
+SEED_PIN = "Date.now = () => %d;" % SEED_PIN_MS
+
+SETTLE_CSS = (
+    "*,*::before,*::after{animation-play-state:paused!important;"
+    "transition:none!important;caret-color:transparent!important}"
+)
+
+# 布局签名：截图目标的盒子（×100 取整，避免亚像素噪声）+ 文档总高。
+# 连续两次相同才算稳 —— 一次的「看起来没动」可能正卡在两帧之间。
+SETTLE_JS = r"""
+(sel) => new Promise((resolve) => {
+  const el = sel ? document.querySelector(sel) : document.body;
+  const target = el || document.body;
+  const sig = () => {
+    const r = target.getBoundingClientRect();
+    return [
+      Math.round(r.width * 100), Math.round(r.height * 100),
+      Math.round(r.x * 100), Math.round(r.y * 100),
+      document.documentElement.scrollHeight,
+    ].join("|");
+  };
+  const twoRaf = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+  let last = sig();
+  let same = 0;
+  let rounds = 0;
+  const step = async () => {
+    rounds += 1;
+    await twoRaf();
+    const now = sig();
+    if (now === last) { same += 1; } else { same = 0; last = now; }
+    if (same >= 2 || rounds >= 40) {
+      resolve({ sig: now, rounds: rounds, stable: same >= 2, sel: sel || null });
+      return;
+    }
+    setTimeout(step, 40);
+  };
+  step();
+})
+"""
+
 
 class State(NamedTuple):
     """一个要截的状态。
@@ -457,13 +521,57 @@ def wait_fonts(page, timeout_ms: int = 4000) -> bool:
         return False
 
 
-def capture(url: str, out: Path, states: list[State]) -> tuple[str, list[dict]]:
+def settle(page, selector: str | None, timeout_ms: int = 4000) -> dict:
+    """截图前的静定纪律（批 MB13′ / P820）：字体 → 动画 → 布局连读两次一致。
+
+    三件事分别对应一类「以前分不清的抖动」：
+
+    1. `document.fonts.ready`：像素字体（694 KB woff2）是**异步**上屏的。`wait_fonts()`
+       查的是 `document.fonts.status === 'loaded'`，但那个状态在**字体还没被请求**时也是
+       `loaded` —— 于是有窗口期：先判绿、再上字、再重排。这里直接 await `fonts.ready`，
+       并且真的**等 promise**（`page.evaluate` 会等返回的 Promise）。
+    2. `animation-play-state: paused` + `transition: none`：把「还在动」这种不确定性按住。
+       这里用 paused 而不是 `animation: none` —— 后者会把 `animation-fill-mode` 的收尾状态
+       一起抹掉（某些屏靠 keyframes 定终态），那是另一种假绿。
+    3. **布局签名连读两次相同**（中间隔双 rAF）：`.sitegrid` 这类 `flex:1 1 auto` 容器，
+       高度取决于兄弟节点 —— 兄弟还在长的时候，一次读到的「高度」只是那一刻的快照。
+       两次一致才算稳；40 轮还不稳就 `stable=False`，由报告记红（`settle.json`）。
+
+    返回 `{"fonts": bool, "stable": bool, "rounds": int, "sig": str, "selector": str|None}`。
+    """
+    out = {"fonts": False, "stable": False, "rounds": 0, "sig": "", "selector": selector}
+    try:
+        page.evaluate("() => (document.fonts ? document.fonts.ready.then(() => true) : true)")
+        out["fonts"] = True
+    except Exception:  # noqa: BLE001 - 字体等不到不该让门崩，但要留痕
+        out["fonts"] = False
+    try:
+        page.add_style_tag(content=SETTLE_CSS)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        res = page.evaluate(SETTLE_JS, selector) or {}
+        out.update({"stable": bool(res.get("stable")), "rounds": int(res.get("rounds") or 0),
+                    "sig": res.get("sig") or ""})
+    except Exception as exc:  # noqa: BLE001
+        out["error"] = str(exc)
+    return out
+
+
+def capture(
+    url: str,
+    out: Path,
+    states: list[State],
+    seed_pin: bool = True,
+    use_settle: bool = True,
+) -> tuple[str, list[dict], list[dict]]:
     from playwright.sync_api import sync_playwright
 
     out.mkdir(parents=True, exist_ok=True)
     browser_name = ""
     font_ready: list[dict] = []
     pin_rows: list[dict] = []
+    settle_rows: list[dict] = []
     with sync_playwright() as pw:
         browser = None
         # 批 BL′：这三条启动参数是「帧差门跨 run 不稳」的第二个病根。
@@ -502,6 +610,10 @@ def capture(url: str, out: Path, states: list[State]) -> tuple[str, list[dict]]:
         for w, h in VIEWPORTS:
             for st in states:
                 ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
+                if seed_pin:
+                    # 批 MB13′ / P820：名字种子钉死（必须**在 new_page/goto 之前**注册，
+                    # 否则 `ui/setup.ts:50` 那行 `Date.now()` 已经取到真时间了）。
+                    ctx.add_init_script(SEED_PIN)
                 page = ctx.new_page()
                 page.goto(url, wait_until="load", timeout=30000)
                 page.wait_for_selector("#game canvas", timeout=15000)
@@ -561,6 +673,13 @@ def capture(url: str, out: Path, states: list[State]) -> tuple[str, list[dict]]:
 
                 # 换完面板文字会再触发一次排版，字体状态可能又变了 —— 再等一次（便宜）
                 wait_fonts(page, 1500)
+                # 批 MB13′ / P820：截图前过一遍静定纪律（字体 → 暂停动画 → 布局连读两次一致）。
+                # 记进 settle_rows：`stable=False` 的格子即使像素相同也要在报告里留痕 ——
+                # 「这次碰巧拍到了静止的一帧」不等于「这一屏是稳的」。
+                settle_row = {"state": st.name, "viewport": f"{w}x{h}", "ran": use_settle}
+                if use_settle:
+                    settle_row.update(settle(page, st.selector))
+                settle_rows.append(settle_row)
                 target = (page.query_selector(st.selector) if st.selector else None) or page
                 sub = out / st.name
                 sub.mkdir(parents=True, exist_ok=True)
@@ -570,7 +689,20 @@ def capture(url: str, out: Path, states: list[State]) -> tuple[str, list[dict]]:
     (out.parent / "fonts.json").write_text(
         json.dumps(font_ready, ensure_ascii=False, indent=1), encoding="utf-8"
     )
-    return browser_name, pin_rows
+    (out.parent / "settle.json").write_text(
+        json.dumps(
+            {
+                "seed_pin": SEED_PIN_MS if seed_pin else None,
+                "use_settle": use_settle,
+                "rows": settle_rows,
+                "unstable": [r for r in settle_rows if r.get("ran") and not r.get("stable")],
+            },
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+    return browser_name, pin_rows, settle_rows
 
 
 def diff(now: Path, base: Path, boxes: list[tuple[int, int, int, int]]):
@@ -653,6 +785,10 @@ def main() -> int:
     ap.add_argument("--save-baseline", action="store_true", help="把这次截图存成基准（改了外观且确认没问题时才用）")
     ap.add_argument("--allow", action="append", default=[], help='允许变化的矩形："x,y,w,h"（CSS 像素），可重复')
     ap.add_argument("--only", action="append", default=[], help="只跑这些状态（可重复），默认全跑")
+    # 批 MB13′ / P820：两个后门只为判别力（`mb13b_probe.py` 要用它们把病注回去）。
+    # 正常跑门不要带 —— 不带就是「种子钉死 + 静定纪律」都在。
+    ap.add_argument("--no-seed-pin", action="store_true", help="（判别力用）不钉名字种子 —— 恢复 P820 那 32 px 抖动")
+    ap.add_argument("--no-settle", action="store_true", help="（判别力用）跳过截图前的静定纪律")
     args = ap.parse_args()
 
     # 批 BT′ / P527：两个窗口共享一个 game/dist，先报清「这次比的是哪一份包」。
@@ -676,8 +812,18 @@ def main() -> int:
     shots = EVIDENCE / "shots"
     if shots.exists():
         shutil.rmtree(shots)
-    browser, pin_rows = capture(args.url, shots, states)
+    browser, pin_rows, settle_rows = capture(
+        args.url, shots, states, seed_pin=not args.no_seed_pin, use_settle=not args.no_settle
+    )
     print(f"[framediff] 浏览器 {browser} · 状态 {[s.name for s in states]} × 视口 {len(VIEWPORTS)} → {shots}")
+    print(
+        "[framediff] 夹具：名字种子 %s · 静定 %s · 不稳的格子 %d"
+        % (
+            "已钉 (%d)" % SEED_PIN_MS if not args.no_seed_pin else "未钉（--no-seed-pin）",
+            "已过" if not args.no_settle else "跳过（--no-settle）",
+            sum(1 for r in settle_rows if r.get("ran") and not r.get("stable")),
+        )
+    )
 
     # 批 BQ′ / P562：段位与现金由每一屏自己声明，这里核对「真跑出来的值 == 声明」，
     # 顺便核对每屏只 `refresh()` 一次。偏一格就**不存基准、不判绿** ——
@@ -764,6 +910,14 @@ def main() -> int:
         "states": [s.name for s in states],
         "shots": {},
         "cheatsheet": "eye_gate 数颜色，这一份逐状态比像素",
+        # 批 MB13′ / P820：把「这次截图前静定了没有」一起落盘 —— 下次再有人报「偶发红」，
+        # 先看这里：`unstable` 非空就是「没等到静止」，空则是「静了但还是差」，两件事分开查。
+        "settle": {
+            "seed_pin": None if args.no_seed_pin else SEED_PIN_MS,
+            "use_settle": not args.no_settle,
+            "rows": settle_rows,
+            "unstable": [r for r in settle_rows if r.get("ran") and not r.get("stable")],
+        },
     }
     failed: list[str] = []
     checked = 0

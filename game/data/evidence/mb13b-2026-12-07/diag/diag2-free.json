@@ -1,0 +1,752 @@
+[
+ {
+  "run": 1,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 286.13,
+    "w": 313,
+    "ch": 286,
+    "sh": 286,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 58,
+    "w": 313,
+    "ch": 58,
+    "sh": 58,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 286.13,
+  "chips": [
+   "三姐粉店",
+   "望州粉店",
+   "南铁老友粉店",
+   "中山老友粉店",
+   "秀灵饮食店"
+  ],
+  "chipsH": 58,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ },
+ {
+  "run": 2,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 286.13,
+    "w": 313,
+    "ch": 286,
+    "sh": 286,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 58,
+    "w": 313,
+    "ch": 58,
+    "sh": 58,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 286.13,
+  "chips": [
+   "共和老友粉铺",
+   "五里亭老友粉铺",
+   "建政老友粉",
+   "邕江老友粉",
+   "南铁老友粉店"
+  ],
+  "chipsH": 58,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ },
+ {
+  "run": 3,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 286.13,
+    "w": 313,
+    "ch": 286,
+    "sh": 286,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 58,
+    "w": 313,
+    "ch": 58,
+    "sh": 58,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 286.13,
+  "chips": [
+   "老友老友粉铺",
+   "阿婆老友粉铺",
+   "秀灵老友粉",
+   "水街老友粉铺",
+   "南铁粉铺"
+  ],
+  "chipsH": 58,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ },
+ {
+  "run": 4,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 286.13,
+    "w": 313,
+    "ch": 286,
+    "sh": 286,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 58,
+    "w": 313,
+    "ch": 58,
+    "sh": 58,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 286.13,
+  "chips": [
+   "中山老友粉店",
+   "南铁老友粉店",
+   "望州粉店",
+   "三姐粉店",
+   "五里亭老友粉铺"
+  ],
+  "chipsH": 58,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ },
+ {
+  "run": 5,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 254.13,
+    "w": 313,
+    "ch": 254,
+    "sh": 254,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 90,
+    "w": 313,
+    "ch": 90,
+    "sh": 90,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 254.13,
+  "chips": [
+   "五里亭饮食店",
+   "共和老友粉铺",
+   "邕江老友粉铺",
+   "建政老友粉铺",
+   "中山老友粉"
+  ],
+  "chipsH": 90,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ },
+ {
+  "run": 6,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 286.13,
+    "w": 313,
+    "ch": 286,
+    "sh": 286,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 58,
+    "w": 313,
+    "ch": 58,
+    "sh": 58,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 286.13,
+  "chips": [
+   "共和粉店",
+   "五里亭老友粉店",
+   "建政粉铺",
+   "邕江粉店",
+   "老友老友粉"
+  ],
+  "chipsH": 58,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ },
+ {
+  "run": 7,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 286.13,
+    "w": 313,
+    "ch": 286,
+    "sh": 286,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 58,
+    "w": 313,
+    "ch": 58,
+    "sh": 58,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 286.13,
+  "chips": [
+   "五里亭粉铺",
+   "共和粉铺",
+   "邕江饮食店",
+   "建政饮食店",
+   "中山饮食店"
+  ],
+  "chipsH": 58,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ },
+ {
+  "run": 8,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 286.13,
+    "w": 313,
+    "ch": 286,
+    "sh": 286,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 58,
+    "w": 313,
+    "ch": 58,
+    "sh": 58,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 286.13,
+  "chips": [
+   "老友粉店",
+   "阿婆粉店",
+   "秀灵粉铺",
+   "水街粉店",
+   "共和饮食店"
+  ],
+  "chipsH": 58,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ },
+ {
+  "run": 9,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 254.13,
+    "w": 313,
+    "ch": 254,
+    "sh": 254,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 90,
+    "w": 313,
+    "ch": 90,
+    "sh": 90,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 254.13,
+  "chips": [
+   "建政老友粉店",
+   "邕江老友粉店",
+   "共和老友粉",
+   "五里亭老友粉",
+   "秀灵老友粉铺"
+  ],
+  "chipsH": 90,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ },
+ {
+  "run": 10,
+  "boxH": 635,
+  "boxCH": 629,
+  "boxSH": 629,
+  "kids": [
+   {
+    "cls": "shead",
+    "h": 74.88,
+    "w": 313,
+    "ch": 75,
+    "sh": 75,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sitewrap",
+    "h": 286.13,
+    "w": 313,
+    "ch": 286,
+    "sh": 286,
+    "ov": "visible",
+    "flex": "1 1 auto"
+   },
+   {
+    "cls": "namerow",
+    "h": 44,
+    "w": 313,
+    "ch": 44,
+    "sh": 44,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "namechips",
+    "h": 58,
+    "w": 313,
+    "ch": 58,
+    "sh": 58,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "sfoot",
+    "h": 82,
+    "w": 313,
+    "ch": 80,
+    "sh": 80,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   },
+   {
+    "cls": "snote",
+    "h": 16,
+    "w": 313,
+    "ch": 16,
+    "sh": 16,
+    "ov": "visible",
+    "flex": "0 0 auto"
+   }
+  ],
+  "grid": 286.13,
+  "chips": [
+   "邕江老友粉店",
+   "建政老友粉店",
+   "五里亭老友粉",
+   "共和老友粉",
+   "望州粉铺"
+  ],
+  "chipsH": 58,
+  "nrowH": 44,
+  "noteH": 16,
+  "footH": 82,
+  "inputW": 194
+ }
+]
