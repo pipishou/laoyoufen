@@ -1,0 +1,102 @@
+[
+ {
+  "name": "source_floor_kept",
+  "ok": true,
+  "detail": "`.daybtn` 地板在=True；coarse 块里没被搬走=True"
+ },
+ {
+  "name": "source_hint_conditional",
+  "ok": true,
+  "detail": "模板空钩子=True；文案出现 1 次（应为 1）；三元=True；前四天窗口=True"
+ },
+ {
+  "name": "source_narrow_block",
+  "ok": true,
+  "detail": "420 块在=True；现金标签 clip=True；门路间距 4=True；脚注收缝=True"
+ },
+ {
+  "name": "source_slots_compact",
+  "ok": true,
+  "detail": "压成 `门路 0/2` 的 replace 链在=True；旧直出写法已消失=True"
+ },
+ {
+  "name": "struct_tests_green",
+  "ok": true,
+  "detail": "tools/mb10b.test.ts passed=5 failed=0（基线 5）"
+ },
+ {
+  "name": "ui_tests_green",
+  "ok": true,
+  "detail": "src/ui passed=103 failed=0（基线 90）"
+ },
+ {
+  "name": "three_same_row_375",
+  "ok": true,
+  "detail": "同一行=True；cash y=446.8 btn y=451.3；文字「现金 ¥30,000」「门路 0/2」"
+ },
+ {
+  "name": "each_one_line_375",
+  "ok": true,
+  "detail": "各一行={'cash': True, 'slots': True, 'btn': True}"
+ },
+ {
+  "name": "btn_floor_and_hit_375",
+  "ok": true,
+  "detail": "按钮 102.5×44（≥96.0×44.0）中心命中=True"
+ },
+ {
+  "name": "foot_not_taller_375",
+  "ok": true,
+  "detail": "脚注高 90.2 ≤ 改前 111.1"
+ },
+ {
+  "name": "three_same_row_320",
+  "ok": true,
+  "detail": "同一行=True 各一行={'cash': True, 'slots': True, 'btn': True}；左右余量 (-0.1, -0.1)"
+ },
+ {
+  "name": "btn_floor_and_hit_320",
+  "ok": true,
+  "detail": "按钮 97.8×44；中心命中=True"
+ },
+ {
+  "name": "three_same_row_393",
+  "ok": true,
+  "detail": "同一行=True；脚注高 90.6 ≤ 改前 111.8（改前也是两行，所以这条只许变好）"
+ },
+ {
+  "name": "three_same_row_1440",
+  "ok": true,
+  "detail": "同一行=True；脚注高 88.1 ≤ 改前 88.1；文字「现金 ¥30,000」「门路 0/2」"
+ },
+ {
+  "name": "dhint_ten_days",
+  "ok": true,
+  "detail": "十天里念的天：只有第1天有额外进账→[1]；只有第10天→[10]；十天都没有→[]"
+ },
+ {
+  "name": "dhint_gone_when_quiet",
+  "ok": true,
+  "detail": "无差额那天提示句可见=False；脚注高 48.6 < 改前 111.1"
+ },
+ {
+  "name": "discriminative_old_foot",
+  "ok": true,
+  "detail": "原文同一行=True（脚注高 90.2）；注回旧缝后同一行=False（按钮 y 461.7 vs 现金 y 436.3，脚注高 111.1）"
+ },
+ {
+  "name": "discriminative_hint_always",
+  "ok": true,
+  "detail": "无差额那天：原文 display=none 高=0 脚注 48.6 → 注回「天天占位」后 display=block 高=16.8 脚注 69.3"
+ },
+ {
+  "name": "econ_untouched",
+  "ok": true,
+  "detail": "读数 {'queueMax': '12', 'patienceScale': '1.5', 'MARKET_CHANCE': '0.34', 'MARKET_CAP': '0.35'}"
+ },
+ {
+  "name": "no_pageerror",
+  "ok": true,
+  "detail": "pageerror 0 条：[]"
+ }
+]

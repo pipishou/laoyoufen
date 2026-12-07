@@ -1,0 +1,101 @@
+{
+ "375x667": {
+  "sameRow": true,
+  "rows": {
+   "cash": true,
+   "slots": true,
+   "btn": true
+  },
+  "btn": {
+   "x": 213.2,
+   "y": 451.3,
+   "w": 102.5,
+   "h": 44,
+   "right": 315.7,
+   "bottom": 495.3
+  },
+  "hitSelf": true,
+  "foot": {
+   "x": 52.7,
+   "y": 446.8,
+   "w": 269.5,
+   "h": 90.2,
+   "right": 322.3,
+   "bottom": 537
+  },
+  "leftGap": 0.1,
+  "rightGap": -0.0,
+  "texts": {
+   "cash": "现金 ¥30,000",
+   "slots": "门路 0/2",
+   "btn": "明天继续 ›"
+  },
+  "hintVisible": true
+ },
+ "320x640": {
+  "sameRow": true,
+  "rows": {
+   "cash": true,
+   "slots": true,
+   "btn": true
+  },
+  "btn": {
+   "x": 171.7,
+   "y": 432.6,
+   "w": 97.8,
+   "h": 44,
+   "right": 269.5,
+   "bottom": 476.6
+  },
+  "hitSelf": true,
+  "foot": {
+   "x": 45,
+   "y": 428.7,
+   "w": 230,
+   "h": 89,
+   "right": 275,
+   "bottom": 517.8
+  },
+  "leftGap": -0.1,
+  "rightGap": -0.1,
+  "texts": {
+   "cash": "现金 ¥30,000",
+   "slots": "门路 0/2",
+   "btn": "明天继续 ›"
+  },
+  "hintVisible": true
+ },
+ "393x852": {
+  "sameRow": true,
+  "rows": {
+   "cash": true,
+   "slots": true,
+   "btn": true
+  },
+  "btn": {
+   "x": 226.8,
+   "y": 546.6,
+   "w": 104.1,
+   "h": 44,
+   "right": 330.9,
+   "bottom": 590.6
+  },
+  "hitSelf": true,
+  "foot": {
+   "x": 55.3,
+   "y": 541.8,
+   "w": 282.5,
+   "h": 90.6,
+   "right": 337.7,
+   "bottom": 632.4
+  },
+  "leftGap": -0.0,
+  "rightGap": 0.1,
+  "texts": {
+   "cash": "现金 ¥30,000",
+   "slots": "门路 0/2",
+   "btn": "明天继续 ›"
+  },
+  "hintVisible": true
+ }
+}

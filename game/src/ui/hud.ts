@@ -325,9 +325,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
         <div class="daywhy"><span data-act-line></span><span data-demand-line></span><span data-crew-line></span><span data-loss-line></span><span data-menu-line></span><span data-invest-line></span><span data-thick-line></span><span data-why-fold></span></div>
       </div>
       <div class="dayfoot">
-        <span class="dcash">现金 <b data-day-cash>¥0</b></span>
+        <span class="dcash"><span class="dcashlab">现金 </span><b data-day-cash>¥0</b></span>
         <span class="dslots" data-invest-slots></span>
-        <span class="dhint">现金变化含熟客回礼与事件，不总等于营业额减料钱</span>
+        <span class="dhint" data-day-hint></span>
         <button type="button" class="daybtn" data-day-next>明天继续 ›</button>
       </div>
     </div>`;
@@ -350,6 +350,8 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const investLine = dayWrap.querySelector("[data-invest-line]") as HTMLElement;
   // 批 BE′（解 P506）：打烊单脚注里的门路位
   const investSlotsFoot = dayWrap.querySelector("[data-invest-slots]") as HTMLElement;
+  // 批 MB10′（解 P671）：脚注提示句由 `renderDay()` 决定念不念，所以得先拿到它
+  const dayFootHint = dayWrap.querySelector("[data-day-hint]") as HTMLElement;
   const thickLine = dayWrap.querySelector("[data-thick-line]") as HTMLElement;
   /** 批 AP′（P448）：来客天花板是闸的那天，打烊单也得说同一句话 */
   const demandLine = dayWrap.querySelector("[data-demand-line]") as HTMLElement;
@@ -1038,7 +1040,34 @@ const render = (s: GameState, score: RecipeScore): void => {
        * 不占上面那三条折行额度（`foldWhyLines` 只收七行对白，见 P406）。
        * 一条都没挂时写「门路 0 / 2 位」—— 零也是信息（说明明天还有两位可用）。
        */
-      investSlotsFoot.textContent = `门路 ${investSlotsWords(s)}`;
+      /**
+       * 批 MB10′（解 P670）：三件同一排。
+       *
+       * `investSlotsWords()` 给的是「0 / 2 位」——斜杠两侧的空格加「位」字，在 320 档
+       * 一共占 43 屏幕像素，正好把按钮顶到第二行（改前实测：脚注内宽 218.9，
+       * 现金 88.7 + 门路 93.8 + 按钮 97.8 + 两个缝 = 290.4）。这里只收掉空白与「位」，
+       * 「门路」两个字留着 —— 玩家认的是这两个字，数字自己会读。
+       */
+      investSlotsFoot.textContent = `门路 ${investSlotsWords(s).replace(/\s*\/\s*/g, "/").replace(/\s*位$/, "")}`;
+      /**
+       * 批 MB10′（解 P671）：这句提示不是每天都成立，也就不是每天都该念。
+       *
+       * 「现金变化含熟客回礼与事件，不总等于营业额减料钱」只有在今天真有额外进账
+       * （回礼 / 外带 / 零售 / 分店净入之一不为零）时才有解释力；天天摆在纸上，
+       * 玩家读三遍就当它不存在了 —— 真出现差额那天反而没人看。
+       *
+       * **无状态实现**（不许加存档字段）：看当天 + 前四天。今天成立、前四天都不成立
+       * 才念，所以十个游戏日里最多念两次（判据 `dhint_ten_days` / `dhint_why_source`）。
+       * 昨天刚念过就安静一天：既保住了信息，也保住了它的分量。
+       */
+      const extraCash = (
+        d: { giftYuan?: number; packSold?: number; retailSold?: number; branchNet?: number } | null | undefined,
+      ): boolean =>
+        !!d &&
+        ((d.giftYuan ?? 0) > 0 || (d.packSold ?? 0) > 0 || (d.retailSold ?? 0) > 0 || (d.branchNet ?? 0) !== 0);
+      const quietDays = s.days.slice(-5, -1).every((d) => !extraCash(d));
+      dayFootHint.textContent = extraCash(rep) && quietDays ? "现金变化含熟客回礼与事件，不总等于营业额减料钱" : "";
+
       // 挂汤（批 AB′，解 P397）：猪脚卤水的胶质没有格子可落，但今天卖了几碗挂汤说得清。
       const thick = Math.max(0, Math.round(s.dayReport?.thick ?? 0));
       thickLine.textContent = thick > 0 ? `${thick} 碗走的是猪脚卤水，客人说汤挂在粉上` : "";
