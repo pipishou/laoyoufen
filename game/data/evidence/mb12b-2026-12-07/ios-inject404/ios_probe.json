@@ -1,0 +1,3973 @@
+{
+ "url": "http://localhost:4247/",
+ "viewports": {
+  "393x852": {
+   "hud": {
+    "taps": [
+     {
+      "cls": "prefsbtn",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "audio",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "morebtn",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "pill prep",
+      "act": "",
+      "w": 152.8,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 69,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 69,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "recipe",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "staff",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "shop",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "contest",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "collection",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "ledger",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "spd on",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 49.6,
+      "h": 44
+     }
+    ],
+    "pill": {
+     "text": "● 开门营业",
+     "w": 152.8,
+     "h": 44,
+     "x": 224.7,
+     "y": 99.6,
+     "ws": "pre-line",
+     "lines": 2,
+     "overflow": 0
+    },
+    "bar": {
+     "w": 393,
+     "h": 131.4,
+     "x": -10,
+     "y": 720.4,
+     "scrollH": 190,
+     "clientH": 190,
+     "overflowY": "hidden"
+    },
+    "foot": {
+     "cash": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+     },
+     "slots": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+     },
+     "btn": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+     },
+     "overlapCS": 0,
+     "overlapSB": 0,
+     "oneLine": true,
+     "height": 0
+    },
+    "anim": {
+     "animationTimeline": true,
+     "dvh": true,
+     "safeArea": true
+    },
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+   },
+   "prefs": {
+    "taps": [
+     {
+      "cls": "prefsbtn",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "audio",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "morebtn",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "pill prep",
+      "act": "",
+      "w": 152.8,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 69,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 69,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "recipe",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "staff",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "shop",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "contest",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "collection",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "ledger",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "spd on",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 49.6,
+      "h": 44
+     },
+     {
+      "cls": "mclose",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "prefval",
+      "act": "music",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "prefval",
+      "act": "sfx",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "prefval step",
+      "act": "volume",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "prefval off",
+      "act": "contrast",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "prefval off",
+      "act": "bigText",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "prefval",
+      "act": "lean",
+      "w": 138.3,
+      "h": 44
+     },
+     {
+      "cls": "prefval step",
+      "act": "reset",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "prefclose",
+      "act": "",
+      "w": 232,
+      "h": 44
+     },
+     {
+      "cls": "prefval step",
+      "act": "",
+      "w": 47.7,
+      "h": 44
+     },
+     {
+      "cls": "prefval step",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "prefval step",
+      "act": "",
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "pill": {
+     "text": "● 开门营业",
+     "w": 152.8,
+     "h": 44,
+     "x": 224.7,
+     "y": 99.6,
+     "ws": "pre-line",
+     "lines": 2,
+     "overflow": 0
+    },
+    "bar": {
+     "w": 393,
+     "h": 131.4,
+     "x": -10,
+     "y": 720.4,
+     "scrollH": 190,
+     "clientH": 190,
+     "overflowY": "hidden"
+    },
+    "foot": {
+     "cash": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+     },
+     "slots": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+     },
+     "btn": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+     },
+     "overlapCS": 0,
+     "overlapSB": 0,
+     "oneLine": true,
+     "height": 0
+    },
+    "anim": {
+     "animationTimeline": true,
+     "dvh": true,
+     "safeArea": true
+    },
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+   },
+   "shop": {
+    "taps": [
+     {
+      "tag": "button:button",
+      "cls": "on",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "店铺"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "手艺"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "比赛"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "图鉴"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "账本"
+     },
+     {
+      "tag": "button:button",
+      "cls": "mclose",
+      "act": "",
+      "w": 44,
+      "h": 44,
+      "text": "×"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buildexpand",
+      "w": 62.7,
+      "h": 44,
+      "text": "¥12,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buyequip",
+      "w": 55.7,
+      "h": 44,
+      "text": "¥1,500"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buycustom",
+      "w": 62.7,
+      "h": 44,
+      "text": "¥12,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buycustom",
+      "w": 62.7,
+      "h": 44,
+      "text": "¥18,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "usefavor",
+      "w": 104.6,
+      "h": 44,
+      "text": "还差 8 点人情"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "usefavor",
+      "w": 111.7,
+      "h": 44,
+      "text": "还差 12 点人情"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "usefavor",
+      "w": 104.6,
+      "h": 44,
+      "text": "还差 6 点人情"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buygear",
+      "w": 55.7,
+      "h": 44,
+      "text": "搬进来"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystyle",
+      "w": 41.7,
+      "h": 44,
+      "text": "¥400"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystyle",
+      "w": 41.7,
+      "h": 44,
+      "text": "¥900"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystyle",
+      "w": 55.7,
+      "h": 44,
+      "text": "¥1,600"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystyle",
+      "w": 55.7,
+      "h": 44,
+      "text": "¥2,400"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystyle",
+      "w": 55.7,
+      "h": 44,
+      "text": "¥4,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystyle",
+      "w": 55.7,
+      "h": 44,
+      "text": "¥6,500"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buybowl",
+      "w": 41.7,
+      "h": 44,
+      "text": "¥160"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buybowl",
+      "w": 34.6,
+      "h": 44,
+      "text": "¥80"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buybowl",
+      "w": 41.7,
+      "h": 44,
+      "text": "¥280"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buybowl",
+      "w": 41.7,
+      "h": 44,
+      "text": "¥180"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buypack",
+      "w": 55.7,
+      "h": 44,
+      "text": "¥3,800"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "rtprice",
+      "w": 44,
+      "h": 44,
+      "text": "−"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "rtprice",
+      "w": 44,
+      "h": 44,
+      "text": "+"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥50"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥120"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥400"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥300"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥260"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥800"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥500"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥180"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥220"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "buyinvest",
+      "w": 44,
+      "h": 44,
+      "text": "¥200"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buy",
+      "w": 41.7,
+      "h": 44,
+      "text": "¥700"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buy",
+      "w": 55.7,
+      "h": 44,
+      "text": "¥1,200"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buy",
+      "w": 41.7,
+      "h": 44,
+      "text": "¥800"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "toggleside",
+      "w": 41.7,
+      "h": 44,
+      "text": "下架"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "toggleside",
+      "w": 69.6,
+      "h": 44,
+      "text": "还没解锁"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "toggleside",
+      "w": 41.7,
+      "h": 44,
+      "text": "上架"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "mealdeal",
+      "w": 55.7,
+      "h": 44,
+      "text": "开套餐"
+     },
+     {
+      "tag": "button:button",
+      "cls": "on",
+      "act": "drinktemp",
+      "w": 55.7,
+      "h": 44,
+      "text": "上冰的"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "drinktemp",
+      "w": 55.7,
+      "h": 44,
+      "text": "上热的"
+     },
+     {
+      "tag": "button:button",
+      "cls": "soft",
+      "act": "grade",
+      "w": 90.6,
+      "h": 44,
+      "text": "还差 110 位"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pickbtn",
+      "act": "skill",
+      "w": 44,
+      "h": 44,
+      "text": "练"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.rec",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "爆得透味+2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "锅气不散味+2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "两锅轮着来碗−0.1"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "火不熄碗−0.2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.rec",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "切得薄浇+1"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "丝切得匀味+2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "粉抖得开碗−0.1"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "码得齐浇+1"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.rec",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "记得住脸人情+2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "记得住火候味+2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "记得住口味人情+2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "记得住搭法浇+1"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.rec",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "门口有张熟脸人情+2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "肯听劝味+2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "肯赊一碗人情+2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pc.blk",
+      "act": "buyperk",
+      "w": 46,
+      "h": 47.5,
+      "text": "帮手肯搭手碗−0.2"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 69.6,
+      "h": 44,
+      "text": "还在开着"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystreet",
+      "w": 76.7,
+      "h": 44,
+      "text": "修 ¥6,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystreet",
+      "w": 76.7,
+      "h": 44,
+      "text": "修 ¥9,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystreet",
+      "w": 83.6,
+      "h": 44,
+      "text": "修 ¥12,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystreet",
+      "w": 83.6,
+      "h": 44,
+      "text": "修 ¥15,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystreet",
+      "w": 55.7,
+      "h": 44,
+      "text": "钱不够"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystreet",
+      "w": 76.7,
+      "h": 44,
+      "text": "修 ¥8,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystreet",
+      "w": 76.7,
+      "h": 44,
+      "text": "修 ¥5,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "buystreet",
+      "w": 76.7,
+      "h": 44,
+      "text": "修 ¥4,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 85,
+      "h": 44,
+      "text": "青秀区日客流 545"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 85,
+      "h": 44,
+      "text": "西乡塘区日客流 380"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 85,
+      "h": 44,
+      "text": "江南区日客流 250"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 85,
+      "h": 44,
+      "text": "良庆区日客流 194"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 85,
+      "h": 44,
+      "text": "武鸣区日客流 167"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick.here",
+      "act": "pickbranch",
+      "w": 113,
+      "h": 44,
+      "text": "兴宁区日客流 160"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 85,
+      "h": 44,
+      "text": "横州市日客流 144"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 85,
+      "h": 44,
+      "text": "宾阳县日客流 113"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 78,
+      "h": 44,
+      "text": "邕宁区日客流 72"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 78,
+      "h": 44,
+      "text": "隆安县日客流 52"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 78,
+      "h": 44,
+      "text": "上林县日客流 45"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dpick",
+      "act": "pickbranch",
+      "w": 78,
+      "h": 44,
+      "text": "马山县日客流 43"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "openbranch",
+      "w": 69.6,
+      "h": 44,
+      "text": "段位不够"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "movedistrict",
+      "w": 111.7,
+      "h": 44,
+      "text": "搬过去 ¥95,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "movedistrict",
+      "w": 111.7,
+      "h": 44,
+      "text": "搬过去 ¥70,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "movedistrict",
+      "w": 111.7,
+      "h": 44,
+      "text": "搬过去 ¥55,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "movedistrict",
+      "w": 111.7,
+      "h": 44,
+      "text": "搬过去 ¥40,000"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "movedistrict",
+      "w": 111.7,
+      "h": 44,
+      "text": "搬过去 ¥32,000"
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "act": "restart",
+      "w": 38.2,
+      "h": 44,
+      "text": "新开一局"
+     }
+    ],
+    "steps": 32,
+    "atBottom": true,
+    "opened": true,
+    "scroll": {
+     "before": 26443,
+     "top": 27122,
+     "sh": 28125,
+     "ch": 1003,
+     "step": 853,
+     "atBottom": true
+    },
+    "firstScreen": 7
+   },
+   "recipe": {
+    "taps": [
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "店铺"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "手艺"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "比赛"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "图鉴"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "",
+      "w": 61.6,
+      "h": 44,
+      "text": "账本"
+     },
+     {
+      "tag": "button:button",
+      "cls": "mclose",
+      "act": "",
+      "w": 44,
+      "h": 44,
+      "text": "×"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dhead",
+      "act": "pickdish",
+      "w": 174.9,
+      "h": 44,
+      "text": "老友粉 ¥9"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dbtn.on",
+      "act": "toggledish",
+      "w": 85.4,
+      "h": 44,
+      "text": "在架"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dbtn",
+      "act": "sellrecipe",
+      "w": 85.4,
+      "h": 44,
+      "text": "转手"
+     },
+     {
+      "tag": "button:button",
+      "cls": "mact",
+      "act": "master",
+      "w": 44,
+      "h": 44,
+      "text": "火"
+     },
+     {
+      "tag": "button:button",
+      "cls": "mact",
+      "act": "master",
+      "w": 44,
+      "h": 44,
+      "text": "料"
+     },
+     {
+      "tag": "button:button",
+      "cls": "mact",
+      "act": "master",
+      "w": 44,
+      "h": 44,
+      "text": "碗"
+     },
+     {
+      "tag": "button:button",
+      "cls": "mact",
+      "act": "master",
+      "w": 44,
+      "h": 44,
+      "text": "价"
+     },
+     {
+      "tag": "button:button",
+      "cls": "dcard.add",
+      "act": "adddish",
+      "w": 191.3,
+      "h": 46.4,
+      "text": "菜单位满了（1/1）· 评到第 "
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.bcard",
+      "act": "setbase",
+      "w": 191.3,
+      "h": 138.5,
+      "text": "老友底 骨汤 + 酸笋 汤底不动"
+     },
+     {
+      "tag": "span",
+      "cls": "qb.on",
+      "act": "quality",
+      "w": 103.8,
+      "h": 44,
+      "text": "平常货正在用"
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.bcard",
+      "act": "setbase",
+      "w": 191.3,
+      "h": 138.5,
+      "text": "番茄底 骨汤 + 番茄 还差 1"
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.bcard",
+      "act": "setbase",
+      "w": 191.3,
+      "h": 119.7,
+      "text": "猪脚底 骨汤 + 猪脚卤水 还差"
+     },
+     {
+      "tag": "input:range",
+      "cls": "",
+      "act": "",
+      "w": 87.6,
+      "h": 44,
+      "text": ""
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 210.4,
+      "text": "碎肉 基础 不额外花料钱 · 建"
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 210.4,
+      "text": "猪杂 满意 +2 还差 120 "
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 173.1,
+      "text": "牛肉 满意 +3 还差 300 "
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 173.1,
+      "text": "牛杂 满意 +3 还差 500 "
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 173.1,
+      "text": "猪脚 满意 +3 还差 700 "
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 173.1,
+      "text": "烧鸭 满意 +3 还差 900 "
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 173.1,
+      "text": "牛腩 满意 +4 还差 1200"
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 173.1,
+      "text": "三鲜 满意 +2 还差 250 "
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 192.9,
+      "text": "鱼片 满意 +2 还差 1500"
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.mcard",
+      "act": "setmain",
+      "w": 92.9,
+      "h": 192.9,
+      "text": "素粉 基础 料钱 −¥0.8 ·"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pbtn.on",
+      "act": "setportion",
+      "w": 92.9,
+      "h": 112.4,
+      "text": "二两菜单价就是这个"
+     },
+     {
+      "tag": "button:button",
+      "cls": "pbtn",
+      "act": "setportion",
+      "w": 92.9,
+      "h": 112.4,
+      "text": "三两成本 +¥1.2 · 卖价 "
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.on",
+      "act": "setnoodle",
+      "w": 92.9,
+      "h": 232.1,
+      "text": "切粉（宽扁） 全年 契合 100"
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.locked",
+      "act": "setnoodle",
+      "w": 92.9,
+      "h": 232.1,
+      "text": "圆粉（细圆） 全年 还差 60 "
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.locked",
+      "act": "setnoodle",
+      "w": 92.9,
+      "h": 194.3,
+      "text": "伊面 全年 还差 300 位客人"
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.locked",
+      "act": "setnoodle",
+      "w": 92.9,
+      "h": 194.3,
+      "text": "湿面（碱水） 全年 还差 700"
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.locked",
+      "act": "setnoodle",
+      "w": 92.9,
+      "h": 229.6,
+      "text": "干捞老友粉 反季 ×0.85 还"
+     },
+     {
+      "tag": "button:button",
+      "cls": "ncard.locked",
+      "act": "setnoodle",
+      "w": 92.9,
+      "h": 229.6,
+      "text": "砂锅老友粉 当季 ×1.15 还"
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn.on",
+      "act": "setrice",
+      "w": 54.9,
+      "h": 136.1,
+      "text": "晚籼米料钱不动"
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn",
+      "act": "setrice",
+      "w": 54.9,
+      "h": 136.1,
+      "text": "早籼米每碗 −¥0.35 · 粉"
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn",
+      "act": "setrice",
+      "w": 54.9,
+      "h": 136.1,
+      "text": "陈米每碗 −¥0.65 · 粉 "
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn.on",
+      "act": "setbone",
+      "w": 54.9,
+      "h": 136.1,
+      "text": "脊骨料钱不动"
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn",
+      "act": "setbone",
+      "w": 54.9,
+      "h": 136.1,
+      "text": "筒骨每碗 +¥0.50 · 汤 "
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn",
+      "act": "setbone",
+      "w": 54.9,
+      "h": 136.1,
+      "text": "猪头骨每碗 −¥0.35 · 汤"
+     },
+     {
+      "tag": "button:button",
+      "cls": "",
+      "act": "opensig",
+      "w": 69.6,
+      "h": 44,
+      "text": "段位不够"
+     }
+    ],
+    "steps": 8,
+    "atBottom": true,
+    "opened": true,
+    "scroll": {
+     "before": 5523,
+     "top": 5941,
+     "sh": 6869,
+     "ch": 928,
+     "step": 789,
+     "atBottom": true
+    },
+    "firstScreen": 16
+   },
+   "dayreport": {
+    "taps": [
+     {
+      "cls": "prefsbtn",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "audio",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "morebtn",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "pill prep",
+      "act": "",
+      "w": 152.8,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 69,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 69,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "recipe",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "staff",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "shop",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "contest",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "collection",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "ledger",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "spd on",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 49.6,
+      "h": 44
+     },
+     {
+      "cls": "daybtn",
+      "act": "",
+      "w": 104.1,
+      "h": 44
+     }
+    ],
+    "pill": {
+     "text": "● 开门营业",
+     "w": 152.8,
+     "h": 44,
+     "x": 224.7,
+     "y": 99.6,
+     "ws": "pre-line",
+     "lines": 2,
+     "overflow": 0
+    },
+    "bar": {
+     "w": 393,
+     "h": 131.4,
+     "x": -10,
+     "y": 720.4,
+     "scrollH": 190,
+     "clientH": 190,
+     "overflowY": "hidden"
+    },
+    "foot": {
+     "cash": {
+      "w": 53.3,
+      "h": 16.4,
+      "x": 52.1,
+      "y": 581.3
+     },
+     "slots": {
+      "w": 58,
+      "h": 18.4,
+      "x": 112.2,
+      "y": 580.3
+     },
+     "btn": {
+      "w": 104.1,
+      "h": 44,
+      "x": 216.8,
+      "y": 567.5
+     },
+     "overlapCS": 16.4,
+     "overlapSB": 18.4,
+     "oneLine": true,
+     "height": 48.8
+    },
+    "anim": {
+     "animationTimeline": true,
+     "dvh": true,
+     "safeArea": true
+    },
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+   },
+   "reduced": {
+    "taps": [
+     {
+      "cls": "prefsbtn",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "audio",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "morebtn",
+      "act": "",
+      "w": 76.4,
+      "h": 44
+     },
+     {
+      "cls": "pill prep",
+      "act": "",
+      "w": 152.8,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 69,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 69,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "chip",
+      "act": "",
+      "w": 51,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "recipe",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "staff",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "shop",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "contest",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "collection",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "btn",
+      "act": "ledger",
+      "w": 61.4,
+      "h": 44
+     },
+     {
+      "cls": "spd on",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "cls": "spd",
+      "act": "",
+      "w": 49.6,
+      "h": 44
+     }
+    ],
+    "pill": {
+     "text": "● 开门营业",
+     "w": 152.8,
+     "h": 44,
+     "x": 234.7,
+     "y": 99.6,
+     "ws": "pre-line",
+     "lines": 2,
+     "overflow": 0
+    },
+    "bar": {
+     "w": 393,
+     "h": 131.4,
+     "x": -0.0,
+     "y": 720.4,
+     "scrollH": 190,
+     "clientH": 190,
+     "overflowY": "hidden"
+    },
+    "foot": {
+     "cash": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+     },
+     "slots": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+     },
+     "btn": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0
+     },
+     "overlapCS": 0,
+     "overlapSB": 0,
+     "oneLine": true,
+     "height": 0
+    },
+    "anim": {
+     "animationTimeline": true,
+     "dvh": true,
+     "safeArea": true
+    },
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+   },
+   "verdicts": {
+    "tap_floor[hud]": {
+     "ok": true,
+     "note": "21 枚 · 不达标 0"
+    },
+    "tap_floor[prefs]": {
+     "ok": true,
+     "note": "33 枚 · 不达标 0"
+    },
+    "tap_floor[dayreport]": {
+     "ok": true,
+     "note": "22 枚 · 不达标 0"
+    },
+    "tap_floor[reduced]": {
+     "ok": true,
+     "note": "21 枚 · 不达标 0"
+    },
+    "tap_floor[shop]": {
+     "ok": true,
+     "note": "92 枚 · 不达标 0 · 滚 32 步 · 到底 True · 打开 True"
+    },
+    "tap_floor[recipe]": {
+     "ok": true,
+     "note": "44 枚 · 不达标 0 · 滚 8 步 · 到底 True · 打开 True"
+    },
+    "pill_two_lines[hud]": {
+     "ok": true,
+     "note": "{'text': '● 开门营业', 'w': 152.8, 'h': 44, 'x': 224.7, 'y': 99.6, 'ws': 'pre-line', 'lines': 2, 'overflow': 0}"
+    },
+    "bar_no_overflow[hud]": {
+     "ok": true,
+     "note": "scroll 190 / client 190 · overflow-y hidden"
+    },
+    "pill_two_lines[reduced]": {
+     "ok": true,
+     "note": "{'text': '● 开门营业', 'w': 152.8, 'h': 44, 'x': 234.7, 'y': 99.6, 'ws': 'pre-line', 'lines': 2, 'overflow': 0}"
+    },
+    "bar_no_overflow[reduced]": {
+     "ok": true,
+     "note": "scroll 190 / client 190 · overflow-y hidden"
+    },
+    "dayfoot_one_line": {
+     "ok": true,
+     "note": "{'cash': {'w': 53.3, 'h': 16.4, 'x': 52.1, 'y': 581.3}, 'slots': {'w': 58, 'h': 18.4, 'x': 112.2, 'y': 580.3}, 'btn': {'w': 104.1, 'h': 44, 'x': 216.8, 'y': 567.5}, 'overlapCS': 16.4, 'overlapSB': 18.4, 'oneLine': True, 'height': 48.8}"
+    },
+    "anim_fallback": {
+     "ok": true,
+     "note": "animation-timeline=True · dvh=True · env(safe-area)=True"
+    },
+    "console_clean": {
+     "ok": false,
+     "note": "白名单 0 条 · 判红 1 条 · 例 {'text': 'iOS 探针自证：/__not_exist__.png 状态 200', 'url': ''} · 白名单一次没命中（正常：本地没接后端时接口 404 才会命中）"
+    }
+   },
+   "console": [
+    {
+     "text": "iOS 探针自证：/__not_exist__.png 状态 200",
+     "url": ""
+    }
+   ],
+   "console_red": [
+    {
+     "text": "iOS 探针自证：/__not_exist__.png 状态 200",
+     "url": ""
+    }
+   ],
+   "console_allowed": []
+  }
+ },
+ "verdicts": {
+  "tap_floor[hud]": {
+   "ok": true,
+   "note": "21 枚 · 不达标 0"
+  },
+  "tap_floor[prefs]": {
+   "ok": true,
+   "note": "33 枚 · 不达标 0"
+  },
+  "tap_floor[dayreport]": {
+   "ok": true,
+   "note": "22 枚 · 不达标 0"
+  },
+  "tap_floor[reduced]": {
+   "ok": true,
+   "note": "21 枚 · 不达标 0"
+  },
+  "tap_floor[shop]": {
+   "ok": true,
+   "note": "92 枚 · 不达标 0 · 滚 32 步 · 到底 True · 打开 True"
+  },
+  "tap_floor[recipe]": {
+   "ok": true,
+   "note": "44 枚 · 不达标 0 · 滚 8 步 · 到底 True · 打开 True"
+  },
+  "pill_two_lines[hud]": {
+   "ok": true,
+   "note": "{'text': '● 开门营业', 'w': 152.8, 'h': 44, 'x': 224.7, 'y': 99.6, 'ws': 'pre-line', 'lines': 2, 'overflow': 0}"
+  },
+  "bar_no_overflow[hud]": {
+   "ok": true,
+   "note": "scroll 190 / client 190 · overflow-y hidden"
+  },
+  "pill_two_lines[reduced]": {
+   "ok": true,
+   "note": "{'text': '● 开门营业', 'w': 152.8, 'h': 44, 'x': 234.7, 'y': 99.6, 'ws': 'pre-line', 'lines': 2, 'overflow': 0}"
+  },
+  "bar_no_overflow[reduced]": {
+   "ok": true,
+   "note": "scroll 190 / client 190 · overflow-y hidden"
+  },
+  "dayfoot_one_line": {
+   "ok": true,
+   "note": "{'cash': {'w': 53.3, 'h': 16.4, 'x': 52.1, 'y': 581.3}, 'slots': {'w': 58, 'h': 18.4, 'x': 112.2, 'y': 580.3}, 'btn': {'w': 104.1, 'h': 44, 'x': 216.8, 'y': 567.5}, 'overlapCS': 16.4, 'overlapSB': 18.4, 'oneLine': True, 'height': 48.8}"
+  },
+  "anim_fallback": {
+   "ok": true,
+   "note": "animation-timeline=True · dvh=True · env(safe-area)=True"
+  },
+  "console_clean": {
+   "ok": false,
+   "note": "白名单 0 条 · 判红 1 条 · 例 {'text': 'iOS 探针自证：/__not_exist__.png 状态 200', 'url': ''} · 白名单一次没命中（正常：本地没接后端时接口 404 才会命中）"
+  }
+ },
+ "console": [
+  {
+   "text": "iOS 探针自证：/__not_exist__.png 状态 200",
+   "url": ""
+  }
+ ],
+ "console_allowed": [],
+ "console_red": [
+  {
+   "text": "iOS 探针自证：/__not_exist__.png 状态 200",
+   "url": ""
+  }
+ ],
+ "flags": {
+  "inject404": true,
+  "trace": null
+ },
+ "hud": {
+  "taps": [
+   {
+    "cls": "prefsbtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "audio",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "morebtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "pill prep",
+    "act": "",
+    "w": 152.8,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "recipe",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "staff",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "shop",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "contest",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "collection",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "ledger",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "spd on",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 49.6,
+    "h": 44
+   }
+  ],
+  "pill": {
+   "text": "● 开门营业",
+   "w": 152.8,
+   "h": 44,
+   "x": 224.7,
+   "y": 99.6,
+   "ws": "pre-line",
+   "lines": 2,
+   "overflow": 0
+  },
+  "bar": {
+   "w": 393,
+   "h": 131.4,
+   "x": -10,
+   "y": 720.4,
+   "scrollH": 190,
+   "clientH": 190,
+   "overflowY": "hidden"
+  },
+  "foot": {
+   "cash": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "slots": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "btn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "overlapCS": 0,
+   "overlapSB": 0,
+   "oneLine": true,
+   "height": 0
+  },
+  "anim": {
+   "animationTimeline": true,
+   "dvh": true,
+   "safeArea": true
+  },
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+ },
+ "prefs": {
+  "taps": [
+   {
+    "cls": "prefsbtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "audio",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "morebtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "pill prep",
+    "act": "",
+    "w": 152.8,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "recipe",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "staff",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "shop",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "contest",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "collection",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "ledger",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "spd on",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 49.6,
+    "h": 44
+   },
+   {
+    "cls": "mclose",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval",
+    "act": "music",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval",
+    "act": "sfx",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "volume",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval off",
+    "act": "contrast",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval off",
+    "act": "bigText",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval",
+    "act": "lean",
+    "w": 138.3,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "reset",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefclose",
+    "act": "",
+    "w": 232,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "",
+    "w": 47.7,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "prefval step",
+    "act": "",
+    "w": 44,
+    "h": 44
+   }
+  ],
+  "pill": {
+   "text": "● 开门营业",
+   "w": 152.8,
+   "h": 44,
+   "x": 224.7,
+   "y": 99.6,
+   "ws": "pre-line",
+   "lines": 2,
+   "overflow": 0
+  },
+  "bar": {
+   "w": 393,
+   "h": 131.4,
+   "x": -10,
+   "y": 720.4,
+   "scrollH": 190,
+   "clientH": 190,
+   "overflowY": "hidden"
+  },
+  "foot": {
+   "cash": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "slots": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "btn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "overlapCS": 0,
+   "overlapSB": 0,
+   "oneLine": true,
+   "height": 0
+  },
+  "anim": {
+   "animationTimeline": true,
+   "dvh": true,
+   "safeArea": true
+  },
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+ },
+ "shop": {
+  "taps": [
+   {
+    "tag": "button:button",
+    "cls": "on",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "店铺"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "手艺"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "比赛"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "图鉴"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "账本"
+   },
+   {
+    "tag": "button:button",
+    "cls": "mclose",
+    "act": "",
+    "w": 44,
+    "h": 44,
+    "text": "×"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buildexpand",
+    "w": 62.7,
+    "h": 44,
+    "text": "¥12,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buyequip",
+    "w": 55.7,
+    "h": 44,
+    "text": "¥1,500"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buycustom",
+    "w": 62.7,
+    "h": 44,
+    "text": "¥12,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buycustom",
+    "w": 62.7,
+    "h": 44,
+    "text": "¥18,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "usefavor",
+    "w": 104.6,
+    "h": 44,
+    "text": "还差 8 点人情"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "usefavor",
+    "w": 111.7,
+    "h": 44,
+    "text": "还差 12 点人情"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "usefavor",
+    "w": 104.6,
+    "h": 44,
+    "text": "还差 6 点人情"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buygear",
+    "w": 55.7,
+    "h": 44,
+    "text": "搬进来"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystyle",
+    "w": 41.7,
+    "h": 44,
+    "text": "¥400"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystyle",
+    "w": 41.7,
+    "h": 44,
+    "text": "¥900"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystyle",
+    "w": 55.7,
+    "h": 44,
+    "text": "¥1,600"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystyle",
+    "w": 55.7,
+    "h": 44,
+    "text": "¥2,400"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystyle",
+    "w": 55.7,
+    "h": 44,
+    "text": "¥4,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystyle",
+    "w": 55.7,
+    "h": 44,
+    "text": "¥6,500"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buybowl",
+    "w": 41.7,
+    "h": 44,
+    "text": "¥160"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buybowl",
+    "w": 34.6,
+    "h": 44,
+    "text": "¥80"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buybowl",
+    "w": 41.7,
+    "h": 44,
+    "text": "¥280"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buybowl",
+    "w": 41.7,
+    "h": 44,
+    "text": "¥180"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buypack",
+    "w": 55.7,
+    "h": 44,
+    "text": "¥3,800"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "rtprice",
+    "w": 44,
+    "h": 44,
+    "text": "−"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "rtprice",
+    "w": 44,
+    "h": 44,
+    "text": "+"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥50"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥120"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥400"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥300"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥260"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥800"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥500"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥180"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥220"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "buyinvest",
+    "w": 44,
+    "h": 44,
+    "text": "¥200"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buy",
+    "w": 41.7,
+    "h": 44,
+    "text": "¥700"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buy",
+    "w": 55.7,
+    "h": 44,
+    "text": "¥1,200"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buy",
+    "w": 41.7,
+    "h": 44,
+    "text": "¥800"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "toggleside",
+    "w": 41.7,
+    "h": 44,
+    "text": "下架"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "toggleside",
+    "w": 69.6,
+    "h": 44,
+    "text": "还没解锁"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "toggleside",
+    "w": 41.7,
+    "h": 44,
+    "text": "上架"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "mealdeal",
+    "w": 55.7,
+    "h": 44,
+    "text": "开套餐"
+   },
+   {
+    "tag": "button:button",
+    "cls": "on",
+    "act": "drinktemp",
+    "w": 55.7,
+    "h": 44,
+    "text": "上冰的"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "drinktemp",
+    "w": 55.7,
+    "h": 44,
+    "text": "上热的"
+   },
+   {
+    "tag": "button:button",
+    "cls": "soft",
+    "act": "grade",
+    "w": 90.6,
+    "h": 44,
+    "text": "还差 110 位"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pickbtn",
+    "act": "skill",
+    "w": 44,
+    "h": 44,
+    "text": "练"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.rec",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "爆得透味+2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "锅气不散味+2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "两锅轮着来碗−0.1"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "火不熄碗−0.2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.rec",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "切得薄浇+1"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "丝切得匀味+2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "粉抖得开碗−0.1"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "码得齐浇+1"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.rec",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "记得住脸人情+2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "记得住火候味+2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "记得住口味人情+2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "记得住搭法浇+1"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.rec",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "门口有张熟脸人情+2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "肯听劝味+2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "肯赊一碗人情+2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pc.blk",
+    "act": "buyperk",
+    "w": 46,
+    "h": 47.5,
+    "text": "帮手肯搭手碗−0.2"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 69.6,
+    "h": 44,
+    "text": "还在开着"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystreet",
+    "w": 76.7,
+    "h": 44,
+    "text": "修 ¥6,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystreet",
+    "w": 76.7,
+    "h": 44,
+    "text": "修 ¥9,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystreet",
+    "w": 83.6,
+    "h": 44,
+    "text": "修 ¥12,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystreet",
+    "w": 83.6,
+    "h": 44,
+    "text": "修 ¥15,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystreet",
+    "w": 55.7,
+    "h": 44,
+    "text": "钱不够"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystreet",
+    "w": 76.7,
+    "h": 44,
+    "text": "修 ¥8,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystreet",
+    "w": 76.7,
+    "h": 44,
+    "text": "修 ¥5,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "buystreet",
+    "w": 76.7,
+    "h": 44,
+    "text": "修 ¥4,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 85,
+    "h": 44,
+    "text": "青秀区日客流 545"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 85,
+    "h": 44,
+    "text": "西乡塘区日客流 380"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 85,
+    "h": 44,
+    "text": "江南区日客流 250"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 85,
+    "h": 44,
+    "text": "良庆区日客流 194"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 85,
+    "h": 44,
+    "text": "武鸣区日客流 167"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick.here",
+    "act": "pickbranch",
+    "w": 113,
+    "h": 44,
+    "text": "兴宁区日客流 160"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 85,
+    "h": 44,
+    "text": "横州市日客流 144"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 85,
+    "h": 44,
+    "text": "宾阳县日客流 113"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 78,
+    "h": 44,
+    "text": "邕宁区日客流 72"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 78,
+    "h": 44,
+    "text": "隆安县日客流 52"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 78,
+    "h": 44,
+    "text": "上林县日客流 45"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dpick",
+    "act": "pickbranch",
+    "w": 78,
+    "h": 44,
+    "text": "马山县日客流 43"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "openbranch",
+    "w": 69.6,
+    "h": 44,
+    "text": "段位不够"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "movedistrict",
+    "w": 111.7,
+    "h": 44,
+    "text": "搬过去 ¥95,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "movedistrict",
+    "w": 111.7,
+    "h": 44,
+    "text": "搬过去 ¥70,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "movedistrict",
+    "w": 111.7,
+    "h": 44,
+    "text": "搬过去 ¥55,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "movedistrict",
+    "w": 111.7,
+    "h": 44,
+    "text": "搬过去 ¥40,000"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "movedistrict",
+    "w": 111.7,
+    "h": 44,
+    "text": "搬过去 ¥32,000"
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "act": "restart",
+    "w": 38.2,
+    "h": 44,
+    "text": "新开一局"
+   }
+  ],
+  "steps": 32,
+  "atBottom": true,
+  "opened": true,
+  "scroll": {
+   "before": 26443,
+   "top": 27122,
+   "sh": 28125,
+   "ch": 1003,
+   "step": 853,
+   "atBottom": true
+  },
+  "firstScreen": 7
+ },
+ "recipe": {
+  "taps": [
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "店铺"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "手艺"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "比赛"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "图鉴"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "",
+    "w": 61.6,
+    "h": 44,
+    "text": "账本"
+   },
+   {
+    "tag": "button:button",
+    "cls": "mclose",
+    "act": "",
+    "w": 44,
+    "h": 44,
+    "text": "×"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dhead",
+    "act": "pickdish",
+    "w": 174.9,
+    "h": 44,
+    "text": "老友粉 ¥9"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dbtn.on",
+    "act": "toggledish",
+    "w": 85.4,
+    "h": 44,
+    "text": "在架"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dbtn",
+    "act": "sellrecipe",
+    "w": 85.4,
+    "h": 44,
+    "text": "转手"
+   },
+   {
+    "tag": "button:button",
+    "cls": "mact",
+    "act": "master",
+    "w": 44,
+    "h": 44,
+    "text": "火"
+   },
+   {
+    "tag": "button:button",
+    "cls": "mact",
+    "act": "master",
+    "w": 44,
+    "h": 44,
+    "text": "料"
+   },
+   {
+    "tag": "button:button",
+    "cls": "mact",
+    "act": "master",
+    "w": 44,
+    "h": 44,
+    "text": "碗"
+   },
+   {
+    "tag": "button:button",
+    "cls": "mact",
+    "act": "master",
+    "w": 44,
+    "h": 44,
+    "text": "价"
+   },
+   {
+    "tag": "button:button",
+    "cls": "dcard.add",
+    "act": "adddish",
+    "w": 191.3,
+    "h": 46.4,
+    "text": "菜单位满了（1/1）· 评到第 "
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.bcard",
+    "act": "setbase",
+    "w": 191.3,
+    "h": 138.5,
+    "text": "老友底 骨汤 + 酸笋 汤底不动"
+   },
+   {
+    "tag": "span",
+    "cls": "qb.on",
+    "act": "quality",
+    "w": 103.8,
+    "h": 44,
+    "text": "平常货正在用"
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.bcard",
+    "act": "setbase",
+    "w": 191.3,
+    "h": 138.5,
+    "text": "番茄底 骨汤 + 番茄 还差 1"
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.bcard",
+    "act": "setbase",
+    "w": 191.3,
+    "h": 119.7,
+    "text": "猪脚底 骨汤 + 猪脚卤水 还差"
+   },
+   {
+    "tag": "input:range",
+    "cls": "",
+    "act": "",
+    "w": 87.6,
+    "h": 44,
+    "text": ""
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 210.4,
+    "text": "碎肉 基础 不额外花料钱 · 建"
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 210.4,
+    "text": "猪杂 满意 +2 还差 120 "
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 173.1,
+    "text": "牛肉 满意 +3 还差 300 "
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 173.1,
+    "text": "牛杂 满意 +3 还差 500 "
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 173.1,
+    "text": "猪脚 满意 +3 还差 700 "
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 173.1,
+    "text": "烧鸭 满意 +3 还差 900 "
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 173.1,
+    "text": "牛腩 满意 +4 还差 1200"
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 173.1,
+    "text": "三鲜 满意 +2 还差 250 "
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 192.9,
+    "text": "鱼片 满意 +2 还差 1500"
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.mcard",
+    "act": "setmain",
+    "w": 92.9,
+    "h": 192.9,
+    "text": "素粉 基础 料钱 −¥0.8 ·"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pbtn.on",
+    "act": "setportion",
+    "w": 92.9,
+    "h": 112.4,
+    "text": "二两菜单价就是这个"
+   },
+   {
+    "tag": "button:button",
+    "cls": "pbtn",
+    "act": "setportion",
+    "w": 92.9,
+    "h": 112.4,
+    "text": "三两成本 +¥1.2 · 卖价 "
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.on",
+    "act": "setnoodle",
+    "w": 92.9,
+    "h": 232.1,
+    "text": "切粉（宽扁） 全年 契合 100"
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.locked",
+    "act": "setnoodle",
+    "w": 92.9,
+    "h": 232.1,
+    "text": "圆粉（细圆） 全年 还差 60 "
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.locked",
+    "act": "setnoodle",
+    "w": 92.9,
+    "h": 194.3,
+    "text": "伊面 全年 还差 300 位客人"
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.locked",
+    "act": "setnoodle",
+    "w": 92.9,
+    "h": 194.3,
+    "text": "湿面（碱水） 全年 还差 700"
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.locked",
+    "act": "setnoodle",
+    "w": 92.9,
+    "h": 229.6,
+    "text": "干捞老友粉 反季 ×0.85 还"
+   },
+   {
+    "tag": "button:button",
+    "cls": "ncard.locked",
+    "act": "setnoodle",
+    "w": 92.9,
+    "h": 229.6,
+    "text": "砂锅老友粉 当季 ×1.15 还"
+   },
+   {
+    "tag": "button",
+    "cls": "mbtn.on",
+    "act": "setrice",
+    "w": 54.9,
+    "h": 136.1,
+    "text": "晚籼米料钱不动"
+   },
+   {
+    "tag": "button",
+    "cls": "mbtn",
+    "act": "setrice",
+    "w": 54.9,
+    "h": 136.1,
+    "text": "早籼米每碗 −¥0.35 · 粉"
+   },
+   {
+    "tag": "button",
+    "cls": "mbtn",
+    "act": "setrice",
+    "w": 54.9,
+    "h": 136.1,
+    "text": "陈米每碗 −¥0.65 · 粉 "
+   },
+   {
+    "tag": "button",
+    "cls": "mbtn.on",
+    "act": "setbone",
+    "w": 54.9,
+    "h": 136.1,
+    "text": "脊骨料钱不动"
+   },
+   {
+    "tag": "button",
+    "cls": "mbtn",
+    "act": "setbone",
+    "w": 54.9,
+    "h": 136.1,
+    "text": "筒骨每碗 +¥0.50 · 汤 "
+   },
+   {
+    "tag": "button",
+    "cls": "mbtn",
+    "act": "setbone",
+    "w": 54.9,
+    "h": 136.1,
+    "text": "猪头骨每碗 −¥0.35 · 汤"
+   },
+   {
+    "tag": "button:button",
+    "cls": "",
+    "act": "opensig",
+    "w": 69.6,
+    "h": 44,
+    "text": "段位不够"
+   }
+  ],
+  "steps": 8,
+  "atBottom": true,
+  "opened": true,
+  "scroll": {
+   "before": 5523,
+   "top": 5941,
+   "sh": 6869,
+   "ch": 928,
+   "step": 789,
+   "atBottom": true
+  },
+  "firstScreen": 16
+ },
+ "dayreport": {
+  "taps": [
+   {
+    "cls": "prefsbtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "audio",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "morebtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "pill prep",
+    "act": "",
+    "w": 152.8,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "recipe",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "staff",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "shop",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "contest",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "collection",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "ledger",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "spd on",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 49.6,
+    "h": 44
+   },
+   {
+    "cls": "daybtn",
+    "act": "",
+    "w": 104.1,
+    "h": 44
+   }
+  ],
+  "pill": {
+   "text": "● 开门营业",
+   "w": 152.8,
+   "h": 44,
+   "x": 224.7,
+   "y": 99.6,
+   "ws": "pre-line",
+   "lines": 2,
+   "overflow": 0
+  },
+  "bar": {
+   "w": 393,
+   "h": 131.4,
+   "x": -10,
+   "y": 720.4,
+   "scrollH": 190,
+   "clientH": 190,
+   "overflowY": "hidden"
+  },
+  "foot": {
+   "cash": {
+    "w": 53.3,
+    "h": 16.4,
+    "x": 52.1,
+    "y": 581.3
+   },
+   "slots": {
+    "w": 58,
+    "h": 18.4,
+    "x": 112.2,
+    "y": 580.3
+   },
+   "btn": {
+    "w": 104.1,
+    "h": 44,
+    "x": 216.8,
+    "y": 567.5
+   },
+   "overlapCS": 16.4,
+   "overlapSB": 18.4,
+   "oneLine": true,
+   "height": 48.8
+  },
+  "anim": {
+   "animationTimeline": true,
+   "dvh": true,
+   "safeArea": true
+  },
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+ },
+ "reduced": {
+  "taps": [
+   {
+    "cls": "prefsbtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "audio",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "morebtn",
+    "act": "",
+    "w": 76.4,
+    "h": 44
+   },
+   {
+    "cls": "pill prep",
+    "act": "",
+    "w": 152.8,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 69,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "chip",
+    "act": "",
+    "w": 51,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "recipe",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "staff",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "shop",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "contest",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "collection",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "btn",
+    "act": "ledger",
+    "w": 61.4,
+    "h": 44
+   },
+   {
+    "cls": "spd on",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 44,
+    "h": 44
+   },
+   {
+    "cls": "spd",
+    "act": "",
+    "w": 49.6,
+    "h": 44
+   }
+  ],
+  "pill": {
+   "text": "● 开门营业",
+   "w": 152.8,
+   "h": 44,
+   "x": 234.7,
+   "y": 99.6,
+   "ws": "pre-line",
+   "lines": 2,
+   "overflow": 0
+  },
+  "bar": {
+   "w": 393,
+   "h": 131.4,
+   "x": -0.0,
+   "y": 720.4,
+   "scrollH": 190,
+   "clientH": 190,
+   "overflowY": "hidden"
+  },
+  "foot": {
+   "cash": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "slots": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "btn": {
+    "w": 0,
+    "h": 0,
+    "x": 0,
+    "y": 0
+   },
+   "overlapCS": 0,
+   "overlapSB": 0,
+   "oneLine": true,
+   "height": 0
+  },
+  "anim": {
+   "animationTimeline": true,
+   "dvh": true,
+   "safeArea": true
+  },
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+ }
+}
