@@ -61,7 +61,7 @@ ap.add_argument("--no-settle",   action="store_true", …)
 
 ## 四、全量 3 次（24 张逐张）
 
-`full/full-runs.json`：3 次 × 24 张 = **72 张，非零 0，不稳 0**，rc 全 0；耗时 120.9 / 116.8 / 118.2 s（比改前的 ~96 s 多约 25 s，来自 `settle()` 的 1.3 s/张 → 记 P831）。
+`full/full-runs.json`：3 次 × 24 张 = **72 张，非零 0，不稳 0**，rc 全 0；耗时 120.9 / 116.8 / 118.2 s（比改前的 ~96 s 多约 25 s，来自 `settle()` 的 1.3 s/张 → 记 P835）。
 
 ## 五、两条判别力（注入前 / 注入后 / 还原后）
 
@@ -79,16 +79,16 @@ ap.add_argument("--no-settle",   action="store_true", …)
 
 关键 detail：`add_init_script` 第 16191 字符 < `new_page` 第 16237 字符；`settle` 第 18955 字符 < `screenshot` 第 19229 字符；`git diff` 里 `game/src/` 下面 **0** 个文件。
 
-## 七、新缺口（P828 起）
+## 七、新缺口（P832 起）
 
 | 号 | 是什么 | 判据 | 为什么现在不做 |
 | --- | --- | --- | --- |
-| P828 | `unstable` 只写报告、没做成判红：真抖了但像素恰好一样时门仍然绿 | `unstable` 非空即失败 | 要先定「允许抖几轮」，否则慢机器全判红 |
-| P829 | 只钉了 `Date.now`；`game/src/main.ts:116` 的 `newPlayerId()` 还有一次 `Math.random()` | `src/**` 的 `Math.random(` 只剩 `sim/rng.ts` 注释那一处 | 现在 playerId 不上画面，20 次逐像素相同 |
-| P830 | `SEED_PIN_MS` 是「与现有基准同一行数」挑出的偶然值，换基准/换字号后可能落到 90 px ⇒ 全红但红的不算回归 | 提供 `--repin` 并在文档点名重存流程 | 需要动 CLI 语义 |
-| P831 | `settle()` 1.3 s/张，全量从 ~96 s 涨到 ~120 s | 只对声明 `settle: true` 的状态跑 | 24 s 还不值得拆 |
-| P832 | 20 次实验串行（每次新建浏览器）≈5 分钟；并行会抢 CPU 让 settle 更慢 | `--jobs 2` 且 20 次读数不变 | 本批先要稳，速度是后话 |
-| P833 | `--no-settle` 在本机**注不出红**（32 px 真因不是 settle）⇒ 这开关只自证 `settle()` 本身 | 拿一个真会抖的状态证明不带 settle 会红 | 八状态里没有这种状态，硬造等于改产品代码 |
+| P832 | `unstable` 只写报告、没做成判红：真抖了但像素恰好一样时门仍然绿 | `unstable` 非空即失败 | 要先定「允许抖几轮」，否则慢机器全判红 |
+| P833 | 只钉了 `Date.now`；`game/src/main.ts:116` 的 `newPlayerId()` 还有一次 `Math.random()` | `src/**` 的 `Math.random(` 只剩 `sim/rng.ts` 注释那一处 | 现在 playerId 不上画面，20 次逐像素相同 |
+| P834 | `SEED_PIN_MS` 是「与现有基准同一行数」挑出的偶然值，换基准/换字号后可能落到 90 px ⇒ 全红但红的不算回归 | 提供 `--repin` 并在文档点名重存流程 | 需要动 CLI 语义 |
+| P835 | `settle()` 1.3 s/张，全量从 ~96 s 涨到 ~120 s | 只对声明 `settle: true` 的状态跑 | 24 s 还不值得拆 |
+| P836 | 20 次实验串行（每次新建浏览器）≈5 分钟；并行会抢 CPU 让 settle 更慢 | `--jobs 2` 且 20 次读数不变 | 本批先要稳，速度是后话 |
+| P837 | `--no-settle` 在本机**注不出红**（32 px 真因不是 settle）⇒ 这开关只自证 `settle()` 本身 | 拿一个真会抖的状态证明不带 settle 会红 | 八状态里没有这种状态，硬造等于改产品代码 |
 
 ## 八、最容易被合并冲回去的一处
 
@@ -97,8 +97,8 @@ ap.add_argument("--no-settle",   action="store_true", …)
 
 ## 九、我自己没通过的事（如实）
 
-1. **`--no-settle` 判别力注不出红**。我原本计划用它证明「去掉静定纪律，门就会红」，但本机八状态里没有任何一个靠动画抖动（真因是 32 px 布局差），所以 `--no-settle` 跑出来仍然全 0 px。这条开关目前只能自证 `settle()` 本身（判别力 3 就是干这个的），**不能**证明门依赖它 —— 记 P833。
+1. **`--no-settle` 判别力注不出红**。我原本计划用它证明「去掉静定纪律，门就会红」，但本机八状态里没有任何一个靠动画抖动（真因是 32 px 布局差），所以 `--no-settle` 跑出来仍然全 0 px。这条开关目前只能自证 `settle()` 本身（判别力 3 就是干这个的），**不能**证明门依赖它 —— 记 P837。
 2. **第一次写 D2 判别力写错了对象**：我拿 `.sitegrid`（`flex:1 1 auto` 的弹性项）当「会动的元素」，写死 `style.height` 也被 flex 算法拉回容器高度，`settle()` 误判 `stable=True rounds=2`，判据当场红（11/12）。改成注入自己的 `#mb13-moving` 绝对定位小方块后才真红（`rounds 40`）。这条坑已写进探针注释与文档。
 3. **`--extra` 参数写法**：`argparse` 的 `nargs="*"` 会把裸 `--no-seed-pin` 当未知选项（exit 2），必须写 `--extra=--no-seed-pin`。第一次跑就栽在这，浪费了约 5 分钟。
 4. **证据目录里有 252 个文件 / 1.7 MB**（三批各 20×3 张截图 + 日志）。我没删，因为它们是「红过 / 绿了」的唯一原始凭据；但合并时如果嫌重，只保留 `*-runs.json` + `flake/before-05/-13/-15-375x667.png` 三张红图即可。
-5. **`framediff_probe.py` 有 4 个 tracked 证据 JSON（`fonts.json`/`pin.json`/`last-run.json`/`framediff-report.json`）与 `shots/` 会被每次运行改写/清空**；我用 `git checkout -- game/data/evidence/framediff/` 把它们还原成 HEAD，避免把「跑过的痕迹」混进别人的合并 diff。这一点也值得写进 P828 那个「门的自产物算不算交付物」的讨论里。
+5. **`framediff_probe.py` 有 4 个 tracked 证据 JSON（`fonts.json`/`pin.json`/`last-run.json`/`framediff-report.json`）与 `shots/` 会被每次运行改写/清空**；我用 `git checkout -- game/data/evidence/framediff/` 把它们还原成 HEAD，避免把「跑过的痕迹」混进别人的合并 diff。这一点也值得写进 P832 那个「门的自产物算不算交付物」的讨论里。

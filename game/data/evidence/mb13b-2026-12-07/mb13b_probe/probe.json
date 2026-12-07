@@ -1,6 +1,6 @@
 {
  "url": "http://localhost:4246/",
- "at": "2026-12-07T22:41:56",
+ "at": "2026-12-07T22:48:38",
  "rows": {
   "source_seed_pin_before_page": {
    "ok": true,
@@ -20,7 +20,7 @@
   },
   "no_product_code_touched": {
    "ok": true,
-   "detail": "改动文件 1 个 · game/src/ 下面 0 个 []"
+   "detail": "改动文件 18 个 · game/src/ 下面 0 个 []"
   },
   "flake_before_reproduced": {
    "ok": true,
