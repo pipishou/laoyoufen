@@ -585,27 +585,27 @@
   },
   "foot": {
    "cash": {
-    "w": 89.3,
-    "h": 18.4,
-    "x": 64.8,
-    "y": 536
+    "w": 53.3,
+    "h": 16.4,
+    "x": 62.1,
+    "y": 581.3
    },
    "slots": {
-    "w": 94.4,
+    "w": 58,
     "h": 18.4,
-    "x": 233.8,
-    "y": 536
+    "x": 122.2,
+    "y": 580.3
    },
    "btn": {
     "w": 104.1,
     "h": 44,
-    "x": 224.1,
-    "y": 557.1
+    "x": 226.8,
+    "y": 567.5
    },
-   "overlapCS": 18.4,
-   "overlapSB": -2.7,
+   "overlapCS": 16.4,
+   "overlapSB": 18.4,
    "oneLine": true,
-   "height": 111.8
+   "height": 48.8
   },
   "anim": {
    "animationTimeline": true,
@@ -827,8 +827,8 @@
    "note": "scroll 190 / client 190 · overflow-y hidden"
   },
   "dayfoot_one_line": {
-   "ok": false,
-   "note": "{'cash': {'w': 89.3, 'h': 18.4, 'x': 64.8, 'y': 536}, 'slots': {'w': 94.4, 'h': 18.4, 'x': 233.8, 'y': 536}, 'btn': {'w': 104.1, 'h': 44, 'x': 224.1, 'y': 557.1}, 'overlapCS': 18.4, 'overlapSB': -2.7, 'oneLine': True, 'height': 111.8}"
+   "ok": true,
+   "note": "{'cash': {'w': 53.3, 'h': 16.4, 'x': 62.1, 'y': 581.3}, 'slots': {'w': 58, 'h': 18.4, 'x': 122.2, 'y': 580.3}, 'btn': {'w': 104.1, 'h': 44, 'x': 226.8, 'y': 567.5}, 'overlapCS': 16.4, 'overlapSB': 18.4, 'oneLine': True, 'height': 48.8}"
   },
   "anim_fallback": {
    "ok": true,

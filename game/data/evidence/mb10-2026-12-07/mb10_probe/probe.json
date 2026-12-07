@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4248/",
+ "url": "http://localhost:4246/",
  "ok": [
   "a_pickbtn_rule",
   "a_floor_list",
@@ -25,7 +25,7 @@
   "a_dock_no_bare": "裸 44px 0 处 · 吃变量 13 处",
   "a_dock_reachable_note": "细指针下 dock 按设计不出现（判据要按这个写）",
   "b_mb10_tests": "7 passed",
-  "c_phone_floor": "393x852 561/0 · 375x667 511/0 · 320x640 475/0",
+  "c_phone_floor": "393x852 560/0 · 375x667 511/0 · 320x640 475/0",
   "c_fine_floor": "802/0",
   "c_dock_docked": "mode=docked · 35 枚 · 不达标 0",
   "c_dock_strip": "mode=strip · 35 枚 · 不达标 0",
@@ -37,7 +37,7 @@
  },
  "readings": {
   "393x852": {
-   "total": 561,
+   "total": 560,
    "bad": 0,
    "sample": [],
    "errs": []
