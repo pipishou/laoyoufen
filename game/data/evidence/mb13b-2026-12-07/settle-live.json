@@ -1,0 +1,37 @@
+{
+ "seed_pin": 1765000000000,
+ "use_settle": true,
+ "rows": [
+  {
+   "state": "setup",
+   "viewport": "375x667",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "31300|28613|3100|11788|667",
+   "selector": ".sitegrid"
+  },
+  {
+   "state": "setup",
+   "viewport": "768x1024",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "68600|21778|4100|34208|1024",
+   "selector": ".sitegrid"
+  },
+  {
+   "state": "setup",
+   "viewport": "1440x900",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "71000|21778|36500|28008|900",
+   "selector": ".sitegrid"
+  }
+ ],
+ "unstable": []
+}

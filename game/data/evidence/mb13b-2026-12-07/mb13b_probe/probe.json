@@ -1,0 +1,57 @@
+{
+ "url": "http://localhost:4246/",
+ "at": "2026-12-07T22:41:56",
+ "rows": {
+  "source_seed_pin_before_page": {
+   "ok": true,
+   "detail": "add_init_script 在第 16191 字符 · new_page 在第 16237 字符（必须前者更小）"
+  },
+  "source_settle_three_parts": {
+   "ok": true,
+   "detail": "def settle(=True · fonts.ready=True · paused=True · transition:none=True · same>=2=True · scrollHeight=True"
+  },
+  "source_settle_before_shot": {
+   "ok": true,
+   "detail": "settle 在第 18955 字符 · screenshot 在第 19229 字符"
+  },
+  "source_flags_wired": {
+   "ok": true,
+   "detail": "--no-seed-pin=True · --no-settle=True · seed_pin==True · use_settle==True · settle.json=True"
+  },
+  "no_product_code_touched": {
+   "ok": true,
+   "detail": "改动文件 1 个 · game/src/ 下面 0 个 []"
+  },
+  "flake_before_reproduced": {
+   "ok": true,
+   "detail": "改前 20 次 · 红 3 次 [5, 13, 15] · outside 分布 {0: 17, -1: 3}（-1 = 尺寸变了）"
+  },
+  "flake_after_green": {
+   "ok": true,
+   "detail": "改后 20 次 · outside 取值范围 [0] · 红 0 次"
+  },
+  "full_after_green": {
+   "ok": true,
+   "detail": "全量 3 次 · 共 72 张 · 非零 0 · 不稳定格子 0"
+  },
+  "live_setup_green": {
+   "ok": true,
+   "detail": "rc=0 · ok   setup/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None · 静定不稳 0 = True"
+  },
+  "struct_tests_green": {
+   "ok": true,
+   "detail": "vitest rc=0 · passed=6（要求 ≥6）"
+  },
+  "d_long_name_shrinks_grid": {
+   "ok": true,
+   "detail": "grid 286.12 → 190.12（矮 96.00）· chips 58 → 154 · 截图高 191 vs 基准 287"
+  },
+  "d_settle_catches_moving": {
+   "ok": true,
+   "detail": "动的时候 stable=False（rounds 40）· 撤掉后 stable=True（rounds 2）"
+  }
+ },
+ "ok": 12,
+ "total": 12,
+ "failed": []
+}

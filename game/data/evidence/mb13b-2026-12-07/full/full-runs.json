@@ -1,0 +1,330 @@
+{
+ "url": "http://localhost:4246/",
+ "extra": [],
+ "runs": [
+  {
+   "run": 1,
+   "at": "2026-12-07T22:25:07",
+   "rc": 0,
+   "seconds": 120.9,
+   "cells": {
+    "setup/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "setup/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "setup/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "shop/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "shop/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "shop/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-wait/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-wait/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-wait/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-queue/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-queue/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-queue/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-price/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-price/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-price/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-score/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-score/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-score/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    }
+   },
+   "nonzero": [],
+   "failed": [],
+   "unstable": [],
+   "seed_pin": 1765000000000
+  },
+  {
+   "run": 2,
+   "at": "2026-12-07T22:27:03",
+   "rc": 0,
+   "seconds": 116.8,
+   "cells": {
+    "setup/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "setup/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "setup/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "shop/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "shop/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "shop/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-wait/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-wait/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-wait/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-queue/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-queue/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-queue/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-price/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-price/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-price/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-score/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-score/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-score/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    }
+   },
+   "nonzero": [],
+   "failed": [],
+   "unstable": [],
+   "seed_pin": 1765000000000
+  },
+  {
+   "run": 3,
+   "at": "2026-12-07T22:29:02",
+   "rc": 0,
+   "seconds": 118.2,
+   "cells": {
+    "setup/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "setup/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "setup/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "shop/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "shop/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "shop/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-wait/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-wait/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-wait/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-queue/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-queue/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "closing-queue/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-price/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-price/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-price/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-score/375x667.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-score/768x1024.png": {
+     "outside": 0,
+     "total": 0
+    },
+    "recipe-score/1440x900.png": {
+     "outside": 0,
+     "total": 0
+    }
+   },
+   "nonzero": [],
+   "failed": [],
+   "unstable": [],
+   "seed_pin": 1765000000000
+  }
+ ]
+}
