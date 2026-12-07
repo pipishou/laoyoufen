@@ -43,13 +43,20 @@ from tap_floor import FINE_FLOOR, TOUCH_FLOOR, violations  # noqa: E402
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 GAME = os.path.join(ROOT, "game")
 
-VIEWS = ("guide", "hud", "prefs", "shop", "recipe", "dayreport")
+VIEWS = ("guide", "hud", "prefs", "shop", "recipe", "dayreport",
+         "events", "ledger", "collection", "contest")
+
+# 批 MB13′（P818）：账本 / 图鉴 / 赛事三屏都在**同一个面板容器**里，靠页签切；
+# 事件弹窗是独立的一层（`.modal.eventmodal`），由 `state.events.pending` 驱动。
+PANE_VIEWS = ("ledger", "collection", "contest")
+EVENT_IDS = ("bamboo_press", "food_blogger", "school_meet", "rice_price",
+             "rival_shop", "regular_gift", "bamboo_shortage", "street_repair")
 
 # 批 MB12′（P809）：普查的**范围声明** + 一句能把它验掉的断言。
 # 本作没有 Shadow DOM、没有 iframe、没有跨域子文档，`document.querySelectorAll` 采的就是全部；
 # 哪天引入了（第三方控件、嵌入视频），这一步当场 exit 5 —— 而不是让普查安静漏掉它们、
 # 再让人把「0 不达标」当成结论。
-SURVEY_SCOPE_NOTE = ("普查范围：主文档（含打开中的 .modal / .pane / .prefbox / .daybox），"
+SURVEY_SCOPE_NOTE = ("普查范围：主文档（含打开中的 .modal / .pane / .prefbox / .daybox / .eventbox），"
                      "不含 Shadow DOM 与 iframe；两者必须为 0，否则 exit 5。")
 
 SCOPE = r"""
@@ -104,6 +111,35 @@ def open_app(pg, skip_guide=True):
 def open_shop(pg):
     pg.evaluate("() => document.querySelector('.pill').click()")   # 开门营业（phase: prep → open）
     pg.wait_for_timeout(400)
+
+def open_event(pg):
+    """把事件弹窗真的打开：往 `state.events.pending` 里塞一个合法 id 再 refresh。
+
+    事件本来就是随机抽的，普查不能等它自己来 —— 但也不能伪造 DOM：
+    塞的是**真的 pending 结构**，走的是产品自己的 `renderEvent`。
+    返回实际用上的 id（空字符串表示一个都没打开，那就是失败，调用方要报出来）。
+    """
+    js = """
+    (ids) => {
+      const s = window.__laoyou.state;
+      for (const id of ids) {
+        s.events.pending = { id, absDay: s.day };
+        window.__laoyou.refresh();
+        const wrap = document.querySelector('.eventmodal');
+        if (wrap && !wrap.hidden) return id;
+      }
+      return "";
+    }
+    """
+    return pg.evaluate(js, list(EVENT_IDS))
+
+
+def close_event(pg):
+    """点第一个选项把事件结算掉（不点的话它会一直挡着后面的视图）。"""
+    pg.evaluate("() => { const b = document.querySelector('[data-evt-choice=\"0\"]'); if (b) b.click(); }")
+    pg.wait_for_timeout(400)
+
+
 
 
 def scope_bad_of(report):
@@ -187,8 +223,26 @@ def run_viewport(browser, w, h, touch, steps, views, no_speed, inject, shots_dir
             pg.evaluate("() => document.querySelector('[data-tab=\"recipe\"]').click()")
             pg.wait_for_timeout(600)
             out["views"]["recipe"] = measure(pg, "recipe", steps, shot_of("recipe"))
+
+        for pane in PANE_VIEWS:
+            if pane not in views:
+                continue
+            # 同一个容器里的页签：点一下就把面板切过去（面板已经开着）
+            pg.evaluate("(v) => { const b = document.querySelector('[data-tab=\"' + v + '\"]'); if (b) b.click(); }", pane)
+            pg.wait_for_timeout(600)
+            out["views"][pane] = measure(pg, pane, steps, shot_of(pane))
         pg.keyboard.press("Escape")
         pg.wait_for_timeout(300)
+
+        if "events" in views:
+            used = open_event(pg)
+            pg.wait_for_timeout(400)
+            out["views"]["events"] = measure(pg, "events", 3, shot_of("events"))
+            out["views"]["events"]["eventId"] = used
+            if used:
+                close_event(pg)
+            else:
+                out["views"]["events"]["failed"] = "一个事件都没打开"
 
         if "dayreport" in views:
             started = False
@@ -238,7 +292,7 @@ def main():
     ap.add_argument("--slug", default="mb11-2026-12-07", help="证据目录名（game/data/evidence/<slug>）")
     ap.add_argument("--tag", default="build", help="这一次的标签（落盘文件名）")
     ap.add_argument("--out-dir", default="")
-    ap.add_argument("--views", default="all", help="逗号分隔；默认六屏全量")
+    ap.add_argument("--views", default="all", help="逗号分隔；默认十屏全量")
     ap.add_argument("--steps", type=int, default=8, help="每个视图最多滚几步")
     ap.add_argument("--viewport", default="all", help="逗号分隔的 tag，或 all")
     ap.add_argument("--no-speed", action="store_true", help="故意不开门（dayreport 会退化成 synthetic）")
@@ -262,7 +316,7 @@ def main():
     if shots_dir:
         os.makedirs(shots_dir, exist_ok=True)
 
-    print(f"批 MB11′ 普查 · {URL} · 视图 {views} · 触屏地板 {TOUCH_FLOOR} · 鼠标地板 {FINE_FLOOR}")
+    print(f"批 MB13′ 普查 · {URL} · 视图 {views} · 触屏地板 {TOUCH_FLOOR} · 鼠标地板 {FINE_FLOOR}")
     print(SURVEY_SCOPE_NOTE)
     report = {"url": URL, "tag": args.tag, "views": views, "floors": {"touch": TOUCH_FLOOR, "fine": FINE_FLOOR},
               "viewports": {}, "startedAt": time.strftime("%Y-%m-%dT%H:%M:%S")}

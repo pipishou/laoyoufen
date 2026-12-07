@@ -1,0 +1,39 @@
+{
+ "viewport": "320x640",
+ "touch": true,
+ "views": {
+  "ledger": {
+   "view": "ledger",
+   "total": 29,
+   "raw": 29,
+   "bad": 0,
+   "sample": []
+  },
+  "collection": {
+   "view": "collection",
+   "total": 29,
+   "raw": 261,
+   "bad": 0,
+   "sample": []
+  },
+  "contest": {
+   "view": "contest",
+   "total": 55,
+   "raw": 293,
+   "bad": 0,
+   "sample": []
+  },
+  "events": {
+   "view": "events",
+   "total": 52,
+   "raw": 148,
+   "eventId": "bamboo_press",
+   "bad": 0,
+   "sample": []
+  }
+ },
+ "scope": {
+  "shadowHosts": 0,
+  "iframes": 0
+ }
+}

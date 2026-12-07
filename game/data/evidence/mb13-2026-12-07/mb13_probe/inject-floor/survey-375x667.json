@@ -1,0 +1,80 @@
+{
+ "viewport": "375x667",
+ "touch": true,
+ "views": {
+  "ledger": {
+   "view": "ledger",
+   "total": 30,
+   "raw": 30,
+   "bad": 0,
+   "sample": []
+  },
+  "collection": {
+   "view": "collection",
+   "total": 30,
+   "raw": 270,
+   "bad": 0,
+   "sample": []
+  },
+  "contest": {
+   "view": "contest",
+   "total": 60,
+   "raw": 313,
+   "bad": 30,
+   "sample": [
+    {
+     "id": "79",
+     "cls": "widebtn",
+     "act": "contest",
+     "w": 338.5,
+     "h": 20.8,
+     "text": "报名（¥0）"
+    },
+    {
+     "id": "80",
+     "cls": "widebtn",
+     "act": "contest",
+     "w": 338.5,
+     "h": 20.8,
+     "text": "报名（¥0）"
+    },
+    {
+     "id": "81",
+     "cls": "widebtn",
+     "act": "contest",
+     "w": 338.5,
+     "h": 20.8,
+     "text": "报名（¥0）"
+    },
+    {
+     "id": "82",
+     "cls": "",
+     "act": "tourney",
+     "w": 30.6,
+     "h": 20.8,
+     "text": "报名"
+    },
+    {
+     "id": "83",
+     "cls": "",
+     "act": "tourney",
+     "w": 30.6,
+     "h": 20.8,
+     "text": "报名"
+    },
+    {
+     "id": "84",
+     "cls": "",
+     "act": "tourney",
+     "w": 30.6,
+     "h": 20.8,
+     "text": "报名"
+    }
+   ]
+  }
+ },
+ "scope": {
+  "shadowHosts": 0,
+  "iframes": 0
+ }
+}

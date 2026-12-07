@@ -79,9 +79,12 @@ describe("P801 · dayreport 是真跑出来的", () => {
     expect(src).toMatch(/if dayreport_missing:\s*\n\s*return 3/);
   });
 
-  it("六个视图都在，且 dayreport 在名单里", () => {
+  it("六个视图都在，且 dayreport 在名单里（批 MB13′ 之后补到十屏，只许加不许减）", () => {
     const src = read("tap_survey.py");
-    expect(src).toContain('VIEWS = ("guide", "hud", "prefs", "shop", "recipe", "dayreport")');
+    // 原句钉死六元组；P818 补了 events / ledger / collection / contest，这里改成逐名检查
+    for (const view of ["guide", "hud", "prefs", "shop", "recipe", "dayreport"]) {
+      expect(src, `VIEWS 里缺 ${view}`).toMatch(new RegExp(`VIEWS = \\([^)]*"${view}"`, "s"));
+    }
   });
 
   it("长页要滚：SCROLLER 步数有上限（不许 while True）", () => {

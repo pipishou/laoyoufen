@@ -81,8 +81,10 @@ describe("P808 · 普查能给每个视图出图", () => {
     expect(SURVEY).toMatch(/os\.makedirs\(shots_dir/);
   });
 
-  it("六个视图都接上了截图回调（dayreport 有真跑与合成两条路，所以是 7 处）", () => {
-    expect(SURVEY.match(/shot_of\("/g)?.length).toBe(7);
+  it("六个视图都接上了截图回调（dayreport 真跑 + 合成两条路，批 MB13′ 又加事件一屏 ⇒ 8 处）", () => {
+    expect(SURVEY.match(/shot_of\("/g)?.length).toBe(8);
+    // 账本 / 图鉴 / 赛事三屏走同一个页签循环，所以是 `shot_of(pane)` 而不是字面量
+    expect(SURVEY).toContain("shot_of(pane)");
   });
 });
 
