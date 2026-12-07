@@ -47,7 +47,7 @@
   {
     "name": "tabs_strip_scrolls",
     "ok": true,
-    "detail": "页签条仍可横滑（sw/cw）：393x852: 469/435, 375x667: 491/431, 320x640: 572/416"
+    "detail": "页签条仍可横滑（sw/cw）：393x852: 660/435, 375x667: 690/431, 320x640: 804/416"
   },
   {
     "name": "no_pageerror",
@@ -57,7 +57,7 @@
   {
     "name": "discriminative_old_floor",
     "ok": true,
-    "detail": "320 档改前不达标「无」⇒ 注入旧值后 33 条不达标：['mtabs rect 40.2×24.4', 'mtabs hit 42×26', 'mtabs rect 40.2×24.4', 'mtabs hit 42×26', 'mtabs rect 40.2×24.4', 'mtabs hit 42×26']"
+    "detail": "320 档改前不达标「无」⇒ 注入旧值后 33 条不达标：['mtabs rect 38.2×23.3', 'mtabs hit 40×24', 'mtabs rect 38.2×23.3', 'mtabs hit 40×24', 'mtabs rect 38.2×23.3', 'mtabs hit 40×24']"
   },
   {
     "name": "discriminative_mact_shrink",
@@ -67,7 +67,7 @@
   {
     "name": "sw_cleared",
     "ok": true,
-    "detail": "Service Worker 注册 0 个、缓存 0 个（已清）"
+    "detail": "Service Worker 注册 1 个、缓存 1 个（已清）"
   },
   {
     "name": "econ_untouched",

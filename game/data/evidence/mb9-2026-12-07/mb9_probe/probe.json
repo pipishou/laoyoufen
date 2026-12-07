@@ -1,0 +1,40 @@
+{
+  "url": "http://localhost:4246/",
+  "ok": [
+    "a1_tap_floor_once",
+    "a2_no_media_wrap",
+    "a3_consumers",
+    "a4_hover_still_coarse",
+    "a5_aria_template",
+    "b1_mb9_tests",
+    "b2_gap_a11y_tests",
+    "c1_tabs_floor_portrait",
+    "c2_tabs_floor_desktop",
+    "c3_spd_floor",
+    "c4_prefs_aria",
+    "d1_inject_zero",
+    "d2_inject_old_desktop",
+    "d3_aria_selfcheck",
+    "e1_econ_untouched",
+    "f1_no_pageerror"
+  ],
+  "fail": [],
+  "detail": {
+    "a1_tap_floor_once": "defs=1 base=True",
+    "a2_no_media_wrap": "wrapped=False tabs_floor=True",
+    "a3_consumers": "{\"tabs\": true, \"guiderestore\": true, \"spd\": true, \"daybtn\": true, \"prefsbtn\": true}",
+    "a4_hover_still_coarse": "holders=1",
+    "a5_aria_template": "template=True observer_gone=True",
+    "b1_mb9_tests": "passed=8 need>=8 rc=0",
+    "b2_gap_a11y_tests": "passed=8 need>=6 rc=0",
+    "c1_tabs_floor_portrait": "{\"393x852\": {\"coarse\": false, \"minH\": 44, \"count\": 7, \"floor\": \"max(44px, calc(44px / 0.6823))\"}, \"375x667\": {\"coarse\": false, \"minH\": 44, \"count\": 7, \"floor\": \"max(44px, calc(44px / 0.6510))\"}, \"320x640\": {\"coarse\": false, \"minH\": 44, \"count\": 7, \"floor\": \"max(44px, calc(44px / 0.5556))\"}}",
+    "c2_tabs_floor_desktop": "{\"coarse\": false, \"tabs\": [{\"x\": 651.8, \"y\": 21.1, \"w\": 72.2, \"h\": 51.6}, {\"x\": 728.7, \"y\": 21.1, \"w\": 72.2, \"h\": 51.6}, {\"x\": 805.6, \"y\": 21.1, \"w\": 72.2, \"h\": 51.6}], \"floor\": \"max(44px, calc(44px / 1.1719))\"}",
+    "c3_spd_floor": "{\"393x852\": {\"minH\": 44, \"n\": 4}, \"375x667\": {\"minH\": 44, \"n\": 4}, \"320x640\": {\"minH\": 44, \"n\": 4}}",
+    "c4_prefs_aria": "{\"stepped\": 6, \"changed\": true, \"before\": [\"音乐，现在是「开」，第 2 档，共 2 档\", \"音效，现在是「开」，第 2 档，共 2 档\"], \"after\": [\"音乐，现在是「关」，第 1 档，共 2 档\", \"音效，现在是「开」，第 2 档，共 2 档\"]}",
+    "d1_inject_zero": "before=44 after=28",
+    "d2_inject_old_desktop": "before=51.6 after=36.3",
+    "d3_aria_selfcheck": "full=6 bare=0",
+    "e1_econ_untouched": "{\"queueMax\": true, \"patienceScale\": true, \"MARKET_CAP\": true, \"MARKET_CHANCE\": true}",
+    "f1_no_pageerror": "pageerror=0 console_bad=0"
+  }
+}

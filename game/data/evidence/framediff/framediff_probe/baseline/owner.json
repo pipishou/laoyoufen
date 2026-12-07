@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T22:02:50",
+ "at": "2026-12-07T10:25:56",
  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
  "url": "http://localhost:4246/",
  "states": [
@@ -14,12 +14,12 @@
  ],
  "build": {
   "missing": false,
-  "asset": "assets/index-C7igOIlc.js",
-  "sha256": "d4e656e967b1e70dc1a77ef290ef3e7fa54109996f2cb1662cb377c80140c576",
-  "bytes": 1805071,
-  "built_at": "2026-12-06T21:55:39",
+  "asset": "assets/index-BgHPdFgl.js",
+  "sha256": "1e0e9c604fe0b57abcaf7007063f79dd7bc44061cb5b29b8d7a7671789fe3e17",
+  "bytes": 1805451,
+  "built_at": "2026-12-07T10:15:00",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "0b6ea59",
+  "head": "a3719c6",
   "derived": true
  }
 }
