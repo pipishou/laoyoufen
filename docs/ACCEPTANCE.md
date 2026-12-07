@@ -112,8 +112,8 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | **四种子（`probe:standin`）** | **逐位不变**：144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065（合并只动探针，产品代码与 `a26e176` 逐字节相同） |
 | 构建 | `dist/assets/index-DjdZy3R7.js` **1,805,747 B**（gzip 548.42）+ `index-C3Jh8ZaC.css` **82,148 B**（gzip 16.09）+ `sw.js` 4,477 B，`[stamp-sw] build id = 88d7822898` |
 | 自检（对开罗） | 开罗 **47 行**映射：**有 25 / 部分 16 / 刻意不做 6 / 缺 0**（`game/data/evidence/mb12-2026-12-07/selfcheck/alignment.md`） |
-| 站级门（部署后） | `__SITE__` |
-| 线上逐字节（部署后） | `__SHA__` |
+| 站级门（部署后） | `site_gate.py` **28 / 28 true**（`https_assets_long_cache` 200 · 1,805,747 B · immutable；`https_sw` 200 · 4,477 B · no-cache；证书未加 `-k` 也 200）；`md5 = 026c4f092ddb1d75fd40d90dfd55eb53` · `chunks = 431` · `tar 1.23 MB` · `[5/5] verify` → `ok 线上产物版本 assets/index-DjdZy3R7.js（与本地 dist 一致）` · 外网 7/7 |
+| 线上逐字节（部署后） | 线上四文件与本地 `game/dist` **SHA256 全 SAME**：`assets/index-DjdZy3R7.js` 1,805,747 B / `5DE97465B66E0FB4`、`assets/index-C3Jh8ZaC.css` 82,148 B / `A8A6FE25E5B1E746`、`sw.js` 4,477 B / `720F9792E71528C9`、`manifest.json` 991 B / `02DDD0642AA53DD8` |
 
 ## 四、探针清单（每个都对应一个真判据）
 
