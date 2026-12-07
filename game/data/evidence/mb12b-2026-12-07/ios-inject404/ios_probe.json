@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4246/",
  "viewports": {
   "393x852": {
    "hud": {
@@ -1176,8 +1176,8 @@
     "opened": true,
     "scroll": {
      "before": 26443,
-     "top": 27122,
-     "sh": 28125,
+     "top": 27066,
+     "sh": 28069,
      "ch": 1003,
      "step": 853,
      "atBottom": true
@@ -1711,24 +1711,24 @@
       "w": 53.3,
       "h": 16.4,
       "x": 52.1,
-      "y": 581.3
+      "y": 577.9
      },
      "slots": {
       "w": 58,
       "h": 18.4,
       "x": 112.2,
-      "y": 580.3
+      "y": 576.9
      },
      "btn": {
       "w": 104.1,
       "h": 44,
       "x": 216.8,
-      "y": 567.5
+      "y": 564.1
      },
      "overlapCS": 16.4,
      "overlapSB": 18.4,
      "oneLine": true,
-     "height": 48.8
+     "height": 59.7
     },
     "anim": {
      "animationTimeline": true,
@@ -1959,7 +1959,7 @@
     },
     "dayfoot_one_line": {
      "ok": true,
-     "note": "{'cash': {'w': 53.3, 'h': 16.4, 'x': 52.1, 'y': 581.3}, 'slots': {'w': 58, 'h': 18.4, 'x': 112.2, 'y': 580.3}, 'btn': {'w': 104.1, 'h': 44, 'x': 216.8, 'y': 567.5}, 'overlapCS': 16.4, 'overlapSB': 18.4, 'oneLine': True, 'height': 48.8}"
+     "note": "{'cash': {'w': 53.3, 'h': 16.4, 'x': 52.1, 'y': 577.9}, 'slots': {'w': 58, 'h': 18.4, 'x': 112.2, 'y': 576.9}, 'btn': {'w': 104.1, 'h': 44, 'x': 216.8, 'y': 564.1}, 'overlapCS': 16.4, 'overlapSB': 18.4, 'oneLine': True, 'height': 59.7}"
     },
     "anim_fallback": {
      "ok": true,
@@ -1967,13 +1967,25 @@
     },
     "console_clean": {
      "ok": false,
-     "note": "白名单 0 条 · 判红 1 条 · 例 {'text': 'iOS 探针自证：/__not_exist__.png 状态 200', 'url': ''} · 白名单一次没命中（正常：本地没接后端时接口 404 才会命中）"
+     "note": "白名单 3 条 · 判红 1 条 · 例 {'text': 'iOS 探针自证：/__not_exist__.png 状态 200', 'url': ''}"
     }
    },
    "console": [
     {
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "url": "http://localhost:4246/laoyou-api/line"
+    },
+    {
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "url": "http://localhost:4246/laoyou-api/line"
+    },
+    {
      "text": "iOS 探针自证：/__not_exist__.png 状态 200",
      "url": ""
+    },
+    {
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "url": "http://localhost:4246/laoyou-api/line"
     }
    ],
    "console_red": [
@@ -1982,7 +1994,26 @@
      "url": ""
     }
    ],
-   "console_allowed": []
+   "console_allowed": [
+    {
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "url": "http://localhost:4246/laoyou-api/line",
+     "allow": "api",
+     "reason": "本地与 iOS 上都没有后端，一句话接口 404 是预期（接上后端会变 200）；其它任何 404 都不许在这里被吞掉"
+    },
+    {
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "url": "http://localhost:4246/laoyou-api/line",
+     "allow": "api",
+     "reason": "本地与 iOS 上都没有后端，一句话接口 404 是预期（接上后端会变 200）；其它任何 404 都不许在这里被吞掉"
+    },
+    {
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "url": "http://localhost:4246/laoyou-api/line",
+     "allow": "api",
+     "reason": "本地与 iOS 上都没有后端，一句话接口 404 是预期（接上后端会变 200）；其它任何 404 都不许在这里被吞掉"
+    }
+   ]
   }
  },
  "verdicts": {
@@ -2028,7 +2059,7 @@
   },
   "dayfoot_one_line": {
    "ok": true,
-   "note": "{'cash': {'w': 53.3, 'h': 16.4, 'x': 52.1, 'y': 581.3}, 'slots': {'w': 58, 'h': 18.4, 'x': 112.2, 'y': 580.3}, 'btn': {'w': 104.1, 'h': 44, 'x': 216.8, 'y': 567.5}, 'overlapCS': 16.4, 'overlapSB': 18.4, 'oneLine': True, 'height': 48.8}"
+   "note": "{'cash': {'w': 53.3, 'h': 16.4, 'x': 52.1, 'y': 577.9}, 'slots': {'w': 58, 'h': 18.4, 'x': 112.2, 'y': 576.9}, 'btn': {'w': 104.1, 'h': 44, 'x': 216.8, 'y': 564.1}, 'overlapCS': 16.4, 'overlapSB': 18.4, 'oneLine': True, 'height': 59.7}"
   },
   "anim_fallback": {
    "ok": true,
@@ -2036,16 +2067,47 @@
   },
   "console_clean": {
    "ok": false,
-   "note": "白名单 0 条 · 判红 1 条 · 例 {'text': 'iOS 探针自证：/__not_exist__.png 状态 200', 'url': ''} · 白名单一次没命中（正常：本地没接后端时接口 404 才会命中）"
+   "note": "白名单 3 条 · 判红 1 条 · 例 {'text': 'iOS 探针自证：/__not_exist__.png 状态 200', 'url': ''}"
   }
  },
  "console": [
   {
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "url": "http://localhost:4246/laoyou-api/line"
+  },
+  {
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "url": "http://localhost:4246/laoyou-api/line"
+  },
+  {
    "text": "iOS 探针自证：/__not_exist__.png 状态 200",
    "url": ""
+  },
+  {
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "url": "http://localhost:4246/laoyou-api/line"
   }
  ],
- "console_allowed": [],
+ "console_allowed": [
+  {
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "url": "http://localhost:4246/laoyou-api/line",
+   "allow": "api",
+   "reason": "本地与 iOS 上都没有后端，一句话接口 404 是预期（接上后端会变 200）；其它任何 404 都不许在这里被吞掉"
+  },
+  {
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "url": "http://localhost:4246/laoyou-api/line",
+   "allow": "api",
+   "reason": "本地与 iOS 上都没有后端，一句话接口 404 是预期（接上后端会变 200）；其它任何 404 都不许在这里被吞掉"
+  },
+  {
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "url": "http://localhost:4246/laoyou-api/line",
+   "allow": "api",
+   "reason": "本地与 iOS 上都没有后端，一句话接口 404 是预期（接上后端会变 200）；其它任何 404 都不许在这里被吞掉"
+  }
+ ],
  "console_red": [
   {
    "text": "iOS 探针自证：/__not_exist__.png 状态 200",
@@ -3230,8 +3292,8 @@
   "opened": true,
   "scroll": {
    "before": 26443,
-   "top": 27122,
-   "sh": 28125,
+   "top": 27066,
+   "sh": 28069,
    "ch": 1003,
    "step": 853,
    "atBottom": true
@@ -3765,24 +3827,24 @@
     "w": 53.3,
     "h": 16.4,
     "x": 52.1,
-    "y": 581.3
+    "y": 577.9
    },
    "slots": {
     "w": 58,
     "h": 18.4,
     "x": 112.2,
-    "y": 580.3
+    "y": 576.9
    },
    "btn": {
     "w": 104.1,
     "h": 44,
     "x": 216.8,
-    "y": 567.5
+    "y": 564.1
    },
    "overlapCS": 16.4,
    "overlapSB": 18.4,
    "oneLine": true,
-   "height": 48.8
+   "height": 59.7
   },
   "anim": {
    "animationTimeline": true,

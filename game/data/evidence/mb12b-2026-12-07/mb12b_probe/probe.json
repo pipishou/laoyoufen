@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4246/",
  "checks": [
   {
    "name": "a_viewport_flag",
@@ -19,7 +19,7 @@
   {
    "name": "a_scope_ok",
    "ok": true,
-   "detail": "改动 45 个文件 · game/src 改动 0 · 禁碰命中 0"
+   "detail": "改动 51 个文件 · game/src 改动 0 · 禁碰命中 0"
   },
   {
    "name": "b_mb12b_tests",
@@ -54,7 +54,7 @@
   {
    "name": "c_trace_written",
    "ok": true,
-   "detail": "trace trace-320x640.zip · 15246966 B（>10 KB）· 结果里记的位置={'path': 'D:\\\\项目\\\\REA\\\\REA\\\\重构\\\\老友粉店\\\\.agents\\\\worktrees\\\\fork33\\\\game\\\\data\\\\evidence\\\\mb12b-2026-12-07\\\\trace\\\\trace-320x640.zip', 'bytes': 15246966}"
+   "detail": "trace trace-320x640.zip · 14940811 B（>10 KB）· 结果里记的位置={'path': 'D:\\\\项目\\\\REA\\\\REA\\\\重构\\\\老友粉店\\\\game\\\\data\\\\evidence\\\\mb12b-2026-12-07\\\\trace\\\\trace-320x640.zip', 'bytes': 14940811}"
   },
   {
    "name": "d_floor_removed",
@@ -69,7 +69,7 @@
   {
    "name": "e_probe_json",
    "ok": true,
-   "detail": "probe.json · 落盘 13 条（本轮在此之前 13 条）· 全 true=True · url=http://localhost:4247/"
+   "detail": "probe.json · 落盘 13 条（本轮在此之前 13 条）· 全 true=True · url=http://localhost:4246/"
   }
  ],
  "ok": 14,

@@ -39,3 +39,4 @@ docs/*.zip
 
 # DSH 多窗口：worktree 池子（插件会自动写自忽略的 .gitignore，手动建不会）
 .agents/worktrees/
+game/data/evidence/**/trace/*.zip

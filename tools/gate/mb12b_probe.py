@@ -27,6 +27,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+# 次窗（batch/webkit-tight）的提交；a_scope_ok 按它的文件清单判定（合并到 main 后仍成立）
+BATCH_COMMIT = "17b2e74"
 GATE = ROOT / "tools" / "gate"
 GAME = ROOT / "game"
 IOS = GATE / "ios_probe.py"
@@ -104,12 +106,11 @@ def part_a():
         % (len(allow), len(named) == len(allow), unknown_is_red, api_is_allowed,
            "console_clean" in src))
 
-    # A4 本批只动尺子：git 层面确认 game/src 一个字没改
-    rc, out = sh(["git", "diff", "--name-only", "origin/main...HEAD"], ROOT)
-    if rc != 0:
-        rc, out = sh(["git", "diff", "--name-only", "main...HEAD"], ROOT)
-    rc2, out2 = sh(["git", "status", "--porcelain", "--untracked-files=all"], ROOT)
-    files = [ln.strip() for ln in (out + "\n" + out2).splitlines() if ln.strip()]
+    # A4 本批只动尺子：确认次窗那个 commit 里 game/src 一个字没改
+    # 合并到 main 之后不能再拿 `git diff origin/main...HEAD` 判 —— 那会把主窗自己的
+    # 改动（game/src/ui/hud.css、tap_floor.py…）也算进来，判据恒红；改成只看次窗提交。
+    rc, out = sh(["git", "show", "--name-only", "--format=", BATCH_COMMIT], ROOT)
+    files = [ln.strip() for ln in out.splitlines() if ln.strip()]
     names = []
     for ln in files:
         parts = ln.split()

@@ -48,10 +48,10 @@
   "375x667": {
    "gap": 13.3,
    "gapFootBox": 2.9,
-   "innerBottom": 693.1,
-   "lowest": 679.8,
+   "innerBottom": 632.9,
+   "lowest": 619.6,
    "padBottom": "16px",
-   "boxOverflow": -382.8,
+   "boxOverflow": -318.1,
    "day": 2
   },
   "320x640": {
