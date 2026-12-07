@@ -18,7 +18,6 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
-  decoratePrefsA11y,
   defaultPrefs,
   prefAriaText,
   prefStepInfo,
@@ -95,8 +94,16 @@ describe("读屏念档位（P711）与单一来源（P712）", () => {
     expect(prefAriaText(base, "music", "音乐")).toContain("音乐，现在是「开」");
   });
 
-  it("node 里没有 document：装饰器返回 0，不抛", () => {
-    expect(decoratePrefsA11y()).toBe(0);
+  it("aria-label 出在模板里，不再靠装饰器 + MutationObserver（P780）", () => {
+    const hud = stripComments(readFileSync(join(HERE, "..", "src", "ui", "hud.ts"), "utf8"));
+    // 模板里直接带 aria-label，值由 prefAriaText 拼（唯一出处仍在 prefs.ts）
+    expect(hud).toContain('aria-label="${aria}"');
+    expect(hud).toContain("prefAriaText(prefs, r.key, r.name)");
+    // 旧手段必须删干净：谁重写 renderPrefs() 都不会再把它冲掉
+    const prefs = stripComments(PREFS_TS);
+    expect(prefs.includes("MutationObserver")).toBe(false);
+    expect(prefs.includes("decoratePrefsA11y")).toBe(false);
+    expect(prefs.includes("installPrefsA11y")).toBe(false);
   });
 });
 

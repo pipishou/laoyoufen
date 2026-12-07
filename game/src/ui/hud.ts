@@ -1,6 +1,6 @@
 import type { EventNarrative } from "../ai/director";
 import { playSfx } from "../audio/sfx";
-import { applyPrefs, defaultPrefs, leanNote, loadPrefs, nextVolume, prefAnnounce, prefValueWord, savePrefs, togglePref, type Prefs } from "./prefs";
+import { applyPrefs, defaultPrefs, leanNote, loadPrefs, nextVolume, prefAnnounce, prefAriaText, prefValueWord, savePrefs, togglePref, type Prefs } from "./prefs";
 import { ARCHETYPE_BY_ID } from "../data/customers";
 import { EVENTS_BY_ID } from "../data/events";
 import { isPressureEvent } from "../sim/events";
@@ -679,9 +679,14 @@ let lastMarketKey = "";
         // 指向的那段字里 —— 否则改了档，屏幕阅读器复读按钮说明时听到的还是「低 / 中 / 高三档」，
         // 与按钮上的「中」对不上。这一句从 `prefValueWord` 取，不在别处再写一份映射。
         const hint = r.key === "volume" ? `三档轮换，现在是「${text}」` : r.hint;
+        // 批 MB9′（解 P780）：读屏念的那一句直接出在模板里。
+        // 原来由 `prefs.ts` 的装饰器 + `.prefbody` 的 MutationObserver 事后补（P711 那批），
+        // 两处来源的毛病：谁重写 `renderPrefs()` 就把它冲掉；观察器要等下一 tick，
+        // 读屏聚焦到刚重绘的那一行时可能还没补上。名字取 `r.name`（中文名只有这张表一份）。
+        const aria = prefAriaText(prefs, r.key, r.name);
         return `<div class="prefrow">
           <div class="preftext"><div class="prefname">${r.name}</div><div class="prefhint" id="${hintId}">${hint}</div></div>
-          <button type="button" class="prefval${cls}" data-pref="${r.key}" aria-describedby="${described}">${text}</button>
+          <button type="button" class="prefval${cls}" data-pref="${r.key}" aria-describedby="${described}" aria-label="${aria}">${text}</button>
         </div>`;
       })
       .join("") + `<div class="prefrow prefreset">

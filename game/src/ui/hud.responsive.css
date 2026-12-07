@@ -21,6 +21,12 @@
      不设上限：375 竖屏 scale 0.366 ⇒ 44/0.366 ≈ 120 舞台像素。
      上限一旦设成 84，热区只有 30 真实像素 —— 比不设还糟（P550 实测过）。 */
   --tap-min: calc(44px / var(--stage-scale, 1));
+
+  /* 批 MB9′（解 P782）：**热区地板**，与 `--tap-min` 差一个上限 —— 
+     `--tap-min` 在 scale > 1 时会算出 37.6 这种小于 44 的数（1440×900 的舞台被放大 1.171 倍），
+     而地板的意思是「屏幕像素不少于 44」，所以外面再套一层 `max(44px, …)`。
+     所有可点元素的尺寸都该吃这个变量，而不是自己写 `44px` 或 `var(--tap-min)`。 */
+  --tap-floor: max(44px, var(--tap-min));
 }
 
 /* 安全区：刘海屏横屏时左右会挡住舞台边缘 */
@@ -64,6 +70,24 @@ body {
         「44 / 0.366 ≈ 120」舞台像素的按钮 —— 所以**只给放得下的**改，
         放不下的记成 P555（要专门一套手机版 HUD，不是这批能解的）。 */
 
+}
+
+/* 批 MB9′（解 P782）：**尺寸地板不再看指针类型**。
+
+   原来这一段整体关在 `@media (pointer: coarse)` 里 —— 只有「触摸设备」才吃 44 地板。
+   可 `--tap-min` 之所以存在，是因为**舞台被缩小**（44 屏幕像素 = 44/缩放 舞台像素），
+   跟手指还是鼠标无关。结果：桌面窗口缩到 900×700、DevTools 的手机模拟（指针仍是
+   fine）、或 iPad 接鼠标，页签都回到 20×12 舞台像素 —— `mb8b_probe` 的普查里
+   「fine 指针 + 375×667」这组一个 44 都拿不到。
+
+   判据改成「舞台是否被缩小」：视口比舞台(1024×768)小 ⇒ 一定 scale < 1 ⇒ 需要换算。
+   指针类型只管手势（双击缩放、长按选择），不再管尺寸。
+
+   第二步（同一批量的）：一开始写成 `@media (pointer: coarse), (max-width: 1023px),
+   (max-height: 767px)`，1440×900 桌面一量 —— 页签还是 **34 屏幕像素**，因为那条
+   媒体查询不命中。而 `--tap-floor` 在 scale 1.1719 时算出来是 44 舞台像素 = **51.6 屏幕像素**，
+   本来就已经够，只是没被用上。所以这一段不再包任何媒体查询：地板无条件生效，
+   桌面 / 平板 / 手机 / DevTools 模拟走同一条规则。 */
   /* 面板抽屉的页签条（批 BY′，解 P602）。
 
      实测（改前，390×844 竖屏）：七枚页签每枚只有 **30×18 屏幕 px**（= 20×12 真实触控尺寸），
@@ -83,8 +107,8 @@ body {
 
   .mtabs button {
     flex: 0 0 auto;
-    min-height: var(--tap-min);
-    min-width: calc(var(--tap-min) * 1.4);
+    min-height: var(--tap-floor);
+    min-width: calc(var(--tap-floor) * 1.4);
     padding: 6px 10px 5px;
     /* 文字跟着舞台一起缩，横屏 0.34 的缩放下 11 舞台像素只有 3.7 屏幕像素，读不出来。
        用和 BU′ 字号地板同一套写法，但**封顶比那边高**：BU′ 封 20 是因为顶栏只有 52 舞台
@@ -106,8 +130,8 @@ body {
      `.guiderestore{min-height:32px}` 同优先级会把我这条盖掉（实测过：
      不带 #hud 时高度仍是 11 真实像素）。 */
   #hud .guiderestore {
-    min-height: var(--tap-min);
-    min-width: var(--tap-min);
+    min-height: var(--tap-floor);
+    min-width: var(--tap-floor);
     padding: 10px 14px;
   }
 
@@ -115,7 +139,7 @@ body {
         （它们躺在通栏弹窗里，撑高不会挤到别人） */
   #hud .daybtn,
   #hud .evtbtn {
-    min-height: var(--tap-min);
+    min-height: var(--tap-floor);
   }
 
   #hud .chips {
@@ -134,7 +158,8 @@ body {
     padding: 7px 8px 6px;
   }
 
-  /* 触摸端不显示 hover 效果，避免「点完还亮着」 */
+/* 触摸端不显示 hover 效果，避免「点完还亮着」。这条是**行为**不是尺寸，继续只看指针类型。 */
+@media (pointer: coarse) {
   #hud *:hover {
     filter: none;
   }
@@ -652,7 +677,7 @@ html[data-stage="portrait"] #topbar .audio,
 html[data-stage="portrait"] #topbar .pill,
 html[data-stage="portrait"] #topbar .morebtn {
   grid-row: 3;
-  min-height: var(--tap-min);
+  min-height: var(--tap-floor);
   margin: 0;
   font-size: var(--pd-fs);
   padding: 6px 8px;
@@ -906,7 +931,7 @@ html[data-stage="portrait"] #tray .chips::-webkit-scrollbar-track {
 
 html[data-stage="portrait"] #tray .chip {
   flex: 0 0 auto;
-  min-height: var(--tap-min);
+  min-height: var(--tap-floor);
   font-size: var(--pd-fs);
   padding: 6px 9px;
   white-space: nowrap;
@@ -978,8 +1003,8 @@ html[data-stage="portrait"] #bottombar .speedbtns {
 }
 
 html[data-stage="portrait"] #bottombar .spd {
-  min-width: var(--tap-min);
-  min-height: var(--tap-min);
+  min-width: var(--tap-floor);
+  min-height: var(--tap-floor);
   padding: 6px 8px;
   font-size: var(--pd-fs);
 }

@@ -91,7 +91,13 @@ def source_checks() -> None:
         else f"「档，共 」出现 {n_phrase} 次；位置上在 prefAriaText 内={('档，共 ' in body)}",
     )
 
-    ok_attr = 'setAttribute("aria-label"' in plain and "prefAriaText(" in plain
+    # 批 MB9′（解 P780）：属性已经搬进 `hud.ts` 的模板，两边都要认
+hud_ts = (ROOT / "game" / "src" / "ui" / "hud.ts").read_text(encoding="utf-8")
+hud_plain = strip_comments(hud_ts) if "strip_comments" in globals() else hud_ts
+ok_attr = (
+    ('aria-label="${aria}"' in hud_ts and "prefAriaText(prefs, r.key, r.name)" in hud_ts)
+    or ('setAttribute("aria-label"' in plain and "prefAriaText(" in plain)
+)
     add(
         "source_aria_attr",
         ok_attr,
