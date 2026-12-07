@@ -1,0 +1,546 @@
+{
+  "375x667": {
+    "ok": true,
+    "foot": {
+      "x": 52.7,
+      "y": 474,
+      "w": 269.5,
+      "h": 111.1,
+      "sh": 170,
+      "ch": 170,
+      "gap": "4px 10px",
+      "pad": "6px 14px 0px",
+      "wrap": "wrap",
+      "pl": "14px",
+      "pr": "14px"
+    },
+    "box": {
+      "y": 72.2,
+      "h": 522.6
+    },
+    "cash": {
+      "sel": ".dcash",
+      "text": "现金 ¥30,000",
+      "x": 61.9,
+      "y": 478.5,
+      "w": 89.2,
+      "h": 18.2,
+      "right": 151,
+      "bottom": 496.8,
+      "sw": 137,
+      "sh": 28,
+      "cw": 137,
+      "ch": 28,
+      "fs": "21.504px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "slots": {
+      "sel": ".dslots",
+      "text": "门路 0 / 2 位",
+      "x": 218.9,
+      "y": 478.5,
+      "w": 94.2,
+      "h": 18.2,
+      "right": 313.1,
+      "bottom": 496.8,
+      "sw": 145,
+      "sh": 28,
+      "cw": 145,
+      "ch": 28,
+      "fs": "21.504px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "hint": {
+      "sel": ".dhint",
+      "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+      "x": 61.9,
+      "y": 547.3,
+      "w": 251.3,
+      "h": 37.8,
+      "right": 313.1,
+      "bottom": 585,
+      "sw": 386,
+      "sh": 58,
+      "cw": 386,
+      "ch": 58,
+      "fs": "21.504px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "btn": {
+      "sel": ".daybtn",
+      "text": "明天继续 ›",
+      "x": 210.6,
+      "y": 499.4,
+      "w": 102.5,
+      "h": 44,
+      "right": 313.1,
+      "bottom": 543.4,
+      "sw": 152,
+      "sh": 62,
+      "cw": 152,
+      "ch": 62,
+      "fs": "21.504px",
+      "ls": "2px",
+      "pad": "8px 16px",
+      "mh": "67.5883px",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "lines": {
+      "cash": {
+        "lines": 3,
+        "tops": [
+          481.8,
+          481.8,
+          481.8
+        ]
+      },
+      "slots": {
+        "lines": 1,
+        "tops": [
+          481.8
+        ]
+      },
+      "btn": {
+        "lines": 1,
+        "tops": [
+          515.5
+        ]
+      }
+    },
+    "hitBtn": {
+      "self": true,
+      "tag": "BUTTON.daybtn"
+    },
+    "stage": "0.6510",
+    "errors": []
+  },
+  "320x640": {
+    "ok": true,
+    "foot": {
+      "x": 45,
+      "y": 467.7,
+      "w": 230,
+      "h": 109.6,
+      "sh": 196,
+      "ch": 196,
+      "gap": "4px 10px",
+      "pad": "6px 14px 0px",
+      "wrap": "wrap",
+      "pl": "14px",
+      "pr": "14px"
+    },
+    "box": {
+      "y": 54.4,
+      "h": 531.3
+    },
+    "cash": {
+      "sel": ".dcash",
+      "text": "现金 ¥30,000",
+      "x": 52.8,
+      "y": 471.6,
+      "w": 88.7,
+      "h": 18.3,
+      "right": 141.5,
+      "bottom": 490,
+      "sw": 160,
+      "sh": 33,
+      "cw": 160,
+      "ch": 33,
+      "fs": "25.2px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "slots": {
+      "sel": ".dslots",
+      "text": "门路 0 / 2 位",
+      "x": 173.4,
+      "y": 471.6,
+      "w": 93.8,
+      "h": 18.3,
+      "right": 267.2,
+      "bottom": 490,
+      "sw": 169,
+      "sh": 33,
+      "cw": 169,
+      "ch": 33,
+      "fs": "25.2px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "hint": {
+      "sel": ".dhint",
+      "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+      "x": 52.8,
+      "y": 539.5,
+      "w": 214.5,
+      "h": 37.8,
+      "right": 267.2,
+      "bottom": 577.3,
+      "sw": 386,
+      "sh": 68,
+      "cw": 386,
+      "ch": 68,
+      "fs": "25.2px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "btn": {
+      "sel": ".daybtn",
+      "text": "明天继续 ›",
+      "x": 169.4,
+      "y": 492.2,
+      "w": 97.8,
+      "h": 44,
+      "right": 267.2,
+      "bottom": 536.2,
+      "sw": 170,
+      "sh": 73,
+      "cw": 170,
+      "ch": 73,
+      "fs": "25.2px",
+      "ls": "2px",
+      "pad": "8px 16px",
+      "mh": "79.1937px",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "lines": {
+      "cash": {
+        "lines": 3,
+        "tops": [
+          474.4,
+          474.4,
+          474.4
+        ]
+      },
+      "slots": {
+        "lines": 1,
+        "tops": [
+          474.4
+        ]
+      },
+      "btn": {
+        "lines": 1,
+        "tops": [
+          507.8
+        ]
+      }
+    },
+    "hitBtn": {
+      "self": true,
+      "tag": "BUTTON.daybtn"
+    },
+    "stage": "0.5556",
+    "errors": []
+  },
+  "393x852": {
+    "ok": true,
+    "foot": {
+      "x": 55.3,
+      "y": 569,
+      "w": 282.5,
+      "h": 111.8,
+      "sh": 163,
+      "ch": 163,
+      "gap": "4px 10px",
+      "pad": "6px 14px 0px",
+      "wrap": "wrap",
+      "pl": "14px",
+      "pr": "14px"
+    },
+    "box": {
+      "y": 161,
+      "h": 530
+    },
+    "cash": {
+      "sel": ".dcash",
+      "text": "现金 ¥30,000",
+      "x": 64.8,
+      "y": 573.7,
+      "w": 89.3,
+      "h": 18.4,
+      "right": 154.1,
+      "bottom": 592.2,
+      "sw": 131,
+      "sh": 27,
+      "cw": 131,
+      "ch": 27,
+      "fs": "20.5184px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "slots": {
+      "sel": ".dslots",
+      "text": "门路 0 / 2 位",
+      "x": 233.8,
+      "y": 573.7,
+      "w": 94.4,
+      "h": 18.4,
+      "right": 328.2,
+      "bottom": 592.2,
+      "sw": 138,
+      "sh": 27,
+      "cw": 138,
+      "ch": 27,
+      "fs": "20.5184px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "hint": {
+      "sel": ".dhint",
+      "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+      "x": 64.8,
+      "y": 643,
+      "w": 263.4,
+      "h": 37.8,
+      "right": 328.2,
+      "bottom": 680.8,
+      "sw": 386,
+      "sh": 55,
+      "cw": 386,
+      "ch": 55,
+      "fs": "20.5184px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "btn": {
+      "sel": ".daybtn",
+      "text": "明天继续 ›",
+      "x": 224.1,
+      "y": 594.9,
+      "w": 104.1,
+      "h": 44,
+      "right": 328.2,
+      "bottom": 638.9,
+      "sw": 147,
+      "sh": 58,
+      "cw": 147,
+      "ch": 58,
+      "fs": "20.5184px",
+      "ls": "2px",
+      "pad": "8px 16px",
+      "mh": "64.4878px",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "lines": {
+      "cash": {
+        "lines": 3,
+        "tops": [
+          576.5,
+          576.5,
+          576.5
+        ]
+      },
+      "slots": {
+        "lines": 1,
+        "tops": [
+          576.5
+        ]
+      },
+      "btn": {
+        "lines": 1,
+        "tops": [
+          610.4
+        ]
+      }
+    },
+    "hitBtn": {
+      "self": true,
+      "tag": "BUTTON.daybtn"
+    },
+    "stage": "0.6823",
+    "errors": []
+  },
+  "1440x900": {
+    "ok": true,
+    "foot": {
+      "x": 477.4,
+      "y": 608,
+      "w": 485.2,
+      "h": 88.1,
+      "sh": 74,
+      "ch": 74,
+      "gap": "4px 10px",
+      "pad": "6px 14px 0px",
+      "wrap": "wrap",
+      "pl": "14px",
+      "pr": "14px"
+    },
+    "box": {
+      "y": 186.2,
+      "h": 527.6
+    },
+    "cash": {
+      "sel": ".dcash",
+      "text": "现金 ¥30,000",
+      "x": 493.8,
+      "y": 631.5,
+      "w": 111.3,
+      "h": 21.1,
+      "right": 605.2,
+      "bottom": 652.6,
+      "sw": 95,
+      "sh": 18,
+      "cw": 95,
+      "ch": 18,
+      "fs": "13.5px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "slots": {
+      "sel": ".dslots",
+      "text": "门路 0 / 2 位",
+      "x": 628.6,
+      "y": 631.5,
+      "w": 110.7,
+      "h": 21.1,
+      "right": 739.3,
+      "bottom": 652.6,
+      "sw": 95,
+      "sh": 18,
+      "cw": 95,
+      "ch": 18,
+      "fs": "13.5px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "hint": {
+      "sel": ".dhint",
+      "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+      "x": 493.8,
+      "y": 674.8,
+      "w": 452.4,
+      "h": 21.4,
+      "right": 946.2,
+      "bottom": 696.2,
+      "sw": 386,
+      "sh": 18,
+      "cw": 386,
+      "ch": 18,
+      "fs": "13.5px",
+      "ls": "0.5px",
+      "pad": "0px",
+      "mh": "auto",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "btn": {
+      "sel": ".daybtn",
+      "text": "明天继续 ›",
+      "x": 807.9,
+      "y": 616.2,
+      "w": 138.3,
+      "h": 51.6,
+      "right": 946.2,
+      "bottom": 667.8,
+      "sw": 112,
+      "sh": 38,
+      "cw": 112,
+      "ch": 38,
+      "fs": "13.5px",
+      "ls": "2px",
+      "pad": "8px 16px",
+      "mh": "44px",
+      "display": "block",
+      "vis": "visible",
+      "pos": "static",
+      "hidden": false
+    },
+    "lines": {
+      "cash": {
+        "lines": 3,
+        "tops": [
+          635,
+          635,
+          635
+        ]
+      },
+      "slots": {
+        "lines": 1,
+        "tops": [
+          635
+        ]
+      },
+      "btn": {
+        "lines": 1,
+        "tops": [
+          635
+        ]
+      }
+    },
+    "hitBtn": {
+      "self": true,
+      "tag": "BUTTON.daybtn"
+    },
+    "stage": "1.1719",
+    "errors": []
+  }
+}

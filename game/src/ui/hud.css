@@ -1948,6 +1948,13 @@ button.pill[disabled] {
   max-width: none;
   margin-top: 2px;
 }
+
+/* 批 MB10′（解 P671）：这句话不是每天都成立，`renderDay()` 会把它清空。
+   清空后别再留 2px 上边距 + 一整行占位 —— 那会让脚注白掉 6–40 屏幕像素。
+   `.dhint` 基样式还被招牌占位等处复用，所以只收在 `.dayfoot` 作用域里。 */
+.dayfoot .dhint:empty {
+  display: none;
+}
 .dcash {
   flex: 0 0 auto;
   white-space: nowrap;
@@ -1994,6 +2001,48 @@ button.pill[disabled] {
 .daybtn:hover {
   background: var(--bamboo);
   color: var(--paper);
+}
+
+/*
+ * 批 MB10′（解 P670）：手机竖屏上「现金 / 门路 / 明天继续」三件要同一排。
+ *
+ * 改前实测（375×667）：脚注内宽 251 屏幕像素，`现金 ¥30,000` 89.2 + `门路 0 / 2 位` 94.2
+ * + 按钮 102.5 再加两个 6px 缝 = 295.9 ⇒ 按钮被挤到第二行，左边空出 148 像素；
+ * 320×640 与 393×852 也一样掉行（393 并不是「本来就好」）。
+ *
+ * 这里只做三件事，全部是「减字」与「收缝」，一个字的字号都没降：
+ * 1. 「现金」两个字视觉上收起（用 clip 藏，不是 `display:none` —— 读屏还要念「现金」）；
+ * 2. 门路的斜杠两侧空格与「位」字在 `renderDay()` 里去掉（`门路 0/2`）；
+ * 3. 脚注左右内边距 14→10、列间距 6，让 320 档也够。
+ *
+ * 为什么不压字：字号地板是硬约束，`transform: scale()` 之类只是把字糊小，玩家还是看不清。
+ * 为什么不缩按钮：`.daybtn` 的 44 屏幕像素地板（P672）不许降；实测 320 档再窄就低于 96。
+ * 大额现金（七位以上）在 320 档仍可能掉行 —— 记在文档的「新缺口」里，不在本批硬扛。
+ */
+@media (max-width: 420px) {
+  .dayfoot {
+    gap: 4px 6px;
+    padding: 6px 10px 0;
+  }
+
+  /* `.dslots` 基样式给的是 10px 左间距（舞台像素）。320 档换算成 5.6 屏幕像素，
+     正好把这一排顶过界 1.8 像素（实测 need 220.7 / inner 218.9）—— 收到 4px。 */
+  .dayfoot .dslots {
+    margin-left: 4px;
+  }
+
+  /* 视觉隐藏但留在无障碍树里：`clip` 比 `display:none` 更适合「只收字不丢语义」。 */
+  .dayfoot .dcashlab {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* 菜单卡片（P47）：一排「券」，点一张切过去编辑它 */
