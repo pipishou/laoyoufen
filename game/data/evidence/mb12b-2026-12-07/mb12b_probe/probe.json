@@ -1,0 +1,77 @@
+{
+ "url": "http://localhost:4247/",
+ "checks": [
+  {
+   "name": "a_viewport_flag",
+   "ok": true,
+   "detail": "parse('320x640')=[(320, 640)] · 双档=True · 越界被拒=True · 默认=[(393, 852)]"
+  },
+  {
+   "name": "a_trace_flag",
+   "ok": true,
+   "detail": "arg=True start=True stop=True bytes=True"
+  },
+  {
+   "name": "a_console_whitelist",
+   "ok": true,
+   "detail": "白名单 1 条（都写了原因=True）· 未知判红=True · 接口放行=True · 判据存在=True"
+  },
+  {
+   "name": "a_scope_ok",
+   "ok": true,
+   "detail": "改动 45 个文件 · game/src 改动 0 · 禁碰命中 0"
+  },
+  {
+   "name": "b_mb12b_tests",
+   "ok": true,
+   "detail": "vitest tools/mb12b.test.ts · passed=4 · rc=0"
+  },
+  {
+   "name": "b_tsc",
+   "ok": true,
+   "detail": "tsc --noEmit rc=0 · "
+  },
+  {
+   "name": "c_shop_320",
+   "ok": true,
+   "detail": "320 档 shop · 控件 92 · 不达标 0 · 滚 50 步 · 到底 True · rc=0"
+  },
+  {
+   "name": "c_recipe_320",
+   "ok": true,
+   "detail": "320 档 recipe · 控件 43 · 不达标 0 · 滚 13 步 · 到底 True"
+  },
+  {
+   "name": "c_iphone_repeat",
+   "ok": true,
+   "detail": "393 跑两次 · rc=0/0 · shop 93/93 · recipe 45/45 · steps 32/32"
+  },
+  {
+   "name": "c_unknown_404_red",
+   "ok": true,
+   "detail": "inject-404 · rc=1 · console_clean=False · 判红 1 条 · 例 iOS 探针自证：/__not_exist__.png 状态 200"
+  },
+  {
+   "name": "c_trace_written",
+   "ok": true,
+   "detail": "trace trace-320x640.zip · 15246966 B（>10 KB）· 结果里记的位置={'path': 'D:\\\\项目\\\\REA\\\\REA\\\\重构\\\\老友粉店\\\\.agents\\\\worktrees\\\\fork33\\\\game\\\\data\\\\evidence\\\\mb12b-2026-12-07\\\\trace\\\\trace-320x640.zip', 'bytes': 15246966}"
+  },
+  {
+   "name": "d_floor_removed",
+   "ok": true,
+   "detail": "320 档 shop 不达标 0 → 70（摘掉 .pane button 地板后必须 ≥8）"
+  },
+  {
+   "name": "d_scroll_from_top",
+   "ok": true,
+   "detail": "320 档 shop · 不归零从 3000 起扫 90 类（46 步）· 归零后 92 类（50 步）"
+  },
+  {
+   "name": "e_probe_json",
+   "ok": true,
+   "detail": "probe.json · 落盘 13 条（本轮在此之前 13 条）· 全 true=True · url=http://localhost:4247/"
+  }
+ ],
+ "ok": 14,
+ "total": 14
+}
