@@ -3,7 +3,8 @@
 > **这一份是唯一的「现在算什么算过关」入口。** 以后每跑一次整体验收，只改这一份里的日期、数字与文档链接，不再新开一份 `三维度整体验收-*.md`（解 P415：验收文档越攒越多，谁也说不清哪份是当期）。
 
 ## 一、当期是哪一份
-- **当期最后一批**：[点得中普查MB10′-2026-12-07.md](点得中普查MB10′-2026-12-07.md) + [打烊单收尾MB10′-2026-12-07.md](打烊单收尾MB10′-2026-12-07.md)（批 MB10′，2026-12-07：**两窗并行第三十一批** —— 主窗 **P788** 普查面板里所有能点的东西、给「从来没设计过尺寸」的 `.pickbtn` 补壳，**P787** 把 dock 段 12 处裸 `44px` 换成 `var(--tap-floor, 44px)`，并用 **Playwright WebKit**（iPhone 16 描述符）做 iOS 引擎近似；次窗 **P670** 打烊单三件同排、**P671** 提示句不再天天念）
+- **当期最后一批**：[普查成工具MB11′-2026-12-07.md](普查成工具MB11′-2026-12-07.md) + [WebKit两屏MB11′-2026-12-07.md](WebKit两屏MB11′-2026-12-07.md)（**两窗并行第三十二批**：主窗 **P801 + P802** —— 普查变成仓库工具 `tools/gate/tap_survey.py`（六屏 × 四档，打烊单真跑一天），地板只剩一处定义 `tools/gate/tap_floor.py`；次窗 **P805** —— WebKit 探针补上店铺与配方两屏）
+- **上一批**：[点得中普查MB10′-2026-12-07.md](点得中普查MB10′-2026-12-07.md) + [打烊单收尾MB10′-2026-12-07.md](打烊单收尾MB10′-2026-12-07.md)（批 MB10′，2026-12-07：**两窗并行第三十一批** —— 主窗 **P788** 普查面板里所有能点的东西、给「从来没设计过尺寸」的 `.pickbtn` 补壳，**P787** 把 dock 段 12 处裸 `44px` 换成 `var(--tap-floor, 44px)`，并用 **Playwright WebKit**（iPhone 16 描述符）做 iOS 引擎近似；次窗 **P670** 打烊单三件同排、**P671** 提示句不再天天念）
 - **上一批**：[地板与模板MB9′-2026-12-07.md](地板与模板MB9′-2026-12-07.md)（批 MB9′，2026-12-07：44 屏幕像素地板不再挂 `pointer: coarse` + `aria-label` 搬回模板；次窗 配方面板五类控件到 44）
 - **上一批**：[底栏与紧档MB8′-2026-12-06.md](底栏与紧档MB8′-2026-12-06.md)（批 MB8′，2026-12-06：底栏两行装得下 + 紧档终于触发 + 摘项有说法；次窗 设置热区 44 / 320 一屏看全 / 读屏念档位）
 - **上一批**：[顶栏紧档MB7′-2026-12-06.md](顶栏紧档MB7′-2026-12-06.md)（批 MB7′，2026-12-06：P641 让项 + P644 量测搬出 render；次窗 P672 打烊单按钮 44 屏幕像素）
@@ -76,7 +77,14 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 `--no-file-parallelism` 不是可选项：并行跑时 `customer.test.ts` / `events.test.ts` 会因超时假红。
 `eye_gate` 会清 `game/data/evidence/<slug>`，跑完要把探针重跑一遍补截图。
 
-## 三、当期数字（2026-12-07，批 MB10′ 之后）
+## 三、当期数字（2026-12-07，批 MB11′ 之后）
+> 这一批是**两窗批**：主窗 P801 + P802（普查成工具、地板只剩一处），次窗 P805（WebKit 补两屏）。
+> **P801 的根因不是「×16 太慢」，是少点了一次「开门营业」。** `[data-open]` 只是开张（`phase` 仍是 `prep`），真开门要点顶栏胶囊 `.pill`；点完再点 `[data-speed="16"]`，本机 **8.4 秒**到打烊。上一批那条普查脚本等了 24 秒也没用 —— 门没开。
+> **P802 的病根是同一个判据散在三处**（探针 / WebKit 探针 / 一次性普查脚本）。现在 `tap_floor.py` 是唯一定义处，另两个工具都 import 它；`game/tools/mb11.test.ts` 钉住「别的 gate 脚本不许再定义一份」。
+> 口径从 44×28 松到 **43.5×27.5**（给亚像素取整留半像素），`mb10_probe` 重跑仍 **15/15**、三档触屏 **560/0 · 511/0 · 475/0**。
+> 普查现在**先滚到顶再采**、每屏最多滚 8 步，去重键 `(cls, act, text, w, h)`；六屏 = 引导 / HUD / 设置 / 店铺 / 配方 / 打烊单。
+> 这一批**一行产品代码都没改**：量出来仍然 0 不达标，说明上一批修的地板还站得住；帧差 24 张一张没动。
+
 > 这一批是**两窗批**：主窗 P788 + P787（普查 + dock 变量化 + iOS WebKit 近似），次窗 P670 + P671（打烊单三件同排、提示句不再天天念）。
 > P788 的病根不是「按钮太小」，是**有些按钮我们从来没设计过尺寸**：`.pickbtn`（零售 −/+、换渠道、投资、人情换货）在全部 CSS 里一条规则都没有，一直靠浏览器默认按钮样式，实测 **20.7×24.6** 屏幕像素。
 > 判据必须按指针类型分层：**触屏 44×28、鼠标 24×24**（WCAG 2.5.8 AA）；一刀切 44 会逼出横向溢出（320 档配方 `.mbtn` 是 `repeat(3,1fr)` 的格子）。
@@ -94,23 +102,23 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | 项 | 值 |
 | --- | --- |
 | `npx tsc --noEmit` | **0** |
-| `npx vitest run --no-file-parallelism` | **145 文件 1413 例全过**（上一批 143 / 1401；本批 +2 文件 12 例：`tools/mb10.test.ts` 7 + `tools/mb10b.test.ts` 5） |
-| `tools/gate/mb10_probe.py`（dev 与构建产物各一遍） | **15 / 15 true**；面板可点元素触屏三档 **561/0 · 511/0 · 475/0**（不达标 0）、鼠标档 **802/0**；dock `docked` 768×1024 与 `strip` 667×375 各 **35 枚 0 不达标**；判别力三条：注 `--tap-floor: 0px` ⇒ 43 条、摘兜底规则 ⇒ 23 条、摘 dock 地板 ⇒ 29 枚 |
-| `tools/gate/mb10b_probe.py`（次窗，构建产物） | **20 / 20 true**；三件同排 320/375/393/1440 四档 · 按钮 97.8–104.1×44 且中心命中 · 脚注高 90.2/89.0/90.6（改前 111.1/109.6/111.8）· 十天里提示句只在真有额外进账那天出现（`[1]` / `[10]` / `[]`） |
-| `tools/gate/ios_probe.py`（**Playwright WebKit** + iPhone 16 描述符，构建产物） | **10 / 10 true**；`tap_floor` 四屏全 0 不达标（hud 21 / prefs 33 / dayreport 22 / 降级 21 枚）· 胶囊 `● 开门营业` **152.8×44** 两行 · `#bottombar` `scroll 190 / client 190` · 打烊单 `oneLine True` 脚注 48.8 · `animation-timeline=True · dvh=True · env(safe-area)=True` |
-| `framediff_probe` | 首跑 **19 张红**（shop 3 / closing 3 / closing-wait 3 / closing-queue 3 / recipe 3 / recipe-price 3；`setup` 与 `recipe-score` 0 px）⇒ 六个状态逐个 `--only … --save-baseline` ⇒ **24 张 = 8 状态 × 3 视口全 0 px** |
-| `eye_gate shot --slug mb10-2026-12-07` | 五视口 **749 · 479 · 650 · 1278 · 1345** 色 / stamp **204** / 噪声 10（`/laoyou-api/` 404）/ 白名单 0 / **真红 0** |
-| `ai_gate.py` | 顶层 `"ok": true`，三 stage 全 true；跑完按纪律重跑 `npm run -s build`，产物名与 build id 都不变 |
-| `playthrough_gate --minutes 5` | **9 / 9**；`fps min 58.0 / avg 60.0`、采样 **2484**、堆 12 次增长 **0.0**、一句话接口 8 次（0.22/天）、console error 白名单外 **0**、4xx 全在 `/laoyou-api/` |
+| `npx vitest run --no-file-parallelism` | **147 文件 1427 例全过**（上一批 145 / 1413；本批 +1 文件：`tools/mb11.test.ts` 8 例，次窗再加 `tools/mb11b.test.ts`） |
+| `tools/gate/mb11_probe.py`（主窗，构建产物） | **16 / 16 true**；A 源码 5 / B 真跑测试 1 / C 运行时 6 / D 判别力 2 / E 经济 1 / F 页面 1 |
+| `tools/gate/mb11b_probe.py`（次窗 P805，WebKit） | **14 / 14 true** |
+| `tools/gate/mb10_probe.py`（回归） | **15 / 15 true**（口径改成 `tap_floor` 之后的回归） |
+| `tools/gate/tap_survey.py`（新工具） | 三档六屏：375 **859 枚 / 不达标 0** · 320 **821 / 0** · 1440 **1521 / 0**；打烊单真跑：185 / 181 / 290 行，`real=True` |
+| `framediff_probe` | **24 张 = 8 状态 × 3 视口全 0 px**（本批不改产品代码，基准一张没动） |
+| `eye_gate shot --slug mb11-2026-12-07` | 五视口 **765 · 479 · 651 · 1271 · 1351** 色 / stamp **204** / 噪声 10 / 真红 0 |
+| `ai_gate.py` | 顶层 `"ok": true`，三 stage 全 true；跑完重跑 build，产物名与 build id 都不变 |
+| `playthrough_gate --minutes 5` | **9 / 9**；`fps min 57.0 / avg 60.0`、采样 **2399**、堆增长 0.0、一句话 7 次（0.19/天） |
 | `copy_gate.py` | ok（玩家可见文案 0 处别的作品名） |
-| `debug_exit_gate.py` | 4 / 4 ok（扫 **1,805,747 B**，只挂 `__laoyou`） |
+| `debug_exit_gate.py` | 4 / 4 ok（只挂 `__laoyou`） |
 | `audit_counts.py` | 全过（设备 4·4 · 槽格 96·96 · 门路 12 · 招牌 3） |
 | `audit_pixel.py` | 14 文件 `sechd 62 / icon( 58 / data-act 50` |
 | **四种子（`probe:standin`）** | **逐位不变**：144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065 |
-| 构建 | `dist/assets/index-D6sOpzxU.js` **1,805,747 B**（gzip 548.42）+ `index-wM9KcT1T.css` **82.25 kB**（gzip 16.09）+ `sw.js` 4,477 B（`[stamp-sw] build id = 3b45479795`） |
-| 其余探针（各自批次最后一次读数，本批未动它们、未复跑） | `mb9_probe 16` · `mb9b_probe 15` · `mb8_probe 18` · `mb8b_probe 20` · `mb7_probe 15` · `mb7b_probe 30` · `mb6_probe 11` · `mb6b_probe 39` · `mb5b_probe 44` · `mb5_probe 13` · `oa2_probe 14` · `p73_probe 13` · `mb3_probe 19` · `oa_probe 17` · `ja_probe 19` |
-| 站级门 | `tools/gate/site_gate.py` **28 / 28 true**；`https_assets_long_cache` 200 · 1,805,747 B · immutable；`https_sw` 200 · 4,477 B · no-cache；证书免 `-k` 也拿到 200 |
-| 线上逐字节 | 四个文件与本地 `game/dist` **SHA256 全 SAME**：`assets/index-D6sOpzxU.js` 1,805,747 B / `5DE97465B66E0FB4`、`assets/index-wM9KcT1T.css` 82,259 B / `4F001B63CF7D05AA`、`sw.js` 4,477 B / `74EED807905AAE9E`、`manifest.json` 991 B / `02DDD0642AA53DD8`（`curl.exe -s -o` 落盘再算） |
+| 构建 | `dist/assets/index-D6sOpzxU.js` **1,805,747 B**（gzip 548.42）+ `index-wM9KcT1T.css` **82,259 B** + `sw.js` 4,477 B，`[stamp-sw] build id = 3b45479795` |
+| 站级门（部署后） | `site_gate.py` **28 / 28 true**；`md5 = 2f46adb81d7bf053b2d336eacc6faa2a` · `chunks = 432` · `[5/5] verify ok` · 外网 7/7 |
+| 线上逐字节 | 四文件 SHA256 与本地全 SAME：`index-D6sOpzxU.js` / `5DE97465B66E0FB4`、`index-wM9KcT1T.css` / `4F001B63CF7D05AA`、`sw.js` / `74EED807905AAE9E`、`manifest.json` / `02DDD0642AA53DD8` |
 
 ## 四、探针清单（每个都对应一个真判据）
 
@@ -191,6 +199,10 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `mb10_probe.py` | P788 / P787：`.pickbtn` 有壳、兜底名单、`--tap-floor` 全仓只定义一次、dock 段 12 处变量化、「细指针下 dock 不出现」这条事实；运行时四档 0 不达标 + dock 两形态各 35 枚；判别力三条（注 `--tap-floor: 0px` / 摘兜底 / 摘 dock 地板） |
 | `mb10b_probe.py`（次窗 MB10′ 新建） | P670 / P671：三件同排四档、按钮 44 且中心命中、脚注高度、十天里提示句只念有差额的那天；判别力两条（注回旧缝 / 注回「天天占位」） |
 | `ios_probe.py` | **Playwright WebKit**（iPhone 16 描述符）引擎近似：四屏 `tap_floor`、胶囊两行、底栏不溢出、打烊单三件同排、`animation-timeline`/`dvh`/`safe-area`；真机仍要人做 |
+| `tap_floor.py`（主窗 MB11′ 新建） | —（纯函数） | **唯一的地板口径**（解 P802）：触屏 `(43.5, 27.5)` / 鼠标 `(23.5, 23.5)`、`COLLECT`/`SCROLLER`、`violations()`、`dedupe()`；`mb10_probe.py` / `tap_survey.py` / `ios_probe.py` 都从它 import，别的 gate 脚本不许再定义一份 |
+| `tap_survey.py`（主窗 MB11′ 新建） | 4246（六屏 × 四档；`--inject` / `--no-speed` 做判别力） | **普查成了仓库工具**（解 P801）：六视图先滚到顶再采，打烊单走真路径（点 `.pill` 开门 → `[data-speed="16"]` → 等 `state.dayReport`，本机 8.4 秒），等不到就合成并打 `synthetic` + `exit 3`；退出码 0/2/3/4 |
+| `mb11_probe.py`（主窗 MB11′ 新建） | 4246（`--url` 可覆盖） | **口径只有一处 + 打烊单有数据**（解 P801 / P802）：源码 5 / 真跑测试 1 / 运行时 6（三档六屏 + 三档 dayreport 真实性）/ 判别力 2（注 `.pane button{min-height:0}` ⇒ 店铺 17 条、`--no-speed` ⇒ synthetic + exit 3）/ 经济 1 / 页面 1 |
+| `mb11b_probe.py`（次窗 MB11′ 新建） | WebKit（iPhone 16 描述符） | **P805**：`ios_probe` 加 `shop` 与 `recipe` 两屏，WebKit 上量面板热区；判别力注旧地板与配方滑杆 |
 
 ## 五、还剩什么（按要不要做）
 
@@ -1105,13 +1117,19 @@ P556 原文写「线上明文 HTTP ⇒ 装不成，且现有证书无 IP SAN」�
 - **P794**（主窗记）桌面配方面板页签 34 → 51.6 屏幕像素，首屏内容整体下移 23 px（`recipe-score/768` 边界高度 38 → 37 已重存基准）。**判据**：1440×900 首屏仍能看见实时评分。**现在不做**：C2 + 帧差已覆盖「看得见」，但还没有一条断言说「首屏可见评分」。
 - **P795**（主窗记）`mb9_probe` C2 只量 1440×900 一个桌面档。**判据**：1280×800 与 1920×1080 也量。**现在不做**：1280×800 的 `scale < 1`，地板逻辑上已覆盖。
 
+- ~~**P801** 普查脚本的 `dayreport` 视图没跑出来~~ **已解（批 MB11′）**：`tools/gate/tap_survey.py` 走真路径点 `.pill` 开门 → `×16` → 等 `state.dayReport`（本机 8.4 秒），三档真跑 **185 / 181 / 290 行**、`real=True`；等不到就合成并打 `synthetic` + `exit 3`。判据：`mb11_probe.c_dayreport_*` 三条 + `d_dayreport_missing`。
+- ~~**P802** 普查判据一刀切 44×44~~ **已解（批 MB11′）**：`tools/gate/tap_floor.py` 是唯一定义处（触屏 43.5×27.5 / 鼠标 23.5×23.5），`mb10_probe.py` 与 `tap_survey.py`（合并后加 `ios_probe.py`）都 import 它；`game/tools/mb11.test.ts` 钉住「别处不许再定义」。判据：`mb11_probe.a_floor_single_def` / `a_mb10_imports` / `a_survey_imports`。
+- ~~**P805** WebKit 探针只覆盖四屏~~ **已解（批 MB11′ 次窗）**：`ios_probe.py` 加 `shop` 与 `recipe` 两屏，WebKit 上量面板热区；判据 `mb11b_probe`。
+
+- **P807**（主窗记）**打烊单脚注最后一行压到卡片 3px 底边**：375×667 上 `.dayfoot .dhint` 第二行 `y 619.2 + h 13.7 = 632.9`，`.daybox` 内容底 `629.7`（`max-height: calc(100% - 16px)` + `.dayfoot{flex:0 0 auto}` 顶满时没余量），肉眼像被划了一道线。**判据**：脚注底 ≤ 卡片内容底 − 2（375/320/393 三档）。**现在不做**：属产品代码，本批是工具批，量到就记。
+- **P808**（主窗记）普查**没有截图能力**：跑完只落 `survey.json`，人眼复核得另写脚本。**判据**：`tap_survey.py --shots` 每个视图落一张。**现在不做**：与本批三条缺口无关。
+- **P809**（主窗记）普查只采**顶层文档**：Shadow DOM、`<iframe>` 里的控件采不到。**判据**：普查范围声明写清 + 断言页面上 `iframe`/shadow root 数为 0。**现在不做**：本作目前没有这两样。
+- **P810**（主窗记）去重键 `(cls, act, text, w, h)` 含尺寸 ⇒ 动画中途采到的同一元素会算两条（`c_survey_*` 枚数每次差 1–2）。**判据**：同一档连跑两次枚数一致。**现在不做**：枚数只用来判断「采到没采到」，不达标 0 才是判据。
+
 | 号 | 缺口 | 判据 | 为什么现在不做 |
 | --- | --- | --- | --- |
-| **P801** | 普查脚本的 `dayreport` 视图没跑出来（`×16` 未推进到打烊） | 普查的 `dayreport` 视图有数据行 | 打烊单要在「第 N 天收盘」那一刻截，脚本得先跑满一天；已有 `mb10b_probe` 与 `ios_probe` 覆盖 |
-| **P802** | 普查脚本判据一刀切 44×44，与探针的两层口径（44×28 / 24×24）不一致 | 普查按两层口径判定，`bad` 与探针一致 | 两套脚本各司其职，改口径要连历史证据一起重算 |
 | **P803** | dock 的普查 pass 在 768×1024 上被 `position: fixed` 的 dock 自身挡住点击（`intercepts pointer events`）⇒ 那次 `exit 1` | dock 普查全走 `el.click()` | 探针已用 DOM 点击量到 35 枚 0 不达标 |
 | **P804** | `--tap-min`（44 舞台像素）与 `--tap-floor`（44 屏幕像素）两套变量只靠注释区分 | 两个变量的用途各有一行代码级注释，且有测试守 | 改名牵动 30+ 处引用，属于清理批 |
-| **P805** | WebKit 探针只覆盖 `hud / prefs / dayreport / 降级` 四屏，店铺与配方面板没在 WebKit 上量 | `ios_probe` 加 `shop` 与 `recipe` 两屏 | WebKit 跑长页面慢（单轮 ~2 分钟），加两屏到 5 分钟 |
 | **P806** | 真机（iPhone）与 WebKit 近似的差异没有量化：胶囊两行真机是否装得下、`animation-timeline` 在 iOS 17/18 是否真退化 | 真机一轮录屏 + 读数表 | 真机只有老板能做 |
 
 ## 六、维护规矩
@@ -1282,3 +1300,21 @@ P556 原文写「线上明文 HTTP ⇒ 装不成，且现有证书无 IP SAN」�
    否则「WebKit 10/10」会被当成「真机没问题」。
 6. **探针也会挡自己。** 普查的 dock pass 在 768×1024 上被 `position: fixed` 的 dock 自身拦截了 Playwright 的真点击
    （`intercepts pointer events`，直接 exit 1）。这类「自己的 UI 挡住自己的测量」只有全走 `el.click()` 才绕得过去。
+
+## 五·六十八、两窗并行的第三十二批：把尺子做成一把（MB11′，2026-12-07）
+
+1. **「量不出来」的根因常常是流程少一步，不是等待时间短。** P801 记的是「×16 未推进到打烊」，真相是
+   `[data-open]` 只是开张、`phase` 还停在 `prep`，真开门要点顶栏 `.pill`。补等待时间治不好这个病，
+   只有把「门开了没有」写成状态判据（等 `state.dayReport` 而不是等秒数）才行。
+2. **同一个判据出现第二份拷贝，就一定会出现第三份。** 44×28 / 24×24 曾在探针、WebKit 探针、一次性脚本里
+   各写一遍，第三份直接写成了一刀切 44×44，把 320 档配方的宽 39.3 判成不达标。这一批把口径收进
+   `tap_floor.py`，用一条测试钉住「别处不许再定义」——**收口要靠测试，不靠注释**。
+3. **口径带 `.5` 不是放水。** 浏览器给的是亚像素，43.5 的意思是「取整后仍然是 44」；写成裸 44 会让
+   `43.99` 这种正常值翻红，久而久之大家就去调判据而不是调界面。
+4. **工具要能自证失败。** `tap_survey.py` 把「等不到打烊」做成 `synthetic: True` + `exit 3`，
+   而不是静默合成一份漂亮数据；`mb11_probe` 的 D2 就用 `--no-speed` 主动制造这个失败。
+   一个只会在成功时报成功的工具，等于没有。
+5. **「一行产品代码都没改」的批次更要有硬证据。** 这一批四种子逐位不变、帧差 24 张 0 px，
+   两条都是「我什么都没动」的证据；否则下一个读账本的人无从判断这是工具批还是偷偷改了数值。
+6. **量出来的缺陷先记账，不顺手改。** P807（打烊单脚注压到底边）就是量尺副产品：修它要动
+   `.daybox` 的高度分配，属产品代码，混进工具批会让「这一批没改产品」这句话不再成立。

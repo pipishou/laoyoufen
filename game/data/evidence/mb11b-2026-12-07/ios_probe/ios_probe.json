@@ -1977,5 +1977,14 @@
    "note": "animation-timeline=True · dvh=True · env(safe-area)=True"
   }
  },
- "console": []
+ "console": [
+  {
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "url": "http://localhost:4246/laoyou-api/line"
+  },
+  {
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "url": "http://localhost:4246/laoyou-api/line"
+  }
+ ]
 }

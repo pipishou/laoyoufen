@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4246/",
  "ok": [
   "ios_probe_has_shop",
   "ios_probe_has_recipe",
@@ -21,14 +21,14 @@
   "ios_probe_has_shop": "开店铺面板 → 采集 → 判据循环",
   "ios_probe_has_recipe": "开配方面板 → 采集 → 判据 + 截图",
   "ios_probe_scrolls_panels": "上限 40 · 循环 True · 到底即停 True · 每屏归零 True",
-  "ios_probe_floor_untouched": "粗指针口径 (43.5, 27.5)（应 43.5 / 27.5；没被改成一刀切 44 或鼠标 24）",
+  "ios_probe_floor_untouched": "import=True · 别名=True · 生效 (43.5, 27.5)（应 43.5 / 27.5；没被改成一刀切 44 或鼠标 24）",
   "mb11b_tests_green": "5 passed · rc=0",
   "webkit_shop_tap_floor": "93 枚 · 不达标 0",
   "webkit_recipe_tap_floor": "45 枚 · 不达标 0",
   "webkit_shop_scrolled": "首屏 8 枚 → 滚完 93 枚（11.62×，门槛 1.6）· 滚 32 步 · 到底 True",
   "webkit_recipe_scrolled": "首屏 17 枚 → 滚完 45 枚（2.65×，门槛 1.3）· 滚 8 步 · 到底 True",
   "webkit_no_new_pageerror": "0 条（只有 /laoyou-api/ 那类可忽略）",
-  "webkit_screens_shot": "05 108127 B · 06 60321 B",
+  "webkit_screens_shot": "05 108093 B · 06 60316 B",
   "discriminative_shop_floor": "摘掉 `.pane button` 地板 ⇒ 不达标 58 条（应 ≥8）· 例 {'tag': 'button:button', 'cls': '', 'act': 'buildexpand', 'w': 62.7, 'h': 24.6, 'text': '¥12,000'}",
   "discriminative_recipe_floor": "滑杆压到 2px ⇒ 不达标 1 条（应 ≥1）· 例 {'tag': 'input:range', 'cls': '', 'act': '', 'w': 87.6, 'h': 1.4, 'text': ''}",
   "probe_json_written": "probe.json 三键 True · readings ['console', 'inject-recipe', 'inject-shop', 'ios_probe']"
@@ -36,7 +36,7 @@
  "readings": {
   "ios_probe": {
    "rc": 0,
-   "json": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork32\\game\\data\\evidence\\mb11b-2026-12-07\\ios_probe\\ios_probe.json",
+   "json": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb11b-2026-12-07\\ios_probe\\ios_probe.json",
    "verdicts": {
     "tap_floor[hud]": {
      "ok": true,
@@ -88,7 +88,16 @@
     }
    }
   },
-  "console": [],
+  "console": [
+   {
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "url": "http://localhost:4246/laoyou-api/line"
+   },
+   {
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "url": "http://localhost:4246/laoyou-api/line"
+   }
+  ],
   "inject-shop": {
    "bad": 58,
    "sample": [

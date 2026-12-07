@@ -25,7 +25,7 @@
   "a_survey_imports": "tap_survey 走 tap_floor",
   "a_dayreport_real": "命中 4/4",
   "a_views_six": "['guide', 'hud', 'prefs', 'shop', 'recipe', 'dayreport']",
-  "b_mb11_tests": "8 passed",
+  "b_mb11_tests": "9 passed",
   "c_survey_375": "触屏最常用档 · 6 屏 859 枚 · 不达标 0",
   "c_dayreport_375": "185 行 · real=True · synthetic=False",
   "c_survey_320": "最窄档 · 6 屏 821 枚 · 不达标 0",

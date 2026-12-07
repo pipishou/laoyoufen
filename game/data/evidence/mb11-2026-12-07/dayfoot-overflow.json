@@ -1,68 +1,24 @@
 {
   "375x667": {
-    "vh": 667,
-    "box": {
-      "x": 50.8,
-      "y": 34.3,
-      "w": 273.4,
-      "h": 598.3,
-      "bottom": 632.7
-    },
+    "viewport": "375x667",
+    "day": 2,
     "foot": {
-      "x": 52.7,
-      "y": 532.7,
-      "w": 269.5,
-      "h": 90.2,
-      "bottom": 622.9
-    },
-    "hint": {
-      "x": 59.3,
-      "y": 585.1,
-      "w": 256.5,
-      "h": 37.8,
-      "bottom": 622.9
-    },
-    "footOverflowBottom": -9.8,
-    "hintOverflowBottom": -9.8,
-    "boxOverflow": "visible",
-    "boxMaxH": "calc(100% - 16px)",
-    "boxH": 598.3,
-    "footFlex": "0 0 auto",
-    "footWrap": "wrap",
-    "hintText": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
-    "hintStyle": "none / visible"
+      "boxBottom": 632.7,
+      "boxContentBottom": 629.7,
+      "hintBottom": 622.9,
+      "overlap": -6.8,
+      "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱"
+    }
   },
   "320x640": {
-    "vh": 640,
-    "box": {
-      "x": 43.3,
-      "y": 4.4,
-      "w": 233.4,
-      "h": 631.1,
-      "bottom": 635.6
-    },
+    "viewport": "320x640",
+    "day": 2,
     "foot": {
-      "x": 45,
-      "y": 538.2,
-      "w": 230,
-      "h": 89,
-      "bottom": 627.2
-    },
-    "hint": {
-      "x": 50.5,
-      "y": 589.4,
-      "w": 218.9,
-      "h": 37.8,
-      "bottom": 627.2
-    },
-    "footOverflowBottom": -8.4,
-    "hintOverflowBottom": -8.4,
-    "boxOverflow": "visible",
-    "boxMaxH": "calc(100% - 16px)",
-    "boxH": 631.1,
-    "footFlex": "0 0 auto",
-    "footWrap": "wrap",
-    "hintText": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
-    "hintStyle": "none / visible"
+      "boxBottom": 635.6,
+      "boxContentBottom": 632.6,
+      "hintBottom": 627.2,
+      "overlap": -5.3,
+      "text": "现金变化含熟客回礼与事件，不总等于营业额减料钱"
+    }
   }
 }
