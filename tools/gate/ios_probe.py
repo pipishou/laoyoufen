@@ -45,13 +45,17 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 GAME = os.path.join(ROOT, "game")
 OUT = os.path.join(GAME, "data", "evidence", "mb10-2026-12-07", "ios_probe")
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tap_floor import TOUCH_FLOOR  # noqa: E402  （批 MB11′：地板只留一处定义，P802）
+
 IPHONE = dict(viewport={"width": 393, "height": 852}, device_scale_factor=3,
               is_mobile=True, has_touch=True,
               user_agent=("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
                           "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"))
 
-# 粗指针口径：高 44、宽 28（比 WCAG 2.5.8 的 24×24 严；44 是 Apple HIG 的胖手指地板）
-FLOOR_TOUCH = (44.0, 28.0)
+# 粗指针口径（批 MB11′ 起从 `tap_floor.py` 取，不再在这里写第二份）：
+# 高 44、宽 28（比 WCAG 2.5.8 的 24×24 严；44 是 Apple HIG 的胖手指地板）
+FLOOR_TOUCH = TOUCH_FLOOR
 TOL = 0.5
 # 滚动扫页上限：一屏 852 高、面板正文约 700，10 步足够滚完 5 屏；再多就是死循环
 SCROLL_MAX_STEPS = 40

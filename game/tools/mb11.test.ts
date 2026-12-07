@@ -51,6 +51,16 @@ describe("P802 · 地板只有一个定义", () => {
     expect(src).toMatch(/from tap_floor import [^\n]*TOUCH_FLOOR/);
     expect(src).toMatch(/from tap_floor import [^\n]*COLLECT/);
   });
+
+  // 合并次窗 P805 之后补的一条：第三个工具（WebKit 探针）也不许自带地板。
+  // 次窗当初写的是 `FLOOR_TOUCH = (44.0, 28.0)`，与主窗的 43.5×27.5 差半像素 —— 肉眼看不出来，
+  // 但「两把尺子」正是 P802 的病根本身。
+  it("ios_probe.py 也从 tap_floor 取口径", () => {
+    const src = stripComments(read("ios_probe.py"));
+    expect(src).toMatch(/from tap_floor import [^\n]*TOUCH_FLOOR/);
+    expect(src).toMatch(/FLOOR_TOUCH = TOUCH_FLOOR/);
+    expect(src).not.toMatch(/FLOOR_TOUCH = \(\s*4[34]/);
+  });
 });
 
 describe("P801 · dayreport 是真跑出来的", () => {

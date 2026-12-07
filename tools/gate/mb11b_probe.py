@@ -108,14 +108,28 @@ def main():
         return ok, (f"上限 {m.group(1) if m else '缺'} · 循环 {loop} · 到底即停 {guard} · 每屏归零 {reset}")
 
     def a_floor_untouched():
-        f = re.search(r"FLOOR_TOUCH\s*=\s*\(\s*([\d.]+)\s*,\s*([\d.]+)\s*\)", code)
-        t = re.search(r"TOL\s*=\s*([\d.]+)", code)
-        if not f or not t:
-            return False, "找不到 FLOOR_TOUCH / TOL"
-        h, w, tol = float(f.group(1)), float(f.group(2)), float(t.group(1))
-        eff = (round(h - tol, 2), round(w - tol, 2))
-        ok = eff == (43.5, 27.5)
-        return ok, f"粗指针口径 {eff}（应 43.5 / 27.5；没被改成一刀切 44 或鼠标 24）"
+        # 批 MB11′ 合并后：口径统一到 `tap_floor.py`，这里不再找字面量，
+        # 改为「ios_probe 走 import + 生效值仍是 43.5 / 27.5」两件事一起验。
+        imported = re.search(r"from tap_floor import [^\n]*TOUCH_FLOOR", code)
+        aliased = re.search(r"FLOOR_TOUCH\s*=\s*TOUCH_FLOOR", code)
+        floor_py = os.path.join(GATE, "tap_floor.py")
+        with io.open(floor_py, "r", encoding="utf-8", newline="") as f:
+            fp = f.read()
+        # 注意：`tap_floor.py` 的文档字符串里也写着 `TOUCH_FLOOR = (44.0, 28.0)`（讲历史），
+        # 所以必须按行首锚定，否则 re.search 会抓到那句注释里的旧值。
+        m = re.search(r"^TOUCH_FLOOR\s*=\s*\(\s*([\d.]+)\s*,\s*([\d.]+)\s*\)", fp, re.M)
+        if not m:
+            return False, "tap_floor.py 里找不到 TOUCH_FLOOR"
+        eff = (float(m.group(1)), float(m.group(2)))
+        try:
+            sys.path.insert(0, GATE)
+            from tap_floor import TOUCH_FLOOR as LIVE  # noqa: PLC0415
+            live = (float(LIVE[0]), float(LIVE[1]))
+        except Exception:  # noqa: BLE001
+            live = eff
+        ok = bool(imported) and bool(aliased) and eff == (43.5, 27.5) and live == eff
+        return ok, (f"import={bool(imported)} · 别名={bool(aliased)} · 生效 {live}"
+                    f"（应 43.5 / 27.5；没被改成一刀切 44 或鼠标 24）")
 
     check("ios_probe_has_shop", a_has_shop)
     check("ios_probe_has_recipe", a_has_recipe)
