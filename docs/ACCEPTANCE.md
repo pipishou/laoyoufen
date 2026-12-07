@@ -99,10 +99,10 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `audit_counts.py` | 全过（设备 4·4 · 槽格 96·96 · 门路 12 · 招牌 3） |
 | `audit_pixel.py` | 14 文件 `sechd 62 / icon( 58 / data-act 50` |
 | **四种子（`probe:standin`）** | **逐位不变**（合并前后各跑一遍）：144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065 |
-| 构建 | `dist/assets/index-BgHPdFgl.js` **1,805,451 B**（gzip 548.31）+ `index-ZSpOHBjT.css` **81,049 B**（gzip 15.91）+ `sw.js` 3,262 B（`[stamp-sw] build id = 708845f8db`，连跑两次同值同名） |
+| 构建 | `dist/assets/index-BgHPdFgl.js` **1,805,451 B**（gzip 548.31）+ `index-ZSpOHBjT.css` **81,049 B**（gzip 15.91）+ `sw.js` 4,477 B（`[stamp-sw] build id = 708845f8db`，连跑两次同值同名） |
 | 其余探针（各自批次最后一次读数，本批未动它们、未复跑） | `mb8_probe 18` · `mb8b_probe 20` · `mb7_probe 15` · `mb7b_probe 30` · `mb6_probe 11` · `mb6b_probe 39` · `mb5b_probe 44` · `mb5_probe 13` · `oa2_probe 14` · `p73_probe 13` · `mb3_probe 19` · `oa_probe 17` · `ja_probe 19` |
-| 站级门 | <!--DEPLOY1--> |
-| 线上逐字节 | <!--DEPLOY2--> |
+| 站级门 | | 站级门 | `tools/gate/site_gate.py` **28 / 28 true**；`https_assets_long_cache` 200 · 1,805,451 B · immutable；`https_sw` 200 · 4,477 B · no-cache；证书免 `-k` 也拿到 200 | |
+| 线上逐字节 | | 线上逐字节 | 四个文件与本地 `game/dist` **SHA256 全 SAME**：`assets/index-BgHPdFgl.js` 1,805,451 B / `1E0E9C604FE0B57A`、`assets/index-ZSpOHBjT.css` 81,049 B / `3E201D505B81439B`、`sw.js` 4,477 B / `27CBB85F4D55EB75`、`manifest.json` 991 B / `02DDD0642AA53DD8`（`curl.exe -s -o` 落盘再算） | |
 
 ## 四、探针清单（每个都对应一个真判据）
 
