@@ -52,7 +52,7 @@ import { bowlById } from "./data/bowl";
 import { setBone as setBoneImpl, setRice as setRiceImpl } from "./sim/materials";
 import { boneById, riceById } from "./data/grades";
 import type { ContestTypeId } from "./data/contest";
-import { resolveEvent } from "./sim/events";
+import { dismissEvent, resolveEvent } from "./sim/events";
 import { deserialize, serialize, SAVE_STORAGE_KEY } from "./sim/save";
 import { guideState, mountGuide, type Guide } from "./ui/guide";
 import {
@@ -198,6 +198,15 @@ const hud = mountHud(hudRoot, {
     const reaction = def ? localReaction(state, def, index) : "";
     resolveEvent(state, index);
     if (reaction) hud.showToast(reaction);
+    playSfx("ui");
+    refresh();
+    tickFeedback();
+  },
+  // 关闭 = 不理会（批 MB15′，解 P843）：不结算、不扣钱、不给好处，
+  // 但必须清 pending —— 否则 onMinute 会因为「有事件挂着」一直停表。
+  onEventDismiss: () => {
+    if (!dismissEvent(state)) return;
+    hud.showToast("街上的人走了，这次的事没管", "info");
     playSfx("ui");
     refresh();
     tickFeedback();

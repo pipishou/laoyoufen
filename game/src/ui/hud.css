@@ -1582,6 +1582,14 @@ button.pill[disabled] {
 }
 
 .eventbox {
+  /* 批 MB15′（解 P844）：正文可能很长（事件文案将来会更长），
+     过去这个盒子没有 max-height / overflow，超了就直接顶出视口、无处可滚。
+     现在：盒子封顶在视口内、正文自己滚、选项与说明常驻在下面。 */
+  position: relative;
+  max-height: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   width: 520px;
   background: var(--paper);
   border: 3px solid var(--ink);
@@ -1591,6 +1599,7 @@ button.pill[disabled] {
 
 .eventtag {
   display: inline-block;
+  flex: 0 0 auto;
   margin: 10px 0 0 12px;
   padding: 2px 7px 1px;
   font-size: var(--t-0);
@@ -1601,21 +1610,26 @@ button.pill[disabled] {
 }
 
 .eventtitle {
+  flex: 0 0 auto;
   font-size: var(--t-3);
   letter-spacing: 3px;
   padding: 6px 14px 4px;
 }
 
 .eventbody {
+  /* min-height:0 是 flex 子项能收缩的关键，漏了这一行就滚不动（批 MB15′，解 P844） */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   font-size: var(--t-0);
   line-height: 1.9;
   color: var(--ink2);
   padding: 0 14px 10px;
-  border-bottom: 2px dashed var(--shadow);
-  margin: 0 4px 10px;
+  margin: 0 4px 0;
 }
 
 .evtsrc {
+  flex: 0 0 auto;
   margin: -4px 16px 8px;
   font-size: var(--t-0);
   letter-spacing: 1px;
@@ -1627,10 +1641,47 @@ button.pill[disabled] {
 }
 
 .eventchoices {
+  /* 选项常驻：正文在它上面滚，它自己不参与收缩（批 MB15′，解 P844） */
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 0 14px;
+  padding: 8px 14px 0;
+  border-top: 2px dashed var(--shadow);
+}
+
+.eventclose {
+  /* 与设置面板的 `.mclose` 同族视觉（砖红底、纸色 ×），但热区按 --tap-floor 走 44 屏幕 px。 */
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: var(--t-3);
+  line-height: 1;
+  border: 2px solid var(--paper);
+  background: var(--brick);
+  color: var(--paper);
+  cursor: pointer;
+  min-width: var(--tap-floor, max(44px, var(--tap-min)));
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+}
+
+.eventclose:hover {
+  background: var(--ink);
+}
+
+.evtnote {
+  /* 关闭＝不理会：这行必须常驻，否则玩家不知道叉是「作废」而不是「稍后再说」 */
+  flex: 0 0 auto;
+  padding: 8px 14px 0;
+  font-size: var(--t-0);
+  line-height: 1.4;
+  color: var(--wood);
+  text-align: center;
 }
 
 .evtbtn {
@@ -3301,4 +3352,19 @@ html.prefs-lean .prefmodal .prefnote-more {
   align-items: center;
   justify-content: center;
   padding: 2px 10px;
+}
+
+/* ===== 批 MB15'（P843 / P844）：事件弹窗窄屏收口 =====
+   320 宽时 520px 的固定宽度会横向溢出；标题右侧还要给关闭叉让位，
+   否则长标题会钻到 × 底下。这里只收宽度与内边距，字号与地板一个没降。 */
+@media (max-width: 420px) {
+  .eventbox {
+    width: calc(100% - 16px);
+  }
+  .eventtitle {
+    padding-right: 54px;
+  }
+  .eventbody {
+    line-height: 1.7;
+  }
 }
