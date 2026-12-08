@@ -25,8 +25,8 @@
   "b_mb17_tests": "mb17.test.ts 10 例 · rc=0",
   "c_watch_states_live": "五态 {\"active\": \"active\", \"quiet\": \"quiet\", \"stalled\": \"stalled\", \"missing\": \"missing\", \"done\": \"done\"}",
   "c_ps_parse_mac": "行数 4 · 首名 Google Chrome · via debug_pipe,debug_port,playwright_browsers",
-  "c_stray_rows_real": "本机 3 行 · 命中 0",
-  "c_cli_json": "rc=0 · state=active",
+  "c_stray_rows_real": "本机 6 行 · 命中 0",
+  "c_cli_json": "rc=2 · state=stalled",
   "d_comm_regression": "args → Google Chrome · comm → Google",
   "d_thresholds_used": "默认 0s → active · 阈值 0 → stalled",
   "d_delivered_false": "空话 → stalled（delivered=False）",
@@ -51,12 +51,12 @@
    ]
   },
   "c_real": {
-   "rows": 3,
+   "rows": 6,
    "hits": 0
   },
   "c_cli": {
-   "rc": 0,
-   "state": "active"
+   "rc": 2,
+   "state": "stalled"
   },
   "d_comm": {
    "args_name": "Google Chrome",
@@ -77,5 +77,5 @@
    "MARKET_CAP": "0.35"
   }
  },
- "at": "2026-12-08T18:41:49"
+ "at": "2026-12-08T19:07:28"
 }

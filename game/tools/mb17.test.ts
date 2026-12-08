@@ -158,6 +158,12 @@ describe("P868 · 命令行长什么样", () => {
         "tools/gate/dispatch_watch.py",
         "--worktree",
         "tools/gate",
+        // 阈值放大到不可能触发：这条测的是「命令行能不能用 + JSON 能不能解析」，
+        // 不测时间（否则跑完整仓测试时文件早就不新鲜，rc 会因为 quiet 变成 1 而抛）
+        "--quiet-minutes",
+        "100000",
+        "--stall-minutes",
+        "100001",
         "--json",
       ],
       { cwd: ROOT_PATH, encoding: "utf8" },
