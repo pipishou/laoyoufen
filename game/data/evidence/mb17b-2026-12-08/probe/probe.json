@@ -1,0 +1,124 @@
+{
+  "url": "http://localhost:4247/",
+  "longest": {
+    "file": "events.ts",
+    "id": "standard",
+    "title": "地方标准下发",
+    "body": "市场监管所送来一本《非物质文化遗产 南宁老友粉制作技艺》地方标准，说以后抽查就照这个来：先煸干酸笋，再爆炒出老友味，最后下高汤煮粉，一步都不能省。",
+    "bodyChars": 73,
+    "choices": 2,
+    "longestLabel": 9,
+    "longestLabelText": "按标准重排后厨动线"
+  },
+  "known": {
+    "blockedByGuide": true,
+    "stack": [
+      "DIV.gbody",
+      "DIV.guide",
+      "BUTTON.eventclose",
+      "DIV.eventtag",
+      "DIV.eventbox.card"
+    ],
+    "point": [
+      288.6,
+      187.9
+    ]
+  },
+  "checks": [
+    {
+      "name": "census_runs_quiet",
+      "ok": true,
+      "detail": "83 条 · min 20 · 中位 31 · max 73 · 最长=standard(73)"
+    },
+    {
+      "name": "census_counts_both_files",
+      "ok": true,
+      "detail": "83 条 · min 20 · 中位 31 · max 73"
+    },
+    {
+      "name": "census_file_flag_works",
+      "ok": true,
+      "detail": "--file events.ts → 32 条 · 中位 41.0 · max 73"
+    },
+    {
+      "name": "census_json_shape",
+      "ok": true,
+      "detail": "83 条带齐 id/bodyChars/choices/longestLabel"
+    },
+    {
+      "name": "census_histogram_sums",
+      "ok": true,
+      "detail": "直方图合计 83"
+    },
+    {
+      "name": "census_longest_matches_source",
+      "ok": true,
+      "detail": "源码里独立数到 73 字符，脚本说 73"
+    },
+    {
+      "name": "game_entered",
+      "ok": true,
+      "detail": "http://localhost:4247/"
+    },
+    {
+      "name": "longest_event_pinned",
+      "ok": true,
+      "detail": "standard → pinned"
+    },
+    {
+      "name": "close_not_covered_by_other",
+      "ok": true,
+      "detail": "命中 gbody · self=False · 被引导挡=True · 栈 DIV.gbody > DIV.guide > BUTTON.eventclose"
+    },
+    {
+      "name": "real_body_is_short_enough",
+      "ok": true,
+      "detail": "正文 73 字 needScroll=False（sh 181 / ch 181）"
+    },
+    {
+      "name": "body_bottom_inside_box",
+      "ok": true,
+      "detail": "正文底 324.4 ≤ 盒底 479.1"
+    },
+    {
+      "name": "box_inside_viewport",
+      "ok": true,
+      "detail": "盒 160.9–479.1 / 视口 640"
+    },
+    {
+      "name": "close_btn_tap_floor",
+      "ok": true,
+      "detail": "44.00×44.00 · hit=True（44 的亚像素判据，留 0.6 容差）"
+    },
+    {
+      "name": "choices_visible_and_hit",
+      "ok": true,
+      "detail": "按标准重排后厨动线¥-2 351–399 hit=True；照老习惯做口碑 -0.1 403–447 hit=True"
+    },
+    {
+      "name": "d_inject_900_needs_scroll",
+      "ok": true,
+      "detail": "注入 28800 字 ⇒ sh 61748 / ch 707（真实 73 字时 sh 181）"
+    },
+    {
+      "name": "d_scroll_reaches_bottom",
+      "ok": true,
+      "detail": "scrollTop 61041 / max 61041 · 滚到底后正文底 470.3 ≤ 盒底 625.0"
+    },
+    {
+      "name": "d_choices_still_reachable",
+      "ok": true,
+      "detail": "长正文下选项 2 枚与关叉仍命中"
+    },
+    {
+      "name": "d_no_maxheight_overflows",
+      "ok": true,
+      "detail": "盒 -16942.3–17582.3 / 视口 640 ⇒ 越界 True"
+    },
+    {
+      "name": "no_pageerror",
+      "ok": true,
+      "detail": "0"
+    }
+  ]
+}
