@@ -22,7 +22,9 @@ const FRAMEDIFF = read("tools/gate/framediff_probe.py");
 
 describe("P838 · 长跑门开跑前自检端口与残留浏览器", () => {
   it("检测函数在，且端口范围就是门用的那四个", () => {
-    expect(PLAYTHROUGH).toContain("GATE_PORTS = (4245, 4246, 4247, 4248)");
+    // 批 MB15′ / P840：端口表从硬写的常量改成可配置（`--gate-ports` / `DS_GATE_PORTS`）
+    expect(PLAYTHROUGH).toContain('DEFAULT_GATE_PORTS = "4245-4248"');
+    expect(PLAYTHROUGH).toContain("GATE_PORTS = parse_ports(DEFAULT_GATE_PORTS)");
     for (const fn of ["port_owners", "stray_browsers", "url_port_of", "preflight_issues"]) {
       expect(PLAYTHROUGH, `缺 ${fn}`).toContain(`def ${fn}`);
     }
@@ -30,8 +32,11 @@ describe("P838 · 长跑门开跑前自检端口与残留浏览器", () => {
 
   it("--url 自己那个端口不算问题，别的端口才算", () => {
     // 规则写在 preflight_issues 里：先按 url 端口挑出来，再跳过它
-    expect(PLAYTHROUGH).toContain("def preflight_issues(url: str, owners: list[str] | None = None, strays: list[str] | None = None)");
-    expect(PLAYTHROUGH).toContain("owners = port_owners() if owners is None else owners");
+    expect(PLAYTHROUGH).toContain("def preflight_issues(");
+    expect(PLAYTHROUGH).toContain("ports: tuple[int, ...] | list[int] | None = None,");
+    // 端口表永远并上 --url 自己的端口：换端口起 preview 也得被看见
+    expect(PLAYTHROUGH).toContain("checked = tuple(dict.fromkeys(([port] if port is not None else []) + list(table)))");
+    expect(PLAYTHROUGH).toContain("owners = port_owners(checked) if owners is None else owners");
     expect(PLAYTHROUGH).toContain('same = [o for o in owners if port is not None and f"port={port} " in o]');
     expect(PLAYTHROUGH).toContain("if len(same) > 1:");
     expect(PLAYTHROUGH).toMatch(/不是 --url 那个端口/);
@@ -39,11 +44,15 @@ describe("P838 · 长跑门开跑前自检端口与残留浏览器", () => {
 
   it("残留浏览器只认 Playwright 自己起的那些（不误杀玩家浏览器）", () => {
     expect(PLAYTHROUGH).toContain("remote-debugging-pipe");
-    expect(PLAYTHROUGH).toContain("*playwright*");
+    // 批 MB15′ / P840：判据搬进纯函数之后，命令行不再出现 -like "*playwright*"，
+    // 而是 STRAY_PATTERNS 里逐条 in 判断（另加 remote-debugging-port 一条）。
+    expect(PLAYTHROUGH).toContain('"remote-debugging-port"');
+    expect(PLAYTHROUGH).toContain('"playwright"');
   });
 
   it("自检在起浏览器之前跑，命中就 exit 4，--allow-busy 才照跑", () => {
-    const i = PLAYTHROUGH.indexOf("issues = preflight_issues(args.url)");
+    // 批 MB15′ / P840：自检开始带上可配置的端口表
+    const i = PLAYTHROUGH.indexOf("issues = preflight_issues(args.url, ports=gate_ports)");
     expect(i).toBeGreaterThan(0);
     // 早于证据目录与浏览器启动 —— 自检不许等到真起浏览器才发现连错了地方
     expect(i).toBeLessThan(PLAYTHROUGH.indexOf("EVIDENCE.mkdir"));

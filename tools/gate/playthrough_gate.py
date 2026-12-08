@@ -16,7 +16,7 @@
   6. `http_only_api`   所有 4xx/5xx 请求都落在 `/laoyou-api/`（本作没有别的外部依赖）
   7. `heap_bounded`    末段堆相对首段的增长不超过 `--heap-growth`（默认 0.6）
 
-第 0 步（批 MB14′ / P838）：**开跑前自检** —— 门用的端口（4245–4248）被谁占着、
+第 0 步（批 MB14′ / P838）：**开跑前自检** —— 门用的端口（默认 4245–4248，可用 `--gate-ports` 改）被谁占着、
 同机还有没有上一个 Playwright 留下的浏览器。任一条命中就打印明细并 exit 4（`--allow-busy` 才照跑）。
 批 MB13′ 踩过：4246 挂了两个 preview、4248 还挂着上一批，首跑 `fps_min 18.0`，收成一个再跑 54.0。
 
@@ -114,7 +114,51 @@ def wait_quiet(seconds: float, step: float = 5.0) -> list[str]:
     return left
 
 
-GATE_PORTS = (4245, 4246, 4247, 4248)
+DEFAULT_GATE_PORTS = "4245-4248"
+
+
+def parse_ports(spec: str) -> tuple[int, ...]:
+    """端口表可配置（批 MB15′ / P840）：`4245-4248`、`4300,4302`、混写都认。
+
+    批 MB14′ 把 4245–4248 硬写在常量里：换一个端口起 preview，门就完全看不见它，
+    多开的那个进程照样抢主线程，而自检还会打印「干净」。
+    """
+    out: list[int] = []
+    for chunk in str(spec).replace("，", ",").split(","):
+        part = chunk.strip()
+        if not part:
+            continue
+        if "-" in part:
+            a, b = part.split("-", 1)
+            lo, hi = int(a), int(b)
+            if lo > hi:
+                lo, hi = hi, lo
+            out.extend(range(lo, hi + 1))
+        else:
+            out.append(int(part))
+    ports = tuple(dict.fromkeys(p for p in out if 1 <= p <= 65535))
+    if not ports:
+        raise ValueError("端口表是空的：%r" % spec)
+    return ports
+
+
+GATE_PORTS = parse_ports(DEFAULT_GATE_PORTS)
+
+
+def ports_spec(ports: tuple[int, ...] | list[int]) -> str:
+    """把端口表打印成区间：`4245-4300` 比 56 个数字好读（批 MB15′ / P840）。"""
+    items: list[str] = []
+    run: list[int] = []
+    for p in sorted(set(int(x) for x in ports)):
+        if run and p == run[-1] + 1:
+            run.append(p)
+            continue
+        if run:
+            items.append(str(run[0]) if len(run) == 1 else "%d-%d" % (run[0], run[-1]))
+        run = [p]
+    if run:
+        items.append(str(run[0]) if len(run) == 1 else "%d-%d" % (run[0], run[-1]))
+    return ",".join(items)
 
 
 def port_owners(ports: tuple[int, ...] = GATE_PORTS) -> list[str]:
@@ -145,19 +189,34 @@ def port_owners(ports: tuple[int, ...] = GATE_PORTS) -> list[str]:
     return [line.strip() for line in out.splitlines() if line.strip()]
 
 
-def stray_browsers() -> list[str]:
-    """批 MB14′ / P838：上一个 Playwright 留下的浏览器（没关干净的）。
+STRAY_PATTERNS = ("remote-debugging-pipe", "remote-debugging-port", "playwright")
 
-    判据是命令行里有 `remote-debugging-pipe` 或 `playwright` —— 玩家自己开的
-    浏览器没有这两个词，所以不会误杀。
+
+def stray_hits(rows: list[tuple[int, str, str]]) -> list[str]:
+    """纯函数：命令行里有调试口或 playwright 的浏览器才算残留（批 MB15′ / P840）。
+
+    批 MB14′ 只认 `remote-debugging-pipe` 与 `playwright`：拿
+    `--remote-debugging-port=9333` 起的浏览器一个都看不见，可它同样占着一个进程、
+    同样会抢主线程。玩家自己开的浏览器没有这些词，不会误杀。
     """
+    hits: list[str] = []
+    for pid, name, cmd in rows:
+        low = (cmd or "").lower()
+        for pat in STRAY_PATTERNS:
+            if pat in low:
+                hits.append("pid=%s name=%s via=%s" % (pid, name, pat))
+                break
+    return hits
+
+
+def stray_rows() -> list[tuple[int, str, str]]:
+    """把浏览器进程的 (pid, 名字, 完整命令行) 抓回来；判定交给 `stray_hits`。"""
     if os.name != "nt":
         return []
     script = (
         "Get-CimInstance Win32_Process |"
-        ' Where-Object { $_.Name -match "^(msedge|chrome|headless_shell|chromium)\\.exe$" -and $_.CommandLine -and'
-        ' ($_.CommandLine -like "*remote-debugging-pipe*" -or $_.CommandLine -like "*playwright*") } |'
-        ' ForEach-Object { "pid=$($_.ProcessId) name=$($_.Name)" }'
+        ' Where-Object { $_.Name -match "^(msedge|chrome|headless_shell|chromium)\\.exe$" -and $_.CommandLine } |'
+        ' ForEach-Object { "$($_.ProcessId)`t$($_.Name)`t$($_.CommandLine)" }'
     )
     try:
         out = subprocess.run(
@@ -168,7 +227,21 @@ def stray_browsers() -> list[str]:
         ).stdout
     except Exception:  # noqa: BLE001
         return []
-    return [line.strip() for line in out.splitlines() if line.strip()]
+    rows: list[tuple[int, str, str]] = []
+    for line in out.splitlines():
+        parts = line.split("\t")
+        if len(parts) < 3:
+            continue
+        try:
+            pid = int(parts[0].strip())
+        except ValueError:
+            continue
+        rows.append((pid, parts[1].strip(), " ".join(parts[2:])))
+    return rows
+
+
+def stray_browsers() -> list[str]:
+    return stray_hits(stray_rows())
 
 
 def url_port_of(url: str) -> int | None:
@@ -183,18 +256,28 @@ def url_port_of(url: str) -> int | None:
     return 443 if p.scheme == "https" else 80
 
 
-def preflight_issues(url: str, owners: list[str] | None = None, strays: list[str] | None = None) -> list[str]:
+def preflight_issues(
+    url: str,
+    owners: list[str] | None = None,
+    strays: list[str] | None = None,
+    ports: tuple[int, ...] | list[int] | None = None,
+) -> list[str]:
     """批 MB14′ / P838：开跑前自检的判定本体（纯函数，可单测）。
 
     三条规则，各自对应批 MB13′ 真实踩到的一件事：
       1. `--url` 那个端口**允许**有人听（那就是我们的 preview）；同一端口上有两个以上
          监听才算问题 —— 浏览器连到哪一份产物就说不清了。
-      2. 4245–4248 里**别的**端口有人听 ⇒ 多开的 preview 也在抢主线程。
-      3. 命令行含 `remote-debugging-pipe` / `playwright` 的浏览器 ⇒ 上一个门没关干净。
+      2. 端口表（默认 4245–4248，可用 `--gate-ports` 改）里**别的**端口有人听
+         ⇒ 多开的 preview 也在抢主线程。
+      3. 命令行含 `remote-debugging-pipe` / `remote-debugging-port` / `playwright`
+         的浏览器 ⇒ 上一个门没关干净（批 MB15′ / P840 补上调试口那条）。
+      4. 端口表永远并上 `--url` 自己的端口 —— 否则换个端口起 preview，自检就看不见它。
     """
     issues: list[str] = []
     port = url_port_of(url)
-    owners = port_owners() if owners is None else owners
+    table = tuple(GATE_PORTS if ports is None else ports)
+    checked = tuple(dict.fromkeys(([port] if port is not None else []) + list(table)))
+    owners = port_owners(checked) if owners is None else owners
     strays = stray_browsers() if strays is None else strays
     same = [o for o in owners if port is not None and f"port={port} " in o]
     if len(same) > 1:
@@ -226,7 +309,20 @@ def main() -> int:
     )
     ap.add_argument("--wait-seconds", type=float, default=30.0, help="有邻居占 CPU 时先等多久再重检（P526）")
     ap.add_argument("--allow-busy", action="store_true", help="邻居还赖着也照跑（P526 的逃生门，日志里会记一笔）")
+    ap.add_argument(
+        "--gate-ports",
+        default=os.environ.get("DS_GATE_PORTS", DEFAULT_GATE_PORTS),
+        help="自检要盯的端口表（批 MB15′ / P840）：`4245-4248` 或 `4300,4302`，默认 %s" % DEFAULT_GATE_PORTS,
+    )
+    ap.add_argument("--preflight-only", action="store_true", help="只跑开跑前自检就退出（探针不必等满 5 分钟）")
     args = ap.parse_args()
+
+    try:
+        gate_ports = parse_ports(args.gate_ports)
+    except ValueError as exc:  # noqa: BLE001
+        print(f"[playthrough] --gate-ports 看不懂：{exc}")
+        return 2
+    print("[playthrough] 自检端口表 %s（%d 个）" % (ports_spec(gate_ports), len(gate_ports)))
 
     # 批 BT′ / P526：先看有没有替身在跑 —— 否则量到的 fps 是**邻居的**，不是游戏的。
     busy = busy_neighbours()
@@ -243,18 +339,22 @@ def main() -> int:
 
     # 批 MB14′ / P838：端口与残留浏览器。这两样不会像替身那样明着占 CPU，
     # 但会让门连错产物、或者多一个进程跟你抢主线程（批 MB13′ 首跑 fps_min 18.0）。
-    issues = preflight_issues(args.url)
+    issues = preflight_issues(args.url, ports=gate_ports)
     if issues:
         print("[playthrough] 开跑前自检没通过：")
         for line in issues:
             print(f"[playthrough]   {line}")
         if not args.allow_busy:
             print("[playthrough] 先清掉再来：")
-            print("[playthrough]   看端口 Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -ge 4245 -and $_.LocalPort -le 4248 }")
-            print("[playthrough]   清残留 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*remote-debugging-pipe*' } | ForEach-Object { Stop-Process -Id $_.ProcessId }")
+            print("[playthrough]   看端口 Get-NetTCPConnection -State Listen | Where-Object { @(%s) -contains $_.LocalPort }" % (",".join(str(p) for p in gate_ports)))
+            print("[playthrough]   清残留 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*remote-debugging-pipe*' -or $_.CommandLine -like '*remote-debugging-port*' } | ForEach-Object { Stop-Process -Id $_.ProcessId }")
             print("[playthrough] 确实要现在就跑，加 --allow-busy")
             return 4
         print(f"[playthrough] 注意：{len(issues)} 条没清（--allow-busy）")
+
+    if args.preflight_only:
+        print("[playthrough] 只做自检（--preflight-only）：端口表 %s · 问题 %d 条" % (ports_spec(gate_ports), len(issues)))
+        return 0
 
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     # 批 BT′ / P439：两条策略的截图与 run.json 分开留，否则后跑的那条会把前一条的证据盖掉。
@@ -267,7 +367,14 @@ def main() -> int:
 
     errors: list[str] = []
     bad_http: list[str] = []
-    report = {"url": args.url, "minutes": args.minutes, "strategy": args.strategy, "checks": {}}
+    report = {
+        "url": args.url,
+        "minutes": args.minutes,
+        "strategy": args.strategy,
+        "gate_ports": list(gate_ports),
+        "preflight_issues": list(issues),
+        "checks": {},
+    }
 
     with sync_playwright() as pw:
         browser, name = launch(pw)

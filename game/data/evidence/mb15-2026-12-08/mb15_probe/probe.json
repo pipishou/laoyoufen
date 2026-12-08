@@ -1,0 +1,83 @@
+{
+ "ok": [
+  "a_ports_config",
+  "a_ports_behavior",
+  "a_stray_port",
+  "a_preflight_ports",
+  "a_cli_report",
+  "b_tests",
+  "c_clean_default",
+  "c_table_self_only",
+  "c_table_sees_intruder",
+  "c_fast_no_browser",
+  "d_table_needed",
+  "d_stray_port_detected",
+  "d_bad_spec",
+  "e_econ_untouched",
+  "f_no_strays_left"
+ ],
+ "fail": [],
+ "detail": {
+  "a_ports_config": "默认 4245-4248 · parse_ports/ports_spec 在 · 硬写四元组已删",
+  "a_ports_behavior": "(4245, 4246, 4247, 4248) · (4300, 4301) · 4245-4247,4300",
+  "a_stray_port": "STRAY_PATTERNS 三条 · 判定搬进 stray_hits · PS 只搬 CommandLine",
+  "a_preflight_ports": "端口表并上 url 端口 · 调用处传 ports=gate_ports",
+  "a_cli_report": "--gate-ports/DS_GATE_PORTS/--preflight-only 在 · 端口表进报告 · 坏表 exit 2",
+  "b_tests": "32 例通过（mb15 10 + mb14 11）",
+  "c_clean_default": "空端口表 4310 · rc=0 · 问题 0 条",
+  "c_table_self_only": "只盯 4310 且它自己是 --url · rc=0 · 问题 0 条",
+  "c_table_sees_intruder": "表覆盖 4310–4311 · rc=4 · 报出 port=4311：True",
+  "c_fast_no_browser": "3.47 秒、没起浏览器（未跑）",
+  "d_table_needed": "窄表 rc=0/0 条 · 宽表 rc=4 报 portB=True · 宽表+allow-busy rc=0/1 条",
+  "d_stray_port_detected": "杀掉之后 rc=0 · 问题 0 条",
+  "d_bad_spec": "坏端口表 · rc=2 · 说清看不懂",
+  "e_econ_untouched": "FLOW_DEFAULTS.queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35",
+  "f_no_strays_left": "残留浏览器 0 · 4310/4311 空"
+ },
+ "read": {
+  "parse_ports": [
+   "(4245, 4246, 4247, 4248)",
+   "(4300, 4301)",
+   "4245-4247,4300"
+  ],
+  "vitest": 32,
+  "sees_intruder": {
+   "rc": 4,
+   "hit": true
+  },
+  "preflight_seconds": 3.47,
+  "table_needed": {
+   "narrow": [
+    0,
+    0
+   ],
+   "wide": [
+    4,
+    true
+   ],
+   "wide_busy": [
+    0,
+    1
+   ]
+  },
+  "stray_debug": {
+   "rc": 4,
+   "hit": true
+  },
+  "econ": {
+   "queueMax": "12",
+   "patienceScale": "1.5",
+   "MARKET_CHANCE": "0.34",
+   "MARKET_CAP": "0.35"
+  },
+  "leftover": {
+   "strays": [],
+   "listeners": []
+  }
+ },
+ "ports": [
+  4310,
+  4311
+ ],
+ "at": "2026-12-08T12:12:19"
+}
