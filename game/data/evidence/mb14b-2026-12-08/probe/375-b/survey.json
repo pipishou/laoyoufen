@@ -1,0 +1,380 @@
+{
+ "url": "http://localhost:4247/",
+ "tag": "build",
+ "views": [
+  "events"
+ ],
+ "floors": {
+  "touch": [
+   43.5,
+   27.5
+  ],
+  "fine": [
+   23.5,
+   23.5
+  ]
+ },
+ "viewports": {
+  "375x667": {
+   "viewport": "375x667",
+   "touch": true,
+   "views": {
+    "events": {
+     "view": "events",
+     "total": 71,
+     "raw": 71,
+     "scope": ".eventmodal:not([hidden]) .eventbox",
+     "events": [
+      {
+       "id": "bamboo_press",
+       "opened": true,
+       "choices": 3,
+       "total": 3,
+       "raw": 3,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "food_blogger",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "school_meet",
+       "opened": true,
+       "choices": 3,
+       "total": 3,
+       "raw": 3,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "rice_price",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "rival_shop",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "regular_gift",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "damp_floor",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "inspect",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "night_market",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "old_classmate",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "viral_video",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "landlord_repair",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "san_yue_san",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "caexpo",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "typhoon",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "pig_cycle",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "arcade_renovation",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "bad_review",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "heritage",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "standard",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "sour_days",
+       "opened": true,
+       "choices": 3,
+       "total": 3,
+       "raw": 3,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "sauce_factory",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "laoyou_mian",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "suan_ye_stall",
+       "opened": true,
+       "choices": 3,
+       "total": 3,
+       "raw": 3,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "hengzhou_jasmine",
+       "opened": true,
+       "choices": 3,
+       "total": 3,
+       "raw": 3,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "wuming_orange",
+       "opened": true,
+       "choices": 3,
+       "total": 3,
+       "raw": 3,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "cane_season",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "kaihai",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "lychee_debt",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "ebike_parking",
+       "opened": true,
+       "choices": 3,
+       "total": 3,
+       "raw": 3,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "spice_price",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      },
+      {
+       "id": "rain_flood",
+       "opened": true,
+       "choices": 2,
+       "total": 2,
+       "raw": 2,
+       "overflow": 0,
+       "scroller": null,
+       "atBottom": true
+      }
+     ],
+     "eventCount": 32,
+     "eventsOpened": 32,
+     "choices": 71,
+     "closeX": 0,
+     "noCloseButton": true,
+     "noCloseNote": "事件弹窗里没有关闭叉：`.eventmodal` 模板里没有 `.mclose`，只能选一项结算",
+     "atBottom": true,
+     "overflowMax": 0,
+     "scroller": null,
+     "docWide": 27,
+     "docWideNote": "同一时刻把范围放开到整篇文档会采到这么多枚（含弹窗背后的 HUD）",
+     "maxPerEvent": 3,
+     "choicesMatch": true,
+     "scopeShrank": true,
+     "bad": 0,
+     "sample": []
+    }
+   },
+   "scope": {
+    "shadowHosts": 0,
+    "iframes": 0
+   }
+  }
+ },
+ "startedAt": "2026-12-08T10:34:39",
+ "ok": true,
+ "fails": [],
+ "dayreport_synthetic": [],
+ "consoleErrors": [],
+ "scope_bad": [],
+ "scope_note": "普查范围：主文档（含打开中的 .modal / .pane / .prefbox / .daybox / .eventbox），不含 Shadow DOM 与 iframe；两者必须为 0，否则 exit 5。"
+}
