@@ -55,3 +55,5 @@ cd game; npx vitest run tools/mb17b.test.ts; npx tsc --noEmit
 
 ### 9. commit
 见本文件最后一行（`git log --oneline -1`）。
+
+commit **4917bc0**（	est(gate): batch MB17' - event body census and 320x640 real longest reading (P852)，未 push）。
