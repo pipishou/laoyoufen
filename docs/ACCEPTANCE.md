@@ -85,7 +85,7 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 > **P838 不是「再清一次机器」，是让门自己看场地**：开跑前查 4245–4248 与残留 Playwright 浏览器，命中就 exit 4。本批真用过一次 —— 4246 上确实躺着**两个** preview（pid 28096 与本批之前留下的 20164），门当场把长跑拦下，杀掉 20164 之后 `fps_min 55.0`。
 > **P832 的判别力不是伪造抖动，是把静定预算降到 0 轮**：`FRAMEDIFF_SETTLE_ROUNDS=0` 时 shop 三档像素 **0 px 完全相同**，门仍然 exit 1 报 `unstable×3` —— 这正是以前会绿的那一格。
 > **次窗踩到、主窗修掉的一件事**：`mb14b_probe` 的 `run_survey()` 在普查跑挂时会读到上一轮留在同路径的 JSON（次窗 dev 一关，`rc=1` 却报「71 枚 0 不达标」全绿）。现在跑前先删旧产物、明细带 `rc`，`mb14.test.ts` 两条钉住。
-> **这批一行产品代码没动**：硬证据是合并前后 `dist` 与批 MB13′ 逐字节相同（`index-DjdZy3R7.js` 1,805,747 B + `index-C3Jh8ZaC.css` 82,144 B，build id `88d7822898`）。
+> **这批一行产品代码没动**：硬证据是合并前后 `dist` 与批 MB13′ 逐字节相同（`index-DjdZy3R7.js` 1,805,747 B + `index-C3Jh8ZaC.css` 82,148 B，build id `88d7822898`）。
 > 事件屏读数：375 与 320 各 **71 枚 / 0 不达标 / 32 个事件全开**，两次连跑 **71·71**；范围放开到整篇文档会变 **807** 枚（旧口径把弹窗背后的 HUD 算进来了）。
 
 | 项 | 值 |
@@ -103,9 +103,9 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `audit_counts.py` | 全过（门路 12·12 / 招牌 3·3 / 设备 4·4 / 槽格 96·96） |
 | `audit_pixel.py` | 14 文件 `sechd 62 / icon( 58 / data-act 50` |
 | **四种子（`probe:standin`）** | **逐位不变**：144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065 |
-| 构建 | `dist/assets/index-DjdZy3R7.js` **1,805,747 B**（gzip 548.42）+ `index-C3Jh8ZaC.css` **82,144 B**（gzip 16.09）+ `sw.js` 3,262 B · `[stamp-sw] build id = 88d7822898` |
-| 站级门（部署后） | `site_gate.py` **__SITE__ / 28 true** |
-| 线上逐字节（部署后） | **__SHA__** |
+| 构建 | `dist/assets/index-DjdZy3R7.js` **1,805,747 B**（gzip 548.42）+ `index-C3Jh8ZaC.css` **82,148 B**（gzip 16.09）+ `sw.js` 4,477 B · `[stamp-sw] build id = 88d7822898` |
+| 站级门（部署后） | `site_gate.py` **28 / 28 true** |
+| 线上逐字节（部署后） | 线上四文件与本地 `game/dist` **SHA256 全 SAME**：`assets/index-DjdZy3R7.js` 1,805,747 B / `5DE97465B66E0FB4`、`assets/index-C3Jh8ZaC.css` 82,148 B / `A8A6FE25E5B1E746`、`sw.js` 4,477 B / `720F9792E71528C9`、`manifest.json` 991 B / `02DDD0642AA53DD8` |
 
 ## 四、探针清单（每个都对应一个真判据）
 
