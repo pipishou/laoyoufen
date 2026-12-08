@@ -1,15 +1,56 @@
 {
- "url": "http://localhost:4246/",
+ "url": "http://localhost:4346/",
  "states": [
-  "shop"
+  "setup",
+  "shop",
+  "closing",
+  "closing-wait",
+  "closing-queue",
+  "recipe",
+  "recipe-price",
+  "recipe-score"
  ],
  "declared": {
+  "setup": {},
   "shop": {
    "gradeLevel": 1,
    "cash": 30000
+  },
+  "closing": {
+   "gradeLevel": 1,
+   "cash": 30000
+  },
+  "closing-wait": {
+   "gradeLevel": 1,
+   "cash": 30000
+  },
+  "closing-queue": {
+   "gradeLevel": 1,
+   "cash": 30000
+  },
+  "recipe": {
+   "gradeLevel": 10,
+   "cash": 200000
+  },
+  "recipe-price": {
+   "gradeLevel": 10,
+   "cash": 200000
+  },
+  "recipe-score": {
+   "gradeLevel": 10,
+   "cash": 200000
   }
  },
  "rows": [
+  {
+   "state": "setup",
+   "viewport": "375x667",
+   "skipped": true,
+   "own": {},
+   "actual": null,
+   "refresh": null,
+   "mismatches": []
+  },
   {
    "state": "shop",
    "viewport": "375x667",
@@ -23,6 +64,105 @@
     "cash": 30000
    },
    "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing",
+   "viewport": "375x667",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing-wait",
+   "viewport": "375x667",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing-queue",
+   "viewport": "375x667",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "recipe",
+   "viewport": "375x667",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "actual": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "recipe-price",
+   "viewport": "375x667",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "actual": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "recipe-score",
+   "viewport": "375x667",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "actual": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "setup",
+   "viewport": "768x1024",
+   "skipped": true,
+   "own": {},
+   "actual": null,
+   "refresh": null,
    "mismatches": []
   },
   {
@@ -41,6 +181,105 @@
    "mismatches": []
   },
   {
+   "state": "closing",
+   "viewport": "768x1024",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing-wait",
+   "viewport": "768x1024",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing-queue",
+   "viewport": "768x1024",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "recipe",
+   "viewport": "768x1024",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "actual": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "recipe-price",
+   "viewport": "768x1024",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "actual": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "recipe-score",
+   "viewport": "768x1024",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "actual": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "setup",
+   "viewport": "1440x900",
+   "skipped": true,
+   "own": {},
+   "actual": null,
+   "refresh": null,
+   "mismatches": []
+  },
+  {
    "state": "shop",
    "viewport": "1440x900",
    "skipped": false,
@@ -51,6 +290,96 @@
    "actual": {
     "gradeLevel": 1,
     "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing",
+   "viewport": "1440x900",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing-wait",
+   "viewport": "1440x900",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing-queue",
+   "viewport": "1440x900",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "recipe",
+   "viewport": "1440x900",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "actual": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "recipe-price",
+   "viewport": "1440x900",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "actual": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "recipe-score",
+   "viewport": "1440x900",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 10,
+    "cash": 200000
+   },
+   "actual": {
+    "gradeLevel": 10,
+    "cash": 200000
    },
    "refresh": 1,
    "mismatches": []

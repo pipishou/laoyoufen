@@ -27,7 +27,7 @@
   "c_clean_default": "空端口表 4310 · rc=0 · 问题 0 条",
   "c_table_self_only": "只盯 4310 且它自己是 --url · rc=0 · 问题 0 条",
   "c_table_sees_intruder": "表覆盖 4310–4311 · rc=4 · 报出 port=4311：True",
-  "c_fast_no_browser": "3.47 秒、没起浏览器（未跑）",
+  "c_fast_no_browser": "3.19 秒、没起浏览器（未跑）",
   "d_table_needed": "窄表 rc=0/0 条 · 宽表 rc=4 报 portB=True · 宽表+allow-busy rc=0/1 条",
   "d_stray_port_detected": "杀掉之后 rc=0 · 问题 0 条",
   "d_bad_spec": "坏端口表 · rc=2 · 说清看不懂",
@@ -45,7 +45,7 @@
    "rc": 4,
    "hit": true
   },
-  "preflight_seconds": 3.47,
+  "preflight_seconds": 3.19,
   "table_needed": {
    "narrow": [
     0,
@@ -79,5 +79,5 @@
   4310,
   4311
  ],
- "at": "2026-12-08T12:12:19"
+ "at": "2026-12-08T12:24:25"
 }

@@ -1,8 +1,43 @@
 {
- "at": "2026-12-08T11:15:12",
- "url": "http://localhost:4246/",
+ "at": "2026-12-08T12:27:05",
+ "url": "http://localhost:4346/",
  "states": {
+  "setup": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
   "shop": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-wait": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-queue": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe-price": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe-score": {
    "viewports": 3,
    "fully_red": 0,
    "red": 0
