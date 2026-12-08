@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -189,23 +190,54 @@ def port_owners(ports: tuple[int, ...] = GATE_PORTS) -> list[str]:
     return [line.strip() for line in out.splitlines() if line.strip()]
 
 
-STRAY_PATTERNS = ("remote-debugging-pipe", "remote-debugging-port", "playwright")
+# 批 MB16′（解 P854）：从「命令行里出现 playwright 这个子串」改成**硬证据**四条。
+# 原来的写法会被任何路径里带 playwright 的进程命中（例如 `C:\tools\playwright-helper\x.exe`），
+# 而它跟本项目的门没有半点关系 —— 误报比漏报更伤信任：门说「院子里有人」，人就得去证明自己清白。
+#
+# 只认这四样：
+#   1. 起了调试口（`--remote-debugging-port=<端口>`）—— Playwright 与手工调试都这么起；
+#   2. 起了调试管道（`--remote-debugging-pipe`）—— Playwright 默认就是这个；
+#   3. Playwright 自己的 profile 目录（`playwright_chromiumdev_profile-…` / `playwright-artifacts`）；
+#   4. Playwright 自带的浏览器目录（`ms-playwright` / `.local-browsers`）。
+# 四条都是**路径或参数**，不是普通单词，所以玩家自己的浏览器不会被误杀。
+STRAY_RULES: tuple[tuple[str, "re.Pattern[str]"], ...] = (
+    ("debug_port", re.compile(r"--remote-debugging-port(?:=|\s+)\d{2,5}\b", re.I)),
+    ("debug_pipe", re.compile(r"--remote-debugging-pipe\b", re.I)),
+    (
+        "playwright_profile",
+        re.compile(r"playwright[_-](?:chromium|firefox|webkit)[\w-]*profile|playwright-artifacts", re.I),
+    ),
+    ("playwright_browsers", re.compile(r"ms-playwright|\.local-browsers\b", re.I)),
+)
+
+# 兼容老调用方：以前这里是子串表，现在给的是四条规则的 via 名。
+STRAY_VIAS = tuple(via for via, _ in STRAY_RULES)
+
+
+def stray_reason(cmd: str) -> str | None:
+    """纯函数：一行命令行命中了哪条规则；一条都不命中返回 None（批 MB16′ / P854）。"""
+    low = cmd or ""
+    for via, pat in STRAY_RULES:
+        if pat.search(low):
+            return via
+    return None
 
 
 def stray_hits(rows: list[tuple[int, str, str]]) -> list[str]:
-    """纯函数：命令行里有调试口或 playwright 的浏览器才算残留（批 MB15′ / P840）。
+    """纯函数：只有**硬证据**才算出残留浏览器（批 MB15′ / P840 起，批 MB16′ / P854 收紧）。
 
-    批 MB14′ 只认 `remote-debugging-pipe` 与 `playwright`：拿
-    `--remote-debugging-port=9333` 起的浏览器一个都看不见，可它同样占着一个进程、
-    同样会抢主线程。玩家自己开的浏览器没有这些词，不会误杀。
+    返回行的形状保持 `pid=… name=… via=…`（老探针按这个读），端口能拿到时再补 `port=`。
     """
     hits: list[str] = []
     for pid, name, cmd in rows:
-        low = (cmd or "").lower()
-        for pat in STRAY_PATTERNS:
-            if pat in low:
-                hits.append("pid=%s name=%s via=%s" % (pid, name, pat))
-                break
+        via = stray_reason(cmd)
+        if not via:
+            continue
+        extra = ""
+        m = re.search(r"--remote-debugging-port(?:=|\s+)(\d{2,5})\b", cmd or "")
+        if via == "debug_port" and m:
+            extra = " port=%s" % m.group(1)
+        hits.append("pid=%s name=%s via=%s%s" % (pid, name, via, extra))
     return hits
 
 
@@ -215,7 +247,9 @@ def stray_rows() -> list[tuple[int, str, str]]:
         return []
     script = (
         "Get-CimInstance Win32_Process |"
-        ' Where-Object { $_.Name -match "^(msedge|chrome|headless_shell|chromium)\\.exe$" -and $_.CommandLine } |'
+        # 批 MB16′ / P854：Playwright 在 Windows 上可能直接用 node 拉起浏览器，
+        # 也可能把浏览器藏在 ms-playwright 目录里跑（名字还是 chrome.exe）—— 两种都要能看见。
+        ' Where-Object { $_.Name -match "^(msedge|chrome|headless_shell|chromium|brave|node)\\.exe$" -and $_.CommandLine } |'
         ' ForEach-Object { "$($_.ProcessId)`t$($_.Name)`t$($_.CommandLine)" }'
     )
     try:
@@ -269,8 +303,9 @@ def preflight_issues(
          监听才算问题 —— 浏览器连到哪一份产物就说不清了。
       2. 端口表（默认 4245–4248，可用 `--gate-ports` 改）里**别的**端口有人听
          ⇒ 多开的 preview 也在抢主线程。
-      3. 命令行含 `remote-debugging-pipe` / `remote-debugging-port` / `playwright`
-         的浏览器 ⇒ 上一个门没关干净（批 MB15′ / P840 补上调试口那条）。
+      3. 命令行有**硬证据**（调试口 / 调试管道 / Playwright profile 目录 / ms-playwright
+         浏览器目录）的进程 ⇒ 上一个门没关干净。批 MB16′ / P854 把「出现 playwright 子串」
+         这条换掉了：子串会被无关进程命中，误报比漏报更伤信任。
       4. 端口表永远并上 `--url` 自己的端口 —— 否则换个端口起 preview，自检就看不见它。
     """
     issues: list[str] = []
@@ -325,11 +360,17 @@ def main() -> int:
     print("[playthrough] 自检端口表 %s（%d 个）" % (ports_spec(gate_ports), len(gate_ports)))
 
     # 批 BT′ / P526：先看有没有替身在跑 —— 否则量到的 fps 是**邻居的**，不是游戏的。
+    # 批 MB16′（解 P855）：`--allow-busy` 放行了什么，必须留痕。
+    # 以前只往 stdout 丢一句「注意：N 条没清」，报告里空空如也 —— 事后看证据不知道那一轮
+    # 是在「院子里有人」的状态下跑出来的。现在逐条进 `busy_waived`。
+    busy_waived: list[str] = []
+
     busy = busy_neighbours()
     if busy:
         busy = wait_quiet(args.wait_seconds)
     if busy:
         if args.allow_busy:
+            busy_waived.extend("邻居占 CPU：%s" % (line[:200],) for line in busy)
             print(f"[playthrough] 注意：仍有 {len(busy)} 个邻居在跑，fps 会被拉低（--allow-busy）")
         else:
             print(f"[playthrough] 还有占 CPU 的邻居没跑完：{busy[0][:160]}")
@@ -350,10 +391,18 @@ def main() -> int:
             print("[playthrough]   清残留 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*remote-debugging-pipe*' -or $_.CommandLine -like '*remote-debugging-port*' } | ForEach-Object { Stop-Process -Id $_.ProcessId }")
             print("[playthrough] 确实要现在就跑，加 --allow-busy")
             return 4
+        busy_waived.extend("开跑前自检：%s" % (line[:200],) for line in issues)
         print(f"[playthrough] 注意：{len(issues)} 条没清（--allow-busy）")
+
+    if busy_waived:
+        print("[playthrough] 本轮放行了 %d 条（已写进报告的 busy_waived）：" % len(busy_waived))
+        for line in busy_waived:
+            print(f"[playthrough]   · {line}")
 
     if args.preflight_only:
         print("[playthrough] 只做自检（--preflight-only）：端口表 %s · 问题 %d 条" % (ports_spec(gate_ports), len(issues)))
+        if busy_waived:
+            print("[playthrough] 放行（--allow-busy）%d 条：%s" % (len(busy_waived), "；".join(busy_waived)[:400]))
         return 0
 
     EVIDENCE.mkdir(parents=True, exist_ok=True)
@@ -373,6 +422,8 @@ def main() -> int:
         "strategy": args.strategy,
         "gate_ports": list(gate_ports),
         "preflight_issues": list(issues),
+        # 批 MB16′ / P855：被 `--allow-busy` 放行掉的每一条（空表 = 这一轮院子是干净的）
+        "busy_waived": list(busy_waived),
         "checks": {},
     }
 

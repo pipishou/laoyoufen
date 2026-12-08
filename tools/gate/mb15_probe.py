@@ -216,7 +216,7 @@ def a_stray_port():
         and "return stray_hits(stray_rows())" in src
         and "-like" not in body
     )
-    return ok, "STRAY_PATTERNS 三条 · 判定搬进 stray_hits · PS 只搬 CommandLine"
+    return ok, "STRAY_RULES 四条 · 判定搬进 stray_hits · PS 只搬 CommandLine"
 
 
 def a_preflight_ports():

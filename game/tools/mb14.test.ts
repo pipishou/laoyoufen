@@ -43,11 +43,15 @@ describe("P838 · 长跑门开跑前自检端口与残留浏览器", () => {
   });
 
   it("残留浏览器只认 Playwright 自己起的那些（不误杀玩家浏览器）", () => {
-    expect(PLAYTHROUGH).toContain("remote-debugging-pipe");
-    // 批 MB15′ / P840：判据搬进纯函数之后，命令行不再出现 -like "*playwright*"，
-    // 而是 STRAY_PATTERNS 里逐条 in 判断（另加 remote-debugging-port 一条）。
-    expect(PLAYTHROUGH).toContain('"remote-debugging-port"');
-    expect(PLAYTHROUGH).toContain('"playwright"');
+    // 批 MB16′ / P854：判据从「命令行里出现 playwright 这个子串」收紧成四条**硬证据**。
+    // 调试口 / 调试管道仍是证据，但第三条与第四条只认 Playwright 自己的**目录**，
+    // 不认单词 —— 否则 C:\tools\playwright-helper\x.exe 也会被判成残留浏览器。
+    expect(PLAYTHROUGH).toContain("--remote-debugging-pipe");
+    expect(PLAYTHROUGH).toContain("--remote-debugging-port");
+    expect(PLAYTHROUGH).toContain("ms-playwright");
+    expect(PLAYTHROUGH).toContain("playwright[_-](?:chromium|firefox|webkit)");
+    // 老的裸子串表不许回来
+    expect(PLAYTHROUGH).not.toContain("STRAY_PATTERNS");
   });
 
   it("自检在起浏览器之前跑，命中就 exit 4，--allow-busy 才照跑", () => {

@@ -90,10 +90,12 @@ describe("P840 · 端口表可配置", () => {
 });
 
 describe("P840 · 残留浏览器认调试口", () => {
-  it("三个判据都在，且判定搬进了纯函数", () => {
-    expect(PLAYTHROUGH).toContain(
-      'STRAY_PATTERNS = ("remote-debugging-pipe", "remote-debugging-port", "playwright")',
-    );
+  it("判据都在，且判定搬进了纯函数（批 MB16′ 起由 STRAY_RULES 四条规定）", () => {
+    // 批 MB16′ / P854：子串表换成四条硬证据规则。这里只守「判定在纯函数里」这一层，
+    // 四条规则的细节（含不误杀）由 tools/mb16.test.ts 守。
+    expect(PLAYTHROUGH).toContain("STRAY_RULES: tuple[tuple[str,");
+    expect(PLAYTHROUGH).toContain('("debug_port", re.compile(');
+    expect(PLAYTHROUGH).toContain('("playwright_browsers", re.compile(');
     expect(PLAYTHROUGH).toContain("def stray_hits(rows: list[tuple[int, str, str]]) -> list[str]:");
     expect(PLAYTHROUGH).toContain("def stray_rows() -> list[tuple[int, str, str]]:");
     expect(PLAYTHROUGH).toContain("return stray_hits(stray_rows())");

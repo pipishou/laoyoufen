@@ -1,0 +1,94 @@
+{
+ "ok": [
+  "a_rules_four",
+  "a_reason_pure",
+  "a_rows_widened",
+  "a_waived_field",
+  "a_waived_preflight_print",
+  "b_mb16_tests",
+  "b_mb15_tests",
+  "b_mb14_tests",
+  "c_false_positive_gone",
+  "c_hard_evidence_four",
+  "c_clean_preflight",
+  "c_waived_recorded",
+  "d_legacy_substring_flips",
+  "d_waived_only_with_flag",
+  "d_port_still_reported",
+  "e_econ_untouched",
+  "f_no_strays_left"
+ ],
+ "fail": [],
+ "detail": {
+  "a_rules_four": "四条规则 · via=debug_port,debug_pipe,playwright_profile,playwright_browsers · STRAY_PATTERNS 已不在",
+  "a_reason_pure": "stray_reason 纯函数在 · 空串 None · pipe→debug_pipe",
+  "a_rows_widened": "PS 过滤放宽到 brave/node · 仍只搬 CommandLine",
+  "a_waived_field": "两处来源 + 报告字段都在",
+  "a_waived_preflight_print": "preflight-only 早退前就打印放行清单",
+  "b_mb16_tests": "mb16.test.ts 7 例 · rc=0",
+  "b_mb15_tests": "mb15.test.ts 回归 10 例 · rc=0",
+  "b_mb14_tests": "mb14.test.ts 回归 11 例 · rc=0",
+  "c_false_positive_gone": "三条误报候选全不报（0 条）",
+  "c_hard_evidence_four": "四条硬证据全中 · debug_port,debug_pipe,playwright_profile,playwright_browsers",
+  "c_clean_preflight": "默认表 4245-4248 干净 · rc=0 · 问题 0 条 · 3.03s",
+  "c_waived_recorded": "占 1 个端口 + --allow-busy ⇒ rc=0 · 问题 1 条 · 打印放行 True",
+  "d_legacy_substring_flips": "旧子串判据报 2 条 / 新硬证据判据报 0 条",
+  "d_waived_only_with_flag": "不传 rc=4 且无「放行」/ 传了 rc=0 且写清 1 条",
+  "d_port_still_reported": "占用端口仍报 · rc=4 · 报出 port=4315 是",
+  "e_econ_untouched": "queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35",
+  "f_no_strays_left": "残留浏览器 0 · 4314/4315 空"
+ },
+ "read": {
+  "vias": [
+   "debug_port",
+   "debug_pipe",
+   "playwright_profile",
+   "playwright_browsers"
+  ],
+  "b_mb16": 7,
+  "b_mb15": 10,
+  "b_mb14": 11,
+  "false_positive": [],
+  "hard": [
+   "pid=201 name=chrome.exe via=debug_port port=9333",
+   "pid=202 name=chrome.exe via=debug_pipe",
+   "pid=203 name=chrome.exe via=playwright_profile",
+   "pid=204 name=chrome.exe via=playwright_browsers"
+  ],
+  "clean": {
+   "rc": 0,
+   "issues": 0,
+   "secs": 3.03
+  },
+  "waived": {
+   "rc": 0,
+   "issues": 1,
+   "printed": true
+  },
+  "legacy": {
+   "old": 2,
+   "new": 0
+  },
+  "waived_ab": {
+   "rc_off": 4,
+   "rc_on": 0,
+   "off_clean": true,
+   "on_waived": true
+  },
+  "econ": {
+   "queueMax": "12",
+   "patienceScale": "1.5",
+   "MARKET_CHANCE": "0.34",
+   "MARKET_CAP": "0.35"
+  },
+  "leftover": {
+   "strays": [],
+   "listeners": []
+  }
+ },
+ "ports": [
+  4314,
+  4315
+ ],
+ "at": "2026-12-08T17:19:38"
+}
