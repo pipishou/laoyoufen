@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4246/",
  "checks": [
   {
    "name": "a_event_scope",
@@ -34,12 +34,12 @@
   {
    "name": "c_events_375",
    "ok": true,
-   "detail": "375 · total 71 枚 · 不达标 0 · 打开 32/32 个事件"
+   "detail": "375 · total 71 枚 · 不达标 0 · 打开 32/32 个事件 · rc=0"
   },
   {
    "name": "c_events_320",
    "ok": true,
-   "detail": "320 · total 71 枚 · 不达标 0 · 打开 32/32 个事件"
+   "detail": "320 · total 71 枚 · 不达标 0 · 打开 32/32 个事件 · rc=0"
   },
   {
    "name": "c_events_stable",

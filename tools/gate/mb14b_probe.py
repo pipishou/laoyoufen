@@ -62,9 +62,13 @@ def run_survey(viewport, sub, extra=None):
     cmd = [sys.executable, "-X", "utf8", SURVEY, "--url", URL,
            "--views", "events", "--viewport", viewport, "--out-dir", out_dir]
     cmd += list(extra or [])
+    path = os.path.join(out_dir, "survey-%s.json" % viewport)
+    if os.path.exists(path):
+        # 先删掉上一轮的产物：普查跑挂（连不上页）时不许把旧结果当这一轮的读数。
+        # 批 MB14′ 踩过：4247 的 dev 已关，rc=1，但读到了次窗留下的 71 枚，判据看着绿。
+        os.remove(path)
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     d = {}
-    path = os.path.join(out_dir, "survey-%s.json" % viewport)
     if os.path.exists(path):
         with io.open(path, encoding="utf-8") as f:
             d = json.load(f)
@@ -136,13 +140,15 @@ def c_runs(do_runs):
                 and e.get("choicesMatch") is True)
 
     check("c_events_375", ok_run(r375, "375"),
-          "375 · total %s 枚 · 不达标 %s · 打开 %s/%s 个事件"
+          "375 · total %s 枚 · 不达标 %s · 打开 %s/%s 个事件 · rc=%s"
           % (r375["events"].get("total"), r375["events"].get("bad"),
-             r375["events"].get("eventsOpened"), r375["events"].get("eventCount")))
+             r375["events"].get("eventsOpened"), r375["events"].get("eventCount"),
+             r375["rc"]))
     check("c_events_320", ok_run(r320, "320"),
-          "320 · total %s 枚 · 不达标 %s · 打开 %s/%s 个事件"
+          "320 · total %s 枚 · 不达标 %s · 打开 %s/%s 个事件 · rc=%s"
           % (r320["events"].get("total"), r320["events"].get("bad"),
-             r320["events"].get("eventsOpened"), r320["events"].get("eventCount")))
+             r320["events"].get("eventsOpened"), r320["events"].get("eventCount"),
+             r320["rc"]))
     check("c_events_stable",
           r375["events"].get("total") == r375b["events"].get("total")
           and r375["events"].get("total", 0) > 0,

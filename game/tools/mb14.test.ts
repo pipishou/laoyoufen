@@ -82,3 +82,23 @@ describe("P832 + P839 · 静不下来就是判红", () => {
     expect(FRAMEDIFF).toMatch(/r\.get\("ran"\) and not r\.get\("stable"\)/);
   });
 });
+
+/**
+ * 次窗探针（P828）合并后踩到的一件事：4247 的 dev 已关，普查 rc=1，
+ * 但探针读到了上一轮留在同路径的 71 枚 JSON —— 判据看着绿。
+ * 钉住「先删旧产物再跑」，免得下次谁把这三行优化掉。
+ */
+describe("P828 · 事件屏探针不许读到上一轮的旧结果", () => {
+  const MB14B = read("tools/gate/mb14b_probe.py");
+
+  it("跑普查之前先删掉上一次的 survey-<viewport>.json", () => {
+    const del = MB14B.indexOf("os.remove(path)");
+    const run = MB14B.indexOf("subprocess.run(cmd");
+    expect(del).toBeGreaterThan(0);
+    expect(run).toBeGreaterThan(del);
+  });
+
+  it("c_events_* 的明细里要带 rc（跑挂了看得出来）", () => {
+    expect(MB14B).toContain("个事件 · rc=%s");
+  });
+});
