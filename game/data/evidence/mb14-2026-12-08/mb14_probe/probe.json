@@ -1,0 +1,37 @@
+{
+ "url": "http://localhost:4246/",
+ "ok": [
+  "a_ports_range",
+  "a_preflight_fns",
+  "a_preflight_rule",
+  "a_preflight_order",
+  "a_unstable_fails",
+  "b_mb14_tests",
+  "c_preflight_clean",
+  "c_preflight_detects",
+  "c_framediff_clean",
+  "c_unstable_fails",
+  "c_allow_unstable_escape",
+  "d_no_false_red",
+  "e_econ_untouched"
+ ],
+ "fail": [],
+ "detail": {
+  "a_ports_range": "[4245, 4246, 4247, 4248]",
+  "a_preflight_fns": "四件都在",
+  "a_preflight_rule": "url 端口豁免 / 同端口多监听算问题 / 别的端口算问题 / 残留浏览器只认 Playwright",
+  "a_preflight_order": "i=8585 < evidence=9307 < launch=9857",
+  "a_unstable_fails": "decl=34422 use=35140",
+  "b_mb14_tests": "9 例 · rc=0",
+  "c_preflight_clean": "port=4246 · 注入干净=[] · 现场 1 条，url 端口被冤枉 0 次",
+  "c_preflight_detects": "别的端口 1 条 · 同端口重复 1 条 · 残留浏览器 1 条",
+  "c_framediff_clean": "rc=0 · 24 张 · 红 0 · unstable 0",
+  "c_unstable_fails": "rc=1 · unstable=3 · 像素相同=True · 报出=True · allow=0",
+  "c_allow_unstable_escape": "rc=0 · unstable=3 张被显式放行",
+  "d_no_false_red": "rc=0 · unstable=[] · 红 0",
+  "e_econ_untouched": "4 项一致"
+ },
+ "readings": {
+  "framediff_report": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\framediff\\framediff_probe\\framediff-report.json"
+ }
+}

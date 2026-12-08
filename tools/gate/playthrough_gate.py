@@ -16,6 +16,10 @@
   6. `http_only_api`   所有 4xx/5xx 请求都落在 `/laoyou-api/`（本作没有别的外部依赖）
   7. `heap_bounded`    末段堆相对首段的增长不超过 `--heap-growth`（默认 0.6）
 
+第 0 步（批 MB14′ / P838）：**开跑前自检** —— 门用的端口（4245–4248）被谁占着、
+同机还有没有上一个 Playwright 留下的浏览器。任一条命中就打印明细并 exit 4（`--allow-busy` 才照跑）。
+批 MB13′ 踩过：4246 挂了两个 preview、4248 还挂着上一批，首跑 `fps_min 18.0`，收成一个再跑 54.0。
+
 堆采样只有在浏览器暴露 `performance.memory` 时才算数（Chromium 有，Firefox 没有）；
 拿不到就记 `heap_bounded: null`，**不判失败**（宁可不判，也不假装量过）。
 
@@ -110,6 +114,100 @@ def wait_quiet(seconds: float, step: float = 5.0) -> list[str]:
     return left
 
 
+GATE_PORTS = (4245, 4246, 4247, 4248)
+
+
+def port_owners(ports: tuple[int, ...] = GATE_PORTS) -> list[str]:
+    """批 MB14′ / P838：这几个门端口上现在是谁在听。
+
+    端口被占时浏览器会连到**别人那份产物**上 —— 量到的不是这次构建，
+    而且多一份 preview 就多一个进程抢主线程（批 MB13′ 首跑 fps_min 18.0 就是这个）。
+    """
+    if os.name != "nt":
+        return []
+    script = (
+        "$p=@(" + ",".join(str(p) for p in ports) + ");"
+        "Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |"
+        " Where-Object { $p -contains $_.LocalPort } |"
+        " ForEach-Object {"
+        " $n=(Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName;"
+        ' "port=$($_.LocalPort) pid=$($_.OwningProcess) name=$n" }'
+    )
+    try:
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        ).stdout
+    except Exception:  # noqa: BLE001 —— 查不到就当没有，别把门卡死
+        return []
+    return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+def stray_browsers() -> list[str]:
+    """批 MB14′ / P838：上一个 Playwright 留下的浏览器（没关干净的）。
+
+    判据是命令行里有 `remote-debugging-pipe` 或 `playwright` —— 玩家自己开的
+    浏览器没有这两个词，所以不会误杀。
+    """
+    if os.name != "nt":
+        return []
+    script = (
+        "Get-CimInstance Win32_Process |"
+        ' Where-Object { $_.Name -match "^(msedge|chrome|headless_shell|chromium)\\.exe$" -and $_.CommandLine -and'
+        ' ($_.CommandLine -like "*remote-debugging-pipe*" -or $_.CommandLine -like "*playwright*") } |'
+        ' ForEach-Object { "pid=$($_.ProcessId) name=$($_.Name)" }'
+    )
+    try:
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        ).stdout
+    except Exception:  # noqa: BLE001
+        return []
+    return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+def url_port_of(url: str) -> int | None:
+    from urllib.parse import urlparse
+
+    try:
+        p = urlparse(url)
+    except Exception:  # noqa: BLE001
+        return None
+    if p.port:
+        return p.port
+    return 443 if p.scheme == "https" else 80
+
+
+def preflight_issues(url: str, owners: list[str] | None = None, strays: list[str] | None = None) -> list[str]:
+    """批 MB14′ / P838：开跑前自检的判定本体（纯函数，可单测）。
+
+    三条规则，各自对应批 MB13′ 真实踩到的一件事：
+      1. `--url` 那个端口**允许**有人听（那就是我们的 preview）；同一端口上有两个以上
+         监听才算问题 —— 浏览器连到哪一份产物就说不清了。
+      2. 4245–4248 里**别的**端口有人听 ⇒ 多开的 preview 也在抢主线程。
+      3. 命令行含 `remote-debugging-pipe` / `playwright` 的浏览器 ⇒ 上一个门没关干净。
+    """
+    issues: list[str] = []
+    port = url_port_of(url)
+    owners = port_owners() if owners is None else owners
+    strays = stray_browsers() if strays is None else strays
+    same = [o for o in owners if port is not None and f"port={port} " in o]
+    if len(same) > 1:
+        issues.append("%d 上有 %d 个监听（%s）—— 连到哪一份产物说不清" % (port, len(same), "; ".join(same)))
+    for line in owners:
+        if port is not None and f"port={port} " in line:
+            continue
+        issues.append("端口被占 %s（不是 --url 那个端口）" % line)
+    for line in strays:
+        issues.append("残留浏览器 %s" % line)
+    return issues
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=pw_url())
@@ -142,6 +240,21 @@ def main() -> int:
             print("[playthrough] 长跑门量的是 fps，邻居会把主线程抢走（批 BD′ 出过 fps_min 29.0 的假红）")
             print("[playthrough] 等它跑完再来；确实要现在就跑，加 --allow-busy")
             return 4
+
+    # 批 MB14′ / P838：端口与残留浏览器。这两样不会像替身那样明着占 CPU，
+    # 但会让门连错产物、或者多一个进程跟你抢主线程（批 MB13′ 首跑 fps_min 18.0）。
+    issues = preflight_issues(args.url)
+    if issues:
+        print("[playthrough] 开跑前自检没通过：")
+        for line in issues:
+            print(f"[playthrough]   {line}")
+        if not args.allow_busy:
+            print("[playthrough] 先清掉再来：")
+            print("[playthrough]   看端口 Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -ge 4245 -and $_.LocalPort -le 4248 }")
+            print("[playthrough]   清残留 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*remote-debugging-pipe*' } | ForEach-Object { Stop-Process -Id $_.ProcessId }")
+            print("[playthrough] 确实要现在就跑，加 --allow-busy")
+            return 4
+        print(f"[playthrough] 注意：{len(issues)} 条没清（--allow-busy）")
 
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     # 批 BT′ / P439：两条策略的截图与 run.json 分开留，否则后跑的那条会把前一条的证据盖掉。

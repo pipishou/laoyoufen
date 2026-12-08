@@ -142,6 +142,12 @@ SETTLE_JS = r"""
 })
 """
 
+# 批 MB14′ / P832：静定预算默认 40 轮（与批 MB13′ 一致），但**可以从外面降** ——
+# 判别力要回答的是「预算耗尽时门认不认」，而不是「能不能伪造一次抖动」。
+# `FRAMEDIFF_SETTLE_ROUNDS=0` ⇒ 每张都 `stable=False` ⇒ 门必须 exit 1（不靠像素）。
+SETTLE_ROUNDS = int(os.environ.get("FRAMEDIFF_SETTLE_ROUNDS", "40"))
+SETTLE_JS = SETTLE_JS.replace("rounds >= 40", "rounds >= %d" % SETTLE_ROUNDS)
+
 
 class State(NamedTuple):
     """一个要截的状态。
@@ -535,7 +541,8 @@ def settle(page, selector: str | None, timeout_ms: int = 4000) -> dict:
        一起抹掉（某些屏靠 keyframes 定终态），那是另一种假绿。
     3. **布局签名连读两次相同**（中间隔双 rAF）：`.sitegrid` 这类 `flex:1 1 auto` 容器，
        高度取决于兄弟节点 —— 兄弟还在长的时候，一次读到的「高度」只是那一刻的快照。
-       两次一致才算稳；40 轮还不稳就 `stable=False`，由报告记红（`settle.json`）。
+       两次一致才算稳；预算轮（默认 40，`FRAMEDIFF_SETTLE_ROUNDS` 可降）还不稳就
+    `stable=False` —— 批 MB14′ / P832 起它**不再是留痕，而是判红**。
 
     返回 `{"fonts": bool, "stable": bool, "rounds": int, "sig": str, "selector": str|None}`。
     """
@@ -789,6 +796,15 @@ def main() -> int:
     # 正常跑门不要带 —— 不带就是「种子钉死 + 静定纪律」都在。
     ap.add_argument("--no-seed-pin", action="store_true", help="（判别力用）不钉名字种子 —— 恢复 P820 那 32 px 抖动")
     ap.add_argument("--no-settle", action="store_true", help="（判别力用）跳过截图前的静定纪律")
+    # 批 MB14′ / P832 + P839：`unstable` 从「留痕」升级成「判红」。
+    # 允许几张由人显式开口 —— 默认 0，因为「没等到静止」的截图不能用；
+    # 真在慢机器上跑出 1–2 张，用 --allow-unstable 2 并把数字写进提交信息。
+    ap.add_argument(
+        "--allow-unstable",
+        type=int,
+        default=0,
+        help="允许几张「没在预算内静定」的格子（默认 0：静不下来就是不能用）",
+    )
     args = ap.parse_args()
 
     # 批 BT′ / P527：两个窗口共享一个 game/dist，先报清「这次比的是哪一份包」。
@@ -910,8 +926,11 @@ def main() -> int:
         "states": [s.name for s in states],
         "shots": {},
         "cheatsheet": "eye_gate 数颜色，这一份逐状态比像素",
-        # 批 MB13′ / P820：把「这次截图前静定了没有」一起落盘 —— 下次再有人报「偶发红」，
-        # 先看这里：`unstable` 非空就是「没等到静止」，空则是「静了但还是差」，两件事分开查。
+        # 批 MB13′ / P820：把「这次截图前静定了没有」一起落盘。
+        # 批 MB14′ / P832 + P839：它**不再只是留痕** —— 下面 `failed` 段会把
+        # `unstable` 非空直接判红（默认允许 0 张），因为「碰巧拍到静止的一帧」
+        # 不等于「这一屏是稳的」。要区分两种情况看这里：
+        #   `unstable` 非空 ⇒ 没等到静止（读数不可信）；空但红了 ⇒ 静了还是差（真回归）。
         "settle": {
             "seed_pin": None if args.no_seed_pin else SEED_PIN_MS,
             "use_settle": not args.no_settle,
@@ -920,6 +939,24 @@ def main() -> int:
         },
     }
     failed: list[str] = []
+
+    # 批 MB14′ / P832 + P839：静不下来的格子直接算失败 —— 之前只写进报告，
+    # 于是「真抖了、但两次像素恰好一样」时门还是绿的（P832 的原话）。
+    unstable_rows = report["settle"]["unstable"]
+    report["allow_unstable"] = args.allow_unstable
+    if len(unstable_rows) > args.allow_unstable:
+        for row in unstable_rows[:10]:
+            print(
+                "  UNSTABLE %s/%s：轮数 %s 仍没静定 ⇒ 这张不能用（像素相同也不算过）"
+                % (row.get("state"), row.get("viewport"), row.get("rounds"))
+            )
+        print(
+            "[framediff] 不通过：%d 张没在预算内静定（--allow-unstable 现在是 %d）"
+            % (len(unstable_rows), args.allow_unstable)
+        )
+        print("[framediff]   先看 settle.json 的 rows：rounds 打满预算且 sig 一直在变的那一张就是它")
+        failed.append("unstable×%d" % len(unstable_rows))
+
     checked = 0
     for st in states:
         for w, h in VIEWPORTS:
