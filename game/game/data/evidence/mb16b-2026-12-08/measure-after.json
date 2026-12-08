@@ -1,0 +1,470 @@
+{
+  "tag": "after",
+  "url": "http://localhost:4346/",
+  "views": {
+    "320x640": {
+      "vw": 320,
+      "vh": 640,
+      "shown": true,
+      "box": {
+        "top": 184.66798400878906,
+        "bottom": 455.3319854736328,
+        "h": 270.66400146484375,
+        "w": 311.135986328125,
+        "offsetH": 487
+      },
+      "modal": {
+        "top": -0.025604248046875,
+        "bottom": 640.0256652832031,
+        "h": 640.05126953125,
+        "pad": "0px"
+      },
+      "css": {
+        "maxHeight": "calc(100% - 54px)",
+        "paddingBottom": "12px",
+        "borderTop": "3px",
+        "borderBottom": "3px",
+        "overflow": "hidden"
+      },
+      "scale": 0.555778237094135,
+      "body": {
+        "sh": 96,
+        "ch": 96,
+        "overflowY": "auto"
+      },
+      "choicesBottom": 422.950927734375,
+      "srcBottom": 316.7271423339844,
+      "noteBottom": 446.99798583984375,
+      "close": {
+        "before": {
+          "cash": 15000,
+          "rep": 3,
+          "count": 0,
+          "minute": 0,
+          "logLen": 0,
+          "pending": "rival_shop",
+          "hidden": false
+        },
+        "after": {
+          "cash": 15000,
+          "rep": 3,
+          "count": 0,
+          "minute": 1,
+          "logLen": 1,
+          "pending": null,
+          "hidden": true
+        },
+        "ok": true
+      },
+      "gapTop": 184.66798400878906,
+      "gapBottom": 184.6680145263672,
+      "errors": [],
+      "long": {
+        "sh": 30858,
+        "ch": 707,
+        "scrolled": 30151,
+        "ratio": 43.65,
+        "boxTop": 14.975595474243164,
+        "boxBottom": 625.0244235992432,
+        "choicesBottom": 592.643310546875,
+        "vh": 640
+      },
+      "full": {
+        "vw": 320,
+        "vh": 640,
+        "shown": true,
+        "box": {
+          "top": 14.975595474243164,
+          "bottom": 625.0244235992432,
+          "h": 610.048828125,
+          "w": 311.135986328125,
+          "offsetH": 1098
+        },
+        "modal": {
+          "top": -0.025604248046875,
+          "bottom": 640.0256652832031,
+          "h": 640.05126953125,
+          "pad": "0px"
+        },
+        "css": {
+          "maxHeight": "calc(100% - 54px)",
+          "paddingBottom": "12px",
+          "borderTop": "3px",
+          "borderBottom": "3px",
+          "overflow": "hidden"
+        },
+        "scale": 0.5556000256147541,
+        "body": {
+          "sh": 30858,
+          "ch": 707,
+          "overflowY": "auto"
+        },
+        "choicesBottom": 592.643310546875,
+        "srcBottom": 486.4195556640625,
+        "noteBottom": 616.6904296875,
+        "close": {
+          "w": 43.99652099609375,
+          "h": 43.99657440185547,
+          "x": 266.571044921875,
+          "y": 19.975996017456055,
+          "right": 310.56756591796875,
+          "bottom": 63.97257041931152
+        },
+        "gapTop": 14.975595474243164,
+        "gapBottom": 14.975576400756836,
+        "errors": []
+      },
+      "frozenMinute": 1,
+      "frozenPending": "rival_shop",
+      "afterMinute": 2
+    },
+    "375x667": {
+      "vw": 375,
+      "vh": 667,
+      "shown": true,
+      "box": {
+        "top": 196.6781005859375,
+        "bottom": 470.3218994140625,
+        "h": 273.643798828125,
+        "w": 364.55999755859375,
+        "offsetH": 420
+      },
+      "modal": {
+        "top": 0.18798828125,
+        "bottom": 666.81201171875,
+        "h": 666.6240234375,
+        "pad": "0px"
+      },
+      "css": {
+        "maxHeight": "calc(100% - 46.08px)",
+        "paddingBottom": "12px",
+        "borderTop": "3px",
+        "borderBottom": "3px",
+        "overflow": "hidden"
+      },
+      "scale": 0.6515328543526786,
+      "body": {
+        "sh": 83,
+        "ch": 83,
+        "overflowY": "auto"
+      },
+      "choicesBottom": 435.75787353515625,
+      "srcBottom": 332.14715576171875,
+      "noteBottom": 460.556884765625,
+      "close": {
+        "before": {
+          "cash": 15000,
+          "rep": 3,
+          "count": 0,
+          "minute": 0,
+          "logLen": 0,
+          "pending": "rival_shop",
+          "hidden": false
+        },
+        "after": {
+          "cash": 15000,
+          "rep": 3,
+          "count": 0,
+          "minute": 1,
+          "logLen": 1,
+          "pending": null,
+          "hidden": true
+        },
+        "ok": true
+      },
+      "gapTop": 196.6781005859375,
+      "gapBottom": 196.6781005859375,
+      "errors": [],
+      "long": {
+        "sh": 23035,
+        "ch": 641,
+        "scrolled": 22394,
+        "ratio": 35.94,
+        "boxTop": 15.19150447845459,
+        "boxBottom": 651.8084478378296,
+        "choicesBottom": 617.2444458007812,
+        "vh": 667
+      },
+      "full": {
+        "vw": 375,
+        "vh": 667,
+        "shown": true,
+        "box": {
+          "top": 15.19150447845459,
+          "bottom": 651.8084478378296,
+          "h": 636.616943359375,
+          "w": 364.55999755859375,
+          "offsetH": 978
+        },
+        "modal": {
+          "top": 0.18798828125,
+          "bottom": 666.81201171875,
+          "h": 666.6240234375,
+          "pad": "0px"
+        },
+        "css": {
+          "maxHeight": "calc(100% - 46.08px)",
+          "paddingBottom": "12px",
+          "borderTop": "3px",
+          "borderBottom": "3px",
+          "overflow": "hidden"
+        },
+        "scale": 0.6509375698971115,
+        "body": {
+          "sh": 23035,
+          "ch": 641,
+          "overflowY": "auto"
+        },
+        "choicesBottom": 617.2444458007812,
+        "srcBottom": 513.6337280273438,
+        "noteBottom": 642.0435180664062,
+        "close": {
+          "w": 43.993377685546875,
+          "h": 43.99336242675781,
+          "x": 319.9276428222656,
+          "y": 21.050504684448242,
+          "right": 363.9210205078125,
+          "bottom": 65.04386711120605
+        },
+        "gapTop": 15.19150447845459,
+        "gapBottom": 15.19155216217041,
+        "errors": []
+      },
+      "frozenMinute": 1,
+      "frozenPending": "rival_shop",
+      "afterMinute": 2
+    },
+    "393x852": {
+      "vw": 393,
+      "vh": 852,
+      "shown": true,
+      "box": {
+        "top": 287.68499755859375,
+        "bottom": 564.3150024414062,
+        "h": 276.6300048828125,
+        "w": 382.0880126953125,
+        "offsetH": 405
+      },
+      "modal": {
+        "top": 0.24481201171875,
+        "bottom": 851.7551879882812,
+        "h": 851.5103759765625,
+        "pad": "0px"
+      },
+      "css": {
+        "maxHeight": "calc(100% - 43.968px)",
+        "paddingBottom": "12px",
+        "borderTop": "3px",
+        "borderBottom": "3px",
+        "overflow": "hidden"
+      },
+      "scale": 0.6830370490933642,
+      "body": {
+        "sh": 80,
+        "ch": 80,
+        "overflowY": "auto"
+      },
+      "choicesBottom": 529.0272827148438,
+      "srcBottom": 424.6567077636719,
+      "noteBottom": 554.0805053710938,
+      "close": {
+        "before": {
+          "cash": 15000,
+          "rep": 3,
+          "count": 0,
+          "minute": 0,
+          "logLen": 0,
+          "pending": "rival_shop",
+          "hidden": false
+        },
+        "after": {
+          "cash": 15000,
+          "rep": 3,
+          "count": 0,
+          "minute": 1,
+          "logLen": 1,
+          "pending": null,
+          "hidden": true
+        },
+        "ok": true
+      },
+      "gapTop": 287.68499755859375,
+      "gapBottom": 287.68499755859375,
+      "errors": [],
+      "long": {
+        "sh": 20935,
+        "ch": 878,
+        "scrolled": 20057,
+        "ratio": 23.84,
+        "boxTop": 15.244750022888184,
+        "boxBottom": 836.7552480697632,
+        "choicesBottom": 801.467529296875,
+        "vh": 852
+      },
+      "full": {
+        "vw": 393,
+        "vh": 852,
+        "shown": true,
+        "box": {
+          "top": 15.244750022888184,
+          "bottom": 836.7552480697632,
+          "h": 821.510498046875,
+          "w": 382.0880126953125,
+          "offsetH": 1204
+        },
+        "modal": {
+          "top": 0.24481201171875,
+          "bottom": 851.7551879882812,
+          "h": 851.5103759765625,
+          "pad": "0px"
+        },
+        "css": {
+          "maxHeight": "calc(100% - 43.968px)",
+          "paddingBottom": "12px",
+          "borderTop": "3px",
+          "borderBottom": "3px",
+          "overflow": "hidden"
+        },
+        "scale": 0.6823176894077035,
+        "body": {
+          "sh": 20935,
+          "ch": 878,
+          "overflowY": "auto"
+        },
+        "choicesBottom": 801.467529296875,
+        "srcBottom": 697.0969848632812,
+        "noteBottom": 826.520751953125,
+        "close": {
+          "w": 43.9976806640625,
+          "h": 43.99768829345703,
+          "x": 337.40557861328125,
+          "y": 21.38545036315918,
+          "right": 381.40325927734375,
+          "bottom": 65.38313865661621
+        },
+        "gapTop": 15.244750022888184,
+        "gapBottom": 15.244751930236816,
+        "errors": []
+      },
+      "frozenMinute": 1,
+      "frozenPending": "rival_shop",
+      "afterMinute": 2
+    },
+    "1440x900": {
+      "vw": 1440,
+      "vh": 900,
+      "shown": true,
+      "box": {
+        "top": 286.79461669921875,
+        "bottom": 613.2054443359375,
+        "h": 326.41082763671875,
+        "w": 609.3880615234375,
+        "offsetH": 279
+      },
+      "modal": {
+        "top": -0.009613037109375,
+        "bottom": 900.0096740722656,
+        "h": 900.019287109375,
+        "pad": "0px"
+      },
+      "css": {
+        "maxHeight": "calc(100% - 25.599px)",
+        "paddingBottom": "12px",
+        "borderTop": "3px",
+        "borderBottom": "3px",
+        "overflow": "hidden"
+      },
+      "scale": 1.1699312818520384,
+      "body": {
+        "sh": 36,
+        "ch": 36,
+        "overflowY": "auto"
+      },
+      "choicesBottom": 564.11376953125,
+      "srcBottom": 432.8609619140625,
+      "noteBottom": 595.6268310546875,
+      "close": {
+        "before": {
+          "cash": 15000,
+          "rep": 3,
+          "count": 0,
+          "minute": 0,
+          "logLen": 0,
+          "pending": "rival_shop",
+          "hidden": false
+        },
+        "after": {
+          "cash": 15000,
+          "rep": 3,
+          "count": 0,
+          "minute": 1,
+          "logLen": 1,
+          "pending": null,
+          "hidden": true
+        },
+        "ok": true
+      },
+      "gapTop": 286.79461669921875,
+      "gapBottom": 286.7945556640625,
+      "errors": [],
+      "long": {
+        "sh": 10959,
+        "ch": 500,
+        "scrolled": 10459,
+        "ratio": 21.92,
+        "boxTop": 14.987045288085938,
+        "boxBottom": 884.9946136474609,
+        "choicesBottom": 835.903076171875,
+        "vh": 900
+      },
+      "full": {
+        "vw": 1440,
+        "vh": 900,
+        "shown": true,
+        "box": {
+          "top": 14.987045288085938,
+          "bottom": 884.9946136474609,
+          "h": 870.007568359375,
+          "w": 609.3880615234375,
+          "offsetH": 742
+        },
+        "modal": {
+          "top": -0.009613037109375,
+          "bottom": 900.0096740722656,
+          "h": 900.019287109375,
+          "pad": "0px"
+        },
+        "css": {
+          "maxHeight": "calc(100% - 25.599px)",
+          "paddingBottom": "12px",
+          "borderTop": "3px",
+          "borderBottom": "3px",
+          "overflow": "hidden"
+        },
+        "scale": 1.1725169384897238,
+        "body": {
+          "sh": 10959,
+          "ch": 500,
+          "overflowY": "auto"
+        },
+        "choicesBottom": 835.903076171875,
+        "srcBottom": 704.6502685546875,
+        "noteBottom": 867.4161376953125,
+        "close": {
+          "w": 51.5635986328125,
+          "h": 51.563602447509766,
+          "x": 962.5833129882812,
+          "y": 25.53414535522461,
+          "right": 1014.1469116210938,
+          "bottom": 77.09774780273438
+        },
+        "gapTop": 14.987045288085938,
+        "gapBottom": 15.005386352539062,
+        "errors": []
+      },
+      "frozenMinute": 1,
+      "frozenPending": "rival_shop",
+      "afterMinute": 2
+    }
+  }
+}

@@ -30,7 +30,7 @@
   "b_mb14_tests": "mb14.test.ts 回归 11 例 · rc=0",
   "c_false_positive_gone": "三条误报候选全不报（0 条）",
   "c_hard_evidence_four": "四条硬证据全中 · debug_port,debug_pipe,playwright_profile,playwright_browsers",
-  "c_clean_preflight": "默认表 4245-4248 干净 · rc=0 · 问题 0 条 · 3.03s",
+  "c_clean_preflight": "默认表 4245-4248 干净 · rc=0 · 问题 0 条 · 3.37s",
   "c_waived_recorded": "占 1 个端口 + --allow-busy ⇒ rc=0 · 问题 1 条 · 打印放行 True",
   "d_legacy_substring_flips": "旧子串判据报 2 条 / 新硬证据判据报 0 条",
   "d_waived_only_with_flag": "不传 rc=4 且无「放行」/ 传了 rc=0 且写清 1 条",
@@ -58,7 +58,7 @@
   "clean": {
    "rc": 0,
    "issues": 0,
-   "secs": 3.03
+   "secs": 3.37
   },
   "waived": {
    "rc": 0,
@@ -90,5 +90,5 @@
   4314,
   4315
  ],
- "at": "2026-12-08T17:19:38"
+ "at": "2026-12-08T17:49:04"
 }

@@ -175,7 +175,10 @@ describe("P844 · 正文可滚（样式契约）", () => {
   it("`.eventbox` 封顶在视口内、可伸缩列；`.eventbody` 自己滚", () => {
     const css = raw(HUD_CSS);
     const box = ruleBody(css, ".eventbox");
-    expect(box).toContain("max-height: calc(100% - 24px)");
+    // 批 MB16′（解 P853）：24 舞台 px 在 320 档只有 13.3 屏幕 px ⇒ 改成 30 * var(--stage-inv)。
+    // 这条断言守的是「有个基于 100% 的封顶」，具体表达式由 mb16b.test.ts 钉死。
+    expect(box).toMatch(/max-height: calc\(100% - \d+px \* var\(--stage-inv, 1\)\)/);
+    expect(box).not.toContain("calc(100% - 24px)");
     expect(box).toContain("overflow: hidden");
     expect(box).toContain("display: flex");
     expect(box).toContain("flex-direction: column");

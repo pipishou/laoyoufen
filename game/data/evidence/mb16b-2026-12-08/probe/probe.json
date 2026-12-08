@@ -1,0 +1,90 @@
+{
+  "url": "http://localhost:4346/",
+  "checks": [
+    {
+      "name": "a_cap_screen_px",
+      "ok": true,
+      "detail": "`.eventbox` 封顶 = 30px × var(--stage-inv)（屏幕 px），旧的 24 舞台 px 不在"
+    },
+    {
+      "name": "a_stage_inv",
+      "ok": true,
+      "detail": "viewport.ts 每次 apply 写 `--stage-inv` = 1 / 缩放"
+    },
+    {
+      "name": "a_old_gone",
+      "ok": true,
+      "detail": "hud.css 里旧写法出现 0 次（含注释）"
+    },
+    {
+      "name": "b_mb16b_tests",
+      "ok": true,
+      "detail": "mb16b.test.ts 5 passed（要求 ≥5）"
+    },
+    {
+      "name": "b_mb15b_tests",
+      "ok": true,
+      "detail": "mb15b.test.ts 回归 13 passed（要求 ≥8）"
+    },
+    {
+      "name": "c_gap[320x640]",
+      "ok": true,
+      "detail": "上 15.0 / 下 15.0 屏幕 px（要求 ≥12）· 盒高 610.0 · maxH calc(100% - 54px) · scale 0.5556"
+    },
+    {
+      "name": "c_choices_inside",
+      "ok": true,
+      "detail": "选项底 592.6 ≤ 盒子底 625.0"
+    },
+    {
+      "name": "c_body_scrolls",
+      "ok": true,
+      "detail": "正文 sh/ch = 30858/707（长正文自己滚）"
+    },
+    {
+      "name": "c_close_tap",
+      "ok": true,
+      "detail": "关闭叉 44.0×44.0 屏幕 px（要求 ≥43.5）"
+    },
+    {
+      "name": "c_clock_paused",
+      "ok": true,
+      "detail": "弹窗挂着 1.5 s：分钟 0 → 0（不动才对）"
+    },
+    {
+      "name": "c_gap[375x667]",
+      "ok": true,
+      "detail": "上 15.2 / 下 15.2 屏幕 px（要求 ≥12）· 盒高 636.6 · maxH calc(100% - 46.08px) · scale 0.6510"
+    },
+    {
+      "name": "c_gap[393x852]",
+      "ok": true,
+      "detail": "上 15.2 / 下 15.2 屏幕 px（要求 ≥12）· 盒高 821.5 · maxH calc(100% - 43.968px) · scale 0.6823"
+    },
+    {
+      "name": "c_gap[1440x900]",
+      "ok": true,
+      "detail": "上 15.0 / 下 15.0 屏幕 px（要求 ≥12）· 盒高 870.0 · maxH calc(100% - 25.599px) · scale 1.1719"
+    },
+    {
+      "name": "d_old_cap_injected",
+      "ok": true,
+      "detail": "注回 `calc(100% - 24px)` ⇒ 上余 6.6（现网 15.0）"
+    },
+    {
+      "name": "d_no_cap_overflows",
+      "ok": true,
+      "detail": "去掉封顶 ⇒ 盒子 -8361.0..9001.0（视口 640）⇒ 溢出"
+    },
+    {
+      "name": "e_econ_untouched",
+      "ok": true,
+      "detail": "queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35 原样"
+    },
+    {
+      "name": "f_no_pageerror",
+      "ok": true,
+      "detail": "页面错 0 条"
+    }
+  ]
+}

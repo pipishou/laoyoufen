@@ -1,0 +1,3370 @@
+/* 12 色板 —— 全站唯一的颜色来源（与 game/src/ui/palette.ts 同值）
+ * 十二个色相，每相最多两阶；组件里不许再写字面色值，一律 var(--token)。 */
+:root {
+  --ink: #2f2118;
+  --ink2: #5a4632;
+  --wood: #8a6f52;
+  --sand: #c9b28f;
+  --cream: #e8dcc4;
+  --paper2: #fff8e6;
+  --paper: #fffdf6;
+  --red: #b5493a;
+  --orange: #d97b52;
+  --green: #2f7d4f;
+  --gold: #b8912f;
+  --blue: #4a6f8a;
+
+  /* 旧变量名保留成别名：老样式逐条指过来，不必改三百处引用 */
+  --shadow: var(--sand);
+  --brick: var(--red);
+  --bamboo: var(--green);
+  --mustard: var(--gold);
+  --sky: var(--blue);
+  --chili: var(--red);
+  --sour: var(--green);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Laoyou Pixel", "SimSun", "宋体", monospace;
+  color: var(--ink);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  letter-spacing: 0.5px;
+}
+
+/* 舞台尺寸由 viewport.ts 写进 --stage-w / --stage-h（批 BR′）：
+   横屏 1024×768，手机竖屏 576×1024。内部一切坐标仍按这两个数排。 */
+#stage {
+  position: relative;
+  width: var(--stage-w, 1024px);
+  height: var(--stage-h, 768px);
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+}
+
+/* Canvas 是 512×384 逻辑像素（world.ts 的 VIEW_W/VIEW_H），CSS 固定按 4:3 放大：
+   横屏 1024×768（×2），竖屏 576×432（×1.125）。竖屏时舞台更高，
+   多出来的高度留给纵向重排的 HUD（hud.responsive.css 的 [data-stage="portrait"] 段）。 */
+#game canvas {
+  display: block;
+  width: var(--stage-w, 1024px) !important;
+  height: calc(var(--stage-w, 1024px) * 0.75) !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- 通用像素块 ---------- */
+.card {
+  background: rgba(255, 248, 230, 0.94);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 rgba(195, 173, 132, 0.85);
+}
+
+.ttl {
+  font-size: var(--t-0);
+  line-height: 1;
+  padding: 7px 8px 6px;
+  background: var(--ink);
+  color: var(--paper);
+  letter-spacing: 2px;
+}
+
+/* ---------- 顶栏 ---------- */
+#topbar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 52px;
+  background: rgba(255, 248, 230, 0.96);
+  border-bottom: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  box-shadow: 0 3px 0 rgba(195, 173, 132, 0.6);
+}
+
+.logo {
+  background: var(--brick);
+  color: var(--paper);
+  border: 3px solid var(--ink);
+  padding: 5px 9px 4px;
+  font-size: var(--t-1);
+  letter-spacing: 2px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  /* 4–8 字店名不许折成两行（I-15）：宁可裁掉末字，招牌折行最出戏 */
+  white-space: nowrap;
+  max-width: 176px;
+  overflow: hidden;
+}
+
+/* 还没起店名时的招牌：淡一点，提示这是占位 */
+.dhint {
+  font-size: var(--t-0);
+  color: var(--wood);
+  max-width: 190px;
+  line-height: 1.35;
+}
+
+.devnote {
+  color: var(--muted, var(--wood));
+  font-size: var(--t-0);
+  opacity: 0.85;
+}
+
+.logo.unnamed {
+  opacity: 0.6;
+  filter: grayscale(0.35);
+}
+
+.date {
+  font-size: var(--t-2);
+  letter-spacing: 1px;
+}
+
+.date b {
+  font-size: var(--t-3);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--t-0);
+}
+
+.stat .k {
+  color: var(--wood);
+  font-size: var(--t-0);
+}
+
+.stat .v {
+  font-size: var(--t-1);
+  font-weight: bold;
+}
+
+.stat .v.bump {
+  animation: bump 0.35s ease-out;
+}
+
+@keyframes bump {
+  0% {
+    transform: scale(1.6);
+    color: var(--bamboo);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.bar-mini {
+  width: 78px;
+  height: 9px;
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+  position: relative;
+}
+
+.bar-mini i {
+  display: block;
+  height: 100%;
+  background: var(--bamboo);
+  width: 0;
+}
+
+.stars {
+  color: var(--mustard);
+  font-size: var(--t-1);
+  letter-spacing: 0;
+  text-shadow: 1px 1px 0 var(--ink);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.pill {
+  border: 3px solid var(--ink);
+  background: var(--bamboo);
+  color: var(--paper);
+  font-size: var(--t-0);
+  padding: 4px 8px 3px;
+  letter-spacing: 1px;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+/* 一天三态：prep 是唯一可点的状态（红底 = 有事要你做），营业中/打烊只做指示 */
+button.pill {
+  font-family: inherit;
+  cursor: pointer;
+  pointer-events: auto; /* #hud 整体穿透，顶栏没接事件时按钮会被画布吃掉 */
+}
+
+button.pill.prep {
+  background: var(--chili, var(--red));
+  color: var(--paper2);
+  animation: pillbreathe 2.4s ease-in-out infinite;
+}
+
+button.pill.live {
+  background: var(--bamboo);
+  color: var(--paper);
+}
+
+button.pill.done {
+  background: var(--wood);
+  color: var(--paper2);
+}
+
+button.pill[disabled] {
+  cursor: default;
+}
+
+@keyframes pillbreathe {
+  0%,
+  100% {
+    box-shadow: 3px 3px 0 var(--shadow);
+  }
+  50% {
+    box-shadow: 3px 3px 0 var(--shadow), 0 0 0 3px color-mix(in srgb, var(--red) 33%, transparent);
+  }
+}
+
+/* 顶栏钟面：营业中走时，准备/打烊时变灰 */
+.clock {
+  margin-left: 8px;
+  font-size: var(--t-1);
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+.clock.closed {
+  color: var(--wood);
+}
+
+/* ---------- 音频开关 ---------- */
+.audio {
+  font-family: inherit;
+  font-size: var(--t-0);
+  padding: 4px 8px 3px;
+  border: 3px solid var(--ink);
+  background: var(--mustard);
+  color: var(--ink);
+  cursor: pointer;
+  letter-spacing: 1px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  pointer-events: auto; /* 同上：不写这句顶栏按钮点不动（老 bug） */
+}
+
+.audio.off {
+  background: var(--wood);
+  color: var(--paper2);
+}
+
+/* ---------- 现炒工序 ---------- */
+#cook {
+  position: absolute;
+  left: 8px;
+  top: 396px;
+  width: 176px;
+  padding: 0 0 8px;
+  pointer-events: none;
+}
+
+.cookttl {
+  font-size: var(--t-0);
+  line-height: 1;
+  padding: 6px 8px 5px;
+  background: var(--ink);
+  color: var(--paper);
+  letter-spacing: 2px;
+}
+
+.cookstage {
+  display: flex;
+  gap: 2px;
+  padding: 6px 7px 4px;
+}
+
+.cookstage span {
+  flex: 1;
+  text-align: center;
+  font-size: var(--t-0);
+  line-height: 1;
+  padding: 3px 0 2px;
+  border: 2px solid var(--shadow);
+  background: var(--cream);
+  color: var(--sand);
+}
+
+.cookstage span.on {
+  border-color: var(--ink);
+  background: var(--mustard);
+  color: var(--ink);
+  animation: cookpulse 0.6s ease-in-out infinite alternate;
+}
+
+.cookstage span.done {
+  border-color: var(--wood);
+  background: var(--bamboo);
+  color: var(--paper);
+}
+
+@keyframes cookpulse {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+.cookbar {
+  margin: 2px 7px 0;
+  height: 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+  overflow: hidden;
+}
+
+.cookbar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--chili);
+  transition: width 0.2s linear;
+}
+
+.cooknow {
+  font-size: var(--t-0);
+  line-height: 1.5;
+  color: var(--wood);
+  padding: 3px 8px 0;
+}
+
+/* ---------- 侧栏 ---------- */
+.panel {
+  position: absolute;
+  width: 176px;
+  pointer-events: none;
+}
+
+#left {
+  left: 8px;
+  top: 62px;
+  /* 灶台卡从 306 挪到 396，这里拿到 320px：热潮 4 行 + 参考线 + 两行成就刚好 */
+  max-height: 320px;
+  overflow: hidden;
+}
+
+#right {
+  left: 840px;
+  top: 62px;
+  width: 176px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+}
+
+.row .nm {
+  width: 52px;
+  font-size: var(--t-0);
+  flex: 0 0 52px;
+}
+
+.track {
+  flex: 1;
+  height: 11px;
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+  position: relative;
+  overflow: hidden;
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--bamboo);
+  width: 0;
+  transition: width 0.3s linear;
+}
+
+.track i.hot {
+  background: var(--chili);
+}
+
+.track i.warm {
+  background: var(--orange);
+}
+
+.pct {
+  width: 32px;
+  text-align: right;
+  font-size: var(--t-0);
+  flex: 0 0 32px;
+}
+
+.goal {
+  padding: 6px 8px 9px;
+  border-top: 2px dashed var(--shadow);
+}
+
+.goal .lab {
+  font-size: var(--t-0);
+  color: var(--wood);
+  margin-bottom: 4px;
+}
+
+.goal .num {
+  font-size: var(--t-0);
+  margin-bottom: 4px;
+}
+
+.goal .num b {
+  font-size: var(--t-1);
+}
+
+.track.big {
+  height: 14px;
+}
+
+/* K1 目标换骨：成就条（取代「月度目标」成为主推力） */
+.goal.ach {
+  padding-top: 8px;
+}
+
+.achlist {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.achrow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "an av" "abar abar";
+  gap: 2px 6px;
+  font-size: var(--t-0);
+  line-height: 1.25;
+}
+
+.achrow .an {
+  grid-area: an;
+  font-weight: 700;
+  color: var(--ink2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.achrow .av {
+  grid-area: av;
+  color: var(--wood);
+  font-variant-numeric: tabular-nums;
+}
+
+.achrow .abar {
+  grid-area: abar;
+  height: 7px;
+  background: var(--cream);
+  border: 2px solid var(--shadow);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.achrow .abar i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+}
+
+/* 右栏：B2 之前只有空态 */
+.empty {
+  padding: 10px 8px 12px;
+  font-size: var(--t-0);
+  line-height: 1.7;
+  color: var(--wood);
+  border-bottom: 2px dashed var(--shadow);
+}
+
+.row.queue {
+  border-top: 0;
+  padding-top: 7px;
+}
+
+.row.queue .nm {
+  width: auto;
+  flex: 0 0 auto;
+  color: var(--wood);
+  font-size: var(--t-0);
+}
+
+/* ---------- 候餐顾客列表 ---------- */
+.custlist {
+  border-bottom: 2px dashed var(--shadow);
+  min-height: 42px;
+}
+
+.cust {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  font-size: var(--t-0);
+  line-height: 1.4;
+  border-bottom: 1px dotted rgba(195, 173, 132, 0.6);
+}
+
+.cust:last-child {
+  border-bottom: 0;
+}
+
+.cust .tag {
+  flex: 0 0 16px;
+  height: 16px;
+  line-height: 14px;
+  text-align: center;
+  font-size: var(--t-0);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  background: var(--bamboo);
+}
+
+.cust .tag.waiting {
+  background: var(--orange);
+}
+
+.cust .cn {
+  flex: 0 0 auto;
+  font-size: var(--t-0);
+}
+
+/* 钱包：定价决策的唯一依据，必须常显 */
+.cust .cw {
+  flex: 0 0 auto;
+  font-size: var(--t-0);
+  font-weight: 700;
+  color: var(--ink2);
+  background: var(--cream);
+  border: 1px solid rgba(59, 43, 29, 0.35);
+  padding: 0 4px;
+}
+
+.cust.short .cw {
+  color: var(--paper);
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.cust.short .cd {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.cust .cd {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--wood);
+  font-size: var(--t-0);
+}
+
+/* ---------- 悬浮卡 ---------- */
+#float {
+  position: absolute;
+  left: 584px;
+  top: 64px;
+  width: 190px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+}
+
+#float .t1 b {
+  font-size: var(--t-1);
+  letter-spacing: 0;
+}
+
+#float .big {
+  font-size: var(--t-4);
+  line-height: 1;
+}
+
+#float .t1 {
+  font-size: var(--t-0);
+  line-height: 1.3;
+}
+
+#float .t2 {
+  font-size: var(--t-0);
+  color: var(--wood);
+  line-height: 1.3;
+}
+
+/* ---------- 配料条 ---------- */
+#tray {
+  position: absolute;
+  left: 200px;
+  right: 196px;
+  bottom: 106px;
+  padding: 5px 8px 6px;
+}
+
+.trayttl {
+  font-size: var(--t-0);
+  color: var(--wood);
+  letter-spacing: 2px;
+  border-bottom: 2px solid var(--shadow);
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+
+.trayttl span {
+  float: right;
+  letter-spacing: 0;
+  color: var(--wood);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  font-family: inherit;
+  font-size: var(--t-0);
+  line-height: 1;
+  padding: 4px 6px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  cursor: pointer;
+  letter-spacing: 0;
+}
+
+.chip:hover {
+  background: var(--mustard);
+}
+
+.chip.on {
+  background: var(--bamboo);
+  color: var(--paper);
+  box-shadow: 2px 2px 0 var(--wood);
+}
+
+/* 产能条上的五枚胶囊：只读，不点；每枚带一枚像素图标 */
+.caprow.chips .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: default;
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+.caprow.chips .chip:hover {
+  background: var(--paper);
+}
+.caprow.chips .chip .ic {
+  width: 12px;
+  height: 12px;
+  vertical-align: 0;
+}
+.caprow.chips .chip.people { color: var(--ink2); }
+.caprow.chips .chip.bowl { color: var(--red); }
+.caprow.chips .chip.flow { color: var(--blue); }
+.caprow.chips .chip.favor { color: var(--green); }
+.caprow.chips .chip.grade { color: var(--ink2); }
+/* 够格评段位：这一枚直接变成入口提示（试玩 11-20：三个人都被指着去评却找不到按钮） */
+.caprow.chips .chip.grade.hot {
+  color: var(--red);
+  border-color: var(--red);
+  background: var(--paper);
+  font-weight: 700;
+}
+
+/* ---------- 底栏 ---------- */
+#bottombar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1024px;
+  height: 100px;
+  background: rgba(255, 248, 230, 0.97);
+  border-top: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  box-shadow: 0 -3px 0 rgba(195, 173, 132, 0.6);
+}
+
+.btn {
+  width: 92px;
+  height: 78px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: var(--t-0);
+  letter-spacing: 2px;
+}
+
+.btn .ico {
+  width: 26px;
+  height: 26px;
+  image-rendering: pixelated;
+}
+
+.btn.on {
+  background: var(--mustard);
+}
+
+.status {
+  margin-left: auto;
+  text-align: right;
+  font-size: var(--t-0);
+  color: var(--wood);
+  line-height: 1.7;
+  padding-right: 4px;
+}
+
+.status b {
+  color: var(--bamboo);
+  font-size: var(--t-0);
+  letter-spacing: 1px;
+}
+
+/* ---------- 可点击区域：HUD 整体是穿透的，只有这些块接事件 ---------- */
+#tray,
+#bottombar {
+  pointer-events: auto;
+}
+
+.cust .tag.reg {
+  background: var(--mustard);
+  color: var(--ink);
+}
+
+/* ---------- 倍速 ---------- */
+.speedbox {
+  margin-left: 6px;
+  padding: 4px 6px;
+  border: 2px dashed var(--shadow);
+  text-align: center;
+}
+
+.speedttl {
+  font-size: var(--t-0);
+  color: var(--wood);
+  letter-spacing: 2px;
+  margin-bottom: 3px;
+}
+
+.speedbtns {
+  display: flex;
+  gap: 3px;
+}
+
+.spd {
+  font-family: inherit;
+  font-size: var(--t-0);
+  padding: 3px 5px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.spd.on {
+  background: var(--mustard);
+}
+
+/* ---------- 弹窗 ---------- */
+.modal {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(36, 28, 20, 0.55);
+  pointer-events: auto;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+/* 批 LA′（解 P686）：这里原来是写死的 `max-height: 650px`。
+   650 是「1440×900 舞台（586 高）」上量出来的一件事，不是规则：在 375×667 竖屏
+   （舞台 658 高）上它等于「刚好不溢出」，而横屏 667×375（舞台约 340 高）或 320 宽
+   的小屏上整块弹窗会跑出视口 —— 而 `.modal` 是 `align-items: center`，
+   溢出的部分**上下各切一半**，顶上一半直接看不见（`elementFromPoint` 返回 null，
+   `settings_probe` 就是这么崩在 `music_off_saved` 的）。
+   改成相对值：`.modal` 是 `position: absolute; inset: 0`，百分比高度就是舞台高度。 */
+.modalbox {
+  width: 920px;
+  max-width: calc(100% - 16px);
+  max-height: calc(100% - 16px);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(36, 28, 20, 0.5);
+}
+
+.modalhd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 10px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mtitle {
+  flex: 1;
+  font-size: var(--t-0);
+  letter-spacing: 2px;
+}
+
+.mtabs {
+  display: flex;
+  gap: 3px;
+}
+
+.mtabs button {
+  font-family: inherit;
+  font-size: var(--t-0);
+  padding: 4px 8px 3px;
+  border: 2px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  letter-spacing: 1px;
+  /* 批 MB9′（解 P777）：页签要 44 **屏幕** px。--tap-floor 是主窗统一地板
+     （max(44px, 44px / --stage-scale)）；它还没合并时退回 --tap-min 的写法。
+     40.2×24.4 → 44 起，实测见 docs/配方面板热区MB9′-2026-12-07.md。 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+  min-width: var(--tap-floor, max(44px, var(--tap-min)));
+}
+
+.mtabs button.on {
+  background: var(--mustard);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.mclose {
+  width: 26px;
+  height: 26px;
+  font-family: inherit;
+  font-size: var(--t-3);
+  line-height: 1;
+  border: 2px solid var(--paper);
+  background: var(--brick);
+  color: var(--paper);
+  cursor: pointer;
+  /* 批 MB9′（解 P777）：× 原来 14.4×14.4 屏幕 px。宽高是「看得见」的，
+     这里直接让看得见的方块也到地板——比只撑命中区更不容易被后人改回去。 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-floor, max(44px, var(--tap-min)));
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+}
+
+.modalbody {
+  padding: 8px 10px 12px;
+  overflow: auto;
+}
+
+.pane[hidden] {
+  display: none;
+}
+
+/* 配方页 */
+.rgrid {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.rcol {
+  flex: 1;
+  min-width: 0;
+}
+
+.rcol.narrow {
+  flex: 0 0 268px;
+  width: 268px;
+  border: 2px dashed var(--shadow);
+  padding: 0 8px 8px;
+}
+
+/* 批 MB5′（解 M05）：手机竖屏上 `.rgrid` 一直是两列并排，但左列有 4,500+（舞台）
+   那么长，右列只有 1,168 —— 滑杆全在 y≈1,200 以下，滚到滑杆时评分早就滚出屏幕，
+   玩家只能来回拉。把右列做成**吸顶**：`.modalbody` 是滚动容器，`position:sticky`
+   把评分块钉在容器顶部，左列的滑杆从它旁边滚过去 ⇒ 推滑杆时评分一直在眼前。
+   只改位置，四个读数（总分 / 等级 / 四维 / 价位）一个不动。
+
+   为什么还要 `max-height` + 自己滚：`sticky` 只钉顶边，元素**比滚动窗口还高**时
+   滚到左列末尾（售价滑杆那一屏）会被容器底边顶上去 —— 实测 393×852 滚到售价时
+   总分跑到 y=−435.6（三档同型）。给自己一个封顶（约 46vh）后它永远比窗口矮，
+   才能从头钉到尾；封顶后才轮到右列内部自己滚（读数一个没删，只是要多划一下）。 */
+@media (max-width: 520px) {
+  .rgrid { gap: 8px; }
+  .rcol.narrow {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    flex: 0 0 46%;
+    width: 46%;
+    max-height: min(46vh, 340px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+    z-index: 1;
+  }
+}
+
+.sechd {
+  font-size: var(--t-0);
+  background: var(--paper2);
+  border-left: 4px solid var(--brick);
+  padding: 4px 6px;
+  margin: 8px 0 5px;
+  letter-spacing: 1px;
+}
+
+/* 今天走掉的人太多时，这两段才是重点（P70） */
+.sechd.hot {
+  background: var(--paper);
+  border-left-color: var(--red);
+}
+.sechd.hot::after {
+  content: " ← 现在最缺";
+  color: var(--red);
+  font-weight: 700;
+}
+
+.sl {
+  display: grid;
+  grid-template-columns: 104px 1fr 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 2px;
+}
+
+.slk {
+  font-size: var(--t-0);
+  color: var(--ink);
+}
+
+.sl input[type="range"] {
+  width: 100%;
+  accent-color: var(--bamboo);
+  cursor: pointer;
+  /* 批 MB6′（解 P751）：滑杆本体原来只有 10.9 真实像素高（Chrome 默认 range 的盒高），
+     手指点不中、只能瞎拖。热区抬到 44 真实像素 —— 轨道视觉仍然是细的，
+     只是可点的盒变高了。`--stage-inv` 是「1 / 舞台缩放」，乘上去才对得上**屏幕**像素。 */
+  height: max(44px, calc(44px * var(--stage-inv, 1)));
+}
+
+.sl b {
+  font-size: var(--t-0);
+  text-align: right;
+}
+
+.scorebig {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 2px;
+}
+
+/* 这碗粉叫什么（P43）—— 招牌名挂在分数上面，字号别抢分数的风头 */
+.dishname {
+  margin-top: 2px;
+  font-size: var(--t-3);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.dishnote {
+  margin-bottom: 2px;
+  font-size: var(--t-0);
+  color: var(--wood);
+  line-height: 1.5;
+}
+
+.lbtns button.on {
+  background: var(--green);
+  color: var(--paper);
+  border-color: var(--green);
+  font-weight: 700;
+}
+
+.scorebig b {
+  font-size: var(--t-5);
+  line-height: 1;
+}
+
+.grade {
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+  font-size: var(--t-0);
+  padding: 1px 5px;
+  border: 2px solid var(--ink);
+  color: var(--paper);
+  background: var(--wood);
+}
+
+.gS {
+  background: var(--chili);
+}
+
+.gA {
+  background: var(--orange);
+}
+
+.gB {
+  background: var(--bamboo);
+}
+
+.gC {
+  background: var(--sky);
+}
+
+.gD {
+  background: var(--wood);
+}
+
+.subs {
+  margin-top: 2px;
+}
+
+.subrow {
+  display: grid;
+  grid-template-columns: 92px 1fr 26px;
+  gap: 4px;
+  align-items: center;
+  font-size: var(--t-0);
+  padding: 1px 0;
+}
+
+.sbar {
+  height: 9px;
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+  overflow: hidden;
+}
+
+.sbar i {
+  display: block;
+  height: 100%;
+  background: var(--bamboo);
+}
+
+.sbar i.soup {
+  background: var(--orange);
+}
+
+.sbar i.noodle {
+  background: var(--sky);
+}
+
+.econ2 {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 2px dashed var(--shadow);
+  font-size: var(--t-0);
+  line-height: 1.9;
+  color: var(--ink2);
+}
+
+/* 列表面板 */
+.lrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 6px 7px;
+  border-bottom: 1px dotted rgba(195, 173, 132, 0.75);
+}
+
+.lrow.resting {
+  background: rgba(255, 200, 69, 0.22);
+}
+
+.lrow.compact {
+  padding: 4px 6px;
+}
+
+/* 未解锁的手艺（P39）：压暗但保持可读，别让人以为坏了 */
+.lrow.locked {
+  opacity: 0.55;
+  filter: grayscale(0.4);
+}
+
+/* ---- 粉型卡片（P42）----
+   配方页原来是两个滑块（粉宽 0-4、粉型 0-2），玩家在猜数字；
+   换成六张能点的粉，每张直接写「跟现在的汤配不配 / 当季还是反季 / 还差几人」。 */
+.sechint {
+  margin-left: 6px;
+  font-size: var(--t-0);
+  font-weight: 400;
+  opacity: 0.72;
+}
+
+.noodles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+
+.ncard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 2px solid var(--cream);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+.ncard:hover:not(:disabled) {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.ncard.on {
+  border-color: var(--green);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--green) inset;
+}
+
+.ncard:disabled,
+.ncard.locked {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: grayscale(0.45);
+}
+
+.nname {
+  font-weight: 700;
+  font-size: var(--t-1);
+}
+
+.ntag {
+  font-size: var(--t-0);
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--cream);
+}
+
+.ntag.hot {
+  background: var(--cream);
+  color: var(--wood);
+}
+
+.ntag.cold {
+  background: var(--paper2);
+  color: var(--blue);
+}
+
+.ntag.all {
+  background: var(--cream);
+  color: var(--ink2);
+}
+
+.nfit {
+  font-size: var(--t-0);
+  opacity: 0.85;
+}
+
+.nline {
+  font-size: var(--t-0);
+  line-height: 1.35;
+  opacity: 0.62;
+}
+
+/* 主料（P46）：十张卡，跟粉型卡同一套手感，但一列放两行更紧凑 */
+.mains {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 2px;
+}
+
+.mcard {
+  min-height: 84px;
+}
+
+/* 份量（P46）：二两 / 三两两个按钮，一眼看成本与卖价 */
+.portions {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 2px;
+}
+
+.pbtn {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--cream);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pbtn b {
+  font-size: var(--t-1);
+}
+
+.pbtn span {
+  font-size: var(--t-0);
+  line-height: 1.35;
+  opacity: 0.7;
+}
+
+.pbtn:hover {
+  border-color: var(--gold);
+}
+
+.pbtn.on {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green) inset;
+  background: var(--paper);
+}
+
+/* 分店选区（S6）：一行小卡片，点一个就选中 */
+.dpicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 4px;
+}
+
+.dpick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 5px 9px;
+  border: 2px solid var(--cream);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-0);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.dpick b {
+  font-size: var(--t-0);
+}
+
+.dpick span {
+  font-size: var(--t-0);
+  opacity: 0.7;
+}
+
+.dpick:hover {
+  border-color: var(--gold);
+}
+
+.dpick.on {
+  border-color: var(--green);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--green) inset;
+}
+
+.dpick.here b::after {
+  content: " · 本区";
+  font-size: var(--t-0);
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.lname {
+  flex: 1;
+  font-size: var(--t-0);
+}
+
+.lmeta {
+  flex: 1 0 100%;
+  font-size: var(--t-0);
+  color: var(--wood);
+}
+
+.lbtns {
+  display: flex;
+  gap: 4px;
+}
+
+.lbtns button,
+.widebtn {
+  font-family: inherit;
+  font-size: var(--t-0);
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.lbtns button:disabled,
+.widebtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.lbtns button.danger {
+  background: var(--brick);
+  color: var(--paper);
+}
+
+.widebtn {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: var(--t-0);
+  letter-spacing: 2px;
+  background: var(--mustard);
+}
+
+.tag2 {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: var(--t-0);
+  padding: 1px 4px;
+  border: 1px solid var(--wood);
+  color: var(--wood);
+  background: var(--paper2);
+}
+
+/* 「省事」：能直接提产能的家当（试玩二轮 F7 起的属性标签）。
+   批 MB5′（解 P01）：**属性标签不许用红**。红色在这个界面里只有一个意思 ——
+   「今天这一件」（见 `sim/align.ts` 的 `alignMarks`）。原来这里是红边红字，
+   而 `sim/gear.ts` 的 `efficiencyGears()` 一次能列出六七件买得起的小件，
+   于是店铺页「家当」那一段同屏能出现 **6 枚红「省事」** ＋ 一个红的段头 ＋
+   一条红的行 —— 试玩报告 P01 说的「红提示叠加过强 · 家当红箭头」就是它。
+   改成木色虚线：一眼仍能挑出来（虚框和实框不同），但不再喊。 */
+.tag2.hot2 {
+  border-color: var(--wood);
+  border-style: dashed;
+  color: var(--wood);
+}
+
+/* A1 店的样子：正在用的那一套（绿边实心，和「省事」区分开） */
+.tag2.on {
+  border-color: var(--green);
+  color: var(--paper);
+  background: var(--green);
+}
+
+.fat {
+  flex: 1 0 100%;
+  height: 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+  overflow: hidden;
+}
+
+.fat i {
+  display: block;
+  height: 100%;
+  background: var(--bamboo);
+}
+
+.fat i.warm {
+  background: var(--orange);
+}
+
+.fat i.hot {
+  background: var(--chili);
+}
+
+.hint {
+  font-size: var(--t-0);
+  color: var(--wood);
+  padding: 5px 2px 0;
+}
+
+.empty2 {
+  font-size: var(--t-0);
+  color: var(--wood);
+  padding: 10px 6px;
+  border-bottom: 1px dotted rgba(195, 173, 132, 0.75);
+}
+
+.sec {
+  margin-bottom: 6px;
+}
+
+/* 图鉴 */
+.cgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px;
+}
+
+.cchip {
+  font-size: var(--t-0);
+  padding: 3px 6px;
+  border: 2px solid var(--shadow);
+  background: var(--cream);
+  color: var(--sand);
+  letter-spacing: 0;
+}
+
+.cchip.on {
+  border-color: var(--ink);
+  background: var(--bamboo);
+  color: var(--paper);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+/* 成就（B 批）：分组卡片。未达成只降透明度，不藏名字 —— 目标是「让人看见还有什么」 */
+.tgroups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px;
+}
+
+.tgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tgname {
+  font-size: var(--t-0);
+  color: var(--sand);
+  letter-spacing: 1px;
+  padding-left: 2px;
+}
+
+.tcard {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: var(--t-0);
+  padding: 3px 6px;
+  border: 2px dashed var(--shadow);
+  background: transparent;
+  color: var(--sand);
+  opacity: 0.75;
+}
+
+.tcard.on {
+  border: 2px solid var(--ink);
+  border-style: solid;
+  background: var(--paper2);
+  color: var(--ink);
+  opacity: 1;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.tcard.on::before {
+  content: "★";
+  color: var(--mustard);
+  font-size: var(--t-0);
+}
+
+.tcard .tprog {
+  font-size: var(--t-0);
+  font-weight: 400;
+  color: var(--wood);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 结算单 */
+.report {
+  border: 3px solid var(--ink);
+  background: rgba(255, 200, 69, 0.28);
+  padding: 8px 10px 10px;
+  margin-bottom: 8px;
+}
+
+.report .rt {
+  font-size: var(--t-1);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.report .rline {
+  font-size: var(--t-0);
+  line-height: 1.9;
+}
+
+.report .rline.strong {
+  color: var(--brick);
+  font-weight: bold;
+}
+
+.report .widebtn {
+  margin-top: 8px;
+}
+
+/* ---------- 事件弹窗 ---------- */
+.eventmodal {
+  z-index: 60;
+  background: rgba(36, 28, 20, 0.42);
+}
+
+.eventbox {
+  /* 批 MB15′（解 P844）：正文可能很长（事件文案将来会更长），
+     过去这个盒子没有 max-height / overflow，超了就直接顶出视口、无处可滚。
+     现在：盒子封顶在视口内、正文自己滚、选项与说明常驻在下面。 */
+  position: relative;
+  max-height: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 520px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(36, 28, 20, 0.5);
+  padding: 0 0 12px;
+}
+
+.eventtag {
+  display: inline-block;
+  flex: 0 0 auto;
+  margin: 10px 0 0 12px;
+  padding: 2px 7px 1px;
+  font-size: var(--t-0);
+  letter-spacing: 2px;
+  color: var(--paper);
+  background: var(--brick);
+  border: 2px solid var(--ink);
+}
+
+.eventtitle {
+  flex: 0 0 auto;
+  font-size: var(--t-3);
+  letter-spacing: 3px;
+  padding: 6px 14px 4px;
+}
+
+.eventbody {
+  /* min-height:0 是 flex 子项能收缩的关键，漏了这一行就滚不动（批 MB15′，解 P844） */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: var(--t-0);
+  line-height: 1.9;
+  color: var(--ink2);
+  padding: 0 14px 10px;
+  margin: 0 4px 0;
+}
+
+.evtsrc {
+  flex: 0 0 auto;
+  margin: -4px 16px 8px;
+  font-size: var(--t-0);
+  letter-spacing: 1px;
+  color: var(--sand);
+}
+
+.evtsrc.remote {
+  color: var(--bamboo);
+}
+
+.eventchoices {
+  /* 选项常驻：正文在它上面滚，它自己不参与收缩（批 MB15′，解 P844） */
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 14px 0;
+  border-top: 2px dashed var(--shadow);
+}
+
+.eventclose {
+  /* 与设置面板的 `.mclose` 同族视觉（砖红底、纸色 ×），但热区按 --tap-floor 走 44 屏幕 px。 */
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: var(--t-3);
+  line-height: 1;
+  border: 2px solid var(--paper);
+  background: var(--brick);
+  color: var(--paper);
+  cursor: pointer;
+  min-width: var(--tap-floor, max(44px, var(--tap-min)));
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+}
+
+.eventclose:hover {
+  background: var(--ink);
+}
+
+.evtnote {
+  /* 关闭＝不理会：这行必须常驻，否则玩家不知道叉是「作废」而不是「稍后再说」 */
+  flex: 0 0 auto;
+  padding: 8px 14px 0;
+  font-size: var(--t-0);
+  line-height: 1.4;
+  color: var(--wood);
+  text-align: center;
+}
+
+.evtbtn {
+  /* P672（批 MB7′）：同理给选项按钮同一地板 —— 它是打烊单/事件弹窗里唯一的点击目标。 */
+  min-height: max(44px, var(--tap-min));
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  padding: 8px 10px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.evtbtn:hover {
+  background: var(--mustard);
+}
+
+.evtbtn b {
+  font-size: var(--t-0);
+  letter-spacing: 1px;
+  flex: 0 0 auto;
+}
+
+.evtbtn span {
+  font-size: var(--t-0);
+  color: var(--wood);
+  margin-left: auto;
+}
+
+/* ---------- 结果飘字 ---------- */
+#toasts {
+  position: absolute;
+  left: 50%;
+  bottom: 128px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.toast {
+  max-width: 560px;
+  font-size: var(--t-0);
+  line-height: 1.6;
+  padding: 5px 11px;
+  color: var(--paper);
+  background: rgba(59, 43, 29, 0.94);
+  border: 2px solid var(--paper);
+  box-shadow: 3px 3px 0 rgba(36, 28, 20, 0.45);
+  animation: toastin 0.18s ease-out, toastout 0.35s ease-in 2.35s forwards;
+}
+
+/* 喜好「新发现」：开罗式高亮，和普通流水提示区分开 */
+.toast.like {
+  background: rgba(59, 92, 43, 0.96);
+  border-color: var(--sand);
+  color: var(--paper2);
+}
+
+@keyframes toastin {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toastout {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+
+/* 产能行：告诉玩家日上限从哪来 */
+.caprow{
+  margin-top:2px;
+  padding-top:5px;
+  border-top:1px dashed rgba(59,43,29,.3);
+  font-size: var(--t-0);
+  color:var(--wood);
+  letter-spacing:.2px;
+}
+
+/* 热卖槽（开罗 Ramen Frenzy）：平时是灰条慢慢涨，热卖时整条变红并呼吸 */
+.frenzy{
+  margin-top:5px;
+}
+.frenzy .fzbar{
+  height:6px;
+  border:1px solid rgba(59,43,29,.35);
+  background:rgba(59,43,29,.10);
+  overflow:hidden;
+}
+.frenzy .fzbar i{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--red);
+  transition:width .25s linear;
+}
+.frenzy .fztxt{
+  margin-top:3px;
+  font-size: var(--t-0);
+  color:var(--wood);
+  letter-spacing:.2px;
+}
+.frenzy.live .fzbar i{
+  background:linear-gradient(90deg,var(--orange),var(--red));
+  animation:fzbreathe 1.1s ease-in-out infinite;
+}
+.frenzy.live .fztxt{
+  color:var(--red);
+  font-weight:700;
+}
+@keyframes fzbreathe{
+  0%,100%{opacity:.75}
+  50%{opacity:1}
+}
+
+/* ---------- 日结单：打烊报数（对齐开罗「閉店→売上/客数」） ---------- */
+.dayreport {
+  z-index: 70;
+  background: rgba(36, 28, 20, 0.46);
+}
+
+/*
+ * 批 MB4′（解试玩 12-05 M01）：这块原来是「一张会自己长高的纸」——
+ * 高度由内容撑，`max-width:92vw` 也不封高；高流失日或矮屏（667×375）上
+ * 实测 y = −28.3（上半截在视口外）、bottom = 403.3（下半截也在视口外），
+ * 玩家看到的是中间一段，四宫格与「明天继续」都不在。
+ *
+ * 现在改成与 `.modalbox`（批 LA′ 解 P686）同一口径的**纵向 flex + 封顶**：
+ *   `.dayreport` 是 `position:absolute; inset:0` ⇒ 这里的百分比高度就是舞台高度。
+ * 三段内容（说明 / 下一步 / 为什么）包进 `.daybody` 自己滚，头与脚永远在场。
+ */
+.daybox {
+  width: 420px;
+  max-width: calc(100% - 16px);
+  box-shadow: 6px 6px 0 rgba(36, 28, 20, 0.5);
+  /* 批 MB12′（解 P807）：底内边距从 12 收到 6 —— 那 12px 原本是「脚注的呼吸位」，
+     但脚注自己在 `.dayfoot` 里没有下内边距，实测 393/375/320 三档脚注底分别
+     溢出内容底 4.8 / 5.2 / 6.6 px（真机上就是贴着 3px 深边框，2× 缩略图像被划一道线）。
+     呼吸位改由 `.dayfoot` 的下内边距承担，卡片这边只留 6px 收口。 */
+  padding: 0 0 6px;
+}
+
+.dayhd {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+  margin: 0 4px 10px;
+  border-bottom: 2px dashed var(--shadow);
+}
+
+.dttl {
+  font-size: var(--t-2);
+  letter-spacing: 3px;
+}
+
+.ddate {
+  font-size: var(--t-0);
+  letter-spacing: 1px;
+  color: var(--wood);
+}
+
+.daygrid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+/*
+ * 批 MB4′（解 M01 / M06）：中段三段自己滚，头（日期）与脚（现金 + 明天继续）不跟着走。
+ * `min-height:0` 是 flex 子项能真正滚起来的门槛（不写它，`flex:1 1 auto` 的最小尺寸
+ * 会被内容顶住，`overflow:auto` 从来不触发 —— 这一条在 `.modalbox` 那批也踩过）。
+ * `overscroll-behavior:contain` 防止滚到底把打烊单背后那一屏也带着滚。
+ */
+.daybody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.daybody::-webkit-scrollbar {
+  width: 6px;
+}
+.daybody::-webkit-scrollbar-thumb {
+  background: var(--sand);
+  border-radius: 3px;
+}
+.daybody::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dcell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 2px solid var(--shadow);
+  background: var(--paper2);
+}
+
+.dk {
+  font-size: var(--t-0);
+  letter-spacing: 1px;
+  color: var(--wood);
+}
+
+.dv {
+  font-size: var(--t-2);
+  font-weight: bold;
+}
+
+.daynote {
+  padding: 10px 16px 6px;
+  font-size: var(--t-0);
+  line-height: 1.8;
+  color: var(--ink2);
+}
+
+/* 「明天做点什么」（P69）：左金边 + 暖底，一眼能看见但不抢数字的注意力 */
+.dayhook {
+  margin: 2px 14px 6px;
+  padding: 7px 10px;
+  font-size: var(--t-0);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper2);
+  border-left: 3px solid var(--gold);
+}
+.dayhook::before {
+  /* 不再写「明天」：下面的金色大按钮已经写了「明天继续 ›」，
+     两个明天叠在一起会抢点击（试玩 11-20 第 ① 条） */
+  content: "下一步 · ";
+  color: var(--wood);
+}
+
+/* 流失超过 45%：这条不是「明天顺便做」，是「明天必须先做」（P70） */
+.dayhook.bad {
+  background: var(--paper);
+  border-left-color: var(--red);
+}
+.dayhook.bad::before {
+  content: "最要紧 · ";
+  color: var(--red);
+}
+.dayhook .hookmain {
+  display: block;
+}
+/* 「为什么是这件事」：单独一行小字，跟着主句读也顺，不把主句挤断（试玩 11-20 第 ① 条） */
+.dayhook .hookwhy {
+  display: block;
+  margin-top: 1px;
+  font-size: var(--t-0);
+  color: var(--red);
+}
+.dayhook .hookwhy:empty {
+  display: none;
+}
+.dayhook .hookline {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--t-0);
+  color: var(--wood);
+}
+.dayhook .hookline:empty {
+  display: none;
+}
+
+/*
+ * 批 IA′（解 P667）：底行原来是不许换行的 flex —— 窄舞台上四件平均分到 20–90 舞台像素，
+ * 「门路 0 / 2 位」被挤成竖排单字、「明天继续」也被压成两行，读不出来。
+ * 现在：允许换行 + 提示句（`.dhint`）整行独占，现金与门路靠左、按钮靠右。
+ * 注意 `.dcash` / `.dslots` / `.daybtn` 必须 nowrap —— 有了换行之后，再让字内换行就会
+ * 出现「一个字一行」的老样子（判据在 `tools/gate/ia_probe.py` 的 `foot_no_squeeze`）。
+ */
+.dayfoot {
+  flex: 0 0 auto;
+  /* 批 MB4′（解 M01）：脚钉在纸底 —— 底色不能透明，否则中段滚上来的字会透过去；
+     border-top 让「滚到这里为止」看得见。 */
+  background: var(--paper);
+  border-top: 1px solid var(--sand);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  /* 批 MB12′（解 P807）：下内边距 0 → 12。填的是 P807 量出来的那道缺口：
+     脚注最后一行原来压在卡片 3px 深边框上（溢出内容底 4.8–6.6 px）。
+     12px 加卡片那 6px 之后，脚注底距卡片外底 18px、距边框内沿 15px，
+     2× 缩略图也不会再看着像被划线。判据见 `tools/gate/mb12_probe.py` 的 `p807_*`。 */
+  padding: 6px 14px 12px;
+}
+
+.dayfoot .dhint {
+  flex: 1 1 100%;
+  order: 3;
+  max-width: none;
+  margin-top: 2px;
+}
+
+/* 批 MB10′（解 P671）：这句话不是每天都成立，`renderDay()` 会把它清空。
+   清空后别再留 2px 上边距 + 一整行占位 —— 那会让脚注白掉 6–40 屏幕像素。
+   `.dhint` 基样式还被招牌占位等处复用，所以只收在 `.dayfoot` 作用域里。 */
+.dayfoot .dhint:empty {
+  display: none;
+}
+.dcash {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: var(--t-0);
+  color: var(--wood);
+}/*
+ * 批 BE′（解 P506）：门路位写进打烊单脚注。
+ * 与现金同一排小字、靠左挨着现金，空着时不占位（`textContent` 被清空 ⇒ `:empty` 生效）——
+ * 玩家一关面板就忘了自己还有没有位子，打烊这一刻正好是决定明天买不买的时候。
+ */
+.dslots {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: var(--t-0);
+  color: var(--wood);
+  opacity: 0.85;
+  margin-left: 10px;
+}
+
+.dslots:empty {
+  display: none;
+}
+
+.daybtn {
+  /* P672（批 MB7′）：44 屏幕像素地板。`--tap-min` 是 `calc(44px / var(--stage-scale))`，
+     在 :root 上；这条不再依赖 `@media (pointer: coarse)` —— 桌面窗口、DevTools 手机模拟、
+     375×667 的 fine 指针原来都吃不到 hud.responsive.css 那条媒体查询，实测只有 30.6–33.4
+     屏幕像素。舞台缩放越大，这里换算出的舞台像素越多；缩放 1 时正好 44。 */
+  min-height: max(44px, var(--tap-min));
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-left: auto;
+  font-family: inherit;
+  font-size: var(--t-0);
+  letter-spacing: 2px;
+  padding: 8px 16px;
+  border: 3px solid var(--ink);
+  background: var(--mustard);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.daybtn:hover {
+  background: var(--bamboo);
+  color: var(--paper);
+}
+
+/*
+ * 批 MB10′（解 P670）：手机竖屏上「现金 / 门路 / 明天继续」三件要同一排。
+ *
+ * 改前实测（375×667）：脚注内宽 251 屏幕像素，`现金 ¥30,000` 89.2 + `门路 0 / 2 位` 94.2
+ * + 按钮 102.5 再加两个 6px 缝 = 295.9 ⇒ 按钮被挤到第二行，左边空出 148 像素；
+ * 320×640 与 393×852 也一样掉行（393 并不是「本来就好」）。
+ *
+ * 这里只做三件事，全部是「减字」与「收缝」，一个字的字号都没降：
+ * 1. 「现金」两个字视觉上收起（用 clip 藏，不是 `display:none` —— 读屏还要念「现金」）；
+ * 2. 门路的斜杠两侧空格与「位」字在 `renderDay()` 里去掉（`门路 0/2`）；
+ * 3. 脚注左右内边距 14→10、列间距 6，让 320 档也够。
+ *
+ * 为什么不压字：字号地板是硬约束，`transform: scale()` 之类只是把字糊小，玩家还是看不清。
+ * 为什么不缩按钮：`.daybtn` 的 44 屏幕像素地板（P672）不许降；实测 320 档再窄就低于 96。
+ * 大额现金（七位以上）在 320 档仍可能掉行 —— 记在文档的「新缺口」里，不在本批硬扛。
+ */
+@media (max-width: 420px) {
+  .dayfoot {
+    gap: 4px 6px;
+    /* 批 MB12′（解 P807）：这里原来写 `padding: 6px 10px 0` —— 一条窄屏覆盖把基样式的
+       下内边距又打回 0，脚注仍贴着卡片边框（实测溢出内容底 2.9–4.0 px）。
+       窄屏只该收左右与缝，不该把底边余量收掉。 */
+    padding: 6px 10px 16px;
+  }
+
+  /* `.dslots` 基样式给的是 10px 左间距（舞台像素）。320 档换算成 5.6 屏幕像素，
+     正好把这一排顶过界 1.8 像素（实测 need 220.7 / inner 218.9）—— 收到 4px。 */
+  .dayfoot .dslots {
+    margin-left: 4px;
+  }
+
+  /* 视觉隐藏但留在无障碍树里：`clip` 比 `display:none` 更适合「只收字不丢语义」。 */
+  .dayfoot .dcashlab {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* 菜单卡片（P47）：一排「券」，点一张切过去编辑它 */
+.menucards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.dcard{border:2px solid var(--cream);background:var(--paper);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.dcard.on{border-color:var(--green)}
+.dcard.editing{box-shadow:0 0 0 1px var(--green) inset;background:var(--paper)}
+.dcard.add{justify-content:center;align-items:center;color:var(--wood);font-size: var(--t-0);border-style:dashed;cursor:pointer}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:var(--tap-floor, max(44px, var(--tap-min)))}
+.dprice{color:var(--gold);font-weight:700}
+.dacts{display:flex;gap:6px;margin-top:2px}
+.dbtn{flex:1;font-size: var(--t-0);padding:3px 6px;border:1px solid var(--cream);background:var(--paper);border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap-floor, max(44px, var(--tap-min)))}
+.dbtn.on{border-color:var(--green);color:var(--green);background:var(--paper)}
+
+/* ── M2 街面小地图：16×16 的像素格子，一格一个色块 ── */
+.minimap {
+  display: grid;
+  grid-template-columns: repeat(16, 7px);
+  gap: 1px;
+  padding: 6px;
+  margin: 0 2px 10px;
+  background: var(--cream);
+  border: 2px solid var(--cream);
+  border-radius: 3px;
+  width: max-content;
+  image-rendering: pixelated;
+}
+.minimap i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: var(--paper);
+}
+.minimap .mc-r { background: var(--sand); }
+.minimap .mc-s { background: var(--red); }
+.minimap .mc-v { background: var(--wood); }
+.minimap .mc-k { background: var(--green); }
+.minimap .mc-t { background: var(--blue); }
+.minimap .mc-m { background: var(--gold); }
+
+/* 店里 · 家当布景（M3b）：12×8 格俯视小图，一格 18px，像素描边 */
+.shopmap {
+  display: grid;
+  grid-template-columns: repeat(12, 18px);
+  gap: 2px;
+  margin: 8px 0 6px;
+  padding: 6px;
+  background: var(--ink);
+  border: 2px solid var(--ink2);
+  box-shadow: inset 0 0 0 2px var(--wood), 4px 4px 0 rgba(47, 33, 24, 0.35);
+  width: max-content;
+}
+.shopmap .sm {
+  width: 18px;
+  height: 18px;
+  display: block;
+  background: var(--cream);
+  box-shadow: inset -2px -2px 0 rgba(90, 70, 50, 0.18);
+}
+.shopmap .sm-e { background: var(--cream); }
+.shopmap .sm-seat { background: var(--gold); }
+.shopmap .sm-kitchen { background: var(--red); }
+.shopmap .sm-wall { background: var(--blue); }
+.shopmap .sm-counter { background: var(--green); }
+.shopmap .sm-decor { background: var(--wood); }
+
+/* A1 店的样子：同一张店图，按现在摆的那套门面换地面与墙角颜色。
+   只动这两种底色 —— 家当块、客人、店员的颜色是图例，不能跟着变，
+   否则玩家分不清「这块红是灶还是墙」。 */
+.shopmap[data-style="qilou"] { background: var(--wood); }
+.shopmap[data-style="qilou"] .sm-e { background: var(--sand); }
+.shopmap[data-style="dapaidang"] { background: var(--ink2); }
+.shopmap[data-style="dapaidang"] .sm-e { background: var(--paper2); }
+.shopmap[data-style="tangshui"] { background: var(--green); }
+.shopmap[data-style="tangshui"] .sm-e { background: var(--paper); }
+.shopmap[data-style="yeshi"] { background: var(--red); }
+.shopmap[data-style="yeshi"] .sm-e { background: var(--sand); }
+.shopmap[data-style="shijia"] { background: var(--ink); }
+.shopmap[data-style="shijia"] .sm-e { background: var(--gold); }
+.shopmap[data-style="xincheng"] { background: var(--blue); }
+.shopmap[data-style="xincheng"] .sm-e { background: var(--cream); }
+.smlegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: var(--t-0);
+  color: var(--wood);
+  margin-bottom: 8px;
+}
+.smlegend .smk {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 6px;
+  box-shadow: inset -2px -2px 0 rgba(90, 70, 50, 0.18);
+}
+.smlegend .smk.sm-seat { background: var(--gold); }
+.smlegend .smk.sm-kitchen { background: var(--red); }
+.smlegend .smk.sm-wall { background: var(--blue); }
+.smlegend .smk.sm-counter { background: var(--green); }
+.smlegend .smk.sm-decor { background: var(--wood); }
+
+/* 店里有人（P57）：客人与店员画成「一个脑袋 + 一个身子」，不是一块色 */
+.shopmap .sm-cust,
+.shopmap .sm-staff {
+  position: relative;
+  background: var(--paper2);
+}
+.shopmap .sm-cust::before,
+.shopmap .sm-staff::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 8px;
+  height: 6px;
+  box-shadow: inset 0 -2px 0 0 var(--ink);
+}
+.shopmap .sm-cust::after,
+.shopmap .sm-staff::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  box-shadow: inset -2px 0 0 0 rgba(47, 33, 24, 0.25);
+}
+.shopmap .sm-cust::before,
+.shopmap .sm-cust::after { background: var(--gold); }
+.shopmap .sm-staff::before,
+.shopmap .sm-staff::after { background: var(--green); }
+.smlegend .smk.sm-cust { background: var(--gold); }
+.smlegend .smk.sm-staff { background: var(--green); }
+
+/* 同行传闻（落点②）：一行小字，本地有兜底，配了代理会换成在线版 */
+.lmeta.rumour {
+  color: var(--wood);
+  font-size: var(--t-0);
+  opacity: .9;
+  border-left: 2px solid var(--cream);
+  padding-left: 6px;
+  margin-top: 2px;
+}
+
+/* 店内小图会动：客人轻轻踏步，店员比客人慢半拍 —— 让人一眼看出店里有人在忙 */
+@keyframes smbob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+.shopmap .sm-cust::after {
+  animation: smbob 0.9s steps(2, end) infinite;
+}
+.shopmap .sm-staff::after {
+  animation: smbob 1.3s steps(2, end) infinite;
+}
+/* 排在最前面的客人（第一格）动得急一点，队尾慢下来 */
+.shopmap .sm-cust:nth-child(8n)::after {
+  animation-duration: 1.1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shopmap .sm-cust::after,
+  .shopmap .sm-staff::after {
+    animation: none;
+  }
+}
+
+/* ── 味道区（B1）：六条成型吃法，成立的亮、没成立的写还差什么 ── */
+/* ── 搭配区（A2）与味道区同一套骨架，只在上面多留一点距离 ── */
+.flavorbox,
+.pairbox {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--sand);
+}
+.pairbox {
+  margin-top: 8px;
+}
+.flavhd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: var(--t-0);
+  color: var(--ink2);
+}
+.flavhd .ic {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 3px;
+}
+.flavhd .sechint {
+  color: var(--wood);
+}
+.flavlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.flav {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 6px;
+  font-size: var(--t-0);
+  border: 1px dashed var(--sand);
+  background: var(--paper2);
+  color: var(--wood);
+}
+.flav.on {
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(47, 33, 24, 0.18);
+}
+.flav b {
+  font-weight: 400;
+  font-size: var(--t-0);
+  color: var(--green);
+}
+.flav i {
+  font-style: normal;
+  font-size: var(--t-0);
+  color: var(--wood);
+  opacity: 0.8;
+}
+
+
+/* ---- 进货档（A5）----
+   米与骨三档随时可换，代价落进每碗料钱。所以按钮上写的不是价格，是当场能算清的账。 */
+.grades {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+.grow {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.gk {
+  flex: 0 0 18px;
+  align-self: center;
+  font-size: var(--t-0);
+  font-weight: 700;
+  color: var(--wood);
+}
+
+.grades .mbtn {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 2px solid var(--cream);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.grades .mbtn b {
+  font-size: var(--t-0);
+}
+
+.grades .mbtn i {
+  font-style: normal;
+  font-size: var(--t-0);
+  color: var(--ink2);
+  opacity: 0.85;
+}
+
+.grades .mbtn:hover {
+  border-color: var(--gold);
+}
+
+.grades .mbtn.on {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green) inset;
+}
+
+.grades .mbtn.on i {
+  color: var(--green);
+  opacity: 1;
+  font-weight: 700;
+}
+
+.gnote {
+  font-size: var(--t-0);
+  color: var(--wood);
+  line-height: 1.5;
+}
+
+/* 老师傅的方子（A6）：卡片底下一行小印章 */
+.macts{display:flex;align-items:center;gap:3px;row-gap:3px;flex-wrap:wrap;margin-top:4px}
+.macts .mlead{font-size: var(--t-0);color:var(--wood);opacity:.85}
+/* 批 MB9′（解 P777）：「请师傅定」那四枚小方块原来 18×18 设计 px（320 上 10×10 屏幕 px，
+   9 点命中只中 6 点）。这里选「a」：直接长到地板，不放宽命中区——
+   ::after 撑开会让四枚的命中区互相压住（gap 只有 3），边界上 elementFromPoint 会判给后一枚。
+   宽度账见 docs/配方面板热区MB9′-2026-12-07.md：320 档面板正文约 525 设计 px，
+   四枚 × 79.2 + 三个 gap 9 + 「请师傅定」约 72 ≈ 398，放得下；再窄就靠 flex-wrap 折行。 */
+.macts .mact{display:inline-flex;align-items:center;justify-content:center;width:var(--tap-floor, max(44px, var(--tap-min)));height:var(--tap-floor, max(44px, var(--tap-min)));padding:0;background:var(--paper2);border:2px solid var(--ink2);box-shadow:0 1px 0 var(--wood);cursor:pointer}
+.macts .mact:hover{border-color:var(--red)}
+.macts .mact:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.macts .mseal{font-size: var(--t-0);line-height:1;color:var(--red);font-weight:700}
+.macts.done{gap:4px;padding:2px 5px;background:var(--paper2);border-left:3px solid var(--red)}
+.macts.done .mname{font-size: var(--t-0);color:var(--ink2)}
+
+/* 街坊报（A11）：像撕下来的一角报纸，竖线分隔日期与正文 */
+.nrow{display:flex;gap:8px;padding:6px 2px;border-bottom:1px dashed var(--sand);font-size: var(--t-0);line-height:1.55}
+.nrow:last-child{border-bottom:0}
+.nrow .ndate{flex:0 0 auto;color:var(--wood);font-variant-numeric:tabular-nums}
+.nrow .ntext{flex:1 1 auto;color:var(--ink2)}
+
+/* 顾客等级（A8）：路过的 / 街坊 / 识食的，一条左色条 + 一枚小字。
+   色只用 12 色板里已有的三个：sand（灰扑扑）、ink2（街坊）、gold（识食的）。 */
+.cust .ct {
+  flex: 0 0 auto;
+  padding: 0 3px;
+  font-size: var(--t-0);
+  line-height: 12px;
+  color: var(--wood);
+  border: 1px solid var(--sand);
+}
+.cust.t-passer .ct { color: var(--wood); border-color: var(--sand); opacity: .8; }
+.cust.t-picky .ct { color: var(--ink); border-color: var(--gold); background: var(--paper2); }
+.cust.t-picky { box-shadow: inset 2px 0 0 0 var(--gold); }
+.cust.t-passer { box-shadow: inset 2px 0 0 0 var(--sand); }
+
+/* 南宁轻地图（A10）：6×4 格子，上北下南。一格一个区，数字是仍在营业的同行。 */
+.mmap {
+  display: grid;
+  grid-template-columns: repeat(var(--mw, 6), 1fr);
+  grid-template-rows: repeat(var(--mh, 4), 34px);
+  gap: 3px;
+  margin: 4px 0 6px;
+}
+.mcell {
+  position: relative;
+  border: 1px solid var(--sand);
+  background: var(--paper2);
+  color: var(--wood);
+  font-size: var(--t-0);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mcell b { font-weight: 400; }
+.mcell i {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-style: normal;
+  font-size: var(--t-0);
+  color: var(--red);
+}
+.mcell .mhere,
+.mcell .mbr {
+  position: absolute;
+  bottom: 1px;
+  left: 2px;
+  font-size: var(--t-0);
+  letter-spacing: 0;
+}
+.mcell.here {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+.mcell.here .mhere { color: var(--ink); }
+.mcell.br { background: var(--cream); color: var(--ink2); }
+.mcell.br .mbr { color: var(--green); }
+.mcell.hot { box-shadow: inset 0 0 0 1px var(--red); }
+
+/* A12：排队里的客人可以点，点一下他说一句。
+   #hud 整体 pointer-events:none（只有顶栏/托盘/底栏接事件），
+   所以这一块必须自己把事件接回来，否则鼠标点下去被画布吃掉。 */
+.custlist { pointer-events: auto; }
+.custlist .cust[data-uid] { cursor: pointer; }
+.custlist .cust[data-uid]:hover { background: var(--paper2); }
+.custlist .cust[data-uid]:active { transform: translateY(1px); }
+
+/* ---------- 四维九档（批次一）----------
+   九格条：一格一档，填满即是「这一维走到底了」。
+   top 那一格加木色描边，让玩家一眼看出现在停在第几档，
+   而不是数格子。 */
+#float .tierrow {
+  margin-top: 3px;
+  display: grid;
+  gap: 1px;
+}
+#float .trow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--t-0);
+  line-height: 1;
+}
+#float .tdim {
+  color: var(--ink2);
+  width: 10px;
+  flex: 0 0 auto;
+}
+#float .tcells {
+  display: flex;
+  gap: 1px;
+  flex: 0 0 auto;
+}
+#float .tcells i {
+  width: 4px;
+  height: 8px;
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  box-sizing: border-box;
+}
+#float .tcells i.on {
+  background: var(--gold);
+  border-color: var(--wood);
+}
+#float .tcells i.top {
+  background: var(--red);
+  border-color: var(--ink);
+}
+#float .tword {
+  color: var(--wood);
+  font-size: var(--t-0);
+  flex: 0 0 auto;
+}
+
+/* 菜单卡片上的四维一行（批次一）：比「味道 62」好读，也短 */
+.ntier {
+  display: block;
+  font-size: var(--t-0);
+  color: var(--wood);
+  letter-spacing: .5px;
+  margin-top: 1px;
+}
+/* 图鉴里的四维图例：九格刻度 + 这一维看什么 */
+.tlegend { display: grid; gap: 3px; }
+.trow2 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--t-0);
+}
+.tdim2 {
+  flex: 0 0 auto;
+  width: 14px;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.tcells2 { display: flex; gap: 2px; flex: 0 0 auto; }
+.tcells2 i {
+  width: 10px;
+  height: 10px;
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  box-sizing: border-box;
+}
+.twhat {
+  color: var(--wood);
+  font-size: var(--t-0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 今天街上的事（批次三）：回南天 / 赶圩 / 猪肉起价 —— 只有一行，鼠标停一下才展开细节 */
+#float .mktrow {
+  display: none;
+  margin-top: 3px;
+  font-size: var(--t-0);
+  line-height: 1.35;
+  color: var(--wood);
+}
+#float .mktrow.on {
+  display: block;
+}
+#float .mktrow.on::before {
+  content: "街上 · ";
+  color: var(--ink2);
+}
+
+/* 进货档（批次五）：三枚小签，正在用的写成实心，其余写在料钱乘数 */
+.rcol .qbox { margin-top: 4px; }
+.rcol .qhd { font-size: var(--t-0); color: var(--ink2); margin-bottom: 3px; }
+.rcol .qhd .sechint { margin-left: 6px; font-size: var(--t-0); color: var(--wood); }
+.rcol .qlist { display: flex; gap: 4px; flex-wrap: wrap; }
+.rcol .qb {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 6px; font-size: var(--t-0); cursor: pointer;
+  color: var(--ink2); background: var(--paper2);
+  border: 1px solid var(--sand); border-radius: 2px;
+}
+.rcol .qb:hover { border-color: var(--wood); }
+.rcol .qb b { color: var(--green); font-size: var(--t-0); }
+.rcol .qb i { color: var(--wood); font-style: normal; font-size: var(--t-0); }
+.rcol .qb.on { color: var(--ink); border-color: var(--green); background: var(--cream); }
+
+/* 手上的功夫（批次 6）：三个小方块表示练到第几级 */
+.skpips { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: middle; }
+.skpips i { width: 6px; height: 8px; background: var(--cream); border: 1px solid var(--sand); }
+.skpips i.on { background: var(--gold); border-color: var(--ink2); }
+
+/* 阿婆的笔记本（批次八）：像一本线装册子 —— 虚线分隔、标题木色、正文墨色偏淡 */
+.pane .ngroup{margin-top:8px}
+.pane .nghd{font-size: var(--t-0);color:var(--wood);margin-bottom:3px}
+.pane .nrow2{padding:5px 0;border-bottom:1px dashed var(--sand)}
+.pane .nrow2:last-child{border-bottom:0}
+.pane .ntitle{font-size: var(--t-0);color:var(--ink);font-weight:700}
+.pane .nbody{font-size: var(--t-0);line-height:1.6;color:var(--ink2);margin-top:2px}
+.pane .nrow2.locked .ntitle{color:var(--wood)}
+.pane .nrow2.locked .nbody{color:var(--wood);opacity:.85;font-style:italic}
+
+/* 批次九：锁住的格子与物产小字 */
+.mmap .mcell.lock{background:transparent;border:1px dashed var(--sand);opacity:.7}
+.mmap .mcell.lock b{color:var(--sand);font-size: var(--t-0)}
+.mmap .mcell .mlock{display:block;font-size: var(--t-0);color:var(--wood);line-height:1.1}
+.mmap .mcell .mprod{font-style:normal;display:block;font-size: var(--t-0);color:var(--green);line-height:1.1}
+
+/* 批次十：店里九十六格（只画不玩） */
+.pane .g96{display:grid;grid-template-columns:repeat(var(--gw),9px);grid-template-rows:repeat(var(--gh),9px);gap:1px;margin:6px 0 2px}
+.pane .g96 .gc{width:9px;height:9px;background:transparent;border:1px solid transparent}
+.pane .g96 .gc.slot{border:1px dashed var(--sand);opacity:.55}
+.pane .g96 .gc.on{border:1px solid var(--ink2)}
+.pane .g96 .gc.on.stove{background:var(--orange)}
+.pane .g96 .gc.on.table{background:var(--gold)}
+.pane .g96 .gc.on.prep{background:var(--green)}
+.pane .g96 .gc.on.front{background:var(--blue)}
+.pane .g96 .gc.on{font-size:0;line-height:0;overflow:hidden}
+
+/* 浇头熟练度（批 A′）：角标只写等级数字，1/2/3；生手不写，免得托盘变花 */
+#tray .chip .xl{position:absolute;top:-4px;right:-4px;display:none;min-width:9px;height:9px;
+  line-height:9px;text-align:center;font-size: var(--t-0);font-weight:700;
+  color:var(--cream);background:var(--green);border:1px solid var(--ink);border-radius:2px}
+#tray .chip .xl:not(:empty){display:block}
+#tray .chip{position:relative}
+
+/* 解读层（批 C′）：打烊单上「为什么掉人」与「菜单上的一句话」。
+   故意不用金色：那两行是**解释**，不是下一步该干的事，别跟 .dayhook 抢注意力。 */
+.daywhy {
+  margin: 0 14px 6px;
+  padding: 0 10px;
+  font-size: var(--t-0);
+  line-height: 1.7;
+  color: var(--ink2);
+}
+.daywhy span {
+  display: block;
+}
+.daywhy span:empty {
+  display: none;
+}
+.daywhy [data-loss-line]::before {
+  content: "为什么 · ";
+  color: var(--wood);
+}
+.daywhy [data-menu-line]::before {
+  content: "菜单 · ";
+  color: var(--wood);
+}
+
+/* ── 批 F′：店铺页顶部「今天」那一条 ─────────────────────────────
+   试玩 11-22-2109 第 5 条：红标、最慢、评定三处一起抢眼，读者不知道该动哪件。
+   现在只留这一条（红边、12px），其余降成读数。 */
+.pane .todaybox{margin:0 0 8px;padding:6px 8px;border:1px solid var(--red);border-left:3px solid var(--red);background:color-mix(in srgb, var(--paper) 88%, var(--red) 6%)}
+.pane .todaybox .tmain{font-size: var(--t-0);font-weight:700;color:var(--ink);line-height:1.4}
+.pane .todaybox .tdetail{font-size: var(--t-0);color:var(--ink2);line-height:1.5;margin-top:2px}
+.pane .todaybox .tvoice{font-size: var(--t-0);color:var(--wood);line-height:1.45;margin-top:2px}
+.pane .todaybox .tvoice:empty{display:none}
+.pane .lrow.hotrow::before{content:"→ ";color:var(--red);font-weight:700}
+.pane .lrow.hotrow{background:color-mix(in srgb, var(--paper) 92%, var(--gold) 8%)}
+.pane .lmeta.tightline{font-size: var(--t-0);color:var(--wood)}
+
+/* ── 批 G′：设置（音乐 / 音效 / 音量 / 高对比 / 大字）─────────────
+   开罗把这几项放在标题菜单里；我们放顶栏，因为音量是随时想改的东西。 */
+.prefsbtn{font-family:inherit;padding:4px 8px 3px;font-size: var(--t-0);letter-spacing:1px;color:var(--ink);background:var(--paper2);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);cursor:pointer;pointer-events:auto}
+.prefsbtn:hover{background:var(--cream)}
+.prefmodal .prefbox{width:min(360px,92vw);background:var(--paper);border:2px solid var(--ink2)}
+.prefmodal .prefhd{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:2px solid var(--sand)}
+.prefmodal .prefbody{padding:6px 10px}
+.prefmodal .prefrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--sand)}
+.prefmodal .prefrow:last-child{border-bottom:0}
+.prefmodal .prefname{font-size: var(--t-0);color:var(--ink);font-weight:700}
+.prefmodal .prefhint{font-size: var(--t-0);color:var(--wood);margin-top:1px}
+.prefmodal .prefval{min-width:44px;padding:3px 8px;font-size: var(--t-0);color:var(--ink);background:var(--cream);border:1px solid var(--sand);border-radius:3px;cursor:pointer}
+.prefmodal .prefval.off{color:var(--wood);background:var(--paper2)}
+.prefmodal .prefval.step{background:var(--cream)}
+.prefmodal .preffoot{padding:6px 10px 10px;font-size: var(--t-0);color:var(--wood);line-height:1.5}
+
+/* 高对比：只换色板，不动版式（像素风的深浅两色在亮屏下最容易糊） */
+
+/* 大字：只放大顶栏与浮层里那几个「一眼要看」的数字 */
+html.prefs-big #hud .stat .v{font-size: var(--t-3)}
+html.prefs-big #hud .stat .k{font-size: var(--t-0)}
+html.prefs-big #float .k{font-size: var(--t-0)}
+html.prefs-big #float .v{font-size: var(--t-2)}
+html.prefs-big #hud .clock{font-size: var(--t-2)}
+
+.pane .prefrow.prefreset{margin-top:6px;border-top:1px dashed var(--sand);padding-top:6px}
+
+/* 试玩 11-24 第 1 条：打烊单弹出时，toast（z-index 80）正好压在「明天继续」旁边那几行上，
+   第一眼要等 toast 褪去（约 8 秒）才读得到钩子。打烊单是这一刻唯一该读的东西，抬到 toast 之上。 */
+.modal.dayreport{z-index:90}
+/* 反过来，打烊单开着时把 toast 往上挪，免得挡住「明天继续」这个按钮 */
+.dayreport:not([hidden]) ~ #toasts{bottom:auto;top:16px}
+/*
+ * 批 MB4′（解试玩 12-05 P04）：光靠 `z-index`（上一批把打烊单抬到 90、toast 是 80）
+ * 只是在**层序**上压住，toast 依旧在打烊单那张半透明遮罩底下亮着 —— 12-05 报告里
+ * 仍写着「第一眼被成就/气价/顾客评价 toast 挡住」。实测（三档视口，见
+ * `mb4b_probe` 的 `toast_hidden_while_closing`）：打开打烊单时 toast 会占掉纸面上方
+ * 那一条，矮屏上正好压住四宫格第一格。打烊单是这一刻唯一该读的东西，
+ * 所以**在它开着的时候把 toast 收起来**（`display:none`，不是 z-index；也不是
+ * `visibility`，因为 `visibility:hidden` 仍然占着版面，几何判据照样量得到那一块）——
+ * 回礼那笔钱不会丢：打烊单的说明句里本来就有「熟客回礼」那一句（`giftClause`）。
+ */
+.dayreport:not([hidden]) ~ #toasts{display:none}
+
+/* 批 LA′（解 P686 连带，探针撞出来的）：设置弹窗被**首局引导**压住。
+   `guide.css` 把 `.guide` 抬到 `z-index: 72`「压在面板之上，否则引导被页签面板盖住（I-03）」，
+   而 `.modal` 只有 `50` —— 于是新档第一次开局时打开设置，引导卡片正好盖住「音效」那一行：
+   `elementFromPoint` 返回 `guide`，玩家手指点下去也是点到引导上（`la_probe` 的
+   `prefmodal_fits_viewports` 在 375 与 320 宽上各红一次，7 行里 1 行点不到）。
+   页签面板要继续被引导压住（I-03 的诉求没变），**设置弹窗是例外**：它是模态，
+   开着的时候底下不该有任何东西能接事件。抬到 96 —— 高于引导 72、toast 80、打烊单 90。 */
+.modal.prefmodal{z-index:96}
+
+/* ── 手艺点数树（批 K′）──────────────────────────────────────
+   四条线各用已有色（镬气红 / 刀工金 / 记性绿 / 人情蓝），不新增色板；
+   一格 28px，正好是 PX(4) 的七倍，边框 2px 也是像素整数。 */
+.pane .pblock{margin:6px 0 8px}
+.pane .phead{font-size: var(--t-0);font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;gap:6px;align-items:baseline}
+.pane .phead .tag2{font-size: var(--t-0);color:var(--wood)}
+.pane .ptree{display:grid;grid-template-columns:repeat(4,28px);gap:4px}
+.pane .pc{
+  width:28px;height:28px;font-family:inherit;font-size: var(--t-0);line-height:1.05;
+  padding:0;border:2px dashed var(--sand);background:var(--paper);color:var(--wood);
+  cursor:default;image-rendering:pixelated;letter-spacing:0;
+}
+.pane .pc.can{cursor:pointer;border-style:solid;border-color:var(--red);color:var(--ink);background:var(--paper2)}
+.pane .pc.on{cursor:default;border-style:solid;border-color:var(--ink);background:var(--gold);color:var(--ink)}
+.pane .pc.gold.can{border-color:var(--gold)}
+.pane .pc.green.can{border-color:var(--green)}
+.pane .pc.blue.can{border-color:var(--blue)}
+.pane .pc.on{animation:perkpop .18s steps(2)}
+@keyframes perkpop{from{transform:translateY(2px)}to{transform:translateY(0)}}
+.pane .ppoints{font-size: var(--t-0);color:var(--ink2);margin:2px 0 4px}
+.pane .ppoints b{color:var(--red)}
+.mtabs{overflow-x:auto;scrollbar-width:none}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{flex:0 0 auto}
+@media (prefers-reduced-motion: reduce){.pane .pc.on{animation:none}}
+
+/* 菜单改名（批 M'）：卡片里一行小输入框，改了才生效 */
+.pane .dcard .drename{display:flex;align-items:center;gap:3px;margin:2px 0 1px;font-size: var(--t-0);color:var(--wood)}
+.pane .dcard .drename input{flex:1 1 auto;min-width:0;font-family:inherit;font-size: var(--t-0);padding:1px 4px;color:var(--ink);background:var(--cream);border:2px solid var(--sand);border-radius:0}
+.pane .dcard .drename input:focus{outline:none;border-color:var(--red)}
+
+/* ── 批 N′：一格一个地名（地图）与手册十二页 ── */
+.pane .mcell .mplace{display:block;font-size: var(--t-0);line-height:1.15;color:var(--wood);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pane .mcell.lock .mplace{display:none}
+.pane .mgroup{margin:6px 0 2px}
+.pane .mghd{font-size: var(--t-0);letter-spacing:1px;color:var(--wood);margin:6px 0 3px}
+.pane .mpage{border-top:1px dashed var(--sand);padding:3px 0}
+.pane .mpage summary{font-size: var(--t-0);font-weight:700;color:var(--ink);cursor:pointer;list-style:none}
+.pane .mpage summary::-webkit-details-marker{display:none}
+.pane .mpage summary::before{content:"▸ ";color:var(--red)}
+.pane .mpage[open] summary::before{content:"▾ "}
+.pane .mpage .mgist{font-size: var(--t-0);color:var(--wood);margin:2px 0 3px}
+.pane .mpage .mbody{font-size: var(--t-0);line-height:1.6;color:var(--ink2);margin-bottom:4px}
+
+/* 成套凑齐（批 P′）：金色勾 + 名字上色，仍然是 2px 像素语言，不新增颜色 */
+.pane .lrow.setdone .lname::before{content:"✔ ";color:var(--gold)}
+.pane .lrow.setdone .tag2{color:var(--gold)}
+
+/* 压迫型事件（每条选项都要掏钱）的记号，批 C″ */
+.pane .eventtitle.pressure::before,
+.eventtitle.pressure::before{content:"⚠ ";color:var(--red)}
+
+/* 手艺：每族标一条「先点这个」（批 Q′，解 P306） */
+.pane .prefhelp{border-top:1px dashed var(--sand);margin-top:6px;padding:6px 10px 10px}
+.pane .prefhelp .prefhd2{font-size: var(--t-0);font-weight:700;color:var(--ink);margin-bottom:4px}
+.pane .prefhelp .prefrow{padding:3px 0}
+.pane .prefhelp .prefhint{font-size: var(--t-0);color:var(--wood)}
+.pane .shopname{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 6px}
+.pane .shopname label{display:flex;align-items:center;gap:3px;font-size: var(--t-0);color:var(--ink)}
+.pane .shopname input{font-family:inherit;font-size: var(--t-0);padding:2px 4px;width:118px;color:var(--ink);background:var(--cream);border:2px solid var(--sand)}
+.pane .shopname input:focus{outline:none;border-color:var(--red)}
+.pane .shopname .tag2{font-size: var(--t-0);color:var(--wood)}
+.pane .pc.blk{opacity:.62;border-style:dotted;cursor:default}
+.pane .pc.rec{outline:2px dashed var(--wood);outline-offset:1px}
+.daywhy [data-invest-line]::before{content:"到点 · "}
+.daywhy [data-thick-line]::before{content:"挂汤 · "}
+.daywhy [data-act-line]::before{content:"功课 · "}
+/* 来客天花板（批 AP′，解 P448）：和店铺页设备段那句说的是同一件事 */
+.daywhy [data-demand-line]::before{content:"卖不动 · "}
+.daywhy [data-demand-line]{color:var(--red)}
+/* 批 AS′（解 P460）：灶位没人看 —— 打烊单也要说，前缀与面板那行同义 */
+.daywhy [data-crew-line]::before{content:"灶位 · "}
+.daywhy [data-crew-line]{color:var(--wood)}
+/* 打烊单折行（批 AD′，解 P406）：375 宽一屏只放三条，多的收起来 */
+.daywhy [data-why-fold]{
+  margin-top:2px;
+  color:var(--red);
+  font-size: var(--t-0);
+  letter-spacing:1px;
+  cursor:pointer;
+  text-decoration:underline dotted;
+}
+.daywhy [data-why-fold]:empty{display:none}
+
+/* 手册读过标记（批 AD′，解 P387）：读过的页收一档，抬头上给个进度 */
+.pane .mpage[data-read="1"] > summary{opacity:.72}
+.pane .mpage .mread{
+  margin-left:6px;
+  padding:0 4px;
+  font-size: var(--t-0);
+  letter-spacing:1px;
+  color:var(--paper);
+  background:var(--wood);
+  border:2px solid var(--sand);
+}
+
+/* 老板那碗：老友猪杂伊面（批 S′）—— 只是认出来，不是新数值 */
+.pane .dcard .dmine{
+  display:inline-block;
+  margin:0 0 2px;
+  padding:1px 5px 0;
+  font-size: var(--t-0);
+  letter-spacing:1px;
+  color:var(--cream);
+  background:var(--red);
+  border:2px solid var(--ink);
+  box-shadow:2px 2px 0 var(--shadow);
+}
+
+/* 批 T′：店铺四档 —— 还没铺开的那一片，与已扩建的阶梯行 */
+.pane .g96 .gc.bare{background:repeating-linear-gradient(45deg, var(--sand) 0 1px, transparent 1px 3px);opacity:.5}
+.pane .lrow.expdone .lname::before{content:"✔ ";color:var(--green)}
+.pane .lrow.expdone{opacity:.85}
+
+.pane .rallybox{border:2px dashed var(--red);padding:5px 8px 4px;margin:6px 0}
+
+/* 汤底三底（批 Z′）：三张卡，只写「锅里在干什么 / 汤底分 / 料钱」，不写乘数。 */
+.bases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+
+@media (max-width: 640px) {
+  .bases {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bcard .nline {
+  color: var(--wood);
+}
+.bases .bcard .btag{display:inline-block;margin:0 0 2px;padding:0 3px;font-size: var(--t-0);letter-spacing:1px;color:var(--wood);background:var(--paper2);border:2px solid var(--sand)}
+.pane .dcard .dbase{display:inline-block;margin:0 0 2px 3px;padding:1px 5px 0;font-size: var(--t-0);letter-spacing:1px;color:var(--ink);background:var(--sand);border:2px solid var(--ink)}
+.pane .dcard .dbase.muted{color:var(--wood);background:var(--paper2);border-color:var(--sand)}
+
+/* 操作一览可以点开（批 AG′，解 P413）—— 点过的盖一枚「翻过」，与图鉴页手册同一本账 */
+.prefmodal .prefhelp .prefrow.how{cursor:pointer}
+.prefmodal .prefhelp .prefrow.how:hover .prefname{color:var(--red)}
+.prefmodal .prefhelp .mread{
+  margin-left:6px;
+  padding:0 4px;
+  font-size: var(--t-0);
+  letter-spacing:1px;
+  color:var(--paper);
+  background:var(--wood);
+  border:2px solid var(--sand);
+}
+
+/* 批 AK′（解 P430）：今天只亮一处。其余三处退成灰字 —— 能点，但不喊。 */
+.pane .todaybox .tdemoted{margin-top:3px;padding-top:3px;border-top:1px dashed var(--sand);font-size: var(--t-0);color:var(--wood);line-height:1.55}
+.pane .sechd .tag2.soft{color:var(--wood);opacity:.75;font-weight:400}
+.pane .lbtns button.soft{border-style:dashed;color:var(--wood);background:var(--paper2)}
+
+/* 批 AS′（解 P458）：灶位与掌勺的人 —— 一行事实、一行有没有用、一行多少钱 */
+.pane .crewbox{margin:4px 0 6px;padding:4px 6px;border-left:3px solid var(--sand);background:var(--paper2)}
+.pane .crewbox .lmeta{margin:0}
+.pane .crewbox .crewline{color:var(--ink)}
+.pane .crewbox .crewwhy{color:var(--red)}
+.pane .crewbox .crewcost{color:var(--wood)}
+
+/* ── 批 CB′（解 P603 / P616）：手机档的抽屉正文地板 + 手艺格重排 ─────────────
+   判据（`tools/gate/cb_probe.py`）：
+     ① `.pane` 内所有可见文字**落屏 ≥ 11 屏幕像素**（与 `by_probe.py` 的 READ_MIN 同口径）；
+     ② 手艺十六格 ≥ 44×44 屏幕像素（`--tap-min` 同口径），且格面上能读到效果；
+     ③ 桌面 1440×900 与平板 1024×768 的抽屉正文**不许变小** —— 这一整块只在「窄屏或矮屏」生效。
+
+   做法：把舞台 px 换成「真实 px × --stage-inv」（`viewport.ts` 每次 apply 写 1/scale，
+   竖屏 390 宽 → 1.4769）。原来 `.pane .pc` 是 9 舞台 px ⇒ 竖屏 6.1、横屏 3.1 屏幕像素，
+   判据要 11，所以三档地板取 15 / 12 / 11.6 真实 px。
+
+   **这块必须留在文件最后**：同权重后写的赢，而 `.pane .dcard .drename` 这类
+   （0,3,0）规则在文件里排得很靠后；插在中间会被它们压回去（第一版就是这么失效的）。
+   不用 `!important`：将来想单独放大某一条时，写在更后面即可覆盖。 */
+@media (max-width: 1000px), (max-height: 800px) {
+  .pane {
+    /* 批 DA′：这三档原来是**第四套字号**（15 / 12 / 11.6 真实像素，只在这一块里定义），
+       与 `--pd-fs-*`（竖屏）、`--fs-floor`（非竖屏地板）、`--t-*`（字号阶）四套并行。
+       现在统一成 token 别名，阶变成 17 / 15 / 13.5 真实像素 —— 比原来的 15/12/11.6
+       各抬一点，换来的是**同一套上下限**（原来 12 与 11.6 都低于 13.5 地板，只因为
+       这块是元胞只好低半档；token 之后全仓只有一条下限）。
+       注意：文件里是 CRLF，所以上一版的换行拼接没匹配上。 */
+    --pane-cell: max(28px, calc(46px * var(--stage-inv, 1)));
+  }
+
+  /* ① 标题与行首（原来 11–18 舞台 px） */
+  .pane .sechd, .pane .sechd b, .pane .sechint,
+  .pane .phead, .pane .phead b,
+  .pane .todaybox .tmain, .pane .ntitle, .pane .lname, .pane .eventtitle,
+  .pane .prefhelp .prefhd2, .pane .mpage summary {
+    font-size: var(--t-pane-l);
+  }
+
+  /* ② 正文（原来 10–12 舞台 px，含几个全局类在抽屉里的实例） */
+  .pane .nghd, .pane .nbody, .pane .lrow,
+  .pane .todaybox .tdetail, .pane .todaybox .tvoice, .pane .todaybox .tdemoted,
+  .pane .lmeta, .pane .lmeta.tightline, .pane .lmeta.rumour,
+  .pane .ppoints, .pane .phead .tag2, .pane .tag2,
+  .pane .dcard .drename, .pane .dcard .drename input,
+  .pane .mpage .mbody, .pane .shopname label, .pane .shopname input, .pane .chip {
+    font-size: var(--t-pane);
+  }
+
+  /* ③ 最小那一撮（原来 8–9 舞台 px）—— 地板低半档，免得挤破格子 */
+  .pane .pc,
+  .pane .mcell .mplace, .pane .mghd, .pane .mpage .mgist, .pane .mpage .mread,
+  .pane .prefhelp .prefhint, .pane .shopname .tag2,
+  .pane .dcard .dmine, .pane .dcard .dbase {
+    font-size: var(--t-pane-s);
+  }
+
+  /* 手艺十六格：从「4 列 28 舞台 px 的方点」改成「4 列 46 屏幕像素的两行格」。
+     28 舞台 px 在竖屏只有 12.8 屏幕像素，格面放不下「名字 + 效果」两行。 */
+  .pane .ptree {
+    grid-template-columns: repeat(4, var(--pane-cell));
+    gap: 4px;
+  }
+  .pane .pc {
+    width: var(--pane-cell);
+    height: auto;
+    min-height: var(--pane-cell);
+    padding: 2px 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .pane .pc .pcname { display: block; }
+  .pane .pc .pcgain { display: block; font-weight: 700; }
+}
+
+/* 批 GC′ · 省电（设置里的第六项）
+   开罗的 `Perf./Turbo` 档写在 `English.lproj__text.txt:282 / 289-290`，说明句在 296-297：
+   「速度優先にすると一部の演出や表示が削除されます」—— 选性能优先会**删掉一部分演出与显示**。
+   本作不吃 GPU，所以这一档不换画质，只做同一件事的另一半：**让一直在动的装饰停下来**。
+
+   只关六处「无限循环」的装饰：
+   1. `.guide-target`              当前这一步要点的按钮，呼吸式描边（guide.css:104）
+   2. `button.pill.prep`           「现炒」按钮的呼吸（hud.css:232）
+   3. `.cookstage span.on`         灶台当前步骤的脉冲（hud.css:329）
+   4. `.frenzy.live .fzbar i`      热潮条在烧的时候的呼吸（hud.css:1692）
+   5. `.shopmap .sm-cust::after`   店里客人小人的上下浮动（hud.css:2022）
+   6. `.shopmap .sm-staff::after`  店伙计小人的上下浮动（hud.css:2025）
+
+   **刻意不关的**（关掉会坏功能，不是为了省事）：
+   - `astep`（帧动画）：走路/出碗靠它逐帧推进，关掉人物会定在原地、动作像卡住；
+   - `toastin` / `toastout`：一次性进场/退场，退场动画被砍掉时浮层可能停在屏幕上不消失；
+   - `perkpop` / `bump` / `knock` / `act-show` / `act-pot` / `act-holler`：一次性反馈与工序演出，
+     只在事件发生那一下播，不占持续算力，关掉等于把反馈删了。
+   所以「省电」= 省电 + 不晃眼，不等于「把动画全关」。
+   ---------------------------------------------------------------------------------------- */
+html.prefs-lean .guide-target,
+html.prefs-lean button.pill.prep,
+html.prefs-lean .cookstage span.on,
+html.prefs-lean .frenzy.live .fzbar i,
+html.prefs-lean .shopmap .sm-cust::after,
+html.prefs-lean .shopmap .sm-staff::after {
+  animation: none !important;
+}
+
+/* 抽屉开关与页签条在省电下也不做过渡（它们是一次性过渡，但会跟手指数打架） */
+html.prefs-lean #phone-dock .pd-toggle .pd-ico,
+html.prefs-lean .mtabs,
+html.prefs-lean .mtabs button {
+  transition: none !important;
+}
+
+/* ── 批 HB′：设置弹窗里的焦点环 ──────────────────────────────────────
+   键盘用户靠它知道「现在按的是哪一行」。三条纪律：
+   1. 用 `outline` 而不是 `box-shadow` —— 探针要量到宽度（`hb_probe` 的 `focus_ring_visible`
+      读 `outline-width`，也接受 `box-shadow`，但 outline 不受圆角裁切影响）；
+   2. **不许**用 `outline: none` 收掉（本仓已有两处 `input:focus{outline:none}`，那是输入框）；
+   3. 只对 `:focus-visible` 生效，鼠标点不闪 —— 但 `[data-how]` 那几行是 div，Safari 老版本
+      对非表单元素的 `:focus-visible` 支持不稳，所以补一条 `:focus` 兜底。
+   `--ink` 是深褐近黑，卡片底色是 `--paper`（近白），对比够。 */
+#hud .prefmodal .prefval:focus-visible,
+#hud .prefmodal .mclose:focus-visible,
+#hud .prefmodal .prefclose:focus-visible,
+#hud .prefmodal [data-how]:focus-visible,
+#hud .prefmodal .prefval:focus,
+#hud .prefmodal .mclose:focus,
+#hud .prefmodal .prefclose:focus,
+#hud .prefmodal [data-how]:focus {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── 批 KB′（P661 / P662 / P663）：解释句、手机上的关闭按钮、两套主题都看得见的焦点 ──
+
+   1. `.prefnote` —— 省电那行的解释句。按钮上是「跟系统（现在：开）」这种短字，
+      边界（手动选过就不再跟系统）说不下，放下面一行小字。底色用 `--paper2`，
+      与行之间用 3px 竖条区分，不新开字号档。
+   2. `.prefclose` —— 手机没有 Esc，只能点遮罩缝才能关。这颗按钮是**足尺寸**的：
+      `min-height` 取 `44px` 与 `44px * --stage-inv` 的较大者 —— 舞台被 `scale` 缩过，
+      `getBoundingClientRect()` 出来的是屏幕像素，所以要乘 `--stage-inv` 才保住
+      **44 屏幕像素**的触控下限（手机上 scale≈0.68 ⇒ 舞台里要 65px）。
+      底色用 `--cream` 而不是 `--wood`：深底上再画深色焦点环等于没有环（P663 的教训）。
+   3. 焦点环只加了 `.prefclose` 一个选择器 —— 颜色仍是 `--ink`。
+      **但 HB′ 那版其实没生效**：本组选择器原来写 `.prefmodal .prefval:focus-visible`（权重
+      0,3,0），被 `hud.responsive.css:1058` 的 `#hud button:focus-visible`（权重 **1,1,1**，
+      带 id）压掉 —— 键盘 Tab 时量到的环是 `--mustard` `rgb(184,145,47)`，画在 `--paper`
+      `rgb(255,253,246)` 上只有 **2.89:1**，不到 3:1（探针 `focus_ring_contrast_default` 首跑
+      红的就是这条）。所以本批给八个选择器都加了 `#hud` 前缀（1,3,0 > 1,1,1）。
+      改后实测：默认主题 **15.27:1**、高对比主题 **20.8:1**。
+      注意「:focus-visible 与否」也会改变结果：程序化 `focus()` 在 Chromium 里不命中
+      `:focus-visible`，只吃 `.prefmodal ...:focus` 那条兜底 —— 探针必须用**真实 Tab**量。 */
+.prefmodal .prefnote {
+  margin-top: 0;
+  padding: 6px 8px;
+  font-size: var(--t-0);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper2);
+  border-left: 3px solid var(--wood);
+  border-radius: 2px;
+}
+
+.prefmodal .prefclose {
+  display: block;
+  width: 100%;
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: var(--t-1);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.prefmodal .prefclose:hover {
+  background: var(--paper2);
+}
+
+/* 批 KB′（P662 的连带修复）：卡片不许长出视口 —— 长出去之后顶部那几行点不到。
+   实测：1440×900 下 `.prefbox` 1111 px 高，`.modal` 是 `align-items:center`，
+   于是第一行「音乐」的按钮被顶到 y=-30，`elementFromPoint` 直接返回 null。
+   `max-height` 用百分比：`.modal` 是 `position:absolute; inset:0`，高度就是舞台高度。 */
+.prefmodal .prefbox {
+  max-height: calc(100% - 12px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 正文与「操作一览」各自滚，标题栏与 `.preffoot`（关闭按钮在里面）不滚 */
+.prefmodal .prefbody,
+.prefmodal .prefhelp {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.prefmodal .prefbody {
+  flex: 1 1 auto;
+}
+
+.prefmodal .prefhelp {
+  flex: 0 1 auto;
+}
+
+/* 批 MB′（解 P698）：解释句的容器 —— 页脚里自成一个可滚小框。
+   为什么不在 `.prefbody` 里：三档视口实测首屏可见行数全是 0（它排在七行之后，
+   320×640 要滚 2.64 屏）；「省电现在是什么状态」是常驻信息，不该埋在滚动区末尾。 */
+.prefmodal .prefnotewrap {
+  position: relative;
+  /* 高度上限要按**屏幕**算，所以是 `vh × --stage-inv`：舞台是 `transform: scale()` 缩过的，
+     写法里的 px 全是设计 px（320×640 上 1 设计 px ≈ 0.31 屏幕 px）。写成 `min(34%, 132px)`
+     会被整条丢掉 —— 百分比 max-height 在 `auto` 高度的父级上无效，实测框子直接长到 258 屏幕 px，
+     滚不动，「⌄ 下面还有」就永远消不掉。 */
+  max-height: calc(34vh * var(--stage-inv, 1));
+  margin-top: 6px;
+  overflow-y: auto;
+}
+
+/* 批 MB′（解 P702）：读屏播报面。**视觉上不存在，无障碍树里在**。
+   不能用 `display:none` / `visibility:hidden` —— 那样读屏器也读不到，`aria-live` 白挂。 */
+.prefmodal .prefsr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 批 MB′（解 P698）：「下面还有」的暗示。
+   只在 320 这一档出现 —— 375 与 667×375 上解释句一屏就完了（实测首屏行数够），
+   给它们挂提示属于噪声。 */
+.prefmodal .prefnote-more {
+  display: none;
+}
+
+@media (max-width: 340px) {
+  .prefmodal .prefnote-more {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    margin-top: -20px;
+    padding: 10px 0 2px;
+    font-size: var(--t-0);
+    line-height: 1.4;
+    color: var(--wood);
+    text-align: center;
+    pointer-events: none;
+    /* 上面渐隐，别把「恢复默认」那行的字压出锯齿边 */
+    background: linear-gradient(to bottom, transparent, var(--paper) 62%);
+  }
+}
+
+/* 滚到底就消失：滚动驱动的动画，`animation-range` 末段把不透明度拉到 0。
+   Chromium 115+ 支持；不支持的引擎会忽略这两条 —— 提示会一直贴着底，
+   信息仍然正确（比「闪一下就没了」安全），文档里写清这个取舍。 */
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 340px) {
+    .prefmodal .prefnote-more {
+      animation: prefmorefade linear both;
+      animation-timeline: scroll(nearest block);
+      animation-range: 88% 100%;
+    }
+  }
+}
+
+@keyframes prefmorefade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* 开了省电（关掉一直在动的效果）时不要滚动淡出 —— 那是「动画」，
+   与 `html.prefs-lean` 的承诺冲突；此时提示就常驻，仍然只是暗示。 */
+html.prefs-lean .prefmodal .prefnote-more {
+  animation: none;
+}
+
+/*
+ * 批 MB6′（解 P756）：窄屏焦点环被 `overflow` 裁掉。
+ *
+ * 病史：焦点环是两色的 —— `outline: 3px solid var(--ink)` + `outline-offset: 2px`
+ * + `box-shadow: 0 0 0 2px var(--paper)`。环的外沿因此要 **5 屏幕像素** 的空地，
+ * 而 `.prefbody` / `.prefhelp` / `.modalbody` 都是 `overflow:auto` 的滚动容器：
+ * 键盘 Tab 把控件「最小限度」滚进视口时，控件正好贴着裁切边 —— 实测被裁 4.7–5.4px
+ * （`mb6b_probe` 的改前读数：设置弹窗 8 个落点里 2–3 个红、配方页 14 个里 1–2 个）。
+ *
+ * 为什么不是只写 `scroll-padding`（省布局的那种）：`scroll-padding` 只在「需要滚」时
+ * 生效；设置里那几行本来就在第一屏，浏览器根本不动滚动条，环照样贴着 `padding box`
+ * 外沿被裁。所以设置区必须给真内边距（`padding: 6px 8px`），滚动区再补
+ * `scroll-padding` + 控件的 `scroll-margin`。
+ *
+ * 代价（写进文档）：`.prefbody` / `.prefhelp` 的每一行左右各内缩 8px、上下内缩 6px
+ * （设置弹窗本来就窄，实测三档 375/393/320 都还放得下，`rows_6_plus_reset` 仍是 7 行）。
+ * **没有动 `.modalbody` 的 padding** —— 它一动，帧差门在 375×667 的店铺页那批基准要重存。
+ */
+@media (max-width: 720px) {
+  #hud .prefmodal .prefbody,
+  #hud .prefmodal .prefhelp {
+    padding: 6px 8px;
+    scroll-padding: 8px;
+  }
+  #hud .modalbody,
+  #hud .daybody {
+    scroll-padding: 8px;
+  }
+  #hud .prefmodal .prefbody button,
+  #hud .prefmodal .prefbody input,
+  #hud .prefmodal .prefbody [data-how],
+  #hud .prefmodal .prefhelp [data-how],
+  #hud .modalbody button,
+  #hud .modalbody input,
+  #hud .daybody button {
+    scroll-margin: 8px;
+  }
+}
+
+/*
+ * 批 MB8′（P766）：设置弹窗里**所有可点控件**的热区按屏幕像素给足 44。
+ *
+ * 病史：`.prefval` 只有 `min-width:44px; padding:3px 8px`，`min-width` 那个 44 是
+ * **设计 px**；320×640 上 `--stage-inv` = 3.2，于是按钮量出来只有 24.4×23.3 屏幕像素，
+ * 手指按下去十次有三次落在缝里（`mb8b_probe` 改前读数：320 档 9 个落点里 4 个 < 44）。
+ * 标题栏的 `×` 更小（26 设计 px ⇒ 14.4 屏幕 px）。
+ *
+ * 为什么写 `max(44px, calc(44px * var(--stage-inv, 1)))`：`--stage-inv` 是 `1/--stage-scale`
+ * （`viewport.ts` 写在 `html` 上），舞台整体 `transform: scale()` 缩过 —— 设计 px 乘它
+ * 才等于屏幕 px。`max()` 的左边那项是**没缩放时**的下限（桌面上 inv=1，两项相等）。
+ *
+ * 只改 `padding` 不改字号：字号地板（真实像素 ≥14）是这个仓的红线，热区只能往外长。
+ */
+.prefmodal .prefval {
+  min-width: max(44px, calc(44px * var(--stage-inv, 1)));
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+}
+
+.prefmodal .mclose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: max(44px, calc(44px * var(--stage-inv, 1)));
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+}
+
+/*
+ * 批 MB8′（P713）：320 宽一屏放下七行 + 关闭按钮。
+ *
+ * 改前实测（320×640，dev server）：`.prefbox` 633 屏幕 px 高，但 `.prefbody` 只有
+ * 241 px 可视、内容 981 px（滚 1.26 屏），七个开关里四个点不到（`elementFromPoint`
+ * 落在 `.prefrow` 的说明字上）。
+ *
+ * 做法是任务书给的 A 案：**说明句视觉上收掉**（不是删掉）—— `.prefhint` 仍然在 DOM 里，
+ * 仍是 `aria-describedby` 的指向，读屏照样念；只是 320 这一档不再拿它占视觉高度。
+ * 连带把解释句小框与「操作一览」各压到 1/3 上下（两者本来就能各自滚）。
+ *
+ * 为什么阈值是 420：375×667 上不改也已经全部命中（b6 的改前读数 8/9 命中），
+ * 但 320 与 393（主流安卓宽）两档改前分别有 5 个和 2 个落点点不到；420 这一刀把
+ * 三档手机宽度收进同一套「名字 + 值一行、说明交给读屏」的排法，桌面上半宽窗不受影响。
+ */
+@media (max-width: 420px) {
+  #hud .prefmodal .prefbody .prefhint {
+    display: none;
+  }
+  #hud .prefmodal .prefrow {
+    padding: 2px 0;
+    gap: 4px;
+  }
+  #hud .prefmodal .prefnotewrap {
+    max-height: calc(8vh * var(--stage-inv, 1));
+  }
+  #hud .prefmodal .prefhelp {
+    max-height: calc(6vh * var(--stage-inv, 1));
+  }
+  #hud .prefmodal .preffoot {
+    padding: 4px 8px 6px;
+    line-height: 1.35;
+  }
+}
+
+/* ===== 批 MB10′（P788）：面板里的触摸地板 =====
+   病根：`.pickbtn` 在 CSS 里**根本没有规则**（普查 393 档 20.7×24.6 屏幕 px，全靠浏览器默认样式），
+   而 `.pbtn` / `.dpick` / `.qb` / `.chip` / `.spd` 只有内边距推算的高度（24.6–41）。
+   地板变量在 `hud.responsive.css` 里：`--tap-floor: max(44px, var(--tap-min))`，
+   竖屏舞台缩到 0.68 时 `--tap-min` 会算出 64.7 CSS px，正好还原成 44 屏幕像素。
+
+   这里**追加**而不是改原规则：同特异性、后写的赢，只覆盖尺寸与内边距，
+   原来的配色/布局一律不动。桌面（scale 1）也一并按 44 走 —— 比 WCAG 2.5.8 的 24 更严，
+   不做「两套数字」，免得以后又分叉。 */
+.pane .pickbtn,
+.pane .pbtn,
+.pane .dpick,
+.pane .qb,
+.pane .grades .mbtn,
+.pane button,
+.modalhd button,
+.prefbox button {
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+}
+
+.pane .pickbtn,
+.modalhd .mclose,
+.pane .macts .mact {
+  min-width: var(--tap-floor, max(44px, var(--tap-min)));
+}
+
+/* `.pickbtn` 之前没有任何样式（浏览器默认按钮），这里给它一套和 `.pbtn` 同族的壳 */
+.pickbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: var(--t-0);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--cream);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pickbtn:hover {
+  border-color: var(--gold);
+}
+
+.pickbtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pickbtn.ghost {
+  background: transparent;
+}
+
+/* `.qb`（份量档）是 span，不在 `.pane button` 里，单独补 */
+.pane .qb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+}
+
+/* ===== 批 MB15'（P843 / P844）：事件弹窗窄屏收口 =====
+   320 宽时 520px 的固定宽度会横向溢出；标题右侧还要给关闭叉让位，
+   否则长标题会钻到 × 底下。这里只收宽度与内边距，字号与地板一个没降。 */
+@media (max-width: 420px) {
+  .eventbox {
+    width: calc(100% - 16px);
+  }
+  .eventtitle {
+    padding-right: 54px;
+  }
+  .eventbody {
+    line-height: 1.7;
+  }
+}

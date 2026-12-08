@@ -168,7 +168,7 @@ a3aa7cd40a2eeb567f4705fd0b4bf6c997a8cc04325c2d4f3a15d659532eba71  game/src/ui/ar
 80d2c0699a2ae088a6e575bc4c32b817ca7a40fd9c0bf4e796f1e3dfebad0d69  game/src/ui/dev.ts
 62399e66704193efb796808f3a696d1daa8fd40a2739d9dd85374eafb6ac79e8  game/src/ui/guide.css
 53d4fee621ab0a0af3b8cf9227e0ec2ca2a9cd0694f2e630d45979bf7c806f1d  game/src/ui/guide.ts
-ce3c22025e1c05b22e76b0af1b5afa24dcddc34a5444ff463bf5d489d782952e  game/src/ui/hud.css
+78aece7ef6d8e54da5934a395b7617a7fe445cfd586281732d1e2db083ef367e  game/src/ui/hud.css
 d42a418c1c26db1a448ea72b083fe3fd23473460f6d87f0be9ad871243708055  game/src/ui/hud.responsive.css
 bd570394cc782723d655d4c07c2291b44f8d185f7616ba88e40d32c52fab587c  game/src/ui/hud.ts
 1bb324ca73cda7d80107730ce60e6c1d6ce1495272638f6679d51b5d5576f051  game/src/ui/icons.ts
@@ -202,5 +202,5 @@ bd33cadcdb8f3c5f46be9eb8769ce81589c5aca4d625555b3131e3376798a63a  game/tools/ser
 8a659f3bb160f943c54137bcbba793b9688216d6da311dac2a11239f1607a0d2  game/vite.config.ts
 393680b00f2ab37f714b24ea5564f29ad434440c329eee2149648d48d75c95a3  game/vitest.gen.config.ts
 33f3e793452eefa86feafecad5c5de31535f6ebc43f2582c1b805eacaa28a10d  game/vitest.probe.config.ts
-# HEAD df8edf91bc7de2b0ed310de1831f162f8026cdc9
+# HEAD c186849f0606da1e82dbcce830b711485ad8742e
 # slug mb16-2026-12-08

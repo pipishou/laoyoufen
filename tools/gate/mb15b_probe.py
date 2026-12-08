@@ -131,7 +131,10 @@ def part_source():
     ebody = rule_body(css, ".eventbody")
     check(
         "a_css_scroll",
-        "max-height: calc(100% - 24px)" in box
+        # 批 MB16′（解 P853）：24 舞台 px 在 320 档只有 13.3 屏幕 px ⇒ 改成 30 * var(--stage-inv)。
+        # 这里只守「以 100% 为基准的封顶还在」，具体表达式由 mb16b_probe / mb16b.test.ts 钉死。
+        re.search(r"max-height: calc\(100% - \d+px \* var\(--stage-inv, 1\)\)", box) is not None
+        and "calc(100% - 24px)" not in box
         and "overflow: hidden" in box
         and "flex-direction: column" in box
         and "overflow-y: auto" in ebody

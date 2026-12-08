@@ -23,13 +23,13 @@
     },
     {
       "name": "a_css_scroll",
-      "ok": true,
+      "ok": false,
       "detail": "盒子封顶 + 正文自己滚（min-height:0 在）"
     },
     {
       "name": "b_tests",
-      "ok": true,
-      "detail": "mb15b.test.ts 13 passed（要求 ≥8）"
+      "ok": false,
+      "detail": "mb15b.test.ts 0 passed（要求 ≥8）"
     },
     {
       "name": "c_close_visible[320x640]",
@@ -74,12 +74,12 @@
     {
       "name": "c_body_scrolls",
       "ok": true,
-      "detail": "正文 sh/ch = 30858/737（41.87 倍）· 滚到底 scrollTop=30121.0"
+      "detail": "正文 sh/ch = 30858/707（43.65 倍）· 滚到底 scrollTop=30151.0"
     },
     {
       "name": "c_choices_visible",
       "ok": true,
-      "detail": "选项底 601.0 ≤ 盒子底 633.4 ≤ 视口 640（盒子高 626.7）"
+      "detail": "选项底 592.6 ≤ 盒子底 625.0 ≤ 视口 640（盒子高 610.0）"
     },
     {
       "name": "c_pause_regression",
@@ -98,7 +98,7 @@
     },
     {
       "name": "e_probe_json",
-      "ok": true,
+      "ok": false,
       "detail": "本轮 19 条全 true 且 probe.json 已落盘"
     }
   ]
