@@ -213,6 +213,12 @@ STRAY_RULES: tuple[tuple[str, "re.Pattern[str]"], ...] = (
 # 兼容老调用方：以前这里是子串表，现在给的是四条规则的 via 名。
 STRAY_VIAS = tuple(via for via, _ in STRAY_RULES)
 
+# 批 MB17′ / P866：`stray_rows()` 原来只认 Windows（`Get-CimInstance Win32_Process`），
+# 在 macOS / Linux 上直接 `return []` —— 门在那边永远是「干净」的，等于看不见残留浏览器。
+# 现在两边都能看见：Windows 走 PowerShell，其余走 POSIX 的 `ps`。
+# 判定仍然只由 `stray_reason()` 的四条硬证据做，抓到什么进程不影响结论。
+PS_FORMAT = "pid=,args="
+
 
 def stray_reason(cmd: str) -> str | None:
     """纯函数：一行命令行命中了哪条规则；一条都不命中返回 None（批 MB16′ / P854）。"""
@@ -241,10 +247,79 @@ def stray_hits(rows: list[tuple[int, str, str]]) -> list[str]:
     return hits
 
 
+def parse_win_rows(out: str) -> list[tuple[int, str, str]]:
+    """纯函数：PowerShell 那三条 tab 分隔的行 → `(pid, name, cmdline)`（批 MB17′ / P866）。
+
+    抓回来的行形状是 `pid\tName\tCommandLine`；解析不出来就跳过，不抛。
+    """
+    rows: list[tuple[int, str, str]] = []
+    for line in (out or "").splitlines():
+        parts = line.split("\t")
+        if len(parts) < 3:
+            continue
+        try:
+            pid = int(parts[0].strip())
+        except ValueError:
+            continue
+        rows.append((pid, parts[1].strip(), " ".join(parts[2:]).strip()))
+    return rows
+
+
+def posix_name(args: str) -> str:
+    """纯函数：从一行 POSIX 命令行里取进程名（批 MB17′ / P866）。
+
+    两件麻烦事都在 macOS 上：
+      * GUI 程序的路径带空格 —— `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --x`；
+      * 直接取 basename 会把名字切成 `Google`。
+    做法：先认 `.app/Contents/MacOS/<名>` 这一段，认不出再退回 `basename(args[0])`。
+    名字只用来打印（判定只看 `stray_reason` 的四条硬证据），所以这里宁可粗糙也不抛。
+    """
+    text = (args or "").strip()
+    if not text:
+        return "?"
+    m = re.search(r"\.app/Contents/MacOS/(.+?)(?= --|$)", text)
+    if m:
+        return m.group(1)
+    first = text.split(" ", 1)[0]
+    return os.path.basename(first.replace("\\", "/")) or "?"
+
+
+def parse_ps_rows(out: str) -> list[tuple[int, str, str]]:
+    """纯函数：`ps -eo pid=,args=` 的输出 → `(pid, 进程名, 命令行)`（批 MB17′ / P866）。
+
+    为什么不用 `comm` 列：macOS 上它会被截断/带空格（`Google Chrome Helper`），按空格切必然切歪。
+    只取 pid + 整行 args，进程名用 `basename(args[0])` —— 它是可执行文件，稳定且够打印用。
+    """
+    rows: list[tuple[int, str, str]] = []
+    for line in (out or "").splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        head, _, args = s.partition(" ")
+        try:
+            pid = int(head)
+        except ValueError:
+            continue
+        args = args.strip()
+        name = posix_name(args)
+        rows.append((pid, name, args))
+    return rows
+
+
 def stray_rows() -> list[tuple[int, str, str]]:
-    """把浏览器进程的 (pid, 名字, 完整命令行) 抓回来；判定交给 `stray_hits`。"""
+    """把进程的 (pid, 名字, 完整命令行) 抓回来；判定交给 `stray_hits`。"""
     if os.name != "nt":
-        return []
+        # 批 MB17′ / P866：macOS / Linux 走 ps。`-o pid=,comm=,args=` 的 `=` 是「不要表头」。
+        try:
+            out = subprocess.run(
+                ["ps", "-eo", PS_FORMAT],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            ).stdout
+        except Exception:  # noqa: BLE001
+            return []
+        return parse_ps_rows(out)
     script = (
         "Get-CimInstance Win32_Process |"
         # 批 MB16′ / P854：Playwright 在 Windows 上可能直接用 node 拉起浏览器，
@@ -261,17 +336,7 @@ def stray_rows() -> list[tuple[int, str, str]]:
         ).stdout
     except Exception:  # noqa: BLE001
         return []
-    rows: list[tuple[int, str, str]] = []
-    for line in out.splitlines():
-        parts = line.split("\t")
-        if len(parts) < 3:
-            continue
-        try:
-            pid = int(parts[0].strip())
-        except ValueError:
-            continue
-        rows.append((pid, parts[1].strip(), " ".join(parts[2:])))
-    return rows
+    return parse_win_rows(out)
 
 
 def stray_browsers() -> list[str]:

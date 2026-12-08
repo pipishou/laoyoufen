@@ -1,0 +1,81 @@
+{
+ "ok": [
+  "a_ps_parsers",
+  "a_watch_states",
+  "a_watch_cli",
+  "a_watch_honest",
+  "a_delivered_pat",
+  "b_mb17_tests",
+  "c_watch_states_live",
+  "c_ps_parse_mac",
+  "c_stray_rows_real",
+  "c_cli_json",
+  "d_comm_regression",
+  "d_thresholds_used",
+  "d_delivered_false",
+  "e_econ_untouched"
+ ],
+ "fail": [],
+ "detail": {
+  "a_ps_parsers": "缺 无 · 旧 comm 赋值 无",
+  "a_watch_states": "缺 无",
+  "a_watch_cli": "缺 无",
+  "a_watch_honest": "命中 3/3（它**不**做什么、不自动杀进程、`git worktree remove --force`）",
+  "a_delivered_pat": "交付痕迹正则三条是否都在",
+  "b_mb17_tests": "mb17.test.ts 10 例 · rc=0",
+  "c_watch_states_live": "五态 {\"active\": \"active\", \"quiet\": \"quiet\", \"stalled\": \"stalled\", \"missing\": \"missing\", \"done\": \"done\"}",
+  "c_ps_parse_mac": "行数 4 · 首名 Google Chrome · via debug_pipe,debug_port,playwright_browsers",
+  "c_stray_rows_real": "本机 3 行 · 命中 0",
+  "c_cli_json": "rc=0 · state=active",
+  "d_comm_regression": "args → Google Chrome · comm → Google",
+  "d_thresholds_used": "默认 0s → active · 阈值 0 → stalled",
+  "d_delivered_false": "空话 → stalled（delivered=False）",
+  "e_econ_untouched": "queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35"
+ },
+ "read": {
+  "b_mb17": 10,
+  "c_states": {
+   "active": "active",
+   "quiet": "quiet",
+   "stalled": "stalled",
+   "missing": "missing",
+   "done": "done"
+  },
+  "c_ps": {
+   "rows": 4,
+   "first": "Google Chrome",
+   "vias": [
+    "debug_pipe",
+    "debug_port",
+    "playwright_browsers"
+   ]
+  },
+  "c_real": {
+   "rows": 3,
+   "hits": 0
+  },
+  "c_cli": {
+   "rc": 0,
+   "state": "active"
+  },
+  "d_comm": {
+   "args_name": "Google Chrome",
+   "comm_name": "Google"
+  },
+  "d_threshold": {
+   "default": "active",
+   "zero": "stalled"
+  },
+  "d_deliver": {
+   "state": "stalled",
+   "delivered": false
+  },
+  "econ": {
+   "queueMax": "12",
+   "patienceScale": "1.5",
+   "MARKET_CHANCE": "0.34",
+   "MARKET_CAP": "0.35"
+  }
+ },
+ "at": "2026-12-08T18:41:49"
+}
