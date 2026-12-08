@@ -209,3 +209,34 @@ export function resolveEvent(state: GameState, choiceIndex: number): string | nu
   }
   return choice.result;
 }
+
+/**
+ * 玩家点关闭叉 / 按 Esc：这次事件**不理会**（批 MB15′，解 P843）。
+ *
+ * 语义（主窗已拍板，别自己改）：关闭 = 作废 —— 不结算、不扣钱、不给好处，
+ * 只是这一件就这么过去了。所以：
+ *   - **不写** `lastFired`（没结算就不算打过这一件，冷却语义不动）；
+ *   - **不** `count += 1`（count 是「结算次数」）；
+ *   - **不** `seen.push`（seen 是「见过」，见没见是另一套语义，本批不碰）。
+ *
+ * 但 `pending` 必须清掉：`main.ts` 的 `onMinute` 与 `clock.ts` 的 `tickMinute`
+ * 都因为 `events.pending` 存在而停表（`dayflow.test.ts` 钉着这条），
+ * 只把弹窗 `hidden = true` 会让弹窗消失、时间也不动 —— 玩家被冻死。
+ *
+ * 返回是否真的处理了一件：没有 pending 时返回 false 且一个字段都不改，
+ * 与 `resolveEvent` 同一条规矩（重复点击 / 连按 Esc 不能弄坏存档）。
+ */
+export function dismissEvent(state: GameState): boolean {
+  const pending = state.events.pending;
+  if (!pending) return false;
+  const def = EVENTS_BY_ID.get(pending.id);
+  state.events.pending = null;
+  // 与 resolveEvent 的兜底一致：查不到 def 也要把 pending 清掉，否则时钟永远停着。
+  if (!def) return true;
+  const today = dayIndex(state.month, state.day);
+  state.events.log.unshift({ day: today, title: def.title, result: "没理会，街上的人散了" });
+  if (state.events.log.length > EVENT_LOG_LIMIT) {
+    state.events.log.length = EVENT_LOG_LIMIT;
+  }
+  return true;
+}

@@ -1,0 +1,105 @@
+{
+  "url": "http://localhost:4247/",
+  "checks": [
+    {
+      "name": "a_close_button",
+      "ok": true,
+      "detail": "叉在 .eventbox 第一层（eventtag 之前、choices 容器之外）且带 aria-label"
+    },
+    {
+      "name": "a_dismiss_fn",
+      "ok": true,
+      "detail": "dismissEvent 清 pending；不写 lastFired / count / seen"
+    },
+    {
+      "name": "a_note_text",
+      "ok": true,
+      "detail": "常驻说明：关闭＝不理会，这次的事就过去了（不结算）"
+    },
+    {
+      "name": "a_pause_kept",
+      "ok": true,
+      "detail": "停表那行还在（关闭必须清 pending 才能恢复时钟）"
+    },
+    {
+      "name": "a_css_scroll",
+      "ok": true,
+      "detail": "盒子封顶 + 正文自己滚（min-height:0 在）"
+    },
+    {
+      "name": "b_tests",
+      "ok": true,
+      "detail": "mb15b.test.ts 13 passed（要求 ≥8）"
+    },
+    {
+      "name": "c_close_visible[320x640]",
+      "ok": true,
+      "detail": "44.0×44.0 屏幕 px · 右下 (310.6,233.7) · 视口 320×640"
+    },
+    {
+      "name": "c_close_works[320x640]",
+      "ok": true,
+      "detail": "pending rival_shop → None · 弹窗 hidden=True"
+    },
+    {
+      "name": "c_no_side_effect[320x640]",
+      "ok": true,
+      "detail": "现金 15000→15000 · 声望 3→3 · 结算次数 0→0"
+    },
+    {
+      "name": "c_log_written[320x640]",
+      "ok": true,
+      "detail": "日志 0→1 条 · 首条「没理会，街上的人散了」"
+    },
+    {
+      "name": "c_close_visible[375x667]",
+      "ok": true,
+      "detail": "44.0×44.0 屏幕 px · 右下 (363.9,246.5) · 视口 375×667"
+    },
+    {
+      "name": "c_close_works[375x667]",
+      "ok": true,
+      "detail": "pending rival_shop → None · 弹窗 hidden=True"
+    },
+    {
+      "name": "c_no_side_effect[375x667]",
+      "ok": true,
+      "detail": "现金 15000→15000 · 声望 3→3 · 结算次数 0→0"
+    },
+    {
+      "name": "c_log_written[375x667]",
+      "ok": true,
+      "detail": "日志 0→1 条 · 首条「没理会，街上的人散了」"
+    },
+    {
+      "name": "c_body_scrolls",
+      "ok": true,
+      "detail": "正文 sh/ch = 30858/737（41.87 倍）· 滚到底 scrollTop=30121.0"
+    },
+    {
+      "name": "c_choices_visible",
+      "ok": true,
+      "detail": "选项底 601.0 ≤ 盒子底 633.4 ≤ 视口 640（盒子高 626.7）"
+    },
+    {
+      "name": "c_pause_regression",
+      "ok": true,
+      "detail": "弹窗挂着 1.5 s：分钟 1 → 1（不动才对）"
+    },
+    {
+      "name": "c_esc_closes",
+      "ok": true,
+      "detail": "Esc 后 pending=None · hidden=True"
+    },
+    {
+      "name": "d_hidden_only_freezes",
+      "ok": true,
+      "detail": "只 hidden：分钟 0→0（停住）、pending 仍是 rival_shop；改走 dismissEvent 后 0→1"
+    },
+    {
+      "name": "e_probe_json",
+      "ok": true,
+      "detail": "本轮 19 条全 true 且 probe.json 已落盘"
+    }
+  ]
+}

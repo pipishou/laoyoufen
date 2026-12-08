@@ -102,6 +102,8 @@ export interface HudOptions {
   getSpeed?: () => number;
   /** 事件弹窗里选了第几个选项 */
   onEventChoice?: (index: number) => void;
+  /** 事件弹窗被关掉（关闭叉 / Esc）：这次事件不理会，不结算（批 MB15′，解 P843） */
+  onEventDismiss?: () => void;
   /** 点顶栏音乐按钮 */
   onToggleAudio?: () => void;
   /** 当前是否静音 */
@@ -292,13 +294,18 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const evtWrap = document.createElement("div");
   evtWrap.className = "modal eventmodal";
   evtWrap.hidden = true;
+  // 关闭叉与底部说明是批 MB15′（解 P843）加的：过去只有「选一项」一条路，
+  // 玩家不想管这件事就只能随便点一个、白掏钱。关闭 = 不理会（不结算），
+  // 语义落在 sim/events.ts 的 dismissEvent 上 —— 只把弹窗藏起来会把时钟冻住。
   evtWrap.innerHTML = `
     <div class="eventbox card">
+      <button type="button" class="eventclose" data-evt-close aria-label="不理会这次的事，关闭弹窗">×</button>
       <div class="eventtag">今日突发</div>
       <div class="eventtitle" data-evt-title></div>
       <div class="eventbody" data-evt-body></div>
       <div class="evtsrc" data-evt-src>街上听来的</div>
       <div class="eventchoices" data-evt-choices></div>
+      <div class="evtnote">关闭＝不理会，这次的事就过去了（不结算）</div>
     </div>`;
   root.appendChild(evtWrap);
 
@@ -416,6 +423,23 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     if (!btn) return;
     const index = Number(btn.dataset.evtChoice);
     if (Number.isFinite(index)) opts.onEventChoice?.(index);
+  });
+
+  // 关闭叉（批 MB15′，解 P843）：挂在整个弹窗上而不是选项容器里 ——
+  // 叉是 `.eventbox` 的第一层，不在 `data-evt-choices` 内。
+  evtWrap.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest<HTMLElement>("[data-evt-close]")) return;
+    opts.onEventDismiss?.();
+  });
+
+  // Esc 也能关（键盘路径）。只在事件弹窗**真的显示着**时接管，
+  // 别抢设置弹窗/面板的 Esc（它们各自有处理）。`isConnected` 防的是
+  // 测试里 mountHud 多次挂载后旧实例的监听器还在（同一个 window）。
+  window.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (evtWrap.hidden || !evtWrap.isConnected) return;
+    e.preventDefault();
+    opts.onEventDismiss?.();
   });
 
   let lastEventKey = "";
