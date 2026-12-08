@@ -80,4 +80,4 @@ C 运行时 10（`c_close_visible[320x640]`/`[375x667]`、`c_close_works`×2、`
 
 - 未跑（按禁令）：`build` / `eye_gate` / `ai_gate` / `playthrough_gate` / `framediff_probe` / `deploy` / `probe:standin`。
 - 端口：只用 **4247**（dev server，本批无 `game/dist` 不能 `vite preview`）；起停一次，跑完 kill。
-- commit：见本文件末行（`batch/event-close`，**未 push**）。
+- commit：**`e1a10b3`**（`feat(ui): batch MB15' - event modal close (P843) and scrollable body (P844)`），分支 `batch/event-close`，**未 push**；本文件回填 hash 的补提交见 `git log --oneline -1`。
