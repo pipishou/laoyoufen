@@ -106,8 +106,8 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `audit_pixel.py` | 14 文件 `sechd 62 / icon( 58 / data-act 50` |
 | **四种子（`probe:standin`）** | 144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065（逐位不变） |
 | 构建 | `dist/assets/index-BgHrgxN9.js` **1,806,568 B** + `index-B8633kYB.css` **82,974 B** + `sw.js` 4,477 B · `[stamp-sw] build id = 0780ef9169`（与上一批逐字节相同） |
-| 站级门（部署后） | `site_gate.py` **（部署后回填）** |
-| 线上逐字节（部署后） | 四文件与本地 `dist` SHA256 全 SAME：`assets/index-BgHrgxN9.js` 1,806,568 B / `（部署后回填）` · `assets/index-B8633kYB.css` 82,974 B / `（部署后回填）` · `sw.js` 4,477 B / `（部署后回填）` · `manifest.json` 991 B / `02DDD0642AA53DD8`；部署 `md5 = （部署后回填）` · `chunks = （部署后回填）` · `[5/5] verify` → `ok 线上产物版本 assets/index-BgHrgxN9.js` |
+| 站级门（部署后） | `site_gate.py` **28 / 28** |
+| 线上逐字节（部署后） | 四文件与本地 `dist` SHA256 全 SAME：`assets/index-BgHrgxN9.js` 1,806,568 B / `F18A14B1857A57D4` · `assets/index-B8633kYB.css` 82,974 B / `FF95C04EBDE22E3C` · `sw.js` 4,477 B / `8C9E468AEA6A1407` · `manifest.json` 991 B / `02DDD0642AA53DD8`；部署 `md5 = e24064146aca3a990536c038d4730a32` · `chunks = 432` · `[5/5] verify` → `ok 线上产物版本 assets/index-BgHrgxN9.js` |
 
 ## 四、探针清单（每个都对应一个真判据）
 
