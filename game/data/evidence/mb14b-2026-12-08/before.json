@@ -1,0 +1,138 @@
+{
+ "375x667": {
+  "scoped": 3,
+  "doc": 24,
+  "rowsInside": 3,
+  "rows": [
+   {
+    "tag": "BUTTON",
+    "cls": "evtbtn",
+    "act": "",
+    "id": "35",
+    "w": 316.4,
+    "h": 44,
+    "text": "整坛收下¥-120 · 酸笋",
+    "inBox": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "evtbtn",
+    "act": "",
+    "id": "36",
+    "w": 316.4,
+    "h": 44,
+    "text": "要半坛¥-60 · 酸笋热潮",
+    "inBox": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "evtbtn",
+    "act": "",
+    "id": "37",
+    "w": 316.4,
+    "h": 44,
+    "text": "婉拒口碑 -0.05",
+    "inBox": true
+   }
+  ],
+  "outsideSample": [
+   "prefsbtn",
+   "audio",
+   "morebtn",
+   "pill live",
+   "chip",
+   "chip"
+  ],
+  "closeButtons": 0,
+  "scrollers": [],
+  "box": {
+   "w": 338.5,
+   "h": 330.2,
+   "top": 168.4,
+   "bottom": 498.6
+  },
+  "modal": {
+   "w": 375,
+   "h": 666.6,
+   "top": 0.2,
+   "bottom": 666.8
+  },
+  "boxScroll": {
+   "ch": 501,
+   "sh": 501
+  },
+  "vw": 375,
+  "vh": 667,
+  "stage": 1,
+  "used": "bamboo_press",
+  "shot": "game/data/evidence/mb14b-2026-12-08/before-375x667.png"
+ },
+ "320x640": {
+  "scoped": 3,
+  "doc": 23,
+  "rowsInside": 3,
+  "rows": [
+   {
+    "tag": "BUTTON",
+    "cls": "evtbtn",
+    "act": "",
+    "id": "35",
+    "w": 270,
+    "h": 44,
+    "text": "整坛收下¥-120 · 酸笋",
+    "inBox": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "evtbtn",
+    "act": "",
+    "id": "36",
+    "w": 270,
+    "h": 44,
+    "text": "要半坛¥-60 · 酸笋热潮",
+    "inBox": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "evtbtn",
+    "act": "",
+    "id": "37",
+    "w": 270,
+    "h": 44,
+    "text": "婉拒口碑 -0.05",
+    "inBox": true
+   }
+  ],
+  "outsideSample": [
+   "prefsbtn",
+   "audio",
+   "morebtn",
+   "pill live",
+   "chip",
+   "chip"
+  ],
+  "closeButtons": 0,
+  "scrollers": [],
+  "box": {
+   "w": 288.9,
+   "h": 322.4,
+   "top": 158.8,
+   "bottom": 481.2
+  },
+  "modal": {
+   "w": 320,
+   "h": 640.1,
+   "top": -0.0,
+   "bottom": 640
+  },
+  "boxScroll": {
+   "ch": 574,
+   "sh": 574
+  },
+  "vw": 320,
+  "vh": 640,
+  "stage": 1,
+  "used": "bamboo_press",
+  "shot": "game/data/evidence/mb14b-2026-12-08/before-320x640.png"
+ }
+}

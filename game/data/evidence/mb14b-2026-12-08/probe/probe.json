@@ -1,0 +1,129 @@
+{
+ "url": "http://localhost:4247/",
+ "checks": [
+  {
+   "name": "a_event_scope",
+   "ok": true,
+   "detail": "范围常量 + 生效路径都在（.eventmodal:not([hidden]) .eventbox）"
+  },
+  {
+   "name": "a_choices_selector",
+   "ok": true,
+   "detail": "选项按钮选择器在，且枚数按它数"
+  },
+  {
+   "name": "a_scroll_reset",
+   "ok": true,
+   "detail": "每个事件量之前都回到顶部（scrollTop = 0）"
+  },
+  {
+   "name": "a_two_numbers",
+   "ok": true,
+   "detail": "报告同时有 total / docWide / maxPerEvent 三个数，判别力字段 scopeShrank 在"
+  },
+  {
+   "name": "a_events_from_source",
+   "ok": true,
+   "detail": "事件 id 从 events.ts 读（32 条），死 id 无"
+  },
+  {
+   "name": "b_mb14b_tests",
+   "ok": true,
+   "detail": "tools/mb14b.test.ts 6 passed（门槛 6）"
+  },
+  {
+   "name": "c_events_375",
+   "ok": true,
+   "detail": "375 · total 71 枚 · 不达标 0 · 打开 32/32 个事件"
+  },
+  {
+   "name": "c_events_320",
+   "ok": true,
+   "detail": "320 · total 71 枚 · 不达标 0 · 打开 32/32 个事件"
+  },
+  {
+   "name": "c_events_stable",
+   "ok": true,
+   "detail": "两次连跑 total：71 / 71"
+  },
+  {
+   "name": "c_events_at_bottom",
+   "ok": true,
+   "detail": "三跑 atBottom 全 True、overflowMax 全 0（事件内容一屏放得下，不需要滚）"
+  },
+  {
+   "name": "c_no_close_x",
+   "ok": true,
+   "detail": "closeX 全 0 · 结论已写进报告：「事件弹窗里没有关闭叉：`.eventmodal` 模板里没有 `」· hud.ts 模板里没有 .mclose"
+  },
+  {
+   "name": "d_scope_breaks",
+   "ok": true,
+   "detail": "范围放开：total 71 → 807（旧口径把背后 HUD 一起算进来）；单事件 3 → 26"
+  },
+  {
+   "name": "d_floor_injected",
+   "ok": true,
+   "detail": "注入 min-height:0/height:14px ⇒ 不达标 3 枚（原 0）"
+  },
+  {
+   "name": "f_no_pageerror",
+   "ok": true,
+   "detail": "三跑页面错 0 条 []"
+  },
+  {
+   "name": "e_econ_untouched",
+   "ok": true,
+   "detail": "产品代码与事件表都没动（0 个改动文件）[]"
+  }
+ ],
+ "passed": 15,
+ "total": 15,
+ "runs": {
+  "375": {
+   "rc": 0,
+   "total": 71,
+   "bad": 0,
+   "docWide": 27,
+   "maxPerEvent": 3,
+   "closeX": 0,
+   "atBottom": true
+  },
+  "375b": {
+   "rc": 0,
+   "total": 71,
+   "bad": 0,
+   "docWide": 27,
+   "maxPerEvent": 3,
+   "closeX": 0,
+   "atBottom": true
+  },
+  "320": {
+   "rc": 0,
+   "total": 71,
+   "bad": 0,
+   "docWide": 26,
+   "maxPerEvent": 3,
+   "closeX": 0,
+   "atBottom": true
+  },
+  "wide": {
+   "rc": 0,
+   "total": 807,
+   "bad": 0,
+   "docWide": 26,
+   "maxPerEvent": 26,
+   "closeX": -1,
+   "atBottom": true
+  },
+  "flat": {
+   "rc": 2,
+   "total": 71,
+   "bad": 3,
+   "docWide": 26,
+   "maxPerEvent": 3,
+   "closeX": 0,
+   "atBottom": false
+  }
+ }
+}

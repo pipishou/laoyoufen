@@ -1,0 +1,310 @@
+{
+ "375x667": {
+  "bamboo_press": {
+   "choices": 3,
+   "clicks": 3,
+   "boxH": 330.2,
+   "boxTop": 168.4,
+   "boxBottom": 498.6,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "food_blogger": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 282.3,
+   "boxTop": 192.3,
+   "boxBottom": 474.7,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "school_meet": {
+   "choices": 3,
+   "clicks": 3,
+   "boxH": 310.4,
+   "boxTop": 178.3,
+   "boxBottom": 488.7,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "rice_price": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 255.7,
+   "boxTop": 205.6,
+   "boxBottom": 461.4,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "rival_shop": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 259.9,
+   "boxTop": 203.5,
+   "boxBottom": 463.5,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "regular_gift": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 255.7,
+   "boxTop": 205.6,
+   "boxBottom": 461.4,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "bamboo_shortage": {
+   "missing": true,
+   "opened": false
+  },
+  "street_repair": {
+   "missing": true,
+   "opened": false
+  },
+  "damp_floor": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 255.7,
+   "boxTop": 205.6,
+   "boxBottom": 461.4,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "inspect": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 255.7,
+   "boxTop": 205.6,
+   "boxBottom": 461.4,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "night_market": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 259.9,
+   "boxTop": 203.5,
+   "boxBottom": 463.5,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "old_classmate": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 255.7,
+   "boxTop": 205.6,
+   "boxBottom": 461.4,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "viral_video": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 255.7,
+   "boxTop": 205.6,
+   "boxBottom": 461.4,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  },
+  "landlord_repair": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 255.7,
+   "boxTop": 205.6,
+   "boxBottom": 461.4,
+   "modalH": 666.6,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 667,
+   "opened": true
+  }
+ },
+ "320x640": {
+  "bamboo_press": {
+   "choices": 3,
+   "clicks": 3,
+   "boxH": 322.4,
+   "boxTop": 158.8,
+   "boxBottom": 481.2,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "food_blogger": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 275,
+   "boxTop": 182.5,
+   "boxBottom": 457.5,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "school_meet": {
+   "choices": 3,
+   "clicks": 3,
+   "boxH": 300.6,
+   "boxTop": 169.7,
+   "boxBottom": 470.3,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "rice_price": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 275,
+   "boxTop": 182.5,
+   "boxBottom": 457.5,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "rival_shop": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 253.3,
+   "boxTop": 193.3,
+   "boxBottom": 446.7,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "regular_gift": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 253.3,
+   "boxTop": 193.3,
+   "boxBottom": 446.7,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "bamboo_shortage": {
+   "missing": true,
+   "opened": false
+  },
+  "street_repair": {
+   "missing": true,
+   "opened": false
+  },
+  "damp_floor": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 248.4,
+   "boxTop": 195.8,
+   "boxBottom": 444.2,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "inspect": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 248.4,
+   "boxTop": 195.8,
+   "boxBottom": 444.2,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "night_market": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 253.3,
+   "boxTop": 193.3,
+   "boxBottom": 446.7,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "old_classmate": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 275,
+   "boxTop": 182.5,
+   "boxBottom": 457.5,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "viral_video": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 275,
+   "boxTop": 182.5,
+   "boxBottom": 457.5,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  },
+  "landlord_repair": {
+   "choices": 2,
+   "clicks": 2,
+   "boxH": 248.4,
+   "boxTop": 195.8,
+   "boxBottom": 444.2,
+   "modalH": 640.1,
+   "overflowPx": 0,
+   "scrollers": [],
+   "vh": 640,
+   "opened": true
+  }
+ }
+}

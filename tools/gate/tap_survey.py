@@ -49,8 +49,29 @@ VIEWS = ("guide", "hud", "prefs", "shop", "recipe", "dayreport",
 # 批 MB13′（P818）：账本 / 图鉴 / 赛事三屏都在**同一个面板容器**里，靠页签切；
 # 事件弹窗是独立的一层（`.modal.eventmodal`），由 `state.events.pending` 驱动。
 PANE_VIEWS = ("ledger", "collection", "contest")
-EVENT_IDS = ("bamboo_press", "food_blogger", "school_meet", "rice_price",
-             "rival_shop", "regular_gift", "bamboo_shortage", "street_repair")
+
+# 批 MB14′（P828）：事件 id **从数据源读**，不再手写。
+# 手写那份只有 8 个，其中 `bamboo_shortage` / `street_repair` 在仓库里根本不存在
+# （`game/src/data/events.ts` 里没有这两个 id）——「事件屏只量了一个弹窗」这件事
+# 被两个死 id 掩盖了。事件表现在有 32 条，任何手写清单都会继续烂掉。
+EVENTS_SRC = os.path.join(ROOT, "game", "src", "data", "events.ts")
+
+
+def event_ids(path=EVENTS_SRC):
+    """从 `events.ts` 抠出全部事件 id（形如 `id: "bamboo_press",`）。"""
+    with io.open(path, encoding="utf-8") as f:
+        return tuple(re.findall(r'^\s*id:\s*"([a-z0-9_]+)"', f.read(), re.M))
+
+
+# 事件屏的**范围**：弹窗自己的内容框，不含弹窗背后的 HUD。
+# 旧版跟别的屏共用 document 全量采集 ⇒ 375 档「事件屏 24 枚」里有 21 枚是背后的 HUD，
+# 真正属于事件弹窗的只有 2–3 枚选项按钮（`[data-evt-choice]`）。
+EVENT_SCOPE = ".eventmodal:not([hidden]) .eventbox"
+EVENT_CHOICES = "[data-evt-choice]"          # 选项按钮（事件屏唯一一类可点元素）
+EVENT_STEPS = 24                             # 一步 0.85 个容器高，最多 24 步
+# 事件弹窗里**没有**关闭控件（`hud.ts` 的 `.eventmodal` 模板里没有 `.mclose`）；
+# 这里把它当成一条要报出来的事实，而不是假装置到了一条。
+EVENT_CLOSE_SEL = '[data-close], [data-evt-close], [data-prefs-close], .mclose, [aria-label*="关闭"]'
 
 # 批 MB12′（P809）：普查的**范围声明** + 一句能把它验掉的断言。
 # 本作没有 Shadow DOM、没有 iframe、没有跨域子文档，`document.querySelectorAll` 采的就是全部；
@@ -92,6 +113,80 @@ DAY_STATE = r"""
 }
 """
 
+# —— 事件屏专用（批 MB14′ / P828）——————————————————————————————
+# 1) 范围过滤：`COLLECT` 会给每个符合选择器的元素打 `data-tap-id`（DOM 序号），
+#    这里把**范围内**的 id 取出来，Python 侧按 id 过滤 —— 选择器本体仍然只有
+#    `tap_floor.COLLECT` 那一份，不复制第二份。
+EVENT_SCOPE_IDS = r"""
+(sel) => {
+  const root = document.querySelector(sel);
+  if (!root) return [];
+  return Array.from(root.querySelectorAll('[data-tap-id]')).map(el => el.getAttribute('data-tap-id'));
+}
+"""
+
+# 2) 弹窗自述：选项枚数、关闭控件枚数、同一时刻整篇文档的可点元素数（对照用）。
+EVENT_META = r"""
+([sel, closeSel]) => {
+  const root = document.querySelector(sel);
+  if (!root) return { choices: -1, closeX: -1, inScope: 0, docWide: -1 };
+  return {
+    choices: root.querySelectorAll('[data-evt-choice]').length,
+    closeX: root.querySelectorAll(closeSel).length,
+    inScope: root.querySelectorAll('[data-tap-id]').length,
+    docWide: document.querySelectorAll('[data-tap-id]').length,
+  };
+}
+"""
+
+# 3) 事件屏的滚动器：只认弹窗自己的那几层（`.eventbox` 没有 max-height/overflow 时
+#    它们都不滚，返回 null —— 那就说明「内容一屏放得下」，而不是「滚不动」）。
+EVENT_SCROLLER_JS = r"""
+(sel) => {
+  const root = document.querySelector(sel);
+  if (!root) return null;
+  const cands = [root].concat(Array.from(root.querySelectorAll('.eventbody, .eventchoices, .eventmodal')));
+  const box = cands.map(el => ({ el, r: el.getBoundingClientRect() }))
+    .filter(o => o.r.height > 40 && o.el.scrollHeight > o.el.clientHeight + 4)
+    .sort((a, b) => b.r.height - a.r.height)[0];
+  return box ? box.el : null;
+}
+"""
+
+EVENT_PUSH = r"""
+(sel) => {
+  const root = document.querySelector(sel);
+  if (!root) return null;
+  const cands = [root].concat(Array.from(root.querySelectorAll('.eventbody, .eventchoices, .eventmodal')));
+  const box = cands.map(el => ({ el, r: el.getBoundingClientRect() }))
+    .filter(o => o.r.height > 40 && o.el.scrollHeight > o.el.clientHeight + 4)
+    .sort((a, b) => b.r.height - a.r.height)[0];
+  if (!box) return null;
+  const el = box.el;
+  const step = Math.max(120, Math.round(0.85 * el.clientHeight));
+  el.scrollTop = Math.min(el.scrollHeight - el.clientHeight, el.scrollTop + step);
+  return el.scrollTop;
+}
+"""
+
+EVENT_STATUS = r"""
+(sel) => {
+  const root = document.querySelector(sel);
+  if (!root) return null;
+  const cands = [root].concat(Array.from(root.querySelectorAll('.eventbody, .eventchoices, .eventmodal')));
+  const box = cands.map(el => ({ el, r: el.getBoundingClientRect() }))
+    .filter(o => o.r.height > 40 && o.el.scrollHeight > o.el.clientHeight + 4)
+    .sort((a, b) => b.r.height - a.r.height)[0];
+  if (!box) return { scroller: null, overflow: 0, top: 0, atBottom: true };
+  const el = box.el;
+  const overflow = el.scrollHeight - el.clientHeight;
+  return { scroller: (el.className || '').toString().trim().split(/\s+/)[0] || el.tagName.toLowerCase(),
+           overflow: overflow,
+           top: Math.round(el.scrollTop),
+           atBottom: el.scrollTop + el.clientHeight >= el.scrollHeight - 2 };
+}
+"""
+
 
 def open_app(pg, skip_guide=True):
     """开张流程全部走 DOM 点击（WebKit / 固定层下 Playwright 的命中测试会超时）。"""
@@ -112,12 +207,13 @@ def open_shop(pg):
     pg.evaluate("() => document.querySelector('.pill').click()")   # 开门营业（phase: prep → open）
     pg.wait_for_timeout(400)
 
-def open_event(pg):
+def open_event(pg, ids=None):
     """把事件弹窗真的打开：往 `state.events.pending` 里塞一个合法 id 再 refresh。
 
     事件本来就是随机抽的，普查不能等它自己来 —— 但也不能伪造 DOM：
     塞的是**真的 pending 结构**，走的是产品自己的 `renderEvent`。
     返回实际用上的 id（空字符串表示一个都没打开，那就是失败，调用方要报出来）。
+    批 MB14′（P828）：id 清单默认从 `events.ts` 读全量（32 条），不再手写八个。
     """
     js = """
     (ids) => {
@@ -131,7 +227,21 @@ def open_event(pg):
       return "";
     }
     """
-    return pg.evaluate(js, list(EVENT_IDS))
+    return pg.evaluate(js, list(ids or event_ids()))
+
+
+def open_event_one(pg, eid):
+    """只开指定那一个事件；打不开返回 False（不静默跳过，调用方要记下来）。"""
+    js = """
+    (id) => {
+      const s = window.__laoyou.state;
+      s.events.pending = { id, absDay: s.day };
+      window.__laoyou.refresh();
+      const wrap = document.querySelector('.eventmodal');
+      return !!(wrap && !wrap.hidden);
+    }
+    """
+    return bool(pg.evaluate(js, eid))
 
 
 def close_event(pg):
@@ -148,29 +258,129 @@ def scope_bad_of(report):
             if (d.get("scope") or {}).get("iframes") or (d.get("scope") or {}).get("shadowHosts")]
 
 
-def sweep(pg, steps=8):
-    """先回到顶部，然后边滚边采。返回去重后的行。"""
+def sweep(pg, steps=8, scope=None, pusher=None):
+    """先回到顶部，然后边滚边采。返回去重前的行。
+
+    `scope` 给了就只留**范围内**的行（批 MB14′ / P828）：
+    选择器仍是 `tap_floor.COLLECT` 那一份，范围靠 `data-tap-id` 过滤，
+    所以「地板的采集口径」和「这一屏量什么」是两件事，互不复制。
+    `pusher` 是滚动用的 JS（默认 `tap_floor.SCROLLER`；事件屏传 `EVENT_PUSH`）。
+    """
     pg.evaluate(TOP)
     pg.wait_for_timeout(120)
     rows = pg.evaluate(COLLECT)
+    push = pusher or SCROLLER
     for _ in range(steps):
-        if pg.evaluate(SCROLLER) is None:
+        moved = pg.evaluate(push, scope) if pusher else pg.evaluate(push)
+        if moved is None:
             break
         pg.wait_for_timeout(160)
         rows += pg.evaluate(COLLECT)
     pg.evaluate(TOP)
     pg.wait_for_timeout(100)
+    if scope:
+        keep = set(pg.evaluate(EVENT_SCOPE_IDS, scope) or [])
+        rows = [r for r in rows if r.get("id") in keep]
     return rows
 
 
-def measure(pg, name, steps, shot=None):
-    rows = sweep(pg, steps)
+def measure(pg, name, steps, shot=None, scope=None, pusher=None, extra=None):
+    rows = sweep(pg, steps, scope=scope, pusher=pusher)
     if shot:
         pg.screenshot(path=shot)
     # 批 MB12′（P810）：`total` 是**元素**数，不是**采集次数**。
     # 滚动会把同一枚按钮采很多次，用 len(rows) 当枚数会让同一档两次读数差 1–2。
     uniq = dedupe(rows)
-    return {"view": name, "total": len(uniq), "raw": len(rows), "rows": rows}
+    rep = {"view": name, "total": len(uniq), "raw": len(rows), "rows": rows}
+    if scope:
+        rep["scope"] = scope
+    if extra:
+        rep.update(extra)
+    return rep
+
+
+def event_scope():
+    """当前生效的事件屏范围选择器。
+
+    `none` / `document` / 空串表示**不设范围**（回到旧口径，整篇文档都算）——
+    只给判别力用：范围一放开，`total` 应该立刻涨到 `docWide` 那个量级。
+    """
+    return None if EVENT_SCOPE in ("", "none", "document") else EVENT_SCOPE
+
+
+def measure_events(pg, shot=None):
+    """事件屏（批 MB14′ / P828）：**每一个**事件都打开量一遍，范围收在 `.eventbox`。
+
+    旧版有两个毛病：
+    1. 只开一个事件、滚 3 步 —— 事件表 32 条，等于没量；
+    2. 跟别的屏共用 document 全量采集 —— 375 档「事件屏 24 枚」里 21 枚是弹窗背后的 HUD。
+
+    现在每一档的量法：逐事件打开 → `scrollTop = 0` → 范围内采集（滚到 `atBottom`）
+    → 点第一个选项关掉。`total` 是**各事件范围内可点元素之和**，
+    同时把「范围 vs 整篇文档」两个数并排报出来，随时能看出范围有没有被放开。
+    """
+    events = []
+    rows_all = []
+    doc_wide = 0
+    close_x = -1
+    scope = event_scope()
+    for eid in event_ids():
+        if not open_event_one(pg, eid):
+            events.append({"id": eid, "opened": False})
+            continue
+        pg.wait_for_timeout(320)
+        pg.evaluate(TOP)
+        pg.wait_for_timeout(80)
+        meta = pg.evaluate(EVENT_META, [EVENT_SCOPE, EVENT_CLOSE_SEL]) or {}
+        rep = measure(pg, "events", EVENT_STEPS, None, scope=scope, pusher=EVENT_PUSH)
+        status = pg.evaluate(EVENT_STATUS, EVENT_SCOPE) or {}
+        close_x = max(close_x, meta.get("closeX", -1))
+        wide = pg.evaluate(COLLECT)
+        doc_wide = max(doc_wide, len(dedupe(wide)))
+        events.append({
+            "id": eid,
+            "opened": True,
+            "choices": meta.get("choices", -1),
+            "total": rep["total"],
+            "raw": rep["raw"],
+            "overflow": status.get("overflow", 0),
+            "scroller": status.get("scroller"),
+            "atBottom": bool(status.get("atBottom", True)),
+        })
+        rows_all += rep["rows"]
+        close_event(pg)
+        pg.wait_for_timeout(220)
+    opened = [e for e in events if e.get("opened")]
+    total = sum(e.get("total", 0) for e in opened)
+    rep = {
+        "view": "events",
+        "total": total,
+        "raw": sum(e.get("raw", 0) for e in opened),
+        "rows": rows_all,
+        "scope": scope or "(不设范围：整篇文档)",
+        "events": events,
+        "eventCount": len(events),
+        "eventsOpened": len(opened),
+        "choices": sum(e.get("choices", 0) for e in opened),
+        "closeX": close_x,
+        "noCloseButton": close_x == 0,
+        "noCloseNote": ("事件弹窗里没有关闭叉：`.eventmodal` 模板里没有 `.mclose`，"
+                        "只能选一项结算" if close_x == 0 else ""),
+        "atBottom": all(e.get("atBottom", True) for e in opened) if opened else False,
+        "overflowMax": max([e.get("overflow", 0) for e in opened] or [0]),
+        "scroller": next((e.get("scroller") for e in opened if e.get("scroller")), None),
+        "docWide": doc_wide,
+        "docWideNote": "同一时刻把范围放开到整篇文档会采到这么多枚（含弹窗背后的 HUD）",
+    }
+    # 范围内每一枚可点元素都应该是选项按钮（`total == choices` 逐事件成立）；
+    # 而且**单个事件**的枚数必须远小于「整篇文档」那一档 —— 后者是范围被放开的证据。
+    max_per_event = max([e.get("total", 0) for e in opened] or [0])
+    rep["maxPerEvent"] = max_per_event
+    rep["choicesMatch"] = all(e.get("total") == e.get("choices") for e in opened)
+    rep["scopeShrank"] = 0 < max_per_event < doc_wide
+    if shot:
+        pg.screenshot(path=shot)
+    return rep
 
 
 def run_viewport(browser, w, h, touch, steps, views, no_speed, inject, shots_dir=None, tag=""):
@@ -235,13 +445,10 @@ def run_viewport(browser, w, h, touch, steps, views, no_speed, inject, shots_dir
         pg.wait_for_timeout(300)
 
         if "events" in views:
-            used = open_event(pg)
-            pg.wait_for_timeout(400)
-            out["views"]["events"] = measure(pg, "events", 3, shot_of("events"))
-            out["views"]["events"]["eventId"] = used
-            if used:
-                close_event(pg)
-            else:
+            # 批 MB14′（P828）：事件屏改成**逐事件**打开、范围收在 `.eventbox`。
+            # 旧写法只开一个事件、滚 3 步、用 document 全量采集 ⇒ 量到的是 HUD。
+            out["views"]["events"] = measure_events(pg, shot_of("events"))
+            if out["views"]["events"]["eventsOpened"] == 0:
                 out["views"]["events"]["failed"] = "一个事件都没打开"
 
         if "dayreport" in views:
@@ -286,7 +493,7 @@ def run_viewport(browser, w, h, touch, steps, views, no_speed, inject, shots_dir
 
 
 def main():
-    global URL
+    global URL, EVENT_SCOPE
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4246/")
     ap.add_argument("--slug", default="mb11-2026-12-07", help="证据目录名（game/data/evidence/<slug>）")
@@ -297,12 +504,15 @@ def main():
     ap.add_argument("--viewport", default="all", help="逗号分隔的 tag，或 all")
     ap.add_argument("--no-speed", action="store_true", help="故意不开门（dayreport 会退化成 synthetic）")
     ap.add_argument("--inject", default="", help="开页后注入一段 CSS（判别力用）")
+    ap.add_argument("--event-scope", default=EVENT_SCOPE,
+                    help="判别力用：换掉事件屏的范围（传 none 就回到整篇文档口径）；正常跑不要改")
     ap.add_argument("--dump-rows", action="store_true",
                     help="调试用：把去重后的行原样落盘（P810 比对两次采样差异）")
     ap.add_argument("--shots", action="store_true",
                     help="每个视图落一张截图（P808）：<out-dir>/shots/<viewport>-<view>.png")
     args = ap.parse_args()
     URL = args.url
+    EVENT_SCOPE = args.event_scope
 
     views = list(VIEWS) if args.views == "all" else [v.strip() for v in args.views.split(",") if v.strip()]
     bad_views = [v for v in views if v not in VIEWS]
