@@ -72,7 +72,7 @@
 
 ## ⑧ commit
 
-- `COMMIT_PLACEHOLDER`（分支 `batch/gate-preflight`，**未 push**）
+- `4f47722`（分支 `batch/gate-preflight`，**未 push**）
 
 ## ⑨ 我踩的坑
 
