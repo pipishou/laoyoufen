@@ -105,8 +105,8 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `audit_pixel.py` | 14 文件 `sechd 62 / icon( 58 / data-act 50` |
 | **四种子（`probe:standin`）** | **逐位不变**：144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065 |
 | 构建 | `dist/assets/index-CsfFH2j6.js` **1,806,568 B**（gzip 548.66）+ `index-CmQFwPui.css` **82,953 B**（gzip 16.09）+ `sw.js` 4,477 B · `[stamp-sw] build id = b8c8a8d912` |
-| 站级门（部署后） | `site_gate.py` **?** |
-| 线上逐字节（部署后） | ? |
+| 站级门（部署后） | `site_gate.py` **28 / 28 true**（资产 1,806,568 B · `immutable` · `sw.js` 4,477 B · `no-cache` · 证书免 `-k` 200） |
+| 线上逐字节（部署后） | 四文件与本地 `dist` SHA256 全 SAME：`assets/index-CsfFH2j6.js` 1,806,568 B / `F18A14B1857A57D4` · `assets/index-CmQFwPui.css` 82,953 B / `F4DE6BB6D9C6905D` · `sw.js` 4,477 B / `C213BDE2E54C2635` · `manifest.json` 991 B / `02DDD0642AA53DD8`；部署 `md5 = bea5658a165679938bb2ce8acf8144d4` · `chunks = 432` · `[5/5] verify` → `ok 线上产物版本 assets/index-CsfFH2j6.js` |
 
 ## 四、探针清单（每个都对应一个真判据）
 
