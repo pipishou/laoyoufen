@@ -764,6 +764,23 @@ def state_redness(report: dict) -> dict:
     return out
 
 
+def unique_prev_dir() -> Path:
+    """这一轮要备份到哪个目录（批 MB21′，解 P897）。
+
+    **病根**：名字带的是秒级时间戳，一批里连着重存两次（本仓批 MB20′ 真发生）
+    会算出同一个名字 —— 第二次就落进同一个目录，第一份旧基准被覆盖；
+    `--only setup` 再存一次也照样撞。备份是「老基准唯一的一份」，名字必须唯一。
+
+    做法：撞名就加 `-2` / `-3`……；**不删任何旧备份**（要清理由人决定）。
+    """
+    base = "baseline.prev." + datetime.now().strftime("%Y%m%d%H%M%S")
+    out = EVIDENCE / base
+    n = 1
+    while out.exists():
+        n += 1
+        out = EVIDENCE / (base + "-%d" % n)
+    return out
+
 def stale_states(now: dict, prev: dict) -> list:
     """连续两次都「所有视口全红」的状态 —— 基准可能该重存了（P442）。
 
@@ -879,7 +896,7 @@ def main() -> int:
                 old_owner = json.loads((BASELINE / "owner.json").read_text(encoding="utf-8"))
             except Exception:  # noqa: BLE001 —— 老基准没有 owner.json 是常态
                 old_owner = {}
-            prev = EVIDENCE / ("baseline.prev." + datetime.now().strftime("%Y%m%d%H%M%S"))
+            prev = unique_prev_dir()
             # 批 DA′（新记 P628）：`--only setup --save-baseline` 以前会把 BASELINE 整套 mv 走、
             # 再只写回 setup 一个状态 —— 其余五份基准当场消失（实测：目录里只剩 setup/ 与
             # owner.json）。重存是「不可挽回」的一步，误传一个 --only 就丢五份，这个口子必须堵。
@@ -892,6 +909,9 @@ def main() -> int:
             who = old_owner.get("cwd") or "（没写 owner.json 的旧基准）"
             action = "已备份（只覆盖本次挑中的状态）" if subset else "已挪走"
             print(f"[framediff] 旧基准{action} → {prev.name}")
+            # 累积而不覆盖（P897）：把这一轮之前的备份数报出来，玩家/开发者一眼看得出没丢东西
+            kept = sorted(p.name for p in EVIDENCE.glob("baseline.prev.*") if p.is_dir())
+            print(f"[framediff]   现存旧基准备份 {len(kept)} 份：{kept[-1]}（最新）")
             print(f"[framediff]   上一份是 {who} 在 {old_owner.get('at', '?')} 存的；要退回去：")
             print(f"[framediff]   rm -rf {BASELINE} && mv {prev} {BASELINE}")
         BASELINE.mkdir(parents=True, exist_ok=True)

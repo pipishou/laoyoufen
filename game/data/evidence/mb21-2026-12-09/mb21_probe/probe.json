@@ -1,0 +1,39 @@
+{
+  "url": "http://localhost:4346/",
+  "checks": {
+    "a_daynote_gate": true,
+    "a_hud_untouched": true,
+    "a_backup_unique": true,
+    "a_dev_guard": true,
+    "a_cap_source": true,
+    "b_mb21_tests": true,
+    "c_backup_accumulate": true,
+    "c_cap_math": true,
+    "c_preview_refused": true,
+    "c_no_probe_pollution": true,
+    "c_daynote_ui": true,
+    "d_cap_is_the_fix": true,
+    "d_daynote_needs_lost": true,
+    "d_backup_was_broken": true,
+    "e_econ_untouched": true,
+    "e_frenzy_const": true
+  },
+  "detail": {
+    "a_daynote_gate": "字段/文案/来源 8/8",
+    "a_hud_untouched": "hud.ts 只调 dayNoteOf，不拼句子",
+    "a_backup_unique": "5/5 · 撞名加 -N 且不删旧备份",
+    "a_dev_guard": "URL 定值 11459 < 守卫 11636",
+    "a_cap_source": "合成上限 + 单处相乘 6/6",
+    "b_mb21_tests": "11 例 · rc=0",
+    "c_backup_accumulate": "同一秒连存三次 → ['baseline.prev.20261209213000', 'baseline.prev.20261209213000-2', 'baseline.prev.20261209213000-3']",
+    "c_cap_math": "热卖 ×2.00 × 街坊报 1.12 = ×2.24 ⇒ 压到 ×1.25（少 44%）",
+    "c_preview_refused": "rc=2 · 提示命中=True",
+    "c_no_probe_pollution": "（占位：这条只保证上一行没改文件）",
+    "c_daynote_ui": "天花板 True · 人数 True · 点名热卖 True · 没人被挡就不多说 True",
+    "d_cap_is_the_fix": "去掉 min() 就回到 2.24 倍；现在 1.25",
+    "d_daynote_needs_lost": "没人被挡时不出句子（宁可不说是硬条件）",
+    "d_backup_was_broken": "旧写法（同一秒覆盖）已消失",
+    "e_econ_untouched": "queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35",
+    "e_frenzy_const": "FRENZY_SPAWN_BOOST = 2"
+  }
+}

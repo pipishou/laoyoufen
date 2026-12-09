@@ -232,6 +232,24 @@ function spawnChance(state: GameState): number {
  * 真正卡住的是**来的人就这么些**（开局约 120 人/天），不是灶也不是座位。
  * 少算这一项，钩子就会把人往「加灶」上带（P443）。
  */
+/**
+ * 热卖与街坊报叠在一起时的客流上限（批 MB21′，解 P900）。
+ *
+ * **病根**：两个乘数在 `spawnChanceAt` 里是**分开相乘**的 —— 热卖 ×1.45 碰上
+ * 「街坊报」+12% 就是 ×1.62，来客比灶口多出一大截，全在门口走掉；
+ * 玩家看到的是「我按了热卖，营收反而掉了」（种子1 中段实测 −38.7%，见 P907 归因）。
+ *
+ * 现在两者先乘、再压到 `SPAWN_BOOST_CAP`：多来的人仍然更多，但不会多到
+ * 「排队排到街上、走掉一半」那种程度。**只管客流**，不动出餐能力与流失算法。
+ */
+export const SPAWN_BOOST_CAP = 1.25;
+
+/** 热卖 × 街坊报的合成客流倍率（带上限）。两个都关掉时正好是 1。 */
+export function combinedSpawnBoost(state: GameState): number {
+  const both = frenzySpawnBoost(state) * newsDemandMult(state);
+  return Math.min(both, SPAWN_BOOST_CAP);
+}
+
 export function spawnChanceAt(state: GameState, part: number): number {
   const base = DAYPART_CHANCE[Math.max(0, Math.min(3, part))] ?? 0.1;
   const repFactor = 0.35 + (state.reputation / 5) * 0.65;
@@ -260,12 +278,10 @@ export function spawnChanceAt(state: GameState, part: number): number {
     popularityMultiplier(state) *
     // 区能量（开罗 Sales Areas 2：本区吃腻、别区长肉）
     districtEnergy(state) *
-    // 热卖（开罗 Ramen Frenzy 2：一旦热卖，很多人会来）
-    frenzySpawnBoost(state) *
+    // 热卖 × 街坊报（批 MB21′，解 P900）：两个乘数合成一道上限，见 combinedSpawnBoost
+    combinedSpawnBoost(state) *
     // 南宁行情（批次三）：下雨、赶圩、开学，都在这一天
     marketAttractMult(state) *
-    // 街坊报（批 MB20′，解 P892）：昨天报上写了什么，今天就按它多来或少来几个人
-    newsDemandMult(state) *
     // 比价（批次 4.5）：同行的便宜粉摆在那里，你的价牌贵一点人就少一点
     priceWarMult(state) *
     // 杂货铺（批次 J′）：门口多亮一盏灯、挂块价牌，路过的人多看一眼

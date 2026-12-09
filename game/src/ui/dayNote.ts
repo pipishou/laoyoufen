@@ -15,6 +15,8 @@ import { demandBlockedWords, stoveNotBindingWords } from "../data/bottleneck-wor
 import { EXPANSION_ORDER } from "../data/expansion";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
 import { capacityGain, capacityOf } from "../sim/bottleneck";
+import { frenzyActive } from "../sim/frenzy";
+import { newsDemandMult } from "../sim/news";
 import { expansionLevel, nextBuyableExpansion } from "../sim/expansion";
 import type { DayRecord, GameState } from "../sim/state";
 
@@ -153,6 +155,18 @@ export interface DayWaitHint {
   seatGain: number;
   /** 今天是不是「抬哪一件都卖不动」（`capacityGain().demandBlocked`） */
   demandBlocked: boolean;
+  /**
+   * 今天出餐能力顶到多少碗（`capacityOf().total`）—— 批 MB21′（解 P896）。
+   *
+   * 为什么要它：热卖与街坊报同时把门口的人推多时，产能没变、多来的全变成流失，
+   * 玩家只看到「今天更热闹、钱反而更少」，界面上找不到原因。这一行把天花板与卡口说出来。
+   * 老测试只传前四个字段，所以这一组是**可选**的：没有读数就不说 —— 宁可不说，也不说错。
+   */
+  total?: number;
+  /** 卡在哪道闸（`capacityOf().tight`） */
+  tight?: "stove" | "seats" | "cap" | "demand";
+  /** 今天把门口的人推多了的那几件事，如「热卖」「街坊报」（都没有就是空串） */
+  boost?: string;
 }
 
 /**
@@ -173,11 +187,27 @@ export interface DayWaitHint {
 export function waitHintOf(state: GameState): DayWaitHint {
   const cap = capacityOf(state);
   const gain = capacityGain(state);
+  /**
+   * 门口被推多了的那几件事（批 MB21′ / P896）。
+   *
+   * 只认「真在拉客流」的两个：热卖（`frenzySpawnBoost` > 1 ⇔ `frenzyActive`）
+   * 与街坊报（`newsDemandMult` ≠ 1）。行情、街面、家当这些**都不写进这一句** ——
+   * 它们每天都在、写进去等于每天都有一句废话。
+   */
+  const boost = [
+    frenzyActive(state) ? "热卖" : "",
+    newsDemandMult(state) > 1.001 ? "街坊报" : "",
+  ]
+    .filter(Boolean)
+    .join("和");
   return {
     stoveCeil: Math.round(cap.stove),
     seatCeil: Math.round(cap.seats),
     seatGain: gain.seat(1),
     demandBlocked: gain.demandBlocked,
+    total: Math.round(cap.total),
+    tight: cap.tight,
+    boost,
   };
 }
 
@@ -227,6 +257,35 @@ function giftClause(rep: DayRecord): string {
   return ` 熟客「${name}」回礼 ¥${yuan}${line}`;
 }
 
+/**
+ * 「今天产能顶到几碗、多来的人怎么走的」（批 MB21′，解 P896）。
+ *
+ * 病根是批 MB20′ 测出来的那一串数：新闻单开种子2 139,653 碗均营收、热卖单开 144,727，
+ * **两条一起只有 125,505** —— 门口更热闹、账更薄。原因是两个引擎都在拉人，
+ * 出餐能力一格没涨，多来的全在门口走掉；而打烊单原来只说「走了 N 位」，
+ * 不说「今天最多能出几碗、卡在哪」。玩家于是把「更热闹」读成「更倒霉」。
+ *
+ * 措辞分两种：主句已经说过「门口站满了没进来」时不再重复人数（`queueSpoken`），
+ * 只补天花板；没说时把人补上。**数字全部来自 `capacityOf()` 与 `DayRecord`**，不手写。
+ */
+const GATE_WORDS: Record<string, string> = {
+  stove: "灶",
+  seats: "座位",
+  cap: "案台",
+  demand: "街上的人就这么多",
+};
+
+function crowdClause(rep: DayRecord, wait: DayWaitHint | null, queueSpoken: boolean): string {
+  const q = rep.lostQueue ?? 0;
+  if (!wait || wait.total == null || q <= 0) return "";
+  const gate = GATE_WORDS[wait.tight ?? "cap"] ?? "出餐能力";
+  const who = wait.boost ? `今天${wait.boost}把门口的人推多了，` : "";
+  const head = ` ${who}出餐能力今天顶到 ${wait.total} 碗（卡在${gate}）`;
+  return queueSpoken
+    ? `${head}，上面那 ${q} 位就是这么走的。`
+    : `${head}，多来的 ${q} 位站在门口没进来。`;
+}
+
 export function dayNoteOf(
   rep: DayRecord,
   margin: number,
@@ -234,7 +293,10 @@ export function dayNoteOf(
   expand: DayExpandHint | null = null,
   wait: DayWaitHint | null = null,
 ): string {
-  return dayNoteBody(rep, margin, hint, expand, wait) + giftClause(rep);
+  const body = dayNoteBody(rep, margin, hint, expand, wait);
+  // 主句已经点过「门口站满了没进来」就别再说一遍人数（批 MB21′ / P896）
+  const queueSpoken = body.includes("门口站满了");
+  return body + crowdClause(rep, wait, queueSpoken) + giftClause(rep);
 }
 
 function dayNoteBody(

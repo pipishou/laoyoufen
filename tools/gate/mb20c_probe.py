@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import urllib.request
 
 from playwright.sync_api import sync_playwright
 
@@ -244,6 +245,32 @@ def runtime_checks(pg) -> None:
     ok("followup_queue_drained", g["pending"] != "fu_water_back", "队里没有旧条目后不再弹它（pending=%s）" % g["pending"])
 
 
+def needs_dev_server(url: str):
+    # 本机是 Python 3.9：str | None 这种写法会在 def 时炸，返回 None 表示「是 dev」。
+    """这个探针要的是 dev server 还是 preview（批 MB21′，解 P898）。
+
+    本文件 `import` 的是 `"/src/sim/customer.ts"` 这种**源码路径**：vite dev 会把它
+    编译成模块，`vite preview` 只发 `dist/`，那边根本没有 `/src` —— 以前 preview 下
+    是「空跑」（页面起来了、模块 404、判据全绿或全红都说不清）。
+
+    现在开跑前先探一下：`/src/sim/customer.ts` 取不到就直说「这个探针要 dev」并退出。
+    """
+    probe = url.rstrip("/") + "/src/sim/customer.ts"
+    try:
+        with urllib.request.urlopen(probe, timeout=8) as r:
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            body = r.read(200).decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001 —— 连不上/404 都算「没有 /src」
+        return probe
+    # 认 Content-Type，不认正文：dev 把 TS 编译成 JS，发的是 text/javascript；
+    # preview 里 `/src/**` 要么 404，要么被 SPA 回落成 index.html（text/html）。
+    # 第一版查正文里有没有 "export"/"function" —— index.html 里也有 module 字样，误判过一次。
+    if "javascript" not in ctype:
+        return probe
+    if "export" not in body:
+        return probe
+    return None
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="")
@@ -252,6 +279,13 @@ def main() -> int:
     URL = args.url or pw_url()
     print("URL =", URL)
 
+    # 批 MB21′（解 P898）：本文件 import 的是源码路径 `/src/...`，只有 vite dev 会编译；
+    # preview 下是「空跑」—— 页面起来了、模块 404，判据绿红都说不清。开跑先探一次。
+    miss = needs_dev_server(URL)
+    if miss is not None:
+        print(f"[mb20c] 这个探针要 dev server（vite），preview 没有 /src：取不到 {miss}")
+        print("[mb20c] 起一个：npx vite --port 4250 --strictPort（在 game/ 下），再指 --url http://localhost:4250/")
+        return 2
     source_checks()
 
     with sync_playwright() as pw:

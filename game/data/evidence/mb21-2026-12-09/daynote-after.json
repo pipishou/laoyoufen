@@ -1,0 +1,9 @@
+{
+  "text": "今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。 今天热卖把门口的人推多了，出餐能力今天顶到 65 碗（卡在座位），多来的 37 位站在门口没进来。",
+  "clean": "今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。",
+  "has_ceil": true,
+  "has_lost": true,
+  "has_boost": true,
+  "quieter": true,
+  "shot": "game/data/evidence/mb21-2026-12-09/daynote-gate-after-375x667.png"
+}
