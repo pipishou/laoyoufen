@@ -1,0 +1,325 @@
+[
+  {
+    "vw": 667,
+    "vh": 375,
+    "scale": "0.3346",
+    "bodyPadB": "118px",
+    "dock": {
+      "x": 0,
+      "y": 257,
+      "w": 667,
+      "h": 118
+    },
+    "dockMode": "strip",
+    "dockRows": [
+      58,
+      45
+    ],
+    "right": {
+      "x": 443,
+      "y": 21,
+      "w": 59,
+      "h": 234
+    },
+    "rightScroll": [
+      0,
+      1002,
+      692
+    ],
+    "btns": [
+      {
+        "t": "还差 25",
+        "hidden": false,
+        "box": {
+          "x": 444,
+          "y": 55,
+          "w": 57,
+          "h": 44
+        },
+        "fs": 20,
+        "hitSelf": true,
+        "who": "fzbtn"
+      },
+      {
+        "t": "端碗·没客",
+        "hidden": false,
+        "box": {
+          "x": 444,
+          "y": 100,
+          "w": 57,
+          "h": 44
+        },
+        "fs": 20,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      },
+      {
+        "t": "招呼 ¥30",
+        "hidden": false,
+        "box": {
+          "x": 444,
+          "y": 146,
+          "w": 57,
+          "h": 44
+        },
+        "fs": 20,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      }
+    ],
+    "guideVisible": true,
+    "viewport": "667x375"
+  },
+  {
+    "vw": 1024,
+    "vh": 768,
+    "scale": "1.0000",
+    "bodyPadB": "0px",
+    "dock": null,
+    "dockMode": null,
+    "dockRows": [],
+    "right": {
+      "x": 840,
+      "y": 62,
+      "w": 176,
+      "h": 580
+    },
+    "rightScroll": [
+      0,
+      574,
+      574
+    ],
+    "btns": [
+      {
+        "t": "还差 25",
+        "hidden": false,
+        "box": {
+          "x": 843,
+          "y": 119,
+          "w": 170,
+          "h": 44
+        },
+        "fs": 13.5,
+        "hitSelf": true,
+        "who": "fzbtn"
+      },
+      {
+        "t": "端碗·没客",
+        "hidden": false,
+        "box": {
+          "x": 843,
+          "y": 167,
+          "w": 170,
+          "h": 44
+        },
+        "fs": 13.5,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      },
+      {
+        "t": "招呼 ¥30",
+        "hidden": false,
+        "box": {
+          "x": 843,
+          "y": 215,
+          "w": 170,
+          "h": 44
+        },
+        "fs": 13.5,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      }
+    ],
+    "guideVisible": true,
+    "viewport": "1024x768"
+  },
+  {
+    "vw": 1440,
+    "vh": 900,
+    "scale": "1.1719",
+    "bodyPadB": "0px",
+    "dock": null,
+    "dockMode": null,
+    "dockRows": [],
+    "right": {
+      "x": 1104,
+      "y": 73,
+      "w": 206,
+      "h": 679
+    },
+    "rightScroll": [
+      0,
+      574,
+      574
+    ],
+    "btns": [
+      {
+        "t": "还差 25",
+        "hidden": false,
+        "box": {
+          "x": 1108,
+          "y": 139,
+          "w": 199,
+          "h": 52
+        },
+        "fs": 13.5,
+        "hitSelf": true,
+        "who": "fzbtn"
+      },
+      {
+        "t": "端碗·没客",
+        "hidden": false,
+        "box": {
+          "x": 1108,
+          "y": 196,
+          "w": 199,
+          "h": 52
+        },
+        "fs": 13.5,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      },
+      {
+        "t": "招呼 ¥30",
+        "hidden": false,
+        "box": {
+          "x": 1108,
+          "y": 252,
+          "w": 199,
+          "h": 52
+        },
+        "fs": 13.5,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      }
+    ],
+    "guideVisible": true,
+    "viewport": "1440x900"
+  },
+  {
+    "vw": 375,
+    "vh": 667,
+    "scale": "0.6510",
+    "bodyPadB": "0px",
+    "dock": null,
+    "dockMode": null,
+    "dockRows": [],
+    "right": {
+      "x": 5,
+      "y": 479,
+      "w": 365,
+      "h": 47
+    },
+    "rightScroll": [
+      0,
+      253,
+      66
+    ],
+    "btns": [
+      {
+        "t": "还差 25",
+        "hidden": false,
+        "box": {
+          "x": 138,
+          "y": 483,
+          "w": 65,
+          "h": 44
+        },
+        "fs": 21.504,
+        "hitSelf": true,
+        "who": "fzbtn"
+      },
+      {
+        "t": "端碗·没客",
+        "hidden": false,
+        "box": {
+          "x": 206,
+          "y": 483,
+          "w": 86,
+          "h": 44
+        },
+        "fs": 21.504,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      },
+      {
+        "t": "招呼 ¥30",
+        "hidden": false,
+        "box": {
+          "x": 295,
+          "y": 483,
+          "w": 73,
+          "h": 44
+        },
+        "fs": 21.504,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      }
+    ],
+    "guideVisible": true,
+    "viewport": "375x667"
+  },
+  {
+    "vw": 320,
+    "vh": 640,
+    "scale": "0.5556",
+    "bodyPadB": "0px",
+    "dock": null,
+    "dockMode": null,
+    "dockRows": [],
+    "right": {
+      "x": 4,
+      "y": 445,
+      "w": 311,
+      "h": 49
+    },
+    "rightScroll": [
+      0,
+      285,
+      82
+    ],
+    "btns": [
+      {
+        "t": "还差 25",
+        "hidden": false,
+        "box": {
+          "x": 92,
+          "y": 449,
+          "w": 63,
+          "h": 44
+        },
+        "fs": 25.2,
+        "hitSelf": true,
+        "who": "fzbtn"
+      },
+      {
+        "t": "端碗·没客",
+        "hidden": false,
+        "box": {
+          "x": 157,
+          "y": 449,
+          "w": 84,
+          "h": 44
+        },
+        "fs": 25.2,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      },
+      {
+        "t": "招呼 ¥30",
+        "hidden": false,
+        "box": {
+          "x": 243,
+          "y": 449,
+          "w": 70,
+          "h": 44
+        },
+        "fs": 25.2,
+        "hitSelf": true,
+        "who": "fzbtn fzact"
+      }
+    ],
+    "guideVisible": true,
+    "viewport": "320x640"
+  }
+]

@@ -1,0 +1,118 @@
+{
+ "vw": 667,
+ "vh": 375,
+ "stage": "landscape",
+ "stageW": "1024px",
+ "stageH": "768px",
+ "pdHudH": "",
+ "bodyCls": "has-dock",
+ "dock": {
+  "x": 0,
+  "y": -81,
+  "w": 667,
+  "h": 456
+ },
+ "dockMode": "strip",
+ "dockPad": "4px 6px",
+ "rows": [
+  {
+   "cls": "pd-row pd-status",
+   "rect": {
+    "x": 6,
+    "y": -74,
+    "w": 655,
+    "h": 220
+   },
+   "kids": 10
+  },
+  {
+   "cls": "pd-row pd-speed",
+   "rect": {
+    "x": 6,
+    "y": 150,
+    "w": 655,
+    "h": 221
+   },
+   "kids": 25
+  },
+  {
+   "cls": "pd-row pd-chips",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "kids": 0
+  },
+  {
+   "cls": "pd-row pd-tabs",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "kids": 0
+  }
+ ],
+ "right": {
+  "x": 399,
+  "y": -64,
+  "w": 35,
+  "h": 259
+ },
+ "btns": [
+  {
+   "text": "还差 25",
+   "hidden": false,
+   "disabled": true,
+   "rect": {
+    "x": 400,
+    "y": 60,
+    "w": 34,
+    "h": 44
+   },
+   "cx": 417,
+   "cy": 82,
+   "hitSelf": false,
+   "hitWho": "pill live",
+   "minH": "220px",
+   "fs": "20px"
+  },
+  {
+   "text": "端碗·没客",
+   "hidden": false,
+   "disabled": true,
+   "rect": {
+    "x": 400,
+    "y": 105,
+    "w": 34,
+    "h": 44
+   },
+   "cx": 417,
+   "cy": 127,
+   "hitSelf": false,
+   "hitWho": "pill live",
+   "minH": "220px",
+   "fs": "20px"
+  },
+  {
+   "text": "招呼 ¥30",
+   "hidden": false,
+   "disabled": false,
+   "rect": {
+    "x": 400,
+    "y": 150,
+    "w": 34,
+    "h": 44
+   },
+   "cx": 417,
+   "cy": 172,
+   "hitSelf": false,
+   "hitWho": "chip",
+   "minH": "220px",
+   "fs": "20px"
+  }
+ ]
+}

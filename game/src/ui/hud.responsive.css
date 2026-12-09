@@ -226,9 +226,14 @@ body {
   }
 
   #phone-dock {
-    /* 批 MB10′（P787）：dock 里的尺寸原来一律裸写 `44px`。dock 元素不在舞台 `transform` 里，
-       44px 本来就等于屏幕像素；换成 `var(--tap-floor, 44px)` 是为了和面板同一口径 ——
-       万一哪天 dock 进了缩放容器，数字仍然对得上。 */
+    /* 批 MB23′（解 P921）：**这里必须是 44 屏幕像素，不许吃 `--tap-floor`**。
+       病根是环路：dock 不参与舞台 `transform`，但按钮原来吃
+       `--tap-floor = max(44px, 44px / --stage-scale)`；而 `--stage-scale` 又由
+       `vh − body.padding-bottom` 算，body.padding-bottom 正是 dock 自己的高度。
+       两边互为输入 ⇒ 667×375 上锁死在 0.2：dock 456 高（比视口还高）、每枚按钮 220 高、
+       舞台被挤成 0.2 倍。实测把这一行钉成 44 之后：scale 0.3346、dock 118、环路断开。
+       以后 dock 真要进缩放容器，改的是这条注释，不是把地板换回变量。 */
+    --tap-floor: 44px;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -853,6 +858,35 @@ html[data-stage="portrait"] #float .t2 {
 }
 
 /* ---------- 候餐顾客 ---------- */
+/* 批 MB23′（解 P921）：横屏时 `--tap-min` 会把营业期三枚按钮放大到 110 舞台像素
+   （44 屏幕像素 ÷ 0.4 倍），竖着排就顶出 768 高的舞台 —— 实测 667×375 上
+   `#right` 高 977 舞台像素，第二三枚按钮落在舞台外、被底栏盖住点不到。
+   所以横屏给 `#right` 一个跟着舞台走的上限，让它自己滚，而不是溢出到看不见。 */
+html[data-stage="landscape"] #right {
+  max-height: calc(100% - 70px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* 光给它滚还不够：三枚营业期按钮排在候餐列表**后面**，玩家要先滚到底才看见 ——
+   实测 667×375 底栏展开时它们落在 y=212/257/303（舞台底 257），第二三枚直接被底栏盖住。
+   横屏触屏这一档把 `.frenzy` 排到最前（纯 CSS `order`，不动 DOM）：
+   三枚按钮落到 y=55/100/146，一点就到；候餐列表在下面自己滚。
+   竖屏与桌面（细指针）一行都不变 —— 这一条只在 `pointer: coarse` 下生效。 */
+@media (pointer: coarse) {
+  html[data-stage="landscape"] #right {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  html[data-stage="landscape"] #right > .frenzy {
+    order: -1;
+  }
+}
+
 html[data-stage="portrait"] #right {
   left: 8px;
   right: 8px;

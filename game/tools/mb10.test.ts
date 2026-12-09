@@ -35,13 +35,25 @@ describe("P787 · phone-dock 不再自己写 44px", () => {
     expect(uses.length).toBeGreaterThanOrEqual(6);
   });
 
-  it("--tap-floor 在全仓 CSS 里只定义一次（口径唯一）", () => {
+  it("--tap-floor 在全仓 CSS 里只定义两次：全局面板一套 + dock 一套（批 MB23′ / P921）", () => {
     // 注释里也会出现「--tap-floor: …」这种写法（说明性文字），先把注释剥掉再数，
     // 否则正则会从注释一路吃到下一条规则的 `;`（第一版就是这样假红的）。
     const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
     const all = strip(HUD_CSS) + "\n" + strip(RESP);
     const defs = all.match(/--tap-floor:[ \t]*[^\n;]+;/g) ?? [];
-    expect(defs).toEqual(["--tap-floor: max(44px, var(--tap-min));"]);
+    // 批 MB23′（解 P921）：原来这里只许一条。dock 是 position:fixed 挂在舞台外的，
+    // 它的 44 本来就是屏幕像素；吃 `--tap-floor` 会和 `--stage-scale` 互为输入，
+    // 667×375 上锁死在 0.2（dock 456 高）。所以 dock 自己钉 `--tap-floor: 44px;` ——
+    // 这不是又开一套口径，恰恰是把「舞台里 / 舞台外」两套口径分开写明。
+    expect(defs.sort()).toEqual([
+      "--tap-floor: 44px;",
+      "--tap-floor: max(44px, var(--tap-min));",
+    ]);
+    // 而且那条 44px 只许出现在 #phone-dock 段里（别处这么写就是有人在抄近路）。
+    const dockAt = strip(RESP).indexOf("#phone-dock {");
+    const dockBlock = strip(RESP).slice(dockAt, dockAt + 900);
+    expect(dockBlock).toContain("--tap-floor: 44px;");
+    expect(strip(HUD_CSS)).not.toContain("--tap-floor: 44px;");
   });
 });
 

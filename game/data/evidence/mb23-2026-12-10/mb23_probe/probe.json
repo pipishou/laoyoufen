@@ -1,0 +1,252 @@
+{
+  "rows": [
+    {
+      "name": "a_dock_floor_screen_px",
+      "ok": true,
+      "detail": "dock 自己钉 44 屏幕像素"
+    },
+    {
+      "name": "a_loop_note",
+      "ok": true,
+      "detail": "病根注释在（环路 + 实测 456）"
+    },
+    {
+      "name": "a_landscape_right_scroll",
+      "ok": true,
+      "detail": "横屏 #right 有上界 + 自滚"
+    },
+    {
+      "name": "a_frenzy_order",
+      "ok": true,
+      "detail": "粗指针横屏把 .frenzy 排到最前"
+    },
+    {
+      "name": "b_mb23_tests",
+      "ok": true,
+      "detail": "7 例 · rc=0"
+    },
+    {
+      "name": "c_buttons_667x375",
+      "ok": true,
+      "detail": "scale=0.3346 dock=118 · 还差 25 57×44✓; 端碗·没客 57×44✓; 招呼 ¥30 57×44✓"
+    },
+    {
+      "name": "c_buttons_1024x768",
+      "ok": true,
+      "detail": "scale=1.0000 dock=- · 还差 25 170×44✓; 端碗·没客 170×44✓; 招呼 ¥30 170×44✓"
+    },
+    {
+      "name": "c_buttons_1440x900",
+      "ok": true,
+      "detail": "scale=1.1719 dock=- · 还差 25 199×52✓; 端碗·没客 199×52✓; 招呼 ¥30 199×52✓"
+    },
+    {
+      "name": "c_buttons_375x667",
+      "ok": true,
+      "detail": "scale=0.6510 dock=- · 还差 25 65×44✓; 端碗·没客 86×44✓; 招呼 ¥30 73×44✓"
+    },
+    {
+      "name": "c_buttons_320x640",
+      "ok": true,
+      "detail": "scale=0.5556 dock=- · 还差 25 63×44✓; 端碗·没客 84×44✓; 招呼 ¥30 70×44✓"
+    },
+    {
+      "name": "d_dock_floor_back",
+      "ok": true,
+      "detail": "dock 高 456（改前 456）· 点不到 3/3"
+    },
+    {
+      "name": "d_order_back",
+      "ok": true,
+      "detail": "order 注回 0 ⇒ 点不到 3/3（DIV）"
+    },
+    {
+      "name": "e_econ_untouched",
+      "ok": true,
+      "detail": "queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35"
+    },
+    {
+      "name": "f_no_pageerror",
+      "ok": true,
+      "detail": "pageerror 0 条"
+    }
+  ],
+  "runtime": {
+    "667x375": {
+      "scale": "0.3346",
+      "bodyPadB": "118px",
+      "dock": {
+        "x": 0,
+        "y": 257,
+        "w": 667,
+        "h": 118
+      },
+      "right": {
+        "x": 443,
+        "y": 21,
+        "w": 59,
+        "h": 234
+      },
+      "btns": [
+        {
+          "t": "还差 25",
+          "w": 57,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn"
+        },
+        {
+          "t": "端碗·没客",
+          "w": 57,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        },
+        {
+          "t": "招呼 ¥30",
+          "w": 57,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        }
+      ]
+    },
+    "1024x768": {
+      "scale": "1.0000",
+      "bodyPadB": "0px",
+      "dock": null,
+      "right": {
+        "x": 840,
+        "y": 62,
+        "w": 176,
+        "h": 580
+      },
+      "btns": [
+        {
+          "t": "还差 25",
+          "w": 170,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn"
+        },
+        {
+          "t": "端碗·没客",
+          "w": 170,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        },
+        {
+          "t": "招呼 ¥30",
+          "w": 170,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        }
+      ]
+    },
+    "1440x900": {
+      "scale": "1.1719",
+      "bodyPadB": "0px",
+      "dock": null,
+      "right": {
+        "x": 1104,
+        "y": 73,
+        "w": 206,
+        "h": 687
+      },
+      "btns": [
+        {
+          "t": "还差 25",
+          "w": 199,
+          "h": 52,
+          "hitSelf": true,
+          "who": "fzbtn"
+        },
+        {
+          "t": "端碗·没客",
+          "w": 199,
+          "h": 52,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        },
+        {
+          "t": "招呼 ¥30",
+          "w": 199,
+          "h": 52,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        }
+      ]
+    },
+    "375x667": {
+      "scale": "0.6510",
+      "bodyPadB": "0px",
+      "dock": null,
+      "right": {
+        "x": 5,
+        "y": 479,
+        "w": 365,
+        "h": 47
+      },
+      "btns": [
+        {
+          "t": "还差 25",
+          "w": 65,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn"
+        },
+        {
+          "t": "端碗·没客",
+          "w": 86,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        },
+        {
+          "t": "招呼 ¥30",
+          "w": 73,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        }
+      ]
+    },
+    "320x640": {
+      "scale": "0.5556",
+      "bodyPadB": "0px",
+      "dock": null,
+      "right": {
+        "x": 4,
+        "y": 445,
+        "w": 311,
+        "h": 49
+      },
+      "btns": [
+        {
+          "t": "还差 25",
+          "w": 63,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn"
+        },
+        {
+          "t": "端碗·没客",
+          "w": 84,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        },
+        {
+          "t": "招呼 ¥30",
+          "w": 70,
+          "h": 44,
+          "hitSelf": true,
+          "who": "fzbtn fzact"
+        }
+      ]
+    }
+  },
+  "ok": true
+}
