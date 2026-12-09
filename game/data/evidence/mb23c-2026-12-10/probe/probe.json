@@ -1,0 +1,60 @@
+{
+  "url": "http://localhost:4249/",
+  "checks": [
+    {
+      "name": "a_book_hint",
+      "ok": true,
+      "detail": "bookHintOf 只读 state.events.queue，id 翻成人话标题"
+    },
+    {
+      "name": "a_wiring",
+      "ok": true,
+      "detail": "queue 搭 waitHintOf 进 dayNoteOf；hud.ts 调用点一字未改（本批禁区）"
+    },
+    {
+      "name": "b_tests",
+      "ok": true,
+      "detail": "dayNote+mb23c 43 passed（要求 ≥43）"
+    },
+    {
+      "name": "c_two_entries",
+      "ok": true,
+      "detail": "两条：「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。 约好的账：后天 · 夜市开档、5 天后 · 老同学又来了。」"
+    },
+    {
+      "name": "c_three_cap",
+      "ok": true,
+      "detail": "五条只列最近三条：「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。 约好的账：明天 · 老韦来还个人情、后天 · 稿子发出来了、3 天后 · 夜市开档，还有 2 条。」"
+    },
+    {
+      "name": "c_expired_skipped",
+      "ok": true,
+      "detail": "昨天约的那条不列：「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。」"
+    },
+    {
+      "name": "c_report_shown",
+      "ok": true,
+      "detail": "有日结单时 .dayreport 是露出来的（hidden=False）"
+    },
+    {
+      "name": "d_row_disappears",
+      "ok": true,
+      "detail": "清空后日注还在、约好的账那行没了：「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。」"
+    },
+    {
+      "name": "e_cash_untouched",
+      "ok": true,
+      "detail": "同一次同步块里：现金 15000→15000 · 声望 3→3"
+    },
+    {
+      "name": "e_scope_only_owned_files",
+      "ok": true,
+      "detail": "越界改动：无（只动了本批允许的文件）"
+    },
+    {
+      "name": "e_probe_json",
+      "ok": true,
+      "detail": "证据目录可写：D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork49\\game\\data\\evidence\\mb23c-2026-12-10\\probe"
+    }
+  ]
+}

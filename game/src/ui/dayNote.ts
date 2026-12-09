@@ -11,10 +11,12 @@
  * 于是把行情读成惩罚。这里把行情名补在原因后面，后半句给的是**能做的动作**。
  */
 import { ARCHETYPE_BY_ID } from "../data/customers";
+import { EVENTS_BY_ID } from "../data/events";
 import { demandBlockedWords, stoveNotBindingWords } from "../data/bottleneck-words";
 import { EXPANSION_ORDER } from "../data/expansion";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
 import { capacityGain, capacityOf } from "../sim/bottleneck";
+import { dayIndex } from "../sim/calendar";
 import { frenzyActive } from "../sim/frenzy";
 import { newsDemandMult } from "../sim/news";
 import { expansionLevel, nextBuyableExpansion } from "../sim/expansion";
@@ -167,6 +169,15 @@ export interface DayWaitHint {
   tight?: "stove" | "seats" | "cap" | "demand";
   /** 今天把门口的人推多了的那几件事，如「热卖」「街坊报」（都没有就是空串） */
   boost?: string;
+  /**
+   * 约好的账（批 MB23′，解 P933）。
+   *
+   * 为什么搭在这张读数上、而不是给 dayNoteOf 加第五个参数：`hud.ts` 的唯一调用点
+   * `dayNoteOf(rep, score.margin, undefined, expandHintOf(s), waitHintOf(s))` 在本批是禁区，
+   * 而 waitHintOf 是它唯一无条件传进来的、拿得到 state 的读数。队列在这里只读：
+   * 不改语义、不加存档字段、不动经济。
+   */
+  book?: DayBookEntry[];
 }
 
 /**
@@ -208,7 +219,39 @@ export function waitHintOf(state: GameState): DayWaitHint {
     total: Math.round(cap.total),
     tight: cap.tight,
     boost,
+    book: bookHintOf(state),
   };
+}
+
+/**
+ * 打烊单「约好的账」里的一条（批 MB23′，解 P933）。
+ *
+ * 队列存的是 `{ day, id, note? }`（绝对日）；这里把 id 翻成人话标题，
+ * 只留打烊单要的两格 —— 日子与谁要来。
+ */
+export interface DayBookEntry {
+  /** 约好的那天（绝对日，与 state.events.queue 同口径、0 起） */
+  day: number;
+  /** 谁要来：后续事件的标题（查不到表时退回排期时记的那句 note） */
+  who: string;
+}
+
+/**
+ * 「约好的账」：队列里排好期、还没弹的后续事件（批 MB23′，解 P933）。
+ *
+ * 病根：批 MB21′ 把「留了后续」做出来了，可它只在到期那天的弹窗里露一次脸 ——
+ * 弹窗一关，三天里没有任何地方能看到「我约了谁、哪天来」。到期人来了，玩家
+ * 已经忘了这是自己约的。打烊单是每天必看的一屏，把队列摊在这里，约定才有着落。
+ *
+ * 这里**不过滤也不排序**：过滤要按「今天」算，而打烊时 `state.day` 已经翻到第二天
+ * （见 `DayRecord.marketId` 的注释），只有 `DayRecord` 的 month/day 是刚过完的那天。
+ * 所以交给 `bookClause` 用 rep 算，免得两处各算一个「今天」。
+ */
+export function bookHintOf(state: GameState): DayBookEntry[] {
+  return state.events.queue.map((q) => ({
+    day: q.day,
+    who: EVENTS_BY_ID.get(q.id)?.title ?? q.note ?? "有人要来",
+  }));
 }
 
 /** 等不及那句话后面跟的动作（没有读数时返回空串，退回批 FA′ 的原句） */
@@ -258,6 +301,34 @@ function giftClause(rep: DayRecord): string {
 }
 
 /**
+ * 「约好的账」那一行（批 MB23′，解 P933）。
+ *
+ * 口径：
+ * - 只列 `day >= 今天 + 1`：`day <= 今天` 的条目正在被 fireQueuedEvent 处理（或已处理），
+ *   列出来就成了「昨天说好的人」。「今天」取 `rep` 的那一天，不取 `state.day` ——
+ *   打烊时 state 已经翻到第二天。
+ * - 最多列 3 条，多的写「还有 N 条」：打烊单一行放不下第 4 条，而「还有」让玩家知道
+ *   自己没看全。
+ * - 日期一律从 `day − 今天` 算，不写死「三天后」：同一句 note 在不同日子会变成谎话。
+ */
+function bookClause(rep: DayRecord, book: DayBookEntry[] | undefined): string {
+  if (!book || book.length === 0) return "";
+  const today = dayIndex(rep.month, rep.day);
+  const upcoming = book.filter((b) => b.day >= today + 1).sort((a, b) => a.day - b.day);
+  if (upcoming.length === 0) return "";
+  const shown = upcoming.slice(0, 3).map((b) => `${dayWords(b.day - today)} · ${b.who}`);
+  const more = upcoming.length > 3 ? `，还有 ${upcoming.length - 3} 条` : "";
+  return ` 约好的账：${shown.join("、")}${more}。`;
+}
+
+/** 「还有几天」的人话（1/2 天说「明天/后天」，其余照实说天数） */
+function dayWords(inDays: number): string {
+  if (inDays === 1) return "明天";
+  if (inDays === 2) return "后天";
+  return `${inDays} 天后`;
+}
+
+/**
  * 「今天产能顶到几碗、多来的人怎么走的」（批 MB21′，解 P896）。
  *
  * 病根是批 MB20′ 测出来的那一串数：新闻单开种子2 139,653 碗均营收、热卖单开 144,727，
@@ -296,7 +367,7 @@ export function dayNoteOf(
   const body = dayNoteBody(rep, margin, hint, expand, wait);
   // 主句已经点过「门口站满了没进来」就别再说一遍人数（批 MB21′ / P896）
   const queueSpoken = body.includes("门口站满了");
-  return body + crowdClause(rep, wait, queueSpoken) + giftClause(rep);
+  return body + crowdClause(rep, wait, queueSpoken) + giftClause(rep) + bookClause(rep, wait?.book);
 }
 
 function dayNoteBody(

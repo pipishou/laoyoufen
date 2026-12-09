@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { capacityOf } from "../sim/bottleneck";
 import { openForBusiness } from "../sim/setup";
 import { createInitialState, type DayRecord } from "../sim/state";
-import { dayNoteOf, marketHintOf } from "./dayNote";
+import { bookHintOf, dayNoteOf, marketHintOf, waitHintOf } from "./dayNote";
 
 /**
  * 打烊单日注（批 FA′）。
@@ -307,5 +307,69 @@ describe("marketHintOf：配对那条也要算进来", () => {  it("气价上调
     expect(marketHintOf("不存在的行情", null)).toBeNull();
     expect(marketHintOf(undefined, undefined)).toBeNull();
     expect(marketHintOf(null, null)).toBeNull();
+  });
+});
+
+/**
+ * 批 MB23′（解 P933）：约好的账。
+ *
+ * 病根：后续事件只在到期那天的弹窗里露一次脸，弹窗一关就再也看不到「我约了谁、哪天来」。
+ * 打烊单每天必看，这一行把队列摊开；口径是「明天以后」才列（今天到期的正在被处理）。
+ */
+describe("dayNoteOf：约好的账（批 MB23′，解 P933）", () => {
+  // rec 默认 0 月 1 日 ⇒ dayIndex = 0；条目用绝对日写，和 state.events.queue 同口径
+  const plain = "今天站住了：一碗毛利约 ¥6.3，明天试试多卖几碗。";
+  const rows = (...pairs: [number, string][]) => pairs.map(([day, who]) => ({ day, who }));
+  /** DayWaitHint 的必填四格照旧，只换 book（hud 传的就是这个对象） */
+  const wait = (book: { day: number; who: string }[]) => ({ stoveCeil: 360, seatCeil: 33, seatGain: 6, demandBlocked: false, book });
+
+  it("有约好时，打烊单多一行：日期（从 day − 今天算）+ 谁要来", () => {
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows([2, "夜市开档"])))).toBe(
+      plain + " 约好的账：后天 · 夜市开档。",
+    );
+  });
+
+  it("队列空（或没有这个读数）⇒ 一行都不多（不留空壳）", () => {
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait([]))).toBe(plain);
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null)).toBe(plain);
+  });
+
+  it("超过 3 条：只列最近 3 条，剩下写「还有 N 条」", () => {
+    const line = dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, {
+      ...wait(rows([5, "香料账来了"], [1, "老同学又来了"], [3, "夜市开档"], [9, "稿子发出来了"])),
+    });
+    expect(line).toBe(plain + " 约好的账：明天 · 老同学又来了、3 天后 · 夜市开档、5 天后 · 香料账来了，还有 1 条。");
+  });
+
+  it("过期条目（day ≤ 今天）不列：它正在被弹窗处理，写出来是「昨天说好的人」", () => {
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows([0, "夜市开档"], [-2, "稿子发出来了"])))).toBe(
+      plain,
+    );
+    // 混着一条过期的：只出将来那条
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows([0, "夜市开档"], [4, "香料账来了"])))).toBe(
+      plain + " 约好的账：4 天后 · 香料账来了。",
+    );
+  });
+
+  it("跨月也按绝对日算（1 月 30 日约在 2 月 2 日 ⇒ 后天）", () => {
+    // dayIndex(1,30)=59；2 月 2 日 = 61 ⇒ 差 2 天
+    expect(
+      dayNoteOf(rec({ month: 1, day: 30, served: 40, lost: 10 }), 6.25, null, null, wait(rows([61, "夜市开档"]))),
+    ).toBe(plain + " 约好的账：后天 · 夜市开档。");
+  });
+
+  it("bookHintOf：从 state.events.queue 取标题；未知 id 退回 note", () => {
+    const s = createInitialState("mb23c", 1);
+    s.events.queue.push({ day: 3, id: "fu_night_crowd" }, { day: 4, id: "不存在的后续", note: "他说过几天来" });
+    expect(bookHintOf(s)).toEqual([
+      { day: 3, who: "夜市开档" },
+      { day: 4, who: "他说过几天来" },
+    ]);
+  });
+
+  it("waitHintOf 把队列带上：hud 的调用点一个字不改也能到打烊单", () => {
+    const s = createInitialState("mb23c", 1);
+    s.events.queue.push({ day: 6, id: "fu_spice_bill" });
+    expect(waitHintOf(s).book).toEqual([{ day: 6, who: "香料账来了" }]);
   });
 });
