@@ -1,0 +1,138 @@
+{
+  "ok": [
+    "a_zindex_ladder",
+    "a_has_yield_rule",
+    "a_no_stale_60",
+    "a_comment_reason",
+    "b_mb18_tests",
+    "c_close_hittable_393x852",
+    "c_close_hittable_375x667",
+    "c_close_hittable_320x640",
+    "c_guide_yields",
+    "c_guide_returns",
+    "c_choices_hittable_320",
+    "d_zindex_back_breaks",
+    "d_overlap_back",
+    "e_econ_untouched",
+    "f_no_pageerror"
+  ],
+  "fail": [],
+  "detail": {
+    "a_zindex_ladder": "梯子=[72, 80, 82, 90, 96]（要 [72, 80, 82, 90, 96]）",
+    "a_has_yield_rule": "命中=1 sel='.guide,\\nhtml:has(.eventmodal:not([hidden])) .guiderestore '",
+    "a_no_stale_60": "eventmodal z=[82]（都要 ≥80）",
+    "a_comment_reason": "注释提到 P870 与两档实测重叠",
+    "b_mb18_tests": "vitest=4 rc=0",
+    "c_close_hittable_393x852": "z=82 who='eventclose' w=44.0 h=44.0",
+    "c_close_hittable_375x667": "z=82 who='eventclose' w=44.0 h=44.0",
+    "c_close_hittable_320x640": "z=82 who='eventclose' w=44.0 h=44.0",
+    "c_guide_yields": "开着时 display 不是 none 的档=[]",
+    "c_guide_returns": "关掉后引导没回来/弹窗没关的档=[]",
+    "c_choices_hittable_320": "320 档选项=[('停业半天整改¥-20', True), ('边营业边整改¥-80', True)]",
+    "d_zindex_back_breaks": "注回 60 后关叉命中：改后/注回 = {'375x667': (True, False), '320x640': (True, False)}（要都 False）",
+    "d_overlap_back": "注回后重叠={'375x667': 34854, '320x640': 39678}（都要 >10000）",
+    "e_econ_untouched": "读到 {'queueMax': 12.0, 'patienceScale': 1.5, 'MARKET_CHANCE': 0.34, 'MARKET_CAP': 0.35}；不一致 {}",
+    "f_no_pageerror": "pageerror=0"
+  },
+  "url": "http://localhost:4346/",
+  "measured": {
+    "393x852": {
+      "modalZ": "82",
+      "guideZ": "72",
+      "guideDisplay": "none",
+      "overlap": 0,
+      "close": {
+        "hitSelf": true,
+        "who": "eventclose",
+        "w": 43.9976806640625,
+        "h": 43.997711181640625
+      },
+      "choices": [
+        {
+          "text": "停业半天整改¥-20",
+          "hitSelf": true
+        },
+        {
+          "text": "边营业边整改¥-80",
+          "hitSelf": true
+        }
+      ],
+      "tag": "393x852",
+      "pin": "pinned",
+      "pageerrors": [],
+      "afterClose": {
+        "guideDisplay": "flex",
+        "modalHidden": true
+      }
+    },
+    "375x667": {
+      "modalZ": "82",
+      "guideZ": "72",
+      "guideDisplay": "none",
+      "overlap": 0,
+      "close": {
+        "hitSelf": true,
+        "who": "eventclose",
+        "w": 43.993377685546875,
+        "h": 43.99336242675781
+      },
+      "choices": [
+        {
+          "text": "停业半天整改¥-20",
+          "hitSelf": true
+        },
+        {
+          "text": "边营业边整改¥-80",
+          "hitSelf": true
+        }
+      ],
+      "tag": "375x667",
+      "pin": "pinned",
+      "pageerrors": [],
+      "afterClose": {
+        "guideDisplay": "flex",
+        "modalHidden": true
+      }
+    },
+    "320x640": {
+      "modalZ": "82",
+      "guideZ": "72",
+      "guideDisplay": "none",
+      "overlap": 0,
+      "close": {
+        "hitSelf": true,
+        "who": "eventclose",
+        "w": 43.99652099609375,
+        "h": 43.99656677246094
+      },
+      "choices": [
+        {
+          "text": "停业半天整改¥-20",
+          "hitSelf": true
+        },
+        {
+          "text": "边营业边整改¥-80",
+          "hitSelf": true
+        }
+      ],
+      "tag": "320x640",
+      "pin": "pinned",
+      "pageerrors": [],
+      "afterClose": {
+        "guideDisplay": "flex",
+        "modalHidden": true
+      }
+    }
+  },
+  "injected_back": {
+    "tags": [
+      "375x667",
+      "320x640"
+    ],
+    "overlap": {
+      "375x667": 34854,
+      "320x640": 39678
+    }
+  },
+  "note": "C 段三档真跑：事件弹窗 pin=inspect，量关叉/选项 elementFromPoint；D 段把 z-index 60 与引导 display:flex 注回去"
+}

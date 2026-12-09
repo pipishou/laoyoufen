@@ -1577,8 +1577,29 @@ button.pill[disabled] {
 
 /* ---------- 事件弹窗 ---------- */
 .eventmodal {
-  z-index: 60;
+  /* 批 MB18′（解 P870）：这里原来是 `z-index: 60` —— 比首局引导卡还低
+     （`guide.css` 把 `.guide` 抬到 72，理由是 I-03「引导要压在页签面板之上」）。
+     于是新档第一次碰上事件弹窗时，引导卡整个盖在事件盒上：375×667 与 320×640 上
+     关叉中心 `elementFromPoint` 命中的是 `.guide .gbody`，玩家点 × 什么也不会发生
+     （实测两档重叠面积 34,854 / 39,678 px²；393×852 只有 7,731，所以只在窄屏上现形）。
+
+     层序改成一条能背下来的梯子：
+       引导 72 < toast 80 < **事件 82** < 打烊单 90 < 设置 96
+     事件弹窗是**要玩家选一个**的模态，它该压住 toast；打烊单是一次性的结算阅读，
+     仍留在它之上（两者同时出现时以结算为准）。设置弹窗是 96（批 LA′ 解 P686 定的）。 */
+  z-index: 82;
   background: rgba(36, 28, 20, 0.42);
+}
+
+/* 光抬 z-index 只是「挡住」：玩家仍看得见半透明遮罩底下那张引导卡。
+   事件弹窗开着的时候，引导卡与右下角「? 引导」**一起让位**。
+   用 `display: none` 而不是 `visibility: hidden` —— 后者仍占版面、几何判据照样量得到
+   那一块（批 MB4′ 在 toast 上踩过同一个坑）。
+   关掉之后条件不成立，引导卡自己回来：`save.hidden` 没动，进度一点不丢。
+   浏览器不支持 `:has()` 时这半条规则会被忽略 —— 那时靠上面的 z-index 兜住「点得到」。 */
+html:has(.eventmodal:not([hidden])) .guide,
+html:has(.eventmodal:not([hidden])) .guiderestore {
+  display: none;
 }
 
 .eventbox {
