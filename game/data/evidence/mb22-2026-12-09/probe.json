@@ -1,0 +1,205 @@
+{
+  "url": "http://localhost:4251/",
+  "checks": [
+    {
+      "name": "a_fixtures_five",
+      "ok": true,
+      "detail": "FIXTURES = ['sign', 'wok', 'prep', 'awning', 'lantern']"
+    },
+    {
+      "name": "a_positions_three_each",
+      "ok": true,
+      "detail": "每件位数 = {'sign': 3, 'wok': 3, 'prep': 3, 'awning': 3, 'lantern': 3}"
+    },
+    {
+      "name": "a_sum_zero",
+      "ok": true,
+      "detail": "三位总和恒 0（全件通过）"
+    },
+    {
+      "name": "a_default_zero",
+      "ok": true,
+      "detail": "默认位 0/0 且在中间（全件通过）"
+    },
+    {
+      "name": "a_gate_two",
+      "ok": true,
+      "detail": "新两件各带一道门 = {'awning': True, 'lantern': True}"
+    },
+    {
+      "name": "a_scale_const",
+      "ok": true,
+      "detail": "1 + 0.02 × 扩建档（系数与出口都在）"
+    },
+    {
+      "name": "a_all_consts",
+      "ok": true,
+      "detail": "一键回默认的两个常量"
+    },
+    {
+      "name": "a_batch_reuses_action",
+      "ok": true,
+      "detail": "回默认走的是已有的 setfixture 动作"
+    },
+    {
+      "name": "a_panel_scaled_words",
+      "ok": true,
+      "detail": "按钮上显示的是当前店面大小下的数"
+    },
+    {
+      "name": "a_manual_page",
+      "ok": true,
+      "detail": "手册新页存在，页数仍由表自己数出来"
+    },
+    {
+      "name": "a_manual_numbers_from_table",
+      "ok": true,
+      "detail": "占比与位子名从 FIXTURES 取，不是手写"
+    },
+    {
+      "name": "a_save_whitelist",
+      "ok": true,
+      "detail": "sim/save.ts 读档清洗必须数据驱动（当前硬编码三件 ⇒ 新两件的选位活不过重载）"
+    },
+    {
+      "name": "a_frozen_untouched",
+      "ok": true,
+      "detail": "main.ts / panels.ts / dispatch.ts 改动 = 无"
+    },
+    {
+      "name": "b_mb21c_tests",
+      "ok": true,
+      "detail": "vitest tools/mb21c.test.ts →       Tests  26 passed (26) /    Start at  23:33:43 /    Duration  570ms (transform 62%, import 30%, tests 6%, worker 1%)"
+    },
+    {
+      "name": "c_rows_five",
+      "ok": true,
+      "detail": "面板行 = ['sign', 'wok', 'prep', 'awning', 'lantern']"
+    },
+    {
+      "name": "c_buttons_fifteen",
+      "ok": true,
+      "detail": "选位按钮 15 枚"
+    },
+    {
+      "name": "c_reset_button",
+      "ok": true,
+      "detail": "回默认按钮 = 1 枚"
+    },
+    {
+      "name": "c_default_words",
+      "ok": true,
+      "detail": "抬头：摆设摆在哪 · 招牌在正门 · 老灶在居中那口 · 案台在摆在中间 · 雨棚在搭在中间 · 灯笼在挂在中间（每件三个位子，加起来的数一样 —"
+    },
+    {
+      "name": "c_locked_gated",
+      "ok": true,
+      "detail": "门没开的两件在面板上标着「门没开」"
+    },
+    {
+      "name": "c_scale_l0",
+      "ok": true,
+      "detail": "店面越大，摆在哪一头越值钱：现在是第 0 档，按 ×1.00 算（默认位不加不减，缩放也缩不到它头上）。"
+    },
+    {
+      "name": "c_words_l0",
+      "ok": true,
+      "detail": "巷口 · 进店+4% 耐心-4%"
+    },
+    {
+      "name": "c_grid_named",
+      "ok": true,
+      "detail": "96 格里出现：['雨棚', '灯笼']"
+    },
+    {
+      "name": "c_unlocked",
+      "ok": true,
+      "detail": "门开了之后两件不再标「门没开」"
+    },
+    {
+      "name": "c_scale_l3",
+      "ok": true,
+      "detail": "店面越大，摆在哪一头越值钱：现在是第 3 档，按 ×1.06 算（默认位不加不减，缩放也缩不到它头上）。"
+    },
+    {
+      "name": "c_scale_l4",
+      "ok": true,
+      "detail": "店面越大，摆在哪一头越值钱：现在是第 4 档，按 ×1.08 算（默认位不加不减，缩放也缩不到它头上）。"
+    },
+    {
+      "name": "c_words_scale",
+      "ok": true,
+      "detail": "expansion 0 → 4：巷口 · 进店+4% 耐心-4% ⇒ 巷口 · 进店+4.3% 耐心-4.3%"
+    },
+    {
+      "name": "c_click_sets",
+      "ok": true,
+      "detail": "fixtures = {'sign': 'alley', 'wok': 'door', 'prep': 'door', 'awning': 'door', 'lantern': 'inner'}"
+    },
+    {
+      "name": "c_words_follow",
+      "ok": true,
+      "detail": "抬头：摆设摆在哪 · 招牌在巷口 · 老灶在靠门那口 · 案台在摆到门口 · 雨棚在搭到门口 · 灯笼在挂到里头（每件三个位子，加起来的数一样 —"
+    },
+    {
+      "name": "c_reset_all",
+      "ok": true,
+      "detail": "回默认后 fixtures = {'sign': 'main', 'wok': 'middle', 'prep': 'middle', 'awning': 'middle', 'lantern': 'middle'}"
+    },
+    {
+      "name": "c_reset_words",
+      "ok": true,
+      "detail": "抬头：摆设摆在哪 · 招牌在正门 · 老灶在居中那口 · 案台在摆在中间 · 雨棚在搭在中间 · 灯笼在挂在中间（每件三个位子，加起来的数一样 —— 选的是偏向进店还"
+    },
+    {
+      "name": "c_reset_on",
+      "ok": true,
+      "detail": "亮着的按钮 = ['awning|middle', 'lantern|middle', 'prep|middle', 'sign|main', 'wok|middle']"
+    },
+    {
+      "name": "c_persist_base",
+      "ok": true,
+      "detail": "重载后老三件 = {'sign': 'main', 'wok': 'middle', 'prep': 'middle'}"
+    },
+    {
+      "name": "c_persist_new_two",
+      "ok": true,
+      "detail": "重载后新两件 = awning:door lantern:inner（save.ts 读档清洗只认三件时必红）"
+    },
+    {
+      "name": "d_state_driven",
+      "ok": true,
+      "detail": "选到门口 (2,4)=雨棚 ⇒ 抹掉后 (2,4)="
+    },
+    {
+      "name": "d_gate_closes",
+      "ok": true,
+      "detail": "门关上之后带「雨棚 / 灯笼」的格子 = 0"
+    },
+    {
+      "name": "c_quota_words",
+      "ok": true,
+      "detail": "默认档「桌位不够」0 处；座位 1 张时灯笼行：灯笼挂到里头桌位不够 灯笼挂在哪一头，决定夜里谁先看见这口锅 —— 也决定灯下那几桌有多吵。 挂在中间 · 不加不减挂到门口 · 进店+4."
+    },
+    {
+      "name": "c_seats_note",
+      "ok": true,
+      "detail": "说明句：雨棚与灯笼算「桌」这一类：摆上场就占一张桌位（抬头「桌 N/12」里｜抬头 桌 1/12 · 实心桌格 1｜96 格 96 个（唯一 96）"
+    },
+    {
+      "name": "f_no_pageerror",
+      "ok": true,
+      "detail": "pageerror 0 条"
+    },
+    {
+      "name": "e_econ_untouched",
+      "ok": true,
+      "detail": "queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35｜src 改动 = ['game/src/sim/slots.ts', 'game/src/ui/panels/shop-sections-b.ts']"
+    },
+    {
+      "name": "e_scale_only_in_bonus",
+      "ok": true,
+      "detail": "缩放只在 fixtureBonus / fixturePosPct 里乘一次"
+    }
+  ]
+}

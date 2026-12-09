@@ -5,6 +5,7 @@
 //   ② 每件三位总和恒 0、默认位正好 0 —— 缩放之后仍然恒 0（任意扩建档）；
 //   ③ 新两件「没到手不占格、不给加成」（走 slotWant + fixtureGateOpen）；
 //   ④ 数字不许手写：手册那一页的占比与位子名从 FIXTURES 表里取。
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -19,6 +20,7 @@ import {
 import { MANUAL_PAGES, manualPageById } from "../src/data/manual";
 import { createInitialState } from "../src/sim/state";
 import {
+  fixtureBlocked,
   fixtureBonus,
   fixtureGateOpen,
   fixturePlaced,
@@ -298,5 +300,66 @@ describe("P904 · 手册多一页「三件摆在哪」（数字从表里取）",
     const page = manualPageById("m.fixtures")!;
     expect(/[0-9]/.test(page.body)).toBe(false);
     expect(/[0-9]/.test(page.gist)).toBe(false);
+  });
+});
+
+// ── 批 MB22′ / P928：三种「没上场」分得清（门没开 / 桌位不够 / 还没到手）────────────
+describe("P928 · fixtureBlocked：三种「没上场」分得清", () => {
+  it("默认档（座位默认、扩建 0、段位 0）：招牌 / 老灶 / 案台都是 none（判据 3）", () => {
+    const s = fresh();
+    expect(s.venue.expansion).toBe(0);
+    expect(s.gradeLevel).toBe(0);
+    for (const id of ["sign", "wok", "prep"] as const) {
+      expect(fixtureBlocked(s, id)).toBe("none");
+    }
+  });
+
+  it("门没开：扩建 0 ⇒ 雨棚 gate；段位 0 ⇒ 灯笼 gate（判据 4）", () => {
+    const s = fresh();
+    expect(fixtureBlocked(s, "awning")).toBe("gate");
+    expect(fixtureBlocked(s, "lantern")).toBe("gate");
+    expect(fixturePlaced(s, "awning")).toBe(false);
+    expect(fixturePlaced(s, "lantern")).toBe(false);
+  });
+
+  it("桌位不够：座位 1 张 + 两门全开 ⇒ 雨棚 none、灯笼 quota（判据 5）", () => {
+    const s = opened();
+    s.venue.seats = 1;
+    expect(slotWant(s).table).toBe(1);
+    expect(fixtureBlocked(s, "awning")).toBe("none");
+    expect(fixtureBlocked(s, "lantern")).toBe("quota");
+  });
+
+  it("同源对账：名额够不够与 fixturePlaced 同一个答案（判据 6）", () => {
+    const tight = opened();
+    tight.venue.seats = 1;
+    const states = [fresh(), opened(), tight];
+    for (const s of states) {
+      const want = slotWant(s);
+      for (const fx of FIXTURES) {
+        if (want[fx.kind] <= 0) {
+          // 这一类一件都没有：不算被挡住，但也没摆上
+          expect(fixtureBlocked(s, fx.id)).toBe("none");
+          expect(fixturePlaced(s, fx.id)).toBe(false);
+          continue;
+        }
+        expect(fixturePlaced(s, fx.id)).toBe(fixtureBlocked(s, fx.id) === "none");
+      }
+    }
+    expect(fixturePlaced(tight, "awning")).toBe(true);
+    expect(fixturePlaced(tight, "lantern")).toBe(false);
+  });
+
+  it("纯查询 + 签名 + 名额循环只有一处（判据 1、2）", () => {
+    const src = readFileSync(new URL("../src/sim/slots.ts", import.meta.url), "utf8");
+    expect(src).toContain(
+      'export function fixtureBlocked(state: GameState, id: FixtureId): "none" | "gate" | "quota"',
+    );
+    // 改一处两处生效：名额循环只许有一处，两个出口都走它
+    expect(src.split("let quota = want[").length - 1).toBe(1);
+    expect(src.split("fixtureBlockWhy(state, def)").length - 1).toBe(2);
+    // 函数体内不许改状态
+    const body = src.slice(src.indexOf("export function fixtureBlocked(")).split("\n}")[0];
+    expect(/state\.[A-Za-z0-9_?.\[\]]+\s*=[^=]/.test(body)).toBe(false);
   });
 });
