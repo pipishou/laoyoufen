@@ -84,8 +84,10 @@ describe("店里九十六格（批次十）", () => {
     const stoveCells = l.cells.filter((c) => c.kind === "stove");
     expect(stoveCells).toHaveLength(6);
     expect(stoveCells.every((c) => c.filled)).toBe(true);
-    // 标签从「灶1」到「灶6」，一个不多一个不少
-    expect(stoveCells.map((c) => c.label).sort()).toEqual(["灶1", "灶2", "灶3", "灶4", "灶5", "灶6"]);
+    // 批 MB20′（解 P890）：六口灶里有一口是玩家能挪的「老灶」，它顶掉了一个编号位，
+    // 所以现在是「老灶 + 灶1..灶5」。总数与唯一性不变，只是其中一口有了名字。
+    const labels = stoveCells.map((c) => c.label).sort();
+    expect(labels).toEqual(["灶1", "灶2", "灶3", "灶4", "灶5", "老灶"]);
   });
 
   it("门面件买了才占格：锦旗、祖师像这类", () => {

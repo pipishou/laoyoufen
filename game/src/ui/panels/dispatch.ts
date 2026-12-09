@@ -111,6 +111,12 @@ export function dispatchClick(kind: string, id: string, actions: PanelActions, c
         actions.swapInvest(String(from ?? ""), String(to ?? ""));
         break;
       }
+      case "setfixture": {
+        // data-id 形如「wok|door」：件 + 候选位（`|` 不会出现在这两类 id 里）
+        const [fx, pos] = String(id).split("|");
+        actions.setFixture(String(fx ?? ""), String(pos ?? ""));
+        break;
+      }
       case "buygood":
         actions.buyGood(String(id));
         break;

@@ -1,0 +1,100 @@
+{
+  "url": "http://localhost:4346/",
+  "rows": [
+    {
+      "name": "a_fixtures_three",
+      "ok": true,
+      "detail": "FIXTURES 三件 = ['sign', 'wok', 'prep']"
+    },
+    {
+      "name": "a_positions_three_each",
+      "ok": true,
+      "detail": "每件候选位 = [3, 3, 3]"
+    },
+    {
+      "name": "a_sum_zero",
+      "ok": true,
+      "detail": "每件三位的 进店+耐心 总和恒 0"
+    },
+    {
+      "name": "a_default_zero",
+      "ok": true,
+      "detail": "默认位（第一条）进店 0 / 耐心 0"
+    },
+    {
+      "name": "a_line_pct",
+      "ok": true,
+      "detail": "同边加成 2% 一处定义、两处用"
+    },
+    {
+      "name": "a_placed_gate",
+      "ok": true,
+      "detail": "slotWant / fixturePlaced / 未买不占格 三处都在"
+    },
+    {
+      "name": "a_wiring",
+      "ok": true,
+      "detail": "存档清洗 / 面板出口 / 状态字段 / 动作 四件齐 = [True, True, True, True, True]"
+    },
+    {
+      "name": "b_mb20_tests",
+      "ok": true,
+      "detail": "mb20.test.ts 15 passed（要求 ≥15）"
+    },
+    {
+      "name": "c_panel_rows",
+      "ok": true,
+      "detail": "选位按钮 9 枚 = 9"
+    },
+    {
+      "name": "c_default_words",
+      "ok": true,
+      "detail": "抬头：三件摆在哪 · 招牌在正门 · 老灶在居中那口 · 案台在摆在中间（每件三个位子，加起来的数一样 —— 选的是偏向进店还"
+    },
+    {
+      "name": "c_grid_sign_main",
+      "ok": true,
+      "detail": "默认 (4,7) = 招牌"
+    },
+    {
+      "name": "c_click_sets",
+      "ok": true,
+      "detail": "点了巷口 ⇒ fixtures={'sign': 'alley'}"
+    },
+    {
+      "name": "c_words_follow",
+      "ok": true,
+      "detail": "抬头：三件摆在哪 · 招牌在巷口 · 老灶在居中那口 · 案台在摆在中间（每件三个位子，加起来的数一样 —— 选的是偏向进店还"
+    },
+    {
+      "name": "c_grid_moves",
+      "ok": true,
+      "detail": "(1,7)=招牌 · (4,7)="
+    },
+    {
+      "name": "c_persist",
+      "ok": true,
+      "detail": "重载后 fixtures={'sign': 'alley'}"
+    },
+    {
+      "name": "d_clear_back",
+      "ok": true,
+      "detail": "(4,7)=招牌 · 抬头含正门 = True"
+    },
+    {
+      "name": "d_gate_no_gear",
+      "ok": true,
+      "detail": "无门面件时带「招牌」的格子 = 0（要求 0）"
+    },
+    {
+      "name": "f_no_pageerror",
+      "ok": true,
+      "detail": "pageerror 0 条"
+    },
+    {
+      "name": "e_econ_untouched",
+      "ok": true,
+      "detail": "queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35"
+    }
+  ]
+}

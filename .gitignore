@@ -40,3 +40,5 @@ docs/*.zip
 # DSH 多窗口：worktree 池子（插件会自动写自忽略的 .gitignore，手动建不会）
 .agents/worktrees/
 game/data/evidence/**/trace/*.zip
+# 帧差重存基准时的备份目录（批 MB20′：重存 shop 基准会留一份，不进库）
+game/data/evidence/framediff/framediff_probe/baseline.prev.*

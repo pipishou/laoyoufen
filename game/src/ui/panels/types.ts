@@ -45,6 +45,11 @@ export interface PanelActions {
   renameDish(itemId: number, name: string): void;
   /** 换招牌（批 Y′）：清洗规则与开张一致，不改任何数值 */
   renameShop(name: string): void;
+  /**
+   * 批 MB20′（解 P890）：把三件关键摆设之一挪到某个候选位。
+   * `id` = sign / wok / prep，`posId` = 该件的候选位 id（见 data/slots.ts 的 FIXTURES）。
+   */
+  setFixture(id: string, posId: string): void;
   /** 手册读完一页（只有读没读，不给奖励） */
   readManual(id: string): void;
   /** 袋装线（A7）：置办包装机 */

@@ -18,6 +18,7 @@ import { BOWL_BY_ID, DEFAULT_BOWL_ID } from "../data/bowl";
 import { CHANNEL_BY_ID, RETAILS, type ChannelId } from "../data/retail";
 import { defaultRetail } from "./retail";
 import { RIVAL_BY_ID } from "../data/rivals";
+import { FIXTURES } from "../data/slots";
 import { SIGNATURE_BY_ID } from "../data/signature";
 import { perkById } from "../data/perk";
 
@@ -246,6 +247,11 @@ function isGameState(v: unknown): v is GameState {
 }
 
 /** 读档：任何不合法一律返回 null，由调用方决定新建还是提示 */
+/** `sign|alley` 这种「件|位」白名单 —— 存档里只认这些（批 MB20′ / P890） */
+const FIXTURE_POS_IDS: ReadonlySet<string> = new Set(
+  FIXTURES.flatMap((fx) => fx.positions.map((p) => `${fx.id}|${p.id}`)),
+);
+
 export function deserialize(raw: string): GameState | null {
   let parsed: unknown;
   try {
@@ -347,6 +353,19 @@ export function deserialize(raw: string): GameState | null {
   // v9 → v10（扩建 S5）：老档没有 venue.expansion。旧档可能买过 seats/stove/hall 三件旧升级，
   // 那些加出来的座位与灶位已经落在 venue.seats/stoves 里，这里不再回退，只把档位记 0。
   if (!isRecord(parsed.venue)) parsed.venue = { seats: 4, stoves: 1, upgrades: {}, expansion: 0 };
+  // 批 MB20′（解 P890）：三件摆设的选位。坏值一律丢掉（退回默认位），不认识的位置也丢掉 ——
+  // 老档没有这个键，`undefined` 就是「全放默认位」，不需要迁移版本号。
+  {
+    const raw = (parsed.venue as { fixtures?: unknown }).fixtures;
+    const clean: Record<string, string> = {};
+    if (isRecord(raw)) {
+      for (const id of ["sign", "wok", "prep"]) {
+        const v = raw[id];
+        if (typeof v === "string" && FIXTURE_POS_IDS.has(`${id}|${v}`)) clean[id] = v;
+      }
+    }
+    parsed.venue.fixtures = clean;
+  }
   if (typeof parsed.venue.expansion !== "number" || !isFinite(parsed.venue.expansion)) {
     parsed.venue.expansion = 0;
   }

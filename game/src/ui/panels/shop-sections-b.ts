@@ -15,7 +15,8 @@ import { packOwned, packRateWords, packSkuLines, packSkuWords, packSummary } fro
 import { channelOf, retailBowlLoad, retailLines, retailSummary, retailThroughput } from "../../sim/retail";
 import { upgradeCost, upgradeLevel } from "../../sim/shop";
 import { skillEffectWords, skillLine, skillSummary, skillViews } from "../../sim/skill";
-import { filledCount, layoutOf, layoutSummary, slotSetSummary, slotSetViews, slotSetWords, stageCells } from "../../sim/slots";
+import { filledCount, fixturePos, fixtureSummary, layoutOf, layoutSummary, slotSetSummary, slotSetViews, slotSetWords, stageCells } from "../../sim/slots";
+import { FIXTURES, type FixturePos } from "../../data/slots";
 import type { GameState } from "../../sim/state";
 import { styleViews } from "../../sim/style";
 import { todayLine } from "../../sim/today";
@@ -193,7 +194,14 @@ export function shopSectionsB(s: GameState, today: ReturnType<typeof todayLine>,
   </div>`;
   const lyt = layoutOf(s);
   const slotSets = slotSetViews(s);
-  const layoutSec = `
+    /** 「进店+4% 耐心−2%」这种短语（批 MB20′ / P890） */
+  const fixturePosWords = (p: FixturePos): string => {
+    const bits: string[] = [];
+    if (p.attractPct) bits.push(`进店${p.attractPct > 0 ? "+" : ""}${Math.round(p.attractPct * 100)}%`);
+    if (p.patiencePct) bits.push(`耐心${p.patiencePct > 0 ? "+" : ""}${Math.round(p.patiencePct * 100)}%`);
+    return bits.length > 0 ? bits.join(" ") : "不加不减";
+  };
+const layoutSec = `
   <div class="sec">
     <div class="sechd">${icon("shop")}店里 · ${layoutSummary(s)}</div>
     <div class="sechint" data-floor>铺开了 ${lyt.floor} / ${lyt.floorTotal} 格（第 ${lyt.level} 档 · ${lyt.storeName}）${lyt.upstairs > 0 ? `，另有楼上 ${lyt.upstairs} 格` : ""}</div>
@@ -202,18 +210,33 @@ export function shopSectionsB(s: GameState, today: ReturnType<typeof todayLine>,
       .map((c) => {
         const pos = `grid-column:${c.x + 1};grid-row:${c.y + 1}`;
         if (c.filled) {
-          return `<span class="gc on ${c.kind}" style="${pos}" data-out="${c.floor ? "0" : "1"}" title="${c.label}">${c.label}</span>`;
+          return `<span class="gc on ${c.kind}" style="${pos}" data-slot-cell data-x="${c.x}" data-y="${c.y}" data-out="${c.floor ? "0" : "1"}" title="${c.label}">${c.label}</span>`;
         }
         if (c.kind) {
-          return `<span class="gc slot ${c.kind}" style="${pos}" data-out="${c.floor ? "0" : "1"}" title="${c.floor ? "空槽位" : "空槽位（这一片还没铺开）"}"></span>`;
+          return `<span class="gc slot ${c.kind}" style="${pos}" data-slot-cell data-x="${c.x}" data-y="${c.y}" data-out="${c.floor ? "0" : "1"}" title="${c.floor ? "空槽位" : "空槽位（这一片还没铺开）"}"></span>`;
         }
         if (!c.floor) {
           const nextName = nextExpansion(s)?.name ?? "换区开分店";
-          return `<span class="gc bare" style="${pos}" data-bare="1" title="还没铺开 —— 下一步「${nextName}」"></span>`;
+          return `<span class="gc bare" style="${pos}" data-slot-cell data-x="${c.x}" data-y="${c.y}" data-bare="1" title="还没铺开 —— 下一步「${nextName}」"></span>`;
         }
-        return `<span class="gc" style="${pos}"></span>`;
+        return `<span class="gc" style="${pos}" data-slot-cell data-x="${c.x}" data-y="${c.y}"></span>`;
       })
       .join("")}</div>
+    <div class="sechint" data-fixture-summary>三件摆在哪 · ${fixtureSummary(s)}（每件三个位子，加起来的数一样 —— 选的是偏向进店还是偏向留住人）</div>
+    ${FIXTURES.map((fx) => {
+      const cur = fixturePos(s, fx.id);
+      return `<div class="lrow" data-fixture="${fx.id}">
+      <div class="lname">${fx.name}<span class="tag2">${cur.name}</span></div>
+      <div class="lmeta">${fx.line}</div>
+      <div class="lbtns">${fx.positions
+        .map(
+          (p) =>
+            `<button type="button" class="pickbtn${p.id === cur.id ? " on" : ""}" data-act="setfixture" data-id="${fx.id}|${p.id}" title="${p.note}">${p.name} · ${fixturePosWords(p)}</button>`,
+        )
+        .join("")}</div>
+      <div class="lmeta">${cur.note}</div>
+    </div>`;
+    }).join("")}
     <div class="sechint">成套 · ${slotSetSummary(s)}（配齐一类，坐着更松、门口更显眼；多坐一个人还是得另买凳子）</div>
     ${slotSets
       .map(

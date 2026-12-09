@@ -7,15 +7,21 @@
  */
 
 import {
+  FIXTURES,
+  FIXTURE_LINE_PCT,
   SLOTS,
   SLOT_COUNT,
   SLOT_SETS,
   STAGE_CELLS,
   STAGE_H,
   STAGE_W,
+  defaultFixturePos,
+  fixtureById,
   floorCellsOf,
   isFloorCleared,
   storeAreaOf,
+  type FixtureId,
+  type FixturePos,
   type SlotKind,
   type SlotSetDef,
 } from "../data/slots";
@@ -54,29 +60,61 @@ export interface Layout {
 /** 门面件的件数：锦旗、招牌、灯箱这类，按已买的家当里挑 */
 const FRONT_GEAR = new Set(["banner", "lucky_statue", "aroma_fan", "wall_fan"]);
 
-export function layoutOf(state: GameState): Layout {
-  const level = Math.max(0, Math.floor(state.venue?.expansion ?? 0));
+/**
+ * 这一档店里「各类要摆几件」—— 灶口、座位、案台、门面件。
+ *
+ * 批 MB20′（解 P890）把这段从 `layoutOf` 里提出来：选位要知道「这一件到底有没有」，
+ * 否则没买案台也能拿到案台的加成。数字来源一处不改，仍然是
+ * `stationCount` / `venue.seats` / `equipment.bench` / 门面件数。
+ */
+export function slotWant(state: GameState): Record<SlotKind, number> {
   const stoves = Math.max(0, stationCount(state, "wok"));
   const tables = Math.max(1, Math.min(12, state.venue?.seats ?? 2));
   const preps = Math.max(0, state.equipment?.bench ?? 0);
   const owned = new Set(state.gear ?? []);
   const fronts = [...FRONT_GEAR].filter((g) => owned.has(g)).length;
+  return { stove: stoves, table: tables, prep: preps, front: fronts };
+}
 
-  const want: Record<SlotKind, number> = {
-    stove: stoves,
-    table: tables,
-    prep: preps,
-    front: fronts,
-  };
+/** 这件摆设到底摆上了没有（没买就不给加成、也不占格） */
+export function fixturePlaced(state: GameState, id: FixtureId): boolean {
+  const def = fixtureById(id);
+  if (!def) return false;
+  return slotWant(state)[def.kind] > 0;
+}
+
+export function layoutOf(state: GameState): Layout {
+  const level = Math.max(0, Math.floor(state.venue?.expansion ?? 0));
+
+  const want = slotWant(state);
   const usedIndex: Record<SlotKind, number> = { stove: 0, table: 0, prep: 0, front: 0 };
   const at = new Map<string, { kind: SlotKind; label: string }>();
+  // 批 MB20′（解 P890）：三件关键摆设先落到玩家选的那一格，剩下的再按表顺序补齐。
+  // 它们占的仍然是同类的槽位，`used` 照常加一 —— 选位不白送格子。
+  const pinnedCount: Record<SlotKind, number> = { stove: 0, table: 0, prep: 0, front: 0 };
+  const pinned = new Set<string>();
+  for (const fx of FIXTURES) {
+    // 这一件还没买（灶 0 口 / 案台 0 张 / 一件门面都没有）就先不占格：
+    // 否则 `used` 会超过 `cap`，玩家会在抬头看到「门面 1/0」这种自相矛盾的数。
+    if (want[fx.kind] <= 0) continue;
+    const pos = fixturePos(state, fx.id);
+    at.set(`${pos.x},${pos.y}`, { kind: fx.kind, label: pos.short });
+    pinned.add(`${pos.x},${pos.y}`);
+    pinnedCount[fx.kind] = pinnedCount[fx.kind] + 1;
+  }
   for (const slot of SLOTS) {
+    const key = `${slot.x},${slot.y}`;
+    if (pinned.has(key)) continue;
+    // 编号只发给「没名字的那些」：老灶顶掉一个位子之后，剩下五口仍然叫 灶1..灶5 ——
+    // 不许出现「灶1、灶2、灶4」这种中间断号的读数（断号会被当成 bug）。
     const n = usedIndex[slot.kind];
-    const cap = want[slot.kind];
-    if (n < cap) {
+    if (n + pinnedCount[slot.kind] < want[slot.kind]) {
       usedIndex[slot.kind] = n + 1;
-      at.set(`${slot.x},${slot.y}`, { kind: slot.kind, label: labelOf(slot.kind, n + 1) });
+      at.set(key, { kind: slot.kind, label: labelOf(slot.kind, n + 1) });
     }
+  }
+  for (const kind of ["stove", "table", "prep", "front"] as const) {
+    usedIndex[kind] = usedIndex[kind] + pinnedCount[kind];
   }
 
   const cells: LayoutCell[] = [];
@@ -189,7 +227,8 @@ export function slotPatienceMult(state: GameState): number {
   const pct = slotSetViews(state)
     .filter((v) => v.done)
     .reduce((n, v) => n + (v.def.patiencePct ?? 0), 0);
-  return 1 + pct;
+  // 批 MB20′（解 P890）：选位也走这个出口（同一层加法，不加乘算层）
+  return 1 + pct + fixtureBonus(state).patiencePct;
 }
 
 /**
@@ -217,7 +256,71 @@ export function slotAttractMult(state: GameState): number {
   const pct = slotSetViews(state)
     .filter((v) => v.done)
     .reduce((n, v) => n + (v.def.attractPct ?? 0), 0);
-  return 1 + pct;
+  // 批 MB20′（解 P890）：选位也走这个出口（同一层加法，不加乘算层）
+  return 1 + pct + fixtureBonus(state).attractPct;
+}
+
+// ── 三件关键摆设置在哪（批 MB20′，解 P890）────────────────────────
+
+/** 玩家给这件摆设选的位置；没选 / 存了坏值都退回默认那条（默认正好 0） */
+export function fixturePos(state: GameState, id: FixtureId): FixturePos {
+  const def = fixtureById(id);
+  if (!def) return defaultFixturePos(id);
+  const picked = state.venue?.fixtures?.[id];
+  return def.positions.find((p) => p.id === picked) ?? def.positions[0]!;
+}
+
+/**
+ * 选一个位置。返回 false 表示「这件 / 这个位子不认识」—— 面板据此不改状态、不重画。
+ *
+ * 只写 `venue.fixtures` 这一层：不碰座位 / 灶位 / 扩建档，不花钱、不吃人情。
+ */
+export function setFixturePos(state: GameState, id: string, posId: string): boolean {
+  const def = fixtureById(id);
+  if (!def) return false;
+  if (!def.positions.some((p) => p.id === posId)) return false;
+  state.venue = {
+    ...(state.venue as object),
+    fixtures: { ...(state.venue?.fixtures ?? {}), [def.id]: posId },
+  } as GameState["venue"];
+  return true;
+}
+
+/**
+ * 三件摆设合计的进店 / 耐心加成。
+ *
+ * 每件三个位子的总和恒 0（选边是交换）；三件都偏向同一头时另给一条
+ * `FIXTURE_LINE_PCT`（都往门口 = 进店，都往后头 = 耐心），夹着摆就没有。
+ */
+export function fixtureBonus(state: GameState): {
+  attractPct: number;
+  patiencePct: number;
+  line: string;
+} {
+  let attractPct = 0;
+  let patiencePct = 0;
+  const sides: string[] = [];
+  for (const fx of FIXTURES) {
+    // 没买这一件就不算（否则「没买案台也能拿案台的位置加成」）
+    const pos = fixturePlaced(state, fx.id) ? fixturePos(state, fx.id) : null;
+    attractPct += pos ? pos.attractPct : 0;
+    patiencePct += pos ? pos.patiencePct : 0;
+    sides.push(pos ? pos.side : "none");
+  }
+  let line = "三件夹着摆，谁也没偏";
+  if (sides.every((v) => v === "front")) {
+    attractPct += FIXTURE_LINE_PCT;
+    line = `三件都往门口摆：进店再 +${Math.round(FIXTURE_LINE_PCT * 100)}%`;
+  } else if (sides.every((v) => v === "back")) {
+    patiencePct += FIXTURE_LINE_PCT;
+    line = `三件都往后头摆：耐心再 +${Math.round(FIXTURE_LINE_PCT * 100)}%`;
+  }
+  return { attractPct, patiencePct, line };
+}
+
+/** 面板抬头：「招牌在巷口 · 老灶在靠门那口 · 案台在摆到门口」 */
+export function fixtureSummary(state: GameState): string {
+  return FIXTURES.map((fx) => `${fx.name}在${fixturePos(state, fx.id).name}`).join(" · ");
 }
 
 /** 面板抬头：「成套 1 / 2」 */

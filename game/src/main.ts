@@ -34,6 +34,7 @@ import { applyMaster as applyMasterImpl } from "./sim/master";
 import { buyPack as buyPackImpl } from "./sim/pack";
 import { priceOf, setChannel as setChannelImpl, setPrice as setPriceImpl, channelOf, firstRetailMilestone, markRetailVoice } from "./sim/retail";
 import { buyGood as buyGoodImpl } from "./sim/goods";
+import { setFixturePos as setFixturePosImpl } from "./sim/slots";
 import { PERKS } from "./data/perk";
 import { buyPerk as buyPerkImpl } from "./sim/perk";
 import {
@@ -524,6 +525,14 @@ panels = mountPanels(hudRoot, {
     hud.showToast(r.line, "like");
     playSfx("upgrade");
     speakPerk(String(id));
+    refresh();
+  },
+
+  setFixture(id, posId) {
+    // 批 MB20′（解 P890）：换位置不算钱、不吃人情，只是一句话的决定；
+    // 认不出的 id / 位置一律不动状态（面板也就不会重画成假的新位置）。
+    if (!setFixturePosImpl(state, String(id), String(posId))) return;
+    playSfx("ui");
     refresh();
   },
 

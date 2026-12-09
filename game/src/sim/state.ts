@@ -27,6 +27,7 @@ import { announceSlotSets } from "./slots";
 import { tickScriptAct } from "./script-days";
 import { investEndingToday } from "./invest";
 import { DEFAULT_QUALITY } from "../data/quality";
+import type { FixtureId } from "../data/slots";
 
 import type { ArenaRun } from "./arena";
 import type { TourneyRecord } from "./tourneys";
@@ -290,6 +291,12 @@ export interface VenueState {
   seats: number;
   stoves: number;
   upgrades: Record<string, number>;
+  /**
+   * 批 MB20′（解 P890）：三件关键摆设置在哪（招牌 / 老灶 / 案台）。
+   * 空 / 缺键 = 都放默认位（每件的第一条），老档不迁移也能读。
+   * 只影响 `slotAttractMult` / `slotPatienceMult` 两个已有出口。
+   */
+  fixtures?: Partial<Record<FixtureId, string>>;
   /**
    * 已买下几档扩建（0/1/2），见 `data/expansion.ts`。
    * 座位与灶位的资本开支只走这里，摆件（招牌/空调/装饰）走 upgrades。
@@ -942,6 +949,9 @@ export function createInitialState(playerId: string, seed: number): GameState {
       stoves: START_STOVES,
       upgrades: {},
       expansion: 0,
+      // 批 MB20′（解 P890）：三件摆设选位。开局一条空表 —— 老灶默认「居中那口」，
+      // 也就是 0/0，所以新开一局的数字与选位之前逐位一致。
+      fixtures: {},
     },
     regulars: {},
     collection: {

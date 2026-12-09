@@ -258,6 +258,212 @@ export function floorVisibleCellsOf(level: number): number {
   return w * h;
 }
 
+/**
+ * 三件关键摆设的**可选位置**（批 MB20′，解 P890）。
+ *
+ * 开罗 `casket.txt` 是家具摆放预设表：位置固定，但按用途分区（灶沿后墙、桌在中间、
+ * 案台贴墙、门面临街）。本作照这张图摆了 96 格，却**一格都不能动**（`sim/slots.ts`
+ * 按 `SLOTS` 顺序自动填）—— 玩家看着一屋子格子，一个都没得选。这一批只开三个口子：
+ * **招牌 / 老灶 / 案台 各三个候选位**。
+ *
+ * 四条纪律：
+ *   1. **只走已有的两个出口**：`slotAttractMult`（进店）与 `slotPatienceMult`（耐心）。
+ *      不加第六层乘数、不改料钱、不改出碗时间、不动座位数。
+ *   2. **默认是「中间」，正好 0**：没动过手的老玩家与老存档，经济一格都不变。
+ *   3. **选边是交换，不是白拿**：往门口摆 = 进店 +4% / 耐心 −4%；往后头摆 = 反过来。
+ *      每件三个位子的总和恒为 0。
+ *   4. **三件同边才有额外一条**（`fixtureBonus`）：都往门口 = 进店再 +2%，
+ *      都往后头 = 耐心再 +2%，夹着摆就没有 —— 这是「整间店朝哪头」的决定。
+ *
+ * 为什么是这三件：招牌决定「看不看得见」，老灶决定「端过去几步」，案台决定
+ * 「现切给不给人看见」—— 三件都在玩家手边，又都真的和位置有关。
+ */
+export type FixtureId = "sign" | "wok" | "prep";
+
+/** 这件摆设偏向哪一头：靠门（front）/ 中间（middle）/ 靠里（back） */
+export type FixtureSide = "front" | "middle" | "back";
+
+export interface FixturePos {
+  id: string;
+  /** 面板上的名字（「巷口」这种） */
+  name: string;
+  /** 96 格里的短标签（「招牌」） */
+  short: string;
+  /** 偏向哪一头 —— 三件同边才有成套那一条 */
+  side: FixtureSide;
+  x: number;
+  y: number;
+  /** 进店加成（可为负） */
+  attractPct: number;
+  /** 耐心加成（可为负） */
+  patiencePct: number;
+  /** 这个位置好在哪、亏在哪（一句话，面板上原样显示） */
+  note: string;
+}
+
+export interface FixtureDef {
+  id: FixtureId;
+  name: string;
+  kind: SlotKind;
+  /** 为什么这一件值得选位（面板上一行） */
+  line: string;
+  positions: readonly FixturePos[];
+}
+
+export const FIXTURES: readonly FixtureDef[] = [
+  {
+    id: "sign",
+    name: "招牌",
+    kind: "front",
+    line: "挂在哪一头，决定谁先看见你 —— 也决定门口站着的人多不多。",
+    positions: [
+      {
+        id: "main",
+        name: "正门",
+        short: "招牌",
+        side: "middle",
+        x: 4,
+        y: 7,
+        attractPct: 0,
+        patiencePct: 0,
+        note: "正对着门，看得见也走得近；不偏不倚，两头的好处都只沾一点。",
+      },
+      {
+        id: "alley",
+        name: "巷口",
+        short: "招牌",
+        side: "front",
+        x: 1,
+        y: 7,
+        attractPct: 0.04,
+        patiencePct: -0.04,
+        note: "人流最大的那一头，路过就看见；找过来的人也多，等起来就不耐烦。",
+      },
+      {
+        id: "tail",
+        name: "街尾",
+        short: "招牌",
+        side: "back",
+        x: 10,
+        y: 7,
+        attractPct: -0.04,
+        patiencePct: 0.04,
+        note: "这一头清静，来的是认路的；门口不挤，坐着的人不急着走。",
+      },
+    ],
+  },
+  {
+    id: "wok",
+    name: "老灶",
+    kind: "stove",
+    line: "灶口靠门还是靠里，决定一碗粉端过去要几步 —— 也决定油烟往哪飘。",
+    positions: [
+      {
+        id: "middle",
+        name: "居中那口",
+        short: "老灶",
+        side: "middle",
+        x: 4,
+        y: 0,
+        attractPct: 0,
+        patiencePct: 0,
+        note: "两口灶中间的位子，两头都够得着，谁也不等谁。",
+      },
+      {
+        id: "door",
+        name: "靠门那口",
+        short: "老灶",
+        side: "front",
+        x: 0,
+        y: 0,
+        attractPct: -0.04,
+        patiencePct: 0.04,
+        note: "出锅两步就上桌，碗还是烫的；油烟往街上飘，路过的人皱鼻子。",
+      },
+      {
+        id: "inner",
+        name: "靠里那口",
+        short: "老灶",
+        side: "back",
+        x: 10,
+        y: 0,
+        attractPct: 0.04,
+        patiencePct: -0.04,
+        note: "油烟不出街，门口干净；端到最里面那桌要绕两步。",
+      },
+    ],
+  },
+  {
+    id: "prep",
+    name: "案台",
+    kind: "prep",
+    line: "切料的地方摆在哪，决定「现切」这件事给不给人看见。",
+    positions: [
+      {
+        id: "middle",
+        name: "摆在中间",
+        short: "案台",
+        side: "middle",
+        x: 11,
+        y: 4,
+        attractPct: 0,
+        patiencePct: 0,
+        note: "灶与门之间，两头都照应得上，都只沾一点。",
+      },
+      {
+        id: "door",
+        name: "摆到门口",
+        short: "案台",
+        side: "front",
+        x: 11,
+        y: 6,
+        attractPct: 0.04,
+        patiencePct: -0.04,
+        note: "酸笋豆豉当着人面切，路人肯停下来看；占着门口，坐着的人嫌挤。",
+      },
+      {
+        id: "near_stove",
+        name: "贴着灶",
+        short: "案台",
+        side: "back",
+        x: 11,
+        y: 1,
+        attractPct: -0.04,
+        patiencePct: 0.04,
+        note: "切完就下锅，手上不断线；可它缩在后头，路过的人看不见你在切什么。",
+      },
+    ],
+  },
+] as const;
+
+/**
+ * 三件同边的成套（批 MB20′ / P890）：都往门口 +2% 进店，都往后头 +2% 耐心。
+ * 夹着摆（有中间那条）就没有 —— 这是「整间店朝哪头」的决定，不是三次独立小账。
+ */
+export const FIXTURE_LINE_PCT = 0.02;
+
+export function fixtureById(id: string): FixtureDef | undefined {
+  return FIXTURES.find((f) => f.id === id);
+}
+
+/** 默认位置 = 每件的第一条（正好 0）—— 老档没有 `venue.fixtures` 就走这条 */
+export function defaultFixturePos(id: FixtureId): FixturePos {
+  const def = fixtureById(id);
+  return (
+    (def ? def.positions[0] : undefined) ?? {
+      id: "mid",
+      name: "中间",
+      short: "摆件",
+      side: "middle" as FixtureSide,
+      x: 0,
+      y: 0,
+      attractPct: 0,
+      patiencePct: 0,
+      note: "",
+    }
+  );
+}
+
 export const SLOT_SET_TOTAL = SLOT_SETS.length;
 
 export function slotSetById(id: string): SlotSetDef | undefined {
