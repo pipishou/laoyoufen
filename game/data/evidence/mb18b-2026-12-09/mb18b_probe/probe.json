@@ -30,7 +30,7 @@
     {
       "name": "c_port_owners_live",
       "ok": true,
-      "detail": "本机 port_owners() → list，0 条"
+      "detail": "本机 port_owners() → list，1 条"
     },
     {
       "name": "c_busy_live",

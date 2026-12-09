@@ -17,7 +17,7 @@ import { describe, expect, it } from "vitest";
 
 const ROOT = new URL("../../", import.meta.url);
 const ROOT_PATH = fileURLToPath(ROOT);
-const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, ROOT)), "utf8");
+const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, ROOT)), "utf8").replace(/\r\n/g, "\n");
 
 const PLAYTHROUGH = read("tools/gate/playthrough_gate.py");
 
