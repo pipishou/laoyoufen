@@ -354,7 +354,7 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       // **第二十次「键漏字段」（批 BE′）**：账本页末尾多了门路那一格（挂着哪几条、
       // 还剩几天、几位空着）。`investments` 与 `gradeLevel` 都不在原键里 ——
       // 不补的话，买完门路再翻账本，那一格永远停在「今天没挂门路」（1 / 3 位）。
-      key = `${s.months.length}|${s.years.length}|${s.pendingReport?.year ?? -1}|${s.finished}|${Math.floor(s.cash / 100)}|${Object.entries(s.investments ?? {}).map(([k, v]) => `${k}:${v}`).join(",")}|${s.gradeLevel}|${s.days.length}`;
+      key = `${s.months.length}|${s.years.length}|${s.pendingReport?.year ?? -1}|${s.finished}|${Math.floor(s.cash / 100)}|${Object.entries(s.investments ?? {}).map(([k, v]) => `${k}:${v}`).join(",")}|${s.gradeLevel}|${s.days.length}|${(s.events.log ?? []).map((r) => `${r.day}:${r.title}:${r.result}`).join("~")}`;
       html = ledgerHtml(s);
     }
     if (keys[current] !== key) {
