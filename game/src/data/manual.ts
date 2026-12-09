@@ -21,6 +21,8 @@
  * 内容全部是本作的南宁口径。
  */
 
+import { FIXTURES } from "./slots";
+
 export interface ManualPage {
   id: string;
   /** 分章（手册目录按这个分组） */
@@ -34,6 +36,48 @@ export interface ManualPage {
   where: string;
 }
 
+/**
+ * 批 MB21′（解 P904）：手册多一页「三件摆在哪」。
+ *
+ * 两条纪律：
+ *   1. **数字不许手写** —— 件数、位子数、占比、位子名全部从 `FIXTURES` 表里取；
+ *   2. **正文不写阿拉伯数字**（`manual.test.ts` 钉着这条）—— 所以占比写成汉字，
+ *      数字仍然是表里算出来的，只是换了一种写法。
+ */
+const CN_DIGIT = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"] as const;
+
+/** 0–99 的整数写成汉字（表里的占比最大 ±12%，不会出现三位数） */
+function cnInt(v: number): string {
+  const n = Math.round(Math.abs(v));
+  if (n < 10) return CN_DIGIT[n]!;
+  if (n < 20) return `十${n % 10 ? CN_DIGIT[n % 10]! : ""}`;
+  if (n < 100) return `${CN_DIGIT[Math.floor(n / 10)]!}十${n % 10 ? CN_DIGIT[n % 10]! : ""}`;
+  return String(n);
+}
+
+/** 占比（0.04 → 百分之四，-0.04 → 负百分之四，0 → 零） */
+function cnPct(v: number): string {
+  const n = Math.round(v * 100);
+  if (n === 0) return "零";
+  return `${n < 0 ? "负" : ""}百分之${cnInt(Math.abs(n))}`;
+}
+
+const FX_BASE = FIXTURES.filter((f) => !f.gate);
+const FX_GATED = FIXTURES.filter((f) => f.gate);
+const FX_POS_N = FX_BASE[0]!.positions.length;
+const FX_DOOR = FIXTURES[0]!.positions.find((p) => p.side === "front")!;
+const FX_BACK = FIXTURES[0]!.positions.find((p) => p.side === "back")!;
+const FX_MID = FIXTURES[0]!.positions.find((p) => p.side === "middle")!;
+const FIXTURE_PAGE_BODY =
+  `${FX_BASE.map((f) => f.name).join("、")}这${cnInt(FX_BASE.length)}件各有${cnInt(FX_POS_N)}个位子，` +
+  `${cnInt(FX_POS_N)}个位子的加成加起来恒为零：` +
+  `往门口那一头换来客（${FX_DOOR.name}：进店 ${cnPct(FX_DOOR.attractPct)}、耐心 ${cnPct(FX_DOOR.patiencePct)}），` +
+  `往后头那一头换耐心（${FX_BACK.name}：进店 ${cnPct(FX_BACK.attractPct)}、耐心 ${cnPct(FX_BACK.patiencePct)}），` +
+  `摆在中间（${FX_MID.name}）不加不减。` +
+  `店面越大，摆在哪一头越值钱；默认位不加分也不减分，所以不动手的人不吃亏。` +
+  (FX_GATED.length > 0
+    ? `另有${FX_GATED.map((f) => f.name).join("与")}要等${FX_GATED.map((f) => (f.gate!.kind === "expansion" ? "扩建" : "段位")).join("与")}才到手，到了也是同样的规矩。`
+    : "");
 export const MANUAL_PAGES: readonly ManualPage[] = [
   {
     id: "m.traffic",
@@ -162,6 +206,14 @@ export const MANUAL_PAGES: readonly ManualPage[] = [
     gist: "音乐音效音量、高对比、大字，只记在这台机器上。",
     body: "右上角「设置」里有六项：音乐、音效、音量三档、高对比、大字、恢复默认。这些不进存档，换台设备就回到默认；存档本身是自动的，一天结束就写一次。",
     where: "sim/save.ts 的 serialize · data/manual.ts",
+  },
+  {
+    id: "m.fixtures",
+    section: "怎么操作",
+    title: "三件摆在哪",
+    gist: `每件${cnInt(FX_POS_N)}个位子，加起来恒为零。`,
+    body: FIXTURE_PAGE_BODY,
+    where: "data/slots.ts 的 FIXTURES · sim/slots.ts 的 fixtureBonus",
   },
 ] as const;
 
