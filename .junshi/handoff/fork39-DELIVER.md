@@ -95,4 +95,4 @@ P880 `chars` 不剥标签（当前 0 条含 `<`，将来失真）· P881 `parse_
 ## ⑨ commit 与分支
 
 - 分支 `batch/ports-posix`，**未 push**
-- commit：`<回填>`
+- commit：`1583193`（`feat(gate): batch MB18' - POSIX 端口/邻居进程 (P877) 与事件正文口径 (P871)`）
