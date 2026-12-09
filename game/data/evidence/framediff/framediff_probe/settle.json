@@ -3,6 +3,16 @@
  "use_settle": true,
  "rows": [
   {
+   "state": "setup",
+   "viewport": "375x667",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "31300|28613|3100|11788|667",
+   "selector": ".sitegrid"
+  },
+  {
    "state": "shop",
    "viewport": "375x667",
    "ran": true,
@@ -11,6 +21,76 @@
    "rounds": 2,
    "sig": "34763|1991901|1368|16229|667",
    "selector": ".pane[data-pane='shop']"
+  },
+  {
+   "state": "closing",
+   "viewport": "375x667",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "27342|51420|5079|7640|667",
+   "selector": ".daybox"
+  },
+  {
+   "state": "closing-wait",
+   "viewport": "375x667",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "27342|64013|5079|1343|667",
+   "selector": ".daybox"
+  },
+  {
+   "state": "closing-queue",
+   "viewport": "375x667",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "27342|56457|5079|5121|667",
+   "selector": ".daybox"
+  },
+  {
+   "state": "recipe",
+   "viewport": "375x667",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "18252|49719|1368|440204|667",
+   "selector": "[data-signature]"
+  },
+  {
+   "state": "recipe-price",
+   "viewport": "375x667",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "18252|4660|1368|493308|667",
+   "selector": "label.sl:has(input[data-price])"
+  },
+  {
+   "state": "recipe-score",
+   "viewport": "375x667",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "14688|3190|20793|33849|667",
+   "selector": ".scorebig"
+  },
+  {
+   "state": "setup",
+   "viewport": "768x1024",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "68600|21778|4100|34208|1024",
+   "selector": ".sitegrid"
   },
   {
    "state": "shop",
@@ -23,6 +103,76 @@
    "selector": ".pane[data-pane='shop']"
   },
   {
+   "state": "closing",
+   "viewport": "768x1024",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "31500|49110|22650|26645|1024",
+   "selector": ".daybox"
+  },
+  {
+   "state": "closing-wait",
+   "viewport": "768x1024",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "31500|56532|22650|22933|1024",
+   "selector": ".daybox"
+  },
+  {
+   "state": "closing-queue",
+   "viewport": "768x1024",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "31500|53968|22650|24215|1024",
+   "selector": ".daybox"
+  },
+  {
+   "state": "recipe",
+   "viewport": "768x1024",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "46050|34798|4875|310625|1024",
+   "selector": "[data-signature]"
+  },
+  {
+   "state": "recipe-price",
+   "viewport": "768x1024",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "46050|4699|4875|349023|1024",
+   "selector": "label.sl:has(input[data-price])"
+  },
+  {
+   "state": "recipe-score",
+   "viewport": "768x1024",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "18600|3675|52575|41925|1024",
+   "selector": ".scorebig"
+  },
+  {
+   "state": "setup",
+   "viewport": "1440x900",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "71000|21778|36500|28008|900",
+   "selector": ".sitegrid"
+  },
+  {
    "state": "shop",
    "viewport": "1440x900",
    "ran": true,
@@ -31,6 +181,66 @@
    "rounds": 2,
    "sig": "104768|2085131|19616|9140|900",
    "selector": ".pane[data-pane='shop']"
+  },
+  {
+   "state": "closing",
+   "viewport": "1440x900",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "49220|55997|47390|17001|900",
+   "selector": ".daybox"
+  },
+  {
+   "state": "closing-wait",
+   "viewport": "1440x900",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "49220|67386|47390|11306|900",
+   "selector": ".daybox"
+  },
+  {
+   "state": "closing-queue",
+   "viewport": "1440x900",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "49220|61691|47390|14153|900",
+   "selector": ".daybox"
+  },
+  {
+   "state": "recipe",
+   "viewport": "1440x900",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "71955|41837|19616|327776|900",
+   "selector": "[data-signature]"
+  },
+  {
+   "state": "recipe-price",
+   "viewport": "1440x900",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "71955|5625|19616|374183|900",
+   "selector": "label.sl:has(input[data-price])"
+  },
+  {
+   "state": "recipe-score",
+   "viewport": "1440x900",
+   "ran": true,
+   "fonts": true,
+   "stable": true,
+   "rounds": 2,
+   "sig": "29063|5508|94149|21972|900",
+   "selector": ".scorebig"
   }
  ],
  "unstable": []

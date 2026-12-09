@@ -42,3 +42,5 @@ docs/*.zip
 game/data/evidence/**/trace/*.zip
 # 帧差重存基准时的备份目录（批 MB20′：重存 shop 基准会留一份，不进库）
 game/data/evidence/framediff/framediff_probe/baseline.prev.*
+# 副窗回执（批 MB20′ 起统一不入库，交付摘要走会话）
+.junshi/handoff/*-DELIVER.md
