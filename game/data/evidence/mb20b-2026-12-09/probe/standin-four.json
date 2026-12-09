@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 1,
+    "revenue": 125674,
+    "cash": 624118,
+    "bowlsPerDay": 222.7,
+    "lost": 28,
+    "frenzy": 437,
+    "frenzyManual": 437
+  },
+  {
+    "seed": 2,
+    "revenue": 144727,
+    "cash": 402649,
+    "bowlsPerDay": 266.7,
+    "lost": 29,
+    "frenzy": 451,
+    "frenzyManual": 451
+  },
+  {
+    "seed": 3,
+    "revenue": 157098,
+    "cash": 575464,
+    "bowlsPerDay": 279.7,
+    "lost": 25,
+    "frenzy": 451,
+    "frenzyManual": 451
+  },
+  {
+    "seed": 4,
+    "revenue": 152078,
+    "cash": 651083,
+    "bowlsPerDay": 275.9,
+    "lost": 27,
+    "frenzy": 451,
+    "frenzyManual": 451
+  }
+]

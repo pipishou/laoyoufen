@@ -1,0 +1,567 @@
+{
+  "url": "http://localhost:4247/",
+  "rows": [
+    {
+      "name": "a_threshold_single_source",
+      "ok": true,
+      "detail": "门槛 25（一处定义）· 界面用 import"
+    },
+    {
+      "name": "a_start_frenzy_single_site",
+      "ok": true,
+      "detail": "{\"f.gauge = 0\": 1, \"f.count += 1\": 1, \"f.until =\": 1, \"f.restUntil =\": 1}"
+    },
+    {
+      "name": "a_css_floor_and_hidden",
+      "ok": true,
+      "detail": "地板 + [hidden] + pointer-events + 无 !important"
+    },
+    {
+      "name": "a_css_portrait_pinned",
+      "ok": true,
+      "detail": "竖屏 .frenzy 钉在候餐卡底部（sticky）"
+    },
+    {
+      "name": "a_button_wired",
+      "ok": true,
+      "detail": "模板 + 每帧禁用判断各一处"
+    },
+    {
+      "name": "b_tests_green",
+      "ok": true,
+      "detail": "rc=0 passed=19（结构 8 + 行为 11）"
+    },
+    {
+      "name": "e_four_seeds_changed",
+      "ok": true,
+      "detail": "#1 144863→125674（-13.2%） · #2 139036→144727（+4.1%） · #3 150944→157098（+4.1%） · #4 102917→152078（+47.8%）"
+    },
+    {
+      "name": "e_ab_material",
+      "ok": true,
+      "detail": "8 行 · 最大 |Δ| 3.89% · 正向 1 行 · 流失差 [58, 44, 59, 51, 62, 42, 54, 38]（负号=提前开热卖多流失）"
+    },
+    {
+      "name": "c_enabled_at_threshold",
+      "ok": true,
+      "detail": "hidden=False disabled=False text=开热卖 · 用满槽"
+    },
+    {
+      "name": "c_short_by_one",
+      "ok": true,
+      "detail": "text=还差 1"
+    },
+    {
+      "name": "c_click_starts_frenzy",
+      "ok": true,
+      "detail": "count 0→1 · gauge=0 · until=60 · text=热卖中"
+    },
+    {
+      "name": "c_daily_once_blocks",
+      "ok": true,
+      "detail": "text=今天开过了"
+    },
+    {
+      "name": "c_hidden_when_not_open",
+      "ok": true,
+      "detail": "hidden=True text=还差 25"
+    },
+    {
+      "name": "c_disabled_on_event",
+      "ok": true,
+      "detail": "text=先处理事情"
+    },
+    {
+      "name": "c_disabled_while_live",
+      "ok": true,
+      "detail": "text=热卖中"
+    },
+    {
+      "name": "c_disabled_while_cooling",
+      "ok": true,
+      "detail": "text=冷却 30 分"
+    },
+    {
+      "name": "c_tap_floor_393x852",
+      "ok": true,
+      "detail": "131.7×44.0 · inView=True hit=True"
+    },
+    {
+      "name": "d_threshold_flips",
+      "ok": true,
+      "detail": "25→True（开热卖 · 用满槽） / 24→False（还差 1）"
+    },
+    {
+      "name": "d_daily_once_flips",
+      "ok": true,
+      "detail": "manualDay=-1 → 开热卖 · 用满槽 · manualDay=未来 → 今天开过了"
+    },
+    {
+      "name": "d_floor_injection_flips",
+      "ok": true,
+      "detail": "44.0 → 注入 min-height:0 10.9 → 撤掉 44.0"
+    },
+    {
+      "name": "c_enabled_at_threshold",
+      "ok": true,
+      "detail": "hidden=False disabled=False text=开热卖 · 用满槽"
+    },
+    {
+      "name": "c_short_by_one",
+      "ok": true,
+      "detail": "text=还差 1"
+    },
+    {
+      "name": "c_click_starts_frenzy",
+      "ok": true,
+      "detail": "count 0→1 · gauge=0 · until=60 · text=热卖中"
+    },
+    {
+      "name": "c_daily_once_blocks",
+      "ok": true,
+      "detail": "text=今天开过了"
+    },
+    {
+      "name": "c_hidden_when_not_open",
+      "ok": true,
+      "detail": "hidden=True text=还差 25"
+    },
+    {
+      "name": "c_disabled_on_event",
+      "ok": true,
+      "detail": "text=先处理事情"
+    },
+    {
+      "name": "c_disabled_while_live",
+      "ok": true,
+      "detail": "text=热卖中"
+    },
+    {
+      "name": "c_disabled_while_cooling",
+      "ok": true,
+      "detail": "text=冷却 30 分"
+    },
+    {
+      "name": "c_tap_floor_375x667",
+      "ok": true,
+      "detail": "130.9×44.0 · inView=True hit=True"
+    },
+    {
+      "name": "c_enabled_at_threshold",
+      "ok": true,
+      "detail": "hidden=False disabled=False text=开热卖 · 用满槽"
+    },
+    {
+      "name": "c_short_by_one",
+      "ok": true,
+      "detail": "text=还差 1"
+    },
+    {
+      "name": "c_click_starts_frenzy",
+      "ok": true,
+      "detail": "count 0→1 · gauge=0 · until=60 · text=热卖中"
+    },
+    {
+      "name": "c_daily_once_blocks",
+      "ok": true,
+      "detail": "text=今天开过了"
+    },
+    {
+      "name": "c_hidden_when_not_open",
+      "ok": true,
+      "detail": "hidden=True text=还差 25"
+    },
+    {
+      "name": "c_disabled_on_event",
+      "ok": true,
+      "detail": "text=先处理事情"
+    },
+    {
+      "name": "c_disabled_while_live",
+      "ok": true,
+      "detail": "text=热卖中"
+    },
+    {
+      "name": "c_disabled_while_cooling",
+      "ok": true,
+      "detail": "text=冷却 30 分"
+    },
+    {
+      "name": "c_tap_floor_320x640",
+      "ok": true,
+      "detail": "128.1×44.0 · inView=True hit=True"
+    },
+    {
+      "name": "f_no_pageerror",
+      "ok": true,
+      "detail": "errors=0 []"
+    }
+  ],
+  "data": {
+    "vitest": {
+      "rc": 0,
+      "passed": 19
+    },
+    "econ": [
+      {
+        "seed": 1,
+        "revenue": 125674,
+        "cash": 624118,
+        "bowlsPerDay": 222.7,
+        "lost": 28,
+        "frenzy": 437,
+        "frenzyManual": 437
+      },
+      {
+        "seed": 2,
+        "revenue": 144727,
+        "cash": 402649,
+        "bowlsPerDay": 266.7,
+        "lost": 29,
+        "frenzy": 451,
+        "frenzyManual": 451
+      },
+      {
+        "seed": 3,
+        "revenue": 157098,
+        "cash": 575464,
+        "bowlsPerDay": 279.7,
+        "lost": 25,
+        "frenzy": 451,
+        "frenzyManual": 451
+      },
+      {
+        "seed": 4,
+        "revenue": 152078,
+        "cash": 651083,
+        "bowlsPerDay": 275.9,
+        "lost": 27,
+        "frenzy": 451,
+        "frenzyManual": 451
+      }
+    ],
+    "ab": {
+      "at": "2026-12-09T05:12:47.042Z",
+      "manualMin": 25,
+      "compare": "control gauge=MIN-1（不按） vs manual gauge=MIN（按）",
+      "rows": [
+        {
+          "seed": 1,
+          "seats": 4,
+          "ctrl": 879,
+          "man": 853,
+          "lift": -2.96,
+          "served": [
+            78,
+            76
+          ],
+          "lost": [
+            228,
+            286
+          ],
+          "fz": [
+            0,
+            1
+          ],
+          "started": true
+        },
+        {
+          "seed": 1,
+          "seats": 12,
+          "ctrl": 1218,
+          "man": 1194,
+          "lift": -1.97,
+          "served": [
+            116,
+            111
+          ],
+          "lost": [
+            56,
+            100
+          ],
+          "fz": [
+            1,
+            1
+          ],
+          "started": true
+        },
+        {
+          "seed": 2,
+          "seats": 4,
+          "ctrl": 828,
+          "man": 813,
+          "lift": -1.81,
+          "served": [
+            73,
+            73
+          ],
+          "lost": [
+            226,
+            285
+          ],
+          "fz": [
+            0,
+            1
+          ],
+          "started": true
+        },
+        {
+          "seed": 2,
+          "seats": 12,
+          "ctrl": 1190,
+          "man": 1179,
+          "lift": -0.92,
+          "served": [
+            109,
+            109
+          ],
+          "lost": [
+            55,
+            106
+          ],
+          "fz": [
+            1,
+            1
+          ],
+          "started": true
+        },
+        {
+          "seed": 3,
+          "seats": 4,
+          "ctrl": 847,
+          "man": 879,
+          "lift": 3.78,
+          "served": [
+            76,
+            77
+          ],
+          "lost": [
+            229,
+            291
+          ],
+          "fz": [
+            0,
+            1
+          ],
+          "started": true
+        },
+        {
+          "seed": 3,
+          "seats": 12,
+          "ctrl": 1234,
+          "man": 1186,
+          "lift": -3.89,
+          "served": [
+            117,
+            109
+          ],
+          "lost": [
+            64,
+            106
+          ],
+          "fz": [
+            1,
+            1
+          ],
+          "started": true
+        },
+        {
+          "seed": 4,
+          "seats": 4,
+          "ctrl": 862,
+          "man": 839,
+          "lift": -2.67,
+          "served": [
+            77,
+            76
+          ],
+          "lost": [
+            230,
+            284
+          ],
+          "fz": [
+            0,
+            1
+          ],
+          "started": true
+        },
+        {
+          "seed": 4,
+          "seats": 12,
+          "ctrl": 1171,
+          "man": 1156,
+          "lift": -1.28,
+          "served": [
+            108,
+            107
+          ],
+          "lost": [
+            56,
+            94
+          ],
+          "fz": [
+            1,
+            1
+          ],
+          "started": true
+        }
+      ],
+      "maxAbsLift": 3.89,
+      "positiveRows": 1
+    },
+    "at_threshold": {
+      "missing": false,
+      "hidden": false,
+      "disabled": false,
+      "text": "开热卖 · 用满槽",
+      "title": "槽 25%：现在兑现，来客翻倍半小时（今天只能手动开一次）",
+      "w": 128.12655639648438,
+      "h": 43.99658203125,
+      "x": 249.83790588378906,
+      "y": 470.6891174316406,
+      "inView": true,
+      "hit": true,
+      "topChain": "BUTTON.fzbtn",
+      "wrapHidden": false,
+      "absDay": 1,
+      "absMinute": 30,
+      "gauge": 25,
+      "count": 0,
+      "manualDay": -1,
+      "until": -1,
+      "restUntil": -1,
+      "phase": "open"
+    },
+    "at_below": {
+      "missing": false,
+      "hidden": false,
+      "disabled": true,
+      "text": "还差 1",
+      "title": "槽还差 1 点到 25%：门口有人排、客人吃得满意才涨",
+      "w": 55.34295654296875,
+      "h": 43.99658203125,
+      "x": 286.2297058105469,
+      "y": 470.6891174316406,
+      "inView": true,
+      "hit": true,
+      "topChain": "BUTTON.fzbtn",
+      "wrapHidden": false,
+      "absDay": 1,
+      "absMinute": 30,
+      "gauge": 24,
+      "count": 0,
+      "manualDay": -1,
+      "until": -1,
+      "restUntil": -1,
+      "phase": "open"
+    },
+    "click": {
+      "missing": false,
+      "countBefore": 0,
+      "countAfter": 1,
+      "gauge": 0,
+      "until": 60,
+      "restUntil": 300,
+      "manualDay": 1,
+      "text": "热卖中",
+      "disabled": true,
+      "hidden": false
+    },
+    "floor_393x852": {
+      "missing": false,
+      "hidden": false,
+      "disabled": false,
+      "text": "开热卖 · 用满槽",
+      "title": "槽 25%：现在兑现，来客翻倍半小时（今天只能手动开一次）",
+      "w": 131.7478485107422,
+      "h": 43.9976806640625,
+      "x": 319.6231460571289,
+      "y": 623.2433471679688,
+      "inView": true,
+      "hit": true,
+      "topChain": "BUTTON.fzbtn",
+      "wrapHidden": false,
+      "absDay": 1,
+      "absMinute": 30,
+      "gauge": 25,
+      "count": 1,
+      "manualDay": -1,
+      "until": -1,
+      "restUntil": -1,
+      "phase": "open"
+    },
+    "d_threshold": {
+      "at_min": {
+        "gauge": 25,
+        "disabled": false,
+        "text": "开热卖 · 用满槽"
+      },
+      "below_min": {
+        "gauge": 24,
+        "disabled": true,
+        "text": "还差 1"
+      }
+    },
+    "d_daily": {
+      "fresh": {
+        "disabled": false,
+        "text": "开热卖 · 用满槽"
+      },
+      "used": {
+        "disabled": true,
+        "text": "今天开过了"
+      }
+    },
+    "d_floor": {
+      "before": 43.9976806640625,
+      "injected": 10.91680908203125,
+      "restored": 43.9976806640625
+    },
+    "floor_375x667": {
+      "missing": false,
+      "hidden": false,
+      "disabled": false,
+      "text": "开热卖 · 用满槽",
+      "title": "槽 25%：现在兑现，来客翻倍半小时（今天只能手动开一次）",
+      "w": 130.8509979248047,
+      "h": 43.993377685546875,
+      "x": 302.40149688720703,
+      "y": 505.28773498535156,
+      "inView": true,
+      "hit": true,
+      "topChain": "BUTTON.fzbtn",
+      "wrapHidden": false,
+      "absDay": 1,
+      "absMinute": 30,
+      "gauge": 25,
+      "count": 1,
+      "manualDay": -1,
+      "until": -1,
+      "restUntil": -1,
+      "phase": "open"
+    },
+    "floor_320x640": {
+      "missing": false,
+      "hidden": false,
+      "disabled": false,
+      "text": "开热卖 · 用满槽",
+      "title": "槽 25%：现在兑现，来客翻倍半小时（今天只能手动开一次）",
+      "w": 128.12655639648438,
+      "h": 43.99658203125,
+      "x": 249.83790588378906,
+      "y": 470.6891174316406,
+      "inView": true,
+      "hit": true,
+      "topChain": "BUTTON.fzbtn",
+      "wrapHidden": false,
+      "absDay": 1,
+      "absMinute": 30,
+      "gauge": 25,
+      "count": 1,
+      "manualDay": -1,
+      "until": -1,
+      "restUntil": -1,
+      "phase": "open"
+    }
+  }
+}

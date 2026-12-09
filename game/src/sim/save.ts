@@ -442,13 +442,20 @@ export function deserialize(raw: string): GameState | null {
   // 老档玩家会以为这功能坏了，而不是「还没攒到」。
   const fz = (parsed as { frenzy?: unknown }).frenzy as Record<string, unknown> | undefined;
   if (!fz || typeof fz !== "object") {
-    parsed.frenzy = { gauge: 0, until: -1, restUntil: -1, count: 0 };
+    parsed.frenzy = { gauge: 0, until: -1, restUntil: -1, count: 0, manualDay: -1 };
   } else {
     parsed.frenzy = {
       gauge: typeof fz.gauge === "number" && isFinite(fz.gauge) ? fz.gauge : 0,
       until: typeof fz.until === "number" && isFinite(fz.until) ? fz.until : -1,
       restUntil: typeof fz.restUntil === "number" && isFinite(fz.restUntil) ? fz.restUntil : -1,
       count: typeof fz.count === "number" && isFinite(fz.count) ? fz.count : 0,
+      // 批 MB20′（解 P891）：手动开热卖的那一天。老档没有这一格 —— 补 -1 表示
+      // 「今天还没手动开过」，否则 `undefined === absDayOf(s)` 永远 false（看似能用），
+      // 而 tamper 档写进来的非数字会让 `manualDay === 当天` 恒假、按钮永远亮着。
+      manualDay:
+        typeof fz.manualDay === "number" && isFinite(fz.manualDay) && fz.manualDay >= 0
+          ? Math.floor(fz.manualDay)
+          : -1,
     };
   }
   if (parsed.flow && typeof parsed.flow === "object") {

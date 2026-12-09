@@ -31,7 +31,7 @@ import type { GameState } from "../sim/state";
 import { nextTrophies } from "../sim/trophies";
 import { demandCapOf } from "../sim/district";
 import { hedgedMarketIds, investSlotsWords, leanedMarketIds } from "../sim/invest";
-import { frenzyActive, frenzyLeftMinutes } from "../sim/frenzy";
+import { FRENZY_MANUAL_MIN, frenzyActive, frenzyLeftMinutes, frenzyManualCheck, frenzyManualStart } from "../sim/frenzy";
 import { isContestMonth, monthsToContest } from "../sim/calendar";
 import { mountPhoneDock } from "./phoneDock";
 
@@ -114,6 +114,12 @@ export interface HudOptions {
   onNextDay?: () => void;
   /** 设置里点开一页操作说明 —— 与图鉴页手册同一本账（批 AG′，解 P413） */
   onManualRead?: (id: string) => void;
+  /**
+   * 营业期满槽手动开了热卖（批 MB20′，解 P891）。
+   * 状态本身由 `sim/frenzy.ts` 的 `frenzyManualStart()` 改好了，这里只是**通知**，
+   * 给 main 挂音效/飘字用 —— 没有它按钮照样能开（HUD 不靠 main 才生效）。
+   */
+  onFrenzyManual?: () => void;
 }
 
 export interface Hud {
@@ -251,6 +257,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <div class="frenzy" data-frenzy title="热卖：门口有人排队、客人又吃得满意，槽就往上走；出碗越慢的店攒得越吃力。涨满后来客翻倍半小时">
       <div class="fzbar"><i data-frenzybar></i></div>
       <div class="fztxt" data-frenzytxt>热卖槽 0%</div>
+      <!-- 批 MB20′（解 P891）：营业期唯一一个主动动作 —— 槽攒到 60% 就能自己兑现。
+           只在 phase=open 时露出来，文案与能否点由 sim/frenzy.ts 的 frenzyManualCheck 决定。 -->
+      <button type="button" class="fzbtn" data-frenzy-open hidden>开热卖</button>
     </div>
   </div>
 
@@ -475,6 +484,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     frenzy: q("[data-frenzy]"),
     frenzybar: q("[data-frenzybar]"),
     frenzytxt: q("[data-frenzytxt]"),
+    fzbtn: q<HTMLButtonElement>("[data-frenzy-open]"),
     econ: q("[data-econ]"),
     tiers: q("[data-tiers]"),
   market: q("[data-market]"),
@@ -642,6 +652,20 @@ let lastMarketKey = "";
   // 批 AG′：这一块在 `prefsWrap.innerHTML` 里就要渲染，所以 `lastState` 必须先声明在这儿
   // （原先它写在下面第 570 行一带，`let` 的 TDZ 会让首屏直接 white screen ——「Cannot access 'G' before initialization」）。
   let lastState: GameState | null = null;
+
+  /**
+   * 营业期唯一一个主动动作（批 MB20′，解 P891）：点「开热卖」。
+   *
+   * 门槛判断与状态改写**都在 sim/frenzy.ts**：
+   *   · HUD 里再写一遍门槛 ⇒ 按钮亮着但点了没反应（两处各自演化，本仓吃过很多次）；
+   *   · HUD 自己起热卖 ⇒ 时长/冷却会和自动触发分叉。
+   * 所以这里只做三件事：拿最新一帧的 state、调一次 `frenzyManualStart()`、成功就通知 main。
+   */
+  el.fzbtn.addEventListener("click", () => {
+    if (!lastState) return;
+    const res = frenzyManualStart(lastState);
+    if (res.started) opts.onFrenzyManual?.();
+  });
   const howPages = manualSections().find((g) => g.section === "怎么操作")?.pages ?? [];
   const howHtml = (): string =>
     howPages
@@ -1185,6 +1209,47 @@ const render = (s: GameState, score: RecipeScore): void => {
       : `热卖槽 ${Math.round(s.frenzy.gauge)}%（有人排队且满意才涨）`;
     el.frenzybar.style.width = live ? "100%" : `${Math.round(s.frenzy.gauge)}%`;
     el.frenzy.className = `frenzy${live ? " live" : ""}`;
+    // 手动开热卖（批 MB20′，解 P891）：能不能点、按钮上写什么，全照 `frenzyManualCheck()`
+    // 这一份判据说 —— 门槛只活在一个地方，界面只是把它翻译成人话。
+    // 这一段每帧**无条件**重写（不进任何 key 缓存），所以新字段 `manualDay` 不会
+    // 留下旧画面（「面板缓存键」这个坑本仓踩过 13 次，别再往 if 里挪）。
+    const fzCheck = frenzyManualCheck(s);
+    // 「营业期」由界面判：sim 侧不看 `phase`（替身与量尺直接跑 `advanceMinute()`，
+    // phase 一辈子停在 setup/closing —— 把 phase 写进规则，替身就一次都按不到，见 frenzy.ts 注释）。
+    // 事件 / 落场 / 日结单这三种挡法仍由 sim 报上来：它们会真的把槽白花掉。
+    const fzOpenPhase = s.phase === "open";
+    el.fzbtn.hidden = !fzOpenPhase || fzCheck.block === "no-state";
+    el.fzbtn.disabled = !fzCheck.ok;
+    el.fzbtn.textContent =
+      fzCheck.block === "ok"
+        ? "开热卖 · 用满槽"
+        : fzCheck.block === "short"
+          ? `还差 ${fzCheck.short}`
+          : fzCheck.block === "used"
+            ? "今天开过了"
+            : fzCheck.block === "cooling"
+              ? `冷却 ${fzCheck.cooldownLeft} 分`
+              : fzCheck.block === "live"
+                ? "热卖中"
+                : fzCheck.block === "report"
+                  ? "结完账再开"
+                  : "先处理事情";
+    el.fzbtn.title =
+      fzCheck.block === "ok"
+        ? `槽 ${Math.round(s.frenzy.gauge)}%：现在兑现，来客翻倍半小时（今天只能手动开一次）`
+        : fzCheck.block === "short"
+          ? `槽还差 ${fzCheck.short} 点到 ${FRENZY_MANUAL_MIN}%：门口有人排、客人吃得满意才涨`
+          : fzCheck.block === "used"
+            ? "今天已经手动开过一次了 —— 明天再说；攒满会自动触发，那条路照旧"
+            : fzCheck.block === "cooling"
+              ? `刚热卖完，还要 ${fzCheck.cooldownLeft} 分钟才重新攒`
+              : fzCheck.block === "live"
+                ? "正在热卖，槽先不涨"
+                : fzCheck.block === "report"
+                  ? "打烊单上点「明天继续」之后才能开"
+                  : fzCheck.block === "away"
+                    ? "落场结束之后才能开"
+                    : "事件弹窗关掉之后才能开";
     const custKey = s.flow.customers.map((c) => `${c.id}${c.status[0]}${c.elapsed}${c.regular ? "R" : ""}${c.tier ?? ""}`).join("|");
     if (custKey !== lastCustKey) {
       lastCustKey = custKey;

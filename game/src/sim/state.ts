@@ -391,6 +391,13 @@ export interface FrenzyState {
   restUntil: number;
   /** 累计触发次数（成就/统计用） */
   count: number;
+  /**
+   * 最近一次**手动**开热卖的绝对日（见 sim/frenzy.ts 的 absDayOf），-1 = 从没手动开过。
+   * 用来实现「当日只能手动开一次」——手动是玩家的决策，一天给一次就够；
+   * 自动触发不受它影响（满槽照旧）。
+   * 可选：v13 以前的老档 / 手工拼的测试态里没有这一格，读的时候一律 `?? -1` 当「没开过」。
+   */
+  manualDay?: number;
 }
 
 export interface EventLogEntry {
@@ -998,7 +1005,7 @@ export function createInitialState(playerId: string, seed: number): GameState {
       lastRound: -1,
       wins: 0,
     },
-    frenzy: { gauge: 0, until: -1, restUntil: -1, count: 0 },
+    frenzy: { gauge: 0, until: -1, restUntil: -1, count: 0, manualDay: -1 },
     events: {
       pending: null,
       lastFired: {},

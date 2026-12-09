@@ -3396,3 +3396,90 @@ html.prefs-lean .prefmodal .prefnote-more {
     line-height: 1.7;
   }
 }
+
+/* ---------- 营业期的主动动作：开热卖（批 MB20′，解 P891） ----------
+   为什么贴在槽下面、不进底部菜单：这是**这一分钟**的决策，玩家的眼睛本来就盯在槽上，
+   手要能够得着；塞进菜单等于把它藏起来（开罗的 frenzy 槽也是常驻画面上）。
+   地板走 `--tap-floor`（44 屏幕 px），与页签 / 叉 / 打烊键同族 —— 只放大热区，不动字号。
+   注意 `[hidden]` 要显式写：上面 `display:block` 会盖掉浏览器对 hidden 的默认 display:none。 */
+.fzbtn {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+  /* `.panel { pointer-events: none; }` 会一路继承下来（候选卡是「看得见、点不穿」的浮层），
+     只有 `.custlist` 这类交互区自己 `pointer-events: auto`。不写这一行，按钮量得再大
+     `elementFromPoint` 也会穿过去落在下面的候餐卡上（实测命中链 `DIV.empty`）。 */
+  pointer-events: auto;
+  font-family: inherit;
+  font-size: var(--t-0);
+  letter-spacing: 1px;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  background: var(--mustard);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  cursor: pointer;
+}
+.fzbtn:hover:not(:disabled) {
+  background: var(--orange);
+}
+.fzbtn:disabled {
+  background: rgba(59, 43, 29, 0.10);
+  color: rgba(59, 43, 29, 0.55);
+  box-shadow: none;
+  cursor: default;
+}
+.fzbtn[hidden] {
+  display: none;
+}
+
+/* ---------- 竖屏：热卖条与「开热卖」钉在候餐卡底部（批 MB20′ 续，解 P891 的落地） ----------
+   病史（`mb20b_probe` 改前读数，三档视口）：按钮自己量到 44.0 屏幕 px，但
+   `elementFromPoint` 命中的是 `BUTTON.spd` / `BUTTON.chip`，375 档连 `inView` 都是 false。
+   命中链：`BUTTON.fzbtn`(627.9–671.9) → `DIV.frenzy`(601.2–671.9) → `DIV#right`(**478.7–525.7**)。
+   竖屏的 `#right` 只有 `--pd-right` 那么高（375 档 47 屏幕 px、320 档 48.8），
+   `.frenzy` 排在候餐列表与两行队列条之后 ⇒ 整块滚出可视口，按钮的热区落到
+   `.speedbox`（底栏倍速键）底下 —— 点下去是倍速，不是开热卖。
+
+   做法只动布局：
+   1. `.frenzy` 在竖屏变成**一行**：条、文案、按钮横排，高度 = 按钮的 44；
+   2. `position: sticky; bottom: 0` 把它钉在滚动口底部 —— 候餐列表再多，按钮也在眼前；
+   3. 粘顶/粘底必须配背景色，否则列表字从底下透出来（MB5′ 右列吸顶踩过同款）。
+   为什么不塞进底部菜单：这是「这一分钟」的决策，塞进菜单等于藏起来（开罗的 frenzy 槽常驻画面）。
+   不改字号、不动 `--tap-floor`（热区只许变大），也不加 `!important`。 */
+html[data-stage="portrait"] #right .frenzy {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 1px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--shadow);
+}
+
+html[data-stage="portrait"] #right .frenzy .fzbar {
+  flex: 0 0 40px;
+  height: 8px;
+}
+
+html[data-stage="portrait"] #right .frenzy .fztxt {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-stage="portrait"] #right .frenzy .fzbtn {
+  flex: 0 0 auto;
+  width: auto;
+  /* 不放 min-width 的具体 px：`.mb10.test.ts` 有一条「地板名单里不许出现 44px 之外的整数」
+     （就是防第二次发明一套数字）。宽度交给文案 + nowrap，地板仍然只来自 --tap-floor。 */
+  min-width: 0;
+  white-space: nowrap;
+  margin-top: 0;
+}

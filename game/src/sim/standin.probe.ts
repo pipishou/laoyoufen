@@ -30,6 +30,7 @@ import { branchSizeOptions, branchViews, openBranch } from "./branches";
 import { enterTourney, tourneyViews } from "./tourneys";
 import { setDrinkTemp } from "./sides";
 import { activeCombos } from "./combo";
+import { frenzyManualCheck, frenzyManualStart } from "./frenzy";
 
 /**
  * 「替身」＝游戏测试员：一个按规矩办事的假玩家，完整玩 36 个月，跑完还要交体检单。
@@ -236,6 +237,32 @@ function pickPortion(s: GameState): void {
   if (want !== s.portion) setPortion(s, want);
 }
 
+/**
+ * 手动开热卖次数（批 MB20′，解 P891）：`play()` 的返回值仍是 state（老调用点不改），
+ * 这个计数器按种子串行使用 —— `play()` 开头清零，跑完在报告行里读。
+ */
+let manualFrenzies = 0;
+/** 每次想按却没按成的原因分布（`frenzyManualCheck().block`）—— 门被谁挡着，报告行要说得出来。 */
+const manualBlocks: Record<string, number> = {};
+
+const BLOCK_WORD: Record<string, string> = {
+  short: "槽不够",
+  live: "热卖中",
+  cooling: "冷却",
+  used: "今天开过",
+  event: "事件",
+  report: "打烊单",
+  away: "落场",
+};
+/** 报告行的括号里那截：只列出真的挡住过的理由，按次数从多到少。 */
+function blockText(): string {
+  const rows = Object.entries(manualBlocks)
+    .filter(([k, v]) => k !== "ok" && v > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => `${BLOCK_WORD[k] ?? k} ${v}`);
+  return rows.length ? " · 挡：" + rows.join(" / ") : "";
+}
+
 function play(seed: number): GameState {
   const s = createInitialState("standin", seed);
   let lastMonth = 0;
@@ -244,6 +271,8 @@ function play(seed: number): GameState {
   let expands = 0;
   let hires = 0;
   let equips = 0;
+  manualFrenzies = 0;
+  for (const k of Object.keys(manualBlocks)) delete manualBlocks[k];
   /** 店底子（批 BA′）：买断了几级 —— 期末现金该往下走的那一格里，钱花到哪去了 */
   let customs = 0;
   /** 招牌（批 BI′）：挂了几块 —— 这一批唯一会让营收往上走的买断 */
@@ -258,6 +287,13 @@ let gears = 0;
       resolveEvent(s, 0);
       continue;
     }
+    // 营业期的主动动作（批 MB20′，解 P891）：槽够门槛就开。
+    // 量尺不会按这个按钮，这个系统就等于没建 —— 那是 P40 的老教训（替身不会用某个动词，
+    // 那一期做的东西就永远测不出来）。放在 advanceMinute 之前：按钮按的是「当前这一分钟」。
+    // 没按成的原因也记一笔：门槛挡了多少次、冷却挡了多少次，报告行里要能自证。
+    const fzBtn = frenzyManualCheck(s);
+    manualBlocks[fzBtn.block] = (manualBlocks[fzBtn.block] ?? 0) + 1;
+    if (frenzyManualStart(s).started) manualFrenzies += 1;
     advanceMinute(s);
     guard += 1;
 
@@ -575,7 +611,7 @@ describe("替身 36 个月", () => {
         `\n[替身 ${seed}] ${months} 个月 · 月均营收 ¥${Math.round(rev / months).toLocaleString("zh-CN")}` +
           ` · 月均工资 ¥${Math.round(wages / months).toLocaleString("zh-CN")}` +
           ` · 日均 ${(cust / (months * 30)).toFixed(1)} 碗 · 总流失率 ${((lost / (cust + lost)) * 100).toFixed(0)}%` +
-          ` · 热卖 ${s.frenzy.count} 次` +
+          ` · 热卖 ${s.frenzy.count} 次（手动 ${manualFrenzies}${blockText()}）` +
           ` · 加购 ¥${Math.round(s.tally.sideRevenue).toLocaleString("zh-CN")}（占 ${(s.tally.sideRevenue / Math.max(1, s.tally.sideRevenue + rev) * 100).toFixed(1)}%，组合 ${s.tally.comboHits} 次）` +
           ` · 换底 ${baseSwitches} 次（想换 ${baseWanted} 次，被钱挡 ${baseBlocked} 次）· 袋装线 ${packsOpened > 0 ? "开了" : "没开"}` +
           ` · 期末现金 ¥${Math.round(s.cash).toLocaleString("zh-CN")}`,
