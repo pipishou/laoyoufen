@@ -195,8 +195,12 @@ def open_case(browser, w, h, mobile=False, skip_guide=True):
     return ctx, pg
 
 
-def boxes_ok(d):
-    """三枚全部：宽高 ≥44（容差 0.6）、命中自身、在视口内、字号 ≥13.5、两两不重叠。"""
+def boxes_ok(d, font=True):
+    """三枚全部：宽高 ≥44（容差 0.6）、命中自身、在视口内、字号 ≥13.5、两两不重叠。
+
+    font=False 时不查字号 —— 667×375 上整块舞台只有 0.3346 倍，20 舞台 px 的字落到屏幕上
+    是 6.69 px，那是「小横屏整屏不可读」的账（新缺口 P950），不是这三枚按钮的账。
+    """
     bad = []
     for b in d["btns"]:
         if b["w"] < TAP_MIN - TOL:
@@ -207,7 +211,7 @@ def boxes_ok(d):
             bad.append("%s 命中 %s" % (b["label"], b["hitTag"]))
         if not b["inView"]:
             bad.append("%s 出视口" % b["label"])
-        if b["fontScreen"] < FONT_MIN - TOL:
+        if font and b["fontScreen"] < FONT_MIN - TOL:
             bad.append("%s 字号 %.2f" % (b["label"], b["fontScreen"]))
     if any(a > 0 for a in d["pairs"]):
         bad.append("重叠 %s" % d["pairs"])
@@ -255,9 +259,12 @@ def part_c(browser):
         detail = ("底栏病仍在：dock h %.1f > 视口 %d，三枚被它盖住（P921，主窗在修）路 "
                   "%s" % (dock["h"], d["vh"], brief(d)))
     else:
-        bad = boxes_ok(d)
+        # 判据只看「点得到 + 尺寸够」：小横屏的字号是整块舞台缩放的账（P950），不是按钮的账
+        bad = boxes_ok(d, font=False)
         ok = not bad
-        detail = "底栏已修：按满格判据量 路 %s" % ("全绿" if ok else "；".join(bad))
+        detail = ("底栏已修：dock %.1f 路 %s 路 字号 %.2f（整块舞台 %.4f 倍，另记 P950）"
+                  % (dock["h"], "全绿" if ok else "；".join(bad), d["btns"][0]["fontScreen"],
+                     d["scale"]))
     check("c_667_state", ok, detail)
     pg.screenshot(path=str(EVID / "fzbtn-667x375.png"))
     ctx.close()

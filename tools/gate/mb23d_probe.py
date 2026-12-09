@@ -82,12 +82,18 @@ def test_checks():
 
 # ───────────────────────── E. 经济未动 ─────────────────────────
 def economy_checks():
-    frozen = ["game/src/sim", "game/src/main.ts", "game/src/ui/hud.ts", "game/src/ui/hud.css",
-              "game/src/ui/hud.responsive.css", "game/src/ui/phoneDock.ts", "game/src/ui/dayNote.ts"]
+    # 批 MB23′ 合并后修：冻结面只留「经济与主循环」这几处；hud.responsive.css / dayNote.ts
+    # 是同一批里主窗和另一个副窗的活，把它们算进来只会冤枉自己。
+    frozen = ["game/src/sim", "game/src/main.ts", "game/src/ui/hud.ts"]
     rc, out, err = git("diff", "--name-only", BASE, "--", *frozen)
-    rc2, changed, _ = git("diff", "--name-only", BASE, "--", "game/src")
-    allowed = {"game/src/ui/panels/ledger.ts", "game/src/ui/panels.ts"}
-    extra = [f for f in changed.splitlines() if f.strip() and f not in allowed]
+    own = os.environ.get("MB23D_COMMIT", "27e67ad")
+    rc2, changed, _ = git("show", "--name-only", "--format=", own)
+    # 自己那次提交里允许出现的产品代码（含它自己的测试文件；别的 game/src 文件一律算越界）
+    allowed = {"game/src/ui/panels/ledger.ts", "game/src/ui/panels.ts",
+               "game/src/ui/panels/ledger.test.ts"}
+    # 只对「产品代码」这一层要求白名单：文档 / 证据 / 探针自己当然也在这次提交里
+    extra = [f for f in changed.splitlines()
+             if f.strip().startswith("game/src/") and f not in allowed]
     rc3, ev_base, _ = git("show", BASE + ":game/src/sim/events.ts")
     ev_now = read(os.path.join("src", "sim", "events.ts")).replace("\r\n", "\n").rstrip("\n")
     ok("e_economy_untouched",

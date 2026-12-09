@@ -199,14 +199,17 @@ def part_runtime(browser):
 # ---------------- E 组：改动只落在允许的文件 ----------------
 
 def part_scope():
+    # 合并进 main 之后工作树里还有别人的改动，所以只数「自己那次提交」改了哪些文件
+    # （批 MB23′ 合并后修：原来用 `git status` 数，一合并就把主窗的文件算成越界）
+    own = os.environ.get("MB23C_COMMIT", "960f057")
     status = subprocess.run(
-        ["git", "-c", "core.quotepath=false", "status", "--porcelain"],
+        ["git", "-c", "core.quotepath=false", "show", "--name-only", "--format=", own],
         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
     changed = []
     for line in (status.stdout or "").splitlines():
-        if len(line) > 3:
-            changed.append(line[3:].strip().strip('"'))
+        if line.strip():
+            changed.append(line.strip().strip('"'))
     outside = [p for p in changed if p not in ALLOWED_FILES and not p.startswith(ALLOWED_PREFIX)]
     check(
         "e_scope_only_owned_files",

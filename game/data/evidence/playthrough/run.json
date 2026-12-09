@@ -8,8 +8,12 @@
   4247,
   4248
  ],
- "preflight_issues": [],
- "busy_waived": [],
+ "preflight_issues": [
+  "端口被占 port=4246 pid=22108 name=node（不是 --url 那个端口）"
+ ],
+ "busy_waived": [
+  "开跑前自检：端口被占 port=4246 pid=22108 name=node（不是 --url 那个端口）"
+ ],
  "checks": {
   "hud_alive": true,
   "days_reached": true,
@@ -27,7 +31,7 @@
  "fps": {
   "min": 58.0,
   "avg": 60.0,
-  "n": 2401
+  "n": 2538
  },
  "heap": {
   "samples": [
@@ -47,6 +51,7 @@
   "growth": 0.0
  },
  "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
@@ -86,21 +91,22 @@
   "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event",
+  "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/playtest",
   "404 http://localhost:4346/laoyou-api/event"
  ],
  "off_api": [],
  "actions": {
   "open": 37,
-  "wait": 2319,
+  "wait": 2455,
   "next-day": 36,
-  "event": 9
+  "event": 10
  },
  "line_calls": 7,
  "line_per_day": 0.19,
  "hud": {
-  "cash": "¥40,178",
-  "date": "第 1 年 · 2 月 · 7 日11:56",
+  "cash": "¥40,421",
+  "date": "第 1 年 · 2 月 · 7 日11:44",
   "canvas": true
  }
 }

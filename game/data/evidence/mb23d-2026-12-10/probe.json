@@ -14,7 +14,7 @@
     "a_ledger_reads_event_log": "ledger.ts 读 events.log 并画成「街上听来的」（带 data-evlog-row）",
     "a_ledger_key_has_log": "账本页 key 行含 events.log：key = `${s.months.length}|${s.years.length}|${s.pendingReport?.year ?? -1}|${s.finished}|${Math.floor(s.cash / 100)}|${O...",
     "b_ledger_tests_pass": "Tests  5 passed (5)",
-    "e_economy_untouched": "冻结面零差异；sim/events.ts 与 fffcadb 逐字相同；改动只有 game/src/ui/panels.ts, game/src/ui/panels/ledger.ts",
+    "e_economy_untouched": "冻结面零差异；sim/events.ts 与 fffcadb 逐字相同；改动只有 docs/让位写到界面上P932-2026-12-10.md, game/data/evidence/mb23d-2026-12-10/01-ledger-yield-375.png, game/data/evidence/mb23d-2026-12-10/02-ledger-empty.png, game/data/evidence/mb23d-2026-12-10/03-ledger-long-320.png, game/data/evidence/mb23d-2026-12-10/dom.txt, game/data/evidence/mb23d-2026-12-10/probe.json, game/src/ui/panels.ts, game/src/ui/panels/ledger.test.ts, game/src/ui/panels/ledger.ts, tools/gate/mb23d_probe.py",
     "c_yield_row_read": "第一行「第 18 天 · 让位 / 今天剧本幕《雨天》让位给后续《台风过境》」；段文字「\n    街上听来的 · 最近 5 条\n    \n          第 18 天 · 让位\n          今天剧本幕《雨天》让位给后续《台风过境》\n        \n          第 17 天 · 台风过境\n          风把招牌吹歪了，修一修还能用\n        \n          第 16 」",
     "c_cap_five_and_order": "五条：第 7 天 · 事6 | 第 6 天 · 事5 | 第 5 天 · 事4 | 第 4 天 · 事3 | 第 3 天 · 事2",
     "c_no_overflow_narrow": "375x667:ok；320x640:ok",
