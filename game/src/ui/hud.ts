@@ -31,7 +31,20 @@ import type { GameState } from "../sim/state";
 import { nextTrophies } from "../sim/trophies";
 import { demandCapOf } from "../sim/district";
 import { hedgedMarketIds, investSlotsWords, leanedMarketIds } from "../sim/invest";
-import { FRENZY_MANUAL_MIN, frenzyActive, frenzyLeftMinutes, frenzyManualCheck, frenzyManualStart } from "../sim/frenzy";
+import {
+  FRENZY_MANUAL_MIN,
+  SHIFT_PULL_COST,
+  SHIFT_PULL_MINUTES,
+  SHIFT_SERVE_MINUTES,
+  absDayOf,
+  frenzyActive,
+  frenzyLeftMinutes,
+  frenzyManualCheck,
+  frenzyManualStart,
+  shiftCheck,
+  shiftStart,
+  shiftUsedToday,
+} from "../sim/frenzy";
 import { isContestMonth, monthsToContest } from "../sim/calendar";
 import { mountPhoneDock } from "./phoneDock";
 
@@ -120,6 +133,12 @@ export interface HudOptions {
    * 给 main 挂音效/飘字用 —— 没有它按钮照样能开（HUD 不靠 main 才生效）。
    */
   onFrenzyManual?: () => void;
+  /**
+   * 营业期另外两个动作（批 MB21′，解 P905）：亲自端碗 / 招呼熟客。
+   * 与 `onFrenzyManual` 同构 —— 状态由 `sim/frenzy.ts` 的 `shiftStart()` 改好，
+   * 这里只把「开了哪个动作、扣了多少钱」告诉 main，让它配音效与飘字。
+   */
+  onShiftAction?: (kind: "serve" | "pull", paidYuan: number) => void;
 }
 
 export interface Hud {
@@ -257,9 +276,16 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <div class="frenzy" data-frenzy title="热卖：门口有人排队、客人又吃得满意，槽就往上走；出碗越慢的店攒得越吃力。涨满后来客翻倍半小时">
       <div class="fzbar"><i data-frenzybar></i></div>
       <div class="fztxt" data-frenzytxt>热卖槽 0%</div>
-      <!-- 批 MB20′（解 P891）：营业期唯一一个主动动作 —— 槽攒到 60% 就能自己兑现。
-           只在 phase=open 时露出来，文案与能否点由 sim/frenzy.ts 的 frenzyManualCheck 决定。 -->
-      <button type="button" class="fzbtn" data-frenzy-open hidden>开热卖</button>
+      <!-- 批 MB20′（解 P891）：营业期第一个主动动作 —— 槽攒到 25% 就能自己兑现。
+           批 MB21′（解 P905）：营业期一共三个动作，另外两个在下面的 .fzacts 里。
+           三个都只在 phase=open 时露出来，文案与能否点**全由 sim/frenzy.ts 判**
+           （frenzyManualCheck() / shiftCheck()）——界面不许自己再算一遍门槛。
+           注意：这段注释在模板字符串里，不能写反引号（会把模板提前截断，tsc 报 1005）。 -->
+      <div class="fzacts" data-fzacts>
+        <button type="button" class="fzbtn" data-frenzy-open hidden>开热卖</button>
+        <button type="button" class="fzbtn fzact" data-shift="serve" hidden>亲自端碗</button>
+        <button type="button" class="fzbtn fzact" data-shift="pull" hidden>招呼熟客</button>
+      </div>
     </div>
   </div>
 
@@ -485,6 +511,8 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     frenzybar: q("[data-frenzybar]"),
     frenzytxt: q("[data-frenzytxt]"),
     fzbtn: q<HTMLButtonElement>("[data-frenzy-open]"),
+    fzserve: q<HTMLButtonElement>('[data-shift="serve"]'),
+    fzpull: q<HTMLButtonElement>('[data-shift="pull"]'),
     econ: q("[data-econ]"),
     tiers: q("[data-tiers]"),
   market: q("[data-market]"),
@@ -666,6 +694,21 @@ let lastMarketKey = "";
     const res = frenzyManualStart(lastState);
     if (res.started) opts.onFrenzyManual?.();
   });
+  /**
+   * 营业期另外两个动作（批 MB21′，解 P905）：亲自端碗 / 招呼熟客。
+   * 与上面同一条规矩：门槛在 `shiftCheck()`、改写状态在 `shiftStart()`，这里只转发。
+   * `paidYuan` 由 sim 报上来（招呼熟客 30 / 端碗 0），HUD 不自己算钱。
+   */
+  for (const [kind, btn] of [
+    ["serve", el.fzserve],
+    ["pull", el.fzpull],
+  ] as const) {
+    btn.addEventListener("click", () => {
+      if (!lastState) return;
+      const res = shiftStart(lastState, kind);
+      if (res.started) opts.onShiftAction?.(kind, res.paidYuan);
+    });
+  }
   const howPages = manualSections().find((g) => g.section === "怎么操作")?.pages ?? [];
   const howHtml = (): string =>
     howPages
@@ -1204,9 +1247,17 @@ const render = (s: GameState, score: RecipeScore): void => {
     // 放在 HUD 上是因为它是**可主动经营的**：想攒满就得留一点排队、又不能把满意度压下去。
     const live = frenzyActive(s);
     const fzLeft = frenzyLeftMinutes(s);
+    // 营业期一共三个动作（批 MB21′）：开热卖 / 亲自端碗 / 招呼熟客，各自一天一次。
+    // 「今日动作 x/3」是给玩家的总账 —— 单个按钮只能说明自己能不能按，
+    // 玩家要的是「今天还剩几件事可做」，这句就是答案（P905 判据里那条「看得见剩余次数」）。
+    const actsUsed =
+      (s.frenzy && s.frenzy.manualDay === absDayOf(s) ? 1 : 0) +
+      (shiftUsedToday(s, "serve") ? 1 : 0) +
+      (shiftUsedToday(s, "pull") ? 1 : 0);
+    const actTag = s.phase === "open" ? ` · 今日动作 ${actsUsed}/3` : "";
     el.frenzytxt.textContent = live
-      ? `🔥 热卖中 · 还剩 ${fzLeft} 分（人比平时多一倍）`
-      : `热卖槽 ${Math.round(s.frenzy.gauge)}%（有人排队且满意才涨）`;
+      ? `🔥 热卖中 · 还剩 ${fzLeft} 分（人比平时多一倍）${actTag}`
+      : `热卖槽 ${Math.round(s.frenzy.gauge)}%（有人排队且满意才涨）${actTag}`;
     el.frenzybar.style.width = live ? "100%" : `${Math.round(s.frenzy.gauge)}%`;
     el.frenzy.className = `frenzy${live ? " live" : ""}`;
     // 手动开热卖（批 MB20′，解 P891）：能不能点、按钮上写什么，全照 `frenzyManualCheck()`
@@ -1220,13 +1271,15 @@ const render = (s: GameState, score: RecipeScore): void => {
     const fzOpenPhase = s.phase === "open";
     el.fzbtn.hidden = !fzOpenPhase || fzCheck.block === "no-state";
     el.fzbtn.disabled = !fzCheck.ok;
+    // 文案一律短：三个按钮在 320 档要塞进 ~308 屏幕 px 的一行（量过：写全「开热卖 · 用满槽」
+    // 会占 128 px，三个加起来 341 > 308，第三个被挤出屏幕）。细节全在 `title` 里。
     el.fzbtn.textContent =
       fzCheck.block === "ok"
-        ? "开热卖 · 用满槽"
+        ? "开热卖"
         : fzCheck.block === "short"
           ? `还差 ${fzCheck.short}`
           : fzCheck.block === "used"
-            ? "今天开过了"
+            ? "今天开过"
             : fzCheck.block === "cooling"
               ? `冷却 ${fzCheck.cooldownLeft} 分`
               : fzCheck.block === "live"
@@ -1250,6 +1303,59 @@ const render = (s: GameState, score: RecipeScore): void => {
                   : fzCheck.block === "away"
                     ? "落场结束之后才能开"
                     : "事件弹窗关掉之后才能开";
+    // 另外两个动作（批 MB21′，解 P905）：文案 / 能否点 / 为什么不能，全照 `shiftCheck()`。
+    // 与上一段同样**每帧无条件**重写：它们的状态挂在 `state.flow` 上（见 frenzy.ts 里
+    // 「为什么放在 flow」），任何 key 缓存都可能把「还能按」的旧画面留在屏幕上。
+    const serveCheck = shiftCheck(s, "serve");
+    const pullCheck = shiftCheck(s, "pull");
+    el.fzserve.hidden = !fzOpenPhase;
+    el.fzpull.hidden = !fzOpenPhase;
+    el.fzserve.disabled = !serveCheck.ok;
+    el.fzpull.disabled = !pullCheck.ok;
+    el.fzserve.textContent =
+      serveCheck.block === "ok"
+        ? "端碗"
+        : serveCheck.block === "used"
+          ? "端碗·已用"
+          : serveCheck.block === "empty"
+            ? "端碗·没客"
+            : "端碗";
+    el.fzpull.textContent =
+      pullCheck.block === "ok"
+        ? `招呼 ¥${SHIFT_PULL_COST}`
+        : pullCheck.block === "used"
+          ? "招呼·已用"
+          : pullCheck.block === "cash"
+            ? "招呼·缺钱"
+            : "招呼";
+    el.fzserve.title =
+      serveCheck.block === "ok"
+        ? `队里有 ${serveCheck.waiting} 个在等：接下来 ${SHIFT_SERVE_MINUTES} 分钟出碗翻倍（今天只能自己上灶一次）`
+        : serveCheck.block === "empty"
+          ? "队里没人 —— 端碗的加速要真有人在等才算数"
+          : serveCheck.block === "used"
+            ? "今天已经自己端过一次了，明天再说"
+            : serveCheck.block === "report"
+              ? "打烊单上点「明天继续」之后才能端"
+              : serveCheck.block === "event"
+                ? "事件弹窗关掉之后才能端"
+                : serveCheck.block === "away"
+                  ? "落场结束之后才能端"
+                  : "现在端不了";
+    el.fzpull.title =
+      pullCheck.block === "ok"
+        ? `花 ¥${SHIFT_PULL_COST} 打一圈电话：${SHIFT_PULL_MINUTES} 分钟来客 +25%（今天一次；人多也会排更久）`
+        : pullCheck.block === "cash"
+          ? `现金不够 ¥${SHIFT_PULL_COST}`
+          : pullCheck.block === "used"
+            ? "今天已经喊过一圈了，明天再说"
+            : pullCheck.block === "report"
+              ? "打烊单上点「明天继续」之后才能喊"
+              : pullCheck.block === "event"
+                ? "事件弹窗关掉之后才能喊"
+                : pullCheck.block === "away"
+                  ? "落场结束之后才能喊"
+                  : "现在喊不了";
     const custKey = s.flow.customers.map((c) => `${c.id}${c.status[0]}${c.elapsed}${c.regular ? "R" : ""}${c.tier ?? ""}`).join("|");
     if (custKey !== lastCustKey) {
       lastCustKey = custKey;

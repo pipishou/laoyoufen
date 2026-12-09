@@ -1,0 +1,38 @@
+{
+  "1": {
+    "rev": 133944,
+    "bowls": 243.8,
+    "lost": 31,
+    "frenzy": 432,
+    "manual": 234,
+    "serves": 1080,
+    "cash": 541859
+  },
+  "2": {
+    "rev": 126306,
+    "bowls": 234.7,
+    "lost": 28,
+    "frenzy": 431,
+    "manual": 266,
+    "serves": 1080,
+    "cash": 590123
+  },
+  "3": {
+    "rev": 154439,
+    "bowls": 268.9,
+    "lost": 27,
+    "frenzy": 435,
+    "manual": 241,
+    "serves": 1080,
+    "cash": 560282
+  },
+  "4": {
+    "rev": 143749,
+    "bowls": 268.3,
+    "lost": 29,
+    "frenzy": 435,
+    "manual": 217,
+    "serves": 1080,
+    "cash": 274416
+  }
+}

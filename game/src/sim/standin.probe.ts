@@ -30,7 +30,7 @@ import { branchSizeOptions, branchViews, openBranch } from "./branches";
 import { enterTourney, tourneyViews } from "./tourneys";
 import { setDrinkTemp } from "./sides";
 import { activeCombos } from "./combo";
-import { frenzyManualCheck, frenzyManualStart } from "./frenzy";
+import { FRENZY_MANUAL_MIN, frenzyManualCheck, frenzyManualStart, peakLeadAt, shiftCheck, shiftStart } from "./frenzy";
 
 /**
  * 「替身」＝游戏测试员：一个按规矩办事的假玩家，完整玩 36 个月，跑完还要交体检单。
@@ -242,6 +242,8 @@ function pickPortion(s: GameState): void {
  * 这个计数器按种子串行使用 —— `play()` 开头清零，跑完在报告行里读。
  */
 let manualFrenzies = 0;
+/** 亲自端碗按了几次（批 MB21′，解 P905）—— 新动作也要能被替身用上，否则等于没建（P40 的老教训） */
+let manualServes = 0;
 /** 每次想按却没按成的原因分布（`frenzyManualCheck().block`）—— 门被谁挡着，报告行要说得出来。 */
 const manualBlocks: Record<string, number> = {};
 
@@ -272,6 +274,7 @@ function play(seed: number): GameState {
   let hires = 0;
   let equips = 0;
   manualFrenzies = 0;
+  manualServes = 0;
   for (const k of Object.keys(manualBlocks)) delete manualBlocks[k];
   /** 店底子（批 BA′）：买断了几级 —— 期末现金该往下走的那一格里，钱花到哪去了 */
   let customs = 0;
@@ -287,13 +290,25 @@ let gears = 0;
       resolveEvent(s, 0);
       continue;
     }
-    // 营业期的主动动作（批 MB20′，解 P891）：槽够门槛就开。
-    // 量尺不会按这个按钮，这个系统就等于没建 —— 那是 P40 的老教训（替身不会用某个动词，
-    // 那一期做的东西就永远测不出来）。放在 advanceMinute 之前：按钮按的是「当前这一分钟」。
-    // 没按成的原因也记一笔：门槛挡了多少次、冷却挡了多少次，报告行里要能自证。
-    const fzBtn = frenzyManualCheck(s);
-    manualBlocks[fzBtn.block] = (manualBlocks[fzBtn.block] ?? 0) + 1;
-    if (frenzyManualStart(s).started) manualFrenzies += 1;
+    // 营业期的主动动作（批 MB20′，解 P891；批 MB21′ 收窄，解 P899 / P906）。
+    //
+    // 改前：每分钟无条件 `frenzyManualCheck()` 一次，把「没按成」也记一笔 ——
+    // 36 个月下来「冷却中」被记了 105,714 次，报告行里那串数字 99.9% 是噪音，
+    // 真正按成的那几十次反而看不出来（P899）。
+    // 现在两道前置筛子：① 槽已经过门槛（`FRENZY_MANUAL_MIN`），② 现在是高峰前那 12 分钟
+    // （`peakLeadAt()`，依据 `DAYPART_CHANCE` 的两段高峰）。只有这两条都满足才去问规则。
+    //
+    // 为什么「高峰前」才算对（P906）：热卖只持续 30 分钟，按早了就把低峰也一起烧掉；
+    // 按晚了只剩尾巴。窗口宽度写在 `PEAK_LEAD_MIN` 里，附理由，别换成魔法数。
+    if (peakLeadAt(s.flow.minuteOfDay) && (s.frenzy?.gauge ?? 0) >= FRENZY_MANUAL_MIN) {
+      const fzBtn = frenzyManualCheck(s);
+      if (fzBtn.ok && frenzyManualStart(s).started) manualFrenzies += 1;
+      else manualBlocks[fzBtn.block] = (manualBlocks[fzBtn.block] ?? 0) + 1;
+    }
+    // 亲自端碗（批 MB21′，解 P905 的新动作之一）：队里真的有人在等，替身就挽袖子上灶。
+    // 只教它这一个、不教「招呼熟客」：后者要花 30 块、还会把队伍拉长，
+    // 值不值得是玩家的判断，替身没有这把尺子（见交付摘要的新缺口）。
+    if (shiftCheck(s, "serve").ok && shiftStart(s, "serve").started) manualServes += 1;
     advanceMinute(s);
     guard += 1;
 
@@ -611,7 +626,7 @@ describe("替身 36 个月", () => {
         `\n[替身 ${seed}] ${months} 个月 · 月均营收 ¥${Math.round(rev / months).toLocaleString("zh-CN")}` +
           ` · 月均工资 ¥${Math.round(wages / months).toLocaleString("zh-CN")}` +
           ` · 日均 ${(cust / (months * 30)).toFixed(1)} 碗 · 总流失率 ${((lost / (cust + lost)) * 100).toFixed(0)}%` +
-          ` · 热卖 ${s.frenzy.count} 次（手动 ${manualFrenzies}${blockText()}）` +
+          ` · 热卖 ${s.frenzy.count} 次（手动 ${manualFrenzies}${blockText()}）· 端碗 ${manualServes} 次` +
           ` · 加购 ¥${Math.round(s.tally.sideRevenue).toLocaleString("zh-CN")}（占 ${(s.tally.sideRevenue / Math.max(1, s.tally.sideRevenue + rev) * 100).toFixed(1)}%，组合 ${s.tally.comboHits} 次）` +
           ` · 换底 ${baseSwitches} 次（想换 ${baseWanted} 次，被钱挡 ${baseBlocked} 次）· 袋装线 ${packsOpened > 0 ? "开了" : "没开"}` +
           ` · 期末现金 ¥${Math.round(s.cash).toLocaleString("zh-CN")}`,
