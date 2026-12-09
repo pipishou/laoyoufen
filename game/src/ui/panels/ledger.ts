@@ -1,7 +1,7 @@
 import { investSlotsWords, investViews, investWords } from "../../sim/invest";
 import type { GameState } from "../../sim/state";
 import { icon } from "../icons";
-import { money } from "./shared";
+import { escAttr, money } from "./shared";
 // 批 BV′（解 P518）：从 ui/panels.ts 拆出来的页签模块。
 
 // 账本页（月度 / 年度结算 + 门路台账）。
@@ -43,7 +43,44 @@ export function ledgerHtml(s: GameState): string {
     return `${reportHtml}
       <div class="sec"><div class="sechd">${icon("crate")}月度账本 · 最近 8 个月</div>${months || `<div class="empty2">还没走完一个月。</div>`}</div>
       <div class="sec"><div class="sechd">${icon("crate")}年度成绩</div>${years || `<div class="empty2">满 12 个月出一次年度结算。</div>`}</div>
-      ${investLedgerSec(s)}`;
+      ${streetLogSec(s)}${investLedgerSec(s)}`;
+  }
+
+  /**
+   * 批 MB23′（解 P932）：「让位」这类事件只写进了 `state.events.log`，界面上一直读不到。
+   *
+   * 落点选账本页末（在门路那一格之前），不新开页签：账本本来就是「这一段时间的底账」，
+   * 事件日志是同一件事的另一半（钱记在月结里，事记在街面上）。打烊单是 fork49 的地盘，
+   * 本窗不碰；事件弹窗关掉就没了，也不适合翻旧账。
+   *
+   * 三条硬规矩：
+   *   ① 最多 5 条、按 day 倒序（日志本身是 unshift，但读档/注入的顺序不能假定）；
+   *   ② 空日志整段不出现，不留空壳；
+   *   ③ 标题与正文放同一条 `.lrow` 里（`.lmeta` 是 flex:1 0 100%，宽度不够时换行，
+   *      不横向滚动）。不写死字号/颜色，全部吃 `--t-*` 与现有类。
+   *
+   * 纯展示，不接动作：日志条目没有对应的 PanelAction，本窗也不许改 dispatch / main.ts。
+   */
+  function streetLogSec(s: GameState): string {
+    const shown = 5;
+    const log = Array.isArray(s.events?.log) ? s.events.log : [];
+    if (log.length === 0) return "";
+    const rows = log
+      .slice()
+      .sort((a, b) => b.day - a.day)
+      .slice(0, shown)
+      .map(
+        (row) => `<div class="lrow compact" data-evlog-row>
+          <div class="lname">第 ${row.day + 1} 天 · ${escAttr(row.title)}</div>
+          <div class="lmeta">${escAttr(row.result)}</div>
+        </div>`,
+      )
+      .join("");
+    return `
+  <div class="sec" data-evlog>
+    <div class="sechd">${icon("crate")}街上听来的 · 最近 ${shown} 条</div>
+    ${rows}
+  </div>`;
   }
 
   /**
