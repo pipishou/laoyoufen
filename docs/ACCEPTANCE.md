@@ -123,6 +123,7 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `tools/gate/mb21c_probe.py`（本批加到 40） | **40 true**：新增 `c_quota_words`（默认档「桌位不够」0 处；座位 1 张时灯笼行含「桌位不够（现有 1 张）」且整行无「还没到手」）· `c_seats_note`（说明句在场 + 抬头 N 与实心桌格数一致） |
 | **四种子（`probe:standin`）** | **逐位不变**：121 817 / 157 120 / 152 490 / 119 529；现金 627 154 / 532 921 / 502 530 / 514 468（批 MB22′ 只改说法，经济面一格没动） |
 | 构建（批 MB22′） | `dist/assets/index-BZerR_-N.js` **1 838 297 B**（gzip 558.91）+ `index-DTTJkyF1.css` 84 497 B（与 MB21′ 逐字节相同）+ `sw.js` 4 477 B · `[stamp-sw] build id = 706a0d0422` |
+| 部署（批 MB22′） | `md5 5cfe6fe1853570774d64b9a27ce422ac` · `chunks 436` · verify `ok assets/index-BZerR_-N.js` · `site_gate 28 / 28` · 线上四文件 SHA256 与本地 `dist/` 全 SAME（js `B35D83937E7A1CEB` / css `8617895CBB98C820` / sw `900D8D82B63ED0C1` / manifest `02DDD0642AA53DD8`） |
 
 
 ## 四、探针清单（每个都对应一个真判据）
