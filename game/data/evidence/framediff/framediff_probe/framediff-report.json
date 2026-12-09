@@ -58,11 +58,11 @@
    "size_mismatch": false,
    "now": [
     349,
-    20482
+    20522
    ],
    "baseline": [
     349,
-    20482
+    20522
    ],
    "outside": 0,
    "total": 0,
@@ -72,11 +72,11 @@
    "size_mismatch": false,
    "now": [
     672,
-    17416
+    17436
    ],
    "baseline": [
     672,
-    17416
+    17436
    ],
    "outside": 0,
    "total": 0,
@@ -86,11 +86,11 @@
    "size_mismatch": false,
    "now": [
     1048,
-    21305
+    21326
    ],
    "baseline": [
     1048,
-    21305
+    21326
    ],
    "outside": 0,
    "total": 0,
@@ -371,7 +371,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34763|2048120|1368|16229|667",
+    "sig": "34763|2052156|1368|16229|667",
     "selector": ".pane[data-pane='shop']"
    },
    {
@@ -451,7 +451,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "67050|1741519|4875|29349|1024",
+    "sig": "67050|1743544|4875|29349|1024",
     "selector": ".pane[data-pane='shop']"
    },
    {
@@ -531,7 +531,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "104768|2130483|19616|9140|900",
+    "sig": "104768|2132593|19616|9140|900",
     "selector": ".pane[data-pane='shop']"
    },
    {
@@ -601,12 +601,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-CDMQSKoT.js",
-  "sha256": "51127fd69b380aee6b2c7f350d5eac3038b4e465ec4ec7f8a8febe224a19e2ae",
-  "bytes": 1837789,
-  "built_at": "2026-12-09T22:26:01",
+  "asset": "assets/index-BZerR_-N.js",
+  "sha256": "b35d83937e7a1ceba00ec8832ada8aeb62d8df72dfa4315b047ed5d458265670",
+  "bytes": 1838297,
+  "built_at": "2026-12-09T23:34:33",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "8b31530",
+  "head": "c8f8cfa",
   "derived": true
  },
  "states_redness": {

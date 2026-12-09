@@ -22,7 +22,7 @@
     "a_daynote_gate": "字段/文案/来源 8/8",
     "a_hud_untouched": "hud.ts 只调 dayNoteOf，不拼句子",
     "a_backup_unique": "5/5 · 撞名加 -N 且不删旧备份",
-    "a_dev_guard": "URL 定值 11459 < 守卫 11636",
+    "a_dev_guard": "URL 定值 11721 < 守卫 11898",
     "a_cap_source": "合成上限 + 单处相乘 6/6",
     "b_mb21_tests": "11 例 · rc=0",
     "c_backup_accumulate": "同一秒连存三次 → ['baseline.prev.20261209213000', 'baseline.prev.20261209213000-2', 'baseline.prev.20261209213000-3']",

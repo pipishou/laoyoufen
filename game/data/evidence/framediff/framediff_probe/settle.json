@@ -19,7 +19,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "34763|2048120|1368|16229|667",
+   "sig": "34763|2052156|1368|16229|667",
    "selector": ".pane[data-pane='shop']"
   },
   {
@@ -99,7 +99,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "67050|1741519|4875|29349|1024",
+   "sig": "67050|1743544|4875|29349|1024",
    "selector": ".pane[data-pane='shop']"
   },
   {
@@ -179,7 +179,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "104768|2130483|19616|9140|900",
+   "sig": "104768|2132593|19616|9140|900",
    "selector": ".pane[data-pane='shop']"
   },
   {

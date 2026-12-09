@@ -69,7 +69,7 @@
     {
       "name": "b_mb21c_tests",
       "ok": true,
-      "detail": "vitest tools/mb21c.test.ts →       Tests  26 passed (26) /    Start at  23:33:43 /    Duration  570ms (transform 62%, import 30%, tests 6%, worker 1%)"
+      "detail": "vitest tools/mb21c.test.ts →       Tests  26 passed (26) /    Start at  23:58:47 /    Duration  577ms (transform 64%, import 28%, tests 7%, worker 1%)"
     },
     {
       "name": "c_rows_five",

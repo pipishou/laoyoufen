@@ -1,5 +1,5 @@
 {
-  "url": "http://localhost:4346/",
+  "url": "http://localhost:4251/",
   "checks": [
     {
       "name": "a_fixtures_five",
@@ -69,7 +69,7 @@
     {
       "name": "b_mb21c_tests",
       "ok": true,
-      "detail": "vitest tools/mb21c.test.ts →       Tests  21 passed (21) /    Start at  22:30:00 /    Duration  709ms (transform 59%, import 32%, tests 7%, worker 1%)"
+      "detail": "vitest tools/mb21c.test.ts →       Tests  21 passed (21) /    Start at  23:33:15 /    Duration  659ms (transform 70%, import 24%, tests 4%, worker 1%)"
     },
     {
       "name": "c_rows_five",
