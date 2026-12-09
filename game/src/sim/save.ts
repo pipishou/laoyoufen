@@ -404,7 +404,9 @@ export function deserialize(raw: string): GameState | null {
     const raw = (parsed.venue as { fixtures?: unknown }).fixtures;
     const clean: Record<string, string> = {};
     if (isRecord(raw)) {
-      for (const id of ["sign", "wok", "prep"]) {
+      // 批 MB21′（解 P926）：白名单不再手写三件 —— 认哪些件由 FIXTURES 说话，
+      // 副窗加雨棚 / 灯笼时这里一行都不用动。
+      for (const id of FIXTURES.map((f) => f.id)) {
         const v = raw[id];
         if (typeof v === "string" && FIXTURE_POS_IDS.has(`${id}|${v}`)) clean[id] = v;
       }
