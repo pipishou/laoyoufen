@@ -1,0 +1,520 @@
+{
+  "url": "http://localhost:4247/",
+  "ok": true,
+  "rows": [
+    {
+      "name": "a_floor_on_fzbtn",
+      "ok": true,
+      "detail": "地板在 `.fzbtn` 上 路 pointer-events:auto 路 无 !important"
+    },
+    {
+      "name": "a_three_buttons_in_right",
+      "ok": true,
+      "detail": "`#right` 里 3 枚 .fzbtn 路 三个 data 属性齐"
+    },
+    {
+      "name": "a_landscape_vertical",
+      "ok": true,
+      "detail": "`.fzacts` 列方向 路 横排只 1 处且在竖屏守卫块 路 `.fzbtn` 宽 100%"
+    },
+    {
+      "name": "b_unit_tests",
+      "ok": true,
+      "detail": "4 passed（地板 / 三枚在 #right / 横屏竖排 / [hidden]）"
+    },
+    {
+      "name": "c_1440_hit",
+      "ok": true,
+      "detail": "199.22×51.56 三枚 路 开热卖 199.22×51.56 命自 字15.82 路 端碗·没客 199.22×51.56 命自 字15.82 路 招呼 ¥30 199.22×51.56 命自 字15.82"
+    },
+    {
+      "name": "c_1280_hit",
+      "ok": true,
+      "detail": "159.38×43.99 三枚 路 开热卖 159.38×43.99 命自 字13.50 路 端碗·没客 159.38×43.99 命自 字13.50 路 招呼 ¥30 159.38×43.99 命自 字13.50"
+    },
+    {
+      "name": "c_667_state",
+      "ok": true,
+      "detail": "底栏病仍在：dock h 456.0 > 视口 375，三枚被它盖住（P921，主窗在修）路 开热卖 34.00×44.00 命BUTTON.pill 字4.00 路 端碗·没客 34.00×44.00 命BUTTON.pill 字4.00 路 招呼 ¥30 34.00×44.00 命BUTTON.chip 字4.00"
+    },
+    {
+      "name": "c_guide_is_the_old_blocker",
+      "ok": true,
+      "detail": "引导卡在时命中 DIV.guide 路 按掉后全自身 True"
+    },
+    {
+      "name": "c_font_floor",
+      "ok": true,
+      "detail": "1440 最小 15.82 路 1280 最小 13.50（地板 13.5）"
+    },
+    {
+      "name": "d_floor_removed_1440",
+      "ok": true,
+      "detail": "改前 51.56 路 注掉地板后 35.16（阈值 44.0）"
+    },
+    {
+      "name": "d_floor_removed_1280",
+      "ok": true,
+      "detail": "改前 43.99 路 注掉地板后 30.00（阈值 44.0）"
+    },
+    {
+      "name": "e_no_pageerror",
+      "ok": true,
+      "detail": "0 条"
+    }
+  ],
+  "runtime": {
+    "1440x900": {
+      "scale": 1.1719,
+      "stage": "landscape",
+      "vw": 1440,
+      "vh": 900,
+      "btns": [
+        {
+          "i": 0,
+          "label": "开热卖",
+          "x": 1107.9,
+          "y": 549,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.1,
+          "bottom": 600.6,
+          "hitSelf": true,
+          "hitTag": "BUTTON.fzbtn",
+          "hitChain": [
+            "BUTTON.fzbtn",
+            "DIV.fzacts",
+            "DIV.frenzy",
+            "DIV#right.panel"
+          ],
+          "fontScreen": 15.82,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        },
+        {
+          "i": 1,
+          "label": "端碗·没客",
+          "x": 1107.9,
+          "y": 605.3,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.1,
+          "bottom": 656.8,
+          "hitSelf": true,
+          "hitTag": "BUTTON.fzbtn",
+          "hitChain": [
+            "BUTTON.fzbtn",
+            "DIV.fzacts",
+            "DIV.frenzy",
+            "DIV#right.panel"
+          ],
+          "fontScreen": 15.82,
+          "inView": true,
+          "disabled": true,
+          "hidden": false
+        },
+        {
+          "i": 2,
+          "label": "招呼 ¥30",
+          "x": 1107.9,
+          "y": 661.5,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.1,
+          "bottom": 713.1,
+          "hitSelf": true,
+          "hitTag": "BUTTON.fzbtn",
+          "hitChain": [
+            "BUTTON.fzbtn",
+            "DIV.fzacts",
+            "DIV.frenzy",
+            "DIV#right.panel"
+          ],
+          "fontScreen": 15.82,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        }
+      ],
+      "pairs": [
+        0,
+        0,
+        0
+      ],
+      "dock": null,
+      "guide": {
+        "hidden": true,
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    "1280x720": {
+      "scale": 0.9375,
+      "stage": "landscape",
+      "vw": 1280,
+      "vh": 720,
+      "btns": [
+        {
+          "i": 0,
+          "label": "开热卖",
+          "x": 950.3,
+          "y": 470.5,
+          "w": 159.38,
+          "h": 43.99,
+          "right": 1109.7,
+          "bottom": 514.5,
+          "hitSelf": true,
+          "hitTag": "BUTTON.fzbtn",
+          "hitChain": [
+            "BUTTON.fzbtn",
+            "DIV.fzacts",
+            "DIV.frenzy",
+            "DIV#right.panel"
+          ],
+          "fontScreen": 13.5,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        },
+        {
+          "i": 1,
+          "label": "端碗·没客",
+          "x": 950.3,
+          "y": 518.3,
+          "w": 159.38,
+          "h": 43.99,
+          "right": 1109.7,
+          "bottom": 562.3,
+          "hitSelf": true,
+          "hitTag": "BUTTON.fzbtn",
+          "hitChain": [
+            "BUTTON.fzbtn",
+            "DIV.fzacts",
+            "DIV.frenzy",
+            "DIV#right.panel"
+          ],
+          "fontScreen": 13.5,
+          "inView": true,
+          "disabled": true,
+          "hidden": false
+        },
+        {
+          "i": 2,
+          "label": "招呼 ¥30",
+          "x": 950.3,
+          "y": 566,
+          "w": 159.38,
+          "h": 43.99,
+          "right": 1109.7,
+          "bottom": 610,
+          "hitSelf": true,
+          "hitTag": "BUTTON.fzbtn",
+          "hitChain": [
+            "BUTTON.fzbtn",
+            "DIV.fzacts",
+            "DIV.frenzy",
+            "DIV#right.panel"
+          ],
+          "fontScreen": 13.5,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        }
+      ],
+      "pairs": [
+        0,
+        0,
+        0
+      ],
+      "dock": null,
+      "guide": {
+        "hidden": true,
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    "667x375": {
+      "scale": 0.2,
+      "stage": "landscape",
+      "vw": 667,
+      "vh": 375,
+      "btns": [
+        {
+          "i": 0,
+          "label": "开热卖",
+          "x": 399.7,
+          "y": 60.4,
+          "w": 34,
+          "h": 44,
+          "right": 433.7,
+          "bottom": 104.4,
+          "hitSelf": false,
+          "hitTag": "BUTTON.pill",
+          "hitChain": [
+            "BUTTON.pill",
+            "DIV.pd-row",
+            "DIV#phone-dock",
+            "BODY.has-dock"
+          ],
+          "fontScreen": 4,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        },
+        {
+          "i": 1,
+          "label": "端碗·没客",
+          "x": 399.7,
+          "y": 105.2,
+          "w": 34,
+          "h": 44,
+          "right": 433.7,
+          "bottom": 149.2,
+          "hitSelf": false,
+          "hitTag": "BUTTON.pill",
+          "hitChain": [
+            "BUTTON.pill",
+            "DIV.pd-row",
+            "DIV#phone-dock",
+            "BODY.has-dock"
+          ],
+          "fontScreen": 4,
+          "inView": true,
+          "disabled": true,
+          "hidden": false
+        },
+        {
+          "i": 2,
+          "label": "招呼 ¥30",
+          "x": 399.7,
+          "y": 150,
+          "w": 34,
+          "h": 44,
+          "right": 433.7,
+          "bottom": 194,
+          "hitSelf": false,
+          "hitTag": "BUTTON.chip",
+          "hitChain": [
+            "BUTTON.chip",
+            "DIV.pd-row",
+            "DIV#phone-dock",
+            "BODY.has-dock"
+          ],
+          "fontScreen": 4,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        }
+      ],
+      "pairs": [
+        0,
+        0,
+        0
+      ],
+      "dock": {
+        "mode": "strip",
+        "h": 456,
+        "top": -81,
+        "bottom": 375
+      },
+      "guide": {
+        "hidden": true,
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    "1440x900_guide": {
+      "scale": 1.1719,
+      "stage": "landscape",
+      "vw": 1440,
+      "vh": 900,
+      "btns": [
+        {
+          "i": 0,
+          "label": "开热卖",
+          "x": 1107.9,
+          "y": 557.2,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.1,
+          "bottom": 608.7,
+          "hitSelf": false,
+          "hitTag": "DIV.guide",
+          "hitChain": [
+            "DIV.guide",
+            "DIV#hud",
+            "DIV#stage",
+            "BODY"
+          ],
+          "fontScreen": 15.82,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        },
+        {
+          "i": 1,
+          "label": "端碗·没客",
+          "x": 1107.9,
+          "y": 613.4,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.1,
+          "bottom": 665,
+          "hitSelf": false,
+          "hitTag": "DIV.gbody",
+          "hitChain": [
+            "DIV.gbody",
+            "DIV.guide",
+            "DIV#hud",
+            "DIV#stage"
+          ],
+          "fontScreen": 15.82,
+          "inView": true,
+          "disabled": true,
+          "hidden": false
+        },
+        {
+          "i": 2,
+          "label": "招呼 ¥30",
+          "x": 1107.9,
+          "y": 669.7,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.1,
+          "bottom": 721.2,
+          "hitSelf": false,
+          "hitTag": "DIV.gbody",
+          "hitChain": [
+            "DIV.gbody",
+            "DIV.guide",
+            "DIV#hud",
+            "DIV#stage"
+          ],
+          "fontScreen": 15.82,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        }
+      ],
+      "pairs": [
+        0,
+        0,
+        0
+      ],
+      "dock": null,
+      "guide": {
+        "hidden": false,
+        "x": 956.7,
+        "y": 575.4,
+        "w": 351.6,
+        "h": 212.1
+      }
+    },
+    "1440x900_after_skip": {
+      "scale": 1.1719,
+      "stage": "landscape",
+      "vw": 1440,
+      "vh": 900,
+      "btns": [
+        {
+          "i": 0,
+          "label": "开热卖",
+          "x": 1107.9,
+          "y": 557.2,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.1,
+          "bottom": 608.7,
+          "hitSelf": true,
+          "hitTag": "BUTTON.fzbtn",
+          "hitChain": [
+            "BUTTON.fzbtn",
+            "DIV.fzacts",
+            "DIV.frenzy",
+            "DIV#right.panel"
+          ],
+          "fontScreen": 15.82,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        },
+        {
+          "i": 1,
+          "label": "端碗·没客",
+          "x": 1107.9,
+          "y": 613.4,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.1,
+          "bottom": 665,
+          "hitSelf": true,
+          "hitTag": "BUTTON.fzbtn",
+          "hitChain": [
+            "BUTTON.fzbtn",
+            "DIV.fzacts",
+            "DIV.frenzy",
+            "DIV#right.panel"
+          ],
+          "fontScreen": 15.82,
+          "inView": true,
+          "disabled": true,
+          "hidden": false
+        },
+        {
+          "i": 2,
+          "label": "招呼 ¥30",
+          "x": 1107.9,
+          "y": 669.7,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.1,
+          "bottom": 721.2,
+          "hitSelf": true,
+          "hitTag": "BUTTON.fzbtn",
+          "hitChain": [
+            "BUTTON.fzbtn",
+            "DIV.fzacts",
+            "DIV.frenzy",
+            "DIV#right.panel"
+          ],
+          "fontScreen": 15.82,
+          "inView": true,
+          "disabled": false,
+          "hidden": false
+        }
+      ],
+      "pairs": [
+        0,
+        0,
+        0
+      ],
+      "dock": null,
+      "guide": {
+        "hidden": true,
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    "disc_1440": {
+      "before": 51.56,
+      "after": 35.16
+    },
+    "disc_1280": {
+      "before": 43.99,
+      "after": 30
+    }
+  },
+  "pageErrors": [],
+  "tol": 0.6,
+  "tapMin": 44.0,
+  "fontMin": 13.5
+}
