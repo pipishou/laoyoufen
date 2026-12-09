@@ -10,6 +10,7 @@ import { priceWarWords } from "../../sim/price-war";
 import { rivalViews, standingOf, streetSummary } from "../../sim/rivals";
 import { drinkTempSummary, kindLabel, sideShareOf, sideSummary, sideViews } from "../../sim/sides";
 import type { GameState } from "../../sim/state";
+import { newsEffectWords } from "../../sim/news";
 import { nextRequest, streetMap, streetViews } from "../../sim/streets";
 import { gradeOf, unlockViews } from "../../sim/unlocks";
 import { devNote } from "../dev";
@@ -96,9 +97,16 @@ export function shopSectionsA(s: GameState, marks: ReturnType<typeof alignMarks>
 
     // 换区（开罗 Sales Areas 2）：本区客人吃腻、别处越长越旺
     const opts = districtOptions(s);
+    /**
+     * 报上那条乘数（批 MB20′，解 P892）：今天还算数的那句 —— 挂在换区段（那里讲客流）。
+     * 句子由数据拼，界面不写死百分比。
+     */
+    const newsWords = newsEffectWords(s);
+    const newsLine = newsWords ? `<div class="lmeta nfuel" style="padding:0 2px 8px"><b>${newsWords}</b></div>` : "";
     const districtSec = `<div class="sec">
         <div class="sechd">${icon("street")}换区 · 现在 ${opts.find((o) => o.current)?.name ?? s.district}</div>
         <div class="lmeta" style="padding:0 2px 8px">${energyWords(s)}；别处每季度 +6%%。客人还吃得下多少也在变：本区每季度 −4%（最低 75%），搬完两条都从 100% 重新养。</div><div class="lmeta" style="padding:0 2px 8px">这一片：客流 ×${homeEnergyOf(s).toFixed(2)} · 胃口 ×${homeAppetiteOf(s).toFixed(2)} —— ${appetiteWords(s)}</div>
+        ${newsLine}
         ${opts
           .slice(0, 6)
           .map(

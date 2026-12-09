@@ -74,6 +74,8 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
   },
   {
     id: "health_check",
+    /** 留下后续（P893）：三天后复查 */
+    followUp: { id: "fu_health_again", days: 3, note: "三天后复查" },
     title: "卫生检查",
     body: "穿制服的两个人推门进来，一人翻本子，一人直接往灶台后头走。",
     weight: 5,
@@ -168,6 +170,8 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
   },
   {
     id: "water_truck",
+    /** 留下后续（P893）：两天后还水 */
+    followUp: { id: "fu_water_back", days: 2, note: "两天后还水" },
     title: "桶装水涨价",
     body: "送水的师傅说这个月涨两块，问你还订几桶。汤锅一天要好几桶。",
     weight: 7,
@@ -190,6 +194,8 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
   },
   {
     id: "takeout_platform",
+    /** 留下后续（P893）：平台两天后来电话 */
+    followUp: { id: "fu_platform_call", days: 2, note: "平台两天后来电话" },
     title: "外卖平台来谈",
     body: "平台业务员把手机摊在台面上，说这个片区还没人做老友粉外卖。",
     weight: 6,
@@ -596,6 +602,171 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     choices: [
       { label: "当面说清", summary: "口碑 +0.14", result: "你把当年学艺的师傅请来吃了一碗，传言自己散了。", effects: [{ kind: "reputation", amount: 0.14 }] },
       { label: "不理", summary: "口碑 -0.1", result: "有人在门口站着看了两眼价牌，又走了。", effects: [{ kind: "reputation", amount: -0.1 }] },
+    ],
+  },
+  // ───────────────── 后续事件（批 MB20′，解 P893）─────────────────
+  //
+  // 这十条不在池子里（followUpOnly），只能由上面那十件事件的 `followUp` 约出来：
+  // 玩家选了什么，几天后就会撞上什么 —— 所以正文都写「那天那件事」的下文，
+  // 不写新事。超过四十个字就不是「后来怎样」，而是一篇新故事了。
+  {
+    id: "fu_bamboo_visit",
+    title: "老韦来还个人情",
+    body: "酸笋坊的老韦拎着一坛新腌的酸笋过来，说那天你没跟他讲价，他记着。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "收下这坛", summary: "口碑 +0.2", result: "他放下坛子就走，说下次给你留嫩的。", effects: [{ kind: "reputation", amount: 0.2 }] },
+      { label: "按价给钱", summary: "¥-40 · 口碑 +0.3", result: "你塞了四十块，他推了两回才收下。", effects: [{ kind: "cash", amount: -40 }, { kind: "reputation", amount: 0.3 }] },
+      { label: "请他喝一碗汤", summary: "¥-8 · 口碑 +0.3", result: "两人蹲在灶边喝了碗汤，他说这味正。", effects: [{ kind: "cash", amount: -8 }, { kind: "reputation", amount: 0.3 }] },
+      { label: "客气两句", summary: "无", result: "你把坛子收进后厨，说了声多谢。", effects: [] },
+    ],
+  },
+  {
+    id: "fu_blogger_post",
+    title: "稿子发出来了",
+    body: "那个博主把稿子发了出来，配图是门口那口锅，标题写着「老友味还在」。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "转给街坊看", summary: "口碑 +0.24", result: "街坊在底下留言，说改天来试。", effects: [{ kind: "reputation", amount: 0.24 }] },
+      { label: "看看就关了", summary: "无", result: "你把手机放下，转身去洗灶。", effects: [] },
+      { label: "请他来吃第二回", summary: "¥-30 · 口碑 +0.3", result: "他带着相机又来了，这次拍了半锅汤。", effects: [{ kind: "cash", amount: -30 }, { kind: "reputation", amount: 0.3 }] },
+      { label: "不回", summary: "口碑 -0.04", result: "稿子热了两天，街上的议论也散了。", effects: [{ kind: "reputation", amount: -0.04 }] },
+    ],
+  },
+  {
+    id: "fu_spice_bill",
+    title: "香料账来了",
+    body: "香料铺把上回的账送来：八角与豆豉都照新价算，比平时多出一截。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "照付", summary: "¥-120", result: "钱递过去，老板把账本合上，说下月还这个价。", effects: [{ kind: "cash", amount: -120 }] },
+      { label: "讲价", summary: "¥-80 · 口碑 -0.1", result: "讲了十分钟，少了四十，他脸上不太好看。", effects: [{ kind: "cash", amount: -80 }, { kind: "reputation", amount: -0.1 }] },
+      { label: "换一家进", summary: "¥-150 · 口碑 +0.1", result: "你换了远一点那家，味道差不太多，路费自己贴。", effects: [{ kind: "cash", amount: -150 }, { kind: "reputation", amount: 0.1 }] },
+      { label: "先欠着", summary: "口碑 -0.2", result: "他说行，账本上给你记了一笔。", effects: [{ kind: "reputation", amount: -0.2 }] },
+    ],
+  },
+  {
+    id: "fu_rain_repair",
+    title: "雨后的墙",
+    body: "雨停了两天，后墙的泥灰开始掉，抬头能看见一道缝。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "找人补", summary: "¥-150 · 口碑 +0.1", result: "泥水匠半天补完，墙面又平了。", effects: [{ kind: "cash", amount: -150 }, { kind: "reputation", amount: 0.1 }] },
+      { label: "先顶着", summary: "口碑 -0.2", result: "来的人抬头看了一眼，没说什么。", effects: [{ kind: "reputation", amount: -0.2 }] },
+      { label: "自己抹两把", summary: "¥-20 · 口碑 +0.06", result: "你自己和了泥，抹得不太齐，但总算不漏。", effects: [{ kind: "cash", amount: -20 }, { kind: "reputation", amount: 0.06 }] },
+      { label: "等天晴", summary: "无", result: "你想着过两天再说，顺手把盆挪开。", effects: [] },
+    ],
+  },
+  {
+    id: "fu_rival_counter",
+    title: "对面换了招牌",
+    body: "对面那家把招牌换新了，红底白字，晚上还亮着灯。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "去看看卖什么", summary: "口碑 +0.1", result: "你买了一碗回来尝，记下了他家的火候。", effects: [{ kind: "reputation", amount: 0.1 }] },
+      { label: "把自己的灯擦一遍", summary: "¥-20 · 口碑 +0.16", result: "灯一亮，你这边的门面也不输了。", effects: [{ kind: "cash", amount: -20 }, { kind: "reputation", amount: 0.16 }] },
+      { label: "不管他", summary: "无", result: "你回头继续切酸笋，街上灯亮着两边。", effects: [] },
+      { label: "跟街坊讲两句", summary: "口碑 -0.06", result: "话传过去，对面老板第二天没跟你打招呼。", effects: [{ kind: "reputation", amount: -0.06 }] },
+    ],
+  },
+  {
+    id: "fu_health_again",
+    title: "复查的人又来了",
+    body: "上回检查提的两条，今天有人回来复查，先看灶台再看排烟。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "都改好了", summary: "¥-60 · 口碑 +0.2", result: "他掀开锅盖看了看，在表上打了个勾。", effects: [{ kind: "cash", amount: -60 }, { kind: "reputation", amount: 0.2 }] },
+      { label: "还差一条", summary: "口碑 -0.2", result: "他在本子上写了一行，说下周再来。", effects: [{ kind: "reputation", amount: -0.2 }] },
+      { label: "留他吃碗粉", summary: "¥-10 · 口碑 +0.3", result: "他推了两次，最后还是坐下来吃了。", effects: [{ kind: "cash", amount: -10 }, { kind: "reputation", amount: 0.3 }] },
+      { label: "照实说没改完", summary: "口碑 -0.06", result: "他点点头，说整改期限还有十天。", effects: [{ kind: "reputation", amount: -0.06 }] },
+    ],
+  },
+  {
+    id: "fu_night_crowd",
+    title: "夜市开档",
+    body: "夜市开档，巷口摆到十点，收摊的人顺路来吃一碗。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "多备一锅汤", summary: "¥-50 · 口碑 +0.16", result: "汤多熬了一锅，十点前卖完。", effects: [{ kind: "cash", amount: -50 }, { kind: "reputation", amount: 0.16 }] },
+      { label: "照常收摊", summary: "无", result: "你按时关了门，路上还听见吆喝。", effects: [] },
+      { label: "摆两张矮凳到门口", summary: "¥-30 · 口碑 +0.24", result: "两张矮凳坐满，收摊的人蹲着吃也高兴。", effects: [{ kind: "cash", amount: -30 }, { kind: "reputation", amount: 0.24 }] },
+      { label: "只开半扇门", summary: "口碑 +0.06", result: "半扇门透出灯光，进来的人不算多。", effects: [{ kind: "reputation", amount: 0.06 }] },
+    ],
+  },
+  {
+    id: "fu_classmate_back",
+    title: "老同学又来了",
+    body: "他说那天没吃够，这回带了两个同事一起来，进门就喊要三碗。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "送一碟酸萝卜", summary: "¥-15 · 口碑 +0.2", result: "三个人吃得干干净净，说下回还来。", effects: [{ kind: "cash", amount: -15 }, { kind: "reputation", amount: 0.2 }] },
+      { label: "照价收", summary: "无", result: "账算得清楚，他们也说味道值这个价。", effects: [] },
+      { label: "三碗都加足料", summary: "¥-24 · 口碑 +0.3", result: "三碗满到碗沿，他拍了照发到群里。", effects: [{ kind: "cash", amount: -24 }, { kind: "reputation", amount: 0.3 }] },
+      { label: "说今天料不够", summary: "口碑 -0.1", result: "他们改吃了两碗，走时话少了一点。", effects: [{ kind: "reputation", amount: -0.1 }] },
+    ],
+  },
+  {
+    id: "fu_platform_call",
+    title: "平台来电话",
+    body: "平台的人打电话来，说你这个月上得勤，问要不要加个活动位。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "上活动位", summary: "¥-80 · 口碑 +0.16", result: "活动位挂了两天，单子确实多了些。", effects: [{ kind: "cash", amount: -80 }, { kind: "reputation", amount: 0.16 }] },
+      { label: "先不上", summary: "无", result: "你把电话放下，铺子里照旧。", effects: [] },
+      { label: "讲价", summary: "¥-50 · 口碑 +0.06", result: "讲到五十，位置挪到了第二屏。", effects: [{ kind: "cash", amount: -50 }, { kind: "reputation", amount: 0.06 }] },
+      { label: "问清抽成再说", summary: "口碑 -0.04", result: "对方说了半天，你还没答应。", effects: [{ kind: "reputation", amount: -0.04 }] },
+    ],
+  },
+  {
+    id: "fu_water_back",
+    title: "借水的还回来了",
+    body: "隔壁把那天借的两桶水还回来，还多提了一壶凉茶。",
+    /** 后续事件（批 MB20′，解 P893）：只从队列来，不进随机池 */
+    followUpOnly: true,
+    kind: "plain",
+    weight: 1,
+    cooldownDays: 30,
+    choices: [
+      { label: "收下", summary: "口碑 +0.16", result: "两桶水倒进缸里，凉茶留着给客人。", effects: [{ kind: "reputation", amount: 0.16 }] },
+      { label: "请他吃碗粉", summary: "¥-12 · 口碑 +0.3", result: "他坐下就吃，说这碗抵得上一整桶水。", effects: [{ kind: "cash", amount: -12 }, { kind: "reputation", amount: 0.3 }] },
+      { label: "凉茶分给客人", summary: "口碑 +0.24", result: "一壶凉茶分了三桌，都说这天喝得正好。", effects: [{ kind: "reputation", amount: 0.24 }] },
+      { label: "说不用还", summary: "口碑 +0.1", result: "他愣了一下，把水放下就走了。", effects: [{ kind: "reputation", amount: 0.1 }] },
     ],
   },
 ];

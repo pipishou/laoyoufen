@@ -1,0 +1,54 @@
+{
+  "batch": "MB20′",
+  "date": "2026-12-09",
+  "base_commit": "075d3f8",
+  "measured_by": "fork43 本窗 git stash → npm run -s probe:standin（36 个月 × 4 种子）",
+  "note": "改前读数由本窗用 git stash 暂存全部改动、回到 075d3f8 后实测；与主窗给的基线逐位一致（144,863 / 139,036 / 150,944 / 102,917；现金 373,585 / 553,492 / 545,995 / 438,065），说明这份 A/B 可比。",
+  "standin_before": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "monthly_revenue": [
+      144863,
+      139036,
+      150944,
+      102917
+    ],
+    "daily_bowls_x10": [
+      2673,
+      2477,
+      2623,
+      2109
+    ],
+    "churn_pct": [
+      29,
+      29,
+      29,
+      35
+    ],
+    "cash_end": [
+      373585,
+      553492,
+      545995,
+      438065
+    ]
+  },
+  "p892_before": {
+    "news_writes": [
+      "game/src/sim/news.ts:81",
+      "game/src/sim/news.ts:102"
+    ],
+    "news_has_numbers": false,
+    "demand_per_day_zero_effect": 70.61,
+    "spawn_chance_0_zero_effect": 0.399671,
+    "panel_sentence": ""
+  },
+  "p893_before": {
+    "queue_field": false,
+    "queue_len": 0,
+    "pending": null
+  }
+}

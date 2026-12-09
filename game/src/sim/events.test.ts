@@ -91,11 +91,22 @@ describe("事件脚本", () => {
     for (let seed = 0; seed < 8; seed++) {
       const s = createInitialState("player-weekly", seed);
       const days: number[] = [];
+      let followUps = 0;
       for (let i = 0; i < DAY_MINUTES * 60; i++) {
         advanceMinute(s);
         if (!s.events.pending) continue;
-        days.push(dayIndex(s.month, s.day));
+        /**
+         * 批 MB20′（解 P893）：后续事件是上一件结算时约好的账，到日子就来，
+         * **本来就不守七日节奏** —— 所以它不参与间隔核对，也不进 `days`。
+         */
+        const isFollowUp = EVENTS_BY_ID.get(s.events.pending.id)?.followUpOnly === true;
+        const at = dayIndex(s.month, s.day);
         resolveEvent(s, 0);
+        if (isFollowUp) {
+          followUps += 1;
+          continue;
+        }
+        days.push(at);
       }
       const rolled = days.filter((d) => !actAbsDays.has(d));
       for (let i = 1; i < rolled.length; i++) {
@@ -105,6 +116,8 @@ describe("事件脚本", () => {
       // 剧本那几幕加起来最多再多五件
       expect(days.length).toBeGreaterThanOrEqual(7);
       expect(days.length).toBeLessThanOrEqual(15);
+      // 后续事件确实来过（不然这条排除就是张空头支票）
+      expect(followUps).toBeGreaterThanOrEqual(1);
     }
   }, 20000);
 

@@ -58,6 +58,19 @@ export interface GameEventDef {
   weight: number;
   /** 同一事件两次触发的最小间隔（天） */
   cooldownDays: number;
+  /**
+   * 留下后续（批 MB20′，解 P893）：这条结算之后，隔 `days` 天把 `followUp.id` 那条弹出来。
+   *
+   * 为什么不是「加个奖励」而是一条事件：事件是玩家自己选的，后续也是他自己惹出来的 ——
+   * 选「压价」才会在几天后收到账本，选「认了」就没有。排期只记 {哪一天, 哪条}，
+   * 不新开存档版本号。
+   */
+  followUp?: { id: string; days: number; note?: string };
+  /**
+   * 这条只从队列来，不进随机池（P893 的配套位：后续事件不该被随机掷到）。
+   * 写 `true` 就不需要再写 `weight` 的玄学来压概率了。
+   */
+  followUpOnly?: boolean;
   /** 一辈子只触发一次 */
   once?: boolean;
   /** 开档第几天之后才进入池子（绝对日，0 起） */
@@ -78,6 +91,8 @@ export interface GameEventDef {
 const EVENTS_BASE: readonly GameEventDef[] = [
   {
     id: "bamboo_press",
+    /** 留下后续（批 MB20′，解 P893）：结算后把「三天后」排进队列，到日自己弹 */
+    followUp: { id: "fu_bamboo_visit", days: 3, note: "三天后" },
     title: "酸笋坊阿婆",
     body: "巷口酸笋坊的阿婆拎来一坛刚起的酸笋，掀开盖，酸香冲得人眯眼。她说今年的笋好，问你要不要。",
     weight: 10,
@@ -111,6 +126,8 @@ const EVENTS_BASE: readonly GameEventDef[] = [
   },
   {
     id: "food_blogger",
+    /** 留下后续（批 MB20′，解 P893）：结算后把「那篇稿子两天后发出来」排进队列，到日自己弹 */
+    followUp: { id: "fu_blogger_post", days: 2, note: "那篇稿子两天后发出来" },
     title: "美食博主探店",
     body: "一个架着手机的美食博主推门进来，说想拍一期「南宁人早上吃什么」。他身后还跟着两个举灯的。",
     weight: 6,
@@ -201,6 +218,8 @@ const EVENTS_BASE: readonly GameEventDef[] = [
   },
   {
     id: "rival_shop",
+    /** 留下后续（批 MB20′，解 P893）：结算后把「过几天看看对面」排进队列，到日自己弹 */
+    followUp: { id: "fu_rival_counter", days: 5, note: "过几天看看对面" },
     title: "隔壁开螺蛳粉",
     body: "隔壁空铺挂起了红布，一家螺蛳粉店在装修。老板还特意过来发开业传单。",
     weight: 7,
@@ -305,6 +324,8 @@ const EVENTS_BASE: readonly GameEventDef[] = [
   },
   {
     id: "night_market",
+    /** 留下后续（批 MB20′，解 P893）：结算后把「三天后夜市开档」排进队列，到日自己弹 */
+    followUp: { id: "fu_night_crowd", days: 3, note: "三天后夜市开档" },
     title: "夜市招商",
     body: "夜市管理处在招固定摊位，说你家老友粉有口碑，问要不要去支个炉子。",
     weight: 6,
@@ -331,6 +352,8 @@ const EVENTS_BASE: readonly GameEventDef[] = [
   },
   {
     id: "old_classmate",
+    /** 留下后续（批 MB20′，解 P893）：结算后把「他说过几天再来」排进队列，到日自己弹 */
+    followUp: { id: "fu_classmate_back", days: 4, note: "他说过几天再来" },
     title: "老同学路过",
     body: "多年不见的老同学推门进来，愣了一下才认出你：「你以前不是最讨厌进厨房的吗？」",
     weight: 6,
@@ -928,6 +951,8 @@ const EVENTS_BASE: readonly GameEventDef[] = [
   },
   {
     id: "spice_price",
+    /** 留下后续（批 MB20′，解 P893）：结算后把「四天后结账」排进队列，到日自己弹 */
+    followUp: { id: "fu_spice_bill", days: 4, note: "四天后结账" },
     title: "八角涨价",
     body: "香料行的老板打电话来，说今年八角收成不好，桂皮也跟着往上走。他压低声音：「趁现在先压一批在库房，过了年就不是这个价了。」",
     weight: 7,
@@ -953,6 +978,8 @@ const EVENTS_BASE: readonly GameEventDef[] = [
   },
   {
     id: "rain_flood",
+    /** 留下后续（批 MB20′，解 P893）：结算后把「雨停两天后修」排进队列，到日自己弹 */
+    followUp: { id: "fu_rain_repair", days: 2, note: "雨停两天后修" },
     title: "一场暴雨",
     body: "午后一场暴雨，巷子积水漫过脚踝。食客进不来，外卖骑手在门口犹豫，汤锅的热气把玻璃糊成一片白。",
     weight: 7,

@@ -1,0 +1,88 @@
+{
+  "batch": "MB20′",
+  "date": "2026-12-09",
+  "commit_msg": "feat(sim): batch MB20′ - 新闻接上乘数、事件留下后续（解 P892 / P893）",
+  "standin_after": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "monthly_revenue": [
+      127031,
+      139653,
+      133347,
+      150544
+    ],
+    "daily_bowls_x10": [
+      2324,
+      2527,
+      2464,
+      2600
+    ],
+    "churn_pct": [
+      37,
+      28,
+      29,
+      26
+    ],
+    "cash_end": [
+      510232,
+      604154,
+      201348,
+      687442
+    ],
+    "delta_revenue": [
+      -17832,
+      617,
+      -17597,
+      47627
+    ],
+    "delta_cash": [
+      136647,
+      50662,
+      -344647,
+      249377
+    ]
+  },
+  "p892_after": {
+    "probe_demand_per_day": {
+      "before": 70.61,
+      "after": 76.26,
+      "mult": 1.08
+    },
+    "probe_spawn_chance_0": {
+      "before": 0.399671,
+      "after": 0.431645,
+      "ratio": 1.08
+    },
+    "sentence": "因为报上写了《天转凉》，今天客流 +8%",
+    "expires_next_day_mult": 1,
+    "news_with_effect": 12,
+    "tags": [
+      "行情",
+      "政策",
+      "同行"
+    ]
+  },
+  "p893_after": {
+    "followup_pairs": 10,
+    "queue_limit": 12,
+    "probe_queue_before": {
+      "queue": 0,
+      "pending": null
+    },
+    "probe_queue_after": {
+      "queue": 1,
+      "pending": "fu_water_back"
+    },
+    "popup_pauses_clock": "1.3 秒内 minuteOfDay 0 → 0（标题「借水的还回来了」）",
+    "dismiss_clears_queue": true
+  },
+  "probe": {
+    "file": "probe.json",
+    "checks": 21,
+    "true_checks": 21
+  }
+}
