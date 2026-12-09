@@ -150,7 +150,7 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | **四种子（`probe:standin`）**（批 MB23′） | **逐位不变**：121 817 / 157 120 / 152 490 / 119 529；现金 627 154 / 532 921 / 502 530 / 514 468（只改 CSS 与显示，经济面一格没动） |
 | 构建（批 MB23′） | `dist/assets/index-Grzoz2DE.js` **1 839 347 B**（gzip 559.27）+ `index-DFtVAPjO.css` **84 805 B**（gzip 16.47）+ `sw.js` 4 477 B · `[stamp-sw] build id = 0a7a83a976` |
 | 站级门（批 MB23′，部署后） | `site_gate.py` **28 / 28** |
-| 线上逐字节（批 MB23′，部署后） | 四文件与本地 `dist` SHA256 全 SAME：js 1 839 347 B `__JS_SHA__`、css 84 805 B `__CSS_SHA__`、`sw.js` 4 477 B `__SW_SHA__`、`manifest.json` 991 B `02DDD0642AA53DD8`（部署 `md5 = __MD5__`、`chunks __CHUNKS__`、verify ok） |
+| 线上逐字节（批 MB23′，部署后） | 四文件与本地 `dist` SHA256 全 SAME：js 1 839 347 B `75D47B4D4C55334E`、css 84 805 B `13A83F316C042B08`、`sw.js` 4 477 B `78B801FC258092F8`、`manifest.json` 991 B `02DDD0642AA53DD8`（部署 `md5 = b6da71173834168aebd19b28f42e128b`、`chunks 436`、verify ok） |
 
 
 ## 四、探针清单（每个都对应一个真判据）
