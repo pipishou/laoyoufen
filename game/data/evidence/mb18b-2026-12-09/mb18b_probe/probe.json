@@ -1,0 +1,106 @@
+{
+  "ok": 20,
+  "total": 20,
+  "rows": [
+    {
+      "name": "a_posix_busy_branch",
+      "ok": true,
+      "detail": "busy_neighbours 非 Windows 走 ps -eo pid=,args= → parse_ps_procs()"
+    },
+    {
+      "name": "a_posix_port_branch",
+      "ok": true,
+      "detail": "port_owners 非 Windows 走 lsof -nP -iTCP -sTCP:LISTEN → parse_lsof_listen()"
+    },
+    {
+      "name": "a_parse_funcs",
+      "ok": true,
+      "detail": "两个纯函数在，输出形状 port=%d pid=%d name=%s"
+    },
+    {
+      "name": "a_preflight_format",
+      "ok": true,
+      "detail": "preflight 两处 f\"port={port} \" 都在（line+o）· 端口表仍 4245-4248"
+    },
+    {
+      "name": "b_struct_tests",
+      "ok": true,
+      "detail": "vitest tools/mb18b.test.ts → 8 passed"
+    },
+    {
+      "name": "c_port_owners_live",
+      "ok": true,
+      "detail": "本机 port_owners() → list，0 条"
+    },
+    {
+      "name": "c_busy_live",
+      "ok": true,
+      "detail": "本机 busy_neighbours() → list，0 条"
+    },
+    {
+      "name": "c_preflight_injected",
+      "ok": true,
+      "detail": "自家端口单监听 → 0 条 issue（拼句没变）"
+    },
+    {
+      "name": "d_no_port_filter",
+      "ok": true,
+      "detail": "过滤前 1 条 → 去掉过滤 4 条（多出 3）"
+    },
+    {
+      "name": "d_no_trailing_space",
+      "ok": true,
+      "detail": "行尾空格在 → 0 条 issue；改成 port=4247,pid=… → 1 条（端口被占 port=4247,pid=1 name=node（不是 --url 那个端口））"
+    },
+    {
+      "name": "d_drop_vitest_key",
+      "ok": true,
+      "detail": "三个关键字 2 条 → 去掉 vitest 1 条"
+    },
+    {
+      "name": "e_readonly_untouched",
+      "ok": true,
+      "detail": "game/data/entry-counts.json 未被写"
+    },
+    {
+      "name": "f_check_green",
+      "ok": true,
+      "detail": "--check rc=0 · 83 / 20 / 31 / 73"
+    },
+    {
+      "name": "f_check_red_lines320",
+      "ok": true,
+      "detail": "换折算行 → rc=1，中位 2 ≠ 基线 31"
+    },
+    {
+      "name": "f_check_red_bytes",
+      "ok": true,
+      "detail": "换字节数 → rc=1，中位 93 ≠ 基线 31"
+    },
+    {
+      "name": "f_json_metrics",
+      "ok": true,
+      "detail": "每条都有 chars/cjk/lines320 · cjk ≤ chars 全满足 · 83 条"
+    },
+    {
+      "name": "f_kou_jing_in_doc",
+      "ok": true,
+      "detail": "docstring 写死口径 + 折算行常数在"
+    },
+    {
+      "name": "f_quiet_compat",
+      "ok": true,
+      "detail": "老格式一行仍在（别的脚本按它抠）"
+    },
+    {
+      "name": "f_no_markup_in_bodies",
+      "ok": true,
+      "detail": "正文含 < 的事件 0 条（「剥标记」当前是空操作 —— 记缺口，别假装验过）"
+    },
+    {
+      "name": "g_no_product_code",
+      "ok": true,
+      "detail": "game/src 改动 0 个"
+    }
+  ]
+}

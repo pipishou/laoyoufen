@@ -82,9 +82,22 @@ def busy_neighbours() -> list[str]:
     批 BD′ 踩过：替身是纯 CPU 单核拉满 8–10 分钟，同时跑长跑门首跑就是 `fps_min 29.0`（门槛 30），
     替身一停单跑 56.0 —— 假红一次要重跑 5 分钟，所以要**开跑前**先看一眼。
     只认命令行里的关键字（`probe:standin` / `standin.probe` / `vitest`），不认进程名。
+
+    批 MB18′ / P877：原来这里 `if os.name != "nt": return []` —— 在 macOS / Linux 上
+    长跑门**永远**看不见替身，`fps_min 29.0` 那种假红只能靠人肉发现。现在两边都能看见，
+    解析与判定都走 `parse_ps_procs()`（纯函数，可拿真 macOS 样本单测）。
     """
     if os.name != "nt":
-        return []
+        try:
+            out = subprocess.run(
+                ["ps", "-eo", PS_FORMAT],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            ).stdout
+        except Exception:  # noqa: BLE001 —— 查不到就当没有，别把门卡死
+            return []
+        return parse_ps_procs(out)
     script = (
         "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | "
         "Select-Object -ExpandProperty CommandLine"
@@ -98,7 +111,7 @@ def busy_neighbours() -> list[str]:
         ).stdout
     except Exception:  # noqa: BLE001 —— 查不到就当没有，别把门卡死
         return []
-    keys = ("standin.probe", "probe:standin", "vitest")
+    keys = BUSY_KEYS
     hits = [line.strip() for line in out.splitlines() if line.strip() and any(k in line for k in keys)]
     return hits[:4]
 
@@ -162,14 +175,72 @@ def ports_spec(ports: tuple[int, ...] | list[int]) -> str:
     return ",".join(items)
 
 
+def parse_lsof_listen(out: str, ports: tuple[int, ...] | list[int]) -> list[str]:
+    """纯函数：`lsof -nP -iTCP -sTCP:LISTEN` 的输出 → 与 Windows 同形状的行（批 MB18′ / P877）。
+
+    三件必须做对的事（少一件门就撒谎）：
+      1. **只留端口表里的**端口 —— `lsof` 会把整机的监听都倒出来，不过滤就等于「什么都算问题」；
+      2. 输出必须是 `port=<n> pid=<n> name=<名>`，且 `port=… ` **带尾随空格**
+         （`preflight_issues()` 拿 `f"port={port} "` 做子串匹配，少一个空格自家 preview 就被当成占用）；
+      3. 同一端口同一进程的 IPv4/IPv6 两行要合成一行 —— 不然「2 个监听」这条会误报。
+    `name` 取 `lsof` 的 `COMMAND` 列（它本来就截断到 9 字符，够打印用；判定不看它）。
+    """
+    want = {int(p) for p in ports}
+    rows: list[str] = []
+    seen: set[tuple[int, int]] = set()
+    for line in (out or "").splitlines():
+        s = line.strip()
+        if not s or s.upper().startswith("COMMAND"):
+            continue
+        parts = s.split()
+        if len(parts) < 3:
+            continue
+        name = parts[0]
+        if name.lower().startswith("lsof"):
+            continue  # lsof 自己也可能出现在表里
+        try:
+            pid = int(parts[1])
+        except ValueError:
+            continue
+        port = None
+        for tok in reversed(parts[2:]):
+            if ":" not in tok:
+                continue
+            tail = tok.rsplit(":", 1)[-1].strip("()")
+            if tail.isdigit():
+                port = int(tail)
+                break
+        if port is None or port not in want:
+            continue
+        if (port, pid) in seen:
+            continue
+        seen.add((port, pid))
+        rows.append("port=%d pid=%d name=%s" % (port, pid, name))
+    return rows
+
+
 def port_owners(ports: tuple[int, ...] = GATE_PORTS) -> list[str]:
     """批 MB14′ / P838：这几个门端口上现在是谁在听。
 
     端口被占时浏览器会连到**别人那份产物**上 —— 量到的不是这次构建，
     而且多一份 preview 就多一个进程抢主线程（批 MB13′ 首跑 fps_min 18.0 就是这个）。
+
+    批 MB18′ / P877：原来这里也 `return []` —— macOS / Linux 上自检永远报「干净」，
+    换个端口起 preview 门也看不见。现在走 `lsof`，输出行形状与 Windows **逐字相同**
+    （`port=<n> pid=<n> name=<名>`，含 `port=… ` 的尾随空格），因为 `preflight_issues()`
+    是按 `f"port={port} "` 做子串匹配的。
     """
     if os.name != "nt":
-        return []
+        try:
+            out = subprocess.run(
+                ["lsof", "-nP", "-iTCP", "-sTCP:LISTEN"],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            ).stdout
+        except Exception:  # noqa: BLE001 —— 查不到就当没有，别把门卡死
+            return []
+        return parse_lsof_listen(out, ports)
     script = (
         "$p=@(" + ",".join(str(p) for p in ports) + ");"
         "Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |"
@@ -218,6 +289,10 @@ STRAY_VIAS = tuple(via for via, _ in STRAY_RULES)
 # 现在两边都能看见：Windows 走 PowerShell，其余走 POSIX 的 `ps`。
 # 判定仍然只由 `stray_reason()` 的四条硬证据做，抓到什么进程不影响结论。
 PS_FORMAT = "pid=,args="
+
+# 批 MB18′ / P877：替身与测试跑起来时命令行里一定有这三个词之一 —— Windows 与 POSIX
+# 两个分支共用这一份，别各写一套（写歪了就会出现「Windows 看得见、macOS 看不见」）。
+BUSY_KEYS = ("standin.probe", "probe:standin", "vitest")
 
 
 def stray_reason(cmd: str) -> str | None:
@@ -304,6 +379,19 @@ def parse_ps_rows(out: str) -> list[tuple[int, str, str]]:
         name = posix_name(args)
         rows.append((pid, name, args))
     return rows
+
+
+def parse_ps_procs(out: str, keys: tuple[str, ...] = BUSY_KEYS) -> list[str]:
+    """纯函数：`ps -eo pid=,args=` 的输出 → 命中的整行命令行（批 MB18′ / P877）。
+
+    返回形状与 Windows 分支**完全一致**（整行命令行、最多 4 条），所以 `wait_quiet()` /
+    调用方一行都不用改。`keys` 可传，专门留给判别力用：少一个关键字命中就该变少。
+    """
+    hits: list[str] = []
+    for _pid, _name, args in parse_ps_rows(out):
+        if args and any(k in args for k in keys):
+            hits.append(args)
+    return hits[:4]
 
 
 def stray_rows() -> list[tuple[int, str, str]]:
