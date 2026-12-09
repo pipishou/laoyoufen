@@ -15,8 +15,8 @@ import { packOwned, packRateWords, packSkuLines, packSkuWords, packSummary } fro
 import { channelOf, retailBowlLoad, retailLines, retailSummary, retailThroughput } from "../../sim/retail";
 import { upgradeCost, upgradeLevel } from "../../sim/shop";
 import { skillEffectWords, skillLine, skillSummary, skillViews } from "../../sim/skill";
-import { filledCount, fixturePos, fixtureSummary, layoutOf, layoutSummary, slotSetSummary, slotSetViews, slotSetWords, stageCells } from "../../sim/slots";
-import { FIXTURES, type FixturePos } from "../../data/slots";
+import { filledCount, fixtureGateOpen, fixturePlaced, fixturePos, fixturePosPct, fixtureScale, fixtureSummary, layoutOf, layoutSummary, slotSetSummary, slotSetViews, slotSetWords, stageCells } from "../../sim/slots";
+import { FIXTURES, FIXTURE_ALL_ID, FIXTURE_ALL_POS, type FixturePos } from "../../data/slots";
 import type { GameState } from "../../sim/state";
 import { styleViews } from "../../sim/style";
 import { todayLine } from "../../sim/today";
@@ -194,11 +194,17 @@ export function shopSectionsB(s: GameState, today: ReturnType<typeof todayLine>,
   </div>`;
   const lyt = layoutOf(s);
   const slotSets = slotSetViews(s);
-    /** 「进店+4% 耐心−2%」这种短语（批 MB20′ / P890） */
+    /**
+     * 「进店+4% 耐心−2%」这种短语（批 MB20′ / P890）。
+     * 批 MB21′（解 P902）：按钮上显示的是**当前店面大小下**的数（`fixturePosPct`），
+     * 不是表里的裸值 —— 玩家看到的就是真正生效的那个数。
+     */
   const fixturePosWords = (p: FixturePos): string => {
+    const v = fixturePosPct(s, p);
+    const pct = (n: number): string => `${(n * 100).toFixed(1).replace(/\.0$/, "")}%`;
     const bits: string[] = [];
-    if (p.attractPct) bits.push(`进店${p.attractPct > 0 ? "+" : ""}${Math.round(p.attractPct * 100)}%`);
-    if (p.patiencePct) bits.push(`耐心${p.patiencePct > 0 ? "+" : ""}${Math.round(p.patiencePct * 100)}%`);
+    if (v.attractPct) bits.push(`进店${v.attractPct > 0 ? "+" : ""}${pct(v.attractPct)}`);
+    if (v.patiencePct) bits.push(`耐心${v.patiencePct > 0 ? "+" : ""}${pct(v.patiencePct)}`);
     return bits.length > 0 ? bits.join(" ") : "不加不减";
   };
 const layoutSec = `
@@ -222,11 +228,19 @@ const layoutSec = `
         return `<span class="gc" style="${pos}" data-slot-cell data-x="${c.x}" data-y="${c.y}"></span>`;
       })
       .join("")}</div>
-    <div class="sechint" data-fixture-summary>三件摆在哪 · ${fixtureSummary(s)}（每件三个位子，加起来的数一样 —— 选的是偏向进店还是偏向留住人）</div>
+    <div class="sechint" data-fixture-summary>摆设摆在哪 · ${fixtureSummary(s)}（每件三个位子，加起来的数一样 —— 选的是偏向进店还是偏向留住人）</div>
+    <div class="sechint" data-fixture-scale>店面越大，摆在哪一头越值钱：现在是第 ${lyt.level} 档，按 ×${fixtureScale(s).toFixed(2)} 算（默认位不加不减，缩放也缩不到它头上）。</div>
     ${FIXTURES.map((fx) => {
       const cur = fixturePos(s, fx.id);
-      return `<div class="lrow" data-fixture="${fx.id}">
-      <div class="lname">${fx.name}<span class="tag2">${cur.name}</span></div>
+      const placed = fixturePlaced(s, fx.id);
+      const gateOpen = fixtureGateOpen(s, fx.id);
+      const why = !gateOpen
+        ? `门还没开：${fx.gate?.why ?? ""}`
+        : !placed
+          ? "还没到手，先选好位子也不给加成"
+          : "";
+      return `<div class="lrow${placed ? "" : " locked"}" data-fixture="${fx.id}">
+      <div class="lname">${fx.name}<span class="tag2">${cur.name}</span>${placed ? "" : `<span class="tag2">${gateOpen ? "还没到手" : "门没开"}</span>`}</div>
       <div class="lmeta">${fx.line}</div>
       <div class="lbtns">${fx.positions
         .map(
@@ -234,9 +248,14 @@ const layoutSec = `
             `<button type="button" class="pickbtn${p.id === cur.id ? " on" : ""}" data-act="setfixture" data-id="${fx.id}|${p.id}" title="${p.note}">${p.name} · ${fixturePosWords(p)}</button>`,
         )
         .join("")}</div>
-      <div class="lmeta">${cur.note}</div>
+      <div class="lmeta">${cur.note}${why ? `｜${why}` : ""}</div>
     </div>`;
     }).join("")}
+    <div class="lrow" data-fixture-reset>
+      <div class="lbtns"><button type="button" class="pickbtn" data-act="setfixture" data-id="${FIXTURE_ALL_ID}|${FIXTURE_ALL_POS}">都按中间摆</button></div>
+      <span class="lname">一键回默认</span>
+      <div class="lmeta">把每件都放回自己的默认位 —— 默认位正好不加不减；摆错了想反悔就点它。</div>
+    </div>
     <div class="sechint">成套 · ${slotSetSummary(s)}（配齐一类，坐着更松、门口更显眼；多坐一个人还是得另买凳子）</div>
     ${slotSets
       .map(

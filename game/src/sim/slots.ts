@@ -8,7 +8,10 @@
 
 import {
   FIXTURES,
+  FIXTURE_ALL_ID,
+  FIXTURE_ALL_POS,
   FIXTURE_LINE_PCT,
+  FIXTURE_SCALE_PER_LEVEL,
   SLOTS,
   SLOT_COUNT,
   SLOT_SETS,
@@ -76,11 +79,64 @@ export function slotWant(state: GameState): Record<SlotKind, number> {
   return { stove: stoves, table: tables, prep: preps, front: fronts };
 }
 
-/** 这件摆设到底摆上了没有（没买就不给加成、也不占格） */
+/**
+ * 这一件「有没有」的门开没开（批 MB21′ / P901）。
+ *
+ * 招牌 / 老灶 / 案台没有门（只看 `slotWant`）；雨棚跟着第 3 档扩建（「后巷搭雨棚」），
+ * 灯笼跟着第 5 段解锁（「巷口立灯箱」）。门没开 ⇒ 不占格、不给加成，
+ * 与「没买案台也能拿案台的加成」是同一条纪律。
+ */
+export function fixtureGateOpen(state: GameState, id: FixtureId): boolean {
+  const gate = fixtureById(id)?.gate;
+  if (!gate) return true;
+  if (gate.kind === "expansion") return Math.floor(state.venue?.expansion ?? 0) >= gate.level;
+  return Math.floor(state.gradeLevel ?? 0) >= gate.level;
+}
+
+/**
+ * 这件摆设到底摆上了没有（没买 / 门没开 / 同类名额不够，都不给加成、也不占格）。
+ *
+ * 批 MB21′（解 P901）补了第三条：雨棚与灯笼都是「桌」这一类，桌位只有 1 张时两件抢
+ * 同一个名额 —— 按 FIXTURES 的顺序先到先得，后到的那件先不上场。不加这一条，
+ * `used.table` 会算成 2 而 `want.table` 只有 1，抬头出现「桌 2/12」这种自相矛盾的数
+ * （与批 MB20′ 踩过的「门面 1/0」是同一种病）。
+ */
 export function fixturePlaced(state: GameState, id: FixtureId): boolean {
   const def = fixtureById(id);
   if (!def) return false;
-  return slotWant(state)[def.kind] > 0;
+  const want = slotWant(state);
+  if (want[def.kind] <= 0) return false;
+  if (!fixtureGateOpen(state, id)) return false;
+  let quota = want[def.kind];
+  for (const other of FIXTURES) {
+    if (other.kind !== def.kind) continue;
+    if (quota <= 0) return false;
+    // 门没开的件不占名额
+    if (!fixtureGateOpen(state, other.id)) continue;
+    if (other.id === id) return true;
+    quota -= 1;
+  }
+  return false;
+}
+
+/**
+ * 选位加成的缩放系数（批 MB21′ / P902）：`1 + 0.02 × 扩建档`，档位夹在 0–4。
+ *
+ * 为什么是这个式子见 data/slots.ts 的 `FIXTURE_SCALE_PER_LEVEL`：扩建给的是线性的
+ * 座位与灶位，缩放跟同一条曲线走；默认位 0 × 任何系数仍是 0，三位同乘 ⇒ 总和仍恒 0。
+ */
+export function fixtureScale(state: GameState): number {
+  const level = Math.max(0, Math.min(4, Math.floor(state.venue?.expansion ?? 0)));
+  return 1 + FIXTURE_SCALE_PER_LEVEL * level;
+}
+
+/** 某个位子在**当前店面大小**下实际给的加成（面板按钮上显示的就是这个数） */
+export function fixturePosPct(
+  state: GameState,
+  pos: FixturePos,
+): { attractPct: number; patiencePct: number } {
+  const k = fixtureScale(state);
+  return { attractPct: pos.attractPct * k, patiencePct: pos.patiencePct * k };
 }
 
 export function layoutOf(state: GameState): Layout {
@@ -97,6 +153,10 @@ export function layoutOf(state: GameState): Layout {
     // 这一件还没买（灶 0 口 / 案台 0 张 / 一件门面都没有）就先不占格：
     // 否则 `used` 会超过 `cap`，玩家会在抬头看到「门面 1/0」这种自相矛盾的数。
     if (want[fx.kind] <= 0) continue;
+    // 批 MB21′（解 P901）：新两件还有一道「有没有」的门（扩建档 / 段位），没开就先不占格
+    if (!fixtureGateOpen(state, fx.id)) continue;
+    // 同类名额不够（桌位只有 1 张却有雨棚 + 灯笼两件）：按表顺序先到先得，与 fixturePlaced 同一条
+    if (pinnedCount[fx.kind] >= want[fx.kind]) continue;
     const pos = fixturePos(state, fx.id);
     at.set(`${pos.x},${pos.y}`, { kind: fx.kind, label: pos.short });
     pinned.add(`${pos.x},${pos.y}`);
@@ -276,6 +336,19 @@ export function fixturePos(state: GameState, id: FixtureId): FixturePos {
  * 只写 `venue.fixtures` 这一层：不碰座位 / 灶位 / 扩建档，不花钱、不吃人情。
  */
 export function setFixturePos(state: GameState, id: string, posId: string): boolean {
+  // 批 MB21′（解 P903）：「都按中间摆」一键 —— 复用同一个 `setfixture` 动作，
+  // 不新增 main.ts 动作。每件写回自己的第一条（默认位，正好 0/0）；
+  // 认不出的组合（all 配别的位子）一律不动状态、返回 false。
+  if (id === FIXTURE_ALL_ID) {
+    if (posId !== FIXTURE_ALL_POS) return false;
+    const next: Record<string, string> = {};
+    for (const fx of FIXTURES) next[fx.id] = fx.positions[0]!.id;
+    state.venue = {
+      ...(state.venue as object),
+      fixtures: { ...(state.venue?.fixtures ?? {}), ...next },
+    } as GameState["venue"];
+    return true;
+  }
   const def = fixtureById(id);
   if (!def) return false;
   if (!def.positions.some((p) => p.id === posId)) return false;
@@ -300,20 +373,25 @@ export function fixtureBonus(state: GameState): {
   let attractPct = 0;
   let patiencePct = 0;
   const sides: string[] = [];
+  // 批 MB21′（解 P902）：选位加成随店面大小缩放；默认位 0 × 任何系数仍是 0
+  const k = fixtureScale(state);
   for (const fx of FIXTURES) {
     // 没买这一件就不算（否则「没买案台也能拿案台的位置加成」）
     const pos = fixturePlaced(state, fx.id) ? fixturePos(state, fx.id) : null;
-    attractPct += pos ? pos.attractPct : 0;
-    patiencePct += pos ? pos.patiencePct : 0;
-    sides.push(pos ? pos.side : "none");
+    if (!pos) continue;
+    attractPct += pos.attractPct * k;
+    patiencePct += pos.patiencePct * k;
+    sides.push(pos.side);
   }
-  let line = "三件夹着摆，谁也没偏";
-  if (sides.every((v) => v === "front")) {
+  // 批 MB21′：同边只问**真摆上场**的那些件 —— 五件之后「每件都往门口」永远不成立，
+  // 没买的件不该把这条 +2% 顶掉；只摆上一件时也不算「整间店朝哪头」。
+  let line = "夹着摆，谁也没偏";
+  if (sides.length >= 2 && sides.every((v) => v === "front")) {
     attractPct += FIXTURE_LINE_PCT;
-    line = `三件都往门口摆：进店再 +${Math.round(FIXTURE_LINE_PCT * 100)}%`;
-  } else if (sides.every((v) => v === "back")) {
+    line = `都往门口摆：进店再 +${Math.round(FIXTURE_LINE_PCT * 100)}%`;
+  } else if (sides.length >= 2 && sides.every((v) => v === "back")) {
     patiencePct += FIXTURE_LINE_PCT;
-    line = `三件都往后头摆：耐心再 +${Math.round(FIXTURE_LINE_PCT * 100)}%`;
+    line = `都往后头摆：耐心再 +${Math.round(FIXTURE_LINE_PCT * 100)}%`;
   }
   return { attractPct, patiencePct, line };
 }

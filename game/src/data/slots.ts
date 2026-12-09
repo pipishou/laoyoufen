@@ -278,7 +278,7 @@ export function floorVisibleCellsOf(level: number): number {
  * 为什么是这三件：招牌决定「看不看得见」，老灶决定「端过去几步」，案台决定
  * 「现切给不给人看见」—— 三件都在玩家手边，又都真的和位置有关。
  */
-export type FixtureId = "sign" | "wok" | "prep";
+export type FixtureId = "sign" | "wok" | "prep" | "awning" | "lantern";
 
 /** 这件摆设偏向哪一头：靠门（front）/ 中间（middle）/ 靠里（back） */
 export type FixtureSide = "front" | "middle" | "back";
@@ -301,10 +301,24 @@ export interface FixturePos {
   note: string;
 }
 
+/**
+ * 这一件「有没有」的门（批 MB21′ / P901）。
+ *
+ * 招牌 / 老灶 / 案台跟着已有的设备与门面件走（`slotWant`）；新加的两件没有对应的
+ * 家当可买 —— 它们跟着已经存在的那条线来：雨棚跟着第 3 档扩建（「后巷搭雨棚」），
+ * 灯笼跟着第 5 段解锁（「巷口立灯箱」）。门没开就不占格、不给加成，
+ * 与「没买案台也能拿案台的加成」是同一条纪律。
+ */
+export type FixtureGate =
+  | { kind: "expansion"; level: number; why: string }
+  | { kind: "grade"; level: number; why: string };
+
 export interface FixtureDef {
   id: FixtureId;
   name: string;
   kind: SlotKind;
+  /** 这一件什么时候才「有」（没有这一项就只看 slotWant） */
+  gate?: FixtureGate;
   /** 为什么这一件值得选位（面板上一行） */
   line: string;
   positions: readonly FixturePos[];
@@ -434,6 +448,98 @@ export const FIXTURES: readonly FixtureDef[] = [
       },
     ],
   },
+  {
+    id: "awning",
+    name: "雨棚",
+    kind: "table",
+    gate: {
+      kind: "expansion",
+      level: 3,
+      why: "第 3 档扩建就叫「后巷搭雨棚」（data/expansion.ts 的 backyard）—— 棚子是跟着那一次扩建一起来的。",
+    },
+    line: "棚子搭在哪一头，决定下雨天谁还肯坐下来 —— 也决定太阳往哪张桌上照。",
+    positions: [
+      {
+        id: "middle",
+        name: "搭在中间",
+        short: "雨棚",
+        side: "middle",
+        x: 5,
+        y: 4,
+        attractPct: 0,
+        patiencePct: 0,
+        note: "棚子盖在店中间，头尾都遮得到；不偏不倚，两头的好处都只沾一点。",
+      },
+      {
+        id: "door",
+        name: "搭到门口",
+        short: "雨棚",
+        side: "front",
+        x: 2,
+        y: 4,
+        attractPct: 0.04,
+        patiencePct: -0.04,
+        note: "棚檐伸到门口，路过的人肯进来躲雨；人一多就挤，坐着的人等得不耐烦。",
+      },
+      {
+        id: "inner",
+        name: "搭到里头",
+        short: "雨棚",
+        side: "back",
+        x: 8,
+        y: 4,
+        attractPct: -0.04,
+        patiencePct: 0.04,
+        note: "棚子缩在里头，门口清爽不挡路；可路过的人看不见里面还有位子。",
+      },
+    ],
+  },
+  {
+    id: "lantern",
+    name: "灯笼",
+    kind: "table",
+    gate: {
+      kind: "grade",
+      level: 5,
+      why: "第 5 段解锁的是「巷口立灯箱」（data/unlocks.ts 的 roadwork）—— 同一档给的是门口的灯，灯笼是它的摆设版。",
+    },
+    line: "灯笼挂在哪一头，决定夜里谁先看见这口锅 —— 也决定灯下那几桌有多吵。",
+    positions: [
+      {
+        id: "middle",
+        name: "挂在中间",
+        short: "灯笼",
+        side: "middle",
+        x: 5,
+        y: 6,
+        attractPct: 0,
+        patiencePct: 0,
+        note: "灯挂在店中间，头尾都照得到；不偏不倚，两头的好处都只沾一点。",
+      },
+      {
+        id: "door",
+        name: "挂到门口",
+        short: "灯笼",
+        side: "front",
+        x: 2,
+        y: 6,
+        attractPct: 0.04,
+        patiencePct: -0.04,
+        note: "灯笼挑到门口，夜里路过的人一眼就看见；门口亮堂了，坐着的人反倒嫌晃眼。",
+      },
+      {
+        id: "inner",
+        name: "挂到里头",
+        short: "灯笼",
+        side: "back",
+        x: 8,
+        y: 6,
+        attractPct: -0.04,
+        patiencePct: 0.04,
+        note: "灯缩在里头，门口不抢眼；可里头亮堂，坐着的人愿意慢慢吃。",
+      },
+    ],
+  },
 ] as const;
 
 /**
@@ -441,6 +547,27 @@ export const FIXTURES: readonly FixtureDef[] = [
  * 夹着摆（有中间那条）就没有 —— 这是「整间店朝哪头」的决定，不是三次独立小账。
  */
 export const FIXTURE_LINE_PCT = 0.02;
+
+/**
+ * 选位加成随店面大小缩放（批 MB21′ / P902）。
+ *
+ * 为什么是 `1 + 0.02 × 扩建档`：四档扩建给的是**线性**的座位（+2 / +2 / +3 / +4 桌）
+ * 与灶位 —— 店面越大，摆在哪一头影响到的桌数越多，缩放跟着同一条曲线走，
+ * 才不会出现「店小的时候摆位比店大的时候更值钱」这种反直觉。最高档 1.08 把
+ * ±4% 抬到 ±4.32%，仍比成套那几条（+3% ~ +12%）小一个量级，盖不过资本开支。
+ *
+ * 两条纪律：
+ *   1. 默认位是 0/0，0 乘任何系数还是 0 —— 没动过手的玩家经济一格不变；
+ *   2. 三个位子同乘一个系数 ⇒ **任意扩建档下三位总和仍然恒 0**（选边仍是交换）。
+ *
+ * 同边那条 `FIXTURE_LINE_PCT` 不缩放：它是「整间店朝哪头」的一次性决定，
+ * 与店面大小无关。
+ */
+export const FIXTURE_SCALE_PER_LEVEL = 0.02;
+
+/** 面板「都按中间摆」一键（批 MB21′ / P903）：复用已有的 `setfixture` 动作，不新增动作 */
+export const FIXTURE_ALL_ID = "all";
+export const FIXTURE_ALL_POS = "middle";
 
 export function fixtureById(id: string): FixtureDef | undefined {
   return FIXTURES.find((f) => f.id === id);
