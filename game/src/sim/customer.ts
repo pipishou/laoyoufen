@@ -36,6 +36,7 @@ import {
   marketWalletMult,
 } from "./market";
 import { investAttractMult } from "./invest";
+import { newsCostFactor, newsDemandMult } from "./news";
 import { signatureDrawMult, signatureTakeawayEvery } from "./signature";
 import { goodsAttractMult, goodsPatienceMult } from "./goods";
 import { slotPatienceMult } from "./slots";
@@ -263,6 +264,8 @@ export function spawnChanceAt(state: GameState, part: number): number {
     frenzySpawnBoost(state) *
     // 南宁行情（批次三）：下雨、赶圩、开学，都在这一天
     marketAttractMult(state) *
+    // 街坊报（批 MB20′，解 P892）：昨天报上写了什么，今天就按它多来或少来几个人
+    newsDemandMult(state) *
     // 比价（批次 4.5）：同行的便宜粉摆在那里，你的价牌贵一点人就少一点
     priceWarMult(state) *
     // 杂货铺（批次 J′）：门口多亮一盏灯、挂块价牌，路过的人多看一眼
@@ -678,6 +681,8 @@ function settle(state: GameState, c: QueueCustomer): void {
       bowlCostFactor(state) *
       // 南宁行情（批次三）：回南天受潮、猪肉起价，都落在料钱上
       marketCostFactor(state) *
+      // 街坊报（批 MB20′，解 P892）：报上写了涨价，这一碗的料钱也跟着涨
+      newsCostFactor(state) *
       // 物产（批次九）：马山的八角，香料这一项省两个点
       localCostFactor(state) *
       flavorCostFactor(item.recipe.toppings, item.noodle) +

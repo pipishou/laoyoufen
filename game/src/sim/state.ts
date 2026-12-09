@@ -16,7 +16,7 @@ import { START_SIDES, type DrinkTemp } from "../data/sides";
 import { DEFAULT_PORTION, START_MAIN } from "../data/mains";
 import { runBranchDay, type BranchState } from "./branches";
 import { initRivals, type RivalState } from "./rivals";
-import type { NewsItem } from "./news";
+import type { ActiveNewsEffect, NewsItem } from "./news";
 import { marketOf, pairedMarketOf } from "./market";
 import { pushNews } from "./news";
 import { checkTrophies } from "./trophies";
@@ -400,6 +400,20 @@ export interface EventLogEntry {
   result: string;
 }
 
+/**
+ * 后续事件（批 MB20′，解 P893）：结算时约定「几天后那件事」，到日优先弹出来。
+ *
+ * 只存 {哪一天, 哪条}，不存「还剩几天」—— 读档、翻月都不会把它算错。
+ */
+export interface EventQueueEntry {
+  /** 该弹的那一天（绝对日） */
+  day: number;
+  /** 事件 id */
+  id: string;
+  /** 排期时记下的一句话（只给人看，不参与判定） */
+  note?: string;
+}
+
 /** 事件脚本运行时状态。事件定义在 data/events.ts，这里只存进度。 */
 export interface EventRuntime {
   /** 已弹出、等玩家选择的事件 */
@@ -421,6 +435,13 @@ export interface EventRuntime {
   lastKindDay?: number;
   /** 上一次抽到「压迫型」事件的绝对天（只给三周间隔用） */
   lastPressureDay?: number;
+  /**
+   * 排好期、还没弹的后续事件，早的在前面（批 MB20′，解 P893）。
+   *
+   * 到日就优先弹（同一天只弹一条），弹完/没理会都从队里出掉 ——
+   * 不占存档版本号，老档读进来补一个空数组即可。
+   */
+  queue: EventQueueEntry[];
   /** 累计触发次数 */
   count: number;
 }
@@ -727,6 +748,13 @@ export interface GameState {
   /** 街坊报：最近几天的头版（A11，见 `sim/news.ts`） */
   news: NewsItem[];
   /**
+   * 报上那条乘数今天还算不算数（批 MB20′，解 P892）。
+   *
+   * 只存「哪一个绝对日生效」：日子一对不上就自动失效，没有剩余天数要维护，
+   * 也没有第二个乘数层 —— 客流与料钱各读一次，读不到就按 1 走。
+   */
+  newsEffect: ActiveNewsEffect | null;
+  /**
    * 店的样子（A1，见 `data/style.ts`）：装过的门面 id。
    * 与家当的区别是**同一时间只有一套生效** —— `style` 才是现在摆着的那套。
    */
@@ -977,6 +1005,7 @@ export function createInitialState(playerId: string, seed: number): GameState {
       seen: [],
       log: [],
       rolledDay: -1,
+      queue: [],
       count: 0,
     },
     pendingReport: null,
@@ -1009,6 +1038,7 @@ export function createInitialState(playerId: string, seed: number): GameState {
     menuAlias: {},
     retail: defaultRetail(),
     news: [],
+    newsEffect: null,
     styles: [],
     style: null,
     bowls: [],

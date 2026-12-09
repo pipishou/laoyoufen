@@ -2,7 +2,7 @@ import { ARCHETYPE_BY_ID, LIKE_DIMS_ORDER } from "../data/customers";
 import { START_SIDES } from "../data/sides";
 import { NOODLE_BY_ID, START_NOODLE } from "../data/noodles";
 import { DEFAULT_PORTION, MAIN_BY_ID, START_MAIN, type MainId } from "../data/mains";
-import { TOTAL_MONTHS, SAVE_VERSION, type GameState } from "./state";
+import { TOTAL_MONTHS, SAVE_VERSION, type EventQueueEntry, type GameState } from "./state";
 import { initRivals } from "./rivals";
 import { STREET_BY_ID } from "../data/streets";
 import { GEAR_BY_ID } from "../data/gear";
@@ -11,7 +11,8 @@ import { TOURNEY_BY_ID } from "../data/tourneys";
 import { FLAVOR_BY_ID } from "../data/flavor";
 import { STYLE_BY_ID } from "../data/style";
 import { BONE_BY_ID, DEFAULT_BONE, DEFAULT_RICE, RICE_BY_ID } from "../data/grades";
-import type { NewsItem } from "./news";
+import type { ActiveNewsEffect, NewsItem } from "./news";
+import { EVENT_QUEUE_LIMIT } from "./events";
 import { DEFAULT_QUALITY, QUALITY_BY_ID } from "../data/quality";
 import { SKILL_BY_ID } from "../data/skill";
 import { BOWL_BY_ID, DEFAULT_BOWL_ID } from "../data/bowl";
@@ -239,11 +240,55 @@ function isGameState(v: unknown): v is GameState {
   if (!isStringArray(events.seen)) return false;
   if (!Array.isArray(events.log) || !events.log.every(isEventLogEntry)) return false;
   if (!isFiniteNumber(events.rolledDay) || !isFiniteNumber(events.count)) return false;
+  // 后续事件队列（批 MB20′）：老档没有这一格，有就必须是 {day, id} 的数组
+  if (events.queue !== undefined) {
+    if (!Array.isArray(events.queue)) return false;
+    for (const q of events.queue) {
+      if (!isRecord(q) || typeof q.id !== "string" || !isFiniteNumber(q.day)) return false;
+    }
+  }
 
   if (v.pendingReport !== null && !isYearRecord(v.pendingReport)) return false;
   if (typeof v.finished !== "boolean") return false;
 
   return true;
+}
+
+/**
+ * 报上那条乘数的形状（批 MB20′，解 P892）：坏值一律当作「今天没有乘数」。
+ *
+ * 与 `news` 那一段同一个规矩 —— 老档缺这一格不是废档，只是「今天报上的话不顶用」。
+ * 幅度夹在 ±0.12：存档里出现比这更狠的数，说明是改过的档，不当真。
+ */
+function activeNewsEffectOf(v: unknown): ActiveNewsEffect | null {
+  if (!isRecord(v)) return null;
+  const { topic, tag, line, pct, day, newsId } = v;
+  if (typeof topic !== "string" || topic.length === 0) return null;
+  if (tag !== "行情" && tag !== "政策" && tag !== "同行") return null;
+  if (line !== "demand" && line !== "cost") return null;
+  if (!isFiniteNumber(pct) || pct === 0 || Math.abs(pct) > 0.12) return null;
+  if (!isFiniteNumber(day) || day < 0) return null;
+  return {
+    topic,
+    tag,
+    line,
+    pct,
+    day: Math.floor(day),
+    newsId: typeof newsId === "string" ? newsId : "",
+  };
+}
+
+/** 后续事件队列的形状（批 MB20′，解 P893）：坏条目直接丢，不判废档 */
+function eventQueueOf(v: unknown): EventQueueEntry[] {
+  if (!Array.isArray(v)) return [];
+  const out: EventQueueEntry[] = [];
+  for (const q of v) {
+    if (!isRecord(q) || typeof q.id !== "string" || !isFiniteNumber(q.day)) continue;
+    const entry: EventQueueEntry = { day: Math.floor(q.day), id: q.id };
+    if (typeof q.note === "string" && q.note.length > 0) entry.note = q.note;
+    out.push(entry);
+  }
+  return out.slice(-EVENT_QUEUE_LIMIT);
 }
 
 /** 读档：任何不合法一律返回 null，由调用方决定新建还是提示 */
@@ -632,6 +677,10 @@ export function deserialize(raw: string): GameState | null {
         )
         .slice(-5)
     : [];
+  // 批 MB20′（解 P892 / P893）：报上那条乘数，与事件的后续队列。
+  // 老档这两格都没有：乘数按「今天没乘数」、队列按空队处理，游戏照常开。
+  parsed.newsEffect = activeNewsEffectOf((parsed as { newsEffect?: unknown }).newsEffect);
+  parsed.events.queue = eventQueueOf(parsed.events.queue);
   // v31 → v32（批次五 配料品质档）：老档没有这个字段，一律按最省的平常货
   const qq = (parsed as { quality?: unknown }).quality;
   parsed.quality = typeof qq === "string" && QUALITY_BY_ID.has(qq) ? qq : DEFAULT_QUALITY;

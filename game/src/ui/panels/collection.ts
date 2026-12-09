@@ -13,7 +13,7 @@ import { LIKES_TOTAL, collectionProgress, likeStats } from "../../sim/collection
 import { localSummary } from "../../sim/local";
 import { manualRead, manualReadWords } from "../../sim/manual";
 import { districtPitchOf, mapCells, mapSize, mapSummary } from "../../sim/map";
-import { newsDate, newsList, newsSummary } from "../../sim/news";
+import { newsDate, newsEffectWords, newsList, newsSummary } from "../../sim/news";
 import { noteSummary, noteViews } from "../../sim/notebook";
 import type { GameState } from "../../sim/state";
 import { nextTrophy, trophySummary, trophyViews } from "../../sim/trophies";
@@ -84,6 +84,16 @@ export function collectionHtml(s: GameState): string {
     const newsRows = newsList(s)
       .map((n) => `<div class="nrow"><span class="ndate">${newsDate(n)}</span><span class="ntext">${n.text}</span></div>`)
       .join("");
+    /**
+     * 报上那条乘数（批 MB20′，解 P892）：今天还算数的那一句。
+     *
+     * 句子本身来自 `sim/news.ts` 的 `newsEffectWords` —— 这里只负责摆位置，
+     * 一个百分点都不许写死在界面里（写死了，报上换一条它就撒谎）。
+     */
+    const newsWords = newsEffectWords(s);
+    const newsFuel = newsWords
+      ? `<div class="lmeta nfuel" style="padding:0 2px 8px"><b>${newsWords}</b></div>`
+      : "";
       /**
    * 南宁轻地图（A10）：十二个区摆在 6×4 格子上，上北下南。
    * 一格一句话 —— 你在哪、有没有分店、还有几家在抢。不做可走地图。
@@ -178,6 +188,7 @@ export function collectionHtml(s: GameState): string {
   const newsSec = `<div class="sec">
       <div class="sechd">${icon("book")}街坊报 · ${newsSummary(s)}</div>
       <div class="lmeta" style="padding:0 2px 8px">每天打烊出一条，写这条街上真发生过的事 —— 开了店、评了段、赢了赛、同行关门、街上修好了什么。报上不评价你，只把事记下来。</div>
+      ${newsFuel}
       ${newsRows || `<div class="lmeta">今天还没出报，明天打烊就有了。</div>`}
     </div>`;
   const mapSec = mapHtml(s);

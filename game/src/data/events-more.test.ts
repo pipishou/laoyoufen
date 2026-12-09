@@ -3,11 +3,11 @@ import { EVENTS, EVENTS_BY_ID } from "../data/events";
 import { EVENTS_MORE } from "../data/events-more";
 
 describe("八十件事（批 N′）", () => {
-  it("三十二 + 五十一 = 八十三，id 不撞", () => {
-    expect(EVENTS_MORE).toHaveLength(51);
-    expect(EVENTS).toHaveLength(83);
-    expect(EVENTS_BY_ID.size).toBe(83);
-    expect(new Set(EVENTS.map((e) => e.id)).size).toBe(83);
+  it("三十二 + 六十一 = 九十三（批 MB20′ 多十条后续），id 不撞", () => {
+    expect(EVENTS_MORE).toHaveLength(61);
+    expect(EVENTS).toHaveLength(93);
+    expect(EVENTS_BY_ID.size).toBe(93);
+    expect(new Set(EVENTS.map((e) => e.id)).size).toBe(93);
   });
 
   it("每条都有两个以上的选项，且总有一条不摔口碑", () => {
@@ -37,6 +37,15 @@ describe("八十件事（批 N′）", () => {
 
   it("权重与冷却都落在老规矩里（4–10 权重、10–30 天冷却）", () => {
     for (const e of EVENTS) {
+      /**
+       * 批 MB20′（解 P893）：后续事件不在随机池里（`followUpOnly`），
+       * 权重对它们是死字段 —— 写 1 是为了让「谁会进池子」一眼看得出来。
+       * 所以权重这条规矩只管随机池里那些；冷却仍照老规矩核。
+       */
+      if (e.followUpOnly) {
+        expect(e.cooldownDays).toBeGreaterThanOrEqual(10);
+        continue;
+      }
       expect(e.weight).toBeGreaterThanOrEqual(4);
       expect(e.weight).toBeLessThanOrEqual(10);
       // 999 = 一次性事件（原有那三十二条里用过这个值）

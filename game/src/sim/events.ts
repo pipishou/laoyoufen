@@ -40,6 +40,14 @@ export const SCRIPT_EVENT_MIN_CASH = 2000;
 /** 事件日志保留条数 */
 export const EVENT_LOG_LIMIT = 20;
 
+/**
+ * 后续事件队列最多挂几件（批 MB20′，解 P893）。
+ *
+ * 上限不是技术限制，是节奏：攒成一串就成了待办清单，玩家会开始「刷」它。
+ * 十二件够走一个季度，再多说明数据里挂得太密了。
+ */
+export const EVENT_QUEUE_LIMIT = 12;
+
 function viewOf(state: GameState): EventView {
   return {
     cash: state.cash,
@@ -106,12 +114,48 @@ export function eventEligible(state: GameState, def: GameEventDef, today: number
  * 池子为空（全在冷却/门槛没过/月份窗口不对）就空过这一期，不开概率后门。
  * 已有 pending 时不再掷，避免事件叠事件。
  */
+/**
+ * 把排到今天（或更早）的那条后续事件弹出来（批 MB20′，解 P893）。弹了就 true。
+ *
+ * 只看「排期到了没有」，不看冷却、不看七日周期、不看权重 —— 那些是随机掷的规矩，
+ * 后续事件是上一件结算时约好的账，到日子就该出现。
+ */
+function fireQueuedEvent(state: GameState, today: number): boolean {
+  const ev = state.events;
+  const idx = ev.queue.findIndex((q) => q.day <= today);
+  if (idx < 0) return false;
+  const entry = ev.queue[idx]!;
+  const def = EVENTS_BY_ID.get(entry.id);
+  if (!def) {
+    // 数据里查不到（改过名 / 删了）：这条排期作废，别把队头堵死
+    ev.queue.splice(idx, 1);
+    return false;
+  }
+  ev.pending = { id: def.id, absDay: today };
+  const pressure = isPressureEvent(def);
+  ev.lastKind = pressure ? "pressure" : "plain";
+  ev.lastKindDay = today;
+  if (pressure) ev.lastPressureDay = today;
+  // 这一天的「抽事件」额度就算用掉了：同一天不再掷别的（队列优先于随机）
+  ev.rolledDay = today;
+  return true;
+}
+
 export function tickEvents(state: GameState): void {
   const ev = state.events;
+  const today = dayIndex(state.month, state.day);
+  /**
+   * 后续事件排在 `if (ev.pending) return` 之前（批 MB20′，解 P893）。
+   *
+   * 那条早退是给**掷骰**用的（弹窗没处理完不许再掷）；队列这一条不是掷出来的，
+   * 是上一次结算时已经写进账的，所以先看它。当前弹窗仍然要处理完（pending 为空才弹），
+   * 同一天也只弹一条 —— 剩下的排到明天，不叠窗。
+   */
+  if (!ev.pending && state.flow.minuteOfDay === EVENT_ROLL_MINUTE && today >= EVENT_START_ABS_DAY) {
+    if (fireQueuedEvent(state, today)) return;
+  }
   if (ev.pending) return;
   if (state.flow.minuteOfDay !== EVENT_ROLL_MINUTE) return;
-
-  const today = dayIndex(state.month, state.day);
   if (today < EVENT_START_ABS_DAY) return;
   /**
    * 剧本那一幕指到的事，今天就让它来（批 U′）。
@@ -139,6 +183,8 @@ export function tickEvents(state: GameState): void {
 
   const lastPressureDay = ev.lastPressureDay ?? -9999;
   const pool = EVENTS.filter((def) => {
+    // 后续事件只从队列来（批 MB20′，解 P893）：不进随机池，否则等于多了一批没人约的事件
+    if (def.followUpOnly) return false;
     if (!eventEligible(state, def, today)) return false;
     // 两条压迫型之间隔三周：按「上一次压迫型」算，不看中间插了几件普通事
     if (isPressureEvent(def) && today - lastPressureDay < PRESSURE_GAP) return false;
@@ -207,6 +253,22 @@ export function resolveEvent(state: GameState, choiceIndex: number): string | nu
   if (state.events.log.length > EVENT_LOG_LIMIT) {
     state.events.log.length = EVENT_LOG_LIMIT;
   }
+  // 这一件要是从队列里来的，出队（没理会那条路在 dismissEvent 里同样出队）
+  state.events.queue = state.events.queue.filter((q) => q.id !== def.id);
+  /**
+   * 留下后续（批 MB20′，解 P893）：约好「几天后再来那件事」。
+   *
+   * 为什么不新开存档版本号：队列只是 EventRuntime 上多一格数组，老档读进来补个空
+   * 就跟新档一样。排期存的是**绝对日**，读档、翻月、换区都不会算错。
+   */
+  const fu = def.followUp;
+  if (fu) {
+    const at = today + Math.max(1, Math.floor(fu.days));
+    state.events.queue.push(fu.note ? { day: at, id: fu.id, note: fu.note } : { day: at, id: fu.id });
+    if (state.events.queue.length > EVENT_QUEUE_LIMIT) {
+      state.events.queue.splice(0, state.events.queue.length - EVENT_QUEUE_LIMIT);
+    }
+  }
   return choice.result;
 }
 
@@ -231,6 +293,8 @@ export function dismissEvent(state: GameState): boolean {
   if (!pending) return false;
   const def = EVENTS_BY_ID.get(pending.id);
   state.events.pending = null;
+  // 从队列来的那条：没理会也要从队里出掉，否则它明天又在队头等着（批 MB20′，解 P893）
+  state.events.queue = state.events.queue.filter((q) => q.id !== pending.id);
   // 与 resolveEvent 的兜底一致：查不到 def 也要把 pending 清掉，否则时钟永远停着。
   if (!def) return true;
   const today = dayIndex(state.month, state.day);
