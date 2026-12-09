@@ -67,6 +67,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "夜市管委会的人来问，要不要在夜市摆个炉子，晚上八点出摊。",
     weight: 7,
     cooldownDays: 18,
+    followUp: { id: "fu_night_crowd", days: 3, note: "三天后夜市开档" },
     choices: [
       { label: "摆一晚", summary: "¥-120 · 口碑 +0.22", result: "夜里灯亮起来，比店里热闹。", effects: [{ kind: "cash", amount: -120 }, { kind: "reputation", amount: 0.22 }] },
       { label: "只做店里", summary: "无", result: "店里还没忙完，晚上就守这一间。", effects: [] },
@@ -91,6 +92,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "常来的那位带了三个同事，一进门就喊：「就这家，我说的那个味道。」",
     weight: 9,
     cooldownDays: 12,
+    followUp: { id: "fu_classmate_back", days: 4, note: "他说过几天再带同事来" },
     choices: [
       { label: "送一碟卤味", summary: "¥-30 · 口碑 +0.2", result: "四个人走的时候，那位老客脸上的光比吃的时候还亮。", effects: [{ kind: "cash", amount: -30 }, { kind: "reputation", amount: 0.2 }] },
       { label: "照常做", summary: "无", result: "四碗粉，四张空碗，一句「下次还来」。", effects: [] },
@@ -125,6 +127,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "隔两条街那家的老板拎着自家一碗粉过来，说请你尝尝，「看谁家更像老友味」。",
     weight: 6,
     cooldownDays: 22,
+    followUp: { id: "fu_rival_counter", days: 5, note: "过几天看那家换招牌" },
     minDay: 14,
     choices: [
       { label: "尝，也回一碗", summary: "¥-16 · 口碑 +0.1", result: "两个人坐在矮凳上吃完，谁也没说谁好。", effects: [{ kind: "cash", amount: -16 }, { kind: "reputation", amount: 0.1 }] },
@@ -211,6 +214,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "一个举着自拍杆的年轻人在门口讲：「这家是本地人排队的，我尝给你们看。」",
     weight: 6,
     cooldownDays: 20,
+    followUp: { id: "fu_blogger_post", days: 3, note: "那条视频三天后出稿" },
     choices: [
       { label: "请他进来坐", summary: "¥-28 · 口碑 +0.18", result: "弹幕里全是问价钱的，他念了三遍地址。", effects: [{ kind: "cash", amount: -28 }, { kind: "reputation", amount: 0.18 }] },
       { label: "让他在门口拍", summary: "口碑 +0.05", result: "他拍了两分钟就走了，镜头里只有招牌。", effects: [{ kind: "reputation", amount: 0.05 }] },
@@ -244,6 +248,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "供货的说这批豆豉发酵差了几天，问你要不要等好的一批，还是先用这批。",
     weight: 7,
     cooldownDays: 18,
+    followUp: { id: "fu_spice_bill", days: 4, note: "豆豉的账四天后送来" },
     choices: [
       { label: "等好的", summary: "¥-50 · 口碑 +0.12", result: "停了两天豆豉，客人问了三回。", effects: [{ kind: "cash", amount: -50 }, { kind: "reputation", amount: 0.12 }] },
       { label: "先用着", summary: "口碑 -0.1", result: "香是有的，就是少了一点回甘。", effects: [{ kind: "reputation", amount: -0.1 }] },
@@ -371,6 +376,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "台风擦着过，雨大得看不清对面。招牌在风里晃。",
     weight: 5,
     cooldownDays: 30,
+    followUp: { id: "fu_rain_repair", days: 2, note: "风雨过后看后墙" },
     months: [7, 8, 9],
     choices: [
       { label: "加固招牌，照开", summary: "¥-110 · 口碑 +0.1", result: "风里挂着绳，还是有熟客打着伞来了。", effects: [{ kind: "cash", amount: -110 }, { kind: "reputation", amount: 0.1 }] },
@@ -383,6 +389,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "回南天，墙上全是水，地砖滑得站不住。粉筐的纸箱软了。",
     weight: 7,
     cooldownDays: 20,
+    followUp: { id: "fu_rain_repair", days: 3, note: "潮气一退看后墙" },
     months: [2, 3, 4],
     choices: [
       { label: "开抽湿机", summary: "¥-90 · 口碑 +0.08", result: "地上终于干了，客人进门不用扶墙。", effects: [{ kind: "cash", amount: -90 }, { kind: "reputation", amount: 0.08 }] },
@@ -430,6 +437,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "好几个客人问能不能扫码，掏现金的越来越少。",
     weight: 8,
     cooldownDays: 16,
+    followUp: { id: "fu_platform_call", days: 4, note: "平台过几天找你" },
     choices: [
       { label: "贴个收款码", summary: "¥-20 · 口碑 +0.12", result: "「滴」一声，比找零快多了。", effects: [{ kind: "cash", amount: -20 }, { kind: "reputation", amount: 0.12 }] },
       { label: "只收现金", summary: "口碑 -0.1", result: "有两个人摸遍口袋，最后走了。", effects: [{ kind: "reputation", amount: -0.1 }] },
@@ -531,6 +539,7 @@ export const EVENTS_MORE: readonly GameEventDef[] = [
     body: "有人来谈团购，九块九一碗，一次卖一百张，先给钱。",
     weight: 6,
     cooldownDays: 22,
+    followUp: { id: "fu_platform_call", days: 2, note: "平台两天后来电话" },
     choices: [
       { label: "接，限午市用", summary: "¥+220 · 口碑 +0.1", result: "午市挤得转不开身，碗堆到水池外面。", effects: [{ kind: "cash", amount: 220 }, { kind: "reputation", amount: 0.1 }] },
       { label: "不接，价太薄", summary: "口碑 +0.02", result: "对方说「别家都接」。你说「那你去别家」。", effects: [{ kind: "reputation", amount: 0.02 }] },
