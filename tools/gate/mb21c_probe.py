@@ -4,7 +4,7 @@
 判据分五组（A 源码 / B 真跑测试 / C 运行时 / D 判别力 / E 经济与越界），全部 true 才算做完。
 
 用法：
-    python -X utf8 tools/gate/mb21c_probe.py --url http://localhost:4249/
+    python -X utf8 tools/gate/mb21c_probe.py --url http://localhost:4251/
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
-EVIDENCE = GAME / "data/evidence/mb21c-2026-12-09"
+EVIDENCE = GAME / "data/evidence/mb22-2026-12-09"
 SLOTS_TS = GAME / "src/data/slots.ts"
 SIM_TS = GAME / "src/sim/slots.ts"
 PANEL_TS = GAME / "src/ui/panels/shop-sections-b.ts"
@@ -32,7 +32,7 @@ FROZEN = [
     GAME / "src/ui/panels/dispatch.ts",
 ]
 
-URL = "http://localhost:4249/"
+URL = "http://localhost:4251/"
 ROWS: list[dict] = []
 
 DEFAULTS = {
@@ -197,6 +197,10 @@ READ = """
   const rows = [...document.querySelectorAll('[data-fixture]')].map((r) => ({
     id: r.getAttribute('data-fixture'),
     locked: r.classList.contains('locked'),
+    // 批 MB22′ / P928：判「不出现」要两处都查（tag2 与 lmeta），所以整行与两处都读出来
+    text: (r.textContent || '').replace(/\s+/g, ' ').trim(),
+    tags: [...r.querySelectorAll('.tag2')].map((t) => (t.textContent || '').trim()),
+    metas: [...r.querySelectorAll('.lmeta')].map((t) => (t.textContent || '').trim()),
   }));
   const btns = [...document.querySelectorAll('[data-act="setfixture"]')].map((b) => ({
     id: b.getAttribute('data-id'),
@@ -205,6 +209,8 @@ READ = """
   }));
   const head = document.querySelector('[data-fixture-summary]');
   const scale = document.querySelector('[data-fixture-scale]');
+  const note = document.querySelector('[data-fixture-seats-note]');
+  const sechds = [...document.querySelectorAll('.sechd')].map((d) => (d.textContent || '').trim());
   return {
     fixtures: JSON.parse(JSON.stringify(s.venue.fixtures || {})),
     expansion: s.venue.expansion,
@@ -213,6 +219,9 @@ READ = """
     btns: btns,
     head: head ? head.textContent.trim() : '',
     scale: scale ? scale.textContent.trim() : '',
+    seatsNote: note ? note.textContent.trim() : '',
+    sechds: sechds,
+    tableOn: document.querySelectorAll('.gc.on.table').length,
   };
 }
 """
@@ -445,6 +454,68 @@ def part_runtime(browser) -> None:
             "门关上之后带「雨棚 / 灯笼」的格子 = %d" % len([l for l in labels2 if l in ("雨棚", "灯笼")]),
         )
 
+        # ── 批 MB22′ / P928 + P927 ─────────────────────────────────────────
+        # 判据 8：默认档（门没开）五件行里不许出现「桌位不够」
+        dflt_quota = [r["id"] for r in snap["rows"] if "桌位不够" in r["text"]]
+        # 判据 7：座位 1 张 + 两门全开 ⇒ 灯笼那行说「桌位不够」，tag2 与 lmeta 两处都不说「还没到手」
+        pg.evaluate(
+            """() => {
+              const s = window.__laoyou.state;
+              s.venue.expansion = 3;
+              s.gradeLevel = 5;
+              s.venue.seats = 1;
+              window.__laoyou.refresh();
+            }"""
+        )
+        pg.wait_for_timeout(350)
+        snapq = pg.evaluate(READ)
+        lantern = next(r for r in snapq["rows"] if r["id"] == "lantern")
+        awning = next(r for r in snapq["rows"] if r["id"] == "awning")
+        stale = [t for t in (lantern["tags"] + lantern["metas"]) if "还没到手" in t]
+        quota_ok = (
+            "桌位不够" in lantern["text"]
+            and "桌位不够（现有 1 张）" in lantern["text"]
+            and "还没到手" not in lantern["text"]
+            and not stale
+            and "桌位不够" not in awning["text"]
+            and lantern["locked"]
+        )
+        panel_src = text(PANEL_TS)
+        check(
+            "c_quota_words",
+            (not dflt_quota) and quota_ok and "slotWant(s)[fx.kind]" in panel_src and "名额" not in panel_src,
+            "默认档「桌位不够」%d 处；座位 1 张时灯笼行：%s" % (len(dflt_quota), lantern["text"][:70]),
+        )
+
+        # 判据 9 + 10：说明句在场；96 格与 data-x/data-y 分布不变；抬头「桌 N/…」的数字没被动过
+        gridq = pg.evaluate(GRID)
+        pairs = {(c["x"], c["y"]) for c in gridq}
+        xs = {c["x"] for c in gridq}
+        ys = {c["y"] for c in gridq}
+        note = snapq["seatsNote"]
+        head_txt = " ".join(snapq["sechds"])
+        m = re.search(r"桌 (\d+)/(\d+)", head_txt)
+        diff = subprocess.run(
+            ["git", "diff", "a19dab4", "--", "game/src/ui/panels/shop-sections-b.ts"],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+        ).stdout
+        removed = [l for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")]
+        kept = not any(("layoutSummary(" in l) or ("filledCount(" in l) or ("stageCells(" in l) for l in removed)
+        check(
+            "c_seats_note",
+            "占一张桌位" in note
+            and len(gridq) == 96
+            and len(pairs) == 96
+            and len(xs) * len(ys) == 96
+            and m is not None
+            and int(m.group(1)) == snapq["tableOn"]
+            and kept,
+            "说明句：%s｜抬头 桌 %s/%s · 实心桌格 %d｜96 格 %d 个（唯一 %d）"
+            % (note[:34], m.group(1) if m else "?", m.group(2) if m else "?", snapq["tableOn"], len(gridq), len(pairs)),
+        )
+
         check("f_no_pageerror", len(errs) == 0, "pageerror %d 条" % len(errs))
     finally:
         ctx.close()
@@ -471,7 +542,21 @@ def part_econ() -> None:
         "MARKET_CAP": pick(ECON["market.ts"], "MARKET_CAP"),
     }
     want = {"queueMax": "12", "patienceScale": "1.5", "MARKET_CHANCE": "0.34", "MARKET_CAP": "0.35"}
-    check("e_econ_untouched", got == want, " · ".join("%s %s" % kv for kv in got.items()))
+    # 判据 12（静态对账）：本批只改说法 —— src 下只许动这两个文件，四种子才可能逐位不变
+    # （基线 121 817 / 157 120 / 152 490 / 119 529；替身由主窗统一跑，本窗不跑）
+    changed = subprocess.run(
+        ["git", "diff", "--name-only", "a19dab4", "--", "game/src"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+    ).stdout.split()
+    allowed = {"game/src/sim/slots.ts", "game/src/ui/panels/shop-sections-b.ts"}
+    scope_ok = set(changed) <= allowed
+    check(
+        "e_econ_untouched",
+        got == want and scope_ok,
+        " · ".join("%s %s" % kv for kv in got.items()) + "｜src 改动 = %s" % (changed or "无",),
+    )
 
     sim = text(SIM_TS)
     check(
@@ -483,7 +568,7 @@ def part_econ() -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://localhost:4249/")
+    ap.add_argument("--url", default="http://localhost:4251/")
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
     global URL

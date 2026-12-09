@@ -23,6 +23,7 @@ import {
   floorCellsOf,
   isFloorCleared,
   storeAreaOf,
+  type FixtureDef,
   type FixtureId,
   type FixturePos,
   type SlotKind,
@@ -94,29 +95,58 @@ export function fixtureGateOpen(state: GameState, id: FixtureId): boolean {
 }
 
 /**
- * 这件摆设到底摆上了没有（没买 / 门没开 / 同类名额不够，都不给加成、也不占格）。
+ * 这件摆设「为什么没上场」（批 MB22′ / P928）—— `fixturePlaced` 与 `fixtureBlocked`
+ * **共用这一套判断：改一处两处生效**，不许各写一套名额循环。
+ *
+ * 顺序（判据钉死）：
+ * 1. 这一类一件都没有（`want[kind] <= 0`）⇒ `"none"`：不是被挡住，是根本没这回事；
+ * 2. 门没开（扩建档 / 段位）⇒ `"gate"`；
+ * 3. 剩下的按 FIXTURES 顺序先到先得发名额，后到的那件 ⇒ `"quota"`。
  *
  * 批 MB21′（解 P901）补了第三条：雨棚与灯笼都是「桌」这一类，桌位只有 1 张时两件抢
  * 同一个名额 —— 按 FIXTURES 的顺序先到先得，后到的那件先不上场。不加这一条，
  * `used.table` 会算成 2 而 `want.table` 只有 1，抬头出现「桌 2/12」这种自相矛盾的数
  * （与批 MB20′ 踩过的「门面 1/0」是同一种病）。
  */
-export function fixturePlaced(state: GameState, id: FixtureId): boolean {
-  const def = fixtureById(id);
-  if (!def) return false;
+function fixtureBlockWhy(state: GameState, def: FixtureDef): "none" | "gate" | "quota" {
   const want = slotWant(state);
-  if (want[def.kind] <= 0) return false;
-  if (!fixtureGateOpen(state, id)) return false;
+  if (want[def.kind] <= 0) return "none";
+  if (!fixtureGateOpen(state, def.id)) return "gate";
   let quota = want[def.kind];
   for (const other of FIXTURES) {
     if (other.kind !== def.kind) continue;
-    if (quota <= 0) return false;
+    if (quota <= 0) return "quota";
     // 门没开的件不占名额
     if (!fixtureGateOpen(state, other.id)) continue;
-    if (other.id === id) return true;
+    if (other.id === def.id) return "none";
     quota -= 1;
   }
-  return false;
+  return "quota";
+}
+
+/**
+ * 这件摆设到底摆上了没有（没买 / 门没开 / 同类名额不够，都不给加成、也不占格）。
+ * 与 `fixtureBlocked` 共用同一套名额循环；差别只在「这一类一件都没有」时：
+ * `fixtureBlocked` 说 `"none"`（没被挡住 —— 本来就谈不上摆），这里说 false（没摆上）。
+ */
+export function fixturePlaced(state: GameState, id: FixtureId): boolean {
+  const def = fixtureById(id);
+  if (!def) return false;
+  if (slotWant(state)[def.kind] <= 0) return false;
+  return fixtureBlockWhy(state, def) === "none";
+}
+
+/**
+ * 这件摆设为什么没上场 —— 只读，不改状态（批 MB22′ / P928）。
+ *
+ * `"none"` = 摆上了（或这一类一件都没有，本来就谈不上摆）；
+ * `"gate"` = 门还没开；`"quota"` = 同类名额不够，按表顺序先到先得，轮到它时已经没位子了。
+ * 面板靠它把「桌位不够」和「还没到手」分成两句话，不再说错。
+ */
+export function fixtureBlocked(state: GameState, id: FixtureId): "none" | "gate" | "quota" {
+  const def = fixtureById(id);
+  if (!def) return "none";
+  return fixtureBlockWhy(state, def);
 }
 
 /**

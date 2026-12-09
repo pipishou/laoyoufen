@@ -15,7 +15,7 @@ import { packOwned, packRateWords, packSkuLines, packSkuWords, packSummary } fro
 import { channelOf, retailBowlLoad, retailLines, retailSummary, retailThroughput } from "../../sim/retail";
 import { upgradeCost, upgradeLevel } from "../../sim/shop";
 import { skillEffectWords, skillLine, skillSummary, skillViews } from "../../sim/skill";
-import { filledCount, fixtureGateOpen, fixturePlaced, fixturePos, fixturePosPct, fixtureScale, fixtureSummary, layoutOf, layoutSummary, slotSetSummary, slotSetViews, slotSetWords, stageCells } from "../../sim/slots";
+import { filledCount, fixtureBlocked, fixturePlaced, fixturePos, fixturePosPct, fixtureScale, fixtureSummary, layoutOf, layoutSummary, slotSetSummary, slotSetViews, slotSetWords, slotWant, stageCells } from "../../sim/slots";
 import { FIXTURES, FIXTURE_ALL_ID, FIXTURE_ALL_POS, type FixturePos } from "../../data/slots";
 import type { GameState } from "../../sim/state";
 import { styleViews } from "../../sim/style";
@@ -229,18 +229,30 @@ const layoutSec = `
       })
       .join("")}</div>
     <div class="sechint" data-fixture-summary>摆设摆在哪 · ${fixtureSummary(s)}（每件三个位子，加起来的数一样 —— 选的是偏向进店还是偏向留住人）</div>
+    <div class="sechint" data-fixture-seats-note>雨棚与灯笼算「桌」这一类：摆上场就占一张桌位（抬头「桌 N/12」里的 N 已经含它们）。</div>
     <div class="sechint" data-fixture-scale>店面越大，摆在哪一头越值钱：现在是第 ${lyt.level} 档，按 ×${fixtureScale(s).toFixed(2)} 算（默认位不加不减，缩放也缩不到它头上）。</div>
     ${FIXTURES.map((fx) => {
       const cur = fixturePos(s, fx.id);
       const placed = fixturePlaced(s, fx.id);
-      const gateOpen = fixtureGateOpen(s, fx.id);
-      const why = !gateOpen
-        ? `门还没开：${fx.gate?.why ?? ""}`
-        : !placed
-          ? "还没到手，先选好位子也不给加成"
-          : "";
+      // 批 MB22′（解 P928）：三种「没上场」分开说 —— 门没开 / 桌位不够 / 还没到手
+      const blocked = fixtureBlocked(s, fx.id);
+      const why =
+        blocked === "gate"
+          ? `门还没开：${fx.gate?.why ?? ""}`
+          : blocked === "quota"
+            ? `桌位不够（现有 ${slotWant(s)[fx.kind]} 张）：先摆表里靠前的那件`
+            : !placed
+              ? "还没到手，先选好位子也不给加成"
+              : "";
+      const tag2 = placed
+        ? ""
+        : blocked === "gate"
+          ? "门没开"
+          : blocked === "quota"
+            ? "桌位不够"
+            : "还没到手";
       return `<div class="lrow${placed ? "" : " locked"}" data-fixture="${fx.id}">
-      <div class="lname">${fx.name}<span class="tag2">${cur.name}</span>${placed ? "" : `<span class="tag2">${gateOpen ? "还没到手" : "门没开"}</span>`}</div>
+      <div class="lname">${fx.name}<span class="tag2">${cur.name}</span>${tag2 ? `<span class="tag2">${tag2}</span>` : ""}</div>
       <div class="lmeta">${fx.line}</div>
       <div class="lbtns">${fx.positions
         .map(
