@@ -109,13 +109,13 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `ai_gate.py` | 顶层 `ok: true`，三 stage 全 true；跑完重跑 build，产物名与 id 不变 |
 | `playthrough_gate --minutes 5` | **9/9 · 第 37 天 · fps 56.0–60.0（采样 2 336）· 堆增长 0.0 · 一句话 7 次 0.19/天 · 白名单外 0** |
 | `copy_gate.py` | ok（玩家可见文案 0 处别的作品名） |
-| `debug_exit_gate.py` | **4 / 4**（1 js / 1 837 837 B，只挂 `__laoyou`） |
+| `debug_exit_gate.py` | **4 / 4**（1 js / 1 837 789 B，只挂 `__laoyou`） |
 | `audit_counts.py` | 全过（门路 12·12 / 招牌 3·3 / 设备 4·4 / 槽格 96·96） |
 | `audit_pixel.py` | 14 文件 `sechd 62 / icon( 58 / data-act 51` |
 | **四种子（`probe:standin`）** | **变了，而且应当变**：121 817 / 157 120 / 152 490 / 119 529；现金 627 154 / 532 921 / 502 530 / 514 468；热卖 430 / 438 / 437 / 433（手动 307 / 224 / 241 / 233）；端碗 1 080 ×4 |
-| 构建 | `dist/assets/index-B7477KPU.js` **1 837 837 B** + `index-DTTJkyF1.css` **84 497 B** + `sw.js` 4 477 B + `manifest.json` 991 B · `[stamp-sw] build id = 7778557b44` |
+| 构建 | `dist/assets/index-CDMQSKoT.js` **1 837 789 B** + `index-DTTJkyF1.css` **84 497 B** + `sw.js` 4 477 B + `manifest.json` 991 B · `[stamp-sw] build id = 89600cfa7e` |
 | 站级门（部署后） | `site_gate.py` **28 / 28** |
-| 线上逐字节（部署后） | 四文件与本地 `dist` SHA256 全 SAME：js 1 837 837 B `__JS_SHA__`、css 84 497 B `__CSS_SHA__`、`sw.js` 4 477 B `__SW_SHA__`、`manifest.json` 991 B `02DDD0642AA53DD8`（部署 `md5 = __MD5__`、`chunks __CHUNKS__`、verify ok） |
+| 线上逐字节（部署后） | 四文件与本地 `dist` SHA256 全 SAME：js 1 837 789 B `51127FD69B380AEE`、css 84 497 B `8617895CBB98C820`、`sw.js` 4 477 B `9F1BCBD6A96A78B3`、`manifest.json` 991 B `02DDD0642AA53DD8`（部署 `md5 = 78f2d84f48283b1075ee94bd82fb9934`、`chunks 436`、verify ok） |
 
 
 ## 四、探针清单（每个都对应一个真判据）
