@@ -385,6 +385,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "一条探店视频突然涨到几十万播放，门口开始有人举着手机拍照，队排到了骑楼外。",
     weight: 4,
     cooldownDays: 30,
+    followUp: { id: "fu_blogger_post", days: 2, note: "探店那篇两天后发出来" },
     require: (v) => v.reputation >= 3.8,
     choices: [
       {
@@ -490,6 +491,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "台风预警挂上了，骑楼下的招牌被风吹得哐哐响。房东打电话问你要不要先加固。",
     weight: 7,
     cooldownDays: 15,
+    followUp: { id: "fu_rain_repair", days: 2, note: "台风过了看后墙" },
     months: [7, 8, 9],
     choices: [
       {
@@ -570,6 +572,7 @@ const EVENTS_BASE: readonly GameEventDef[] = [
     body: "本地生活平台上多了一条差评，说「汤太淡，粉坨了」，配图是你家的碗。",
     weight: 7,
     cooldownDays: 20,
+    followUp: { id: "fu_blogger_post", days: 4, note: "过几天有人写稿替你说句话" },
     require: (v) => v.reputation >= 3.5,
     choices: [
       {

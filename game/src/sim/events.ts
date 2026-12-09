@@ -141,6 +141,35 @@ function fireQueuedEvent(state: GameState, today: number): boolean {
   return true;
 }
 
+/**
+ * 取当前弹窗那条的 id。包成函数是为了躲开 tickEvents 里 `!ev.pending` 造成的类型收窄
+ * （弹队列之前它已经被收成 null 了，函数调用处会重新按声明类型读）。
+ */
+function pendingIdOf(state: GameState): string {
+  return state.events.pending?.id ?? "";
+}
+
+/**
+ * 让位记一笔（批 MB21′，解 P914）。
+ *
+ * 同一天既排了后续、又该轮到剧本那一幕时，队列优先（fireQueuedEvent 先弹），剧本幕就被挤掉了。
+ * 不记一笔的话「谁让位给谁」查不出来。写的还是已有的 `state.events.log`，不新增存档字段；
+ * 同一天只记一条，免得一条后续连挤两天把日志刷满。
+ */
+function logYield(state: GameState, today: number, actTitle: string, queuedTitle: string): void {
+  const log = state.events.log;
+  if (!Array.isArray(log)) return;
+  if (log.some((row) => row.day === today && row.title === "让位")) return;
+  log.unshift({
+    day: today,
+    title: "让位",
+    result: `今天剧本幕《${actTitle}》让位给后续《${queuedTitle}》`,
+  });
+  if (log.length > EVENT_LOG_LIMIT) {
+    log.length = EVENT_LOG_LIMIT;
+  }
+}
+
 export function tickEvents(state: GameState): void {
   const ev = state.events;
   const today = dayIndex(state.month, state.day);
@@ -152,7 +181,20 @@ export function tickEvents(state: GameState): void {
    * 同一天也只弹一条 —— 剩下的排到明天，不叠窗。
    */
   if (!ev.pending && state.flow.minuteOfDay === EVENT_ROLL_MINUTE && today >= EVENT_START_ABS_DAY) {
-    if (fireQueuedEvent(state, today)) return;
+    // 先问一句「剧本那一幕今天本来会来吗」——队列弹出去以后就问不出来了（批 MB21′，解 P914）。
+    // eventEligible 只读不写，所以放在弹队列之前不影响任何随机结果。
+    const actNow = scriptActById(state.flow.actToday ?? "");
+    const actDefNow = actNow?.eventId ? EVENTS_BY_ID.get(actNow.eventId) : undefined;
+    const actWouldCome =
+      !!actNow && !!actDefNow && state.cash >= SCRIPT_EVENT_MIN_CASH && eventEligible(state, actDefNow, today);
+    if (fireQueuedEvent(state, today)) {
+      const firedId = pendingIdOf(state);
+      if (actWouldCome && actNow && actDefNow && firedId && firedId !== actDefNow.id) {
+        const queuedTitle = EVENTS_BY_ID.get(firedId)?.title ?? firedId;
+        logYield(state, today, actNow.title, queuedTitle);
+      }
+      return;
+    }
   }
   if (ev.pending) return;
   if (state.flow.minuteOfDay !== EVENT_ROLL_MINUTE) return;

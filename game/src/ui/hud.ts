@@ -339,6 +339,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       <div class="eventtitle" data-evt-title></div>
       <div class="eventbody" data-evt-body></div>
       <div class="evtsrc" data-evt-src>街上听来的</div>
+      <div class="evtnote evtfu" data-evt-followup hidden style="display:none"></div>
       <div class="eventchoices" data-evt-choices></div>
       <div class="evtnote">关闭＝不理会，这次的事就过去了（不结算）</div>
     </div>`;
@@ -438,6 +439,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const evtBody = evtWrap.querySelector("[data-evt-body]") as HTMLElement;
   const evtSrc = evtWrap.querySelector("[data-evt-src]") as HTMLElement;
   const evtChoices = evtWrap.querySelector("[data-evt-choices]") as HTMLElement;
+  const evtFu = evtWrap.querySelector("[data-evt-followup]") as HTMLElement;
 
   const toastWrap = document.createElement("div");
   toastWrap.id = "toasts";
@@ -1472,6 +1474,20 @@ const render = (s: GameState, score: RecipeScore): void => {
         evtBody.textContent = def.body;
         evtSrc.textContent = "街上听来的";
         evtSrc.classList.remove("remote");
+        // 这一件会引发后续（批 MB21′，解 P912）：把「几天后会有人来」直接写在弹窗里，
+        // 玩家才看得见自己约了账；没有后续就整行收掉，不占位置（也不影响老探针量的布局）。
+        const fu = def.followUp;
+        if (fu) {
+          const days = Math.max(1, Math.floor(fu.days));
+          const later = EVENTS_BY_ID.get(fu.id);
+          evtFu.textContent = `${days} 天后会有人来：${fu.note ?? later?.title ?? "还有下文"}`;
+          evtFu.hidden = false;
+          evtFu.style.display = "";
+        } else {
+          evtFu.textContent = "";
+          evtFu.hidden = true;
+          evtFu.style.display = "none";
+        }
         evtChoices.innerHTML = def.choices
           .map(
             (c, i) =>

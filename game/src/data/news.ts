@@ -13,6 +13,18 @@
  * 我们只做「一条」，因为玩家每天只打开一次。
  */
 
+/**
+ * 句子口径（批 MB21′，解 P915；机器判据见 tools/gate/news_check.py --check）：
+ *
+ *   1. **长度**：模板字面 10–34 字（{店}{街}{段}{同行} 各按 2 字计）。一句一事，写不下就拆两条。
+ *   2. **收尾**：必须以「。」结尾，一行就是一句。
+ *   3. **禁词**：恭喜 / 热烈 / 喜报 / 再创 / 佳绩 / 盛大 / 火爆 / 爆款 / 突破 / 增长 /
+ *      营业额 / 本店 / 你 / 您 / % / ¥ / ￥ —— 报纸不替玩家算账，也不夸自己。
+ *   4. **占位符**：只许 {店} {街} {段} {同行} 四个。
+ *   5. **语气**：南宁街坊口吻，只写这条街上真发生过的事；写地名（{街}、巷口、菜市、车站），
+ *      不写数字、不写「本店今日营业额创新高」。
+ */
+
 export type NewsKind = "open" | "grade" | "contest" | "rival" | "street" | "pack" | "skill" | "plain";
 
 /**
@@ -37,6 +49,11 @@ export interface NewsEffect {
   line: NewsLine;
   /** 幅度：±0.06–0.12 之间，正数涨、负数跌 */
   pct: number;
+  /**
+   * 报上那件事额外招来/劝走的散客（批 MB21′，解 P913）：也走客流那条出口，不另开一层乘数。
+   * 缺省 = 没有这一层；老档读回来没有这一格，按 newsId 回查数据表（不新增存档字段）。
+   */
+  attract?: number;
 }
 
 export interface NewsDef {
@@ -69,7 +86,7 @@ export const NEWS: NewsDef[] = [
     kind: "rival",
     line: "{同行}那边最近人少了些，老板站在门口抽烟。",
     kairo: "news：同行风波",
-    effect: { topic: "同行散客", tag: "同行", line: "demand", pct: 0.1 },
+    effect: { topic: "同行散客", tag: "同行", line: "demand", pct: 0.1, attract: 0.03 },
   },
   {
     id: "n_rival2",
@@ -91,7 +108,7 @@ export const NEWS: NewsDef[] = [
     kind: "street",
     line: "{街}的路灯修好了，晚上收摊的人说亮堂多了。",
     kairo: "news：街区变化",
-    effect: { topic: "路灯修好", tag: "政策", line: "demand", pct: 0.06 },
+    effect: { topic: "路灯修好", tag: "政策", line: "demand", pct: 0.06, attract: 0.04 },
   },
   {
     id: "n_street2",
@@ -107,7 +124,7 @@ export const NEWS: NewsDef[] = [
     kind: "street",
     line: "{街}要挖排水管，巷口的路面挖开一半，人得绕着走。",
     kairo: "news：政策通知",
-    effect: { topic: "挖排水", tag: "政策", line: "demand", pct: -0.08 },
+    effect: { topic: "挖排水", tag: "政策", line: "demand", pct: -0.08, attract: -0.03 },
   },
   {
     id: "n_policy_night",
@@ -146,7 +163,7 @@ export const NEWS: NewsDef[] = [
     kind: "plain",
     line: "修车摊的老陈说，这条街今年比去年热闹。",
     kairo: "news：日常",
-    effect: { topic: "街上热闹", tag: "行情", line: "demand", pct: 0.06 },
+    effect: { topic: "街上热闹", tag: "行情", line: "demand", pct: 0.06, attract: 0.03 },
   },
   {
     id: "n_plain4",

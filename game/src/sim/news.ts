@@ -1,5 +1,5 @@
 import type { GameState } from "./state";
-import { NEWS, NEWS_KEEP, type NewsDef, type NewsEffect, type NewsKind } from "../data/news";
+import { NEWS, NEWS_KEEP, newsById, type NewsDef, type NewsEffect, type NewsKind } from "../data/news";
 import { dayIndex } from "./calendar";
 import { streetById } from "../data/streets";
 import { gradeOf } from "./grade";
@@ -161,10 +161,23 @@ export function activeNewsEffect(state: GameState): ActiveNewsEffect | null {
   return e.day === dayIndex(state.month, state.day) ? e : null;
 }
 
+/**
+ * 报上那件事额外招来/劝走的散客（批 MB21′，解 P913）。
+ *
+ * 老档读回来没有 attract 这一格（save.ts 的 activeNewsEffectOf 只认四格），
+ * 所以按 newsId 回查数据表 —— 不新增存档字段，读档后这一层照样在。
+ */
+function attractOf(e: ActiveNewsEffect): number {
+  if (typeof e.attract === "number") return e.attract;
+  return newsById(e.newsId)?.effect?.attract ?? 0;
+}
+
 /** 客流倍率（挂进 spawnChanceAt 那条链，demandPerDay 跟着一起动） */
 export function newsDemandMult(state: GameState): number {
   const e = activeNewsEffect(state);
-  return e && e.line === "demand" ? 1 + e.pct : 1;
+  if (!e) return 1;
+  const demand = e.line === "demand" ? e.pct : 0;
+  return 1 + demand + attractOf(e);
 }
 
 /** 料钱倍率（挂进每碗成本，marketCostFactor 旁边那一项） */
@@ -185,7 +198,14 @@ export function newsEffectWords(state: GameState): string {
   const pct = Math.round(e.pct * 100);
   const sign = pct > 0 ? "+" : "−";
   const what = e.line === "demand" ? "客流" : "料钱";
-  return `因为报上写了《${e.topic}》，今天${what} ${sign}${Math.abs(pct)}%`;
+  const base = `因为报上写了《${e.topic}》，今天${what} ${sign}${Math.abs(pct)}%`;
+  const attract = Math.round(attractOf(e) * 100);
+  if (attract === 0) return base;
+  const tail =
+    attract > 0
+      ? `；报上这一条还多招来 ${Math.abs(attract)}% 的客`
+      : `；报上这一条还劝走了 ${Math.abs(attract)}% 的客`;
+  return base + tail;
 }
 
 /** 报上的日期写法：一月三日 */
