@@ -1,5 +1,5 @@
 {
-  "url": "http://localhost:4247/",
+  "url": "http://localhost:4346/",
   "checks": [
     {
       "name": "a_three_actions_api",
@@ -54,17 +54,17 @@
     {
       "name": "c_real_business_lift",
       "ok": true,
-      "detail": "按后槽 22→0、热卖 1 次、manualDay=1；时钟 +11 分 ⇒ 碗 1→5、营收 9→45"
+      "detail": "按后槽 18→0、热卖 1 次、manualDay=1；时钟 +11 分 ⇒ 碗 0→5、营收 0→51"
     },
     {
       "name": "c_serve_writes_flow",
       "ok": true,
-      "detail": "serveDay=1 serveUntil=49 · 按钮「端碗·已用」disabled=True"
+      "detail": "serveDay=1 serveUntil=54 · 按钮「端碗·已用」disabled=True"
     },
     {
       "name": "c_pull_costs_cash",
       "ok": true,
-      "detail": "现金 15000→14970 · pullDay=1 pullUntil=60"
+      "detail": "现金 15000→14970 · pullDay=1 pullUntil=61"
     },
     {
       "name": "d_gauge_threshold_flip",
@@ -84,12 +84,12 @@
     {
       "name": "e_seeds_four_rows",
       "ok": true,
-      "detail": "读到 4 行 · 变化 4 行 · 1:133944 / 2:126306 / 3:154439 / 4:143749"
+      "detail": "读到 4 行 · 变化 4 行 · 1:121817 / 2:157120 / 3:152490 / 4:119529"
     },
     {
       "name": "e_standin_blocks_under_100",
       "ok": true,
-      "detail": "「冷却」被挡合计 0 次（改前 105,714）· 手动热卖 234/266/241/217 次"
+      "detail": "「冷却」被挡合计 0 次（改前 105,714）· 手动热卖 307/224/241/233 次"
     },
     {
       "name": "f_no_pageerror",
@@ -217,9 +217,9 @@
         "bottom": 493.2
       },
       "dock": null,
-      "txt": "热卖槽 30%（有人排队且满意才涨） · 今日动作 0/3",
+      "txt": "热卖槽 28%（有人排队且满意才涨） · 今日动作 0/3",
       "phase": "open",
-      "gauge": 30
+      "gauge": 28
     },
     "1440x900": {
       "vw": 1440,
@@ -228,11 +228,11 @@
       "btns": {
         "frenzy": {
           "x": 1107.9,
-          "y": 549,
+          "y": 557.2,
           "w": 199.2,
           "h": 51.6,
           "right": 1307.1,
-          "bottom": 600.6,
+          "bottom": 608.7,
           "hidden": false,
           "disabled": false,
           "text": "开热卖",
@@ -242,11 +242,11 @@
         },
         "serve": {
           "x": 1107.9,
-          "y": 605.3,
+          "y": 613.4,
           "w": 199.2,
           "h": 51.6,
           "right": 1307.1,
-          "bottom": 656.8,
+          "bottom": 665,
           "hidden": false,
           "disabled": true,
           "text": "端碗·没客",
@@ -256,11 +256,11 @@
         },
         "pull": {
           "x": 1107.9,
-          "y": 661.5,
+          "y": 669.7,
           "w": 199.2,
           "h": 51.6,
           "right": 1307.1,
-          "bottom": 713.1,
+          "bottom": 721.2,
           "hidden": false,
           "disabled": false,
           "text": "招呼 ¥30",
@@ -271,11 +271,11 @@
       },
       "frenzyBox": {
         "x": 1107.9,
-        "y": 491.6,
+        "y": 499.7,
         "w": 199.2,
         "h": 221.5,
         "right": 1307.1,
-        "bottom": 713.1
+        "bottom": 721.2
       },
       "dock": null,
       "txt": "热卖槽 28%（有人排队且满意才涨） · 今日动作 0/3",

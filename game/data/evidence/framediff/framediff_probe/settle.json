@@ -19,7 +19,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "34763|1991901|1368|16229|667",
+   "sig": "34763|2048120|1368|16229|667",
    "selector": ".pane[data-pane='shop']"
   },
   {
@@ -29,7 +29,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "27342|51420|5079|7640|667",
+   "sig": "27342|56457|5079|5121|667",
    "selector": ".daybox"
   },
   {
@@ -39,7 +39,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "27342|64013|5079|1343|667",
+   "sig": "27342|69050|5079|-1174|667",
    "selector": ".daybox"
   },
   {
@@ -49,7 +49,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "27342|56457|5079|5121|667",
+   "sig": "27342|61494|5079|2602|667",
    "selector": ".daybox"
   },
   {
@@ -99,7 +99,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "67050|1702296|4875|29349|1024",
+   "sig": "67050|1741519|4875|29349|1024",
    "selector": ".pane[data-pane='shop']"
   },
   {
@@ -109,7 +109,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "31500|49110|22650|26645|1024",
+   "sig": "31500|51539|22650|25430|1024",
    "selector": ".daybox"
   },
   {
@@ -119,7 +119,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "31500|56532|22650|22933|1024",
+   "sig": "31500|58962|22650|21719|1024",
    "selector": ".daybox"
   },
   {
@@ -129,7 +129,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "31500|53968|22650|24215|1024",
+   "sig": "31500|56398|22650|23001|1024",
    "selector": ".daybox"
   },
   {
@@ -179,7 +179,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "104768|2085131|19616|9140|900",
+   "sig": "104768|2130483|19616|9140|900",
    "selector": ".pane[data-pane='shop']"
   },
   {
@@ -189,7 +189,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "49220|55997|47390|17001|900",
+   "sig": "49220|61691|47390|14153|900",
    "selector": ".daybox"
   },
   {
@@ -199,7 +199,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "49220|67386|47390|11306|900",
+   "sig": "49220|70233|47390|9883|900",
    "selector": ".daybox"
   },
   {
@@ -209,7 +209,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "49220|61691|47390|14153|900",
+   "sig": "49220|64539|47390|12731|900",
    "selector": ".daybox"
   },
   {

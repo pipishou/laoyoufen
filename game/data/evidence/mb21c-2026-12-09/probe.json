@@ -1,5 +1,5 @@
 {
-  "url": "http://localhost:4249/",
+  "url": "http://localhost:4346/",
   "checks": [
     {
       "name": "a_fixtures_five",
@@ -58,7 +58,7 @@
     },
     {
       "name": "a_save_whitelist",
-      "ok": false,
+      "ok": true,
       "detail": "sim/save.ts 读档清洗必须数据驱动（当前硬编码三件 ⇒ 新两件的选位活不过重载）"
     },
     {
@@ -69,7 +69,7 @@
     {
       "name": "b_mb21c_tests",
       "ok": true,
-      "detail": "vitest tools/mb21c.test.ts →       Tests  21 passed (21) /    Start at  21:19:46 /    Duration  659ms (transform 60%, import 32%, tests 6%, worker 1%)"
+      "detail": "vitest tools/mb21c.test.ts →       Tests  21 passed (21) /    Start at  22:30:00 /    Duration  709ms (transform 59%, import 32%, tests 7%, worker 1%)"
     },
     {
       "name": "c_rows_five",
@@ -163,8 +163,8 @@
     },
     {
       "name": "c_persist_new_two",
-      "ok": false,
-      "detail": "重载后新两件 = awning:None lantern:None（save.ts 读档清洗只认三件时必红）"
+      "ok": true,
+      "detail": "重载后新两件 = awning:door lantern:inner（save.ts 读档清洗只认三件时必红）"
     },
     {
       "name": "d_state_driven",

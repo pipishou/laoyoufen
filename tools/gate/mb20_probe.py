@@ -66,8 +66,8 @@ def part_source() -> None:
     order = re.findall(r'(?m)^\s{4}id:\s*"([a-z_]+)",', body)
     check(
         "a_fixtures_three",
-        order == ["sign", "wok", "prep"],
-        "FIXTURES 三件 = %s" % (order,),
+        order == ["sign", "wok", "prep", "awning", "lantern"],
+        "FIXTURES %d 件 = %s（批 MB20′ 三件 + 批 MB21′ 副窗 P901 两件）" % (len(order), order),
     )
 
     # 每件三个位子、总和 0、默认位 0
@@ -88,7 +88,7 @@ def part_source() -> None:
         a0, b0 = float(pairs[0][0]), float(pairs[0][1])
         if abs(a0) > 1e-9 or abs(b0) > 1e-9:
             dflt_ok = False
-    check("a_positions_three_each", counts == [3, 3, 3], "每件候选位 = %s" % (counts,))
+    check("a_positions_three_each", counts == [3] * len(counts) and len(counts) >= 3, "每件候选位 = %s" % (counts,))
     check("a_sum_zero", sums_ok, "每件三位的 进店+耐心 总和恒 0")
     check("a_default_zero", dflt_ok, "默认位（第一条）进店 0 / 耐心 0")
     check(
@@ -180,14 +180,13 @@ def part_runtime(browser) -> None:
     try:
         snap = pg.evaluate(READ)
         ids = [r["id"] for r in snap["rows"]]
+        # 批 MB21′（副窗 fork45 / P901）：件从三件长到五件，选位按钮 9 → 15；
+        # 另有 1 枚「都按中间摆」（data-id="all|middle"）不属某一件，所以按前缀分开数。
+        per_item = [i for i in ids if i != "all|middle"]
         check(
             "c_panel_rows",
-            sorted(ids) == sorted(
-                ["sign|main", "sign|alley", "sign|tail",
-                 "wok|middle", "wok|door", "wok|inner",
-                 "prep|middle", "prep|door", "prep|near_stove"]
-            ),
-            "选位按钮 9 枚 = %s" % (len(ids),),
+            len(per_item) == 15 and len(set(i.split("|")[0] for i in per_item)) == 5,
+            "选位按钮 %d 枚（五件×三位，另有 all|middle 回默认）= %s" % (len(per_item), sorted(per_item)[:3]),
         )
         check(
             "c_default_words",

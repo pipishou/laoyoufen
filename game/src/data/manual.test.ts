@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import { MANUAL_PAGES, MANUAL_TOTAL, manualPageById, manualSections } from "../data/manual";
 
 describe("店里的手册（批 N′）", () => {
-  it("十六页、五个分章，一页一件事", () => {
-    expect(MANUAL_TOTAL).toBe(16);
-    expect(MANUAL_PAGES).toHaveLength(16);
-    expect(new Set(MANUAL_PAGES.map((p) => p.id)).size).toBe(16);
+  // 批 MB21′（副窗 fork45 / P904）：加了「三件摆在哪」一页 ⇒ 16 → 17 页；
+  // 章数没变（归在「手里的牌」），所以下面那句分组名照旧。
+  it("十七页、五个分章，一页一件事", () => {
+    expect(MANUAL_TOTAL).toBe(17);
+    expect(MANUAL_PAGES).toHaveLength(17);
+    expect(new Set(MANUAL_PAGES.map((p) => p.id)).size).toBe(17);
     const secs = manualSections();
     expect(secs.map((g) => g.section)).toEqual([
       "一天的生意",
@@ -14,7 +16,7 @@ describe("店里的手册（批 N′）", () => {
       "手里的牌",
       "怎么操作",
     ]);
-    expect(secs.reduce((n, g) => n + g.pages.length, 0)).toBe(16);
+    expect(secs.reduce((n, g) => n + g.pages.length, 0)).toBe(17);
   });
 
   it("每页都指得到一张真表或一个真函数", () => {

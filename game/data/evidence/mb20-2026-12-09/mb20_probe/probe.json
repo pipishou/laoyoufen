@@ -4,12 +4,12 @@
     {
       "name": "a_fixtures_three",
       "ok": true,
-      "detail": "FIXTURES 三件 = ['sign', 'wok', 'prep']"
+      "detail": "FIXTURES 5 件 = ['sign', 'wok', 'prep', 'awning', 'lantern']（批 MB20′ 三件 + 批 MB21′ 副窗 P901 两件）"
     },
     {
       "name": "a_positions_three_each",
       "ok": true,
-      "detail": "每件候选位 = [3, 3, 3]"
+      "detail": "每件候选位 = [3, 3, 3, 3, 3]"
     },
     {
       "name": "a_sum_zero",
@@ -44,12 +44,12 @@
     {
       "name": "c_panel_rows",
       "ok": true,
-      "detail": "选位按钮 9 枚 = 9"
+      "detail": "选位按钮 15 枚（五件×三位，另有 all|middle 回默认）= ['awning|door', 'awning|inner', 'awning|middle']"
     },
     {
       "name": "c_default_words",
       "ok": true,
-      "detail": "抬头：三件摆在哪 · 招牌在正门 · 老灶在居中那口 · 案台在摆在中间（每件三个位子，加起来的数一样 —— 选的是偏向进店还"
+      "detail": "抬头：摆设摆在哪 · 招牌在正门 · 老灶在居中那口 · 案台在摆在中间 · 雨棚在搭在中间 · 灯笼在挂在中间（每件三个位子"
     },
     {
       "name": "c_grid_sign_main",
@@ -64,7 +64,7 @@
     {
       "name": "c_words_follow",
       "ok": true,
-      "detail": "抬头：三件摆在哪 · 招牌在巷口 · 老灶在居中那口 · 案台在摆在中间（每件三个位子，加起来的数一样 —— 选的是偏向进店还"
+      "detail": "抬头：摆设摆在哪 · 招牌在巷口 · 老灶在居中那口 · 案台在摆在中间 · 雨棚在搭在中间 · 灯笼在挂在中间（每件三个位子"
     },
     {
       "name": "c_grid_moves",

@@ -1,38 +1,38 @@
 {
   "1": {
-    "rev": 133944,
-    "bowls": 243.8,
-    "lost": 31,
-    "frenzy": 432,
-    "manual": 234,
+    "rev": 121817,
+    "bowls": 216.5,
+    "lost": 29,
+    "frenzy": 430,
+    "manual": 307,
     "serves": 1080,
-    "cash": 541859
+    "cash": 627154
   },
   "2": {
-    "rev": 126306,
-    "bowls": 234.7,
-    "lost": 28,
-    "frenzy": 431,
-    "manual": 266,
+    "rev": 157120,
+    "bowls": 281.9,
+    "lost": 27,
+    "frenzy": 438,
+    "manual": 224,
     "serves": 1080,
-    "cash": 590123
+    "cash": 532921
   },
   "3": {
-    "rev": 154439,
+    "rev": 152490,
     "bowls": 268.9,
-    "lost": 27,
-    "frenzy": 435,
+    "lost": 28,
+    "frenzy": 437,
     "manual": 241,
     "serves": 1080,
-    "cash": 560282
+    "cash": 502530
   },
   "4": {
-    "rev": 143749,
-    "bowls": 268.3,
-    "lost": 29,
-    "frenzy": 435,
-    "manual": 217,
+    "rev": 119529,
+    "bowls": 237.2,
+    "lost": 32,
+    "frenzy": 433,
+    "manual": 233,
     "serves": 1080,
-    "cash": 274416
+    "cash": 514468
   }
 }

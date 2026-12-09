@@ -24,8 +24,10 @@ import {
 const fresh = () => createInitialState("p890", 11);
 
 describe("P890 · 三件摆设的候选位（数据层自证）", () => {
-  it("三件，各有三个候选位，且都落在真格子上、同类、互不重合", () => {
-    expect(FIXTURES.map((f) => f.id)).toEqual(["sign", "wok", "prep"]);
+  // 批 MB21′（副窗 fork45 解 P901）：件数从三件长到五件（雨棚 / 灯笼）——
+  // 原来这里写死三件，加件就红；改成本批该有的五件，往后再加件照样要显式改这一行。
+  it("五件，各有三个候选位，且都落在真格子上、同类、互不重合", () => {
+    expect(FIXTURES.map((f) => f.id)).toEqual(["sign", "wok", "prep", "awning", "lantern"]);
     for (const fx of FIXTURES) {
       expect(fx.positions).toHaveLength(3);
       for (const p of fx.positions) {
@@ -194,9 +196,13 @@ describe("P890 · 两个已有出口真的动（一涨一落）", () => {
     expect(slotPatienceMult(s)).toBe(1);
   });
 
-  it("抬头那句把三件的位置都说出来（面板直接显示）", () => {
+  it("抬头那句把五件的位置都说出来（面板直接显示）", () => {
     const s = fresh();
-    expect(fixtureSummary(s)).toBe("招牌在正门 · 老灶在居中那口 · 案台在摆在中间");
+    const words = fixtureSummary(s);
+    // 前三件是批 MB20′ 的；后两件是批 MB21′（P901）加的 —— 都在默认位时说「在中间」。
+    expect(words).toContain("招牌在正门 · 老灶在居中那口 · 案台在摆在中间");
+    expect(words).toContain("雨棚在搭在中间");
+    expect(words).toContain("灯笼在挂在中间");
     setFixturePos(s, "prep", "door");
     expect(fixtureSummary(s)).toContain("案台在摆到门口");
   });

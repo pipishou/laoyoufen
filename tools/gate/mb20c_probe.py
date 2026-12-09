@@ -260,15 +260,17 @@ def needs_dev_server(url: str):
         with urllib.request.urlopen(probe, timeout=8) as r:
             ctype = (r.headers.get("Content-Type") or "").lower()
             body = r.read(200).decode("utf-8", "replace")
-    except Exception:  # noqa: BLE001 —— 连不上/404 都算「没有 /src」
-        return probe
+    except Exception as err:  # noqa: BLE001 —— 连不上/404 都算「没有 /src」
+        # 批 MB21′：把「为什么取不到」也带出去 —— 以前只说「取不到」，机器上明明起着
+        # dev 也查不出来（实测：Playwright 起来之后 urllib 那一路会被它改过的代理/超时影响）。
+        return "%s（%s: %s）" % (probe, type(err).__name__, err)
     # 认 Content-Type，不认正文：dev 把 TS 编译成 JS，发的是 text/javascript；
     # preview 里 `/src/**` 要么 404，要么被 SPA 回落成 index.html（text/html）。
     # 第一版查正文里有没有 "export"/"function" —— index.html 里也有 module 字样，误判过一次。
     if "javascript" not in ctype:
         return probe
-    if "export" not in body:
-        return probe
+    # 批 MB21′（P898 收尾）：只认 Content-Type。原来还要求前 200 字里有 "export"，
+    # 而 `customer.ts` 开头是 `import { … }`（前 200 字里没有 export）⇒ 真 dev 也被判成 preview。
     return None
 
 def main() -> int:
