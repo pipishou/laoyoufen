@@ -1,0 +1,169 @@
+{
+  "at": "2026-12-09T05:12:47.042Z",
+  "manualMin": 25,
+  "compare": "control gauge=MIN-1（不按） vs manual gauge=MIN（按）",
+  "rows": [
+    {
+      "seed": 1,
+      "seats": 4,
+      "ctrl": 879,
+      "man": 853,
+      "lift": -2.96,
+      "served": [
+        78,
+        76
+      ],
+      "lost": [
+        228,
+        286
+      ],
+      "fz": [
+        0,
+        1
+      ],
+      "started": true
+    },
+    {
+      "seed": 1,
+      "seats": 12,
+      "ctrl": 1218,
+      "man": 1194,
+      "lift": -1.97,
+      "served": [
+        116,
+        111
+      ],
+      "lost": [
+        56,
+        100
+      ],
+      "fz": [
+        1,
+        1
+      ],
+      "started": true
+    },
+    {
+      "seed": 2,
+      "seats": 4,
+      "ctrl": 828,
+      "man": 813,
+      "lift": -1.81,
+      "served": [
+        73,
+        73
+      ],
+      "lost": [
+        226,
+        285
+      ],
+      "fz": [
+        0,
+        1
+      ],
+      "started": true
+    },
+    {
+      "seed": 2,
+      "seats": 12,
+      "ctrl": 1190,
+      "man": 1179,
+      "lift": -0.92,
+      "served": [
+        109,
+        109
+      ],
+      "lost": [
+        55,
+        106
+      ],
+      "fz": [
+        1,
+        1
+      ],
+      "started": true
+    },
+    {
+      "seed": 3,
+      "seats": 4,
+      "ctrl": 847,
+      "man": 879,
+      "lift": 3.78,
+      "served": [
+        76,
+        77
+      ],
+      "lost": [
+        229,
+        291
+      ],
+      "fz": [
+        0,
+        1
+      ],
+      "started": true
+    },
+    {
+      "seed": 3,
+      "seats": 12,
+      "ctrl": 1234,
+      "man": 1186,
+      "lift": -3.89,
+      "served": [
+        117,
+        109
+      ],
+      "lost": [
+        64,
+        106
+      ],
+      "fz": [
+        1,
+        1
+      ],
+      "started": true
+    },
+    {
+      "seed": 4,
+      "seats": 4,
+      "ctrl": 862,
+      "man": 839,
+      "lift": -2.67,
+      "served": [
+        77,
+        76
+      ],
+      "lost": [
+        230,
+        284
+      ],
+      "fz": [
+        0,
+        1
+      ],
+      "started": true
+    },
+    {
+      "seed": 4,
+      "seats": 12,
+      "ctrl": 1171,
+      "man": 1156,
+      "lift": -1.28,
+      "served": [
+        108,
+        107
+      ],
+      "lost": [
+        56,
+        94
+      ],
+      "fz": [
+        1,
+        1
+      ],
+      "started": true
+    }
+  ],
+  "maxAbsLift": 3.89,
+  "positiveRows": 1
+}
