@@ -112,7 +112,7 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | **四种子（`probe:standin`）** | **变了，而且应当变**：127,411 / 125,505 / 126,387 / 142,849；现金 582,619 / 575,464 / 543,514 / 719,327；热卖 441 / 443 / 449 / 443（**全是手动**） |
 | 构建 | `dist/assets/index-B6L9eprN.js` **1 826 595 B** + `index-tsLJ4OIE.css` **84 086 B** + `sw.js` 4 477 B + `manifest.json` 991 B · `[stamp-sw] build id = 22a9a0ef53` |
 | 站级门（部署后） | `site_gate.py` **28 / 28** |
-| 线上逐字节（部署后） | 四文件与本地 `dist` SHA256 全 SAME |
+| 线上逐字节（部署后） | 四文件与本地 `dist` SHA256 全 SAME：js 1 826 595 B `382DE97544B2801D…`、css 84 086 B `7235872E68EA5F40…`、`sw.js` 4 477 B `9EB0F797FEEF68CB…`、`manifest.json` 991 B `02DDD0642AA53DD8…`（部署 `md5 = 219579e6cadd9d10c1cc0452b6d75814`、`chunks 434`、verify ok） |
 
 
 ## 四、探针清单（每个都对应一个真判据）
