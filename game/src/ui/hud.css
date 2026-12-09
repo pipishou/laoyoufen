@@ -3483,3 +3483,48 @@ html[data-stage="portrait"] #right .frenzy .fzbtn {
   white-space: nowrap;
   margin-top: 0;
 }
+
+/* ---------- 营业期的三个动作（批 MB21′，解 P905） ----------
+   病史：P905「营业期仍只有开热卖一个动作」。现在三个：开热卖 / 亲自端碗 / 招呼熟客。
+   为什么放在槽下面而不是底部菜单：三个都是「这一分钟」的决策，眼睛本来就盯在槽上；
+   塞进菜单等于藏起来（开罗的 frenzy 槽也是常驻画面）。
+   地板仍然只走 `--tap-floor`（44 屏幕 px），只放大热区、不动字号。 */
+.fzacts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  /* 与 `.fzbtn` 同一条理由：`.panel{pointer-events:none}` 会一路继承下来 */
+  pointer-events: auto;
+}
+
+.fzacts .fzbtn {
+  margin-top: 0;
+}
+
+/* 竖屏（375×667 / 320×640）：`#right` 只有 `--pd-right` 那么高（375 档约 47 屏幕 px），
+   一行里放不下「槽条 + 文案 + 三个 44 高的按钮」。取舍：
+   1. 槽条让位 —— 百分比本来就写在文案里，读得出火候；
+   2. 三个按钮挤一行，各自按文案宽度（热卖 / 端碗 / 招呼），地板仍是 44；
+   3. 文案列 `flex:1 1 0` 且 ellipsis，宽度不够时先牺牲这句说明。
+   横向（667×375 / 1440×900）不套这条：那边 `#right` 高得多，三个按钮竖排更好按。 */
+html[data-stage="portrait"] #right .frenzy {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+html[data-stage="portrait"] #right .frenzy .fzbar {
+  display: none;
+}
+
+html[data-stage="portrait"] #right .frenzy .fztxt {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+html[data-stage="portrait"] #right .frenzy .fzacts {
+  flex: 0 0 auto;
+  flex-direction: row;
+  gap: 4px;
+  margin-top: 0;
+}

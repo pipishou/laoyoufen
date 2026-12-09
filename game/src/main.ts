@@ -184,6 +184,26 @@ const hud = mountHud(hudRoot, {
   onManualRead: (id: string) => {
     if (markManualRead(state, String(id))) refresh();
   },
+  // 营业期主动动作（批 MB20′ 留了钩子、批 MB21′ 才接上，解 P908）：三处都走同一条通知。
+  // 为什么必须在 main 里接：音效与飘字是"界面之外"的反馈，HUD 自己放音会绕开静音开关；
+  // 而 `sim/standin.probe.ts` 与 `ui/hud.ts` 调的是**同一个** `frenzyManualStart()` /
+  // `shiftStart()`（sim 侧），所以替身和玩家看到的世界是同一条规则，不存在第二份实现。
+  onFrenzyManual: () => {
+    playSfx("upgrade");
+    hud.showToast("热卖开张！这半小时来客翻倍、出碗也快一些", "like");
+    tickFeedback();
+  },
+  onShiftAction: (kind, paidYuan) => {
+    if (kind === "serve") {
+      playSfx("bowl");
+      hud.showToast("你挽袖子上了灶台：这半小时出碗快一倍", "like");
+    } else {
+      playSfx("coin");
+      hud.showToast(`打了几个电话，老主顾陆续进门（−¥${paidYuan}）`, "info");
+    }
+    refresh();
+    tickFeedback();
+  },
   // 日结单「明天继续」：清日结，回到次日准备
   onNextDay: () => {
     if (ackDayReport(state)) {

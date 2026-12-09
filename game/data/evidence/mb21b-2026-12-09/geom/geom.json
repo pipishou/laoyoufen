@@ -1,0 +1,326 @@
+{
+  "375x667": {
+    "vw": 375,
+    "vh": 667,
+    "stage": "portrait",
+    "scale": "0.6510",
+    "frenzy": {
+      "x": 7.2,
+      "y": 482,
+      "w": 360.7,
+      "h": 45.9,
+      "right": 367.8,
+      "bottom": 527.9
+    },
+    "bar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "txt": {
+      "x": 7.2,
+      "y": 497.1,
+      "w": 136.7,
+      "h": 18.2,
+      "right": 143.9,
+      "bottom": 515.4
+    },
+    "barTxtOverlap": 0,
+    "fzTxt": "热卖槽 28%（有人排队且满意才涨） · 今日动作 0/3",
+    "btns": {
+      "serve": {
+        "x": 206.1,
+        "y": 483.3,
+        "w": 86.3,
+        "h": 44,
+        "right": 292.3,
+        "bottom": 527.3,
+        "hidden": false,
+        "disabled": true,
+        "text": "端碗·没客",
+        "inView": true,
+        "hit": true,
+        "hitTag": "BUTTON.fzbtn fzact"
+      },
+      "pull": {
+        "x": 294.9,
+        "y": 483.3,
+        "w": 72.9,
+        "h": 44,
+        "right": 367.8,
+        "bottom": 527.3,
+        "hidden": false,
+        "disabled": false,
+        "text": "招呼 ¥30",
+        "inView": true,
+        "hit": true,
+        "hitTag": "BUTTON.fzbtn fzact"
+      },
+      "frenzy": {
+        "x": 146.5,
+        "y": 483.3,
+        "w": 57,
+        "h": 44,
+        "right": 203.4,
+        "bottom": 527.3,
+        "hidden": false,
+        "disabled": false,
+        "text": "开热卖",
+        "inView": true,
+        "hit": true,
+        "hitTag": "BUTTON.fzbtn"
+      }
+    },
+    "overlaps": [],
+    "phase": "open",
+    "gauge": 28,
+    "pageErrors": [],
+    "minH": 44
+  },
+  "320x640": {
+    "vw": 320,
+    "vh": 640,
+    "stage": "portrait",
+    "scale": "0.5556",
+    "frenzy": {
+      "x": 6.1,
+      "y": 447.6,
+      "w": 307.8,
+      "h": 45.7,
+      "right": 313.9,
+      "bottom": 493.2
+    },
+    "bar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "txt": {
+      "x": 6.1,
+      "y": 462.4,
+      "w": 92,
+      "h": 18.3,
+      "right": 98.1,
+      "bottom": 480.7
+    },
+    "barTxtOverlap": 0,
+    "fzTxt": "热卖槽 28%（有人排队且满意才涨） · 今日动作 0/3",
+    "btns": {
+      "serve": {
+        "x": 157.3,
+        "y": 448.7,
+        "w": 83.9,
+        "h": 44,
+        "right": 241.2,
+        "bottom": 492.7,
+        "hidden": false,
+        "disabled": true,
+        "text": "端碗·没客",
+        "inView": true,
+        "hit": true,
+        "hitTag": "BUTTON.fzbtn fzact"
+      },
+      "pull": {
+        "x": 243.4,
+        "y": 448.7,
+        "w": 70.5,
+        "h": 44,
+        "right": 313.9,
+        "bottom": 492.7,
+        "hidden": false,
+        "disabled": false,
+        "text": "招呼 ¥30",
+        "inView": true,
+        "hit": true,
+        "hitTag": "BUTTON.fzbtn fzact"
+      },
+      "frenzy": {
+        "x": 100.3,
+        "y": 448.7,
+        "w": 54.8,
+        "h": 44,
+        "right": 155.1,
+        "bottom": 492.7,
+        "hidden": false,
+        "disabled": false,
+        "text": "开热卖",
+        "inView": true,
+        "hit": true,
+        "hitTag": "BUTTON.fzbtn"
+      }
+    },
+    "overlaps": [],
+    "phase": "open",
+    "gauge": 28,
+    "pageErrors": [],
+    "minH": 44
+  },
+  "667x375": {
+    "vw": 667,
+    "vh": 375,
+    "stage": "landscape",
+    "scale": "0.2000",
+    "frenzy": {
+      "x": 399.7,
+      "y": 45.2,
+      "w": 34,
+      "h": 152.4,
+      "right": 433.7,
+      "bottom": 197.6
+    },
+    "bar": {
+      "x": 399.9,
+      "y": 45.4,
+      "w": 7.5,
+      "h": 0.8,
+      "right": 407.4,
+      "bottom": 46.2
+    },
+    "txt": {
+      "x": 399.7,
+      "y": 47,
+      "w": 34,
+      "h": 16.2,
+      "right": 433.7,
+      "bottom": 63.2
+    },
+    "barTxtOverlap": 0,
+    "fzTxt": "热卖槽 28%（有人排队且满意才涨） · 今日动作 0/3",
+    "btns": {
+      "serve": {
+        "x": 399.7,
+        "y": 108.8,
+        "w": 34,
+        "h": 44,
+        "right": 433.7,
+        "bottom": 152.8,
+        "hidden": false,
+        "disabled": true,
+        "text": "端碗·没客",
+        "inView": true,
+        "hit": false,
+        "hitTag": "BUTTON.pill live"
+      },
+      "pull": {
+        "x": 399.7,
+        "y": 153.6,
+        "w": 34,
+        "h": 44,
+        "right": 433.7,
+        "bottom": 197.6,
+        "hidden": false,
+        "disabled": false,
+        "text": "招呼 ¥30",
+        "inView": true,
+        "hit": false,
+        "hitTag": "BUTTON.chip"
+      },
+      "frenzy": {
+        "x": 399.7,
+        "y": 64,
+        "w": 34,
+        "h": 44,
+        "right": 433.7,
+        "bottom": 108,
+        "hidden": false,
+        "disabled": false,
+        "text": "开热卖",
+        "inView": true,
+        "hit": false,
+        "hitTag": "BUTTON.pill live"
+      }
+    },
+    "overlaps": [],
+    "phase": "open",
+    "gauge": 28,
+    "pageErrors": [],
+    "minH": 44
+  },
+  "1440x900": {
+    "vw": 1440,
+    "vh": 900,
+    "stage": "landscape",
+    "scale": "1.1719",
+    "frenzy": {
+      "x": 1107.9,
+      "y": 541.6,
+      "w": 199.2,
+      "h": 221.5,
+      "right": 1307.1,
+      "bottom": 763.1
+    },
+    "bar": {
+      "x": 1109.1,
+      "y": 542.8,
+      "w": 44.6,
+      "h": 4.7,
+      "right": 1153.7,
+      "bottom": 547.5
+    },
+    "txt": {
+      "x": 1107.9,
+      "y": 552.2,
+      "w": 199.2,
+      "h": 42.2,
+      "right": 1307.1,
+      "bottom": 594.3
+    },
+    "barTxtOverlap": 0,
+    "fzTxt": "热卖槽 28%（有人排队且满意才涨） · 今日动作 0/3",
+    "btns": {
+      "serve": {
+        "x": 1107.9,
+        "y": 655.3,
+        "w": 199.2,
+        "h": 51.6,
+        "right": 1307.1,
+        "bottom": 706.8,
+        "hidden": false,
+        "disabled": true,
+        "text": "端碗·没客",
+        "inView": true,
+        "hit": true,
+        "hitTag": "BUTTON.fzbtn fzact"
+      },
+      "pull": {
+        "x": 1107.9,
+        "y": 711.5,
+        "w": 199.2,
+        "h": 51.6,
+        "right": 1307.1,
+        "bottom": 763.1,
+        "hidden": false,
+        "disabled": false,
+        "text": "招呼 ¥30",
+        "inView": true,
+        "hit": true,
+        "hitTag": "BUTTON.fzbtn fzact"
+      },
+      "frenzy": {
+        "x": 1107.9,
+        "y": 599,
+        "w": 199.2,
+        "h": 51.6,
+        "right": 1307.1,
+        "bottom": 650.6,
+        "hidden": false,
+        "disabled": false,
+        "text": "开热卖",
+        "inView": true,
+        "hit": true,
+        "hitTag": "BUTTON.fzbtn"
+      }
+    },
+    "overlaps": [],
+    "phase": "open",
+    "gauge": 28,
+    "pageErrors": [],
+    "minH": 51.6
+  }
+}

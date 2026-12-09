@@ -79,12 +79,24 @@ export function frenzyActive(state: GameState): boolean {
 
 /** 热卖期间连「区客流池」一起放大：不然来客翻倍会被池子上限吃掉，等于没发生 */
 export function frenzyPoolBoost(state: GameState): number {
-  return frenzyActive(state) ? FRENZY_POOL_BOOST : 1;
+  let boost = frenzyActive(state) ? FRENZY_POOL_BOOST : 1;
+  // 招呼熟客同理：把池子上限一起抬，否则多喊来的人被上限吞掉（等于白花 30 块）
+  if (shiftActive(state, "pull")) boost *= SHIFT_PULL_BOOST;
+  return boost;
 }
 
-/** 热卖期间的来客倍率；平时 1 */
+/**
+ * 热卖期间的来客倍率；平时 1。
+ *
+ * 批 MB21′（解 P905）：把「招呼熟客」那一天的一次加成也乘进这**同一个出口**。
+ * 为什么挤在这里而不是在 `sim/customer.ts` 里加一处：那个文件是别人的地盘，
+ * 更重要的理由是「乘数只能有一个真相」——P900 要给总倍率加 cap，cap 写在这个函数里
+ * 就同时管住热卖与招呼熟客；分成两处写，cap 只会盖住其中一条。
+ */
 export function frenzySpawnBoost(state: GameState): number {
-  return frenzyActive(state) ? FRENZY_SPAWN_BOOST : 1;
+  let boost = frenzyActive(state) ? FRENZY_SPAWN_BOOST : 1;
+  if (shiftActive(state, "pull")) boost *= SHIFT_PULL_BOOST;
+  return boost;
 }
 
 /** 热卖期间的来客钱包倍率（开罗：来客 stats 会变高） */
@@ -103,7 +115,10 @@ export function frenzyAura(state: GameState): number {
  * 玩家看到的是流失率上升，不是销量上升。
  */
 export function frenzyServeBoost(state: GameState): number {
-  return frenzyActive(state) ? FRENZY_SERVE_BOOST : 1;
+  let boost = frenzyActive(state) ? FRENZY_SERVE_BOOST : 1;
+  // 亲自端碗（批 MB21′，解 P905）：同一个出口再乘一道，不新增调用点
+  if (shiftActive(state, "serve")) boost *= SHIFT_SERVE_BOOST;
+  return boost;
 }
 
 /** 还剩几分钟热卖（未触发为 0） */
@@ -262,4 +277,183 @@ export function frenzyManualStart(state: GameState): FrenzyManualResult {
   startFrenzy(state);
   if (state.frenzy) state.frenzy.manualDay = absDayOf(state);
   return { started: true, check };
+}
+
+/* ================= 营业期的另外两个动作（批 MB21′，解 P905） =================
+ *
+ * 病史：P905「营业期动作仍只有开热卖一个」。前一批（MB20′）把热卖做成了主动动作，
+ * 但玩家在营业期能做的仍然只有「按一下」，之后二十分钟没别的事可做 —— 这不是营业，
+ * 这是看广告。这里补两个**方向不同**的动作，让玩家每分钟都要在心里排一次优先级：
+ *
+ *   1. 亲自端碗（serve）：你挽袖子站到灶前，出碗速度 ×2，撑 30 分钟。
+ *      —— 只在队里真的有人等着时才有意义（没人排队时按下去纯亏 30 分钟的机会）。
+ *         一天一次。它解决的是「客人多、灶不够」，代价是**这一天的机会成本**。
+ *   2. 招呼熟客（pull）：打一圈电话把老主顾喊来，来客 ×1.25、客流池上限也抬 25%，
+ *      撑 60 分钟，花 ¥30。一天一次。它解决的是「灶够、没人来」，代价是钱 + 更长的队。
+ *
+ * 两个动作都不新增乘数**层**：它们乘进 `frenzyServeBoost()` / `frenzySpawnBoost()` /
+ * `frenzyPoolBoost()` 这三个既有的单一出口（`sim/customer.ts` 只认这三个函数），
+ * 所以将来给总倍率加 cap（P900）只要改那里，两个动作与热卖一起被管住。
+ *
+ * 状态放在 `state.flow` 而不是 `state.frenzy` 里，是被**存档**逼的：
+ * `sim/save.ts` 的载入归一化会把 `state.frenzy` **逐字段重建**（gauge/until/restUntil/
+ * count/manualDay 五个），写在 `frenzy` 上的新字段每次读档都会静默消失 ——
+ * 「今天已经端过碗」变成「还能再端一次」，而且单元测试全绿。
+ * `state.flow` 那一支只补 `lastFrenzy`，对象本身原样保留，所以这两个字段能活过读档；
+ * `resetDay()` 也只清列出来的那几格，不会把它们抹掉。
+ * （这是权宜：正确做法是进 `state.ts` 的类型与 `save.ts` 的归一化，那两个文件不归本窗管，
+ *   已记进交付摘要请主窗接。）
+ */
+
+/** 亲自端碗：出碗并行 ×2，撑 30 分钟 */
+export const SHIFT_SERVE_MINUTES = 30;
+export const SHIFT_SERVE_BOOST = 2;
+/** 招呼熟客：来客 ×1.25（池子上限一起抬），撑 60 分钟，花 ¥30 */
+export const SHIFT_PULL_MINUTES = 60;
+export const SHIFT_PULL_BOOST = 1.25;
+export const SHIFT_PULL_COST = 30;
+
+/**
+ * 一天里的两个高峰开始时刻（分钟）：午市 30、晚市 90。
+ * 依据 `sim/customer.ts` 的 `DAYPART_CHANCE = [0.18, 0.42, 0.1, 0.36]`
+ * —— 四段各 30 分钟（`DAY_MINUTES = 120`），第 1 段（30–60）与第 3 段（90–120）是高峰。
+ * 这不是拍出来的数：改 `DAYPART_CHANCE` 就要回来改这里（已记进文档）。
+ */
+export const PEAK_MINUTES: readonly number[] = [30, 90];
+/**
+ * 「高峰前」窗口有多宽（分钟）。替身只在这个窗口里按热卖（P906）。
+ * 为什么是 12：热卖持续 30 分钟，提前 12 分钟按 ⇒ 覆盖整个高峰段的前 12 分钟 + 高峰全段；
+ * 再早（比如 30 分钟）就把上一段的低峰也裹进热卖，等于白烧；
+ * 再晚（比如 3 分钟）就只剩高峰尾巴。
+ */
+export const PEAK_LEAD_MIN = 12;
+
+/** 营业期动作在 `state.flow` 上的四个字段（见上面「为什么放在 flow」） */
+export interface ShiftFlowState {
+  /** 亲自端碗：最近一次用的绝对日（-1 / 未定义 = 没开过） */
+  serveDay?: number;
+  /** 亲自端碗：出碗加速到哪一分钟为止 */
+  serveUntil?: number;
+  /** 招呼熟客：最近一次用的绝对日 */
+  pullDay?: number;
+  /** 招呼熟客：来客加成到哪一分钟为止 */
+  pullUntil?: number;
+}
+
+function shiftFlow(state: GameState): ShiftFlowState {
+  // 只读不改形状：字段都是在 shiftStart() 里现挂上去的（老档没有这两格，读成 undefined 即可）
+  return state.flow as typeof state.flow & ShiftFlowState;
+}
+
+export type ShiftKind = "serve" | "pull";
+export type ShiftBlock =
+  | "ok"
+  | "no-state"
+  | "away"
+  | "event"
+  | "report"
+  | "used"
+  | "cash"
+  | "empty";
+
+export interface ShiftCheck {
+  kind: ShiftKind;
+  ok: boolean;
+  block: ShiftBlock;
+  /** 这一次要花多少钱（端碗 0 / 招呼 30） */
+  costYuan: number;
+  /** 效果持续多少分钟 */
+  minutes: number;
+  /** 效果倍率（端碗 2 = 出碗翻倍；招呼 1.25 = 来客 +25%） */
+  boost: number;
+  /** 今天还能用几次（0 或 1）—— HUD 的「剩余次数」直接念这个，界面不自己算 */
+  usesLeft: number;
+  /** 队里现在有几个在等（端碗的门槛；别的动作也照报，方便 HUD 说人话） */
+  waiting: number;
+  /** 效果还剩几分钟（0 = 没在生效） */
+  leftMin: number;
+}
+
+/** 这个动作当前是否在生效 */
+export function shiftActive(state: GameState, kind: ShiftKind): boolean {
+  const f = shiftFlow(state);
+  const until = kind === "serve" ? (f.serveUntil ?? -1) : (f.pullUntil ?? -1);
+  return absMinuteOf(state) < until;
+}
+
+/** 今天这个动作用过没有（拿绝对日比：`state.day` 每月重置，会比错） */
+export function shiftUsedToday(state: GameState, kind: ShiftKind): boolean {
+  const f = shiftFlow(state);
+  const day = kind === "serve" ? (f.serveDay ?? -1) : (f.pullDay ?? -1);
+  return day === absDayOf(state);
+}
+
+/** 这一刻是不是「高峰前 PEAK_LEAD_MIN 分钟」——替身与 HUD 共用一份判据（P906） */
+export function peakLeadAt(minuteOfDay: number): boolean {
+  for (const peak of PEAK_MINUTES) {
+    if (minuteOfDay >= peak - PEAK_LEAD_MIN && minuteOfDay < peak) return true;
+  }
+  return false;
+}
+
+/**
+ * 这个动作为什么按不了 —— 与 `frenzyManualCheck()` 同构：规则全在 sim，界面只翻译。
+ * 顺序按「玩家最先该知道的那一条」：有东西挡着 → 今天用过了 → 缺条件（没人 / 钱不够）。
+ */
+export function shiftCheck(state: GameState, kind: ShiftKind): ShiftCheck {
+  // 队列里「在等」的那几个（`status` 只有 eating / waiting 两态，see QueueCustomer）
+  const waiting = state.flow.customers.filter((c) => c.status === "waiting").length;
+  const base: ShiftCheck = {
+    kind,
+    ok: false,
+    block: "ok",
+    costYuan: kind === "pull" ? SHIFT_PULL_COST : 0,
+    minutes: kind === "serve" ? SHIFT_SERVE_MINUTES : SHIFT_PULL_MINUTES,
+    boost: kind === "serve" ? SHIFT_SERVE_BOOST : SHIFT_PULL_BOOST,
+    usesLeft: 0,
+    waiting,
+    leftMin: shiftActive(state, kind)
+      ? Math.max(
+          0,
+          (kind === "serve" ? (shiftFlow(state).serveUntil ?? -1) : (shiftFlow(state).pullUntil ?? -1)) -
+            absMinuteOf(state),
+        )
+      : 0,
+  };
+  if (!state.frenzy) return { ...base, block: "no-state" };
+  if (state.arena) return { ...base, block: "away" };
+  if (state.events.pending) return { ...base, block: "event" };
+  if (state.dayReport) return { ...base, block: "report" };
+  if (shiftUsedToday(state, kind)) return { ...base, block: "used" };
+  // 端碗的门槛：真的有人在等。没人排队时按下去，这 30 分钟的出碗加速是白给的
+  if (kind === "serve" && waiting < 1) return { ...base, block: "empty" };
+  if (kind === "pull" && state.cash < SHIFT_PULL_COST) return { ...base, block: "cash" };
+  return { ...base, ok: true, block: "ok", usesLeft: 1 };
+}
+
+export interface ShiftResult {
+  started: boolean;
+  check: ShiftCheck;
+  /** 这一次实际扣了多少钱（招呼熟客 30 / 端碗 0）——main.ts 拿它决定音效与吐司 */
+  paidYuan: number;
+}
+
+/**
+ * 玩家按下「亲自端碗」/「招呼熟客」。
+ * 与 `frenzyManualStart()` 一样：门槛全过才动状态，返回 check 让界面能说清为什么没成。
+ */
+export function shiftStart(state: GameState, kind: ShiftKind): ShiftResult {
+  const check = shiftCheck(state, kind);
+  if (!check.ok) return { started: false, check, paidYuan: 0 };
+  const f = shiftFlow(state);
+  const now = absMinuteOf(state);
+  if (kind === "serve") {
+    f.serveDay = absDayOf(state);
+    f.serveUntil = now + SHIFT_SERVE_MINUTES;
+    return { started: true, check, paidYuan: 0 };
+  }
+  state.cash -= SHIFT_PULL_COST;
+  f.pullDay = absDayOf(state);
+  f.pullUntil = now + SHIFT_PULL_MINUTES;
+  return { started: true, check, paidYuan: SHIFT_PULL_COST };
 }
