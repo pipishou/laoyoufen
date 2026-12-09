@@ -1,0 +1,385 @@
+{
+  "1440x900": {
+    "scale": 1.1719,
+    "stageAttr": "landscape",
+    "vw": 1440,
+    "vh": 900,
+    "btns": [
+      {
+        "i": 0,
+        "label": "开热卖",
+        "what": "frenzy",
+        "hidden": false,
+        "disabled": false,
+        "x": 1107.9,
+        "y": 557.2,
+        "w": 199.22,
+        "h": 51.56,
+        "right": 1307.1,
+        "bottom": 608.7,
+        "cx": 1208,
+        "cy": 583,
+        "hitSelf": true,
+        "hitTag": "BUTTON.fzbtn",
+        "hitChain": [
+          "BUTTON.fzbtn",
+          "DIV.fzacts",
+          "DIV.frenzy",
+          "DIV.panel"
+        ],
+        "fontSizeCss": 13.5,
+        "fontSizeScreen": 15.82,
+        "inView": true,
+        "bg": "rgb(184, 145, 47)",
+        "color": "rgb(47, 33, 24)"
+      },
+      {
+        "i": 1,
+        "label": "端碗·没客",
+        "what": "serve",
+        "hidden": false,
+        "disabled": true,
+        "x": 1107.9,
+        "y": 613.4,
+        "w": 199.22,
+        "h": 51.56,
+        "right": 1307.1,
+        "bottom": 665,
+        "cx": 1208,
+        "cy": 639,
+        "hitSelf": true,
+        "hitTag": "BUTTON.fzbtn",
+        "hitChain": [
+          "BUTTON.fzbtn",
+          "DIV.fzacts",
+          "DIV.frenzy",
+          "DIV.panel"
+        ],
+        "fontSizeCss": 13.5,
+        "fontSizeScreen": 15.82,
+        "inView": true,
+        "bg": "rgba(59, 43, 29, 0.1)",
+        "color": "rgba(59, 43, 29, 0.55)"
+      },
+      {
+        "i": 2,
+        "label": "招呼 ¥30",
+        "what": "pull",
+        "hidden": false,
+        "disabled": false,
+        "x": 1107.9,
+        "y": 669.7,
+        "w": 199.22,
+        "h": 51.56,
+        "right": 1307.1,
+        "bottom": 721.2,
+        "cx": 1208,
+        "cy": 695,
+        "hitSelf": true,
+        "hitTag": "BUTTON.fzbtn",
+        "hitChain": [
+          "BUTTON.fzbtn",
+          "DIV.fzacts",
+          "DIV.frenzy",
+          "DIV.panel"
+        ],
+        "fontSizeCss": 13.5,
+        "fontSizeScreen": 15.82,
+        "inView": true,
+        "bg": "rgb(184, 145, 47)",
+        "color": "rgb(47, 33, 24)"
+      }
+    ],
+    "pairs": [
+      {
+        "a": "开热卖",
+        "b": "端碗·没客",
+        "area": 0
+      },
+      {
+        "a": "开热卖",
+        "b": "招呼 ¥30",
+        "area": 0
+      },
+      {
+        "a": "端碗·没客",
+        "b": "招呼 ¥30",
+        "area": 0
+      }
+    ],
+    "right": {
+      "x": 1104.4,
+      "y": 72.6,
+      "w": 206.3,
+      "h": 652.1,
+      "right": 1310.6
+    },
+    "dock": null,
+    "dockCssHudH": null,
+    "guide": {
+      "hidden": true,
+      "h": 0,
+      "y": 0
+    },
+    "bodyPadBottom": "0px",
+    "setup": "ok",
+    "pageErrors": []
+  },
+  "1280x720": {
+    "scale": 0.9375,
+    "stageAttr": "landscape",
+    "vw": 1280,
+    "vh": 720,
+    "btns": [
+      {
+        "i": 0,
+        "label": "开热卖",
+        "what": "frenzy",
+        "hidden": false,
+        "disabled": false,
+        "x": 950.3,
+        "y": 462.6,
+        "w": 159.38,
+        "h": 43.99,
+        "right": 1109.7,
+        "bottom": 506.6,
+        "cx": 1030,
+        "cy": 485,
+        "hitSelf": true,
+        "hitTag": "BUTTON.fzbtn",
+        "hitChain": [
+          "BUTTON.fzbtn",
+          "DIV.fzacts",
+          "DIV.frenzy",
+          "DIV.panel"
+        ],
+        "fontSizeCss": 14.4004,
+        "fontSizeScreen": 13.5,
+        "inView": true,
+        "bg": "rgb(184, 145, 47)",
+        "color": "rgb(47, 33, 24)"
+      },
+      {
+        "i": 1,
+        "label": "端碗·没客",
+        "what": "serve",
+        "hidden": false,
+        "disabled": true,
+        "x": 950.3,
+        "y": 510.3,
+        "w": 159.38,
+        "h": 43.99,
+        "right": 1109.7,
+        "bottom": 554.3,
+        "cx": 1030,
+        "cy": 532,
+        "hitSelf": true,
+        "hitTag": "BUTTON.fzbtn",
+        "hitChain": [
+          "BUTTON.fzbtn",
+          "DIV.fzacts",
+          "DIV.frenzy",
+          "DIV.panel"
+        ],
+        "fontSizeCss": 14.4004,
+        "fontSizeScreen": 13.5,
+        "inView": true,
+        "bg": "rgba(59, 43, 29, 0.1)",
+        "color": "rgba(59, 43, 29, 0.55)"
+      },
+      {
+        "i": 2,
+        "label": "招呼 ¥30",
+        "what": "pull",
+        "hidden": false,
+        "disabled": false,
+        "x": 950.3,
+        "y": 558,
+        "w": 159.38,
+        "h": 43.99,
+        "right": 1109.7,
+        "bottom": 602,
+        "cx": 1030,
+        "cy": 580,
+        "hitSelf": true,
+        "hitTag": "BUTTON.fzbtn",
+        "hitChain": [
+          "BUTTON.fzbtn",
+          "DIV.fzacts",
+          "DIV.frenzy",
+          "DIV.panel"
+        ],
+        "fontSizeCss": 14.4004,
+        "fontSizeScreen": 13.5,
+        "inView": true,
+        "bg": "rgb(184, 145, 47)",
+        "color": "rgb(47, 33, 24)"
+      }
+    ],
+    "pairs": [
+      {
+        "a": "开热卖",
+        "b": "端碗·没客",
+        "area": 0
+      },
+      {
+        "a": "开热卖",
+        "b": "招呼 ¥30",
+        "area": 0
+      },
+      {
+        "a": "端碗·没客",
+        "b": "招呼 ¥30",
+        "area": 0
+      }
+    ],
+    "right": {
+      "x": 947.5,
+      "y": 58.1,
+      "w": 165,
+      "h": 546.7,
+      "right": 1112.5
+    },
+    "dock": null,
+    "dockCssHudH": null,
+    "guide": {
+      "hidden": true,
+      "h": 0,
+      "y": 0
+    },
+    "bodyPadBottom": "0px",
+    "setup": "ok",
+    "pageErrors": []
+  },
+  "667x375": {
+    "scale": 0.2,
+    "stageAttr": "landscape",
+    "vw": 667,
+    "vh": 375,
+    "btns": [
+      {
+        "i": 0,
+        "label": "开热卖",
+        "what": "frenzy",
+        "hidden": false,
+        "disabled": false,
+        "x": 399.7,
+        "y": 50,
+        "w": 34,
+        "h": 44,
+        "right": 433.7,
+        "bottom": 94,
+        "cx": 417,
+        "cy": 72,
+        "hitSelf": false,
+        "hitTag": "BUTTON.pill",
+        "hitChain": [
+          "BUTTON.pill",
+          "DIV.pd-row",
+          "DIV",
+          "BODY.has-dock"
+        ],
+        "fontSizeCss": 20,
+        "fontSizeScreen": 4,
+        "inView": true,
+        "bg": "rgb(184, 145, 47)",
+        "color": "rgb(47, 33, 24)"
+      },
+      {
+        "i": 1,
+        "label": "端碗·没客",
+        "what": "serve",
+        "hidden": false,
+        "disabled": true,
+        "x": 399.7,
+        "y": 94.8,
+        "w": 34,
+        "h": 44,
+        "right": 433.7,
+        "bottom": 138.8,
+        "cx": 417,
+        "cy": 117,
+        "hitSelf": false,
+        "hitTag": "BUTTON.pill",
+        "hitChain": [
+          "BUTTON.pill",
+          "DIV.pd-row",
+          "DIV",
+          "BODY.has-dock"
+        ],
+        "fontSizeCss": 20,
+        "fontSizeScreen": 4,
+        "inView": true,
+        "bg": "rgba(59, 43, 29, 0.1)",
+        "color": "rgba(59, 43, 29, 0.55)"
+      },
+      {
+        "i": 2,
+        "label": "招呼 ¥30",
+        "what": "pull",
+        "hidden": false,
+        "disabled": false,
+        "x": 399.7,
+        "y": 139.6,
+        "w": 34,
+        "h": 44,
+        "right": 433.7,
+        "bottom": 183.6,
+        "cx": 417,
+        "cy": 162,
+        "hitSelf": false,
+        "hitTag": "BUTTON.chip",
+        "hitChain": [
+          "BUTTON.chip",
+          "DIV.pd-row",
+          "DIV",
+          "BODY.has-dock"
+        ],
+        "fontSizeCss": 20,
+        "fontSizeScreen": 4,
+        "inView": true,
+        "bg": "rgb(184, 145, 47)",
+        "color": "rgb(47, 33, 24)"
+      }
+    ],
+    "pairs": [
+      {
+        "a": "开热卖",
+        "b": "端碗·没客",
+        "area": 0
+      },
+      {
+        "a": "开热卖",
+        "b": "招呼 ¥30",
+        "area": 0
+      },
+      {
+        "a": "端碗·没客",
+        "b": "招呼 ¥30",
+        "area": 0
+      }
+    ],
+    "right": {
+      "x": 399.1,
+      "y": -64.4,
+      "w": 35.2,
+      "h": 248.6,
+      "right": 434.3
+    },
+    "dock": {
+      "mode": "strip",
+      "h": 456,
+      "top": -81,
+      "bottom": 375
+    },
+    "dockCssHudH": "",
+    "guide": {
+      "hidden": true,
+      "h": 0,
+      "y": 0
+    },
+    "bodyPadBottom": "456px",
+    "setup": "ok",
+    "pageErrors": []
+  }
+}
