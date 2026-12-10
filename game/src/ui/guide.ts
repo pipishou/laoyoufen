@@ -251,21 +251,120 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
   /** 「下一步」需知道当前在哪个阶段，才能决定跳过哪一条 */
   let lastState: GameState | null = null;
 
-  /** 不许被引导卡压住的 HUD 块：右栏动作区、左栏两卡、中央浮卡、托盘 */
+  /** 不许被引导卡压住的 HUD 块：右栏动作区、左栏两卡、中央浮卡、托盘。
+   *  批 MB25′（解 P964）：这只是**兜底名单** —— 真正要躲谁由 `avoidTargets()` 现查 DOM，
+   *  新加一个浮层不必再回来改这张表。留着的意义有两个：
+   *  ① `document.querySelector` 在这些块上永远可用（DOM 扫描要求 `position` 非 static，
+   *     而它们将来若改成 static 布局，扫描就看不见了）；
+   *  ② 单测可以在没有布局的环境里钉住「这五块一定要让」。 */
   const AVOID_SEL = ["#right", "#left", "#cook", "#float", "#tray"];
+  /** 自动发现的门槛：小于 400 舞台 px² 的浮层（徽标、箭头、提示点）不值得为它挪整张卡 */
+  const AVOID_MIN_AREA = 400;
+  /** 盖住可用区 80% 以上的层视为「背景」（面板蒙层/整屏 modal）：卡片本来就压在它上面，
+   *  让它参与避让只会把卡片挤出屏幕。批 MB25′ 实测：面板打开时 `.modal` 是 inset:0。 */
+  const AVOID_COVER_SKIP = 0.8;
   /** 卡片与四边、与 avoid 的留白（舞台 px） */
   const EDGE = 6;
   const GAP = 8;
   let lastPlaced = "";
+  /** 夹过一次位没有：没有时不许拿「现在的位置」当首选（那位置是 CSS 默认的右下，压着 `#right`） */
+  let placedOnce = false;
   /** 补算用的闸 + 「布局稳了几帧」计数（见 relayout 末尾） */
   let settlePending = false;
   let lastSig = "";
   let stableFrames = 0;
   let rafFrames = 0;
+  /** 自动发现的浮层（P964）：每 250 ms 最多重扫一次，别在每次 paint 里 getComputedStyle */
+  let discovered: HTMLElement[] = [];
+  let discoveredAt = 0;
+  /** 落位后的一次性复查：`paint()` 只认事件，内容长齐后不会再触发重排 */
+  let recheckTimer: ReturnType<typeof setTimeout> | null = null;
+  /** 观察器句柄：新发现的浮层要补观察（P965） */
+  let resizeObs: ResizeObserver | null = null;
+  /** 结构观察器：事件弹窗、落场卡片是运行时插进 `#hud` 的（P964） */
+  let mutationObs: MutationObserver | null = null;
 
   /** 屏幕盒 → 舞台盒（`#hud` 与卡片同一个 `transform`，用 offsetWidth 反推缩放） */
   function toStage(r: DOMRect, hud: DOMRect, k: number): GuideBox {
     return { x: (r.left - hud.left) / k, y: (r.top - hud.top) / k, w: r.width / k, h: r.height / k };
+  }
+
+  /**
+   * 要躲的块：兜底名单 + 现查 DOM（P964）。
+   *
+   * 扫描规则（题目给的口径）：`#hud` 里 `position` 非 static、可见、面积 ≥ 400 舞台 px²。
+   * 三条排除：卡片自己与祖先（`el === wrap` / `wrap.contains(el)` / `el.contains(wrap)`）、
+   * 盖住可用区 80% 以上的整屏层（面板蒙层，卡片本来就压在它上面）。
+   * 结果按 `x,y,w,h` 排序 —— 顺序稳定，布局签名才不会被 DOM 顺序变化抖到。
+   */
+  function avoidTargets(k: number, area: GuideBox, now: number): HTMLElement[] {
+    const out: HTMLElement[] = [];
+    const seen = new Set<HTMLElement>();
+    const add = (el: HTMLElement | null): void => {
+      if (!el || seen.has(el) || el === wrap || wrap.contains(el) || el.contains(wrap)) return;
+      seen.add(el);
+      out.push(el);
+    };
+    for (const sel of AVOID_SEL) add(root.querySelector<HTMLElement>(sel));
+    if (now - discoveredAt > 250) {
+      discoveredAt = now;
+      const found: HTMLElement[] = [];
+      for (const el of Array.from(root.querySelectorAll<HTMLElement>("*"))) {
+        if (el === wrap || wrap.contains(el) || el.contains(wrap)) continue;
+        /* 提示条（`#toasts`）是「闯进来的临时层」：几秒就消失、位置也随队列变。
+         * 让它参与避让，卡片会跟着提示一跳一跳（批 MB25′ 实测 667×375 上提示条正压着卡片正文）。
+         * 提示条本来就压在卡片上面（它 z-index 更高），挪卡片也躲不开它。 */
+        if (el.closest("#toasts")) continue;
+        const cs = getComputedStyle(el);
+        if (cs.position === "static" || cs.display === "none" || cs.visibility === "hidden") continue;
+        /* 「画得出东西」才算块：`#toasts` 这种纯容器（无底色、无边框、无阴影）占着中间一大片，
+         * 把它算进避让会把卡片挤成一根竖条（批 MB25′ 实测 667×375 宽度从 300 缩到 200 舞台 px）。 */
+        const bg = cs.backgroundColor;
+        const painted = (bg !== "" && bg !== "transparent" && bg !== "rgba(0, 0, 0, 0)")
+          || parseFloat(cs.borderTopWidth) > 0
+          || parseFloat(cs.borderLeftWidth) > 0
+          || (cs.boxShadow !== "" && cs.boxShadow !== "none");
+        if (!painted) continue;
+        const r = el.getBoundingClientRect();
+        const w = r.width / k;
+        const h = r.height / k;
+        if (w <= 0 || h <= 0 || w * h < AVOID_MIN_AREA) continue;
+        if (w * h >= area.w * area.h * AVOID_COVER_SKIP) continue;
+        found.push(el);
+      }
+      discovered = found;
+      if (resizeObs) for (const el of found) resizeObs.observe(el);
+    }
+    for (const el of discovered) add(el);
+    const rank = (el: HTMLElement): number[] => {
+      const r = el.getBoundingClientRect();
+      return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)];
+    };
+    out.sort((a, b) => {
+      const ra = rank(a);
+      const rb = rank(b);
+      for (let i = 0; i < ra.length; i += 1) if (ra[i] !== rb[i]) return ra[i] - rb[i];
+      return 0;
+    });
+    return out;
+  }
+
+  /** 这个落点现在还合法吗（在可用区内、且不压任何避让块）—— 复核用，不再扫描 */
+  function fitsAt(p: GuidePlace, area: GuideBox, avoid: GuideBox[]): boolean {
+    if (p.x < area.x || p.y < area.y) return false;
+    if (p.x + p.w > area.x + area.w || p.y + p.h > area.y + area.h) return false;
+    for (const b of avoid) if (guideOverlap(p, b, GAP)) return false;
+    return true;
+  }
+
+  /** 节流后的重排：`ResizeObserver` / `orientationchange` 都走这里（P965） */
+  let relayoutTimer: ReturnType<typeof setTimeout> | null = null;
+  function scheduleRelayout(): void {
+    if (relayoutTimer !== null) return;
+    relayoutTimer = setTimeout(() => {
+      relayoutTimer = null;
+      relayout();
+    }, 120);
   }
 
   /**
@@ -298,9 +397,7 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
       h: Math.max(60, (visBottom - visTop) / k - EDGE * 2),
     };
     const avoid: GuideBox[] = [];
-    for (const sel of AVOID_SEL) {
-      const el = root.querySelector<HTMLElement>(sel);
-      if (!el) continue;
+    for (const el of avoidTargets(k, area, Date.now())) {
       const r = el.getBoundingClientRect();
       if (r.width <= 0 || r.height <= 0) continue;
       avoid.push(toStage(r, hud, k));
@@ -308,12 +405,19 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
     if (dockRect && dockRect.height > 0 && dockRect.top < hud.bottom) {
       avoid.push(toStage(dockRect, hud, k));
     }
-    // 布局签名：可用区 + 五块避让 + 底栏，取整后拼串。连续两帧一模一样才算「稳」。
-    // 稳之前一律用「贴右下」当首选（位置只由布局决定，可复现）；稳之后改成「现在待的位置」，
-    // 免得面板内容一涨卡片就跟着跳。批 MB24′ 踩过：不稳就用当前位置当首选 ⇒ 同一个 1024×768
-    // 两次跑分别落在 526,302 与 270,302，探针读数跟着漂。
+    /* 高度先按可用区封顶：内容再长也不许长到可用区外面（批 MB25′ 实测 1440×900
+     * 换成长文案后卡片底 927 > 视口 900，就是因为横屏那条 `max-height:calc(100% - 16px)`
+     * 按舞台算、等于没封顶）。 */
+    wrap.style.maxHeight = `${Math.floor(area.h)}px`;
+    const bodyH = elBody ? elBody.scrollHeight : 0;
+    const ownH = Math.round(wrap.offsetHeight || 0);
+    // 布局签名：可用区 + 避让块 + **卡片自己的高度与正文滚动高度**，取整后拼串。
+    // 批 MB25′（解 P963）：原来只拼 area/avoid —— 卡片第一次夹位时正文还没排完，
+    // 量到的高度是「半张卡」，落点就定在半空；同尺寸两次加载分别落在 y=42.5 与 y=2.5
+    // （667×375，实测）。把内容高度并进签名，连续两帧一样才认为「真的稳了」。
     const sig = `${Math.round(area.x)},${Math.round(area.y)},${Math.round(area.w)},${Math.round(area.h)}|`
-      + avoid.map((b) => [b.x, b.y, b.w, b.h].map((v) => Math.round(v)).join(",")).join(";");
+      + avoid.map((b) => [b.x, b.y, b.w, b.h].map((v) => Math.round(v)).join(",")).join(";")
+      + `|${ownH}|${bodyH}`;
     if (sig === lastSig) stableFrames += 1;
     else {
       lastSig = sig;
@@ -321,32 +425,101 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
       rafFrames = 0;
     }
     const settled = stableFrames >= 2;
+    /* 还没稳、而且一次都没夹过 ⇒ 先别落位：CSS 的默认位（右下）比「按半张卡算出来的位」
+     * 更接近最终结果，也不会在两次加载之间分叉。夹过一次之后就只在稳了的那一帧重算。 */
+    if (!settled && !lastPlaced) {
+      if (rafFrames < 60 && typeof requestAnimationFrame === "function" && !settlePending) {
+        settlePending = true;
+        rafFrames += 1;
+        requestAnimationFrame(() => {
+          settlePending = false;
+          relayout();
+        });
+      }
+      return;
+    }
     const cur = wrap.getBoundingClientRect();
     const curPos = cur.width > 0 ? { x: (cur.left - hud.left) / k, y: (cur.top - hud.top) / k } : null;
 
     const baseW = Math.max(160, Math.min(wrap.offsetWidth || 300, area.w));
+    /* 首选位必须是**与历史无关**的点：一次都没夹过时用可用区左上。
+     * 批 MB25′ 实测：拿「右下」当首选时它压在 `#right` 上，扫描落点对中央浮卡
+     * `#float` 的高度敏感 —— 1440×900 四次加载里有一次 `#float` 高 227.4（其余 169.7），
+     * 卡片就从 x=526 跳到 x=270。左上角那一带不被浮卡的高度影响到，才谈得上可复现。 */
+    const home = placedOnce && curPos ? curPos : { x: area.x, y: area.y };
+    /* 卡片高度也参与尝试：644 舞台 px 的整卡在 667×375 上放不进「顶栏以下、托盘以上」
+     * 那 436 px 的竖带，硬放只会缩成一根竖条（实测 83 屏幕宽）。先试原高，
+     * 放不下就按可用区 62% / 45% / 240 依次收，收到能放进某条竖带为止 —— 正文自己滚。 */
+    const hTries: number[] = [];
+    const pushH = (h: number): void => {
+      const c = Math.max(120, Math.min(Math.floor(area.h), Math.round(h)));
+      if (hTries.indexOf(c) < 0) hTries.push(c);
+    };
+    pushH(ownH);
+    /* 再从避让块的**上沿**取几个候选高度：卡片最自然的姿势是「从上往下铺到某块为止」，
+     * 按可用区百分比切的档位只是兜底（67 席的浮卡高度五花八门，切不中就是白试）。 */
+    for (const b of avoid) if (b.y > area.y) pushH(b.y - area.y - GAP);
+    for (const f of [0.62, 0.45]) pushH(Math.floor(area.h * f));
+    pushH(240);
+    /* 大顶小：先试「原高」，再试「铺到某块上沿」，最后才是按比例切的兜底档。
+     * 最多六个候选 —— 每次 `placeGuide` 都是一次网格扫描（1024×768 约一万个点位），
+     * 候选给多了会把这个函数从「几毫秒」推到「几十毫秒」。 */
+    const hTry = hTries.sort((a, b) => b - a).slice(0, 6);
     let placed: GuidePlace | null = null;
-    for (const w of [baseW, Math.min(240, baseW), Math.min(200, baseW)]) {
-      wrap.style.width = `${Math.round(w)}px`;
-      const h = wrap.offsetHeight || 120;
-      const prefer = settled && curPos
-        ? curPos
-        : { x: area.x + area.w - Math.round(w), y: area.y + area.h - h };
-      const p = placeGuide({ guide: { w: Math.round(w), h }, area, avoid, prefer, gap: GAP });
-      if (!placed) placed = p;
-      if (p.ok) {
-        placed = p;
-        break;
+    let placedCap = 0;
+    outer: for (const cap of hTry) {
+      wrap.style.maxHeight = `${cap}px`;
+      for (const w of [baseW, Math.min(240, baseW)]) {
+        wrap.style.width = `${Math.round(w)}px`;
+        const h = Math.min(cap, wrap.offsetHeight || 120);
+        const p = placeGuide({ guide: { w: Math.round(w), h }, area, avoid, prefer: home, gap: GAP });
+        if (!placed) {
+          placed = p;
+          placedCap = cap;
+        }
+        if (p.ok) {
+          placed = p;
+          placedCap = cap;
+          break outer;
+        }
       }
+    }
+    if (!placed) {
+      wrap.style.maxHeight = `${Math.floor(area.h)}px`;
+      wrap.style.width = `${Math.round(baseW)}px`;
+      placedCap = Math.floor(area.h);
+      placed = placeGuide({ guide: { w: Math.round(baseW), h: wrap.offsetHeight || 120 }, area, avoid, gap: GAP });
+    }
+    wrap.style.maxHeight = `${placedCap}px`;
+    wrap.dataset.guideAvoid = avoid.map((b) => [b.x, b.y, b.w, b.h].map((v) => Math.round(v)).join(",")).join(";"); // TMP-MB25
+    /* 落位之后再用**当前的**避让块复核一次：第一次落位往往发生在 DOM 还没长齐的那一帧
+     * （`#float` 那一刻的 rect 还是 0），等内容长出来卡片就压在它上面了（667×375 实测：
+     * 卡片压着「今天卖够 20 碗」那张浮卡）。复核不过就按「左上」重扫，且**不再**拿
+     * 当前位置当首选 —— 否则压着别人的位置会被当成合法解固化下来。 */
+    if (!fitsAt(placed!, area, avoid)) {
+      const w = placed!.w;
+      wrap.style.width = `${w}px`;
+      const h = Math.min(placedCap, wrap.offsetHeight || placed!.h);
+      const p = placeGuide({ guide: { w, h }, area, avoid, gap: GAP });
+      placed = p.ok || !placed!.ok ? p : placed;
     }
     const psig = `${placed!.x},${placed!.y},${placed!.w},${placed!.h}`;
     const moved = psig !== lastPlaced;
     if (moved) {
       lastPlaced = psig;
+      placedOnce = true;
       wrap.style.left = `${placed!.x}px`;
       wrap.style.top = `${placed!.y}px`;
       wrap.style.right = "auto";
       wrap.style.bottom = "auto";
+      /* 复查一次：避让名单是 250 ms 节流的，第一落位可能用的是「`#float` 还没长出来」
+       * 的旧名单；而内容长齐之后往往没有下一次 paint 来纠正它。260 ms 后再看一遍（只排一次）。 */
+      if (recheckTimer === null) {
+        recheckTimer = setTimeout(() => {
+          recheckTimer = null;
+          relayout();
+        }, 260);
+      }
     }
     wrap.dataset.guidePlaced = placed!.ok ? "ok" : "tight";
     // 布局没稳（`.tray` 的内容是异步画的、`.fzbtn` 文案也会变）就自己补帧，最多 60 帧；
@@ -363,7 +536,46 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
   }
 
   if (typeof window !== "undefined") {
-    window.addEventListener("resize", () => relayout());
+    window.addEventListener("resize", () => scheduleRelayout());
+    window.addEventListener("orientationchange", () => scheduleRelayout());
+    /* 批 MB25′（解 P965）：底栏 `#phone-dock` 自己会变高（收起/展开、横竖屏切换），
+     * `resize` 不会因此触发 —— 只挂 window 的话卡片会停在一个「按旧可用区算的」位子上。
+     * 这里观察「谁变了要重算」的那几个块，统一走 120 ms 节流（`scheduleRelayout`），
+     * 不每帧算：`placeGuide` 在 1024×768 是一次一万出头的矩形比较。 */
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => scheduleRelayout());
+      resizeObs = ro;
+      const watchSel = ["#phone-dock", ...AVOID_SEL];
+      const watch = (el: Element | null): void => {
+        if (el) ro.observe(el);
+      };
+      watch(wrap);
+      watch(elBody);
+      const tick = (left: number): void => {
+        for (const sel of watchSel) watch(document.querySelector(sel));
+        for (const el of discovered) watch(el);
+        if (discovered.length > 0 || left <= 1) return;
+        // 第一帧 `#right` 之类可能还没挂上：补两帧就够，别开长跑的定时器
+        requestAnimationFrame(() => tick(left - 1));
+      };
+      tick(3);
+    }
+    /* 批 MB25′（解 P964）：新浮层是「插进来」的，不是「长出来」的。
+     * 事件弹窗、落场结算卡、比赛结果都在运行时往 `#hud` 里插节点，
+     * 既不触发 `resize`，也不在 ResizeObserver 的观察名单里 ——
+     * 没有这一条，卡片会一直坐在刚出现的浮层底下（探针 `d_new_layer_dodged` 钉的就是它）。
+     * 只看 `#hud` 的直接子节点：卡片自己的正文重排由 `wrap`/`elBody` 的观察器负责。 */
+    if (typeof MutationObserver !== "undefined") {
+      const hudRoot = document.querySelector("#hud");
+      if (hudRoot) {
+        mutationObs = new MutationObserver(() => {
+          // 结构变了 ⇒ 名单必须重扫（不然 250 ms 的节流会把「刚插进来的浮层」漏掉一整轮）
+          discoveredAt = 0;
+          scheduleRelayout();
+        });
+        mutationObs.observe(hudRoot, { childList: true });
+      }
+    }
   }
 
   const persist = (): void => {
