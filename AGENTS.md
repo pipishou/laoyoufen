@@ -131,3 +131,5 @@ cd game; npm run -s gen:server                                                  
 5. **久未活动的窗先跑只读体检**：`pwd; git worktree list; git status -sb; git log --oneline -3`，报「cwd 已失效」即换树再派。
 6. **完工即 `cross_session_archive`**；撞名用 `cross_session_rename` 改（别指望人脑区分「副窗2」与「开发副窗2」）。
 7. **每批回执附探针输出**（机检，不是自查）：`node D:/项目/skill/_eval/session_discipline_probe.mjs --days 0`（会话纪律）+ `node D:/项目/skill/_eval/plugin_doctor.mjs`（插件可升/拒升）。两者恒 exit 0，是观测不是门；数字要贴进回执。
+8. **窗位表（一窗一位一树，2026-12-10 定）**：W0 主任务窗＝仓库根 `老友粉店`(main)，只调度、落账、发公告，不领代码批；W1 副窗1＝`fork51`(batch/guide-fit)；W2 副窗2＝`fork52`(batch/daybook-more)；W3 副窗3＝`fork53`(batch/ledger-more)；`fork54`/`fork55` 为备用树，换树时才绑定。**绑定前必须 `git worktree list` 核实**，树不在就先 `worktree add`；窗位与树对不上就停下来回报，不许硬跑。
+9. **交接三段式**（与玄学双版本窗同一套方法论，见 `D:/项目/AGENTS.md`）：开工自检（`pwd; git worktree list; git status -sb; git log --oneline -3`，回报三行）→ 执行边界（只写本窗这棵树与分支，不碰别人的树、不改账本）→ 收工回报（这批做了什么／数字怎么动／探针多少／还剩什么／下一步建议）。派活模板：`.junshi/templates/spawn-老友粉窗.md`。

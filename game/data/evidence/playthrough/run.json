@@ -8,12 +8,8 @@
   4247,
   4248
  ],
- "preflight_issues": [
-  "端口被占 port=4246 pid=22108 name=node（不是 --url 那个端口）"
- ],
- "busy_waived": [
-  "开跑前自检：端口被占 port=4246 pid=22108 name=node（不是 --url 那个端口）"
- ],
+ "preflight_issues": [],
+ "busy_waived": [],
  "checks": {
   "hud_alive": true,
   "days_reached": true,
@@ -31,7 +27,7 @@
  "fps": {
   "min": 58.0,
   "avg": 60.0,
-  "n": 2538
+  "n": 2466
  },
  "heap": {
   "samples": [
@@ -91,22 +87,22 @@
   "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event",
-  "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/playtest",
+  "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event"
  ],
  "off_api": [],
  "actions": {
   "open": 37,
-  "wait": 2455,
+  "wait": 2383,
   "next-day": 36,
   "event": 10
  },
  "line_calls": 7,
  "line_per_day": 0.19,
  "hud": {
-  "cash": "¥40,421",
-  "date": "第 1 年 · 2 月 · 7 日11:44",
+  "cash": "¥40,044",
+  "date": "第 1 年 · 2 月 · 7 日12:24",
   "canvas": true
  }
 }

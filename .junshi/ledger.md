@@ -2549,3 +2549,19 @@ GAP 四轮第四节 B 条只剩这一半。BB′ 让玩家能「花钱把坏事�
 - **不重做 P911–P915**：这五条在批 MB21′ 已解（`docs/ACCEPTANCE.md:286-290` 有逐条读数），副窗3 手上那批属重复劳动。
 - **落地**：`git worktree add fork54 -b batch/wait-54 74b1e67`、`fork55 -b batch/wait-55 74b1e67`，两棵树的 `node_modules` junction 已建；`AGENTS.md` §八 增补「编制」段（含决策卡路径）。
 - **以后每批**：主窗 1 + 副窗 3 固定，派活消息首行必须写「你的工作树是 `.agents/worktrees/forkNN`，旧树已回收勿引用」；收工一窗一树一活全部回收；不再开第四窗。
+
+### 行 219 · 2026-12-10 · 字号该按落屏算，不按舞台算（批 MB24′，四窗：主窗 P950/P961/P962 + 副窗1 P948/P949 + 副窗2 P953/P954/P955/P960 + 副窗3 P958）
+
+- **一个字号，两套坐标**：`--t-*` 的上限原来是 20/22/25/30/32 **舞台像素**；667×375 的 `--stage-scale` 是 0.3346，20 舞台 px 落屏只有 **6.69 屏幕像素**。这一批给 `html[data-stage="landscape"]` 另起一套「按落屏反算」的上限（13.5/15/17/20/22 反算，封顶 44/48/54/60/66），桌面 `--stage-inv < 1` 时上限咬不到 ⇒ 15.82 逐位不变。**教训：判据里的「px」必须写清是舞台坐标还是屏幕坐标。**
+- **上限也会成环路**：底栏高度 ← 行高/字号 ← 舞台倍率 ← `vh − body.padding-bottom` ← 底栏高度。P962 修完底栏 118→55、舞台 0.3346→0.4167、`--t-0` 落屏 6.69→13.5 —— **收敛靠把两个口径分开命名，不靠调参**。
+- **`position: sticky; bottom: 0` 会骗人**：滚动内容比可视口高时，吸底元素初始仍在内容末尾（实测三枚按钮仍出视口）。要让「按钮永远看得见」只能用 `display:flex; flex-direction:column` + `.gbody{flex:1 1 auto;min-height:0;overflow-y:auto}` + `.gfoot{flex:0 0 auto}`。
+- **副窗量对、合并后量错（第二次发生）**：fork51 在自己分支上引导卡重叠 0，合进 main 后 `.guide{max-height:52%}`（相对舞台算）只剩 195 屏幕 px，`.gfoot` 掉到滚动区外、三枚按钮 `elementFromPoint` 全 null。**合并之后必须重跑对方的探针**，别再信分支上的读数。
+- **三条门判据的「分支口径」搬到 main 上恒红**：`mb24b` 的改动面判据改成 `--commit <sha>`（`git show --name-only --format=`）；`mb24c` 的越界只对产品代码生效（放过 `game/data/evidence/`、`tools/gate/`、`.junshi/`、`docs/`、`.tmp_`）；`mb24d` 的 `--merged` 模式只判「面板目录里只动过 `ledger.ts`」。**判据自己也有「运行环境」这一维。**
+- **探针不要删自己要量的节点**：`mb24d` 原来 `h.remove()` 掉提示再注入，而面板按页签缓存 HTML（`keys[current] !== key`），日志内容不变就不重画 ⇒ 提示再也回不来。改成 `display:none` 量完还原；`set_log` 注入前先切页签再切回、等 450 ms。
+- **「没设过」必须和「明确展开」分开**：`readCollapsed()` 返回 `boolean | null`（`"1"` / `"0"` / null），只有 null 才吃 `autoCollapsedFor(mode, vh) = mode === "strip" && vh < 420`。否则默认值永远没机会生效。另：`applyCollapsed()` 只挂在 toggle 与 `setCollapsed` 上，初次进入 `aria-label` 与 `.is-collapsed` 缺失 ⇒ `sync()` 之后补一次调用。
+- **底栏收起态要做减法**：`body.dock-collapsed` 下把设置/音频/页签整排隐藏、只留「≡ + 状态 + 提示」、`.pd-status{flex-wrap:nowrap;overflow:hidden}`、`.pill` 单行截断 —— 这才是 118 → 55 的来源（不是把按钮压小）。
+- **四种子逐位不变**：121 817 / 157 120 / 152 490 / 119 529（现金 627 154 / 532 921 / 502 530 / 514 468）。这一批零模拟代码改动，**不变才是对的**。
+- **帧差重存一次**（`baseline.prev.20261210115549` 可回退）：字号上限让 768×1024 / 1440×900 的 `recipe-score` 由 `(187,37)`→`(187,44)`、`(292,56)`→`(292,67)`；确认来源后才重存，重存后 24 张全 0 px。
+- **本批读数**：`tsc 0` · vitest **176 文件 1 699 例** · build `index-BoYTbAXp.js` 1 843.08 kB / id `201da25e49` · `mb24_probe` 17/17 · `mb24b_probe --commit e1d6f30` 22/22 · `mb24c_probe` 19/19 · `mb24d_probe --merged 300a8ce` 13/13 · eye 五视口 792/721/678/1 260/1 379 色真红 0 · 长跑 9/9（fps 58.0–60.0、采样 2 466）· copy ok · debug 4/4 · audit `63/59/51`。
+- **新缺口 P963–P976 十一条**（P959 判定做不了 ⇒ 转 P973）；下一批建议：**P973**（日历反向换算，挡着 P959）→ **P971/P974**（`.daybody` 截断与旧账本测试）→ **P975**（「还有 N 条」展开接线，属主窗）。
+- **三窗编制落地**：决策卡 `.junshi/decision-cards/2026-12-10-三窗调度.md`（选项 A：fork51 就地 + fork54/55 换树）；`AGENTS.md` §八 增补「编制」段；本批之后固定「主窗 1 + 副窗 3」，派活首行必须写工作树路径与「旧树已回收勿引用」。

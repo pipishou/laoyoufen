@@ -29,7 +29,7 @@
     {
       "name": "c_667x375_overlap_zero",
       "ok": true,
-      "detail": "guide={'x': 232.66, 'y': 42.49, 'w': 125.01, 'h': 272.57, 'right': 357.67, 'bottom': 315.06} right={'x': 470.18, 'y': 25.82, 'w': 73.34, 'h': 290.86, 'right': 543.52, 'bottom': 316.68} overlap=0 placed=ok"
+      "detail": "guide={'x': 232.66, 'y': 2.49, 'w': 125.01, 'h': 272.57, 'right': 357.67, 'bottom': 275.06} right={'x': 470.18, 'y': 25.82, 'w': 73.34, 'h': 290.86, 'right': 543.52, 'bottom': 316.68} overlap=0 placed=ok"
     },
     {
       "name": "c_667x375_hits",
@@ -49,7 +49,7 @@
     {
       "name": "c_1024x768_overlap_zero",
       "ok": true,
-      "detail": "guide={'x': 270, 'y': 310, 'w': 300, 'h': 178.97, 'right': 570, 'bottom': 488.97} right={'x': 840, 'y': 62, 'w': 176, 'h': 586.44, 'right': 1016, 'bottom': 648.44} overlap=0 placed=ok"
+      "detail": "guide={'x': 526, 'y': 310, 'w': 300, 'h': 178.97, 'right': 826, 'bottom': 488.97} right={'x': 840, 'y': 62, 'w': 176, 'h': 586.44, 'right': 1016, 'bottom': 648.44} overlap=0 placed=ok"
     },
     {
       "name": "c_1024x768_hits",
@@ -59,7 +59,7 @@
     {
       "name": "c_1440x900_overlap_zero",
       "ok": true,
-      "detail": "guide={'x': 436.4, 'y': 363.28, 'w': 351.57, 'h': 209.73, 'right': 787.97, 'bottom': 573.01} right={'x': 1104.38, 'y': 72.65, 'w': 206.25, 'h': 652.09, 'right': 1310.64, 'bottom': 724.74} overlap=0 placed=ok"
+      "detail": "guide={'x': 736.41, 'y': 363.28, 'w': 351.57, 'h': 209.73, 'right': 1087.98, 'bottom': 573.01} right={'x': 1104.38, 'y': 72.65, 'w': 206.25, 'h': 652.09, 'right': 1310.64, 'bottom': 724.74} overlap=0 placed=ok"
     },
     {
       "name": "c_1440x900_hits",
@@ -74,12 +74,12 @@
     {
       "name": "d_dock_conflict_avoided",
       "ok": true,
-      "detail": "667x375 底 275.06 / 压到 300 后底 241.81 ≤ dock 顶 245；gbtn=[True, True, True]；拉回后 gbtn=[True, True, True]"
+      "detail": "667x375 底 315.06 / 压到 300 后底 241.81 ≤ dock 顶 245；gbtn=[True, True, True]；拉回后 gbtn=[True, True, True]"
     },
     {
       "name": "e_webkit_667x375_overlap",
       "ok": true,
-      "detail": "guide={'x': 232.66, 'y': 42.49, 'w': 125.01, 'h': 272.46, 'right': 357.67, 'bottom': 314.95} overlap=0"
+      "detail": "guide={'x': 232.66, 'y': 2.49, 'w': 125.01, 'h': 272.46, 'right': 357.67, 'bottom': 274.94} overlap=0"
     },
     {
       "name": "e_webkit_667x375_hits",
@@ -99,7 +99,7 @@
     {
       "name": "e_webkit_1024x768_overlap",
       "ok": true,
-      "detail": "guide={'x': 270, 'y': 310, 'w': 300, 'h': 178.97, 'right': 570, 'bottom': 488.97} overlap=0"
+      "detail": "guide={'x': 526, 'y': 310, 'w': 300, 'h': 178.97, 'right': 826, 'bottom': 488.97} overlap=0"
     },
     {
       "name": "e_webkit_1024x768_hits",
@@ -119,11 +119,11 @@
       "scale": 0.4167,
       "guide": {
         "x": 232.66,
-        "y": 42.49,
+        "y": 2.49,
         "w": 125.01,
         "h": 272.57,
         "right": 357.67,
-        "bottom": 315.06
+        "bottom": 275.06
       },
       "right": {
         "x": 470.18,
@@ -158,27 +158,27 @@
       "gbtnBoxes": [
         {
           "x": 238.91,
-          "y": 239.84,
+          "y": 199.83,
           "w": 30.55,
           "h": 69.81,
           "right": 269.46,
-          "bottom": 309.65
+          "bottom": 269.64
         },
         {
           "x": 272.79,
-          "y": 250.64,
+          "y": 210.64,
           "w": 37.68,
           "h": 48.21,
           "right": 310.47,
-          "bottom": 298.85
+          "bottom": 258.84
         },
         {
           "x": 313.8,
-          "y": 239.42,
+          "y": 199.42,
           "w": 37.61,
           "h": 70.64,
           "right": 351.42,
-          "bottom": 310.06
+          "bottom": 270.06
         }
       ]
     },
@@ -249,11 +249,11 @@
       "vh": 768,
       "scale": 1,
       "guide": {
-        "x": 270,
+        "x": 526,
         "y": 310,
         "w": 300,
         "h": 178.97,
-        "right": 570,
+        "right": 826,
         "bottom": 488.97
       },
       "right": {
@@ -281,27 +281,27 @@
       ],
       "gbtnBoxes": [
         {
-          "x": 323.34,
+          "x": 579.34,
           "y": 432.97,
           "w": 62.5,
           "h": 44,
-          "right": 385.84,
+          "right": 641.84,
           "bottom": 476.97
         },
         {
-          "x": 393.84,
+          "x": 649.84,
           "y": 432.97,
           "w": 76,
           "h": 44,
-          "right": 469.84,
+          "right": 725.84,
           "bottom": 476.97
         },
         {
-          "x": 477.84,
+          "x": 733.84,
           "y": 432.97,
           "w": 77.16,
           "h": 44,
-          "right": 555,
+          "right": 811,
           "bottom": 476.97
         }
       ]
@@ -311,11 +311,11 @@
       "vh": 900,
       "scale": 1.1719,
       "guide": {
-        "x": 436.4,
+        "x": 736.41,
         "y": 363.28,
         "w": 351.57,
         "h": 209.73,
-        "right": 787.97,
+        "right": 1087.98,
         "bottom": 573.01
       },
       "right": {
@@ -343,27 +343,27 @@
       ],
       "gbtnBoxes": [
         {
-          "x": 498.91,
+          "x": 798.92,
           "y": 507.39,
           "w": 73.24,
           "h": 51.56,
-          "right": 572.16,
+          "right": 872.16,
           "bottom": 558.95
         },
         {
-          "x": 581.53,
+          "x": 881.54,
           "y": 507.39,
           "w": 89.06,
           "h": 51.56,
-          "right": 670.6,
+          "right": 970.6,
           "bottom": 558.95
         },
         {
-          "x": 679.97,
+          "x": 979.98,
           "y": 507.39,
           "w": 90.42,
           "h": 51.56,
-          "right": 770.39,
+          "right": 1070.4,
           "bottom": 558.95
         }
       ]
@@ -373,11 +373,11 @@
     "667x375": {
       "guide": {
         "x": 232.66,
-        "y": 42.49,
+        "y": 2.49,
         "w": 125.01,
         "h": 272.46,
         "right": 357.67,
-        "bottom": 314.95
+        "bottom": 274.94
       },
       "right": {
         "x": 470.18,
@@ -410,11 +410,11 @@
     },
     "1024x768": {
       "guide": {
-        "x": 270,
+        "x": 526,
         "y": 310,
         "w": 300,
         "h": 178.97,
-        "right": 570,
+        "right": 826,
         "bottom": 488.97
       },
       "right": {
