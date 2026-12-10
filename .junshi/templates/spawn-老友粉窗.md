@@ -2,7 +2,7 @@
 
 > 前提：编制固定 W0 主窗 + W1/W2/W3 副窗，一窗一位一树（`AGENTS.md` 第八节第 8 条）。
 > 派活前先 `git worktree list` 核实树在不在；有闲置窗就不许新建。
-> 通用方法论见 `D:\项目\AGENTS.md`；批次纪律见 `laoyoufen-batch` 技能第 7 节。
+> 通用方法论见全局 `C:\Users\Mo\.dsh\AGENTS.md`；批次纪律见 `laoyoufen-batch` 技能第 7 节。
 
 ## 窗位 → 树 → 分支
 

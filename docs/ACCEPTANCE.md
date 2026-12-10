@@ -178,6 +178,7 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | **四种子（`probe:standin`）**（批 MB24′） | **逐位不变**：121 817 / 157 120 / 152 490 / 119 529；现金 627 154 / 532 921 / 502 530 / 514 468 |
 | 构建（批 MB24′） | `dist/assets/index-BoYTbAXp.js` **1 843.08 kB**（gzip 560.90）+ `index-DP41ct3Y.css` **86.02 kB**（gzip 16.62）· `[stamp-sw] build id = 201da25e49` |
 
+| 部署与线上（批 MB24′） | `md5 = f6fc2a7fcca51d4c2c0fed8dcd711e2d` · `chunks 436` · `site_gate` **28 / 28** · 线上四文件与本地 dist 全 SAME（js `21B8C3950F8FC4B5` 1 843 085 B / css `907C479EF7600AB1` 86 023 B / sw `AC886AE237E0DEB9` 4 477 B / manifest `02DDD0642AA53DD8` 991 B） |
 ## 四、探针清单（每个都对应一个真判据）
 
 | 探针 | 端口 | 管什么 |
