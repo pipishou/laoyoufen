@@ -2,9 +2,34 @@ import { investSlotsWords, investViews, investWords } from "../../sim/invest";
 import type { GameState } from "../../sim/state";
 import { icon } from "../icons";
 import { escAttr, money } from "./shared";
+import { dayIndex, dayParts } from "../../sim/calendar";
 // 批 BV′（解 P518）：从 ui/panels.ts 拆出来的页签模块。
 
 // 账本页（月度 / 年度结算 + 门路台账）。
+
+// ─────────────────────────── 「街上听来的」展开状态（批 MB25′，解 P974） ───────────────────────────
+/** 收起时画几条（批 MB24′ 的 5 条上限） */
+const LEDGER_COLLAPSED = 5;
+/** 日志上限（sim/events.ts 的 EVENT_LOG_LIMIT = 20）：展开也只画这么多 */
+const LEDGER_LOG_LIMIT = 20;
+/** 展开状态存模块级，**不进存档**；主窗把它并进面板缓存键（P975） */
+let moreShown = false;
+
+/** 账本「街上听来的」现在是不是展开态（给主窗拼缓存键用，签名别改） */
+export function ledgerMoreShown(): boolean {
+  return moreShown;
+}
+
+/** 收起 / 展开来回切（给主窗接 data-act="ledgermore" 用，签名别改） */
+export function toggleLedgerMore(): void {
+  moreShown = !moreShown;
+}
+
+/** 事件行标题里的日期：「M 月 D 日」，今天那条再加「· 今天」（P972 / P973） */
+function evlogWhen(absDay: number, today: number): string {
+  const p = dayParts(absDay);
+  return `${p.month} 月 ${p.day} 日${absDay === today ? " · 今天" : ""}`;
+}
 
 
 export function ledgerHtml(s: GameState): string {
@@ -58,41 +83,41 @@ export function ledgerHtml(s: GameState): string {
    *   ② 空日志整段不出现，不留空壳；
    *   ③ 标题与正文放同一条 `.lrow` 里（`.lmeta` 是 flex:1 0 100%，宽度不够时换行，
    *      不横向滚动）。不写死字号/颜色，全部吃 `--t-*` 与现有类；
-   *   ④ 多于 5 条时补一行「卷宗里还有 N 条」（批 MB24′，P958）：不展开的原因写在
-   *      return 前面；日期只有「第 N 天」，因为仓库里只有正向 `dayIndex()`、没有
-   *      绝对日反算，本窗不造第二套日历（P959 → P973）。
+   *   ④ 多于 5 条时补一行「卷宗里还有 N 条」（批 MB24′，P958）；批 MB25′ 起可以展开
+   *      （P974），日期改用 `dayParts()` 反算成「M 月 D 日」（P973），今天那条再加「今天」（P972）。
    *
    * 纯展示，不接动作：日志条目没有对应的 PanelAction，本窗也不许改 dispatch / main.ts。
    */
   function streetLogSec(s: GameState): string {
-    const shown = 5;
+    const shown = LEDGER_COLLAPSED;
+    const limit = moreShown ? LEDGER_LOG_LIMIT : shown;
     const log = Array.isArray(s.events?.log) ? s.events.log : [];
     if (log.length === 0) return "";
+    const today = dayIndex(s.month, s.day);
     const rows = log
       .slice()
       .sort((a, b) => b.day - a.day)
-      .slice(0, shown)
+      .slice(0, limit)
       .map(
         (row) => `<div class="lrow compact" data-evlog-row>
-          <div class="lname">第 ${row.day + 1} 天 · ${escAttr(row.title)}</div>
+          <div class="lname">第 ${row.day + 1} 天 · ${evlogWhen(row.day, today)} · ${escAttr(row.title)}</div>
           <div class="lmeta">${escAttr(row.result)}</div>
         </div>`,
       )
       .join("");
-    // 批 MB24′（P958）：日志上限 20 条，这里只画 5 条 —— 不写「还有多少」，
-    // 玩家会以为街上只发生过这 5 件事。不做展开（任务书首选）的两个硬理由：
-    //   ① 旧判据 `src/ui/panels/ledger.test.ts` 钉死「恰好 5 个 data-evlog-row、
-    //      最旧那条的正文不出现」，展开要改它，而 panels/ 下本窗只许动 ledger.ts；
-    //   ② 懒渲染（点开才画）要一个 data-act，dispatch.ts 与 main.ts 都不在本窗所有权内。
-    // 两条都记成缺口（P974 / P975）。
+    // 批 MB25′（解 P974）：收起态与批 MB24′ 逐字一致（5 条 + 「卷宗里还有 N 条」）；
+    // 展开态由模块级 moreShown 控制（不进存档），行数 = 全部（上限 20）。
+    // 那一下点击由主窗接线（P975）：本窗只把 data-act="ledgermore" 印在提示行上。
     const rest = log.length - shown;
-    const more =
-      rest > 0
-        ? `<div class="sechint" data-evlog-more>只留最近 ${shown} 条 · 卷宗里还有 ${rest} 条</div>`
+    const head = moreShown ? `全部 ${Math.min(log.length, LEDGER_LOG_LIMIT)} 条` : `最近 ${shown} 条`;
+    const more = moreShown
+      ? `<div class="sechint" data-evlog-more data-act="ledgermore">收起（只留最近 ${shown} 条）</div>`
+      : rest > 0
+        ? `<div class="sechint" data-evlog-more data-act="ledgermore">只留最近 ${shown} 条 · 卷宗里还有 ${rest} 条</div>`
         : "";
     return `
   <div class="sec" data-evlog>
-    <div class="sechd">${icon("crate")}街上听来的 · 最近 ${shown} 条</div>
+    <div class="sechd">${icon("crate")}街上听来的 · ${head}</div>
     ${rows}${more}
   </div>`;
   }
