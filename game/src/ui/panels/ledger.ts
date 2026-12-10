@@ -57,7 +57,10 @@ export function ledgerHtml(s: GameState): string {
    *   ① 最多 5 条、按 day 倒序（日志本身是 unshift，但读档/注入的顺序不能假定）；
    *   ② 空日志整段不出现，不留空壳；
    *   ③ 标题与正文放同一条 `.lrow` 里（`.lmeta` 是 flex:1 0 100%，宽度不够时换行，
-   *      不横向滚动）。不写死字号/颜色，全部吃 `--t-*` 与现有类。
+   *      不横向滚动）。不写死字号/颜色，全部吃 `--t-*` 与现有类；
+   *   ④ 多于 5 条时补一行「卷宗里还有 N 条」（批 MB24′，P958）：不展开的原因写在
+   *      return 前面；日期只有「第 N 天」，因为仓库里只有正向 `dayIndex()`、没有
+   *      绝对日反算，本窗不造第二套日历（P959 → P973）。
    *
    * 纯展示，不接动作：日志条目没有对应的 PanelAction，本窗也不许改 dispatch / main.ts。
    */
@@ -76,10 +79,21 @@ export function ledgerHtml(s: GameState): string {
         </div>`,
       )
       .join("");
+    // 批 MB24′（P958）：日志上限 20 条，这里只画 5 条 —— 不写「还有多少」，
+    // 玩家会以为街上只发生过这 5 件事。不做展开（任务书首选）的两个硬理由：
+    //   ① 旧判据 `src/ui/panels/ledger.test.ts` 钉死「恰好 5 个 data-evlog-row、
+    //      最旧那条的正文不出现」，展开要改它，而 panels/ 下本窗只许动 ledger.ts；
+    //   ② 懒渲染（点开才画）要一个 data-act，dispatch.ts 与 main.ts 都不在本窗所有权内。
+    // 两条都记成缺口（P974 / P975）。
+    const rest = log.length - shown;
+    const more =
+      rest > 0
+        ? `<div class="sechint" data-evlog-more>只留最近 ${shown} 条 · 卷宗里还有 ${rest} 条</div>`
+        : "";
     return `
   <div class="sec" data-evlog>
     <div class="sechd">${icon("crate")}街上听来的 · 最近 ${shown} 条</div>
-    ${rows}
+    ${rows}${more}
   </div>`;
   }
 

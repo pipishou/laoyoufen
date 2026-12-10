@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "a_hint_written": true,
+    "a_ledger_key_has_log": true,
+    "a_no_second_calendar": true,
+    "b_tests_pass": true,
+    "e_economy_untouched": true,
+    "c_hint_12": true,
+    "c_hint_12_heights": true,
+    "c_hint_gone_3": true,
+    "c_boundary_five": true,
+    "c_hint_one_6": true,
+    "d_hint_follows_log": true,
+    "c_no_overflow_narrow": true,
+    "d_empty_hides_section": true
+  },
+  "detail": {
+    "a_hint_written": "ledger.ts 写了「只留最近 5 条 · 卷宗里还有 N 条」",
+    "a_ledger_key_has_log": "账本 key 仍含日志签名（没加展开状态，因此不用加键）",
+    "a_no_second_calendar": "ledger.ts 没自己算年月（P959 记 P973）",
+    "b_tests_pass": "Tests  9 passed (9)",
+    "e_economy_untouched": "冻结面零差异；被改的已跟踪文件：M game/src/ui/panels/ledger.ts",
+    "c_hint_12": "12 条：5 行；提示「只留最近 5 条 · 卷宗里还有 7 条」；段高 有提示 -1.0 / 无提示 -1.0",
+    "heights_12": {
+      "withHint": 279.92999267578125,
+      "withoutHint": 259.7490234375
+    },
+    "c_hint_12_heights": "段高 有提示 279.9 / 无提示 259.7（那一行多占 20.2 px）",
+    "c_hint_gone_3": "3 条：3 行；提示 不出现",
+    "c_boundary_five": "5 条：5 行；提示 不出现",
+    "c_hint_one_6": "6 条：提示「只留最近 5 条 · 卷宗里还有 1 条」",
+    "d_hint_follows_log": "12 条有提示 → 5 条提示消失",
+    "c_no_overflow_narrow": "320x640：段 {'text': '\\n    街上听来的 · 最近 5 条\\n    \\n          第 31 天 · 让位\\n          今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，\\n        \\n          第 30 天 · 一场暴雨\\n          今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，\\n        \\n          第 9 天 · 事8\\n          今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，\\n        \\n          第 8 天 · 事7\\n          今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，\\n        \\n          第 7 天 · 事6\\n          今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，今天剧本幕《雨天》让位给后续《台风过境》，\\n        只留最近 5 条 · 卷宗里还有 6 条\\n  ', 'sw': 534, 'cw': 534, 'h': 538.9320068359375} / 提示 {'text': '只留最近 5 条 · 卷宗里还有 6 条', 'sw': 528, 'cw': 528, 'h': 20.001708984375}",
+    "d_empty_hides_section": "空日志时 [data-evlog] 不出现"
+  }
+}
