@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "a_dayparts_exported": true,
+    "a_dayindex_untouched": true,
+    "a_ledger_uses_dayparts": true,
+    "a_no_second_calendar": true,
+    "a_ledger_test_relaxed": true,
+    "b_tests_pass": true,
+    "e_boundary_respected": true,
+    "c_two_yield_rows_with_dates": true,
+    "c_today_marked": true,
+    "c_collapsed_cap_and_hint": true,
+    "c_cross_year_date": true,
+    "c_no_overflow_narrow": true,
+    "d_today_follows_state": true,
+    "d_no_today_when_absent": true,
+    "d_mutation_applied": true,
+    "d_broken_calendar_goes_red": true,
+    "d_restored_bytes": true,
+    "d_green_after_restore": true
+  },
+  "detail": {
+    "a_dayparts_exported": "calendar.ts 导出 CalendarDay + dayParts(absDay): CalendarDay",
+    "a_dayindex_untouched": "dayIndex 与 047420f 逐字相同：return month * DAYS_PER_MONTH + (day - 1);",
+    "a_ledger_uses_dayparts": "账本行标题走 evlogWhen → dayParts；提示行印了 data-act=\"ledgermore\"",
+    "a_no_second_calendar": "streetLogSec 片段里没有第二套日历（命中：无）",
+    "a_ledger_test_relaxed": "ledger.test.ts：≤ 收起上限 + 提示行 + 展开态用例都在",
+    "b_tests_pass": "Tests  20 passed (20)",
+    "e_boundary_respected": "改动 12 个路径，全部在所有权内（越界：无）",
+    "c_two_yield_rows_with_dates": "读到：第 10 天 · 1 月 10 日 · 今天 · 让位 | 第 7 天 · 1 月 7 日 · 让位（今天 = 绝对日 9）",
+    "c_today_marked": "今天那条带「今天」，3 天前那条不带",
+    "c_collapsed_cap_and_hint": "5 行；提示「只留最近 5 条 · 卷宗里还有 7 条」；data-act=ledgermore；段头「街上听来的 · 最近 5 条」",
+    "c_cross_year_date": "读到：第 361 天 · 1 月 1 日 · 今天 · 让位 | 第 360 天 · 12 月 30 日 · 让位",
+    "c_no_overflow_narrow": "375x667:ok；320x640:ok",
+    "d_today_follows_state": "今天挪到绝对日 6 后：第 10 天 · 1 月 10 日 · 让位 | 第 9 天 · 1 月 9 日 · 台风过境 | 第 7 天 · 1 月 7 日 · 今天 · 让位",
+    "d_no_today_when_absent": "只剩 3 天前那条：第 7 天 · 1 月 7 日 · 让位",
+    "d_mutation_applied": "把 dayParts 的 +1 改成 +2",
+    "d_broken_calendar_goes_red": "改坏后：rc=1 · Tests  5 failed | 5 passed (10)",
+    "d_restored_bytes": "还原后 sha256 与改前一致：fda7336ea22a3035",
+    "d_green_after_restore": "还原后复跑：Tests  20 passed (20)"
+  }
+}
