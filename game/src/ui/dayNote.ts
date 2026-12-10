@@ -349,9 +349,17 @@ function bookClause(rep: DayRecord, book: DayBookEntry[] | undefined): string {
    * `pending` 必为 null：`day <= 今天` 的条目就是「该来而没来」。
    * `fired` 这一格只是把这条推理写进代码，防的是有人拿它到别的时刻去用。
    *
-   * 只说条数、不列内容：一条过期的事列出来会被读成「还没发生」。
+   * 批 MB25′（解 P969）：从「只报条数」改成「点名」—— 只报数玩家不知道是谁，
+   * 而过期的条目又不在「约好的账」那一行里（那行只列 day >= 今天 + 1），翻也翻不到。
+   * 点名只在 **≥2 条** 时给，且只给前 `OVERDUE_NAMES` 条：
+   *   - 恰好 1 条 ⇒ 老句「有 1 件约好的事已经到期，还没来。」逐字不变
+   *     （验收口径「老句子（同年、1 条过期）逐字不变」，老测试逐字比对着）；
+   *   - ≥2 条 ⇒ 「有 N 件…还没来：名1、名2」；再多写「，等 N-2 件」，不把一整屏塞满。
+   * 谁先说按 `day` 升序（最久没来的排最前），不靠队列顺序 —— 队列顺序会被 `pending` 改写。
    */
-  const overdue = entries.filter((b) => b.day <= today && !b.fired).length;
+  const overdue = entries
+    .filter((b) => b.day <= today && !b.fired)
+    .sort((a, b) => a.day - b.day);
   const parts: string[] = [];
   if (upcoming.length > 0) {
     // 批 MB24′（解 P953）：不再只列 3 条。`.daybody` 本来就是 `overflow: auto`
@@ -359,27 +367,54 @@ function bookClause(rep: DayRecord, book: DayBookEntry[] | undefined): string {
     // 物理上限，超过它的只会是旧档/将来改上限，留「还有 N 条」兜底。
     const shown = upcoming
       .slice(0, EVENT_QUEUE_LIMIT)
-      .map((b) => `${dayWords(b.day - today)}（${dateWords(b.day)}）· ${b.who}`);
+      .map((b) => `${dayWords(b.day - today)}（${dateWords(b.day, today)}）· ${b.who}`);
     const more = upcoming.length > EVENT_QUEUE_LIMIT ? `，还有 ${upcoming.length - EVENT_QUEUE_LIMIT} 条` : "";
     parts.push(`约好的账：${shown.join("、")}${more}。`);
   }
-  if (overdue > 0) parts.push(`有 ${overdue} 件约好的事已经到期，还没来。`);
+  if (overdue.length > 0) parts.push(overdueWords(overdue));
   return parts.length > 0 ? ` ${parts.join(" ")}` : "";
 }
 
+/** 到期那句点名几条（批 MB25′，解 P969）：只点前两条，多的写「等 N 件」 */
+const OVERDUE_NAMES = 2;
+
 /**
- * 绝对日的「M 月 D 日」（批 MB24′，解 P954）。
+ * 「有 N 件约好的事已经到期，还没来」那一句（批 MB24′ 解 P955；批 MB25′ 解 P969）。
+ *
+ * 恰好 1 条 ⇒ 老句逐字不变（「有 1 件约好的事已经到期，还没来。」）；
+ * ≥2 条 ⇒ 冒号后面点名前 `OVERDUE_NAMES` 条，多出来的写「，等 N 件」。
+ * 名字直接取 `DayBookEntry.who`（`bookHintOf` 已经查过表 / 退回 note），这里不产字。
+ */
+function overdueWords(overdue: DayBookEntry[]): string {
+  const n = overdue.length;
+  if (n <= 1) return `有 ${n} 件约好的事已经到期，还没来。`;
+  const named = overdue.slice(0, OVERDUE_NAMES).map((b) => b.who).join("、");
+  const rest = n > OVERDUE_NAMES ? `，等 ${n - OVERDUE_NAMES} 件` : "";
+  return `有 ${n} 件约好的事已经到期，还没来：${named}${rest}。`;
+}
+
+/**
+ * 绝对日的「M 月 D 日」（批 MB24′，解 P954）；**跨年**时在前面写「第几年」（批 MB25′，解 P970）。
  *
  * 为什么不调现成的：`sim/calendar.ts` 只有正算 `dayIndex(month, day)`
  * （`month * 30 + day - 1`），没有反算函数；跨月要心算的正是这个反算。
  * 这里只用同一份常量把公式倒过来，不另立一套日历：
- * 月 = floor(日 / 30) mod 12，日 = 日 mod 30 + 1。不写年份（游戏里没有年份读数，
- * 12 月 30 日 + 5 天写成「1 月 5 日」就够，跨年由 mod 12 自然折回）。
+ * 月 = floor(日 / 30) mod 12，日 = 日 mod 30 + 1。
+ *
+ * 年份：只写「M 月 D 日」时 `mod 12` 会把跨年折回「1 月 5 日」，玩家分不清是
+ * 去年 1 月还是今年 1 月。口径与抬头同源 —— `hud.ts` 写的是
+ * `第 ${Math.floor(rep.month / 12) + 1} 年`，而 `dayIndex = month * 30 + day - 1`、
+ * `day - 1 < 30`，所以 `floor(绝对日 / (30 × 12))` 正好等于 `floor(month / 12)`，
+ * 写出来是「年序号 + 1」（第 1 年 = 年序号 0）。
+ * **只在跨年时写**：同年条目逐字不变（老存档、老测试一行都不动）。
  */
-function dateWords(absDay: number): string {
+function dateWords(absDay: number, today: number): string {
   const month = (Math.floor(absDay / DAYS_PER_MONTH) % MONTHS_PER_YEAR) + 1;
   const day = (absDay % DAYS_PER_MONTH) + 1;
-  return `${month} 月 ${day} 日`;
+  const yearOf = (d: number) => Math.floor(d / (DAYS_PER_MONTH * MONTHS_PER_YEAR));
+  const year = yearOf(absDay);
+  const prefix = year === yearOf(today) ? "" : `${year + 1} 年 `;
+  return `${prefix}${month} 月 ${day} 日`;
 }
 
 /**

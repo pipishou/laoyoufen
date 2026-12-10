@@ -361,11 +361,13 @@ describe("dayNoteOf：约好的账（批 MB23′，解 P933）", () => {
     expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(fired))).toBe(plain);
   });
 
-  it("到期未处理（day ≤ 今天、又没弹）⇒ 单独一句，只报条数不列内容（批 MB24′，解 P955）", () => {
-    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows([0, "夜市开档"], [-2, "稿子发出来了"])))).toBe(
-      plain + " 有 2 件约好的事已经到期，还没来。",
-    );
-    // 混着一条将来的：将来那条照常列，过期的只报数
+  it("到期未处理（day ≤ 今天、又没弹）⇒ 单独一句：报条数 + 点名前两条（批 MB24′ 解 P955；批 MB25′ 解 P969）", () => {
+    const line = dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows([0, "夜市开档"], [-2, "稿子发出来了"])));
+    // 老口径留着：条数那句一个字没改（批 MB25′ 只是把名字接在冒号后面）
+    expect(line).toContain("有 2 件约好的事已经到期，还没来");
+    // 批 MB25′（解 P969）：两条都点名；谁先说按 day 升序（最久没来的排最前）
+    expect(line).toBe(plain + " 有 2 件约好的事已经到期，还没来：稿子发出来了、夜市开档。");
+    // 混着一条将来的：将来那条照常列；过期的只有 1 条 ⇒ 老句逐字不变（不点名、不写「等」）
     expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows([0, "夜市开档"], [4, "香料账来了"])))).toBe(
       plain + " 约好的账：4 天后（1 月 5 日）· 香料账来了。 有 1 件约好的事已经到期，还没来。",
     );
@@ -378,11 +380,12 @@ describe("dayNoteOf：约好的账（批 MB23′，解 P933）", () => {
     ).toBe(plain + " 约好的账：后天（3 月 2 日）· 夜市开档。");
   });
 
-  it("跨年也按绝对日算（12 月 30 日约在 5 天后 ⇒ 1 月 5 日）", () => {
+  it("跨年也按绝对日算，并写出年份（12 月 30 日约在 5 天后 ⇒ 2 年 1 月 5 日；批 MB25′ 解 P970）", () => {
     // month 11 = 12 月；dayIndex(11,30)=359；+5 = 364 ⇒ 12 % 12 = 0 ⇒ 1 月；364%30+1=5
-    expect(
-      dayNoteOf(rec({ month: 11, day: 30, served: 40, lost: 10 }), 6.25, null, null, wait(rows([364, "夜市开档"]))),
-    ).toBe(plain + " 约好的账：5 天后（1 月 5 日）· 夜市开档。");
+    // 年份：floor(364 / 360) = 1 ≠ floor(359 / 360) = 0 ⇒ 写「年序号 + 1」= 2 年（与抬头「第 N 年」同源）
+    const line = dayNoteOf(rec({ month: 11, day: 30, served: 40, lost: 10 }), 6.25, null, null, wait(rows([364, "夜市开档"])));
+    expect(line).toContain("5 天后");
+    expect(line).toBe(plain + " 约好的账：5 天后（2 年 1 月 5 日）· 夜市开档。");
   });
 
   it("bookHintOf：从 state.events.queue 取标题；未知 id 退回 note", () => {
