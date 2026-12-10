@@ -1,0 +1,170 @@
+{
+  "rows": [
+    {
+      "group": "A",
+      "name": "a_four_ratio_defs",
+      "ok": true,
+      "note": "四处比例式：4 处（:root / 竖屏 / 横屏 / 屏幕坐标层）"
+    },
+    {
+      "group": "A",
+      "name": "a_ratio_is_34_22",
+      "ok": true,
+      "note": "比值 ['1.5455', '1.5455', '1.5455', '1.5455'] vs 34/22=1.5455"
+    },
+    {
+      "group": "A",
+      "name": "a_no_literal_t5",
+      "ok": true,
+      "note": "全文没有 `--t-5: <数字>px`"
+    },
+    {
+      "group": "A",
+      "name": "a_scorebig_use",
+      "ok": true,
+      "note": "唯一用点 `.scorebig b` 用 var(--t-5)（1 处）"
+    },
+    {
+      "group": "B",
+      "name": "b_mb25_tests",
+      "ok": true,
+      "note": "tools/mb25.test.ts 5 passed（rc=0）"
+    },
+    {
+      "group": "C",
+      "name": "c_ratio_375x667",
+      "ok": true,
+      "note": "t5/t4 = 1.5455（t-5 落屏 22.13 / t-4 落屏 14.32）"
+    },
+    {
+      "group": "C",
+      "name": "c_ratio_320x640",
+      "ok": true,
+      "note": "t5/t4 = 1.5455（t-5 落屏 18.89 / t-4 落屏 12.22）"
+    },
+    {
+      "group": "C",
+      "name": "c_ratio_667x375",
+      "ok": true,
+      "note": "t5/t4 = 1.5455（t-5 落屏 34 / t-4 落屏 22）"
+    },
+    {
+      "group": "C",
+      "name": "c_ratio_1024x768",
+      "ok": true,
+      "note": "t5/t4 = 1.5455（t-5 落屏 34 / t-4 落屏 22）"
+    },
+    {
+      "group": "C",
+      "name": "c_ratio_1440x900",
+      "ok": true,
+      "note": "t5/t4 = 1.5455（t-5 落屏 39.85 / t-4 落屏 25.78）"
+    },
+    {
+      "group": "C",
+      "name": "c_667_legible",
+      "ok": true,
+      "note": "667×375 的 t-5 落屏 34（改前 18.33）"
+    },
+    {
+      "group": "C",
+      "name": "c_portrait_same",
+      "ok": true,
+      "note": "竖屏两档逐位不变：22.13 / 18.89"
+    },
+    {
+      "group": "C",
+      "name": "c_scorebig_matches_token",
+      "ok": true,
+      "note": "667×375 上 .scorebig b 实测 34，与 token 落屏一致"
+    },
+    {
+      "group": "D",
+      "name": "d_literal_regresses",
+      "ok": true,
+      "note": "把 --t-5 注回字面 34px ⇒ 667×375 比值 0.6439（< 1 就是「大数字比正文还小」）"
+    },
+    {
+      "group": "E",
+      "name": "e_econ_untouched",
+      "ok": true,
+      "note": "经济面零改动：SPAWN_BOOST_CAP 1.25 / MARKET_CAP 0.35 / MARKET_CHANCE 0.34 / QUEUE_MAX 8 / queueMaxOf 未动"
+    },
+    {
+      "group": "F",
+      "name": "f_no_pageerror",
+      "ok": true,
+      "note": "pageerror 0 条"
+    }
+  ],
+  "runtime": {
+    "375x667": {
+      "stage": "portrait",
+      "scale": 0.651,
+      "t4": 22,
+      "t5": 34,
+      "t4screen": 14.32,
+      "t5screen": 22.13,
+      "ratio": 1.5455,
+      "scorebig": 22.13,
+      "phase": "open"
+    },
+    "320x640": {
+      "stage": "portrait",
+      "scale": 0.5556,
+      "t4": 22,
+      "t5": 34,
+      "t4screen": 12.22,
+      "t5screen": 18.89,
+      "ratio": 1.5455,
+      "scorebig": 18.89,
+      "phase": "open"
+    },
+    "667x375": {
+      "stage": "landscape",
+      "scale": 0.4167,
+      "t4": 52.8,
+      "t5": 81.6,
+      "t4screen": 22,
+      "t5screen": 34,
+      "ratio": 1.5455,
+      "scorebig": 34,
+      "phase": "open"
+    },
+    "1024x768": {
+      "stage": "landscape",
+      "scale": 1,
+      "t4": 22,
+      "t5": 34,
+      "t4screen": 22,
+      "t5screen": 34,
+      "ratio": 1.5455,
+      "scorebig": 34,
+      "phase": "open"
+    },
+    "1440x900": {
+      "stage": "landscape",
+      "scale": 1.1719,
+      "t4": 22,
+      "t5": 34,
+      "t4screen": 25.78,
+      "t5screen": 39.85,
+      "ratio": 1.5455,
+      "scorebig": 39.85,
+      "phase": "open"
+    }
+  },
+  "disc": {
+    "stage": "landscape",
+    "scale": 0.4167,
+    "t4": 52.8,
+    "t5": 34,
+    "t4screen": 22,
+    "t5screen": 14.17,
+    "ratio": 0.6439,
+    "scorebig": 14.17,
+    "phase": "open"
+  },
+  "ok": 16,
+  "total": 16
+}

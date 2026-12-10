@@ -159,7 +159,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "18600|4350|52575|41925|1024",
+   "sig": "18600|4425|52575|41925|1024",
    "selector": ".scorebig"
   },
   {
@@ -239,7 +239,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "29063|6563|94149|21972|900",
+   "sig": "29063|5508|94149|21972|900",
    "selector": ".scorebig"
   }
  ],

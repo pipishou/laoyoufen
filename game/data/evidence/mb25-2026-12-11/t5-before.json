@@ -1,0 +1,57 @@
+{
+  "375x667": {
+    "stage": "portrait",
+    "scale": 0.651,
+    "t4": 22,
+    "t5": 34,
+    "scorebigStage": 34,
+    "t4_screen": 14.32,
+    "t5_screen": 22.13,
+    "ratio": 1.55,
+    "scorebig_screen": 22.13
+  },
+  "320x640": {
+    "stage": "portrait",
+    "scale": 0.5556,
+    "t4": 22,
+    "t5": 34,
+    "scorebigStage": 34,
+    "t4_screen": 12.22,
+    "t5_screen": 18.89,
+    "ratio": 1.55,
+    "scorebig_screen": 18.89
+  },
+  "667x375": {
+    "stage": "landscape",
+    "scale": 0.4167,
+    "t4": 52.8,
+    "t5": 44,
+    "scorebigStage": 44,
+    "t4_screen": 22.0,
+    "t5_screen": 18.33,
+    "ratio": 0.83,
+    "scorebig_screen": 18.33
+  },
+  "1024x768": {
+    "stage": "landscape",
+    "scale": 1,
+    "t4": 22,
+    "t5": 44,
+    "scorebigStage": 44,
+    "t4_screen": 22,
+    "t5_screen": 44,
+    "ratio": 2.0,
+    "scorebig_screen": 44
+  },
+  "1440x900": {
+    "stage": "landscape",
+    "scale": 1.1719,
+    "t4": 22,
+    "t5": 44,
+    "scorebigStage": 44,
+    "t4_screen": 25.78,
+    "t5_screen": 51.56,
+    "ratio": 2.0,
+    "scorebig_screen": 51.56
+  }
+}

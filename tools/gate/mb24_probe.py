@@ -120,8 +120,12 @@ def main() -> int:
     land = type_css[type_css.find('html[data-stage="landscape"]'):]
     caps = dict(re.findall(r"(--t-[0-4]): min\((\d+)px, max\(", land))
     add("A", "a_landscape_tokens",
-        len(caps) == 5 and all(int(v) >= 40 for v in caps.values()) and "--t-5: 44px" in land,
-        "横屏六档上限 %s" % (caps,))
+        # 批 MB25′（P976）：t-5 不再是拍出来的 44px，改成跟 --t-4 按 34/22 的比导出；
+        # 这里守两条：上限那五档还在，且横屏块里的 t-5 必须是比例式、不许再出现字面 px。
+        len(caps) == 5 and all(int(v) >= 40 for v in caps.values())
+        and "--t-5: calc(var(--t-4) * 1.5455);" in land
+        and "--t-5: 44px" not in type_css,
+        "横屏六档上限 %s；t-5 由 t-4 导出" % (caps,))
     add("A", "a_desktop_untouched",
         "--t-0: min(20px, max(13.5px, calc(13.5px * var(--stage-inv, 1))));" in type_css
         and "--t-0: calc(14px * var(--stage-inv, 1.5361));" in type_css,

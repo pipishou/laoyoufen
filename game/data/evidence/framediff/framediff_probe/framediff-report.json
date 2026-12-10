@@ -92,9 +92,14 @@
     1048,
     21326
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": 150629,
+   "total": 150629,
+   "bbox": [
+    240,
+    253,
+    898,
+    495
+   ]
   },
   "closing/375x667.png": {
    "size_mismatch": false,
@@ -324,11 +329,11 @@
    "size_mismatch": false,
    "now": [
     187,
-    44
+    45
    ],
    "baseline": [
     187,
-    44
+    45
    ],
    "outside": 0,
    "total": 0,
@@ -338,11 +343,11 @@
    "size_mismatch": false,
    "now": [
     292,
-    67
+    56
    ],
    "baseline": [
     292,
-    67
+    56
    ],
    "outside": 0,
    "total": 0,
@@ -511,7 +516,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18600|4350|52575|41925|1024",
+    "sig": "18600|4425|52575|41925|1024",
     "selector": ".scorebig"
    },
    {
@@ -591,22 +596,24 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "29063|6563|94149|21972|900",
+    "sig": "29063|5508|94149|21972|900",
     "selector": ".scorebig"
    }
   ],
   "unstable": []
  },
  "allow_unstable": 0,
- "failed": [],
+ "failed": [
+  "shop/1440x900.png"
+ ],
  "build": {
   "missing": false,
-  "asset": "assets/index-BoYTbAXp.js",
+  "asset": "assets/index-BC1luo-P.js",
   "sha256": "21b8c3950f8fc4b5e506e78f8d40b441334868f88c503f58f7c68025c8fc4849",
   "bytes": 1843085,
-  "built_at": "2026-12-10T11:45:35",
+  "built_at": "2026-12-10T21:40:49",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "74b1e67",
+  "head": "047420f",
   "derived": true
  },
  "states_redness": {
@@ -617,8 +624,8 @@
   },
   "shop": {
    "viewports": 3,
-   "fully_red": 0,
-   "red": 0
+   "fully_red": 1,
+   "red": 1
   },
   "closing": {
    "viewports": 3,

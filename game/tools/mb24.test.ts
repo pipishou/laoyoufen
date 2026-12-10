@@ -26,7 +26,11 @@ describe("P950 横屏字号按落屏反算", () => {
       expect(block.includes(name + ":"), name + " 要重设").toBe(true);
     }
     expect(block).toContain("--t-0: min(44px, max(13.5px");
-    expect(block).toContain("--t-5: 44px");
+    // 批 MB25′（P976）：t-5 不再拍 44px，改成由 t-4 按 34/22 的比导出；
+    // 强度不降 —— 还要求「横屏块里必须是比例式」且「全文不许再有字面 44px/34px」。
+    expect(block).toContain("--t-5: calc(var(--t-4) * 1.5455);");
+    expect(type).not.toContain("--t-5: 44px");
+    expect(type).not.toContain("--t-5: 34px");
   });
 
   it("每条都用 `--stage-inv` 反算，不再只给舞台 px", () => {
