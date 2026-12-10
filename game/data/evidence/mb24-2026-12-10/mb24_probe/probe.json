@@ -1,0 +1,116 @@
+{
+ "url": "http://localhost:4346/",
+ "total": 17,
+ "passed": 17,
+ "checks": [
+  {
+   "group": "A",
+   "name": "a_landscape_tokens",
+   "ok": true,
+   "note": "横屏六档上限 {'--t-0': '44', '--t-1': '48', '--t-2': '54', '--t-3': '60', '--t-4': '66'}"
+  },
+  {
+   "group": "A",
+   "name": "a_desktop_untouched",
+   "ok": true,
+   "note": "基础档与桌面覆盖档都还在"
+  },
+  {
+   "group": "A",
+   "name": "a_right_reserve",
+   "ok": true,
+   "note": "让位量由变量推导，字面量 0 处"
+  },
+  {
+   "group": "A",
+   "name": "a_dock_three_state",
+   "ok": true,
+   "note": "三态存储 + 420 阈值 + 只在「没设过」时用默认值"
+  },
+  {
+   "group": "A",
+   "name": "a_collapsed_rules",
+   "ok": true,
+   "note": "提示只在收起时出现 · 页签收进展开态 · 初次进入就画上"
+  },
+  {
+   "group": "B",
+   "name": "b_mb24_tests",
+   "ok": true,
+   "note": "10 passed · rc=0"
+  },
+  {
+   "group": "C",
+   "name": "c_t0_667",
+   "ok": true,
+   "note": "t-0 落屏 13.50（改前 6.69）· 舞台 inv 2.4000"
+  },
+  {
+   "group": "C",
+   "name": "c_dock_collapsed",
+   "ok": true,
+   "note": "底栏 55 · 收起=True · 提示可见=True（改前 118）"
+  },
+  {
+   "group": "C",
+   "name": "c_tabs_hidden",
+   "ok": true,
+   "note": "收起态可见页签 0 枚"
+  },
+  {
+   "group": "C",
+   "name": "c_reserve_computed",
+   "ok": true,
+   "note": "--right-reserve 原文 calc(56px + 14px) ⇒ #right maxH calc(100% - 70px) · 高 290.9"
+  },
+  {
+   "group": "C",
+   "name": "c_expand_restores",
+   "ok": true,
+   "note": "展开后底栏 118 · 页签 6 枚 · collapsed=False"
+  },
+  {
+   "group": "D",
+   "name": "d_cap_back_breaks",
+   "ok": true,
+   "note": "注回 `min(20px,…)` ⇒ t-0 落屏 8.33（判据要的是 ≥13.4；改前实测 6.69）"
+  },
+  {
+   "group": "D",
+   "name": "d_dock_class_drives",
+   "ok": true,
+   "note": "展开 118 → 手动加类后 55（收起是 CSS 的事）"
+  },
+  {
+   "group": "D",
+   "name": "d_reserve_used",
+   "ok": true,
+   "note": "让位放大到 120px ⇒ #right 高 216.8（70px 时 233.6）"
+  },
+  {
+   "group": "C",
+   "name": "c_desktop_untouched",
+   "ok": true,
+   "note": "1440×900 t-0 落屏 15.82（改前 15.82）· 底栏 None"
+  },
+  {
+   "group": "F",
+   "name": "f_no_pageerror",
+   "ok": true,
+   "note": "页面错 0 条"
+  },
+  {
+   "group": "E",
+   "name": "e_econ_untouched",
+   "ok": true,
+   "note": "queueMax 12 · patienceScale 1.5 · MARKET_CHANCE 0.34 · MARKET_CAP 0.35"
+  }
+ ],
+ "econ": {
+  "queueMax": "12",
+  "patienceScale": "1.5",
+  "MARKET_CHANCE": "0.34",
+  "MARKET_CAP": "0.35"
+ },
+ "pageerrors": []
+}

@@ -283,7 +283,44 @@ body {
   /* ---------- 收起按钮（P567）---------- */
   /* 它由 phoneDock.ts 自己造（在 #stage 里没有原位置，不需要「搬回去」），
      永远排在状态行最前，收起之后它是留白里唯一还看得见的东西。 */
-  #phone-dock .pd-toggle {
+  /* 批 MB24′（解 P962）：收起之后底栏只剩状态行 —— 玩家要能看出来「这里还能展开」。
+   文案由 `phoneDock.ts` 造（`.pd-collapsed-note`），只在 `body.dock-collapsed` 时出现；
+   这里只管显隐与字号（跟着 `--t-0` 走，横屏抬过字号之后它也一起变大）。 */
+#phone-dock .pd-collapsed-note {
+  display: none;
+  font-size: var(--t-0);
+  color: var(--ink2);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+body.dock-collapsed #phone-dock .pd-collapsed-note {
+  display: inline;
+}
+
+/* 收起 = 只留「≡ + 状态 + 一句提示」：面板页签与设置/音乐收进展开态。
+   这样 667×375 的底栏从 118 掉到 52 上下，舞台才有高度可分（批 MB24′ / P962）。 */
+body.dock-collapsed #phone-dock .pd-status > .prefsbtn,
+body.dock-collapsed #phone-dock .pd-status > .audio,
+body.dock-collapsed #phone-dock .pd-status > .btn {
+  display: none;
+}
+
+body.dock-collapsed #phone-dock .pd-status {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* 营业状态那行字在收起态会被挤成三行（实测 95 高），改单行截断 */
+body.dock-collapsed #phone-dock .pd-status > .pill {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#phone-dock .pd-toggle {
   flex: 0 0 auto;
   min-height: var(--tap-floor, 44px);
   min-width: var(--tap-floor, 44px);
@@ -862,8 +899,16 @@ html[data-stage="portrait"] #float .t2 {
    （44 屏幕像素 ÷ 0.4 倍），竖着排就顶出 768 高的舞台 —— 实测 667×375 上
    `#right` 高 977 舞台像素，第二三枚按钮落在舞台外、被底栏盖住点不到。
    所以横屏给 `#right` 一个跟着舞台走的上限，让它自己滚，而不是溢出到看不见。 */
+html[data-stage="landscape"] {
+  /* 批 MB24′（解 P961）：这 70 原来是按 768 舞台高目测出来的一个数。
+     它现在的含义是「**舞台顶部要给顶栏让出来的高度**」，所以给它一个名字：
+     顶栏 56（批 BR′ 的 `--pd-y-right` 系列里顶栏就是 56）+ 两侧各 7 的余量。
+     判据 `mb24.test.ts` 会钉住「这一档不许再出现 `- 70px` 字面量」。 */
+  --right-reserve: calc(56px + 14px);
+}
+
 html[data-stage="landscape"] #right {
-  max-height: calc(100% - 70px);
+  max-height: calc(100% - var(--right-reserve));
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;

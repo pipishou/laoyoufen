@@ -31,7 +31,9 @@ describe("P921 · 底栏地板不许吃 --tap-floor", () => {
     const at = RESP.indexOf('html[data-stage="landscape"] #right {');
     expect(at).toBeGreaterThan(-1);
     const block = RESP.slice(at, at + 400);
-    expect(block).toContain("max-height: calc(100% - 70px);");
+    // 批 MB24′（P961）把它换成了变量：值仍是 70（顶栏 56 + 两侧各 7），这里钉「数值 + 来源」
+    expect(block).toContain("max-height: calc(100% - var(--right-reserve));");
+    expect(RESP).toContain("--right-reserve: calc(56px + 14px);");
     expect(block).toContain("overflow-y: auto;");
   });
 

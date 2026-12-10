@@ -136,20 +136,41 @@ const DOCK_ID = "phone-dock";
  */
 const COLLAPSED_KEY = "laoyoufen:dock-collapsed";
 
-/** 读偏好。`localStorage` 在隐私模式/被禁时会抛，读不到就当没设置过。 */
-function readCollapsed(): boolean {
+/**
+ * 第一次进游戏、又是 `strip` 形态、视口还矮的时候，底栏**默认收起**（批 MB24′ / P962）。
+ *
+ * 为什么要有默认值：667×375 上底栏展开占 118 高（占视口 31%），而它收起来只剩状态行。
+ * 玩家想看操作栏，按一下那个 ▾ 就行（收起态有文案提示「操作栏已收起」）。
+ * 阈值 420 是「两行底栏放得下、舞台还剩得下动作区」的分界：375 / 390 都 < 420，
+ * 667 高（竖屏）不是 strip 形态，走不到这里。
+ */
+function autoCollapsedFor(mode: string, vh: number): boolean {
+  return mode === "strip" && vh < 420;
+}
+
+/**
+ * 读偏好。`localStorage` 在隐私模式/被禁时会抛，读不到就当没设置过。
+ *
+ * 批 MB24′（解 P962）：返回值多了第三种 —— **`null` = 从没设过**。
+ * 原来「明确展开」与「没设过」都是 `false`，于是「小横屏默认收起」这个默认值
+ * 永远没机会生效（玩家一按展开就被记成 `false`，与没设过无法区分）。
+ * 现在展开写 `"0"`、收起写 `"1"`、没设过读成 `null`，默认值只在 `null` 时参与。
+ */
+function readCollapsed(): boolean | null {
   try {
-    return window.localStorage.getItem(COLLAPSED_KEY) === "1";
+    const raw = window.localStorage.getItem(COLLAPSED_KEY);
+    if (raw === "1") return true;
+    if (raw === "0") return false;
+    return null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-/** 写偏好。写失败无所谓（下次进游戏回到默认展开），不要把异常抛给调用方。 */
+/** 写偏好。写失败无所谓（下次进游戏回到默认），不要把异常抛给调用方。 */
 function writeCollapsed(on: boolean): void {
   try {
-    if (on) window.localStorage.setItem(COLLAPSED_KEY, "1");
-    else window.localStorage.removeItem(COLLAPSED_KEY);
+    window.localStorage.setItem(COLLAPSED_KEY, on ? "1" : "0");
   } catch {
     /* 隐私模式下写不进去，忽略 */
   }
@@ -221,6 +242,12 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
   toggle.setAttribute("aria-expanded", "true");
   toggle.innerHTML = CHEVRON_SVG;
 
+  // 收起态的唯一线索（批 MB24′ / P962）：只剩一个箭头图标时，玩家不知道「这里还能展开」。
+  // 它跟着状态行一起留在底栏里，展开时由 CSS 的 `body.dock-collapsed` 规则藏起来。
+  const collapsedNote = document.createElement("span");
+  collapsedNote.className = "pd-collapsed-note";
+  collapsedNote.textContent = "操作栏已收起";
+
   const groups = ROWS.map((name) => {
     const nodes = parts.rows[name];
     return { name, nodes, origin: remember(nodes) };
@@ -228,7 +255,9 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
 
   const mqCoarse = window.matchMedia("(pointer: coarse)");
   let current: DockMode = "off";
-  let collapsed = readCollapsed();
+  /** `null` = 玩家没表过态，此时才让 `autoCollapsedFor` 决定 */
+  const stored = readCollapsed();
+  let collapsed = stored === true;
 
   const putBack = (): void => {
     // 逆序插回：`next` 是移动前记下的下一个兄弟，正序插会让后面的插到前面去
@@ -246,6 +275,7 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
     for (const name of ROWS) rows[name].replaceChildren();
     // 收起按钮永远在状态行最前（收起之后它是唯一还看得见的那一行里的东西）
     rows["pd-status"].appendChild(toggle);
+    rows["pd-status"].appendChild(collapsedNote);
     for (const g of groups) {
       const target = rows[map[g.name]];
       for (const node of g.nodes) target.appendChild(node);
@@ -283,6 +313,8 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
       vh: window.innerHeight,
     });
     if (mode === current) return;
+    // 没表过态时，形态/视口决定默认值（批 MB24′ / P962）
+    if (stored === null) collapsed = autoCollapsedFor(mode, window.innerHeight);
     // 先放回原位再换形态：docked ↔ strip 之间节点要换行，
     // 但 origin 永远是最初那一份，回位不依赖上一次搬成什么样。
     if (current !== "off") putBack();
@@ -320,6 +352,8 @@ export function mountPhoneDock(parts: PhoneDockParts): PhoneDock {
   }
 
   sync();
+  // 初次进入就把 aria / is-collapsed 画上：sync 只切 body 的类（批 MB24′ / P962）
+  applyCollapsed();
   // Safari 14 之前只有 addListener；两个都挂上，重复触发由 sync 的幂等挡掉
   if (typeof mqCoarse.addEventListener === "function") mqCoarse.addEventListener("change", sync);
   else
