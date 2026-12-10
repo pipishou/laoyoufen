@@ -106,14 +106,9 @@
     275,
     565
    ],
-   "outside": 9011,
-   "total": 9011,
-   "bbox": [
-    3,
-    13,
-    273,
-    560
-   ]
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "closing/768x1024.png": {
    "size_mismatch": false,
@@ -125,14 +120,9 @@
     316,
     516
    ],
-   "outside": 7653,
-   "total": 7653,
-   "bbox": [
-    2,
-    14,
-    314,
-    510
-   ]
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "closing/1440x900.png": {
    "size_mismatch": false,
@@ -144,40 +134,37 @@
     494,
     618
    ],
-   "outside": 1280,
-   "total": 1280,
-   "bbox": [
-    4,
-    65,
-    490,
-    607
-   ]
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "closing-wait/375x667.png": {
-   "size_mismatch": true,
+   "size_mismatch": false,
    "now": [
     275,
     657
    ],
    "baseline": [
     275,
-    691
+    657
    ],
-   "outside": -1,
-   "total": -1
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "closing-wait/768x1024.png": {
-   "size_mismatch": true,
+   "size_mismatch": false,
    "now": [
     316,
     564
    ],
    "baseline": [
     316,
-    590
+    564
    ],
-   "outside": -1,
-   "total": -1
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "closing-wait/1440x900.png": {
    "size_mismatch": false,
@@ -189,14 +176,9 @@
     494,
     704
    ],
-   "outside": 794,
-   "total": 794,
-   "bbox": [
-    4,
-    64,
-    474,
-    693
-   ]
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "closing-queue/375x667.png": {
    "size_mismatch": false,
@@ -208,14 +190,9 @@
     275,
     615
    ],
-   "outside": 7244,
-   "total": 7244,
-   "bbox": [
-    3,
-    13,
-    273,
-    610
-   ]
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "closing-queue/768x1024.png": {
    "size_mismatch": false,
@@ -227,14 +204,9 @@
     316,
     564
    ],
-   "outside": 10127,
-   "total": 10127,
-   "bbox": [
-    2,
-    14,
-    314,
-    558
-   ]
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "closing-queue/1440x900.png": {
    "size_mismatch": false,
@@ -246,14 +218,9 @@
     494,
     646
    ],
-   "outside": 1720,
-   "total": 1720,
-   "bbox": [
-    4,
-    65,
-    490,
-    635
-   ]
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "recipe/375x667.png": {
    "size_mismatch": false,
@@ -631,25 +598,15 @@
   "unstable": []
  },
  "allow_unstable": 0,
- "failed": [
-  "closing/375x667.png",
-  "closing/768x1024.png",
-  "closing/1440x900.png",
-  "closing-wait/375x667.png",
-  "closing-wait/768x1024.png",
-  "closing-wait/1440x900.png",
-  "closing-queue/375x667.png",
-  "closing-queue/768x1024.png",
-  "closing-queue/1440x900.png"
- ],
+ "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-CLQ39GLc.js",
-  "sha256": "c93cfc7e2fb62ae3b59b7c332608606971bfb58841ab44c0b9fde4a3f102b2e7",
-  "bytes": 1844046,
-  "built_at": "2026-12-10T22:54:06",
+  "asset": "assets/index-Wm-aRB0q.js",
+  "sha256": "4d73f7e49b51e3658591f35bb4f0e56a33cac7fa85d3ad1f453d9e2a210699a6",
+  "bytes": 1846700,
+  "built_at": "2026-12-10T22:57:51",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "57de0a4",
+  "head": "5df3167",
   "derived": true
  },
  "states_redness": {
@@ -665,18 +622,18 @@
   },
   "closing": {
    "viewports": 3,
-   "fully_red": 3,
-   "red": 3
+   "fully_red": 0,
+   "red": 0
   },
   "closing-wait": {
    "viewports": 3,
-   "fully_red": 3,
-   "red": 3
+   "fully_red": 0,
+   "red": 0
   },
   "closing-queue": {
    "viewports": 3,
-   "fully_red": 3,
-   "red": 3
+   "fully_red": 0,
+   "red": 0
   },
   "recipe": {
    "viewports": 3,

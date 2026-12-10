@@ -42,9 +42,19 @@ describe("触屏热区（P751 / P752）", () => {
     // 窄屏是 `@media (max-width:520px)` 里第二条 `.guide .gbtn`
     const all = [...GUIDE.matchAll(/\.guide \.gbtn\{([^}]*)\}/g)].map((m) => m[1] ?? "");
     expect(all.length).toBeGreaterThanOrEqual(2);
+    // 矮屏档那条只改宽度（min-width:0 / flex:1 1 0），不写 min-height —— 没写就是继承，
+    // 不是压小；只要写了 min-height 就必须是 TAP。
+    const withHeight = all.filter((body) => /min-height\s*:/.test(body));
+    expect(withHeight.length, "至少一条规则要把高度钉成 TAP").toBeGreaterThanOrEqual(1);
+    for (const body of withHeight) {
+      // 两种等价写法：直接算 `calc(44px * var(--stage-inv))`，或吃全局地板 `var(--tap-min)`
+      const ok = TAP.test(body) || /max\(44px,\s*var\(--tap-min/.test(body);
+      expect(ok, `min-height 必须是 44 真实像素的地板写法，实得：${body.trim()}`).toBe(true);
+    }
     for (const body of all) {
-      expect(body).toMatch(TAP);
       expect(body).not.toMatch(/min-height:\s*34px/);
+      // 任何规则都不许写死 44px 字面（舞台缩放下会变小）
+      expect(body).not.toMatch(/min-height:\s*44px/);
     }
   });
 

@@ -45,6 +45,19 @@ describe("引导卡三键（P755）", () => {
     expect(blocks.length, "guide.css 里应当有 .gfoot 规则（含窄屏那条）").toBeGreaterThan(0);
     const wraps = blocks.filter((body) => /flex-wrap\s*:\s*wrap/.test(body));
     expect(wraps.length, "至少要有一条 .gfoot{flex-wrap: wrap}").toBeGreaterThan(0);
-    expect(/\.gfoot[^{]*\{[^}]*flex-wrap\s*:\s*nowrap/.test(css), "不许把 .gfoot 写死成 nowrap").toBe(false);
+    // 矮屏档（667×300 这类放不下的视口）把三键摊成一行，那里必须是 nowrap；
+    // 出了那个 @media 块，`.gfoot` 一律不许 nowrap。
+    const shortRe = /@media\s*\(max-height:\s*340px\)\s*\{([\s\S]*?)\n\}/;
+    const shortMatch = css.match(shortRe);
+    expect(shortMatch, "矮屏档 @media (max-height: 340px) 应当还在").not.toBeNull();
+    expect(
+      /\.gfoot[^{]*\{[^}]*flex-wrap\s*:\s*nowrap/.test(shortMatch ? shortMatch[1] : ""),
+      "矮屏档里三键要摊成一行（nowrap）",
+    ).toBe(true);
+    const rest = css.replace(shortRe, "");
+    expect(
+      /\.gfoot[^{]*\{[^}]*flex-wrap\s*:\s*nowrap/.test(rest),
+      "矮屏档之外不许把 .gfoot 写死成 nowrap",
+    ).toBe(false);
   });
 });

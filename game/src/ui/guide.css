@@ -196,3 +196,13 @@ html[data-stage="landscape"] .guide .gfoot {
   min-width:var(--tap-min, 44px);
   min-height:max(44px, var(--tap-min, 44px));
 }
+
+/* 矮屏（≤340 px 高，例如 667×300 这种压测姿态）：正文收起，卡片只留标题 + 三枚按钮。
+   否则 .gbtn 的 44 屏幕 px 地板会把按钮挤出卡片，玩家看得见、点不到
+   （批 MB25′ 实测 2/3 落在 CANVAS 与 #bottombar 之上）。 */
+@media (max-height: 340px) {
+  .guide .gbody { display: none; }
+  .guide { max-height: calc(100% - 12px); }
+  .guide .gfoot { margin-top: 0; flex-wrap: nowrap; gap: 6px; }
+  .guide .gbtn { min-width: 0; flex: 1 1 0; }
+}

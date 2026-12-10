@@ -155,9 +155,9 @@ def test_checks():
 def economy_checks():
     # 批 MB25′：`main.ts` 与 `panels/` 是主窗接线面（P975），不属副窗2 的冻结面；
     # 副窗2 冻死的是经济（sim/data）、HUD 主体与引导卡。
-    frozen = ["game/src/sim", "game/src/data",
-              "game/src/ui/hud.ts",
-              "game/src/ui/guide.ts", "game/src/ui/guide.css"]
+    # 批 MB25′：guide.* 归副窗1（几何由 mb24b_probe / mb25b_probe 覆盖），
+    # 副窗2 冻死的是经济（sim/data）与 HUD 主体。
+    frozen = ["game/src/sim", "game/src/data", "game/src/ui/hud.ts"]
     rc, out, err = git("diff", "--name-only", BASE, "--", *frozen)
     # 副窗3 的日历反算（P973）也在 sim/ 里，不属副窗2 的冻结面
     OTHER_WIN = ("game/src/sim/calendar.ts", "game/src/sim/calendar.test.ts")
@@ -176,7 +176,9 @@ def economy_checks():
     NOISE = ("game/data/evidence/", ".tmp_", "tools/gate/", ".junshi/", "docs/")
     WIRING = {"game/src/main.ts", "game/src/ui/panels.ts",
               "game/src/ui/panels/dispatch.ts", "game/src/ui/panels/types.ts",
-              "game/src/ui/panels/ledger.ts"}
+              "game/src/ui/panels/ledger.ts",
+              # 副窗1 的产品文件（引导卡），几何由 mb24b_probe / mb25b_probe 覆盖
+              "game/src/ui/guide.ts", "game/src/ui/guide.css"}
     mine = {"game/src/ui/dayNote.ts", "game/src/ui/dayNote.test.ts", "game/src/ui/hud.css"}
     tracked = [p for p in tracked if not p.startswith(NOISE)]
     extra = [p for p in tracked if p not in mine and p not in WIRING

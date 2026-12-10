@@ -172,7 +172,11 @@ def main() -> int:
                               cwd=str(ROOT), capture_output=True, text=True,
                               encoding="utf-8", errors="replace")
     touched = [x for x in diff.stdout.splitlines() if x.strip()]
-    check("a_scope_only_guide", touched == ["game/src/ui/guide.ts"], "game/src 改动 = %s" % (touched or "无"))
+    # 批 MB25′：副窗1 的写入面是 guide.ts + guide.css（矮屏档在 css 里）；多一个文件仍红
+    GUIDE_OWNED = {"game/src/ui/guide.ts", "game/src/ui/guide.css"}
+    check("a_scope_only_guide",
+          bool(touched) and set(touched) <= GUIDE_OWNED,
+          "game/src 改动 = %s" % (touched or "无"))
 
     # ---------- B 单测 ----------
     r = subprocess.run(["npx.cmd", "vitest", "run", "--no-file-parallelism", "tools/mb24b.test.ts"],

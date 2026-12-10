@@ -32,7 +32,7 @@
     "a_css_head_foot_fixed": "头与脚仍是 flex: 0 0 auto（不跟着滚）",
     "a_css_hunks_in_range": "hud.css 改动 hunk：1863–1872",
     "b_tests_pass": "Tests  61 passed (61)",
-    "c_frozen_untouched": "冻结面零差异；被改的已跟踪文件：game/src/main.ts | game/src/ui/panels.ts | game/src/ui/panels/dispatch.ts | game/src/ui/panels/types.ts | game/tools/mb24c.test.ts | game/tools/mb25.test.ts",
+    "c_frozen_untouched": "冻结面零差异；被改的已跟踪文件：game/src/ui/guide.css | game/tools/tap-and-hints.test.ts | game/tools/tap-target.test.ts",
     "d_three_overdue_named": "三条过期：「老同学又来了、稿子发出来了，等 1 件」",
     "d_one_overdue_verbatim": "一条过期：老句逐字、不点名、不写「等」",
     "d_cross_year_has_year": "跨年：「 位站在门口没进来。 约好的账：5 天后（2 年 1 月 5 日）· 夜市开档。」",

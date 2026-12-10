@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:56:56",
+ "at": "2026-12-10T23:04:57",
  "url": "http://localhost:4346/",
  "states": {
   "setup": {
@@ -14,18 +14,18 @@
   },
   "closing": {
    "viewports": 3,
-   "fully_red": 3,
-   "red": 3
+   "fully_red": 0,
+   "red": 0
   },
   "closing-wait": {
    "viewports": 3,
-   "fully_red": 3,
-   "red": 3
+   "fully_red": 0,
+   "red": 0
   },
   "closing-queue": {
    "viewports": 3,
-   "fully_red": 3,
-   "red": 3
+   "fully_red": 0,
+   "red": 0
   },
   "recipe": {
    "viewports": 3,

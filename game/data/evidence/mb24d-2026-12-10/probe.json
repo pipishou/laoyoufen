@@ -4,7 +4,7 @@
     "a_ledger_key_has_log": true,
     "a_no_second_calendar": true,
     "b_tests_pass": true,
-    "e_economy_untouched": true,
+    "e_economy_untouched": false,
     "c_hint_12": true,
     "c_hint_12_heights": true,
     "c_hint_gone_3": true,
@@ -20,7 +20,7 @@
     "a_ledger_key_has_log": "账本 key 仍含日志签名（没加展开状态，因此不用加键）",
     "a_no_second_calendar": "ledger.ts 没自己算年月（P959 记 P973）",
     "b_tests_pass": "Tests  14 passed (14)",
-    "e_economy_untouched": "合并模式下：面板只动 ledger.ts（game/src/ui/panels/dispatch.ts | game/src/ui/panels/ledger.test.ts | game/src/ui/panels/ledger.ts | game/src/ui/panels/types.ts）；工作树干净",
+    "e_economy_untouched": "合并模式下：面板只动 ledger.ts（game/src/ui/panels/dispatch.ts | game/src/ui/panels/ledger.test.ts | game/src/ui/panels/ledger.ts | game/src/ui/panels/types.ts）；工作树有改动： M game/src/ui/guide.css",
     "c_hint_12": "12 条：5 行；提示「只留最近 5 条 · 卷宗里还有 7 条」；段高 有提示 -1.0 / 无提示 -1.0",
     "heights_12": {
       "withHint": 279.92999267578125,
