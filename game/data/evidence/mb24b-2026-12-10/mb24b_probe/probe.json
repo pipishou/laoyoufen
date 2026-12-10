@@ -49,7 +49,7 @@
     {
       "name": "c_1024x768_overlap_zero",
       "ok": true,
-      "detail": "guide={'x': 198, 'y': 62, 'w': 300, 'h': 178.97, 'right': 498, 'bottom': 240.97} right={'x': 840, 'y': 62, 'w': 176, 'h': 586.44, 'right': 1016, 'bottom': 648.44} overlap=0 placed=ok"
+      "detail": "guide={'x': 198, 'y': 62, 'w': 300, 'h': 178.97, 'right': 498, 'bottom': 240.97} right={'x': 840, 'y': 62, 'w': 176, 'h': 579.5, 'right': 1016, 'bottom': 641.5} overlap=0 placed=ok"
     },
     {
       "name": "c_1024x768_hits",
@@ -59,7 +59,7 @@
     {
       "name": "c_1440x900_overlap_zero",
       "ok": true,
-      "detail": "guide={'x': 352.02, 'y': 72.65, 'w': 351.57, 'h': 209.73, 'right': 703.59, 'bottom': 282.38} right={'x': 1104.38, 'y': 72.65, 'w': 206.25, 'h': 652.09, 'right': 1310.64, 'bottom': 724.74} overlap=0 placed=ok"
+      "detail": "guide={'x': 352.02, 'y': 72.65, 'w': 351.57, 'h': 209.73, 'right': 703.59, 'bottom': 282.38} right={'x': 1104.38, 'y': 72.65, 'w': 206.25, 'h': 643.96, 'right': 1310.64, 'bottom': 716.61} overlap=0 placed=ok"
     },
     {
       "name": "c_1440x900_hits",
@@ -260,9 +260,9 @@
         "x": 840,
         "y": 62,
         "w": 176,
-        "h": 586.44,
+        "h": 579.5,
         "right": 1016,
-        "bottom": 648.44
+        "bottom": 641.5
       },
       "dock": null,
       "overlapGuideRight": 0,
@@ -322,9 +322,9 @@
         "x": 1104.38,
         "y": 72.65,
         "w": 206.25,
-        "h": 652.09,
+        "h": 643.96,
         "right": 1310.64,
-        "bottom": 724.74
+        "bottom": 716.61
       },
       "dock": null,
       "overlapGuideRight": 0,

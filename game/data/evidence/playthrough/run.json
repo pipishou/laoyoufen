@@ -25,9 +25,9 @@
  "failed": [],
  "days": 37,
  "fps": {
-  "min": 58.0,
+  "min": 52.0,
   "avg": 60.0,
-  "n": 2466
+  "n": 2431
  },
  "heap": {
   "samples": [
@@ -65,14 +65,12 @@
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)"
  ],
  "bad_errors": [],
  "http_4xx": [
   "404 http://localhost:4346/laoyou-api/line",
   "404 http://localhost:4346/laoyou-api/playtest",
-  "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/line",
@@ -94,15 +92,15 @@
  "off_api": [],
  "actions": {
   "open": 37,
-  "wait": 2383,
+  "wait": 2349,
   "next-day": 36,
-  "event": 10
+  "event": 9
  },
  "line_calls": 7,
  "line_per_day": 0.19,
  "hud": {
-  "cash": "¥40,044",
-  "date": "第 1 年 · 2 月 · 7 日12:24",
+  "cash": "¥39,939",
+  "date": "第 1 年 · 2 月 · 7 日12:08",
   "canvas": true
  }
 }
