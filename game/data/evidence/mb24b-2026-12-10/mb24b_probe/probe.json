@@ -1,0 +1,434 @@
+{
+  "url": "http://localhost:4247/",
+  "rows": [
+    {
+      "name": "a_pure_function_exported",
+      "ok": true,
+      "detail": "纯函数导出并被 relayout 调用"
+    },
+    {
+      "name": "a_avoid_has_right",
+      "ok": true,
+      "detail": "avoid 名单五块"
+    },
+    {
+      "name": "a_dock_clip_used",
+      "ok": true,
+      "detail": "底栏参与可用区剪裁 + avoid"
+    },
+    {
+      "name": "a_scope_only_guide",
+      "ok": true,
+      "detail": "game/src 改动 = ['game/src/ui/guide.ts']"
+    },
+    {
+      "name": "b_unit_tests",
+      "ok": true,
+      "detail": "passed = 10"
+    },
+    {
+      "name": "c_667x375_overlap_zero",
+      "ok": true,
+      "detail": "guide={'x': 252.53, 'y': 138.54, 'w': 100.38, 'h': 115.26, 'right': 352.91, 'bottom': 253.8} right={'x': 443.25, 'y': 20.76, 'w': 58.89, 'h': 233.55, 'right': 502.14, 'bottom': 254.31} overlap=0 placed=ok"
+    },
+    {
+      "name": "c_667x375_hits",
+      "ok": true,
+      "detail": "fz=[True, True, True] gbtn=[True, True, True] inView=True"
+    },
+    {
+      "name": "c_375x667_overlap_zero",
+      "ok": true,
+      "detail": "guide={'x': 6.52, 'y': 264.49, 'w': 364.56, 'h': 125.86, 'right': 371.08, 'bottom': 390.35} right={'x': 5.22, 'y': 478.73, 'w': 364.56, 'h': 47.01, 'right': 369.78, 'bottom': 525.75} overlap=0 placed=ok"
+    },
+    {
+      "name": "c_375x667_hits",
+      "ok": true,
+      "detail": "fz=[True, True, True] gbtn=[True, True, True] inView=True"
+    },
+    {
+      "name": "c_1024x768_overlap_zero",
+      "ok": true,
+      "detail": "guide={'x': 270, 'y': 302, 'w': 300, 'h': 180.97, 'right': 570, 'bottom': 482.97} right={'x': 840, 'y': 62, 'w': 176, 'h': 586.44, 'right': 1016, 'bottom': 648.44} overlap=0 placed=ok"
+    },
+    {
+      "name": "c_1024x768_hits",
+      "ok": true,
+      "detail": "fz=[True, True, True] gbtn=[True, True, True] inView=True"
+    },
+    {
+      "name": "c_1440x900_overlap_zero",
+      "ok": true,
+      "detail": "guide={'x': 736.41, 'y': 353.9, 'w': 351.57, 'h': 212.08, 'right': 1087.98, 'bottom': 565.98} right={'x': 1104.38, 'y': 72.65, 'w': 206.25, 'h': 652.09, 'right': 1310.64, 'bottom': 724.74} overlap=0 placed=ok"
+    },
+    {
+      "name": "c_1440x900_hits",
+      "ok": true,
+      "detail": "fz=[True, True, True] gbtn=[True, True, True] inView=True"
+    },
+    {
+      "name": "d_old_css_restores_overlap",
+      "ok": true,
+      "detail": "改前 0 → 注回旧 CSS 30445.8 → 撤掉 0"
+    },
+    {
+      "name": "d_dock_conflict_avoided",
+      "ok": true,
+      "detail": "底栏抬到 y=200 后 guide 底 194.91 ≤ dock 顶；gbtn=[True, True, True]"
+    },
+    {
+      "name": "e_webkit_667x375_overlap",
+      "ok": true,
+      "detail": "guide={'x': 338.18, 'y': 138.54, 'w': 100.38, 'h': 115.26, 'right': 438.56, 'bottom': 253.8} overlap=0"
+    },
+    {
+      "name": "e_webkit_667x375_hits",
+      "ok": true,
+      "detail": "fz=[True, True, True] gbtn=[True, True, True]"
+    },
+    {
+      "name": "e_webkit_375x667_overlap",
+      "ok": true,
+      "detail": "guide={'x': 6.52, 'y': 264.49, 'w': 364.56, 'h': 125.86, 'right': 371.08, 'bottom': 390.35} overlap=0"
+    },
+    {
+      "name": "e_webkit_375x667_hits",
+      "ok": true,
+      "detail": "fz=[True, True, True] gbtn=[True, True, True]"
+    },
+    {
+      "name": "e_webkit_1024x768_overlap",
+      "ok": true,
+      "detail": "guide={'x': 526, 'y': 302, 'w': 300, 'h': 180.97, 'right': 826, 'bottom': 482.97} overlap=0"
+    },
+    {
+      "name": "e_webkit_1024x768_hits",
+      "ok": true,
+      "detail": "fz=[True, True, True] gbtn=[True, True, True]"
+    },
+    {
+      "name": "f_no_pageerror",
+      "ok": true,
+      "detail": "errors=0"
+    }
+  ],
+  "runtime": {
+    "667x375": {
+      "vw": 667,
+      "vh": 375,
+      "scale": 0.3346,
+      "guide": {
+        "x": 252.53,
+        "y": 138.54,
+        "w": 100.38,
+        "h": 115.26,
+        "right": 352.91,
+        "bottom": 253.8
+      },
+      "right": {
+        "x": 443.25,
+        "y": 20.76,
+        "w": 58.89,
+        "h": 233.55,
+        "right": 502.14,
+        "bottom": 254.31
+      },
+      "dock": {
+        "x": 0,
+        "y": 257,
+        "w": 667,
+        "h": 118,
+        "right": 667,
+        "bottom": 375
+      },
+      "overlapGuideRight": 0,
+      "overlapGuideDock": 0,
+      "placed": "ok",
+      "guideInView": true,
+      "fzHits": [
+        true,
+        true,
+        true
+      ],
+      "gbtnHits": [
+        true,
+        true,
+        true
+      ],
+      "gbtnBoxes": [
+        {
+          "x": 257.55,
+          "y": 205.79,
+          "w": 24.53,
+          "h": 43.99,
+          "right": 282.08,
+          "bottom": 249.79
+        },
+        {
+          "x": 284.75,
+          "y": 205.79,
+          "w": 30.26,
+          "h": 43.99,
+          "right": 315.01,
+          "bottom": 249.79
+        },
+        {
+          "x": 317.68,
+          "y": 205.79,
+          "w": 30.2,
+          "h": 43.99,
+          "right": 347.89,
+          "bottom": 249.79
+        }
+      ]
+    },
+    "375x667": {
+      "vw": 375,
+      "vh": 667,
+      "scale": 0.651,
+      "guide": {
+        "x": 6.52,
+        "y": 264.49,
+        "w": 364.56,
+        "h": 125.86,
+        "right": 371.08,
+        "bottom": 390.35
+      },
+      "right": {
+        "x": 5.22,
+        "y": 478.73,
+        "w": 364.56,
+        "h": 47.01,
+        "right": 369.78,
+        "bottom": 525.75
+      },
+      "dock": null,
+      "overlapGuideRight": 0,
+      "overlapGuideDock": 0,
+      "placed": "ok",
+      "guideInView": true,
+      "fzHits": [
+        true,
+        true,
+        true
+      ],
+      "gbtnHits": [
+        true,
+        true,
+        true
+      ],
+      "gbtnBoxes": [
+        {
+          "x": 162.9,
+          "y": 340.5,
+          "w": 56.31,
+          "h": 43.99,
+          "right": 219.22,
+          "bottom": 384.49
+        },
+        {
+          "x": 223.12,
+          "y": 340.5,
+          "w": 70.31,
+          "h": 43.99,
+          "right": 293.43,
+          "bottom": 384.49
+        },
+        {
+          "x": 297.34,
+          "y": 340.5,
+          "w": 66.59,
+          "h": 43.99,
+          "right": 363.92,
+          "bottom": 384.49
+        }
+      ]
+    },
+    "1024x768": {
+      "vw": 1024,
+      "vh": 768,
+      "scale": 1,
+      "guide": {
+        "x": 270,
+        "y": 302,
+        "w": 300,
+        "h": 180.97,
+        "right": 570,
+        "bottom": 482.97
+      },
+      "right": {
+        "x": 840,
+        "y": 62,
+        "w": 176,
+        "h": 586.44,
+        "right": 1016,
+        "bottom": 648.44
+      },
+      "dock": null,
+      "overlapGuideRight": 0,
+      "overlapGuideDock": 0,
+      "placed": "ok",
+      "guideInView": true,
+      "fzHits": [
+        true,
+        true,
+        true
+      ],
+      "gbtnHits": [
+        true,
+        true,
+        true
+      ],
+      "gbtnBoxes": [
+        {
+          "x": 323.34,
+          "y": 426.97,
+          "w": 62.5,
+          "h": 44,
+          "right": 385.84,
+          "bottom": 470.97
+        },
+        {
+          "x": 393.84,
+          "y": 426.97,
+          "w": 76,
+          "h": 44,
+          "right": 469.84,
+          "bottom": 470.97
+        },
+        {
+          "x": 477.84,
+          "y": 426.97,
+          "w": 77.16,
+          "h": 44,
+          "right": 555,
+          "bottom": 470.97
+        }
+      ]
+    },
+    "1440x900": {
+      "vw": 1440,
+      "vh": 900,
+      "scale": 1.1719,
+      "guide": {
+        "x": 736.41,
+        "y": 353.9,
+        "w": 351.57,
+        "h": 212.08,
+        "right": 1087.98,
+        "bottom": 565.98
+      },
+      "right": {
+        "x": 1104.38,
+        "y": 72.65,
+        "w": 206.25,
+        "h": 652.09,
+        "right": 1310.64,
+        "bottom": 724.74
+      },
+      "dock": null,
+      "overlapGuideRight": 0,
+      "overlapGuideDock": 0,
+      "placed": "ok",
+      "guideInView": true,
+      "fzHits": [
+        true,
+        true,
+        true
+      ],
+      "gbtnHits": [
+        true,
+        true,
+        true
+      ],
+      "gbtnBoxes": [
+        {
+          "x": 798.92,
+          "y": 500.36,
+          "w": 73.24,
+          "h": 51.56,
+          "right": 872.16,
+          "bottom": 551.92
+        },
+        {
+          "x": 881.54,
+          "y": 500.36,
+          "w": 89.06,
+          "h": 51.56,
+          "right": 970.6,
+          "bottom": 551.92
+        },
+        {
+          "x": 979.98,
+          "y": 500.36,
+          "w": 90.42,
+          "h": 51.56,
+          "right": 1070.4,
+          "bottom": 551.92
+        }
+      ]
+    }
+  },
+  "webkit": {
+    "667x375": {
+      "guide": {
+        "x": 338.18,
+        "y": 138.54,
+        "w": 100.38,
+        "h": 115.26,
+        "right": 438.56,
+        "bottom": 253.8
+      },
+      "right": {
+        "x": 443.25,
+        "y": 20.76,
+        "w": 58.89,
+        "h": 233.55,
+        "right": 502.14,
+        "bottom": 254.31
+      },
+      "overlap": 0
+    },
+    "375x667": {
+      "guide": {
+        "x": 6.52,
+        "y": 264.49,
+        "w": 364.56,
+        "h": 125.86,
+        "right": 371.08,
+        "bottom": 390.35
+      },
+      "right": {
+        "x": 5.22,
+        "y": 478.73,
+        "w": 364.56,
+        "h": 47.01,
+        "right": 369.78,
+        "bottom": 525.75
+      },
+      "overlap": 0
+    },
+    "1024x768": {
+      "guide": {
+        "x": 526,
+        "y": 302,
+        "w": 300,
+        "h": 180.97,
+        "right": 826,
+        "bottom": 482.97
+      },
+      "right": {
+        "x": 840,
+        "y": 62,
+        "w": 176,
+        "h": 575.44,
+        "right": 1016,
+        "bottom": 637.44
+      },
+      "overlap": 0
+    }
+  },
+  "errors": [],
+  "passed": 22,
+  "total": 22
+}
