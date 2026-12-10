@@ -184,3 +184,15 @@ html[data-stage="landscape"] .guide .gfoot {
   flex: 0 0 auto;
   margin-top: 6px;
 }
+
+/* 批 MB25′（解 P963）：667×375（横屏小手机）上卡片只有 300 舞台 px 宽，
+   三枚按钮挤在一行时每枚只剩 30 屏幕 px —— 实测 30.55 / 37.68 / 37.61 宽，
+   够不着 44 的触摸地板。这里给按钮一个「至少 44 屏幕 px」的最小宽度：
+   `--tap-min` 是「44px ÷ 舞台缩放」，在舞台上等价于 44 屏幕 px；
+   一行放不下就换行，而不是把按钮压窄。 */
+.guide .gfoot{flex-wrap:wrap}
+.guide .gbtn{
+  flex:1 1 auto;
+  min-width:var(--tap-min, 44px);
+  min-height:max(44px, var(--tap-min, 44px));
+}

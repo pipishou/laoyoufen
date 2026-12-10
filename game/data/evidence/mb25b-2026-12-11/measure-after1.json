@@ -1,0 +1,1561 @@
+{
+ "url": "http://localhost:4247/",
+ "rows": [
+  {
+   "viewport": "1440x900",
+   "runs": [
+    {
+     "tag": "1440x900#1",
+     "first": {
+      "hidden": false,
+      "rect": {
+       "x": 436.4,
+       "y": 335.2,
+       "w": 351.6,
+       "h": 209.7
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 1104.4,
+       "y": 72.6,
+       "w": 206.3,
+       "h": 652.1
+      },
+      "float": {
+       "x": 804.4,
+       "y": 75,
+       "w": 222.7,
+       "h": 287.8
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1440,
+       "h": 900
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge1": {
+      "hidden": false,
+      "rect": {
+       "x": 436.4,
+       "y": 335.2,
+       "w": 351.6,
+       "h": 209.7
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 1104.4,
+       "y": 72.6,
+       "w": 206.3,
+       "h": 652.1
+      },
+      "float": {
+       "x": 804.4,
+       "y": 75,
+       "w": 222.7,
+       "h": 287.8
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1440,
+       "h": 900
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge2": {
+      "hidden": false,
+      "rect": {
+       "x": 436.4,
+       "y": 335.2,
+       "w": 351.6,
+       "h": 209.7
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 1104.4,
+       "y": 72.6,
+       "w": 206.3,
+       "h": 652.1
+      },
+      "float": {
+       "x": 804.4,
+       "y": 75,
+       "w": 222.7,
+       "h": 287.8
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1440,
+       "h": 900
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "grown": {
+      "hidden": false,
+      "rect": {
+       "x": 436.4,
+       "y": 7,
+       "w": 234.4,
+       "h": 884.8
+      },
+      "bodyH": 583,
+      "bodyText": 315,
+      "placed": "tight",
+      "right": {
+       "x": 1104.4,
+       "y": 72.6,
+       "w": 206.3,
+       "h": 652.1
+      },
+      "float": {
+       "x": 804.4,
+       "y": 75,
+       "w": 222.7,
+       "h": 287.8
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1440,
+       "h": 900
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     }
+    },
+    {
+     "tag": "1440x900#2",
+     "first": {
+      "hidden": false,
+      "rect": {
+       "x": 436.4,
+       "y": 335.2,
+       "w": 351.6,
+       "h": 209.7
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 1104.4,
+       "y": 72.6,
+       "w": 206.3,
+       "h": 644
+      },
+      "float": {
+       "x": 804.4,
+       "y": 75,
+       "w": 222.7,
+       "h": 287.8
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1440,
+       "h": 900
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge1": {
+      "hidden": false,
+      "rect": {
+       "x": 436.4,
+       "y": 335.2,
+       "w": 351.6,
+       "h": 209.7
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 1104.4,
+       "y": 72.6,
+       "w": 206.3,
+       "h": 644
+      },
+      "float": {
+       "x": 804.4,
+       "y": 75,
+       "w": 222.7,
+       "h": 287.8
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1440,
+       "h": 900
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge2": {
+      "hidden": false,
+      "rect": {
+       "x": 436.4,
+       "y": 335.2,
+       "w": 351.6,
+       "h": 209.7
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 1104.4,
+       "y": 72.6,
+       "w": 206.3,
+       "h": 644
+      },
+      "float": {
+       "x": 804.4,
+       "y": 75,
+       "w": 222.7,
+       "h": 287.8
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1440,
+       "h": 900
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "grown": {
+      "hidden": false,
+      "rect": {
+       "x": 436.4,
+       "y": 7,
+       "w": 234.4,
+       "h": 884.8
+      },
+      "bodyH": 583,
+      "bodyText": 315,
+      "placed": "tight",
+      "right": {
+       "x": 1104.4,
+       "y": 72.6,
+       "w": 206.3,
+       "h": 644
+      },
+      "float": {
+       "x": 804.4,
+       "y": 75,
+       "w": 222.7,
+       "h": 287.8
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1440,
+       "h": 900
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "viewport": "1024x768",
+   "runs": [
+    {
+     "tag": "1024x768#1",
+     "first": {
+      "hidden": false,
+      "rect": {
+       "x": 526,
+       "y": 286,
+       "w": 300,
+       "h": 179
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 840,
+       "y": 62,
+       "w": 176,
+       "h": 586.4
+      },
+      "float": {
+       "x": 584,
+       "y": 64,
+       "w": 190,
+       "h": 169.7
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1024,
+       "h": 768
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge1": {
+      "hidden": false,
+      "rect": {
+       "x": 526,
+       "y": 286,
+       "w": 300,
+       "h": 179
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 840,
+       "y": 62,
+       "w": 176,
+       "h": 586.4
+      },
+      "float": {
+       "x": 584,
+       "y": 64,
+       "w": 190,
+       "h": 169.7
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1024,
+       "h": 768
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge2": {
+      "hidden": false,
+      "rect": {
+       "x": 526,
+       "y": 286,
+       "w": 300,
+       "h": 179
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 840,
+       "y": 62,
+       "w": 176,
+       "h": 586.4
+      },
+      "float": {
+       "x": 584,
+       "y": 64,
+       "w": 190,
+       "h": 169.7
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1024,
+       "h": 768
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "grown": {
+      "hidden": false,
+      "rect": {
+       "x": 526,
+       "y": 6,
+       "w": 200,
+       "h": 756
+      },
+      "bodyH": 583,
+      "bodyText": 315,
+      "placed": "tight",
+      "right": {
+       "x": 840,
+       "y": 62,
+       "w": 176,
+       "h": 586.4
+      },
+      "float": {
+       "x": 584,
+       "y": 64,
+       "w": 190,
+       "h": 169.7
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1024,
+       "h": 768
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     }
+    },
+    {
+     "tag": "1024x768#2",
+     "first": {
+      "hidden": false,
+      "rect": {
+       "x": 526,
+       "y": 286,
+       "w": 300,
+       "h": 179
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 840,
+       "y": 62,
+       "w": 176,
+       "h": 579.5
+      },
+      "float": {
+       "x": 584,
+       "y": 64,
+       "w": 190,
+       "h": 169.7
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1024,
+       "h": 768
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge1": {
+      "hidden": false,
+      "rect": {
+       "x": 526,
+       "y": 286,
+       "w": 300,
+       "h": 179
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 840,
+       "y": 62,
+       "w": 176,
+       "h": 579.5
+      },
+      "float": {
+       "x": 584,
+       "y": 64,
+       "w": 190,
+       "h": 169.7
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1024,
+       "h": 768
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge2": {
+      "hidden": false,
+      "rect": {
+       "x": 526,
+       "y": 286,
+       "w": 300,
+       "h": 179
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 840,
+       "y": 62,
+       "w": 176,
+       "h": 579.5
+      },
+      "float": {
+       "x": 584,
+       "y": 64,
+       "w": 190,
+       "h": 169.7
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1024,
+       "h": 768
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "grown": {
+      "hidden": false,
+      "rect": {
+       "x": 526,
+       "y": 6,
+       "w": 200,
+       "h": 756
+      },
+      "bodyH": 583,
+      "bodyText": 315,
+      "placed": "tight",
+      "right": {
+       "x": 840,
+       "y": 62,
+       "w": 176,
+       "h": 579.5
+      },
+      "float": {
+       "x": 584,
+       "y": 64,
+       "w": 190,
+       "h": 169.7
+      },
+      "dock": null,
+      "viewport": {
+       "w": 1024,
+       "h": 768
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "viewport": "667x375",
+   "runs": [
+    {
+     "tag": "667x375#1",
+     "first": {
+      "hidden": false,
+      "rect": {
+       "x": 416,
+       "y": 2.5,
+       "w": 83.3,
+       "h": 314.6
+      },
+      "bodyH": 467,
+      "bodyText": 45,
+      "placed": "tight",
+      "right": {
+       "x": 470.2,
+       "y": 25.8,
+       "w": 73.3,
+       "h": 290.9
+      },
+      "float": {
+       "x": 363.5,
+       "y": 26.7,
+       "w": 79.2,
+       "h": 334.7
+      },
+      "dock": {
+       "x": 0,
+       "y": 320,
+       "w": 667,
+       "h": 55
+      },
+      "viewport": {
+       "w": 667,
+       "h": 375
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge1": {
+      "hidden": false,
+      "rect": {
+       "x": 416,
+       "y": 2.5,
+       "w": 83.3,
+       "h": 314.6
+      },
+      "bodyH": 467,
+      "bodyText": 45,
+      "placed": "tight",
+      "right": {
+       "x": 470.2,
+       "y": 25.8,
+       "w": 73.3,
+       "h": 290.9
+      },
+      "float": {
+       "x": 363.5,
+       "y": 26.7,
+       "w": 79.2,
+       "h": 334.7
+      },
+      "dock": {
+       "x": 0,
+       "y": 320,
+       "w": 667,
+       "h": 55
+      },
+      "viewport": {
+       "w": 667,
+       "h": 375
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge2": {
+      "hidden": false,
+      "rect": {
+       "x": 416,
+       "y": 2.5,
+       "w": 83.3,
+       "h": 314.6
+      },
+      "bodyH": 467,
+      "bodyText": 45,
+      "placed": "tight",
+      "right": {
+       "x": 470.2,
+       "y": 25.8,
+       "w": 73.3,
+       "h": 290.9
+      },
+      "float": {
+       "x": 363.5,
+       "y": 26.7,
+       "w": 79.2,
+       "h": 334.7
+      },
+      "dock": {
+       "x": 0,
+       "y": 320,
+       "w": 667,
+       "h": 55
+      },
+      "viewport": {
+       "w": 667,
+       "h": 375
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "grown": {
+      "hidden": false,
+      "rect": {
+       "x": 416,
+       "y": 2.5,
+       "w": 83.3,
+       "h": 314.6
+      },
+      "bodyH": 3474,
+      "bodyText": 315,
+      "placed": "tight",
+      "right": {
+       "x": 470.2,
+       "y": 25.8,
+       "w": 73.3,
+       "h": 290.9
+      },
+      "float": {
+       "x": 363.5,
+       "y": 26.7,
+       "w": 79.2,
+       "h": 334.7
+      },
+      "dock": {
+       "x": 0,
+       "y": 320,
+       "w": 667,
+       "h": 55
+      },
+      "viewport": {
+       "w": 667,
+       "h": 375
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     }
+    },
+    {
+     "tag": "667x375#2",
+     "first": {
+      "hidden": false,
+      "rect": {
+       "x": 416,
+       "y": 2.5,
+       "w": 83.3,
+       "h": 314.6
+      },
+      "bodyH": 467,
+      "bodyText": 45,
+      "placed": "tight",
+      "right": {
+       "x": 470.2,
+       "y": 25.8,
+       "w": 73.3,
+       "h": 290.9
+      },
+      "float": {
+       "x": 363.5,
+       "y": 26.7,
+       "w": 79.2,
+       "h": 371.1
+      },
+      "dock": {
+       "x": 0,
+       "y": 320,
+       "w": 667,
+       "h": 55
+      },
+      "viewport": {
+       "w": 667,
+       "h": 375
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge1": {
+      "hidden": false,
+      "rect": {
+       "x": 416,
+       "y": 2.5,
+       "w": 83.3,
+       "h": 314.6
+      },
+      "bodyH": 467,
+      "bodyText": 45,
+      "placed": "tight",
+      "right": {
+       "x": 470.2,
+       "y": 25.8,
+       "w": 73.3,
+       "h": 290.9
+      },
+      "float": {
+       "x": 363.5,
+       "y": 26.7,
+       "w": 79.2,
+       "h": 371.1
+      },
+      "dock": {
+       "x": 0,
+       "y": 320,
+       "w": 667,
+       "h": 55
+      },
+      "viewport": {
+       "w": 667,
+       "h": 375
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge2": {
+      "hidden": false,
+      "rect": {
+       "x": 416,
+       "y": 2.5,
+       "w": 83.3,
+       "h": 314.6
+      },
+      "bodyH": 467,
+      "bodyText": 45,
+      "placed": "tight",
+      "right": {
+       "x": 470.2,
+       "y": 25.8,
+       "w": 73.3,
+       "h": 290.9
+      },
+      "float": {
+       "x": 363.5,
+       "y": 26.7,
+       "w": 79.2,
+       "h": 371.1
+      },
+      "dock": {
+       "x": 0,
+       "y": 320,
+       "w": 667,
+       "h": 55
+      },
+      "viewport": {
+       "w": 667,
+       "h": 375
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "grown": {
+      "hidden": false,
+      "rect": {
+       "x": 416,
+       "y": 2.5,
+       "w": 83.3,
+       "h": 314.6
+      },
+      "bodyH": 3474,
+      "bodyText": 315,
+      "placed": "tight",
+      "right": {
+       "x": 470.2,
+       "y": 25.8,
+       "w": 73.3,
+       "h": 290.9
+      },
+      "float": {
+       "x": 363.5,
+       "y": 26.7,
+       "w": 79.2,
+       "h": 371.1
+      },
+      "dock": {
+       "x": 0,
+       "y": 320,
+       "w": 667,
+       "h": 55
+      },
+      "viewport": {
+       "w": 667,
+       "h": 375
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "viewport": "375x667",
+   "runs": [
+    {
+     "tag": "375x667#1",
+     "first": {
+      "hidden": false,
+      "rect": {
+       "x": 5.2,
+       "y": 145.4,
+       "w": 364.6,
+       "h": 125.9
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 5.2,
+       "y": 478.7,
+       "w": 364.6,
+       "h": 47
+      },
+      "float": {
+       "x": 187.5,
+       "y": 420.2,
+       "w": 182.3,
+       "h": 58.6
+      },
+      "dock": null,
+      "viewport": {
+       "w": 375,
+       "h": 667
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge1": {
+      "hidden": false,
+      "rect": {
+       "x": 5.2,
+       "y": 145.4,
+       "w": 364.6,
+       "h": 125.9
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 5.2,
+       "y": 478.7,
+       "w": 364.6,
+       "h": 47
+      },
+      "float": {
+       "x": 187.5,
+       "y": 420.2,
+       "w": 182.3,
+       "h": 58.6
+      },
+      "dock": null,
+      "viewport": {
+       "w": 375,
+       "h": 667
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge2": {
+      "hidden": false,
+      "rect": {
+       "x": 5.2,
+       "y": 145.4,
+       "w": 364.6,
+       "h": 125.9
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 5.2,
+       "y": 478.7,
+       "w": 364.6,
+       "h": 47
+      },
+      "float": {
+       "x": 187.5,
+       "y": 420.2,
+       "w": 182.3,
+       "h": 58.6
+      },
+      "dock": null,
+      "viewport": {
+       "w": 375,
+       "h": 667
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "grown": {
+      "hidden": false,
+      "rect": {
+       "x": 3.9,
+       "y": 4.1,
+       "w": 130.2,
+       "h": 658.8
+      },
+      "bodyH": 1322,
+      "bodyText": 315,
+      "placed": "tight",
+      "right": {
+       "x": 5.2,
+       "y": 478.7,
+       "w": 364.6,
+       "h": 47
+      },
+      "float": {
+       "x": 187.5,
+       "y": 420.2,
+       "w": 182.3,
+       "h": 58.6
+      },
+      "dock": null,
+      "viewport": {
+       "w": 375,
+       "h": 667
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     }
+    },
+    {
+     "tag": "375x667#2",
+     "first": {
+      "hidden": false,
+      "rect": {
+       "x": 5.2,
+       "y": 145.4,
+       "w": 364.6,
+       "h": 125.9
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 5.2,
+       "y": 478.7,
+       "w": 364.6,
+       "h": 47
+      },
+      "float": {
+       "x": 187.5,
+       "y": 420.2,
+       "w": 182.3,
+       "h": 58.6
+      },
+      "dock": null,
+      "viewport": {
+       "w": 375,
+       "h": 667
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge1": {
+      "hidden": false,
+      "rect": {
+       "x": 5.2,
+       "y": 145.4,
+       "w": 364.6,
+       "h": 125.9
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 5.2,
+       "y": 478.7,
+       "w": 364.6,
+       "h": 47
+      },
+      "float": {
+       "x": 187.5,
+       "y": 420.2,
+       "w": 182.3,
+       "h": 58.6
+      },
+      "dock": null,
+      "viewport": {
+       "w": 375,
+       "h": 667
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "nudge2": {
+      "hidden": false,
+      "rect": {
+       "x": 5.2,
+       "y": 145.4,
+       "w": 364.6,
+       "h": 125.9
+      },
+      "bodyH": 65,
+      "bodyText": 45,
+      "placed": "ok",
+      "right": {
+       "x": 5.2,
+       "y": 478.7,
+       "w": 364.6,
+       "h": 47
+      },
+      "float": {
+       "x": 187.5,
+       "y": 420.2,
+       "w": 182.3,
+       "h": 58.6
+      },
+      "dock": null,
+      "viewport": {
+       "w": 375,
+       "h": 667
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     },
+     "grown": {
+      "hidden": false,
+      "rect": {
+       "x": 3.9,
+       "y": 4.1,
+       "w": 130.2,
+       "h": 658.8
+      },
+      "bodyH": 1322,
+      "bodyText": 315,
+      "placed": "tight",
+      "right": {
+       "x": 5.2,
+       "y": 478.7,
+       "w": 364.6,
+       "h": 47
+      },
+      "float": {
+       "x": 187.5,
+       "y": 420.2,
+       "w": 182.3,
+       "h": 58.6
+      },
+      "dock": null,
+      "viewport": {
+       "w": 375,
+       "h": 667
+      },
+      "gbtns": [
+       {
+        "text": "先关掉",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "不用教了",
+        "self": true,
+        "hit": "gbtn ghost"
+       },
+       {
+        "text": "下一步 ›",
+        "self": true,
+        "hit": "gbtn main"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
