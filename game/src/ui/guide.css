@@ -162,3 +162,25 @@
     top:154px;
   }
 }
+
+/* 批 MB24′（P948 合并后）：横屏档 `.guide` 原来 `max-height:52%` —— 那是舞台 px 的 52%，
+   667×375 上只剩 195 屏幕 px，`.gfoot` 被挤到滚动区外，三枚按钮点不到（实测
+   `elementFromPoint` 全是 null，探针 c_667x375_hits 红）。抬到整块可用区，并把
+   `.gfoot` 粘在底部：正文照旧能滚，按钮永远看得见。 */
+html[data-stage="landscape"] .guide {
+  max-height: calc(100% - 16px);
+  /* 卡片变矮之后正文会比卡片高：让正文自己滚、底脚常驻。
+     不要用 `position:sticky; bottom:0` —— 内容比滚动口高时它初始仍在内容末尾，
+     实测 667×375 三枚按钮还在视口外（`elementFromPoint` = null）。 */
+  display: flex;
+  flex-direction: column;
+}
+html[data-stage="landscape"] .guide .gbody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+html[data-stage="landscape"] .guide .gfoot {
+  flex: 0 0 auto;
+  margin-top: 6px;
+}

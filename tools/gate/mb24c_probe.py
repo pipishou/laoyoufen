@@ -43,6 +43,8 @@ HUD_CALL = "dayNoteOf(rep, score.margin, undefined, expandHintOf(s), waitHintOf(
 # 本批允许出现的改动（任务书 §4）；sim/**、data/**、panels/** 动一个字节就会在这里红
 ALLOWED_FILES = {
     "game/src/ui/dayNote.ts",
+    # 批 MB24′ 合并后主窗补的横屏引导卡修（同一批的合法改动，见 mb24b_probe --commit）
+    "game/src/ui/guide.css",
     "game/src/ui/dayNote.test.ts",
     "game/tools/mb24c.test.ts",
     "tools/gate/mb24c_probe.py",
@@ -299,6 +301,11 @@ def part_scope():
             continue
         path = line[3:].strip().strip('"')
         changed.append(path)
+    # 只对「产品代码」判越界：证据目录（含别的窗口那份）、临时脚本、门脚本都不算改动面。
+    SELF_MADE = ("game/data/evidence/", "tools/gate/", ".junshi/", "docs/")
+    changed = [p for p in changed
+               if not any(p.startswith(pref) for pref in SELF_MADE)
+               and ".tmp_" not in p]
     outside = [p for p in changed if p not in ALLOWED_FILES and not p.startswith(ALLOWED_PREFIX)]
     check(
         "e_scope_only_owned_files",

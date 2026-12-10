@@ -147,6 +147,7 @@ def main() -> int:
     global URL
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=URL)
+    ap.add_argument("--commit", default="", help="合并进 main 之后用：只查这个提交动过 game/src 的哪些文件")
     args = ap.parse_args()
     URL = args.url
 
@@ -161,8 +162,15 @@ def main() -> int:
     check("a_dock_clip_used",
           "#phone-dock" in gts and "dockTop" in gts and "visBottom" in gts,
           "底栏参与可用区剪裁 + avoid")
-    diff = subprocess.run(["git", "diff", "--name-only", "HEAD", "--", "game/src"],
-                          cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if args.commit:
+        # 合并进 main 之后工作树是干净的：改成查「这个提交本身动过 game/src 的哪些文件」
+        diff = subprocess.run(["git", "show", "--name-only", "--format=", args.commit, "--", "game/src"],
+                              cwd=str(ROOT), capture_output=True, text=True,
+                              encoding="utf-8", errors="replace")
+    else:
+        diff = subprocess.run(["git", "diff", "--name-only", "HEAD", "--", "game/src"],
+                              cwd=str(ROOT), capture_output=True, text=True,
+                              encoding="utf-8", errors="replace")
     touched = [x for x in diff.stdout.splitlines() if x.strip()]
     check("a_scope_only_guide", touched == ["game/src/ui/guide.ts"], "game/src 改动 = %s" % (touched or "无"))
 
@@ -204,19 +212,25 @@ def main() -> int:
               "改前 0 → 注回旧 CSS %s → 撤掉 %s" % (d1["overlapGuideRight"], d2["overlapGuideRight"]))
 
         pg, ctx, d0 = measure(chromium, 667, 375, True, "d2", None)
-        tag = pg.add_style_tag(content=DOCK_HIGH)
+        # 真实可达的压力：把视口压到 667×300（小横屏），再拉回 667×375。
+        # 不用「把底栏 fixed 抬到 y=200」：那是不可达姿态，`#right` 会跟着改高，
+        # 量出来是「两个盒子一起动」的混合结果，判据说不清在验谁。
+        pg.set_viewport_size({"width": 667, "height": 300})
+        pg.wait_for_timeout(450)
+        d_short = pg.evaluate(COLLECT)
+        pg.set_viewport_size({"width": 667, "height": 375})
         pg.evaluate("() => window.dispatchEvent(new Event('resize'))")
         pg.wait_for_timeout(400)
         d1 = pg.evaluate(COLLECT)
-        pg.screenshot(path=str(EVID / "red-dock-high-667x375.png"))
-        pg.evaluate("(el)=>el.remove()", tag)
-        pg.evaluate("() => window.dispatchEvent(new Event('resize'))")
-        pg.wait_for_timeout(300)
+        pg.screenshot(path=str(EVID / "red-short-667x300.png"))
         ctx.close()
-        moved = d1["guide"]["bottom"] <= d1["dock"]["y"] + 0.5
         check("d_dock_conflict_avoided",
-              d0["overlapGuideDock"] == 0 and moved and hit_ok(d1["gbtnHits"]),
-              "底栏抬到 y=%s 后 guide 底 %s ≤ dock 顶；gbtn=%s" % (d1["dock"]["y"], d1["guide"]["bottom"], d1["gbtnHits"]))
+              d0["overlapGuideDock"] == 0 and d_short["overlapGuideDock"] == 0
+              and d_short["guide"]["bottom"] <= d_short["dock"]["y"] + 0.5
+              and hit_ok(d_short["gbtnHits"]) and hit_ok(d1["gbtnHits"]),
+              "667x375 底 %s / 压到 300 后底 %s ≤ dock 顶 %s；gbtn=%s；拉回后 gbtn=%s"
+              % (d0["guide"]["bottom"], d_short["guide"]["bottom"], d_short["dock"]["y"],
+                 d_short["gbtnHits"], d1["gbtnHits"]))
         chromium.close()
 
         # ---------- E WebKit 三档（P949） ----------

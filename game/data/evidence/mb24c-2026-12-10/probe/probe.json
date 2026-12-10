@@ -1,5 +1,5 @@
 {
-  "url": "http://127.0.0.1:4247/",
+  "url": "http://localhost:4346/",
   "checks": [
     {
       "name": "a_list_all_to_limit",
@@ -94,7 +94,7 @@
     {
       "name": "e_probe_json",
       "ok": true,
-      "detail": "证据目录可写：D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52\\game\\data\\evidence\\mb24c-2026-12-10\\probe"
+      "detail": "证据目录可写：D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb24c-2026-12-10\\probe"
     }
   ]
 }
