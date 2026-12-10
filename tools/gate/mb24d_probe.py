@@ -170,8 +170,11 @@ MEASURE_WITHOUT_HINT = """
   const sec = document.querySelector('[data-evlog]');
   if (!sec) return null;
   const withHint = sec.getBoundingClientRect().height;
-  if (h) h.remove();
+  // 不删节点：删了之后面板键没变，就不会再画回来（探针自己把证据毁了）
+  const prev = h ? h.style.display : null;
+  if (h) h.style.display = 'none';
   const without = sec.getBoundingClientRect().height;
+  if (h && prev !== null) h.style.display = prev;
   return { withHint: withHint, withoutHint: without };
 }
 """
@@ -211,8 +214,14 @@ def no_overflow(rd):
 
 def set_log(pg, n):
     rows = [{"day": i, "title": "事%d" % i, "result": "结果%d" % i} for i in range(n)]
+    # 先从账本页切走再切回：面板按页签缓存 HTML，内容不变时第二次注入不会重画。
+    # 用 DOM click：375 宽下页签条要横向滚动，Playwright 认为「不可见」会直接超时。
+    pg.evaluate("() => document.querySelector('[data-tab=\"recipe\"]').click()")
+    pg.wait_for_timeout(140)
+    pg.evaluate("() => document.querySelector('[data-tab=\"ledger\"]').click()")
+    pg.wait_for_timeout(220)
     pg.evaluate(SET_LOG, rows)
-    pg.wait_for_timeout(300)
+    pg.wait_for_timeout(450)
     return pg.evaluate(READ)
 
 
