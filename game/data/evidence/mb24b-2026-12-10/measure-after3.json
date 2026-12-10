@@ -1,0 +1,1690 @@
+{
+  "667x375": {
+    "guideOn": {
+      "vw": 667,
+      "vh": 375,
+      "scale": 0.3346,
+      "stage": {
+        "x": 162.18,
+        "y": 0.01,
+        "w": 342.63,
+        "h": 256.97,
+        "right": 504.82,
+        "bottom": 256.99
+      },
+      "dataStage": "landscape",
+      "phase": "open",
+      "guide": {
+        "x": 338.18,
+        "y": 138.54,
+        "w": 100.38,
+        "h": 115.26,
+        "right": 438.56,
+        "bottom": 253.8
+      },
+      "guideHidden": false,
+      "guideText": "⑤ 今天卖够 20 碗\n2/5\n客人落座后灶台自己出餐，14:00 自动打烊并报",
+      "right": {
+        "x": 443.25,
+        "y": 20.76,
+        "w": 58.89,
+        "h": 233.55,
+        "right": 502.14,
+        "bottom": 254.31
+      },
+      "overlapGuideRight": 0,
+      "frenzy": {
+        "x": 444.25,
+        "y": 23.44,
+        "w": 56.88,
+        "h": 166.13,
+        "right": 501.13,
+        "bottom": 189.56
+      },
+      "overlapGuideFrenzy": 0,
+      "fzbtns": [
+        {
+          "x": 444.25,
+          "y": 54.89,
+          "w": 56.88,
+          "h": 44,
+          "right": 501.13,
+          "bottom": 98.89,
+          "hit": true
+        },
+        {
+          "x": 444.25,
+          "y": 100.23,
+          "w": 56.88,
+          "h": 44,
+          "right": 501.13,
+          "bottom": 144.23,
+          "hit": true
+        },
+        {
+          "x": 444.25,
+          "y": 145.56,
+          "w": 56.88,
+          "h": 44,
+          "right": 501.13,
+          "bottom": 189.56,
+          "hit": true
+        }
+      ],
+      "guideBtns": [
+        {
+          "txt": "先关掉",
+          "x": 343.2,
+          "y": 205.79,
+          "w": 24.53,
+          "h": 43.99,
+          "right": 367.73,
+          "bottom": 249.79,
+          "hit": true
+        },
+        {
+          "txt": "不用教了",
+          "x": 370.41,
+          "y": 205.79,
+          "w": 30.26,
+          "h": 43.99,
+          "right": 400.67,
+          "bottom": 249.79,
+          "hit": true
+        },
+        {
+          "txt": "下一步 ›",
+          "x": 403.34,
+          "y": 205.79,
+          "w": 30.2,
+          "h": 43.99,
+          "right": 433.55,
+          "bottom": 249.79,
+          "hit": true
+        }
+      ],
+      "kids": [
+        {
+          "id": "topbar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 162.18,
+            "y": 0.01,
+            "w": 342.63,
+            "h": 17.4,
+            "right": 504.82,
+            "bottom": 17.41
+          }
+        },
+        {
+          "id": "left",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 164.86,
+            "y": 20.76,
+            "w": 58.89,
+            "h": 107.07,
+            "right": 223.75,
+            "bottom": 127.83
+          }
+        },
+        {
+          "id": "cook",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 164.86,
+            "y": 132.52,
+            "w": 58.89,
+            "h": 65.92,
+            "right": 223.75,
+            "bottom": 198.43
+          }
+        },
+        {
+          "id": "right",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 443.25,
+            "y": 20.76,
+            "w": 58.89,
+            "h": 233.55,
+            "right": 502.14,
+            "bottom": 254.31
+          }
+        },
+        {
+          "id": "float",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 357.59,
+            "y": 21.43,
+            "w": 63.57,
+            "h": 105.93,
+            "right": 421.17,
+            "bottom": 127.36
+          }
+        },
+        {
+          "id": "bottombar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 162.18,
+            "y": 223.53,
+            "w": 342.63,
+            "h": 33.46,
+            "right": 504.82,
+            "bottom": 256.99
+          }
+        },
+        {
+          "id": "toasts",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 262.23,
+            "y": 182.04,
+            "w": 142.54,
+            "h": 32.12,
+            "right": 404.77,
+            "bottom": 214.16
+          }
+        },
+        {
+          "id": "",
+          "cls": "guide",
+          "hidden": false,
+          "box": {
+            "x": 338.18,
+            "y": 138.54,
+            "w": 100.38,
+            "h": 115.26,
+            "right": 438.56,
+            "bottom": 253.8
+          }
+        }
+      ]
+    },
+    "guideOff": {
+      "vw": 667,
+      "vh": 375,
+      "scale": 0.3346,
+      "stage": {
+        "x": 162.18,
+        "y": 0.01,
+        "w": 342.63,
+        "h": 256.97,
+        "right": 504.82,
+        "bottom": 256.99
+      },
+      "dataStage": "landscape",
+      "phase": "open",
+      "guide": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "guideHidden": true,
+      "guideText": "⑤ 今天卖够 20 碗2/5客人落座后灶台自己出餐，14:00 自动打烊并报数。",
+      "right": {
+        "x": 443.25,
+        "y": 20.76,
+        "w": 58.89,
+        "h": 233.55,
+        "right": 502.14,
+        "bottom": 254.31
+      },
+      "overlapGuideRight": 0,
+      "frenzy": {
+        "x": 444.25,
+        "y": 23.44,
+        "w": 56.88,
+        "h": 166.13,
+        "right": 501.13,
+        "bottom": 189.56
+      },
+      "overlapGuideFrenzy": 0,
+      "fzbtns": [
+        {
+          "x": 444.25,
+          "y": 54.89,
+          "w": 56.88,
+          "h": 44,
+          "right": 501.13,
+          "bottom": 98.89,
+          "hit": true
+        },
+        {
+          "x": 444.25,
+          "y": 100.23,
+          "w": 56.88,
+          "h": 44,
+          "right": 501.13,
+          "bottom": 144.23,
+          "hit": true
+        },
+        {
+          "x": 444.25,
+          "y": 145.56,
+          "w": 56.88,
+          "h": 44,
+          "right": 501.13,
+          "bottom": 189.56,
+          "hit": true
+        }
+      ],
+      "guideBtns": [
+        {
+          "txt": "先关掉",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        },
+        {
+          "txt": "不用教了",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        },
+        {
+          "txt": "下一步 ›",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        }
+      ],
+      "kids": [
+        {
+          "id": "topbar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 162.18,
+            "y": 0.01,
+            "w": 342.63,
+            "h": 17.4,
+            "right": 504.82,
+            "bottom": 17.41
+          }
+        },
+        {
+          "id": "left",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 164.86,
+            "y": 20.76,
+            "w": 58.89,
+            "h": 107.07,
+            "right": 223.75,
+            "bottom": 127.83
+          }
+        },
+        {
+          "id": "cook",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 164.86,
+            "y": 132.52,
+            "w": 58.89,
+            "h": 65.92,
+            "right": 223.75,
+            "bottom": 198.43
+          }
+        },
+        {
+          "id": "right",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 443.25,
+            "y": 20.76,
+            "w": 58.89,
+            "h": 233.55,
+            "right": 502.14,
+            "bottom": 254.31
+          }
+        },
+        {
+          "id": "float",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 357.59,
+            "y": 21.43,
+            "w": 63.57,
+            "h": 105.93,
+            "right": 421.17,
+            "bottom": 127.36
+          }
+        },
+        {
+          "id": "bottombar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 162.18,
+            "y": 223.53,
+            "w": 342.63,
+            "h": 33.46,
+            "right": 504.82,
+            "bottom": 256.99
+          }
+        },
+        {
+          "id": "toasts",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 262.23,
+            "y": 165.31,
+            "w": 142.54,
+            "h": 48.85,
+            "right": 404.77,
+            "bottom": 214.16
+          }
+        }
+      ]
+    }
+  },
+  "375x667": {
+    "guideOn": {
+      "vw": 375,
+      "vh": 667,
+      "scale": 0.651,
+      "stage": {
+        "x": 0.01,
+        "y": 0.19,
+        "w": 374.98,
+        "h": 666.62,
+        "right": 374.99,
+        "bottom": 666.81
+      },
+      "dataStage": "portrait",
+      "phase": "open",
+      "guide": {
+        "x": 6.52,
+        "y": 285.33,
+        "w": 364.56,
+        "h": 125.86,
+        "right": 371.08,
+        "bottom": 411.18
+      },
+      "guideHidden": false,
+      "guideText": "⑤ 今天卖够 20 碗\n2/5\n客人落座后灶台自己出餐，14:00 自动打烊并报",
+      "right": {
+        "x": 5.22,
+        "y": 478.73,
+        "w": 364.56,
+        "h": 47.01,
+        "right": 369.78,
+        "bottom": 525.75
+      },
+      "overlapGuideRight": 0,
+      "frenzy": {
+        "x": 7.17,
+        "y": 481.99,
+        "w": 360.65,
+        "h": 45.95,
+        "right": 367.83,
+        "bottom": 527.94
+      },
+      "overlapGuideFrenzy": 0,
+      "fzbtns": [
+        {
+          "x": 138.19,
+          "y": 483.29,
+          "w": 65.26,
+          "h": 43.99,
+          "right": 203.45,
+          "bottom": 527.28,
+          "hit": true
+        },
+        {
+          "x": 206.05,
+          "y": 483.29,
+          "w": 86.26,
+          "h": 43.99,
+          "right": 292.31,
+          "bottom": 527.28,
+          "hit": true
+        },
+        {
+          "x": 294.92,
+          "y": 483.29,
+          "w": 72.91,
+          "h": 43.99,
+          "right": 367.83,
+          "bottom": 527.28,
+          "hit": true
+        }
+      ],
+      "guideBtns": [
+        {
+          "txt": "先关掉",
+          "x": 162.9,
+          "y": 361.33,
+          "w": 56.31,
+          "h": 43.99,
+          "right": 219.22,
+          "bottom": 405.32,
+          "hit": true
+        },
+        {
+          "txt": "不用教了",
+          "x": 223.12,
+          "y": 361.33,
+          "w": 70.31,
+          "h": 43.99,
+          "right": 293.43,
+          "bottom": 405.32,
+          "hit": true
+        },
+        {
+          "txt": "下一步 ›",
+          "x": 297.34,
+          "y": 361.33,
+          "w": 66.59,
+          "h": 43.99,
+          "right": 363.92,
+          "bottom": 405.32,
+          "hit": true
+        }
+      ],
+      "kids": [
+        {
+          "id": "topbar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 0.01,
+            "y": 0.19,
+            "w": 374.98,
+            "h": 138.73,
+            "right": 374.99,
+            "bottom": 138.92
+          }
+        },
+        {
+          "id": "cook",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 5.22,
+            "y": 420.15,
+            "w": 182.28,
+            "h": 58.57,
+            "right": 187.5,
+            "bottom": 478.72
+          }
+        },
+        {
+          "id": "right",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 5.22,
+            "y": 478.73,
+            "w": 364.56,
+            "h": 47.01,
+            "right": 369.78,
+            "bottom": 525.75
+          }
+        },
+        {
+          "id": "float",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 187.5,
+            "y": 420.15,
+            "w": 182.28,
+            "h": 58.57,
+            "right": 369.78,
+            "bottom": 478.72
+          }
+        },
+        {
+          "id": "tray",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 5.22,
+            "y": 525.75,
+            "w": 364.56,
+            "h": 47.01,
+            "right": 369.78,
+            "bottom": 572.76
+          }
+        },
+        {
+          "id": "bottombar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 0.01,
+            "y": 572.78,
+            "w": 374.98,
+            "h": 94.03,
+            "right": 374.99,
+            "bottom": 666.81
+          }
+        },
+        {
+          "id": "toasts",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 93.76,
+            "y": 495.49,
+            "w": 187.49,
+            "h": 88,
+            "right": 281.24,
+            "bottom": 583.48
+          }
+        },
+        {
+          "id": "",
+          "cls": "guide",
+          "hidden": false,
+          "box": {
+            "x": 6.52,
+            "y": 285.33,
+            "w": 364.56,
+            "h": 125.86,
+            "right": 371.08,
+            "bottom": 411.18
+          }
+        }
+      ]
+    },
+    "guideOff": {
+      "vw": 375,
+      "vh": 667,
+      "scale": 0.651,
+      "stage": {
+        "x": 0.01,
+        "y": 0.19,
+        "w": 374.98,
+        "h": 666.62,
+        "right": 374.99,
+        "bottom": 666.81
+      },
+      "dataStage": "portrait",
+      "phase": "open",
+      "guide": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "guideHidden": true,
+      "guideText": "⑤ 今天卖够 20 碗2/5客人落座后灶台自己出餐，14:00 自动打烊并报数。",
+      "right": {
+        "x": 5.22,
+        "y": 478.73,
+        "w": 364.56,
+        "h": 47.01,
+        "right": 369.78,
+        "bottom": 525.75
+      },
+      "overlapGuideRight": 0,
+      "frenzy": {
+        "x": 7.17,
+        "y": 481.99,
+        "w": 360.65,
+        "h": 45.95,
+        "right": 367.83,
+        "bottom": 527.94
+      },
+      "overlapGuideFrenzy": 0,
+      "fzbtns": [
+        {
+          "x": 138.19,
+          "y": 483.29,
+          "w": 65.26,
+          "h": 43.99,
+          "right": 203.45,
+          "bottom": 527.28,
+          "hit": true
+        },
+        {
+          "x": 206.05,
+          "y": 483.29,
+          "w": 86.26,
+          "h": 43.99,
+          "right": 292.31,
+          "bottom": 527.28,
+          "hit": true
+        },
+        {
+          "x": 294.92,
+          "y": 483.29,
+          "w": 72.91,
+          "h": 43.99,
+          "right": 367.83,
+          "bottom": 527.28,
+          "hit": true
+        }
+      ],
+      "guideBtns": [
+        {
+          "txt": "先关掉",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        },
+        {
+          "txt": "不用教了",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        },
+        {
+          "txt": "下一步 ›",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        }
+      ],
+      "kids": [
+        {
+          "id": "topbar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 0.01,
+            "y": 0.19,
+            "w": 374.98,
+            "h": 138.73,
+            "right": 374.99,
+            "bottom": 138.92
+          }
+        },
+        {
+          "id": "cook",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 5.22,
+            "y": 420.15,
+            "w": 182.28,
+            "h": 58.57,
+            "right": 187.5,
+            "bottom": 478.72
+          }
+        },
+        {
+          "id": "right",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 5.22,
+            "y": 478.73,
+            "w": 364.56,
+            "h": 47.01,
+            "right": 369.78,
+            "bottom": 525.75
+          }
+        },
+        {
+          "id": "float",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 187.5,
+            "y": 420.15,
+            "w": 182.28,
+            "h": 58.57,
+            "right": 369.78,
+            "bottom": 478.72
+          }
+        },
+        {
+          "id": "tray",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 5.22,
+            "y": 525.75,
+            "w": 364.56,
+            "h": 47.01,
+            "right": 369.78,
+            "bottom": 572.76
+          }
+        },
+        {
+          "id": "bottombar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 0.01,
+            "y": 572.78,
+            "w": 374.98,
+            "h": 94.03,
+            "right": 374.99,
+            "bottom": 666.81
+          }
+        },
+        {
+          "id": "toasts",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 93.76,
+            "y": 438.99,
+            "w": 187.49,
+            "h": 144.49,
+            "right": 281.24,
+            "bottom": 583.48
+          }
+        }
+      ]
+    }
+  },
+  "1024x768": {
+    "guideOn": {
+      "vw": 1024,
+      "vh": 768,
+      "scale": 1,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 768,
+        "right": 1024,
+        "bottom": 768
+      },
+      "dataStage": "landscape",
+      "phase": "open",
+      "guide": {
+        "x": 270,
+        "y": 302,
+        "w": 300,
+        "h": 180.97,
+        "right": 570,
+        "bottom": 482.97
+      },
+      "guideHidden": false,
+      "guideText": "⑤ 今天卖够 20 碗\n2/5\n客人落座后灶台自己出餐，14:00 自动打烊并报",
+      "right": {
+        "x": 840,
+        "y": 62,
+        "w": 176,
+        "h": 579.5,
+        "right": 1016,
+        "bottom": 641.5
+      },
+      "overlapGuideRight": 0,
+      "frenzy": {
+        "x": 843,
+        "y": 70,
+        "w": 170,
+        "h": 189,
+        "right": 1013,
+        "bottom": 259
+      },
+      "overlapGuideFrenzy": 0,
+      "fzbtns": [
+        {
+          "x": 843,
+          "y": 119,
+          "w": 170,
+          "h": 44,
+          "right": 1013,
+          "bottom": 163,
+          "hit": true
+        },
+        {
+          "x": 843,
+          "y": 167,
+          "w": 170,
+          "h": 44,
+          "right": 1013,
+          "bottom": 211,
+          "hit": true
+        },
+        {
+          "x": 843,
+          "y": 215,
+          "w": 170,
+          "h": 44,
+          "right": 1013,
+          "bottom": 259,
+          "hit": true
+        }
+      ],
+      "guideBtns": [
+        {
+          "txt": "先关掉",
+          "x": 323.34,
+          "y": 426.97,
+          "w": 62.5,
+          "h": 44,
+          "right": 385.84,
+          "bottom": 470.97,
+          "hit": true
+        },
+        {
+          "txt": "不用教了",
+          "x": 393.84,
+          "y": 426.97,
+          "w": 76,
+          "h": 44,
+          "right": 469.84,
+          "bottom": 470.97,
+          "hit": true
+        },
+        {
+          "txt": "下一步 ›",
+          "x": 477.84,
+          "y": 426.97,
+          "w": 77.16,
+          "h": 44,
+          "right": 555,
+          "bottom": 470.97,
+          "hit": true
+        }
+      ],
+      "kids": [
+        {
+          "id": "topbar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 0,
+            "y": 0,
+            "w": 1024,
+            "h": 52,
+            "right": 1024,
+            "bottom": 52
+          }
+        },
+        {
+          "id": "left",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 8,
+            "y": 62,
+            "w": 176,
+            "h": 320,
+            "right": 184,
+            "bottom": 382
+          }
+        },
+        {
+          "id": "cook",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 8,
+            "y": 396,
+            "w": 176,
+            "h": 158.25,
+            "right": 184,
+            "bottom": 554.25
+          }
+        },
+        {
+          "id": "right",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 840,
+            "y": 62,
+            "w": 176,
+            "h": 579.5,
+            "right": 1016,
+            "bottom": 641.5
+          }
+        },
+        {
+          "id": "float",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 584,
+            "y": 64,
+            "w": 190,
+            "h": 263.83,
+            "right": 774,
+            "bottom": 327.83
+          }
+        },
+        {
+          "id": "tray",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 200,
+            "y": 498,
+            "w": 628,
+            "h": 164,
+            "right": 828,
+            "bottom": 662
+          }
+        },
+        {
+          "id": "bottombar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 0,
+            "y": 668,
+            "w": 1024,
+            "h": 100,
+            "right": 1024,
+            "bottom": 768
+          }
+        },
+        {
+          "id": "toasts",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 303,
+            "y": 525.22,
+            "w": 418,
+            "h": 114.78,
+            "right": 721,
+            "bottom": 640
+          }
+        },
+        {
+          "id": "",
+          "cls": "guide",
+          "hidden": false,
+          "box": {
+            "x": 270,
+            "y": 302,
+            "w": 300,
+            "h": 180.97,
+            "right": 570,
+            "bottom": 482.97
+          }
+        }
+      ]
+    },
+    "guideOff": {
+      "vw": 1024,
+      "vh": 768,
+      "scale": 1,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 768,
+        "right": 1024,
+        "bottom": 768
+      },
+      "dataStage": "landscape",
+      "phase": "open",
+      "guide": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "guideHidden": true,
+      "guideText": "⑤ 今天卖够 20 碗2/5客人落座后灶台自己出餐，14:00 自动打烊并报数。",
+      "right": {
+        "x": 840,
+        "y": 62,
+        "w": 176,
+        "h": 579.5,
+        "right": 1016,
+        "bottom": 641.5
+      },
+      "overlapGuideRight": 0,
+      "frenzy": {
+        "x": 843,
+        "y": 70,
+        "w": 170,
+        "h": 189,
+        "right": 1013,
+        "bottom": 259
+      },
+      "overlapGuideFrenzy": 0,
+      "fzbtns": [
+        {
+          "x": 843,
+          "y": 119,
+          "w": 170,
+          "h": 44,
+          "right": 1013,
+          "bottom": 163,
+          "hit": true
+        },
+        {
+          "x": 843,
+          "y": 167,
+          "w": 170,
+          "h": 44,
+          "right": 1013,
+          "bottom": 211,
+          "hit": true
+        },
+        {
+          "x": 843,
+          "y": 215,
+          "w": 170,
+          "h": 44,
+          "right": 1013,
+          "bottom": 259,
+          "hit": true
+        }
+      ],
+      "guideBtns": [
+        {
+          "txt": "先关掉",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        },
+        {
+          "txt": "不用教了",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        },
+        {
+          "txt": "下一步 ›",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        }
+      ],
+      "kids": [
+        {
+          "id": "topbar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 0,
+            "y": 0,
+            "w": 1024,
+            "h": 52,
+            "right": 1024,
+            "bottom": 52
+          }
+        },
+        {
+          "id": "left",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 8,
+            "y": 62,
+            "w": 176,
+            "h": 320,
+            "right": 184,
+            "bottom": 382
+          }
+        },
+        {
+          "id": "cook",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 8,
+            "y": 396,
+            "w": 176,
+            "h": 158.25,
+            "right": 184,
+            "bottom": 554.25
+          }
+        },
+        {
+          "id": "right",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 840,
+            "y": 62,
+            "w": 176,
+            "h": 579.5,
+            "right": 1016,
+            "bottom": 641.5
+          }
+        },
+        {
+          "id": "float",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 584,
+            "y": 64,
+            "w": 190,
+            "h": 263.83,
+            "right": 774,
+            "bottom": 327.83
+          }
+        },
+        {
+          "id": "tray",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 200,
+            "y": 498,
+            "w": 628,
+            "h": 164,
+            "right": 828,
+            "bottom": 662
+          }
+        },
+        {
+          "id": "bottombar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 0,
+            "y": 668,
+            "w": 1024,
+            "h": 100,
+            "right": 1024,
+            "bottom": 768
+          }
+        },
+        {
+          "id": "toasts",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 303,
+            "y": 525.22,
+            "w": 418,
+            "h": 114.78,
+            "right": 721,
+            "bottom": 640
+          }
+        }
+      ]
+    }
+  },
+  "1440x900": {
+    "guideOn": {
+      "vw": 1440,
+      "vh": 900,
+      "scale": 1.1719,
+      "stage": {
+        "x": 119.99,
+        "y": -0.01,
+        "w": 1200.03,
+        "h": 900.02,
+        "right": 1320.01,
+        "bottom": 900.01
+      },
+      "dataStage": "landscape",
+      "phase": "open",
+      "guide": {
+        "x": 736.41,
+        "y": 353.9,
+        "w": 351.57,
+        "h": 212.08,
+        "right": 1087.98,
+        "bottom": 565.98
+      },
+      "guideHidden": false,
+      "guideText": "⑤ 今天卖够 20 碗\n2/5\n客人落座后灶台自己出餐，14:00 自动打烊并报",
+      "right": {
+        "x": 1104.38,
+        "y": 72.65,
+        "w": 206.25,
+        "h": 652.09,
+        "right": 1310.64,
+        "bottom": 724.74
+      },
+      "overlapGuideRight": 0,
+      "frenzy": {
+        "x": 1107.9,
+        "y": 499.73,
+        "w": 199.22,
+        "h": 221.49,
+        "right": 1307.12,
+        "bottom": 721.22
+      },
+      "overlapGuideFrenzy": 0,
+      "fzbtns": [
+        {
+          "x": 1107.9,
+          "y": 557.16,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.12,
+          "bottom": 608.72,
+          "hit": true
+        },
+        {
+          "x": 1107.9,
+          "y": 613.41,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.12,
+          "bottom": 664.97,
+          "hit": true
+        },
+        {
+          "x": 1107.9,
+          "y": 669.66,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.12,
+          "bottom": 721.22,
+          "hit": true
+        }
+      ],
+      "guideBtns": [
+        {
+          "txt": "先关掉",
+          "x": 798.92,
+          "y": 500.36,
+          "w": 73.24,
+          "h": 51.56,
+          "right": 872.16,
+          "bottom": 551.92,
+          "hit": true
+        },
+        {
+          "txt": "不用教了",
+          "x": 881.54,
+          "y": 500.36,
+          "w": 89.06,
+          "h": 51.56,
+          "right": 970.6,
+          "bottom": 551.92,
+          "hit": true
+        },
+        {
+          "txt": "下一步 ›",
+          "x": 979.98,
+          "y": 500.36,
+          "w": 90.42,
+          "h": 51.56,
+          "right": 1070.4,
+          "bottom": 551.92,
+          "hit": true
+        }
+      ],
+      "kids": [
+        {
+          "id": "topbar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 119.99,
+            "y": -0.01,
+            "w": 1200.03,
+            "h": 60.94,
+            "right": 1320.01,
+            "bottom": 60.93
+          }
+        },
+        {
+          "id": "left",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 129.36,
+            "y": 72.65,
+            "w": 206.25,
+            "h": 375.01,
+            "right": 335.62,
+            "bottom": 447.66
+          }
+        },
+        {
+          "id": "cook",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 129.36,
+            "y": 464.06,
+            "w": 206.25,
+            "h": 161.72,
+            "right": 335.62,
+            "bottom": 625.79
+          }
+        },
+        {
+          "id": "right",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 1104.38,
+            "y": 72.65,
+            "w": 206.25,
+            "h": 652.09,
+            "right": 1310.64,
+            "bottom": 724.74
+          }
+        },
+        {
+          "id": "float",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 804.38,
+            "y": 74.99,
+            "w": 222.66,
+            "h": 198.91,
+            "right": 1027.04,
+            "bottom": 273.9
+          }
+        },
+        {
+          "id": "tray",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 354.37,
+            "y": 583.6,
+            "w": 735.95,
+            "h": 192.19,
+            "right": 1090.32,
+            "bottom": 775.79
+          }
+        },
+        {
+          "id": "bottombar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 119.99,
+            "y": 782.82,
+            "w": 1200.03,
+            "h": 117.19,
+            "right": 1320.01,
+            "bottom": 900.01
+          }
+        },
+        {
+          "id": "toasts",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 552.71,
+            "y": 661.89,
+            "w": 334.58,
+            "h": 88.11,
+            "right": 887.29,
+            "bottom": 750.01
+          }
+        },
+        {
+          "id": "",
+          "cls": "guide",
+          "hidden": false,
+          "box": {
+            "x": 736.41,
+            "y": 353.9,
+            "w": 351.57,
+            "h": 212.08,
+            "right": 1087.98,
+            "bottom": 565.98
+          }
+        }
+      ]
+    },
+    "guideOff": {
+      "vw": 1440,
+      "vh": 900,
+      "scale": 1.1719,
+      "stage": {
+        "x": 119.99,
+        "y": -0.01,
+        "w": 1200.03,
+        "h": 900.02,
+        "right": 1320.01,
+        "bottom": 900.01
+      },
+      "dataStage": "landscape",
+      "phase": "open",
+      "guide": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "guideHidden": true,
+      "guideText": "⑤ 今天卖够 20 碗2/5客人落座后灶台自己出餐，14:00 自动打烊并报数。",
+      "right": {
+        "x": 1104.38,
+        "y": 72.65,
+        "w": 206.25,
+        "h": 652.09,
+        "right": 1310.64,
+        "bottom": 724.74
+      },
+      "overlapGuideRight": 0,
+      "frenzy": {
+        "x": 1107.9,
+        "y": 499.73,
+        "w": 199.22,
+        "h": 221.49,
+        "right": 1307.12,
+        "bottom": 721.22
+      },
+      "overlapGuideFrenzy": 0,
+      "fzbtns": [
+        {
+          "x": 1107.9,
+          "y": 557.16,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.12,
+          "bottom": 608.72,
+          "hit": true
+        },
+        {
+          "x": 1107.9,
+          "y": 613.41,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.12,
+          "bottom": 664.97,
+          "hit": true
+        },
+        {
+          "x": 1107.9,
+          "y": 669.66,
+          "w": 199.22,
+          "h": 51.56,
+          "right": 1307.12,
+          "bottom": 721.22,
+          "hit": true
+        }
+      ],
+      "guideBtns": [
+        {
+          "txt": "先关掉",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        },
+        {
+          "txt": "不用教了",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        },
+        {
+          "txt": "下一步 ›",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "hit": "zero-box"
+        }
+      ],
+      "kids": [
+        {
+          "id": "topbar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 119.99,
+            "y": -0.01,
+            "w": 1200.03,
+            "h": 60.94,
+            "right": 1320.01,
+            "bottom": 60.93
+          }
+        },
+        {
+          "id": "left",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 129.36,
+            "y": 72.65,
+            "w": 206.25,
+            "h": 375.01,
+            "right": 335.62,
+            "bottom": 447.66
+          }
+        },
+        {
+          "id": "cook",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 129.36,
+            "y": 464.06,
+            "w": 206.25,
+            "h": 161.72,
+            "right": 335.62,
+            "bottom": 625.79
+          }
+        },
+        {
+          "id": "right",
+          "cls": "panel card",
+          "hidden": false,
+          "box": {
+            "x": 1104.38,
+            "y": 72.65,
+            "w": 206.25,
+            "h": 652.09,
+            "right": 1310.64,
+            "bottom": 724.74
+          }
+        },
+        {
+          "id": "float",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 804.38,
+            "y": 74.99,
+            "w": 222.66,
+            "h": 198.91,
+            "right": 1027.04,
+            "bottom": 273.9
+          }
+        },
+        {
+          "id": "tray",
+          "cls": "card",
+          "hidden": false,
+          "box": {
+            "x": 354.37,
+            "y": 583.6,
+            "w": 735.95,
+            "h": 192.19,
+            "right": 1090.32,
+            "bottom": 775.79
+          }
+        },
+        {
+          "id": "bottombar",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 119.99,
+            "y": 782.82,
+            "w": 1200.03,
+            "h": 117.19,
+            "right": 1320.01,
+            "bottom": 900.01
+          }
+        },
+        {
+          "id": "toasts",
+          "cls": "",
+          "hidden": false,
+          "box": {
+            "x": 552.71,
+            "y": 615.49,
+            "w": 334.58,
+            "h": 134.51,
+            "right": 887.29,
+            "bottom": 750.01
+          }
+        }
+      ]
+    }
+  }
+}
