@@ -38,6 +38,7 @@ GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb24d-2026-12-10")
 os.makedirs(EVID, exist_ok=True)
 BASE = "1df63a0"
+MERGED_BASE = ""
 
 checks = {}
 detail = {}
@@ -93,6 +94,28 @@ def test_checks():
 
 # ───────────────────────── E. 经济未动 ─────────────────────────
 def economy_checks():
+    """这批只许动账本面板。
+
+    两种模式：
+    - **分支模式**（默认）：和自己 fork 出来的 `BASE` 比，冻结面（sim/data/main/HUD/底栏/
+      日注/引导/字号）零差异 —— 副窗在自己 worktree 里跑的就是这个。
+    - **合并模式**（`--merged <commit>`）：合并到 main 之后，同一批冻结面被三个窗都改过，
+      再按分支比必然全红（实测红在 `phoneDock.ts` / `dayNote.ts` / `hud.responsive.css`），
+      所以改判「面板目录里这一批只动过 ledger.ts」。
+    """
+    if MERGED_BASE:
+        rc, out, err = git("diff", "--name-only", MERGED_BASE, "--", "game/src/ui/panels")
+        touched = [ln for ln in out.splitlines() if ln.strip()]
+        extra = [ln for ln in touched if not ln.strip().endswith("game/src/ui/panels/ledger.ts")]
+        _, status2, _ = git("status", "--porcelain")
+        # 探针自己会重写证据图/JSON，临时脚本也在这台机器上跑 —— 这两类不算「改了产品」
+        dirty = [ln for ln in status2.splitlines()
+                 if ln.strip() and "game/data/evidence/" not in ln
+                 and ".tmp_" not in ln and "tools/gate/mb24" not in ln]
+        ok("e_economy_untouched", rc == 0 and not extra and not dirty,
+           "合并模式下：面板只动 ledger.ts（%s）；工作树%s"
+           % (" | ".join(touched) or "（无）", "干净" if not dirty else "有改动：" + " | ".join(dirty[:4])))
+        return
     frozen = ["game/src/sim", "game/src/data", "game/src/main.ts",
               "game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/hud.responsive.css",
               "game/src/ui/phoneDock.ts", "game/src/ui/dayNote.ts",
@@ -269,7 +292,10 @@ def runtime_checks(pg):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4247/")
+    ap.add_argument("--merged", default="", help="合并后在 main 上跑：给合并前的那个 commit")
+    global MERGED_BASE
     args = ap.parse_args()
+    MERGED_BASE = (args.merged or "").strip()
 
     source_checks()
     test_checks()

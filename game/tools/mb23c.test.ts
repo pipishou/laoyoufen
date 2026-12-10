@@ -21,7 +21,11 @@ describe("P933 · 打烊单上的约好的账（经 waitHintOf 接线）", () =>
     const today = dayIndex(s.month, s.day);
     s.events.queue.push({ day: today + 2, id: "fu_night_crowd" }, { day: today + 5, id: "fu_classmate_back" });
     const line = dayNoteOf(rec(s.month, s.day), 6.25, undefined, null, waitHintOf(s));
-    expect(line).toContain("约好的账：后天 · 夜市开档、5 天后 · 老同学又来了。");
+    // 批 MB24′（P954）给相对天数配了绝对日期：后天（1 月 3 日）· …、5 天后（1 月 6 日）· …
+    // 这里钉形状与两段都在，具体日期由状态决定，不写死
+    expect(line).toMatch(
+      /约好的账：后天（\d+ 月 \d+ 日）· 夜市开档、5 天后（\d+ 月 \d+ 日）· 老同学又来了。/,
+    );
   });
 
   it("队列空 ⇒ 那行不出现（同一形状调用）", () => {
