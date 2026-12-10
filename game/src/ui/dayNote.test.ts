@@ -321,11 +321,11 @@ describe("dayNoteOf：约好的账（批 MB23′，解 P933）", () => {
   const plain = "今天站住了：一碗毛利约 ¥6.3，明天试试多卖几碗。";
   const rows = (...pairs: [number, string][]) => pairs.map(([day, who]) => ({ day, who }));
   /** DayWaitHint 的必填四格照旧，只换 book（hud 传的就是这个对象） */
-  const wait = (book: { day: number; who: string }[]) => ({ stoveCeil: 360, seatCeil: 33, seatGain: 6, demandBlocked: false, book });
+  const wait = (book: { day: number; who: string; fired?: boolean }[]) => ({ stoveCeil: 360, seatCeil: 33, seatGain: 6, demandBlocked: false, book });
 
   it("有约好时，打烊单多一行：日期（从 day − 今天算）+ 谁要来", () => {
     expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows([2, "夜市开档"])))).toBe(
-      plain + " 约好的账：后天 · 夜市开档。",
+      plain + " 约好的账：后天（1 月 3 日）· 夜市开档。",
     );
   });
 
@@ -334,28 +334,55 @@ describe("dayNoteOf：约好的账（批 MB23′，解 P933）", () => {
     expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null)).toBe(plain);
   });
 
-  it("超过 3 条：只列最近 3 条，剩下写「还有 N 条」", () => {
+  it("超过 3 条：全部列出，不再截断（批 MB24′，解 P953）", () => {
     const line = dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, {
       ...wait(rows([5, "香料账来了"], [1, "老同学又来了"], [3, "夜市开档"], [9, "稿子发出来了"])),
     });
-    expect(line).toBe(plain + " 约好的账：明天 · 老同学又来了、3 天后 · 夜市开档、5 天后 · 香料账来了，还有 1 条。");
+    expect(line).toBe(
+      plain +
+        " 约好的账：明天（1 月 2 日）· 老同学又来了、3 天后（1 月 4 日）· 夜市开档、5 天后（1 月 6 日）· 香料账来了、9 天后（1 月 10 日）· 稿子发出来了。",
+    );
+    expect(line).not.toContain("还有");
   });
 
-  it("过期条目（day ≤ 今天）不列：它正在被弹窗处理，写出来是「昨天说好的人」", () => {
+  it("超过队列上限（12）才用「还有 N 条」兜底", () => {
+    const many: [number, string][] = Array.from({ length: 13 }, (_, i) => [i + 1, `后续 ${i + 1}`]);
+    const line = dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows(...many)));
+    expect(line).toContain("后续 12");
+    expect(line).not.toContain("后续 13");
+    expect(line).toContain("还有 1 条");
+  });
+
+  it("已弹成当前事件的过期条目（pending 指着它）不列也不数", () => {
+    const fired = [
+      { day: 0, who: "夜市开档", fired: true },
+      { day: -2, who: "稿子发出来了", fired: true },
+    ];
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(fired))).toBe(plain);
+  });
+
+  it("到期未处理（day ≤ 今天、又没弹）⇒ 单独一句，只报条数不列内容（批 MB24′，解 P955）", () => {
     expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows([0, "夜市开档"], [-2, "稿子发出来了"])))).toBe(
-      plain,
+      plain + " 有 2 件约好的事已经到期，还没来。",
     );
-    // 混着一条过期的：只出将来那条
+    // 混着一条将来的：将来那条照常列，过期的只报数
     expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait(rows([0, "夜市开档"], [4, "香料账来了"])))).toBe(
-      plain + " 约好的账：4 天后 · 香料账来了。",
+      plain + " 约好的账：4 天后（1 月 5 日）· 香料账来了。 有 1 件约好的事已经到期，还没来。",
     );
   });
 
-  it("跨月也按绝对日算（1 月 30 日约在 2 月 2 日 ⇒ 后天）", () => {
-    // dayIndex(1,30)=59；2 月 2 日 = 61 ⇒ 差 2 天
+  it("跨月也按绝对日算（month=1 的 30 日约在两天后 ⇒ 后天，日期给 3 月 2 日）", () => {
+    // dayIndex(1,30)=59；+2 = 61 ⇒ floor(61/30)=2 ⇒ 显示 3 月；61%30+1=2 日
     expect(
       dayNoteOf(rec({ month: 1, day: 30, served: 40, lost: 10 }), 6.25, null, null, wait(rows([61, "夜市开档"]))),
-    ).toBe(plain + " 约好的账：后天 · 夜市开档。");
+    ).toBe(plain + " 约好的账：后天（3 月 2 日）· 夜市开档。");
+  });
+
+  it("跨年也按绝对日算（12 月 30 日约在 5 天后 ⇒ 1 月 5 日）", () => {
+    // month 11 = 12 月；dayIndex(11,30)=359；+5 = 364 ⇒ 12 % 12 = 0 ⇒ 1 月；364%30+1=5
+    expect(
+      dayNoteOf(rec({ month: 11, day: 30, served: 40, lost: 10 }), 6.25, null, null, wait(rows([364, "夜市开档"]))),
+    ).toBe(plain + " 约好的账：5 天后（1 月 5 日）· 夜市开档。");
   });
 
   it("bookHintOf：从 state.events.queue 取标题；未知 id 退回 note", () => {
@@ -367,9 +394,46 @@ describe("dayNoteOf：约好的账（批 MB23′，解 P933）", () => {
     ]);
   });
 
+  it("bookHintOf：pending 指着的那条标 fired；没弹时不多写字段（老断言不变）", () => {
+    const s = createInitialState("mb24c", 1);
+    s.events.queue.push({ day: 3, id: "fu_night_crowd" });
+    expect(bookHintOf(s)).toEqual([{ day: 3, who: "夜市开档" }]);
+    s.events.pending = { id: "fu_night_crowd", absDay: 0 };
+    expect(bookHintOf(s)).toEqual([{ day: 3, who: "夜市开档", fired: true }]);
+  });
+
   it("waitHintOf 把队列带上：hud 的调用点一个字不改也能到打烊单", () => {
     const s = createInitialState("mb23c", 1);
     s.events.queue.push({ day: 6, id: "fu_spice_bill" });
     expect(waitHintOf(s).book).toEqual([{ day: 6, who: "香料账来了" }]);
+  });
+});
+
+/**
+ * 批 MB24′（解 P960）：让位也要落在当天这张单上。
+ *
+ * 病根：让位只写进 state.events.log（账本页里能看到），不翻账本就不知道
+ * 「今天约好的后续把剧本那一幕挤掉了」。判据三条：当天有、次日没有、没让位没有。
+ */
+describe("dayNoteOf：让位写到当天单上（批 MB24′，解 P960）", () => {
+  const plain = "今天站住了：一碗毛利约 ¥6.3，明天试试多卖几碗。";
+  // rec 默认 0 月 1 日 ⇒ today = 0
+  const wait = (yieldDays: number[]) => ({ stoveCeil: 360, seatCeil: 33, seatGain: 6, demandBlocked: false, yieldDays });
+
+  it("当天让位过 ⇒ 有一句；次日不再有；没让位 ⇒ 没有", () => {
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait([0]))).toBe(
+      plain + " 今天让掉了一件事（街上的人散了）。",
+    );
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait([-1]))).toBe(plain);
+    expect(dayNoteOf(rec({ served: 40, lost: 10 }), 6.25, null, null, wait([]))).toBe(plain);
+  });
+
+  it("waitHintOf 只从 state.events.log 里挑 result 含「让位」的日子", () => {
+    const s = createInitialState("mb24c", 1);
+    s.events.log.unshift(
+      { day: 7, title: "让位", result: "今天剧本幕《有人来》让位给后续《夜市开档》" },
+      { day: 8, title: "没理会", result: "没理会，街上的人散了" },
+    );
+    expect(waitHintOf(s).yieldDays).toEqual([7]);
   });
 });
