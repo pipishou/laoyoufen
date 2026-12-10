@@ -1860,6 +1860,16 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
  * 三段内容（说明 / 下一步 / 为什么）包进 `.daybody` 自己滚，头与脚永远在场。
  */
 .daybox {
+  /* 批 MB25′（解 P971）：上面那段注释说的「纵向 flex + 封顶」在规则体里一直没落地 ——
+     `.daybox` 还是 `display:block`、也没有 `max-height`，于是 `.daybody` 的
+     `overflow:auto` 永远等不到一个「装不下」的高度：正文一长，卡片直接顶出舞台，
+     头与脚一起被裁（批 MB24′ 解 P953 之后「约好的账」能列满 12 条，这条路第一次真被走到）。
+     现在按 `.modalbox`（批 LA′ 解 P686）同一口径补上：`.dayreport` 是
+     `position:absolute; inset:0` ⇒ 这里的百分比高度就是舞台高度。
+     短内容时容器高度仍由内容决定（`max-height` 只封顶），常规打烊单画面一格不变。 */
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 16px);
   width: 420px;
   max-width: calc(100% - 16px);
   box-shadow: 6px 6px 0 rgba(36, 28, 20, 0.5);

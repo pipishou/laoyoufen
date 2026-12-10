@@ -1,0 +1,83 @@
+{
+  "375x667": {
+    "sh": 1342,
+    "ch": 627,
+    "st": 715,
+    "maxScroll": 715,
+    "top0": 0,
+    "scrollable": true,
+    "reachedBottom": true,
+    "lastBottom": 592.638671875,
+    "vh": 667,
+    "lastVisible": true,
+    "boxTop": 5.395988464355469,
+    "boxBottom": 661.6039962768555,
+    "boxInView": true,
+    "ttl": {
+      "x": 108,
+      "y": 38,
+      "self": true,
+      "tag": "SPAN"
+    },
+    "btn": {
+      "x": 264,
+      "y": 623,
+      "self": true,
+      "tag": "BUTTON"
+    }
+  },
+  "375x667_old_css": {
+    "sh": 1342,
+    "ch": 1342,
+    "st": 0,
+    "maxScroll": 0,
+    "top0": 0,
+    "scrollable": false,
+    "reachedBottom": true,
+    "lastBottom": 825.4932861328125,
+    "vh": 667,
+    "lastVisible": false,
+    "boxTop": -227.21446228027344,
+    "boxBottom": 894.2246246337891,
+    "boxInView": false,
+    "ttl": {
+      "x": 108,
+      "y": -195,
+      "self": false,
+      "tag": null
+    },
+    "btn": {
+      "x": 264,
+      "y": 856,
+      "self": false,
+      "tag": null
+    }
+  },
+  "667x375": {
+    "sh": 2108,
+    "ch": 254,
+    "st": 1854,
+    "maxScroll": 1854,
+    "top0": 0,
+    "scrollable": true,
+    "reachedBottom": true,
+    "lastBottom": 290.4549865722656,
+    "vh": 375,
+    "lastVisible": true,
+    "boxTop": 3.899197816848755,
+    "boxBottom": 371.1007969379425,
+    "boxInView": true,
+    "ttl": {
+      "x": 274,
+      "y": 33,
+      "self": true,
+      "tag": "SPAN"
+    },
+    "btn": {
+      "x": 382,
+      "y": 339,
+      "self": true,
+      "tag": "BUTTON"
+    }
+  }
+}
