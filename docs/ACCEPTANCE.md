@@ -207,6 +207,7 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `audit_pixel.py`（批 MB25′） | 14 文件 `sechd 63 / icon( 59 / data-act 51` |
 | **四种子（`probe:standin`）**（批 MB25′） | **逐位不变**：121 817 / 157 120 / 152 490 / 119 529；现金 627 154 / 532 921 / 502 530 / 514 468；热卖 430/438/437/433（手动 307/224/241/233） |
 | 构建（批 MB25′） | `dist/assets/index-Czfbhrdo.js` **1 846 700 B**（gzip 562.27）+ `index-CLq5cqiy.css` **86 473 B**（gzip 16.69）+ `sw.js` 4 477 B，`[stamp-sw] build id = 232c87fdff`（连跑两次同值） |
+| 部署与线上（批 MB25′） | `md5 = 86941b647ccf0798d5fd4a3f5daa9895` · `chunks 437` · `site_gate` **28 / 28** · 线上四文件与本地 dist 逐字节相同：js `4D73F7E49B51E365` / css `13BE6560B0F4CEAA` / sw `1F55F792DB9C9D55` / manifest `02DDD0642AA53DD8` · 后端 `events 93 / playtests 97` |
 ## 四、探针清单（每个都对应一个真判据）
 
 | 探针 | 端口 | 管什么 |
