@@ -1,0 +1,100 @@
+{
+  "url": "http://127.0.0.1:4247/",
+  "checks": [
+    {
+      "name": "a_list_all_to_limit",
+      "ok": true,
+      "detail": "全列到队列上限 EVENT_QUEUE_LIMIT，不再硬切 3 条（解 P953）"
+    },
+    {
+      "name": "a_abs_date_from_calendar",
+      "ok": true,
+      "detail": "绝对日期只用 calendar 的 30 天/12 月常量倒推，没有另写一套日历（解 P954）"
+    },
+    {
+      "name": "a_overdue_needs_pending",
+      "ok": true,
+      "detail": "到期句 = day ≤ 今天 且 不是 pending 正弹着的那条；没编新状态字段（解 P955）"
+    },
+    {
+      "name": "a_yield_from_log",
+      "ok": true,
+      "detail": "让位只从 state.events.log 里 result 含「让位」的行取，且按 rep 那天判（解 P960）"
+    },
+    {
+      "name": "a_hud_untouched",
+      "ok": true,
+      "detail": "hud.ts 调用点一字未改（本批禁区）"
+    },
+    {
+      "name": "b_tests",
+      "ok": true,
+      "detail": "dayNote+mb24c 50 passed（要求 ≥50）"
+    },
+    {
+      "name": "c_two_entries",
+      "ok": true,
+      "detail": "两条：「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。 约好的账：后天（1 月 3 日）· 夜市开档、5 天后（1 月 6 日）· 老同学又来了。」"
+    },
+    {
+      "name": "c_twelve_all_listed",
+      "ok": true,
+      "detail": "12 条全列（第 4、第 12 条都在，无「还有」）：「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。 约好的账：明天（1 月 2 日）· 第 1 位、后天（1 月 3 …」"
+    },
+    {
+      "name": "c_layout_fits",
+      "ok": true,
+      "detail": "12 条时单子 74..646 / 屏高 720（舞台高 720，日注高 234）"
+    },
+    {
+      "name": "c_note_reachable",
+      "ok": true,
+      "detail": "日注 249/249 px，正文 342/342 px overflow-y=auto（截断与否看这里）"
+    },
+    {
+      "name": "c_cross_year_date",
+      "ok": true,
+      "detail": "跨年 12 月 30 日 + 5 ⇒ 「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。 约好的账：5 天后（1 月 5 日）· 夜市开档。」"
+    },
+    {
+      "name": "c_overdue_sentence",
+      "ok": true,
+      "detail": "到期未处理只报数不列内容：「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。 有 1 件约好的事已经到期，还没来。」"
+    },
+    {
+      "name": "c_overdue_pending_gone",
+      "ok": true,
+      "detail": "pending 指着它（正弹着）就不算「还没来」：「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。」"
+    },
+    {
+      "name": "c_yield_today_only",
+      "ok": true,
+      "detail": "让位当天有、次日没有"
+    },
+    {
+      "name": "d_row_disappears",
+      "ok": true,
+      "detail": "清空后日注还在、约好的账那行没了：「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。」"
+    },
+    {
+      "name": "e_cash_untouched",
+      "ok": true,
+      "detail": "同一次同步块里：现金 15000→15000 · 声望 3→3"
+    },
+    {
+      "name": "c_report_shown",
+      "ok": true,
+      "detail": "有日结单时 .dayreport 是露出来的"
+    },
+    {
+      "name": "e_scope_only_owned_files",
+      "ok": true,
+      "detail": "越界改动：无（只动了本批允许的文件）"
+    },
+    {
+      "name": "e_probe_json",
+      "ok": true,
+      "detail": "证据目录可写：D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52\\game\\data\\evidence\\mb24c-2026-12-10\\probe"
+    }
+  ]
+}

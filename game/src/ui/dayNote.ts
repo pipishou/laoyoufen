@@ -16,7 +16,8 @@ import { demandBlockedWords, stoveNotBindingWords } from "../data/bottleneck-wor
 import { EXPANSION_ORDER } from "../data/expansion";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
 import { capacityGain, capacityOf } from "../sim/bottleneck";
-import { dayIndex } from "../sim/calendar";
+import { DAYS_PER_MONTH, MONTHS_PER_YEAR, dayIndex } from "../sim/calendar";
+import { EVENT_QUEUE_LIMIT } from "../sim/events";
 import { frenzyActive } from "../sim/frenzy";
 import { newsDemandMult } from "../sim/news";
 import { expansionLevel, nextBuyableExpansion } from "../sim/expansion";
@@ -178,6 +179,14 @@ export interface DayWaitHint {
    * 不改语义、不加存档字段、不动经济。
    */
   book?: DayBookEntry[];
+  /**
+   * 账本里记着「让位」的那些天（绝对日）—— 批 MB24′，解 P960。
+   *
+   * 为什么传日子而不是直接传一句「今天让位了」：打烊时 `state.month/day` 已经翻到
+   * 第二天（见 `DayRecord.marketId` 的注释），要判「是不是当天」只能用 rep 的那一天。
+   * 这里只把日志里出现过的日子交出去，判定留在 `yieldClause`，与「约好的账」同一口径。
+   */
+  yieldDays?: number[];
 }
 
 /**
@@ -220,6 +229,7 @@ export function waitHintOf(state: GameState): DayWaitHint {
     tight: cap.tight,
     boost,
     book: bookHintOf(state),
+    yieldDays: yieldDaysOf(state),
   };
 }
 
@@ -234,6 +244,13 @@ export interface DayBookEntry {
   day: number;
   /** 谁要来：后续事件的标题（查不到表时退回排期时记的那句 note） */
   who: string;
+  /**
+   * 这条是不是已经弹成当前事件（`pending` 正指着它）—— 批 MB24′，解 P955。
+   *
+   * 只在**是**的时候写这一格：老测试用 `{ day, who }` 造读数，
+   * 多一个恒为 false 的字段会让它们逐字比对失败。
+   */
+  fired?: boolean;
 }
 
 /**
@@ -248,10 +265,17 @@ export interface DayBookEntry {
  * 所以交给 `bookClause` 用 rep 算，免得两处各算一个「今天」。
  */
 export function bookHintOf(state: GameState): DayBookEntry[] {
-  return state.events.queue.map((q) => ({
-    day: q.day,
-    who: EVENTS_BY_ID.get(q.id)?.title ?? q.note ?? "有人要来",
-  }));
+  const pendingId = state.events.pending?.id;
+  return state.events.queue.map((q) => {
+    const row: DayBookEntry = {
+      day: q.day,
+      who: EVENTS_BY_ID.get(q.id)?.title ?? q.note ?? "有人要来",
+    };
+    // 「到期未处理」要能分清「还没弹」与「正弹着」：pending 指着的那条不算没来。
+    // 打烊单上看不到这一种（弹窗开着时时钟停着，走不到打烊），但单测与别的界面会。
+    if (pendingId && q.id === pendingId) row.fired = true;
+    return row;
+  });
 }
 
 /** 等不及那句话后面跟的动作（没有读数时返回空串，退回批 FA′ 的原句） */
@@ -312,13 +336,68 @@ function giftClause(rep: DayRecord): string {
  * - 日期一律从 `day − 今天` 算，不写死「三天后」：同一句 note 在不同日子会变成谎话。
  */
 function bookClause(rep: DayRecord, book: DayBookEntry[] | undefined): string {
-  if (!book || book.length === 0) return "";
+  const entries = book ?? [];
+  if (entries.length === 0) return "";
   const today = dayIndex(rep.month, rep.day);
-  const upcoming = book.filter((b) => b.day >= today + 1).sort((a, b) => a.day - b.day);
-  if (upcoming.length === 0) return "";
-  const shown = upcoming.slice(0, 3).map((b) => `${dayWords(b.day - today)} · ${b.who}`);
-  const more = upcoming.length > 3 ? `，还有 ${upcoming.length - 3} 条` : "";
-  return ` 约好的账：${shown.join("、")}${more}。`;
+  const upcoming = entries.filter((b) => b.day >= today + 1).sort((a, b) => a.day - b.day);
+  /**
+   * 到期却还留在队里、又不是当前弹窗的那几条（批 MB24′，解 P955）。
+   *
+   * 为什么这是「判得出来」的：`fireQueuedEvent` 把队头变成 `pending` 时**不把它从
+   * 队列里拿走**（出队在 resolveEvent / dismissEvent）。而 `pending` 在时时钟是停的
+   * （main.ts 的 onMinute 与 clock.ts 的 tickMinute 都因此早退），所以打烊这一刻
+   * `pending` 必为 null：`day <= 今天` 的条目就是「该来而没来」。
+   * `fired` 这一格只是把这条推理写进代码，防的是有人拿它到别的时刻去用。
+   *
+   * 只说条数、不列内容：一条过期的事列出来会被读成「还没发生」。
+   */
+  const overdue = entries.filter((b) => b.day <= today && !b.fired).length;
+  const parts: string[] = [];
+  if (upcoming.length > 0) {
+    // 批 MB24′（解 P953）：不再只列 3 条。`.daybody` 本来就是 `overflow: auto`
+    // （hud.css，本批禁区），条目全写进去就能滚到底；EVENT_QUEUE_LIMIT 是队列的
+    // 物理上限，超过它的只会是旧档/将来改上限，留「还有 N 条」兜底。
+    const shown = upcoming
+      .slice(0, EVENT_QUEUE_LIMIT)
+      .map((b) => `${dayWords(b.day - today)}（${dateWords(b.day)}）· ${b.who}`);
+    const more = upcoming.length > EVENT_QUEUE_LIMIT ? `，还有 ${upcoming.length - EVENT_QUEUE_LIMIT} 条` : "";
+    parts.push(`约好的账：${shown.join("、")}${more}。`);
+  }
+  if (overdue > 0) parts.push(`有 ${overdue} 件约好的事已经到期，还没来。`);
+  return parts.length > 0 ? ` ${parts.join(" ")}` : "";
+}
+
+/**
+ * 绝对日的「M 月 D 日」（批 MB24′，解 P954）。
+ *
+ * 为什么不调现成的：`sim/calendar.ts` 只有正算 `dayIndex(month, day)`
+ * （`month * 30 + day - 1`），没有反算函数；跨月要心算的正是这个反算。
+ * 这里只用同一份常量把公式倒过来，不另立一套日历：
+ * 月 = floor(日 / 30) mod 12，日 = 日 mod 30 + 1。不写年份（游戏里没有年份读数，
+ * 12 月 30 日 + 5 天写成「1 月 5 日」就够，跨年由 mod 12 自然折回）。
+ */
+function dateWords(absDay: number): string {
+  const month = (Math.floor(absDay / DAYS_PER_MONTH) % MONTHS_PER_YEAR) + 1;
+  const day = (absDay % DAYS_PER_MONTH) + 1;
+  return `${month} 月 ${day} 日`;
+}
+
+/**
+ * 账本里记着「让位」的那些天（批 MB24′，解 P960）。
+ *
+ * 只读 `state.events.log`（dismissEvent / logYield 写的还是同一格，不改它）：
+ * 「让位」是后续事件把剧本那一幕挤掉时记的一笔，result 里带「让位」两个字。
+ * 保留整天号而不是只留布尔：打烊单要判「是不是今天」，而今天只能由 rep 算。
+ */
+function yieldDaysOf(state: GameState): number[] {
+  return state.events.log.filter((row) => row.result.includes("让位")).map((row) => row.day);
+}
+
+/** 「今天让掉了一件事」那一句：只在让位发生的当天出现，次日自然消失 */
+function yieldClause(rep: DayRecord, days: number[] | undefined): string {
+  if (!days || days.length === 0) return "";
+  const today = dayIndex(rep.month, rep.day);
+  return days.includes(today) ? " 今天让掉了一件事（街上的人散了）。" : "";
 }
 
 /** 「还有几天」的人话（1/2 天说「明天/后天」，其余照实说天数） */
@@ -367,7 +446,13 @@ export function dayNoteOf(
   const body = dayNoteBody(rep, margin, hint, expand, wait);
   // 主句已经点过「门口站满了没进来」就别再说一遍人数（批 MB21′ / P896）
   const queueSpoken = body.includes("门口站满了");
-  return body + crowdClause(rep, wait, queueSpoken) + giftClause(rep) + bookClause(rep, wait?.book);
+  return (
+    body +
+    crowdClause(rep, wait, queueSpoken) +
+    giftClause(rep) +
+    bookClause(rep, wait?.book) +
+    yieldClause(rep, wait?.yieldDays)
+  );
 }
 
 function dayNoteBody(
