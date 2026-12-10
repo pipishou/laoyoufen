@@ -39,7 +39,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "27342|69050|5079|-1174|667",
+   "sig": "27342|65621|5079|540|667",
    "selector": ".daybox"
   },
   {
@@ -119,7 +119,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "31500|58962|22650|21719|1024",
+   "sig": "31500|56400|22650|23000|1024",
    "selector": ".daybox"
   },
   {

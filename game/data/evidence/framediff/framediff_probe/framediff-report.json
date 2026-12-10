@@ -92,14 +92,9 @@
     1048,
     21326
    ],
-   "outside": 150629,
-   "total": 150629,
-   "bbox": [
-    240,
-    253,
-    898,
-    495
-   ]
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   },
   "closing/375x667.png": {
    "size_mismatch": false,
@@ -111,9 +106,14 @@
     275,
     565
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": 9011,
+   "total": 9011,
+   "bbox": [
+    3,
+    13,
+    273,
+    560
+   ]
   },
   "closing/768x1024.png": {
    "size_mismatch": false,
@@ -125,9 +125,14 @@
     316,
     516
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": 7653,
+   "total": 7653,
+   "bbox": [
+    2,
+    14,
+    314,
+    510
+   ]
   },
   "closing/1440x900.png": {
    "size_mismatch": false,
@@ -139,37 +144,40 @@
     494,
     618
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": 1280,
+   "total": 1280,
+   "bbox": [
+    4,
+    65,
+    490,
+    607
+   ]
   },
   "closing-wait/375x667.png": {
-   "size_mismatch": false,
+   "size_mismatch": true,
    "now": [
     275,
-    691
+    657
    ],
    "baseline": [
     275,
     691
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": -1,
+   "total": -1
   },
   "closing-wait/768x1024.png": {
-   "size_mismatch": false,
+   "size_mismatch": true,
    "now": [
     316,
-    590
+    564
    ],
    "baseline": [
     316,
     590
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": -1,
+   "total": -1
   },
   "closing-wait/1440x900.png": {
    "size_mismatch": false,
@@ -181,9 +189,14 @@
     494,
     704
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": 794,
+   "total": 794,
+   "bbox": [
+    4,
+    64,
+    474,
+    693
+   ]
   },
   "closing-queue/375x667.png": {
    "size_mismatch": false,
@@ -195,9 +208,14 @@
     275,
     615
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": 7244,
+   "total": 7244,
+   "bbox": [
+    3,
+    13,
+    273,
+    610
+   ]
   },
   "closing-queue/768x1024.png": {
    "size_mismatch": false,
@@ -209,9 +227,14 @@
     316,
     564
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": 10127,
+   "total": 10127,
+   "bbox": [
+    2,
+    14,
+    314,
+    558
+   ]
   },
   "closing-queue/1440x900.png": {
    "size_mismatch": false,
@@ -223,9 +246,14 @@
     494,
     646
    ],
-   "outside": 0,
-   "total": 0,
-   "bbox": null
+   "outside": 1720,
+   "total": 1720,
+   "bbox": [
+    4,
+    65,
+    490,
+    635
+   ]
   },
   "recipe/375x667.png": {
    "size_mismatch": false,
@@ -396,7 +424,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "27342|69050|5079|-1174|667",
+    "sig": "27342|65621|5079|540|667",
     "selector": ".daybox"
    },
    {
@@ -476,7 +504,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "31500|58962|22650|21719|1024",
+    "sig": "31500|56400|22650|23000|1024",
     "selector": ".daybox"
    },
    {
@@ -604,16 +632,24 @@
  },
  "allow_unstable": 0,
  "failed": [
-  "shop/1440x900.png"
+  "closing/375x667.png",
+  "closing/768x1024.png",
+  "closing/1440x900.png",
+  "closing-wait/375x667.png",
+  "closing-wait/768x1024.png",
+  "closing-wait/1440x900.png",
+  "closing-queue/375x667.png",
+  "closing-queue/768x1024.png",
+  "closing-queue/1440x900.png"
  ],
  "build": {
   "missing": false,
-  "asset": "assets/index-BC1luo-P.js",
-  "sha256": "21b8c3950f8fc4b5e506e78f8d40b441334868f88c503f58f7c68025c8fc4849",
-  "bytes": 1843085,
-  "built_at": "2026-12-10T21:40:49",
+  "asset": "assets/index-CLQ39GLc.js",
+  "sha256": "c93cfc7e2fb62ae3b59b7c332608606971bfb58841ab44c0b9fde4a3f102b2e7",
+  "bytes": 1844046,
+  "built_at": "2026-12-10T22:54:06",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "047420f",
+  "head": "57de0a4",
   "derived": true
  },
  "states_redness": {
@@ -624,23 +660,23 @@
   },
   "shop": {
    "viewports": 3,
-   "fully_red": 1,
-   "red": 1
+   "fully_red": 0,
+   "red": 0
   },
   "closing": {
    "viewports": 3,
-   "fully_red": 0,
-   "red": 0
+   "fully_red": 3,
+   "red": 3
   },
   "closing-wait": {
    "viewports": 3,
-   "fully_red": 0,
-   "red": 0
+   "fully_red": 3,
+   "red": 3
   },
   "closing-queue": {
    "viewports": 3,
-   "fully_red": 0,
-   "red": 0
+   "fully_red": 3,
+   "red": 3
   },
   "recipe": {
    "viewports": 3,

@@ -50,6 +50,8 @@ export interface PanelActions {
    * `id` = sign / wok / prep，`posId` = 该件的候选位 id（见 data/slots.ts 的 FIXTURES）。
    */
   setFixture(id: string, posId: string): void;
+  /** 批 MB25′（解 P975）：账本「街上听来的」收起 ↔ 展开 */
+  toggleLedgerMore(): void;
   /** 手册读完一页（只有读没读，不给奖励） */
   readManual(id: string): void;
   /** 袋装线（A7）：置办包装机 */

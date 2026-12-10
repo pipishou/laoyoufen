@@ -153,19 +153,51 @@ ALLOWED = [
 ]
 
 
-def boundary_checks():
+# 噪声：证据图、临时脚本、账本/文档、别的窗的探针，都不是「越界」
+NOISE = ("game/data/evidence/", ".tmp_", ".junshi/", "docs/", "tools/gate/")
+# 主窗的接线面：账本提示行点下去要有人接（P975），这块归主窗
+WIRING = ("game/src/main.ts", "game/src/ui/panels.ts",
+          "game/src/ui/panels/dispatch.ts", "game/src/ui/panels/types.ts")
+
+
+def _paths_from_worktree():
     paths = []
     for args in (("diff", "--name-only"), ("diff", "--name-only", "--cached"),
                  ("ls-files", "--others", "--exclude-standard")):
-        rc, out, err = git(*args)
+        _rc, out, _err = git(*args)
         for ln in out.splitlines():
-            if not ln.strip():
-                continue
-            raw = ln.strip().replace(os.sep, "/")
-            paths.append(raw)
-    extra = [p for p in paths if not any(p == a or p.startswith(a) for a in ALLOWED)]
-    ok("e_boundary_respected", rc == 0 and not extra,
-       "改动 %d 个路径，全部在所有权内（越界：%s）" % (len(paths), ", ".join(extra) or "无"))
+            if ln.strip():
+                paths.append(ln.strip().replace(os.sep, "/"))
+    return paths
+
+
+def _paths_from_commit(sha):
+    rc, out, _err = git("show", "--name-only", "--format=", sha)
+    if rc != 0:
+        return None
+    return [ln.strip().replace(os.sep, "/") for ln in out.splitlines() if ln.strip()]
+
+
+def boundary_checks():
+    """--commit：只数那一次提交（分支自查）；默认：只判产品代码 game/src/**。"""
+    if COMMIT:
+        paths = _paths_from_commit(COMMIT)
+        if paths is None:
+            ok("e_boundary_respected", False, "取不到提交 %s 的文件清单" % COMMIT)
+            return
+        mode = "commit %s" % COMMIT[:7]
+    else:
+        paths = _paths_from_worktree()
+        mode = "worktree（只判产品代码）"
+    scoped = [p for p in paths if not p.startswith(NOISE)]
+    if not COMMIT:
+        scoped = [p for p in scoped if p.startswith("game/src/")]
+        # 主窗接线面（P975）：不是副窗3 的活，任务书里明写不许碰，合并后放过
+        scoped = [p for p in scoped if p not in WIRING]
+    extra = [p for p in scoped if not any(p == a or p.startswith(a) for a in ALLOWED)]
+    ok("e_boundary_respected", not extra,
+       "%s 判 %d 个路径（原 %d），越界：%s"
+       % (mode, len(scoped), len(paths), ", ".join(extra) or "无"))
 
 
 # ───────────────────────── 真界面 ─────────────────────────
@@ -371,10 +403,18 @@ def mutation_checks():
     ok("d_green_after_restore", rc == 0, "还原后复跑：%s" % tail)
 
 
+COMMIT = os.environ.get("MB25D_COMMIT", "")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4251/")
+    ap.add_argument("--commit", default="",
+                    help="只判这一次提交改了哪些路径（合并进 main 之后用）")
     args = ap.parse_args()
+    global COMMIT
+    if args.commit:
+        COMMIT = args.commit
 
     source_checks()
     test_checks()

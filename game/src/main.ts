@@ -97,6 +97,7 @@ import { mountHud } from "./ui/hud";
 import { applyPalette } from "./ui/palette";
 import { mountIcons } from "./ui/icons";
 import { mountPanels, type Panels, type PanelTab } from "./ui/panels";
+import { toggleLedgerMore as toggleLedgerMoreImpl } from "./ui/panels/ledger";
 import { initViewport } from "./ui/viewport";
 import { installMobileShell } from "./pwa";
 
@@ -548,6 +549,13 @@ panels = mountPanels(hudRoot, {
     refresh();
   },
 
+  // 批 MB25′（解 P975）：账本页「还有 N 条 / 收起」提示行的接线。
+  // 展开状态不进存档（模块级），但必须进面板缓存键，否则点了不重画（老坑第 22 次）。
+  toggleLedgerMore() {
+    toggleLedgerMoreImpl();
+    playSfx("ui");
+    refresh();
+  },
   setFixture(id, posId) {
     // 批 MB20′（解 P890）：换位置不算钱、不吃人情，只是一句话的决定；
     // 认不出的 id / 位置一律不动状态（面板也就不会重画成假的新位置）。

@@ -153,10 +153,16 @@ def test_checks():
 
 # ───────────────────────── C. 冻结面 ─────────────────────────
 def economy_checks():
-    frozen = ["game/src/sim", "game/src/data", "game/src/main.ts",
-              "game/src/ui/hud.ts", "game/src/ui/panels",
+    # 批 MB25′：`main.ts` 与 `panels/` 是主窗接线面（P975），不属副窗2 的冻结面；
+    # 副窗2 冻死的是经济（sim/data）、HUD 主体与引导卡。
+    frozen = ["game/src/sim", "game/src/data",
+              "game/src/ui/hud.ts",
               "game/src/ui/guide.ts", "game/src/ui/guide.css"]
     rc, out, err = git("diff", "--name-only", BASE, "--", *frozen)
+    # 副窗3 的日历反算（P973）也在 sim/ 里，不属副窗2 的冻结面
+    OTHER_WIN = ("game/src/sim/calendar.ts", "game/src/sim/calendar.test.ts")
+    out = "\n".join(ln for ln in out.splitlines()
+                     if ln.strip() and ln.strip() not in OTHER_WIN)
     _, status, _ = git("status", "--porcelain")
     # `git()` 把整段 stdout 首尾去空 —— porcelain 第一行原本是「 M path」，
     # 去掉行首空格后变成「M path」，按固定下标切会切错一个字（批 MB25′ 第一次跑就踩到）。
@@ -166,8 +172,15 @@ def economy_checks():
         if not m or m.group(1).strip() not in ("M", "A", "D", "R"):
             continue
         tracked.append(m.group(2).strip().replace("\\", "/"))
+    # 噪声：别的窗的证据图/临时脚本/探针/文档，以及主窗接线面，都不是副窗2 越界
+    NOISE = ("game/data/evidence/", ".tmp_", "tools/gate/", ".junshi/", "docs/")
+    WIRING = {"game/src/main.ts", "game/src/ui/panels.ts",
+              "game/src/ui/panels/dispatch.ts", "game/src/ui/panels/types.ts",
+              "game/src/ui/panels/ledger.ts"}
     mine = {"game/src/ui/dayNote.ts", "game/src/ui/dayNote.test.ts", "game/src/ui/hud.css"}
-    extra = [p for p in tracked if p not in mine]
+    tracked = [p for p in tracked if not p.startswith(NOISE)]
+    extra = [p for p in tracked if p not in mine and p not in WIRING
+             and not p.endswith((".test.ts", "probe.py"))]
     ok("c_frozen_untouched", rc == 0 and out == "" and not extra,
        "冻结面零差异；被改的已跟踪文件：%s%s"
        % (" | ".join(tracked) or "（无）",

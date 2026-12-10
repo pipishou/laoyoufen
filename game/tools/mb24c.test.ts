@@ -44,7 +44,11 @@ describe("P954：绝对日期", () => {
     const s = createInitialState("mb24c", 1);
     s.events.queue = [{ day: 364, id: "fu_night_crowd" }];
     // month 11 = 12 月：dayIndex(11,30) = 359；364 - 359 = 5
-    expect(dayNoteOf(rec({ month: 11, day: 30 }), 6.25, null, null, waitHintOf(s))).toContain("5 天后（1 月 5 日）");
+    // 批 MB25′（P970）：跨年日期要带年份，所以期望从「1 月 5 日」改成「2 年 1 月 5 日」。
+    // 为什么是 2 而不是 1：`dayNote.ts` 的年份是 1-based（年序号 + 1，与抬头
+    // `第 ${Math.floor(rep.month / 12) + 1} 年` 同源），month 11 属第 1 年，跨回去就是第 2 年。
+    // 老断言守的是「不是 13 月」，新断言守的更多：月份翻回 1，年份也要跟着 +1。
+    expect(dayNoteOf(rec({ month: 11, day: 30 }), 6.25, null, null, waitHintOf(s))).toContain("5 天后（2 年 1 月 5 日）");
   });
 });
 

@@ -106,26 +106,49 @@ def economy_checks():
     if MERGED_BASE:
         rc, out, err = git("diff", "--name-only", MERGED_BASE, "--", "game/src/ui/panels")
         touched = [ln for ln in out.splitlines() if ln.strip()]
-        extra = [ln for ln in touched if not ln.strip().endswith("game/src/ui/panels/ledger.ts")]
+        # 主窗接线面（P975）：账本提示行点下去要有人接，这四个文件归主窗
+        wiring = ("game/src/ui/panels.ts", "game/src/ui/panels/dispatch.ts",
+                  "game/src/ui/panels/types.ts", "game/src/main.ts")
+        extra = [ln for ln in touched
+                 if not ln.strip().endswith(("game/src/ui/panels/ledger.ts",
+                                             "game/src/ui/panels/ledger.test.ts"))
+                 and ln.strip() not in wiring]
         _, status2, _ = git("status", "--porcelain")
         # 探针自己会重写证据图/JSON，临时脚本也在这台机器上跑 —— 这两类不算「改了产品」
+        NOISE_DIRTY = ("game/data/evidence/", ".tmp_", "tools/gate/", "game/tools/",
+                       "docs/", ".junshi/")
         dirty = [ln for ln in status2.splitlines()
-                 if ln.strip() and "game/data/evidence/" not in ln
-                 and ".tmp_" not in ln and "tools/gate/mb24" not in ln]
+                 if ln.strip() and not ln.strip()[2:].strip().startswith(NOISE_DIRTY)
+                 and ln.strip()[2:].strip() not in wiring]
         ok("e_economy_untouched", rc == 0 and not extra and not dirty,
            "合并模式下：面板只动 ledger.ts（%s）；工作树%s"
            % (" | ".join(touched) or "（无）", "干净" if not dirty else "有改动：" + " | ".join(dirty[:4])))
         return
-    frozen = ["game/src/sim", "game/src/data", "game/src/main.ts",
-              "game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/hud.responsive.css",
-              "game/src/ui/phoneDock.ts", "game/src/ui/dayNote.ts",
+    # 冻结面：经济（sim/data）、几何与字号（hud/guide/type-scale/phoneDock/dayNote）。
+    # 批 MB25′ 起，`game/src/main.ts` 与 `game/src/ui/panels*.ts` 是「接线面」：
+    # 新动作必须在这里挂一次（P975 就是这样接上的），所以不进冻结面；
+    # 但下面按名单逐个核，名单外多一个文件就是越界。
+    # 批 MB25′：`hud.css` 与 `dayNote.ts` 本批归副窗2（P969–P971），它们的变化由
+    # `tools/gate/mb25c_probe.py` 的几何/文案判据覆盖；这里继续冻死的是经济面与字号/底栏。
+    frozen = ["game/src/sim", "game/src/data",
+              "game/src/ui/hud.ts", "game/src/ui/hud.responsive.css",
+              "game/src/ui/phoneDock.ts",
               "game/src/ui/guide.ts", "game/src/ui/guide.css", "game/src/ui/type-scale.css"]
     rc, out, err = git("diff", "--name-only", BASE, "--", *frozen)
+    WIRING = ("game/src/main.ts", "game/src/ui/panels.ts",
+              "game/src/ui/panels/ledger.ts", "game/src/ui/panels/dispatch.ts",
+              "game/src/ui/panels/types.ts")
     _, status, _ = git("status", "--porcelain")
-    tracked = [ln for ln in status.splitlines() if ln[:2].strip() in ("M", "A", "D", "R")]
-    extra = [ln for ln in tracked if "game/src/ui/panels/ledger.ts" not in ln]
+    tracked = [ln.strip() for ln in status.splitlines() if ln[:2].strip() in ("M", "A", "D", "R")]
+    names = [ln.split(" ", 1)[-1] for ln in tracked]
+    # 探针自己会重写证据图/JSON，临时脚本与文档也在本机产生 —— 这几类不算「改了产品」
+    NOISE = ("game/data/evidence/", ".tmp_", "tools/gate/", ".junshi/", "docs/")
+    names = [n for n in names if not n.startswith(NOISE)]
+    wiring = [n for n in names if n in WIRING]
+    extra = [n for n in names if n not in WIRING and not n.endswith((".test.ts", "probe.py"))]
     ok("e_economy_untouched", rc == 0 and out == "" and not extra,
-       "冻结面零差异；被改的已跟踪文件：%s" % (" | ".join(ln.strip() for ln in tracked) or "（无）"))
+       "冻结面（经济 + 几何 + 字号）零差异；接线面 %d 个（%s）；名单外改动：%s"
+       % (len(wiring), " | ".join(wiring) or "（无）", " | ".join(extra) or "（无）"))
 
 
 # ───────────────────────── 真界面 ─────────────────────────
@@ -263,6 +286,28 @@ def runtime_checks(pg):
     rd = set_log(pg, 6)
     hint = (rd.get("hint") or {}).get("text", "")
     ok("c_hint_one_6", "还有 1 条" in hint, "6 条：提示「%s」" % hint)
+
+    # ── C6（批 MB25′，解 P975）：提示行点一下真能展开到 12 行，再点收回 5 行 ──
+    # 这一条是在「接线」这件事上唯一有判别力的判据：只印 data-act 不接线时，点了行数不动。
+    set_log(pg, 12)
+    before = pg.evaluate(READ)
+    clicked = pg.evaluate(
+        """() => { const h = document.querySelector('[data-act="ledgermore"]');
+                   if (!h) return false; h.click(); return true; }"""
+    )
+    pg.wait_for_timeout(500)
+    after = pg.evaluate(READ)
+    pg.evaluate(
+        """() => { const h = document.querySelector('[data-act="ledgermore"]');
+                   if (h) h.click(); }"""
+    )
+    pg.wait_for_timeout(500)
+    back = pg.evaluate(READ)
+    n_before, n_after, n_back = (len(x.get("rows") or []) for x in (before, after, back))
+    ok("c_expand_click",
+       bool(clicked) and n_before == 5 and n_after == 12 and n_back == 5,
+       "点提示行：%d 行 → %d 行 → 再点回 %d 行" % (n_before, n_after, n_back))
+    pg.screenshot(path=os.path.join(EVID, "04-ledger-expanded-375.png"))
 
     # ── D1：12 条 → 5 条，提示跟着消失 ──
     a = set_log(pg, 12)

@@ -55,3 +55,35 @@ describe("P976 --t-5 由 --t-4 按比例导出", () => {
     expect(block).toContain("--t-5: calc(var(--t-4) * 1.5455);");
   });
 });
+
+// ─────────────────────────── P975：账本提示行的接线（主窗） ───────────────────────────
+// 副窗3 只负责把 `data-act="ledgermore"` 印在提示行上、把 `toggleLedgerMore()` 导出；
+// 点一下能不能重画，是本窗的事。三处必须同时在场，缺一处就是「点了没反应」。
+const dispatch = readFileSync(root + "src/ui/panels/dispatch.ts", "utf8");
+const main = readFileSync(root + "src/main.ts", "utf8");
+const panels = readFileSync(root + "src/ui/panels.ts", "utf8");
+const ledger = readFileSync(root + "src/ui/panels/ledger.ts", "utf8");
+
+describe("P975 账本「街上听来的」展开键接线", () => {
+  it("dispatch 有 ledgermore 分支，且调的是 actions.toggleLedgerMore()", () => {
+    expect(dispatch).toMatch(/case "ledgermore":[\s\S]{0,200}actions\.toggleLedgerMore\(\);/);
+  });
+
+  it("main.ts 把动作接到实现上，并且刷新面板", () => {
+    expect(main).toMatch(/import \{ toggleLedgerMore as toggleLedgerMoreImpl \} from "\.\/ui\/panels\/ledger";/);
+    expect(main).toMatch(/toggleLedgerMore\(\) \{[\s\S]{0,200}toggleLedgerMoreImpl\(\);[\s\S]{0,120}refresh\(\);/);
+  });
+
+  it("账本缓存键并进了展开态与月/日（P983），否则点了不重画", () => {
+    const line = panels.split("\n").find((l) => l.includes("ledgerMoreShown()")) ?? "";
+    expect(line, "账本 key 那行要带上展开态").not.toBe("");
+    expect(line).toContain("${s.month}:${s.day}");
+    expect(line).toContain('ledgerMoreShown() ? "all" : "some"');
+  });
+
+  it("展开状态是模块级、不进存档（重进游戏回到收起）", () => {
+    expect(ledger).toMatch(/let moreShown = false;/);
+    const save = readFileSync(root + "src/sim/save.ts", "utf8");
+    expect(save).not.toContain("moreShown");
+  });
+});

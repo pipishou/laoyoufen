@@ -28,7 +28,7 @@
       "group": "B",
       "name": "b_mb25_tests",
       "ok": true,
-      "note": "tools/mb25.test.ts 5 passed（rc=0）"
+      "note": "tools/mb25.test.ts 9 passed（rc=0）"
     },
     {
       "group": "C",
