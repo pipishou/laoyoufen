@@ -32,7 +32,7 @@
     "a_date_single_source": "dayNote.ts：日期反算只剩 dayParts 一处（今天与那条各一次）",
     "a_css_untouched": "hud.css 本批一行没动（零差异）",
     "b_tests_pass": "Tests  72 passed (72)",
-    "c_frozen_untouched": "冻结面零差异；被改的已跟踪文件：game/src/ui/dayNote.ts | game/src/ui/hud.ts",
+    "c_frozen_untouched": "冻结面零差异；被改的已跟踪文件：（无）",
     "d_id_becomes_name": "只有 id 的两条 ⇒「 约好的账：后天（6 月 12 日）· 隔壁陈姨、3 天后（6 月 13 日）· 一位熟客。」",
     "d_collapsed_verbatim": "收起态：含「后续 12」不含「后续 13」含「还有 1 条」",
     "d_more_button_shown": "收起：按钮「看全部 20 条」，滚到底后命中自身=True（顶上被裁=False）；正文「还有 8 条」",

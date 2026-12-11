@@ -26,7 +26,7 @@
     "a_no_second_calendar": "streetLogSec 片段里没有第二套日历（命中：无）",
     "a_ledger_test_relaxed": "ledger.test.ts：≤ 收起上限 + 提示行 + 展开态用例都在",
     "b_tests_pass": "Tests  20 passed (20)",
-    "e_boundary_respected": "worktree（只判产品代码） 判 0 个路径（原 47），越界：无",
+    "e_boundary_respected": "worktree（只判产品代码） 判 0 个路径（原 69），越界：无",
     "c_two_yield_rows_with_dates": "读到：第 10 天 · 1 月 10 日 · 今天 · 让位 | 第 7 天 · 1 月 7 日 · 让位（今天 = 绝对日 9）",
     "c_today_marked": "今天那条带「今天」，3 天前那条不带",
     "c_collapsed_cap_and_hint": "5 行；提示「只留最近 5 条 · 卷宗里还有 7 条」；data-act=ledgermore；段头「街上听来的 · 最近 5 条」",

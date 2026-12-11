@@ -8,8 +8,12 @@
   4247,
   4248
  ],
- "preflight_issues": [],
- "busy_waived": [],
+ "preflight_issues": [
+  "端口被占 port=4246 pid=24972 name=node（不是 --url 那个端口）"
+ ],
+ "busy_waived": [
+  "开跑前自检：端口被占 port=4246 pid=24972 name=node（不是 --url 那个端口）"
+ ],
  "checks": {
   "hud_alive": true,
   "days_reached": true,
@@ -25,28 +29,29 @@
  "failed": [],
  "days": 37,
  "fps": {
-  "min": 52.0,
+  "min": 58.0,
   "avg": 60.0,
-  "n": 2431
+  "n": 2357
  },
  "heap": {
   "samples": [
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000
   ],
   "growth": 0.0
  },
  "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
@@ -73,6 +78,9 @@
   "404 http://localhost:4346/laoyou-api/playtest",
   "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event",
+  "404 http://localhost:4346/laoyou-api/event",
+  "404 http://localhost:4346/laoyou-api/event",
+  "404 http://localhost:4346/laoyou-api/line",
   "404 http://localhost:4346/laoyou-api/line",
   "404 http://localhost:4346/laoyou-api/line",
   "404 http://localhost:4346/laoyou-api/line",
@@ -84,23 +92,21 @@
   "404 http://localhost:4346/laoyou-api/playtest",
   "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event",
-  "404 http://localhost:4346/laoyou-api/event",
-  "404 http://localhost:4346/laoyou-api/playtest",
   "404 http://localhost:4346/laoyou-api/event",
   "404 http://localhost:4346/laoyou-api/event"
  ],
  "off_api": [],
  "actions": {
   "open": 37,
-  "wait": 2349,
+  "wait": 2273,
   "next-day": 36,
-  "event": 9
+  "event": 11
  },
- "line_calls": 7,
- "line_per_day": 0.19,
+ "line_calls": 8,
+ "line_per_day": 0.22,
  "hud": {
-  "cash": "¥39,939",
-  "date": "第 1 年 · 2 月 · 7 日12:08",
+  "cash": "¥40,432",
+  "date": "第 1 年 · 2 月 · 7 日11:40",
   "canvas": true
  }
 }

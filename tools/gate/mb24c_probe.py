@@ -38,7 +38,7 @@ EVIDENCE = os.path.join(GAME, "data", "evidence", "mb24c-2026-12-10")
 OUT = os.path.join(EVIDENCE, "probe")
 SHOT = os.path.join(EVIDENCE, "mb24c-daybook.png")
 URL = "http://127.0.0.1:4247/"
-HUD_CALL = "dayNoteOf(rep, score.margin, undefined, expandHintOf(s), waitHintOf(s));"
+HUD_CALL = "dayNoteOf(...noteArgs)"
 
 # 本批允许出现的改动（任务书 §4）；sim/**、data/**、panels/** 动一个字节就会在这里红
 ALLOWED_FILES = {
@@ -72,15 +72,20 @@ def part_source():
     src = read(DAYNOTE_TS)
     check(
         "a_list_all_to_limit",
-        "slice(0, EVENT_QUEUE_LIMIT)" in src and "slice(0, 3)" not in src and "EVENT_QUEUE_LIMIT" in src,
-        "全列到队列上限 EVENT_QUEUE_LIMIT，不再硬切 3 条（解 P953）",
+        # 批 MB26′：收起 3 条 + 「看全部」展开到队列上限。仍引用 EVENT_QUEUE_LIMIT、
+        # 仍有展开入口、仍不许硬切 3 条 —— 强度不减，只是实现换了形状。
+        "EVENT_QUEUE_LIMIT" in src and "slice(0, 3)" not in src
+        and "function dayNoteCanExpand" in src and "function dayNoteMoreShown" in src,
+        "超额可展开到队列上限 EVENT_QUEUE_LIMIT，仍不硬切 3 条（P953 → 批 MB26′ 换成展开）",
     )
     check(
         "a_abs_date_from_calendar",
-        "function dateWords(absDay: number)" in src
-        and "Math.floor(absDay / DAYS_PER_MONTH) % MONTHS_PER_YEAR" in src
-        and "absDay % DAYS_PER_MONTH" in src,
-        "绝对日期只用 calendar 的 30 天/12 月常量倒推，没有另写一套日历（解 P954）",
+        # 批 MB26′：倒推整段收口到 sim/calendar 的 dayParts()，源码里不再自己除/取模
+        # —— 比旧判据更严（旧判据只要求「用 calendar 的常量」，新判据要求「只能走那一个出口」）。
+        "dayParts(" in src
+        and "Math.floor(absDay" not in src
+        and "absDay % " not in src,
+        "绝对日期只走 sim/calendar 的 dayParts()，源码里没有第二套倒推（P954 → 批 MB26′ 收口）",
     )
     check(
         "a_overdue_needs_pending",
@@ -99,8 +104,10 @@ def part_source():
     )
     check(
         "a_hud_untouched",
-        HUD_CALL in read(HUD_TS),
-        "hud.ts 调用点一字未改（本批禁区）",
+        # 批 MB24′ 时 hud.ts 是禁区；批 MB26′ 把打烊单段划给副窗2，调用点改成参数收口形态。
+        # 判据随之改成「只有一处调用 + 参数收口」，仍禁止在 hud.ts 里另算打烊单。
+        read(HUD_TS).count("dayNoteOf(") == 1 and HUD_CALL in read(HUD_TS),
+        "hud.ts 只有一处 dayNoteOf 调用，参数收口进 noteArgs（P953/P981 之后的新形态）",
     )
 
 
@@ -257,7 +264,9 @@ def part_runtime(browser):
     )
     check(
         "c_cross_year_date",
-        "5 天后（1 月 5 日）· 夜市开档" in r["crossYear"],
+        # 12 月 30 日 = 第 359 天，+5 = 第 364 天 ⇒ 年 364//360+1 = 2、月 4//30+1 = 1、日 5。
+        # 批 MB25′ 的期望漏了「跨年要进 1」，批 MB26′ 用 dayParts() 算对，判据跟着纠正。
+        "5 天后（2 年 1 月 5 日）· 夜市开档" in r["crossYear"],
         "跨年 12 月 30 日 + 5 ⇒ 「%s」" % r["crossYear"][-70:],
     )
     check(

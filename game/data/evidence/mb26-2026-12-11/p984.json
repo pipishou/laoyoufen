@@ -1,0 +1,44 @@
+{
+  "url": "http://localhost:4346/",
+  "steps": {
+    "open_ledger": {
+      "present": false
+    },
+    "collapsed_12": {
+      "present": true,
+      "rows": 5,
+      "hint": "只留最近 5 条 · 卷宗里还有 7 条",
+      "pane": true,
+      "tab": null
+    },
+    "expanded_12": {
+      "present": true,
+      "rows": 12,
+      "hint": "收起（只留最近 5 条）",
+      "pane": true,
+      "tab": null
+    },
+    "expand_clicked": true,
+    "other_tab": {
+      "present": true,
+      "rows": 12,
+      "hint": "收起（只留最近 5 条）",
+      "pane": true,
+      "tab": null
+    },
+    "back_to_ledger": {
+      "present": true,
+      "rows": 12,
+      "hint": "收起（只留最近 5 条）",
+      "pane": true,
+      "tab": null
+    },
+    "landscape_back": {
+      "present": true,
+      "rows": 12,
+      "hint": "收起（只留最近 5 条）",
+      "pane": true,
+      "tab": null
+    }
+  }
+}

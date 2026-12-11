@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4247/",
+ "url": "http://localhost:4346/",
  "ok": 33,
  "total": 33,
  "results": [
@@ -146,7 +146,7 @@
   {
    "name": "d_float_growth_keeps_place",
    "ok": true,
-   "note": "#float 246→433 舞台px；落点挪动 0.0（≤1 且不压块）"
+   "note": "#float 170→357 舞台px；落点挪动 0.0（≤1 且不压块）"
   },
   {
    "name": "d_narrow_breakpoint_flips",

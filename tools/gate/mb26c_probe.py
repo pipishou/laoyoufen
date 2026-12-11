@@ -42,6 +42,8 @@ GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb26c-2026-12-11")
 os.makedirs(EVID, exist_ok=True)
 BASE = "03cf094"
+COMMIT = ""
+
 
 checks = {}
 detail = {}
@@ -152,7 +154,16 @@ def test_checks():
 def economy_checks():
     frozen = ["game/src/sim", "game/src/data", "game/src/main.ts",
               "game/src/ui/panels", "game/src/ui/guide.ts", "game/src/ui/guide.css"]
-    rc, out, _ = git("diff", "--name-only", BASE, "--", *frozen)
+    if COMMIT:
+        # 合并到 main 之后，BASE..HEAD 里混着别的窗的合法改动；
+        # 只数自己那次提交，判据强度不降（自己越界照样抓得住）。
+        rc, out, _ = git("show", "--name-only", "--format=", COMMIT, "--", *frozen)
+    else:
+        rc, out, _ = git("diff", "--name-only", BASE, "--", *frozen)
+    # 批 MB26′ 任务书把称呼表划给副窗2：people.ts 在 data/ 里但它只产文字、不产数值。
+    OWN_NEW = ("game/src/data/people.ts", "game/src/data/people.test.ts")
+    out = "\n".join(ln for ln in out.splitlines()
+                     if ln.strip() and ln.strip() not in OWN_NEW)
     _, status, _ = git("status", "--porcelain")
     tracked = []
     for ln in status.splitlines():
@@ -431,7 +442,10 @@ def runtime_checks(pg):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="", help="本窗 dev 的地址；不给就走 PW_URL / probe_env 默认")
+    ap.add_argument("--commit", default="", help="合并后用：只数自己那次提交改了什么")
     args = ap.parse_args()
+    global COMMIT
+    COMMIT = (args.commit or "").strip()
     url = pw_url(args.url) if args.url else pw_url()
     require_preview(url)
 

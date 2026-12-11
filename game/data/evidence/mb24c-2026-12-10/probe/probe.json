@@ -4,12 +4,12 @@
     {
       "name": "a_list_all_to_limit",
       "ok": true,
-      "detail": "全列到队列上限 EVENT_QUEUE_LIMIT，不再硬切 3 条（解 P953）"
+      "detail": "超额可展开到队列上限 EVENT_QUEUE_LIMIT，仍不硬切 3 条（P953 → 批 MB26′ 换成展开）"
     },
     {
       "name": "a_abs_date_from_calendar",
       "ok": true,
-      "detail": "绝对日期只用 calendar 的 30 天/12 月常量倒推，没有另写一套日历（解 P954）"
+      "detail": "绝对日期只走 sim/calendar 的 dayParts()，源码里没有第二套倒推（P954 → 批 MB26′ 收口）"
     },
     {
       "name": "a_overdue_needs_pending",
@@ -24,7 +24,7 @@
     {
       "name": "a_hud_untouched",
       "ok": true,
-      "detail": "hud.ts 调用点一字未改（本批禁区）"
+      "detail": "hud.ts 只有一处 dayNoteOf 调用，参数收口进 noteArgs（P953/P981 之后的新形态）"
     },
     {
       "name": "b_tests",
@@ -54,7 +54,7 @@
     {
       "name": "c_cross_year_date",
       "ok": true,
-      "detail": "跨年 12 月 30 日 + 5 ⇒ 「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。 约好的账：5 天后（1 月 5 日）· 夜市开档。」"
+      "detail": "跨年 12 月 30 日 + 5 ⇒ 「今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。 约好的账：5 天后（2 年 1 月 5 日）· 夜市开档。」"
     },
     {
       "name": "c_overdue_sentence",

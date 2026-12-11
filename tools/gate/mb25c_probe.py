@@ -43,6 +43,8 @@ GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb25c-2026-12-11")
 os.makedirs(EVID, exist_ok=True)
 BASE = "047420f"
+COMMIT = ""
+
 
 checks = {}
 detail = {}
@@ -158,11 +160,20 @@ def economy_checks():
     # 批 MB25′：guide.* 归副窗1（几何由 mb24b_probe / mb25b_probe 覆盖），
     # 副窗2 冻死的是经济（sim/data）与 HUD 主体。
     frozen = ["game/src/sim", "game/src/data"]
-    rc, out, err = git("diff", "--name-only", BASE, "--", *frozen)
+    if COMMIT:
+        # 合并到 main 之后，BASE..HEAD 里混着别的窗的合法改动；
+        # 只数自己那次提交，判据强度不降（自己越界照样抓得住）。
+        rc, out, _ = git("show", "--name-only", "--format=", COMMIT, "--", *frozen)
+    else:
+        rc, out, err = git("diff", "--name-only", BASE, "--", *frozen)
     # 副窗3 的日历反算（P973）也在 sim/ 里，不属副窗2 的冻结面
     OTHER_WIN = ("game/src/sim/calendar.ts", "game/src/sim/calendar.test.ts")
     out = "\n".join(ln for ln in out.splitlines()
                      if ln.strip() and ln.strip() not in OTHER_WIN)
+    # 批 MB26′ 的 people.ts 是副窗2 自己的新增件（只产文字），同 mb26c_probe 口径放行。
+    OWN_NEW = ("game/src/data/people.ts", "game/src/data/people.test.ts")
+    out = "\n".join(ln for ln in out.splitlines()
+                     if ln.strip() and ln.strip() not in OWN_NEW)
     _, status, _ = git("status", "--porcelain")
     # `git()` 把整段 stdout 首尾去空 —— porcelain 第一行原本是「 M path」，
     # 去掉行首空格后变成「M path」，按固定下标切会切错一个字（批 MB25′ 第一次跑就踩到）。
@@ -451,7 +462,10 @@ def runtime_checks(pg):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="", help="本窗 dev 的地址；不给就走 PW_URL / probe_env 默认")
+    ap.add_argument("--commit", default="", help="合并后用：只数自己那次提交改了什么")
     args = ap.parse_args()
+    global COMMIT
+    COMMIT = (args.commit or "").strip()
     url = pw_url(args.url) if args.url else pw_url()
     require_preview(url)
 
