@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createInitialState } from "../../sim/state";
 import { ledgerHtml, ledgerMoreShown, toggleLedgerMore } from "./ledger";
+import { ledgerReloadHintShown, resetLedgerReloadHint } from "./ledger";
 
 /**
  * 批 MB23′（解 P932）：「让位」只写进 `state.events.log`，界面上看不到。
@@ -163,5 +164,80 @@ describe("P974 · 「街上听来的」展开 / 收起", () => {
     s.events.log = [{ day: 0, title: "让位", result: "《晴天》让位给《台风过境》" }];
     toggleLedgerMore();
     expect(JSON.stringify(s)).not.toContain("moreShown");
+  });
+});
+
+describe("P997 · 展开态把行装进限高的滚动格", () => {
+  it("展开 12 条：行全在 data-evlog-scroll 里（限高 + 段内滚 + 可聚焦），收起提示留在格外", () => {
+    const s = fresh();
+    s.events.log = Array.from({ length: 12 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    toggleLedgerMore();
+    const html = ledgerHtml(s);
+    expect(html).toContain("data-evlog-scroll");
+    expect(html).toContain("max-height:min(44vh,360px)");
+    expect(html).toContain("overflow-y:auto");
+    expect(html).toContain("overscroll-behavior:contain");
+    expect(html).toContain('tabindex="0"');
+    expect(rowsOf(html)).toHaveLength(12);
+    // 12 条全在滚动格里，且收起提示排在格子后面 —— 玩家不用滚到底就能收回去
+    const inScroll = html.slice(html.indexOf("data-evlog-scroll"), html.indexOf("data-evlog-more"));
+    expect((inScroll.match(/data-evlog-row/g) ?? []).length).toBe(12);
+  });
+
+  it("收起态不带滚动格：5 条本来就不溢出，句子逐字不变", () => {
+    const s = fresh();
+    s.events.log = Array.from({ length: 12 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    const html = ledgerHtml(s);
+    expect(html).not.toContain("data-evlog-scroll");
+    expect(rowsOf(html)).toHaveLength(COLLAPSED);
+    expect(html).toContain("卷宗里还有 7 条");
+  });
+});
+
+describe("P998 · 重载后提示一次（展开态不进存档，所以要有句说明）", () => {
+  it("收起态且还有没画出来的条目：第一次印那句说明", () => {
+    resetLedgerReloadHint();
+    const s = fresh();
+    s.events.log = Array.from({ length: 7 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    const html = ledgerHtml(s);
+    expect(html).toContain("data-evlog-reload");
+    expect(html).toContain("重载后从最近 5 条看起（展开状态不存档）");
+    expect(ledgerReloadHintShown()).toBe(true);
+  });
+
+  it("同一状态渲染两次逐字相同（提示不闪一下就没）", () => {
+    resetLedgerReloadHint();
+    const s = fresh();
+    s.events.log = Array.from({ length: 7 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    expect(ledgerHtml(s)).toBe(ledgerHtml(s));
+  });
+
+  it("之前的页面已经提示过（重载后）：不再印", () => {
+    resetLedgerReloadHint(true);
+    const s = fresh();
+    s.events.log = Array.from({ length: 7 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    const html = ledgerHtml(s);
+    expect(html).not.toContain("data-evlog-reload");
+    expect(ledgerReloadHintShown()).toBe(false);
+  });
+
+  it("展开态不印；条目少到没有「还有 N 条」时也不印", () => {
+    resetLedgerReloadHint();
+    const s = fresh();
+    s.events.log = Array.from({ length: 3 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    expect(ledgerHtml(s)).not.toContain("data-evlog-reload");
+    s.events.log = Array.from({ length: 7 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    toggleLedgerMore();
+    expect(ledgerHtml(s)).not.toContain("data-evlog-reload");
+  });
+
+  it("不进存档：渲染前后 state 一个字节没变，也没有新字段", () => {
+    resetLedgerReloadHint();
+    const s = fresh();
+    s.events.log = Array.from({ length: 7 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    const before = JSON.stringify(s);
+    ledgerHtml(s);
+    expect(JSON.stringify(s)).toBe(before);
+    expect(before).not.toContain("reloadHint");
   });
 });
