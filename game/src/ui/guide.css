@@ -206,3 +206,21 @@ html[data-stage="landscape"] .guide .gfoot {
   .guide .gfoot { margin-top: 0; flex-wrap: nowrap; gap: 6px; }
   .guide .gbtn { min-width: 0; flex: 1 1 0; }
 }
+
+/* 批 MB26′（解 P986）：矮屏档把 `min-width` 让成 0 之后，**又窄又矮**的档会塌破地板。
+   568×320 实测：舞台缩放 0.3451，卡片 300 舞台 px（=103.5 屏幕 px），
+   三枚按钮一行各只剩 28.99 / 28.99 / 31.06 屏幕 px —— 点得到（命中自身）但够不着 44。
+   算一遍账：44 屏幕 px = 127.5 舞台 px，三枚 + 两道 6 的间隙 + 卡片左右内缩 ≈ 419 舞台 px，
+   而卡片右侧能用的空带只有 400 舞台 px（`#left` 到 `#float`）⇒ **一行放不下**。
+   所以这一档改回「换行 + 恢复 44 屏幕 px 地板」：两枚一行各 ~127 舞台 px（=44 屏幕 px），
+   第三枚（下一步，主按钮）独占一行，反而更好按。
+   注意：这条必须排在矮屏档**之后**才生效（同优先级、后写的赢），且不许改矮屏档本身的
+   `nowrap` —— `tap-and-hints` 钉的是「矮屏档里摊成一行」，那是 667×300 那种「够宽但不够高」
+   的姿态，与本条不冲突。 */
+@media (max-height: 340px) and (max-width: 640px) {
+  .guide .gfoot { flex-wrap: wrap; }
+  .guide .gbtn {
+    min-width: var(--tap-min, 44px);
+    flex: 1 1 44%;
+  }
+}
