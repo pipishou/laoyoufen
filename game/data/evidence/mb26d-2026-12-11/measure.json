@@ -1,0 +1,49 @@
+{
+  "0_collapsed": {
+    "rows": 5,
+    "head": "街上听来的 · 最近 5 条",
+    "hint": "只留最近 5 条 · 卷宗里还有 7 条",
+    "act": "ledgermore"
+  },
+  "1_expanded": {
+    "rows": 12,
+    "head": "街上听来的 · 全部 12 条",
+    "hint": "收起（只留最近 5 条）"
+  },
+  "2_after_tab_switch": {
+    "onShop_tabOn": [
+      "shop"
+    ],
+    "rows": 12,
+    "head": "街上听来的 · 全部 12 条",
+    "hint": "收起（只留最近 5 条）",
+    "same_as_expanded": true
+  },
+  "3_after_close_reopen": {
+    "rows": 12,
+    "head": "街上听来的 · 全部 12 条",
+    "hint": "收起（只留最近 5 条）",
+    "tabOn": [
+      "ledger"
+    ],
+    "paneHidden": false
+  },
+  "4_p983_inject_append": {
+    "rows": 13,
+    "has_new": true,
+    "head": "街上听来的 · 全部 13 条"
+  },
+  "5_p983_mutate_same_count": {
+    "rows": 12,
+    "has_mut": true
+  },
+  "6_p983_inject_offtab": {
+    "rows": 13,
+    "has_new": true
+  },
+  "7_after_reload": {
+    "rows": 5,
+    "head": "街上听来的 · 最近 5 条",
+    "hint": "只留最近 5 条 · 卷宗里还有 7 条"
+  }
+}
