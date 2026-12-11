@@ -1,99 +1,79 @@
-# fork53 · 批 MB24′ 任务书（副窗3）：账本页「街上听来的」两条
+# 任务书 · 副窗3（fork53 / `batch/mb26-ledger`）· 批 MB26′ · 账本两件
 
-## 零、开工三读（不做就动手 = 违规）
+> 树：`.agents\worktrees\fork53` · 分支 `batch/mb26-ledger` · 起点 `03cf094`（= main HEAD）
+> 端口：**4251**（`npx vite preview --port 4251 --strictPort`，只听 IPv6，URL 写 `http://localhost:4251/`）
+> 回信：`cs_dM0g00RHUY`；**不 commit、不 push、不 build、不跑 eye/ai/playthrough/framediff/deploy/替身**
+> 你负责的两条：**P983 / P984** · 新缺口号段从 **P995** 起
 
-1. `D:\项目\REA\REA\重构\老友粉店\AGENTS.md`
-2. `docs/ACCEPTANCE.md` 第五节里 **P958 / P959** 两行
-3. `.junshi/ledger.md` **末三行**（行 217 是批 MB23′）
+## 一、三读（先做，再动手）
 
-## 一、两条缺口的原文
+1. 仓库根 `AGENTS.md`（尤其「面板缓存键」那条 —— 已踩 21 次）
+2. `docs/ACCEPTANCE.md` §五 的 P983 / P984 两行
+3. `.junshi/ledger.md` 末两条（行 219 / 行 220）
+4. **必读** `docs/日历反算与账本历史MB25′-2026-12-11.md`（上一批你自己那份）与 `docs/横屏字号与底栏收起MB24′-2026-12-10.md` 的账本节
 
-| 编号 | 原文 | 判据 |
+## 二、两条缺口的原文与判据
+
+| 编号 | 原文 | 判据（做完算过） |
 | --- | --- | --- |
-| **P958** | 账本只列最近 5 条，日志里最多还有 15 条（`EVENT_LOG_LIMIT = 20`）没入口 | 那一段能展开 / 翻页，或明写「只留最近 5 条」并给总量 |
-| **P959** | 行首「第 N 天」跨年以后读不出是哪个月 | 同时给「第 X 年 Y 月」或「M 月 D 日」 |
+| **P983** | 账本缓存键含月/日与展开态，但没含日志内容总量 | 日志**增删**（不是改内容）时账本必重画：key 里加进「日志条数与首末条指纹」，并有真界面判据 —— 注入一条日志后**不清缓存**直接重渲染，面板必须换字 |
+| **P984** | 账本展开态切页签后丢失（不持久化） | 展开 → 切到别的页签 → 切回，**仍是展开态**；并且这个状态**不进存档**（重载页面回到收起，这是设计选择，写进文档） |
 
-## 二、现状（批 MB23′ 交付）
+## 三、现场锚点（`03cf094` 实测）
 
-- `game/src/ui/panels/ledger.ts`：`:50` 附近渲染「街上听来的」（读 `state.events.log`，倒序最多 5 条），`:66` 有截断/空态。
-- `game/src/ui/panels.ts:357` 的账本 key 已包含 `(s.events.log ?? []).map(r => …)`。
-- 日志上限 `EVENT_LOG_LIMIT = 20`（`game/src/sim/events.ts`）；`dismissEvent`（让位）也写日志。
-- 批 MB23′ 探针 `tools/gate/mb23d_probe.py` 9/9，**别改它的判据**（它数的是「有这一段 + 有让位行」）。
+- `game/src/ui/panels/ledger.ts`：`streetLogSec` 在 `:67` 附近；`const shown = 5;` 在 `:68`；`.slice(0, shown)` 在 `:74`；`data-evlog-more` 在 `:91`；上一批新增的 `ledgerMoreShown()` / `toggleLedgerMore()` 与模块级 `moreShown` 在同一文件。
+- `game/src/ui/panels.ts` 账本 key 一行（`ledgerHtml` 那个 renderX 的 key）：上一批追加了 `|${s.month}:${s.day}|${ledgerMoreShown() ? "all" : "some"}`。
+- 上一批探针：`tools/gate/mb25d_probe.py`（18 条，含 `--commit` 模式）；你新写 `tools/gate/mb26d_probe.py`、`game/tools/mb26d.test.ts`。
 
-## 三、两件怎么做
+## 四、怎么做（建议顺序）
 
-### P958：要么能展开，要么说清只有 5 条
-- **首选**：默认列 5 条，下面一行「还有 N 条 · 展开」（`N = log.length - 5`，为 0 时不显示）；点一下展开到全部（最多 20）。展开状态放**本面板内**（局部变量或 `PanelState`），不要新增存档字段。
-- 次选：明写「只留最近 5 条（共 N 条在卷宗里）」——**没有交互也能过判据**，但要写清为什么不做展开。
-- 判据：`log.length = 12` 时，展开后**第 6 条可见**；折叠时那一行写「还有 7 条」；`log.length = 3` 时那一行消失。
-- 坑：**面板缓存键**。若新增「展开状态」，它必须进 `panels.ts` 的 key（已踩 21 次），否则点了不重画。
+1. **先写量尺脚本，把 P984 的现状量出来**：模块级 `moreShown` 理论上切页签不该丢 —— 若实测**不丢**，说明这条缺口的原判断不成立，你要写出证明（截图 + 读数），再把它改成「已核实不成立」并记一条新缺口（例如「展开态不持久化」是另一回事）。**结论是什么就写什么。**
+2. **P983**：key 里补日志指纹（条数 + 首条 `day:title` + 末条），改完注入一条日志做「不清缓存重渲染」判据。
+3. 若 P984 实测确实丢：找出是谁在重画时重置了模块状态（大概率是 `panels` 每次重建模块或 `moreShown` 被别处覆盖），修成「切页签保留、重载归零」。
+4. 展开态**不进存档**这条要写成断言（`game/src/sim/save.ts` 里不许出现 `moreShown`）。
 
-### P959：日期要有绝对口径
-- 行首现在是「第 N 天」。判据允许两种：**「第 X 年 Y 月」** 或 **「M 月 D 日」**。选一种，**别两种都写**（一行放不下）。
-- 先 `grep` 已有日历函数（`absDay` / `dayToDate` / `MONTH_DAYS` / `formatDate` 之类）；**禁止自己造第二套日历**。
-- 判据：有一条日志落在第 400 天（跨年），单测断言它显示的年月/月日正确；跨年在闰年边界（第 366 天）也要有断言。
-- 若日历函数不存在，**记成新缺口**并只做 P958，把「日期口径要拍板」写进诚实声明 —— 不许自己发明月份长度。
+## 五、文件所有权（越界 = 主窗会打回）
 
-## 四、文件所有权（只许动这些）
+- **只许改**：`game/src/ui/panels/ledger.ts`、`game/src/ui/panels/ledger.test.ts`、`game/src/ui/panels.ts`（**只许账本那一行的 key**）、`game/tools/mb26d.test.ts`、`tools/gate/mb26d_probe.py`、`docs/账本两件MB26′-2026-12-11.md`、`game/data/evidence/mb26d-2026-12-11/**`
+- **禁改**：`game/src/sim/**`、`game/src/ui/dayNote.ts`、`game/src/ui/guide.*`、`game/src/ui/hud.css`、`game/src/main.ts`、`game/src/ui/panels/dispatch.ts`、`game/src/ui/panels/types.ts`
+- 新缺口号段 **P995–P998**
 
-| 允许 | 说明 |
-| --- | --- |
-| `game/src/ui/panels/ledger.ts` | 主要改动 |
-| `game/src/ui/panels.ts` | **只许**在账本 key 里加展开状态那一段（别动别的面板） |
-| `game/tools/ledger.test.ts` | 加用例（既有断言不许删） |
-| `game/tools/mb24d.test.ts` | 新建 |
-| `tools/gate/mb24d_probe.py` | 新建（运行时：账本页截图 + 读数） |
-| `docs/账本日志展开MB24′-2026-12-10.md` | 新建 |
-| `game/data/evidence/mb24d-2026-12-10/` | 截图与 json |
-| `.junshi/handoff/fork53-DELIVER.md` | 交付摘要 |
+## 六、硬约束
 
-**禁碰**：`game/src/sim/**` · `game/src/data/**` · `game/src/ui/dayNote.ts` · `game/src/ui/guide.ts` · `game/src/ui/guide.css` · `game/src/ui/type-scale.css` · `game/src/ui/hud.responsive.css` · `game/src/ui/phoneDock.ts` · `game/src/main.ts` · `game/src/ui/panels/` 下除 `ledger.ts` 的任何文件 · `docs/ACCEPTANCE.md` · `.junshi/ledger.md` · `deploy/**` · `tools/gate/mb24_probe.py`。
+1. 本次任务在当前会话内完成；需要并行时回报请求，由主窗统一开窗，不得自行 `session_create`。
+2. 不 commit、不 push；改完贴 `git status --porcelain`。
+3. 不跑 `build` / `eye_gate` / `ai_gate` / `playthrough_gate` / `framediff_probe` / `deploy` / `probe:standin`。
+4. 五门里你只跑：`npx tsc --noEmit`、`npx vitest run --no-file-parallelism src/ui/panels/ledger.test.ts tools/mb26d.test.ts`、你的探针 + `mb25d_probe` 复跑。
+5. 数值纪律：只碰账本显示 ⇒ **四种子必须逐位不变**（121 817 / 157 120 / 152 490 / 119 529）。
 
-## 五、硬约束
-
-1. **一行模拟/数值都不许改**；只改显示与展开。
-2. 不许跑 build / eye / ai / playthrough / framediff / deploy / 替身。
-3. 端口只用 **4247**；4346 是主窗 preview，不许杀（可只读访问）。
-4. 不许 commit / push。
-5. 新缺口编号从 **P973** 起（P963–P972 已被别窗占）。
-6. `npx tsc --noEmit` 必须 0；`npx vitest run --no-file-parallelism tools/ledger.test.ts tools/mb24d.test.ts` 全绿。
-
-## 六、必跑命令
+## 七、必跑命令
 
 ```powershell
-cd D:\项目\REA\REA\重构\老友粉店\game
+cd D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork53\game
 npx tsc --noEmit
-npx vitest run --no-file-parallelism tools/ledger.test.ts tools/mb24d.test.ts
-cd ..
-$env:PYTHONPATH='tools\gate'
-python -X utf8 tools/gate/mb24d_probe.py --url http://localhost:4346/
+npx vitest run --no-file-parallelism src/ui/panels/ledger.test.ts tools/mb26d.test.ts
+Start-Process npx.cmd -ArgumentList 'vite','preview','--port','4251','--strictPort' -WindowStyle Hidden -PassThru
+cd ..; $env:PYTHONPATH='tools\gate'
+python -X utf8 tools\gate\mb26d_probe.py --url http://localhost:4251/
+python -X utf8 tools\gate\mb25d_probe.py --url http://localhost:4251/ --commit 03cf094
 ```
 
-## 七、这台机器的坑
+## 八、坑表
 
-1. `python -X utf8 -c "…中文…"` 必坏 ⇒ 落 `game/.tmp_*.py`。
-2. `Set-Content -Encoding utf8` 加 BOM ⇒ 用 `edit` / `write`。
-3. **面板缓存键漏字段 21 次**：加状态就同步 key（这是本窗最容易翻车的地方）。
-4. 账本页在舞台坐标系里（吃 `transform: scale()`），尺寸用舞台 px；屏幕判据要乘 `--stage-scale`。
-5. `vitest` 并行会假红 ⇒ 一律 `--no-file-parallelism`。
-6. Windows 上 dev server 跑着时别原子替换 `game/` 里的文件（`EBUSY`）。
-7. 文案不许出现别的作品名（`copy_gate`）。
+- `python -X utf8 -c "…"` 必坏 ⇒ 落 `game/.tmp_*.py`（收尾自己删）；`Set-Content -Encoding utf8` 会加 BOM。
+- 面板按页签缓存 HTML（`keys[current] !== key` 才重画）：**只改显示不改进 key ⇒ 界面不重画**（已踩 21 次）。
+- 375 宽时页签条要横向滚动，Playwright 判「不可见」会超时 ⇒ 用 DOM click。
+- 探针里量完要**还原**（`display:none` 量，别 `remove()` —— 上一批踩过，删了节点提示再也回不来）。
+- `mb25d_probe` 的 `--commit` 模式判「只有本窗那次提交动过」，工作树必须干净。
 
-## 八、交付九格
+## 九、九格交付（回信就按这九行报）
 
-1. 改前读数（5 条 / 12 条时的可见条数与总高）
-2. 改后读数（同表，含「还有 N 条」那一行的文案）
-3. 判别力：把展开去掉 ⇒ 判据红；把日期改回「第 N 天」⇒ 跨年用例红
-4. 单测与探针条数
-5. 改了哪些文件（字节数，尤其 `panels.ts` 只加了几行）
-6. 新缺口 P973–P975
-7. 诚实声明（若日历函数不存在，说明只做了哪一半）
-8. 一句话结论（P958/P959 各算不算解掉）
-9. 截图路径
-
-## 九、验收怎么算过
-
-- 12 条日志：折叠时「还有 7 条」、展开后第 6 条可见、3 条时那行消失；
-- 跨年第 400 天的日期口径正确且有单测；
-- `tsc 0` + 两份测试全绿 + `mb24d_probe` 全 true；
-- 主窗合并后 `mb23d_probe` 仍 9/9（旧判据不许坏）。
+1. 这批做了什么（P983 / P984 逐条；P984 若证伪，写清「原判断不成立」的读数）
+2. 一句话是什么
+3. 数字怎么动的（日志条数 / 面板高度 / 切页签前后状态）
+4. 探针多少条、多少 true
+5. 单测多少例、rc 多少
+6. `npx tsc --noEmit` rc + `git status --porcelain` 全文
+7. 还剩什么（P995–P998：判据 + 为什么现在不做）
+8. 下一步建议
+9. 需要主窗配合的事

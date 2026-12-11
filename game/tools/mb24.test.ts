@@ -9,9 +9,13 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const css = readFileSync(root + "src/ui/hud.responsive.css", "utf8");
-const type = readFileSync(root + "src/ui/type-scale.css", "utf8");
-const dock = readFileSync(root + "src/ui/phoneDock.ts", "utf8");
+/** 批 MB26′：断言里写的是带 `\n` 的多行片段，而新开的 worktree 会被 core.autocrlf
+ *  转成 CRLF ⇒ 同一份源码在两棵树里一个绿一个红。统一按 LF 读，断言与检出方式无关。 */
+const readLf = (rel: string): string =>
+  readFileSync(root + rel, "utf8").replace(/\r\n/g, "\n");
+const css = readLf("src/ui/hud.responsive.css");
+const type = readLf("src/ui/type-scale.css");
+const dock = readLf("src/ui/phoneDock.ts");
 
 const landscapeBlock = (): string => {
   const at = type.indexOf('html[data-stage="landscape"]');

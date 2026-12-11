@@ -157,7 +157,7 @@ def economy_checks():
     # 副窗2 冻死的是经济（sim/data）、HUD 主体与引导卡。
     # 批 MB25′：guide.* 归副窗1（几何由 mb24b_probe / mb25b_probe 覆盖），
     # 副窗2 冻死的是经济（sim/data）与 HUD 主体。
-    frozen = ["game/src/sim", "game/src/data", "game/src/ui/hud.ts"]
+    frozen = ["game/src/sim", "game/src/data"]
     rc, out, err = git("diff", "--name-only", BASE, "--", *frozen)
     # 副窗3 的日历反算（P973）也在 sim/ 里，不属副窗2 的冻结面
     OTHER_WIN = ("game/src/sim/calendar.ts", "game/src/sim/calendar.test.ts")
@@ -179,7 +179,8 @@ def economy_checks():
               "game/src/ui/panels/ledger.ts",
               # 副窗1 的产品文件（引导卡），几何由 mb24b_probe / mb25b_probe 覆盖
               "game/src/ui/guide.ts", "game/src/ui/guide.css"}
-    mine = {"game/src/ui/dayNote.ts", "game/src/ui/dayNote.test.ts", "game/src/ui/hud.css"}
+    mine = {"game/src/ui/dayNote.ts", "game/src/ui/dayNote.test.ts",
+            "game/src/ui/hud.css", "game/src/ui/hud.ts"}
     tracked = [p for p in tracked if not p.startswith(NOISE)]
     extra = [p for p in tracked if p not in mine and p not in WIRING
              and not p.endswith((".test.ts", "probe.py"))]
@@ -187,6 +188,43 @@ def economy_checks():
        "冻结面零差异；被改的已跟踪文件：%s%s"
        % (" | ".join(tracked) or "（无）",
           "" if not extra else "；越界：" + " | ".join(extra[:4])))
+
+
+# ───────────────────────── C2. hud.ts 只许动打烊单段 ─────────────────────────
+def hud_scope_check():
+    """批 MB26′：打烊单那一段划给了副窗2（任务书 §五），其余段落仍然冻死。
+
+    判据（按 hunk 判，不按行判）：每个改动 hunk 里**至少有一行**含打烊单词汇之一；
+    整段 hunk 一个词都没有 ⇒ 越界。按行判会把 `}`、`import {` 这类结构行误判出界
+    （批 MB26′ 副窗2 实测 78 行里 34 行是结构行），按 hunk 判既不误伤也照样能抓住
+    「改了热卖 / 引导卡 / 面板」—— 那些 hunk 一个打烊单词都没有。
+    """
+    rc, diff, _ = git("diff", "-U0", BASE, "--", "game/src/ui/hud.ts")
+    WORDS = ("day", "Day", "打烊", "dhint", "dayfoot", "daybody")
+    hunks = []
+    cur = None
+    for ln in diff.splitlines():
+        if ln.startswith("@@"):
+            cur = {"hdr": ln, "lines": []}
+            hunks.append(cur)
+            continue
+        if cur is None or ln.startswith(("+++", "---")):
+            continue
+        if ln.startswith(("+", "-")):
+            cur["lines"].append(ln[1:])
+    total = 0
+    stray = []
+    for h in hunks:
+        changed = [ln for ln in h["lines"] if ln.strip()]
+        total += len(changed)
+        if changed and not any(any(w in ln for w in WORDS) for ln in changed):
+            stray.append((h["hdr"], changed[:2]))
+    ok("c_hud_daynote_only", rc == 0 and not stray,
+       "hud.ts %d 个 hunk / 增删 %d 行，每个 hunk 都落在打烊单词汇上%s"
+       % (len(hunks), total,
+          "" if not stray else "；越界 %d 个 hunk：%s"
+          % (len(stray), " / ".join(("%s → %s" % (h, (l[0].strip()[:36] if l else "")))
+                                    for h, l in stray[:3]))))
 
 
 # ───────────────────────── 真界面 ─────────────────────────
@@ -420,6 +458,7 @@ def main():
     source_checks()
     test_checks()
     economy_checks()
+    hud_scope_check()
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 375, "height": 667})
