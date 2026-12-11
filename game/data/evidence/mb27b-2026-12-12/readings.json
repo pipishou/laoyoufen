@@ -1,0 +1,84 @@
+{
+  "expanded_1280x800": {
+    "rows": 12,
+    "body": {
+      "sw": 914,
+      "cw": 914,
+      "sh": 679,
+      "ch": 679,
+      "top": 0
+    },
+    "pane": {
+      "sw": 894,
+      "cw": 894,
+      "sh": 645,
+      "ch": 645,
+      "top": 0
+    },
+    "scroll": {
+      "sw": 879,
+      "cw": 879,
+      "sh": 600,
+      "ch": 352,
+      "top": 0
+    },
+    "vh": 800
+  },
+  "scroll_bottom_1280x800": {
+    "top": 248,
+    "max": 248,
+    "sh": 600,
+    "ch": 352
+  },
+  "expanded_375x667": {
+    "scroll": {
+      "sw": 519,
+      "cw": 519,
+      "sh": 852,
+      "ch": 293,
+      "top": 332
+    },
+    "body": {
+      "sw": 554,
+      "cw": 554,
+      "sh": 705,
+      "ch": 705,
+      "top": 0
+    },
+    "overflowX": false
+  },
+  "expanded_667x375": {
+    "scroll": {
+      "sw": 879,
+      "cw": 879,
+      "sh": 1092,
+      "ch": 165,
+      "top": 412
+    },
+    "body": {
+      "sw": 914,
+      "cw": 914,
+      "sh": 654,
+      "ch": 371,
+      "top": 0
+    },
+    "overflowX": false
+  },
+  "hint_first": {
+    "hintText": "重载后从最近 5 条看起（展开状态不存档）",
+    "hintTag": "<div data-evlog-reload=\"\" style=\"margin:2px 0 0;font-size:var(--t-0);color:var(--wood);opacity:.85\">重载后从最近 5 条看起（展开状态不存档）</div>"
+  },
+  "hint_after_reload": {
+    "hintText": ""
+  },
+  "old_css_injected": {
+    "body": {
+      "sw": 914,
+      "cw": 914,
+      "sh": 927,
+      "ch": 687,
+      "top": 0
+    },
+    "rows": 12
+  }
+}

@@ -25,6 +25,71 @@ export function toggleLedgerMore(): void {
   moreShown = !moreShown;
 }
 
+// ─────────────────────────── 批 MB27′（解 P997 / P998） ───────────────────────────
+/**
+ * P997：展开 12 条时面板 930 px 超出 800 px 视口（实测 modalbody 927 / 687）。
+ * 做法选 A（限高 + 段内滚动）：限高由视口推导（44vh，1280×800 上 = 352 px ≈ 6.7 行），
+ * 段内自己滚，`overscroll-behavior:contain` 不把滚动手势漏给面板；`tabindex=0` 让键盘也能滚。
+ * 为什么不用 B（分页）：要新 data-act，接线在主窗手上；为什么不用 C（只在段尾写「下面还有 N 条」）：
+ * 渲染时量不出「折在下面几条」（行高随正文换行变），写死数字就是假数字。
+ * 收起提示行留在滚动格外面 —— 展开后随时能收回去，不用先滚到底。
+ */
+const EVLOG_SCROLL_STYLE =
+  "max-height:min(44vh,360px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable";
+/** P998 那句一次性提示的样式（不吃 .sechint，免得别的探针按类取到它） */
+const EVLOG_RELOAD_STYLE = "margin:2px 0 0;font-size:var(--t-0);color:var(--wood);opacity:.85";
+/** P998：提示只出现一次 —— 记在 sessionStorage（**不进存档**，主窗已拍板） */
+const RELOAD_HINT_KEY = "laoyou.ledger.reloadHint";
+/** 本次页面内已经印过那句提示 —— 印过就一直印（同一状态渲染两次必须逐字相同） */
+let reloadHintPrinted = false;
+/** 只给单测 / 探针用：模拟「之前的页面已经提示过」（node 环境里没有 sessionStorage） */
+let reloadHintSuppressed = false;
+
+/** 同一个标签页会话里，之前的页面是不是已经提示过了 */
+function reloadHintSeenBefore(): boolean {
+  if (reloadHintSuppressed) return true;
+  try {
+    return typeof sessionStorage !== "undefined" && sessionStorage.getItem(RELOAD_HINT_KEY) === "1";
+  } catch {
+    return false; /* 隐私模式下读不到就当还没提示过 */
+  }
+}
+
+function markReloadHintSeen(): void {
+  try {
+    if (typeof sessionStorage !== "undefined") sessionStorage.setItem(RELOAD_HINT_KEY, "1");
+  } catch {
+    /* 写不进去就退化成「只在本次页面内印着」 */
+  }
+}
+
+/** 现在该不该印那句重载提示（一次页面加载里最多翻转一次，之后恒定） */
+function reloadHintWanted(): boolean {
+  if (reloadHintPrinted) return true;
+  return !reloadHintSeenBefore();
+}
+
+/** 给单测 / 探针读：本次页面里那句提示是不是已经印过（不参与渲染，也不进存档） */
+export function ledgerReloadHintShown(): boolean {
+  return reloadHintPrinted;
+}
+
+/**
+ * 把提示状态清掉（给单测 / 探针用；不动展开态，不动存档）。
+ * seen = true 模拟「之前的页面已经提示过」—— 用来验「重载后不再出现」。
+ */
+export function resetLedgerReloadHint(seen = false): void {
+  reloadHintPrinted = false;
+  reloadHintSuppressed = seen;
+  try {
+    if (typeof sessionStorage === "undefined") return;
+    if (seen) sessionStorage.setItem(RELOAD_HINT_KEY, "1");
+    else sessionStorage.removeItem(RELOAD_HINT_KEY);
+  } catch {
+    /* 同上 */
+  }
+}
+
 /** 事件行标题里的日期：「M 月 D 日」，今天那条再加「· 今天」（P972 / P973） */
 function evlogWhen(absDay: number, today: number): string {
   const p = dayParts(absDay);
@@ -115,10 +180,23 @@ export function ledgerHtml(s: GameState): string {
       : rest > 0
         ? `<div class="sechint" data-evlog-more data-act="ledgermore">只留最近 ${shown} 条 · 卷宗里还有 ${rest} 条</div>`
         : "";
+    // 批 MB27′（解 P997）：展开态把行装进限高的滚动格；收起态逐字不变（body === rows）。
+    const body = moreShown
+      ? `<div data-evlog-scroll tabindex="0" role="group" aria-label="街上听来的全部条目" style="${EVLOG_SCROLL_STYLE}">${rows}</div>`
+      : rows;
+    // 批 MB27′（解 P998）：展开态不存档，重载后回到 5 条 —— 第一次看到时给一句说明，只给一次。
+    const wantHint = !moreShown && rest > 0 && reloadHintWanted();
+    const reloadHint = wantHint
+      ? `<div data-evlog-reload style="${EVLOG_RELOAD_STYLE}">重载后从最近 ${shown} 条看起（展开状态不存档）</div>`
+      : "";
+    if (wantHint && !reloadHintPrinted) {
+      reloadHintPrinted = true;
+      markReloadHintSeen();
+    }
     return `
   <div class="sec" data-evlog>
     <div class="sechd">${icon("crate")}街上听来的 · ${head}</div>
-    ${rows}${more}
+    ${body}${more}${reloadHint}
   </div>`;
   }
 
