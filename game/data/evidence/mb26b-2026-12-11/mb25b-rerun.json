@@ -1,0 +1,152 @@
+{
+ "url": "http://localhost:4247/",
+ "ok": 29,
+ "total": 29,
+ "results": [
+  {
+   "name": "a_avoid_discovery",
+   "ok": true,
+   "note": "扫 DOM + 画得出东西 + 面积门槛"
+  },
+  {
+   "name": "a_content_signature",
+   "ok": true,
+   "note": "卡片自身高度与正文滚动高度进签名"
+  },
+  {
+   "name": "a_resize_observer",
+   "ok": true,
+   "note": "观察器 + 120ms 节流 + 转屏"
+  },
+  {
+   "name": "a_cap_inside_area",
+   "ok": true,
+   "note": "高度按可用区分档封顶"
+  },
+  {
+   "name": "a_no_css_injection",
+   "ok": true,
+   "note": "giude.css 没加 !important / fixed"
+  },
+  {
+   "name": "b_struct_tests_green",
+   "ok": true,
+   "note": "passed=7（mb25b 七例）"
+  },
+  {
+   "name": "c_stable_1440x900",
+   "ok": true,
+   "note": "两次开页 drift=0.00 舞台px  (254.0,62.0,300.0,179.0) vs (254.0,62.0,300.0,179.0)"
+  },
+  {
+   "name": "c_no_overlap_1440x900",
+   "ok": true,
+   "note": "压 #right=False 压避让块=0/36"
+  },
+  {
+   "name": "c_buttons_hit_1440x900",
+   "ok": true,
+   "note": "3 枚 [('先关掉', 88.22, 51.56, True), ('不用教了', 104.04, 51.56, True), ('下一步 ›', 105.4, 51.56, True)]"
+  },
+  {
+   "name": "c_inside_area_1440x900",
+   "ok": true,
+   "note": "guide(254,62,300,179) area(6,6,1012,756)"
+  },
+  {
+   "name": "c_no_pageerror_1440x900",
+   "ok": true,
+   "note": "errors=0"
+  },
+  {
+   "name": "c_stable_1024x768",
+   "ok": true,
+   "note": "两次开页 drift=0.00 舞台px  (254.0,62.0,300.0,179.0) vs (254.0,62.0,300.0,179.0)"
+  },
+  {
+   "name": "c_no_overlap_1024x768",
+   "ok": true,
+   "note": "压 #right=False 压避让块=0/36"
+  },
+  {
+   "name": "c_buttons_hit_1024x768",
+   "ok": true,
+   "note": "3 枚 [('先关掉', 75.28, 44, True), ('不用教了', 88.78, 44, True), ('下一步 ›', 89.94, 44, True)]"
+  },
+  {
+   "name": "c_inside_area_1024x768",
+   "ok": true,
+   "note": "guide(254,62,300,179) area(6,6,1012,756)"
+  },
+  {
+   "name": "c_no_pageerror_1024x768",
+   "ok": true,
+   "note": "errors=0"
+  },
+  {
+   "name": "c_stable_667x375",
+   "ok": true,
+   "note": "两次开页 drift=0.00 舞台px  (254.0,62.0,300.0,481.0) vs (254.0,62.0,300.0,481.0)"
+  },
+  {
+   "name": "c_no_overlap_667x375",
+   "ok": true,
+   "note": "压 #right=False 压避让块=0/14"
+  },
+  {
+   "name": "c_buttons_hit_667x375",
+   "ok": true,
+   "note": "3 枚 [('先关掉', 112.51, 43.99, True), ('不用教了', 112.51, 43.99, True), ('下一步 ›', 112.51, 43.99, True)]"
+  },
+  {
+   "name": "c_inside_area_667x375",
+   "ok": true,
+   "note": "guide(254,62,300,481) area(6,6,1012,756)"
+  },
+  {
+   "name": "c_no_pageerror_667x375",
+   "ok": true,
+   "note": "errors=0"
+  },
+  {
+   "name": "c_stable_375x667",
+   "ok": true,
+   "note": "两次开页 drift=0.00 舞台px  (6.0,222.0,560.0,193.3) vs (6.0,222.0,560.0,193.3)"
+  },
+  {
+   "name": "c_no_overlap_375x667",
+   "ok": true,
+   "note": "压 #right=False 压避让块=0/30"
+  },
+  {
+   "name": "c_buttons_hit_375x667",
+   "ok": true,
+   "note": "3 枚 [('先关掉', 106.05, 43.99, True), ('不用教了', 120.05, 43.99, True), ('下一步 ›', 116.33, 43.99, True)]"
+  },
+  {
+   "name": "c_inside_area_375x667",
+   "ok": true,
+   "note": "guide(6,222,560,193) area(6,6,564,1012)"
+  },
+  {
+   "name": "c_no_pageerror_375x667",
+   "ok": true,
+   "note": "errors=0"
+  },
+  {
+   "name": "d_cap_holds_body",
+   "ok": true,
+   "note": "封顶后底 762.0 ≤ 可用区底 762.0（正文 sh 990 / ch 642 被压进滚动）；摘封顶后底 1110.2"
+  },
+  {
+   "name": "d_new_layer_dodged",
+   "ok": true,
+   "note": "挪动 456.0 舞台px；与新浮层相交=False"
+  },
+  {
+   "name": "e_dock_resize_recomputes",
+   "ok": true,
+   "note": "239 ms 内重算；底 530.0 ≤ 可用区底 762.0（可用区高 756→756）"
+  }
+ ]
+}

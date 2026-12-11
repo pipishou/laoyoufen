@@ -131,13 +131,76 @@ export function guideOverlap(a: GuideBox, b: GuideBox, pad = 0): boolean {
   return a.x < b.x + b.w + pad && a.x + a.w + pad > b.x && a.y < b.y + b.h + pad && a.y + a.h + pad > b.y;
 }
 
+/* ── 空位评分（批 MB26′，解 P978）─────────────────────────────────────────
+ * 上一批的评分只有「到首选的曼哈顿距离」一项：谁离首选近就选谁。
+ * 后果是卡片总是**贴着最近的那块面板的内沿**（1440×900 实测 x=198，离左栏 14 舞台 px），
+ * 屏幕上明明还有大片空地，卡片却像被挤在缝里。
+ *
+ * 这一版把「竖直」与「水平」彻底拆开，各自只用一件事实决定：
+ *   · 竖直 = **扫描顺序**：从上沿往下扫，第一个放得下的行就是它（同分取先扫到的）。
+ *     竖直一旦进分，分数就会奖励「钻到某块下面那条缝」——`#float` 的高度随内容变
+ *     （169.7 / 227.4 两版差 58 舞台 px），落点就跟着上下蹦 88–184 px（实测）。
+ *   · 水平 = 三层加权（`W_SLACK` 比另两项大两个数量级 ⇒ 真的分级，不是三个平级数）：
+ *       1. 留白：同**一行**上最近的避让块还隔多远（封顶 `SLACK_CAP`）；
+ *          只算同一行 —— 全宽顶栏 `0,0,1024,52` 会把每个 x 的余量都压成负数，
+ *          中置的 `.tray`（200..828）会让「越靠右越负」，两者都不是卡片该关心的。
+ *       2. 重心：卡片水平中心到可用区中心的距离，越正越好。
+ *       3. 就近：到首选 x 的距离，只在前两项打平时说话（防同一布局里左右乱跳）。
+ *
+ * 判别力（探针 `d_score_flips`）：把 `W_CENTER`、`W_SLACK` 注回 0，落点回到
+ * 「贴 prefer 那条竖带」的老位置 —— 也就是 x=198 而不是实测的 254。
+ */
+const SLACK_CAP = 24;
+const W_SLACK = 100;
+const W_CENTER = 1;
+const W_DIST = 0.02;
+
+/** 两个轴对齐矩形的 L∞ 分离距离（负数 = 真的叠上了）。`gap` 视为额外的让位。 */
+export function boxClearance(a: GuideBox, b: GuideBox): number {
+  const sepX = Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w));
+  const sepY = Math.max(b.y - (a.y + a.h), a.y - (b.y + b.h));
+  return Math.max(sepX, sepY);
+}
+
+/** 只看**水平**的分离距离：留白分只评「左右两侧给别人留了多少」，不评上下。
+ *  上下不进分（见上方注释）—— 竖直方向跟着避让块的高度走会把卡片推到「`#float` 底下那条缝」，
+ *  而 `#float` 的高度随内容变（169.7 / 227.4），实测落点上下蹦 88–184 舞台 px。 */
+export function boxClearanceX(a: GuideBox, b: GuideBox): number {
+  return Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w));
+}
+
+/** 空位分：**越小越好**（`placeGuide` 取最小）。见上方三层的说明。 */
+export function guideScore(
+  p: { x: number; y: number; w: number; h: number },
+  area: GuideBox,
+  avoid: GuideBox[],
+  prefer: { x: number; y: number },
+): number {
+  let slack = SLACK_CAP;
+  for (const b of avoid) {
+    if (b.w <= 0 || b.h <= 0) continue;
+    /* 只算**同一行**上的块：卡片在 `y` 处，竖直错开的块本来就不挡这一行。
+     * 这一条同时挡掉两个坑：全宽顶栏（`0,0,1024,52`）会把每个 x 的余量都压成负数，
+     * 中置的 `.tray`（200..828）会让 x 越靠右越「-」，两者都不是卡片该关心的。 */
+    if (!(p.y < b.y + b.h && p.y + p.h > b.y)) continue;
+    const c = boxClearanceX(p, b);
+    if (c < slack) slack = c;
+  }
+  const centerPen = Math.abs(p.x + p.w / 2 - (area.x + area.w / 2));
+  /* 竖直不进分：进去过（L∞ 版），实测后果是卡片专挑「`#float` 底下」那条缝
+   * —— `#float` 高 169.7 / 227.4 两版差 58 舞台 px，落点就跟着上下蹦 88–184 px。
+   * 竖直位置改由扫描顺序决定：从上沿往下扫，第一行放得下就是它（同分取先扫到的）。 */
+  const dist = Math.abs(p.x - prefer.x);
+  return (SLACK_CAP - slack) * W_SLACK + centerPen * W_CENTER + dist * W_DIST;
+}
+
 /**
  * 在 `area` 里给引导卡找一个不压 `avoid` 的落点。
  *
  * 做法是**网格扫描**而不是「四角试一遍」：`#right` 的高度随游戏状态变，
  * 固定候选角在某一档上必然撞车；扫描对任意布局都成立，代价是几千次矩形比较
  * （1024×768、步长 8 ⇒ 一万出头），一次 paint 一次，可以忽略。
- * 距离用曼哈顿距离，平手时取 x 小的（靠左更远离右栏）。
+ * 落点用 `guideScore()` 打分（留白 → 重心 → 就近三层），平手时取 x 小的（靠左更远离右栏）。
  */
 export function placeGuide(o: GuidePlaceOpts): GuidePlace {
   const gap = o.gap ?? 8;
@@ -170,19 +233,25 @@ export function placeGuide(o: GuidePlaceOpts): GuidePlace {
   const maxY = area.y + area.h - h;
   for (let y = area.y; y <= maxY + 0.01; y += step) {
     for (let x = area.x; x <= maxX + 0.01; x += step) {
-      const d = Math.abs(x - prefer.x) + Math.abs(y - prefer.y);
-      if (!fallback || d < fallback.d) fallback = { x, y, d };
+      const d0 = Math.abs(x - prefer.x) + Math.abs(y - prefer.y);
+      const d = guideScore({ x, y, w, h }, area, boxes, prefer);
+      if (!fallback || d0 < fallback.d) fallback = { x, y, d: d0 };
       if (!fits(x, y)) continue;
-      if (!best || d < best.d || (d === best.d && x < best.x)) best = { x, y, d };
+      if (!best || y < best.y || (y === best.y && (d < best.d || (d === best.d && x < best.x)))) {
+        best = { x, y, d };
+      }
     }
   }
   // 网格步长可能跨过右边界：把最后一次扫描补到边缘上
   for (const x of [maxX, area.x]) {
     for (let y = area.y; y <= maxY + 0.01; y += step) {
-      const d = Math.abs(x - prefer.x) + Math.abs(y - prefer.y);
-      if (!fallback || d < fallback.d) fallback = { x, y, d };
+      const d0 = Math.abs(x - prefer.x) + Math.abs(y - prefer.y);
+      const d = guideScore({ x, y, w, h }, area, boxes, prefer);
+      if (!fallback || d0 < fallback.d) fallback = { x, y, d: d0 };
       if (!fits(x, y)) continue;
-      if (!best || d < best.d || (d === best.d && x < best.x)) best = { x, y, d };
+      if (!best || y < best.y || (y === best.y && (d < best.d || (d === best.d && x < best.x)))) {
+        best = { x, y, d };
+      }
     }
   }
 
@@ -442,11 +511,12 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
     const curPos = cur.width > 0 ? { x: (cur.left - hud.left) / k, y: (cur.top - hud.top) / k } : null;
 
     const baseW = Math.max(160, Math.min(wrap.offsetWidth || 300, area.w));
-    /* 首选位必须是**与历史无关**的点：一次都没夹过时用可用区左上。
-     * 批 MB25′ 实测：拿「右下」当首选时它压在 `#right` 上，扫描落点对中央浮卡
-     * `#float` 的高度敏感 —— 1440×900 四次加载里有一次 `#float` 高 227.4（其余 169.7），
-     * 卡片就从 x=526 跳到 x=270。左上角那一带不被浮卡的高度影响到，才谈得上可复现。 */
-    const home = placedOnce && curPos ? curPos : { x: area.x, y: area.y };
+    /* 批 MB26′（解 P978 的连带修正）：首选位的**竖直**分量永远取可用区上沿，不拿历史位置。
+     * 上一批只保证「第一次」用左上；此后 `prefer` 跟着当前位置走，于是竖直方向一旦被
+     * 某个瞬态帧推到 y=246，下一帧就以 246 为首选、再也回不来 —— 实测 1024×768 两次加载
+     * 分别落在 y=62 与 y=246（drift 184）。水平方向保留历史位置（正文变长时不左右乱跳），
+     * 竖直方向钉在「最靠上那行」：玩家从上往下读，卡片本来也不该浮到屏幕中间。 */
+    const home = placedOnce && curPos ? { x: curPos.x, y: area.y } : { x: area.x, y: area.y };
     /* 卡片高度也参与尝试：644 舞台 px 的整卡在 667×375 上放不进「顶栏以下、托盘以上」
      * 那 436 px 的竖带，硬放只会缩成一根竖条（实测 83 屏幕宽）。先试原高，
      * 放不下就按可用区 62% / 45% / 240 依次收，收到能放进某条竖带为止 —— 正文自己滚。 */

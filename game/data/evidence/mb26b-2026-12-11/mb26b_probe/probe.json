@@ -1,0 +1,172 @@
+{
+ "url": "http://localhost:4247/",
+ "ok": 33,
+ "total": 33,
+ "results": [
+  {
+   "name": "a_score_three_layers",
+   "ok": true,
+   "note": "留白/重心/就近三层权重都在"
+  },
+  {
+   "name": "a_vertical_not_scored",
+   "ok": true,
+   "note": "分数里只有 x：竖直交给扫描顺序"
+  },
+  {
+   "name": "a_row_filter",
+   "ok": true,
+   "note": "留白只算同一行的块（顶栏/中置 tray 不掺和）"
+  },
+  {
+   "name": "a_topmost_row",
+   "ok": true,
+   "note": "扫描里打分 ≥2 处；取最小 y；同分靠左"
+  },
+  {
+   "name": "a_narrow_breakpoint",
+   "ok": true,
+   "note": "568×320 那一档存在、排在矮屏档之后、地板用 --tap-min"
+  },
+  {
+   "name": "a_rect_includes_transform",
+   "ok": true,
+   "note": "避让/可用区都量 rect（transform 已含），避让不读 offset*"
+  },
+  {
+   "name": "b_unit_tests",
+   "ok": true,
+   "note": "passed=11（mb26b 十一例）"
+  },
+  {
+   "name": "c_stable_1440x900",
+   "ok": true,
+   "note": "两次开页 drift=0.00 舞台px (254.0,62.0,300.0,179.0)"
+  },
+  {
+   "name": "c_clean_1440x900",
+   "ok": true,
+   "note": "压避让块=0 压#right=False 在可用区内=True"
+  },
+  {
+   "name": "c_btns_1440x900",
+   "ok": true,
+   "note": "[('先关掉', 88.22, 51.56, True), ('不用教了', 104.04, 51.56, True), ('下一步 ›', 105.4, 51.56, True)]"
+  },
+  {
+   "name": "c_no_pageerror_1440x900",
+   "ok": true,
+   "note": "errors=0"
+  },
+  {
+   "name": "c_stable_1024x768",
+   "ok": true,
+   "note": "两次开页 drift=0.00 舞台px (254.0,62.0,300.0,179.0)"
+  },
+  {
+   "name": "c_clean_1024x768",
+   "ok": true,
+   "note": "压避让块=0 压#right=False 在可用区内=True"
+  },
+  {
+   "name": "c_btns_1024x768",
+   "ok": true,
+   "note": "[('先关掉', 75.28, 44, True), ('不用教了', 88.78, 44, True), ('下一步 ›', 89.94, 44, True)]"
+  },
+  {
+   "name": "c_no_pageerror_1024x768",
+   "ok": true,
+   "note": "errors=0"
+  },
+  {
+   "name": "c_stable_667x375",
+   "ok": true,
+   "note": "两次开页 drift=0.00 舞台px (254.0,62.0,300.0,481.0)"
+  },
+  {
+   "name": "c_clean_667x375",
+   "ok": true,
+   "note": "压避让块=0 压#right=False 在可用区内=True"
+  },
+  {
+   "name": "c_btns_667x375",
+   "ok": true,
+   "note": "[('先关掉', 112.51, 43.99, True), ('不用教了', 112.51, 43.99, True), ('下一步 ›', 112.51, 43.99, True)]"
+  },
+  {
+   "name": "c_no_pageerror_667x375",
+   "ok": true,
+   "note": "errors=0"
+  },
+  {
+   "name": "c_stable_375x667",
+   "ok": true,
+   "note": "两次开页 drift=0.00 舞台px (6.0,222.0,560.0,193.3)"
+  },
+  {
+   "name": "c_clean_375x667",
+   "ok": true,
+   "note": "压避让块=0 压#right=False 在可用区内=True"
+  },
+  {
+   "name": "c_btns_375x667",
+   "ok": true,
+   "note": "[('先关掉', 106.05, 43.99, True), ('不用教了', 120.05, 43.99, True), ('下一步 ›', 116.33, 43.99, True)]"
+  },
+  {
+   "name": "c_no_pageerror_375x667",
+   "ok": true,
+   "note": "errors=0"
+  },
+  {
+   "name": "c_stable_568x320",
+   "ok": true,
+   "note": "两次开页 drift=0.00 舞台px (254.0,62.0,300.0,550.1)"
+  },
+  {
+   "name": "c_clean_568x320",
+   "ok": true,
+   "note": "压避让块=0 压#right=False 在可用区内=True"
+  },
+  {
+   "name": "c_btns_568x320",
+   "ok": true,
+   "note": "[('先关掉', 45.55, 47.34, True), ('不用教了', 45.55, 47.34, True), ('下一步 ›', 93.18, 43.99, True)]"
+  },
+  {
+   "name": "c_no_pageerror_568x320",
+   "ok": true,
+   "note": "errors=0"
+  },
+  {
+   "name": "d_score_moves_off_edge",
+   "ok": true,
+   "note": "老写法会给 x=198；实际 x=254（留在 x≥230 才算真改进）"
+  },
+  {
+   "name": "d_float_growth_keeps_place",
+   "ok": true,
+   "note": "#float 246→433 舞台px；落点挪动 0.0（≤1 且不压块）"
+  },
+  {
+   "name": "d_narrow_breakpoint_flips",
+   "ok": true,
+   "note": "最窄按钮 存=45.55 摘掉=28.99 还原=45.55"
+  },
+  {
+   "name": "e_rect_has_transform",
+   "ok": true,
+   "note": "rot+scale 盒子 rect=275.28×121.98 而 offset=300×120 ⇒ rect 含变换"
+  },
+  {
+   "name": "e_transformed_layer_dodged",
+   "ok": true,
+   "note": "卡片 718,582 与旋转层 312,199,275,122 相交=False"
+  },
+  {
+   "name": "e_help_key_same_path",
+   "ok": true,
+   "note": "关掉后 restore 出现=True → 点帮助键 → 卡片复现=True、restore 收起=True、压#right=False、三键命中=True、落点 254,62"
+  }
+ ]
+}
