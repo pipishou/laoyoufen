@@ -1,0 +1,104 @@
+{
+  "375x667_collapsed_top": {
+    "sh": 1410,
+    "ch": 592,
+    "st": 0,
+    "scrollable": true,
+    "btnText": "看全部 20 条",
+    "btnHidden": false,
+    "btnVisible": true,
+    "btn": {
+      "x": 112,
+      "y": 926,
+      "self": false,
+      "tag": null
+    },
+    "hintText": "↑ 上面还有内容，可以往下滑",
+    "hintVisible": true
+  },
+  "375x667_collapsed": {
+    "sh": 1410,
+    "ch": 627,
+    "st": 783,
+    "scrollable": true,
+    "btnText": "看全部 20 条",
+    "btnHidden": false,
+    "btnVisible": true,
+    "btn": {
+      "x": 112,
+      "y": 416,
+      "self": true,
+      "tag": "BUTTON"
+    },
+    "hintText": "",
+    "hintVisible": false
+  },
+  "375x667_expanded": {
+    "sh": 2029,
+    "ch": 592,
+    "st": 783,
+    "scrollable": true,
+    "btnText": "收起",
+    "btnHidden": false,
+    "btnVisible": true,
+    "btn": {
+      "x": 80,
+      "y": 819,
+      "self": false,
+      "tag": null
+    },
+    "hintText": "↑ 上面还有内容，可以往下滑",
+    "hintVisible": true
+  },
+  "375x667_hint_top": {
+    "sh": 1410,
+    "ch": 592,
+    "st": 0,
+    "scrollable": true,
+    "btnText": "看全部 20 条",
+    "btnHidden": false,
+    "btnVisible": true,
+    "btn": {
+      "x": 112,
+      "y": 926,
+      "self": false,
+      "tag": null
+    },
+    "hintText": "↑ 上面还有内容，可以往下滑",
+    "hintVisible": true
+  },
+  "375x667_hint_bottom": {
+    "sh": 1410,
+    "ch": 627,
+    "st": 783,
+    "scrollable": true,
+    "btnText": "看全部 20 条",
+    "btnHidden": false,
+    "btnVisible": true,
+    "btn": {
+      "x": 112,
+      "y": 416,
+      "self": true,
+      "tag": "BUTTON"
+    },
+    "hintText": "",
+    "hintVisible": false
+  },
+  "667x375": {
+    "sh": 2198,
+    "ch": 211,
+    "st": 0,
+    "scrollable": true,
+    "btnText": "看全部 20 条",
+    "btnHidden": false,
+    "btnVisible": true,
+    "btn": {
+      "x": 286,
+      "y": 1049,
+      "self": false,
+      "tag": null
+    },
+    "hintText": "↑ 上面还有内容，可以往下滑",
+    "hintVisible": true
+  }
+}
