@@ -601,12 +601,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-DaTfz0F4.js",
-  "sha256": "7a06e6407a7723dff546343a047d5f500023be3ab08e69ede1cb6c0386617136",
-  "bytes": 1848620,
-  "built_at": "2026-12-11T11:10:41",
+  "asset": "assets/index-Sk1wziv_.js",
+  "sha256": "8a2ba51cb4106fad0635c6ee655cd9326b0de95e8a0b41cfd6724e44bb74926e",
+  "bytes": 1849610,
+  "built_at": "2026-12-11T22:58:36",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "5e9d6c5",
+  "head": "2558611",
   "derived": true
  },
  "states_redness": {

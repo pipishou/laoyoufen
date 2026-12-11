@@ -1,79 +1,76 @@
-# 任务书 · 副窗3（fork53 / `batch/mb26-ledger`）· 批 MB26′ · 账本两件
+# 任务书 · 第四十七批 MB27′ · 副窗3（fork53 / `batch/mb27-probe-own`）
 
-> 树：`.agents\worktrees\fork53` · 分支 `batch/mb26-ledger` · 起点 `03cf094`（= main HEAD）
-> 端口：**4251**（`npx vite preview --port 4251 --strictPort`，只听 IPv6，URL 写 `http://localhost:4251/`）
-> 回信：`cs_dM0g00RHUY`；**不 commit、不 push、不 build、不跑 eye/ai/playthrough/framediff/deploy/替身**
-> 你负责的两条：**P983 / P984** · 新缺口号段从 **P995** 起
+> 你干三条：**P995（探针 `--commit` 归属口径）+ P992（展开按钮首屏可见）+ P993（滚动暗示极矮档）**。
+> 前一条是门的基础设施，后两条是 CSS 量尺 —— **都不许碰别人的文件**。
 
-## 一、三读（先做，再动手）
+## 一、开工三读
 
-1. 仓库根 `AGENTS.md`（尤其「面板缓存键」那条 —— 已踩 21 次）
-2. `docs/ACCEPTANCE.md` §五 的 P983 / P984 两行
-3. `.junshi/ledger.md` 末两条（行 219 / 行 220）
-4. **必读** `docs/日历反算与账本历史MB25′-2026-12-11.md`（上一批你自己那份）与 `docs/横屏字号与底栏收起MB24′-2026-12-10.md` 的账本节
+```
+1. AGENTS.md
+2. docs/ACCEPTANCE.md §五（P995 在 `:566`、P992 在 `:563`、P993 在 `:564`）
+3. .junshi/ledger.md 最后三行（末行 = 行 221）
+```
 
-## 二、两条缺口的原文与判据
+开工自检三段式，回报三行。你的工作树是 `.agents\worktrees\fork53`，分支 `batch/mb27-probe-own`（起点 `70a5520`），旧树已回收勿引用。
 
-| 编号 | 原文 | 判据（做完算过） |
-| --- | --- | --- |
-| **P983** | 账本缓存键含月/日与展开态，但没含日志内容总量 | 日志**增删**（不是改内容）时账本必重画：key 里加进「日志条数与首末条指纹」，并有真界面判据 —— 注入一条日志后**不清缓存**直接重渲染，面板必须换字 |
-| **P984** | 账本展开态切页签后丢失（不持久化） | 展开 → 切到别的页签 → 切回，**仍是展开态**；并且这个状态**不进存档**（重载页面回到收起，这是设计选择，写进文档） |
+## 二、缺口原文
 
-## 三、现场锚点（`03cf094` 实测）
+- **P995**：探针的 `--commit` 判据只认「本窗那一次提交」：拿别的窗的提交号去跑会报越界（实测 `mb25d_probe --commit bfedd13` ⇒ 17/18，因为它数到了副窗3 的 `mb26d*`）｜判据：**判据里写清「谁的口径」，或按一张「窗位↔文件」表过滤**｜备注：归属表要随窗位维护。
+- **P992**：展开按钮在正文末尾，20 条时在折叠线以下，不滚就看不到｜判据：**收起态下按钮首屏可见（不滚也能点）**｜备注：挪到底脚要动 `hud.css` 的 `.dayfoot` 段与底脚三件排布（MB25′ 刚定过换行规则）。
+- **P993**：滚动暗示只量了 375×667 与 667×375，极矮档没量｜判据：**568×320 与 320×568 上暗示可见且不挡文字**｜备注：要另起一档量尺。
 
-- `game/src/ui/panels/ledger.ts`：`streetLogSec` 在 `:67` 附近；`const shown = 5;` 在 `:68`；`.slice(0, shown)` 在 `:74`；`data-evlog-more` 在 `:91`；上一批新增的 `ledgerMoreShown()` / `toggleLedgerMore()` 与模块级 `moreShown` 在同一文件。
-- `game/src/ui/panels.ts` 账本 key 一行（`ledgerHtml` 那个 renderX 的 key）：上一批追加了 `|${s.month}:${s.day}|${ledgerMoreShown() ? "all" : "some"}`。
-- 上一批探针：`tools/gate/mb25d_probe.py`（18 条，含 `--commit` 模式）；你新写 `tools/gate/mb26d_probe.py`、`game/tools/mb26d.test.ts`。
+## 三、现状锚点（已核）
 
-## 四、怎么做（建议顺序）
+- `game/src/ui/hud.css:1918 .daybody {`（滚动容器，`:1925/:1928/:1932` 是三条 `::-webkit-scrollbar` 规则）· `:2019 .dayfoot {` · `:2037 .dayfoot .dhint {` · `:2047 .dayfoot .dhint:empty` · `:2115 .dayfoot {`（窄屏档）· `:2125 .dayfoot .dslots` · `:2130 .dayfoot .dcashlab` · `:3257 #hud .daybody {`。
+- 打烊单展开键：`game/src/ui/dayNote.ts:351 dayNoteMoreShown()` / `:356 setDayNoteMoreShown` / `:361 toggleDayNoteMore()` / `:380 dayNoteCanExpand`；按钮落在正文末尾（**该文件归副窗1，你只能读不能改**）。
+- 现有探针里带 `--commit` 的：`tools/gate/mb24b_probe.py`、`mb24c_probe.py`、`mb24d_probe.py`、`mb25c_probe.py`、`mb26c_probe.py`、`mb26d_probe.py`（各窗一份，口径不一）。
 
-1. **先写量尺脚本，把 P984 的现状量出来**：模块级 `moreShown` 理论上切页签不该丢 —— 若实测**不丢**，说明这条缺口的原判断不成立，你要写出证明（截图 + 读数），再把它改成「已核实不成立」并记一条新缺口（例如「展开态不持久化」是另一回事）。**结论是什么就写什么。**
-2. **P983**：key 里补日志指纹（条数 + 首条 `day:title` + 末条），改完注入一条日志做「不清缓存重渲染」判据。
-3. 若 P984 实测确实丢：找出是谁在重画时重置了模块状态（大概率是 `panels` 每次重建模块或 `moreShown` 被别处覆盖），修成「切页签保留、重载归零」。
-4. 展开态**不进存档**这条要写成断言（`game/src/sim/save.ts` 里不许出现 `moreShown`）。
+## 四、怎么做（建议路径）
 
-## 五、文件所有权（越界 = 主窗会打回）
+1. **P995（先做，它是门）**：
+   - 建 `tools/gate/OWNERS.md`：一张 **「窗位 ↔ 文件（目录）」** 表，写清 W1/W2/W3 各自的 `game/src/**` 面与 `tools/gate/<批>*` 面，并写明「`--commit` 只认本窗提交；跨窗必须用归属表过滤」。
+   - 建 `tools/gate/probe_owner_check.py`：只读，扫 `tools/gate/*_probe.py` 里 `--commit` 的用法，报「哪些探针拿别人的提交号会误红」并给出可用过滤（按 OWNERS.md 的目录名单）。
+   - 把 `mb25d_probe.py` / `mb26c_probe.py` / `mb26d_probe.py` 的越界判据改成**按归属表过滤**（拿别人提交号只统计本窗目录，别的窗目录不算越界），并在文件头注释写明口径。
+   - 判据：`mb25d_probe --commit bfedd13` 从 17/18 变全绿，同时**拿一个真越界的假提交仍要红**（判别力）。
+2. **P992（CSS-only）**：让「展开全部 / 收起」那一行在收起态**首屏可见**。首选把该行放进 `.dayfoot`（`position: sticky; bottom: 0` + 背景遮住滚上来的正文）；**若必须改 `dayNote.ts` 的 DOM**，停下来在回报里写清改法，由主窗合并后做（该文件归副窗1）。
+3. **P993**：量 568×320 与 320×568 两档的滚动暗示（元素、可见性、是否遮字），需要就修 CSS。
 
-- **只许改**：`game/src/ui/panels/ledger.ts`、`game/src/ui/panels/ledger.test.ts`、`game/src/ui/panels.ts`（**只许账本那一行的 key**）、`game/tools/mb26d.test.ts`、`tools/gate/mb26d_probe.py`、`docs/账本两件MB26′-2026-12-11.md`、`game/data/evidence/mb26d-2026-12-11/**`
-- **禁改**：`game/src/sim/**`、`game/src/ui/dayNote.ts`、`game/src/ui/guide.*`、`game/src/ui/hud.css`、`game/src/main.ts`、`game/src/ui/panels/dispatch.ts`、`game/src/ui/panels/types.ts`
-- 新缺口号段 **P995–P998**
+## 五、文件所有权
+
+- 可改：`game/src/ui/hud.css`（只许 `.daybox` / `.daybody` / `.dayfoot` / `#hud .daybody` 四段，**改前先 `grep` 确认选择器只打烊单用**）。
+- 可改（门）：`tools/gate/mb25d_probe.py`、`tools/gate/mb26c_probe.py`、`tools/gate/mb26d_probe.py`（只许越界判据那一段）。
+- 可建：`tools/gate/OWNERS.md`、`tools/gate/probe_owner_check.py`、`tools/gate/mb27c_probe.py`、`game/tools/mb27c.test.ts`、`docs/探针归属与底脚可见MB27′-2026-12-12.md`、`game/data/evidence/mb27c-2026-12-12/`。
+- **禁改**：`game/src/ui/dayNote.ts`、`game/src/ui/dayNote.test.ts`、`game/src/data/**`、`game/src/sim/**`、`game/src/ui/panels/**`、`game/src/main.ts`、`.junshi/ledger.md`、`docs/ACCEPTANCE.md`。
 
 ## 六、硬约束
 
-1. 本次任务在当前会话内完成；需要并行时回报请求，由主窗统一开窗，不得自行 `session_create`。
-2. 不 commit、不 push；改完贴 `git status --porcelain`。
-3. 不跑 `build` / `eye_gate` / `ai_gate` / `playthrough_gate` / `framediff_probe` / `deploy` / `probe:standin`。
-4. 五门里你只跑：`npx tsc --noEmit`、`npx vitest run --no-file-parallelism src/ui/panels/ledger.test.ts tools/mb26d.test.ts`、你的探针 + `mb25d_probe` 复跑。
-5. 数值纪律：只碰账本显示 ⇒ **四种子必须逐位不变**（121 817 / 157 120 / 152 490 / 119 529）。
+1. 端口 **4251**（`npx vite preview --port 4251 --strictPort`，URL `http://localhost:4251/`）。不许碰 4346 / 4247 / 4249。
+2. **不 commit、不 push、不 build、不跑 eye/ai/playthrough/framediff/替身**。
+3. 只做这三条；看到别的记缺口，别顺手改。
+4. 判据先写、后动手；每条要有判别力（注回旧写法要变红）。
+5. `hud.css` 是四批共用：**只许在你那四段里改**，改完 `git diff --stat` 贴在回报里。
 
 ## 七、必跑命令
 
-```powershell
-cd D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork53\game
+```
+cd .agents/worktrees/fork53/game
 npx tsc --noEmit
-npx vitest run --no-file-parallelism src/ui/panels/ledger.test.ts tools/mb26d.test.ts
-Start-Process npx.cmd -ArgumentList 'vite','preview','--port','4251','--strictPort' -WindowStyle Hidden -PassThru
-cd ..; $env:PYTHONPATH='tools\gate'
-python -X utf8 tools\gate\mb26d_probe.py --url http://localhost:4251/
-python -X utf8 tools\gate\mb25d_probe.py --url http://localhost:4251/ --commit 03cf094
+npx vitest run --no-file-parallelism tools/mb27c.test.ts
+cd ..\..
+python -X utf8 tools/gate/probe_owner_check.py
+python -X utf8 tools/gate/mb27c_probe.py --url http://localhost:4251/
+python -X utf8 tools/gate/mb25d_probe.py --commit bfedd13 --url http://localhost:4251/
 ```
 
-## 八、坑表
+## 八、坑
 
-- `python -X utf8 -c "…"` 必坏 ⇒ 落 `game/.tmp_*.py`（收尾自己删）；`Set-Content -Encoding utf8` 会加 BOM。
-- 面板按页签缓存 HTML（`keys[current] !== key` 才重画）：**只改显示不改进 key ⇒ 界面不重画**（已踩 21 次）。
-- 375 宽时页签条要横向滚动，Playwright 判「不可见」会超时 ⇒ 用 DOM click。
-- 探针里量完要**还原**（`display:none` 量，别 `remove()` —— 上一批踩过，删了节点提示再也回不来）。
-- `mb25d_probe` 的 `--commit` 模式判「只有本窗那次提交动过」，工作树必须干净。
+- `tools/gate/*` 里有的文件是 **CRLF**：按 `"\n"` 数锚点会得 0 ⇒ 读时 `io.open(..., encoding="utf-8")`（universal newlines），写时 `newline="\n"`。
+- 探针要连真界面时：`sys.path.insert(0, "tools/gate")` + `import mb15b_probe as _M` + `pg.evaluate(_M.ENTER)`。
+- 触屏档要 `has_touch=True, is_mobile=True, device_scale_factor=1` 才会命中 `pointer: coarse`。
+- 面板/提示注入前先切页签再切回（缓存键 `delete` 才重画）。
 
-## 九、九格交付（回信就按这九行报）
+## 九、九格交付
 
-1. 这批做了什么（P983 / P984 逐条；P984 若证伪，写清「原判断不成立」的读数）
-2. 一句话是什么
-3. 数字怎么动的（日志条数 / 面板高度 / 切页签前后状态）
-4. 探针多少条、多少 true
-5. 单测多少例、rc 多少
-6. `npx tsc --noEmit` rc + `git status --porcelain` 全文
-7. 还剩什么（P995–P998：判据 + 为什么现在不做）
-8. 下一步建议
-9. 需要主窗配合的事
+1. 判据（三条各一行）｜2. 改前读数（P992 按钮位置像素、P993 两档暗示情况）｜3. 改了什么（逐文件逐段 + `git diff --stat`）｜4. 单测（文件名 + 例数）｜5. 探针（项数 + 全 true 输出）｜6. 真界面读数（两档截图 + 数字）｜7. 新缺口（**P1007 起**，带「判据 / 为什么现在不做」）｜8. 复现命令｜9. 还剩什么 + 下一步建议
+
+> 新缺口号段：**P1007–P1010**。
