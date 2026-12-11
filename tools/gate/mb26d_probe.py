@@ -20,6 +20,7 @@ import io
 import json
 import os
 import subprocess
+import urllib.request
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -28,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb26d-2026-12-11")
+COMMIT = ""
 os.makedirs(EVID, exist_ok=True)
 
 PANELS = os.path.join(GAME, "src", "ui", "panels.ts")
@@ -444,6 +446,17 @@ def group_e(pg, url):
 
 # ─────────────────────────── F 组：边界 ───────────────────────────
 def changed_paths():
+    """--commit：只数那一次提交（合并后的口径）；默认：工作树（未提交时自查）。"""
+    if COMMIT:
+        r = subprocess.run(["git", "-c", "core.quotepath=false", "show",
+                            "--name-only", "--format=", COMMIT],
+                           cwd=ROOT, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            print("    (git 读不到提交 %s：%s)" % (COMMIT, (r.stderr or "").strip()[:160]))
+            return []
+        return sorted({ln.strip().replace("\\", "/")
+                       for ln in (r.stdout or "").splitlines() if ln.strip()})
     out = set()
     for args in (["diff", "--name-only"],
                  ["diff", "--name-only", "--cached"],
@@ -475,11 +488,27 @@ def group_f():
        "game/src 零改动（本批只量不改）" if not src else str(src))
 
 
+def needs_dev_server(url):
+    """注入类判据要源码（dev server）；preview 供的是打包后的 dist。"""
+    try:
+        with urllib.request.urlopen(url.rstrip("/") + "/src/ui/panels/ledger.ts", timeout=8) as r:
+            ctype = r.headers.get("Content-Type") or ""
+            r.read(200)
+        if "javascript" in ctype.lower():
+            return None
+        return "Content-Type=%s（不是源码）" % ctype
+    except Exception as e:  # noqa: BLE001
+        return "取不到 /src/ui/panels/ledger.ts：%s" % e
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4251/")
+    ap.add_argument("--commit", default="", help="只数这次提交的改动面（合并后口径）")
     ap.add_argument("--no-mutation", action="store_true", help="只跑 A/B/C/D/F，不做判别力改坏")
     args = ap.parse_args()
+    global COMMIT
+    COMMIT = args.commit
 
     print("MB26′ 探针 · %s" % args.url)
     preflight()
@@ -495,6 +524,11 @@ def main():
             m_d = d_measure(pg)
             group_d(m_d)
             if not args.no_mutation:
+                miss = needs_dev_server(args.url)
+                if miss:
+                    print("    (跳过 e 组注入判据：%s)" % miss)
+                    print("    要跑注入判据请起 dev：npx vite --port 4251 --strictPort")
+                    return 2
                 group_e(pg, args.url)
         finally:
             br.close()

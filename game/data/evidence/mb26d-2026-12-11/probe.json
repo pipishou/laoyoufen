@@ -107,7 +107,7 @@
     "a_show_forces_repaint": "show() 切页签删缓存后就地重画",
     "a_more_is_module_level": "展开态是模块级变量，toggle 不碰 state",
     "a_click_wired": "dispatch 里 ledgermore 已接线",
-    "b_tests_pass": " |  RUN  v5.1.0 D:/项目/REA/REA/重构/老友粉店/.agents/worktrees/fork53/game |  |  ✓ src/ui/panels/ledger.test.ts (10 tests) 22ms |  ✓ tools/mb26d.test.ts (11 tests) 19ms |  |  Test Files  2 passed (2) |       Tests  21 passed (21) |    Start at  10:43:38 |    Duration  1.42s (transform 49%, import 44%, tests 5%, worker 2%) |  | ",
+    "b_tests_pass": " |  RUN  v5.1.0 D:/项目/REA/REA/重构/老友粉店/game |  |  ✓ src/ui/panels/ledger.test.ts (10 tests) 11ms |  ✓ tools/mb26d.test.ts (11 tests) 10ms |  |  Test Files  2 passed (2) |       Tests  21 passed (21) |    Start at  21:32:29 |    Duration  865ms (transform 56%, import 38%, tests 4%, worker 2%) |  | ",
     "c_collapsed_5_rows": "收起态 5 行（最新那条在）· 段头「最近 5 条」· 提示行带 data-act",
     "c_expand_shows_all_12": "点提示行 ⇒ 12 行 · 段头「全部 12 条」",
     "c_expand_survives_tab_switch": "切到店务再切回账本仍是 12 行（切页签只强制重画）",
@@ -125,6 +125,7 @@
     "e_ledger_restored_bytes": "还原后 sha256 与改前一致",
     "e_expand_green_after_restore": "还原后展开 12 行、切页签仍 12 行",
     "changed_paths": [
+      "docs/账本两件MB26′-2026-12-11.md",
       "game/data/evidence/mb25d-2026-12-11/01-ledger-two-yield-rows.png",
       "game/data/evidence/mb25d-2026-12-11/02-ledger-yield-3days-ago.png",
       "game/data/evidence/mb25d-2026-12-11/03-ledger-cross-year.png",
