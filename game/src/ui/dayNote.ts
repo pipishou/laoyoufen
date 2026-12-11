@@ -15,7 +15,7 @@ import { EVENTS_BY_ID } from "../data/events";
 import { demandBlockedWords, stoveNotBindingWords } from "../data/bottleneck-words";
 import { EXPANSION_ORDER } from "../data/expansion";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
-import { personWords } from "../data/people";
+import { PERSON_FALLBACK, personWords } from "../data/people";
 import { capacityGain, capacityOf } from "../sim/bottleneck";
 import { dayIndex, dayParts } from "../sim/calendar";
 import { EVENT_QUEUE_LIMIT } from "../sim/events";
@@ -420,7 +420,7 @@ function bookClause(rep: DayRecord, book: DayBookEntry[] | undefined): string {
     const more = !all && upcoming.length > EVENT_QUEUE_LIMIT ? `，还有 ${upcoming.length - EVENT_QUEUE_LIMIT} 条` : "";
     parts.push(`约好的账：${shown.join("、")}${more}。`);
   }
-  if (overdue.length > 0) parts.push(overdueWords(overdue));
+  if (overdue.length > 0) parts.push(overdueWords(overdue, today));
   return parts.length > 0 ? ` ${parts.join(" ")}` : "";
 }
 
@@ -433,14 +433,40 @@ const OVERDUE_NAMES = 2;
  * 恰好 1 条 ⇒ 老句逐字不变（「有 1 件约好的事已经到期，还没来。」）；
  * ≥2 条 ⇒ 冒号后面点名前 `OVERDUE_NAMES` 条，多出来的写「，等 N 件」。
  * 名字直接取 `DayBookEntry.who`（`bookHintOf` 已经查过表 / 退回 note），这里不产字。
+ *
+ * 批 MB27′（解 P994）：查到兜底「一位熟客」时**必须补一条线索**，否则玩家不知道是谁、
+ * 也不知道是哪天的事。这里补的是「哪天」——`（3 天前）`。为什么不补「什么事」：
+ * 走到兜底就说明连标题都没有（`bookHintOf` 是「标题 → note → id」三级），
+ * 事情已经无从谈起，只剩日子能说。将来若队列条目带上标题，这里该优先写事情。
  */
-function overdueWords(overdue: DayBookEntry[]): string {
+function overdueWords(overdue: DayBookEntry[], today: number): string {
   const n = overdue.length;
   if (n <= 1) return `有 ${n} 件约好的事已经到期，还没来。`;
   // 批 MB26′（解 P980）：点名也走称呼表 —— 过期那句同样不许把 id 印给玩家
-  const named = overdue.slice(0, OVERDUE_NAMES).map((b) => personWords(b.who)).join("、");
+  const named = overdue
+    .slice(0, OVERDUE_NAMES)
+    .map((b) => {
+      const who = personWords(b.who);
+      // 批 MB27′（解 P994）：兜底要带线索（哪天）
+      return who === PERSON_FALLBACK ? `${who}（${daysAgoWords(today - b.day)}）` : who;
+    })
+    .join("、");
   const rest = n > OVERDUE_NAMES ? `，等 ${n - OVERDUE_NAMES} 件` : "";
   return `有 ${n} 件约好的事已经到期，还没来：${named}${rest}。`;
+}
+
+/**
+ * 「几天前」的人话（批 MB27′，解 P994）。
+ *
+ * 只服务兜底线索：1 天说「昨天」，2 天说「前天」，其余照实说天数。
+ * 单独一支而不是复用 `dayWords()`：那个是「还有几天」的口径（明天 / 后天 / N 天后），
+ * 负数会印出「-2 天后」这种话。
+ */
+function daysAgoWords(ago: number): string {
+  if (ago <= 0) return "今天";
+  if (ago === 1) return "昨天";
+  if (ago === 2) return "前天";
+  return `${ago} 天前`;
 }
 
 /**
