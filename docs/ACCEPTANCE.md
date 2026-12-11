@@ -248,6 +248,7 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `audit_counts.py` / `audit_pixel.py`（批 MB27′） | 门路 12 · 招牌 3 · 设备 4 · 槽格 96 全过；14 文件 `sechd 63 / icon( 59 / data-act 52`（新动作 `ledgermore`） |
 | **四种子（`probe:standin`）**（批 MB27′） | **逐位不变**：121 817 / 157 120 / 152 490 / 119 529；现金 627 154 / 532 921 / 502 530 / 514 468 |
 | 构建（批 MB27′） | `dist/assets/index-Sk1wziv_.js` **1 849 610 B**（gzip 563.56）+ `index-BvWoRREW.css` **86 770 B**（gzip 16.75）+ `sw.js` 3 262 B，`[stamp-sw] build id = 1892f4efa5`（连跑两次同值） |
+| 部署与线上（批 MB27′） | `md5 = 3429f0c4f04d586c3c4acf14212f6ead` · `chunks 437` · `tar 1.25 MB` · verify `ok 线上产物版本 assets/index-Sk1wziv_.js` · `site_gate` **28 / 28**；线上四文件与本地 `dist` 逐字节相同：js 1 849 610 B `8A2BA51CB4106FAD` / css 86 770 B `C53F1C9DE2641BC0` / sw 4 477 B `720EB1DE4D930E7E` / manifest 991 B `02DDD0642AA53DD8` |
 ## 四、探针清单（每个都对应一个真判据）
 
 | 探针 | 端口 | 管什么 |
