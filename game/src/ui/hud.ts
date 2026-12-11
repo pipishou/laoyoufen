@@ -21,7 +21,16 @@ import { tierBoard, tierCells } from "../sim/tier";
 import { lossWhyOf, menuLineOf } from "../sim/advice";
 import { manualSections } from "../data/manual";
 import { manualRead } from "../sim/manual";
-import { dayNoteOf, expandHintOf, waitHintOf } from "./dayNote";
+import {
+  dayNoteBookCount,
+  dayNoteCanExpand,
+  dayNoteMoreShown,
+  dayNoteOf,
+  expandHintOf,
+  setDayNoteMoreShown,
+  toggleDayNoteMore,
+  waitHintOf,
+} from "./dayNote";
 import { isPortrait, openPillText } from "./pillText";
 import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
@@ -364,6 +373,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       </div>
       <div class="daybody" data-day-body>
         <div class="daynote" data-day-note></div>
+        <button type="button" class="daybtn daymore" data-act="daynotemore" hidden></button>
         <div class="dayhook" data-day-hook><span class="hookmain" data-hook-main></span><span class="hookwhy" data-hook-why></span><span class="hookline" data-hook-line></span></div>
         <div class="daywhy"><span data-act-line></span><span data-demand-line></span><span data-crew-line></span><span data-loss-line></span><span data-menu-line></span><span data-invest-line></span><span data-thick-line></span><span data-why-fold></span></div>
       </div>
@@ -371,6 +381,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
         <span class="dcash"><span class="dcashlab">现金 </span><b data-day-cash>¥0</b></span>
         <span class="dslots" data-invest-slots></span>
         <span class="dhint" data-day-hint></span>
+        <span class="dhint" data-day-morehint></span>
         <button type="button" class="daybtn" data-day-next>明天继续 ›</button>
       </div>
     </div>`;
@@ -395,6 +406,47 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const investSlotsFoot = dayWrap.querySelector("[data-invest-slots]") as HTMLElement;
   // 批 MB10′（解 P671）：脚注提示句由 `renderDay()` 决定念不念，所以得先拿到它
   const dayFootHint = dayWrap.querySelector("[data-day-hint]") as HTMLElement;
+  /**
+   * 批 MB26′（解 P981 / P982）：「看全部 / 收起」按钮与「上面还有内容」滚动暗示。
+   *
+   * 两个都在打烊单里，但都不属于 `GameState`：展开态是「这一屏要不要看全」的开关，
+   * 滚动暗示只跟 `.daybody` 的滚动位置走。按钮放正文末尾（收起时正好跟在「还有 N 条」下面），
+   * 暗示放底脚（`.dhint:empty` 不占行，滚到底就消失，一个字都不挡正文）。
+   */
+  const dayBodyEl = dayWrap.querySelector("[data-day-body]") as HTMLElement;
+  const dayMoreBtn = dayWrap.querySelector('[data-act="daynotemore"]') as HTMLButtonElement;
+  const dayMoreHint = dayWrap.querySelector("[data-day-morehint]") as HTMLElement;
+  /** 上一次画日注的参数：点「看全部」时只重画这一行，不必等下一次 render */
+  let noteArgs: Parameters<typeof dayNoteOf> | null = null;
+  let noteSig = "";
+  let noteRep: unknown = null;
+
+  /** 只重画日注那一行 + 展开按钮 + 滚动暗示（批 MB26′，解 P981 / P982） */
+  function paintDayNote(): void {
+    if (!noteArgs) return;
+    const text = dayNoteOf(...noteArgs);
+    const rep = noteArgs[0];
+    const wait = noteArgs[4] ?? null;
+    const count = dayNoteBookCount(rep, wait?.book);
+    const all = dayNoteMoreShown();
+    // `sig` 没变就整段早退：读 `scrollHeight` 会强制回流，而 `render` 每帧都会走到这里。
+    const sig = `${text}|${count}|${all}`;
+    if (sig === noteSig) return;
+    noteSig = sig;
+    dayNote.textContent = text;
+    const canMore = dayNoteCanExpand(rep, wait?.book);
+    dayMoreBtn.hidden = !canMore;
+    dayMoreBtn.textContent = canMore ? (all ? "收起" : `看全部 ${count} 条`) : "";
+    syncDayScrollHint();
+  }
+
+  /** 「上面还有内容」：只在真能滚、且没滚到底时出现（批 MB26′，解 P982） */
+  function syncDayScrollHint(): void {
+    const left = dayBodyEl.scrollHeight - dayBodyEl.clientHeight - dayBodyEl.scrollTop;
+    dayMoreHint.textContent = left > 4 ? "↑ 上面还有内容，可以往下滑" : "";
+  }
+
+  dayBodyEl.addEventListener("scroll", syncDayScrollHint, { passive: true });
   const thickLine = dayWrap.querySelector("[data-thick-line]") as HTMLElement;
   /** 批 AP′（P448）：来客天花板是闸的那天，打烊单也得说同一句话 */
   const demandLine = dayWrap.querySelector("[data-demand-line]") as HTMLElement;
@@ -432,7 +484,13 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   }
 
   dayWrap.addEventListener("click", (e) => {
-    if ((e.target as HTMLElement).closest("[data-day-next]")) opts.onNextDay?.();
+    const t = e.target as HTMLElement;
+    if (t.closest("[data-day-next]")) opts.onNextDay?.();
+    // 批 MB26′（解 P981）：「看全部 / 收起」只重画日注那一行，别的什么都不动
+    if (t.closest('[data-act="daynotemore"]')) {
+      toggleDayNoteMore();
+      paintDayNote();
+    }
   });
 
   const evtTitle = evtWrap.querySelector("[data-evt-title]") as HTMLElement;
@@ -1074,6 +1132,13 @@ const render = (s: GameState, score: RecipeScore): void => {
 
     const rep = s.dayReport;
     dayWrap.hidden = !rep;
+    if (!rep) {
+      // 批 MB26′：没有打烊单时把日注那行的缓存清掉，别让上一单的参数留在里面
+      noteArgs = null;
+      noteSig = "";
+      noteRep = null;
+      dayMoreHint.textContent = "";
+    }
     if (rep) {
       dayDate.textContent = `第 ${Math.floor(rep.month / 12) + 1} 年 · ${(rep.month % 12) + 1} 月 · ${rep.day} 日`;
       dayRev.textContent = formatMoney(rep.revenue);
@@ -1081,7 +1146,14 @@ const render = (s: GameState, score: RecipeScore): void => {
       dayLost.textContent = `${rep.lost} 位`;
       daySat.textContent = rep.avgSat < 0 ? "--" : String(rep.avgSat);
       dayCash.textContent = formatMoney(rep.cash);
-      dayNote.textContent = dayNoteOf(rep, score.margin, undefined, expandHintOf(s), waitHintOf(s));
+      // 批 MB26′（解 P981 / P982）：参数存下来，点「看全部」时只重画这一行；
+      // 换一天的打烊单就把展开态收回去（别把昨天的「看全」带到今天）。
+      if (rep !== noteRep) {
+        noteRep = rep;
+        setDayNoteMoreShown(false);
+      }
+      noteArgs = [rep, score.margin, undefined, expandHintOf(s), waitHintOf(s)];
+      paintDayNote();
       // 「明天做点什么」：一笔账不看目标就只是数字（P69）；产能跟不上时它排第一（P70）
       const plan = nextHook(s);
       hookMain.textContent = plan.text;

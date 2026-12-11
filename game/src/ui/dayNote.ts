@@ -15,8 +15,9 @@ import { EVENTS_BY_ID } from "../data/events";
 import { demandBlockedWords, stoveNotBindingWords } from "../data/bottleneck-words";
 import { EXPANSION_ORDER } from "../data/expansion";
 import { MARKET_BY_ID, type MarketDef } from "../data/market";
+import { personWords } from "../data/people";
 import { capacityGain, capacityOf } from "../sim/bottleneck";
-import { DAYS_PER_MONTH, MONTHS_PER_YEAR, dayIndex } from "../sim/calendar";
+import { dayIndex, dayParts } from "../sim/calendar";
 import { EVENT_QUEUE_LIMIT } from "../sim/events";
 import { frenzyActive } from "../sim/frenzy";
 import { newsDemandMult } from "../sim/news";
@@ -269,7 +270,9 @@ export function bookHintOf(state: GameState): DayBookEntry[] {
   return state.events.queue.map((q) => {
     const row: DayBookEntry = {
       day: q.day,
-      who: EVENTS_BY_ID.get(q.id)?.title ?? q.note ?? "有人要来",
+      // 批 MB26′（解 P980）：标题 → note → id 三级；最后一级交给称呼表翻成人话，
+      // 表里没有就说「一位熟客」—— 今天这里写的是「有人要来」，id 会被原样印给玩家。
+      who: personWords(EVENTS_BY_ID.get(q.id)?.title ?? q.note ?? q.id),
     };
     // 「到期未处理」要能分清「还没弹」与「正弹着」：pending 指着的那条不算没来。
     // 打烊单上看不到这一种（弹窗开着时时钟停着，走不到打烊），但单测与别的界面会。
@@ -335,11 +338,54 @@ function giftClause(rep: DayRecord): string {
  *   自己没看全。
  * - 日期一律从 `day − 今天` 算，不写死「三天后」：同一句 note 在不同日子会变成谎话。
  */
+/**
+ * 「约好的账」的展开态（批 MB26′，解 P981）。
+ *
+ * 为什么是模块级：打烊单那一行是 `hud.ts` 每次 render 现算的，展开态既不属于存档、
+ * 也不属于某一天的 `DayRecord` —— 它是「这一屏要不要看全」的一个开关。
+ * 收起态必须与今天逐字相同（老测试逐字比对着「后续 12」与「还有 1 条」）。
+ */
+let moreShown = false;
+
+/** 现在是不是展开态（界面用它决定按钮写「看全部 N 条」还是「收起」） */
+export function dayNoteMoreShown(): boolean {
+  return moreShown;
+}
+
+/** 直接设展开态（换一天的打烊单时收回去，别把昨天的「看全」带到今天） */
+export function setDayNoteMoreShown(v: boolean): void {
+  moreShown = v;
+}
+
+/** 点一下「看全部 / 收起」，返回新的展开态 */
+export function toggleDayNoteMore(): boolean {
+  moreShown = !moreShown;
+  return moreShown;
+}
+
+/** 「约好的账」里还没到的那些，按日子升序（收起 / 展开 / 按钮三处共用同一个口径） */
+function upcomingOf(rep: DayRecord, book: DayBookEntry[] | undefined): DayBookEntry[] {
+  const entries = book ?? [];
+  if (entries.length === 0) return [];
+  const today = dayIndex(rep.month, rep.day);
+  return entries.filter((b) => b.day >= today + 1).sort((a, b) => a.day - b.day);
+}
+
+/** 「约好的账」总条数（界面用它写按钮上的数字；数字只从读数来，不手写） */
+export function dayNoteBookCount(rep: DayRecord, book: DayBookEntry[] | undefined): number {
+  return upcomingOf(rep, book).length;
+}
+
+/** 超过队列上限才给「看全部」按钮（12 条以内本来就能看全，按钮是多余的一行） */
+export function dayNoteCanExpand(rep: DayRecord, book: DayBookEntry[] | undefined): boolean {
+  return upcomingOf(rep, book).length > EVENT_QUEUE_LIMIT;
+}
+
 function bookClause(rep: DayRecord, book: DayBookEntry[] | undefined): string {
   const entries = book ?? [];
   if (entries.length === 0) return "";
   const today = dayIndex(rep.month, rep.day);
-  const upcoming = entries.filter((b) => b.day >= today + 1).sort((a, b) => a.day - b.day);
+  const upcoming = upcomingOf(rep, book);
   /**
    * 到期却还留在队里、又不是当前弹窗的那几条（批 MB24′，解 P955）。
    *
@@ -365,10 +411,13 @@ function bookClause(rep: DayRecord, book: DayBookEntry[] | undefined): string {
     // 批 MB24′（解 P953）：不再只列 3 条。`.daybody` 本来就是 `overflow: auto`
     // （hud.css，本批禁区），条目全写进去就能滚到底；EVENT_QUEUE_LIMIT 是队列的
     // 物理上限，超过它的只会是旧档/将来改上限，留「还有 N 条」兜底。
+    // 批 MB26′（解 P981）：收起态与今天逐字相同（前 12 条 + 「还有 N 条」）；
+    // 展开态把全部条目写出来，「还有 N 条」不再出现 —— 判据是「点得开全量」。
+    const all = dayNoteMoreShown();
     const shown = upcoming
-      .slice(0, EVENT_QUEUE_LIMIT)
-      .map((b) => `${dayWords(b.day - today)}（${dateWords(b.day, today)}）· ${b.who}`);
-    const more = upcoming.length > EVENT_QUEUE_LIMIT ? `，还有 ${upcoming.length - EVENT_QUEUE_LIMIT} 条` : "";
+      .slice(0, all ? upcoming.length : EVENT_QUEUE_LIMIT)
+      .map((b) => `${dayWords(b.day - today)}（${dateWords(b.day, today)}）· ${personWords(b.who)}`);
+    const more = !all && upcoming.length > EVENT_QUEUE_LIMIT ? `，还有 ${upcoming.length - EVENT_QUEUE_LIMIT} 条` : "";
     parts.push(`约好的账：${shown.join("、")}${more}。`);
   }
   if (overdue.length > 0) parts.push(overdueWords(overdue));
@@ -388,7 +437,8 @@ const OVERDUE_NAMES = 2;
 function overdueWords(overdue: DayBookEntry[]): string {
   const n = overdue.length;
   if (n <= 1) return `有 ${n} 件约好的事已经到期，还没来。`;
-  const named = overdue.slice(0, OVERDUE_NAMES).map((b) => b.who).join("、");
+  // 批 MB26′（解 P980）：点名也走称呼表 —— 过期那句同样不许把 id 印给玩家
+  const named = overdue.slice(0, OVERDUE_NAMES).map((b) => personWords(b.who)).join("、");
   const rest = n > OVERDUE_NAMES ? `，等 ${n - OVERDUE_NAMES} 件` : "";
   return `有 ${n} 件约好的事已经到期，还没来：${named}${rest}。`;
 }
@@ -396,10 +446,9 @@ function overdueWords(overdue: DayBookEntry[]): string {
 /**
  * 绝对日的「M 月 D 日」（批 MB24′，解 P954）；**跨年**时在前面写「第几年」（批 MB25′，解 P970）。
  *
- * 为什么不调现成的：`sim/calendar.ts` 只有正算 `dayIndex(month, day)`
- * （`month * 30 + day - 1`），没有反算函数；跨月要心算的正是这个反算。
- * 这里只用同一份常量把公式倒过来，不另立一套日历：
- * 月 = floor(日 / 30) mod 12，日 = 日 mod 30 + 1。
+ * 批 MB25′ 之前这里自己倒公式（那时 `sim/calendar.ts` 只有正算 `dayIndex(month, day)`
+ * = `month * 30 + day - 1`，没有反算）。批 MB26′（解 P985）起改调现成的
+ * `dayParts(absDay)`：全文只剩这一处日期反算，公式只有一份，老输出逐字不变。
  *
  * 年份：只写「M 月 D 日」时 `mod 12` 会把跨年折回「1 月 5 日」，玩家分不清是
  * 去年 1 月还是今年 1 月。口径与抬头同源 —— `hud.ts` 写的是
@@ -409,12 +458,16 @@ function overdueWords(overdue: DayBookEntry[]): string {
  * **只在跨年时写**：同年条目逐字不变（老存档、老测试一行都不动）。
  */
 function dateWords(absDay: number, today: number): string {
-  const month = (Math.floor(absDay / DAYS_PER_MONTH) % MONTHS_PER_YEAR) + 1;
-  const day = (absDay % DAYS_PER_MONTH) + 1;
-  const yearOf = (d: number) => Math.floor(d / (DAYS_PER_MONTH * MONTHS_PER_YEAR));
-  const year = yearOf(absDay);
-  const prefix = year === yearOf(today) ? "" : `${year + 1} 年 `;
-  return `${prefix}${month} 月 ${day} 日`;
+  // 批 MB26′（解 P985）：日期反算全文只剩这一处，且不再自己倒公式 ——
+  // 改调 `sim/calendar.ts` 的 `dayParts(absDay)`，与账本、抬头同源。
+  // 旧写法留作对照（不改任何输出）：
+  //   const yearOf = (d: number) => Math.floor(d / (DAYS_PER_MONTH * MONTHS_PER_YEAR));
+  //   const prefix = year === yearOf(today) ? "" : `${year + 1} 年 `;
+  // `dayParts(...).year` 就是「年序号 + 1」（`floor(index / 360) + 1`），与旧式的 `year + 1` 同值。
+  const here = dayParts(absDay);
+  const now = dayParts(today);
+  const prefix = here.year === now.year ? "" : `${here.year} 年 `;
+  return `${prefix}${here.month} 月 ${here.day} 日`;
 }
 
 /**
