@@ -226,7 +226,7 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `audit_counts.py` / `audit_pixel.py`（批 MB26′） | 门路 12 · 招牌 3 · 设备 4 · 槽格 96 全过 · 14 文件 `sechd 63 / icon( 59 / data-act 52` |
 | **四种子（`probe:standin`）**（批 MB26′） | **逐位不变**：121 817 / 157 120 / 152 490 / 119 529；现金 627 154 / 532 921 / 502 530 / 514 468；日均 216.5 / 281.9 / 268.9 / 237.2 碗；流失 29/27/28/32% |
 | 构建（批 MB26′） | `dist/assets/index-DaTfz0F4.js` **1 848 620 B**（gzip 563.05）+ `index-DgzQ7fK8.css` **86 600 B**（gzip 16.71）+ `sw.js` 4 477 B，`[stamp-sw] build id = 517de679d2` |
-| 部署与线上（批 MB26′） | `__DEPLOY_LINE__` |
+| 部署与线上（批 MB26′） | ``md5 = a03a44e69dc8b9c7874c6259399cced3` · `chunks 437` · `tar 1.25 MB` · `site_gate` **28 / 28** · 线上四文件与本地 `game/dist` 逐字节相同：js `7A06E6407A7723DF`（1 848 620 B）/ css `7EAD910CCDC8F327`（86 603 B）/ sw `6DDFBA2EF11F50C1`（4 477 B）/ manifest `02DDD0642AA53DD8`（991 B）· 后端 `{"ok": true, "events": 93, "playtests": 97}` · 外网 7/7` |
 ## 四、探针清单（每个都对应一个真判据）
 
 | 探针 | 端口 | 管什么 |
