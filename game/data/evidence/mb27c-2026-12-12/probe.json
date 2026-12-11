@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "a_owners_parses": true,
+    "a_gates_reference_owners": true,
+    "a_legacy_gates_reported": true,
+    "a_same_window_commit_green": true,
+    "a_single_writer_commit_red": true,
+    "a_unowned_commit_red": true,
+    "a_other_window_red": true,
+    "b_button_first_screen": true,
+    "b_button_hittable_everywhere": true,
+    "b_button_keeps_after_scroll": true,
+    "b_sticky_broken_goes_red": true,
+    "b_sticky_restored": true,
+    "c_hint_568x320": true,
+    "c_hint_clear_568x320": true,
+    "c_body_usable_568x320": true,
+    "c_hint_320x568": true,
+    "c_hint_clear_320x568": true,
+    "c_body_usable_320x568": true
+  },
+  "detail": {
+    "a_owners_parses": "4 个窗位 / 3 条单写口 / 4 个门",
+    "a_gates_reference_owners": "rc=0 · OK    [gate-probes] 里的 4 个门都引用了 OWNERS.md；历史门只报不改。",
+    "a_legacy_gates_reported": "历史门被点名（只报不改）",
+    "a_same_window_commit_green": "bfedd13 判 19 个路径（noise 18 / window 1），越界：无",
+    "a_single_writer_commit_red": "ecf8c84 越界：.junshi/ledger.md＝单写口（.junshi/ledger.md） | docs/ACCEPTANCE.md＝单写口（docs/ACCEPTANCE.md）",
+    "a_unowned_commit_red": "b58c3b0 越界：game/data/entry-counts.json＝表外 | game/src/data/events-more.test.ts＝表外 | game/src/data/events-more.ts＝别的窗（W1）",
+    "a_other_window_red": "game/src/data/people.ts 按 W3 口径：game/src/data/people.ts＝别的窗（W1）",
+    "b_button_first_screen": "首屏完整可点 3/3 档（1280x720、375x667、320x568）；正文区放不下按钮、只记读数：568x320",
+    "b_button_hittable_everywhere": "点得到 4/4 档：1280x720、375x667、568x320、320x568；点不到：无",
+    "b_button_keeps_after_scroll": "375x667：按钮 y=394..438（可视区 188..597）· pos=sticky · 命中=True · 完整=True · 放得下=True · 文案「看全部 20 条」· 可滚=True",
+    "b_sticky_broken_goes_red": "改回 static 后点得到=False（应为 false）· 375x667-static：按钮 y=909..953（可视区 188..574）· pos=static · 命中=False · 完整=False · 放得下=True · 文案「看全部 20 条」· 可滚=True",
+    "b_sticky_restored": "375x667-还原：按钮 y=530..574（可视区 188..574）· pos=sticky · 命中=True · 完整=True · 放得下=True · 文案「看全部 20 条」· 可滚=True",
+    "c_hint_568x320": "568x320：暗示「↑ 上面还有内容，可以往下滑」· 可见=True · 视口内=True · 压住=无 · 正文高=41 · 可滚=True",
+    "c_hint_clear_568x320": "568x320 压住：无",
+    "c_body_usable_568x320": "568x320 正文高=41 · 底脚在视口内=True",
+    "c_hint_320x568": "320x568：暗示「↑ 上面还有内容，可以往下滑」· 可见=True · 视口内=True · 压住=无 · 正文高=300 · 可滚=True",
+    "c_hint_clear_320x568": "320x568 压住：无",
+    "c_body_usable_320x568": "320x568 正文高=300 · 底脚在视口内=True"
+  }
+}

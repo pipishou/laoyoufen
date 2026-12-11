@@ -15,7 +15,9 @@
                 375x667 与 320x640 两档不横向溢出；
   D 判别力 3 条 —— 把 dayParts 的 +1 改坏 ⇒ calendar.test.ts 必红，还原后字节一致且复绿；
                 把「今天」挪到另一天（state.day 换）⇒ 标记跟着走；删掉今天那条 ⇒ 整段不再出现「今天」；
-  E 边界 1 条 —— 工作树里改动的路径全部落在本窗所有权内。
+  E 边界 1 条 —— 改动路径全部落在归属表内（tools/gate/OWNERS.md）。
+      批 MB27′（P995）起按「窗位↔文件」表过滤：单写口与表外路径算越界；
+      命中 [gate-probes] / [shared] 与本窗（W3）写入面不算；别的窗的写入面算越界。
 
 说明：展开态（toggleLedgerMore）由主窗接线（P975），本探针只钉提示行上的
 data-act="ledgermore" 已经印好，不假装点击能展开。
@@ -32,6 +34,8 @@ import sys
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import probe_owner_check as _OWN  # 批 MB27′ · P995：越界判据按 tools/gate/OWNERS.md 过滤
 ROOT = os.path.dirname(os.path.dirname(HERE))
 GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb25d-2026-12-11")
@@ -179,7 +183,14 @@ def _paths_from_commit(sha):
 
 
 def boundary_checks():
-    """--commit：只数那一次提交（分支自查）；默认：只判产品代码 game/src/**。"""
+    """--commit：只数那一次提交；默认：工作树。
+
+    越界口径（批 MB27′ · P995）：按 tools/gate/OWNERS.md 归属表过滤 ——
+    单写口（账本 / ACCEPTANCE / deploy）与表外路径算越界（先于噪声判）；
+    命中 [gate-probes] / [shared] 与本窗（W3）写入面不算越界；别的窗的写入面算越界。判据强度不降：
+    复验样本 --commit b58c3b0（改了 game/src/sim/customer.ts）必红、
+    --commit ecf8c84（动了单写口）必红、--commit bfedd13（全在共享与本窗面内）必绿。
+    """
     if COMMIT:
         paths = _paths_from_commit(COMMIT)
         if paths is None:
@@ -194,7 +205,10 @@ def boundary_checks():
         scoped = [p for p in scoped if p.startswith("game/src/")]
         # 主窗接线面（P975）：不是副窗3 的活，任务书里明写不许碰，合并后放过
         scoped = [p for p in scoped if p not in WIRING]
-    extra = [p for p in scoped if not any(p == a or p.startswith(a) for a in ALLOWED)]
+    # 批 MB27′ · P995：按归属表判越界（单写口先于噪声判），不再只认本窗那一次提交
+    bad, notes, kinds = _OWN.judge(paths, own=ALLOWED, drop=NOISE, window="W3")
+    extra = notes or bad
+    scoped = paths
     ok("e_boundary_respected", not extra,
        "%s 判 %d 个路径（原 %d），越界：%s"
        % (mode, len(scoped), len(paths), ", ".join(extra) or "无"))

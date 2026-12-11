@@ -6,6 +6,8 @@
   P984 原判断「展开态切个页签就丢」不成立 —— moreShown 是模块级变量，切页签只强制重画、变量不变；
   重载后收回 5 条 ⇒ 展开态不进存档（符合判据第二条）。
 本批不改产品代码；探针钉「已经成立的东西不许被改坏」，并用两条「改坏 ⇒ 变红」证明有判别力。
+越界判据（批 MB27′ · P995）：按 tools/gate/OWNERS.md 归属表过滤 —— 本窗＝W3；
+单写口、表外、别的窗的写入面算越界；命中 [gate-probes] / [shared] 不算。
 
 跑法：python -X utf8 tools/gate/mb26d_probe.py --url http://localhost:4251/
 
@@ -29,6 +31,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb26d-2026-12-11")
+sys.path.insert(0, HERE)
+import probe_owner_check as _OWN  # 批 MB27′ · P995：越界判据按 tools/gate/OWNERS.md 过滤
 COMMIT = ""
 os.makedirs(EVID, exist_ok=True)
 
@@ -478,11 +482,11 @@ def group_f():
     ok("f_probe_sees_own_new_files",
        "game/tools/mb26d.test.ts" in paths and "tools/gate/mb26d_probe.py" in paths,
        "探针自己看得见本窗新建的两个文件（防「git 读不到 ⇒ 边界判据空过」）")
-    extra = [p for p in paths
-             if not any(n in p for n in NOISE)
-             and not any(p == a or (a.endswith("/") and p.startswith(a)) for a in ALLOWED)]
+    bad, notes, kinds = _OWN.judge(paths, own=ALLOWED, drop=NOISE, window="W3")  # 批 MB27′ · P995
+    extra = bad
+    # （旧的 NOISE/ALLOWED 双过滤已换成按 OWNERS.md 归属表判）
     ok("f_only_owned_paths_changed", not extra,
-       ("越界路径：%s" % extra) if extra else "改动全在本窗所有权内")
+       ("越界：%s" % " | ".join(notes[:6])) if extra else ("改动全在归属表内（%s）" % _OWN.kinds_text(kinds)))
     src = [p for p in paths if p.startswith("game/src/")]
     ok("f_no_product_code_changed", not src,
        "game/src 零改动（本批只量不改）" if not src else str(src))

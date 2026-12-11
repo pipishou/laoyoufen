@@ -1929,6 +1929,21 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   background: var(--sand);
   border-radius: 3px;
 }
+/*
+ * 批 MB27′（解 P992）：「看全部 N 条 / 收起」原来排在正文末尾 —— 20 条时它在折叠线以下，
+ * 不滚就看不到。改成钉在滚动区底边，收起态首屏就能点。
+ * 只改 `.daybody` 作用域；`hidden` 时不参与（`:not([hidden])` 保住 JS 的 display:none）。
+ */
+.daybody .daymore:not([hidden]) {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  /* 上沿垫一条纸色，把滚上来的字挡在按钮外面 */
+  box-shadow: 0 -8px 0 0 var(--paper), 3px 3px 0 var(--shadow);
+}
 .daybody::-webkit-scrollbar-track {
   background: transparent;
 }

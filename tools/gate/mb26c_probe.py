@@ -14,6 +14,8 @@
   B  真跑 tools/mb26c.test.ts + src/data/people.test.ts + src/ui/dayNote.test.ts。
   C  冻结面零差异（sim / data / main.ts / panels / guide），被改的已跟踪文件只有
      dayNote.ts 与 hud.ts（任务书 §五 把打烊单那段 hud.ts 划给本窗）。
+     批 MB27′（P995）起按 tools/gate/OWNERS.md 归属表过滤：单写口与表外算越界，
+     命中 [gate-probes] / [shared] 与本窗（W2）写入面不算；别的窗的写入面算越界。
   D  真界面。**造态说明**：打烊单只在 state.dayReport 非空时出现，探针直接写
      dayReport 与 events.queue（不是真跑到打烊）。
      D1 只有 id、没有标题也没有 note ⇒ 说「隔壁陈姨」/「一位熟客」，界面上一个 id 都不留；
@@ -41,6 +43,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb26c-2026-12-11")
 os.makedirs(EVID, exist_ok=True)
+sys.path.insert(0, HERE)
+import probe_owner_check as _OWN  # 批 MB27′ · P995：越界判据按 tools/gate/OWNERS.md 过滤
 BASE = "03cf094"
 COMMIT = ""
 
@@ -171,14 +175,23 @@ def economy_checks():
         if not m or m.group(1).strip() not in ("M", "A", "D", "R"):
             continue
         tracked.append(m.group(2).strip().replace("\\", "/"))
+    if COMMIT:
+        # 批 MB27′ · P995：--commit 只数那一次提交，不混工作树
+        _rc2, _out2, _ = git("show", "--name-only", "--format=", COMMIT)
+        tracked = [ln.strip().replace("\\", "/") for ln in _out2.splitlines() if ln.strip()]
     NOISE = ("game/data/evidence/", ".tmp_", "tools/gate/", ".junshi/", "docs/")
     mine = {"game/src/ui/dayNote.ts", "game/src/ui/hud.ts"}
-    tracked = [p for p in tracked if not p.startswith(NOISE)]
-    extra = [p for p in tracked
-             if p not in mine and not p.endswith((".test.ts", "probe.py"))]
-    ok("c_frozen_untouched", rc == 0 and out == "" and not extra,
-       "冻结面零差异；被改的已跟踪文件：%s%s"
-       % (" | ".join(tracked) or "（无）",
+    # 批 MB27′ · P995：冻结面差异与已跟踪改动都按归属表判越界（单写口先于噪声判）
+    frozen_paths = [ln.strip().replace("\\", "/") for ln in out.splitlines() if ln.strip()]
+    frozen_bad, frozen_notes, _k1 = _OWN.judge(frozen_paths, own=OWN_NEW, window="W2")
+    tracked_bad, tracked_notes, _k2 = _OWN.judge(tracked, own=tuple(mine), drop=NOISE, window="W2")
+    extra = frozen_notes + tracked_notes
+    # 噪声与单写口都交给 _OWN.judge 按归属表判（单写口先于噪声，所以这里不再预剔）
+    # （旧的「不在 mine 且不是测试/探针」判据已废：越界改由归属表判）
+    # （上一行是旧判据的续行，一并注掉）
+    ok("c_frozen_untouched", rc == 0 and not extra,
+       "冻结面：%s；被改的已跟踪文件：%s%s"
+       % (" | ".join(frozen_paths) or "零差异", " | ".join(tracked) or "（无）",
           "" if not extra else "；越界：" + " | ".join(extra[:4])))
 
 
