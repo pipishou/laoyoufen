@@ -1,0 +1,72 @@
+[
+ {
+  "name": "a_inline_id_regex",
+  "ok": true,
+  "note": "句中 id 正则带至少一个下划线"
+ },
+ {
+  "name": "a_whole_string_fallback",
+  "ok": true,
+  "note": "查不到 ⇒ 整段退回兜底（不是只换那一个 token）"
+ },
+ {
+  "name": "a_plain_words_untouched",
+  "ok": true,
+  "note": "整串 id 的老口径还在（人话原样通过）"
+ },
+ {
+  "name": "a_clue_helper",
+  "ok": true,
+  "note": "兜底线索的「几天前」自成一支援助函数"
+ },
+ {
+  "name": "a_clue_at_fallback",
+  "ok": true,
+  "note": "点名那一行只在兜底时补线索（有名有姓的不动）"
+ },
+ {
+  "name": "a_daynote_readonly",
+  "ok": true,
+  "note": "dayNote.ts 只读队列，不写状态、不加存档字段"
+ },
+ {
+  "name": "b_unit_tests",
+  "ok": true,
+  "note": "66 passed（判据 ≥57：dayNote 46 + people 9 + mb27 11）"
+ },
+ {
+  "name": "c_daynote_no_id_leak",
+  "ok": true,
+  "note": "文本 89 字，下划线 id 0 处"
+ },
+ {
+  "name": "c_fallback_has_clue",
+  "ok": true,
+  "note": "兜底两条各带「哪天」：命中"
+ },
+ {
+  "name": "c_single_overdue_intact",
+  "ok": true,
+  "note": "老句逐字不变（不点名）"
+ },
+ {
+  "name": "c_detector_has_teeth",
+  "ok": true,
+  "note": "注入「夜市开档（fu_night_crowd）」⇒ 命中 ['fu_night_crowd']"
+ },
+ {
+  "name": "e_no_pageerror",
+  "ok": true,
+  "note": "0 条"
+ },
+ {
+  "name": "d_old_logic_would_leak",
+  "ok": true,
+  "note": "老写法原样返回 ⇒ 判据红（这就是 P991 的病根）"
+ },
+ {
+  "name": "d_no_clue_would_leak",
+  "ok": true,
+  "note": "不带线索的兜底 ⇒ 判据红；带线索的 ⇒ 绿"
+ }
+]
