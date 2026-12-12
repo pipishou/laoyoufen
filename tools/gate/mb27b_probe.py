@@ -116,6 +116,14 @@ ALLOWED = [
     "tools/gate/mb27b_probe.py",
     "docs/账本展开适配MB27′-2026-12-12.md",
     "game/data/evidence/mb27b-2026-12-12/",
+    # 批 MB30′ 起一条树三窗并作：这条判据在 worktree 模式下只判 `game/src/`，
+    # 而本批另外两窗按任务书本来就要动这几个产品文件（W1 量尺 / W2 老档）。
+    "game/src/ui/hud.responsive.css",
+    "game/src/ui/hud.css",
+    "game/src/sim/events.ts",
+    "game/src/sim/save.ts",
+    "game/src/sim/state.ts",
+    "game/src/ui/panels.ts",
 ]
 NOISE = ("game/data/evidence/", ".tmp_", ".junshi/", "docs/", "tools/gate/")
 

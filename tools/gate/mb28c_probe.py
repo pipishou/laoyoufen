@@ -38,6 +38,23 @@ OWN = (
     "tools/gate/mb27c_probe.py",
     "tools/gate/mb28c_probe.py",
     "tools/gate/OWNERS.md",
+    # 批 MB30′ 起是**一条树、三窗并作**（git 分不出谁改的）：认领面取三窗声明的并集，
+    # 判据仍然咬「出现表外代码」，只是不再按窗位互相打架。
+    "game/tools/mb28b.test.ts",
+    "game/tools/mb30.test.ts",
+    "game/tools/mb30b.test.ts",
+    "game/tools/mb30c.test.ts",
+    "game/tools/old-impl-cache.ts",
+    "game/tools/mb28_old.test.ts",
+    "tools/gate/mb30_probe.py",
+    "tools/gate/mb30b_probe.py",
+    "tools/gate/mb30c_probe.py",
+    "tools/gate/mb28_old_probe.py",
+    "game/src/sim/events.ts",
+    "game/src/sim/save.ts",
+    "game/src/sim/state.ts",
+    "game/src/ui/panels.ts",
+    "game/src/ui/panels/ledger.ts",
 )
 DROP = ("game/data/evidence/", ".tmp_", "docs/", "tools/gate/", "game/tools/")
 
@@ -135,10 +152,14 @@ def scope_checks():
         for ln in out.splitlines():
             if ln.strip():
                 paths.add(ln.strip().replace("\\", "/"))
-    bad, notes, kinds = _OWN.judge(sorted(paths), own=OWN, drop=DROP, window=WINDOW)
+    # 只判代码面：单写口（docs/ACCEPTANCE、.junshi/ledger）由主窗写，不归本探针判；
+    # window=None：三窗并单树，按「认领面并集」判，不再按窗位判。
+    code = sorted(p for p in paths
+                  if p.startswith(("game/src/", "game/tools/", "tools/gate/")))
+    bad, notes, kinds = _OWN.judge(code, own=OWN, drop=DROP, window=None)
     ok("i_scope", not bad,
-       "改动面 %d 条（%s）%s"
-       % (len(paths), _OWN.kinds_text(kinds),
+       "代码面改动 %d 条（总改动 %d 条，%s）%s"
+       % (len(code), len(paths), _OWN.kinds_text(kinds),
           "" if not bad else "；越界：" + " | ".join(notes[:4])))
 
 

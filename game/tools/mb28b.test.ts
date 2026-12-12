@@ -16,6 +16,7 @@ const ROOT = new URL("../", import.meta.url);
 const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, ROOT)), "utf8").replace(/\r\n/g, "\n");
 const evSrc = read("src/sim/events.ts");
 const ledSrc = read("src/ui/panels/ledger.ts");
+const stateSrc = read("src/sim/state.ts");
 
 /** 把某个函数体抠出来（从签名到第一个顶格右括号） */
 const bodyOf = (src: string, sig: string) => {
@@ -61,14 +62,26 @@ describe("P1005 · sim 侧记账（源码层）", () => {
     expect(eventLogDropped(withState(20, 7))).toBe(7);
   });
 
-  it("不碰 state.ts 的 EventRuntime（用交叉类型读写）", () => {
-    expect(evSrc).toContain('type EventRuntimeWithDropped = GameState["events"] & { logDropped?: number };');
+  /**
+   * 批 MB30′（解 P1015/P1016）把丢条四格**正经写进了 `state.ts` 的 `EventRuntime`**，
+   * 原来那句「用交叉类型绕过去、不碰 state.ts」的老口径到此为止：
+   * 日期要跨进程存档，绕不过去，交叉类型反而让新格子在类型上不存在。
+   * 判据随之改成「四格都得是 state.ts 的显式字段」——强度没降，只是钉的东西换了。
+   */
+  it("丢条四格是 state.ts 的显式字段（批 MB30′ 起不再用交叉类型绕过）", () => {
+    expect(evSrc).not.toContain("type EventRuntimeWithDropped");
+    expect(stateSrc).toContain("logDropped?: number;");
+    expect(stateSrc).toContain("logDroppedFirstDay?: number;");
+    expect(stateSrc).toContain("logDroppedLastDay?: number;");
+    expect(stateSrc).toContain("logDroppedLegacy?: boolean;");
   });
 });
 
 describe("P1005 · 账本直读（源码层 + 形状）", () => {
   it("账本从 sim 的出口取数，段尾印 data-evlog-dropped", () => {
-    expect(ledSrc).toContain('import { eventLogDropped } from "../../sim/events";');
+    expect(ledSrc).toContain(
+      'import { eventLogDropped, eventLogDroppedSpan, eventLogDroppedUnknown } from "../../sim/events";',
+    );
     expect(ledSrc).toContain("const dropped = eventLogDropped(s);");
     expect(ledSrc).toContain("data-evlog-dropped");
     expect(ledSrc).toContain("更早的 ${dropped} 条没记");

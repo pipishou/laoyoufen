@@ -27,7 +27,7 @@
     "s_no_touch_base": "hud.css 的 400 块仍是 1 处；新档没碰按钮（44 px 地板不许缩）",
     "s_resp_owns_scaling": "新档只收字距与密度、不重定字号（字号地板 --t-0 / --t-2 在 :root 上，谁都不许就地改）",
     "j_econ": "queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35 未动",
-    "i_scope": "代码面改动 10 条（noise 4 / own 6；另有文档/账本 28 条由本窗写）",
+    "i_scope": "代码面改动 4 条（noise 3 / own 1；另有文档/账本 64 条由本窗写）",
     "a_a_body_floor_narrow": "Chromium 窄横 401–480 档正文保底 ≥96：720x405=177 / 812x450=215",
     "a_b_btn_fits_all": "Chromium 四姿态都放得下：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True",
     "a_c_btn_hittable": "Chromium 四姿态按钮都点得到自己：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True",
@@ -43,6 +43,6 @@
     "b_e_long_title_single": "WebKit 长标题（34 字）行数：480x320=1 / 568x320=1 / 812x375=1 / 720x405=1 / 812x450=1",
     "b_f_short_no_regress": "WebKit 矮横两档正文高没变矮：480x320=107≥60 / 568x320=107≥100 / 812x375=152≥96",
     "b_g_grid_alive": "WebKit 标题行与内容格都还在：grid 高 480x320=99 / 568x320=99 / 812x375=104 / 720x405=104 / 812x450=107",
-    "g_tests": "rc=0 ·    Duration  1.29s (import 57%, transform 31%, worker 8%, tests 4%) /     Isolate  3 workers spawned · ~252ms startup each (spawn + environment, per file) /              at least ~505ms faster with isolate: false — reuses workers across files instead of one per file"
+    "g_tests": "rc=0 ·    Duration  674ms (import 45%, tests 23%, worker 18%, transform 13%, environment 1%) /     Isolate  3 workers spawned · ~178ms startup each (spawn + environment, per file) /              at least ~356ms faster with isolate: false — reuses workers across files instead of one per file"
   }
 }

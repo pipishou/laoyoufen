@@ -42,22 +42,17 @@ export const EVENT_LOG_LIMIT = 20;
 
 /**
  * 批 MB28′（解 P1005）：日志裁断时把「更早的丢了多少条」记下来。
- *
  * 账本段尾要写「更早的 N 条没记」，这个 N 只能由 sim 记 —— 界面看不到被裁掉的东西，
- * 估算就是假数字。字段是**可选**的：老档没有就按 0 算（`eventLogDropped` 里兜住），
- * 所以不升存档版本号，也不在 `state.ts` 的 `EventRuntime` 上加必填字段
- * （那是别的窗的地盘），这里用交叉类型读写。
+ * 估算就是假数字。
+ *
+ * 批 MB30′（解 P1015/P1016）改口径：这几个字段**已经写进 `state.ts` 的 `EventRuntime`**
+ * （可选，所以老档照样读得进来、不升存档版本号）。当初那句「那是别的窗的地盘、用交叉类型
+ * 绕过去」到此为止 —— 日期要跨进程存档，绕过去只会让新格子在类型上不存在、只能靠断言硬转。
  */
-type EventRuntimeWithDropped = GameState["events"] & {
-  logDropped?: number;
-  logDroppedFirstDay?: number;
-  logDroppedLastDay?: number;
-  logDroppedLegacy?: boolean;
-};
 
 /** 累计被裁掉的日志条数（界面只认这个出口；老档 / 脏值一律 0） */
 export function eventLogDropped(state: GameState): number {
-  const raw = (state.events as EventRuntimeWithDropped | undefined)?.logDropped;
+  const raw = state.events?.logDropped;
   if (typeof raw !== "number" || !Number.isFinite(raw) || raw <= 0) return 0;
   return Math.floor(raw);
 }
@@ -69,7 +64,7 @@ export function eventLogDropped(state: GameState): number {
  * 只说条数，不编日期——编一个出来比不说更糟（玩家会拿它对照自己的记忆）。
  */
 export function eventLogDroppedSpan(state: GameState): { first: number; last: number } | null {
-  const ev = state.events as EventRuntimeWithDropped | undefined;
+  const ev = state.events;
   const first = ev?.logDroppedFirstDay;
   const last = ev?.logDroppedLastDay;
   if (typeof first !== "number" || !Number.isFinite(first) || first < 0) return null;
@@ -85,7 +80,7 @@ export function eventLogDroppedSpan(state: GameState): { first: number; last: nu
  * 这时无论裁断有没有发生，界面都不许说「没丢过」——只能说「丢了多少条没记」。
  */
 export function eventLogDroppedUnknown(state: GameState): boolean {
-  const ev = state.events as EventRuntimeWithDropped | undefined;
+  const ev = state.events;
   if (!ev || ev.logDroppedLegacy !== true) return false;
   // 一旦 sim 重新记账（哪怕只丢了一条），就不该再走这句：有数就报数。
   return eventLogDropped(state) <= 0;
@@ -104,7 +99,7 @@ export function eventLogDroppedUnknown(state: GameState): boolean {
 function trimEventLog(state: GameState, log: GameState["events"]["log"]): void {
   if (!Array.isArray(log) || log.length <= EVENT_LOG_LIMIT) return;
   const over = log.length - EVENT_LOG_LIMIT;
-  const ev = state.events as EventRuntimeWithDropped;
+  const ev = state.events;
   ev.logDropped = eventLogDropped(state) + over;
   const today = dayIndex(state.month, state.day);
   if (typeof ev.logDroppedFirstDay !== "number" || !Number.isFinite(ev.logDroppedFirstDay)) {

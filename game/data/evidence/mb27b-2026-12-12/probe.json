@@ -25,8 +25,8 @@
     "a_collapsed_untouched": "收起 / 展开两句提示逐字在；行容器换成 ${body}，收起态 body === rows",
     "a_hint_once_no_state": "提示只记 sessionStorage；ledger.ts 里没有任何往 state 写字段的赋值",
     "a_new_exports": "两个新出口都在（单测 / 探针用，不进存档）",
-    "b_tests_pass": "Tests  25 passed (25)",
-    "f_boundary_respected": "worktree（只判产品代码） 判 0 个路径（原 27），越界：无",
+    "b_tests_pass": "Tests  29 passed (29)",
+    "f_boundary_respected": "worktree（只判产品代码） 判 1 个路径（原 55），越界：无",
     "c_collapsed_unchanged": "5 行；提示「只留最近 5 条 · 卷宗里还有 7 条」；段头「街上听来的 · 最近 5 条」；滚动格：无",
     "c_expanded_12_fits_viewport": "12 条；modalbody scrollHeight 679 / clientHeight 679（改前 927 / 687）",
     "c_scroll_box_scrolls": "滚动格 scrollHeight 600 / clientHeight 352，滚到 248（上限 248）",
@@ -38,7 +38,7 @@
     "e_inject_old_css_goes_red": "注回旧样式后 modalbody scrollHeight 927 / clientHeight 687 ⇒ 判据会红",
     "e_mutation_applied": "把限高改成 max-height:none",
     "e_broken_limit_goes_red": "改坏后：rc=1 · Tests  1 failed | 7 passed (8)",
-    "e_restored_bytes": "还原后 sha256 与改前一致：b486f887120a98a4",
-    "e_green_after_restore": "还原后复跑：Tests  25 passed (25)"
+    "e_restored_bytes": "还原后 sha256 与改前一致：6d62fe499d8bf015",
+    "e_green_after_restore": "还原后复跑：Tests  29 passed (29)"
   }
 }

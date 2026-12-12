@@ -23,7 +23,7 @@
     "s_migrate_guard": "老档迁移守卫：只有「老版本 + 没有该键 + 日志顶格」才敢说不知道",
     "s_cache_key": "面板缓存键带上了三格（不然界面不重画）",
     "s_no_ai_numbers": "文案里没有随机数/估算：N 只来自 sim 记账",
-    "i_scope": "代码面改动 10 条（noise 4 / own 6；另有文档/账本 24 条由本窗写）",
+    "i_scope": "代码面改动 4 条（noise 3 / own 1；另有文档/账本 64 条由本窗写）",
     "r_a_dropped_dated": "有数有日期：'更早的 7 条没记（5 月 10 日 – 5 月 16 日）'（卷宗行 5 条）",
     "r_b_dropped_nodate": "有数没日期：'更早的 3 条没记（日期没记）'（不编日期）",
     "r_c_legacy_unknown": "老档：'这份存档比记账功能更早，丢了多少条没记'（不自称 0 条）",
@@ -31,6 +31,6 @@
     "r_e_counterfactual": "有 legacy 标记=有行（'这份存档比记账功能更早，丢了多少条没记'）· 拿掉=没行 → 这一行确实由标记决定",
     "r_f_old_save_legacy": "老存档（written:36）reload 后：'这份存档比记账功能更早，丢了多少条没记'",
     "r_g_under_limit_silent": "老存档但日志没顶格（19 条）⇒ 不出现该行（不诬告）",
-    "g_tests": "rc=0 ·       Tests  28 passed (28) /    Start at  22:50:13 /    Duration  1.80s (transform 81%, import 15%, tests 2%, worker 1%)"
+    "g_tests": "rc=0 ·       Tests  28 passed (28) /    Start at  23:40:57 /    Duration  829ms (transform 64%, import 30%, tests 5%, worker 2%)"
   }
 }
