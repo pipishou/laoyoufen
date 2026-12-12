@@ -26,6 +26,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import mb25b_probe as M  # noqa: E402  复用 ROOT/GAME
+import probe_owner_check as _OWN  # noqa: E402  归属表 + judge()（P995 唯一口径）
 
 ROOT = M.ROOT
 GAME = M.GAME
@@ -139,13 +140,29 @@ CLAIMED = ["game/tools/mb28_old.test.ts", "tools/gate/mb28_old_probe.py",
            "tools/gate/mb28_old_build.mjs", "game/src/data/people.ts",
            "game/data/evidence/mb28-2026-12-12", "docs/", ".junshi/handoff/fork51-DELIVER.md"]
 
+# 批 MB30′ 起是**一条树、三窗并作**（W1 量尺 / W2 老档 / W3 本窗），git 分不出谁改的，
+# 所以认领面取三窗声明的并集；判据仍然咬「代码面里出现表外路径」。
+# 归属的口径不在本文件里另立一套 —— 走 OWNERS.md 的 `judge()`（P995 立的唯一口径）。
+BATCH_OWN = tuple(CLAIMED) + (
+    "game/tools/mb30.test.ts", "game/tools/mb30b.test.ts", "game/tools/mb30c.test.ts",
+    "game/tools/old-impl-cache.ts",
+    "tools/gate/mb30_probe.py", "tools/gate/mb30b_probe.py", "tools/gate/mb30c_probe.py",
+    "game/src/ui/hud.responsive.css", "game/src/ui/hud.css",
+    "game/src/sim/events.ts", "game/src/sim/save.ts", "game/src/sim/state.ts",
+    "game/src/ui/panels.ts", "game/src/ui/panels/ledger.ts",
+)
+CODE_PREFIXES = ("game/src/", "game/tools/", "tools/gate/")
+
 
 def part_e():
     r = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                        capture_output=True, text=True, encoding="utf-8")
     rows = [ln[3:].strip().strip('"') for ln in (r.stdout or "").splitlines() if ln.strip()]
-    bad = [p for p in rows if not any(p.replace("\\", "/").startswith(c) for c in CLAIMED)]
-    add("e_scope", not bad, "改动 %d 项，认领外 %d 项%s" % (len(rows), len(bad), ("：" + str(bad[:5])) if bad else ""))
+    code = [p.replace("\\", "/") for p in rows if p.replace("\\", "/").startswith(CODE_PREFIXES)]
+    bad, notes, kinds = _OWN.judge(code, own=BATCH_OWN, drop=(), window=None)
+    add("e_scope", not bad, "改动 %d 项（代码面 %d 项：%s），认领外 %d 项%s"
+        % (len(rows), len(code), _OWN.kinds_text(kinds), len(bad),
+           ("：" + " | ".join(notes[:5])) if bad else ""))
 
 
 # ---------------------------------------------------------------- F 真界面

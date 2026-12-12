@@ -16,11 +16,15 @@
  * 防止有人改了夹具让它「变红得更容易」。
  */
 import { describe, expect, it } from "vitest";
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { CUSTOMER_ARCHETYPES } from "../src/data/customers";
 import { PEOPLE_NAMES, PERSON_FALLBACK, personName, personWords } from "../src/data/people";
+import {
+  compileReadouts,
+  compileTsWithCache,
+  oldImplCacheFile,
+  oldImplCacheKey,
+  type CompileReadout,
+} from "./old-impl-cache";
 
 /** 旧版 `people.ts` 原文（逐字取自 `git show ef2f2f5~1:game/src/data/people.ts`） */
 export const OLD_PEOPLE_SRC = String.raw`/**
@@ -105,41 +109,25 @@ interface PersonModule {
 }
 
 /**
- * 用**仓库里装着的那支 TypeScript 编译器**把旧源码真编成 JS。
- *
- * 为什么不是 `ts.transpileModule`：这台机器的 `typescript` 是 **7.0.2 原生版**，
- * 包根 `exports["."]` 只指向 `lib/version.cjs`（只有 `version`），`dist/` 里连
- * `transpileModule` 这个名字都不存在 —— 老的那个单文件编译 API 在 TS7 上没有了。
- * 拿 `node bin/tsc` 走一遍真编译反而更强：真编译器、真 emit、真 CommonJS 产物，
- * 而且不加任何依赖（`esbuild` 在这台机器上没装）。
+ * 批 MB30′（解 P1013）：编译与缓存搬进了 `old-impl-cache.ts` —— 一处实现、两处用：
+ * 这里拿它编夹具，`mb30c.test.ts` 拿它钉「命中就不重编」。原来这段每起一次进程
+ * 就要真编一遍（`tsc` 一次 110–180 ms），而夹具是逐字固定的，产物没必要重造。
  */
-const TSC_BIN = join(process.cwd(), "node_modules", "typescript", "bin", "tsc");
-const BUILD_DIR = join(process.cwd(), ".tmp_mb28_old");
+export const OLD_IMPL_CACHE_KEY = oldImplCacheKey(OLD_PEOPLE_SRC);
+
+/** 给测试/探针看的读数（转发 compileReadouts，键换成夹具的） */
+export function oldImplBuilds(): { builds: CompileReadout[]; tscRuns: number; key: string } {
+  const r = compileReadouts();
+  return { builds: r.builds, tscRuns: r.tscRuns, key: OLD_IMPL_CACHE_KEY };
+}
 
 function compileOldPeopleSrc(): string {
-  mkdirSync(BUILD_DIR, { recursive: true });
-  const entry = join(BUILD_DIR, "people.ts");
-  writeFileSync(entry, OLD_PEOPLE_SRC, "utf8");
-  let log = "";
-  try {
-    // 旧源码 import "./customers" 在独立目录里解析不到 —— tsc 会报 TS2307 但仍照常 emit，
-    // 所以这里只收日志、不按退出码判成败，成败看产物在不在。
-    execFileSync(process.execPath, [
-      TSC_BIN, "--ignoreConfig", "--target", "es2020", "--module", "commonjs",
-      "--skipLibCheck", "--outDir", BUILD_DIR, entry,
-    ], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-  } catch (err) {
-    const e = err as { stdout?: string; stderr?: string };
-    log = String(e.stdout ?? "") + String(e.stderr ?? "");
-  }
-  const outFile = join(BUILD_DIR, "people.js");
-  if (!existsSync(outFile)) {
-    throw new Error("tsc 没产出 people.js；日志：" + log.slice(0, 800));
-  }
-  const js = readFileSync(outFile, "utf8");
-  // 产物是中间件，不留在工作树里（.tmp_* 本来也被 gitignore，这里再收一道）
-  rmSync(BUILD_DIR, { recursive: true, force: true });
-  return js;
+  return compileTsWithCache(OLD_PEOPLE_SRC, "people").js;
+}
+
+/** 只给测试用：缓存文件该在哪（P1013 的判据之一） */
+export function oldImplCachePathForTest(): string {
+  return oldImplCacheFile(OLD_PEOPLE_SRC, "people");
 }
 
 let cachedOld: PersonModule | null = null;
@@ -164,6 +152,19 @@ export function loadOldPeople(): PersonModule {
   const exportsObj = factory(mod.exports, requireStub, mod) as Record<string, unknown>;
   cachedOld = exportsObj as unknown as PersonModule;
   return cachedOld;
+}
+
+/**
+ * 只给测试用：清掉**进程内**的那一份，模拟「下一次开进程」——
+ * 磁盘缓存还在，所以再 `loadOldPeople()` 应该走命中路径、不再起 tsc（P1013 的读数）。
+ */
+export function resetOldPeopleMemoForTest(): void {
+  cachedOld = null;
+}
+
+/** 只给测试用：缓存键（夹具 sha + tsc 参数） */
+export function oldImplCacheKeyForTest(): string {
+  return OLD_IMPL_CACHE_KEY;
 }
 
 /**
