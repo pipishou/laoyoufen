@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "s_short_block": true,
+    "s_btn_min44": true,
+    "s_no_regress_rules": true,
+    "j_econ": true,
+    "i_scope": true,
+    "a_short_btn_fits": true,
+    "b_first_screen_all": true,
+    "c_no_regress": true,
+    "d_btn_hit": true,
+    "e_min44": true,
+    "f_hint_over": true,
+    "h_discriminative": true,
+    "g_tests": true
+  },
+  "detail": {
+    "s_short_block": "矮屏块 1 处；块内选择器：.daybox / .dayhd / .daybody",
+    "s_btn_min44": "按钮下限仍是 44；矮屏块里没有 daybtn/daymore（不许靠缩按钮过关）",
+    "s_no_regress_rules": "daymore 1 处；底脚 padding 与换行规则原样；矮屏块没碰底脚",
+    "j_econ": "queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35 未动",
+    "i_scope": "改动面 10 条（noise 10）",
+    "a_short_btn_fits": "568x320 正文高=107 · 按钮高=44 · btnFitsBody=True",
+    "b_first_screen_all": "四档 btnFitsBody：1280x720=True / 375x667=True / 568x320=True / 320x568=True",
+    "c_no_regress": "正文高没变矮：1280x720 431≥431 · 375x667 386≥386 · 320x568 300≥300",
+    "d_btn_hit": "四档按钮可点且在正文里：1280x720=True / 375x667=True / 568x320=True / 320x568=True",
+    "e_min44": "四档按钮高：1280x720=44 / 375x667=44 / 568x320=44 / 320x568=44",
+    "f_hint_over": "四档末条提示没压正文：1280x720=无 / 375x667=无 / 568x320=无 / 320x568=无",
+    "h_discriminative": "注掉矮屏块 ⇒ 正文高=41 / btnFitsBody=False（必须红）；还原 ⇒ 正文高=107 / btnFitsBody=True（必须绿）",
+    "g_tests": "rc=0 ·       Tests  20 passed (20) /    Start at  14:36:39 /    Duration  359ms (import 47%, tests 21%, worker 18%, transform 14%, environment 1%)"
+  }
+}

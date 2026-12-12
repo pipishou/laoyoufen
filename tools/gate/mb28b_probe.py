@@ -393,7 +393,12 @@ def econ_checks():
        "四常量原值：%s" % "；".join("%s=%s" % (k, v) for k, v in vals.items()))
 
 
-def changed_paths():
+def changed_paths(commit=None):
+    """工作树口径；给了 commit 就只数那一次提交（合并进 main 之后工作树是干净的，
+    再拿「工作树 vs 起点」量归属会把自己判成「该动没动」）。"""
+    if commit:
+        _rc, out, _err = git("show", "--name-only", "--format=", commit)
+        return [ln.strip().replace(os.sep, "/") for ln in out.splitlines() if ln.strip()]
     paths = []
     for args in (("diff", "--name-only"), ("diff", "--name-only", "--cached"),
                  ("ls-files", "--others", "--exclude-standard")):
@@ -404,27 +409,29 @@ def changed_paths():
     return paths
 
 
-def scope_checks():
-    paths = changed_paths()
+def scope_checks(commit=None):
+    paths = changed_paths(commit)
     scoped = [p for p in paths if not p.startswith(NOISE)]
     extra = [p for p in scoped if not any(p == a or p.startswith(a) for a in ALLOWED)]
     must = [EV, EVT, LED, LEDT]
     missing = [p for p in must if p not in paths]
     ok("i_scope", not extra and not missing,
-       "判 %d 个路径（原 %d）· 越界：%s · 该动没动：%s"
-       % (len(scoped), len(paths), ", ".join(extra) or "无", ", ".join(missing) or "无"))
+       "%s判 %d 个路径（原 %d）· 越界：%s · 该动没动：%s"
+       % ("提交 %s · " % commit[:8] if commit else "", len(scoped), len(paths),
+          ", ".join(extra) or "无", ", ".join(missing) or "无"))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4249/")
+    ap.add_argument("--commit", default="", help="合并进 main 之后用它数自己那一次提交的改动面")
     args = ap.parse_args()
 
     os.makedirs(EVID, exist_ok=True)
     source_checks()
     test_checks()
     econ_checks()
-    scope_checks()
+    scope_checks(args.commit or None)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1280, "height": 800})
