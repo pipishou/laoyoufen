@@ -1,0 +1,10 @@
+# 旧实现真跑读数（tools/mb28_old.test.ts 的 console.log 原文）
+旧实现读数：
+RED  "明天 npc_chen 来" ⇒ "明天 npc_chen 来"
+RED  "夜市开档（fu_night_crowd）" ⇒ "夜市开档（fu_night_crowd）"
+RED  "谈谈 fu_night_crowd 的事" ⇒ "谈谈 fu_night_crowd 的事"
+RED  "明天 npc_chen 来找你聊两句" ⇒ "明天 npc_chen 来找你聊两句"
+same "npc_chen" ⇒ "隔壁陈姨"
+same "fu_night_crowd" ⇒ "一位熟客"
+same "夜市开档" ⇒ "夜市开档"
+same "VIP 来了" ⇒ "VIP 来了"
