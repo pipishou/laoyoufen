@@ -1,0 +1,65 @@
+{
+  "url": "http://localhost:4247/",
+  "results": [
+    {
+      "name": "a_fixture_is_old",
+      "ok": true,
+      "note": "夹具 61 行 vs git show 61 行，逐行一致（模板转义已归一）"
+    },
+    {
+      "name": "a_fixture_has_no_inline_id",
+      "ok": true,
+      "note": "旧版没有句中 id 那一段（整串查表 + 兜底）"
+    },
+    {
+      "name": "a_old_runs",
+      "ok": true,
+      "note": "rc=0，24 passed"
+    },
+    {
+      "name": "b_new_passes",
+      "ok": true,
+      "note": "新实现在同一套断言下全过（mb28_old 13 例）"
+    },
+    {
+      "name": "b_four_red",
+      "ok": true,
+      "note": "旧实现在句中 id 那 4 条上真红"
+    },
+    {
+      "name": "c_same_four",
+      "ok": true,
+      "note": "P980 已做对的老口径 4 条逐字相同（没把老行为改坏）"
+    },
+    {
+      "name": "d_discriminative",
+      "ok": true,
+      "note": "注入后 rc=1，断言变红"
+    },
+    {
+      "name": "e_restored",
+      "ok": true,
+      "note": "people.ts 逐字节还原（sha 一致）"
+    },
+    {
+      "name": "d_no_esbuild_dep",
+      "ok": true,
+      "note": "package.json 里没有新增 esbuild"
+    },
+    {
+      "name": "d_lock_untouched",
+      "ok": true,
+      "note": "package.json / 锁文件没被改"
+    },
+    {
+      "name": "e_scope",
+      "ok": true,
+      "note": "改动 3 项，认领外 0 项"
+    },
+    {
+      "name": "f_dev_serves_new_impl",
+      "ok": true,
+      "note": "dev server 转换产物 10095 字，含 INLINE_ID（新实现真的在跑）"
+    }
+  ]
+}
