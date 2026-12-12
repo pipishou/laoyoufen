@@ -2155,6 +2155,29 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   }
 }
 
+/* 矮屏档（MB28′ P1008）：视口高 ≤400 屏幕 px 时，日结单把宽度放开、头收一点、正文给保底，
+   让「看全部 N 条」按钮（44 屏幕 px）完整落在正文里（保底 56 = 44 + 8 + 4 亚像素余量）。
+   字号仍是 P950 地板不许再降；按钮 min-height 不动（44 是触屏下限）；
+   底脚 padding 不动（MB12′ P807 的判据在 tools/gate/mb12_probe.py 的 p807_*）。 */
+@media (max-height: 400px) {
+  .daybox {
+    width: min(720px, calc(100% - 16px));
+  }
+  .dayhd {
+    padding: 6px 14px 4px;
+    margin: 0 4px 6px;
+  }
+  .dttl {
+    letter-spacing: 1px;
+  }
+  .ddate {
+    letter-spacing: 0;
+  }
+  .daybody {
+    min-height: calc(56px / var(--stage-scale, 1));
+  }
+}
+
 /* 菜单卡片（P47）：一排「券」，点一张切过去编辑它 */
 .menucards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px}
 .dcard{border:2px solid var(--cream);background:var(--paper);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;text-align:left}
