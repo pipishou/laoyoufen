@@ -1,4 +1,4 @@
-# 窗位 ↔ 文件归属表（批 MB27′ · P995）
+# 窗位 ↔ 文件归属表（批 MB28′ · 续 P995）
 
 > 这张表是**探针越界判据的唯一口径**（批 MB27′ 起）。
 >
@@ -23,9 +23,9 @@
 | 窗位 | 树 | 本批分支 | 本批任务 |
 | --- | --- | --- | --- |
 | W0 主任务窗 | 仓库根 `老友粉店`（main） | main | 只调度、落账、发公告、收窗 |
-| W1 副窗1 | `.agents/worktrees/fork51` | batch/mb27-words | P991 / P994 |
-| W2 副窗2 | `.agents/worktrees/fork52` | batch/mb27-ledger-fit | P997 / P998 |
-| W3 副窗3 | `.agents/worktrees/fork53` | batch/mb27-probe-own | P995 / P992 / P993 |
+| W1 副窗1 | `.agents/worktrees/fork51` | batch/mb28-oldimpl | P1001 |
+| W2 副窗2 | `.agents/worktrees/fork52` | batch/mb28-loghistory | P1005 |
+| W3 副窗3 | `.agents/worktrees/fork53` | batch/mb28-shortfit | P1008 |
 
 ## 二、写入面（探针读的就是这一段，`OWNERS:BEGIN/END` 之间）
 
@@ -35,6 +35,7 @@ game/src/main.ts
 game/src/ui/panels.ts
 game/src/ui/panels/dispatch.ts
 game/src/ui/panels/types.ts
+game/src/ui/hud.ts
 [window W1]
 game/src/data/people.ts
 game/src/data/events.ts
@@ -43,6 +44,9 @@ game/src/ui/dayNote.ts
 game/src/ui/dayNote.test.ts
 game/tools/mb27.test.ts
 tools/gate/mb27_probe.py
+game/tools/mb28_old.test.ts
+tools/gate/mb28_old_probe.py
+tools/gate/mb28_old_build.mjs
 [window W2]
 game/src/ui/panels/ledger.ts
 game/src/ui/panels/ledger.test.ts
@@ -50,10 +54,15 @@ game/src/ui/panels/panels.css
 game/tools/mb27b.test.ts
 tools/gate/mb27b_probe.py
 tools/gate/mb26c_probe.py
+game/src/sim/events.ts
+game/src/sim/events.test.ts
+game/tools/mb28b.test.ts
+tools/gate/mb28b_probe.py
 [window W3]
 game/src/sim/calendar.ts
 game/src/sim/calendar.test.ts
 game/src/ui/hud.css
+game/src/ui/hud.responsive.css
 game/tools/mb25d.test.ts
 game/tools/mb26d.test.ts
 game/tools/mb27c.test.ts
@@ -62,6 +71,8 @@ tools/gate/mb26d_probe.py
 tools/gate/mb27c_probe.py
 tools/gate/OWNERS.md
 tools/gate/probe_owner_check.py
+game/tools/mb28c.test.ts
+tools/gate/mb28c_probe.py
 [single-writer]
 .junshi/ledger.md
 docs/ACCEPTANCE.md
