@@ -1,4 +1,4 @@
-# 窗位 ↔ 文件归属表（批 MB28′ · 续 P995）
+# 窗位 ↔ 文件归属表（批 MB30′ · 续 P995）
 
 > 这张表是**探针越界判据的唯一口径**（批 MB27′ 起）。
 >
@@ -23,9 +23,9 @@
 | 窗位 | 树 | 本批分支 | 本批任务 |
 | --- | --- | --- | --- |
 | W0 主任务窗 | 仓库根 `老友粉店`（main） | main | 只调度、落账、发公告、收窗 |
-| W1 副窗1 | `.agents/worktrees/fork51` | batch/mb28-oldimpl | P1001 |
-| W2 副窗2 | `.agents/worktrees/fork52` | batch/mb28-loghistory | P1005 |
-| W3 副窗3 | `.agents/worktrees/fork53` | batch/mb28-shortfit | P1008 |
+| W1 副窗1 | `.agents/worktrees/fork51` | batch/mb30-narrow | P1017 / P1018 / P1019 |
+| W2 副窗2 | `.agents/worktrees/fork52` | batch/mb30-archivemig | P1015 / P1016 |
+| W3 副窗3 | `.agents/worktrees/fork53` | batch/mb30-evidence | P1011 / P1012 / P1013 |
 
 ## 二、写入面（探针读的就是这一段，`OWNERS:BEGIN/END` 之间）
 
@@ -47,6 +47,9 @@ tools/gate/mb27_probe.py
 game/tools/mb28_old.test.ts
 tools/gate/mb28_old_probe.py
 tools/gate/mb28_old_build.mjs
+game/src/ui/hud.responsive.css
+game/tools/mb30.test.ts
+tools/gate/mb30_probe.py
 [window W2]
 game/src/ui/panels/ledger.ts
 game/src/ui/panels/ledger.test.ts
@@ -58,11 +61,15 @@ game/src/sim/events.ts
 game/src/sim/events.test.ts
 game/tools/mb28b.test.ts
 tools/gate/mb28b_probe.py
+game/src/sim/save.ts
+game/src/sim/save.test.ts
+game/src/sim/state.ts
+game/tools/mb30b.test.ts
+tools/gate/mb30b_probe.py
 [window W3]
 game/src/sim/calendar.ts
 game/src/sim/calendar.test.ts
 game/src/ui/hud.css
-game/src/ui/hud.responsive.css
 game/tools/mb25d.test.ts
 game/tools/mb26d.test.ts
 game/tools/mb27c.test.ts
@@ -73,6 +80,8 @@ tools/gate/OWNERS.md
 tools/gate/probe_owner_check.py
 game/tools/mb28c.test.ts
 tools/gate/mb28c_probe.py
+game/tools/mb30c.test.ts
+tools/gate/mb30c_probe.py
 [single-writer]
 .junshi/ledger.md
 docs/ACCEPTANCE.md
