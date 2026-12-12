@@ -690,6 +690,14 @@ export function deserialize(raw: string): GameState | null {
   // 老档这两格都没有：乘数按「今天没乘数」、队列按空队处理，游戏照常开。
   parsed.newsEffect = activeNewsEffectOf((parsed as { newsEffect?: unknown }).newsEffect);
   parsed.events.queue = eventQueueOf(parsed.events.queue);
+  // 批 MB28′（解 P1005）：账本段尾要写「更早的 N 条没记」，这个数由 sim 在裁断时累加。
+  // 老档没有这一格、或脏值（负数 / 小数 / NaN / 字符串）⇒ 一律按 0 处理。
+  // 0 的时候**不留这个键**：读档后的状态形状要与开局一致（老测试按深等断言，多一个 0 会红）。
+  {
+    const dropped = Math.max(0, Math.floor(Number(parsed.events.logDropped) || 0));
+    if (dropped > 0) parsed.events.logDropped = dropped;
+    else delete parsed.events.logDropped;
+  }
   // v31 → v32（批次五 配料品质档）：老档没有这个字段，一律按最省的平常货
   const qq = (parsed as { quality?: unknown }).quality;
   parsed.quality = typeof qq === "string" && QUALITY_BY_ID.has(qq) ? qq : DEFAULT_QUALITY;

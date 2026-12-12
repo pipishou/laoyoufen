@@ -1,69 +1,117 @@
-# 任务书 · 第四十七批 MB27′ · 副窗1（fork51 / `batch/mb27-words`）
+# 任务书 · 副窗1（W1）· 批 MB28′ · P1001
 
-> 你只干这两条：**P991（句中 id 不翻）+ P994（兜底说出线索）**。产品代码只在下面「文件所有权」列的范围里动。
+> 你的工作树是 `D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork51`，分支 `batch/mb28-oldimpl`（起点 `ae80553`，旧树已回收勿引用）。
+> 你只在这棵树里写。主检出（`…\老友粉店` 根）与 fork52 / fork53 的树**不许碰**。
 
-## 一、开工三读（不做就动手 = 违规）
+## 〇、开工先做（三段式第一段，回报三行）
 
+```powershell
+cd D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork51
+pwd; git branch --show-current; git status -sb; git log --oneline -1
 ```
-1. AGENTS.md
-2. docs/ACCEPTANCE.md 的 §五（`:558–:569` 是 P987–P998，P991 在 `:562`、P994 在 `:565`）
-3. .junshi/ledger.md 最后三行（末行 = 行 221）
-```
 
-开工自检三段式，回报三行：`pwd; git worktree list; git status -sb; git log --oneline -3`。你的工作树是 `.agents\worktrees\fork51`，分支 `batch/mb27-words`（起点 `70a5520`），旧树已回收勿引用。
+若 `pwd` 不存在或分支不是 `batch/mb28-oldimpl`，**停下来回报**，不要硬跑。
 
-## 二、缺口原文（ACCEPTANCE 抄录）
+## 一、先读三份（别跳）
 
-- **P991**：id 嵌在句子里不翻（`personWords` 只认「整串是 id」，note 写成 `npc_chen` 夹在句中仍会漏出下划线）｜判据：**打烊单任意输出里不出现 `_[a-z]` 形状的下划线 id**｜备注：要先定「句中 id」替换规则并清洗数据层，跨 `data/events*.ts`。
-- **P994**：兜底「一位熟客」没有线索，玩家不知道是谁、什么事｜判据：**兜底时至少给出「哪天」或「什么事」之一**｜备注：要给队列条目补 `note`，在 `game/src/sim/events.ts`。
+1. `AGENTS.md`（仓库根，八节都读，尤其 §三 数值纪律、§六 本机坑、§八 多窗口）
+2. `docs/ACCEPTANCE.md` 第五节里 **P1001** 这一行（`:614`）
+3. `.junshi/ledger.md` 最后三行（批 MB27′ 做了什么）
 
-## 三、现状锚点（我已核过，别凭记忆）
+## 二、这条缺口原文（逐字）
 
-- `game/src/data/people.ts:63 export function personWords(who: string | null | undefined): string` —— 现在只处理「整串就是 id」；`:23 export const PERSON_FALLBACK = "一位熟客";`；`:42 npc_chen: "隔壁陈姨"` 等 24 条派生。
-- `game/src/ui/dayNote.ts:275 who: personWords(EVENTS_BY_ID.get(q.id)?.title ?? q.note ?? q.id)` —— 标题 → note → id 三级；`:441 const named = overdue.slice(0, OVERDUE_NAMES).map((b) => personWords(b.who)).join("、")`；`:419` 展开后逐条 `personWords(b.who)`。
-- 队列形状：`state.events.queue` = `{ day, id, note? }[]`（绝对日）；`game/src/sim/events.ts` 里 `resolveEvent` 往队列 push followUp（含 `note`）。
+> **P1001** 判别力是反事实断言，没真跑旧实现｜判据：用 esbuild 把旧版 `people.ts` 编成临时模块，跑同一套断言必须红｜备注「会往仓里引入一次性构建脚本，未批」
 
-## 四、怎么做（建议路径，能更简单就照你的来）
+**要解决的真问题**：`game/tools/mb27.test.ts` 里那些「判别力」用例，现在的做法是**源码字符串断言**（比如「旧实现里 `INLINE_ID` 的替换那一段不存在」）——这只能证明文字变了，**不能证明旧实现在跑的时候真的会印出 id**。这条要的是：**把旧实现真的执行一遍，让它在同一套断言下变红。**
 
-1. 先**取证**：写一个只读脚本扫 `game/data/events*.ts` 的 `note:` 与 `title:`，把含 `_[a-z]` 形状片段的条目列出来（这是判据的输入，也决定清洗面有多大）。
-2. `personWords` 加层：**整串走表 → 否则按 token 替换**（`/[a-z0-9]+(?:_[a-z0-9]+)+/g` 命中的片段逐个查表，查不到才保留或降级），并保证幂等（`personWords(personWords(x)) === personWords(x)`）。
-3. P994：兜底不是「一位熟客」，而是 `一位熟客（{哪天}）` 或 `一位熟客（{什么事}）` —— 优先「什么事」（`EVENTS_BY_ID.get(q.id)?.title`），没有就「哪天」（`dayWords`）。**不许为此新增存档字段**。
-4. 数据层尽量只改「note 里写死 id」的那几条，改成自然说法（`npc_chen` → `陈姨`），别大改事件表。
+## 三、现场事实（我已核过，别重复找）
 
-## 五、文件所有权（越界 = 打回）
+- `game/src/data/people.ts` 93 行（提交 `ae80553` 时点）：
+  - `:29-35` 批 MB27′（解 P991）加的 `INLINE_ID = /[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+/g`
+  - `:45-60` `personName()`：整串 id 形状就查表，查不到给 `FALLBACK_NAME`（不把 id 抛给玩家）
+  - `:70-93` 句子里夹 id 的逐个 token 替换（这就是 P991 修的那一段）
+- 老测试：`game/tools/mb27.test.ts`（W1 自己的文件，可改）。
+- **esbuild 不在这台机器上**：`game/node_modules/esbuild`、`node_modules/esbuild`、`game/node_modules/.bin/esbuild`、`vite` 的 `node_modules/esbuild` 全部 **False**；`vite` 的 `devDependencies.esbuild` 写的是 `^0.28.2` 但没装。
+- **`typescript` 装了**：`game/node_modules/typescript` 存在（`Test-Path` = True）。
 
-- 可改：`game/src/data/people.ts`、`game/src/data/events.ts`、`game/src/data/events-more.ts`、`game/src/ui/dayNote.ts`（只许 `personWords` 调用点与兜底句，**别动日期/展开/滚动那段**）、`game/src/ui/dayNote.test.ts`。
-- 可建：`game/tools/mb27.test.ts`、`tools/gate/mb27_probe.py`、`docs/句中id与兜底线索MB27′-2026-12-12.md`、`game/data/evidence/mb27-2026-12-12/`。
-- **禁改**：`game/src/ui/hud.css`、`game/src/ui/hud.ts`、`game/src/ui/panels/**`、`game/src/sim/calendar.ts`、`game/src/main.ts`、`.junshi/ledger.md`、`docs/ACCEPTANCE.md`。
+## 四、怎么做（判据不变，实现换工具，但必须写明）
+
+1. **建「旧实现」夹具**：把 `people.ts` 的**旧版**（批 MB27′ 之前那一版：没有 `INLINE_ID` 替换、`personName` 只做整串查表）原文写成一份测试内常量 `OLD_PEOPLE_SRC`（就在测试文件里，**不要**往 `game/src` 里塞 `.old.ts`）。
+   - 旧源码从 `git show ef2f2f5~1:game/src/data/people.ts` 取（若那次提交的父版本已是新版，就用 `git log --oneline -- game/src/data/people.ts` 找到 P991 之前那次提交）。**取不到就自己按 P991 的描述重写一个最小旧版**，并在测试注释里说明来源。
+2. **真执行它**：用 TypeScript 自带的编译器 API 把它转成 JS 再跑（**不加新依赖**）：
+   ```ts
+   import ts from "typescript";
+   const js = ts.transpileModule(OLD_PEOPLE_SRC, {
+     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+   }).outputText;
+   ```
+   然后在 `new Function("exports","require","module", js + "\nreturn exports;")` 里拿到 `personName`。
+   旧源码里若 `import` 了别的东西，用最小 `require` 桩（返回 `{ CUSTOMER_ARCHETYPES: [] , EVENT_PEOPLE: [] }` 之类）—— **同一个夹具下新旧两版拿到同一份桩**，这样比较才公平。
+   - 如果 `transpileModule` 这条路走不通（比如旧源码语法不被接受），**先回报**，不要私自 `npm i -D esbuild`（那会改 `package.json` 与锁文件）。
+3. **同一套断言跑两遍**（这才是「判别力」）：
+   - 新实现（`import { personName } from "../src/data/people"`）⇒ **全过**；
+   - 旧实现（夹具）⇒ **必须红**，且红在**具体那一条**（断言里要能看出「旧版把 `npc_chen` 印出来了」）。
+   - 至少覆盖 3 条：句子里夹 id（`"明天 npc_chen 来"`）、整串 id（`"npc_chen"`）、表里没有的下划线 id（`"fu_night_crowd"`）。
+4. **测试文件**：新建 `game/tools/mb28_old.test.ts`（你自己认领的文件），不要塞进 `mb27.test.ts` 里搅。
+5. **探针**：新建 `tools/gate/mb28_old_probe.py`（≥8 项，全 true 才算过），至少包含：
+   - `a_fixture_is_old`：测试文件里能读到「旧版没有 INLINE_ID 替换」的证据（常量内容断言）；
+   - `a_old_runs`：`npx vitest run tools/mb28_old.test.ts` **rc=0**（新实现过 + 旧实现在同一断言下被捕获，用「反转断言」写法：`expect(oldRun()).not.toBe(newRun())`）；
+   - `b_new_passes`：同一套断言对新实现全过；
+   - `c_discriminative`（**判别力**）：把 `game/src/data/people.ts` 的 `INLINE_ID` 替换逻辑**临时注回旧写法**（备份 → 改 → 跑 → 还原），`mb28_old.test.ts` **必须变红**；
+   - `d_no_new_deps`：`game/package.json` 的 `dependencies` + `devDependencies` 里**没有** `esbuild`，且 `game/package-lock.json` 未被改（`git status --porcelain game/package-lock.json` 为空）；
+   - `e_scope`：本窗只动了自己认领的文件（`git status --porcelain` 里没有 `game/src/**` 之外的产品代码，除了 C 段临时改动必须已还原）。
+   - 探针必须能把失败原因说人话（每条一个 `ok` + `detail`）。
+6. **在任务书里给我（主窗）留一段「口径变更说明」**：本批把「用 esbuild」换成「用 typescript.transpileModule」，理由（esbuild 未安装、不加新依赖），以及**判据没降**的证据。这段要写进你的交付回执。
+
+## 五、文件所有权（只许写这些）
+
+- `game/src/data/people.ts`（只在 C 段临时改，必须还原）
+- `game/tools/mb28_old.test.ts`（新建）
+- `tools/gate/mb28_old_probe.py`（新建）
+- `tools/gate/mb28_old_build.mjs`（**只有**你真需要一个独立构建脚本时才建；能放测试里就别建）
+- `game/data/evidence/mb28-2026-12-12/`（你的证据落这里）
+
+**不许**：改 `game/src/sim/**`、`game/src/ui/**`、`docs/ACCEPTANCE.md`、`.junshi/ledger.md`、`deploy/`、`game/package.json`、`game/package-lock.json`。
 
 ## 六、硬约束
 
-1. 端口 **4247**（`npx vite preview --port 4247 --strictPort`；preview 只听 IPv6，URL 写 `http://localhost:4247/`）。**不许**碰 4346，不许杀别人的 preview。
-2. **不 commit、不 push、不 build、不跑 eye/ai/playthrough/framediff/替身**。落盘即回报。
-3. 事件弹窗必须暂停时钟这条不许碰；免费无内购。
-4. 判据先写、后动手：每条各写「探针哪项从 false 变 true」+ 判别力（把旧写法注回去要变红）。
-5. 一批只做这两条，**别顺手修别的**（看到别的就记缺口）。
+- 端口：**4247**（`npx vite preview --port 4247 --strictPort`，只听 IPv6，URL 用 `http://localhost:4247/`）。4346 是主窗的，**只读不杀**。
+- **不许** `npm run -s build`、`eye_gate`、`ai_gate`、`playthrough_gate`、`framediff_probe`、`npm run -s probe:standin`（替身 5–10 分钟且抢 CPU）、`deploy`。
+- **不许** `git commit` / `git push` / `git checkout -b` / `git worktree`。改完留在工作区，主窗来收。
+- 单测只跑自己那几个文件（`npx vitest run tools/mb28_old.test.ts` + `game/tools/mb27.test.ts` 两条命令），**不要**跑全量（那是主窗合并后的活）。
+- 数值纪律：本批不碰经济。若你发现四种子口径被影响，**停下来回报**。
 
-## 七、必跑命令
+## 七、必跑命令（把输出贴进回执）
 
-```
-cd .agents/worktrees/fork51/game
+```powershell
+cd D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork51\game
 npx tsc --noEmit
-npx vitest run --no-file-parallelism src/ui/dayNote.test.ts tools/mb27.test.ts
-cd ..\..
-python -X utf8 tools/gate/mb27_probe.py --url http://localhost:4247/     # 全 true 才算过
+npx vitest run tools/mb28_old.test.ts tools/mb27.test.ts
+cd ..
+python -X utf8 tools/gate/mb28_old_probe.py --url http://localhost:4247/
 ```
 
-## 八、坑（本仓库踩过的）
+## 八、坑（本仓踩过的）
 
-- `python -X utf8 -c "…中文…"` 在 PowerShell 必坏 ⇒ 落 `game/.tmp_*.py` 再跑。
-- 改文件用 `edit`/`write` 工具；`Set-Content -Encoding utf8` 会加 BOM。
-- 探针要连真界面：`sys.path.insert(0, "tools/gate")` + `import mb15b_probe as _M` + `pg.evaluate(_M.ENTER)` 才会到 `phase==='open'`。
-- 你的探针若用 `--commit`，只认**你自己那次提交**（合并后工作树干净，读工作树会空过）。
-- `personWords` 是纯函数，**别在里面读 state**（会被 dayNote 的模板串重复调用）。
+| 坑 | 应对 |
+| --- | --- |
+| PowerShell 里 `python -X utf8 -c "…中文/引号…"` | 引号必被吞。落 `game/.tmp_*.py` 再跑（首行 `# -*- coding: utf-8 -*-`） |
+| `Set-Content -Encoding utf8` | 加 BOM，TS 炸。改文件用 `edit`/`write` 工具或 python `encoding='utf-8'` 写 |
+| vitest 并行 | 只跑两个文件可以并行；**全量**必须 `--no-file-parallelism`（主窗的活） |
+| 面板缓存键 | 本批不碰面板，但你若顺手改了任何 `s.xxx` 渲染，必须同步 key（已踩 24 次） |
+| 探针自己重写证据 | 判别力段里临时改产品代码，**必须** try/finally 还原，跑完 `git status` 干净（证据目录除外） |
+| `git push` | 你不 push，别管 |
 
-## 九、九格交付（缺一格算没做完）
+## 九、交付九格（回执按这九格写，缺一格算没做完）
 
-1. 一句判据（每条一行）｜2. 现状读数（改前扫到的 id 条数）｜3. 改了什么（逐文件逐段）｜4. 单测（文件名 + 例数）｜5. 探针（项数 + 全 true 输出）｜6. 真界面读数（任意一档截图 + 数字）｜7. 新缺口（**P999 起**，每条带「判据 / 为什么现在不做」）｜8. 复现命令｜9. 还剩什么 + 下一步建议
+1. 一句话：这条缺口现在是什么状态
+2. 改了什么（文件 + 行号 + 字节数变化）
+3. 旧实现夹具怎么来的（哪次提交 / 怎么取）
+4. 真执行的证据：旧实现在哪三条断言上红、红成什么样（贴断言输出）
+5. 探针：多少项 / 全 true / 判别力那条怎么红的
+6. 口径变更说明（esbuild → typescript.transpileModule，判据没降的理由）
+7. 必跑命令的输出（tsc / vitest / 探针）
+8. 新缺口（用 **P1011–P1013** 这个号段，号码连续、每条写判据与为什么现在不做）
+9. 还剩什么 + 给主窗的合并提示（哪些文件会冲突、需要主窗补哪个 key）
 
-> 新缺口号段：**P999–P1002**。别用别人的号段（P1003+ 归副窗2，P1007+ 归副窗3）。
+回执**直接回给 `cs_dM0g00RHUY`**（主任务窗），不要发别人。

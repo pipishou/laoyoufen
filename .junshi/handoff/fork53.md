@@ -1,76 +1,121 @@
-# 任务书 · 第四十七批 MB27′ · 副窗3（fork53 / `batch/mb27-probe-own`）
+# 任务书 · 副窗3（W3）· 批 MB28′ · P1008
 
-> 你干三条：**P995（探针 `--commit` 归属口径）+ P992（展开按钮首屏可见）+ P993（滚动暗示极矮档）**。
-> 前一条是门的基础设施，后两条是 CSS 量尺 —— **都不许碰别人的文件**。
+> 你的工作树是 `D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork53`，分支 `batch/mb28-shortfit`（起点 `ae80553`，旧树已回收勿引用）。
+> 你只在这棵树里写。主检出与 fork51 / fork52 的树**不许碰**。
 
-## 一、开工三读
+## 〇、开工先做（回报三行）
 
+```powershell
+cd D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork53
+pwd; git branch --show-current; git status -sb; git log --oneline -1
 ```
-1. AGENTS.md
-2. docs/ACCEPTANCE.md §五（P995 在 `:566`、P992 在 `:563`、P993 在 `:564`）
-3. .junshi/ledger.md 最后三行（末行 = 行 221）
-```
 
-开工自检三段式，回报三行。你的工作树是 `.agents\worktrees\fork53`，分支 `batch/mb27-probe-own`（起点 `70a5520`），旧树已回收勿引用。
+分支必须是 `batch/mb28-shortfit`；不对就停下来回报。
 
-## 二、缺口原文
+## 一、先读三份
 
-- **P995**：探针的 `--commit` 判据只认「本窗那一次提交」：拿别的窗的提交号去跑会报越界（实测 `mb25d_probe --commit bfedd13` ⇒ 17/18，因为它数到了副窗3 的 `mb26d*`）｜判据：**判据里写清「谁的口径」，或按一张「窗位↔文件」表过滤**｜备注：归属表要随窗位维护。
-- **P992**：展开按钮在正文末尾，20 条时在折叠线以下，不滚就看不到｜判据：**收起态下按钮首屏可见（不滚也能点）**｜备注：挪到底脚要动 `hud.css` 的 `.dayfoot` 段与底脚三件排布（MB25′ 刚定过换行规则）。
-- **P993**：滚动暗示只量了 375×667 与 667×375，极矮档没量｜判据：**568×320 与 320×568 上暗示可见且不挡文字**｜备注：要另起一档量尺。
+1. `AGENTS.md`（§二 五门、§六 本机坑、§八 多窗口）
+2. `docs/ACCEPTANCE.md` 里 **P1008** 这一行（`:621`）
+3. `.junshi/ledger.md` 最后三行（批 MB27′ 就是你做的，P995/P992/P993 的口径还在你手上）
 
-## 三、现状锚点（已核）
+## 二、这条缺口原文（逐字）
 
-- `game/src/ui/hud.css:1918 .daybody {`（滚动容器，`:1925/:1928/:1932` 是三条 `::-webkit-scrollbar` 规则）· `:2019 .dayfoot {` · `:2037 .dayfoot .dhint {` · `:2047 .dayfoot .dhint:empty` · `:2115 .dayfoot {`（窄屏档）· `:2125 .dayfoot .dslots` · `:2130 .dayfoot .dcashlab` · `:3257 #hud .daybody {`。
-- 打烊单展开键：`game/src/ui/dayNote.ts:351 dayNoteMoreShown()` / `:356 setDayNoteMoreShown` / `:361 toggleDayNoteMore()` / `:380 dayNoteCanExpand`；按钮落在正文末尾（**该文件归副窗1，你只能读不能改**）。
-- 现有探针里带 `--commit` 的：`tools/gate/mb24b_probe.py`、`mb24c_probe.py`、`mb24d_probe.py`、`mb25c_probe.py`、`mb26c_probe.py`、`mb26d_probe.py`（各窗一份，口径不一）。
+> **P1008** 568×320 正文只有 41 px，44 px 按钮只能露半截｜判据：该档 `btnFitsBody` 为真、四档按钮全在首屏｜备注「要动 `.dayhd` / `.daygrid`，会改掉 MB25′ 定的底脚换行」
 
-## 四、怎么做（建议路径）
+## 三、现场事实（我已核过）
 
-1. **P995（先做，它是门）**：
-   - 建 `tools/gate/OWNERS.md`：一张 **「窗位 ↔ 文件（目录）」** 表，写清 W1/W2/W3 各自的 `game/src/**` 面与 `tools/gate/<批>*` 面，并写明「`--commit` 只认本窗提交；跨窗必须用归属表过滤」。
-   - 建 `tools/gate/probe_owner_check.py`：只读，扫 `tools/gate/*_probe.py` 里 `--commit` 的用法，报「哪些探针拿别人的提交号会误红」并给出可用过滤（按 OWNERS.md 的目录名单）。
-   - 把 `mb25d_probe.py` / `mb26c_probe.py` / `mb26d_probe.py` 的越界判据改成**按归属表过滤**（拿别人提交号只统计本窗目录，别的窗目录不算越界），并在文件头注释写明口径。
-   - 判据：`mb25d_probe --commit bfedd13` 从 17/18 变全绿，同时**拿一个真越界的假提交仍要红**（判别力）。
-2. **P992（CSS-only）**：让「展开全部 / 收起」那一行在收起态**首屏可见**。首选把该行放进 `.dayfoot`（`position: sticky; bottom: 0` + 背景遮住滚上来的正文）；**若必须改 `dayNote.ts` 的 DOM**，停下来在回报里写清改法，由主窗合并后做（该文件归副窗1）。
-3. **P993**：量 568×320 与 320×568 两档的滚动暗示（元素、可见性、是否遮字），需要就修 CSS。
+- 判据出处：`tools/gate/mb27c_probe.py`（**你写的**）。
+  - `:209 btnFitsBody: !!(br && btnR && br.h >= btnR.h + 8)`（正文高 ≥ 按钮高 + 8）
+  - `:296-301 b_button_first_screen`：只对「正文放得下按钮」的档判绿，放不下的档只记读数
+  - `VIEWPORTS` 那四档（含 **568×320**）
+- `game/src/ui/hud.css` 里要动的：
+  - `:1862 .daybox`（`display:block`，无 `max-height`）
+  - `:1883 .dayhd`（头）、`:1904 .daygrid`、`:1918 .daybody`（`overflow:auto`）
+  - `:1937 .daybody .daymore:not([hidden])`（**你上一批加的** `position:sticky; bottom:0; z-index:2`）
+  - `:2034 .dayfoot`、`:2052 .dayfoot .dhint`、`:2130` 窄屏档、`:2140 .dayfoot .dslots`、`:2145 .dayfoot .dcashlab`
+  - `:3272 #hud .daybody`、`:3281 #hud .daybody button`
+- 实测（上一批你自己的读数）：568×320 正文 **41 px**、按钮 **44 px** ⇒ `btnFitsBody = False`；375×667 / 393×852 / 360×640 三档已绿。
 
-## 五、文件所有权
+## 四、怎么做（目标是「矮屏也不牺牲可读性」）
 
-- 可改：`game/src/ui/hud.css`（只许 `.daybox` / `.daybody` / `.dayfoot` / `#hud .daybody` 四段，**改前先 `grep` 确认选择器只打烊单用**）。
-- 可改（门）：`tools/gate/mb25d_probe.py`、`tools/gate/mb26c_probe.py`、`tools/gate/mb26d_probe.py`（只许越界判据那一段）。
-- 可建：`tools/gate/OWNERS.md`、`tools/gate/probe_owner_check.py`、`tools/gate/mb27c_probe.py`、`game/tools/mb27c.test.ts`、`docs/探针归属与底脚可见MB27′-2026-12-12.md`、`game/data/evidence/mb27c-2026-12-12/`。
-- **禁改**：`game/src/ui/dayNote.ts`、`game/src/ui/dayNote.test.ts`、`game/src/data/**`、`game/src/sim/**`、`game/src/ui/panels/**`、`game/src/main.ts`、`.junshi/ledger.md`、`docs/ACCEPTANCE.md`。
+1. **先量再改**：四档各量一次现状（正文高 / 按钮高 / `btnFitsBody` / 头脚各占多少），把「头 88 px、脚 62 px、正文 41 px」这种拆账写进文档——不拆账就不知道省哪 11 px。
+2. **改法候选（按这个顺序试，试一个量一个）**：
+   - **A 头压缩**：`@media (max-height: 400px)` 下 `.dayhd` 标题与日期并成一行、`font-size` 只降到能读的下限（正文 ≥13.5 屏幕 px 是 P950 定的地板，别破）、上下 padding 各收 2–4 px；
+   - **B 脚压缩**：同一档把 `.dayfoot` 的下内边距与 `.dhint` 行距收一点；`.dslots`/`.dcashlab` 在矮屏**本来就被你收过**（`:2140/:2145`），确认它没反弹；
+   - **C 正文保底**：`.daybody { min-height: 60px }`（只在矮屏档），配合 A/B 让总高不超视口；
+   - **不许**用「按钮缩到 40 px」过关（44 是触屏下限，破了 P910/P950 的口径）。
+3. **判据（三条都要绿）**：
+   - `568×320`：`btnFitsBody = True`（正文 ≥ 按钮 + 8）；
+   - `b_button_first_screen`：**四档全绿**（现在只对放得下的档判，改完要四档都进 `fits`）；
+   - 四档 `btnHit.self` 全真、`btnInBody` 全真、`hintOver` 为空。
+4. **不许回退别人的口径**：
+   - 320×640 / 360×640 / 375×667 / 393×852 四档上一批已绿，改完必须仍绿且读数不退（正文高不许变小）；
+   - `568×320` 的「底脚换行」是你上一批定的——这次可以改，**但要在文档里写清改成什么、为什么**。
+5. **测试**：`game/tools/mb28c.test.ts`（你认领的新文件）钉住：矮屏档存在 `@media (max-height: 400px)` 段、`.dayhd` 在该段里有 row 化或 padding 收缩、`.daybody` 矮屏段有 `min-height`、按钮 `min-height: 44px` 不许被改小。
+6. **探针**：新建 `tools/gate/mb28c_probe.py`（≥10 项全 true），继承 `mb27c_probe` 的做法（**直接 import 它的测量函数，或复制它的 `READ_MORE2`**，别另写一套）：
+   - `a_short_btn_fits`：568×320 `btnFitsBody=True`（贴读数：正文 x px ≥ 按钮 y px + 8）；
+   - `b_first_screen_all`：四档 `b_button_first_screen` 全绿；
+   - `c_no_regress`：另外三档正文高 ≥ 上一批读数（把上一批读数写死在探针里作为下限）；
+   - `d_btn_hit`：四档按钮命中自身；
+   - `e_min44`：按钮高 ≥44（**不许靠缩小按钮过关**）；
+   - `f_hint_over`：四档末条提示不压正文；
+   - `g_tests`：`npx vitest run tools/mb28c.test.ts tools/mb27c.test.ts` rc=0；
+   - `h_discriminative`：把矮屏那段 `@media (max-height: 400px)` 临时注成 `display:none`（或删掉 `.dayhd` 的收缩）⇒ `a_short_btn_fits` **必须红**，跑完还原；
+   - `i_scope`：只动认领文件；
+   - `j_econ`：`queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35` 未动。
+7. **截图**：四档各一张（`game/data/evidence/mb28-2026-12-12/`），568×320 那张要能看出按钮完整。
+
+## 五、文件所有权（只许写这些）
+
+- `game/src/ui/hud.css`、`game/src/ui/hud.responsive.css`
+- `game/tools/mb28c.test.ts`（新建）、`game/tools/mb27c.test.ts`（**只许在口径变化时同步，不许削弱**）
+- `tools/gate/mb28c_probe.py`（新建）、`tools/gate/mb27c_probe.py`（同上）
+- `tools/gate/OWNERS.md`（若本批新文件要登记，只加自己那几行）
+- `game/data/evidence/mb28-2026-12-12/`
+- `docs/矮屏正文放得下按钮MB28′-2026-12-12.md`（可选过程文档）
+
+**不许**：`game/src/ui/hud.ts`（**P1007 已拍板归 W0**）、`game/src/ui/dayNote.ts`、`game/src/sim/**`、`game/src/ui/panels/**`、`docs/ACCEPTANCE.md`、`.junshi/ledger.md`、`deploy/`。
 
 ## 六、硬约束
 
-1. 端口 **4251**（`npx vite preview --port 4251 --strictPort`，URL `http://localhost:4251/`）。不许碰 4346 / 4247 / 4249。
-2. **不 commit、不 push、不 build、不跑 eye/ai/playthrough/framediff/替身**。
-3. 只做这三条；看到别的记缺口，别顺手改。
-4. 判据先写、后动手；每条要有判别力（注回旧写法要变红）。
-5. `hud.css` 是四批共用：**只许在你那四段里改**，改完 `git diff --stat` 贴在回报里。
+- 端口 **4251**。4346 是主窗的，只读不杀。
+- 不许 `npm run -s build` / `eye_gate` / `ai_gate` / `playthrough_gate` / `framediff_probe`（**主窗会跑**；你这批会改画面，帧差基准由主窗重存）/ 替身 / `deploy`。
+- 不许 `git commit` / `push` / `checkout -b` / `worktree`。
+- 只跑自己的测试文件。
+- 数值纪律：只改 CSS/排版，四种子应当**逐位不变**；若变了说明你碰了别的。
 
 ## 七、必跑命令
 
-```
-cd .agents/worktrees/fork53/game
+```powershell
+cd D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork53\game
 npx tsc --noEmit
-npx vitest run --no-file-parallelism tools/mb27c.test.ts
-cd ..\..
-python -X utf8 tools/gate/probe_owner_check.py
-python -X utf8 tools/gate/mb27c_probe.py --url http://localhost:4251/
-python -X utf8 tools/gate/mb25d_probe.py --commit bfedd13 --url http://localhost:4251/
+npx vitest run tools/mb28c.test.ts tools/mb27c.test.ts
+cd ..
+npx vite preview --port 4251 --strictPort   # 另开一个窗口/后台起，别占着主命令
+python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4251/
 ```
 
 ## 八、坑
 
-- `tools/gate/*` 里有的文件是 **CRLF**：按 `"\n"` 数锚点会得 0 ⇒ 读时 `io.open(..., encoding="utf-8")`（universal newlines），写时 `newline="\n"`。
-- 探针要连真界面时：`sys.path.insert(0, "tools/gate")` + `import mb15b_probe as _M` + `pg.evaluate(_M.ENTER)`。
-- 触屏档要 `has_touch=True, is_mobile=True, device_scale_factor=1` 才会命中 `pointer: coarse`。
-- 面板/提示注入前先切页签再切回（缓存键 `delete` 才重画）。
+| 坑 | 应对 |
+| --- | --- |
+| preview 只听 IPv6 | URL 写 `http://localhost:4251/`，别写 127.0.0.1 |
+| 引导卡盖住按钮 | 量之前先 `[data-guide-skip]`/`[data-guide-hide]` 关掉（P948 之后它是「让位」的，但矮屏仍可能压） |
+| 面板/卡片按状态缓存 | 改视口后要 `wait_for_timeout(260)` 再量，塞队列后再等 160 ms |
+| 探针自己重写证据图 | 判别力段 try/finally 还原 CSS，跑完 `git status` 干净 |
+| 帧差 | 你这批会红，**别自己重存**（主窗统一） |
+| PowerShell + python 内联 | 落 `game/.tmp_*.py` 再跑 |
 
-## 九、九格交付
+## 九、交付九格
 
-1. 判据（三条各一行）｜2. 改前读数（P992 按钮位置像素、P993 两档暗示情况）｜3. 改了什么（逐文件逐段 + `git diff --stat`）｜4. 单测（文件名 + 例数）｜5. 探针（项数 + 全 true 输出）｜6. 真界面读数（两档截图 + 数字）｜7. 新缺口（**P1007 起**，带「判据 / 为什么现在不做」）｜8. 复现命令｜9. 还剩什么 + 下一步建议
+1. 一句话：568×320 现在正文多高、按钮放得下没有
+2. 改了什么（文件 + 行号 + 字节）
+3. 拆账：改前 头/正文/脚 各多少，改后各多少（四档表）
+4. 真界面读数：四档 `正文高 / 按钮高 / btnFitsBody / btnHit / btnInBody / hintOver` 全表
+5. 探针：多少项 / 全 true / 判别力怎么红的
+6. 单测：几例全过
+7. 必跑命令输出（tsc / vitest / 探针）
+8. 有没有改你自己上一批定的口径（底脚换行 / sticky 脚注）——改了就写清改成什么
+9. 新缺口（号段 **P1017–P1019**）+ 还剩什么 + 给主窗的合并提示（会与谁冲突）
 
-> 新缺口号段：**P1007–P1010**。
+回执**直接回给 `cs_dM0g00RHUY`**（主任务窗）。
