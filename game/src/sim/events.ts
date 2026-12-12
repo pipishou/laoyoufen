@@ -48,7 +48,12 @@ export const EVENT_LOG_LIMIT = 20;
  * 所以不升存档版本号，也不在 `state.ts` 的 `EventRuntime` 上加必填字段
  * （那是别的窗的地盘），这里用交叉类型读写。
  */
-type EventRuntimeWithDropped = GameState["events"] & { logDropped?: number };
+type EventRuntimeWithDropped = GameState["events"] & {
+  logDropped?: number;
+  logDroppedFirstDay?: number;
+  logDroppedLastDay?: number;
+  logDroppedLegacy?: boolean;
+};
 
 /** 累计被裁掉的日志条数（界面只认这个出口；老档 / 脏值一律 0） */
 export function eventLogDropped(state: GameState): number {
@@ -58,16 +63,56 @@ export function eventLogDropped(state: GameState): number {
 }
 
 /**
+ * 丢条发生在哪一段时间（绝对日，批 MB30′ 解 P1015）。
+ *
+ * 返回 `null` 表示「条数有、日期没记」：老档、或手改档里日期坏了。界面据此
+ * 只说条数，不编日期——编一个出来比不说更糟（玩家会拿它对照自己的记忆）。
+ */
+export function eventLogDroppedSpan(state: GameState): { first: number; last: number } | null {
+  const ev = state.events as EventRuntimeWithDropped | undefined;
+  const first = ev?.logDroppedFirstDay;
+  const last = ev?.logDroppedLastDay;
+  if (typeof first !== "number" || !Number.isFinite(first) || first < 0) return null;
+  if (typeof last !== "number" || !Number.isFinite(last) || last < first) return null;
+  if (eventLogDropped(state) <= 0) return null;
+  return { first: Math.floor(first), last: Math.floor(last) };
+}
+
+/**
+ * 这份档「丢没丢过根本不知道」（批 MB30′ 解 P1016）。
+ *
+ * 只在一种情形为真：存档比记账功能更早（没有 `logDropped` 那一格），而日志又已经顶格。
+ * 这时无论裁断有没有发生，界面都不许说「没丢过」——只能说「丢了多少条没记」。
+ */
+export function eventLogDroppedUnknown(state: GameState): boolean {
+  const ev = state.events as EventRuntimeWithDropped | undefined;
+  if (!ev || ev.logDroppedLegacy !== true) return false;
+  // 一旦 sim 重新记账（哪怕只丢了一条），就不该再走这句：有数就报数。
+  return eventLogDropped(state) <= 0;
+}
+
+/**
  * 日志超上限就裁到上限，并把这一批丢掉的条数**累加**进 `logDropped`。
  *
  * 为什么累加而不是记「最后一批」：账本那句「更早的 N 条没记」说的是**总共**丢了多少，
  * 玩家看的是历史总量；只记最后一批的话，第二次裁断会把第一次的数盖掉。
+ *
+ * 批 MB30′（解 P1015）另记**首末两天**：条数说得清、时间说不清，玩家没法判断
+ * 「更早」指的是开局那阵子还是昨天。今天是 sim 自己知道的，顺手写下；只记第一次
+ * （`first` 有了就不再动）与最近一次（每次覆盖）。
  */
 function trimEventLog(state: GameState, log: GameState["events"]["log"]): void {
   if (!Array.isArray(log) || log.length <= EVENT_LOG_LIMIT) return;
   const over = log.length - EVENT_LOG_LIMIT;
   const ev = state.events as EventRuntimeWithDropped;
   ev.logDropped = eventLogDropped(state) + over;
+  const today = dayIndex(state.month, state.day);
+  if (typeof ev.logDroppedFirstDay !== "number" || !Number.isFinite(ev.logDroppedFirstDay)) {
+    ev.logDroppedFirstDay = today;
+  }
+  ev.logDroppedLastDay = today;
+  // 自己开始记账了，「丢没丢过不知道」这句就不成立了
+  delete ev.logDroppedLegacy;
   log.length = EVENT_LOG_LIMIT;
 }
 

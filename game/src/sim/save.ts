@@ -12,7 +12,8 @@ import { FLAVOR_BY_ID } from "../data/flavor";
 import { STYLE_BY_ID } from "../data/style";
 import { BONE_BY_ID, DEFAULT_BONE, DEFAULT_RICE, RICE_BY_ID } from "../data/grades";
 import type { ActiveNewsEffect, NewsItem } from "./news";
-import { EVENT_QUEUE_LIMIT } from "./events";
+import { EVENT_LOG_LIMIT, EVENT_QUEUE_LIMIT } from "./events";
+import { dayIndex } from "./calendar";
 import { DEFAULT_QUALITY, QUALITY_BY_ID } from "../data/quality";
 import { SKILL_BY_ID } from "../data/skill";
 import { BOWL_BY_ID, DEFAULT_BOWL_ID } from "../data/bowl";
@@ -693,10 +694,51 @@ export function deserialize(raw: string): GameState | null {
   // 批 MB28′（解 P1005）：账本段尾要写「更早的 N 条没记」，这个数由 sim 在裁断时累加。
   // 老档没有这一格、或脏值（负数 / 小数 / NaN / 字符串）⇒ 一律按 0 处理。
   // 0 的时候**不留这个键**：读档后的状态形状要与开局一致（老测试按深等断言，多一个 0 会红）。
+  //
+  // 批 MB30′（解 P1015 / P1016）：同一次清洗里再管三件事 ——
+  //   ① 首末两天：整数、不早于 0、不晚于「今天」、first ≤ last，坏一个就两天一起丢（不猜）；
+  //   ② 老档闸 `logDroppedLegacy`：**读档之前**是旧版本、又没有 `logDropped` 这一格、
+  //      日志还顶格 ⇒ 分不清「没丢过」和「丢过没人记」，置 true，界面自此不许说没丢过；
+  //   ③ 只加不改：这些字段一个都不影响已有数值，四种子逐位不变。
   {
-    const dropped = Math.max(0, Math.floor(Number(parsed.events.logDropped) || 0));
-    if (dropped > 0) parsed.events.logDropped = dropped;
-    else delete parsed.events.logDropped;
+    const rawDropped = (parsed.events as { logDropped?: unknown }).logDropped;
+    const hadDroppedKey = typeof rawDropped !== "undefined";
+    const wasOlderSave = parsed.saveVersion !== SAVE_VERSION;
+    const dropped = Math.max(0, Math.floor(Number(rawDropped) || 0));
+    const today = dayIndex(parsed.month, parsed.day);
+    const evRaw = parsed.events as {
+      logDroppedFirstDay?: unknown;
+      logDroppedLastDay?: unknown;
+      logDroppedLegacy?: unknown;
+    };
+    const dayOf = (v: unknown): number | null => {
+      const n = typeof v === "number" ? Math.floor(v) : NaN;
+      return Number.isFinite(n) && n >= 0 && n <= today ? n : null;
+    };
+    const first = dayOf(evRaw.logDroppedFirstDay);
+    const last = dayOf(evRaw.logDroppedLastDay);
+    if (dropped > 0) {
+      parsed.events.logDropped = dropped;
+      if (first !== null && last !== null && last >= first) {
+        evRaw.logDroppedFirstDay = first;
+        evRaw.logDroppedLastDay = last;
+      } else {
+        delete evRaw.logDroppedFirstDay;
+        delete evRaw.logDroppedLastDay;
+      }
+      // 有数就不必再说「不知道」
+      delete evRaw.logDroppedLegacy;
+    } else {
+      delete parsed.events.logDropped;
+      delete evRaw.logDroppedFirstDay;
+      delete evRaw.logDroppedLastDay;
+      const logLen = Array.isArray(parsed.events.log) ? parsed.events.log.length : 0;
+      if (!hadDroppedKey && wasOlderSave && logLen >= EVENT_LOG_LIMIT) {
+        evRaw.logDroppedLegacy = true;
+      } else if (evRaw.logDroppedLegacy !== true) {
+        delete evRaw.logDroppedLegacy;
+      }
+    }
   }
   // v31 → v32（批次五 配料品质档）：老档没有这个字段，一律按最省的平常货
   const qq = (parsed as { quality?: unknown }).quality;

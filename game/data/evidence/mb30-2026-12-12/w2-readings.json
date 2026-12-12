@@ -1,0 +1,31 @@
+{
+  "a": {
+    "found": true,
+    "text": "更早的 7 条没记（5 月 10 日 – 5 月 16 日）",
+    "legacy": false,
+    "section": true,
+    "rows": 5
+  },
+  "b": {
+    "found": true,
+    "text": "更早的 3 条没记（日期没记）",
+    "legacy": false,
+    "section": true,
+    "rows": 5
+  },
+  "c": {
+    "found": true,
+    "text": "这份存档比记账功能更早，丢了多少条没记",
+    "legacy": true,
+    "section": true,
+    "rows": 5
+  },
+  "d": {
+    "found": false,
+    "text": "",
+    "legacy": false,
+    "section": true,
+    "rows": 5
+  },
+  "e": null
+}

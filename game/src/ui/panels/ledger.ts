@@ -3,7 +3,7 @@ import type { GameState } from "../../sim/state";
 import { icon } from "../icons";
 import { escAttr, money } from "./shared";
 import { dayIndex, dayParts } from "../../sim/calendar";
-import { eventLogDropped } from "../../sim/events";
+import { eventLogDropped, eventLogDroppedSpan, eventLogDroppedUnknown } from "../../sim/events";
 // 批 BV′（解 P518）：从 ui/panels.ts 拆出来的页签模块。
 
 // 账本页（月度 / 年度结算 + 门路台账）。
@@ -197,8 +197,26 @@ export function ledgerHtml(s: GameState): string {
     // 批 MB28′（解 P1005）：展开也只画 20 条，更早的被 sim 裁掉了 —— 段尾写清丢了多少条。
     // N 只来自 sim 的记账（`eventLogDropped`），界面不估算；一条没丢就整行不出现。
     // 这一行不吃 data-act / data-evlog-more：它只是说明，点它不该收放。
+    //
+    // 批 MB30′（解 P1015 / P1016）：这句话要说得出**时间**，说得出就别说谎。
+    //   ① 有数有日期：「更早的 N 条没记（M 月 D 日 – M 月 D 日）」
+    //   ② 有数没日期（老档 / 手改档）：「更早的 N 条没记（日期没记）」——不编日期
+    //   ③ 连数都没有（比记账功能更早的存档 + 日志已顶格）：「这份存档更早，丢了多少条没记」
     const dropped = eventLogDropped(s);
-    const droppedLine = dropped > 0 ? `<div class="sechint" data-evlog-dropped>更早的 ${dropped} 条没记</div>` : "";
+    const span = eventLogDroppedSpan(s);
+    const unknown = dropped <= 0 && eventLogDroppedUnknown(s);
+    const when =
+      span === null
+        ? ""
+        : span.first === span.last
+          ? `${dayParts(span.first).month} 月 ${dayParts(span.first).day} 日`
+          : `${dayParts(span.first).month} 月 ${dayParts(span.first).day} 日 – ${dayParts(span.last).month} 月 ${dayParts(span.last).day} 日`;
+    const droppedLine =
+      dropped > 0
+        ? `<div class="sechint" data-evlog-dropped>更早的 ${dropped} 条没记${when ? `（${when}）` : "（日期没记）"}</div>`
+        : unknown
+          ? `<div class="sechint" data-evlog-dropped data-evlog-dropped-legacy>这份存档比记账功能更早，丢了多少条没记</div>`
+          : "";
     return `
   <div class="sec" data-evlog>
     <div class="sechd">${icon("crate")}街上听来的 · ${head}</div>
