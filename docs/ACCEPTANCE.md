@@ -263,7 +263,7 @@ python -X utf8 tools/gate/ai_gate.py        # 跑完必须 npm run -s build
 | `audit_counts.py` / `audit_pixel.py`（批 MB28′） | 门路 12 · 招牌 3 · 设备 4 · 槽格 96 全过；14 文件 `sechd 63 / icon( 59 / data-act 52` |
 | **四种子（`probe:standin`）**（批 MB28′） | **逐位不变**：121 817 / 157 120 / 152 490 / 119 529；现金 627 154 / 532 921 / 502 530 / 514 468；热卖 430/438/437/433（手动 307/224/241/233） |
 | 构建（批 MB28′） | `dist/assets/index-D9eZFCrZ.js` **1 850 002 B**（gzip 563.73）+ `index-pkPZvszW.css` **86 982 B**（gzip 16.79）+ `sw.js` 3 262 B，`[stamp-sw] build id = 5a951d9034`（连跑两次同名同长） |
-| 部署与线上（批 MB28′） | __DEPLOY__ |
+| 部署与线上（批 MB28′） | `md5` **`c22bcd2ac5c907b5e163537abbe2c598`** · `chunks` **437** · tar 1.25 MB · verify `ok 线上产物版本 assets/index-D9eZFCrZ.js`（与本地 dist 一致） · 外网 7/7 · `site_gate` **28/28** · 线上四文件与本地 dist 逐字节 SAME：js `7B1696F814CCED68` 1 850 002 B / css `E18798BC9EDCBC09` 86 982 B / sw `5287D0A93C2B0D60` 4 477 B / manifest `02DDD0642AA53DD8` 991 B |
 | 部署与线上（批 MB27′） | `md5 = 3429f0c4f04d586c3c4acf14212f6ead` · `chunks 437` · `tar 1.25 MB` · verify `ok 线上产物版本 assets/index-Sk1wziv_.js` · `site_gate` **28 / 28**；线上四文件与本地 `dist` 逐字节相同：js 1 849 610 B `8A2BA51CB4106FAD` / css 86 770 B `C53F1C9DE2641BC0` / sw 4 477 B `720EB1DE4D930E7E` / manifest 991 B `02DDD0642AA53DD8` |
 ## 四、探针清单（每个都对应一个真判据）
 | `tools/gate/mb28_old_probe.py` | 12 | 旧实现真编译跑一遍（必红）+ 新实现全绿 + 锁文件未动 | 要 dev（4246） |
