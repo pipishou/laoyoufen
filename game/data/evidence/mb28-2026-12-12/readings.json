@@ -1,0 +1,174 @@
+{
+  "dropped3_collapsed": {
+    "inject": {
+      "done": true,
+      "rows": 20,
+      "dropped": 3,
+      "raw": 3
+    },
+    "read": {
+      "pane": true,
+      "present": true,
+      "rows": 5,
+      "head": "街上听来的 · 最近 5 条",
+      "moreText": "只留最近 5 条 · 卷宗里还有 15 条",
+      "dropText": "更早的 3 条没记",
+      "dropTag": "<div class=\"sechint\" data-evlog-dropped=\"\">更早的 3 条没记</div>",
+      "dropInScroll": false,
+      "dropAfterMore": true,
+      "dropHit": {
+        "self": true,
+        "tag": "DIV"
+      },
+      "expanded": false,
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": false
+    }
+  },
+  "dropped3_expanded": {
+    "pane": true,
+    "present": true,
+    "rows": 20,
+    "head": "街上听来的 · 全部 20 条",
+    "moreText": "收起（只留最近 5 条）",
+    "dropText": "更早的 3 条没记",
+    "dropTag": "<div class=\"sechint\" data-evlog-dropped=\"\">更早的 3 条没记</div>",
+    "dropInScroll": false,
+    "dropAfterMore": true,
+    "dropHit": {
+      "self": true,
+      "tag": "DIV"
+    },
+    "expanded": true,
+    "vw": 1280,
+    "vh": 800,
+    "overflowX": false
+  },
+  "dropped5": {
+    "inject": {
+      "done": true,
+      "rows": 20,
+      "dropped": 5,
+      "raw": 5
+    },
+    "read": {
+      "pane": true,
+      "present": true,
+      "rows": 5,
+      "head": "街上听来的 · 最近 5 条",
+      "moreText": "只留最近 5 条 · 卷宗里还有 15 条",
+      "dropText": "更早的 5 条没记",
+      "dropTag": "<div class=\"sechint\" data-evlog-dropped=\"\">更早的 5 条没记</div>",
+      "dropInScroll": false,
+      "dropAfterMore": true,
+      "dropHit": {
+        "self": true,
+        "tag": "DIV"
+      },
+      "expanded": false,
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": false
+    }
+  },
+  "zero_hidden": {
+    "inject": {
+      "done": true,
+      "rows": 11,
+      "dropped": 0,
+      "raw": null
+    },
+    "read": {
+      "pane": true,
+      "present": true,
+      "rows": 5,
+      "head": "街上听来的 · 最近 5 条",
+      "moreText": "只留最近 5 条 · 卷宗里还有 6 条",
+      "dropText": "",
+      "dropTag": "",
+      "dropInScroll": false,
+      "dropAfterMore": null,
+      "dropHit": null,
+      "expanded": false,
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": false
+    }
+  },
+  "dropped3_375x667": {
+    "inject": {
+      "done": true,
+      "rows": 20,
+      "dropped": 3,
+      "raw": 3
+    },
+    "read": {
+      "pane": true,
+      "present": true,
+      "rows": 5,
+      "head": "街上听来的 · 最近 5 条",
+      "moreText": "只留最近 5 条 · 卷宗里还有 15 条",
+      "dropText": "更早的 3 条没记",
+      "dropTag": "<div class=\"sechint\" data-evlog-dropped=\"\">更早的 3 条没记</div>",
+      "dropInScroll": false,
+      "dropAfterMore": true,
+      "dropHit": {
+        "self": true,
+        "tag": "DIV"
+      },
+      "expanded": false,
+      "vw": 375,
+      "vh": 667,
+      "overflowX": false
+    }
+  },
+  "old_sim": {
+    "inject": {
+      "done": true,
+      "rows": 20,
+      "dropped": 0,
+      "raw": null
+    },
+    "read": {
+      "pane": true,
+      "present": true,
+      "rows": 5,
+      "head": "街上听来的 · 最近 5 条",
+      "moreText": "只留最近 5 条 · 卷宗里还有 15 条",
+      "dropText": "",
+      "dropTag": "",
+      "dropInScroll": false,
+      "dropAfterMore": null,
+      "dropHit": null,
+      "expanded": false,
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": false
+    }
+  },
+  "old_ui": {
+    "inject": {
+      "done": true,
+      "rows": 20,
+      "dropped": 3,
+      "raw": 3
+    },
+    "read": {
+      "pane": true,
+      "present": true,
+      "rows": 5,
+      "head": "街上听来的 · 最近 5 条",
+      "moreText": "只留最近 5 条 · 卷宗里还有 15 条",
+      "dropText": "",
+      "dropTag": "",
+      "dropInScroll": false,
+      "dropAfterMore": null,
+      "dropHit": null,
+      "expanded": false,
+      "vw": 1280,
+      "vh": 800,
+      "overflowX": false
+    }
+  }
+}

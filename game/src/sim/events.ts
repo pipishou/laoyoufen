@@ -41,6 +41,37 @@ export const SCRIPT_EVENT_MIN_CASH = 2000;
 export const EVENT_LOG_LIMIT = 20;
 
 /**
+ * 批 MB28′（解 P1005）：日志裁断时把「更早的丢了多少条」记下来。
+ *
+ * 账本段尾要写「更早的 N 条没记」，这个 N 只能由 sim 记 —— 界面看不到被裁掉的东西，
+ * 估算就是假数字。字段是**可选**的：老档没有就按 0 算（`eventLogDropped` 里兜住），
+ * 所以不升存档版本号，也不在 `state.ts` 的 `EventRuntime` 上加必填字段
+ * （那是别的窗的地盘），这里用交叉类型读写。
+ */
+type EventRuntimeWithDropped = GameState["events"] & { logDropped?: number };
+
+/** 累计被裁掉的日志条数（界面只认这个出口；老档 / 脏值一律 0） */
+export function eventLogDropped(state: GameState): number {
+  const raw = (state.events as EventRuntimeWithDropped | undefined)?.logDropped;
+  if (typeof raw !== "number" || !Number.isFinite(raw) || raw <= 0) return 0;
+  return Math.floor(raw);
+}
+
+/**
+ * 日志超上限就裁到上限，并把这一批丢掉的条数**累加**进 `logDropped`。
+ *
+ * 为什么累加而不是记「最后一批」：账本那句「更早的 N 条没记」说的是**总共**丢了多少，
+ * 玩家看的是历史总量；只记最后一批的话，第二次裁断会把第一次的数盖掉。
+ */
+function trimEventLog(state: GameState, log: GameState["events"]["log"]): void {
+  if (!Array.isArray(log) || log.length <= EVENT_LOG_LIMIT) return;
+  const over = log.length - EVENT_LOG_LIMIT;
+  const ev = state.events as EventRuntimeWithDropped;
+  ev.logDropped = eventLogDropped(state) + over;
+  log.length = EVENT_LOG_LIMIT;
+}
+
+/**
  * 后续事件队列最多挂几件（批 MB20′，解 P893）。
  *
  * 上限不是技术限制，是节奏：攒成一串就成了待办清单，玩家会开始「刷」它。
@@ -165,9 +196,7 @@ function logYield(state: GameState, today: number, actTitle: string, queuedTitle
     title: "让位",
     result: `今天剧本幕《${actTitle}》让位给后续《${queuedTitle}》`,
   });
-  if (log.length > EVENT_LOG_LIMIT) {
-    log.length = EVENT_LOG_LIMIT;
-  }
+  trimEventLog(state, log);
 }
 
 export function tickEvents(state: GameState): void {
@@ -292,9 +321,7 @@ export function resolveEvent(state: GameState, choiceIndex: number): string | nu
   state.events.count += 1;
   if (!state.events.seen.includes(def.id)) state.events.seen.push(def.id);
   state.events.log.unshift({ day: today, title: def.title, result: choice.result });
-  if (state.events.log.length > EVENT_LOG_LIMIT) {
-    state.events.log.length = EVENT_LOG_LIMIT;
-  }
+  trimEventLog(state, state.events.log);
   // 这一件要是从队列里来的，出队（没理会那条路在 dismissEvent 里同样出队）
   state.events.queue = state.events.queue.filter((q) => q.id !== def.id);
   /**
@@ -341,8 +368,6 @@ export function dismissEvent(state: GameState): boolean {
   if (!def) return true;
   const today = dayIndex(state.month, state.day);
   state.events.log.unshift({ day: today, title: def.title, result: "没理会，街上的人散了" });
-  if (state.events.log.length > EVENT_LOG_LIMIT) {
-    state.events.log.length = EVENT_LOG_LIMIT;
-  }
+  trimEventLog(state, state.events.log);
   return true;
 }

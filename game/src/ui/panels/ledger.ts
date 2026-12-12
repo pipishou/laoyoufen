@@ -3,6 +3,7 @@ import type { GameState } from "../../sim/state";
 import { icon } from "../icons";
 import { escAttr, money } from "./shared";
 import { dayIndex, dayParts } from "../../sim/calendar";
+import { eventLogDropped } from "../../sim/events";
 // 批 BV′（解 P518）：从 ui/panels.ts 拆出来的页签模块。
 
 // 账本页（月度 / 年度结算 + 门路台账）。
@@ -193,10 +194,15 @@ export function ledgerHtml(s: GameState): string {
       reloadHintPrinted = true;
       markReloadHintSeen();
     }
+    // 批 MB28′（解 P1005）：展开也只画 20 条，更早的被 sim 裁掉了 —— 段尾写清丢了多少条。
+    // N 只来自 sim 的记账（`eventLogDropped`），界面不估算；一条没丢就整行不出现。
+    // 这一行不吃 data-act / data-evlog-more：它只是说明，点它不该收放。
+    const dropped = eventLogDropped(s);
+    const droppedLine = dropped > 0 ? `<div class="sechint" data-evlog-dropped>更早的 ${dropped} 条没记</div>` : "";
     return `
   <div class="sec" data-evlog>
     <div class="sechd">${icon("crate")}街上听来的 · ${head}</div>
-    ${body}${more}${reloadHint}
+    ${body}${more}${reloadHint}${droppedLine}
   </div>`;
   }
 

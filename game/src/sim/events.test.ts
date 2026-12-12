@@ -3,7 +3,7 @@ import { EVENTS, EVENTS_BY_ID } from "../data/events";
 import { SCRIPT_ACTS } from "../data/script-days";
 import { DAY_MINUTES } from "./customer";
 import { dayIndex } from "./calendar";
-import { eventEligible, resolveEvent } from "./events";
+import { dismissEvent, eventEligible, eventLogDropped, resolveEvent } from "./events";
 import { deserialize, serialize } from "./save";
 import { advanceMinute, createInitialState, type GameState } from "./state";
 
@@ -139,5 +139,70 @@ describe("事件脚本", () => {
     expect(eventEligible(s, typhoon, 100)).toBe(false);
     s.month = 6;
     expect(eventEligible(s, typhoon, 100)).toBe(true);
+  });
+});
+
+/**
+ * 批 MB28′（解 P1005）：日志裁断要记账，账本才能写「更早的 N 条没记」。
+ *
+ * 三条路径（让位 / 选完选项 / 没理会）都先 unshift 一条再裁断，所以下面都按
+ * 「预填 N 条 → 走一次 → 日志 N+1 条」来摆数字。
+ */
+describe("批 MB28′ · 日志裁断记账（P1005）", () => {
+  const firstEventId = (): string => {
+    const id = Array.from(EVENTS_BY_ID.keys())[0];
+    if (!id) throw new Error("事件表是空的");
+    return id;
+  };
+
+  /** 预填 rows 条日志并挂一件待处理事件（不掷骰，直接摆态） */
+  const withLog = (rows: number) => {
+    const s = createInitialState("p1005-drop", 7);
+    s.events.pending = { id: firstEventId(), absDay: dayIndex(s.month, s.day) };
+    s.events.log = Array.from({ length: rows }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    return s;
+  };
+
+  it("没满 20 条：一条不丢，也不写 logDropped 字段（老档读进来就是 0）", () => {
+    const s = withLog(10);
+    expect(dismissEvent(s)).toBe(true);
+    expect(s.events.log).toHaveLength(11);
+    expect(eventLogDropped(s)).toBe(0);
+    expect("logDropped" in s.events).toBe(false);
+  });
+
+  it("刚好 20 条：还是 0", () => {
+    const s = withLog(19);
+    expect(dismissEvent(s)).toBe(true);
+    expect(s.events.log).toHaveLength(20);
+    expect(eventLogDropped(s)).toBe(0);
+  });
+
+  it("塞到 23 条：丢 3 条，日志留 20 条", () => {
+    const s = withLog(22);
+    expect(dismissEvent(s)).toBe(true);
+    expect(s.events.log).toHaveLength(20);
+    expect(eventLogDropped(s)).toBe(3);
+  });
+
+  it("再丢 2 条是累加到 5，不是「最后一批」的 2", () => {
+    const s = withLog(22);
+    dismissEvent(s);
+    expect(eventLogDropped(s)).toBe(3);
+    s.events.log = Array.from({ length: 21 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    s.events.pending = { id: firstEventId(), absDay: dayIndex(s.month, s.day) };
+    expect(dismissEvent(s)).toBe(true);
+    expect(s.events.log).toHaveLength(20);
+    expect(eventLogDropped(s)).toBe(5);
+  });
+
+  it("选完选项那条路（resolveEvent）同样记账", () => {
+    const s = firstPending(3);
+    expect(s).not.toBeNull();
+    if (!s || !s.events.pending) return;
+    s.events.log = Array.from({ length: 22 }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    expect(resolveEvent(s, 0)).not.toBeNull();
+    expect(s.events.log).toHaveLength(20);
+    expect(eventLogDropped(s)).toBe(3);
   });
 });

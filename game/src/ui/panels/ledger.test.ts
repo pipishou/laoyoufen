@@ -241,3 +241,53 @@ describe("P998 · 重载后提示一次（展开态不进存档，所以要有�
     expect(before).not.toContain("reloadHint");
   });
 });
+
+/**
+ * 批 MB28′（解 P1005）：展开也只画 20 条，更早的被 sim 裁掉了 —— 段尾要写清丢了多少条。
+ *
+ * 数字只来自 sim 的记账（`eventLogDropped`），界面不估算；一条没丢就整行不出现。
+ */
+describe("P1005 · 段尾写「更早的 N 条没记」（批 MB28′）", () => {
+  const withDropped = (rows: number, dropped: number) => {
+    const s = fresh();
+    s.events.log = Array.from({ length: rows }, (_, i) => ({ day: i, title: `事${i}`, result: `结果${i}` }));
+    (s.events as typeof s.events & { logDropped?: number }).logDropped = dropped;
+    return s;
+  };
+
+  it("一条没丢：整行不出现（哪怕日志本身有 7 条）", () => {
+    resetLedgerReloadHint();
+    const html = ledgerHtml(withDropped(7, 0));
+    expect(html).not.toContain("data-evlog-dropped");
+    expect(html).not.toContain("更早的");
+  });
+
+  it("丢了 3 条：收起态段尾写「更早的 3 条没记」，排在提示行下面", () => {
+    resetLedgerReloadHint();
+    const html = ledgerHtml(withDropped(20, 3));
+    expect(html).toContain("更早的 3 条没记");
+    expect(html).toContain("data-evlog-dropped");
+    const moreAt = html.indexOf("data-evlog-more");
+    const dropAt = html.indexOf("data-evlog-dropped");
+    expect(moreAt).toBeGreaterThan(-1);
+    expect(dropAt).toBeGreaterThan(moreAt);
+  });
+
+  it("展开态也有这一行，且它不带 data-act（点了不会收放）", () => {
+    resetLedgerReloadHint();
+    toggleLedgerMore();
+    const html = ledgerHtml(withDropped(20, 3));
+    expect(html).toContain("更早的 3 条没记");
+    const tag = html.match(/<div[^>]*data-evlog-dropped[^>]*>/)?.[0] ?? "";
+    expect(tag).not.toBe("");
+    expect(tag).not.toContain("data-act");
+    expect(tag).not.toContain("data-evlog-more");
+  });
+
+  it("渲染不写存档：state 一个字节没变", () => {
+    const s = withDropped(20, 3);
+    const before = JSON.stringify(s);
+    ledgerHtml(s);
+    expect(JSON.stringify(s)).toBe(before);
+  });
+});
