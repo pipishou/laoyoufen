@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "a_sim_drops": true,
+    "b_export": true,
+    "f_tests": true,
+    "h_econ": true,
+    "i_scope": true,
+    "c_word": true,
+    "e_collapsed_also": true,
+    "c2_number_from_sim": true,
+    "d_zero_hidden": true,
+    "c_narrow_375": true,
+    "g1_sim_revert_red": true,
+    "g2_ui_removed_red": true,
+    "g3_restore_green": true
+  },
+  "detail": {
+    "a_sim_drops": "三处裁断都走 trimEventLog=True · 无裸裁断=True · 累加=True",
+    "b_export": "出口=True · 账本引用=True · 段尾文案=True",
+    "f_tests": "Tests  42 passed (42)",
+    "h_econ": "四常量原值：patienceScale: 1.5=True；queueMax: 12=True；MARKET_CAP = 0.35=True；MARKET_CHANCE = 0.34=True",
+    "i_scope": "判 15 个路径（原 15）· 越界：无 · 该动没动：无",
+    "c_word": "sim 记账 dropped=3 · 日志 20 条 · 段尾「更早的 3 条没记」",
+    "e_collapsed_also": "展开态段尾「更早的 3 条没记」· 不在滚动格=True · 在提示行下面=True",
+    "c2_number_from_sim": "sim 记账 dropped=5 · 段尾「更早的 5 条没记」",
+    "d_zero_hidden": "dropped=0 · 字段=None · 该行标签「」",
+    "c_narrow_375": "段尾「更早的 3 条没记」· elementFromPoint 命中自身=True · 横向溢出=False",
+    "g1_sim_revert_red": "注回旧写法：单测 rc=1（Tests  5 failed | 16 passed (21)）· sim dropped=0 · 段尾「」",
+    "g2_ui_removed_red": "账本去掉那一行：sim dropped=3 · 段尾「」",
+    "g3_restore_green": "还原后：sha 一致=True · 单测 Tests  42 passed (42) · 段尾「更早的 3 条没记」"
+  }
+}
