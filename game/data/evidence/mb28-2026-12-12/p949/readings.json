@@ -1,0 +1,41 @@
+{
+  "url": "http://localhost:4246/",
+  "tag": "p949",
+  "at": "2026-12-12 14:25:05",
+  "viewport": {
+    "width": 393,
+    "height": 844
+  },
+  "rows": [
+    {
+      "key": "dock_no_cover",
+      "ok": true,
+      "detail": "底栏 未挂（本档不启用） · 三枚按钮 3 枚 · 交叠 0.0 px² · 命中自身 True"
+    },
+    {
+      "key": "dock_present_readout",
+      "ok": true,
+      "detail": "393×844 上 #phone-dock 不存在（P962 之后底栏只在 strip 档出现，竖屏大屏走页签栏）"
+    },
+    {
+      "key": "vh_vs_visual",
+      "ok": true,
+      "detail": "innerHeight 844 · visualViewport 844 · 差 0.0 px（>1 就会被地址栏切）"
+    },
+    {
+      "key": "reload_restores",
+      "ok": true,
+      "detail": "重载前 open → 重载后 open（自动存档要把它接回来）"
+    },
+    {
+      "key": "ledger_expand_sticks",
+      "ok": true,
+      "detail": "注入日志 7 条 · 行数 5 → 7 · 展开键「收起（只留最近 5 条）」· 段尾「更早的 3 条没记」· 滚到 116（可滚 116）→ scrollTop 116（不弹回=True）"
+    },
+    {
+      "key": "no_pageerror",
+      "ok": true,
+      "detail": "pageerror 0 条"
+    }
+  ]
+}
