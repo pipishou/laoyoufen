@@ -1,79 +1,57 @@
-# 副窗2 任务书 · 批 MB30′ · 丢条记日期 + 老档迁移（P1015 / P1016）
+# 任务书 · W2 副窗 · 批 MB33′（P1033 月结可见 + 只结一次）
 
-> 你是**开发副窗2（W2）**。工作树 `.agents\worktrees\fork52`，分支 `batch/mb30-archivemig`，dev 端口 **4249**。
-> 本批编制：主窗 1 + 副窗 3（W1 fork51 + **你** + W3 fork53），备用树 fork54/fork55 不绑。
-> **本窗只做这两条**（同族：存档结构与迁移），别的缺口写进回报，不自己动手。
+> **状态：锁定（DO NOT START）**。本文件由 W0 主窗预先落盘，等 **MB31′ 合并进 main** 之后才派活。
+> 若你收到派活消息才发现本文件，**以派活消息里的「开工」二字为准**；没看到就只读不动手。
+> 编号：第五十一批 **MB33′** ｜ 形态：存量演进 ｜ 阶段：③开发 → ④测试
+> 技术方案（先读）：`.junshi/solution-P1033-月结可见与只结一次.md`
 
-## 一、开工三读（读完再动手，读完回报三行）
+---
 
-1. `AGENTS.md` —— 重点：第三节「数值纪律」、第六节「这台机器的坑」
-2. `docs/00. 顶层…`（8 KB 索引）+ `docs/71. 档案：未解缺口与归属.md`
-3. `.junshi/ledger.md` 最后三行；另外**必读** `docs/账本丢了多少MB28′-2026-12-12.md`（上一批谁做的 P1005、读数什么样）
-
-## 二、缺口原文与判据（ACCEPTANCE §五，逐字）
-
-- **P1015** 只记「丢了几条」，不记「哪天丢的」｜**判据**：段尾能说日期｜备注「要动存档结构」
-- **P1016** 老存档读回来永远说「没丢过」｜**判据**：老档也能显示丢条｜备注「需要版本迁移，单独立项」
-
-这两条都是**存档结构**问题：一条要把「丢了几条」升级成「哪天丢的」，另一条要让**老档**在迁移后仍能给出诚实说法。判据要能自己跑一遍旧实现（反事实验证）。
-
-## 三、现场锚点（开工前先核）
-
-- `game/src/sim/events.ts`：`export const EVENT_LOG_LIMIT = 20;` 在 `:41`；裁断三处已统一走 `trimEventLog(state, log)`（批 MB28′ 副窗2 做的）；`eventLogDropped(state)` 是公开出口。
-- `game/src/sim/state.ts`：`EventRuntime` 有可选 `logDropped?: number`（主窗批 MB28′ 补的类型，「老档按 0 算」）。
-- `game/src/sim/save.ts`：**清洗块在 `parsed.events.queue = eventQueueOf(...)` 之后**（`const dropped = Math.max(0, Math.floor(Number(parsed.events.logDropped) || 0)); if (dropped > 0) … else delete parsed.events.logDropped;`）——**0 时不留键**，否则老测试「事件进度随存档往返」的深等断言会红（主窗踩过）。
-- `game/src/ui/panels/ledger.ts`：段尾 `droppedLine` 现在印 `<div class="sechint" data-evlog-dropped>更早的 N 条没记</div>`；`LEDGER_LOG_LIMIT = 20`、`LEDGER_COLLAPSED = 5`。
-- `game/src/ui/panels.ts` 账本缓存键末尾已有 `|${s.events?.logDropped ?? 0}` —— **你加了字段就必须同步这里**（缓存键漏字段是这个项目踩过 13 次的坑）。
-
-## 四、怎么做（建议路径，可调整但要写理由）
-
-1. **P1015**：把「丢了 N 条」升级成「丢了 N 条（首次 第 X 天 · 最近 第 Y 天）」。落法建议：`EventRuntime` 增 `logDroppedFirstDay?: number` / `logDroppedLastDay?: number`（或一个 `{n, first, last}`，你自己定，但**要能解释为什么**），`trimEventLog` 里维护，`save.ts` 白名单同步、脏值清洗（负数/非数/大于当前日 ⇒ 丢弃该字段而不是写脏）。文案仍走 `dayParts()`/`dayIndex()`，**不许自己再写一套日期反算**（P985 的口径）。
-2. **P1016**：给存档加**版本号**（若已有 `version` 就沿用，没有就加最小字段 `saveVersion`），老档（无该字段）读回时：① 不假装「没丢过」，② 若 `log.length === EVENT_LOG_LIMIT` 且无从判断 ⇒ 显示「这份存档更早，丢了多少条没记」，③ 迁移只做加法，**不许改写老档已有字段的值**。判据：拿一份**真老档**（本仓 `game/data/evidence/` 里若有旧存档样本就用它；没有就用测试夹具，并在回报里说明夹具怎么造）读回来，界面给的是上面 ② 的说法，而不是「没丢过」。
-3. 两件都要有单测；`mb30b_probe.py` 要能真界面读段尾文案，并含**反事实**：注回旧实现（只印条数 / 老档不吭声）⇒ 红。
-
-## 五、文件所有权（**只许改这些**，越界探针会红）
-
-- `game/src/sim/events.ts`、`game/src/sim/events.test.ts`
-- `game/src/sim/save.ts`、`game/src/sim/save.test.ts`、`game/src/sim/state.ts`（本批已划给你）
-- 新建：`game/tools/mb30b.test.ts`、`tools/gate/mb30b_probe.py`
-- 证据：`game/data/evidence/mb30-2026-12-12/`（文件名带 `w2-` 前缀）
-- **不许动**：`game/src/ui/**`（含 `panels/ledger.ts` —— 文案改动请**回报给主窗**，由主窗决定由谁落）、`game/src/data/**`、`game/src/main.ts`、`docs/ACCEPTANCE.md`、`.junshi/ledger.md`
-
-## 六、硬约束
-
-1. **本任务在当前会话内完成**；需要并行时回报请求，由主窗统一开窗，**不得自行 `session_create`**。
-2. 不 commit / push / build / `eye_gate` / `ai_gate` / `playthrough_gate` / `framediff_probe` / 部署 / 替身。改动留工作树，主窗代提交。
-3. **四种子逐位不变**是硬判据：121 817 / 157 120 / 152 490 / 119 529（现金 627 154 / 532 921 / 502 530 / 514 468）。你只动存档与记账，动了经济就是错。
-4. dev 只用 4249；4346 只读。
-5. 老档兼容是**只加不改**：清洗只做减法（丢掉脏值），不许改已有字段语义。
-
-## 七、必跑命令
+## 0 开工三件（先跑，再动手）
 
 ```powershell
-cd .agents\worktrees\fork52\game
-npx tsc --noEmit
-npx vitest run src/sim/events.test.ts src/sim/save.test.ts tools/mb30b.test.ts --no-file-parallelism
-npx vite --port 4249 --strictPort --host 127.0.0.1
-cd ..; python -X utf8 tools\gate\mb30b_probe.py --url http://localhost:4249/
+cd D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52
+pwd; git worktree list; git status -sb; git log --oneline -3
 ```
 
-## 八、坑表（都真踩过）
+- 你的工作树是 **`.agents\worktrees\fork52`**，分支 **`batch/mb33-monthsave`**，dev 端口 **4249**，起点 `main@<MB31′ 合并后>`；旧树（batch/mb30-archivemig）已回收，勿引用。
+- 树脏或 `pwd` 指不到就停下回报。只写本树；不碰 fork51/53/54/55、main、`.junshi/ledger.md`、`docs/ACCEPTANCE.md`。
 
-- **清洗块 0 值必须 `delete`**，否则老测试深等断言红（主窗批 MB28′ 实测红 1 例）。
-- 面板按页签缓存 HTML ⇒ 改完状态要切走再切回才重画；探针读数前先切页签（`mb28b_probe` 里已有范式）。
-- `npx vite preview` 只听 IPv6；dev 才用 `--host 127.0.0.1`。
-- 探针读 JSON 落盘时注意 UTF-8（`ensure_ascii=False`），否则中文乱码。
+## 1 这一批要什么（一句话）
 
-## 九、收工回报（九格，缺格算没做完）+ 新缺口号段
+**玩家把一个月玩完时，打烊单上要有一行告诉他人这个月结了什么；而且不管重载几次，这个月只结一次。**
 
-1. 这批做了什么（P1015/P1016 逐条）
-2. 一句话是什么
-3. 数字怎么动的（条数/日期读数、老档迁移前后）
-4. 探针多少（`mb30b_probe` N/N 全 true + 反事实读数）
-5. 还剩什么 + 下一步建议
-6. 改了哪些文件（`git status --porcelain` 逐条）
-7. `tsc` / 单测读数
-8. 老档夹具怎么造的（说清真伪，别让主窗猜）
-9. 机检两行：`session_discipline_probe.mjs --days 0` 与 `plugin_doctor.mjs` 的数字
+## 2 范围（严格照技术方案 A 执行，别自己加东西）
 
-**新缺口号段：P1024 – P1026**。
+| 面 | 文件 | 只做这些 |
+| --- | --- | --- |
+| 月结守卫 | `game/src/sim/ledger.ts` `closeMonth` 开头 | `if (state.lastSettledMonth === state.month) return;` 并在结算成功后 `state.lastSettledMonth = state.month` |
+| 字段 | `game/src/sim/state.ts`（`GameState`） | 新增 `lastSettledMonth: number`，默认 `-1`；**老档读到缺失值必须是 `-1`** |
+| 可见 | `state.ts` `recordDay` 或打烊单渲染处（取现成小字槽） | 加一行「本月结算：营收 ¥X · 支出 ¥Y · 净利 ¥Z」，数据**只读**刚推入的 `MonthRecord` |
+| 单测 | `game/src/sim/*.test.ts` | 三条：正常月结、回档重放不重结、跨年同帧（月结行 + 年结单都在） |
+| 探针 | **新建** `tools/gate/mb33_probe.py` | 全 true 才算过（第 30/60/90 天 + 回档 + 跨年） |
+
+## 3 验收
+
+| # | 判据 | 怎么算过 |
+| --- | --- | --- |
+| M1 | 第 30 天打烊单有「本月结算」一行，净利 = 现金变化 | 探针读文本 + 前后现金差相等 |
+| M2 | 第 60 / 90 天同样成立 | 同上，跑到 60 / 90 |
+| M3 | **回档不重结** | 第 30 天 `closing` 态存档 → 重载 → 现金与 `months.length` 都不变；`months` 里 `month` 号不重复 |
+| M4 | 跨年第 12 月：月结行与年结单同时成立 | 跑到第 360 天 |
+| M5 | **四种子逐位不变** | 121 817 / 157 120 / 152 490 / 119 529；现金 627 154 / 532 921 / 502 530 / 514 468 |
+| M6 | 老档能跑 | 导入 MB31′ 导出的旧存档（无该字段）不报错，按 `-1` 处理 |
+
+## 4 not_doing
+
+- 不做月结弹窗、不改 HUD 屏幕栈、不加按钮（方案 B 已否）；
+- 不改租/工资/分店/维护任何数值，不动 `data/`；
+- 不与 MB32′ 抢升 `SAVE_VERSION`：**本批只加一个带默认值的字段，不升版本号**（版本号留给 MB32′ 一次升）；
+- 不 `commit` / 不 `push` / 不 `build` / 不 `eye`/`ai`/`playthrough`/`framediff`/`deploy` / 不跑替身（M5 的替身由主窗合并后跑）；
+- 不 `session_create`、不给自己派活。
+
+## 5 回执（五段）
+
+①这批做了什么 ②一句话是什么 ③数字怎么动（M1–M6 读数，四种子若没跑就写「未跑，主窗执行」）④探针多少 ⑤还剩什么+下一步，并**必须写一条「我自己不放心哪条读数」**。
+
+回信：`session_reply` → 主窗原生别名（派活消息里给了，用前 `session_list` 现查）。
