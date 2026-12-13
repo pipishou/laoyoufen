@@ -32,6 +32,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 import probe_watchdog  # noqa: E402
 if __name__ == "__main__":
     probe_watchdog.arm("mb28c")
+import probe_tree as _T                    # noqa: E402  建树断言（P1069 ② · 批 MB34c）
 
 WINDOW = "W3"
 OWN = (
@@ -275,6 +276,8 @@ def main():
         pg = b.new_page(viewport={"width": 375, "height": 667})
         pg.goto(args.url, wait_until="load")
         _C.boot(pg)
+        v, why = _T.check_tree(pg)
+        ok("z_tree_assert", v, why)
         readings = runtime_checks(pg)
         b.close()
 

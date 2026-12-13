@@ -32,6 +32,7 @@ sys.path.insert(0, HERE)
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 import probe_watchdog  # noqa: E402
+import probe_tree as _T                     # noqa: E402  建树断言（P1069 ② · 批 MB34c）
 
 if __name__ == "__main__":
     probe_watchdog.arm("mb34")
@@ -238,6 +239,8 @@ def runtime_checks(p, url):
        ("画布 CSS %sx%s（4:3）、内部 %sx%s、image-rendering=%s、舞台 %s %s×%s"
         % (info["w"], info["h"], info["sw"], info["sh"], info["ir"],
            info["stage"], info["stageW"], info["stageH"])) if info else "拿不到 canvas")
+    v, why = _T.check_tree(pg)
+    ok("z_tree_assert", v, why)
 
     # 色值前后对照：before 取「起点提交的 :root」，after 取页面实测
     art = art_palette()
