@@ -1,22 +1,22 @@
 {
-  "passed": 18,
-  "total": 18,
+  "passed": 17,
+  "total": 17,
   "failed": [],
   "detail": {
     "cold": {
       "rc": 0,
-      "secs": 2.15,
+      "secs": 0.76,
       "files": 1,
       "passed": 13
     },
     "warm": {
       "rc": 0,
-      "secs": 0.8,
+      "secs": 0.61,
       "rewrote": []
     },
     "suite": {
       "rc": 0,
-      "secs": 2.25,
+      "secs": 1.69,
       "tests": 31,
       "files": 3
     },

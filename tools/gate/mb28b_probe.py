@@ -434,7 +434,10 @@ def scope_checks(commit=None):
     scoped = [p for p in paths if not p.startswith(NOISE)]
     # 批 MB32′ 起：证据 / 探针 / 文档三个目录是各批的公共产物，跨批运行时它们必然出现在
     # 工作树里，不该算「越界」。这里只看**代码面**（game/src、game/tools）。
-    ARTIFACT = ("game/data/evidence/", "tools/gate/", "docs/", "game/tools/", "game/data/")
+    # 批 MB35′ 收口补：`runs/`（各批验收三件套）与 `deploy/`（部署脚本）也是公共产物，
+    # 跨批复跑时它们必然出现在工作树里（踩过：i_scope 把 runs/mb34 判成越界，记 P1067）。
+    ARTIFACT = ("game/data/evidence/", "tools/gate/", "docs/", "game/tools/", "game/data/",
+                "runs/", "deploy/")
     code = [p for p in scoped if not p.startswith(ARTIFACT)]
     extra = [p for p in code if not any(p == a or p.startswith(a) for a in ALLOWED)]
     must = [EV, EVT, LED, LEDT]

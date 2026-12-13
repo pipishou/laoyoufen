@@ -86,11 +86,11 @@
    "size_mismatch": false,
    "now": [
     1048,
-    21326
+    21523
    ],
    "baseline": [
     1048,
-    21326
+    21523
    ],
    "outside": 0,
    "total": 0,
@@ -411,7 +411,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18252|49719|1368|440204|667",
+    "sig": "18252|49719|1368|442222|667",
     "selector": "[data-signature]"
    },
    {
@@ -421,7 +421,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18252|4660|1368|493308|667",
+    "sig": "18252|4660|1368|495326|667",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -531,7 +531,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "104768|2132593|19616|9140|900",
+    "sig": "104768|2152280|19616|9140|900",
     "selector": ".pane[data-pane='shop']"
    },
    {
@@ -571,7 +571,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "71955|41837|19616|327776|900",
+    "sig": "71955|41837|19616|334104|900",
     "selector": "[data-signature]"
    },
    {
@@ -581,7 +581,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "71955|5625|19616|374183|900",
+    "sig": "71955|5625|19616|381214|900",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -591,7 +591,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "29063|5508|94149|21972|900",
+    "sig": "29063|5508|94149|22675|900",
     "selector": ".scorebig"
    }
   ],
@@ -601,12 +601,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-BvGtHGRR.js",
-  "sha256": "caecdb41807f5d8d43fd2ef0bb4c0eec8a5791b354a5101604f37021d66061f2",
-  "bytes": 1859012,
-  "built_at": "2026-12-13T12:39:26",
+  "asset": "assets/index-CMWYRJjx.js",
+  "sha256": "65978ccb528da6ce1f867490e6f33879b99dbed2e418ace53e016430655f251e",
+  "bytes": 1861642,
+  "built_at": "2026-12-13T19:28:13",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "9080d943",
+  "head": "91f3e008",
   "derived": true
  },
  "states_redness": {

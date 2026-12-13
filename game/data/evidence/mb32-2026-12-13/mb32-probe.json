@@ -30,9 +30,9 @@
   },
   "detail": {
     "s_one_entry": "state.ts 里 closeMonth 调用 2 处、全在 settleMonthOnce 内（直接调 0 处）；endDay 只调 settleMonthOnce",
-    "s_abs_anchor": "endDay 用「绝对日 > 月边界」；`state.day > DAYS_PER_MONTH` 已消失（第 1217 行是月边界函数）",
+    "s_abs_anchor": "endDay 用「绝对日 > 月边界」；`state.day > DAYS_PER_MONTH` 已消失（第 1231 行是月边界函数）",
     "s_marker_field": "GameState.settledThroughDay + 新局置 0 + SAVE_VERSION=38 + 四个出口齐",
-    "s_idempotent_gate": "幂等闸在第 1230 行、closeMonth 调用在第 1231 行（闸必须在前）",
+    "s_idempotent_gate": "幂等闸在第 1244 行、closeMonth 调用在第 1245 行（闸必须在前）",
     "s_return_net": "ledger.closeMonth 返回 `state.cash - before`；hud 直接念 `rep.settleNet`（不自己重加）",
     "s_resume_wiring": "main.ts 读档后立刻 resumeSettle（第 149 行，loadOrCreate 在第 141 行）；提示期间 onMinute 直接 return；save.ts 老档落 -1",
     "c_gate_before_close": "C23 摘掉幂等闸 ⇒ 本项与 p_thrice_once 必红（证据 `D:/项目/REA/REA/重构/老友粉店/game/data/evidence/mb32-2026-12-13/ablate-idempotent.json`）",
@@ -54,7 +54,7 @@
     "p_reload_marker_kept": "标记 1080 往返保住；存档版本 38",
     "p_old_first_load_frozen": "v37 老档 → 现金 1200000 分（应 1200000）、月账 0、提示 None、标记落 180、版本 38",
     "p_notice_resume": "落后档（第 3 月第 9 天、标记 0）→ 补结 -460000 分、提示 through=60、现金 1540000 分、条子可见=True",
-    "p_notice_ack_resumes": "门已开（phase=open）但提示挂着时钟不走（分钟 0 → 0）；点「知道了」后提示清空、分钟走到 19｜按钮 cls=pill live disabled=True 共1个 [pill live]｜dayReport=0 点迹=None",
+    "p_notice_ack_resumes": "门已开（phase=open）但提示挂着时钟不走（分钟 0 → 0）；点「知道了」后提示清空、分钟走到 18｜按钮 cls=pill live disabled=True 共1个 [pill live]｜dayReport=0 点迹=None",
     "p_no_pageerror": "pageerror 0 条"
   }
 }
