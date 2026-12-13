@@ -69,6 +69,23 @@ export interface RecipeCtx {
 export function recipeHtml(): string {
   return `
         <section class="pane" data-pane="recipe">
+          <!--
+            批 MB35b（P1057）：三拍做粉这一块折在配方页签顶部，默认收起。
+            独立页签会把面板页签条从 7 枚挤到 8 枚、底栏从 6 枚挤到 7 枚，
+            实测 375×667 下底栏每枚从 58.6×44 掉到 38.5×44（<44 地板）。
+            data-beat-* 选择器与独立页签时完全一致，探针与单测不用改选择器。
+          -->
+          <button type="button" class="beatopen" data-beat-open>
+            <span class="beatopentt">做这一锅</span>
+            <span class="beatopenhint">煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃</span>
+          </button>
+          <details class="beatfold" data-beatfold>
+            <summary class="beatfoldhd">
+              <span class="beatfoldtt">三拍做粉 · 煸 / 炒 / 汤</span>
+              <span class="beatfoldhint">点开填三段读数</span>
+            </summary>
+            <div data-body="beat"></div>
+          </details>
           <div class="rgrid">
             <div class="rcol">
               <div class="sechd">${icon("bowl")}菜单 · 今天卖几款<span class="sechint" data-menusum></span></div>

@@ -22,6 +22,8 @@ import { recipeHtml, renderRecipe, type RecipeCtx } from "./panels/recipe";
 import { shopHtml } from "./panels/shop";
 import { staffHtml } from "./panels/staff";
 import { type PanelActions, type PanelTab, type Panels } from "./panels/types";
+import { beatHtml, beatPaneKey } from "./panels/beat";
+import { type BeatId } from "../data/beat";
 
 const TAB_TITLE: Record<PanelTab, string> = {
   recipe: "配方研发 · 汤 / 粉 / 浇头",
@@ -137,6 +139,12 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
   let current: PanelTab = "recipe";
   let lastReportYear = -1;
   const keys: Partial<Record<PanelTab, string>> = {};
+  /**
+   * 批 MB35b（P1057）：三拍块住在配方页签里（不是独立页签，见 `.junshi` 的
+   * 页签地板实测 —— 第八枚页签会把底栏压到 38.5×44），所以它不在 `keys`
+   * 这张按 `PanelTab` 索引的表里，单独一个键。
+   */
+  let beatKey = "";
   /** 最近一次 render 的入参：切页签时要拿它就地重绘（见 show 里的注释） */
   let lastState: GameState | null = null;
   let lastScore: RecipeScore | null = null;
@@ -255,6 +263,30 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       show(tabBtn.dataset.tab2 as PanelTab);
       return;
     }
+    // 配方页顶部那颗「做这一锅」：点它 = 展开三拍那段并滚过去。
+    // 不直接给按钮派活，是因为三段读数（煸 / 炒 / 汤）本来就是同一块 DOM，
+    // 收着的时候不该占屏（配方页已经有三十七枚浇头 chip）。
+    if (t.closest("[data-beat-open]")) {
+      const fold = wrap.querySelector<HTMLDetailsElement>("[data-beatfold]");
+      if (fold) {
+        fold.open = true;
+        if (lastState) renderBeatBlock(lastState);
+        fold.scrollIntoView({ block: "start" });
+        // 收起-展开这一步不触发 render，滑块焦点留在入口键上没必要 —— 交给 details 自己
+        const first = fold.querySelector<HTMLElement>("[data-beat-step]");
+        first?.focus();
+      }
+      return;
+    }
+    // 批 MB35b（P1057）：三拍那三个键读**滑块当刻**的值 —— 重画会重写 innerHTML，
+    // 走 `data-id` 只能带上重画那一刻的读数，滑块拖了就白拖。
+    const beatBtn = t.closest<HTMLElement>("[data-beat-step]");
+    if (beatBtn?.dataset.beatStep) {
+      const id = beatBtn.dataset.beatStep as BeatId;
+      const knob = wrap.querySelector<HTMLInputElement>(`[data-beat-input="${id}"]`);
+      actions.beatStep(id, Number(knob?.value ?? 0));
+      return;
+    }
     const act = t.closest<HTMLElement>("[data-act]");
     if (!act) return;
     dispatchClick(act.dataset.act ?? "", act.dataset.id ?? "", actions, {
@@ -270,6 +302,11 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     (ev) => {
       const det = ev.target as HTMLElement;
       if (!(det instanceof HTMLDetailsElement) || !det.open) return;
+      // 三拍那段是「第一次展开才填」的：面板渲染时它收着，body 是空的
+      if (det.hasAttribute("data-beatfold")) {
+        if (lastState) renderBeatBlock(lastState);
+        return;
+      }
       const id = det.getAttribute("data-manual") ?? "";
       if (id === "") return;
       if (!lastState || manualRead(lastState).includes(id)) return;
@@ -312,10 +349,26 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
    * 默认底（骨汤 + 酸笋）也印，只是淡一档 —— 不印的话，「默认底」与「没有打底」在界面上是同一个样子。
    */
 
+  /**
+   * 三拍块（P1057）。它挂在配方页签顶部 `<details data-beatfold>` 里，
+   * 所以不复用 `keys[current]` 那套按页签的缓存，自己守一个 `beatKey`：
+   * 读数、档位、今天做没做都在键里，少一样就停在旧读数（键漏字段的又一次）。
+   */
+  const renderBeatBlock = (s: GameState): void => {
+    const body = wrap.querySelector<HTMLElement>('[data-body="beat"]');
+    if (!body) return;
+    const key = beatPaneKey(s);
+    if (beatKey === key) return;
+    beatKey = key;
+    body.innerHTML = beatHtml(s);
+  };
+
   function renderPane(s: GameState, score: RecipeScore): void {
     // 配方页不是「整块 innerHTML 重写」，而是逐块就地更新（滑条要保住焦点与光标）
     if (current === "recipe") {
       renderRecipe(s, score, recipeCtx);
+      // 三拍块住在这一页里：收起态是空的，所以每次渲染都填上（收起时看不见，不费帧）
+      renderBeatBlock(s);
       return;
     }
 

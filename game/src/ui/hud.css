@@ -3656,3 +3656,163 @@ html[data-stage="portrait"] #right .frenzy .fzacts {
   gap: 4px;
   margin-top: 0;
 }
+
+/* ---------- 三拍做粉（批 MB35b / P1057） ----------
+   一段就是一拍：上面是条（窗口 = 黄、甜点 = 红、落点 = 墨钉），下面是读数、滑块、键。
+   条是「看得见」，键是「点得到」：键的宽高吃 --tap-floor（44 **屏幕**像素地板，
+   定义在 hud.responsive.css:29），小屏上它会自动放大成 120 舞台像素。
+   按下去要有动静：位移 1 舞台像素 + 阴影收两格 —— 帧缓冲逐点比对能看见（探针 c）。
+   为什么不用 transition：`:active` 要**当帧**生效，淡入淡出会让「按下」量不到。 */
+.beatsteps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 10px;
+  font-size: var(--t-1);
+}
+.bstep {
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+  color: var(--ink);
+}
+.bstep.done { background: var(--mustard); }
+.bstep.now { background: var(--red); color: var(--paper); }
+.barrow { color: var(--wood); }
+.beatrow {
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+  padding: 6px 8px;
+  margin: 0 0 8px;
+}
+.beatrow.now {
+  border-color: var(--red);
+  box-shadow: 3px 3px 0 rgba(178, 58, 42, 0.35);
+}
+.beatrowhd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--t-1);
+}
+.beatrowhd b { font-size: var(--t-0); letter-spacing: 1px; }
+.beatwin { color: var(--wood); }
+.beatsweet { color: var(--red); }
+.beatmeter {
+  position: relative;
+  height: 14px;
+  margin: 6px 0 4px;
+  background: var(--sand);
+  border: 2px solid var(--ink);
+}
+.beatmeter i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: block;
+}
+.beatmeter .bzone { background: rgba(214, 168, 60, 0.5); }
+.beatmeter .bcore { background: rgba(178, 58, 42, 0.5); }
+.beatmeter .bpin { width: 4px; margin-left: -2px; background: var(--ink); }
+.beatread { font-size: var(--t-1); min-height: 1.4em; }
+.beatctl {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+.beatrange {
+  flex: 1 1 50%;
+  min-width: 0;
+  height: var(--tap-floor, max(44px, var(--tap-min)));
+  accent-color: var(--brick);
+}
+.beatbtn {
+  font-family: inherit;
+  font-size: var(--t-0);
+  letter-spacing: 2px;
+  padding: 6px 14px;
+  border: 3px solid var(--ink);
+  background: var(--mustard);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-floor, max(44px, var(--tap-min)));
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+  transition: none;
+}
+.beatbtn.off {
+  background: var(--sand);
+  color: rgba(36, 28, 20, 0.45);
+  box-shadow: none;
+  cursor: default;
+}
+.beatbtn:not(.off):active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.beatline {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-left: 4px solid var(--red);
+  background: var(--paper);
+  font-size: var(--t-0);
+}
+
+/* 折在配方页签顶部的那一段（批 MB35b 第二版 / P1073 的量法结论）：
+   独立页签会把面板页签条挤到 8 枚、底栏挤到 7 枚；375×667 下底栏每枚
+   从 58.6×44 掉到 38.5×44，44 屏幕像素地板当场被破。所以改成「配方页顶部
+   一颗入口键 + 一条默认收起的 details」：收起态只占一行，展开才是三段读数。
+   入口键与 summary 同样吃 --tap-floor（44 屏幕像素地板，hud.responsive.css:29）。 */
+.beatopen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  text-align: left;
+  border: 3px solid var(--ink);
+  background: var(--mustard);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+  transition: none;
+}
+.beatopen:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.beatopentt { font-size: var(--t-0); letter-spacing: 2px; }
+.beatopenhint { font-size: var(--t-1); color: var(--wood); }
+.beatfold {
+  margin: 0 0 10px;
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+}
+.beatfoldhd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: var(--t-0);
+  cursor: pointer;
+  min-height: var(--tap-floor, max(44px, var(--tap-min)));
+  box-sizing: border-box;
+  border-bottom: 2px solid transparent;
+}
+.beatfold[open] .beatfoldhd { border-bottom-color: var(--ink); }
+.beatfoldtt { letter-spacing: 1px; }
+.beatfoldhint { font-size: var(--t-1); color: var(--wood); }
+.beatfold > div { padding: 8px; }
+.beatfold .beatsteps { margin-top: 0; }

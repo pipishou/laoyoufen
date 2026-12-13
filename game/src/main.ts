@@ -101,6 +101,10 @@ import { mountSetup, type SetupScreen } from "./ui/setup";
 import { mountArena, type ArenaUi } from "./ui/arena";
 import { COMMAND_BY_ID, COMMAND_KEY_MAP, arenaById } from "./data/arena";
 import { startArena } from "./sim/arena";
+// 批 MB35b（P1057）：三拍做粉 —— 界面上那三下走到头，才把这一锅落进状态
+import { settleBeat } from "./sim/beat";
+import { beatVerdictText, type BeatId } from "./data/beat";
+import { beatRunReset, beatRunStep } from "./ui/panels/beat";
 import { mountHud } from "./ui/hud";
 // 批 MB31′（解 P1034）：存档进出。界面只转发，校验与落库都在这一层
 import { applyImported, buildExportedText, checkImportText, downloadTextFile, exportFileName } from "./sim/save-io";
@@ -350,6 +354,26 @@ panels = mountPanels(hudRoot, {
     guide.notify("price");
     // 阿婆的笔记本（批次八）：价签动过就记一笔（涨跌都算，话里说的是怎么动）
     if (state.price !== before) noteTick(state, { priceChanged: true });
+    refresh();
+  },
+  /**
+   * 批 MB35b（P1057）：三拍那一下。
+   *
+   * 界面只递「哪一拍 + 滑块当刻的读数」，判档与扣分全在 `sim/beat.ts` / `data/beat.ts`；
+   * 走到 `done`（三下做完）才 `settleBeat` 落进状态 —— 半锅不写进存档的另一半在这里。
+   * `settleBeat` 是纯函数、返回新对象，而这里的 `state` 是 `const`，所以就地合并。
+   */
+  beatStep(id, value) {
+    const run = beatRunStep(id as BeatId, Number(value));
+    if (run.phase !== "done") {
+      playSfx("ui");
+      refresh();
+      return;
+    }
+    Object.assign(state, settleBeat(state, run));
+    beatRunReset();
+    hud.showToast(beatVerdictText(state.beat), "like");
+    playSfx("upgrade");
     refresh();
   },
   hire(uid) {

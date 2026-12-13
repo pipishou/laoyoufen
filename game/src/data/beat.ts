@@ -229,3 +229,15 @@ export function beatAllGood(beat: BeatResult | null | undefined): boolean {
   if (!beat) return false;
   return beat.blanch === 2 && beat.stir === 2 && beat.boil === 2;
 }
+
+/**
+ * 三拍合起来的一句人话（批 MB35b）：面板的结论行与出锅提示**共用这一处**。
+ *
+ * 界面那边只许调这个（或 `beatGradeText` / `beatLines`），不许在 `.ts` 里再写一套
+ * 「炒过了 xx 秒」的说法 —— 说法一分散，试玩报告与界面就会各说各的（P1058 的口径）。
+ */
+export function beatVerdictText(beat: BeatResult | null | undefined): string {
+  if (!beat) return "这一锅还没做：煸干水分 → 起锅 → 加汤，三下做完才出锅。";
+  const words = BEAT_ORDER.map((id) => beatGradeText(id, beat[id], beat.side?.[id] ?? 1)).join("，");
+  return `这一锅（第 ${beat.atDay} 天）：${words}。`;
+}
