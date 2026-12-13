@@ -125,7 +125,8 @@
   "beat30": {
     "stats": {
       "good": 7,
-      "miss": 15
+      "pass": 8,
+      "flunk": 15
     },
     "last": {
       "blanch": 0,
