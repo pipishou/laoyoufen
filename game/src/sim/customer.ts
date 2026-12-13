@@ -65,7 +65,7 @@ import {
   scoreDish,
 } from "./menu";
 import { priceTolerance } from "./score";
-import { TASTE_FACTOR_CAP } from "../data/score-table";
+import { CHANNEL_TASTE_CEIL, TASTE_FACTOR_CAP } from "../data/score-table";
 import {
   FRENZY_MIN_SAT,
   frenzyAura,
@@ -449,6 +449,22 @@ export function walletFloor(state: GameState, raw: number): number {
   return Math.max(raw, cheapestPrice(state));
 }
 
+/**
+ * 客人的购买力上限（批 MB37′ · P1078）：`预算 × 味道换来的容忍价`。
+ *
+ * 抽成函数有两个原因：
+ *  ① 六条「把味道当 0–100 读」的通道里，这条与比价护盾是最后两条；
+ *  ② 能被单测直接量 —— 味道 108 与 100 喂进来必须**逐位相同**（超出的 8 分是
+ *     配方分上的余量，不许在这里换购买力）。
+ *
+ * 注意 `priceTolerance` 自己已经有了味道夹（`TOLERANCE_TASTE_CAP`）；这里的
+ * `CHANNEL_TASTE_CEIL` 是**这道门自己的口径**，不是重复夹 —— 将来若有人改
+ * `priceTolerance` 的夹法，这条通道仍然按「味道 0–100」的常识算。
+ */
+export function walletAffordable(budget: number, taste: number): number {
+  return budget * priceTolerance(Math.min(CHANNEL_TASTE_CEIL, taste));
+}
+
 function arriveOne(state: GameState): void {
   const flow = state.flow;
   /**
@@ -578,7 +594,7 @@ export function satisfactionOf(
    * 味道 55 以下无溢价，味道 100 时容忍价 +25%。
    * 这样「把粉做好」才换得回涨价空间，而不是只有扩座一条路。
    */
-  const affordable = arch.budget * priceTolerance(score.total);
+  const affordable = walletAffordable(arch.budget, score.total);
   const priceFit = clamp(100 - Math.max(0, price - affordable) * 25, 0, 100) * 0.25;
   const waitPenalty = Math.max(0, waitedMinutes - lineLimit * 4) * 4;
   return clamp(taste + pref + priceFit + bonus - waitPenalty, 0, 100);
@@ -672,7 +688,8 @@ function settle(state: GameState, c: QueueCustomer): void {
    * 这里刻意**不扣份量加价**（P46）：点三两的人本来就饿，还会再加一份腐竹；
    * 把 +¥2 从 room 里扣掉，等于「多要一两粉就买不起加料了」，替身实测加购从 5.6% 掉到 0.7%。
    */
-  const wallet = arch ? arch.budget * priceTolerance(sc.total) * marketWalletMult(state) : bowlPrice;
+  // 批 MB37′（P1078）：加购的“钱包”也是同一条购买力通道，同样按 0–100 的味道算
+  const wallet = arch ? walletAffordable(arch.budget, sc.total) * marketWalletMult(state) : bowlPrice;
   const sidePick = arch ? pickSides(state, arch, sat, wallet - item.price) : { items: [], paid: 0, cost: 0, combo: null, satBonus: 0 };
   if (sidePick.items.length > 0) {
     sat = clamp(sat + sidePick.satBonus, 0, 100);

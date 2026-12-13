@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "w_wallet_cap": true,
+    "s_shield_cap": true,
+    "d_dims_identical": true,
+    "p_standin_reach": true,
+    "e_seeds_run": true,
+    "e_seeds_provable": true,
+    "g_discriminative": true,
+    "f_tree_assert": true,
+    "h_no_pageerror": true
+  },
+  "detail": {
+    "w_wallet_cap": "钱包两条：味道 108 / 130=passed / 夹的是「味道输入」=passed",
+    "s_shield_cap": "护盾两条：味道 108 不再多压住=passed / 整条街的比价乘数=passed",
+    "d_dims_identical": "d 组（主窗点名）：108 vs 100 门店分与四维逐位相同，只有 total 变 = passed",
+    "p_standin_reach": "替身摸到的最高味道 77（夹顶 100，距顶 23 分）· 读自 game\\data\\standin-mb37.txt",
+    "e_seeds_run": "实测四种子 [124013, 153095, 152470, 118831] vs 基线 [124013, 153095, 152470, 118831]（game\\data\\standin-mb37.txt）",
+    "e_seeds_provable": "推理版：替身最高味道 77 ≤ 100 ⇒ 两条夹子结构上摸不到；四种子 [124013, 153095, 152470, 118831]（与基线一致=True）",
+    "g_discriminative": "拆夹子后 味道 108 不再多=failed / 整条街的比价乘数=passed（应为红）；还原后全绿=True",
+    "f_tree_assert": "期望来源 git · 期望 batch/mb37-walletcap · 实到 batch/mb37-walletcap/c6730275 · 本树 HEAD c6730275",
+    "h_no_pageerror": "pageerror 0 条"
+  }
+}

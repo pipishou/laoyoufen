@@ -15,6 +15,7 @@
  */
 
 import { RIVAL_BY_ID, rivalsOfDistrict, type RivalDef } from "../data/rivals";
+import { CHANNEL_TASTE_CEIL } from "../data/score-table";
 import { currentDish, menuBestTaste } from "./menu";
 import type { GameState } from "./state";
 
@@ -52,7 +53,12 @@ function bestTasteOf(def: RivalDef): number {
  * 现实里也是，识食的老客宁愿走两条巷子，不会因为隔壁便宜两块就换。
  */
 export function shieldedBy(myTaste: number, rivalBestTaste: number): boolean {
-  return myTaste >= rivalBestTaste + TASTE_SHIELD;
+  // 批 MB37′（P1078）：味道先夹到 0–100 的量表再比。
+  // 不夹的话「味道 108」会比「味道 100」多压住一条街 —— 那 8 分是手艺/熟手的加成，
+  // 是**配方分**上的事；「识食的不看价牌」这条门槛写的是 0–100 的味道，
+  // 让人用 108 去跨过「领先 10 分」的门槛，等于拿分数余量白换客流。
+  const mine = Math.min(CHANNEL_TASTE_CEIL, myTaste);
+  return mine >= rivalBestTaste + TASTE_SHIELD;
 }
 
 /** 本区还在开着的同行，每家一行比价 */
