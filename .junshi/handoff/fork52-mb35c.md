@@ -38,9 +38,18 @@ export function beatOf(state: GameState): BeatResult | null {
 }
 ```
 
-1. 连带核两处旧语义断言：`game/tools/mb35b.test.ts` 里按 `state.beat ?? null` 断言的两条（`beatPenalty` 相关）要按新语义改，并在回执里写明「改了哪两条、为什么改」。
-2. **「跳过」要可数**：替身输出那行加 `beatSkip`（跳了几次），否则「替身到底跳了多少天」只能靠猜 —— 这张表也是 P1063/P1065 归因要用的。
-3. 新缺口 **P1077**（本批修，记进批文档与账本）：`beatOf` 不看 `atDay` ⇒ 跨天白扣灶位分钟。判据 = 「昨天做过、今天没做」时 `equipmentMinutes` 里三拍那一格为 0，且 `beatOf` 返回 `null`。
+1. **判据只留一个（W2 核实后定的口径，推翻主窗原先写的「改两条旧断言」）**：`beatOf()` 全仓只有 **1 个调用点**（`game/src/sim/equipment.ts:97`），所以**不存在**「昨天的锅今天仍算做过」这类旧断言可改（`mb35b.test.ts:197` 传字面量、`:146` 断言新档为 `undefined`、`mb35.test.ts:155/226/230` 分别测 null/脏数据/未来天数，都不碰 gating）。
+   但要**收敛「今天做过没有」到一个判据**：把下面 6 条绕过 `beatOf` 直接读 `state.beat` 的路全部改成读 `beatOf(state)`（各一行），否则会出现「耗时说没做、界面说做过」的自相矛盾：
+   - `game/src/ui/panels/beat.ts:172` `beatVerdictText(s.beat)`（第 4 天没做还显示「这一锅（第 3 天）」）
+   - `game/src/ui/panels/beat.ts:93` 调试签名 `s.beat.blanch…@${s.beat.atDay}`
+   - `game/src/main.ts:375` `hud.showToast(beatVerdictText(state.beat))`（重进游戏弹昨天那锅）
+   - `game/src/sim/dish.ts:76` `beat: state.beat ?? null` → `scoreRecipe()`
+   - `game/src/sim/state.ts:1340` / `:1353` `beat: state.beat ?? null`（bestTaste 两处）
+   - `game/src/sim/beat.ts:241` `beatPenalty()` = `beatDeltas(state.beat ?? null)`（`score.ts` 的唯一入口，是上面两条的根）
+   **`state.beat` 本身保留「最近一锅」的历史语义**，给日结单与存档用（日结单说的是「今天做的这锅」，读 `beatOf` 即可）。
+2. **新增两条断言（不是改两条）**：①`atDay === state.day` ⇒ `beatOf(state)!.atDay === state.day`；②`atDay !== state.day` ⇒ `beatOf(state) === null` 且 `stageMinutes(state).beat === 0`、`total` 比「今天做过」少 `beatMinutesPerBowl()`。
+3. **「跳过」要可数**：替身输出**同一行**末尾加 `beatSkip 0 次`（不新开行，免得下游解析改两处），否则「替身到底跳了多少天」只能靠猜 —— 这张表也是 P1063/P1065 归因要用的。
+4. 新缺口 **P1077**（本批修，记进批文档与账本）：`beatOf` 不看 `atDay` ⇒ 跨天白扣灶位分钟 + 6 处界面/评分各读各的。判据 = 「昨天做过、今天没做」时三拍那格为 0、`beatOf` 返回 `null`、界面与日结单都显示「还没做」。
 
 ---
 
