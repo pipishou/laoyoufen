@@ -88,6 +88,7 @@ export function shopHtml(s: GameState, branchPick: string): string {
      */
     // 换招牌（批 Y′）：开张时填过名字，之后就没地方改了 —— 这一行补上
     const nameBox = `<div class="shopname" data-shopname-box>
+      <span class="shopmark" aria-hidden="true">${icon("shop", "lg")}</span>
       <label title="开张之后也能改，两个字到十二个字"><span>招牌</span><input type="text" maxlength="12" data-rename-shop value="${escAttr(s.shopName)}"></label>
       <span class="tag2">换名字不改任何数，只是街坊改口</span>
     </div>`;

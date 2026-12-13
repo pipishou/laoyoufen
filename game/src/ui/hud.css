@@ -249,6 +249,21 @@ button.pill[disabled] {
   cursor: default;
 }
 
+/**
+ * 可点与纯展示的差别（批 MB36′ · P1058）
+ *
+ * 病：`.pill` 三态里只有 `prep` 能点（开门营业），`live` / `done` 只是指示牌，
+ * 但三种长得几乎一样，玩家分不清「这个能按」和「这个只是告诉你在营业」。
+ * 修法：**只给能点的按下反馈** —— 1px 位移 + 底差收窄（阴影从 3px 变 1px）。
+ * 用 `:not([disabled])` 而不是靠类名：`live` / `done` 都是 `disabled = true`，
+ * 这样以后再加「又能点又长得像指示」的态，也不会漏。
+ * 注意位移不放进 `pillbreathe` 那段（那段动的是 box-shadow，动画会盖住声明值）。
+ */
+button.pill:active:not([disabled]) {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+
 @keyframes pillbreathe {
   0%,
   100% {
@@ -2963,6 +2978,7 @@ html.prefs-big #hud .clock{font-size: var(--t-2)}
 .pane .prefhelp .prefrow{padding:3px 0}
 .pane .prefhelp .prefhint{font-size: var(--t-0);color:var(--wood)}
 .pane .shopname{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 6px}
+.pane .shopname .shopmark{display:flex;align-items:center;flex:0 0 auto}
 .pane .shopname label{display:flex;align-items:center;gap:3px;font-size: var(--t-0);color:var(--ink)}
 .pane .shopname input{font-family:inherit;font-size: var(--t-0);padding:2px 4px;width:118px;color:var(--ink);background:var(--cream);border:2px solid var(--sand)}
 .pane .shopname input:focus{outline:none;border-color:var(--red)}

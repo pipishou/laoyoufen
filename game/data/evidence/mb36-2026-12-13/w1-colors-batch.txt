@@ -1,0 +1,13 @@
+# 12 个界面变量 · 本批起点 1b151e97（before）vs 页面实测（after）
+--ink     before=#3b2b1d after=#3b2b1d
+--ink2    before=#4a3324 after=#4a3324
+--wood    before=#8a5a3b after=#8a5a3b
+--sand    before=#c3ad84 after=#c3ad84
+--cream   before=#f5e9cc after=#f5e9cc
+--paper2  before=#fff8e6 after=#fff8e6
+--paper   before=#fdf6e3 after=#fdf6e3
+--red     before=#d05b4f after=#d05b4f
+--orange  before=#f2a33c after=#f2a33c
+--green   before=#5fa34f after=#5fa34f
+--gold    before=#ffc845 after=#ffc845
+--blue    before=#3f8bc9 after=#3f8bc9
