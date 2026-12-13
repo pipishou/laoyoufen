@@ -21,7 +21,9 @@ import { buyCustom, customViews } from "./custom";
 import { openSignature, signatureViews } from "./signature";
 import { auditPlaytest, verdictLabel } from "./playtest";
 import { nextFloat } from "./rng";
-import { settleBeat, standinBeatPlan } from "./beat";
+import { judgeBeat, settleBeat, standinBeatPlan } from "./beat";
+import { beatDeltas, beatWorthDoing } from "../data/beat";
+import { capacityOf } from "./bottleneck";
 import { noodleKindOf, noodleViews, setNoodleKind, currentSeason } from "./noodles";
 import { setSoupBase, soupBaseOf, soupBaseViews } from "./soupbase";
 import { scoreOf } from "./dish";
@@ -271,6 +273,10 @@ function play(seed: number): GameState {
   // 其余地方都是就地改（`advanceMinute(s)` 那种），两种都能接住。
   let s = createInitialState("standin", seed);
   let lastMonth = 0;
+  /** 最后「决定了做不做三拍」的那一天（判重，见开门那段） */
+  let lastBeatDay = -1;
+  /** 跳过三拍的天数（P1073 ③：同一行末尾印出来，否则只能靠猜） */
+  let beatSkip = 0;
   let guard = 0;
   const log: string[] = [];
   let expands = 0;
@@ -325,10 +331,23 @@ let gears = 0;
       for (const m of s.staff.roster) {
         if (m.fatigue >= 70 && !m.resting) toggleRest(s, m.uid);
       }
-      // 三拍做粉（批 MB35′，B1）：替身**必须会用**，也**必须会犯错** ——
-      // 四种手轮着来（全到位 / 全及格 / 煸欠 / 煸过+炒焦），一天一锅。
-      // 同一分钟里重复进来时只在 day 变了才重做（`atDay` 挡住，不让计数虚涨）。
-      if (s.beat?.atDay !== s.day) s = settleBeat(s, standinBeatPlan(s.day));
+      // 三拍做粉（批 MB35′，B1；批 MB35c 的 P1063 / P1073① 改「先看灶位，再决定做不做」）：
+      //   手法仍是 `day%4` 的确定性轮换（全到位 / 全及格 / 煸欠 / 煸过+炒焦，A 档），
+      //   但**做不做**由边际收益定 ——
+      //     ① 灶位就是今天的卡点（`tight === "stove"`）：三拍那 1 分钟/碗在抢出碗，
+      //        只有「这一手能把味/面子抬上去」（`beatDeltas` 净和 > 0）才值得花；
+      //     ② 灶位不是卡点：分钟不要钱，照做（charm 还能攒满意度）。
+      // 跳过要记进 `beatSkip` 并印在种子那一行 —— 否则「替身跳了多少天」只能靠猜（P1073 ③）。
+      // 用本地的 `lastBeatDay` 而不是 `s.beat.atDay` 判重：跳过那天 `s.beat` 不会变，
+      // 拿它判重会让同一分钟反复进这块、`beatSkip` 虚涨。
+      if (lastBeatDay !== s.day) {
+        lastBeatDay = s.day;
+        const plan = standinBeatPlan(s.day);
+        const gain = beatDeltas(judgeBeat(plan, s.day));
+        const worth = beatWorthDoing(capacityOf(s).tight === "stove", gain);
+        if (worth) s = settleBeat(s, plan);
+        else beatSkip += 1;
+      }
     }
 
     if (s.months.length !== lastMonth) {
@@ -594,9 +613,10 @@ spendFavor(s);
   }
 
   const sc = scoreOf(s);
+  const bs = s.beatStats ?? { good: 0, pass: 0, flunk: 0 };
   console.log(
     `\n=== 种子 ${seed} · 味道 ${sc.total} · 粉 ${noodleKindOf(s)} · 期末现金 ¥${Math.round(s.cash).toLocaleString("zh-CN")}` +
-      ` · 扩建 ${expands} 次 · 雇人 ${hires} 人 · 买设备 ${equips} 次 · 置办 ${customs} 级 · 招牌 ${sigs} 块 · 家当 ${gears} 件 · 换底 ${baseSwitches} 次 · 袋装线 ${packsOpened} 次 · 搭配 ${activeCombos(s).length} 组 · 人情 ${favorsUsed} 次 · 转手 ${recipesSold} 款 · 赛事 ${tourneysPlayed} 场 · 成就 ${(s.trophies ?? []).length} 枚 ===`,
+      ` · 扩建 ${expands} 次 · 雇人 ${hires} 人 · 买设备 ${equips} 次 · 置办 ${customs} 级 · 招牌 ${sigs} 块 · 家当 ${gears} 件 · 换底 ${baseSwitches} 次 · 袋装线 ${packsOpened} 次 · 搭配 ${activeCombos(s).length} 组 · 人情 ${favorsUsed} 次 · 转手 ${recipesSold} 款 · 赛事 ${tourneysPlayed} 场 · 成就 ${(s.trophies ?? []).length} 枚 · 三拍跳 ${beatSkip} 天 · 三拍 good ${bs.good}/pass ${bs.pass}/flunk ${bs.flunk}（下锅 ${bs.good + bs.pass + bs.flunk} 天） ===`,
   );
   for (const line of log) console.log(line);
 

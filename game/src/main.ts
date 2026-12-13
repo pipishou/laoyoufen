@@ -102,7 +102,7 @@ import { mountArena, type ArenaUi } from "./ui/arena";
 import { COMMAND_BY_ID, COMMAND_KEY_MAP, arenaById } from "./data/arena";
 import { startArena } from "./sim/arena";
 // 批 MB35b（P1057）：三拍做粉 —— 界面上那三下走到头，才把这一锅落进状态
-import { settleBeat } from "./sim/beat";
+import { beatOf, settleBeat } from "./sim/beat";
 import { beatVerdictText, type BeatId } from "./data/beat";
 import { beatRunReset, beatRunStep } from "./ui/panels/beat";
 import { mountHud } from "./ui/hud";
@@ -372,7 +372,8 @@ panels = mountPanels(hudRoot, {
     }
     Object.assign(state, settleBeat(state, run));
     beatRunReset();
-    hud.showToast(beatVerdictText(state.beat), "like");
+    // 批 MB35c（P1077）：出锅这条提示也走 `beatOf` —— 重进游戏不该弹昨天那锅
+    hud.showToast(beatVerdictText(beatOf(state)), "like");
     playSfx("upgrade");
     refresh();
   },

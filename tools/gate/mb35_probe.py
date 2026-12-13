@@ -199,13 +199,19 @@ def runtime_checks(pg, url):
        "一锅 %s 碗 / 一轮 %s 分钟 / 合计 %s / 每碗 %s（接进 stageMinutes 属 MB35b·P1064）"
        % (ac["batch"], ac["minutes"], ac["total"], ac["perBowl"]))
 
-    # h 替身会用、也会犯错：30 天里 good 与 miss 都涨过 + 替身真的接了这条线（源码面）
+    # h 替身会用、也会犯错：30 天里三态都涨过 + 替身真的接了这条线（源码面）
+    #    批 MB35c（P1068）：计数从 good/miss 两格改三态 good/pass/flunk，
+    #    `miss` 这个键已经不存在（`stats.get("miss", 0)` 恒 0 会红）——
+    #    同一提交内改成「三数各自 > 0 且三数之和 == 30」（总批数写死探针循环的 30）。
     src = read("game/src/sim/standin.probe.ts")
     wired = "standinBeatPlan(s.day)" in src and "settleBeat(s," in src
     stats = r["beat30"]["stats"] or {}
-    ok("h_standin_uses_it", wired and stats.get("good", 0) > 0 and stats.get("miss", 0) > 0,
-       "源码接线=%s · 30 天 good=%s / miss=%s · 第 30 天 %s"
-       % (wired, stats.get("good"), stats.get("miss"), json.dumps(r["beat30"]["last"], ensure_ascii=False)))
+    three = (stats.get("good", 0), stats.get("pass", 0), stats.get("flunk", 0))
+    ok("h_standin_uses_it",
+       wired and all(v > 0 for v in three) and sum(three) == 30,
+       "源码接线=%s · 30 天 good=%s / pass=%s / flunk=%s（和 %s）· 第 30 天 %s"
+       % (wired, three[0], three[1], three[2], sum(three),
+          json.dumps(r["beat30"]["last"], ensure_ascii=False)))
 
     # i 脏档位：读回丢字段、不崩；正档位保留
     sv = r["save"]
