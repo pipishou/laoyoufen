@@ -2820,3 +2820,15 @@ GAP 四轮第四节 B 条只剩这一半。BB′ 让玩家能「花钱把坏事�
 - **新缺口**：P1073（耗时未咬）· P1074（dev 期 `define` 失效，用文本替换兜，正解虚拟模块）· P1075（引导卡 `hidden` 仍占 313×209 命中区）· P1076（探针写死本批期望）。**P1057 / P1064 转已解**。
 - **一句话**：今晚三批之后，「三拍」从替身账面上会做变成**玩家看得见、点得到、读得出一句人话**，并且「探针量的是哪棵树」从人工对账变成机检。
 
+### 行 242 · 2026-12-14 · 按压反馈 + 48 图标 + 三出口夹顶（MB36′）
+
+- **这批做了什么**：P1058 按压反馈只给能点的按钮（`button.pill:active:not([disabled])`：沉 1 px、底差 3→1 px；`live`/`done` 是 `disabled` 所以按住不动）· P1059 48×48 图标真正用起来（店铺页「招牌」前插 `span.shopmark`，客窗下量到 rect 48.0 / computed 48px / 缩放 1.000 三者一致）· **P1060 三出口夹顶**（`STORE_SCORE_CAP=100` / `TOLERANCE_TASTE_CAP=100` / `TASTE_FACTOR_CAP=1.3`，落在 `scoreRecipe` 的 `storeScore`、`menuStoreScore`、`priceTolerance`、`spawnChanceAt` 的 `tasteFactor` 四个出口；**`total` 仍能到 108**，玩家看得见手艺那 8 分）· P1061 四色逐色结论（`chili` 进 token 并指向 `--red`、`porkOffal` 只画顾客肤色、`concrete` 只画地面）· P1062 删 0 引用的 `sourSauce`（真源 16 → **15 色**）。
+- **一句话是什么**：**按得下去、看得见招牌；味道再高也不会从经济缝里多挤出钱，但手艺那 8 分照旧看得见。**
+- **顺手修的真 bug（第 14 次「键漏字段」）**：`scoreRecipe` 的 memo 键漏了 `lockedTotal`（师傅定方子）与 `perkTaste`（手艺点）—— 配方相同、只差定死火候的两款会命中同一条缓存（`menuStoreScore` 逐款循环时必撞），第二款拿到第一款的分；买了手艺点也回老分。两个都写进键。
+- **数字怎么动的**：四种子 **逐位不变** 124 013 / 153 095 / 152 470 / 118 831（现金 604 222 / 476 515 / 560 885 / 521 109）。四条夹子全在**出口**，替身味道顶只有 **78**，离夹顶差 22 分 ⇒ 一个都没碰到，逐位不变才是对的；动了数就说明夹到了经济层。
+- **探针多少**：**14 支 / 236 项全绿**（mb32 28 · mb30 21 · mb30b 15 · mb30c 18 · mb27 14 · mb27b 19 · mb27c 18 · mb28c 14 · mb35b 14 · mb34 11 · mb36 9 · mb28b 13 · mb28_old 12 · iphone_flow 30）。mb36 三条判别力自证：拆夹子 ⇒ `score-cap` ①③ failed；`LAOYOU_EXPECT_BRANCH=batch/not-this-one` ⇒ `f_tree_assert` 红并打印期望/实到/HEAD；`i_colors_unchanged` 的 `before` 取**本批起点提交**而不是 `HEAD`（mb34 那项在本批天然失效，不许静默变绿）。
+- **全门**：tsc 0 · **201 文件 1982 用例** · build×2 逐字节相同（`index-UXrwe2i9.js` 1 869 527 `8490E097…` / `index-DTAsN1n1.css` 90 926 `4D9DF620…` / build id `a52b89c249`）· 帧差首跑红 3 张（`shop/*`，新图标所致）→ 重存基准 → 24/24 · 眼门 stamp 212 真红 0 · AI 4/4 · 长跑 9/9（第 37 天，fps min 58，一句话 0.19 次/天）· copy/debug/audit/gen 全过。
+- **上线**：md5 `be67ac191456bb6c7998f3944a83753a`、440 块一次通、`site_gate` **28/28**、线上四文件 SHA256 与本地 dist **逐字节相同**（`index.html` `4FFFB3EA…` / `sw.js` `5957FD8A…` / `index-UXrwe2i9.js` `8490E097…` / `index-DTAsn1n1.css` `4D9DF620…`）。
+- **新缺口 P1078–P1083**：两条通道还没夹（钱包上限 / 比价护盾）· 按压只有一枚按钮 · 48 档只有一处 · 文档仍写 16 色 · `playthrough_gate` 短跑覆盖长跑证据 · build id 含 evidence（先跑证据再定包）。**一条必读前提**：替身味道顶 78，两条夹子的正确性全靠构造态单测，将来替身过 100 时 `e_seeds_unchanged` 变红是**对的**。
+- **还剩什么**：MB35c（三态计数 + 替身对三拍的反应，含 P1077 `beatOf` 缺 `atDay` 判断）令牌已就绪，等本批收口后解锁；MB35b 之后的三拍二批（一锅 6 碗独占产能 + 替身会看灶位）未排。
+

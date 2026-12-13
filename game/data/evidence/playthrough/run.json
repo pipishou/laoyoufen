@@ -27,7 +27,7 @@
  "fps": {
   "min": 58.0,
   "avg": 60.0,
-  "n": 2526
+  "n": 2528
  },
  "heap": {
   "samples": [
@@ -94,15 +94,15 @@
  "off_api": [],
  "actions": {
   "open": 37,
-  "wait": 2443,
+  "wait": 2445,
   "next-day": 36,
   "event": 10
  },
  "line_calls": 7,
  "line_per_day": 0.19,
  "hud": {
-  "cash": "¥40,454",
-  "date": "第 1 年 · 2 月 · 7 日11:52",
+  "cash": "¥40,408",
+  "date": "第 1 年 · 2 月 · 7 日12:12",
   "canvas": true
  }
 }
