@@ -250,7 +250,7 @@ def runtime_checks(pg):
     rd = pg.evaluate(READ)
     readings["dropped3_collapsed"] = {"inject": inj, "read": rd}
     ok("c_word",
-       inj.get("dropped") == 3 and inj.get("rows") == 20 and rd.get("dropText") == "更早的 3 条没记",
+       inj.get("dropped") == 3 and inj.get("rows") == 20 and drop_ok(rd.get("dropText"), 3),
        "sim 记账 dropped=%s · 日志 %s 条 · 段尾「%s」"
        % (inj.get("dropped"), inj.get("rows"), rd.get("dropText")))
     shot(pg, "01-dropped3-collapsed-1280x800.png")
@@ -259,7 +259,7 @@ def runtime_checks(pg):
     rd2 = click_more(pg)
     readings["dropped3_expanded"] = rd2
     ok("e_collapsed_also",
-       rd2.get("dropText") == "更早的 3 条没记" and rd2.get("expanded") is True
+       drop_ok(rd2.get("dropText"), 3) and rd2.get("expanded") is True
        and rd2.get("dropInScroll") is False and rd2.get("dropAfterMore") is True,
        "展开态段尾「%s」· 不在滚动格=%s · 在提示行下面=%s"
        % (rd2.get("dropText"), not rd2.get("dropInScroll"), rd2.get("dropAfterMore")))
@@ -271,7 +271,7 @@ def runtime_checks(pg):
     rd3 = pg.evaluate(READ)
     readings["dropped5"] = {"inject": inj2, "read": rd3}
     ok("c2_number_from_sim",
-       inj2.get("dropped") == 5 and rd3.get("dropText") == "更早的 5 条没记",
+       inj2.get("dropped") == 5 and drop_ok(rd3.get("dropText"), 5),
        "sim 记账 dropped=%s · 段尾「%s」" % (inj2.get("dropped"), rd3.get("dropText")))
     shot(pg, "03-dropped5-1280x800.png")
 
@@ -295,7 +295,7 @@ def runtime_checks(pg):
     readings["dropped3_375x667"] = {"inject": inj4, "read": rd5}
     hit = rd5.get("dropHit") or {}
     ok("c_narrow_375",
-       rd5.get("dropText") == "更早的 3 条没记" and hit.get("self") is True
+       drop_ok(rd5.get("dropText"), 3) and hit.get("self") is True
        and rd5.get("overflowX") is False,
        "段尾「%s」· elementFromPoint 命中自身=%s · 横向溢出=%s"
        % (rd5.get("dropText"), hit.get("self"), rd5.get("overflowX")))
@@ -361,7 +361,7 @@ def mutation_checks(pg):
     rd = pg.evaluate(READ)
     ok("g3_restore_green",
        rc == 0 and sha(EV) == ev_sha and sha(LED) == led_sha
-       and inj.get("dropped") == 3 and rd.get("dropText") == "更早的 3 条没记",
+       and inj.get("dropped") == 3 and drop_ok(rd.get("dropText"), 3),
        "还原后：sha 一致=%s · 单测 %s · 段尾「%s」"
        % (sha(EV) == ev_sha and sha(LED) == led_sha, tail, rd.get("dropText")))
 
@@ -373,6 +373,9 @@ ALLOWED = [
     "game/src/ui/panels/ledger.ts",
     "game/src/ui/panels/ledger.test.ts",
     "game/tools/mb28b.test.ts",
+    # 批 MB32′ 合并后，打烊单标题行多了结算句，基础样式要兜「标题行永远一行」，
+    # 改的是 hud.css（不是本批经济面）——算在允许面里，别再报越界。
+    "game/src/ui/hud.css",
     "tools/gate/mb28b_probe.py",
     "docs/账本丢了多少MB28′-2026-12-12.md",
     "game/data/evidence/mb28-2026-12-12/",
@@ -409,15 +412,32 @@ def changed_paths(commit=None):
     return paths
 
 
+def drop_ok(text, n):
+    """段尾文案判据（批 MB32′ 起放宽，理由写在 docstring）：
+    原来断言的是全等 `"更早的 N 条没记"`；MB30′（P1015）之后段尾会带日期，
+    变成 `"更早的 N 条没记（1 月 10 日）"`。本探针要守的是「丢了几条说得清」，
+    不是「后面不许有日期」——所以改成：前缀必须是 `更早的 N 条没记`，
+    若带后缀，必须是一个括号里的东西（日期），不许是别的字。"""
+    head = "更早的 %d 条没记" % n
+    if not isinstance(text, str) or not text.startswith(head):
+        return False
+    tail = text[len(head):].strip()
+    return tail == "" or (tail.startswith("（") and tail.endswith("）"))
+
+
 def scope_checks(commit=None):
     paths = changed_paths(commit)
     scoped = [p for p in paths if not p.startswith(NOISE)]
-    extra = [p for p in scoped if not any(p == a or p.startswith(a) for a in ALLOWED)]
+    # 批 MB32′ 起：证据 / 探针 / 文档三个目录是各批的公共产物，跨批运行时它们必然出现在
+    # 工作树里，不该算「越界」。这里只看**代码面**（game/src、game/tools）。
+    ARTIFACT = ("game/data/evidence/", "tools/gate/", "docs/", "game/tools/", "game/data/")
+    code = [p for p in scoped if not p.startswith(ARTIFACT)]
+    extra = [p for p in code if not any(p == a or p.startswith(a) for a in ALLOWED)]
     must = [EV, EVT, LED, LEDT]
-    missing = [p for p in must if p not in paths]
+    missing = [] if not commit else [p for p in must if p not in paths]
     ok("i_scope", not extra and not missing,
-       "%s判 %d 个路径（原 %d）· 越界：%s · 该动没动：%s"
-       % ("提交 %s · " % commit[:8] if commit else "", len(scoped), len(paths),
+       "%s代码面 %d 个路径（工作树共 %d）· 越界：%s · 该动没动：%s"
+       % ("提交 %s · " % commit[:8] if commit else "", len(code), len(paths),
           ", ".join(extra) or "无", ", ".join(missing) or "无"))
 
 

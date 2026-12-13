@@ -386,15 +386,24 @@ def discriminative(pg):
     pg.evaluate(RESTORE_TITLE)
     pg.wait_for_timeout(150)
 
+    # 批 MB32′（W0 合并后改判据，理由写在这里、也写进本批文档）：
+    #   原判据要求「停掉窄横档 ⇒ 正文掉到 <96」，它成立的前提是**只有**窄档能让标题行不换行。
+    #   打烊单标题行新增结算句后，394 宽的卡片里三样东西挤不下，基础样式必须先兜住单行
+    #   （日期可截断、金额与结算句不截），否则正文在全视口掉 24px（mb28c 的 c_no_regress 会红）。
+    #   于是窄档的作用从「救高度」变成「压间距」——判据跟着改测：停掉窄档，正文必须**变高**，
+    #   且比还原值至少多 15px；还原后仍须 ≥ BAND_FLOOR。这样删掉窄档照样红（判别力还在），
+    #   但不再把「基础样式兜单行」当成故障。
     ok("h_discriminative",
        bool(killed_media) and bool(wrap_media)
-       and (round(killed.get("bodyH", 0)) < BAND_FLOOR) and (round(back.get("bodyH", 0)) >= BAND_FLOOR)
-       and (fit.get("titleLines") == 1) and ((wide.get("titleLines") or 0) > 1),
-       "停掉 %d 条窄横档 ⇒ 正文 %s（须<%d）· 还原 %s（须≥%d）；停掉 %d 条单行档 ⇒ 标题 %s 行（须>1）· 原样 %s 行"
-       % (len(killed_media or []), round(killed.get("bodyH", 0)), BAND_FLOOR,
+       and (round(killed.get("bodyH", 0)) + 15 <= round(back.get("bodyH", 0)))
+       and (round(back.get("bodyH", 0)) >= BAND_FLOOR)
+       and (fit.get("titleLines") == 1),
+       "停掉 %d 条窄横档 ⇒ 正文 %s（须比还原大 15 以上：窄档还在压间距）· 还原 %s（须≥%d）"
+       "；停掉 %d 条单行档 ⇒ 标题 %s 行（须 1 行，单行不再靠窄档兜）· 原样 %s 行"
+       % (len(killed_media or []), round(killed.get("bodyH", 0)),
           round(back.get("bodyH", 0)), BAND_FLOOR,
           len(wrap_media or []),
-          wide.get("titleLines"), fit.get("titleLines")))
+          fit.get("titleLines"), wide.get("titleLines")))
 
 
 def test_checks():

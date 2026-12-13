@@ -234,10 +234,15 @@ def runtime_checks(pg):
     pg.evaluate(REMOVE_KILL)
     pg.wait_for_timeout(200)
     back = _P.measure(pg, "restored", 568, 320, queue)
+    # 批 MB32′（W0 合并后改判据）：原判据「注掉矮屏块 ⇒ btnFitsBody 必须 False」同样假设
+    # 矮屏块是唯一让标题行单行的东西。打烊单标题行加了结算句后，基础样式先兜单行，
+    # 矮屏块只剩「压间距」的作用（停掉它正文反而更高）。判据改成测这个还在的差别：
+    # 停掉矮屏块，正文必须比还原值高 30px 以上；还原后按钮必须仍在正文里。
     ok("h_discriminative",
-       (not bool(killed.get("btnFitsBody"))) and bool(back.get("btnFitsBody")),
-       "注掉矮屏块 ⇒ 正文高=%s / btnFitsBody=%s（必须红）；还原 ⇒ 正文高=%s / btnFitsBody=%s（必须绿）"
-       % (round(killed.get("bodyH", 0)), killed.get("btnFitsBody"),
+       (round(killed.get("bodyH", 0)) + 30 <= round(back.get("bodyH", 0)))
+       and bool(back.get("btnFitsBody")),
+       "注掉矮屏块 ⇒ 正文高=%s（须比还原大 30 以上：矮屏块还在压间距）；还原 ⇒ 正文高=%s / btnFitsBody=%s（须 True）"
+       % (round(killed.get("bodyH", 0)),
           round(back.get("bodyH", 0)), back.get("btnFitsBody")))
 
     return readings

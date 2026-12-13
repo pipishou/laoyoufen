@@ -100,11 +100,11 @@
    "size_mismatch": false,
    "now": [
     275,
-    565
+    589
    ],
    "baseline": [
     275,
-    565
+    589
    ],
    "outside": 0,
    "total": 0,
@@ -114,11 +114,11 @@
    "size_mismatch": false,
    "now": [
     316,
-    516
+    540
    ],
    "baseline": [
     316,
-    516
+    540
    ],
    "outside": 0,
    "total": 0,
@@ -128,11 +128,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    618
+    644
    ],
    "baseline": [
     494,
-    618
+    644
    ],
    "outside": 0,
    "total": 0,
@@ -184,11 +184,11 @@
    "size_mismatch": false,
    "now": [
     275,
-    615
+    641
    ],
    "baseline": [
     275,
-    615
+    641
    ],
    "outside": 0,
    "total": 0,
@@ -212,11 +212,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    646
+    672
    ],
    "baseline": [
     494,
-    646
+    672
    ],
    "outside": 0,
    "total": 0,
@@ -381,7 +381,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "27342|56457|5079|5121|667",
+    "sig": "27342|58866|5079|3917|667",
     "selector": ".daybox"
    },
    {
@@ -401,7 +401,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "27342|61494|5079|2602|667",
+    "sig": "27342|63903|5079|1398|667",
     "selector": ".daybox"
    },
    {
@@ -461,7 +461,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "31500|51539|22650|25430|1024",
+    "sig": "31500|53864|22650|24268|1024",
     "selector": ".daybox"
    },
    {
@@ -481,7 +481,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "31500|56398|22650|23001|1024",
+    "sig": "31500|56400|22650|23000|1024",
     "selector": ".daybox"
    },
    {
@@ -541,7 +541,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "49220|61691|47390|14153|900",
+    "sig": "49220|64270|47390|12864|900",
     "selector": ".daybox"
    },
    {
@@ -561,7 +561,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "49220|64539|47390|12731|900",
+    "sig": "49220|67117|47390|11442|900",
     "selector": ".daybox"
    },
    {
@@ -601,12 +601,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-Cc6RkAZl.js",
-  "sha256": "8482f28a65a5af68bb831a9c4fc23c3736ce2d9aa6a20fc68866d9e6d21a979a",
-  "bytes": 1856529,
-  "built_at": "2026-12-13T09:25:24",
+  "asset": "assets/index-WUs3c3tk.js",
+  "sha256": "caecdb41807f5d8d43fd2ef0bb4c0eec8a5791b354a5101604f37021d66061f2",
+  "bytes": 1859012,
+  "built_at": "2026-12-13T11:34:57",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "d1c54ad",
+  "head": "a2199c38",
   "derived": true
  },
  "states_redness": {

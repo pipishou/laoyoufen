@@ -1893,12 +1893,22 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
 .dttl {
   font-size: var(--t-2);
   letter-spacing: 3px;
+  /* 批 MB32′（W0 合并后记）：标题行多了结算句之后，394 宽的卡片里三样东西挤在一行，
+     文字会在各自盒子里换行 —— 标题 23→47、日期 19→38，标题行凭空长 24px，正文跟着矮 24px。
+     处置：三样都不许在盒子里换行，宁可截断日期（金额与结算句不截）。 */
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .ddate {
   font-size: var(--t-0);
   letter-spacing: 1px;
   color: var(--wood);
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /**
@@ -1916,6 +1926,7 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   white-space: nowrap;
   color: var(--wood);
   opacity: 0.72;
+  flex: 0 0 auto;
 }
 
 .dsettle[data-state="settled"] {
@@ -2233,12 +2244,26 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   .dayhd {
     padding: 6px 14px 4px;
     margin: 0 4px 6px;
+    /* 批 MB32′（解 P1033 连带回归，W0 记）：标题行多了「本月账已结（−¥4,600）」之后，
+       568×320 上 `.ddate` 被挤到换行，标题行高 +18px，正文（`[data-day-body]`）从 107 掉到 89 ——
+       矮屏本来就只够读两三行。处置：标题行**永远一行**，让位顺序是「日期可截断、金额不许截断」。 */
+    flex-wrap: nowrap;
   }
   .dttl {
     letter-spacing: 1px;
+    flex: 0 0 auto;
+  }
+  .dsettle {
+    padding-left: 6px;
+    letter-spacing: 0;
   }
   .ddate {
     letter-spacing: 0;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .daybody {
     min-height: calc(56px / var(--stage-scale, 1));

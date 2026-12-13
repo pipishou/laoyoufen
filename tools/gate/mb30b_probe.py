@@ -17,6 +17,7 @@ import argparse
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -51,6 +52,20 @@ DROP = ("game/data/evidence/", ".tmp_", "docs/", "tools/gate/", "game/tools/")
 
 LOG_LIMIT = 20          # sim/events.ts 的 EVENT_LOG_LIMIT
 TODAY = _P.TODAY        # 159（5 月 10 日 → 第 160 天）
+
+
+def _read_save_version():
+    """从源码读 SAVE_VERSION（不写死：批 MB32′ 把它从 37 提到 38，夹具跟着走）。"""
+    src = os.path.join(GAME, "src", "sim", "state.ts")
+    with io.open(src, "r", encoding="utf-8") as fh:
+        for line in fh:
+            m = re.search(r"export const SAVE_VERSION\s*=\s*(\d+)", line)
+            if m:
+                return int(m.group(1))
+    raise SystemExit("SAVE_VERSION not found in %s" % src)
+
+
+SAVE_VERSION = _read_save_version()
 
 checks = {}
 detail = {}
@@ -212,6 +227,49 @@ WRITE_OLD_SAVE = """
 }
 """
 
+# 批 MB32′：夹具回读。写盘之后、reload 之前先确认「盘上真是这份老档」——
+# 否则量到的是页面自己上一次落盘的状态，判据会冤枉代码（2026-12-13 首跑就撞过一次：
+# r_f_old_save_legacy 红，文案是上一条用例的「更早的 5 条没记（日期没记）」，紧接着重跑就绿）。
+VERIFY_SAVE = """
+(cfg) => {
+  const raw = localStorage.getItem("laoyou.save.v4");
+  if (!raw) return { ok: false, why: "no-save" };
+  let s;
+  try { s = JSON.parse(raw); } catch (e) { return { ok: false, why: "bad-json" }; }
+  const ev = s.events || {};
+  const log = ev.log || [];
+  const first = log[0] ? log[0].title : "";
+  const okAll = s.saveVersion === (cfg.expectVer)
+    && !("logDropped" in ev)
+    && log.length === cfg.len
+    && first === "旧档里的第 1 条";
+  return {
+    ok: !!okAll,
+    why: okAll ? "ok" : ("ver=" + s.saveVersion + " hasDropped=" + ("logDropped" in ev)
+      + " len=" + log.length + " first=" + JSON.stringify(first)),
+  };
+}
+"""
+
+# 夹具回读（载入侧）：reload 之后内存里必须真是那份老档 —— 页面自己的 1 秒节流落盘
+# （P1052 那一族）可能在「写完 → reload」之间把盘覆盖回它自己的状态，
+# 这时量到的是别的局面，判据就冤枉了代码。看到 first 不是「旧档里的第 1 条」= 夹具没生效。
+VERIFY_LOADED = """
+(cfg) => {
+  const api = window.__laoyou;
+  if (!api || !api.state || !api.state.events) return { ok: false, why: "no-hook" };
+  const ev = api.state.events;
+  const log = ev.log || [];
+  const first = log[0] ? log[0].title : "";
+  const okAll = log.length === cfg.len && first === "旧档里的第 1 条";
+  return {
+    ok: !!okAll,
+    why: okAll ? "ok" : ("len=" + log.length + " first=" + JSON.stringify(first)
+      + " dropped=" + ev.logDropped),
+  };
+}
+"""
+
 
 def open_ledger(pg):
     pg.evaluate(OPEN_LEDGER)
@@ -300,34 +358,62 @@ def case_counterfactual(pg):
        % (on.get("text"),))
 
 
+def _load_old_save(pg, want):
+    """写老档 → 回读盘 → reload → 回读内存；两处都对上才算夹具生效，否则重来一次。
+
+    为什么要这一层：页面自己有 1 秒节流落盘（P1052 那一族），上一次用例点开面板就会
+    排一个待写的存档；如果它正好落在「写完 → reload」之间，盘被覆盖回页面自己的状态，
+    后面量到的就不是这份老档。2026-12-13 首跑撞过一次（红），重跑又绿 —— 这种忽绿忽红
+    的判据不能当门用，所以把夹具的「盘上 / 载入后」两次回读都做成判据的一部分。
+    """
+    wrote = "none"
+    disk = {}
+    mem = {}
+    for _ in range(2):
+        wrote = pg.evaluate(WRITE_OLD_SAVE, want)
+        disk = pg.evaluate(VERIFY_SAVE, dict(want, expectVer=SAVE_VERSION - 1)) or {}
+        if disk.get("ok") is not True:
+            continue
+        pg.reload(wait_until="load")
+        pg.wait_for_timeout(1200)
+        mem = pg.evaluate(VERIFY_LOADED, want) or {}
+        if mem.get("ok") is True:
+            break
+    return wrote, disk, mem
+
+
 def case_real_migration(pg, url):
     """真路径：写一份老存档 → reload 让 save.ts 自己迁移 → 看文案。"""
     pg.evaluate(SET_EVLOG, {"len": LOG_LIMIT, "today": TODAY, "dropped": 5,
                             "first": TODAY - 9, "last": TODAY - 5})
-    pg.wait_for_timeout(180)
+    # 等过页面自己的 1 秒节流窗口，把待写的存档先放出去 —— 再写夹具才不会被它盖掉
+    pg.wait_for_timeout(1200)
     # 先造一份「当前版本」的存档落到 localStorage：只改 events，不动别的
-    wrote = pg.evaluate(WRITE_OLD_SAVE, {"len": LOG_LIMIT, "today": TODAY})
-    pg.reload(wait_until="load")
-    pg.wait_for_timeout(1200)   # reload 后存档已存在，直接进 HUD（不再点选址卡）
+    want = {"len": LOG_LIMIT, "today": TODAY}
+    wrote, snap, loaded = _load_old_save(pg, want)
     open_ledger(pg)
     r = pg.evaluate(READ_DROPPED) or {}
     pg.screenshot(path=os.path.join(EVID, "w2-old-save-migrated.png"))
     txt = r.get("text") or ""
     ok("r_f_old_save_legacy",
-       str(wrote).startswith("written:") and r.get("found") is True
+       str(wrote).startswith("written:") and snap.get("ok") is True
+       and loaded.get("ok") is True
+       and r.get("found") is True
        and "比记账功能更早" in txt,
-       "老存档（%s）reload 后：%r" % (wrote, txt))
+       "老存档（%s · 盘上 %s · 载入 %s）reload 后：%r"
+       % (wrote, snap.get("why"), loaded.get("why"), txt))
 
     # 判别力：同样的老存档，但日志只有 19 条（没顶格）⇒ 不许说「丢了多少条没记」
-    pg.evaluate(WRITE_OLD_SAVE, {"len": LOG_LIMIT - 1, "today": TODAY})
-    pg.reload(wait_until="load")
-    pg.wait_for_timeout(1200)
+    want2 = {"len": LOG_LIMIT - 1, "today": TODAY}
+    _, snap2, loaded2 = _load_old_save(pg, want2)
     open_ledger(pg)
     r2 = pg.evaluate(READ_DROPPED) or {}
     pg.screenshot(path=os.path.join(EVID, "w2-old-save-underlimit.png"))
     ok("r_g_under_limit_silent",
-       r2.get("found") is False,
-       "老存档但日志没顶格（%d 条）⇒ 不出现该行（不诬告）" % (LOG_LIMIT - 1))
+       r2.get("found") is False and snap2.get("ok") is True
+       and loaded2.get("ok") is True,
+       "老存档但日志没顶格（%d 条 · 盘上 %s · 载入 %s）⇒ 不出现该行（不诬告）"
+       % (LOG_LIMIT - 1, snap2.get("why"), loaded2.get("why")))
 
 
 def test_checks():
