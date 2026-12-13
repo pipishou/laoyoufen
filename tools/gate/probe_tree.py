@@ -44,6 +44,43 @@ def assert_tree(pg, expect_branch=None, expect_sha=None, allow=UNK):
     return True, "期望 %s · %s" % (want, tail)
 
 
+def expected_branch(cwd=None):
+    """期望分支从哪来（批 MB34c）：环境变量 > 探针 cwd 里的 git > None。
+
+    返回 `(分支名或 None, 来源)`。来源三档写进 detail，出问题一眼看出「谁给的期望」：
+    `env`（LAOYOU_EXPECT_BRANCH 显式指定）/ `git`（探针在自己 cwd 里问到的）/ `none`（都没有）。
+    不给默认值、不猜 main —— 猜错了会把「连错树」判成绿。
+    """
+    env = (os.environ.get("LAOYOU_EXPECT_BRANCH") or "").strip()
+    if env:
+        return env, "env"
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", cwd or os.getcwd(), "rev-parse", "--abbrev-ref", "HEAD"],
+            stderr=subprocess.DEVNULL,
+        )
+        v = out.decode("utf-8", "replace").strip()
+        if v and v != "HEAD":  # detached HEAD 不算分支名
+            return v, "git"
+    except Exception:
+        pass
+    return None, "none"
+
+
+def check_tree(pg, cwd=None):
+    """三支老探针共用的 `z_tree_assert`：对上 ⇒ True；对不上 ⇒ False；取不到期望 ⇒ SKIP 但 True。
+
+    「取不到期望」放行（老包没有 build 字段、或探针在没有 git 的机上跑）是为了**跨批复跑不因此红**；
+    但**一定打一行 SKIP**，让读数里看得见「这项这次没判过」，不许静默当绿。
+    """
+    want, src = expected_branch(cwd)
+    if want is None:
+        print("SKIP z_tree_assert  · 取不到期望分支（LAOYOU_EXPECT_BRANCH 未设、cwd 非 git 仓库）⇒ 放行但不算判过")
+        return True, "SKIP 无期望分支（env/ git 都没有）· 本树 HEAD %s" % head_of()
+    ok, why = assert_tree(pg, expect_branch=want)
+    return ok, "期望来源 %s · %s" % (src, why)
+
+
 class _Fake:
     def __init__(self, b):
         self.b = b

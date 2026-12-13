@@ -35,6 +35,7 @@ sys.path.insert(0, HERE)
 from playwright.sync_api import sync_playwright  # noqa: E402
 # --- 看门狗（P1055）：一支卡死不许静默挂住整批，详见 probe_watchdog.py ---
 import probe_watchdog  # noqa: E402
+import probe_tree as _T                     # noqa: E402  建树断言（P1069 ② · 批 MB34c）
 if __name__ == "__main__":
     probe_watchdog.arm("mb32")
 
@@ -647,6 +648,8 @@ def main():
             first = boot(pg, args.url)
             ok("p_boot", first["phase"] in ("prep", "open"),
                "进店后停在 %s（时钟不动，方便摆日子）" % first["phase"])
+            v, why = _T.check_tree(pg)
+            ok("z_tree_assert", v, why)
             only = ("p_thrice",) if args.mutate == "idempotent" else None
             runtime_ui(pg, args.url, only=only)
             ok("p_no_pageerror", not errs, "pageerror %d 条%s" % (len(errs), "：" + errs[0][:90] if errs else ""))
