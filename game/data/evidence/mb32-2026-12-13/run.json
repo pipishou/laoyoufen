@@ -2,7 +2,7 @@
   "slug": "mb32-2026-12-13",
   "url": "http://localhost:4246/",
   "browser": "bundled-chromium",
-  "head": "a2199c38ec8ac82f5f223bd9979946a820f720c6",
+  "head": "9080d9438bdf22c1d8dcd6a56850ab8ddc8d1687",
   "stamped": [
     "game/index.html",
     "game/src/ai/director.ts",
@@ -217,7 +217,7 @@
       "viewport": "375x667",
       "png": "01-375x667.png",
       "blank": false,
-      "note": "781 色"
+      "note": "779 色"
     },
     {
       "viewport": "667x375",
@@ -235,16 +235,18 @@
       "viewport": "768x1024",
       "png": "04-768x1024.png",
       "blank": false,
-      "note": "1256 色"
+      "note": "1252 色"
     },
     {
       "viewport": "1440x900",
       "png": "05-1440x900.png",
       "blank": false,
-      "note": "1379 色"
+      "note": "1381 色"
     }
   ],
   "console_noise": [
+    "http: http 404 (http://localhost:4246/laoyou-api/line)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:4246/laoyou-api/line)",
     "http: http 404 (http://localhost:4246/laoyou-api/line)",
     "console: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:4246/laoyou-api/line)",
     "http: http 404 (http://localhost:4246/laoyou-api/line)",

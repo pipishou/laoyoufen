@@ -54,7 +54,7 @@
     {
       "name": "e_scope",
       "ok": true,
-      "note": "改动 100 项（代码面 5 项：own 3 / window 2），认领外 0 项"
+      "note": "改动 84 项（代码面 0 项：无路径），认领外 0 项"
     },
     {
       "name": "f_dev_serves_new_impl",
