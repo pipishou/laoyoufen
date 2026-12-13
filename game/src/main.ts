@@ -94,6 +94,8 @@ import { mountArena, type ArenaUi } from "./ui/arena";
 import { COMMAND_BY_ID, COMMAND_KEY_MAP, arenaById } from "./data/arena";
 import { startArena } from "./sim/arena";
 import { mountHud } from "./ui/hud";
+// 批 MB31′（解 P1034）：存档进出。界面只转发，校验与落库都在这一层
+import { applyImported, buildExportedText, checkImportText, downloadTextFile, exportFileName } from "./sim/save-io";
 import { applyPalette } from "./ui/palette";
 import { mountIcons } from "./ui/icons";
 import { mountPanels, type Panels, type PanelTab } from "./ui/panels";
@@ -213,6 +215,42 @@ const hud = mountHud(hudRoot, {
     }
     refresh();
     tickFeedback();
+  },
+  // ── 存档进出（批 MB31′，解 P1034）──────────────────────────────────────────
+  // 为什么这两段写在 main 而不是 hud：`localStorage.setItem()` 与局面本身都在这儿。
+  // HUD 只把结果念出来 —— 存档的字节从头到尾没进过界面层，「拒绝时局面一字不变」才有根。
+  onSaveExport: () => {
+    const name = exportFileName(state.day, new Date());
+    try {
+      downloadTextFile(name, buildExportedText(state));
+    } catch {
+      return { ok: false, message: "这份存档没导出来（浏览器没给下载），再点一次试试。" };
+    }
+    playSfx("ui");
+    return { ok: true, message: `已导出：${name}。收好它，换设备或清了浏览器数据都能靠它回来。`, name };
+  },
+  onSaveImport: (text: string) => {
+    // ① 先只读地校验（不碰 localStorage、不碰 state）
+    const r = checkImportText(text);
+    if (!r.ok) return { ok: false, message: r.message };
+    // ② 校验通过才动局面：就地灌回同一个对象（引用不变，HUD/场景/__laoyou 都还指着同一份）
+    applyImported(state, r.state);
+    // ③ 再落盘。顺序「校验 → 灌回 → 落盘」不能倒：任何一步失败都不该留下半个局面
+    try {
+      localStorage.setItem(SAVE_STORAGE_KEY, serialize(state));
+    } catch {
+      // 写不进去（隐身模式/配额满）不算导入失败：内存里已经是这份档了，只是撑不到刷新
+      playSfx("upgrade");
+      score = scoreOf(state);
+      refresh();
+      tickFeedback();
+      return { ok: true, message: `读回来了：第 ${state.day} 天、现金 ¥${Math.round(state.cash)}。这台浏览器存不住档，别关页面。` };
+    }
+    playSfx("upgrade");
+    score = scoreOf(state);
+    refresh();
+    tickFeedback();
+    return { ok: true, message: `读回来了：第 ${state.day} 天、现金 ¥${Math.round(state.cash)}、账本 ${state.days.length} 条。` };
   },
   onEventChoice: (index) => {
     const pending = state.events.pending;
