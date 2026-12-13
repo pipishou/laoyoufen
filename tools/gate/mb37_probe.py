@@ -11,7 +11,8 @@
   w_wallet_cap            味道 108 / 130 与 100 的购买力**逐位相同**，78 必须更低
   s_shield_cap            味道 108 与 100 的护盾判定与整街比价乘数**逐位相同**，78 必须不同
   p_standin_reach         替身摸到的最高味道（读数；≤100 ⇒ 本批的夹子替身摸不到）
-  e_seeds_provably_unchanged  四种子 == 基线 **且** 替身最高味道 ≤ 100（⇒ 夹子结构上不可能触发）
+  e_seeds_run             实测版：现跑替身（`--run-standin`）四种子 == 基线
+  e_seeds_provable        推理版：替身最高味道 ≤ 100 ⇒ 两条夹子结构上不可能触发（每次都能跑，不用等 290 s）
   f_tree_assert           建树断言（env > cwd git > SKIP，不写死分支名）
   g_discriminative        拆掉护盾那道夹子 ⇒ ② 必红；还原 ⇒ 全绿
   h_no_pageerror          页面 0 条 JS 报错
@@ -57,6 +58,7 @@ SEED_LINE = re.compile(r"\[替身 \d+\].*月均营收 ¥([\d,]+)")
 TASTE_MONTH = re.compile(r"·\s*味\s*(\d+)")
 TASTE_SEED = re.compile(r"=== 种子 \d+ · 味道 (\d+)")
 SEED_CACHES = ["game/data/standin-mb37.txt", "game/data/standin-mb36.txt"]
+STANDIN_CFG = "vitest.probe.config.ts"
 TEST_FILE = "src/sim/wallet-shield-cap.test.ts"
 
 
@@ -94,6 +96,7 @@ def pick(rows, mark):
 
 WALLET_MARKS = ["味道 108 / 130 与 100 的购买力逐位相同", "夹的是「味道输入」"]
 SHIELD_MARKS = ["味道 108 不再多压住一条街", "整条街的比价乘数"]
+D_MARK = "构造 108 vs 100"
 
 
 def cap_checks():
@@ -109,45 +112,65 @@ def cap_checks():
        "钱包两条：" + " / ".join("%s=%s" % (m[:12], v) for m, v in w.items()))
     ok("s_shield_cap", all(v == "passed" for v in s.values()),
        "护盾两条：" + " / ".join("%s=%s" % (m[:12], v) for m, v in s.items()))
+    ok("d_dims_identical", pick(rows, D_MARK) == "passed",
+       "d 组（主窗点名）：108 vs 100 门店分与四维逐位相同，只有 total 变 = %s" % pick(rows, D_MARK))
 
 
 # ───────────────────── 替身读到哪 ─────────────────────
 
 
+def run_standin():
+    """现跑替身（36 个月 × 4 种，约 290 s），**保留完整输出** —— 味道读数就在其中。
+
+    ⚠️ 替身是纯 CPU 单核拉满：跑之前确认没有别人（副窗2 / 长跑门）在跑，否则两边都慢。
+    """
+    out = os.path.join(ROOT, "game", "data", "standin-mb37.txt")
+    p = subprocess.run(
+        ["npx", "vitest", "run", "--config", STANDIN_CFG, "-t", "替身"],
+        cwd=GAME, capture_output=True, text=True, encoding="utf-8", errors="replace", shell=True,
+    )
+    text = (p.stdout or "") + "\n" + (p.stderr or "")
+    with io.open(out, "w", encoding="utf-8", newline="\n") as f:
+        f.write("# 批 MB37′ 现跑替身（36 个月 × 4 种子）· 完整输出，味道读数由本探针解析\n")
+        f.write(text)
+    return out
+
+
 def standin_reach():
-    """替身 36 个月里摸到的最高味道（月读数与每种子收尾两处取大）。"""
+    """替身 36 个月里摸到的最高味道（月读数与每种子收尾两处取大）+ 四种子月均。"""
     path = None
     for rel in SEED_CACHES:
         if os.path.exists(os.path.join(ROOT, rel)):
             path = os.path.join(ROOT, rel)
             break
     if path is None:
-        return None, None, "缺替身输出（%s）" % " / ".join(SEED_CACHES)
+        return None, [], "缺替身输出（%s）" % " / ".join(SEED_CACHES)
     text = io.open(path, encoding="utf-8").read()
     months = [int(x) for x in TASTE_MONTH.findall(text)]
     seeds = [int(x) for x in TASTE_SEED.findall(text)]
     best = max(months + seeds) if (months or seeds) else None
     got = [int(x.replace(",", "")) for x in SEED_LINE.findall(text)]
-    seeds4 = sorted(got)  # 行里带种子号，取出来按出现顺序
-    return best, seeds4, os.path.relpath(path, ROOT)
+    return best, got, os.path.relpath(path, ROOT)
 
 
-def standin_checks():
+def standin_checks(run_now):
+    if run_now:
+        run_standin()
     best, seeds4, note = standin_reach()
     if best is None:
-        ok("p_standin_reach", False, note)
-        ok("e_seeds_provably_unchanged", False, note)
+        ok("p_standin_reach", False,
+           "缓存里没有味道读数（%s 只存了四个数）；用 --run-standin 现跑一次" % note)
+        ok("e_seeds_run", seeds4 == SEEDS_BASELINE,
+           "四种子 %s vs 基线 %s（味道前提未验证：见上一条）" % (seeds4, SEEDS_BASELINE))
+        ok("e_seeds_provable", False, "没有味道读数，推不了（先 --run-standin 一次）")
         return
     ok("p_standin_reach", best <= 100,
-       "替身摸到的最高味道 %d（夹顶在 100，距顶 %d 分）· 读自 %s" % (best, 100 - best, note))
-
-    # 四种子：标准输出里是按种子顺序打印的，这里保持原顺序（不去重、不排序）
-    path = os.path.join(ROOT, note)
-    order = [int(x) for x in SEED_LINE.findall(io.open(path, encoding="utf-8").read())]
-    same = order == SEEDS_BASELINE
-    ok("e_seeds_provably_unchanged", same and best <= 100,
-       "四种子 %s vs 基线 %s；替身最高味道 %d ≤ 100 ⇒ 两条夹子结构上摸不到（本批与 MB36′ 同型：弱证据）"
-       % (order, SEEDS_BASELINE, best))
+       "替身摸到的最高味道 %d（夹顶 100，距顶 %d 分）· 读自 %s" % (best, 100 - best, note))
+    ok("e_seeds_run", seeds4 == SEEDS_BASELINE,
+       "实测四种子 %s vs 基线 %s（%s）" % (seeds4, SEEDS_BASELINE, note))
+    ok("e_seeds_provable", best <= 100,
+       "推理版：替身最高味道 %d ≤ 100 ⇒ 两条夹子结构上摸不到；四种子 %s（与基线一致=%s）"
+       % (best, seeds4, seeds4 == SEEDS_BASELINE))
 
 
 # ───────────────────── 判别力 ─────────────────────
@@ -178,7 +201,7 @@ def discriminative():
         shutil.copyfile(bak, target)
         os.remove(bak)
     rows2, _ = run_tests()
-    back = bool(rows2) and all(pick(rows2, m) == "passed" for m in WALLET_MARKS + SHIELD_MARKS)
+    back = bool(rows2) and all(pick(rows2, m) == "passed" for m in WALLET_MARKS + SHIELD_MARKS + [D_MARK])
     ok("g_discriminative", flipped and back, "%s（应为红）；还原后全绿=%s" % (flipped_note, back))
 
 
@@ -209,6 +232,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4247/")
     ap.add_argument("--only", default="")
+    ap.add_argument("--run-standin", action="store_true",
+                    help="现跑替身 36 个月 × 4 种子（约 290 s，CPU 单核拉满；跑前确认没人同时在跑）")
     a = ap.parse_args()
     only = a.only.strip()
 
@@ -216,7 +241,7 @@ def main():
     if not only or only == "caps":
         cap_checks()
     if not only or only == "standin":
-        standin_checks()
+        standin_checks(a.run_standin)
     if not only or only == "disc":
         discriminative()
     if not only or only == "page":
