@@ -21,6 +21,7 @@ import { buyCustom, customViews } from "./custom";
 import { openSignature, signatureViews } from "./signature";
 import { auditPlaytest, verdictLabel } from "./playtest";
 import { nextFloat } from "./rng";
+import { settleBeat, standinBeatPlan } from "./beat";
 import { noodleKindOf, noodleViews, setNoodleKind, currentSeason } from "./noodles";
 import { setSoupBase, soupBaseOf, soupBaseViews } from "./soupbase";
 import { scoreOf } from "./dish";
@@ -266,7 +267,9 @@ function blockText(): string {
 }
 
 function play(seed: number): GameState {
-  const s = createInitialState("standin", seed);
+  // `let`：三拍（批 MB35′）落一次结果会换一个新对象（`settleBeat` 是纯函数），
+  // 其余地方都是就地改（`advanceMinute(s)` 那种），两种都能接住。
+  let s = createInitialState("standin", seed);
   let lastMonth = 0;
   let guard = 0;
   const log: string[] = [];
@@ -322,6 +325,10 @@ let gears = 0;
       for (const m of s.staff.roster) {
         if (m.fatigue >= 70 && !m.resting) toggleRest(s, m.uid);
       }
+      // 三拍做粉（批 MB35′，B1）：替身**必须会用**，也**必须会犯错** ——
+      // 四种手轮着来（全到位 / 全及格 / 煸欠 / 煸过+炒焦），一天一锅。
+      // 同一分钟里重复进来时只在 day 变了才重做（`atDay` 挡住，不让计数虚涨）。
+      if (s.beat?.atDay !== s.day) s = settleBeat(s, standinBeatPlan(s.day));
     }
 
     if (s.months.length !== lastMonth) {
@@ -647,4 +654,3 @@ let packsOpened = 0;
 /** 批 AJ′（P423）：想过要换几天、被「先留钱」挡住几天 —— 守卫的成本也要看得见。 */
 let baseWanted = 0;
 let baseBlocked = 0;
-

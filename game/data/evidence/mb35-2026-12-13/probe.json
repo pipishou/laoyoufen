@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "a_machine_exists": true,
+    "b_three_beats_ok": true,
+    "c_blanch_fail": true,
+    "d_stir_window": true,
+    "e_boil_temp": true,
+    "f_default_identity": true,
+    "g_beat_minutes": true,
+    "h_standin_uses_it": true,
+    "i_dirty_clean": true,
+    "j_flip_identity": true
+  },
+  "detail": {
+    "a_machine_exists": "五个导出：['fn', 'fn', 'fn', 'fn', 'fn']",
+    "b_three_beats_ok": "三个 2=True · 汤 59>50 · 面子 38>23",
+    "c_blanch_fail": "blanch=0（side=0）· 及格汤 58 − 欠火候汤 56 = 2（应为 2）",
+    "d_stir_window": "4.99/5.0/6.0/6.01 ⇒ [0, 1, 1, 0]（应为 [0,1,1,0]）",
+    "e_boil_temp": "79/80/100/101 ⇒ [0, 1, 1, 0]（应为 [0,1,1,0]）",
+    "f_default_identity": "改动前 {'soup': 59, 'noodle': 79, 'charm': 30, 'total': 68, 'store': 66} · 现在 {'soup': 59, 'noodle': 79, 'charm': 30, 'total': 68, 'store': 66}",
+    "g_beat_minutes": "一锅 6 碗 / 一轮 6 分钟 / 合计 6 / 每碗 1（接进 stageMinutes 属 MB35b·P1064）",
+    "h_standin_uses_it": "源码接线=True · 30 天 good=7 / miss=15 · 第 30 天 {\"blanch\": 0, \"stir\": 2, \"boil\": 2, \"side\": {\"blanch\": 0, \"stir\": 1, \"boil\": 1}, \"atDay\": 30}",
+    "i_dirty_clean": "脏 beat ⇒ dropped · 正 beat 读回 {\"blanch\": 2, \"stir\": 1, \"boil\": 2, \"atDay\": 33}",
+    "j_flip_identity": "flipped=True（把缺省改成按全 2 算，四维立刻不同）"
+  }
+}

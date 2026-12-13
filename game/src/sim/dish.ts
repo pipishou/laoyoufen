@@ -72,6 +72,8 @@ export function scoreOf(state: GameState): RecipeScore {
     // 店底子（批 BA′）：买断的那部分，0 级时恒等（+0 / ×1）
     customCharm: customCharmFloor(state),
     customCost: customCostFactor(state),
+    // 三拍（批 MB35′）：没做过就是 null，四维逐值等于改动前
+    beat: state.beat ?? null,
   });
 }
 

@@ -12,6 +12,7 @@ import { pairingBonus } from "./pairing";
 import { evalRpn } from "./rpn";
 import type { Recipe } from "./state";
 import { capOf, scoreOf } from "../data/score-table";
+import { beatDeltas, type BeatResult } from "../data/beat";
 
 /**
  * 默认客单价（元/碗）。
@@ -181,6 +182,16 @@ export interface ScoreExtra {
    */
   customCharm?: number;
   customCost?: number;
+  /**
+   * 【批 MB35′，B1】三拍做粉的结果（煸 / 炒 / 汤温）。
+   *
+   * **唯一的挂钩**：这里是 `scoreOf()` 的四维出口，三拍只动汤（味道）与面子（满意度）
+   * 两维，粉与价不动 —— 火候是做出来的，不是换粉换出来的。
+   *
+   * `null` / `undefined` = 今天没做三拍（老档、或直接出锅）：两维各加 0，**逐值等于改动前**。
+   * 扣多少分不在这里算，查 `data/beat.ts` 的表（`beatDeltas`）；这一层只做加法 + 夹到 0–100。
+   */
+  beat?: BeatResult | null;
 }
 
 /**
@@ -205,7 +216,13 @@ export function scoreRecipe(
    */
   const customCharm = Number.isFinite(extra.customCharm) ? Math.max(0, extra.customCharm ?? 0) : 0;
   const customCost = Number.isFinite(extra.customCost) ? Math.max(0, extra.customCost ?? 1) : 1;
-  const key = `${kind}|${mainId}|${portion}|${rice?.id ?? ""}|${bone?.id ?? ""}|${qq.id}|${xpKey(extra.xp, recipe.toppings)}|${recipe.soup.join(",")}|${recipe.noodle.join(",")}|${recipe.toppings.join(",")}|${recipe.base ?? ""}|${price}|${customCharm}|${customCost}`;
+  /**
+   * 三拍（批 MB35′）：`null` 时两维各加 0，所以**键里那一格写成 `-`** ——
+   * 不写的话「昨天做过三拍」与「今天没做」会命中同一条缓存（键漏字段的老坑，已踩 13 次）。
+   */
+  const beat = extra.beat ?? null;
+  const beatKey = beat ? `${beat.blanch}${beat.side?.blanch ?? ""}${beat.stir}${beat.side?.stir ?? ""}${beat.boil}${beat.side?.boil ?? ""}` : "-";
+  const key = `${kind}|${mainId}|${portion}|${rice?.id ?? ""}|${bone?.id ?? ""}|${qq.id}|${xpKey(extra.xp, recipe.toppings)}|${recipe.soup.join(",")}|${recipe.noodle.join(",")}|${recipe.toppings.join(",")}|${recipe.base ?? ""}|${price}|${customCharm}|${customCost}|${beatKey}`;
   if (memoScore && key === memoKey) return memoScore;
 
   const vars = recipeVars(recipe);
@@ -237,7 +254,10 @@ export function scoreRecipe(
   const gradeCost =
       (rice?.costDelta ?? 0) + (bone?.costDelta ?? 0) + soupBaseById(recipe.base).costDelta;
   const baseSoup = soupBaseById(recipe.base).soupDelta;
-    const soup = Math.min(capOf("taste"), groupScore(subs, "soup") + flavor.soup + pairing.soup + boneSoup + baseSoup);
+  const soupRaw = Math.min(capOf("taste"), groupScore(subs, "soup") + flavor.soup + pairing.soup + boneSoup + baseSoup);
+  // 三拍只在这里动汤：`beat` 为 null 时 delta 是 {0,0}，下面两个 clamp 结果与 soupRaw 逐值相同
+  const beatDelta = beatDeltas(beat);
+  const soup = beat ? clamp100(soupRaw + beatDelta.soup) : soupRaw;
   // 粉型 × 汤 的契合度（REA soupaffinity）：切粉恒 100，所以默认粉型下分数不变。
   // 选错粉最多把「粉」这半分砍掉四成，选对最多加四成 —— 不碰 total 的权重公式。
   const fit = noodleFit(kind, recipe.soup);
@@ -265,7 +285,9 @@ export function scoreRecipe(
    */
   const charmBase = charmOf(recipe.toppings) + flavor.charm + pairing.charm;
   // 店底子（批 BA′）：买断的那一半与品质档的加成在同一个乘号里相加（见 `sim/custom.ts`）
-  const charm = Math.min(capOf("look"), 30 + (charmBase - 30) * (1 + qq.charmBoost + customCharm));
+  const charmRaw = Math.min(capOf("look"), 30 + (charmBase - 30) * (1 + qq.charmBoost + customCharm));
+  // 三拍动面子（`beat` 为 null 时 delta 是 0，逐值等于改动前）
+  const charm = beat ? clamp100(charmRaw + beatDelta.charm) : charmRaw;
   const valueScore = valueScoreOf(safePrice);
   // 品质档只乘配料那一段：主料、分量、进货档的米与骨都按原价（不然「头手货」会把整碗都变贵）
   // 熟练度只压「这一份料」的损耗，不压主料/份量/进货档
