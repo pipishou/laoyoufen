@@ -18,6 +18,8 @@
  *   ③ 评语里不许出现数字，玩家听到的是话，不是分数。
  */
 
+import { BUCKET_BOUNDS, bucketOf } from "./score-table";
+
 export type DimId = "taste" | "wok" | "fill" | "look";
 
 /** 四维固定顺序：味 → 镬 → 饱 → 相（评价一碗粉的自然语序） */
@@ -46,32 +48,30 @@ export function dimById(id: string): DimDef | undefined {
 }
 
 /**
- * 八条桶边界（0–100 上切九段）。
+ * 八条桶边界（0–100 上切九段）—— 真源搬去 `data/score-table.ts` 的 `BUCKET_BOUNDS`（九个上界）。
  *
  * 不平均，是因为客人对「刚好」不敏感、对「差一点」和「太过」敏感：
  * 中间五段各十几分宽，两头各只有十五分——
  * 也就是说，从「家常」升到「稳」要跨过十几分，从「寡淡」掉到「没味」只要几分。
  * 这是 `eat_comment` 4×9 的结构（九档评语），我们只借结构，边界自己推。
+ *
+ * 本文件只保留「切法」：`BUCKET_BOUNDS` 去掉末位（封顶那一格）就是八条切点，
+ * 外部仍照旧 `import { TIER_CUTS }`，取值逐位不变。
  */
-export const TIER_CUTS: readonly number[] = [15, 28, 40, 52, 64, 76, 86, 95];
+export const TIER_CUTS: readonly number[] = BUCKET_BOUNDS.slice(0, -1);
 
-export const TIER_TOTAL = 9;
+export const TIER_TOTAL = BUCKET_BOUNDS.length;
 
-/** 0–100 → 第 1…9 档 */
+/** 0–100 → 第 1…9 档（落桶口径见 `score-table.ts` 的 `bucketOf`） */
 export function tierOf(value: number): number {
-  const v = Number.isFinite(value) ? value : 0;
-  let tier = 1;
-  for (const cut of TIER_CUTS) {
-    if (v >= cut) tier += 1;
-  }
-  return tier;
+  return bucketOf(value);
 }
 
 /** 第 1…9 档 → 一段 0–100 的区间文字（图例用，不是分数） */
 export function tierRange(tier: number): string {
   const t = Math.min(TIER_TOTAL, Math.max(1, Math.round(tier)));
   const low = t === 1 ? 0 : TIER_CUTS[t - 2]!;
-  const high = t === TIER_TOTAL ? 100 : TIER_CUTS[t - 1]!;
+  const high = BUCKET_BOUNDS[t - 1]!;
   return `${low}–${high}`;
 }
 

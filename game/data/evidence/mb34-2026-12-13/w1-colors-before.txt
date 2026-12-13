@@ -1,0 +1,13 @@
+# 12 色 · before（起点提交 HEAD:game/src/ui/hud.css）
+--ink: #2f2118
+--ink2: #5a4632
+--wood: #8a6f52
+--sand: #c9b28f
+--cream: #e8dcc4
+--paper2: #fff8e6
+--paper: #fffdf6
+--red: #b5493a
+--orange: #d97b52
+--green: #2f7d4f
+--gold: #b8912f
+--blue: #4a6f8a

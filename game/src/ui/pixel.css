@@ -82,8 +82,9 @@ img,
 
 /* ── 图标 ── 24×24 网格，crispEdges，颜色跟 currentColor */
 .ic {
-  width: 16px;
-  height: 16px;
+  /* C2（MB34′）：24 = PX(4) 的 6 倍，图标一律压在这张网格上 */
+  width: 24px;
+  height: 24px;
   display: inline-block;
   vertical-align: -3px;
   shape-rendering: crispEdges;
@@ -91,8 +92,8 @@ img,
   flex: 0 0 auto;
 }
 .ic.lg {
-  width: 20px;
-  height: 20px;
+  width: 48px;
+  height: 48px;
   vertical-align: -5px;
 }
 
@@ -141,11 +142,11 @@ img,
   margin-right: 4px;
 }
 .sechd .ic {
-  width: 14px;
-  height: 14px;
-  vertical-align: -2px;
+  width: 24px;
+  height: 24px;
+  vertical-align: -3px;
   margin-right: 4px;
   color: var(--wood);
-  /* 段标题比页签小：这里交给矢量平滑缩放，硬吸附会把 2px 的边挤成一坨 */
-  shape-rendering: auto;
+  /* C2（MB34′）：旧稿是 14px + 矢量平滑（14 落在 2px 网格上，硬吸附会把细边挤成一条）。
+     上到 24 后与 .ic 同盘、1:1 对齐，继承 crispEdges 即可 —— 全站图标不再走矢量平滑。 */
 }

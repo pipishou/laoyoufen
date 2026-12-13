@@ -11,6 +11,7 @@ import { flavorBonus } from "./flavor";
 import { pairingBonus } from "./pairing";
 import { evalRpn } from "./rpn";
 import type { Recipe } from "./state";
+import { capOf, scoreOf } from "../data/score-table";
 
 /**
  * 默认客单价（元/碗）。
@@ -236,11 +237,11 @@ export function scoreRecipe(
   const gradeCost =
       (rice?.costDelta ?? 0) + (bone?.costDelta ?? 0) + soupBaseById(recipe.base).costDelta;
   const baseSoup = soupBaseById(recipe.base).soupDelta;
-    const soup = Math.min(100, groupScore(subs, "soup") + flavor.soup + pairing.soup + boneSoup + baseSoup);
+    const soup = Math.min(capOf("taste"), groupScore(subs, "soup") + flavor.soup + pairing.soup + boneSoup + baseSoup);
   // 粉型 × 汤 的契合度（REA soupaffinity）：切粉恒 100，所以默认粉型下分数不变。
   // 选错粉最多把「粉」这半分砍掉四成，选对最多加四成 —— 不碰 total 的权重公式。
   const fit = noodleFit(kind, recipe.soup);
-  const noodle = Math.min(100, groupScore(subs, "noodle") * (0.6 + 0.4 * (fit / 100)) + riceNoodle);
+  const noodle = Math.min(capOf("taste"), groupScore(subs, "noodle") * (0.6 + 0.4 * (fit / 100)) + riceNoodle);
   const total = soup * 0.55 + noodle * 0.45;
   /**
    * 火候定死（A6）：定过方子的款，味道就是定的时候那个数。
@@ -264,7 +265,7 @@ export function scoreRecipe(
    */
   const charmBase = charmOf(recipe.toppings) + flavor.charm + pairing.charm;
   // 店底子（批 BA′）：买断的那一半与品质档的加成在同一个乘号里相加（见 `sim/custom.ts`）
-  const charm = Math.min(100, 30 + (charmBase - 30) * (1 + qq.charmBoost + customCharm));
+  const charm = Math.min(capOf("look"), 30 + (charmBase - 30) * (1 + qq.charmBoost + customCharm));
   const valueScore = valueScoreOf(safePrice);
   // 品质档只乘配料那一段：主料、分量、进货档的米与骨都按原价（不然「头手货」会把整碗都变贵）
   // 熟练度只压「这一份料」的损耗，不压主料/份量/进货档
@@ -283,7 +284,8 @@ export function scoreRecipe(
   // 毛利率 55% 视为优秀；低于 0 直接 0 分
   const costScore = clamp100(marginRate * 160);
 
-  const storeScore = totalFinal * 0.45 + charm * 0.25 + valueScore * 0.2 + costScore * 0.1;
+  // 权重与顺序都在 `data/score-table.ts`（味 → 相 → 价 → 本），这里只剩乘加
+  const storeScore = scoreOf({ taste: totalFinal, look: charm, value: valueScore, cost: costScore });
 
   const result: RecipeScore = {
     soup: Math.round(soup),

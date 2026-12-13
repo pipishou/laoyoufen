@@ -61,7 +61,7 @@
   font-size: var(--t-0);
   letter-spacing: 1px;
   color: var(--ink);
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, var(--paper2) 62%);
+  background: color-mix(in srgb, var(--paper2) 72%, transparent);
 }
 
 .sitemore[hidden] { display: none; }
