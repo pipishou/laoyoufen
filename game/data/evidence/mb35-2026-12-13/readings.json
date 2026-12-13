@@ -1,0 +1,153 @@
+{
+  "five": [
+    "fn",
+    "fn",
+    "fn",
+    "fn",
+    "fn"
+  ],
+  "plain": {
+    "soup": 59,
+    "noodle": 79,
+    "charm": 30,
+    "total": 68,
+    "store": 66
+  },
+  "good": {
+    "soup": 59,
+    "noodle": 79,
+    "charm": 38,
+    "total": 68,
+    "store": 68
+  },
+  "fail": {
+    "soup": 50,
+    "noodle": 79,
+    "charm": 23,
+    "total": 63,
+    "store": 62
+  },
+  "pass": {
+    "soup": 58,
+    "noodle": 79,
+    "charm": 36,
+    "total": 67,
+    "store": 67
+  },
+  "under": {
+    "soup": 56,
+    "noodle": 79,
+    "charm": 35,
+    "total": 66,
+    "store": 66
+  },
+  "over": {
+    "soup": 53,
+    "noodle": 79,
+    "charm": 32,
+    "total": 65,
+    "store": 65
+  },
+  "grades": {
+    "stir": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "boil": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "blanch": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ]
+  },
+  "judge": {
+    "good": {
+      "blanch": 2,
+      "stir": 2,
+      "boil": 2,
+      "side": {
+        "blanch": 1,
+        "stir": 1,
+        "boil": 1
+      },
+      "atDay": 1
+    },
+    "fail": {
+      "blanch": 0,
+      "stir": 0,
+      "boil": 0,
+      "side": {
+        "blanch": 0,
+        "stir": 2,
+        "boil": 0
+      },
+      "atDay": 1
+    },
+    "under": {
+      "blanch": 0,
+      "stir": 2,
+      "boil": 2,
+      "side": {
+        "blanch": 0,
+        "stir": 1,
+        "boil": 1
+      },
+      "atDay": 1
+    },
+    "over": {
+      "blanch": 0,
+      "stir": 2,
+      "boil": 2,
+      "side": {
+        "blanch": 2,
+        "stir": 1,
+        "boil": 1
+      },
+      "atDay": 1
+    }
+  },
+  "account": {
+    "batch": 6,
+    "minutes": 6,
+    "total": 6,
+    "perBowl": 1
+  },
+  "beat30": {
+    "stats": {
+      "good": 7,
+      "miss": 15
+    },
+    "last": {
+      "blanch": 0,
+      "stir": 2,
+      "boil": 2,
+      "side": {
+        "blanch": 0,
+        "stir": 1,
+        "boil": 1
+      },
+      "atDay": 30
+    }
+  },
+  "save": {
+    "dirtyOk": true,
+    "dirtyBeat": "dropped",
+    "kept": {
+      "blanch": 2,
+      "stir": 1,
+      "boil": 2,
+      "atDay": 33
+    }
+  },
+  "flipped": true
+}

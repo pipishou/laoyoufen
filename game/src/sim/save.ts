@@ -3,6 +3,7 @@ import { START_SIDES } from "../data/sides";
 import { NOODLE_BY_ID, START_NOODLE } from "../data/noodles";
 import { DEFAULT_PORTION, MAIN_BY_ID, START_MAIN, type MainId } from "../data/mains";
 import { TOTAL_MONTHS, SAVE_VERSION, type EventQueueEntry, type GameState } from "./state";
+import { cleanBeat } from "./beat";
 import { initRivals } from "./rivals";
 import { STREET_BY_ID } from "../data/streets";
 import { GEAR_BY_ID } from "../data/gear";
@@ -811,6 +812,28 @@ export function deserialize(raw: string): GameState | null {
   parsed.signature = Array.isArray(rawSig)
     ? [...new Set((rawSig as unknown[]).filter((x): x is string => typeof x === "string" && SIGNATURE_BY_ID.has(x)))]
     : [];
+  /**
+   * v38 之后（批 MB35′，B1）：三拍做粉的结果。老档没有这一格 = 「没做过」，四维按改动前算。
+   *
+   * 清洗口径：档位必须是 0/1/2 的整数，**缺一格或脏一格就整格丢掉**（丢回 `undefined`）。
+   * 为什么不是补 1：补 1 等于替玩家及格了一次，手改存档就能白拿及格分。
+   * 不升 `SAVE_VERSION` —— 可选字段靠默认值兜底，与 `ingredientXp` / `perks` / `signature` 同一套。
+   *
+   * **没有这一格就删键、别赋 `undefined`**（`save-io` A4 踩到）：赋 `undefined` 会让
+   * `Object.keys(state)` 多出一个键，导入前后「字段集合完全一致」当场红。
+   */
+  const cleanRecord = cleanBeat((parsed as { beat?: unknown }).beat);
+  if (cleanRecord) parsed.beat = cleanRecord;
+  else delete (parsed as { beat?: unknown }).beat;
+  const rawBeatStats = (parsed as { beatStats?: unknown }).beatStats;
+  if (rawBeatStats && typeof rawBeatStats === "object") {
+    const st = rawBeatStats as Record<string, unknown>;
+    const good = typeof st.good === "number" && Number.isFinite(st.good) && st.good >= 0 ? Math.floor(st.good) : 0;
+    const miss = typeof st.miss === "number" && Number.isFinite(st.miss) && st.miss >= 0 ? Math.floor(st.miss) : 0;
+    parsed.beatStats = { good, miss };
+  } else {
+    delete (parsed as { beatStats?: unknown }).beatStats;
+  }
   /**
    * v37 → v38（批 MB32′，解 P1033）：月度结算标记 + 补结提示。
    *

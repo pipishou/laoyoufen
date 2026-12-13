@@ -28,6 +28,7 @@ import { tickScriptAct } from "./script-days";
 import { investEndingToday } from "./invest";
 import { DEFAULT_QUALITY } from "../data/quality";
 import type { FixtureId } from "../data/slots";
+import type { BeatResult } from "../data/beat";
 
 import type { ArenaRun } from "./arena";
 import type { TourneyRecord } from "./tourneys";
@@ -791,6 +792,19 @@ export interface GameState {
    * 空字符串等于「改回系统名」，写进存档前会被清掉。
    */
   menuAlias?: Record<string, string>;
+  /**
+   * 【批 MB35′，B1】最近一锅「三拍做粉」的结果（煸 / 炒 / 汤温）。
+   *
+   * 可选字段：`undefined` = 今天没做过（老档、或直接出锅）—— 这时
+   * `scoreRecipe()` 收到 `beat: null`，四维与改动前**逐值相同**，这是硬判据（探针 `f_default_identity`）。
+   * 三拍怎么判档、扣多少分全在 `data/beat.ts`；状态机在 `sim/beat.ts`，本文件只存结果。
+   */
+  beat?: BeatResult;
+  /**
+   * 三拍的行为计数（只给探针看「替身真会用、也会犯错」，**不参与任何算式**）。
+   * `good` = 三拍全到位做过几锅；`miss` = 至少一拍 0 档做过几锅。
+   */
+  beatStats?: { good: number; miss: number };
   /** 街坊报：最近几天的头版（A11，见 `sim/news.ts`） */
   news: NewsItem[];
   /**
@@ -1323,6 +1337,7 @@ function bestTaste(state: GameState): number {
       quality: state.quality,
     xp: state.ingredientXp,
     perkTaste: perkTasteCap(state),
+      beat: state.beat ?? null,
     });
     if (sc.total > best) best = sc.total;
   }
@@ -1335,6 +1350,7 @@ function bestTaste(state: GameState): number {
     quality: state.quality,
     xp: state.ingredientXp,
     perkTaste: perkTasteCap(state),
+    beat: state.beat ?? null,
   }).total;
 }
 

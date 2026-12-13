@@ -1,0 +1,231 @@
+/**
+ * 三拍做粉（批 MB35′，B1）—— 表在这，判据在这，别在 sim 里硬写数字。
+ *
+ * 标准原文（《非物质文化遗产 南宁老友粉制作技艺》，ICS 67.020，2024-12-24）：
+ *   煸干水分 → 爆炒 5–6 秒 → 立即加热汤 → 汤保温 80–100℃。
+ *
+ * 开罗那边的火候只有一张 `boiltime` 表（9 行 × 2 列，取证见
+ * `REA/逆向/_逆向上游/TheRamenSensei/取证/_table_stats.md` 第 30 行）——
+ * 一种面一个煮制秒数，没有「拍」。本作按地方标准拆成三拍，每拍一个数 + 三档。
+ *
+ * 三拍各自读什么数：
+ *   ① 煸（blanch）火候条百分比 0–100：60–90 成功，<60 水气重，>90 焦
+ *   ② 炒（stir）秒：5.0–6.0 成功，<5 没爆香，>6 焦苦
+ *   ③ 煮（boil）汤温 ℃：80–100 成功，<80 汤不滚，>100 滚过了
+ *
+ * 判档一律**闭区间**：5.0 与 6.0 算成功、4.99 与 6.01 算失败（判据写死，有单测）。
+ */
+
+/** 三拍的 id，顺序就是做的顺序 */
+export type BeatId = "blanch" | "stir" | "boil";
+
+/**
+ * 档位：2 = 到位（落在甜点里）/ 1 = 及格（在窗口里但不在甜点）/ 0 = 失败。
+ * 存进存档的是这三档，**不是**原始读数 —— 读数会随帧率抖，档位不会。
+ */
+export type BeatGrade = 0 | 1 | 2;
+
+/** 失败落在窗口的哪一侧：0 = 欠（读数偏低）/ 1 = 没失败 / 2 = 过（读数偏高） */
+export type BeatSide = 0 | 1 | 2;
+
+/** 某一拍在哪个数上做、窗口多宽 */
+export interface BeatBand {
+  /** 窗口下限（含） */
+  lo: number;
+  /** 窗口上限（含） */
+  hi: number;
+  /** 甜点下限（含） */
+  coreLo: number;
+  /** 甜点上限（含） */
+  coreHi: number;
+  /** 读数单位：秒 / 摄氏度 / 百分比 */
+  unit: "s" | "c" | "pct";
+}
+
+/** 一拍扣/加多少分：汤（味道）与面子（满意度）两维，其余两维不动 */
+export interface BeatScore {
+  soup: number;
+  charm: number;
+}
+
+export interface BeatCfg {
+  id: BeatId;
+  /** 面板上的拍名 */
+  name: string;
+  /** 一句话说清这一拍在干什么（提示语用） */
+  hint: string;
+  band: BeatBand;
+  /** 欠火候（读数 < lo）：标准里是「味降 1 档」 */
+  missLow: BeatScore;
+  /** 过火（读数 > hi）：标准里是「味降 2 档 / 镬 −2」 */
+  missHigh: BeatScore;
+  /** 落在窗口里但不在甜点 */
+  pass: BeatScore;
+  /** 落在甜点里 */
+  good: BeatScore;
+}
+
+/**
+ * 三拍的表。扣分刻意压在「几档」的量级上（味道满分 100）：
+ * 三拍全失手最多 −13 汤 −12 面子，一锅不至于毁掉一天；但连着几天全失手，
+ * 汤分从 75 掉到 62，评委的脸色就看得出来。
+ *
+ * 欠与过分开记（标准就是分开说的：欠了水气重只扣 1 档，焦了扣 2 档），
+ * 所以存档里除了档位还要记「落在哪一侧」—— 见 `BeatResult.side`。
+ */
+export const BEATS: readonly BeatCfg[] = [
+  {
+    id: "blanch",
+    name: "煸干水分",
+    hint: "酸笋先下锅煸，水气收干才香",
+    band: { lo: 60, hi: 90, coreLo: 68, coreHi: 82, unit: "pct" },
+    missLow: { soup: -3, charm: -1 },
+    missHigh: { soup: -6, charm: -4 },
+    pass: { soup: -1, charm: 0 },
+    good: { soup: 0, charm: 2 },
+  },
+  {
+    id: "stir",
+    name: "爆炒",
+    hint: "蒜蓉豆豉下锅，五到六秒就得离火",
+    band: { lo: 5, hi: 6, coreLo: 5.2, coreHi: 5.8, unit: "s" },
+    missLow: { soup: -1, charm: -3 },
+    missHigh: { soup: -3, charm: -6 },
+    pass: { soup: 0, charm: 2 },
+    good: { soup: 0, charm: 5 },
+  },
+  {
+    id: "boil",
+    name: "汤温",
+    hint: "汤要滚着出锅，八十五到九十五最稳",
+    band: { lo: 80, hi: 100, coreLo: 85, coreHi: 95, unit: "c" },
+    missLow: { soup: -3, charm: 0 },
+    missHigh: { soup: -2, charm: -2 },
+    pass: { soup: -1, charm: 0 },
+    good: { soup: 0, charm: 1 },
+  },
+];
+
+/** 做的顺序（`BEATS` 的顺序就是做的顺序，别换） */
+export const BEAT_ORDER: readonly BeatId[] = ["blanch", "stir", "boil"];
+
+/** id → 配置。查不到退回第一拍（脏 id 不该把一锅判成满分） */
+export function beatCfg(id: BeatId): BeatCfg {
+  return BEATS.find((b) => b.id === id) ?? BEATS[0];
+}
+
+/**
+ * 三拍合计的游戏内分钟数（默认 6 分钟，与 `STAGE_MINUTES` 三段合计 6.0 对齐）。
+ * 这是**做一锅**的时间；摊到一碗见 `BEAT_BATCH_BOWLS`。
+ */
+export const BEAT_MINUTES = 6;
+/** 一锅出几碗（6 分钟 / 6 碗 = 1 分钟一碗；灶台那 2.2 分钟是另一步，别混） */
+export const BEAT_BATCH_BOWLS = 6;
+
+/** 每碗摊到多少分钟 —— `stageMinutes()` 只加这一个数（单出口） */
+export function beatMinutesPerBowl(): number {
+  return BEAT_MINUTES / BEAT_BATCH_BOWLS;
+}
+
+/** 一轮三拍总共几分钟 —— 与外层那个 `beatMinutes(state)`（是否做过粉）不是一件事 */
+export function beatRoundMinutes(): number {
+  return BEAT_MINUTES;
+}
+
+/**
+ * 判档。**闭区间**：等于窗口边界算及格，甜点是窗口里再窄的一段。
+ * 读数不是有限数时一律按「欠」算 —— 宁可口重也别让一锅静默满分。
+ */
+export function beatGrade(id: BeatId, value: number): BeatGrade {
+  const cfg = beatCfg(id);
+  const v = Number.isFinite(value) ? value : Number.NEGATIVE_INFINITY;
+  if (v < cfg.band.lo) return 0;
+  if (v > cfg.band.hi) return 0;
+  if (v >= cfg.band.coreLo && v <= cfg.band.coreHi) return 2;
+  return 1;
+}
+
+/** 落在窗口的哪一侧：0 欠 / 1 正 / 2 过 */
+export function beatSide(id: BeatId, value: number): BeatSide {
+  const cfg = beatCfg(id);
+  const v = Number.isFinite(value) ? value : Number.NEGATIVE_INFINITY;
+  if (v < cfg.band.lo) return 0;
+  if (v > cfg.band.hi) return 2;
+  return 1;
+}
+
+/** 一拍扣多少分（档位 + 哪一侧一起查表） */
+export function beatScoreOf(id: BeatId, grade: BeatGrade, side: BeatSide = 1): BeatScore {
+  const cfg = beatCfg(id);
+  if (grade === 2) return cfg.good;
+  if (grade === 1) return cfg.pass;
+  return side === 2 ? cfg.missHigh : cfg.missLow;
+}
+
+/** 拍名（面板/提示语） */
+export function beatName(id: BeatId): string {
+  return beatCfg(id).name;
+}
+
+/** 三个档位是不是 0/1/2 的整数 */
+export function isBeatGrade(v: unknown): v is BeatGrade {
+  return v === 0 || v === 1 || v === 2;
+}
+
+/** 读数 → 档位（`beatGrade` 的别名，写法统一用这个读起来顺） */
+export function gradeOf(id: BeatId, value: number): BeatGrade {
+  return beatGrade(id, value);
+}
+
+/** 档位 → 一句话（日结单/文档共用，别在界面里各写一套） */
+export function beatGradeText(id: BeatId, grade: BeatGrade, side: BeatSide = 1): string {
+  const cfg = beatCfg(id);
+  if (grade === 2) return `${cfg.name}到位`;
+  if (grade === 1) return `${cfg.name}及格`;
+  return side === 0 ? `${cfg.name}欠火候` : `${cfg.name}过火`;
+}
+
+/** 窗口 → 一句人话（提示语与文档共用） */
+export function beatWindowText(id: BeatId): string {
+  const cfg = beatCfg(id);
+  const u = cfg.band.unit === "s" ? " 秒" : cfg.band.unit === "c" ? "℃" : "%";
+  return `${cfg.band.lo}–${cfg.band.hi}${u}`;
+}
+
+/**
+ * 三拍的结果 —— 进 `scoreOf()` 的那三个输入位。
+ *
+ * `side` 记「失败落在哪一侧」：标准里欠火候与过火扣得不一样（1 档 vs 2 档），
+ * 只存 0/1/2 会把这两种失败抹成同一个数，所以**多记一格**。
+ * 老档/手改档缺这一格时按「欠」处理（保守，扣得轻，不会平白多扣玩家）。
+ *
+ * `atDay` 是最后做这一锅的绝对日（日结单上说「今天这锅怎么做的」）。
+ */
+export interface BeatResult {
+  blanch: BeatGrade;
+  stir: BeatGrade;
+  boil: BeatGrade;
+  /** 可选：失败落在哪一侧。缺省 = 全按「欠」 */
+  side?: Record<BeatId, BeatSide>;
+  /** 最后做这一锅的绝对日 */
+  atDay: number;
+}
+
+/** 三拍合起来扣多少（`scoreOf` 只调这一个函数，别在别处再累加） */
+export function beatDeltas(beat: BeatResult | null | undefined): BeatScore {
+  if (!beat) return { soup: 0, charm: 0 };
+  let soup = 0;
+  let charm = 0;
+  for (const id of BEAT_ORDER) {
+    const d = beatScoreOf(id, beat[id], beat.side?.[id] ?? 1);
+    soup += d.soup;
+    charm += d.charm;
+  }
+  return { soup, charm };
+}
+
+/** 三拍是不是全到位（文档/探针要一句「这锅成了没有」） */
+export function beatAllGood(beat: BeatResult | null | undefined): boolean {
+  if (!beat) return false;
+  return beat.blanch === 2 && beat.stir === 2 && beat.boil === 2;
+}
