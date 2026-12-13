@@ -1,5 +1,5 @@
 {
-  "url": "http://localhost:4251/",
+  "url": "http://localhost:4253/",
   "results": [
     {
       "name": "a_fixture_is_old",
@@ -54,7 +54,7 @@
     {
       "name": "e_scope",
       "ok": true,
-      "note": "改动 136 项（代码面 1 项：window 1），认领外 0 项"
+      "note": "改动 104 项（代码面 1 项：shared 1），认领外 0 项"
     },
     {
       "name": "f_dev_serves_new_impl",

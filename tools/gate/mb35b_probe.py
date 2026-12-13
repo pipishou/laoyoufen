@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright
 # --- 看门狗（P1055）：一支卡死不许静默挂住整批，详见 probe_watchdog.py ---
 import probe_watchdog  # noqa: E402
 # --- 建树指纹（批 MB34b / P1069 ①）：量到的到底是不是 fork52 这棵树 ---
-from probe_tree import assert_tree  # noqa: E402
+from probe_tree import check_tree  # noqa: E402
 
 if __name__ == "__main__":
     probe_watchdog.arm("mb35b")
@@ -242,9 +242,11 @@ def main():
             snap["build"] == BUILD and snap["hud_build"] == BUILD,
             "panel=%s hud=%s" % (snap["build"], snap["hud_build"]),
         )
-        # 建树指纹（批 MB34b / P1069 ①）：自证量到的是本窗这棵树，不是别人起的那台 dev。
-        # S2 降级（打包机没 git ⇒ unknown）按 `assert_tree` 的口径放过，不把「不知道」当「对」。
-        tree_ok, tree_why = assert_tree(pg, expect_branch="batch/mb35b-beatui")
+        # 建树指纹（批 MB34b / P1069 ①）：自证量到的是这棵树，不是别人起的那台 dev。
+        # 收口修正（P1053 同型）：**不许写死分支名** —— 合并进 main 之后分支就叫 main，
+        # 写死 `batch/mb35b-beatui` 会在收口时假红（本批实测红过一次，13/14）。
+        # 期望来源与 MB34c 三支老探针同一口径：env > 探针 cwd 的 git > SKIP 放行（SKIP 会被打印出来）。
+        tree_ok, tree_why = check_tree(pg)
         ok("m_tree_is_fork52", tree_ok, tree_why)
 
         # b 点得到：三颗键都在 44 屏幕像素地板上，且点到中心命中的就是它自己
