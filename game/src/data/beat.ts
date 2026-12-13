@@ -28,6 +28,20 @@ export type BeatGrade = 0 | 1 | 2;
 /** 失败落在窗口的哪一侧：0 = 欠（读数偏低）/ 1 = 没失败 / 2 = 过（读数偏高） */
 export type BeatSide = 0 | 1 | 2;
 
+/**
+ * 一锅的结论（批 MB35c，解 P1068）—— **三态、互斥、完备**。
+ *
+ * 旧写法是 good / miss 两格，其中 `miss` 把「及格但有拍没到位」与「有一拍 0 档」
+ * 混成一格：30 天里 good 7 / miss 15，剩下 8 锅**哪个格子都没进**（既不 good 也不 miss）。
+ * 于是界面说「替身会用也会犯错」，计数却答不出「那 8 锅算什么」。
+ *
+ * 现在三格：`good` 三拍全到位 / `pass` 都及格且没有 0 档 / `flunk` 至少一拍 0 档。
+ */
+export type BeatVerdict = "good" | "pass" | "flunk";
+
+/** 三态的顺序（做表、计数、文案都按这个顺序，别在别处再写一份） */
+export const BEAT_VERDICTS: readonly BeatVerdict[] = ["good", "pass", "flunk"];
+
 /** 某一拍在哪个数上做、窗口多宽 */
 export interface BeatBand {
   /** 窗口下限（含） */
@@ -228,6 +242,48 @@ export function beatDeltas(beat: BeatResult | null | undefined): BeatScore {
 export function beatAllGood(beat: BeatResult | null | undefined): boolean {
   if (!beat) return false;
   return beat.blanch === 2 && beat.stir === 2 && beat.boil === 2;
+}
+
+/**
+ * 一锅 → 三态（**唯一判口**）。`withBeat` 落计数走它，探针与单测也走它。
+ *
+ * 参数收 `BeatResult`（非空）：没做过的一锅不该进计数，所以这里**没有 null 分支** ——
+ * 少了这条分支，`beatStats` 就永远不可能被「没做过」悄悄 +1。
+ */
+export function beatVerdict(beat: BeatResult): BeatVerdict {
+  if (beatAllGood(beat)) return "good";
+  return BEAT_ORDER.some((id) => beat[id] === 0) ? "flunk" : "pass";
+}
+
+/**
+ * 空计数。类型是 `Record<BeatVerdict, number>`：**新开一格不写计数，`tsc` 当场红**
+ * （P1068 判据③，坏样本见 `tools/mb35c.test.ts` 与探针 `c_tsc_catches_missing_branch`）。
+ */
+export function emptyBeatStats(): Record<BeatVerdict, number> {
+  return { good: 0, pass: 0, flunk: 0 };
+}
+
+/**
+ * 替身今天要不要下锅（批 MB35c，P1063 的决策口，纯函数，替身与单测共用）。
+ *
+ * 判据是**边际收益**，不是「必须用」：
+ *   - 净和为负的手（煸过火+炒焦 = −18）**永远不做** —— 味和面子都掉，没有任何理由；
+ *   - 净和为正的手（全到位 +8、煸欠 +2）做；
+ *   - 净和为零的手（全及格 0）看灶位：灶位不是卡点 ⇒ 分钟不要钱，做；
+ *     灶位就是卡点 ⇒ 这 1 分钟/碗在抢出碗，白花的就不花。
+ *
+ * `gain` 传 `beatDeltas(judgeBeat(standinBeatPlan(day), day))` —— 即「这一手下去
+ * 味与面子一共涨多少」。
+ *
+ * **为什么净和为零的那手不一律跳**：跳过它是「更聪明」的，但那样替身永远走不到
+ * `pass` 这一档 —— 三档里有一档在替身身上是死的，探针 `h_standin_uses_it` 就只能
+ * 证明两档（批 MB35c 首跑实测：灶位从不是卡点、零和那手白做也不亏味，四种子逐位不变）。
+ * 所以留一个显式分叉：**灶紧才跳零和那手**，这样「三档都走到」与「替身会算账」同时成立。
+ */
+export function beatWorthDoing(stoveBound: boolean, gain: BeatScore): boolean {
+  const net = gain.soup + gain.charm;
+  if (net < 0) return false;
+  return net > 0 || !stoveBound;
 }
 
 /**

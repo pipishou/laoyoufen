@@ -828,9 +828,19 @@ export function deserialize(raw: string): GameState | null {
   const rawBeatStats = (parsed as { beatStats?: unknown }).beatStats;
   if (rawBeatStats && typeof rawBeatStats === "object") {
     const st = rawBeatStats as Record<string, unknown>;
-    const good = typeof st.good === "number" && Number.isFinite(st.good) && st.good >= 0 ? Math.floor(st.good) : 0;
-    const miss = typeof st.miss === "number" && Number.isFinite(st.miss) && st.miss >= 0 ? Math.floor(st.miss) : 0;
-    parsed.beatStats = { good, miss };
+    const num = (v: unknown): number | null =>
+      typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.floor(v) : null;
+    /**
+     * 老两格档（批 MB35′ 写过 `{ good, miss }`）→ 三态（批 MB35c，P1068）。
+     *
+     * 老 `miss` 的定义就是「至少一拍 0 档」，与 `flunk` **同义**，所以并进 `flunk`；
+     * 老档里「及格但没到位」那 8 锅当年**两格都没进**（那正是 P1068 要修的黑账），
+     * 历史值没法反推，`pass` 从 0 起算 —— 不编数，只补形状。
+     */
+    const good = num(st.good) ?? 0;
+    const pass = num(st.pass) ?? 0;
+    const flunk = num(st.flunk) ?? num(st.miss) ?? 0;
+    parsed.beatStats = { good, pass, flunk };
   } else {
     delete (parsed as { beatStats?: unknown }).beatStats;
   }

@@ -28,7 +28,8 @@ import { tickScriptAct } from "./script-days";
 import { investEndingToday } from "./invest";
 import { DEFAULT_QUALITY } from "../data/quality";
 import type { FixtureId } from "../data/slots";
-import type { BeatResult } from "../data/beat";
+import type { BeatResult, BeatVerdict } from "../data/beat";
+import { beatOf } from "./beat";
 
 import type { ArenaRun } from "./arena";
 import type { TourneyRecord } from "./tourneys";
@@ -802,9 +803,11 @@ export interface GameState {
   beat?: BeatResult;
   /**
    * 三拍的行为计数（只给探针看「替身真会用、也会犯错」，**不参与任何算式**）。
-   * `good` = 三拍全到位做过几锅；`miss` = 至少一拍 0 档做过几锅。
+   * 批 MB35c（解 P1068）：两格 `good` / `miss` 改成三态 `good` / `pass` / `flunk`
+   * （`Record<BeatVerdict, number>`）—— 原来第三种情况「及格但没到位」两格都不进，
+   * 30 天里有 8 锅是黑账。三数之和 == 做过的锅数（探针按 30 天循环对账）。
    */
-  beatStats?: { good: number; miss: number };
+  beatStats?: Record<BeatVerdict, number>;
   /** 街坊报：最近几天的头版（A11，见 `sim/news.ts`） */
   news: NewsItem[];
   /**
@@ -1335,9 +1338,10 @@ function bestTaste(state: GameState): number {
       rice: state.rice,
       bone: state.bone,
       quality: state.quality,
-    xp: state.ingredientXp,
+      xp: state.ingredientXp,
     perkTaste: perkTasteCap(state),
-      beat: state.beat ?? null,
+      // 批 MB35c（P1077）：「今天做过没有」只认 `beatOf` —— 昨天的锅不参与今天的味道
+      beat: beatOf(state),
     });
     if (sc.total > best) best = sc.total;
   }
@@ -1350,7 +1354,7 @@ function bestTaste(state: GameState): number {
     quality: state.quality,
     xp: state.ingredientXp,
     perkTaste: perkTasteCap(state),
-    beat: state.beat ?? null,
+    beat: beatOf(state),
   }).total;
 }
 

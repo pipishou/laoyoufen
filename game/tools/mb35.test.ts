@@ -196,7 +196,8 @@ describe("MB35′ B · 恒等与状态机", () => {
     expect(done.beat?.boil).toBe(2);
     expect(done.beat?.atDay).toBe(s.day);
     expect(done.beatStats?.good).toBe(1);
-    expect(done.beatStats?.miss).toBe(0);
+    // 批 MB35c（P1068）：两格 `good/miss` 换成三态，这一锅是「全到位」
+    expect(done.beatStats).toEqual({ good: 1, pass: 0, flunk: 0 });
   });
 
   it("B4 替身的手艺四种轮着来：既出全到位也出失败档（不是永远满分）", () => {

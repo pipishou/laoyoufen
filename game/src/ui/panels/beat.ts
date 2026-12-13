@@ -14,6 +14,7 @@
 
 import {
   BEAT_ORDER,
+  BEAT_VERDICTS,
   beatCfg,
   beatGradeText,
   beatMinutesPerBowl,
@@ -21,7 +22,7 @@ import {
   beatWindowText,
   type BeatId,
 } from "../../data/beat";
-import { batchBowls, beatMinutes, beginBeat, blanchAt, boilAt, stirAt, type BeatRun } from "../../sim/beat";
+import { batchBowls, beatMinutes, beatOf, beginBeat, blanchAt, boilAt, stirAt, type BeatRun } from "../../sim/beat";
 import type { GameState } from "../../sim/state";
 
 /**
@@ -90,8 +91,11 @@ export function beatRunOf(): BeatRun | null {
 export function beatPaneKey(s: GameState): string {
   const r = run;
   const hand = r ? `${r.phase}:${r.blanch}${r.stir}${r.boil}` : "idle";
-  const b = s.beat ? `${s.beat.blanch}${s.beat.stir}${s.beat.boil}@${s.beat.atDay}` : "none";
-  const st = s.beatStats ? `${s.beatStats.good}/${s.beatStats.miss}` : "-";
+  // 批 MB35c（P1077）：两处都读 `beatOf(state)` —— 昨天那锅不许在今天装作「今天做过」
+  const today = beatOf(s);
+  const b = today ? `${today.blanch}${today.stir}${today.boil}@${today.atDay}` : "none";
+  // 批 MB35c（P1068）：计数从两格改三态，键必须跟着改（否则计数涨了面板不重画）
+  const st = s.beatStats ? BEAT_VERDICTS.map((v) => s.beatStats?.[v] ?? 0).join("/") : "-";
   return `${hand}|${b}|${st}|${s.day}`;
 }
 
@@ -169,6 +173,6 @@ export function beatHtml(s: GameState): string {
       return `<span class="bstep ${step}">${i + 1} ${beatCfg(id).name}</span>`;
     }).join('<span class="barrow">→</span>')}</div>
     ${rows}
-    <div class="beatline" data-beat-line>${beatVerdictText(s.beat)}</div>
+    <div class="beatline" data-beat-line>${beatVerdictText(beatOf(s))}</div>
   </div>`;
 }

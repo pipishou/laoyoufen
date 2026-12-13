@@ -14,6 +14,7 @@ import { perkTasteCap } from "./perk";
 import { customCharmFloor, customCostFactor } from "./custom";
 import { scoreRecipe, type RecipeScore } from "./score";
 import { activeSides } from "./sides";
+import { beatOf } from "./beat";
 import type { GameState, MenuItem } from "./state";
 
 /** 三件基础味型（酸笋/豆豉/辣椒）是「老友」的本分，不写进名字 */
@@ -73,7 +74,8 @@ export function scoreOf(state: GameState): RecipeScore {
     customCharm: customCharmFloor(state),
     customCost: customCostFactor(state),
     // 三拍（批 MB35′）：没做过就是 null，四维逐值等于改动前
-    beat: state.beat ?? null,
+    // 批 MB35c（P1077）：「今天做过没有」只认 `beatOf`（昨天的锅不算今天的）
+    beat: beatOf(state),
   });
 }
 

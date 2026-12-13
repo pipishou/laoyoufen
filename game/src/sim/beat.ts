@@ -14,18 +14,20 @@
 import {
   BEAT_BATCH_BOWLS,
   BEAT_MINUTES,
-  beatAllGood,
   beatDeltas,
   beatGrade,
   beatGradeText,
   beatName,
   beatSide,
+  beatVerdict,
+  emptyBeatStats,
   isBeatGrade,
   type BeatGrade,
   type BeatId,
   type BeatResult,
   type BeatScore,
   type BeatSide,
+  type BeatVerdict,
 } from "../data/beat";
 import type { GameState } from "./state";
 
@@ -219,26 +221,39 @@ export function readBeat(input: unknown): BeatReadings | null {
   return { blanch, stir, boil };
 }
 
-/** 落盘 + 顺手记一格诊断计数（探针 `h_standin_uses_it` 靠它看「替身真会犯错」） */
+/**
+ * 落盘 + 顺手记一格诊断计数（探针 `h_standin_uses_it` 靠它看「替身真会犯错」）。
+ *
+ * 批 MB35c（P1068）：计数从 good / miss 两格改成三态 `good / pass / flunk`，
+ * 判口只有一个 `beatVerdict()`（`data/beat.ts`）。原来的两格会把「及格但没到位」
+ * 与「有一拍 0 档」混成一格、还会让第三种情况**两格都不进**（30 天里少算 8 锅）。
+ */
 function withBeat(state: GameState, beat: BeatResult): GameState {
-  const prev = state.beatStats ?? { good: 0, miss: 0 };
-  const good = beatAllGood(beat);
-  const miss = beat.blanch === 0 || beat.stir === 0 || beat.boil === 0;
+  const prev: Record<BeatVerdict, number> = { ...emptyBeatStats(), ...(state.beatStats ?? {}) };
+  const verdict = beatVerdict(beat);
   return {
     ...state,
     beat,
-    beatStats: { good: prev.good + (good ? 1 : 0), miss: prev.miss + (miss ? 1 : 0) },
+    beatStats: { ...prev, [verdict]: (prev[verdict] ?? 0) + 1 },
   };
 }
 
-/** 最近一锅；没做过是 `null`（`scoreOf` 见到它就按改动前算，逐值不变） */
+/**
+ * **今天**这一锅；「昨天做过、今天没做」返回 `null`。
+ *
+ * 批 MB35c（P1077）：原来这里是 `return state.beat ?? null` —— 不看 `atDay`，
+ * 于是第 3 天做过、第 4 天没做时，`stageMinutes()` 照样按「做过」收灶位分钟，
+ * 而界面又拿 `state.beat` 显示「这一锅（第 3 天）」，玩家以为今天做过了。
+ * 「今天做过没有」全仓只认这一个判据；`state.beat` 本身保留「最近一锅」的历史语义。
+ */
 export function beatOf(state: GameState): BeatResult | null {
-  return state.beat ?? null;
+  const b = state.beat ?? null;
+  return b && b.atDay === state.day ? b : null;
 }
 
-/** 三拍一共扣多少（`score.ts` 的唯一入口） */
+/** 三拍一共扣多少（`score.ts` 的唯一入口；跨天不扣，见 `beatOf`） */
 export function beatPenalty(state: GameState): BeatScore {
-  return beatDeltas(state.beat ?? null);
+  return beatDeltas(beatOf(state));
 }
 
 /** 一锅出几碗（文档与日结单共用） */
@@ -253,7 +268,7 @@ export function beatMinutes(): number {
 
 /** 三拍的人话（日结单/试玩报告用）：一句一拍 */
 export function beatLines(state: GameState): string[] {
-  const beat = state.beat ?? null;
+  const beat = beatOf(state);
   if (!beat) return ["今天没做三拍（老档或直接出锅）"];
   return (["blanch", "stir", "boil"] as BeatId[]).map(
     (id) => `${beatName(id)}：${beatGradeText(id, beat[id], beat.side?.[id] ?? 1)}`,
