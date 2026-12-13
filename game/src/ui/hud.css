@@ -1901,6 +1901,73 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   color: var(--wood);
 }
 
+/**
+ * 打烊单上的「这个月结没结」（批 MB32′，解 P1033）。
+ *
+ * 用 `margin-left: auto` 把它推到日期右边，日期本身不换行；字号跟 `.ddate` 一档，
+ * 因为它是同一行里的第二个事实（几号 + 结没结），不是标题。结算过的那一版压深一点，
+ * 「还没到结账日」用浅一档的颜色 —— 一眼能分出「已经扣过钱」和「还没到时候」。
+ */
+.dsettle {
+  margin-left: auto;
+  padding-left: 10px;
+  font-size: var(--t-0);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: var(--wood);
+  opacity: 0.72;
+}
+
+.dsettle[data-state="settled"] {
+  opacity: 1;
+  color: var(--ink);
+}
+
+/**
+ * 补结条（批 MB32′，解 P1033）：读档发现整月没结时，压一条横在最上面。
+ *
+ * 它不铺满全屏（挡画面等于把玩家按在椅子上），只占一条，且**时钟是停的** ——
+ * 停表由 `main.onMinute()` 负责（看见 `settleNotice` 就 return），CSS 只管长相。
+ * `z-index` 要压过顶栏，否则横条会被顶栏的 sticky 盖住一半。
+ */
+.settlebar {
+  position: fixed;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* 左右各让一格（用 rem 而不是裸 px：这条横幅要跟着参考分辨率缩放） */
+  max-width: calc(100% - 1.5rem);
+  padding: 8px 12px;
+  background: var(--paper, #f6efe0);
+  border: 2px solid var(--shadow);
+  box-shadow: 0 4px 0 var(--shadow);
+  font-size: var(--t-0);
+  line-height: 1.35;
+}
+
+.settlebar[hidden] {
+  display: none;
+}
+
+.settlemsg {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.settleack {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 2px solid var(--shadow);
+  background: var(--wood, #c9a06a);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
 .daygrid {
   flex: 0 0 auto;
   display: grid;

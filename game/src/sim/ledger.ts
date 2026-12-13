@@ -41,8 +41,16 @@ function shiftGrade(g: YearRecord["rating"], up: boolean): YearRecord["rating"] 
 /**
  * 月结：扣房租、算月报、评目标、进年度。
  * 由 state.endDay 在 day 越过 30 时调用，此时 state.month 还是「刚过完的那个月」。
+ *
+ * 批 MB32′（解 P1033）：**把这一笔的净变化回报出去**。
+ * 以前它返回 void，界面只能自己把「回礼 + 房租 + 分店 + 维护 + 年奖金」重加一遍 ——
+ * 加错一位，打烊单上的数与账上的数就差一笔，而玩家无从判断哪个是真的。
+ * 现在 `return state.cash - before`：进项（街坊回礼、年界 `YEAR_BONUS`）与
+ * 出项（房租、分店、设备维护）全在里面，界面只认这一个数。
+ * 这一笔在月界通常是负的、在年界可能被奖金翻正 —— 正负都照实回报。
  */
-export function closeMonth(state: GameState): void {
+export function closeMonth(state: GameState): number {
+  const before = state.cash;
   const revenue = state.monthRevenue;
   const target = state.monthTarget;
   const avgSat = state.monthSatCount > 0 ? state.monthSatSum / state.monthSatCount : 0;
@@ -106,6 +114,7 @@ export function closeMonth(state: GameState): void {
   state.monthSatCount = 0;
 
   if ((state.month + 1) % 12 === 0) closeYear(state);
+  return state.cash - before;
 }
 
 /** 年结：12 个月汇总 → 评级 + 奖金 + 结算单（HUD 强制弹出） */

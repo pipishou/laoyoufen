@@ -1,0 +1,41 @@
+{
+  "mutation": "idempotent",
+  "expect_red": [
+    "c_gate_before_close",
+    "s_idempotent_gate"
+  ],
+  "actually_red": [
+    "c_gate_before_close",
+    "s_idempotent_gate"
+  ],
+  "checks": {
+    "s_one_entry": true,
+    "s_abs_anchor": true,
+    "s_marker_field": true,
+    "s_idempotent_gate": false,
+    "s_return_net": true,
+    "s_resume_wiring": true,
+    "c_gate_before_close": false,
+    "c_anchor_not_day": true,
+    "c_ui_uses_return": true,
+    "e_old_save_no_money": true,
+    "p_boot": true,
+    "p_thrice_once": true,
+    "p_no_pageerror": true
+  },
+  "detail": {
+    "s_one_entry": "state.ts 里 closeMonth 调用 2 处、全在 settleMonthOnce 内（直接调 0 处）；endDay 只调 settleMonthOnce",
+    "s_abs_anchor": "endDay 用「绝对日 > 月边界」；`state.day > DAYS_PER_MONTH` 已消失（第 1217 行是月边界函数）",
+    "s_marker_field": "GameState.settledThroughDay + 新局置 0 + SAVE_VERSION=38 + 四个出口齐",
+    "s_idempotent_gate": "幂等闸在第 -1 行、closeMonth 调用在第 1231 行（闸必须在前）",
+    "s_return_net": "ledger.closeMonth 返回 `state.cash - before`；hud 直接念 `rep.settleNet`（不自己重加）",
+    "s_resume_wiring": "main.ts 读档后立刻 resumeSettle（第 149 行，loadOrCreate 在第 141 行）；提示期间 onMinute 直接 return；save.ts 老档落 -1",
+    "c_gate_before_close": "C23 摘掉幂等闸 ⇒ 本项与 p_thrice_once 必红（证据 `D:/项目/REA/REA/重构/老友粉店/.agents/worktrees/fork51/game/data/evidence/mb32-2026-12-13/ablate-idempotent.json`）",
+    "c_anchor_not_day": "C24 把锚换回 `state.day > DAYS_PER_MONTH` ⇒ 本项必红（证据 `D:/项目/REA/REA/重构/老友粉店/.agents/worktrees/fork51/game/data/evidence/mb32-2026-12-13/ablate-anchor.json`）",
+    "c_ui_uses_return": "C25 让界面自己拼金额（`-(rep.rent)`）⇒ 本项与 p_status_sentence 必红（证据 `D:/项目/REA/REA/重构/老友粉店/.agents/worktrees/fork51/game/data/evidence/mb32-2026-12-13/ablate-ui.json`）",
+    "e_old_save_no_money": "resumeSettle 里「标记 < 0 ⇒ 直接 return null」排在 closeMonth 之前（老档一分钱不动）",
+    "p_boot": "进店后停在 prep（时钟不动，方便摆日子）",
+    "p_thrice_once": "连按三次：现金 151950 → 151950 分、月账 1 条、标记 30（多按不许再结）",
+    "p_no_pageerror": "pageerror 0 条"
+  }
+}
