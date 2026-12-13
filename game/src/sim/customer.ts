@@ -65,6 +65,7 @@ import {
   scoreDish,
 } from "./menu";
 import { priceTolerance } from "./score";
+import { TASTE_FACTOR_CAP } from "../data/score-table";
 import {
   FRENZY_MIN_SAT,
   frenzyAura,
@@ -260,7 +261,10 @@ export function spawnChanceAt(state: GameState, part: number): number {
    * 之前味道只能经 满意度→口碑 这条慢通道影响客流，做得好与做得一般拉不开差距；
    * 系数 0.7/1.0/1.3 对应 味道 0/50/100 倍率 [INFERRED, MED]，靠 winnable.probe 校准。
    */
-  const tasteFactor = 0.7 + (menuBestTaste(state) / 100) * 0.6;
+  // 夹顶（P1060）：注释写死 0.7/1.0/1.3 三点，味道 100 就是上限。
+  // 不夹的话满配玩家（味道 108）会白拿 1.348（+3.7% 来访率），而这一条是六条通道里唯一
+  // 直接乘在客流上的 —— 「夹了就得关掉一条」的第一条。
+  const tasteFactor = Math.min(TASTE_FACTOR_CAP, 0.7 + (menuBestTaste(state) / 100) * 0.6);
   return (
     base *
     repFactor *

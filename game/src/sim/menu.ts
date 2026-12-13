@@ -4,6 +4,7 @@ import { perkTasteCap } from "./perk";
 import { MAINS, portionOf } from "../data/mains";
 import { menuCapOf } from "../data/menu";
 import { priceTolerance, scoreRecipe, type RecipeScore } from "./score";
+import { STORE_SCORE_CAP } from "../data/score-table";
 import { injectScoreReader, masterCostFactor, masterPriceBonus } from "./master";
 import { recipeSaleFavor } from "../data/favor";
 import type { NoodleId } from "../data/noodles";
@@ -310,7 +311,9 @@ export function menuStoreScore(state: GameState): number {
     if (sc.storeScore > best) best = sc.storeScore;
   }
   const n = activeDishes(state).length;
-  return best * (1 + Math.min(0.15, (n - 1) * 0.03));
+  // 夹顶（P1060）：款数奖励是「路过的人更容易被吸进去」，不是「门面分能超过满分」。
+  // 不夹的话 6 款时 100 × 1.15 = 115 会原样进 `customer.ts` 的来访系数（+2.1%）。
+  return Math.min(STORE_SCORE_CAP, best * (1 + Math.min(0.15, (n - 1) * 0.03)));
 }
 
 /** 菜单里味道最好的那碗（HUD/日结用） */

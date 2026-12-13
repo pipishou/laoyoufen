@@ -74,6 +74,26 @@ export function boundsOf(id: ScoreDimId): readonly number[] {
 }
 
 /**
+ * 出口夹顶（批 MB36′ P1060 · 决策卡 D 档）
+ *
+ * 味道允许算到 108（汤 100 + 粉 100 + 熟手 +2 + 手艺点 +6），这是**显示**上的越顶，
+ * 是有意留的余量（见文件头纪律 ②，`totalFinal` 不夹）。但下游有六条通道把它当
+ * 0–100 用：门店分、来访系数、容忍价、两条钱包上限、比价护盾。
+ * 夹顶放在**出口函数**里各夹一次，不动调用点 —— 调用点有五处，各写一遍必然漂移。
+ *
+ * 三个常量就是「这一批的三个出口」，不许在别处再写 `Math.min(100, …)` 的字面量：
+ *  - `STORE_SCORE_CAP`   门店分（每碗 `storeScore` 与菜单聚合 `menuStoreScore` 两个出口都夹）
+ *  - `TOLERANCE_TASTE_CAP` 容忍价的「味道输入」上限（`priceTolerance` 文档写的就是「味道 100 = 敢贵 25%」）
+ *  - `TASTE_FACTOR_CAP`  来访系数上限（`customer.ts` 注释写死 0.7/1.0/1.3 三点，夹到 1.3 是照注释办事）
+ *
+ * 为什么不是 `capOf("taste")`：那一个数是**每一维的封顶**（含 108 的余量口径），
+ * 这三个是**出口口径**；两者今天同为 100，但它们是两件事，将来一句话就能分开改。
+ */
+export const STORE_SCORE_CAP = 100;
+export const TOLERANCE_TASTE_CAP = 100;
+export const TASTE_FACTOR_CAP = 1.3;
+
+/**
  * 0–100 → 第 1…9 档（落在哪一段桶里）。
  *
  * 口径：**第一个「值小于它」的上界所在段**；越界向上归最后一档，非有限值归第 1 档

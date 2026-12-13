@@ -11,7 +11,7 @@ import { flavorBonus } from "./flavor";
 import { pairingBonus } from "./pairing";
 import { evalRpn } from "./rpn";
 import type { Recipe } from "./state";
-import { capOf, scoreOf } from "../data/score-table";
+import { capOf, scoreOf, STORE_SCORE_CAP, TOLERANCE_TASTE_CAP } from "../data/score-table";
 import { beatDeltas, type BeatResult } from "../data/beat";
 
 /**
@@ -222,7 +222,16 @@ export function scoreRecipe(
    */
   const beat = extra.beat ?? null;
   const beatKey = beat ? `${beat.blanch}${beat.side?.blanch ?? ""}${beat.stir}${beat.side?.stir ?? ""}${beat.boil}${beat.side?.boil ?? ""}` : "-";
-  const key = `${kind}|${mainId}|${portion}|${rice?.id ?? ""}|${bone?.id ?? ""}|${qq.id}|${xpKey(extra.xp, recipe.toppings)}|${recipe.soup.join(",")}|${recipe.noodle.join(",")}|${recipe.toppings.join(",")}|${recipe.base ?? ""}|${price}|${customCharm}|${customCost}|${beatKey}`;
+  /**
+   * 键漏字段（批 MB36′ 当场踩到，与「面板缓存键」同一类，这是第 14 次）：
+   *  - `lockedTotal`（师傅定方子）不进步，两个配方相同、只差「定死火候」的款会命中同一条缓存 ——
+   *    第二款拿到的还是第一款的分；`menuStoreScore` 逐款循环时正好会撞上。
+   *  - `perkTaste`（手艺点）不进步，买了手艺点之后同配方仍回老分。
+   * 两个都写进键；`null/undefined` 统一写 `-`，与 `beatKey` 同一写法。
+   */
+  const lockedKey = typeof extra.lockedTotal === "number" ? String(extra.lockedTotal) : "-";
+  const perkKey = String(Math.max(0, Math.min(6, extra.perkTaste ?? 0)));
+  const key = `${kind}|${mainId}|${portion}|${rice?.id ?? ""}|${bone?.id ?? ""}|${qq.id}|${xpKey(extra.xp, recipe.toppings)}|${recipe.soup.join(",")}|${recipe.noodle.join(",")}|${recipe.toppings.join(",")}|${recipe.base ?? ""}|${price}|${customCharm}|${customCost}|${beatKey}|${lockedKey}|${perkKey}`;
   if (memoScore && key === memoKey) return memoScore;
 
   const vars = recipeVars(recipe);
@@ -306,8 +315,22 @@ export function scoreRecipe(
   // 毛利率 55% 视为优秀；低于 0 直接 0 分
   const costScore = clamp100(marginRate * 160);
 
-  // 权重与顺序都在 `data/score-table.ts`（味 → 相 → 价 → 本），这里只剩乘加
-  const storeScore = scoreOf({ taste: totalFinal, look: charm, value: valueScore, cost: costScore });
+  /**
+   * 权重与顺序都在 `data/score-table.ts`（味 → 相 → 价 → 本），这里只剩乘加。
+   *
+   * 夹顶（P1060 · 决策卡 D 档）：`scoreOf` 本身是**纯加权和、故意不截断**
+   * （`score-table.test.ts` 用味道 108 钉着这条口径），所以夹在**门店分这个出口**：
+   *  ① 先把「喂进去的味道」夹到 100 —— 少了这一步，味道 108 与 100 会算出
+   *     两个不同的门店分（0.45×8 = 3.6 分），来访系数跟着差 2.2%，
+   *     判据「108 与 100 两态 `spawnChanceAt` 逐位相等」就永远不成立；
+   *  ② 再把加权和夹到 100 —— 门面分是 0–100 的分，界面（`hud.ts` 的「门店 104」）按它读。
+   * 总分 `total` 不夹：玩家仍看得见手艺加成的那 8 分（`score-cap.test.ts` ④ 钉着）。
+   */
+  const tasteForStore = Math.min(capOf("taste"), totalFinal);
+  const storeScore = Math.min(
+    STORE_SCORE_CAP,
+    scoreOf({ taste: tasteForStore, look: charm, value: valueScore, cost: costScore }),
+  );
 
   const result: RecipeScore = {
     soup: Math.round(soup),
@@ -346,5 +369,7 @@ let memoScore: RecipeScore | null = null;
  * 「这款我的钱够不够」，两边共用一个公式，别各写一套。
  */
 export function priceTolerance(total: number): number {
-  return 1 + Math.max(0, total - 55) / 180;
+  // 夹顶（P1060）：这条通道是「贵款吃不吃得起」，文档写的就是「味道 100 = 敢卖贵 25%」。
+  // 味道能算到 108，不夹的话满配玩家会白拿 1.294（比 1.25 多 3.5% 的客单价）。
+  return 1 + Math.max(0, Math.min(TOLERANCE_TASTE_CAP, total) - 55) / 180;
 }

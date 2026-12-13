@@ -1,4 +1,8 @@
-/** 美术规范 §14.2：16 色板。Web 层用 CSS 字符串，Phaser 层用 toPhaserColor() 转换。 */
+/**
+ * 美术规范 §14.2：15 色板（原 16 色，批 MB36′ 删掉 `sourSauce` —— 全仓 0 引用：
+ * 画布不用、界面不用，留着只会让「真源几色」和「界面几色」两头都对不上）。
+ * Web 层用 CSS 字符串，Phaser 层用 toPhaserColor() 转换。
+ */
 export const PALETTE = {
   paper: "#fff8e6",
   paperDark: "#f5e9cc",
@@ -11,7 +15,6 @@ export const PALETTE = {
   ink: "#3b2b1d",
   shadow: "#c3ad84",
   chili: "#c8442f",
-  sourSauce: "#7fa650",
   douchi: "#4a3324",
   warmOrange: "#f2a33c",
   porkOffal: "#e0a08a",

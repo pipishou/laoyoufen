@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "c_taste_clamp": true,
+    "d_total_still_108": true,
+    "e_seeds_unchanged": true,
+    "f_tree_assert": true,
+    "i_colors_unchanged": true,
+    "a_press_shift": true,
+    "b_icon48": true,
+    "h_no_pageerror": true,
+    "g_discriminative": true
+  },
+  "detail": {
+    "c_taste_clamp": "四个出口逐条：①门店分=passed / ②容忍价=passed / ③来访系数=passed / ⑤菜单聚合=passed",
+    "d_total_still_108": "④「夹的是出口不是总分」=passed（total 仍 108）",
+    "e_seeds_unchanged": "四种子 [124013, 153095, 152470, 118831] vs 基线 [124013, 153095, 152470, 118831]",
+    "f_tree_assert": "期望来源 git · 期望 batch/mb36-pixelclose · 实到 batch/mb36-pixelclose/1b151e97 · 本树 HEAD 1b151e97",
+    "i_colors_unchanged": "12 个界面变量对 1b151e97 逐值比对，变了 0 个",
+    "a_press_shift": "可点 prep 按下 transform=matrix(1, 0, 0, 1, 0, 1)（位移 1.0 px）· 纯展示 live 按下 transform=none（位移 None px）· 两张按下截图不同 ✓",
+    "b_icon48": "1024×768 客窗：rect 48.0×48.0 · computed 48px/48px · 舞台缩放 1.000 · rect÷缩放 48.0",
+    "h_no_pageerror": "pageerror 0 条",
+    "g_discriminative": "拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True"
+  }
+}
