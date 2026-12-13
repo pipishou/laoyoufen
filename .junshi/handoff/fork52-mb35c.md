@@ -22,6 +22,28 @@
 
 ---
 
+## 一·五、开工前必须先修的语义（W2 读代码发现，主窗已复核实锤）
+
+`game/src/sim/beat.ts:235` 是 `export function beatOf(state) { return state.beat ?? null; }` —— **没有 `atDay` 判断**；
+而 `game/src/sim/equipment.ts:97` 是 `const beat = beatOf(state) ? beatMinutesPerBowl() : 0;`
+⇒ **昨天做过的那一锅，今天照样收灶位分钟**。人玩的时候「第 3 天做过、第 4 天没做」是常见态，账却按做过算。
+替身现在从不下锅（`beat === null`），所以**四种子没被这坑碰到**；一旦替身开始「跳过着做」，跳过的那天会被白扣，等于白跳。
+
+**本批必须先落这两件（同一提交内）**：
+
+```ts
+export function beatOf(state: GameState): BeatResult | null {
+  const b = state.beat ?? null;
+  return b && b.atDay === state.day ? b : null;   // 「今天这一锅」才算做过
+}
+```
+
+1. 连带核两处旧语义断言：`game/tools/mb35b.test.ts` 里按 `state.beat ?? null` 断言的两条（`beatPenalty` 相关）要按新语义改，并在回执里写明「改了哪两条、为什么改」。
+2. **「跳过」要可数**：替身输出那行加 `beatSkip`（跳了几次），否则「替身到底跳了多少天」只能靠猜 —— 这张表也是 P1063/P1065 归因要用的。
+3. 新缺口 **P1077**（本批修，记进批文档与账本）：`beatOf` 不看 `atDay` ⇒ 跨天白扣灶位分钟。判据 = 「昨天做过、今天没做」时 `equipmentMinutes` 里三拍那一格为 0，且 `beatOf` 返回 `null`。
+
+---
+
 ## 二、不做
 
 - 不动界面（`hud.css`/`hud.responsive.css`）—— MB35b 的地盘；本批只改 sim/data + 探针 + 单测。
