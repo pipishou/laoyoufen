@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "a_radius_zero": true,
+    "b_shape_auto_zero": true,
+    "c_icon_sizes": true,
+    "d_palette_single_source": true,
+    "e_no_hex_literal": true,
+    "h_flip_radius": true,
+    "f_canvas_ratio": true,
+    "i_colors_recorded": true,
+    "g_five_viewports": true,
+    "i_no_pageerror": true
+  },
+  "detail": {
+    "a_radius_zero": "全站 7 个 CSS、border-radius 声明 0 处",
+    "b_shape_auto_zero": "shape-rendering:auto 0 处、crispEdges 1 处",
+    "c_icon_sizes": "图标尺寸 11 条声明，集合 [24, 48]；不合规 0 条",
+    "d_palette_single_source": "ui/palette.ts 字面色值 0 个；:root 12 色逐个对齐 render/palette.ts，错 0 个",
+    "e_no_hex_literal": ":root 外字面色值 hud.css:2；超基线 0 个",
+    "h_flip_radius": "人为加回圆角后扫描 红（应为红）、还原后 绿（应为绿）→ flipped=true",
+    "f_canvas_ratio": "画布 CSS 1200x900（4:3）、内部 512x384、image-rendering=pixelated、舞台 landscape 1024px×768px",
+    "i_colors_recorded": "改动色值 11/12 个（before→after 已落 w1-colors-before.txt / -after.txt；美术真源 16 色）",
+    "g_five_viewports": "portrait-375x667: 画布 375x281 4:3 · 舞台 portrait 576px；portrait-393x844: 画布 393x295 4:3 · 舞台 portrait 576px；landscape-667x375: 画布 500x375 4:3 · 舞台 landscape 1024px；tablet-1024x768: 画布 1024x768 4:3 · 舞台 landscape 1024px；desktop-1440x900: 画布 1200x900 4:3 · 舞台 landscape 1024px",
+    "i_no_pageerror": "pageerror 0 条"
+  }
+}

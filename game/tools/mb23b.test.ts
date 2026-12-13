@@ -78,11 +78,17 @@ describe("横屏营业期三按钮（P910 的现状契约）", () => {
 
   it("横屏是竖排（`.fzacts` 列方向），一行横排只在竖屏守卫块里", () => {
     expect(ruleBody(CSS, ".fzacts {")).toContain("flex-direction: column");
-    // 一行横排那条 `flex-wrap: nowrap` 必须在竖屏守卫块里，且全文件只此一处 ——
-    // 横屏 `#right` 高得多，竖排更好按；挪到全局，1440 档三枚会挤成一行、宽度不再 199
+    // 一行横排那条 `flex-wrap: nowrap` 必须在竖屏守卫块里，且**热卖这一族**只此一处 ——
+    // 横屏 `#right` 高得多，竖排更好按；挪到全局，1440 档三枚会挤成一行、宽度不再 199。
+    // 批 MB34′ 把口径从「全文件只此一处」收紧到「热卖族只此一处」：批 MB32′ 给 `.dayhd`
+    // （打烊单标题行）也加了一条 `nowrap`，那是另一族的正当用法，全文件计数会误判成红。
     const portrait = ruleBodies(CSS, 'html[data-stage="portrait"] #right .frenzy {');
     expect(portrait.some((b) => b.includes("flex-wrap: nowrap"))).toBe(true);
-    expect(CSS.split("flex-wrap: nowrap").length - 1).toBe(1);
+    const frenzyNowrap = [...CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(([, sel, body]) => /frenzy|fzacts|fzbtn|fzbar/.test(sel) && /flex-wrap:\s*nowrap/.test(body))
+      .map(([, sel]) => sel.trim());
+    expect(frenzyNowrap).toHaveLength(1);
+    expect(frenzyNowrap[0]).toContain('html[data-stage="portrait"] #right .frenzy');
     // 竖屏那条 `width:auto` 也只在守卫块里（横屏要撑满 100%）
     const portraitBtn = ruleBodies(CSS, 'html[data-stage="portrait"] #right .frenzy .fzbtn {');
     expect(portraitBtn.some((b) => b.includes("width: auto"))).toBe(true);

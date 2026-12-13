@@ -1,34 +1,42 @@
 /**
- * 12 色板（像素层唯一的颜色来源）
+ * 12 色板 —— 界面层的「名字 → 色值」映射
  *
  * 规则：
- *  1. 界面上不许再出现字面色值 —— 一律 `var(--xxx)`；canvas / Phaser 里用 `COLOR.xxx`。
- *  2. 十二个色相，每相最多两阶（亮 `-soft` / 暗 `-deep`），总变量不超过 24 个。
- *  3. 新增颜色 = 改这张表，不许在组件里临时加。
+ *  1. 界面上不许再出现字面色值 —— 一律 `var(--xxx)`；canvas / Phaser 里用 `hex("ink")`。
+ *  2. 真源**只有一处**：`render/palette.ts` 的 16 色（美术规范 §14.2）。这里不再抄值，
+ *     只把 16 色里界面用得上的 12 个挑出来、挂成本作的历史变量名（`--ink`、`--paper`……）。
+ *  3. 新增颜色 = 改 `render/palette.ts`，然后决定它挂到哪个界面变量上；不许在组件里临时加。
  *
- * 这 12 个色是「暖纸 + 深墨 + 老友粉的红绿金」：南宁老街的招牌、酸笋的绿、辣椒的红、
- * 灯箱的金。不是通用调色板，换主题要整张换。
+ * 逐行映射（MB34′ 定，方案 §四）：
+ *   ink   ← ink        ink2  ← douchi      wood  ← wood      sand  ← shadow
+ *   cream ← paperDark  paper2← paper       paper ← riceWhite red   ← brick
+ *   orange← warmOrange green ← bamboo      gold  ← mustard   blue  ← sky
+ *
+ * 真源里另有 4 色界面未用（chili / sourSauce / porkOffal / concrete）：
+ * 保留在 render/palette.ts，标为「美术/画布侧专用」，不往界面变量上挂 —— 删了画布要缺色。
  */
 
-/** CSS 变量名 → 色值。key 就是变量名去掉 `--` 的部分 */
+import { PALETTE as ART } from "../render/palette";
+
+/** CSS 变量名 → 色值。key 就是变量名去掉 `--` 的部分；值一律取自 render/palette.ts */
 export const PALETTE = {
-  ink: "#2f2118", // 最深：正文、像素描边
-  ink2: "#5a4632", // 次深：次级文字、木色
-  wood: "#8a6f52", // 木褐：说明文字、摆件
-  sand: "#c9b28f", // 土黄：地面、进度槽底
-  cream: "#e8dcc4", // 米黄：浅底、分隔
-  paper2: "#fff8e6", // 纸黄：卡片底
-  paper: "#fffdf6", // 纸白：卡片高亮底
-  red: "#b5493a", // 红：价格、失败、自己的比分
-  orange: "#d97b52", // 橙：提醒、熟客
-  green: "#2f7d4f", // 绿：选中、成功、员工
-  gold: "#b8912f", // 金：钱、段位、客人
-  blue: "#4a6f8a", // 蓝：街面、场外信息
+  ink: ART.ink, // 最深：正文、像素描边
+  ink2: ART.douchi, // 次深：次级文字、木色
+  wood: ART.wood, // 木褐：说明文字、摆件
+  sand: ART.shadow, // 土黄：地面、进度槽底
+  cream: ART.paperDark, // 米黄：浅底、分隔
+  paper2: ART.paper, // 纸黄：卡片底
+  paper: ART.riceWhite, // 纸白：卡片高亮底
+  red: ART.brick, // 红：价格、失败、自己的比分
+  orange: ART.warmOrange, // 橙：提醒、熟客
+  green: ART.bamboo, // 绿：选中、成功、员工
+  gold: ART.mustard, // 金：钱、段位、客人
+  blue: ART.sky, // 蓝：街面、场外信息
 } as const;
 
 export type PaletteKey = keyof typeof PALETTE;
 
-/** canvas / Phaser 用：'#2f2118' → 0x2f2118 */
+/** canvas / Phaser 用：'#3b2b1d' → 0x3b2b1d */
 export function hex(key: PaletteKey): number {
   return parseInt(PALETTE[key].slice(1), 16);
 }

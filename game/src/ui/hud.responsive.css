@@ -337,8 +337,8 @@ body.dock-collapsed #phone-dock .pd-status > .pill {
 /* 收起时图标原地转 180°（解 P580）。只转图标不换 DOM ——
    换 innerHTML 会让那一格短暂没有内容，量高度会闪一下。 */
 #phone-dock .pd-toggle .pd-ico {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   transition: transform 0.12s ease-out;
 }
 
@@ -451,8 +451,8 @@ body.dock-collapsed #phone-dock .pd-status > .pill {
 
   /* 页签里的图标在底栏里缩到 20，否则六个挤不下 */
   #phone-dock .btn .ico {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
   }
 
   /* ---------- 竖屏 docked：浇头一行横滚 ---------- */
@@ -513,8 +513,8 @@ body.dock-collapsed #phone-dock .pd-status > .pill {
   }
 
   #phone-dock[data-mode="strip"] .btn .ico {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
   }
 
   #phone-dock[data-mode="strip"] .pd-toggle {
@@ -1059,8 +1059,8 @@ html[data-stage="portrait"] #bottombar .btn {
 }
 
 html[data-stage="portrait"] #bottombar .btn .ico {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 /* 倍速那块：标题收掉，四个倍速按钮与存档码共用一行 */

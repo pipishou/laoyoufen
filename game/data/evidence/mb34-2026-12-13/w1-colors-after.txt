@@ -1,0 +1,13 @@
+# 12 色 · after（页面实测 getComputedStyle）
+--ink: #3b2b1d
+--ink2: #4a3324
+--wood: #8a5a3b
+--sand: #c3ad84
+--cream: #f5e9cc
+--paper2: #fff8e6
+--paper: #fdf6e3
+--red: #d05b4f
+--orange: #f2a33c
+--green: #5fa34f
+--gold: #ffc845
+--blue: #3f8bc9
