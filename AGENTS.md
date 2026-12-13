@@ -125,11 +125,12 @@ cd game; npm run -s gen:server                                                  
 > `.junshi/decision-cards/2026-12-10-三窗调度.md`（选项 A：fork51 就地 + fork54/55 换树）。
 
 1. **调度只在主任务窗做**。副窗接活，不自建窗；需要并行时回报请求，由主窗统一开。
-2. **先查后派**：派活前 `cross_session_list` 看有无空闲窗；**有窗可复用就不许新建**。
-3. **新窗必须带身份**：`cross_session_spawn` 要给 `name:"老友粉·P### <一句话>"` 与 `tags:["laoyoufen","batch"]`，否则不许开。
+2. **先查后派**：派活前用**原生** `session_list` 看有无空闲窗；**有窗可复用就不许新建**。
+   > ⚠️ DSH 0.3.0 起同一会话有**两套 `cs_` 别名**：原生 `session_*` 一套、插件 `cross_session_*` 一套，**互不通用**（用错一边直接报「找不到别名」）。规矩与实测见 `docs/52. 手册：三窗编制与派活.md` §三·二。**派活/回信/读进度一律走原生 `session_*`。**
+3. **新窗必须带身份**：`session_create` 或 `cross_session_spawn` 都要说清窗位 + 工作树 + 批次号；跨工作区广播/重命名/归档才用插件（`cross_session_broadcast` / `cross_session_rename` / `cross_session_archive`）。
 4. **一窗一树一活**：派活前 `git worktree list` 核实目标树；树没了先 `git worktree add .agents/worktrees/forkNN -b batch/P###-slug main`，派活消息开头必须写「你的工作树是 …，旧树已回收勿引用」。
 5. **久未活动的窗先跑只读体检**：`pwd; git worktree list; git status -sb; git log --oneline -3`，报「cwd 已失效」即换树再派。
-6. **完工即 `cross_session_archive`**；撞名用 `cross_session_rename` 改（别指望人脑区分「副窗2」与「开发副窗2」）。
+6. **完工即归档**：GUI 侧边栏归档，或 `cross_session_archive`（插件别名要先 `cross_session_list` 重取）；撞名用 `cross_session_rename` 改（别指望人脑区分「副窗2」与「开发副窗2」）。
 7. **每批回执附探针输出**（机检，不是自查）：`node D:/项目/skill/_eval/session_discipline_probe.mjs --days 0`（会话纪律）+ `node D:/项目/skill/_eval/plugin_doctor.mjs`（插件可升/拒升）。两者恒 exit 0，是观测不是门；数字要贴进回执。
 8. **窗位表（一窗一位一树，2026-12-10 定）**：W0 主任务窗＝仓库根 `老友粉店`(main)，只调度、落账、发公告，不领代码批；W1 副窗1＝`fork51`(batch/guide-fit)；W2 副窗2＝`fork52`(batch/daybook-more)；W3 副窗3＝`fork53`(batch/ledger-more)；`fork54`/`fork55` 为备用树，换树时才绑定。**绑定前必须 `git worktree list` 核实**，树不在就先 `worktree add`；窗位与树对不上就停下来回报，不许硬跑。
 9. **交接三段式**（与玄学双版本窗同一套方法论，见全局方法论 `C:/Users/Mo/.dsh/AGENTS.md`）：开工自检（`pwd; git worktree list; git status -sb; git log --oneline -3`，回报三行）→ 执行边界（只写本窗这棵树与分支，不碰别人的树、不改账本）→ 收工回报（这批做了什么／数字怎么动／探针多少／还剩什么／下一步建议）。派活模板：`.junshi/templates/spawn-老友粉窗.md`。

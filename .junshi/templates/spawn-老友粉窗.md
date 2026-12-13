@@ -14,6 +14,8 @@
 | W3 | 老友粉 · 副窗3 | `.agents/worktrees/fork53` | `batch/ledger-more` |
 | 备用 | — | `fork54` / `fork55` | 换树时才绑 |
 
+> **会话寻址（2026-12-13 起）**：派活、回信只用**原生** `session_*`（`session_send` / `session_reply` / `session_read`）。插件 `cross_session_*` 的 `cs_` 别名与原生不是同一套，混用直接报「找不到别名」——规矩与实测见 `docs/52. 手册：三窗编制与派活.md` §三·二。
+
 ## W1/W2/W3 通用模板（把 <…> 填掉）
 
 ```
@@ -36,6 +38,7 @@ task: |
   本批任务：P### <一句话>，验收三条：<…>
   收工回报五段式：这批做了什么 → 一句话是什么 → 数字怎么动的 → 探针多少 → 还剩什么 + 下一步建议。
   收工后在回执末尾附：node D:/项目/skill/_eval/session_discipline_probe.mjs --days 0 的违规数。
+  回信：用原生 session_reply 回 <主窗原生别名，派活时现查 session_list，别抄旧的>。
 ```
 
 ## W0 主窗收工四步
@@ -44,7 +47,7 @@ task: |
 1) node D:/项目/skill/_eval/session_discipline_probe.mjs --days 0   ← 数字进回执
 2) 按到达顺序把各窗待入账片段并进 .junshi/ledger.md（连号，不跳号）
 3) git worktree list 核对「一窗一树一活」；空树回收：git worktree remove .agents/worktrees/forkNN
-4) cross_session_archive 收窗；撞名先 cross_session_rename
+4) 归档副窗（GUI 侧边栏，或 cross_session_archive —— 用它要先 cross_session_list 重取插件别名）；撞名先 cross_session_rename
 ```
 
 ## 判「该不该开新窗」的一句话判据
