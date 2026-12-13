@@ -2045,3 +2045,17 @@ B1 是「改了替身会不会用某个系统」的批次 ⇒ **四种子必须�
 - **P1055 已解**：`tools/gate/probe_watchdog.py` —— 11 支本批探针各接两行（`arm("mbXX")`，套在 `if __name__ == "__main__"` 里防被 import 误上表），默认 420 秒，到点打**当前栈**并 `os._exit(97)`。**97 是刻意的**：0 全绿 / 1 有红 / 97 卡死，三种结局不能混。自检读数：`sleep(30)` 上表 2 秒 ⇒ 2.1 秒被打断、栈直指 `time.sleep`。
 - **P1056 已解**：`AGENTS.md` §六 加两行 —— 后台 job 一律「自设超时 + `Tee-Object` 落日志 + 看文件 mtime」，长任务卡死三件套（超时 / 落盘 / 进度可观测）缺一条必炸。
 - **顺手修**：`deploy/deploy-cli.ps1`（UTF-16LE+BOM，改必须按 utf-16 读写）原来一处 aliyun 调用失败就 `throw` 掉整轮 439 块；改成 `RC()` 整体 try/catch + 远程准备四连重试 + **每块最多 4 次、退避 400/800/1200ms 并汇总重试次数**。今天 ECS 接口反复 `wsarecv: ... forcibly closed`，正是靠这个才把包传完。
+
+### 六·三、依赖树是 Junction：省一次 `npm i`，换一份共享缓存（2026-12-13 副窗2 提，P1070）
+
+工作树 `.agents\worktrees\fork5N\game\node_modules` 不是各树各一份，而是 **Junction 指回主树 `game\node_modules`**。好处是副窗开工不用 `npm i`（本批实测直接 `npx vite --port 4252 --strictPort` 就起来了）；代价是**两棵树共用同一份依赖与同一个 `node_modules/.vite` 预打包缓存**。
+
+| 风险 | 后果 | 现在怎么办（本批起强制执行） |
+| --- | --- | --- |
+| 某棵树在跑探针期间有人 `npm i` | 依赖目录被改写，正在跑的 server 可能读到半装状态 | **同一时段只许一棵树动依赖**；派活消息里写明「本批期间别的树不许 `npm i`」 |
+| 有人改 `vite.config.ts` / `tsconfig` | `.vite` 预打包缓存变化，转译结果中途改变 | 把这两类文件列进派活的 `not_doing` |
+| 转译结果在自己没改代码时忽然变了 | **最难查**：探针「行为差对账」忽然不命中，看起来像自己写坏了 | 开工 `Get-Item game\node_modules -Force \| Select-Object LinkTarget, LastWriteTime` **记一次**，收工**再记一次**；两次对不上 ⇒ **停下回报**，不许当成自己的 bug 去查 |
+| 以为各树独立、删了某树的 `node_modules` 想「重装干净」 | 实际删掉的是共享目录，**其它树一起坏** | 删之前先看 `LinkTarget`；要隔离就复制成实目录（`Copy-Item -Recurse` 后删 junction）再动 |
+
+**判据（P1070 怎么算堵死）**：①派活模板里出现「别的树不许 `npm i` / 不许改 `vite.config.ts`」这行固定文本；②开工与收工各一条 `LinkTarget + LastWriteTime` 原始输出进回执；③`Get-ChildItem game\node_modules -Force` 的 `LinkType` 在每批开工自检里出现一次。**彻底解**是给每棵树独立依赖（`pnpm` 硬链接或 `--no-link` 复制），代价是磁盘与安装时间，留到「同时三批并行」时再做。
+
