@@ -1739,6 +1739,13 @@ window.addEventListener("keydown", (e) => {
 });
 
 // 验收/复盘用的只读出口：不参与游戏逻辑，纯观测
+/**
+ * 构建期注入的树指纹（由 `vite.config.ts` 的 `define` 写死，只读、不参与任何游戏逻辑）。
+ * 只四个字段：分支 / 短 sha / 是否有未提交改动 / 构建时刻（P1069 ①，批 MB34b）。
+ */
+type BuildInfo = { branch: string; sha: string; dirty: boolean | null; builtAt: string };
+declare const __BUILD_INFO__: BuildInfo;
+
 declare global {
   interface Window {
     __laoyou?: {
@@ -1760,6 +1767,8 @@ declare global {
       trophies: () => number;
       /** 手动跑一次反馈消费（验收用；正常时机是下一分钟推进） */
       feedback: () => void;
+      /** 这包是从哪棵树、哪个提交构建的（只读；探针据此确认「连对了树」） */
+      build: BuildInfo;
     };
   }
 }
@@ -1780,6 +1789,7 @@ window.__laoyou = {
   hook: () => prefetchHookLine(),
   trophies: () => checkTrophies(state).length,
   feedback: () => tickFeedback(),
+  build: __BUILD_INFO__,
 };
 
 new Phaser.Game(createGameConfig(onMinute, () => speed, () => state));
