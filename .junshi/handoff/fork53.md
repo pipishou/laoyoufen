@@ -1,78 +1,65 @@
-# 副窗3 任务书 · 批 MB30′ · 真界面塞 id + 夹具 sha 守门 + tsc 缓存（P1011 / P1012 / P1013）
+# 任务书 · W3 副窗3 · MB32′（P1037 + P1038 存档升级迁移）
 
-> 你是**开发副窗3（W3）**。工作树 `.agents\worktrees\fork53`，分支 `batch/mb30-evidence`，dev 端口 **4251**。
-> 本批编制：主窗 1 + 副窗 3（W1 fork51 + W2 fork52 + **你**），备用树 fork54/fork55 不绑。
-> **本窗只做这三条**（同族：**验证的可信度**——不是产品功能，是「凭什么说验过了」）。别的缺口写进回报。
+> 状态：**锁定 · DO NOT START**（等 MB31′ 与 MB33′ 合并进 `main` 之后由主窗解锁）
+> 你是唯一执行窗。整篇读完再动手；JHC 字段在本文末节。
 
-## 一、开工三读（读完再动手，读完回报三行）
+## 一句话
 
-1. `AGENTS.md` —— 重点：第二节「五门」与「探针是证据不是自查」、第六节坑表
-2. `docs/00. 顶层…` + `docs/71. 档案…` + `docs/42. 指南：门与命令与通过标准.md`
-3. `.junshi/ledger.md` 最后三行；另**必读** `docs/逻辑补三件MB28′-2026-12-12.md`（P1001 那套「真编译旧实现」的做法就是你要接着做的基础）
+让老存档**能读回来**（版本闸从手写白名单改成「地板 5 / 未来档拒」＋迁移链骨架），并且**读不回来的时候有话说、有备份**（现在无声开新局，玩家三年存档凭空消失）。
 
-## 二、缺口原文与判据（ACCEPTANCE §五，逐字）
+## 树与分支
 
-- **P1011** 名字替换只验了 dev 产物含 `INLINE_ID`，没在真界面塞 id 走一遍｜**判据**：真界面点出事件，正文里不出现 id｜备注「需要可控事件注入」
-- **P1012** 旧实现夹具的真伪只在探针里比对，没有测试守住「夹具没被改」｜**判据**：夹具 sha 进单测｜备注「工程债」
-- **P1013** 名字测试每次起一次 `tsc`（110–180 ms）｜**判据**：缓存编译产物或只测一次｜备注「用例少，先记着」
+- 树：`.agents/worktrees/fork53`
+- 分支：`batch/mb32-savemigrate`（从解锁时的 `main` 切，起点写在主窗派活消息里）
+- dev 端口：**4251**
+- 旧树（`batch/mb30-evidence`）已回收，勿引用
 
-## 三、现场锚点（开工前先核）
+## 领两条缺口
 
-- 夹具与旧实现编译：`tools/gate/mb28_old_build.mjs`、`tools/gate/mb28_old_probe.py`、`game/tools/mb28_old.test.ts`（批 MB28′ 副窗1 交付；**变红现场**在 `game/data/evidence/mb28-2026-12-12/old-impl-readout.txt`）。
-- TS7 无 `transpileModule` ⇒ 现在是 `node node_modules/typescript/bin/tsc --ignoreConfig --target es2020 --module commonjs --skipLibCheck --outDir <tmp> <entry>` 真编译；**有 tsconfig 时必须 `--ignoreConfig`，否则 TS5112 不 emit**（这条别丢）。
-- 名字替换实现：`game/src/data/people.ts`（`INLINE_ID` 在 `:35`、`personName` `:60`、句中替换 `:84`）；界面落点 `game/src/ui/dayNote.ts`。
-- 可控事件注入的现成范式：`tools/gate/mb28b_probe.py`（`set_log` 式注入）、`mb26d_probe.py`（`--commit` + dev 守卫）。
+- **P1037** 没有升级迁移：`game/src/sim/save.ts:110-149` 是 60 行手写白名单（37,36,…,5，顺序混乱），`deserialize` 读完 `save.ts:784` 直接把版本号改写成 37。
+- **P1038** 读档失败无声开新局：`game/src/main.ts:121-129` `loadOrCreate()` 判废 → `createInitialState`，不提示不备份。
 
-## 四、怎么做（建议路径，可调整但要写理由）
+**方案与判据唯一源**：`.junshi/solution-MB32-存档升级迁移.md`（M1–M6）。按它做，不要另起设计。
 
-1. **P1011**：在**真界面**里塞一条带 id 的事件（例如把队列里推进一条 `{ id: "npc_chen" }` 或直接写 `state.events.queue`），点开当日打烊单/事件弹窗，**读 DOM 正文文本**断言：① 不出现 `npc_chen` 这种 `_[a-z]` 形状的 id；② 出现了人话（如「隔壁陈姨」）。要能证伪：把替换注回旧写法 ⇒ 红。
-2. **P1012**：给夹具加 **sha256 单测**（`game/tools/mb30c.test.ts`）：夹具文件内容 hash 与常量比对，改了夹具就红；并附一句「为什么不是探针里比」的理由（单测跑在每次 `vitest`，探针只在刻意跑时）。
-3. **P1013**：给「旧实现编译」加缓存：产物按**源码 sha + tsc 参数**为键落 `game/.tmp_oldimpl/<sha>/`，命中就不重编；读数要求：首次 ≥ 110 ms、命中 ≤ 20 ms（实测写进回报）。缓存目录必须被 gitignore（`game/.tmp*` 已被忽略，确认一下）。
+## 必须做的事（缺一件算没做完）
 
-## 五、文件所有权（**只许改这些**）
+1. `save.ts`：删白名单，改 `MIN_READABLE_VERSION = 5` + 上界 `SAVE_VERSION`；加迁移链骨架 `migrations`（本批只放一条 identity，用来证明链在跑、版本号逐级涨）。
+2. `main.ts`：`loadOrCreate()` 判废分支 —— 有 `raw` 时先 `localStorage.setItem('laoyou.save.dead.' + Date.now(), raw)`，再开新局并让 HUD 存档位说一句；无 `raw` 时**不出任何提示**。
+3. 单测（新建/扩充 `save.test.ts`、`save-tamper.test.ts`）：v5 读得回 / v4 判废 / v38 判废 / v37 原样 / 迁移链计数 = 1 / 判废备份逐字节相同。
+4. 新建 `tools/gate/mb32_probe.py`（Playwright，走真界面）：写坏串 → reload → 断言备份键存在且内容相同 + HUD 有那句话；清空 localStorage → reload → 断言**没有**提示。全 true 才算过。
+5. 文档：`docs/存档升级迁移MB32′-<日期>.md`（开罗怎么做的 / 本作怎么做 / 判据 / 探针清单 / 新缺口 / 复现命令）。
 
-- `game/tools/mb28_old.test.ts`、`tools/gate/mb28_old_probe.py`、`tools/gate/mb28_old_build.mjs`
-- 新建：`game/tools/mb30c.test.ts`、`tools/gate/mb30c_probe.py`
-- 证据：`game/data/evidence/mb30-2026-12-12/`（文件名带 `w3-` 前缀）
-- **不许动**：`game/src/**`（三条都在验证层，一条产品代码都不用改；**若你判断必须改产品代码，停下来回报**）、`docs/ACCEPTANCE.md`、`.junshi/ledger.md`
+## 边界（越界即打回）
 
-## 六、硬约束
+- 只写 `fork53` 这棵树；不碰 `fork51/52/54/55` 与 `main`；不改 `.junshi/ledger.md`、`docs/ACCEPTANCE.md`、`docs/71`（单写口归主窗）。
+- **不升 `SAVE_VERSION`**（仍 37）—— 本批不引入形状变化；也不写真正的 v→v 转换（今天没有跨版本形状变化，写空转换是死代码）。
+- 不动 `sim/` 的经济数值、不动存档主键名（`save.ts:817` 已冻结 v4）、不动打烊单/HUD 版式（除 `data-save` 那一行文案）。
+- 不 commit、不 push、不 build、不 eye/ai/playthrough/framediff/deploy、不跑替身；不 `session_create`、不给自己派活。
+- 三绿只跑到：`npx tsc --noEmit` 0 错 + `npx vitest run --no-file-parallelism` 全过（用例只增不减）+ 探针全 true。build 与全门归主窗。
 
-1. **本任务在当前会话内完成**；需要并行时回报请求，主窗统一开窗，**不得自行 `session_create`**。
-2. 不 commit / push / build / `eye_gate` / `ai_gate` / `playthrough_gate` / `framediff_probe` / 部署 / 替身。改动留工作树，主窗代提交。
-3. 四种子必须逐位不变：121 817 / 157 120 / 152 490 / 119 529。
-4. **不许为了绿而降判据**：可以改口径（例如从「产物含 INLINE_ID」升级到「真界面不出现 id」），但只能在回报里写「强度不降，因为……」，且要有反事实证据。
-5. dev 只用 4251；4346 只读。跑 WebKit/Chromium 两条通道时注意两者浏览器实例别抢端口。
-
-## 七、必跑命令
+## 开工自检（先回报三行）
 
 ```powershell
-cd .agents\worktrees\fork53\game
-npx tsc --noEmit
-npx vitest run tools/mb30c.test.ts tools/mb28_old.test.ts tools/mb27.test.ts --no-file-parallelism
-npx vite --port 4251 --strictPort --host 127.0.0.1
-cd ..; python -X utf8 tools\gate\mb30c_probe.py --url http://localhost:4251/
-python -X utf8 tools\gate\mb28_old_probe.py --url http://localhost:4251/
+pwd; git worktree list; git status -sb; git log --oneline -3
 ```
 
-## 八、坑表（都真踩过）
+树脏或 `pwd` 指不到就停下回报。
 
-- 改完不重启 dev，页面像没改（vite CSS/TS 变换缓存）；抓源文件读到新内容**不能**当「服务已新」的证据。
-- 面板按页签缓存 HTML ⇒ 注入状态后要切页签逼重画。
-- PowerShell 里 `git show :2:path > file` 会写出 **0 字节**；用 `git checkout <sha> -- <path>`。
-- 探针在 preview 上与 dev 上行为不同（preview 供 dist）⇒ 需要源码注入的判据必须在 dev 上跑，并在探针里加 `needs_dev_server()` 守卫。
-- 单测别用 `--config vitest.probe.config.ts`（include 只有 `src/**/*.probe.ts`，会报 `No test files found`）。
+## 收工回执（五段，缺一段算没做完）
 
-## 九、收工回报（九格，缺格算没做完）+ 新缺口号段
+1. 这批做了什么
+2. 一句话是什么（不带术语）
+3. 数字怎么动（四种子四个数必须**逐位不变**：121817 / 157120 / 152490 / 119529）
+4. 探针多少（`mb32_probe` N/N 贴末行）
+5. 还剩什么 + 下一步建议，并且**必须写一条「我自己不放心哪条读数」**——主窗会专门反证那一条
 
-1. 这批做了什么（P1011/P1012/P1013 逐条）
-2. 一句话是什么
-3. 数字怎么动的（真界面正文样本、hash 值、编译耗时改前/改后）
-4. 探针多少（`mb30c_probe` N/N、`mb28_old_probe` N/N，附反事实读数）
-5. 还剩什么 + 下一步建议
-6. 改了哪些文件（`git status --porcelain` 逐条）
-7. `tsc` / 单测读数
-8. 判别力证据（注回旧写法 ⇒ 红；恢复 ⇒ 绿）
-9. 机检两行：`session_discipline_probe.mjs --days 0` 与 `plugin_doctor.mjs` 的数字
+## JHC
 
-**新缺口号段：P1027 – P1029**。
+- `id`: MB32′ · `from`: W0 主窗 · `to`: W3 副窗3
+- `goal`: 老档读得回来；读不回来有备份有话说
+- `user`: 玩家（小规模外测前）
+- `acceptance`: 方案 §三 M1–M6
+- `scope`: `sim/save.ts` 入档闸与迁移链、`main.ts` 启动分支、存档相关单测、`tools/gate/mb32_probe.py`
+- `not_doing`: 升版、真 v→v 转换、云备份/多设备、键名变更、HUD 版式
+- `gate`: tsc 0 · vitest 全过 · 探针全 true（build/全门归主窗）
+- `next`: 主窗验收后合并、跑全门、部署
