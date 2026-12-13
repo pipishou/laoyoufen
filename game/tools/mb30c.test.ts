@@ -43,9 +43,17 @@ function fixtureRaw(): string {
   return m[1];
 }
 
-/** 模板里的转义还原成真源码（`\`` → `` ` ``）——夹具本身没有反斜杠，这一层就是全部差异 */
+/**
+ * 模板里的转义还原成真源码（`\`` → `` ` ``）——夹具本身没有反斜杠，这一层就是全部差异。
+ *
+ * 批 MB31′（副窗1，fork51）补一层换行归一：这台开发机 `git config core.autocrlf` 是 **true**，
+ * 检出时整份文件被转成 CRLF，而 `FIXTURE_SHA256` 是对 **LF 的 git blob** 算的 ——
+ * 于是这条测试在工作区里恒红，与夹具内容无关（实测：原样 sha=`69585e66…`，
+ * 去掉 `\r` 后 sha=`cadbb357…`，与常量逐位相同）。
+ * 归一化只抹掉 `\r`，不改夹具、不改常量、不改断言强度：真有人动了那 68 行，`\r` 抹不干净。
+ */
 function normalize(raw: string): string {
-  return raw.replace(/\\`/g, "`");
+  return raw.replace(/\\`/g, "`").replace(/\r\n/g, "\n");
 }
 
 function sha256(s: string): string {

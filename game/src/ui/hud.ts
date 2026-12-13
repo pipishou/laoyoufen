@@ -37,6 +37,8 @@ import { fetchLine, getLine, localLine } from "../ai/lines";
 import { priceTolerance, SERVE_MINUTES } from "../sim/customer";
 import { favoriteArchetypes } from "../sim/regulars";
 import type { GameState } from "../sim/state";
+// 批 MB31′（解 P1034）：存档进出的结果类型 —— HUD 只念，不判（判定在 `sim/save-io.ts`）
+import type { SaveActionResult } from "../sim/save-io";
 import { nextTrophies } from "../sim/trophies";
 import { demandCapOf } from "../sim/district";
 import { hedgedMarketIds, investSlotsWords, leanedMarketIds } from "../sim/invest";
@@ -148,6 +150,17 @@ export interface HudOptions {
    * 这里只把「开了哪个动作、扣了多少钱」告诉 main，让它配音效与飘字。
    */
   onShiftAction?: (kind: "serve" | "pull", paidYuan: number) => void;
+  /**
+   * 设置里「导出存档」（批 MB31′，解 P1034）：把现在的局面存成一个文件。
+   * 存什么、叫什么名字、怎么下载都归 `sim/save-io.ts` + main；HUD 只把结果念出来。
+   */
+  onSaveExport?: () => SaveActionResult;
+  /**
+   * 设置里「导入存档」：玩家选了一个文件的全文就交上来。
+   * **校验与落库都在 main**（先校验、后写入），HUD 只负责转发文本与念结果 ——
+   * 界面这层手里一个字节的存档都不碰，判据 A3「拒绝时 localStorage 不变」才不会漏在 UI 里。
+   */
+  onSaveImport?: (text: string) => SaveActionResult;
 }
 
 export interface Hud {
@@ -784,8 +797,12 @@ let lastMarketKey = "";
     <div class="prefbox card" role="dialog" aria-modal="true" aria-label="设置">
       <div class="prefhd"><span class="dttl">设置</span><button type="button" class="mclose" data-prefs-close title="关闭">×</button></div>
       <div class="prefbody" data-prefs-body></div>
+      <!-- 批 MB31′（解 P1034）：导入用的选文件口。display:none 也能被按钮 click() 唤起，
+           探针用 set_input_files 直接灌文件，同样不看可见性 —— 所以这里不必给它版面。 -->
+      <input type="file" accept=".json,application/json" data-save-file hidden>
       <div class="preffoot">改了立刻生效。这份设置只记在这台机器上，不进存档；换台设备、清了缓存就回到默认。
         <div class="prefnotewrap" data-pref-notewrap></div>
+        <div class="prefnote" data-save-status role="status" aria-live="polite"></div>
         <button type="button" class="prefclose" data-prefs-dismiss>关闭</button>
         <span class="prefsr" role="status" aria-live="polite" aria-atomic="true" data-pref-live></span>
       </div>
@@ -805,6 +822,24 @@ let lastMarketKey = "";
   // 也不能挂在 `.prefbody` 容器上（任务书红线）：那样改一档会把七行全念一遍。
   const prefsLive = prefsWrap.querySelector("[data-pref-live]") as HTMLElement;
   const prefsNoteWrap = prefsWrap.querySelector("[data-pref-notewrap]") as HTMLElement;
+
+  /**
+   * 存档进出的两块 DOM（批 MB31′，解 P1034）。
+   *
+   * `prefsSaveStatus` 放在 `.preffoot`（只建一次、`renderPrefs()` 不重绘它）——
+   * 与 `prefsLive` 同一个理由：`aria-live` 只有在「节点已在文档里」之后发生的**文本变化**
+   * 才会播报，整块重绘等于换了个新节点，读屏器当新内容念或干脆不念。
+   * 「导入被拒」这句话恰恰是最需要被念出来的一句。
+   */
+  const prefsSaveStatus = prefsWrap.querySelector("[data-save-status]") as HTMLElement;
+  const prefsSaveFile = prefsWrap.querySelector("[data-save-file]") as HTMLInputElement;
+
+  const showSaveResult = (r: SaveActionResult | undefined): void => {
+    prefsSaveStatus.textContent = r ? r.message : "";
+    // 成功/失败分开标，探针与样式各读各的（失败时那句「你现在的局面没动」不能只靠颜色区分）
+    if (r) prefsSaveStatus.dataset.saveOk = r.ok ? "1" : "0";
+    else delete prefsSaveStatus.dataset.saveOk;
+  };
 
   const renderPrefs = (): void => {
     // 批 GC′：加了第六行「省电」（开罗 `Perf.` 那一档的本土化）。取词改成按 key 走
@@ -845,6 +880,14 @@ let lastMarketKey = "";
       .join("") + `<div class="prefrow prefreset">
           <div class="preftext"><div class="prefname">恢复默认</div><div class="prefhint" id="pref-hint-reset">音乐音效全开、音量中、高对比与大字关；省电跟系统（系统要求少动效就开）</div></div>
           <button type="button" class="prefval step" data-pref="reset" aria-describedby="pref-hint-reset">恢复</button>
+        </div>
+        <div class="prefrow">
+          <div class="preftext"><div class="prefname">导出存档</div><div class="prefhint" id="pref-hint-export">把现在的局面存成一个文件（手机「文件」或电脑「下载」里）；清了浏览器数据也能拿它救回来</div></div>
+          <button type="button" class="prefval step" data-save-export aria-describedby="pref-hint-export">导出</button>
+        </div>
+        <div class="prefrow">
+          <div class="preftext"><div class="prefname">导入存档</div><div class="prefhint" id="pref-hint-import">选一个之前导出的文件读回来；会盖掉现在的局面，读不回来就什么都不变</div></div>
+          <button type="button" class="prefval step" data-save-import aria-describedby="pref-hint-import">导入</button>
         </div>`;
 
     // 批 MB′（解 P698 / P701）：解释句与「⌄ 下面还有」搬到页脚（`.preffoot`）里的小框中。
@@ -956,6 +999,8 @@ let lastMarketKey = "";
 
   const openPrefs = (): void => {
     prefsReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : el.prefsbtn;
+    // 上次那句「已导出…」不该跟着下一次打开：玩家再进来时它已经过时了（批 MB31′）
+    showSaveResult(undefined);
     prefsWrap.hidden = false;
     renderPrefs();
     prefsWrap.addEventListener("keydown", onPrefsKey);
@@ -1004,12 +1049,47 @@ let lastMarketKey = "";
       }
       return;
     }
+    // 批 MB31′（解 P1034）：存档进出的两个按钮。**必须先于 `[data-pref]` 判**——
+    // 它们是 `.prefval` 按钮，但身上没有 `data-pref`，走不到那一段；放前面只为读着顺。
+    if (target.closest("[data-save-export]")) {
+      showSaveResult(opts.onSaveExport?.());
+      return;
+    }
+    if (target.closest("[data-save-import]")) {
+      // 先清空再点：不清的话「再选同一个文件」不会触发 change（浏览器认为没变）
+      prefsSaveFile.value = "";
+      showSaveResult({ ok: false, message: "选一个之前导出的 .json 文件…" });
+      // 「选文件」这句话不是错误，别留红色的 `data-save-ok=0`
+      delete prefsSaveStatus.dataset.saveOk;
+      prefsSaveFile.click();
+      return;
+    }
     const btn = target.closest("[data-pref]") as HTMLElement | null;
     if (!btn) return;
     const key = String(btn.dataset.pref ?? "");
     if (key === "volume") commitPrefs(nextVolume(prefs, 1));
     else if (key === "reset") commitPrefs(defaultPrefs());
     else if (key === "music" || key === "sfx" || key === "contrast" || key === "bigText" || key === "lean") commitPrefs(togglePref(prefs, key));
+  });
+
+  /**
+   * 批 MB31′（解 P1034）：玩家选完文件 → 把**全文**交给 main。
+   *
+   * 界面这层不解析、不校验、不落库：`checkImportText()` 与 `localStorage.setItem()`
+   * 都在 `main.ts` 的 `onSaveImport` 里，顺序是「先校验、后写入」（判据 A3 的根）。
+   * `file.text()` 是异步的，所以这里 `void …then`；期间玩家继续点别的按钮也不会串。
+   */
+  prefsSaveFile.addEventListener("change", () => {
+    const file = prefsSaveFile.files && prefsSaveFile.files[0];
+    if (!file) return;
+    void file
+      .text()
+      .then((text) => {
+        showSaveResult(opts.onSaveImport?.(text));
+      })
+      .catch(() => {
+        showSaveResult({ ok: false, message: "这个文件读不出来，换一个再试。" });
+      });
   });
 
   el.audio.addEventListener("click", () => {
