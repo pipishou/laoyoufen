@@ -5,18 +5,18 @@
   "detail": {
     "cold": {
       "rc": 0,
-      "secs": 1.56,
+      "secs": 2.15,
       "files": 1,
       "passed": 13
     },
     "warm": {
       "rc": 0,
-      "secs": 1.14,
+      "secs": 0.8,
       "rewrote": []
     },
     "suite": {
       "rc": 0,
-      "secs": 3.17,
+      "secs": 2.25,
       "tests": 31,
       "files": 3
     },

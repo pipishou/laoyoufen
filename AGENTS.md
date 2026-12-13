@@ -104,6 +104,8 @@ cd game; npm run -s gen:server                                                  
 | `let` 的 TDZ | 模板字符串里调读闭包变量的函数，那个变量必须在上方已声明（白屏且无报错） |
 | 批量改数字 | 全局替换 `toBe(36)` → 会误伤「技法节点 36」「四档九档 36 句」。**按语义逐条核** |
 | `git push` | stderr 让 PowerShell 报 exit 1；看输出里 `OLD..NEW HEAD -> main` 或 `git status -sb` |
+| 后台 job 跑探针 / 部署（`run_in_background`） | **流读不到真假**：`job_output` 会一直回「no new output」，进程挂死了也看不出来。**一律「自设超时 + 落日志文件 + 看文件 mtime 前进」**，不许只靠 `job_output` 读流。踩过：2026-12-13 `iphone_flow_probe.py`（WebKit）挂死，白等 **107 分钟**（进程 CPU 只有 0.9 秒，`job_output` 三次全回 no new output） |
+| 长任务卡死三件套（缺一条必炸） | ①**超时**：探针接 `tools/gate/probe_watchdog.py`（`probe_watchdog.arm("mbXX")`，默认 420s，超时打栈并 `exit 97`）；②**落盘**：PowerShell 侧 `*>&1 \| Tee-Object <log>`，跑批脚本把每支结果写进固定 log；③**进度可观测**：每支跑完的证据目录 mtime 必须能看出「前面几支过完了」 |
 
 ---
 

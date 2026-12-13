@@ -24,6 +24,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import mb25b_probe as M  # noqa: E402  复用开页流程
+# --- 看门狗（P1055）：一支卡死不许静默挂住整批，详见 probe_watchdog.py ---
+import probe_watchdog  # noqa: E402
+if __name__ == "__main__":
+    probe_watchdog.arm("mb27")
 
 ROOT = M.ROOT
 GAME = M.GAME

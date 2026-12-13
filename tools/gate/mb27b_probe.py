@@ -31,6 +31,10 @@ import subprocess
 import sys
 
 from playwright.sync_api import sync_playwright
+# --- 看门狗（P1055）：一支卡死不许静默挂住整批，详见 probe_watchdog.py ---
+import probe_watchdog  # noqa: E402
+if __name__ == "__main__":
+    probe_watchdog.arm("mb27b")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))

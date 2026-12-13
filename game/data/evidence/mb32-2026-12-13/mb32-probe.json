@@ -54,7 +54,7 @@
     "p_reload_marker_kept": "标记 1080 往返保住；存档版本 38",
     "p_old_first_load_frozen": "v37 老档 → 现金 1200000 分（应 1200000）、月账 0、提示 None、标记落 180、版本 38",
     "p_notice_resume": "落后档（第 3 月第 9 天、标记 0）→ 补结 -460000 分、提示 through=60、现金 1540000 分、条子可见=True",
-    "p_notice_ack_resumes": "门已开（phase=open）但提示挂着时钟不走（分钟 0 → 0）；点「知道了」后提示清空、分钟走到 18｜按钮 cls=pill live disabled=True 共1个 [pill live]｜dayReport=0 点迹=None",
+    "p_notice_ack_resumes": "门已开（phase=open）但提示挂着时钟不走（分钟 0 → 0）；点「知道了」后提示清空、分钟走到 19｜按钮 cls=pill live disabled=True 共1个 [pill live]｜dayReport=0 点迹=None",
     "p_no_pageerror": "pageerror 0 条"
   }
 }

@@ -35,6 +35,10 @@ import mb26c_probe as _C                  # noqa: E402  复用 boot / set_report
 import mb27c_probe as _P                  # noqa: E402  复用 hit_ok / TODAY
 
 from playwright.sync_api import sync_playwright  # noqa: E402
+# --- 看门狗（P1055）：一支卡死不许静默挂住整批，详见 probe_watchdog.py ---
+import probe_watchdog  # noqa: E402
+if __name__ == "__main__":
+    probe_watchdog.arm("mb30")
 
 WINDOW = "W1"
 OWN = (

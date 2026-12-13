@@ -33,6 +33,10 @@ EVID = os.path.join(GAME, "data", "evidence", "mb32-2026-12-13")
 sys.path.insert(0, HERE)
 
 from playwright.sync_api import sync_playwright  # noqa: E402
+# --- 看门狗（P1055）：一支卡死不许静默挂住整批，详见 probe_watchdog.py ---
+import probe_watchdog  # noqa: E402
+if __name__ == "__main__":
+    probe_watchdog.arm("mb32")
 
 STORE_KEY = "laoyou.save.v4"
 DAYS_PER_MONTH = 30
