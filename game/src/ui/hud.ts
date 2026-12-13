@@ -106,6 +106,18 @@ function formatMoney(n: number): string {
   return `¥${Math.round(n).toLocaleString("zh-CN")}`;
 }
 
+/**
+ * 带正负号的金额（批 MB32′，解 P1033）。
+ *
+ * 月结这一笔平时是负的（房租/分店/维护压过街坊回礼），年界拿到奖金时可能变成正的。
+ * 结算那一句必须把符号念出来，否则「本月账已结（¥1,381）」会被读成进账。
+ * 用真正的减号「−」（U+2212）而不是连字符，数字列对齐时不会错位。
+ */
+function formatSigned(n: number): string {
+  const v = Math.round(n);
+  return v < 0 ? `−¥${Math.abs(v).toLocaleString("zh-CN")}` : `+¥${v.toLocaleString("zh-CN")}`;
+}
+
 function stars(reputation: number): string {
   const full = Math.max(0, Math.min(5, Math.round(reputation)));
   return "★".repeat(full) + "☆".repeat(5 - full);
@@ -136,6 +148,14 @@ export interface HudOptions {
   onOpenShop?: () => void;
   /** 日结单「明天继续」：清掉日结、进次日准备 */
   onNextDay?: () => void;
+  /**
+   * 补结条「知道了」（批 MB32′，解 P1033）。
+   *
+   * 读档时发现整月没结，`resumeSettle()` 已经把账补了并把 `settleNotice` 挂上；
+   * 这条提示弹着的时候时钟停住（`main.onMinute` 直接 return），
+   * 玩家点这一下才恢复 —— 与「事件弹窗压栈即停表」同一条规矩。
+   */
+  onAckSettle?: () => void;
   /** 设置里点开一页操作说明 —— 与图鉴页手册同一本账（批 AG′，解 P413） */
   onManualRead?: (id: string) => void;
   /**
@@ -377,7 +397,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   dayWrap.hidden = true;
   dayWrap.innerHTML = `
     <div class="daybox card">
-      <div class="dayhd"><span class="dttl">今天打烊了</span><span class="ddate" data-day-date></span></div>
+      <div class="dayhd"><span class="dttl">今天打烊了</span><span class="ddate" data-day-date></span><span class="dsettle" data-day-settle></span></div>
       <div class="daygrid">
         <div class="dcell"><span class="dk">营业额</span><span class="dv" data-day-rev>¥0</span></div>
         <div class="dcell"><span class="dk">卖出去</span><span class="dv" data-day-served>0 碗</span></div>
@@ -400,6 +420,21 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     </div>`;
   root.appendChild(dayWrap);
 
+  /**
+   * 补结条（批 MB32′，解 P1033）：读档时发现整月没结，`resumeSettle()` 已经补过账，
+   * 这一条只是**告诉玩家**补了多少，并且弹着的时候时钟停住。
+   *
+   * 为什么不用事件弹窗：那条弹窗要绑事件定义（`EVENTS_BY_ID`），而这里没有「事件」，
+   * 只有一笔账。做一条不挡画面、只挡时钟的横条，成本最低且不打断玩法。
+   */
+  const settleBar = document.createElement("div");
+  settleBar.className = "settlebar";
+  settleBar.hidden = true;
+  settleBar.innerHTML = `
+    <span class="settlemsg" data-settle-text></span>
+    <button type="button" class="settleack" data-settle-ack>知道了</button>`;
+  root.appendChild(settleBar);
+
 
   const dayRev = dayWrap.querySelector("[data-day-rev]") as HTMLElement;
   const dayServed = dayWrap.querySelector("[data-day-served]") as HTMLElement;
@@ -407,6 +442,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const daySat = dayWrap.querySelector("[data-day-sat]") as HTMLElement;
   const dayDate = dayWrap.querySelector("[data-day-date]") as HTMLElement;
   const dayCash = dayWrap.querySelector("[data-day-cash]") as HTMLElement;
+  /** 打烊单上的结算状态句（批 MB32′，解 P1033）：整月结没结、结了多少 */
+  const daySettle = dayWrap.querySelector("[data-day-settle]") as HTMLElement;
+  const settleText = settleBar.querySelector("[data-settle-text]") as HTMLElement;
   const dayNote = dayWrap.querySelector("[data-day-note]") as HTMLElement;
   const dayHook = dayWrap.querySelector("[data-day-hook]") as HTMLElement;
   const hookMain = dayWrap.querySelector("[data-hook-main]") as HTMLElement;
@@ -504,6 +542,13 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       toggleDayNoteMore();
       paintDayNote();
     }
+  });
+
+  // 补结条（批 MB32′，解 P1033）：点一下就清掉 `settleNotice`，时钟恢复
+  settleBar.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    if (!t.closest("[data-settle-ack]")) return;
+    opts.onAckSettle?.();
   });
 
   const evtTitle = evtWrap.querySelector("[data-evt-title]") as HTMLElement;
@@ -1212,6 +1257,20 @@ const render = (s: GameState, score: RecipeScore): void => {
 
     const rep = s.dayReport;
     dayWrap.hidden = !rep;
+    /**
+     * 补结条（批 MB32′，解 P1033）：`settleNotice` 非空就亮着。
+     * 时钟由 `main.onMinute()` 挡（看见它就 return），这里只管显示与关掉。
+     */
+    const notice = s.settleNotice;
+    settleBar.hidden = !notice;
+    if (notice) {
+      settleBar.dataset.throughDay = String(notice.throughDay);
+      settleBar.dataset.netYuan = String(Math.round(notice.net));
+      settleText.textContent = `上次关掉页面时，${Math.floor(notice.month / 12) + 1} 年 ${(notice.month % 12) + 1} 月的账还没结 —— 已经补上：${formatSigned(notice.net)}`;
+    } else {
+      delete settleBar.dataset.throughDay;
+      delete settleBar.dataset.netYuan;
+    }
     if (!rep) {
       // 批 MB26′：没有打烊单时把日注那行的缓存清掉，别让上一单的参数留在里面
       noteArgs = null;
@@ -1226,6 +1285,23 @@ const render = (s: GameState, score: RecipeScore): void => {
       dayLost.textContent = `${rep.lost} 位`;
       daySat.textContent = rep.avgSat < 0 ? "--" : String(rep.avgSat);
       dayCash.textContent = formatMoney(rep.cash);
+      // 批 MB32′（解 P1033）：打烊单上明说要紧的那一句 —— 这个月结没结、结了多少。
+      // 判据来源是**标记**（`settledThroughDay` 对本月边界），不是界面自己猜：
+      // 界面只有这一处知道「结没结」，金额则一律取 `closeMonth` 回报的那一笔。
+      const boundary = (rep.month + 1) * 30;
+      const settled = (s.settledThroughDay ?? 0) >= boundary;
+      daySettle.dataset.state = settled ? "settled" : "open";
+      daySettle.dataset.throughDay = String(boundary);
+      if (typeof rep.settleNet === "number") {
+        daySettle.dataset.settleCents = String(Math.round(rep.settleNet * 100));
+      } else {
+        delete daySettle.dataset.settleCents;
+      }
+      daySettle.textContent = settled
+        ? `本月账已结${typeof rep.settleNet === "number" ? `（${formatSigned(rep.settleNet)}）` : ""}`
+        : "还没到结账日";
+      // 给探针留一个**分位**读数：元位是四舍五入的展示，逐位相等只能按分算。
+      dayCash.dataset.cents = String(Math.round(rep.cash * 100));
       // 批 MB26′（解 P981 / P982）：参数存下来，点「看全部」时只重画这一行；
       // 换一天的打烊单就把展开态收回去（别把昨天的「看全」带到今天）。
       if (rep !== noteRep) {
@@ -1328,6 +1404,10 @@ const render = (s: GameState, score: RecipeScore): void => {
       foldWhyLines();
     }
     el.cash.textContent = formatMoney(s.cash);
+    // 批 MB32′（解 P1033）：顶栏现金留一份**分位**读数。
+    // 元位是四舍五入的展示，`Math.round(a) - Math.round(b)` 不等于 `round(a-b)`，
+    // 「结算前后现金差逐位相等」这条判据只能按分算（探针 B16 读这个属性）。
+    el.cash.dataset.cents = String(Math.round(s.cash * 100));
     el.stars.textContent = stars(s.reputation);
     el.rep.textContent = s.reputation.toFixed(1);
     el.today.textContent = String(s.todayCustomers);

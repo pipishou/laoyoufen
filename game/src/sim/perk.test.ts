@@ -111,14 +111,14 @@ describe("手艺点树（批 K′）", () => {
   });
 
   it("存档 37 往返：点过的项目跟着走", () => {
-    expect(SAVE_VERSION).toBe(37);
+    expect(SAVE_VERSION).toBe(38);
     const s = fresh();
     s.gradeLevel = 2;
     buyPerk(s, PERKS[0]!.id);
     const back = deserialize(serialize(s));
     expect(back).not.toBeNull();
     expect(perkOwned(back!, PERKS[0]!.id)).toBe(true);
-    expect(back!.saveVersion).toBe(37);
+    expect(back!.saveVersion).toBe(38);
   });
 
   it("v36 老档没有 perks：读进来当「一项没点」，脏值丢掉", () => {

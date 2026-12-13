@@ -32,7 +32,12 @@ import type { FixtureId } from "../data/slots";
 import type { ArenaRun } from "./arena";
 import type { TourneyRecord } from "./tourneys";
 
-export const SAVE_VERSION = 37;
+/**
+ * 批 MB32′（解 P1033）→ 38：存档多了 `settledThroughDay` / `settleNotice` 两格
+ * （「已结到哪个绝对日」与「补结提示」）。老档迁移见 `sim/save.ts` 末尾与
+ * `resumeSettle()`：**只落标记、一分钱不动**（老档当年本来就逐月结过）。
+ */
+export const SAVE_VERSION = 38;
 /** 3 年 × 12 月 */
 export const TOTAL_MONTHS = 36;
 export { DAYS_PER_MONTH };
@@ -535,6 +540,15 @@ export interface DayRecord {
   price: number;
   taste: number;
   cash: number;
+  /**
+   * 【批 MB32′，解 P1033】今天打烊这一跳里，月结那一笔的**净额**（`closeMonth` 的回报）。
+   *
+   * 只有真跨月那天才有；平常日子是 `undefined`。打烊单的状态句与金额都读它，
+   * 界面不再自己把房租/分店/维护/回礼重加一遍（加错一位就是一笔对不上的账）。
+   */
+  settleNet?: number;
+  /** 这一笔结到哪个绝对日（与 `state.settledThroughDay` 同值，落进日结单便于核对） */
+  settleThroughDay?: number;
   /** 分店今天做的碗数（S6；没有分店时省略） */
   branchBowls?: number;
   /** 分店今天的净进账（已扣料钱与房租店长摊销） */
@@ -843,6 +857,32 @@ export interface GameState {
   dayReport: DayRecord | null;
   /** 最近若干天的日结单，账本面板用；只留 120 天 */
   days: DayRecord[];
+  /**
+   * 【批 MB32′，解 P1033】已经结到哪个**绝对日**（`month*30+day`）。
+   *
+   * 为什么不用 `month` 判「结没结」：`month` 是 0 基、`day` 每月回 1，跨年后
+   * 第 13 个月与第 1 个月的 `day` 一模一样 —— 拿 `day` 当锚，跨年那一刻必然重结或漏结。
+   * 取值：`0` = 一局新开还没结过；`-1` = 老档（迁移时没这一格，见 `sim/save.ts`），
+   * 由 `resumeSettle()` 落成当前边界，**不搬钱**。
+   */
+  settledThroughDay: number;
+  /**
+   * 【批 MB32′】resume 兜底补结出来的那一笔，等玩家看见。
+   *
+   * 非空时 `main.ts` 的 `onMinute()` 直接返回（时钟停住，对齐开罗「子窗体压栈即停表」），
+   * 玩家点掉提示才清空。它只在「读档发现整月没结」时出现一次。
+   */
+  settleNotice: SettleNotice | null;
+}
+
+/** 一次补结的通知（resume 兜底用）。金额是 `closeMonth` 回报的**净额**。 */
+export interface SettleNotice {
+  /** 补到哪个绝对日（= 已走完的整月边界） */
+  throughDay: number;
+  /** 这一笔的净变化（进项 − 出项；年界含 `YEAR_BONUS`） */
+  net: number;
+  /** 补结时所在月（0 基） */
+  month: number;
 }
 
 /**
@@ -1091,6 +1131,9 @@ export function createInitialState(playerId: string, seed: number): GameState {
     equipment: {},
     dayReport: null,
     days: [],
+    // 批 MB32′（解 P1033）：新开一局，一天都还没走完 ⇒ 一天都还没结
+    settledThroughDay: 0,
+    settleNotice: null,
   };
   refreshCandidates(state);
   return state;
@@ -1130,8 +1173,16 @@ function endDay(state: GameState): void {
   // 人情日上限只按「吃到底」算，跨天清零（见 data/favor.ts 的 dailyCapByBowls）
   state.flow.favorToday = 0;
 
-  if (state.day > DAYS_PER_MONTH) {
-    closeMonth(state);
+  /**
+   * 批 MB32′（解 P1033）：到期判定改看**绝对日**。
+   *
+   * 原来写的是 `state.day > DAYS_PER_MONTH` —— 只有「月内第几天」这一个锚，
+   * 而它每月回 1：跨年后第 13 个月的第 1 天与第 1 个月的第 1 天长得一模一样，
+   * 一旦有人把结算从这条路径挪开（或读档跳了一天），就分不清「结没结」。
+   * 现在换成 `绝对日 > 本月边界`，并且结算本身由 `settleMonthOnce()` 带幂等闸。
+   */
+  if (absoluteDayOf(state) > monthBoundaryDayOf(state)) {
+    settleMonthOnce(state);
     state.day = 1;
     if (state.month < TOTAL_MONTHS - 1) {
       state.month += 1;
@@ -1141,6 +1192,84 @@ function endDay(state: GameState): void {
     }
   }
   refreshCandidates(state);
+}
+
+/**
+ * 【批 MB32′，解 P1033】绝对日：开局第 1 天 = 1，跨月不回零。
+ *
+ * 用它当「结没结」的锚，而不是 `state.day` —— 后者每月回 1，跨年后与第 1 个月重号。
+ */
+export function absoluteDayOf(state: GameState): number {
+  return state.month * DAYS_PER_MONTH + state.day;
+}
+
+/** 本月走完那一刻的绝对日（第 30 / 60 / 90 … 天）。 */
+export function monthBoundaryDayOf(state: GameState): number {
+  return (state.month + 1) * DAYS_PER_MONTH;
+}
+
+/**
+ * 已经走完的整月边界（读档补结用）。
+ *
+ * 例：1 月 1 日（绝对日 1）⇒ 0（一个月都没走完，没有该结的账）；
+ * 2 月 3 日（绝对日 33）⇒ 30（1 月那一笔已经到期）。
+ */
+export function completedMonthBoundaryOf(state: GameState): number {
+  return Math.floor((absoluteDayOf(state) - 1) / DAYS_PER_MONTH) * DAYS_PER_MONTH;
+}
+
+/**
+ * 【批 MB32′，解 P1033】结一次月账，**只结一次**。
+ *
+ * 幂等闸放在函数第一行（不是靠界面少点一次）：标记已经到本月边界就直接 return null。
+ * 返回 `SettleNotice` 带上 `closeMonth` 回报的净额，打烊单与 resume 提示都读它。
+ * 结算后把净额钉进当天的日结单，并由调用方（`advanceMinute`）再 `syncClosingCash()`。
+ */
+export function settleMonthOnce(state: GameState): SettleNotice | null {
+  const through = monthBoundaryDayOf(state);
+  if (state.settledThroughDay >= through) return null;
+  const net = closeMonth(state);
+  state.settledThroughDay = through;
+  if (state.dayReport) {
+    state.dayReport.settleNet = net;
+    state.dayReport.settleThroughDay = through;
+  }
+  return { throughDay: through, net, month: state.month };
+}
+
+/**
+ * 【批 MB32′，解 P1033】读档兜底：老档只落标记，新档把落后的整月补结一次。
+ *
+ * 两条路分开走，因为它们的钱不一样：
+ *  - `settledThroughDay < 0`（迁移留下的哨兵）＝ **老档**：它当年本来就走这条
+ *    `closeMonth` 路径逐月结过，只是没把标记写下来。这里**只落标记、一分钱不动**（E1），
+ *    补结等于把玩家的钱再扣一次。
+ *  - 有标记但落后（关页面/换设备/导入档）＝ 真的漏了：补结一次并把钱扣掉，
+ *    同时写 `settleNotice` 让界面弹一句（弹着的时候 `onMinute` 停表）。
+ *
+ * 返回本次补结的通知（没补就是 null）。幂等：补过之后标记已经到边界，再进不会补第二次。
+ */
+export function resumeSettle(state: GameState): SettleNotice | null {
+  const done = completedMonthBoundaryOf(state);
+  if (done <= 0) return null;
+  if (!Number.isFinite(state.settledThroughDay) || state.settledThroughDay < 0) {
+    state.settledThroughDay = done;
+    return null;
+  }
+  if (state.settledThroughDay >= done) return null;
+  const net = closeMonth(state);
+  state.settledThroughDay = done;
+  const notice: SettleNotice = { throughDay: done, net, month: state.month };
+  state.settleNotice = notice;
+  syncClosingCash(state);
+  return notice;
+}
+
+/** 玩家看见并关掉补结提示：时钟恢复。 */
+export function ackSettleNotice(state: GameState): boolean {
+  if (!state.settleNotice) return false;
+  state.settleNotice = null;
+  return true;
 }
 
 /**

@@ -86,7 +86,15 @@ import { mainSummary, portionSummary, setMain, setPortion } from "./sim/mains";
 import { addDish, removeDish, selectDish, sellRecipe, syncEditing, toggleDish } from "./sim/menu";
 import { rallyMember, resolveRally } from "./sim/rally";
 import { fire, hire, toggleRest } from "./sim/staff";
-import { ackDayReport, createInitialState, openShop, tickMinute, type GameState } from "./sim/state";
+import {
+  ackDayReport,
+  ackSettleNotice,
+  createInitialState,
+  openShop,
+  resumeSettle,
+  tickMinute,
+  type GameState,
+} from "./sim/state";
 import { openForBusiness, renameShop as renameShopImpl } from "./sim/setup";
 import { markManualRead } from "./sim/manual";
 import { mountSetup, type SetupScreen } from "./ui/setup";
@@ -131,6 +139,14 @@ function loadOrCreate(): GameState {
 }
 
 const state = loadOrCreate();
+/**
+ * 批 MB32′（解 P1033）：读档后先补结一次「已经走完、但没结过」的整月。
+ *
+ * 三种档走三条路：老档（迁移留下的哨兵）**只落标记、一分钱不动**；
+ * 新档标记落后（关页面/换设备/导入档）→ 真补一笔，并挂一条提示让玩家看见；
+ * 标记已经到边界 → 什么都不做。幂等，读十次也只补一次（见 `resumeSettle`）。
+ */
+resumeSettle(state);
 let score = scoreOf(state);
 /** 默认 ×4：一天 30 秒，一月 15 分钟，三年约 9 小时 */
 // 默认 1 倍（I-16）：开局就 ×4，玩家还没看懂一天怎么过，日结单已经弹了两次。
@@ -213,6 +229,13 @@ const hud = mountHud(hudRoot, {
       playSfx("ui");
       hud.showToast("新的一天，先看看配方和价牌", "info");
     }
+    refresh();
+    tickFeedback();
+  },
+  // 补结条「知道了」（批 MB32′，解 P1033）：清掉提示，时钟恢复
+  onAckSettle: () => {
+    if (!ackSettleNotice(state)) return;
+    playSfx("ui");
     refresh();
     tickFeedback();
   },
@@ -1285,6 +1308,10 @@ function onMinute(): void {
   // 事件弹窗期间停表：玩家读文案时不该有顾客流失，也不该偷偷推进营业
   const pending = state.events.pending;
   if (pending && EVENTS_BY_ID.has(pending.id)) return;
+  // 批 MB32′（解 P1033）：补结提示弹着的时候也停表 ——
+  // 那是一条「上次关页面时欠了一笔账」的提示，玩家还没看见，钟就先别走
+  // （与事件弹窗同一条规矩：子窗体压栈，`GameForm.Update` 不推进时间）。
+  if (state.settleNotice) return;
   // 一天三态：只在「营业中」走时间。开门前、打烊后的日结单没确认时，时钟不动
   if (!tickMinute(state)) return;
   const monthsBefore = state.months.length;
@@ -1756,5 +1783,3 @@ window.__laoyou = {
 };
 
 new Phaser.Game(createGameConfig(onMinute, () => speed, () => state));
-
-

@@ -113,6 +113,7 @@ function isGameState(v: unknown): v is GameState {
   // ——玩家练了三年的店不该因为一次改版清零。
   if (
     v.saveVersion !== SAVE_VERSION &&
+    v.saveVersion !== 37 &&
     v.saveVersion !== 36 &&
     v.saveVersion !== 35 &&
     v.saveVersion !== 34 &&
@@ -810,6 +811,33 @@ export function deserialize(raw: string): GameState | null {
   parsed.signature = Array.isArray(rawSig)
     ? [...new Set((rawSig as unknown[]).filter((x): x is string => typeof x === "string" && SIGNATURE_BY_ID.has(x)))]
     : [];
+  /**
+   * v37 → v38（批 MB32′，解 P1033）：月度结算标记 + 补结提示。
+   *
+   * 老档**没有这一格**，于是置 `-1` 这个哨兵：`resumeSettle()` 看见负数就
+   * 「只落标记、一分钱不动」（E1）。为什么不能把它当 0：0 的意思是「新开一局、
+   * 一天都没结」，老档照 0 处理会在读档那一刻补扣一整月房租 —— 白扣玩家的钱。
+   * 哨兵只在内存里存在一次，`resumeSettle()` 跑完就变成真的边界值。
+   */
+  const rawSettled = (parsed as { settledThroughDay?: unknown }).settledThroughDay;
+  parsed.settledThroughDay =
+    typeof rawSettled === "number" && Number.isFinite(rawSettled) ? Math.floor(rawSettled) : -1;
+  // 补结提示是「读档那一刻算出来的」，不该跨存档活下去：认得出形状就留，否则清空。
+  const rawNotice = (parsed as { settleNotice?: unknown }).settleNotice;
+  const noticeOk =
+    rawNotice !== null &&
+    typeof rawNotice === "object" &&
+    !Array.isArray(rawNotice) &&
+    isFiniteNumber((rawNotice as { throughDay?: unknown }).throughDay) &&
+    isFiniteNumber((rawNotice as { net?: unknown }).net) &&
+    isFiniteNumber((rawNotice as { month?: unknown }).month);
+  parsed.settleNotice = noticeOk
+    ? {
+        throughDay: (rawNotice as { throughDay: number }).throughDay,
+        net: (rawNotice as { net: number }).net,
+        month: (rawNotice as { month: number }).month,
+      }
+    : null;
   return parsed;
 }
 
