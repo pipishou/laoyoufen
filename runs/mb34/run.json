@@ -1,0 +1,411 @@
+{
+  "id": "RUN-20261213-MB34",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB34′（C 组像素工程 + B6 评分表化）",
+    "profile": "P1",
+    "build": "main@5f349855",
+    "scope": "圆角清零 / 图标整数化 / 调色板单一真源 / 画布比例 / 评分表等价性 / 四种子不变"
+  },
+  "started_at": "2026-12-13T17:00:00+08:00",
+  "fact_sources": [
+    "副窗1 回执",
+    "主窗亲跑（mb34_probe / 四种子 / tsc / 定向单测 / build）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "C 组四条判据全绿且判别力自证成立（加回一处圆角即红）",
+    "四种子逐位不变（纯重构不得动经济）",
+    "任一 S0/S1 未收敛即停，不许合并"
+  ],
+  "not_doing": [
+    {
+      "item": "改参考分辨率 / 竖屏舞台",
+      "reason": "C1 决策为 A 案：375×667 要铺满须 0.651，整数只能 0.5 留 87px 黑边更丑；真改留 C5/MB40′，本批只把『两级非整数缩放＝有意设计』写进 docs/24"
+    },
+    {
+      "item": "48 档图标的实际使用点",
+      "reason": "当前 icons.ts 只出 class=ic（24），48 档是为 retina 与未来大图标预留；使用点记 P1059"
+    },
+    {
+      "item": "画布 16 色全量进界面",
+      "reason": "界面只用 12 色；chili/sourSauce/porkOffal/concrete 四个未上界面，记 P1061"
+    },
+    {
+      "item": "三拍做粉（B1）",
+      "reason": "另一个变因，派副窗2 在 batch/mb35-beat 上做，本批不混"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "CSS 圆角清零（7 个 CSS border-radius 0 处）",
+      "method": "探针只读 CSS 源码计数 + 浏览器侧计算样式抽样",
+      "channels": [
+        "C2",
+        "C1"
+      ],
+      "expected": "border-radius 0 处；浏览器计算样式里圆角为 0px",
+      "actual": "文件 7 个 / border-radius 0 处；胶囊 999px 两处一并清零",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb34-2026-12-13/mb34-probe.json",
+          "replay": "python -X utf8 tools/gate/mb34_probe.py --url http://localhost:4243/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "图标 shape-rendering:auto 清零（不许插值）",
+      "method": "探针只读 CSS 计数 + 五视口截图看图标边缘",
+      "channels": [
+        "C2",
+        "C6"
+      ],
+      "expected": "auto 0 处，crispEdges 保留",
+      "actual": "auto 0 处 / crispEdges 1 处（pixel.css:89）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb34-2026-12-13/mb34-probe.json",
+          "replay": "python -X utf8 tools/gate/mb34_probe.py --url http://localhost:4243/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb34-2026-12-13/w1-tablet-1024x768.png",
+          "replay": null
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "图标尺寸整数化（不许 16/24=0.667 这种非整数缩放）",
+      "method": "探针扫全部图标尺寸声明，集合必须 ⊆ {24,48}；再逐视口核实图标不溢出容器",
+      "channels": [
+        "C2",
+        "C6"
+      ],
+      "expected": "尺寸集合 = {24,48}，14/16/20/26 等非整数档消失",
+      "actual": "11 条声明，集合 [24,48]；14 档删除（.sechd .ic / .flavhd .ic 并入 24）；五视口截图无溢出",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb34-2026-12-13/mb34-probe.json",
+          "replay": "python -X utf8 tools/gate/mb34_probe.py --url http://localhost:4243/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb34-2026-12-13/w1-portrait-375x667.png",
+          "replay": null
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "调色板单一真源（界面 12 色必须来自 render/palette）",
+      "method": "探针读 ui/palette.ts 与 render/palette.ts 字面值逐色比对；再核 ui 侧不再自带色值",
+      "channels": [
+        "C2",
+        "C3"
+      ],
+      "expected": "12 色错 0 个，且 ui/palette.ts 无自带色值字面量",
+      "actual": "字面值 0 / 12 色错 0；ui/palette.ts 改为 import { PALETTE as ART } 逐行映射",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb34-2026-12-13/mb34-probe.json",
+          "replay": "python -X utf8 tools/gate/mb34_probe.py --url http://localhost:4243/"
+        },
+        {
+          "level": "E2",
+          "kind": "前后色表",
+          "ref": "game/data/evidence/mb34-2026-12-13/w1-colors-after.txt",
+          "replay": null
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "界面样式里不再新增字面色（只许在 hud.css 顶部声明变量）",
+      "method": "探针扫 hex 字面量出现位置",
+      "channels": [
+        "C2"
+      ],
+      "expected": "hex 只出现在 hud.css 变量声明区",
+      "actual": "仅 hud.css:2 一处（变量表）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb34-2026-12-13/mb34-probe.json",
+          "replay": "python -X utf8 tools/gate/mb34_probe.py --url http://localhost:4243/"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "画布仍是 512×384 内部、pixelated 放大",
+      "method": "浏览器读 canvas.width/height 与计算样式 image-rendering",
+      "channels": [
+        "C1"
+      ],
+      "expected": "内部 512×384、pixelated、CSS 尺寸随视口",
+      "actual": "1200×900 视口下内部 512×384，image-rendering=pixelated",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb34-2026-12-13/mb34-probe.json",
+          "replay": "python -X utf8 tools/gate/mb34_probe.py --url http://localhost:4243/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "五档视口无布局回归（375×667 / 393×844 / 667×375 / 1024×768 / 1440×900）",
+      "method": "探针逐档截图 + 关键元素可见性",
+      "channels": [
+        "C6",
+        "C1"
+      ],
+      "expected": "五档全绿且落 5 张图",
+      "actual": "五档全绿，5 张图落证据目录",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb34-2026-12-13/w1-portrait-375x667.png",
+          "replay": "python -X utf8 tools/gate/mb34_probe.py --url http://localhost:4243/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb34-2026-12-13/w1-landscape-667x375.png",
+          "replay": null
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb34-2026-12-13/w1-desktop-1440x900.png",
+          "replay": null
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "判别力自证：加回一处圆角，探针必须变红",
+      "method": "A/B 翻转（临时加 .ic{border-radius:4px} 重跑，再还原）+ 翻转前后截图对照",
+      "channels": [
+        "C2",
+        "C1"
+      ],
+      "expected": "flipped=true（红→绿）",
+      "actual": "flipped=true：加回后 a_radius_zero 报 1 处，还原后 0 处",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb34-2026-12-13/mb34-probe.json",
+          "replay": "python -X utf8 tools/gate/mb34_probe.py --url http://localhost:4243/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "12 色映射逐行对上 render/palette（含 ink2/wood 这类语义改名）",
+      "method": "人工逐行核 + 探针读真源比对",
+      "channels": [
+        "C2",
+        "C3"
+      ],
+      "expected": "12 个 token 的值与真源一致",
+      "actual": "0 个不一致；映射表见 .junshi/solution-MB34-MB35-CB.md",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "前后色表",
+          "ref": "game/data/evidence/mb34-2026-12-13/w1-colors-before.txt",
+          "replay": "python -X utf8 tools/gate/mb34_probe.py --url http://localhost:4243/"
+        },
+        {
+          "level": "E2",
+          "kind": "前后色表",
+          "ref": "game/data/evidence/mb34-2026-12-13/w1-colors-after.txt",
+          "replay": null
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "评分表等价性：bucketOf 与旧 tierOf 对 0..100 与 NaN 逐值相等",
+      "method": "定向单测 5 支 41 项（含 mb23b 口径收紧那条）",
+      "channels": [
+        "C4",
+        "C2"
+      ],
+      "expected": "41 项全绿，无一处差一档",
+      "actual": "41 项全绿（含 NaN→1、100→9 边界）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "测试输出",
+          "ref": "runs/mb34/evidence/it10-vitest.txt",
+          "replay": "npx vitest run src/data/score-table.test.ts src/sim/tier.test.ts src/sim/score.test.ts src/sim/score-dims.test.ts tools/mb23b.test.ts --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "类型检查 0 错",
+      "method": "npx tsc --noEmit",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "exit 0",
+      "actual": "exit 0（17:33:33 亲跑）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "命令输出",
+          "ref": "runs/mb34/evidence/it11-tsc.txt",
+          "replay": "npx tsc --noEmit"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "全量单测（用例数只增不减，1936 → ≥1943）",
+      "method": "npx vitest run --no-file-parallelism（合并后 main 上）",
+      "channels": [
+        "C4",
+        "C2"
+      ],
+      "expected": "全绿，用例数 ≥1943",
+      "actual": "199 文件 / 1960 项全过 0 红（19:05:40 在 main@91f3e008 上亲跑）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "命令输出",
+          "ref": "runs/mb34/evidence/it12-full-vitest.txt",
+          "replay": "npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "四种子逐位不变（纯重构不得动经济）",
+      "method": "npm run -s probe:standin（36 个月 × 4 种子，517 s）+ A/B 记录",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "月均营收 121817/157120/152490/119529，现金 627154/532921/502530/514468",
+      "actual": "逐位相同：121,817 / 157,120 / 152,490 / 119,529；现金 627,154 / 532,921 / 502,530 / 514,468；日均 216.5/281.9/268.9/237.2；流失 29/27/28/32%",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/evidence/mb34-2026-12-13/standin-four-seeds-summary.txt",
+          "replay": "npm run -s probe:standin"
+        },
+        {
+          "level": "E2",
+          "kind": "A/B 记录",
+          "ref": "game/data/evidence/mb34-2026-12-13/ab-four-seeds.md",
+          "replay": null
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "构建成功且产物自洽",
+      "method": "npm run -s build",
+      "channels": [
+        "C4"
+      ],
+      "expected": "exit 0，assets 三件（js/css/字体）",
+      "actual": "index-C9YXxnHr.js 1,859,616 B（+604）/ index-D5TYB5bq.css 87,841 B（−456）/ 字体 694,824 B；两次逐字节在最终门前重跑",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "构建输出",
+          "ref": "runs/mb34/evidence/it14-build.txt",
+          "replay": "npm run -s build"
+        }
+      ]
+    }
+  ],
+  "numbers": {
+    "items_total": 14,
+    "pass": 14,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 4,
+    "S1": 7,
+    "S2": 3,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "14/14 通过；合并后全量单测 199 文件 1960 项全绿，四种子逐位不变",
+    "owner": "lead"
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "id": "RUN-20261213-MB35",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB35′（B1 三拍做粉）",
+    "profile": "P1",
+    "build": "main@91f3e008",
+    "scope": "三拍窗口表与判档 / 状态机 / 唯一挂钩 scoreOf 出口 / 存档可选字段 / 替身会用 / 四种子必变与逐月归因"
+  },
+  "started_at": "2026-12-13T18:40:00+08:00",
+  "fact_sources": [
+    "副窗2 回执与 attribution-seed3.md",
+    "主窗亲跑（tsc / 全量 vitest / build×2 / 四种子 / 13 支探针 / 帧差 / 眼门 / ai_gate / 长跑）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "beat=null 时四维必须逐值等于改动前（硬判据）",
+    "SAVE_VERSION 不升、导入导出字段集合一致",
+    "四种子必须变且逐位记录；归因不外推",
+    "任一 S0/S1 未收敛即停，不许合并"
+  ],
+  "not_doing": [
+    {
+      "item": "三拍接 stageMinutes 与一锅 6 碗批量",
+      "reason": "本批口径是「先让数值挂上、不接耗时」，记 P1064"
+    },
+    {
+      "item": "三拍界面（三段读数 + 做粉按钮）",
+      "reason": "界面归 MB35b，记 P1057"
+    },
+    {
+      "item": "改替身策略让味真的影响决策",
+      "reason": "属替身改动批次，本批只如实记「常数偏移」与临界抖动，记 P1065/P1063"
+    },
+    {
+      "item": "味道越顶夹子（P1060）",
+      "reason": "另一个变因，四种子味道最高 78 验不出，归 MB36′ 按决策卡 D 档做"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T2.5": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "三拍窗口表与判档（data/beat.ts）：煸干/爆炒 5-6 秒/汤温 80-100℃ 三档，扣分只在表里",
+      "method": "读表源码 + 探针 d/e 构造态",
+      "channels": [
+        "C3",
+        "C1"
+      ],
+      "expected": "三拍各三档共 27 种组合都能查；表里没有算式，扣分只查表",
+      "actual": "beatDeltas() 三拍各返回 {soup, charm} 增量；表里只有数字，算式在 score.ts 一层",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb35-2026-12-13/probe.json",
+          "replay": "python -X utf8 tools/gate/mb35_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "状态机 settleBeat 纯函数 + atDay + beatStats 计数",
+      "method": "单测 + 探针 h",
+      "channels": [
+        "C2",
+        "C1"
+      ],
+      "expected": "同输入同输出、不就地改；atDay 记当天；good/miss 计数只统计不上算式",
+      "actual": "替身 30 天 good=7 / miss=15，第 30 天 beat={blanch:0,stir:2,boil:2,side:{...},atDay:30}",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb35-2026-12-13/probe.json",
+          "replay": "python -X utf8 tools/gate/mb35_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "唯一挂钩在 scoreOf 出口：beat=null 时四维逐值不变",
+      "method": "探针 f_default_identity 对比出厂四维",
+      "channels": [
+        "C1",
+        "C6"
+      ],
+      "expected": "{soup 59, noodle 79, charm 30, total 68, store 66} 与改动前逐值相同",
+      "actual": "逐值相同（探针 f 绿）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb35-2026-12-13/probe.json",
+          "replay": "python -X utf8 tools/gate/mb35_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "三拍的方向与幅度：只动汤与面子，粉与价不动",
+      "method": "探针 b/c/d/e 构造态",
+      "channels": [
+        "C1",
+        "C6"
+      ],
+      "expected": "汤 59>50；面子 38>23；及格与欠火候汤差 = 2；两档结果 [0,1,1,0]",
+      "actual": "b 汤 59>50 · 面子 38>23；c 及格 58 − 欠火候 56 = 2；d/e 均 [0,1,1,0]",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb35-2026-12-13/probe.json",
+          "replay": "python -X utf8 tools/gate/mb35_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "边界：0/2 档、双锅 side、clamp100 夹在 0-100",
+      "method": "单测（mb35.test.ts）+ 源码读",
+      "channels": [
+        "C2",
+        "C3"
+      ],
+      "expected": "越界输入不产生 >100 或负分；side 为空时只用主锅",
+      "actual": "clamp100 在 soup/charm 两处；side 缺省走空对象增量 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "单测输出",
+          "ref": "runs/mb35/evidence/it08-full-vitest.txt",
+          "replay": "npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "存档：可选字段、脏一格整格丢、不升 SAVE_VERSION、字段集合一致",
+      "method": "探针 i_dirty_clean + 单测 + 读 save.ts",
+      "channels": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "expected": "脏 beat 被丢弃；正 beat 读回逐值相同；SAVE_VERSION 仍 38；导入前后 Object.keys 一致",
+      "actual": "脏 ⇒ dropped；正 ⇒ {\"blanch\":2,\"stir\":1,\"boil\":2,\"atDay\":33}；版本未升",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb35-2026-12-13/probe.json",
+          "replay": "python -X utf8 tools/gate/mb35_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "替身真会用（源码接线 + 行为计数）",
+      "method": "源码读 + 探针 h",
+      "channels": [
+        "C3",
+        "C1"
+      ],
+      "expected": "standin.probe.ts 每换天落一次三拍；30 天内 good>0 且 miss>0",
+      "actual": "源码接线=True；good=7 / miss=15",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb35-2026-12-13/probe.json",
+          "replay": "python -X utf8 tools/gate/mb35_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "单测与全量回归",
+      "method": "vitest",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "mb35.test.ts 全过；全量 199 文件 / 1960 项全过",
+      "actual": "Tests 199 passed / 1960 passed（19:26 复跑）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "命令输出",
+          "ref": "runs/mb35/evidence/it08-full-vitest.txt",
+          "replay": "npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "四种子必变且逐位记录",
+      "method": "probe:standin 四种子",
+      "channels": [
+        "C4",
+        "C2"
+      ],
+      "expected": "营收/现金改变（B1 改了替身会用系统），四个种子逐位记录",
+      "actual": "124,013 / 153,095 / 152,470 / 118,831；现金 604,222 / 476,515 / 560,885 / 521,109",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身日志",
+          "ref": "runs/mb35/evidence/it09-four-seeds.txt",
+          "replay": "npm run -s probe:standin"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "逐月归因：第一个味/钱/决策差各在哪个月、是否由三拍引起",
+      "method": "副窗2 逐月对账 + 主窗核读",
+      "channels": [
+        "C4",
+        "C7"
+      ],
+      "expected": "每月差异都能归到具体一格；能区分「三拍效果」与「路径分岔」",
+      "actual": "不外推：味差 M00、钱差 M02 −¥35；M00 决策相同；逐月恒定汤 −2/面 +2 ⇒ 常数偏移，非变量（副窗2 自报种子 3 的 +¥58,355 疑为临界抖动，记 P1065）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "对账文档",
+          "ref": "game/data/evidence/mb35-2026-12-13/attribution-seed3.md",
+          "replay": "python -X utf8 -c \"print(open(r'game/data/evidence/mb35-2026-12-13/attribution-seed3.md',encoding='utf-8').read())\""
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "探针 10/10 且判别力自证",
+      "method": "mb35_probe + 故意改坏",
+      "channels": [
+        "C1",
+        "C6"
+      ],
+      "expected": "10 项全 true；把「缺省按 0 算」改成「按全 2 算」后判据必红",
+      "actual": "10/10；j_flip_identity flipped=True（改坏立刻不同）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb35-2026-12-13/probe.json",
+          "replay": "python -X utf8 tools/gate/mb35_probe.py --url http://localhost:4251/"
+        },
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb35/evidence/it11-probe-sweep.log",
+          "replay": "python -X utf8 game/.tmp_sweep_mb35.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "tsc 与 build 可复现",
+      "method": "tsc + build ×2 比哈希",
+      "channels": [
+        "C4",
+        "C2"
+      ],
+      "expected": "tsc exit 0；两次 build 逐字节相同",
+      "actual": "tsc 0；两次 build 哈希一致（index-CMWYRJjx.js 1,861,642 B / index-D5TYb5bq.css 87,841 B，build id bde7c16ff2）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "构建日志",
+          "ref": "runs/mb35/evidence/it12-build.txt",
+          "replay": "npm run -s build"
+        }
+      ]
+    }
+  ],
+  "numbers": {
+    "items_total": 12,
+    "pass": 12,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 3,
+    "S1": 8,
+    "S2": 1,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "12/12 通过；beat=null 逐值不变、存档可选字段与版本不升、四种子已变且逐月归因如实（常数偏移不冒称设计效果）",
+    "owner": "lead"
+  }
+}
