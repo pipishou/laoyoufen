@@ -53,6 +53,16 @@ export function beatOf(state: GameState): BeatResult | null {
 
 ---
 
+## 一·六、主窗拍板四条（W2 开工前追问，2026-12-13 23:39）
+
+1. **第 7 条绕过点（`:94`）并进清单**：`game/src/ui/panels/beat.ts:90-96` 的 `beatPaneKey()` 三段都算重画键，不是调试签名：
+   `:93` `const b = s.beat ? …@${s.beat.atDay} : "none"` → 改读 `beatOf(state)`；`:94` `const st = s.beatStats ? `${good}/${miss}` : "-"` → **必须与三态计数同一提交**改成 `.good/.pass/.flunk`（否则计数涨了面板不重画 = 「键漏字段」第 14 次）；`:95` `return `${hand}|${b}|${st}|${s.day}`` 保持顺序，**`|${s.day}` 兜住「昨天→今天」的重画**，不许把判空挪到它前面。
+2. **「总批数」= 探针自己的循环 30**（`tools/gate/mb35_probe.py:113` `for d=1..30`，内部直调 `standinBeatPlan(d)`，与替身真跑无关）。判据写死 **三数之和 == 30**；**不许**改成「等于替身下锅天数」（今后会随 `beatSkip` 变化，一改就红）。
+3. **P1063 走 A 档（主窗拍）**：`standinBeatPlan` 的 `day%4` 保留为「手法的确定性轮换」（四种手：全到位 / 全及格 / 煸欠 / 煸过+炒焦）⇒ **good 7 / pass 8 / flunk 15 保住**，P1068 的可对账数不变；P1063 要的「四种子差异不再能被常数解释」**靠「做不做」制造分岔**（边际收益决定跳过）。B 档（手法按边际收益选、7/8/15 作废）不采用；若实测发现「跳过」造不出分岔，回主窗再议，**不许自行改判据**。
+4. **`h_standin_uses_it` 同一提交内跟改**：`tools/gate/mb35_probe.py` 现断言 `good>0 and miss>0`，三态后 `miss` 键不存在（`stats.get("miss",0)` 恒 0 会红）⇒ 改成 `good>0 and pass>0 and flunk>0` 且三数和 == 30。
+
+---
+
 ## 二、不做
 
 - 不动界面（`hud.css`/`hud.responsive.css`）—— MB35b 的地盘；本批只改 sim/data + 探针 + 单测。
