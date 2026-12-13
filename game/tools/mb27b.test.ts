@@ -43,7 +43,7 @@ afterEach(() => {
 describe("P997 · 展开态限高滚动格（源码 + 形状）", () => {
   it("限高写在源码里，且写清了为什么不用分页 / 段尾计数", () => {
     expect(src).toContain("EVLOG_SCROLL_STYLE");
-    expect(src).toContain("max-height:min(44vh,360px)");
+    expect(src).toContain("max-height:min(calc(44vh - 32px),360px)");
     expect(src).toContain("overflow-y:auto");
     expect(src).toContain("overscroll-behavior:contain");
     expect(src).toContain("为什么不用 B");

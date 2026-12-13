@@ -174,7 +174,7 @@ describe("P997 · 展开态把行装进限高的滚动格", () => {
     toggleLedgerMore();
     const html = ledgerHtml(s);
     expect(html).toContain("data-evlog-scroll");
-    expect(html).toContain("max-height:min(44vh,360px)");
+    expect(html).toContain("max-height:min(calc(44vh - 32px),360px)");
     expect(html).toContain("overflow-y:auto");
     expect(html).toContain("overscroll-behavior:contain");
     expect(html).toContain('tabindex="0"');

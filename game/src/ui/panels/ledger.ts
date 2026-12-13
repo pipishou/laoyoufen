@@ -29,14 +29,20 @@ export function toggleLedgerMore(): void {
 // ─────────────────────────── 批 MB27′（解 P997 / P998） ───────────────────────────
 /**
  * P997：展开 12 条时面板 930 px 超出 800 px 视口（实测 modalbody 927 / 687）。
- * 做法选 A（限高 + 段内滚动）：限高由视口推导（44vh，1280×800 上 = 352 px ≈ 6.7 行），
+ * 做法选 A（限高 + 段内滚动）：限高由视口推导（1280×800 上 = 320 px ≈ 6.1 行），
  * 段内自己滚，`overscroll-behavior:contain` 不把滚动手势漏给面板；`tabindex=0` 让键盘也能滚。
  * 为什么不用 B（分页）：要新 data-act，接线在主窗手上；为什么不用 C（只在段尾写「下面还有 N 条」）：
  * 渲染时量不出「折在下面几条」（行高随正文换行变），写死数字就是假数字。
  * 收起提示行留在滚动格外面 —— 展开后随时能收回去，不用先滚到底。
+ *
+ * 【批 MB35′ 收口，P1066】`44vh` 换成 `calc(44vh - 32px)`：图标在 MB34′ 从 14 px 长到 24 px，
+ * 日志行高 50 → 52 px，滚动格按 44vh 算出来 352 px 时，**段头 + 提示 + 「重载后…」那行**加起来
+ * 正好把 modalbody 顶出 12 px（实测 699 / 687，`mb27b` 的 `c_expanded_12_fits_viewport` 逮到）。
+ * 减掉的 32 px 就是滚动格外那三行的余量；量法见 `mb27b_probe.py` 的 `c_scroll_box_scrolls`。
+ * 结构解（modalbody 改 flex column、列表 `flex:1 1 auto; min-height:0`）改动面跨三个面板，另记 P1066。
  */
 const EVLOG_SCROLL_STYLE =
-  "max-height:min(44vh,360px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable";
+  "max-height:min(calc(44vh - 32px),360px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable";
 /** P998 那句一次性提示的样式（不吃 .sechint，免得别的探针按类取到它） */
 const EVLOG_RELOAD_STYLE = "margin:2px 0 0;font-size:var(--t-0);color:var(--wood);opacity:.85";
 /** P998：提示只出现一次 —— 记在 sessionStorage（**不进存档**，主窗已拍板） */

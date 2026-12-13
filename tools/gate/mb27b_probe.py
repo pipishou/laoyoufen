@@ -70,7 +70,7 @@ def source_checks():
 
     ok("a_scroll_style_in_source",
        ("const EVLOG_SCROLL_STYLE" in led)
-       and ("max-height:min(44vh,360px)" in led)
+       and ("max-height:min(calc(44vh - 32px),360px)" in led)
        and ("overflow-y:auto" in led)
        and ("overscroll-behavior:contain" in led)
        and ('tabindex="0"' in led),
@@ -397,7 +397,7 @@ def mutation_checks():
     with io.open(path, "rb") as f:
         original = f.read()
     sha_before = hashlib.sha256(original).hexdigest()
-    needle = b"max-height:min(44vh,360px)"
+    needle = b"max-height:min(calc(44vh - 32px),360px)"
     mutated = original.replace(needle, b"max-height:none")
     ok("e_mutation_applied", mutated != original, "把限高改成 max-height:none")
     if mutated == original:

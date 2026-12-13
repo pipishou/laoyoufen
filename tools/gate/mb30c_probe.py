@@ -294,12 +294,18 @@ def runtime_checks(pg):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4251/")
+    ap.add_argument("--no-scope", action="store_true", help="跨批复跑时跳过归属自检（工作树属于别的批次，s_no_product_code 必然误报）")
     args = ap.parse_args()
     os.makedirs(EVID, exist_ok=True)
 
     print("== 静态判据")
     source_checks()
-    scope_checks()
+    if args.no_scope:
+        # 批 MB35′ 收口：本探针被当作「老批回归」复跑时，工作树里是别的批次的 src 改动，
+        # s_no_product_code 与它无关，会必然误报（MB35′ 收口踩到，记 P1067）。
+        print("SKIP scope_checks · 跨批复跑（工作树不属于本批），归属自检见本批当次回执")
+    else:
+        scope_checks()
     print("== 单测 + 编译缓存")
     cache_checks()
 

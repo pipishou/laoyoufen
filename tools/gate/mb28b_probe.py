@@ -449,13 +449,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4249/")
     ap.add_argument("--commit", default="", help="合并进 main 之后用它数自己那一次提交的改动面")
+    ap.add_argument("--no-scope", action="store_true", help="跨批复跑时跳过归属自检（工作树属于别的批次，i_scope 必然误报）")
     args = ap.parse_args()
 
     os.makedirs(EVID, exist_ok=True)
     source_checks()
     test_checks()
     econ_checks()
-    scope_checks(args.commit or None)
+    if args.no_scope:
+        # 批 MB35′ 收口：本探针被当作「老批回归」复跑时，工作树里是别的批次的改动，
+        # 归属自检（i_scope）与它无关，会必然误报（MB35′ 收口时踩到，记 P1067）。
+        print("SKIP i_scope · 跨批复跑（工作树不属于本批），归属自检见本批当次回执")
+    else:
+        scope_checks(args.commit or None)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1280, "height": 800})
