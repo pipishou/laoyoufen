@@ -53,7 +53,9 @@ def ok(name, cond, note=""):
 
 
 # 四种子基线（MB36′ 合并后主窗复核过的四个数）
-SEEDS_BASELINE = [124_013, 153_095, 152_470, 118_831]
+# 四种子基线：**批 MB35c 起换了主子**（种子4 118 831 → 112 108）。与 `mb36_probe.py` 同一条，
+# 两处必须一起改；权威值见 `docs/ACCEPTANCE.md` 当期与账本行。
+SEEDS_BASELINE = [124_013, 153_095, 152_470, 112_108]
 SEED_LINE = re.compile(r"\[替身 \d+\].*月均营收 ¥([\d,]+)")
 TASTE_MONTH = re.compile(r"·\s*味\s*(\d+)")
 TASTE_SEED = re.compile(r"=== 种子 \d+ · 味道 (\d+)")
@@ -210,12 +212,21 @@ def discriminative():
 
 def page_check(url):
     errors = []
+    noise = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
         try:
             pg = browser.new_page(viewport={"width": 1440, "height": 900})
-            pg.on("pageerror", lambda e: errors.append(str(e)))
-            pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+            def _take(e):
+                # preview 没有后端，`/laoyou-api/` 一律 404 —— 这是噪声，不是 JS 报错。
+                # 收口时在 main 上首跑被它绊红（`h_no_pageerror`），与 eye_gate 的
+                # 「噪声 10 条全在 /laoyou-api/」同一个来源；判据要区分「页面炸了」
+                # 与「后端不在」，否则每支探针在 preview 上都恒红一次。
+                s = str(e)
+                (noise if ("/laoyou-api/" in s or ("Failed to load resource" in s and "404" in s))
+                 else errors).append(s)
+            pg.on("pageerror", _take)
+            pg.on("console", lambda m: _take(m.text) if m.type == "error" else None)
             pg.goto(url, wait_until="load")
             pg.wait_for_timeout(1500)
             os.makedirs(EVID, exist_ok=True)
@@ -225,7 +236,8 @@ def page_check(url):
         finally:
             browser.close()
     ok("h_no_pageerror", not errors,
-       "pageerror %d 条%s" % (len(errors), ("：" + errors[0][:120]) if errors else ""))
+       "pageerror %d 条%s · 噪声 %d（/laoyou-api/ 404）"
+       % (len(errors), ("：" + errors[0][:120]) if errors else "", len(noise)))
 
 
 def main():
