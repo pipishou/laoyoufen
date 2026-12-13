@@ -111,6 +111,12 @@ export interface PanelActions {
   setSoupBase(id: string): void;
   /** 新开一局：清存档、回建店界面（I-20） */
   restart(): void;
+  /**
+   * 批 MB35b（P1057）：三拍做粉。
+   * `value` 是滑块当刻的读数（煸 % / 炒秒 / 汤℃）。空手时第一下会自己开锅；
+   * 走到 `done` 之后由实现方 `settleBeat` 落进状态（这一页不直接改 state）。
+   */
+  beatStep(id: string, value: number): void;
   /** 挂一块招牌（批 BI′）：钱不够/段位不够/已挂过都会拒绝，且不扣钱 */
   openSignature(id: string): void;
   dismissReport(): void;

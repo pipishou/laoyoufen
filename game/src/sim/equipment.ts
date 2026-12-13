@@ -19,6 +19,10 @@ import type { GameState } from "./state";
 import { investSlowestDelta } from "./invest";
 import { perkServeDelta } from "./perk";
 import { isUnlocked } from "./unlocks";
+// 批 MB35b（P1064）：三拍那一轮摊到每碗的分钟数，数从 `data/beat.ts` 出；
+// 「做过没有」从 `beatOf(state)` 读（存档里没有那一格就是没做过）。
+import { beatMinutesPerBowl } from "../data/beat";
+import { beatOf } from "./beat";
 
 export interface BuyResult {
   ok: boolean;
@@ -41,8 +45,21 @@ export function stationCountAfter(state: GameState, station: StationId): number 
   return table[Math.max(0, lv)] ?? 1;
 }
 
-/** 三段各要几分钟（已按口数摊开）+ 合计 */
-export function stageMinutes(state: GameState): Record<StationId, number> & { total: number } {
+/**
+ * 四段各要几分钟（已按口数摊开）+ 合计。
+ *
+ * 批 MB35b（解 P1064）：第四段是**三拍做粉**那一轮（煸 → 炒 → 汤），单独一格 `beat`，
+ * 不并进 `wok` —— `wok` 的含义是「灶台这一段」，并进去等于悄悄改掉「灶台 2.2 分/碗」
+ * 这个既有事实（`equipment.test.ts` 钉着它）。
+ *
+ * 三条纪律：
+ * ① **只做不做三拍的人不加**：`beatOf(state)` 为空（新档 / 老档 / 没做过）⇒ 0，逐值不变
+ *    （延续 MB35′「缺 `beat` 按改动前算」那条承诺）。替身每天会做一锅，所以它会变。
+ * ② **摊到每碗只一个出口**：`beatMinutesPerBowl()`（6 分 / 一锅 6 碗）。这里不写第二个数。
+ * ③ **耗时是产能不是质量**：这一格只看「做过没有」，做糙了不打折也不加价 ——
+ *    质量走 `scoreOf()` 的汤/面子项，两件事不许混。
+ */
+export function stageMinutes(state: GameState): Record<StationId, number> & { total: number; beat: number } {
   const wok = STAGE_MINUTES.wok / Math.max(1, stationCount(state, "wok"));
   const pot = STAGE_MINUTES.pot / Math.max(1, stationCount(state, "pot"));
   const basket = STAGE_MINUTES.basket / Math.max(1, stationCount(state, "basket"));
@@ -72,7 +89,19 @@ export function stageMinutes(state: GameState): Record<StationId, number> & { to
       parts.basket = Math.max(0.6, parts.basket - perk);
     }
   }
-  return { wok: parts.wok, pot: parts.pot, basket: parts.basket, total: parts.wok + parts.pot + parts.basket };
+  /**
+   * 三拍那一轮：一锅 6 碗、一轮 6 分钟 ⇒ 每碗 1 分钟（`beatMinutesPerBowl()`）。
+   * 只有「做过三拍」的档才加 —— 见上面 ①。为什么不按口数摊：这一轮是「一个人手上过一道」，
+   * 加灶台口数只让炉子更快，不让手更快（P1064 的口径）。
+   */
+  const beat = beatOf(state) ? beatMinutesPerBowl() : 0;
+  return {
+    wok: parts.wok,
+    pot: parts.pot,
+    basket: parts.basket,
+    beat,
+    total: parts.wok + parts.pot + parts.basket + beat,
+  };
 }
 
 /**
