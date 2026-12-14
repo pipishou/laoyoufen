@@ -21,11 +21,11 @@
     "store": 68
   },
   "fail": {
-    "soup": 50,
+    "soup": 47,
     "noodle": 79,
     "charm": 23,
-    "total": 63,
-    "store": 62
+    "total": 61,
+    "store": 61
   },
   "pass": {
     "soup": 58,
@@ -35,11 +35,11 @@
     "store": 67
   },
   "under": {
-    "soup": 56,
+    "soup": 53,
     "noodle": 79,
     "charm": 35,
-    "total": 66,
-    "store": 66
+    "total": 65,
+    "store": 65
   },
   "over": {
     "soup": 53,

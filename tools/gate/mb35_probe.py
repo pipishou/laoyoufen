@@ -172,10 +172,13 @@ def runtime_checks(pg, url):
     ok("b_three_beats_ok", three2 and good["soup"] > fail["soup"] and good["charm"] > fail["charm"],
        "三个 2=%s · 汤 %d>%d · 面子 %d>%d" % (three2, good["soup"], fail["soup"], good["charm"], fail["charm"]))
 
-    # c 煸 <60% ⇒ blanch=0，味分低于及格档；差值写进断言（pass − under = 2）
+    # c 煸 <60% ⇒ blanch=0，味分低于及格档；差值写进断言
+    #    ⚠ 这个差值是**表的函数**：批 MB35c2（P1084）把 `blanch.missLow.soup` 从 −3 调到 −6，
+    #    于是「及格(−1) − 欠火候(−6)」由 2 变 5。改的是数据不是判据：仍然要求
+    #    「欠火候必须比及格更差，且差值等于表里两格之差」。
     ju = r["judge"]["under"]
-    ok("c_blanch_fail", ju["blanch"] == 0 and r["pass"]["soup"] - r["under"]["soup"] == 2,
-       "blanch=%s（side=%s）· 及格汤 %d − 欠火候汤 %d = %d（应为 2）"
+    ok("c_blanch_fail", ju["blanch"] == 0 and r["pass"]["soup"] - r["under"]["soup"] == 5,
+       "blanch=%s（side=%s）· 及格汤 %d − 欠火候汤 %d = %d（应为 5：pass −1 对 missLow −6）"
        % (ju["blanch"], ju.get("side", {}).get("blanch"), r["pass"]["soup"], r["under"]["soup"],
           r["pass"]["soup"] - r["under"]["soup"]))
 

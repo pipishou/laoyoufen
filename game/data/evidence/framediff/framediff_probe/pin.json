@@ -8,7 +8,9 @@
   "closing-queue",
   "recipe",
   "recipe-price",
-  "recipe-score"
+  "recipe-score",
+  "ledger",
+  "closing-retail"
  ],
  "declared": {
   "setup": {},
@@ -39,6 +41,14 @@
   "recipe-score": {
    "gradeLevel": 10,
    "cash": 200000
+  },
+  "ledger": {
+   "gradeLevel": 1,
+   "cash": 30000
+  },
+  "closing-retail": {
+   "gradeLevel": 1,
+   "cash": 30000
   }
  },
  "rows": [
@@ -157,6 +167,36 @@
    "mismatches": []
   },
   {
+   "state": "ledger",
+   "viewport": "375x667",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing-retail",
+   "viewport": "375x667",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
    "state": "setup",
    "viewport": "768x1024",
    "skipped": true,
@@ -271,6 +311,36 @@
    "mismatches": []
   },
   {
+   "state": "ledger",
+   "viewport": "768x1024",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing-retail",
+   "viewport": "768x1024",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
    "state": "setup",
    "viewport": "1440x900",
    "skipped": true,
@@ -380,6 +450,36 @@
    "actual": {
     "gradeLevel": 10,
     "cash": 200000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "ledger",
+   "viewport": "1440x900",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "refresh": 1,
+   "mismatches": []
+  },
+  {
+   "state": "closing-retail",
+   "viewport": "1440x900",
+   "skipped": false,
+   "own": {
+    "gradeLevel": 1,
+    "cash": 30000
+   },
+   "actual": {
+    "gradeLevel": 1,
+    "cash": 30000
    },
    "refresh": 1,
    "mismatches": []

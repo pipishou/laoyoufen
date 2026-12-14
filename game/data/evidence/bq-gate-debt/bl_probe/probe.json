@@ -68,7 +68,7 @@
   {
    "name": "p551_has_three_states",
    "ok": true,
-   "detail": "状态 = ['setup', 'shop', 'closing', 'recipe', 'recipe-price', 'recipe-score']"
+   "detail": "状态 = ['setup', 'shop', 'closing', 'closing-wait', 'closing-queue', 'recipe', 'recipe-price', 'recipe-score', 'ledger', 'closing-retail']"
   },
   {
    "name": "p551_has_setup_state",
@@ -98,7 +98,7 @@
   {
    "name": "p551_selectors_distinct",
    "ok": true,
-   "detail": "['.sitegrid', \".pane[data-pane='shop']\", '.daybox', '[data-signature]', 'label.sl:has(input[data-price])', '.scorebig']"
+   "detail": "共用镜头只许在打烊族内（['closing', 'closing-queue', 'closing-retail', 'closing-wait']）· 违规 无 · 共 10 格"
   },
   {
    "name": "p551_identical_is_zero",
@@ -218,17 +218,17 @@
   {
    "name": "p564_selectors_distinct",
    "ok": true,
-   "detail": "六格镜头互不相同（同一块地截两次会互相掩盖）"
+   "detail": "共用镜头只许在打烊族内（同一块地截两次会互相掩盖）· 违规 无 · 共 10 格"
   },
   {
-   "name": "p564_matrix_is_18",
+   "name": "p564_matrix_covers_all_states",
    "ok": true,
-   "detail": "6 状态 × 3 视口 = 18 张"
+   "detail": "10 状态 × 3 视口 = 30 张 · 缺基准 无"
   },
   {
    "name": "p564_panel_states_have_pane",
    "ok": true,
-   "detail": "面板里的状态都有页签映射：{'shop': 'shop', 'recipe': 'recipe', 'recipe-price': 'recipe', 'recipe-score': 'recipe'}（写错会截到一张没画的空面板）"
+   "detail": "面板里的状态都有页签映射：{'shop': 'shop', 'ledger': 'ledger', 'recipe': 'recipe', 'recipe-price': 'recipe', 'recipe-score': 'recipe'}（写错会截到一张没画的空面板）"
   },
   {
    "name": "p563_bad_cache_is_red",

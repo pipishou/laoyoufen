@@ -141,15 +141,16 @@ def main() -> int:
 
         # b2：档位与边际收益的一致性（P1084 的反例检测）。
         #     正确的规格是「每一手 flunk 都必须 net < 0」——档位是给玩家的承诺。
-        #     ⚠ 下面这个 [2] **不是合法的例外，是当前欠账的清单**：k=2「煸欠」
-        #     （48%/5.4s/88℃：味 −3、面子 +5 = +2）还没修好，先登记着。
-        #     将来调完权重，这个集合**必须变空**；只要它还非空，这一项就是
-        #     「带欠条的绿」而不是规格通过——别把 [2] 抄成规格。
+        #     历史：批 MB35c 首跑时这里期望 [2]（k=2「煸欠」味 −3、面子 +5 = 净 +2，
+        #     还净赚），那是**欠账清单**不是规格；批 MB35c2 把 `blanch.missLow.soup`
+        #     从 −3 调到 −6 之后，「煸欠」净和 −1，欠账打空 ⇒ 现在期望 **[]**。
+        #     这条从「带欠条的绿」变成真规格：**集合非空就红**（多出任何 k 都是
+        #     又有一手 flunk 在净赚）。
         flunk_pos = sorted({x["k"] for x in facts["hands"]
                            if x["verdict"] == "flunk" and (x["gift"]["soup"] + x["gift"]["charm"]) > 0})
-        check("b2_flunk_is_never_profitable", flunk_pos == [2],
-              f"flunk 且净和 > 0 的 k 集合 {flunk_pos}（欠账清单：目标集应是 []，"
-              f"现存 k=2「煸欠」+2 = P1084；集合里多出别的 k 即新问题；调权重后本项须转为 []）")
+        check("b2_flunk_is_never_profitable", flunk_pos == [],
+              f"flunk 且净和 > 0 的 k 集合 {flunk_pos}（规格：必须是 [] —— 任何一手「砸了」"
+              f"都不许净赚；MB35c2 已把 k=2「煸欠」从 +2 打到 −1，P1084 结清）")
 
         # c：坏样本（少写一格）必须让 tsc 红
         BAD_TS.write_text(BAD_JS, encoding="utf-8")

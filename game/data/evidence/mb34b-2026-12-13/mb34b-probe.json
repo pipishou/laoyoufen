@@ -10,16 +10,16 @@
     "f_gate_still_green": true
   },
   "detail": {
-    "a_dev_reports_branch": "branch='main' sha='a9232770' dirty=False builtAt='2026-12-14T12:32:37+08:00'",
-    "b_dev_reports_sha": "dev.sha='a9232770' · 本树 HEAD='a9232770'",
-    "d_wrong_branch_red": "故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/a9232770 · 本树 HEAD a9232770",
-    "d_red_sample": "期望 batch/not-this-one · 实到 main/a9232770 · 本树 HEAD a9232770",
-    "c_preview_matches_dev": "dev='a9232770' preview='a9232770'",
+    "a_dev_reports_branch": "branch='main' sha='f4b99279' dirty=True builtAt='2026-12-14T14:11:11+08:00'",
+    "b_dev_reports_sha": "dev.sha='f4b99279' · 本树 HEAD='f4b99279'",
+    "d_wrong_branch_red": "故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/f4b99279 · 本树 HEAD f4b99279",
+    "d_red_sample": "期望 batch/not-this-one · 实到 main/f4b99279 · 本树 HEAD f4b99279",
+    "c_preview_matches_dev": "dev='f4b99279' preview='f4b99279'",
     "c_curl_recognizes_tree": "dev /src/main.ts 含 \"branch\":\"main\" ⇒ True ‖ preview bundle 含 branch ⇒ True",
     "g_no_unreplaced_token": "dev 残留 0 次 · 源码 2 次（应 2：声明 1 + 使用 1）",
     "e_no_abs_path_in_bundle": "扫 dist 全部 10 个文件（含 png/woff2），命中 0 处",
     "f_gate_still_green": "debug_exit: exit=0 ·   no_debugger          ok |   no_localhost         ok ‖ copy: exit=0 · [copy-gate] ok —— 玩家可见文案 0 处别的作品名"
   },
-  "head": "a9232770",
+  "head": "f4b99279",
   "branch": "main"
 }

@@ -9,7 +9,9 @@
   "closing-queue",
   "recipe",
   "recipe-price",
-  "recipe-score"
+  "recipe-score",
+  "ledger",
+  "closing-retail"
  ],
  "shots": {
   "setup/375x667.png": {
@@ -347,6 +349,90 @@
    "outside": 0,
    "total": 0,
    "bbox": null
+  },
+  "ledger/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    349,
+    440
+   ],
+   "baseline": [
+    349,
+    440
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "ledger/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    672,
+    355
+   ],
+   "baseline": [
+    672,
+    355
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "ledger/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    1048,
+    469
+   ],
+   "baseline": [
+    1048,
+    469
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-retail/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    275,
+    553
+   ],
+   "baseline": [
+    275,
+    553
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-retail/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    316,
+    530
+   ],
+   "baseline": [
+    316,
+    530
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-retail/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    494,
+    642
+   ],
+   "baseline": [
+    494,
+    642
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
   }
  },
  "cheatsheet": "eye_gate 数颜色，这一份逐状态比像素",
@@ -435,6 +521,26 @@
     "selector": ".scorebig"
    },
    {
+    "state": "ledger",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "34763|43943|1368|20623|667",
+    "selector": ".pane[data-pane='ledger']"
+   },
+   {
+    "state": "closing-retail",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "27342|55220|5079|5739|667",
+    "selector": ".daybox"
+   },
+   {
     "state": "setup",
     "viewport": "768x1024",
     "ran": true,
@@ -515,6 +621,26 @@
     "selector": ".scorebig"
    },
    {
+    "state": "ledger",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "67050|35400|4875|36187|1024",
+    "selector": ".pane[data-pane='ledger']"
+   },
+   {
+    "state": "closing-retail",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "31500|52814|22650|24793|1024",
+    "selector": ".daybox"
+   },
+   {
     "state": "setup",
     "viewport": "1440x900",
     "ran": true,
@@ -593,6 +719,26 @@
     "rounds": 2,
     "sig": "29063|5508|94149|35566|900",
     "selector": ".scorebig"
+   },
+   {
+    "state": "ledger",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "104768|46759|19616|24961|900",
+    "selector": ".pane[data-pane='ledger']"
+   },
+   {
+    "state": "closing-retail",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "49220|64035|47390|12981|900",
+    "selector": ".daybox"
    }
   ],
   "unstable": []
@@ -601,12 +747,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-BegMRhaN.js",
-  "sha256": "4181ba4f1794d7c46ef916ba9e5670a0ead5c4cf649f633a31ba9f2e5f551e48",
+  "asset": "assets/index-Bfd2ohvk.js",
+  "sha256": "b1c28717ad4b6eb65f216f95cd528deb7aec4c06448b9d3d8b8864458d6128dc",
   "bytes": 1873281,
-  "built_at": "2026-12-14T12:54:11",
+  "built_at": "2026-12-14T14:24:23",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "a9232770",
+  "head": "f4b99279",
   "derived": true
  },
  "states_redness": {
@@ -646,6 +792,16 @@
    "red": 0
   },
   "recipe-score": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "ledger": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-retail": {
    "viewports": 3,
    "fully_red": 0,
    "red": 0

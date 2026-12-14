@@ -40,6 +40,16 @@
   "fonts_loaded": true
  },
  {
+  "state": "ledger",
+  "viewport": "375x667",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing-retail",
+  "viewport": "375x667",
+  "fonts_loaded": true
+ },
+ {
   "state": "setup",
   "viewport": "768x1024",
   "fonts_loaded": true
@@ -80,6 +90,16 @@
   "fonts_loaded": true
  },
  {
+  "state": "ledger",
+  "viewport": "768x1024",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing-retail",
+  "viewport": "768x1024",
+  "fonts_loaded": true
+ },
+ {
   "state": "setup",
   "viewport": "1440x900",
   "fonts_loaded": true
@@ -116,6 +136,16 @@
  },
  {
   "state": "recipe-score",
+  "viewport": "1440x900",
+  "fonts_loaded": true
+ },
+ {
+  "state": "ledger",
+  "viewport": "1440x900",
+  "fonts_loaded": true
+ },
+ {
+  "state": "closing-retail",
   "viewport": "1440x900",
   "fonts_loaded": true
  }

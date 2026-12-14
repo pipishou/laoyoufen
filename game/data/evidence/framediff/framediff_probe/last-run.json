@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T12:56:22",
+ "at": "2026-12-14T14:28:16",
  "url": "http://localhost:4246/",
  "states": {
   "setup": {
@@ -38,6 +38,16 @@
    "red": 0
   },
   "recipe-score": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "ledger": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-retail": {
    "viewports": 3,
    "fully_red": 0,
    "red": 0

@@ -13,8 +13,8 @@
   },
   "detail": {
     "a_machine_exists": "五个导出：['fn', 'fn', 'fn', 'fn', 'fn']",
-    "b_three_beats_ok": "三个 2=True · 汤 59>50 · 面子 38>23",
-    "c_blanch_fail": "blanch=0（side=0）· 及格汤 58 − 欠火候汤 56 = 2（应为 2）",
+    "b_three_beats_ok": "三个 2=True · 汤 59>47 · 面子 38>23",
+    "c_blanch_fail": "blanch=0（side=0）· 及格汤 58 − 欠火候汤 53 = 5（应为 5：pass −1 对 missLow −6）",
     "d_stir_window": "4.99/5.0/6.0/6.01 ⇒ [0, 1, 1, 0]（应为 [0,1,1,0]）",
     "e_boil_temp": "79/80/100/101 ⇒ [0, 1, 1, 0]（应为 [0,1,1,0]）",
     "f_default_identity": "改动前 {'soup': 59, 'noodle': 79, 'charm': 30, 'total': 68, 'store': 66} · 现在 {'soup': 59, 'noodle': 79, 'charm': 30, 'total': 68, 'store': 66}",
