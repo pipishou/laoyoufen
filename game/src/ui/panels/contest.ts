@@ -21,10 +21,16 @@ export function contestHtml(s: GameState, _score: RecipeScore): string {
     const typeRows = CONTEST_TYPES.map((c) => {
       const mine = contestScore(s, c.id);
       const g = canEnter(s, maxTier);
+      /* 批 P1-2026-12-14（P1-D13）：不是比赛月时，这三颗「报名（¥0）」原来照样能点、
+         点下去界面一个字都不变（实测 toasts=[]、面板文本前后相同）。这个月根本没有赛事，
+         按钮就不该露出来 —— 换成一句说明。只动 ui，不碰 `sim/tourneys.ts`。 */
+      const action = open
+        ? `<button type="button" class="widebtn" data-act="contest" data-id="${c.id}" ${g.ok ? "" : "disabled"}>报名（${money(t.feeYuan)}）</button>`
+        : `<div class="lmeta" data-contest-closed="1" style="opacity:.75">这个月没有赛事 · ${wait} 个月后开报</div>`;
       return `<div class="lrow">
           <div class="lname">${c.name} <span class="lmeta" style="display:inline">· 你的竞技分 ${mine}</span></div>
           <div class="lmeta">${c.basis}｜备战：${c.prep}</div>
-          <button type="button" class="widebtn" data-act="contest" data-id="${c.id}" ${g.ok ? "" : "disabled"}>报名（${money(t.feeYuan)}）</button>
+          ${action}
         </div>`;
     }).join("");
     const history = s.contest.results

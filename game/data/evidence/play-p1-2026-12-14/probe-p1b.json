@@ -1,0 +1,61 @@
+{
+  "url": "http://localhost:4247/",
+  "tag": "p1b",
+  "rows": [
+    {
+      "key": "z_tree_assert",
+      "ok": true,
+      "detail": "期望 play/p1（env） / 实到 play/p1 —— 对上"
+    },
+    {
+      "key": "p_coarse@667",
+      "ok": true,
+      "detail": "pointer:coarse=True · #phone-dock data-mode=strip（前提读数，恒 true）"
+    },
+    {
+      "key": "z_fzbtn_hit@667",
+      "ok": true,
+      "detail": "按钮 3 枚 · 中心点未命中 0 枚"
+    },
+    {
+      "key": "z_fzbtn_hit@667x",
+      "ok": true,
+      "detail": "点过 [data-dock-toggle] 后 data-mode=strip · 按钮 3 枚 · 未命中 0 枚"
+    },
+    {
+      "key": "p_coarse@576",
+      "ok": true,
+      "detail": "pointer:coarse=True · #phone-dock data-mode=strip"
+    },
+    {
+      "key": "z_fzbtn_hit@576",
+      "ok": true,
+      "detail": "按钮 3 枚 · 中心点未命中 0 枚"
+    },
+    {
+      "key": "m_discriminates",
+      "ok": false,
+      "detail": "reserve 退回 calc(56px+14px) ⇒ 未命中 0/3 枚（必须 >0）"
+    },
+    {
+      "key": "g_guide_hidden",
+      "ok": true,
+      "detail": ".guide hidden=False display=flex（hidden 时必须 none，否则透明遮罩吃掉点击）"
+    },
+    {
+      "key": "g_contest_closed",
+      "ok": false,
+      "detail": "比赛页 报名按钮=False · 无赛事说明=False（非比赛月两者必须 否/是）"
+    },
+    {
+      "key": "p_coarse@393",
+      "ok": true,
+      "detail": "pointer:coarse=True · #phone-dock data-mode=(no #phone-dock)（对照组）"
+    },
+    {
+      "key": "z_fzbtn_hit@393",
+      "ok": true,
+      "detail": "按钮 3 枚 · 中心点未命中 0 枚"
+    }
+  ]
+}

@@ -138,7 +138,9 @@ export function ledgerHtml(s: GameState): string {
       .join("");
 
     return `${reportHtml}
-      <div class="sec"><div class="sechd">${icon("crate")}月度账本 · 最近 8 个月</div>${months || `<div class="empty2">还没走完一个月。</div>`}</div>
+    <!-- 批 P1-2026-12-14（P1-D14）：标题写「最近 8 个月」、正文却在当月写「还没走完一个月」，
+         同一屏两句话打架。标题改成「已结算的月份（最多 8 期）」，只改措辞，数据源一分没动。 -->
+    <div class="sec"><div class="sechd">${icon("crate")}月度账本 · 已结算的月份（最多 8 期）</div>${months || `<div class="empty2">这个月还没结账 —— 月底打烊时出第一张月报。</div>`}</div>
       <div class="sec"><div class="sechd">${icon("crate")}年度成绩</div>${years || `<div class="empty2">满 12 个月出一次年度结算。</div>`}</div>
       ${streetLogSec(s)}${investLedgerSec(s)}`;
   }

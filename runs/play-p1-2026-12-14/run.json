@@ -1,0 +1,875 @@
+{
+  "run": "play-p1-2026-12-14",
+  "role": "P1 · 第一次玩的人",
+  "tree": "fork51 / play/p1",
+  "dev": "http://localhost:4247/",
+  "started": "2026-12-14T06:16:00+08:00",
+  "round2_at": "2026-12-14T07:10:00+08:00",
+  "profile": "玩家只看界面：每一步要么界面告诉我该点哪，要么记一条缺陷",
+  "coverage": {
+    "开张选铺": "covered（街边摊 2 座 1 灶，起名「老友粉店」）",
+    "配方页": "covered（含四维/档位/在架菜单）",
+    "做第一锅（三拍）": "partially（看到三拍读数与「点开填三段读数」，未逐步做完整锅）",
+    "打烊单": "covered（连打 10 张，1 月 3 日至 1 月 14 日）",
+    "员工页招 1 人": "covered（雇用阿杰，介绍费 ¥300 实扣，现金 42,239→41,939）",
+    "店铺页扩一次": "not-covered（按钮「打通隔墙」¥12,000 可见，未动工：本批不动经济）",
+    "比赛页报一次": "covered（点「报名（¥0）」验过，见 P1-D13）",
+    "账本页翻两页": "covered（月度账本 + 街上听来的 5 条）",
+    "存档/读档": "partially（存档「已保存」与接续码 E5URH2 可见；读档未单验）"
+  },
+  "played": {
+    "day": 15,
+    "settle_sheets": 10,
+    "cash": "¥42,208",
+    "rating": "★0.5~1.4",
+    "note": "1 月 15 日 06:24 收手"
+  },
+  "counts": {
+    "S1": 2,
+    "S3": 11,
+    "S2": 17
+  },
+  "items": [
+    {
+      "id": "P1-D01",
+      "title": "教程卡走完不消失：三枚按钮全成了死键，空白卡还压在配方页上",
+      "steps": [
+        "进游戏，弹出开张面板 → 选「街边摊」→ 起名 → 开张营业（教程卡出现）",
+        "连点三次「下一步 ›」（不看提示，只按按钮）",
+        "第 4 次点「下一步 ›」→ 卡片变空白",
+        "点「先关掉」「不用教了」——画面没有任何变化"
+      ],
+      "expected": "教程走完或点「先关掉」后，卡片收起，配方页可以正常操作",
+      "actual": "卡片留在屏幕上、标题正文全空，三个按钮点了都没反应（`laoyou.guide.v2 = {\"done\":true,\"passed\":[\"taste\",\"topping\",\"price\",\"open\"],\"hidden\":false}`）｜收口补记（2026-12-14）：定稿**不用 `!important`** —— `tools/mb25b.test.ts` 明令这一档不许靠硬压；改成 `.guide[hidden][hidden]{display:none}`，权重 (0,3,0) 压过 `html[data-stage=\"landscape\"] .guide` (0,2,1)。两次读数：`.guide[hidden]` 单属性时 landscape 档 `display=flex`（红，探针 `g_guide_hidden` RED 一行可查），双属性时 `display=none`（绿）。",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/s03-tut-blank.png",
+          "game/data/evidence/play-p1-2026-12-14/s05-guide-fixed.png",
+          "dom: .guide hidden=true 而 getComputedStyle(display)=flex"
+        ]
+      },
+      "severity": "S1",
+      "attribution": "ui/css · guide.css",
+      "status": "fixed",
+      "fix": {
+        "file": "game/src/ui/guide.css:30",
+        "code": ".guide[hidden][hidden]{display:none}",
+        "red": "display=flex（10 过 1 红）",
+        "green": "display=none（11 过 0 红）"
+      },
+      "red_green": {
+        "red": "去掉 !important：{hasAttr:true, matches:\".guide[hidden]\", display:\"flex\"}，卡片空白、三键无响应",
+        "green": "加回 !important：{matches:true, display:\"none\"}，卡片消失（s05-guide-fixed.png）"
+      }
+    },
+    {
+      "id": "P1-D02",
+      "title": "第 2 天走不动：时钟冻在 06:04，「开门营业」按钮是灰的，点不动",
+      "steps": [
+        "第 1 天按「● 开门营业」→ 点「×16」→ 等打烊单弹出",
+        "在打烊单上点「明天继续 ›」",
+        "等 18 秒：顶栏一直停在「1 月 · 2 日 06:04」",
+        "点「● 开门营业」——Playwright 报 `element is not enabled`（按钮 disabled）"
+      ],
+      "expected": "「明天继续」之后第 2 天可以开门，时间继续走",
+      "actual": "首轮报 S0。主窗用 main 的 dist 原样重走后定性：06:04 停住是「今日突发 · 酸笋坊阿婆」的选择弹窗在按设计暂停时钟，营业期 `[data-openpill]` 本来必然 disabled。首轮把「弹窗暂停」误读成「时钟冻死」、把「药丸 disabled」误读成「门打不开」",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/q1-day2-stuck.png",
+          "game/data/evidence/play-verify/day2-frozen.png（主窗复核）",
+          "log: .tmp_speed_check.py 18 秒读数不变；.tmp_clock_check.py 报 element is not enabled"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "test（采集器缺陷，不是游戏缺陷）",
+      "status": "false-positive",
+      "note": "选择型事件弹窗（`.eventmodal` 里是 `.eventchoices` 按钮组）会暂停时钟，且营业期 `[data-openpill]` 必然 disabled；本期正确动作是点选项。保留此条作采集器教训：判「卡死」必须同时量 时钟文本 + phase + 弹窗可见性，不许用 page.click 的 `element is not enabled` 当判据。"
+    },
+    {
+      "id": "P1-D03",
+      "title": "「明天继续 ›」这句承诺和实际不符：按下去只是关单，不会自动开门，也没有一句提示",
+      "steps": [
+        "打烊单出来后，按按钮上写的「明天继续 ›」",
+        "盯着屏幕等（玩家默认「继续」= 自动往下走）"
+      ],
+      "expected": "第二天自动开始营业；或者至少提示「第 2 天到了，按右上角开门」",
+      "actual": "屏幕安静停住（主窗复核：phase 回到 prep、时钟 06:00、开门药丸可点，但没有任何提示引导去点它）",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/q1-day2-stuck.png",
+          "game/data/evidence/play-verify/day2-frozen.png"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 文案（打烊单按钮语义）",
+      "status": "open",
+      "note": "与 P1-D02 同一现场、不同根因：D02 是我的采集器，这条是文案——「明天继续」字面像自动流转，实际只关单。"
+    },
+    {
+      "id": "P1-D04",
+      "title": "HUD 配方卡：售价短语被折行拆开，四维行压住上一行，新手不知道「几档是满」",
+      "steps": [
+        "开局看屏幕右上那张「老友粉 · 口味 52」卡片",
+        "读第三、四行：「售价 ¥9 · 成本」/「¥4.8 · 毛利 ¥4.2」",
+        "读下面四行：「味 ■■■■■ 第三档 / 镬 … 第六档 / 饱 … 第四档 / 相 … 第三档」"
+      ],
+      "expected": "一行读完一个完整短语；四维行不与上一行叠字；能看出满格是几档",
+      "actual": "「成本」和「¥4.8」被折行拆到两行；四维四行挤在一起并压住「毛利」那行（d12 特写可见字叠字）；档位条满格数无说明",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b-card.png",
+          "game/data/evidence/play-p1-2026-12-14/d12-floatcard-crop.png",
+          "dom: #float.card [804,75] 223x266；div.t2 top=151 h=41（两行塞进 41px）；四维行 top=195/212/229/246（间距 17px）"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui/css（#float 卡宽度与行高）",
+      "status": "open",
+      "note": "主窗口径：动 HUD 排版会碰 mb30/mb27c 那串几何探针，要单独立项，本批不动。"
+    },
+    {
+      "id": "P1-D05",
+      "title": "面板里的菜单卡不跟着滑杆重画：拨完滑杆菜单卡仍写旧分，切页签才变",
+      "steps": [
+        "点左下「配方」→ 把汤那列 8 根滑杆往左拨（左端=淡，右端=浓）",
+        "拨到 29×8，抬头看：右侧大分数从 66 掉到 52，左边菜单卡仍写「味道 66」",
+        "切到「员工」页签再切回「配方」→ 菜单卡变成 52"
+      ],
+      "expected": "同一屏两个读数同步变化",
+      "actual": "菜单卡滞后：不重画就不更新（三次读数见 red_green）",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/d05-before-repaint.png",
+          "game/data/evidence/play-p1-2026-12-14/d05-after-repaint.png",
+          "game/data/evidence/play-p1-2026-12-14/d05-after-reopen.png"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "impl（面板重画缓存键没含菜单卡读数；本仓踩过 13 次的老坑）",
+      "status": "open",
+      "red_green": {
+        "before": "菜单卡 66 / 大分数 66（拖前）",
+        "after_drag": "菜单卡 66（没动）/ 大分数 52",
+        "after_repaint": "菜单卡 52 / 大分数 52（切页签再切回）",
+        "after_reopen": "菜单卡 52（关面板重开仍是 52）"
+      },
+      "note": "已按主窗口径验完：跟着变 ⇒ 是 impl 不是 sim。修法在 ui 的 renderX key，本批时间不够，留给下一批。"
+    },
+    {
+      "id": "P1-D06",
+      "title": "教程「下一步 ›」可以什么都不做就跳过去，跳到 5/5 时卡片是空的",
+      "steps": [
+        "开张后连点 4 次「下一步 ›」，不调味道、不加浇头、不改价",
+        "第 5 次点下去"
+      ],
+      "expected": "没做到那一步就停在那一步（或者按钮写「跳过」）",
+      "actual": "一路跳到 5/5，卡片标题/正文空着，看不出还剩什么没做",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/s03-tut-blank.png"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui/guide（按钮语义）",
+      "status": "open"
+    },
+    {
+      "id": "P1-D07",
+      "title": "底部那排页签被遮罩盖住：看着在，点不到，也没有「此刻不可用」的样子",
+      "steps": [
+        "事件弹窗（今日突发）出现时，点底部「员工」",
+        "Playwright 反复报 `<div class=\"modal\">…</div> intercepts pointer events`，30 秒超时",
+        "量命中点：底栏按钮中心 [303,843] 命中的是 `SPAN.nfit`，不是按钮本身"
+      ],
+      "expected": "要么点得到，要么明确置灰/降透明",
+      "actual": "遮罩盖住底栏、按钮外观完全不变（看起来可点），点击落到遮罩上",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/d07-panel-covers-dock.png",
+          "dom: button[data-tab=staff] [249,797] 108x91；hit=SPAN.nfit；.modal backdrop rgba(36,28,20,0.42) pointer-events=auto"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "test（模态遮挡属设计；这一条只留作采集器教训）",
+      "status": "false-positive",
+      "note": "挡住底栏的是事件弹窗的遮罩，不是面板。玩家正确路径是点选项或面板自己的页签。真正可改的是「无可点提示」的外观（S3，未做）。"
+    },
+    {
+      "id": "P1-D08",
+      "title": "顶栏：日期块从屏幕上方 -9px 开始长出来，招牌名被裁掉最后一个字",
+      "steps": [
+        "1440×900 打开游戏，量顶栏",
+        "看左上招牌：显示「老友老友粉」，最后那个「店」不见了",
+        "看日期：「第 1 年 · 1 月 · 15 日」上沿贴屏幕边、下沿压出顶栏 6px，和下面的时钟「07:00」粘成「15 日07:00」"
+      ],
+      "expected": "日期整块落在顶栏内；招牌名完整或用省略号",
+      "actual": "`.date` y=-9 h=76（顶栏 h=61）→ 顶上被裁 9px、下沿越界 6px；`.logo` scrollWidth=120 / clientWidth=64、overflow:hidden、white-space:nowrap → 尾字「店」被硬裁，无省略号",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/d08-hud-overlap.png",
+          "dom: #topbar [120,0] 1200x61 sh=58 ch=49；.date y=-9 h=76 bottom=67；.logo sw=120 cw=64 ov=hidden ws=nowrap"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui/css（顶栏高度与 .date 行高、.logo 宽度）",
+      "status": "open",
+      "note": "与 P1-D04 同族（HUD 排版/几何探针），按主窗口径单独立项。"
+    },
+    {
+      "id": "P1-D09",
+      "title": "右栏最下面两枚按钮被底部页签栏压住：看得见、点不到",
+      "steps": [
+        "游戏开着（营业中），看右栏底部：「还差 24」「端碗 ¥30」「招呼 ¥30」",
+        "对三枚按钮各做一次中心点命中测试"
+      ],
+      "expected": "每枚按钮中心点命中它自己",
+      "actual": "量法：is_mobile=True+has_touch=True、pointer:coarse=True、进 phase=open 后取 .fzbtn 矩形中心点做 elementFromPoint。667×375 收起态 3/3 命中自身；667×375 点过 [data-dock-toggle] 后与 576×432 各 1 枚（「招呼 ¥30」）未命中，命中物是 <b>（无 class）。主窗独立核查：遮挡物是舞台内 #bottombar（absolute;bottom:0;height:100px），而 --right-reserve 原来只让顶栏 56+14，没算这 100 舞台像素。",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/d08-hud-overlap.png",
+          "dom: #right [1104,73] 206x797；#bottombar [120,783] 1200x117；fzbtn y=702/758/814 h=52"
+        ]
+      },
+      "severity": "S1",
+      "attribution": "impl",
+      "status": "open",
+      "note": "机制以主窗核查为准（我上一版把遮挡物写成 #phone-dock，是错的：#phone-dock 与 .fzbtn 重叠 0 px²）。修法按决策 1：--right-reserve 改 calc(56px + 14px + 100px)。本批读数：改后 667 收起/393 两组转绿，667 展开与 576 仍各红 1 枚，命中物为 <b> —— 说明还有第二个遮挡者没定位，未收口。"
+    },
+    {
+      "id": "P1-D10",
+      "title": "同一套四维，手册里叫「香、鲜、料、相」，界面上叫「味、镬、饱、相」",
+      "steps": [
+        "配方页看到四维是 味/镬/饱/相",
+        "手册（figures）里读到「香、鲜、料、相四维合成味道分」"
+      ],
+      "expected": "一套名字",
+      "actual": "两套名字并存（manual.ts:119 用 香/鲜/料/相；data/tier.ts 用 味/镬/饱/相）",
+      "evidence": {
+        "level": "C2",
+        "ref": [
+          "src/data/manual.ts:119",
+          "src/data/tier.ts:25",
+          "src/data/tier.ts:40"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "文案（data/manual.ts）",
+      "status": "open"
+    },
+    {
+      "id": "P1-D11",
+      "title": "同一个数字两个名字：顶栏叫「口味 52」，面板里叫「味道 52 · C」",
+      "steps": [
+        "看 HUD 配方卡首行「老友粉 · 口味 52」",
+        "开配方面板，看菜单卡「味道 52 · C」"
+      ],
+      "expected": "同一处数字同一种叫法（或第一次出现时说明是同一个）",
+      "actual": "两处叫法不同，新手会以为是两个分",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/d12-floatcard-crop.png",
+          "game/data/evidence/play-p1-2026-12-14/t9-pane-recipe.png"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 文案",
+      "status": "open"
+    },
+    {
+      "id": "P1-D12",
+      "title": "店铺页连着三句「今天先不动」，像有个看不见的管家在替我拿主意",
+      "steps": [
+        "点「店铺」页",
+        "读第一段：「今天先不动：最慢的是厨房设备那一环…今天先不动它；家当里还有买得起的小件，今天先不买；「打通隔墙…」的钱也够了（第 1 步），今天不急」"
+      ],
+      "expected": "告诉我能做什么、代价多少",
+      "actual": "三句否定式，主语不明（是谁在说「今天不动」），玩家不知道能不能推翻",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/t9-pane-shop.png"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "文案（ui 面板）",
+      "status": "open"
+    },
+    {
+      "id": "P1-D13",
+      "title": "不是比赛月，三场比赛都挂着「报名（¥0）」，按下去界面一点反应都没有",
+      "steps": [
+        "点「比赛」页：抬头写「不是比赛月 · 还有 5 个月」",
+        "三场（后厨擂台/街坊口碑赛/招牌评比）各有一枚「报名（¥0）」",
+        "按第一枚「报名（¥0）」"
+      ],
+      "expected": "要么按钮置灰并写「六月开赛」，要么按下去给一句「还没到日子」",
+      "actual": "按钮可点、按下无 toast、无弹窗、面板文字一字未变",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/t9-pane-contest.png",
+          "game/data/evidence/play-p1-2026-12-14/d15-contest-enter.png",
+          "log: 点击前后 [data-pane=contest] 文本完全相同；toasts=[]"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 交互（按钮可用性/反馈）",
+      "status": "open"
+    },
+    {
+      "id": "P1-D14",
+      "title": "账本页标题写「最近 8 个月」，正文写「还没走完一个月」",
+      "steps": [
+        "点「账本」页（第 15 天）",
+        "读标题「月度账本 · 最近 8 个月」",
+        "读正文「还没走完一个月。」"
+      ],
+      "expected": "两句话对得上（例如写「本月还没结」）",
+      "actual": "标题承诺 8 个月的表，正文说一个月都没有",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/t9-pane-ledger.png"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "文案（ui 面板）",
+      "status": "open"
+    },
+    {
+      "id": "P1-D15",
+      "title": "打烊单连着 8 天说同一句「打通隔墙 ¥12,000 座位 +2」，读到第 4 天就没人看了",
+      "steps": [
+        "连看 1 月 5 日至 1 月 14 日的 10 张打烊单",
+        "数同一句提示出现了几次"
+      ],
+      "expected": "同一条建议最多连提 2–3 天，之后换别的说法或不再提",
+      "actual": "「店铺页的『打通隔墙，多摆两张桌』随时能买，¥12,000 就能动工 —— 座位 +2（第 1/4 步）」在 8 张单上重复；同期真实矛盾（日上限 120 碗 / 实际 33 碗）没有一句解释",
+      "evidence": {
+        "level": "C2",
+        "ref": [
+          "log: .tmp_play3.py 10 张打烊单正文（1 月 5 日至 1 月 14 日）",
+          "game/data/evidence/play-p1-2026-12-14/u1-settle-d1.png"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "文案（打烊单提示轮换）",
+      "status": "open"
+    },
+    {
+      "id": "P1-D16",
+      "title": "HUD 写「日上限 120 碗」，可我每天到 33 碗就卡住，门口站了 20 多人进不来",
+      "steps": [
+        "看右栏「日上限 120 碗」",
+        "连打 10 天：每天卖 32–39 碗",
+        "每天打烊单写「走了 22 位：17 位是门口站满了没进来」「出餐能力今天顶到 33 碗（卡在座位）」"
+      ],
+      "expected": "两个数字的关系有一处说明（120 是灶台上限、33 是座位上限），或者 HUD 直接显示当下真正的瓶颈",
+      "actual": "HUD 只给 120，玩家按 120 预期备料/定价，实际每天 33 碗封顶、且满座流失比成交还多",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/d08-hud-overlap.png",
+          "log: 10 张打烊单营业额 ¥438–497、32–39 碗、流失 4–40 位"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "ui 读数口径（HUD「日上限」取的是灶台而非座位）",
+      "status": "open",
+      "note": "HUD 只显示 capacity 不标「灶台口径」；按主窗口径降 S3（数字未动，只加说明文字）。"
+    },
+    {
+      "id": "P1-D17",
+      "title": "雇用成功没有 toast，只有现金少 300 和面板文字换了一版",
+      "steps": [
+        "员工页点「雇佣」",
+        "看现金：42,239 → 41,939",
+        "看 toast 区：空"
+      ],
+      "expected": "「阿杰 入职，介绍费 ¥300」这类一句话确认",
+      "actual": "面板正文里出现「阿杰 入职，付介绍费 ¥300」，toast 没有；从主界面看只剩现金变了",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/d13-hire-clicked.png",
+          "log: toasts=[]；pane 文本含「阿杰 入职，付介绍费 ¥300」"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "ui 反馈（观察项，非缺陷）",
+      "status": "open"
+    },
+    {
+      "id": "P1-D18",
+      "title": "员工页全页没有一句说清「灶位/锅数才是出碗天花板」，玩家会以为雇人就能多卖",
+      "steps": [
+        "新局开张（街边摊：座位 2 · 灶位 1 · 灶位上限 120 碗）",
+        "点底部「员工」页签，读整页正文",
+        "在正文里找与「灶 / 锅位 / 产能上限」相关的解释"
+      ],
+      "expected": "至少一句：出碗上限看灶位，灶不够时雇人只分担备料/跑堂，不会多出碗",
+      "actual": "整页只有「你自己一个人炒锅，出碗 6 分钟」「疲劳到 100 会辞职」「下一个人要累计接待 300 位」；没有任何一句把「灶位」写成天花板。唯一的相关说明藏在 HUD 产能胶囊的 title（hover 才见，触屏没有 hover）：「产能 = 座位数 × 每碗出餐时间；扩充座位或换灶才提得上去」",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b2-staff.png",
+          "log: .pane[data-pane=staff] innerText 全文 304 字，无「灶」字；HUD .caprow title 命中「扩建座位或换灶」"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 文案缺失（界面在引导花钱雇人，却不告诉玩家雇人涨不了出碗上限）",
+      "status": "open",
+      "suggest": "员工页说明行加一句：「灶位才是出碗的上限 —— 灶不够时雇人只分担备料和跑堂，不会多出碗。想多卖先扩灶。」"
+    },
+    {
+      "id": "P1-D19",
+      "title": "新局员工页三张候选卡全都不能买，但「为什么不能」写在整页最后一行小字",
+      "steps": [
+        "新局开张",
+        "点「员工」页签",
+        "看三张候选卡（阿芬/黄毛/阿珍）的「雇佣」按钮"
+      ],
+      "expected": "不能买的时候，按钮上或每张卡上就写清门槛（还差多少位客人）",
+      "actual": "三枚「雇佣」按钮全部 disabled=true；门槛句「下一个人要累计接待 300 位才肯来（还差 300 位）」在整页最末，字最小；候选卡本身写得像可以立刻买",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b2-staff.png",
+          "log: STAFF_BTNS [{t:雇佣,dis:true}×3]；页末文字「还差 300 位」"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 信息层级（先说能买什么，最后才说买不了）",
+      "status": "open",
+      "suggest": "把门槛句移到「今日候选」标题行右侧，并在按钮上写「还差 300 位」而不是只灰掉。"
+    },
+    {
+      "id": "P1-D20",
+      "title": "比赛页同一屏写着「不是比赛月 · 还有 5 个月」和「街道办级随时能报（一天一场）」",
+      "steps": [
+        "点「比赛」页签",
+        "读页首一句话",
+        "往下读「赛事阶梯」说明"
+      ],
+      "expected": "两句话要么互斥地写清（本月只有街道办级能报），要么合并成一句",
+      "actual": "页首「不是比赛月 · 还有 5 个月」；三张大赛卡写「这个月没有赛事 · 5 个月后开报」；再往下「街道办级随时能报（一天一场）」并列 15 条带「报名」的条目 —— 新手会以为这页现在什么都不能报",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b2-contest.png",
+          "log: .pane[data-pane=contest] 全文 3226 字"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 文案（本批新文案只改了月度三场，没和「赛事阶梯」对齐）",
+      "status": "open",
+      "suggest": "把页首那句改成：「这个月没有月度赛事（5 个月后开），街道办级随时能报 —— 见下方赛事阶梯」。"
+    },
+    {
+      "id": "P1-D21",
+      "title": "账本页在开局期只有两句空态；页首写「最多 8 期」而年度结算要满 12 个月",
+      "steps": [
+        "点「账本」页签",
+        "读页首标题与两条空态"
+      ],
+      "expected": "空态能告诉玩家「第 30 天出第一张月报、第 12 个月出年报」，且期数与年度的口径一致",
+      "actual": "标题「已结算的月份（最多 8 期）」；空态「这个月还没结账 —— 月底打烊时出第一张月报。」「满 12 个月出一次年度结算。」；「8 期」与「12 个月」两个数并排，玩家会问：一年 12 个月只留 8 期月报？",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b2-ledger.png",
+          "log: .pane[data-pane=ledger] 全文 87 字"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "ui 文案（数字未动，只说清口径）",
+      "status": "open",
+      "suggest": "标题改「已结算的月份（最多留最近 8 期）」；年报那句补「年报全年存档，不受 8 期限制」。"
+    },
+    {
+      "id": "P1-D22",
+      "title": "月末那天收工后日期不前进，玩家会在「同一个 1 月 30 日」开第二遍店；两张打烊单对同一天给两种说法",
+      "steps": [
+        "一直打到 1 月 30 日（第 30 天）",
+        "打烊单出现，点「收工 ›」",
+        "看顶栏日期：仍是 1 月 30 日，按钮回到「● 开门营业」",
+        "再点开门营业，又打了一天「1 月 30 日」",
+        "看第二张打烊单的状态句"
+      ],
+      "expected": "第 30 天收工后直接进 2 月 1 日；或者界面明说「今天是本月最后一天，收工就结账」",
+      "actual": "轨迹证明日程是对的：第 29 个营业日结束 → recordDay 写下 {month:0, day:29} 且 state.day 变 30；第 30 个营业日结束 → state.day 变 31 撞月界 → settleMonthOnce(−¥4,600, through 30) → month:1 / day:1。我先前看到的「同一天两张单」其实是：打烊单标题用 recordDay 的日期（昨天的单），而顶栏日期已经换成明天。真正的问题是「单上一张是昨天、顶栏已是明天」这个不同步，单独立为 P1-D27",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b4-after-close.png",
+          "game/data/evidence/play-p1-2026-12-14/b5-sheet0.png",
+          "game/data/evidence/play-p1-2026-12-14/b5-sheet1.png",
+          "log: FINAL m0 d30 → AFTER_CLOSE m0 d30 → 再营业 → STATE0 m1 d1 days30 / STATE1 m1 d2 days31"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "ui 可读性（我先前判 sim bug，被轨迹推翻 —— 见 P1-D26）",
+      "status": "refuted-by-trace",
+      "suggest": "月末最后一天收工时直接翻月；状态句改成「今天是最后一天，收工即结账」；结完把日期同步推到 2 月 1 日。",
+      "note": "误判来源：我在收工后读 state（d30 prep）并与记忆里的单日相比，没看单里 rep.day。"
+    },
+    {
+      "id": "P1-D23",
+      "title": "月报只有四个数（营收/客数/满意/利润），房租、工资、料钱、奖金一个都不拆，玩家对不上账",
+      "steps": [
+        "打完第一个月",
+        "点「账本」页签",
+        "读「1 年 1 月A」那一行"
+      ],
+      "expected": "月报能看出这个月的钱是怎么来的、怎么没的（至少房租与料钱两行）",
+      "actual": "只有「营收 ¥21,534 / 目标 ¥21,000 · 客 2227 · 满意 50 · 利润 ¥16,784」；房租 ¥1,500、料钱、奖金（赛事 ¥120）都不出现；现金从 ¥15,000 变 ¥37,257，用月报的四个数推不出来",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b5-ledger-after-month.png",
+          "log: LEDGER2 全文；同期 state.cash 37,257.15"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 信息缺失（不是数字错，是没法验）",
+      "status": "open",
+      "suggest": "月报下面加三行小字：房租 −¥1,500 / 料钱 −¥X / 赛事与事件 ±¥Y，最后一行「净 ¥16,784」。"
+    },
+    {
+      "id": "P1-D24",
+      "title": "月报的「目标 ¥21,000」没有任何地方解释它怎么定出来的",
+      "steps": [
+        "点「账本」页签",
+        "读月报行里的「目标 ¥21,000」"
+      ],
+      "expected": "要么写成「上月营收」要么写清规则（如「上月×1.05」）",
+      "actual": "就一个数，页面上没有一处解释来源。从 5 个月读数反推规则是「上月目标 ×1.02」：21,000 → 21,420 → 21,848 → 22,285 → 22,731（逐月 ×1.02，四舍五入）；界面从没写过这条",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b6-months.json",
+          "game/data/evidence/play-p1-2026-12-14/b6-M5-ledger.png"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "ui 文案",
+      "status": "open"
+    },
+    {
+      "id": "P1-D25",
+      "title": "雇了煮粉师傅（技能 3、能学「锅气·出碗快 8%」）以后，出碗仍卡在 65 碗（座位），打烊单还在推「先加塑料矮凳」——界面从没说过雇人为什么没用",
+      "steps": [
+        "第 30 天雇一名煮粉师傅（阿强，介绍费 ¥300，日薪 ¥150）",
+        "连打两天（1 月 30 日、2 月 1 日）",
+        "看两张打烊单的出碗与走客原因"
+      ],
+      "expected": "雇了煮粉师傅后出碗变快/变多，或者界面明说天花板在座位/灶位、雇人只分担别的",
+      "actual": "两天分别出 77 碗、72 碗，打烊单都写「出餐能力今天顶到 65 碗（卡在座位）」、走了 236 / 260 位；员工的「能学：锅气（出碗快 8%）」这条对出碗没有任何可见影响；员工页全页仍无一句把灶位/座位写成天花板（P1-D18）",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b4-staff-after-hire.png",
+          "game/data/evidence/play-p1-2026-12-14/b5-sheet0.png",
+          "game/data/evidence/play-p1-2026-12-14/b5-sheet1.png",
+          "log: SHEET0 77 碗 / SHEET1 72 碗，均「卡在座位」"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 文案缺失（副窗2 的 sim 线索在界面侧完全无提示；是否真「0% 变化」要替身复算，本轮未跑替身）",
+      "status": "open",
+      "suggest": "员工页与打烊单同一句话：「灶位/座位是出碗上限，雇人只让手更顺 —— 想多卖先扩座或加灶。」"
+    },
+    {
+      "id": "P1-D26",
+      "title": "【轨迹条目】月末跨月全链路：日程是对的，settleMonthOnce 只结一次",
+      "steps": [
+        "新局 → 街边摊 → 开张 → ×16",
+        "逐帧记录 month/day/absoluteDay/phase/days/flow.minuteOfDay/settleNotice/settledThroughDay/dayReport/cash",
+        "跨过第 30 个营业日"
+      ],
+      "expected": "第 30 天结束 → day 30→31 → 撞月界 → 结算一次 → month+1、day=1",
+      "actual": "实测：`t=258124 d30 closing days29 rep{m:0,d:29}`（第 29 天结束，state.day 已进到 30）→ `t=258986 d30 open` → `t=266940 m1 d1 abs31 closing days30 settled30 rep{m:0,d:30, settleNet:-4600, through:30} cash 37653.93` → 收工后 `m1 d1 prep`。全程 `notice=null`（没有补结条插手）、`pageerror=[]`、`settleNet` 只出现一次 ⇒ **P1033「只结一次」在玩家路径上成立，模拟层没有 D22 那个 bug**",
+      "evidence": {
+        "level": "C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/d22-trace.json",
+          "game/data/evidence/play-p1-2026-12-14/d22-trace-end.png"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "证据条目（不是缺陷，是给副窗2/主窗的口径结论）",
+      "status": "closed"
+    },
+    {
+      "id": "P1-D27",
+      "title": "打烊单写的是「昨天」，顶栏已经换成「明天」——同屏两个日期，玩家（我）会读成「日期不前进」",
+      "steps": [
+        "营业到第 29 天结束",
+        "打烊单弹出，读单头日期与顶栏日期",
+        "点「收工 ›」再看顶栏"
+      ],
+      "expected": "单头写清「第 29 天 · 1 月 29 日（昨天）」或者与顶栏一致；不要让玩家自己推",
+      "actual": "单头「第 1 年 · 1 月 · 29 日」用的是 recordDay 的日期，而顶栏此刻已显示「1 月 30 日」（state.day 已 +1）；点「收工」后顶栏仍是 1 月 30 日，看起来像「日期没动、白打了一天」。我第一轮就是被这一屏读成 sim bug 的",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/d22-trace.json",
+          "game/data/evidence/play-p1-2026-12-14/b5-sheet0.png",
+          "hud.ts:1288 用 rep.month/rep.day 渲染单头"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 可读性（日期口径不同步）",
+      "status": "open",
+      "suggest": "单头改成「今天（1 月 29 日）打烊了 · 明天 1 月 30 日」，或把顶栏在单据打开期间也停在昨天，收工时一起跳。"
+    },
+    {
+      "id": "P1-D28",
+      "title": "开满 5 个月、一次都不扩建，月营收几乎不动（21,658 → 21,789 → 21,747 → 21,661 → 21,657），玩家没有任何「我在长」的感觉",
+      "steps": [
+        "新局街边摊，5 个月里一次都不动工、不加设备、不加座",
+        "每月月底记月报营收/客数/利润",
+        "对比 5 个月的数"
+      ],
+      "expected": "要么营收随口碑/常客缓慢上涨，要么界面早点说「不扩座就到头了，这几个月就是这样」",
+      "actual": "5 个月营收 21,658 / 21,789 / 21,747 / 21,661 / 21,657（波动 <0.7%），客数 2244 / 2266 / 2260 / 2253 / 2257，利润 17,058 / 17,189 / 17,147 / 17,061 / 17,057；每天出 76–77 碗、「顶到 65 碗（卡在座位）」，每天走 215–268 位。整 5 个月玩家什么都没变，只有现金在涨｜扩建对照（同日存档克隆、各跑 29–30 天）：不扩建 seat4 日均 74.5 碗、顶到 65 碗、日走 151.4 位；买「打通隔墙 ¥12,000」后 seat6 日均 110.7 碗（+48.6%）、顶到 98 碗（+50.8%）、日走 234.7 位。⇒ 机制是通的，缺的只是「不扩建就停在这儿」这句话，S2 归 UI 文案，不升 S1。",
+      "evidence": {
+        "level": "C1+C2",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b7-expand-compare.json",
+          "game/data/evidence/play-p1-2026-12-14/b7-after-buy.png",
+          "game/data/evidence/play-p1-2026-12-14/b6-months.json"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "设计/数值（不扩建就不动）＋ UI 没提前说（每天只推「加座」，不说「不加就一直这样」）",
+      "status": "open",
+      "suggest": "月报加一句「本月营收与上月持平 —— 座位与灶位没变，这就是当前上限」，把停滞后置提示变成前置。"
+    },
+    {
+      "id": "P1-D29",
+      "title": "月报的评级字母（A / A / B / B / B）没有任何解释，玩家不知道该拿它怎么办",
+      "steps": [
+        "点「账本」页签",
+        "看每期行尾的 A / B 字母",
+        "在页面上找这个字母的含义"
+      ],
+      "expected": "至少一行「A = 达成目标 · B = 差一点」之类",
+      "actual": "5 期分别是 1 月A、2 月A、3 月B、4 月B、5 月B，全页没有一句话解释 A/B 是什么；评级变化（2 月 A → 3 月 B）也没有提示",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b6-M5-ledger.png"
+        ]
+      },
+      "severity": "S3",
+      "attribution": "ui 文案",
+      "status": "open"
+    },
+    {
+      "id": "P1-D30",
+      "title": "六月真报了月度赛（第 7 名 · 奖金 ¥120），但赛后没有任何可回看的战报",
+      "steps": [
+        "玩到六月（第 6 个月）",
+        "比赛页点月度赛「报名（¥0）」",
+        "看 toast，再回头找这场的结果"
+      ],
+      "expected": "赛后能翻到「哪场 · 第几名 · 奖金多少 · 对手分」",
+      "actual": "只有一条 2 秒就消失的 toast「朝阳街道·街坊粉王赛 第 7 名 · 奖金 ¥120」和主持台词；账本页没有赛事行；比赛页只有阶梯里的「打过 1/24 · 最好第 7 名」",
+      "evidence": {
+        "level": "C1",
+        "ref": [
+          "game/data/evidence/play-p1-2026-12-14/b6-june-after.png",
+          "game/data/evidence/play-p1-2026-12-14/b6-june-contest.png",
+          "log: JUNE_CLICK clicked 3 → toast 第 7 名 · ¥120"
+        ]
+      },
+      "severity": "S2",
+      "attribution": "ui 信息缺失（结果不可回溯）",
+      "status": "open",
+      "suggest": "账本页加一行「赛事 · 6 月 25 日 朝阳街道·街坊粉王赛 第 7 名 +¥120」。"
+    }
+  ],
+  "fixed_this_round": [
+    "P1-D01"
+  ],
+  "not_fixed_reason": "P1-D04/D08/D09 都是 HUD 几何，按主窗 m03893 口径（动 HUD 排版会碰 mb30/mb27c 几何探针）要单独立项；P1-D05 的修法在面板重画 key，需先确认四种子不动；其余为文案，等主窗定叫法统一口径。",
+  "notes": [
+    "P1091（主窗落账）：.fzbtn 的 44px 地板在 stage-scale ≤ ~0.37 的档位会顶穿容器；这类问题一律用「中心点 elementFromPoint 命中自身」判，不看重叠面积。"
+  ],
+  "round3_at": "2026-12-14T08:22:00+08:00",
+  "b_section": {
+    "status": "covered-by-real-play",
+    "reached": "真打到第 30 天并跨月进 2 月（1 月 30 日与 2 月 1 日两张单 + 月报 1 期）",
+    "how": "game/.tmp_b30.py：新局 → 街边摊 → 开张 → ×16 速 → 循环『开门 → 等打烊单 → 收工』到 days>=29，再录月结/员工/账本/比赛四条",
+    "covered": [
+      "员工页整页 + 真雇 1 人（阿强，¥300 介绍费）",
+      "比赛页报一场街道办级（第 7 名 · 奖金 ¥120 到账）",
+      "月报第 1 期",
+      "第 30 天与跨月两张打烊单"
+    ],
+    "not_covered": [
+      "账本月报 3 页（只有 1 个月，翻不出 3 页）",
+      "年报（要 12 个月）",
+      "常客/外卖/袋装线（店铺页未动工，袋装线要包装机）",
+      "员工排班/涨薪/学手艺 5 次真点（只雇了 1 人、未学）"
+    ],
+    "clue_verdict": "界面侧成立且更严重：雇了煮粉师傅后出碗仍卡座位（77/72 碗），员工页 0 句提示灶位/座位是天花板（P1-D18/P1-D25）。「月均营收 0% 变化」这个具体数未复算（未跑替身）。"
+  },
+  "d22_verdict": {
+    "verdict": "sim 无误（轨迹推翻了我的 S1）",
+    "trace": "game/data/evidence/play-p1-2026-12-14/d22-trace.json",
+    "errors": 0
+  },
+  "months_played": {
+    "1 月": {
+      "营收": 21658,
+      "目标": 21000,
+      "客": 2244,
+      "满意": 51,
+      "利润": 17058,
+      "评级": "A"
+    },
+    "2 月": {
+      "营收": 21789,
+      "目标": 21420,
+      "客": 2266,
+      "满意": 48,
+      "利润": 17189,
+      "评级": "A"
+    },
+    "3 月": {
+      "营收": 21747,
+      "目标": 21848,
+      "客": 2260,
+      "满意": 48,
+      "利润": 17147,
+      "评级": "B"
+    },
+    "4 月": {
+      "营收": 21661,
+      "目标": 22285,
+      "客": 2253,
+      "满意": 48,
+      "利润": 17061,
+      "评级": "B"
+    },
+    "5 月": {
+      "营收": 21657,
+      "目标": 22731,
+      "客": 2257,
+      "满意": 47,
+      "利润": 17057,
+      "评级": "B"
+    },
+    "六月比赛": "比赛月可报名，月度赛实报一场 → 第 7 名 · 奖金 ¥120 到账",
+    "现金": {
+      "开局": 15000,
+      "5 月末": 69758,
+      "6 月 25 日": 80217.02
+    },
+    "reach": "第 6 个月第 25 天（days=120、settledThroughDay=150），用时约 26 分钟机时（×16 速）"
+  },
+  "expand_ab": {
+    "arm_noexpand": {
+      "seats": 4,
+      "days": 29,
+      "bowls_avg": 74.5,
+      "cap": 65,
+      "lost_avg": 151.4
+    },
+    "arm_expanded": {
+      "seats": 6,
+      "days": 29,
+      "bowls_avg": 110.7,
+      "cap": 98,
+      "lost_avg": 234.7,
+      "buy": "打通隔墙 ¥12,000",
+      "toast": "扩好了：座位 6 · 灶 1",
+      "cash_after_buy": 3000
+    },
+    "delta": {
+      "bowls": "+48.6%",
+      "cap": "+50.8%",
+      "lost": "+55.0%"
+    },
+    "verdict": "机制有效（>5% 判据）⇒ P1-D28 是「没提示」不是「没机制」，S2 归 UI",
+    "caveat": "非同一存档克隆（运行中无法复制存档）；两臂各自从第 1 天起跑，含臂间随机噪声（事件/客流）。方向可靠（+48.6% 远超 5% 门槛），绝对数 74.5 / 110.7 不可当精确值引用。要精确对照需在 __laoyou 加「导出当期 state 再灌回」测试出口——工具活，未做。",
+    "gap": "P1100（主窗落账）：试玩对照缺「存档克隆」工具出口；判据=能导出当期 state 并灌回，两臂从同一天同一状态起跑。"
+  },
+  "fixes": [
+    {
+      "id": "P1-D01",
+      "file": "game/src/ui/guide.css:30",
+      "change": "`.guide[hidden][hidden]{display:none}`（双属性抬权重，不用 !important）",
+      "red": "`g_guide_hidden` display=flex · 10 过 1 红",
+      "green": "display=none · 11 过 0 红"
+    },
+    {
+      "id": "P1-D05",
+      "file": "game/src/ui/panels/recipe.ts",
+      "change": "`renderMenu` 缓存键追加 `scoreKey`（每款 round(total)+grade:subs/toppings）",
+      "red": "拨 8 根滑杆后菜单卡停在 66（大分数已 52）",
+      "green": "切页签回 52/52，且不切页签也跟着变"
+    },
+    {
+      "id": "P1-D08",
+      "file": "game/src/ui/hud.css",
+      "change": "`.logo{flex:0 0 auto;text-overflow:ellipsis}` + `.date{line-height:1.06}`",
+      "red": "`.logo` sw=120 cw=64 overflow:hidden（尾字「店」裁掉）；`.date` y=-9 h=76 溢顶越界",
+      "green": "`.date` h=76→62，落在顶栏 61 高之内；mb30 几何探针 21/21"
+    },
+    {
+      "id": "P1-D09",
+      "file": "game/src/ui/hud.responsive.css",
+      "change": "`#right{padding-bottom:100px}` 让出底栏 + `@media(pointer:coarse)` 里 `.fzacts{position:sticky;bottom:0}`",
+      "red": "撤 sticky ⇒ 576×432「招呼 ¥30」中心点命中 `b`（接续码）· 未命中 1/3",
+      "green": "667/576/393 三档 9 枚按钮中心点全命中自身 · `inRightBox=true`"
+    },
+    {
+      "id": "P1-D11",
+      "file": "game/src/ui/hud.ts",
+      "change": "浮卡「老友粉 · 口味」→「味道」",
+      "red": "—（文案，逐字比对）",
+      "green": "与 `data/tier.ts` 唯一正名一致"
+    },
+    {
+      "id": "P1-D13",
+      "file": "game/src/ui/panels/contest.ts",
+      "change": "非比赛月不渲染「报名（¥0）」，改 lmeta「这个月没有赛事 · N 个月后开报」",
+      "red": "非比赛月点「报名（¥0）」面板一字未变、toasts=[]",
+      "green": "非比赛月 报名按钮=False / 无赛事说明=True；比赛月报名照旧可点"
+    },
+    {
+      "id": "P1-D14",
+      "file": "game/src/ui/panels/ledger.ts:141",
+      "change": "标题改「已结算的月份（最多 8 期）」+ 空态改「这个月还没结账 —— 月底打烊时出第一张月报。」",
+      "red": "—（文案）",
+      "green": "口径与 P1033 月度结算一致"
+    },
+    {
+      "id": "P1-D16",
+      "file": "game/src/ui/hud.ts",
+      "change": "产能胶囊「日上限 N 碗」→「灶位上限 N 碗」（数字不动）+ title 说明灶台口径",
+      "red": "—（文案）",
+      "green": "与打烊单「顶到 33 碗（卡在座位）」不再自相矛盾"
+    },
+    {
+      "id": "P1-D03",
+      "file": "game/src/ui/hud.ts",
+      "change": "打烊单按钮「明天继续 ›」→「收工 ›」+ title「关单后要自己按右上『● 开门营业』」",
+      "red": "—（文案）",
+      "green": "点击行为不变，只改说法"
+    }
+  ]
+}

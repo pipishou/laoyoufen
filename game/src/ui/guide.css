@@ -20,7 +20,15 @@
   color:var(--ink);
   pointer-events:auto;
 }
-.guide[hidden]{display:none}
+/* 批 PLAY-P1（2026-12-14，P1 玩家实测发现）：原来只有这半条，权重 (0,2,0)。
+   但下面 `html[data-stage="landscape"] .guide{display:flex}`（本文件 170 行附近）
+   是 (0,2,1) —— **横屏档上 `hidden` 形同虚设**：引导走完（`done:true, hidden:false`）
+   以后卡片留在屏幕上，标题/正文都空着，三个按钮（先关掉/不用教了/下一步）全成了死键。
+   玩家话：「这行小字我不敢点 → 点了没反应，还挡着配方页」。
+   `hidden` 的语义是「不显示」这一条底线，任何 display 规则都不该盖过它，
+   修法不用 `!important`（`mb25b.test.ts` 明令这一档不许靠硬压）：把属性写两遍
+   `.guide[hidden][hidden]`，权重抬到 (0,3,0) > (0,2,1)，将来再加 display 也盖不住它。 */
+.guide[hidden][hidden]{display:none}
 .guide .ghead{
   display:flex;
   align-items:baseline;

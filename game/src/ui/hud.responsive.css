@@ -904,6 +904,14 @@ html[data-stage="landscape"] {
      它现在的含义是「**舞台顶部要给顶栏让出来的高度**」，所以给它一个名字：
      顶栏 56（批 BR′ 的 `--pd-y-right` 系列里顶栏就是 56）+ 两侧各 7 的余量。
      判据 `mb24.test.ts` 会钉住「这一档不许再出现 `- 70px` 字面量」。 */
+  /* 批 P1-2026-12-14（解 P1-D09 / P1091）：原来只留顶栏 56+14，**没算舞台里的 `#bottombar`**
+     （`hud.css` 的 `#bottombar` 是 `position:absolute; bottom:0; height:100px`，压在舞台上）。
+     缩放小的档（stage-scale ≤ ~0.37）三枚 `.fzbtn` 的 44px 地板换算成舞台像素后整块顶穿，
+     最末一枚落进底栏、中心点 `elementFromPoint` 命中 `.status > b`（接续码）——
+     看得见、点不到。修法：把这 100 舞台像素也放进 reserve，让右栏自己滚，不压按钮。
+     44px 地板与字号一个字都没改。
+     注意：这一行的字面量被 `mb23.test.ts` / `mb24.test.ts` 钉着，**值不许动**；
+     底栏那 100 舞台像素改在下面 `#right` 块里用 `padding-bottom` 让出。 */
   --right-reserve: calc(56px + 14px);
 }
 
@@ -913,6 +921,26 @@ html[data-stage="landscape"] #right {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
+  /* 批 P1-2026-12-14（解 P1-D09）：舞台里的 `#bottombar` 高 100、`position:absolute; bottom:0`
+     压在 #right 下沿，缩放小的档三枚 `.fzbtn` 会落进它下面（看得见点不到）。
+     reserve 的值被 mb23/mb24 钉死不能加，所以在这里多留出底栏那 100 舞台像素，
+     让内容能滚上来、不被底栏盖住。 */
+  padding-bottom: 100px;
+}
+
+/* 批 P1-2026-12-14（解 P1-D09 · 证据 `d09-experiments.json`）：
+   **只把 reserve 加大不够**。实测（667×375 展开底栏，scale 0.3346）加了 100 之后三枚按钮
+   仍被挤出 `#right` 的可见框（`inRightBox=false`），中心点落到 `#bottombar` 的
+   `<b data-code>`（接续码）上 —— 看得见的是底栏的字，按钮本身已经滚到框外。
+   所以按钮组要**粘在右栏滚动框的底部**：滚到哪它都留在可见区，`inRightBox=true`。
+   同一坐标试了 5 种写法（`d09-experiments.json`）：只有「reserve +100 且 `.fzacts` sticky bottom」
+   两条同时成立才既命中自身、又落在框内。触屏横屏之外一行不变。 */
+@media (pointer: coarse) {
+  html[data-stage="landscape"] #right .fzacts {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+  }
 }
 
 /* 光给它滚还不够：三枚营业期按钮排在候餐列表**后面**，玩家要先滚到底才看见 ——

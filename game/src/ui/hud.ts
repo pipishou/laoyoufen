@@ -337,7 +337,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       <g fill="#ffc845"><rect x="4" y="6" width="2" height="1"/><rect x="9" y="5" width="2" height="1"/></g>
     </svg>
     <div>
-      <div class="t1">老友粉 · 口味 <b data-total>--</b></div>
+      <!-- 批 P1-2026-12-14（P1-D11）：面板里这张菜单卡叫「味道」，HUD 这边原来叫「口味」，
+           同一个数字两个名字。统一用「味道」（四维表的正名）。 -->
+      <div class="t1">老友粉 · 味道 <b data-total>--</b></div>
       <div class="t2" data-subs>汤 -- · 粉 -- · 魅 --</div>
       <div class="t2" data-econ>售价 ¥-- · 成本 ¥--</div>
       <div class="tierrow" data-tiers></div>
@@ -415,7 +417,11 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
         <span class="dslots" data-invest-slots></span>
         <span class="dhint" data-day-hint></span>
         <span class="dhint" data-day-morehint></span>
-        <button type="button" class="daybtn" data-day-next>明天继续 ›</button>
+        <!-- 批 P1-2026-12-14（P1-D03）：原来写「明天继续 ›」，玩家以为点了会自动开门（实测只关单，
+             第二天要自己按右上「● 开门营业」）。改成「收工 ›」把动作说准；补的引导句放进 title，
+             不加新的一行 —— 加了会把 daybody 挤矮（mb30 的 a_f/b_f_short_no_regress 实测 568x320
+             正文 86 < 100 被判红），这行本来就是「不放新行」的地方。 -->
+        <button type="button" class="daybtn" data-day-next title="关掉这张单，回到明早 06:00；开张要自己按右上「● 开门营业」">收工 ›</button>
       </div>
     </div>`;
   root.appendChild(dayWrap);
@@ -1472,7 +1478,10 @@ const render = (s: GameState, score: RecipeScore): void => {
     // 五枚胶囊，各带一枚像素图标：数字靠 tabular-nums 对齐，扫一眼就能读出今天的产能与压力
     el.caprow.innerHTML = [
       `<span class="chip people">${icon("people")}座位 ${s.venue.seats} · ${serveNow.toFixed(1)} 分/碗</span>`,
-      `<span class="chip bowl">${icon("bowl")}日上限 ${s.capacity} 碗</span>`,
+      // 批 P1-2026-12-14（P1-D16）：`capacity` 是**灶台**的理论产能（灶数 × 每锅碗数），
+      // 跟「今天实际卖得出几碗」不是一个口径 —— 后者被座位与翻台卡住（实测 4 座卡在 33 碗）。
+      // 一个数字都没改，只把标签说清是哪一个口径。
+      `<span class="chip bowl" title="灶台一锅一锅能出的上限；今天真正卖多少还看座位、翻台和来客">${icon("bowl")}灶位上限 ${s.capacity} 碗</span>`,
       `<span class="chip flow">${icon("street")}客流 ${pool}/日</span>`,
       `<span class="chip favor">${icon("heart")}人情 ${favorOf(s)}</span>`,
       gradeChip,
