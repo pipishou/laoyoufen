@@ -160,15 +160,17 @@ def main() -> int:
               f"坏样本 exit {ccode} · 命中 TS2741={('TS2741' in cout)}（少写 flunk 就红）")
 
         # d：替身决策口会翻转（机制面）
-        #    坐标系（批 MB35c 首跑后定死）：负净和那手（k3 −18）**两种情况都跳**；
-        #    零净和那手（k1 0）灶不紧做、灶紧跳 —— 翻转点就在这里。
+        #    坐标系（批 MB35c2 改表后更新）：负净和**有两手** —— k2「煸欠」−1（本批把它
+        #    从 +2 打下来的）、k3 −18 —— 两手下锅都不划算，**灶不紧也跳**；
+        #    零净和那手（k1 0）灶不紧做、灶紧跳 —— 翻转点只剩这里。
+        #    ⚠ 这条期望**随表变**：改的是数据（P1084 权重），不是机制；翻转点仍是「零净和」。
         flip = facts["flip"]
         loose_n = [x["looseDo"] for x in flip]
         tight_n = [x["tightDo"] for x in flip]
-        ok_d = loose_n == [True, True, True, False] and tight_n == [True, False, True, False]
+        ok_d = loose_n == [True, True, False, False] and tight_n == [True, False, False, False]
         check("d_standin_varies", ok_d,
               "灶不紧 做/跳=" + str(loose_n) + " · 灶紧 做/跳=" + str(tight_n)
-              + "（应为 [T,T,T,F] / [T,F,T,F]，翻转点 = 零净和那手）· "
+              + "（应为 [T,T,F,F] / [T,F,F,F]，翻转点 = 零净和那手 k1；负净和的 k2/k3 两种情况都跳）· "
               + " | ".join(f"k{x['k']} net{x['net']}" for x in flip))
 
         # e：跨天 gating（把 +58,355 的归因前提钉住：跳过的那天不能白扣灶位分钟）

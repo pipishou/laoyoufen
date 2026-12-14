@@ -176,29 +176,31 @@ describe("批 MB35c · D 组：替身的决策（P1063 / P1073①）", () => {
     GAIN[k] = { ...beatDeltas(beat), verdict: beatVerdict(beat) };
   }
 
-  it("D1 四种手的净和是表：全到位 +8 / 全及格 0 / 煸欠 +2 / 煸过+炒焦 −18", () => {
-    // 表里的真相（不是猜的）：「煸欠」那一手味道 −3、面子 +5，净 +2 —— 它**不该**被跳过；
-    // 净和并不等于「档位好坏」：真正该跳的是「全及格（盈亏平衡）」与「煸过+炒焦（−18）」。
+  it("D1 四种手的净和是表：全到位 +8 / 全及格 0 / 煸欠 −1 / 煸过+炒焦 −18", () => {
+    // 表里的真相（不是猜的）：批 MB35c2（P1084）把「煸欠」的味道罚从 −3 拉到 −6，
+    // 这一手（味 −6 + 面子 +5）净和由 **+2 变成 −1** —— 它现在**该**被跳过。
+    // 改这一格的理由：`flunk` 档是给玩家的承诺（「这手砸了」），不能还净赚。
+    // 净和仍不等于「档位好坏」：「全及格（盈亏平衡）」依旧由灶位决。
     expect(GAIN[0].soup + GAIN[0].charm).toBe(8);
     expect(GAIN[0].verdict).toBe("good");
     expect(GAIN[1].soup + GAIN[1].charm).toBe(0);
     expect(GAIN[1].verdict).toBe("pass");
-    expect(GAIN[2].soup + GAIN[2].charm).toBe(2);
+    expect(GAIN[2].soup + GAIN[2].charm).toBe(-1);
     expect(GAIN[2].verdict).toBe("flunk");
     expect(GAIN[3].soup + GAIN[3].charm).toBe(-18);
     expect(GAIN[3].verdict).toBe("flunk");
   });
 
   it("D2 `beatWorthDoing`：负净和的永不跳做；零净和看灶位", () => {
-    // 灶不紧：分钟不要钱，除负净和（−18）以外都做
+    // 灶不紧：分钟不要钱，除负净和（煸欠 −1、煸过+炒焦 −18）以外都做
     expect(beatWorthDoing(false, GAIN[0])).toBe(true);
     expect(beatWorthDoing(false, GAIN[1])).toBe(true);
-    expect(beatWorthDoing(false, GAIN[2])).toBe(true);
+    expect(beatWorthDoing(false, GAIN[2])).toBe(false); // 改表后：煸欠净 −1，灶不紧也不做
     expect(beatWorthDoing(false, GAIN[3])).toBe(false);
-    // 灶紧：全到位（+8）与煸欠（+2）值得花灶位分钟；全及格（0）白占灶位 → 跳；−18 永远跳
+    // 灶紧：只有全到位（+8）值得花灶位分钟；全及格（0）白占灶位 → 跳；两手负净和永远跳
     expect(beatWorthDoing(true, GAIN[0])).toBe(true);
     expect(beatWorthDoing(true, GAIN[1])).toBe(false);
-    expect(beatWorthDoing(true, GAIN[2])).toBe(true);
+    expect(beatWorthDoing(true, GAIN[2])).toBe(false);
     expect(beatWorthDoing(true, GAIN[3])).toBe(false);
   });
 });

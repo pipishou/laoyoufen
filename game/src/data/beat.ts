@@ -93,7 +93,7 @@ export const BEATS: readonly BeatCfg[] = [
     name: "煸干水分",
     hint: "酸笋先下锅煸，水气收干才香",
     band: { lo: 60, hi: 90, coreLo: 68, coreHi: 82, unit: "pct" },
-    missLow: { soup: -3, charm: -1 },
+    missLow: { soup: -6, charm: -1 },
     missHigh: { soup: -6, charm: -4 },
     pass: { soup: -1, charm: 0 },
     good: { soup: 0, charm: 2 },
