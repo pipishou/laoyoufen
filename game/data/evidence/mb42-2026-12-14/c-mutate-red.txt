@@ -1,0 +1,4 @@
+注掉 OFF_BOOK_KEYS 里的 "contestPrize" 后，dev 重建，a 项应红：
+FAIL a_rows_match_keys  · 源码 ['retailRevenue', 'packRevenue', 'eventCash', 'giftReceived'] · DOM ['retailRevenue', 'packRevenue', 'eventCash', 'giftReceived']
+
+还原后 DOM：['retailRevenue', 'packRevenue', 'contestPrize', 'eventCash', 'giftReceived']

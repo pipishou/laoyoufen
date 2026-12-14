@@ -122,14 +122,62 @@ export interface MonthSplitRow {
   yuan: number | null;
 }
 
-/** 五行的顺序与文案：零售 / 打包 / 奖金 / 事件 / 回礼（`MonthRecord` 里都是可选字段） */
-export const MONTH_OFF_BOOK_ROWS: { key: keyof MonthRecord; label: string }[] = [
-  { key: "retailRevenue", label: "零售净" },
-  { key: "packRevenue", label: "打包净" },
-  { key: "contestPrize", label: "比赛奖金" },
-  { key: "eventCash", label: "事件红包" },
-  { key: "giftReceived", label: "回礼（含年礼）" },
-];
+/**
+ * 账外五笔的**唯一清单**（批 MB42′ / 解 P1119）。
+ *
+ * 为什么要有这个常量：这张表原来是一串手写字面量，将来加一笔账外收入（例如「外卖小费」）
+ * 忘了进表，月报会**全绿但静默少算** —— 没有任何东西会红。现在表由这份清单派生，
+ * 单测与探针各自盯着「清单 ↔ 表 ↔ DOM」三处一致。
+ *
+ * ⚠️ 加新账外字段时要**三处一起改**：`MonthRecord`（`sim/state.ts`）、这里的 `OFF_BOOK_KEYS`、
+ * 以及 `MONTH_SPLIT_KEYS`（若它同时进 `revenue` 就只进后者）。漏写会被
+ * `game/tools/mb42.test.ts` 的 `no_unknown_number_field_on_record` 逮住 —— 那条用白名单
+ * 反查真月结记录上出现的每一个数字字段。
+ */
+export const OFF_BOOK_KEYS = [
+  "retailRevenue",
+  "packRevenue",
+  "contestPrize",
+  "eventCash",
+  "giftReceived",
+] as const satisfies readonly (keyof MonthRecord)[];
+
+export type OffBookKey = (typeof OFF_BOOK_KEYS)[number];
+
+/** 月报的六个「拆账字段」：`branchRevenue` 已含在 `revenue` 里，其余五笔在 `revenue` 之外 */
+export const MONTH_SPLIT_KEYS = [
+  "branchRevenue",
+  ...OFF_BOOK_KEYS,
+] as const satisfies readonly (keyof MonthRecord)[];
+
+/** 每笔的人话标签；`Record<OffBookKey, string>` 保证加 key 时**编译期**就要求补文案 */
+const OFF_BOOK_LABELS: Record<OffBookKey, string> = {
+  retailRevenue: "零售净",
+  packRevenue: "打包净",
+  contestPrize: "比赛奖金",
+  eventCash: "事件红包",
+  giftReceived: "回礼（含年礼）",
+};
+
+/** 五行的顺序与文案由 `OFF_BOOK_KEYS` 派生（**清单顺序就是屏上顺序**） */
+export const MONTH_OFF_BOOK_ROWS: { key: OffBookKey; label: string }[] = OFF_BOOK_KEYS.map(
+  (key) => ({ key, label: OFF_BOOK_LABELS[key] }),
+);
+
+/**
+ * 表与清单的双向核对（纯函数）。返回 missing/extra/dup 三张单子，
+ * 全空才算绑定成立 —— 单测的判别力自证（`new_key_without_row_fails`）也用它。
+ */
+export function checkRowsBinding(
+  rows: readonly { key: string }[],
+  keys: readonly string[],
+): { ok: boolean; missing: string[]; extra: string[]; dup: string[] } {
+  const inRows = rows.map((r) => r.key);
+  const missing = keys.filter((k) => !inRows.includes(k));
+  const extra = inRows.filter((k) => !keys.includes(k));
+  const dup = inRows.filter((k, i) => inRows.indexOf(k) !== i);
+  return { ok: missing.length === 0 && extra.length === 0 && dup.length === 0, missing, extra, dup };
+}
 
 /** 有限数才算数；`undefined` / `NaN` / `Infinity` 一律 null（老档就是这一类） */
 function amountOf(v: unknown): number | null {
