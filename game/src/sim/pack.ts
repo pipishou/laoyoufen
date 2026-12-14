@@ -1,4 +1,5 @@
 import { PACK_SETUP, PACK_SKUS, type PackSku, type PackSource } from "../data/pack";
+import { noteOffBook } from "./offbook";
 import type { GameState } from "./state";
 
 /**
@@ -85,6 +86,7 @@ export function settlePack(state: GameState): {
   }
   const net = Math.round((packNetOf(state) + extraNet) * 100) / 100;
   state.cash += net;
+    noteOffBook(state, "pack", net);
   state.tally.packSold = (state.tally.packSold ?? 0) + sold;
   return { sold, net, extra, extraNet: Math.round(extraNet * 100) / 100 };
 }

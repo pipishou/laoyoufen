@@ -27,6 +27,7 @@ import {
   type ArenaDef,
   type CommandId,
 } from "../data/arena";
+import { noteOffBook } from "./offbook";
 import { currentDish, scoreDish } from "./menu";
 import { rivalsOfDistrict } from "../data/rivals";
 import { noteWin } from "./rivals";
@@ -246,6 +247,7 @@ function settle(state: GameState, run: ArenaRun, def: ArenaDef): ArenaResult {
   state.favorTotal = Math.max(state.favorTotal ?? 0, state.favor ?? 0);
   if (cashGain > 0) {
     state.cash += cashGain;
+  noteOffBook(state, "event", cashGain);
     state.monthRevenue += cashGain;
     state.flow.revenueToday += cashGain;
   }

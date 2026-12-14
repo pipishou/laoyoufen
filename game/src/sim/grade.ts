@@ -21,6 +21,7 @@
  */
 
 import { CAPITAL } from "../data/anchors";
+import { noteOffBook } from "./offbook";
 import type { GameState } from "./state";
 
 export interface GradeDef {
@@ -133,5 +134,6 @@ export function applyGrade(s: GameState): GradeResult {
   // 段位越高，名声涨得越快（开罗原版是奖励道具，我们换成口碑 + 现金）
   s.reputation = Math.min(5, s.reputation + 0.15 + g.level * 0.02);
   s.cash += g.rewardYuan;
+  noteOffBook(s, "event", g.rewardYuan);
   return { ok: true, level: g.level, spentYuan: g.feeYuan, rewardYuan: g.rewardYuan, reason: `评定通过：${g.title}` };
 }

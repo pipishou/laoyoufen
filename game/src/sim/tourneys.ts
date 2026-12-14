@@ -12,6 +12,7 @@
  */
 
 import { tierOf } from "../data/contest";
+import { noteOffBook } from "./offbook";
 import {
   TOURNEYS,
   TOURNEY_BY_ID,
@@ -116,6 +117,7 @@ export function enterTourney(state: GameState, id: string): TourneyResult | null
   const roundKey = `T${def.id}|${state.month}|${state.day}`;
   const out = runBoardCore(state, def.type, def.tier, roundKey);
   state.cash += out.prize;
+  noteOffBook(state, "contest", out.prize);
 
   const prev = tourneyRecordOf(state, def.id);
   const rec: TourneyRecord = {

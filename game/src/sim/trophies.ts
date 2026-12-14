@@ -1,4 +1,5 @@
 import { FAVOR_MAX } from "../data/favor";
+import { noteOffBook } from "./offbook";
 import { TROPHIES, TROPHY_BY_ID, type TrophyDef, type TrophyGroup } from "../data/trophies";
 import type { GameState } from "./state";
 
@@ -59,6 +60,7 @@ export function checkTrophies(state: GameState): TrophyHit[] {
       state.favorTotal = (state.favorTotal ?? 0) + favor;
     }
     if (cash > 0) state.cash += cash;
+    noteOffBook(state, "event", cash);
     hits.push({ def, favor, cash });
   }
   if (hits.length > 0) {

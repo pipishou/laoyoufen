@@ -17,6 +17,7 @@ import {
   prizeOf,
   tierOf,
 } from "../data/contest";
+import { noteOffBook } from "./offbook";
 import type { ContestResult, GameState } from "./state";
 import { isContestMonth, contestRoundOf, monthsToContest } from "./calendar";
 import { skillTotal } from "./staff";
@@ -203,6 +204,7 @@ export function enterContest(
 
   const out = runBoardCore(state, type, wantTier, String(round));
   state.cash += out.prize;
+  noteOffBook(state, "contest", out.prize);
 
   const result: ContestResult = {
     month: state.month,

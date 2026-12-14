@@ -372,6 +372,23 @@ export function deserialize(raw: string): GameState | null {
   }
   if (!Array.isArray(parsed.days)) parsed.days = [];
   if (parsed.dayReport === undefined) parsed.dayReport = null;
+  // P2-08（读档口径）：`closing` 的不变量是「日结单在等玩家确认」（见 state.ts 的一天三态注释）。
+  // 老档，或任何 dayReport 丢失的档，在 closing 态读回来时界面会画出一张全 0 的日结单
+  // —— 营业额 ¥0，而同一帧本月营收是非 0 的真数。那张单本来就不存在：回到「今日准备」
+  // 让玩家重新开门，比显示一张假单诚实。注意：dayReport 完好时**原样保留**，正常打烊档不动。
+  if (parsed.phase === "closing" && (parsed.dayReport === null || parsed.dayReport === undefined)) {
+    parsed.phase = "prep";
+    parsed.flow.minuteOfDay = 0;
+    parsed.flow.customers = [];
+    parsed.flow.servedToday = 0;
+    parsed.flow.lostToday = 0;
+    parsed.flow.lostQueue = 0;
+    parsed.flow.lostPrice = 0;
+    parsed.flow.lostWait = 0;
+    parsed.flow.revenueToday = 0;
+    parsed.flow.serveCooldown = 0;
+    parsed.dayReport = null;
+  }
   if (typeof parsed.flow.satSumToday !== "number") parsed.flow.satSumToday = 0;
   if (typeof parsed.flow.satCountToday !== "number") parsed.flow.satCountToday = 0;
   // 三条流失来源（批 BG′）：老档只有 lostToday 一个总数，没有这三条。

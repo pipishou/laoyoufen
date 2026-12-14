@@ -12,6 +12,7 @@
  * 日结（`runBranchDay`）在 `recordDay` 里调，月结（`branchMonthlyCost`）在 `closeMonth` 里扣。
  */
 import { BOWL } from "../data/anchors";
+import { noteOffBook } from "./offbook";
 import {
   BRANCH_TRAFFIC_SHARE,
   BRANCH_SIZES,
@@ -222,6 +223,9 @@ export function runBranchDay(state: GameState): BranchDayResult {
 
   state.cash += revenue - cost;
   state.monthRevenue += revenue;
+  // 拆账（P1098）：分店营收已经进了 monthRevenue，这里只记一笔备查
+  noteOffBook(state, "branchRevenue", revenue);
+  noteOffBook(state, "branchNet", revenue - cost);
   state.flow.revenueToday += revenue;
   // 分店的碗记在 branchBowls 里：主店的 tally.bowls / totalCustomers 只算走进门的人，
   // 否则月报的 customers 与累计碗数对不上（测试员 T7）。
