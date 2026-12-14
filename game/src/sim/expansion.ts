@@ -1,5 +1,7 @@
 import { EXPANSION_BY_ID, EXPANSION_ORDER, type ExpansionDef } from "../data/expansion";
 import type { GameState } from "./state";
+import { capacityGain } from "./bottleneck";
+import { marginPerBowl, paybackWords } from "./today";
 
 export interface ExpandResult {
   ok: boolean;
@@ -20,6 +22,30 @@ export function nextExpansion(state: GameState): ExpansionDef | null {
 /** 下一档价格；已到顶返回 Infinity */
 export function expansionNextCost(state: GameState): number {
   return nextExpansion(state)?.costYuan ?? Infinity;
+}
+
+/**
+ * 这一档扩建在**今天这个局面**里能多卖几碗、约几天回本（P2 实测，S2 缺陷的出口）。
+ *
+ * 为什么需要它：店铺页的扩建行只写「座位 +2 · 日上限 +60」「¥12,000」——
+ * 三个数都在，可没有一个是「值不值」。同一页的「塑料矮凳 ¥150」却写着
+ * 「多坐一位，一天多卖约 16 碗，约 3 天回本」：小额给判据、大额不给，
+ * 而 P2 的同状态 A/B 里恰恰是这笔 ¥12,000 最值（月均营收 +61.7%）。
+ *
+ * 口径**不许另抄**：碗数走 `capacityGain(state).seat(seats)`（与家当、钩子同一条闸门链），
+ * 回本句走 `today.ts` 的 `paybackWords`（同一个「按今天这碗算」的区间口径）。
+ * 本函数只读数，不改任何数值 —— 不碰四种子。
+ */
+export function expansionPayback(
+  state: GameState,
+  def: ExpansionDef,
+): { bowls: number; cost: number; words: string } {
+  const bowls = capacityGain(state).seat(def.seats);
+  const words =
+    bowls <= 0
+      ? "抬了也卖不动（卡的不在店里）"
+      : paybackWords(def.costYuan, bowls, marginPerBowl(state));
+  return { bowls, cost: def.costYuan, words };
 }
 
 /**

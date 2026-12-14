@@ -1,4 +1,5 @@
 import { EVENTS, EVENTS_BY_ID, type EventEffect, type EventView, type GameEventDef } from "../data/events";
+import { noteOffBook } from "./offbook";
 import { calendarMonthOf, inMonthSet } from "../data/months";
 import { scriptActById } from "../data/script-days";
 import { dayIndex } from "./calendar";
@@ -328,6 +329,7 @@ function clamp(v: number, lo: number, hi: number): number {
 function applyEffect(state: GameState, effect: EventEffect): void {
   if (effect.kind === "cash") {
     state.cash += effect.amount;
+    noteOffBook(state, "event", effect.amount);
     return;
   }
   if (effect.kind === "reputation") {

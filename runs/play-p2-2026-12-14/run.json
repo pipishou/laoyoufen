@@ -1,0 +1,462 @@
+{
+  "run": {
+    "persona": "P2-效率至上",
+    "date": "2026-12-14",
+    "window": "W2",
+    "tree": ".agents/worktrees/fork52",
+    "branch": "play/p2",
+    "base_commit": "908917c0",
+    "dev_url": "http://localhost:4249/",
+    "coverage": "第 1 天 → 第 15 天（实时界面，真点）；15→30 天的同口径问题用同状态 A/B 模拟补足",
+    "rule": "任何「该做什么」的判断，界面要么给数、要么给排序；要手算的记 ≥ S2",
+    "evidence_dir": "game/data/evidence/play-p2-2026-12-14/",
+    "segment2": {
+      "note": "第二段在真界面从头重开（第一段收尾时删了旧 profile，存档丢失），跑到第 15 天才进入面板取证；五块面板各点 ≥3 次并逐次截图",
+      "evidence": "game/data/evidence/play-p2-2026-12-14/p2b-*.png + seg2-*.png",
+      "panel_dump": "runs/play-p2-2026-12-14/panels-dump.json",
+      "day15_state": {
+        "cash": 35243.07,
+        "month_revenue": 9927,
+        "month_target": 21000,
+        "day14_report": {
+          "revenue": 883,
+          "served": 79,
+          "lost": 107,
+          "avg_satisfaction": "50"
+        }
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "P2-01",
+      "title": "雇一个人（技能 5，日薪 ¥220）到底能不能多卖",
+      "steps": [
+        "第 15 天同状态克隆三份（种子 1，现金补到 ¥60,000，暖机 15 天）",
+        "A：什么都不做（对照）；B：雇 1 人并每天疲劳 ≥70 排休；C：雇 1 人不管排班",
+        "各跑 30 个月，比月均营收 / 累计客数 / 流失率 / 期末现金 / 工资总额"
+      ],
+      "expected": "雇人应当让月均营收或客数上升，并可以用「多出几碗」换算回本",
+      "actual": "月均营收 15,158 → 15,158（逐位相同）、客数 57,155 → 57,155、流失 70.4% → 70.4%；工资累计 ¥152,400，期末现金 228,611 → 167,584（−¥61,027）。不排班那位一周内累跑（期末 0 人，只花 ¥2,550 工资）",
+      "verdict": "不是缺陷 —— 界面在招人行里说了",
+      "why_ok": "招人行明写：「黄师傅（技能 5）日薪 ¥220 · 介绍费 ¥440（一次）· 月薪约 ¥4785（不过今天厨房不是最紧那道，换个人也换不来更多的碗）」+「今天卡的不是灶：座位和街上的人先顶着天花板，多开一口火也不会多卖」。我按这行字没雇，省了两个月工资",
+      "evidence": {
+        "level": "A",
+        "ref": "p-staff-day14.png + .tmp_p2_staff.test.ts 输出（CTRL 15158 / hire 15158）"
+      },
+      "severity": "PASS",
+      "attribution": "sim/staff.ts cookSlots×stoves + ui/panels/staff.ts crewFacts（口径一致，无需改）"
+    },
+    {
+      "id": "P2-02",
+      "title": "涨价到底值不值（我以为会掉客，实际不掉）",
+      "steps": [
+        "第 15 天同状态克隆，种子 1",
+        "A：对照；B：每款菜单价 +¥1（¥9→¥10，同步 state.price，走 syncEditing 同一条链）；C：+¥2（→¥11）",
+        "各跑 30 个月，比月均营收 / 碗数 / 流失率"
+      ],
+      "expected": "涨价应让日均碗数下降（价牌流失 / 满意度下滑），存在一个「最赚的价位」",
+      "actual": "月均营收 15,158 → 16,618（+9.6%）→ 18,035（+19.0%）；碗数 57,155 → 57,590（+0.8%）→ 57,828（+1.2%）；流失率 70.4% → 67.9% → 66.3%（**反而下降**）",
+      "verdict": "缺陷 S1：价牌不产生流失，涨价是白拿钱",
+      "mechanism": "customer.ts:523 `walletFloor(state, walletRaw)` 把每个钱包抬到「至少买得起菜单上最便宜那款」→ customer.ts:525-531 那条 `lostPrice`（看价牌走了）永远不触发；涨价的唯一代价是满意度，而当前卡点是座位/等待，满意度不回头改碗数",
+      "evidence": {
+        "level": "A",
+        "ref": "p-配方-day14.png（建议卖 ¥10 · 魅力 30 · 性价比 100）+ .tmp_p2_exp.test.ts 三行读数"
+      },
+      "severity": "S1",
+      "attribution": "sim/customer.ts:517-531（walletFloor 与 lostPrice 通道）+ sim/score.ts 满意度对客流的作用面",
+      "fix": "未改：任一改法都会动四种子（需求弹性是四种子的第一驱动力），按纪律先回报 W0 拍板"
+    },
+    {
+      "id": "P2-03",
+      "title": "同样一笔钱：扩建 ¥12,000 vs 涨价 0 元 vs 雇人 ¥440",
+      "steps": [
+        "同 P2-01/02 的克隆起点",
+        "扩建一次「打通隔墙，多摆两张桌」（座位 4→6，¥12,000）；与涨价 +¥2、雇 1 人对跑 30 个月"
+      ],
+      "expected": "面板既然把三件事放在同一个「该花哪笔钱」的语境里，就该能横向比",
+      "actual": "扩建：月均营收 24,501（+61.7%）、碗 92,084、期末现金 412,560；涨价 +¥2：18,035（+19.0%）、现金 362,819；雇人：15,158（0%）、现金 167,584",
+      "verdict": "缺陷 S2：同一页两套详略 —— 小件给回本，几万元的大件不给",
+      "why": "「塑料矮凳 ¥150」写了「多坐一位，一天多卖约 16 碗，约 3 天回本」；而同页「打通隔墙 ¥12,000」只写「座位 +2 · 日上限 +60」，没有「多卖几碗 / 几个月回本」。实测它是三者里唯一 +61.7% 的动作，恰好最缺判据",
+      "evidence": {
+        "level": "A",
+        "ref": "p-shop-day14.png（两行原文）+ .tmp_p2_exp.test.ts"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/shop-sections-*.ts（副窗1 地盘；sim 侧已有 capacityGain 可借用）",
+      "fix": "本批落地**数的那一半**：sim/expansion.ts 新增 expansionPayback(state, def) → {bowls, cost, words}，碗数与回本句跟矮凳那行同一个口径（capacityGain().seat() + paybackWords()），配 sim/expansion-payback.test.ts 两例。界面只需渲染 words 一句，归副窗1。只读函数，不进模拟循环，不动四种子"
+    },
+    {
+      "id": "P2-04",
+      "title": "第 14 天早上「今天打烊了」单子上营业额 ¥0",
+      "steps": [
+        "第 14 天 09:16 打开界面，读日结单",
+        "同一屏 HUD 读今日客流 44/260、累计卖出 1450 碗、本月营收 ¥14,089"
+      ],
+      "expected": "日结单数字应与当日实际售卖一致；本月有营收时不该出现 ¥0 的单子（除非那天确实没开门）",
+      "actual": "日结单：营业额 ¥0 · 卖出去 0 碗 · 走了 0 位；同屏本月营收 ¥14,089",
+      "verdict": "待复现（S2）：无法排除「那天没开门」这条解释（我的循环有几天卡在关门状态）",
+      "evidence": {
+        "level": "B",
+        "ref": "p-hud-day14.png（含日结单）"
+      },
+      "severity": "S2",
+      "attribution": "ui/hud.ts:1281-1287 读 rep.revenue（渲染正确）→ 需查 sim 打烊时 dayReport 的产出条件"
+    },
+    {
+      "id": "P2-05",
+      "title": "配方面板首帧把售价写成 12，HUD 同时写 9",
+      "steps": [
+        "打开配方页，看「售价 · 客单价」那一行的数字与 HUD「售价 ¥9」是否一致"
+      ],
+      "expected": "同一时刻两处价格应相同",
+      "actual": "面板骨架里 `data-pricev` 静态写着 12，真值（9）要等第一次 render 才覆盖；截图无差（渲染很快），但契约上存在一帧假值",
+      "verdict": "缺陷 S3（界面首帧假值）",
+      "evidence": {
+        "level": "A",
+        "ref": "ui/panels/recipe.ts:114 `<b data-pricev>12</b>` vs :152 才写入 s.price"
+      },
+      "severity": "S3",
+      "attribution": "ui/panels/recipe.ts（副窗1）"
+    },
+    {
+      "id": "P2-06",
+      "title": "开张选铺：只看「一天最多约 N 碗 ÷ 转让费」够不够",
+      "steps": [
+        "开张时读三张铺面卡：座/灶/月租/一天最多约 N 碗",
+        "算每 ¥1,000 转让费换几碗产能"
+      ],
+      "expected": "P2 会算的就是这个比值，卡片应当直接给",
+      "actual": "街边摊 2 座 1 灶 ¥1,500/33 碗（22 碗/千元）；巷内小店 4 座 1 灶 ¥4,600/65 碗（14）；临街 6 座 2 灶 ¥7,600 月租（转让费 ¥28,000）/98 碗（3.5）。三张卡都给了分子分母，没给比值；也没给「多出的碗能不能卖出去」（街流 130/日 ⇒ 街边摊 33 碗的天花板先撞街流）",
+      "verdict": "缺陷 S2：给了两个数、没给判断（还藏了一个「哪一边先撞天花板」）",
+      "evidence": {
+        "level": "A",
+        "ref": "02-选铺面.png + p-hud-day14.png（客流 130/日 vs 日上限 260）"
+      },
+      "severity": "S2",
+      "attribution": "ui/setup.ts 铺面卡（副窗1）；数字源 sim/venue.ts"
+    },
+    {
+      "id": "P2-07",
+      "title": "新手引导卡：三个按钮点了都不关，时钟停在 06:00 不走",
+      "steps": [
+        "新局开张后等引导卡出现",
+        "点「先关掉」6 次",
+        "点「不用教了」6 次（每次弹 toast「引导完成，接下来看你自己」，卡片仍在）",
+        "点「下一步 ›」——未完成该步条件时无任何反馈",
+        "改用真鼠标坐标点击再来一遍"
+      ],
+      "expected": "任一按钮都该让卡片消失并按语义生效（先关掉→可恢复的收起；不用教了→永久关）",
+      "actual": "三种按钮各点 6 次，卡片一直可见、时钟一直是 06:00（唯一绕过办法：点右上角「● 开门营业」，时钟才走）",
+      "verdict": "缺陷 S2：点了没反应，而且卡住的是「时间」，不是装饰",
+      "evidence": {
+        "level": "A",
+        "ref": "game/data/evidence/play-p2-2026-12-14/seg2-day-001.png（引导卡 1/5 + 时间 06:00）+ .tmp_p2b_live.png 两帧"
+      },
+      "severity": "S2",
+      "attribution": "ui/guide.ts:301-303 三按钮 + :729-753 的 click 分支 + paint() 里 save.hidden / save.done 的重算",
+      "fix": "未改（ui 不归本窗）",
+      "status_note": "2026-12-14 07:5x 在 fork52 树上重验：见 `p2c-guide-retest.png` 与 run 的 `guide_retest` 读数。副窗1 的 `guide.css:23` 修复不在本树（不同 worktree/branch），若 MB-play-p1 合入后按钮已经能关，这条按「已被覆盖」结案，不重复报。"
+    },
+    {
+      "id": "P2-08",
+      "title": "打烊单在没有日结数据时也渲染，全显示 ¥0",
+      "steps": [
+        "第 15 天载入存档（phase 已是 open）",
+        "读同一屏的日结单与左栏「本月营收·参考线」"
+      ],
+      "expected": "打烊单只在有当日结算记录时出现；没有就不渲染（或写「暂无日结」）",
+      "actual": "日结单照样渲染：「今天打烊了 · 营业额 ¥0 · 卖出去 0 碗 · 走了 0 位 · 平均满意 -- · 现金 ¥0」；同一帧 state.dayReport === null，而同屏 state.monthRevenue = 9927（monthTarget 21000）→ 两个数对不上",
+      "verdict": "读档口径 bug：`closing` 态的不变量是「日结单在等玩家确认」，老档 / dayReport 丢失的档读回来时界面会画一张全 0 的日结单。严重度由 S1 降为 S2 —— 只影响读档/老档，正常打烊流程每天都写 dayReport。",
+      "evidence": {
+        "level": "A",
+        "ref": "p2b-dayclose-01.png / p2b-dayclose-02.png + 两帧 state dump（dayReport:null, monthRevenue:9927）；修后实机取证 `p208-closing-load.png`"
+      },
+      "severity": "S2",
+      "attribution": "sim（迁移不变量，不是渲染层）",
+      "fix": "**已修（批 play-p2 本窗）**：`sim/save.ts` 迁移里补回不变量 ——\n`phase === \"closing\"` 且 `dayReport` 为空 → 打回 `phase = \"prep\"`，并把当日累计清零（minuteOfDay / customers / servedToday / lostToday / lostQueue / lostPrice / lostWait / revenueToday / serveCooldown）；\n`dayReport` 完好时原样保留（正常打烊档不动）；`open` 且有 dayReport 的脏档也不纠正。\n**不升 SAVE_VERSION**（修的是迁移逻辑，没加字段）。渲染层的 null 守卫仍归副窗1（防御性第二道）。",
+      "tests": "`game/src/sim/save-closing-invariant.test.ts` 三条：① closing+无单 → prep 且累计全 0；② closing+有单 → 原样保留；③ open+有单 → 不动。3/3 绿。"
+    },
+    {
+      "id": "P2-09",
+      "title": "扩建下一档的钱数带三位小数",
+      "steps": [
+        "店铺页读四档扩建的「还差 ¥…」",
+        "现金补到 ¥35,243 再读一次"
+      ],
+      "expected": "钱数取整到元",
+      "actual": "「后厨扩容」还差 ¥12,325.992；「后巷搭雨棚」还差 ¥72,325.992；「二楼清出来」还差 ¥182,325.992",
+      "verdict": "缺陷 S2：一个带三位小数的价目，玩家第一反应是「这数怎么算出来的」",
+      "evidence": {
+        "level": "A",
+        "ref": "p2b-shop-01.png + runs/play-p2-2026-12-14/panels-dump.json（tabs.shop.before）"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/shop-sections-*.ts 的「还差」格式化（未 Math.round / toLocaleString）",
+      "fix": "未改（ui 不归本窗）"
+    },
+    {
+      "id": "P2-10",
+      "title": "店铺页段头建议自相矛盾，且不说「那什么时候做」",
+      "steps": [
+        "读店铺页顶部那段建议",
+        "对照当天可负担的动作（现金 ¥35,243；猛火灶 ¥1,500；扩建已动工）"
+      ],
+      "expected": "建议要么给一句可执行动作，要么给出「什么时候做」的判据",
+      "actual": "同段先说「最慢的是厨房设备那一环（2.2 分）」，紧接着「今天先不动它…家当里还有买得起的小件，今天先不买…『打通隔墙』的钱也够了（第 1 步），今天不急」—— 三句全是「今天不」，没有一句「到哪天 / 到哪个数再做」",
+      "verdict": "缺陷 S2：判断句只说不做，玩家拿不到时间表",
+      "evidence": {
+        "level": "A",
+        "ref": "p2b-shop-00.png"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/shop-sections-*.ts 段头文案 + 生成该句的 sim 建议出口",
+      "fix": "未改（ui 不归本窗）"
+    },
+    {
+      "id": "P2-11",
+      "title": "员工满了还给按：在职 2/2 时候选行仍可点「雇佣」，点了没反应",
+      "steps": [
+        "雇阿明（在职 1/2）",
+        "雇阿杰（在职 2/2）",
+        "再点一次剩下那位候选的「雇佣」"
+      ],
+      "expected": "满员时按钮置灰，或点出「先辞一个」的提示",
+      "actual": "第三次点击后页面毫无变化（无 toast、无置灰、无禁用态），文本仍是「雇佣」",
+      "verdict": "缺陷 S2：点了没反应",
+      "evidence": {
+        "level": "A",
+        "ref": "p2b-staff-02.png（点前后文本完全一致，在职 2/2）"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/staff*.ts 候选行渲染（未把「满员」传进按钮态）",
+      "fix": "未改（ui 不归本窗）"
+    },
+    {
+      "id": "P2-12",
+      "title": "日薪与月薪两套口径，折算天数不写",
+      "steps": [
+        "员工页读候选行：「日薪 ¥150 · 介绍费 ¥300 · 月薪约 ¥3263」",
+        "拿纸算 150×30=4500、150×21.75≈3263"
+      ],
+      "expected": "同一行给同一个口径，或写明「按月 21.75 天折」",
+      "actual": "日薪 ¥150 与月薪 ¥3,263 并列，全页没有一处说月按几天算；算月度工资总额必须猜天数",
+      "verdict": "缺陷 S2：要拿纸算",
+      "evidence": {
+        "level": "A",
+        "ref": "p2b-staff-00.png"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/staff*.ts 的月薪换算（界面没写折算口径）",
+      "fix": "未改（ui 不归本窗）"
+    },
+    {
+      "id": "P2-13",
+      "title": "账本页在月中是空壳：0 个可点按钮，月报一行都没有",
+      "steps": [
+        "第 15 天打开账本页",
+        "找月报 / 年报 / 翻页"
+      ],
+      "expected": "页面标题已承诺「月度账本 · 最近 8 个月」，就该有可翻的行，或明写「月底结账后出现」",
+      "actual": "只有「还没走完一个月。」+「年度成绩：满 12 个月出一次年度结算。」+「街上听来的 · 最近 5 条」；全页 0 个可点元素；同页混进事件流水（另一个信息频道）",
+      "verdict": "缺陷 S2：承诺了 8 个月，实际给 0 行，且不说何时有",
+      "evidence": {
+        "level": "A",
+        "ref": "p2b-ledger-00.png + panels-dump.json（tabs.ledger.buttons = []）"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/ledger*.ts",
+      "fix": "未改（ui 不归本窗）"
+    },
+    {
+      "id": "P2-14",
+      "title": "比赛页两套时间口径并存：顶栏「还有 5 个月」与 24 场「一天一场」可报",
+      "steps": [
+        "读顶栏「不是比赛月 · 还有 5 个月」",
+        "读三张卡「报名（¥0）」",
+        "点「报名」一次 → 阶梯计数 0→1/24 场",
+        "点「上场」"
+      ],
+      "expected": "一套时间口径；报了名要说清「哪天比、我这把赢不赢」",
+      "actual": "顶栏「一年两场（六月/十二月）」与「街道办级随时能报，一天一场」并列；点「报名」后「打过 0 → 1/24 场」变了、顶栏「还有 5 个月」不变；「上场」点了没反应；三档竞技分 28 / 139 / 88 与对手基准 70 分都在，但没有一处说「这场大概赢不赢」",
+      "verdict": "缺陷 S2：两个时间轴并存 + 报名后回显不一致 + 值不值得打要自己比分数",
+      "evidence": {
+        "level": "A",
+        "ref": "p2b-contest-00..04.png + panels-dump.json"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/contest*.ts（时间轴文案与「打过 N/24」状态两处）",
+      "fix": "未改（ui 不归本窗）"
+    },
+    {
+      "id": "P2-15",
+      "title": "图鉴页并列两套进度：浇头 0/21 全灭，顾客 24/24 与口味 72/72 全亮",
+      "steps": [
+        "第 15 天打开图鉴页",
+        "读三组进度与解锁提示"
+      ],
+      "expected": "每组都该给「差什么解锁」",
+      "actual": "浇头 0/21 全部「？？」，同页顾客 24/24、口味喜好 72/72 全亮；浇头的解锁条件全页没有一处说明",
+      "verdict": "缺陷 S3：看得见进度条，看不见条件",
+      "evidence": {
+        "level": "A",
+        "ref": "p2b-collection-00.png"
+      },
+      "severity": "S3",
+      "attribution": "ui/panels/collection*.ts",
+      "fix": "未改（ui 不归本窗）"
+    },
+    {
+      "id": "P2-16",
+      "title": "「开个打包窗口」（外卖）第 9 段解锁，全 UI 没有任何解锁提示；一行灰字埋在店铺页 3/4 处",
+      "steps": [
+        "真实游玩到第 16 天（段位 0，现金 ¥17,212）",
+        "面板 7 个页签逐个打开：配方/员工/店铺/手艺/比赛/图鉴/账本",
+        "店铺页滚到底读「手艺树」段；grep 整个 src/ui 找 isUnlocked 调用"
+      ],
+      "expected": "解锁前后都该有说法：解锁前告诉玩家「差几段、怎么升段」，解锁那一刻有提示；外卖是主线机制，不该只在一段折叠文字里出现",
+      "actual": "解锁项只在店铺页第 10840 字符（页长 14642，约 3/4 处，需滚 6+ 屏）以一行灰字出现：「第 9 段 · 开个打包窗口还差 9 段」；src/ui 里 isUnlocked 调用次数 = 0（grep 零命中）；HUD 顶栏无段位进度、无解锁提示、无弹窗",
+      "verdict": "缺陷 S2：机制存在，玩家找不到也等不到提示",
+      "evidence": {
+        "level": "A",
+        "ref": "p2c-audit-craft-section.png"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/shop-sections-a.ts:81-84（craftSec/unlockViews）+ data/unlocks.ts:132",
+      "fix": "未改（ui 不归本窗）；建议 W0 派 ui 窗：HUD 顶栏加段位条，解锁时弹一次「新能做的事」"
+    },
+    {
+      "id": "P2-17",
+      "title": "袋装线（第二收入）无解锁门槛，但埋在店铺页最底部，页长 14642 字符约 20 屏，无分区锚点",
+      "steps": [
+        "第 16 天打开店铺页，读 innerText 全长",
+        "滚到底部找「袋装老友粉」与「手艺树」"
+      ],
+      "expected": "两条独立收入线该有分区入口或页内锚点（tab/折叠标题），玩家能一键跳到",
+      "actual": "店铺页单页塞下：扩建 4 档 + 设备 4 类 + 店底子 2 档 + 家当 0/12 + 手艺树 12 段 + 袋装线，共 14642 字符；`袋装老友粉` 与 `手艺树` 都在页面 3/4 之后，只能长滚；无分区锚点、无「跳到袋装」",
+      "verdict": "缺陷 S2：可发现性",
+      "evidence": {
+        "level": "A",
+        "ref": "p2c-audit-shop-bottom.png"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/shop-sections-b.ts:36（packSec）与整页装配",
+      "fix": "未改（ui 不归本窗）；建议店铺页拆「扩建/设备/手艺/袋装」四个子页签"
+    },
+    {
+      "id": "P2-18",
+      "title": "常客只有计数和图鉴，没有「怎么变成常客 / 多久回访 / 流失了怎么看」",
+      "steps": [
+        "第 16 天读 HUD 顶栏与图鉴页「常客」组",
+        "grep 面板文案找常客说明"
+      ],
+      "expected": "常客是长期经营的核心，至少要说清：第几次来算常客、间隔多久不来会掉",
+      "actual": "HUD 顶栏只有「常客 24」，图鉴页「常客」组只有名单；全 UI 无回访周期/掉线规则说明（代码里 regulars 有 sinceDay/lastVisit 等字段）",
+      "verdict": "缺陷 S3：数据在、规则不在",
+      "evidence": {
+        "level": "B",
+        "ref": "p2c-audit-collection.png"
+      },
+      "severity": "S3",
+      "attribution": "ui/panels/collection（常客组）+ 面板文案",
+      "fix": "未改"
+    },
+    {
+      "id": "P2-19",
+      "title": "第 30 天验收没跑完：真界面 ×16 快进在本机约 1 分钟/天，30 天需 30 分钟",
+      "steps": [
+        "三版快进脚本（.tmp_p2c.py / .tmp_p2c2.py / .tmp_p2c3.py）依次试",
+        "分别给 8×2.5s 文案匹配、1500s 全量 DOM、900s 精简预算"
+      ],
+      "expected": "推到第 30 天，验本月亮相的年报与账本第二页",
+      "actual": "最远到 day 16；主因是每拍都要 evaluate 全量 DOM + 面板 innerText（每次 ~0.4s），×16 一秒只能走约 0.01 天；另 eventmodal（回南天）按钮文案不在候选表，前两版脚本每次 8×2.5s 空转",
+      "verdict": "验收缺口（工具限制，不是产品缺陷）",
+      "evidence": {
+        "level": "B",
+        "ref": ".tmp_p2c3_out.json / p2c-day030-final.png(实为 day13)"
+      },
+      "severity": "S3",
+      "attribution": "验收方法：应改用 game 的纯模拟快进（sim 层直接 step），而不是浏览器点击",
+      "fix": "未改；下一次用 `sim/sim.ts` 的 step 接口 + 只截图关键日"
+    },
+    {
+      "id": "P2-20",
+      "title": "P2-09 复现第二处：扩建第 2 步「还差 ¥3,863.748」，钱数三位小数",
+      "steps": [
+        "第 15 天店铺页读扩建各档文案",
+        "与 P2-09 的 ¥12,325.992 对照"
+      ],
+      "expected": "钱数一律整数（元）",
+      "actual": "「还差 ¥3,863.748」「还差 ¥12,325.992」「还差 ¥72,325.992」「还差 ¥182,325.992」——同一处格式，四位不同档位全带小数",
+      "verdict": "缺陷 S2：浮点残留直接上屏（同一处，P2-09 的补充证据）",
+      "evidence": {
+        "level": "A",
+        "ref": "p2c-day015-shop-bottom.png"
+      },
+      "severity": "S2",
+      "attribution": "ui/panels/shop-sections-a.ts（扩建「还差」文案未取整）",
+      "fix": "未改（ui 不归本窗）"
+    },
+    {
+      "id": "P1098",
+      "severity": "S1",
+      "title": "日结单合计比月报营收每月恒定多 ¥3,600（36 月合计 ¥129,600），根因待定",
+      "steps": [
+        "36 个月 × 4 种子，逐日累加 DayRecord.revenue，与当月 monthRevenue 比",
+        "差额按月归堆，看是否随月份/营收波动"
+      ],
+      "expected": "日结单合计应等于当月月报营收（两张账口径一致）",
+      "actual": "根因已定：日结单营业额 = 堂食 + 打包净 + 零售净（state.ts:1406/1441/1448 两次 Math.round 折进去），月报营收只含堂食与分店（retail.ts:173 / pack.ts:88 只加现金）。差 ¥120/日 = ¥3,600/月，替身 36 月无袋装线故全是零售。不是算错，是一栏装三样、另一栏装两样。",
+      "verdict": "读数成立、根因已定。逐日恒等式与逐月等号两条断言现在真绿（四种子 144 月），摘 retail 记账即红",
+      "owner": "下一批（账本位 P1100 一起做）",
+      "evidence": {
+        "ref": "runs/play-p2-2026-12-14/03-验收.md §6.6"
+      }
+    },
+    {
+      "id": "P1101",
+      "severity": "S3",
+      "area": "替身覆盖面 / 账目对账",
+      "title": "替身 36 月内从不开袋装线与分店，两条记账源的断言拿不到红样",
+      "expect": "每个有记账的源都能被「摘掉记账」逼红，证明断言有判别力",
+      "actual": "四种子各 36 月，DayRecord.packNet 与 DayRecord.branchNet 恒为 0（替身不开袋装线、不开分店）；零售月月有 ¥3,585，摘项即红。六源里只有零售与回礼拿得到红样，打包/分店/比赛奖金/事件红包属未覆盖",
+      "verdict": "读数成立：断言本身对，是那两条产线在替身里没被走到。已把事实写进 ledger-recon.test.ts 注释",
+      "repro": "摘掉 src/sim/retail.ts 的 noteOffBook(state,\"retail\",t.net) → npx vitest run src/sim/ledger-recon.test.ts -t \"种子 1\" 应红；同样摘 src/sim/branches.ts 的 noteOffBook → 仍绿（无量）"
+    },
+    {
+      "id": "P1102",
+      "severity": "S3",
+      "area": "记账 / 月界归属",
+      "title": "月报合计与日结单合计每月恒差 ¥15.00（36 月零波动）",
+      "expect": "月报合计（营收+打包+零售）= Σ 日结单营业额，逐月逐分相等",
+      "actual": "每月恒差 +¥15.00（四种子同，合计 ¥540/36 月）。逐日恒等式成立、逐月各栏等号成立，所以这 ¥15 不是漏记，是月界那一天的归属差",
+      "verdict": "读数成立、来源未定。断言写成「差必须恒定」而不是写死 1500 分，避免对着数据编",
+      "repro": "npx vitest run src/sim/ledger-recon.test.ts --no-file-parallelism"
+    }
+  ],
+  "probes": [
+    {
+      "name": "同口径 A/B（涨价/扩建/雇人/袋装）",
+      "tool": "game/src/sim/.tmp_p2_exp.test.ts",
+      "result": "4 个分支 × 30 个月，读数见 P2-01/02/03"
+    },
+    {
+      "name": "雇人专项 A/B（排班/不排班）",
+      "tool": "game/src/sim/.tmp_p2_staff.test.ts",
+      "result": "营收逐位不变；工资 ¥152,400"
+    }
+  ],
+  "summary": "实玩两段共 15 天：价格不产生流失（S1，逐位读数）是模型层最大的洞；界面层这一段新增 9 条，其中 P2-08（打烊单无数据也渲染 ¥0，同屏本月营收 9927）是唯一一条 S1 口径 bug；其余 S2 集中在三类：点了没反应、两个口径对不上、钱数带三位小数。第三段（三块入口定点审计）纠正上一轮的「没有入口」误报：三块都在，问题是长滚动深处 + 解锁零提示（P2-16/17/18 新增，P2-09 补第二处小数证据）。",
+  "corrections": [
+    {
+      "about": "上一轮「常客/外卖/袋装线三块没有入口，可能还没实现」的结论——错，已撤回",
+      "truth": "三块都在：外卖=段位 9 解锁（data/unlocks.ts:132），袋装线=店铺页 packSec（无门槛），常客=HUD 计数 + 图鉴组。问题是「入口在长滚动深处、解锁无提示」，不是「没做」。已改写为 P2-16/P2-17/P2-18。",
+      "how_i_verified": "面板实读 + grep src/ui 的 isUnlocked 调用 + shop 页 innerText 全长 14642 字符里定位到第 10840 字符处的「手艺树」段"
+    },
+    {
+      "about": "P2-07（引导卡按钮点了不消失）在本树仍复现",
+      "truth": "day 16 屏上仍有 ['先关掉','不用教了','下一步']，且卡片浮在面板之上盖住店铺页设备段。副窗1 的 guide.css/guide 修复没有进 fork52 这条分支。",
+      "how_i_verified": "p2c-audit-hud.png + p2c-day015-shop-bottom.png（引导卡覆盖「设备」段）"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import {
   type CustomerPrefs,
   type LikeDim,
 } from "../data/customers";
+import { noteOffBook } from "./offbook";
 import { FLOW, GAS_PER_BOWL_YUAN } from "../data/balance";
 import { unlock } from "./collection";
 import { collectGift, maybePickRegular, recordVisit, regularSatisfactionBonus } from "./regulars";
@@ -808,6 +809,7 @@ function settle(state: GameState, c: QueueCustomer): void {
   const gift = Math.round(collectGift(state, c.archetypeId) * streetGiftMult(state));
   if (gift > 0) {
     state.cash += gift;
+  noteOffBook(state, "gift", gift);
     // 批 IB′（解 P658 的另一半）：`flow.lastGift` 是「待播的读点」，念它的人在
     // `main.ts` 的 `tickFeedback()`（每游戏分钟一次，念完清空）。同一分钟两位熟客都回礼时，
     // 后一位会盖掉前一位 —— 还没被念走时把两笔并成一条；并到 60 字就停（替身跑四种子时

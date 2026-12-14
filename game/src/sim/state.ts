@@ -361,6 +361,37 @@ export interface MonthRecord {
   profit: number;
   target: number;
   grade: "S" | "A" | "B" | "C" | "D";
+  // ── 拆账字段（批 P2 · 缺口 P1097 / P1098 / P1099）─────────────────────────
+  // 月报过去只有 revenue / rivalGift 两个进账口，而模拟里有六处会改现金却不进
+  // 月报（分店、打包、零售、比赛奖金、事件红包、顾客回礼），玩家拿计算器一按
+  // 就差几万。下面六个字段把这些**分开记**，不并进 `monthRevenue`
+  // （它同时被月目标/评级/四种子读，一并就改经济）。旧档没有这些字段 → 省 = 0。
+  /** 分店当日营收合计（已经含在 `revenue` 里，单列出来是为了对账与显示） */
+  branchRevenue?: number;
+  /** 当天打包/货架结算的净收入（改现金、不进 `monthRevenue`） */
+  packRevenue?: number;
+  /** 零售结算净收入 */
+  retailRevenue?: number;
+  /** 比赛奖金 */
+  contestPrize?: number;
+  /** 事件红包等一次性现金 */
+  eventCash?: number;
+  /** 顾客回礼实收（`sim/customer.ts:810` 那笔；`rivalGift` 记的是街坊食材抵扣，两者不同） */
+  giftReceived?: number;
+}
+
+/**
+ * 月内「账外」流水累加器（见 `sim/offbook.ts`）。
+ * 只用于记账，月末抄进 `MonthRecord` 后清零。
+ */
+export interface MonthOffBook {
+  branchRevenue: number;
+  branchNet: number;
+  pack: number;
+  retail: number;
+  contest: number;
+  event: number;
+  gift: number;
 }
 
 export interface YearRecord {
@@ -648,6 +679,11 @@ export interface GameState {
   totalCustomers: number;
   /** 本月营收 */
   monthRevenue: number;
+  /**
+   * 本月账外流水累加器（拆账 · P1097/P1098/P1099）。
+   * 缺省 = 全 0；老档读回没有这个字段，`noteOffBook` 会自己建。
+   */
+  offBook?: MonthOffBook;
   /** 本月已接待 / 本月流失 */
   monthServed: number;
   monthLost: number;

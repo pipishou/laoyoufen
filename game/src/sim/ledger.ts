@@ -5,6 +5,10 @@ import { branchMonthlyCost } from "./branches";
 import { pacifyGiftOf, rivalMonthTick } from "./rivals";
 import { BOWL } from "../data/anchors";
 import { UPKEEP_GRADE_STEP, UPKEEP_PER_TIER_YUAN } from "../data/balance";
+import { EMPTY_OFF_BOOK } from "./offbook";
+
+/** 账外流水保留到分（打包/零售/回礼是带小数的） */
+const round2 = (v: number): number => Math.round(v * 100) / 100;
 
 /**
  * 设备维护：每台每档每月 ¥90 × (1 + 0.12 × 段位)。
@@ -51,6 +55,8 @@ function shiftGrade(g: YearRecord["rating"], up: boolean): YearRecord["rating"] 
  */
 export function closeMonth(state: GameState): number {
   const before = state.cash;
+  // 拆账（P1097/P1098/P1099）：本月的账外流水；抄进月报后清零。
+  const ob = state.offBook ?? EMPTY_OFF_BOOK;
   const revenue = state.monthRevenue;
   const target = state.monthTarget;
   const avgSat = state.monthSatCount > 0 ? state.monthSatSum / state.monthSatCount : 0;
@@ -92,6 +98,14 @@ export function closeMonth(state: GameState): number {
     profit,
     target: Math.round(target),
     grade: gradeByRatio(revenue / Math.max(1, target)),
+    // 拆账（P1097/P1098/P1099）：月内流水在这一刻抄进月报，然后清零。
+    branchRevenue: Math.round(ob.branchRevenue),
+    packRevenue: round2(ob.pack),
+    retailRevenue: round2(ob.retail),
+    contestPrize: Math.round(ob.contest),
+    eventCash: round2(ob.event),
+    // 回礼实收 = 顾客那笔（customer.ts:811）+ 街坊食材抵扣（本函数 :76 那笔现金）
+    giftReceived: round2(ob.gift + giftYuan),
   };
   state.months.push(record);
   /**
@@ -112,6 +126,8 @@ export function closeMonth(state: GameState): number {
   state.monthWages = 0;
   state.monthSatSum = 0;
   state.monthSatCount = 0;
+  // 账外流水每月重开一本（不清的话会跨月累计，月报就串了）
+  state.offBook = { ...EMPTY_OFF_BOOK };
 
   if ((state.month + 1) % 12 === 0) closeYear(state);
   return state.cash - before;

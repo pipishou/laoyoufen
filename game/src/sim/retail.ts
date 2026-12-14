@@ -11,6 +11,7 @@ import {
   type RetailDef,
   type RetailId,
 } from "../data/retail";
+import { noteOffBook } from "./offbook";
 import type { GameState } from "./state";
 
 /**
@@ -170,6 +171,7 @@ export function settleRetail(state: GameState): { units: number; net: number } {
   const t = retailTotals(state);
   if (t.units <= 0) return { units: 0, net: 0 };
   state.cash += t.net;
+  noteOffBook(state, "retail", t.net);
   state.tally.retailSold = (state.tally.retailSold ?? 0) + t.units;
   const r = retailOf(state);
   for (const line of retailLines(state)) {
