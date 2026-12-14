@@ -41,7 +41,7 @@
     "c_ui_uses_return": "C25 让界面自己拼金额（`-(rep.rent)`）⇒ 本项与 p_status_sentence 必红（证据 `D:/项目/REA/REA/重构/老友粉店/game/data/evidence/mb32-2026-12-13/ablate-ui.json`）",
     "e_old_save_no_money": "resumeSettle 里「标记 < 0 ⇒ 直接 return null」排在 closeMonth 之前（老档一分钱不动）",
     "p_boot": "进店后停在 prep（时钟不动，方便摆日子）",
-    "z_tree_assert": "期望来源 git · 期望 main · 实到 main/f4b99279 · 本树 HEAD f4b99279",
+    "z_tree_assert": "期望来源 git · 期望 main · 实到 main/292dc642 · 本树 HEAD 292dc642",
     "p_day30_settles": "第 30 天打烊 → 月 1 / 日 1 / 标记 30 / 月账 1 条",
     "p_cash_delta_exact": "净额 -460000 分 · 月报各项和 -460000 分（回礼 0 − 房租 460000 − 分店 0 − 维护 0 + 年奖 0）· 栈归因 0 分（生产包压名失效）· 其余写入 11950 分（上限 20000）· 总差 -448050 分；成就 0→0",
     "p_dom_same_cash": "顶栏「¥1,520」/ 打烊单「¥1,520」（B01 同型：读屏的人只该看到一个数）",
@@ -56,7 +56,7 @@
     "p_reload_marker_kept": "标记 1080 往返保住；存档版本 38",
     "p_old_first_load_frozen": "v37 老档 → 现金 1200000 分（应 1200000）、月账 0、提示 None、标记落 180、版本 38",
     "p_notice_resume": "落后档（第 3 月第 9 天、标记 0）→ 补结 -460000 分、提示 through=60、现金 1540000 分、条子可见=True",
-    "p_notice_ack_resumes": "门已开（phase=open）但提示挂着时钟不走（分钟 0 → 0）；点「知道了」后提示清空、分钟走到 19｜按钮 cls=pill live disabled=True 共1个 [pill live]｜dayReport=0 点迹=None",
+    "p_notice_ack_resumes": "门已开（phase=open）但提示挂着时钟不走（分钟 0 → 0）；点「知道了」后提示清空、分钟走到 18｜按钮 cls=pill live disabled=True 共1个 [pill live]｜dayReport=0 点迹=None",
     "p_no_pageerror": "pageerror 0 条"
   }
 }

@@ -30,11 +30,11 @@
     "e6_no_pageerror": true
   },
   "detail": {
-    "z_tree_assert": "b24324ff",
+    "z_tree_assert": "292dc642",
     "e1_single_shop": "phase=prep setup屏还在=False 分店数=0",
     "e1_cash_once": "现金 30000 → 15000（差 -15000，应 -15000；点前 30000）",
     "e1_phase_stable": "开张后 phase=prep（应 prep，不许跳到 open/closing）",
-    "e1_block_feedback": "阻断提示 4 条 / 实际阻断 4 次；toast 事件共 5（其中成功 1、其它系统事件 0）；节点 3（栈上限 3）；内容=秀灵老友粉铺 开张了，先调好一碗粉的味道 | 店已经开了 | 店已经开了 | 店已经开了 | 店已经开了",
+    "e1_block_feedback": "阻断提示 4 条 / 实际阻断 4 次；toast 事件共 5（其中成功 1、其它系统事件 0）；节点 3（栈上限 3）；内容=共和老友粉铺 开张了，先调好一碗粉的味道 | 店已经开了 | 店已经开了 | 店已经开了 | 店已经开了",
     "e1_open_toast_once": "「开张了」提示 1 条（五连点只许一次）",
     "e1_no_pageerror": "pageerror/console.error 0 条 []",
     "e2_no_dup_card": "连点 20 次后同时挂着 1 张 .guide（应 ≤1）；guide 新增事件 0",
@@ -43,12 +43,12 @@
     "e3_phase_monotonic": "phase 序列 ['open', 'open', 'open', 'open', 'open', 'open']",
     "e3_day_monotonic": "day 序列 [1, 1, 1, 1, 1, 1]（单调不减）",
     "e3_settled_monotonic": "settledThroughDay 序列 [0, 0, 0, 0, 0, 0]",
-    "e3_no_double_charge": "同一天内现金下降（疑似重复扣）无；同天上涨（营业收入，正常）[{'i': 0, 'before': 30000, 'after': 30003.9}, {'i': 2, 'before': 30003.9, 'after': 30007.8}]",
+    "e3_no_double_charge": "同一天内现金下降（疑似重复扣）无；同天上涨（营业收入，正常）[{'i': 1, 'before': 30000, 'after': 30003.66}]",
     "e3_no_pageerror": "pageerror/console.error 0 条 []",
     "e4_back_to_setup": "清档后 phase=setup 选铺面在=True；清后剩余的键 0 个",
-    "e4_new_game_not_old_bytes": "清后剩 0 键；save 长度 5243 B → 5235 B；旧串与新串相同=False（应为 False）",
+    "e4_new_game_not_old_bytes": "清后剩 0 键；save 长度 5242 B → 5234 B；旧串与新串相同=False（应为 False）",
     "e4_no_pageerror": "pageerror/console.error 0 条 []",
-    "e5_bad_save_observed": "坏档 5247 B → 重开后 save=5233 B、回选铺面=True；提示词 全无；bad 备份键 无；落在「未修（无提示/无备份）」侧",
+    "e5_bad_save_observed": "坏档 5249 B → 重开后 save=5233 B、回选铺面=True；提示词 全无；bad 备份键 无；落在「未修（无提示/无备份）」侧",
     "e5_flip_watch": "提示=False 备份=False → 「未修（无提示/无备份）」（P1103 修好后这一项从「未修」翻到「已修」，不是变红）",
     "e5_no_pageerror": "pageerror/console.error 0 条 []",
     "e6_tabs_hit_576x432": "七枚：缺 无 / 被盖 无 / 出框 无 / 没画 无 / 真点 True；最窄一枚 62x44 命中=['on', 'BUTTON', 'BUTTON']",
@@ -63,6 +63,6 @@
     "576x432 页签先被引导卡盖住，已点「先关掉」才量得到",
     "576x432 几何：视口 576x432 / 模态 rect={'x': 0, 'y': 0, 'width': 576, 'height': 432} / 模态 scrollTop=0 scrollH=768 / 页签条 rect={'x': 56, 'y': 80, 'width': 438, 'height': 47} / 文档高=432",
     "667x375 几何：视口 667x375 / 模态 rect={'x': 83, 'y': 0, 'width': 500, 'height': 375} / 模态 scrollTop=0 scrollH=768 / 页签条 rect={'x': 134, 'y': 74, 'width': 372, 'height': 46} / 文档高=375",
-    "393x844 几何：视口 393x844 / 模态 rect={'x': 0, 'y': 0, 'width': 393, 'height': 844} / 模态 scrollTop=0 scrollH=1237 / 页签条 rect={'x': 35, 'y': 289, 'width': 297, 'height': 47} / 文档高=844"
+    "393x844 几何：视口 393x844 / 模态 rect={'x': 0, 'y': 0, 'width': 393, 'height': 844} / 模态 scrollTop=0 scrollH=1237 / 页签条 rect={'x': 35, 'y': 228, 'width': 297, 'height': 47} / 文档高=844"
   ]
 }

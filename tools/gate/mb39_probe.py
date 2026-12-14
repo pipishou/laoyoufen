@@ -191,7 +191,7 @@ def e1_double_open(pg, errs):
            " | ".join(watch["toastEvents"])[:140]))
     ok("e1_open_toast_once", len(open_toasts) == 1,
        "「开张了」提示 %d 条（五连点只许一次）" % len(open_toasts))
-    ok("e1_no_pageerror", not errs, "pageerror/console.error %d 条 %s" % (len(errs), errs[:2]))
+    ok("e1_no_pageerror", not errs.bad(), "pageerror/console.error %d 条 %s" % (len(errs.bad()), errs.bad()[:2]))
     return after
 
 
@@ -252,7 +252,7 @@ def e2_guide_double(pg, errs):
        "pill=%s prefs=%s tab=%s 点后账本模态开=%s；引导卡先前是否要关=%s；读数=%s" % (
            alive.get("pill"), alive.get("prefs"), alive.get("tab"), tab_ok, guide_was_up,
            tab_probe or "未点"))
-    ok("e2_no_pageerror", not errs, "pageerror/console.error %d 条 %s" % (len(errs), errs[:2]))
+    ok("e2_no_pageerror", not errs.bad(), "pageerror/console.error %d 条 %s" % (len(errs.bad()), errs.bad()[:2]))
     shot(pg, "e2-after-guide-x20")
 
 
@@ -317,7 +317,7 @@ def e3_reload_twice(pg, errs):
        "settledThroughDay 序列 %s" % settled)
     ok("e3_no_double_charge", same_day_cash_ok,
        "同一天内现金下降（疑似重复扣）%s；同天上涨（营业收入，正常）%s" % (bad or "无", rises or "无"))
-    ok("e3_no_pageerror", not errs, "pageerror/console.error %d 条 %s" % (len(errs), errs[:2]))
+    ok("e3_no_pageerror", not errs.bad(), "pageerror/console.error %d 条 %s" % (len(errs.bad()), errs.bad()[:2]))
 
 
 # ---------- E4 清档 ----------
@@ -342,7 +342,7 @@ def e4_clear_storage(pg, errs):
        after_clear == 0 and len(after_save) > 0 and after_save != before_save,
        "清后剩 %d 键；save 长度 %s B → %s B；旧串与新串相同=%s（应为 False）" % (
            after_clear, len(before_save), len(after_save), after_save == before_save))
-    ok("e4_no_pageerror", not errs, "pageerror/console.error %d 条 %s" % (len(errs), errs[:2]))
+    ok("e4_no_pageerror", not errs.bad(), "pageerror/console.error %d 条 %s" % (len(errs.bad()), errs.bad()[:2]))
     return after
 
 
@@ -378,7 +378,7 @@ def e5_bad_save(pg, errs):
     ok("e5_flip_watch", has_hint == has_bad,
        "提示=%s 备份=%s → 「%s」（P1103 修好后这一项从「未修」翻到「已修」，不是变红）" % (
            has_hint, has_bad, side))
-    ok("e5_no_pageerror", not errs, "pageerror/console.error %d 条 %s" % (len(errs), errs[:2]))
+    ok("e5_no_pageerror", not errs.bad(), "pageerror/console.error %d 条 %s" % (len(errs.bad()), errs.bad()[:2]))
 
 
 # ---------- E6 窄屏两档 ----------
@@ -469,13 +469,39 @@ def e6_narrow(pg, errs, vp, tag):
        "documentElement.scrollWidth - innerWidth = %s px（%dx%d）" % (overflow, vp[0], vp[1]))
 
 
+# ---------- 错误日志（滤掉无后端环境下的 /laoyou-api/ 404） ----------
+
+class ErrLog(list):
+    """console/pageerror 收集器：把「/laoyou-api/ 4xx 引起的资源加载失败」当环境噪声。"""
+
+    def __init__(self):
+        list.__init__(self)
+        self.api_4xx = []
+
+    def note_response(self, resp):
+        try:
+            if resp.status >= 400 and "/laoyou-api/" in resp.url:
+                self.api_4xx.append("%d %s" % (resp.status, resp.url))
+        except Exception:
+            pass
+
+    def bad(self):
+        out = []
+        for e in self:
+            if e.startswith("console.error: Failed to load resource") and self.api_4xx:
+                continue
+            out.append(e)
+        return out
+
+
 # ---------- 主流程 ----------
 
 def fresh(browser, url, viewport=(393, 844), mobile=True):
     ctx = browser.new_context(viewport={"width": viewport[0], "height": viewport[1]},
                               device_scale_factor=2, has_touch=mobile, is_mobile=mobile)
     pg = ctx.new_page()
-    errs = []
+    errs = ErrLog()
+    pg.on("response", errs.note_response)
     pg.on("pageerror", lambda e: errs.append("pageerror: %s" % e))
     pg.on("console", lambda m: errs.append("console.error: %s" % m.text) if m.type == "error" else None)
     boot(pg, url)
@@ -534,7 +560,7 @@ def main():
             e6_narrow(pg, errs, (576, 432), "576x432")
             e6_narrow(pg, errs, (667, 375), "667x375")
             e6_narrow(pg, errs, (393, 844), "393x844")
-            ok("e6_no_pageerror", not errs, "pageerror/console.error %d 条 %s" % (len(errs), errs[:2]))
+            ok("e6_no_pageerror", not errs.bad(), "pageerror/console.error %d 条 %s" % (len(errs.bad()), errs.bad()[:2]))
             ctx.close()
 
         b.close()
