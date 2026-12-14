@@ -25,6 +25,11 @@
      正常跑时这一项写「见回执：消融实测 312.5×208.9、命中 div.gbody」
   D 无 pageerror（1）
 
+**判据·7（docs/23 §六）**：B 组每一条都带 `judged_at` 证据 —— 视口 + 屏 + 判前是否把 `.guide`
+滚进视口 + 读回的 `scrollTop / scrollHeight / clientHeight`（含真正可滚的容器是哪一层）。
+命中类判据的输出行末带 `@1280x800 landscape scroll=0` 形状的后缀；`probe.json` 落 `judged_at`。
+**判据语义与本批之前一字不差**，本次只补证据字段（M1：改后仍 13/13）。
+
 跑法（必须 dev 服务器）：
   python -X utf8 tools/gate/p1075_probe.py --url http://localhost:4249/
   # 消融（证明判别力；跑完必须还原）：
@@ -58,6 +63,7 @@ EVID.mkdir(parents=True, exist_ok=True)
 ROWS = []
 PAGE_ERRORS = []
 RUNTIME = {}
+JUDGED_AT = []
 # 收起前必须是「真卡片」：设计 300 宽 × 最小 0.5625 缩放 = 168.8（576×432 档实测）
 MIN_CARD_W = 120.0
 
@@ -68,6 +74,35 @@ SNAP = r"""
     const b = el.getBoundingClientRect();
     return { x: +b.x.toFixed(1), y: +b.y.toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1) };
   };
+  const tagOf = (n) => {
+    if (!n || n.nodeType !== 1) return "?";
+    const cls = typeof n.className === "string" ? n.className.trim().split(/\s+/).filter(Boolean).join(".") : "";
+    return n.tagName.toLowerCase() + (cls ? "." + cls : "") + (n.id ? "#" + n.id : "");
+  };
+  const boxOf = (n) => (n ? {
+    sel: tagOf(n),
+    scrollTop: Math.round(n.scrollTop || 0),
+    scrollHeight: Math.round(n.scrollHeight || 0),
+    clientHeight: Math.round(n.clientHeight || 0),
+    scrollable: (n.scrollHeight || 0) > (n.clientHeight || 0) + 1,
+  } : null);
+
+  // 判据·7：判之前先把目标滚进视口（已可见时 scrollIntoView(nearest) 是空操作）
+  let scrolledIntoView = false;
+  const g0 = document.querySelector(".guide");
+  if (g0) {
+    try { g0.scrollIntoView({ block: "nearest", inline: "nearest" }); scrolledIntoView = true; } catch (e) {}
+  }
+  const boxes = [];
+  const push = (n) => { const s = boxOf(n); if (s) boxes.push(s); };
+  push(document.scrollingElement || document.documentElement);
+  push(document.body);
+  const mb = document.querySelector(".modalbody");
+  if (mb) push(mb);
+  let anc = g0 ? g0.parentElement : null;
+  let guard = 0;
+  while (anc && guard < 12) { if ((anc.scrollHeight || 0) > (anc.clientHeight || 0) + 1) push(anc); anc = anc.parentElement; guard++; }
+
   const g = document.querySelector(".guide");
   const cs = g ? getComputedStyle(g) : null;
   const b = g ? g.getBoundingClientRect() : null;
@@ -84,6 +119,7 @@ SNAP = r"""
   return {
     vw: innerWidth, vh: innerHeight,
     stage: document.documentElement.getAttribute("data-stage"),
+    scroll: { scrolledIntoView: scrolledIntoView, boxes: boxes },
     rect: r(g),
     hidden: g ? g.hidden : null,
     hasHiddenAttr: g ? g.hasAttribute("hidden") : null,
@@ -101,6 +137,28 @@ def check(name, ok, detail=""):
     ROWS.append({"name": name, "ok": bool(ok), "detail": detail})
     print(("  OK  " if ok else "  RED ") + name + (" · " + detail if detail else ""))
     return bool(ok)
+
+
+def judged_at_of(w, h, m):
+    """判据·7：这一条判据「判在哪」—— 视口 + 屏 + 滚动位置 + 判前是否滚进视口。"""
+    boxes = ((m or {}).get("scroll") or {}).get("boxes") or []
+    scrollers = [x for x in boxes if x.get("scrollable")]
+    primary = scrollers[0] if scrollers else None
+    return {
+        "viewport": "%dx%d" % (w, h),
+        "stage": (m or {}).get("stage"),
+        "scrolled_into_view_before_judging": bool(((m or {}).get("scroll") or {}).get("scrolledIntoView")),
+        "container": primary["sel"] if primary else "无（内容不超出视口，判在顶部）",
+        "scrollTop": primary["scrollTop"] if primary else 0,
+        "scrollHeight": primary["scrollHeight"] if primary else (m or {}).get("vh"),
+        "clientHeight": primary["clientHeight"] if primary else (m or {}).get("vh"),
+        "boxes": boxes,
+    }
+
+
+def at_suffix(j):
+    """输出行末的后缀形状：`@1280x800 landscape scroll=0`。"""
+    return "@%s %s scroll=%s" % (j["viewport"], j["stage"], j["scrollTop"])
 
 
 def read(rel):
@@ -154,12 +212,17 @@ def run_viewport(b, w, h, ablated):
     pg.wait_for_timeout(500)
     before = measure(pg)
     RUNTIME["%dx%d.before" % (w, h)] = before
+    ja_before = judged_at_of(w, h, before)
+    RUNTIME["%dx%d.judged_at" % (w, h)] = ja_before
+    JUDGED_AT.append(ja_before)
+    at = at_suffix(ja_before)
+    br = before["rect"] or {"x": 0, "y": 0, "w": 0, "h": 0}
     pg.screenshot(path=str(EVID / ("before-%dx%d.png" % (w, h))))
 
     check("b1_%dx%d_card_is_real_before" % (w, h),
           bool(before["rect"]) and before["rect"]["w"] >= MIN_CARD_W and before["hidden"] is False,
-          "收起前 rect %s hidden=%s display=%s（正当可见，不是白测）"
-          % (before["rect"], before["hidden"], before["display"]))
+          "收起前 rect %s hidden=%s display=%s｜y=%.1f h=%.1f vh=%d（正当可见，不是白测）%s"
+          % (before["rect"], before["hidden"], before["display"], br["y"], br["h"], before["vh"], at))
 
     pg.evaluate(
         "() => { const d = document.querySelector(\"[data-guide='dismiss']\")"
@@ -173,14 +236,16 @@ def run_viewport(b, w, h, ablated):
     rect = after["rect"] or {"w": 999, "h": 999}
     check("b2_%dx%d_collapsed_box" % (w, h),
           rect["w"] < 1 and rect["h"] < 1,
-          "收起后 rect %s（要求 w<1 && h<1；313×209 就是这个盒子没归零）" % (after["rect"],))
+          "收起后 rect %s（要求 w<1 && h<1；313×209 就是这个盒子没归零）%s" % (after["rect"], at))
     check("b3_%dx%d_hidden_and_display_none" % (w, h),
           after["hidden"] is True and after["display"] == "none",
           "收起后 hidden=%s display=%s（属性 + 计算样式两层都要对）"
-          % (after["hidden"], after["display"]))
+          % (after["hidden"], after["display"]) + " " + at)
     check("b4_%dx%d_hit_not_in_guide" % (w, h),
           after["hitInGuide"] is False,
-          "原中心 %s 命中：%s" % (after["center"], after["hit"] or "—"))
+          "原中心 %s 命中：%s｜y=%.1f h=%.1f vh=%d %s"
+          % (after["center"], after["hit"] or "—",
+             (after["center"]["y"] if after["center"] else -1), rect["h"], after["vh"], at))
     ctx.close()
     return after
 
@@ -207,12 +272,18 @@ def part_d():
 
 
 def main():
-    global URL
+    global URL, EVID
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=URL)
     ap.add_argument("--ablated", action="store_true", help="手动消融后跑：断言必须红")
+    ap.add_argument("--evid", default="",
+                    help="证据目录（默认 game/data/evidence/p1075-2026-12-14/p1075_probe）。"
+                         "本批 MB43′ 复跑时用它指到 mb43 的证据目录，免得弄脏已合并的证据文件")
     args = ap.parse_args()
     URL = args.url
+    if args.evid:
+        EVID = Path(args.evid) if os.path.isabs(args.evid) else (ROOT / args.evid)
+        EVID.mkdir(parents=True, exist_ok=True)
 
     print("URL", URL, "| ablated =", args.ablated)
     if not needs_dev_server():
@@ -231,7 +302,9 @@ def main():
 
     ok_all = all(r["ok"] for r in ROWS)
     payload = {"url": URL, "ablated": args.ablated, "ok": ok_all, "rows": ROWS,
-               "runtime": RUNTIME, "pageErrors": PAGE_ERRORS, "minCardW": MIN_CARD_W}
+               "runtime": RUNTIME, "pageErrors": PAGE_ERRORS, "minCardW": MIN_CARD_W,
+               "judged_at": JUDGED_AT,
+               "judged_at_rule": "判据·7（docs/23 §六）：视口 + 屏 + 判前是否滚进视口 + scrollTop/scrollHeight/clientHeight"}
     (EVID / "probe.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     passed = sum(1 for r in ROWS if r["ok"])
     print("\n%d/%d true%s" % (passed, len(ROWS), "" if ok_all else "  —— 有红"))

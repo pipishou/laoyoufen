@@ -99,8 +99,12 @@ def enter_beat(pg):
         " || document.querySelector('.gbtn.ghost'); if (d) d.click(); }"
     )
     pg.wait_for_timeout(300)
-    # 入口键点**左端**：新手引导卡收起来之后仍占着 313×209 的命中区（`hidden` 没让它退出
-    # 布局，是引导卡自己的老毛病，本批记 P1075，不动 guide.css），卡片只压住入口键的中段。
+    # 入口键点**左端**：这是历史遗留的保守按法，不是缺陷绕行。
+    # 批 P1075（2026-12-14）实测更正：`313×209` 是引导卡**正当可见时**自己的盒子
+    # （设计 300×200 × scale 1.0417）；点「先关掉」之后 `.guide` 立刻 `0×0 / hidden=true /
+    # display:none`、`elementFromPoint` 落 body，**不再占命中区**（药是 `guide.css:31` 的
+    # `.guide[hidden][hidden]{display:none}`，当时没有守卫）。现在由 `tools/gate/p1075_probe.py`
+    # 钉住那行；本探针保留「点左端」只是为了让读数与历史批次可比，不代表卡片还在挡。
     # 左端是玩家本来就能按到的那一段 —— 探针按玩家能按的地方按，不按只能程序按的地方按。
     pg.click("[data-beat-open]", position={"x": 24, "y": 20})
     pg.wait_for_selector('[data-beat]', state="visible", timeout=8000)
