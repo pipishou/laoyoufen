@@ -1,9 +1,17 @@
 import { investSlotsWords, investViews, investWords } from "../../sim/invest";
 import type { GameState, MonthRecord } from "../../sim/state";
+import { OFF_BOOK_KEYS } from "../../sim/offbook";
+import type { OffBookKey } from "../../sim/offbook";
 import { icon } from "../icons";
 import { escAttr, money } from "./shared";
 import { dayIndex, dayParts } from "../../sim/calendar";
 import { eventLogDropped, eventLogDroppedSpan, eventLogDroppedUnknown } from "../../sim/events";
+
+// 批 MB45′（解 P1130）：清单的**真源**搬到了 `sim/offbook.ts`，这里只是 re-export，
+// 保证 `mb38/mb40/mb42.test.ts` 与 `tools/gate/*_probe.py` 的 import 路径一处不改。
+// 屏幕上要用到的东西（文案标签、行对象、取整口径提示）仍留在界面层。
+export { MONTH_SPLIT_KEYS, OFF_BOOK_KEYS, checkRowsBinding } from "../../sim/offbook";
+export type { OffBookKey } from "../../sim/offbook";
 // 批 BV′（解 P518）：从 ui/panels.ts 拆出来的页签模块。
 
 // 账本页（月度 / 年度结算 + 门路台账）。
@@ -123,32 +131,13 @@ export interface MonthSplitRow {
 }
 
 /**
- * 账外五笔的**唯一清单**（批 MB42′ / 解 P1119）。
+ * 账外五笔的清单**不在这个文件里** —— 真源是 `game/src/sim/offbook.ts` 的 `OFF_BOOK_KEYS`
+ * （批 MB45′ / 解 P1130；上面几行是 re-export）。为什么搬家：这份清单同时被模拟层
+ * （`noteOffBook` 的七格、`closeMonth` 写的六个 `MonthRecord` 字段）与界面层（月报五行）使用，
+ * 住在 `ui/` 里的话，将来加一笔账外收入，改模拟的人不会想到来翻界面目录。
  *
- * 为什么要有这个常量：这张表原来是一串手写字面量，将来加一笔账外收入（例如「外卖小费」）
- * 忘了进表，月报会**全绿但静默少算** —— 没有任何东西会红。现在表由这份清单派生，
- * 单测与探针各自盯着「清单 ↔ 表 ↔ DOM」三处一致。
- *
- * ⚠️ 加新账外字段时要**三处一起改**：`MonthRecord`（`sim/state.ts`）、这里的 `OFF_BOOK_KEYS`、
- * 以及 `MONTH_SPLIT_KEYS`（若它同时进 `revenue` 就只进后者）。漏写会被
- * `game/tools/mb42.test.ts` 的 `no_unknown_number_field_on_record` 逮住 —— 那条用白名单
- * 反查真月结记录上出现的每一个数字字段。
+ * 界面层只留「屏幕上要用的东西」：文案标签、行对象、取整口径提示。
  */
-export const OFF_BOOK_KEYS = [
-  "retailRevenue",
-  "packRevenue",
-  "contestPrize",
-  "eventCash",
-  "giftReceived",
-] as const satisfies readonly (keyof MonthRecord)[];
-
-export type OffBookKey = (typeof OFF_BOOK_KEYS)[number];
-
-/** 月报的六个「拆账字段」：`branchRevenue` 已含在 `revenue` 里，其余五笔在 `revenue` 之外 */
-export const MONTH_SPLIT_KEYS = [
-  "branchRevenue",
-  ...OFF_BOOK_KEYS,
-] as const satisfies readonly (keyof MonthRecord)[];
 
 /** 每笔的人话标签；`Record<OffBookKey, string>` 保证加 key 时**编译期**就要求补文案 */
 const OFF_BOOK_LABELS: Record<OffBookKey, string> = {
@@ -163,21 +152,6 @@ const OFF_BOOK_LABELS: Record<OffBookKey, string> = {
 export const MONTH_OFF_BOOK_ROWS: { key: OffBookKey; label: string }[] = OFF_BOOK_KEYS.map(
   (key) => ({ key, label: OFF_BOOK_LABELS[key] }),
 );
-
-/**
- * 表与清单的双向核对（纯函数）。返回 missing/extra/dup 三张单子，
- * 全空才算绑定成立 —— 单测的判别力自证（`new_key_without_row_fails`）也用它。
- */
-export function checkRowsBinding(
-  rows: readonly { key: string }[],
-  keys: readonly string[],
-): { ok: boolean; missing: string[]; extra: string[]; dup: string[] } {
-  const inRows = rows.map((r) => r.key);
-  const missing = keys.filter((k) => !inRows.includes(k));
-  const extra = inRows.filter((k) => !keys.includes(k));
-  const dup = inRows.filter((k, i) => inRows.indexOf(k) !== i);
-  return { ok: missing.length === 0 && extra.length === 0 && dup.length === 0, missing, extra, dup };
-}
 
 /** 有限数才算数；`undefined` / `NaN` / `Infinity` 一律 null（老档就是这一类） */
 function amountOf(v: unknown): number | null {
@@ -219,6 +193,34 @@ export function monthGrandTotalOf(m: MonthRecord): number | null {
   const rev = amountOf(m.revenue);
   const off = monthOffBookSum(m);
   return rev === null || off === null ? null : rev + off;
+}
+
+// ─────────────────── 批 MB45′（解 P1129）：取整口径 —— 只在真会差钱时才说一句 ───────────────────
+const CN_DIGITS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"] as const;
+
+/** 清单长度 → 中文数字：屏上「账外五笔」这句由清单派生，不再手写死一个「五」 */
+export function offBookCountWord(n: number): string {
+  return CN_DIGITS[n] ?? String(n);
+}
+
+/**
+ * 逐行取整相加 与 账外合计取整 差多少 —— 不差就返回 `null`（屏上**一个字符都不多**）。
+ *
+ * 为什么需要：`money()` 是「按元四舍五入」（`ui/panels/shared.ts:38`），而合计用的是**未取整原值**
+ * （`monthGrandTotalOf`）。五行各带 `.5` 时，玩家把屏上五个数一加，与屏上「账外五笔」那一格
+ * 会差 1 元 —— 本作不改印钱格式（改了帧差三屏基准全废），只在这种情况后面补一句人话。
+ *
+ * 口径（A 案，批 MB45′ 定）：**合计仍按未取整原值求和**，只在会差 1 元时追加说明；
+ * 差值是**真算出来的**，不是写死 1。
+ */
+export function monthRoundNote(m: MonthRecord): string | null {
+  const rows = monthOffBookRows(m);
+  const off = monthOffBookSum(m);
+  if (off === null || rows.some((r) => r.yuan === null)) return null;
+  const byRow = rows.reduce((a, r) => a + Math.round(r.yuan as number), 0);
+  const diff = byRow - Math.round(off);
+  if (diff === 0) return null;
+  return `合计按未取整累加，与逐行相加差 ¥${Math.abs(diff).toLocaleString("zh-CN")}`;
 }
 
 /** 金额或「—」（null 不画成 ¥0） */
@@ -396,8 +398,11 @@ function monthSplitHtml(m: MonthRecord): string {
   const cells = rows
     .map((r) => `<span class="lsi" data-off="${r.key}">${r.label} ${yuanOrDash(r.yuan)}</span>`)
     .join(" · ");
+  // 批 MB45′（解 P1129）：整数局面下 note === null ⇒ 这一段与上一批**逐字节相同**（帧差不重存）。
+  const note = monthRoundNote(m);
+  const noteHtml = note ? ` · <span class="lmeta-sub" data-month-round>${note}</span>` : "";
   return `<div class="lmeta" data-month-split>${cells}</div>
-          <div class="lmeta" data-month-total>合计 ${yuanOrDash(total)}（营收 ${yuanOrDash(amountOf(m.revenue))} + 账外五笔 ${yuanOrDash(off)}）· 其中分店 ${yuanOrDash(branch)}</div>`;
+          <div class="lmeta" data-month-total>合计 ${yuanOrDash(total)}（营收 ${yuanOrDash(amountOf(m.revenue))} + 账外${offBookCountWord(OFF_BOOK_KEYS.length)}笔 ${yuanOrDash(off)}）· 其中分店 ${yuanOrDash(branch)}${noteHtml}</div>`;
 }
 
 
