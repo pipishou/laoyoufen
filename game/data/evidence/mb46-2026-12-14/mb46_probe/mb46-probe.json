@@ -1,0 +1,684 @@
+{
+ "url": "http://localhost:4249/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "m1a_guide_rect_read",
+   "ok": true,
+   "detail": "rect {'x': 417.6, 'y': 72.6, 'w': 351.57, 'h': 209.73, 'right': 769.2, 'bottom': 282.4} display=flex hidden=False visibility=visible z=72 pe=auto checkVisibility=True"
+  },
+  {
+   "name": "m1a_overlap_area",
+   "ok": true,
+   "detail": "与三颗按钮交叠面积 [0, 0, 0] px²（>0 才算「卡压在按钮上」）"
+  },
+  {
+   "name": "m1a_hit_chain_depth",
+   "ok": true,
+   "detail": "hitChain 深度 [6, 6, 6] · 命中 ['BUTTON.fzbtn', 'BUTTON.fzbtn', 'BUTTON.fzbtn']"
+  },
+  {
+   "name": "m1c_visible_explains_blocking",
+   "ok": true,
+   "detail": "卡可见 ⇒ 交叠者要么命中卡、要么 pointer-events:none；本跑 一致"
+  },
+  {
+   "name": "m1d_card_is_hit_testable",
+   "ok": true,
+   "detail": "卡中心命中 DIV.gbody（命中在 .guide 子树里 ⇒ 卡不是幽灵层；它不挡按钮只因为与按钮交叠 0 px²）"
+  },
+  {
+   "name": "m1b_hit_self_after_collapse",
+   "ok": true,
+   "detail": "收起后 hitSelf [True, True, True] · 命中 ['BUTTON.fzbtn', 'BUTTON.fzbtn', 'BUTTON.fzbtn'] · 卡 visible=False rect={'x': 0, 'y': 0, 'w': 0, 'h': 0, 'right': 0, 'bottom': 0}"
+  },
+  {
+   "name": "m2_i_guide_restore_exclusive_stateB",
+   "ok": true,
+   "detail": "收起态：guide.visible=False restore.visible=True（必须 false/true）"
+  },
+  {
+   "name": "m2_i_guide_restore_exclusive_stateA",
+   "ok": true,
+   "detail": "展开态：guide.visible=True restore.visible=False（必须 true/false）"
+  },
+  {
+   "name": "m2_i_guide_restore_exclusive_stateC",
+   "ok": true,
+   "detail": "done 态：guide.visible=False restore.visible=False（必须双 false）"
+  },
+  {
+   "name": "m3_hit_container_criterion",
+   "ok": true,
+   "detail": "576×432 卡原位（249,120，卡 108.2×195.9）收起后命中 ['CANVAS', 'DIV#game', 'DIV#stage'] ⇒ 正常｜口径句：CANVAS/BODY 或 closest('.stage,.pane') 非空算「空白内容区」，BUTTON/A/INPUT 仍必须红"
+  },
+  {
+   "name": "e_no_pageerror",
+   "ok": true,
+   "detail": "0 条"
+  }
+ ],
+ "runtime": {
+  "1440x900.guide_visible": {
+   "vw": 1440,
+   "vh": 900,
+   "scale": 1.1719,
+   "guide": {
+    "present": true,
+    "visible": true,
+    "hidden": false,
+    "display": "flex",
+    "visibility": "visible",
+    "zIndex": "72",
+    "pointerEvents": "auto",
+    "opacity": "1",
+    "rect": {
+     "x": 417.6,
+     "y": 72.6,
+     "w": 351.57,
+     "h": 209.73,
+     "right": 769.2,
+     "bottom": 282.4
+    },
+    "checkVisibility": true
+   },
+   "restore": {
+    "visible": false,
+    "hidden": true,
+    "display": "none",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
+    }
+   },
+   "btns": [
+    {
+     "i": 0,
+     "label": "还差 25",
+     "rect": {
+      "x": 1107.9,
+      "y": 586.5,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 638.1
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 1,
+     "label": "端碗·没客",
+     "rect": {
+      "x": 1107.9,
+      "y": 642.8,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 694.3
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 2,
+     "label": "招呼 ¥30",
+     "rect": {
+      "x": 1107.9,
+      "y": 699,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 750.6
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    }
+   ]
+  },
+  "1440x900.card_center_hit": "DIV.gbody",
+  "1440x900.guide_hidden": {
+   "vw": 1440,
+   "vh": 900,
+   "scale": 1.1719,
+   "guide": {
+    "present": true,
+    "visible": false,
+    "hidden": true,
+    "display": "none",
+    "visibility": "visible",
+    "zIndex": "72",
+    "pointerEvents": "auto",
+    "opacity": "1",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "checkVisibility": false
+   },
+   "restore": {
+    "visible": true,
+    "hidden": false,
+    "display": "block",
+    "rect": {
+     "x": 1224.5,
+     "y": 693.8,
+     "w": 81.47,
+     "h": 51.56,
+     "right": 1306,
+     "bottom": 745.3
+    }
+   },
+   "btns": [
+    {
+     "i": 0,
+     "label": "还差 25",
+     "rect": {
+      "x": 1107.9,
+      "y": 586.5,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 638.1
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 1,
+     "label": "端碗·没客",
+     "rect": {
+      "x": 1107.9,
+      "y": 642.8,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 694.3
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 2,
+     "label": "招呼 ¥30",
+     "rect": {
+      "x": 1107.9,
+      "y": 699,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 750.6
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    }
+   ]
+  },
+  "1440x900.guide_restored": {
+   "vw": 1440,
+   "vh": 900,
+   "scale": 1.1719,
+   "guide": {
+    "present": true,
+    "visible": true,
+    "hidden": false,
+    "display": "flex",
+    "visibility": "visible",
+    "zIndex": "72",
+    "pointerEvents": "auto",
+    "opacity": "1",
+    "rect": {
+     "x": 417.6,
+     "y": 72.6,
+     "w": 351.57,
+     "h": 209.73,
+     "right": 769.2,
+     "bottom": 282.4
+    },
+    "checkVisibility": true
+   },
+   "restore": {
+    "visible": false,
+    "hidden": true,
+    "display": "none",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
+    }
+   },
+   "btns": [
+    {
+     "i": 0,
+     "label": "还差 25",
+     "rect": {
+      "x": 1107.9,
+      "y": 586.5,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 638.1
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 1,
+     "label": "端碗·没客",
+     "rect": {
+      "x": 1107.9,
+      "y": 642.8,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 694.3
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 2,
+     "label": "招呼 ¥30",
+     "rect": {
+      "x": 1107.9,
+      "y": 699,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 750.6
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    }
+   ]
+  },
+  "1440x900.guide_done": {
+   "vw": 1440,
+   "vh": 900,
+   "scale": 1.1719,
+   "guide": {
+    "present": true,
+    "visible": false,
+    "hidden": true,
+    "display": "none",
+    "visibility": "visible",
+    "zIndex": "72",
+    "pointerEvents": "auto",
+    "opacity": "1",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "checkVisibility": false
+   },
+   "restore": {
+    "visible": false,
+    "hidden": true,
+    "display": "none",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
+    }
+   },
+   "btns": [
+    {
+     "i": 0,
+     "label": "还差 25",
+     "rect": {
+      "x": 1107.9,
+      "y": 586.5,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 638.1
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 1,
+     "label": "端碗·没客",
+     "rect": {
+      "x": 1107.9,
+      "y": 642.8,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 694.3
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 2,
+     "label": "招呼 ¥30",
+     "rect": {
+      "x": 1107.9,
+      "y": 699,
+      "w": 199.22,
+      "h": 51.56,
+      "right": 1307.1,
+      "bottom": 750.6
+     },
+     "fontScreen": 15.82,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    }
+   ]
+  },
+  "576x432.guide_before": {
+   "x": 249,
+   "y": 120,
+   "w": 108.2,
+   "h": 195.9,
+   "visible": true
+  },
+  "576x432.guide_hidden": {
+   "vw": 576,
+   "vh": 432,
+   "scale": 0.3607,
+   "guide": {
+    "present": true,
+    "visible": false,
+    "hidden": true,
+    "display": "none",
+    "visibility": "visible",
+    "zIndex": "72",
+    "pointerEvents": "auto",
+    "opacity": "1",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "checkVisibility": false
+   },
+   "restore": {
+    "visible": true,
+    "hidden": false,
+    "display": "block",
+    "rect": {
+     "x": 419.3,
+     "y": 185.4,
+     "w": 49.06,
+     "h": 44,
+     "right": 468.4,
+     "bottom": 229.4
+    }
+   },
+   "btns": [
+    {
+     "i": 0,
+     "label": "还差 25",
+     "rect": {
+      "x": 407.4,
+      "y": 102.1,
+      "w": 61.32,
+      "h": 44,
+      "right": 468.7,
+      "bottom": 146.1
+     },
+     "fontScreen": 13.5,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 1,
+     "label": "端碗·没客",
+     "rect": {
+      "x": 407.4,
+      "y": 147.5,
+      "w": 61.32,
+      "h": 44,
+      "right": 468.7,
+      "bottom": 191.5
+     },
+     "fontScreen": 13.5,
+     "hit": "BUTTON.fzbtn",
+     "hitChain": [
+      "BUTTON.fzbtn",
+      "DIV.fzacts",
+      "DIV.frenzy",
+      "DIV#right.panel",
+      "DIV#hud",
+      "DIV#stage"
+     ],
+     "hitDepth": 6,
+     "hitSelf": true,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    },
+    {
+     "i": 2,
+     "label": "招呼 ¥30",
+     "rect": {
+      "x": 407.4,
+      "y": 193,
+      "w": 61.32,
+      "h": 44,
+      "right": 468.7,
+      "bottom": 237
+     },
+     "fontScreen": 13.5,
+     "hit": "BUTTON.guiderestore",
+     "hitChain": [
+      "BUTTON.guiderestore",
+      "DIV#hud",
+      "DIV#stage",
+      "BODY.has-dock",
+      "HTML"
+     ],
+     "hitDepth": 5,
+     "hitSelf": false,
+     "hitTagName": "BUTTON",
+     "hitInStageOrPane": false,
+     "overlapGuide": 0
+    }
+   ]
+  },
+  "576x432.guide_center_after": {
+   "tag": "CANVAS",
+   "chain": [
+    "CANVAS",
+    "DIV#game",
+    "DIV#stage",
+    "BODY.has-dock",
+    "HTML"
+   ],
+   "inStageOrPane": false,
+   "inGuide": false
+  }
+ },
+ "pageErrors": [],
+ "env": "dev-server-with-backend"
+}
