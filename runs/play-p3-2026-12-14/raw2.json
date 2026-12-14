@@ -1,0 +1,55 @@
+{
+ "corrupt_save": {
+  "good_len": 5235,
+  "state": {
+   "phase": "setup",
+   "day": 1,
+   "cash": 30000,
+   "minute": null,
+   "queue": 0,
+   "modal": true,
+   "save_len": 5229
+  },
+  "toasts": [],
+  "text_head": "老友粉店\n第 1 年 · 1 月 · 1 日06:00\n现金\n¥30,000\n评价\n★★★☆☆\n3.0\n今日客流\n0\n/200\n常客\n0\n喜好\n0/72\n员工\n0\n设置\n音乐\n热潮\n● 还没开张\n现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟\n候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n热卖槽 0%（有人排队且满意才涨）\n老友粉 · 口味 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n浇头 · 点一下加进这碗\n0/21\n酸笋\n豆豉\n酸辣椒\n西红柿\n生菜\n豆芽\n葱花\n猪杂\n猪粉肠\n猪花肠\n猪肚\n猪肝\n猪肉片\n瘦肉片\n碎肉\n牛肉片\n牛腩\n煎蛋\n生鸡蛋\n鹌鹑蛋\n油条\n配方\n员工\n店铺\n比赛\n图鉴\n账本\n×1\n×4\n×8\n×16\n存档 ",
+  "words": {
+   "存档": true,
+   "坏": false,
+   "读取": false,
+   "新开": false,
+   "恢复": false,
+   "抱歉": false,
+   "失败": false
+  },
+  "save_after": 5229,
+  "setup": true,
+  "errors": []
+ },
+ "open_double": {
+  "setup": true,
+  "pre": {
+   "phase": "prep",
+   "day": 1,
+   "cash": 30000,
+   "minute": null,
+   "queue": 0,
+   "modal": true,
+   "save_len": 5229
+  },
+  "btn": "● 开门营业",
+  "after": {
+   "phase": "open",
+   "day": 1,
+   "cash": 30000,
+   "minute": null,
+   "queue": 0,
+   "modal": true,
+   "save_len": 5237
+  },
+  "toasts": [
+   "建政粉店 开张了，先调好一碗粉的味道",
+   "开门了，客人陆续进店"
+  ],
+  "errors": []
+ }
+}

@@ -42,6 +42,9 @@ if __name__ == "__main__":
 
 WINDOW = "W1"
 OWN = (
+    # 2026-12-14：ui/** 改为整目录 own —— 逐文件白名单每批都要补，已踩两次
+    # （MB-play-p1 的 guide.css/contest.ts/recipe.ts 判表外）
+    "game/src/ui/",
     "game/src/ui/hud.responsive.css",
     "game/src/ui/hud.css",
     "game/src/sim/events.ts",

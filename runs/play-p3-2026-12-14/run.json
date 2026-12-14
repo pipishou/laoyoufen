@@ -1,0 +1,74 @@
+{
+  "batch": "play-p3-2026-12-14",
+  "window": "W3 / fork53 / play/p3 / dev 4251",
+  "player": "P3 粗暴玩家 + 坏环境",
+  "source": "tools/gate/p3_play_probe.py + p3_play_probe2.py（真 Chromium，393×844 移动档）",
+  "raw": ["runs/play-p3-2026-12-14/raw.json", "runs/play-p3-2026-12-14/raw2.json"],
+  "items": [
+    {
+      "id": "P3-01",
+      "title": "存档读不出来，它不告诉我，直接把我打回「选铺面」",
+      "steps": "1) 手机档 393×844 打开 http://localhost:4251/；2) 点「街边摊」→ 点「开张营业」；3) 执行 localStorage.setItem('laoyou.save.v4', '{\"v\":4,\"day\":9,BROKEN:::')；4) reload；5) 看屏幕",
+      "expected": "界面至少要有一句「存档读不出来 / 已按新局开始」，并且原档不许被覆盖（或保留备份）；玩家能分辨「我读到的是新局」",
+      "actual": "直接回到「选一个铺面」建店界面，没有任何一句提示（正文里「坏/读取/新开/恢复/失败」五个词全为 false，toast 为空）；同时 laoyou.save.v4 从 5235 B 被新局覆盖成 5229 B —— 旧档无法再取回",
+      "evidence": {
+        "level": "E3",
+        "ref": "game/data/evidence/play-p3-2026-12-14/06-corrupt-save-reload.png"
+      },
+      "severity": "S1",
+      "attribution": "impl",
+      "attribution_evidence": "game/src/sim/save.ts 的读取失败分支与「没有存档」走同一条静默新建路径；写档发生在启动后，于是坏档被新局原地覆盖。两条独立通道：C1 界面正文无任何失败文案（raw2.json corrupt_save.words 全 false、toasts []）；C4 localStorage 键长 5235 → 5229（raw2.json corrupt_save.save_after）"
+    },
+    {
+      "id": "P3-02",
+      "title": "新局一开机就写「存档 已保存」，我分不清这是新档还是我刚那档",
+      "steps": "1) 393×844 打开 http://localhost:4251/（无存档或坏档）；2) reload；3) 看底栏「存档 已保存」与接续码",
+      "expected": "「已保存」只在真有过一局时出现；新局/坏档重开要说清「这是新开的一局」",
+      "actual": "未开张的建店屏上就已经写「存档 已保存」并给出接续码，同时 laoyou.save.v4 已被写入 5229 B —— 玩家把「已保存」读成「我原来那局还在」",
+      "evidence": {
+        "level": "E2",
+        "ref": "game/data/evidence/play-p3-2026-12-14/04-after-storage-cleared.png"
+      },
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "通关路径：清空 localStorage → reload，state.phase=setup、cash=30000、save.v4 立刻为 5229 B（raw.json storage-cleared）。C1 屏幕文本；C4 存储写入"
+    }
+  ],
+  "passes": [
+    {
+      "id": "P3-A",
+      "title": "同帧连点「开张营业」3 次",
+      "actual": "第一次开张成功，后两次各给一句「店已经开了」toast；现金 30000 → 30000（街边摊转让费 0），未重复建店",
+      "evidence": {"level": "E3", "ref": "game/data/evidence/play-p3-2026-12-14/01-after-triple-open.png"}
+    },
+    {
+      "id": "P3-B",
+      "title": "同帧连点引导「下一步 ›」3 次",
+      "actual": "无异常 toast、无 console error，状态未错乱（guide 按钮仍在，phase=prep）",
+      "evidence": {"level": "E2", "ref": "game/data/evidence/play-p3-2026-12-14/02-after-guide-next-x3.png"}
+    },
+    {
+      "id": "P3-C",
+      "title": "开局后立刻 reload",
+      "actual": "现金 / 店名「秀灵粉店」/ 天数 1 / phase=prep 全部保留，无报错",
+      "evidence": {"level": "E2", "ref": "game/data/evidence/play-p3-2026-12-14/03-after-reload.png"}
+    },
+    {
+      "id": "P3-F",
+      "title": "568×320 与 393×844 溢出",
+      "actual": "documentElement.scrollWidth == innerWidth（568/568、393/393），无横向溢出；568×320 首屏 15 个可见按钮、393×844 45 个",
+      "evidence": {"level": "E2", "ref": "game/data/evidence/play-p3-2026-12-14/05-viewport-568x320.png"}
+    }
+  ],
+  "not_covered": [
+    "断网 route abort /laoyou-api/ 后的 AI 文本降级",
+    "事件弹窗期间时钟是否暂停",
+    "第 30 天月结 / 第 365 天跨年",
+    "导出存档改一位再导入",
+    "WebKit 引擎一档"
+  ],
+  "notes": [
+    "P1092：逐文件白名单型归属表会随每批漂移（MB-play-p1 的 guide.css / contest.ts / recipe.ts 被 mb30、mb28c 的 i_scope 判表外），已把两支探针的 OWN 改成 game/src/ui/ 整目录；改后 mb30 21/21、mb28c 14/14、0 红。",
+    "环境：4251 的 vite 在受限沙箱下起不来（配置加载 spawn EPERM），必须提权；与本仓 vite.config.ts 的 realpath 优化有关。"
+  ]
+}

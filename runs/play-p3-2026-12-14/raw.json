@@ -1,0 +1,188 @@
+{
+ "phases": {
+  "open-triple-click": {
+   "pre": {
+    "day": 1,
+    "month": 0,
+    "year": null,
+    "minute": null,
+    "phase": "setup",
+    "cash": 30000,
+    "shop": null,
+    "lsKeys": [
+     "laoyou.save.v4",
+     "laoyou.telemetry.v2",
+     "laoyou.audio.v1"
+    ],
+    "lsLens": {
+     "laoyou.save.v4": 5235,
+     "laoyou.telemetry.v2": 417,
+     "laoyou.audio.v1": 29
+    },
+    "raw": 5235
+   },
+   "clicked": {
+    "ok": true
+   },
+   "after": {
+    "day": 1,
+    "month": 0,
+    "year": null,
+    "minute": null,
+    "phase": "prep",
+    "cash": 30000,
+    "shop": "秀灵粉店",
+    "lsKeys": [
+     "laoyou.save.v4",
+     "laoyou.telemetry.v2",
+     "laoyou.audio.v1"
+    ],
+    "lsLens": {
+     "laoyou.save.v4": 5235,
+     "laoyou.telemetry.v2": 417,
+     "laoyou.audio.v1": 29
+    },
+    "raw": 5243
+   },
+   "toasts": [
+    "秀灵粉店 开张了，先调好一碗粉的味道",
+    "店已经开了",
+    "店已经开了"
+   ],
+   "setup_still_visible": false,
+   "cash_delta": 0,
+   "text": "秀灵粉店\n第 1 年 · 1 月 · 1 日06:00\n现金\n¥30,000\n评价\n★★★☆☆\n3.0\n今日客流\n0\n/120\n常客\n0\n喜好\n0/72\n员工\n0\n设置\n音乐\n热潮\n● 开门营业\n现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟\n候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n热卖槽 0%（有人排队且满意才涨）\n老友粉 · 口味 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n浇头 · 点一下加进这碗\n0/21\n酸笋\n豆豉\n酸辣椒\n西红柿\n生菜\n豆芽\n葱花\n猪杂\n猪粉肠\n猪花肠\n猪肚\n猪肝\n猪肉片\n瘦肉片\n碎肉\n牛肉片\n牛腩\n煎蛋\n生鸡蛋\n鹌鹑蛋\n油条\n配方\n员工\n店铺\n比赛\n图鉴\n账本\n×1\n×4\n×8\n×16\n存档 已保存\n接续码 ZWXA3X\n秀灵粉店 开张了，先调好一碗粉的味道\n店已经开了\n店已经开了\n① 先把味道调起来\n1/5\n现在还没开门，时间不会走。点左下「配方」，把汤和粉的滑杆往右拨，把这碗调到 70 分以上——味道分决定来多少人、也决定他们肯出多少钱。\n先关掉\n不用教了\n下一步 ›",
+   "errors": []
+  },
+  "guide-triple-next": {
+   "button_present": true,
+   "toasts": [
+    "秀灵粉店 开张了，先调好一碗粉的味道",
+    "店已经开了",
+    "店已经开了"
+   ],
+   "state": {
+    "day": 1,
+    "month": 0,
+    "year": null,
+    "minute": null,
+    "phase": "prep",
+    "cash": 30000,
+    "shop": "秀灵粉店",
+    "lsKeys": [
+     "laoyou.save.v4",
+     "laoyou.guide.v2",
+     "laoyou.telemetry.v2",
+     "laoyou.audio.v1"
+    ],
+    "lsLens": {
+     "laoyou.save.v4": 5243,
+     "laoyou.guide.v2": 66,
+     "laoyou.telemetry.v2": 417,
+     "laoyou.audio.v1": 29
+    },
+    "raw": 5243
+   },
+   "text": "秀灵粉店\n第 1 年 · 1 月 · 1 日06:00\n现金\n¥30,000\n评价\n★★★☆☆\n3.0\n今日客流\n0\n/120\n常客\n0\n喜好\n0/72\n员工\n0\n设置\n音乐\n热潮\n● 开门营业\n现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟\n候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n热卖槽 0%（有人排队且满意才涨）\n老友粉 · 口味 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n浇头 · 点一下加进这碗\n0/21\n酸笋\n豆豉\n酸辣椒\n西红柿\n生菜\n豆芽\n葱花\n猪杂\n猪粉肠\n猪花肠\n猪肚\n猪肝\n猪肉片\n瘦肉片\n碎肉\n牛肉片\n牛腩\n煎蛋\n生鸡蛋\n鹌鹑蛋\n油条\n配方\n员工\n店铺\n比赛\n图鉴\n账本\n×1\n×4\n×8\n×16\n存档 已保存\n接续码 ZWXA3X\n秀灵粉店 开张了，先调好一碗粉的味道\n店已经开了\n店已经开了\n④ 开门营业\n4/5\n右上角「● 开门营业」按下去，时间才开始走，客人陆续进店。营业时间 06:00–14:",
+   "errors": []
+  },
+  "reload": {
+   "before": {
+    "day": 1,
+    "month": 0,
+    "year": null,
+    "minute": null,
+    "phase": "prep",
+    "cash": 30000,
+    "shop": "秀灵粉店",
+    "lsKeys": [
+     "laoyou.save.v4",
+     "laoyou.guide.v2",
+     "laoyou.telemetry.v2",
+     "laoyou.audio.v1"
+    ],
+    "lsLens": {
+     "laoyou.save.v4": 5243,
+     "laoyou.guide.v2": 66,
+     "laoyou.telemetry.v2": 417,
+     "laoyou.audio.v1": 29
+    },
+    "raw": 5243
+   },
+   "after": {
+    "day": 1,
+    "month": 0,
+    "year": null,
+    "minute": null,
+    "phase": "prep",
+    "cash": 30000,
+    "shop": "秀灵粉店",
+    "lsKeys": [
+     "laoyou.save.v4",
+     "laoyou.guide.v2",
+     "laoyou.telemetry.v2",
+     "laoyou.audio.v1"
+    ],
+    "lsLens": {
+     "laoyou.save.v4": 5243,
+     "laoyou.guide.v2": 66,
+     "laoyou.telemetry.v2": 417,
+     "laoyou.audio.v1": 29
+    },
+    "raw": 5243
+   },
+   "text": "秀灵粉店\n第 1 年 · 1 月 · 1 日06:00\n现金\n¥30,000\n评价\n★★★☆☆\n3.0\n今日客流\n0\n/120\n常客\n0\n喜好\n0/72\n员工\n0\n设置\n音乐\n热潮\n● 开门营业\n现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟\n候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n热卖槽 0%（有人排队且满意才涨）\n老友粉 · 口味 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n浇头 · 点一下加进这碗\n0/21\n酸笋\n豆豉\n酸辣椒\n西红柿\n生菜\n豆芽\n葱花\n猪杂\n猪粉肠\n猪花肠\n猪肚\n猪肝\n猪肉片\n瘦肉片\n碎肉\n牛肉片\n牛腩\n煎蛋\n生鸡蛋\n鹌鹑蛋\n油条\n配方\n员工\n店铺\n比赛\n图鉴\n账本\n×1\n×4\n×8\n×16\n存档 已保存\n接续码 ZWXA3X\n④ 开门营业\n4/5\n右上角「● 开门营业」按下去，时间才开始走，客人陆续进店。营业时间 06:00–14:00。\n先关掉\n不用教了\n下一步 ›",
+   "toasts": [],
+   "errors": [],
+   "same_cash": true
+  },
+  "storage-cleared": {
+   "state": {
+    "day": 1,
+    "month": 0,
+    "year": null,
+    "minute": null,
+    "phase": "setup",
+    "cash": 30000,
+    "shop": null,
+    "lsKeys": [
+     "laoyou.save.v4",
+     "laoyou.telemetry.v2",
+     "laoyou.audio.v1"
+    ],
+    "lsLens": {
+     "laoyou.save.v4": 5229,
+     "laoyou.telemetry.v2": 606,
+     "laoyou.audio.v1": 29
+    },
+    "raw": 5229
+   },
+   "text": "老友粉店\n第 1 年 · 1 月 · 1 日06:00\n现金\n¥30,000\n评价\n★★★☆☆\n3.0\n今日客流\n0\n/200\n常客\n0\n喜好\n0/72\n员工\n0\n设置\n音乐\n热潮\n● 还没开张\n现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟\n候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n热卖槽 0%（有人排队且满意才涨）\n老友粉 · 口味 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n浇头 · 点一下加进这碗\n0/21\n酸笋\n豆豉\n酸辣椒\n西红柿\n生菜\n豆芽\n葱花\n猪杂\n猪粉肠\n猪花肠\n猪肚\n猪肝\n猪肉片\n瘦肉片\n碎肉\n牛肉片\n牛腩\n煎蛋\n生鸡蛋\n鹌鹑蛋\n油条\n配方\n员工\n店铺\n比赛\n图鉴\n账本\n×1\n×4\n×8\n×16\n存档 已保存\n接续码 QMYBDD\n开 张\n先挑铺面，再起个街坊叫得顺口的名字。转让费一次性付，房租每月从账上扣。\n街边摊\n转让费 不用\n中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。\n2 座\n1 口灶\n月租约 ¥1,500\n一天最多约 33 碗\n起步档\n巷内小店\n转让费 ¥15,000\n建政路巷子里，四张桌；街坊天天来，房租按月给。\n4 座\n1 口灶\n月租约 ¥4,600\n一天最多约 65 碗\n临街铺面\n转让费 ¥28,000\n民族大道边，六张桌、两口灶；租金贵，过路客多。\n6 座\n2 口灶\n月租约 ¥7,600\n一天最多约 98 碗\n还有 1 家 · 往下滑 ⌄\n店名\n换一批\n望州粉铺\n三姐粉铺\n中山粉店\n南铁粉店\n水街饮食店\n现金 ¥30,000\n开张营业\n选一个铺面",
+   "toasts": [],
+   "setup_screen": true,
+   "mentions_lost": [
+    "存档"
+   ],
+   "errors": []
+  },
+  "viewports": {
+   "568x320": {
+    "sw": 568,
+    "cw": 568,
+    "iw": 568,
+    "overflow_x": false,
+    "visible_buttons": 15,
+    "text_len": 820
+   },
+   "393x844": {
+    "sw": 393,
+    "cw": 393,
+    "iw": 393,
+    "overflow_x": false,
+    "visible_buttons": 45,
+    "text_len": 783
+   }
+  }
+ },
+ "errors_all": []
+}
