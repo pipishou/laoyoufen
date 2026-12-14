@@ -1,0 +1,128 @@
+{
+  "payload": "576x432-no-bottombar",
+  "chain": [
+    {
+      "tag": "button",
+      "cls": "fzbtn fzact",
+      "id": "",
+      "text": "招呼 ¥30",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "89.625px",
+      "pe": "auto"
+    },
+    {
+      "tag": "div",
+      "cls": "fzacts",
+      "id": "",
+      "text": "还差 25 端碗·没客 招呼 ¥30",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "276.875px",
+      "pe": "auto"
+    },
+    {
+      "tag": "canvas",
+      "cls": "",
+      "id": "",
+      "text": "",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "768px",
+      "pe": "auto"
+    },
+    {
+      "tag": "div",
+      "cls": "",
+      "id": "game",
+      "text": "",
+      "pos": "absolute",
+      "z": "auto",
+      "top": "0px",
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "h": "768px",
+      "pe": "auto"
+    },
+    {
+      "tag": "div",
+      "cls": "",
+      "id": "stage",
+      "text": "老友饮食店 第 1 年 · 1 月 · 1 日0",
+      "pos": "relative",
+      "z": "auto",
+      "top": "0px",
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "h": "768px",
+      "pe": "auto"
+    },
+    {
+      "tag": "body",
+      "cls": "has-dock dock-collapsed",
+      "id": "",
+      "text": "老友饮食店 第 1 年 · 1 月 · 1 日0",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "432px",
+      "pe": "auto"
+    }
+  ],
+  "culprit": {
+    "outerHTML": "<button type=\"button\" class=\"fzbtn fzact\" data-shift=\"pull\" title=\"花 ¥30 打一圈电话：60 分钟来客 +25%（今天一次；人多也会排更久）\">招呼 ¥30</button>",
+    "isInsideBtn": true,
+    "isInsideBar": false,
+    "path": [
+      "button.fzbtn fzact",
+      "div.fzacts",
+      "div.frenzy",
+      "div.panel card#right",
+      "div.#hud",
+      "div.#stage",
+      "body.has-dock dock-collapsed"
+    ],
+    "toRight": [
+      "button.fzbtn fzact",
+      "div.fzacts",
+      "div.frenzy",
+      "div#right.panel card"
+    ]
+  },
+  "index": 0,
+  "btnRect": [
+    450,
+    221,
+    83,
+    44
+  ],
+  "scale": 0.4909,
+  "bar": {
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "h": "100px",
+    "display": "none"
+  },
+  "own": true
+}

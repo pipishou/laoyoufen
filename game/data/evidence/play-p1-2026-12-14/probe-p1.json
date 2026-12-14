@@ -1,0 +1,61 @@
+{
+  "url": "http://localhost:4247/",
+  "tag": "p1",
+  "rows": [
+    {
+      "key": "z_tree_assert",
+      "ok": true,
+      "detail": "期望 play/p1（git-cwd） / 实到 play/p1 —— 对上"
+    },
+    {
+      "key": "p_coarse@667",
+      "ok": true,
+      "detail": "pointer:coarse=True · #phone-dock data-mode=strip（前提读数，恒 true）"
+    },
+    {
+      "key": "z_fzbtn_hit@667",
+      "ok": true,
+      "detail": "按钮 3 枚 · 中心点未命中 0 枚"
+    },
+    {
+      "key": "z_fzbtn_hit@667x",
+      "ok": true,
+      "detail": "点过 [data-dock-toggle] 后 data-mode=strip · 按钮 3 枚 · 未命中 0 枚"
+    },
+    {
+      "key": "p_coarse@576",
+      "ok": true,
+      "detail": "pointer:coarse=True · #phone-dock data-mode=strip"
+    },
+    {
+      "key": "z_fzbtn_hit@576",
+      "ok": true,
+      "detail": "按钮 3 枚 · 中心点未命中 0 枚"
+    },
+    {
+      "key": "m_discriminates",
+      "ok": true,
+      "detail": "撤掉 .fzacts sticky（让位空间不动）⇒ 未命中 1/3 枚：[{\"label\": \"招呼 ¥30\", \"rect\": [407, 226, 61, 44], \"hitTag\": \"b\", \"hitCls\": \"\", \"own\": false}]（必须 >0）"
+    },
+    {
+      "key": "g_guide_hidden",
+      "ok": true,
+      "detail": "landscape 档给 .guide 挂 hidden 后 display=none（必须 none；修法是 `.guide[hidden][hidden]` 把权重抬到 (0,3,0)，不用 !important）"
+    },
+    {
+      "key": "g_contest_closed",
+      "ok": true,
+      "detail": "比赛页 报名按钮=False · 无赛事说明=True（非比赛月两者必须 否/是）"
+    },
+    {
+      "key": "p_coarse@393",
+      "ok": true,
+      "detail": "pointer:coarse=True · #phone-dock data-mode=(no #phone-dock)（对照组）"
+    },
+    {
+      "key": "z_fzbtn_hit@393",
+      "ok": true,
+      "detail": "按钮 3 枚 · 中心点未命中 0 枚"
+    }
+  ]
+}

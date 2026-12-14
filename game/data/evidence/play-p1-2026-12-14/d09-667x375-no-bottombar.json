@@ -1,0 +1,113 @@
+{
+  "payload": "667x375-no-bottombar",
+  "chain": [
+    {
+      "tag": "canvas",
+      "cls": "",
+      "id": "",
+      "text": "",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "768px",
+      "pe": "auto"
+    },
+    {
+      "tag": "div",
+      "cls": "",
+      "id": "game",
+      "text": "",
+      "pos": "absolute",
+      "z": "auto",
+      "top": "0px",
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "h": "768px",
+      "pe": "auto"
+    },
+    {
+      "tag": "div",
+      "cls": "",
+      "id": "stage",
+      "text": "三姐老友粉铺 第 1 年 · 1 月 · 1 日",
+      "pos": "relative",
+      "z": "auto",
+      "top": "0px",
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "h": "768px",
+      "pe": "auto"
+    },
+    {
+      "tag": "body",
+      "cls": "has-dock",
+      "id": "",
+      "text": "三姐老友粉铺 第 1 年 · 1 月 · 1 日",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "375px",
+      "pe": "auto"
+    },
+    {
+      "tag": "html",
+      "cls": "",
+      "id": "",
+      "text": "老友粉店 三姐老友粉铺 第 1 年 · 1 月 ",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "375px",
+      "pe": "auto"
+    }
+  ],
+  "culprit": {
+    "outerHTML": "<canvas width=\"512\" height=\"384\" style=\"image-rendering: pixelated;\"></canvas>",
+    "isInsideBtn": false,
+    "isInsideBar": false,
+    "path": [
+      "canvas.",
+      "div.#game",
+      "div.#stage",
+      "body.has-dock",
+      "html."
+    ],
+    "toRight": [
+      "canvas.",
+      "div#game.",
+      "div#stage.",
+      "body.has-dock",
+      "html."
+    ]
+  },
+  "index": -1,
+  "btnRect": [
+    444,
+    227,
+    57,
+    44
+  ],
+  "scale": 0.3346,
+  "bar": {
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "h": "100px",
+    "display": "none"
+  },
+  "own": false
+}

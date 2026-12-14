@@ -1,0 +1,132 @@
+{
+  "payload": "667x375-expanded",
+  "chain": [
+    {
+      "tag": "b",
+      "cls": "",
+      "id": "",
+      "text": "JAQSVN",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "auto",
+      "pe": "auto"
+    },
+    {
+      "tag": "div",
+      "cls": "",
+      "id": "",
+      "text": "接续码 JAQSVN",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "68.5781px",
+      "pe": "auto"
+    },
+    {
+      "tag": "div",
+      "cls": "status",
+      "id": "",
+      "text": "存档 已保存 接续码 JAQSVN",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "137.156px",
+      "pe": "auto"
+    },
+    {
+      "tag": "div",
+      "cls": "",
+      "id": "bottombar",
+      "text": "时间 存档 已保存 接续码 JAQSVN",
+      "pos": "absolute",
+      "z": "auto",
+      "top": "668px",
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "h": "100px",
+      "pe": "auto"
+    },
+    {
+      "tag": "canvas",
+      "cls": "",
+      "id": "",
+      "text": "",
+      "pos": "static",
+      "z": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "left": "auto",
+      "right": "auto",
+      "h": "768px",
+      "pe": "auto"
+    },
+    {
+      "tag": "div",
+      "cls": "",
+      "id": "game",
+      "text": "",
+      "pos": "absolute",
+      "z": "auto",
+      "top": "0px",
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "h": "768px",
+      "pe": "auto"
+    }
+  ],
+  "culprit": {
+    "outerHTML": "<b data-code=\"\">JAQSVN</b>",
+    "isInsideBtn": false,
+    "isInsideBar": true,
+    "path": [
+      "b.",
+      "div.",
+      "div.status",
+      "div.#bottombar",
+      "div.#hud",
+      "div.#stage",
+      "body.has-dock"
+    ],
+    "toRight": [
+      "b.",
+      "div.",
+      "div.status",
+      "div#bottombar.",
+      "div#hud.",
+      "div#stage.",
+      "body.has-dock",
+      "html."
+    ]
+  },
+  "index": -1,
+  "btnRect": [
+    444,
+    227,
+    57,
+    44
+  ],
+  "scale": 0.3346,
+  "bar": {
+    "rect": [
+      162,
+      224,
+      343,
+      33
+    ],
+    "h": "100px",
+    "display": "flex"
+  },
+  "own": false
+}

@@ -351,7 +351,14 @@ export function renderPortions(s: GameState, ctx: RecipeCtx): void {
 export function renderMenu(s: GameState, ctx: RecipeCtx): void {
   const { menuEl, menuSumEl, caches } = ctx;
     const views = menuViews(s);
-    const key = `${views.map((v) => `${v.item.id}:${v.item.on ? 1 : 0}:${v.editing ? 1 : 0}:${v.item.price}:${v.sold}`).join(",")}|${views.map((v) => s.menuAlias?.[String(v.item.id)] ?? "").join(",")}|${s.gradeLevel}|${views.map((v) => v.item.master ?? "").join(",")}|${s.favor}|${s.cash}|${views.map((v) => `${v.item.main}${v.item.noodle}${v.item.portion}:${v.item.recipe.toppings.join("-")}:${v.item.recipe.base ?? ""}`).join(",")}`;
+    /* 批 P1-2026-12-14（P1-D05）：缓存键里没有**分数**，所以拨滑杆后菜单卡上的
+       「味道 66」不会重画（实测：大分数已 52、菜单卡还是 66，切页签才对）。
+       把每款的 `score.total + grade + 四维读数` 并进键里 —— 分数一动就重画，其余时候仍然不重画。
+       本仓踩过 13 次的老坑（新字段进了状态没进 key），这次连同四维一起钉住。 */
+    const scoreKey = views
+      .map((v) => `${Math.round(v.score.total)}${v.score.grade}:${v.score.subs.map((x) => Math.round(x.value)).join("/")}:${v.item.recipe.toppings.join("-")}`)
+      .join(",");
+    const key = `${views.map((v) => `${v.item.id}:${v.item.on ? 1 : 0}:${v.editing ? 1 : 0}:${v.item.price}:${v.sold}`).join(",")}|${views.map((v) => s.menuAlias?.[String(v.item.id)] ?? "").join(",")}|${s.gradeLevel}|${views.map((v) => v.item.master ?? "").join(",")}|${s.favor}|${s.cash}|${views.map((v) => `${v.item.main}${v.item.noodle}${v.item.portion}:${v.item.recipe.toppings.join("-")}:${v.item.recipe.base ?? ""}`).join(",")}|${scoreKey}`;
     menuSumEl.textContent = ` ${menuSummary(s)}`;
     if (key === caches.menu) return;
     caches.menu = key;

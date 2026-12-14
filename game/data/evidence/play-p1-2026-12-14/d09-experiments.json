@@ -1,0 +1,166 @@
+{
+  "667x375": {
+    "V0": {
+      "ok": true,
+      "own": false,
+      "btn": [
+        444,
+        227,
+        57,
+        44
+      ],
+      "insideRightBox": false,
+      "right": [
+        21,
+        200
+      ],
+      "top": "b."
+    },
+    "V1": {
+      "ok": true,
+      "own": true,
+      "btn": [
+        444,
+        227,
+        57,
+        44
+      ],
+      "insideRightBox": false,
+      "right": [
+        21,
+        234
+      ],
+      "top": "button.fzbtn fzact"
+    },
+    "V2": {
+      "ok": true,
+      "own": false,
+      "btn": [
+        444,
+        227,
+        57,
+        44
+      ],
+      "insideRightBox": false,
+      "right": [
+        21,
+        200
+      ],
+      "top": "b."
+    },
+    "V3": {
+      "ok": true,
+      "own": true,
+      "btn": [
+        444,
+        176,
+        57,
+        44
+      ],
+      "insideRightBox": true,
+      "right": [
+        21,
+        200
+      ],
+      "top": "button.fzbtn fzact"
+    },
+    "V4": {
+      "ok": true,
+      "own": false,
+      "btn": [
+        444,
+        227,
+        57,
+        44
+      ],
+      "insideRightBox": false,
+      "right": [
+        21,
+        200
+      ],
+      "top": "b."
+    }
+  },
+  "576x432": {
+    "V0": {
+      "ok": true,
+      "own": true,
+      "btn": [
+        450,
+        221,
+        83,
+        44
+      ],
+      "insideRightBox": true,
+      "right": [
+        30,
+        294
+      ],
+      "top": "button.fzbtn fzact"
+    },
+    "V1": {
+      "ok": true,
+      "own": true,
+      "btn": [
+        450,
+        221,
+        83,
+        44
+      ],
+      "insideRightBox": true,
+      "right": [
+        30,
+        343
+      ],
+      "top": "button.fzbtn fzact"
+    },
+    "V2": {
+      "ok": true,
+      "own": true,
+      "btn": [
+        450,
+        221,
+        83,
+        44
+      ],
+      "insideRightBox": true,
+      "right": [
+        30,
+        294
+      ],
+      "top": "button.fzbtn fzact"
+    },
+    "V3": {
+      "ok": true,
+      "own": true,
+      "btn": [
+        450,
+        221,
+        83,
+        44
+      ],
+      "insideRightBox": true,
+      "right": [
+        30,
+        294
+      ],
+      "top": "button.fzbtn fzact"
+    },
+    "V4": {
+      "ok": true,
+      "own": true,
+      "btn": [
+        450,
+        221,
+        83,
+        44
+      ],
+      "insideRightBox": true,
+      "right": [
+        30,
+        294
+      ],
+      "top": "button.fzbtn fzact"
+    }
+  }
+}

@@ -1,0 +1,278 @@
+{
+ "buy": "clicked ¥12,000",
+ "arm": "expanded",
+ "rows": [
+  {
+   "day": 2,
+   "bowls": 64,
+   "cap": null,
+   "lost": 0,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 3663.24
+  },
+  {
+   "day": 3,
+   "bowls": 111,
+   "cap": 98,
+   "lost": 113,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 14166.34
+  },
+  {
+   "day": 4,
+   "bowls": 112,
+   "cap": 98,
+   "lost": 66,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 17277.26
+  },
+  {
+   "day": 5,
+   "bowls": 109,
+   "cap": 98,
+   "lost": 97,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 19070.76
+  },
+  {
+   "day": 6,
+   "bowls": 111,
+   "cap": 98,
+   "lost": 108,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 20410.06
+  },
+  {
+   "day": 7,
+   "bowls": 113,
+   "cap": 98,
+   "lost": 135,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 21446.16
+  },
+  {
+   "day": 8,
+   "bowls": 112,
+   "cap": 98,
+   "lost": 167,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 22006.45
+  },
+  {
+   "day": 9,
+   "bowls": 113,
+   "cap": 98,
+   "lost": 221,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 22605.15
+  },
+  {
+   "day": 10,
+   "bowls": 113,
+   "cap": 98,
+   "lost": 216,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 23163.62
+  },
+  {
+   "day": 11,
+   "bowls": 112,
+   "cap": 98,
+   "lost": 249,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 28676.85
+  },
+  {
+   "day": 12,
+   "bowls": 110,
+   "cap": 98,
+   "lost": 282,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 29224.65
+  },
+  {
+   "day": 13,
+   "bowls": 113,
+   "cap": 98,
+   "lost": 231,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 29787.65
+  },
+  {
+   "day": 14,
+   "bowls": 113,
+   "cap": 98,
+   "lost": 252,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 30404.85
+  },
+  {
+   "day": 15,
+   "bowls": 111,
+   "cap": 98,
+   "lost": 254,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 31019.15
+  },
+  {
+   "day": 16,
+   "bowls": 112,
+   "cap": 98,
+   "lost": 290,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 31638.75
+  },
+  {
+   "day": 17,
+   "bowls": 114,
+   "cap": 98,
+   "lost": 289,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 32490.85
+  },
+  {
+   "day": 18,
+   "bowls": 111,
+   "cap": 98,
+   "lost": 293,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 33123.25
+  },
+  {
+   "day": 19,
+   "bowls": 114,
+   "cap": 98,
+   "lost": 304,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 33726.05
+  },
+  {
+   "day": 20,
+   "bowls": 114,
+   "cap": 98,
+   "lost": 298,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 34348.75
+  },
+  {
+   "day": 21,
+   "bowls": 112,
+   "cap": 98,
+   "lost": 240,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 34931.97
+  },
+  {
+   "day": 22,
+   "bowls": 108,
+   "cap": 98,
+   "lost": 312,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 35526.97
+  },
+  {
+   "day": 23,
+   "bowls": 113,
+   "cap": 98,
+   "lost": 282,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 36132.47
+  },
+  {
+   "day": 24,
+   "bowls": 113,
+   "cap": 98,
+   "lost": 307,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 36744.47
+  },
+  {
+   "day": 25,
+   "bowls": 112,
+   "cap": 98,
+   "lost": 293,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 37282.61
+  },
+  {
+   "day": 26,
+   "bowls": 114,
+   "cap": 98,
+   "lost": 302,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 37874.13
+  },
+  {
+   "day": 27,
+   "bowls": 116,
+   "cap": 98,
+   "lost": 304,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 38510.43
+  },
+  {
+   "day": 28,
+   "bowls": 113,
+   "cap": 98,
+   "lost": 303,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 39093.54
+  },
+  {
+   "day": 29,
+   "bowls": 114,
+   "cap": 98,
+   "lost": 295,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 39668.27
+  },
+  {
+   "day": 30,
+   "bowls": 114,
+   "cap": 98,
+   "lost": 302,
+   "seats": 6,
+   "stoves": 1,
+   "cash": 40298.87
+  }
+ ],
+ "final": {
+  "m": 1,
+  "d": 1,
+  "phase": "closing",
+  "days": 30,
+  "seats": 6,
+  "stoves": 1,
+  "cap": 260,
+  "cash": 36184.66,
+  "rep": true
+ }
+}

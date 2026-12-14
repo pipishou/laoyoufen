@@ -125,6 +125,11 @@ body {
   white-space: nowrap;
   max-width: 176px;
   overflow: hidden;
+  /* 批 P1-2026-12-14（P1-D08）：招牌原来被顶栏的其它项挤到 64px，末字「店」被硬裁一半。
+     顶栏左侧本来就空，让招牌拿自己需要的宽度（上限仍是 176px）；真挤到极限时用省略号收尾，
+     而不是把字切一刀（实测 sw=120 / cw=64 → 现 cw=120）。 */
+  flex: 0 0 auto;
+  text-overflow: ellipsis;
 }
 
 /* 还没起店名时的招牌：淡一点，提示这是占位 */
@@ -149,6 +154,9 @@ body {
 .date {
   font-size: var(--t-2);
   letter-spacing: 1px;
+  /* 批 P1-2026-12-14（P1-D08）：两行（年月 / 第几天）原来 76px 高，顶栏只有 61px，
+     整块从 -9px 开始长出来（上半截被屏幕切掉）。压行高不动字号：76 → 62。 */
+  line-height: 1.06;
 }
 
 .date b {
@@ -405,6 +413,8 @@ button.pill:active:not([disabled]) {
   left: 840px;
   top: 62px;
   width: 176px;
+  /* 批 P1-2026-12-14（P1-D09）：右栏的高度上限**不在这里定** —— 横屏由
+     `hud.responsive.css` 的 `--right-reserve` 统一管（本次把那 100 舞台像素的底栏也算进去了）。 */
 }
 
 .row {
