@@ -36,7 +36,7 @@ import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
 import { priceTolerance, SERVE_MINUTES } from "../sim/customer";
 import { favoriteArchetypes } from "../sim/regulars";
-import type { GameState } from "../sim/state";
+import type { DayRecord, GameState } from "../sim/state";
 // 批 MB31′（解 P1034）：存档进出的结果类型 —— HUD 只念，不判（判定在 `sim/save-io.ts`）
 import type { SaveActionResult } from "../sim/save-io";
 import { nextTrophies } from "../sim/trophies";
@@ -240,6 +240,20 @@ export function topbarWidthSignature(root: HTMLElement): string {
 /** 「紧」档要摘掉哪些东西（写在这里是为了让单测与 CSS 注释对得上同一份账） */
 export const TOPBAR_TIGHT_GIVES_UP = ["年份", "时钟", "常客与喜好", "间距 4→2", "内边距 4→2"] as const;
 
+/**
+ * 批 MB38′（解 P1098）：打烊单「营业额」旁边那句旁注。
+ *
+ * 为什么要念：日结单的 `revenue` **含当天零售净**（`state.ts` 的 `rec.revenue + rt.net`），
+ * 而月报的 `revenue` 只算堂食与分店（零售走 `offBook` 另记）—— 同一个词「营业额」两处口径不同，
+ * 玩家会以为月报算错了。这里只说一句「（含零售 ¥X）」，X 直接读当天钉住的 `retailNet`，
+ * 界面一分不算。今天没有零售（或字段缺失）就一个字都不加，免得天天挂个 ¥0。
+ */
+export function dayRevenueNote(rep: DayRecord | null | undefined): string {
+  const net = rep?.retailNet;
+  if (typeof net !== "number" || !Number.isFinite(net) || net <= 0) return "";
+  return `（含零售 ${formatMoney(net)}）`;
+}
+
 /** HUD 是 DOM 覆盖层，Canvas 里不画字（规范 §6）。模板只建一次，之后按 state 打补丁。 */
 export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const trendRows = TREND_ROWS.map(
@@ -401,7 +415,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <div class="daybox card">
       <div class="dayhd"><span class="dttl">今天打烊了</span><span class="ddate" data-day-date></span><span class="dsettle" data-day-settle></span></div>
       <div class="daygrid">
-        <div class="dcell"><span class="dk">营业额</span><span class="dv" data-day-rev>¥0</span></div>
+        <div class="dcell"><span class="dk">营业额</span><span class="dv" data-day-rev>¥0</span><span class="dsub" data-day-rev-sub></span></div>
         <div class="dcell"><span class="dk">卖出去</span><span class="dv" data-day-served>0 碗</span></div>
         <div class="dcell"><span class="dk">走了</span><span class="dv" data-day-lost>0 位</span></div>
         <div class="dcell"><span class="dk">平均满意</span><span class="dv" data-day-sat>--</span></div>
@@ -443,6 +457,8 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
 
 
   const dayRev = dayWrap.querySelector("[data-day-rev]") as HTMLElement;
+  /** 营业额旁注（批 MB38′，解 P1098）：只有当天真有零售才出字 */
+  const dayRevSub = dayWrap.querySelector("[data-day-rev-sub]") as HTMLElement;
   const dayServed = dayWrap.querySelector("[data-day-served]") as HTMLElement;
   const dayLost = dayWrap.querySelector("[data-day-lost]") as HTMLElement;
   const daySat = dayWrap.querySelector("[data-day-sat]") as HTMLElement;
@@ -1287,6 +1303,7 @@ const render = (s: GameState, score: RecipeScore): void => {
     if (rep) {
       dayDate.textContent = `第 ${Math.floor(rep.month / 12) + 1} 年 · ${(rep.month % 12) + 1} 月 · ${rep.day} 日`;
       dayRev.textContent = formatMoney(rep.revenue);
+      dayRevSub.textContent = dayRevenueNote(rep);
       dayServed.textContent = `${rep.served} 碗`;
       dayLost.textContent = `${rep.lost} 位`;
       daySat.textContent = rep.avgSat < 0 ? "--" : String(rep.avgSat);

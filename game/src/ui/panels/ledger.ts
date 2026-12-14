@@ -1,5 +1,5 @@
 import { investSlotsWords, investViews, investWords } from "../../sim/invest";
-import type { GameState } from "../../sim/state";
+import type { GameState, MonthRecord } from "../../sim/state";
 import { icon } from "../icons";
 import { escAttr, money } from "./shared";
 import { dayIndex, dayParts } from "../../sim/calendar";
@@ -103,6 +103,94 @@ function evlogWhen(absDay: number, today: number): string {
   return `${p.month} 月 ${p.day} 日${absDay === today ? " · 今天" : ""}`;
 }
 
+// ─────────────────── 批 MB38′（解 P1098）：月报把「账外」那几笔摆出来 ───────────────────
+/**
+ * 为什么要这张表：`MonthRecord.revenue` 只是**堂食 + 分店**，而玩家这个月真收进现金的
+ * 还有打包、零售、比赛奖金、事件红包、顾客回礼五笔（六处改现金的地方见 `sim/offbook.ts` 的
+ * 文件头注释）。月结时它们已经被抄进 `MonthRecord`，只是账本页一个字都不念 ——
+ * 玩家拿计算器一按就差几万。这批只**读**这五个字段把它画出来，`monthRevenue` 与
+ * `sim/**` 一个字节都不动（动了就是改经济，四种子会变）。
+ *
+ * `yuan === null` 的语义：**这一格没有可靠数字**（老档没有这些字段 / 值不是有限数），
+ * 界面画「—」。不要退化成 0 ——「这项没记」与「这项是 0」在账本上是两件事。
+ */
+export interface MonthSplitRow {
+  /** 字段名（只给测试与探针定位用，界面不显示） */
+  key: string;
+  /** 界面文案，必须是人话（不许出现 `retailRevenue` 这种字段名） */
+  label: string;
+  yuan: number | null;
+}
+
+/** 五行的顺序与文案：零售 / 打包 / 奖金 / 事件 / 回礼（`MonthRecord` 里都是可选字段） */
+export const MONTH_OFF_BOOK_ROWS: { key: keyof MonthRecord; label: string }[] = [
+  { key: "retailRevenue", label: "零售净" },
+  { key: "packRevenue", label: "打包净" },
+  { key: "contestPrize", label: "比赛奖金" },
+  { key: "eventCash", label: "事件红包" },
+  { key: "giftReceived", label: "回礼（含年礼）" },
+];
+
+/** 有限数才算数；`undefined` / `NaN` / `Infinity` 一律 null（老档就是这一类） */
+function amountOf(v: unknown): number | null {
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+
+/** 月报的五行明细（原样读字段，不做任何加总） */
+export function monthOffBookRows(m: MonthRecord): MonthSplitRow[] {
+  return MONTH_OFF_BOOK_ROWS.map((r) => ({ key: String(r.key), label: r.label, yuan: amountOf(m[r.key]) }));
+}
+
+/** 五行的和；**任一行缺失就是 null**（缺一行还给个和，等于编了个数） */
+export function monthOffBookSum(m: MonthRecord): number | null {
+  const rows = monthOffBookRows(m);
+  if (rows.some((r) => r.yuan === null)) return null;
+  return rows.reduce((a, r) => a + (r.yuan as number), 0);
+}
+
+/** 分店营收（已含在 `revenue` 里，单列出来是为了让玩家能自己减一遍） */
+export function monthBranchOf(m: MonthRecord): number | null {
+  return amountOf(m.branchRevenue);
+}
+
+/** 堂食 = 月报营收 − 分店（老档没有分店字段时按 0 算：那时也真没有分店） */
+export function monthTangshiOf(m: MonthRecord): number | null {
+  const rev = amountOf(m.revenue);
+  const branch = m.branchRevenue === undefined ? 0 : amountOf(m.branchRevenue);
+  return rev === null || branch === null ? null : rev - branch;
+}
+
+/**
+ * 合计 = 月报营收（堂食 + 分店）+ 账外五行。
+ *
+ * 等价写法：堂食 + 分店 + 五行 —— 测试里两条都断言，免得「合计口径」将来各说各话。
+ * `monthRevenue` 的写法（`branches.ts:225` 把分店也加进去）决定了「营收」这一格本来就含分店，
+ * 所以合计不需要再单独加一次分店。
+ */
+export function monthGrandTotalOf(m: MonthRecord): number | null {
+  const rev = amountOf(m.revenue);
+  const off = monthOffBookSum(m);
+  return rev === null || off === null ? null : rev + off;
+}
+
+/** 金额或「—」（null 不画成 ¥0） */
+export function yuanOrDash(v: number | null): string {
+  return v === null ? "—" : money(v);
+}
+
+/** 月报某一行的明细 HTML：一行五笔 + 一行合计（都带 data 标记，探针据此读数） */
+function monthSplitHtml(m: MonthRecord): string {
+  const rows = monthOffBookRows(m);
+  const off = monthOffBookSum(m);
+  const total = monthGrandTotalOf(m);
+  const branch = monthBranchOf(m);
+  const cells = rows
+    .map((r) => `<span class="lsi" data-off="${r.key}">${r.label} ${yuanOrDash(r.yuan)}</span>`)
+    .join(" · ");
+  return `<div class="lmeta" data-month-split>${cells}</div>
+          <div class="lmeta" data-month-total>合计 ${yuanOrDash(total)}（营收 ${yuanOrDash(amountOf(m.revenue))} + 账外五笔 ${yuanOrDash(off)}）· 其中分店 ${yuanOrDash(branch)}</div>`;
+}
+
 
 export function ledgerHtml(s: GameState): string {
     const report = s.pendingReport;
@@ -124,6 +212,7 @@ export function ledgerHtml(s: GameState): string {
         (m) => `<div class="lrow compact">
           <div class="lname">${Math.floor(m.month / 12) + 1} 年 ${(m.month % 12) + 1} 月<span class="grade g${m.grade}">${m.grade}</span></div>
           <div class="lmeta">营收 ${money(m.revenue)} / 目标 ${money(m.target)} · 客 ${m.customers} · 满意 ${m.avgSat} · 利润 ${money(m.profit)}</div>
+          ${monthSplitHtml(m)}
         </div>`,
       )
       .join("");
