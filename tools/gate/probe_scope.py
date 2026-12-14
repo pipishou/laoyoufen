@@ -87,3 +87,32 @@ def sim_scope(cwd=None):
         return False, ("当前在 %s 上：合并后必然含本批改动，`*_sim_untouched` 只在该批的"
                        "工作分支上成立；要在 main 上判请设 %s=<批起点>" % (branch or "（取不到分支）", ENV_KEY))
     return True, "当前分支 %s" % branch
+
+
+
+def seed_fresh(commit, cwd=None):
+    """替身读数是不是「代表现在的模拟」：`(fresh: bool, why: str)`。
+
+    为什么不是「必须 commit == HEAD」（批 MB47′ 收口改）：
+    替身把读数写进仓库里的 `game/data/standin-latest.json`，里面记了它跑时的 commit；
+    **一提交这个文件，HEAD 就变了** ⇒ `commit == HEAD` 永远为假，合并即红。
+    改判：commit 是 HEAD 的祖先，且 **commit 到 HEAD 之间 `game/src/sim` 零改动** ⇒ 读数仍代表现在的模拟。
+    """
+    cwd = cwd or ROOT
+    if not commit:
+        return False, "读数里没有 commit"
+    head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=cwd,
+                          capture_output=True, text=True, encoding="utf-8").stdout.strip()
+    if commit == head:
+        return True, "commit %s == HEAD" % commit
+    anc = subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=cwd,
+                         capture_output=True, text=True, encoding="utf-8")
+    if anc.returncode != 0:
+        return False, "读数里的 commit %s 不是 HEAD(%s) 的祖先" % (commit, head)
+    d = subprocess.run(["git", "diff", "--name-only", commit, "HEAD", "--", "game/src/sim"],
+                       cwd=cwd, capture_output=True, text=True, encoding="utf-8")
+    changed = [l for l in (d.stdout or "").splitlines() if l.strip()]
+    if changed:
+        return False, ("commit %s 之后 game/src/sim 改过 %d 个文件（%s）—— 改过模拟就要重跑 --run-seeds"
+                       % (commit, len(changed), ", ".join(changed[:3])))
+    return True, "commit %s 之后的提交没动过 game/src/sim" % commit

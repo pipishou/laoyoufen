@@ -42,6 +42,7 @@ sys.path.insert(0, HERE)
 from playwright.sync_api import sync_playwright  # noqa: E402
 import probe_watchdog  # noqa: E402
 import probe_tree as _T  # noqa: E402  建树断言（不写死分支名）
+import probe_scope as _S  # noqa: E402  批 MB47′ 收口：seed_fresh（读数是否代表现在的模拟）
 
 if __name__ == "__main__":
     probe_watchdog.arm("mb36")
@@ -212,11 +213,8 @@ def seeds_check(run_now):
     if not nums:
         ok("e_seeds_unchanged", False, err or "JSON 里没解析到四个数")
         return
-    fresh = bool(commit) and commit == head_short()
-    why = ""
-    if not fresh:
-        why = "读数里的 commit %s ≠ 现在 HEAD %s（改过代码就要重跑 --run-seeds）" % (
-            commit or "(无)", head_short() or "(无)")
+    fresh, why_f = _S.seed_fresh(commit)
+    why = "" if fresh else why_f
     ok("e_seeds_unchanged", nums == SEEDS_BASELINE and fresh,
        "四种子 %s vs 基线 %s%s（读自 %s · commit %s）" % (
            nums, SEEDS_BASELINE, "" if fresh else "；" + why,

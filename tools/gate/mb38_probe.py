@@ -157,11 +157,8 @@ def seeds_check(run_now):
     if not nums:
         ok("e_seeds_unchanged", False, err or "JSON 里没解析到四个数")
         return
-    fresh = bool(commit) and commit == head_short()
-    why = ""
-    if not fresh:
-        why = "读数里的 commit %s ≠ 现在 HEAD %s（改过代码就要重跑 --run-seeds）" % (
-            commit or "(无)", head_short() or "(无)")
+    fresh, why_f = _S.seed_fresh(commit)
+    why = "" if fresh else why_f
     ok("e_seeds_unchanged", nums == SEEDS_BASELINE and fresh,
        "四种子 %s vs 基线 %s%s（读自 %s · commit %s）" % (
            nums, SEEDS_BASELINE, "" if fresh else "；" + why,
