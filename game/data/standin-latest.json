@@ -1,0 +1,47 @@
+{
+ "format": "laoyoufen-standin-v1",
+ "commit": "c7b236d2",
+ "generatedAt": "2026-12-14T17:30:31.858Z",
+ "seeds": [
+  {
+   "seed": 1,
+   "months": 36,
+   "avgRevenue": 124013,
+   "avgWages": 4586,
+   "bowlsPerDay": 227.9,
+   "lostRatePct": 29,
+   "cash": 605758,
+   "tasteMax": 76
+  },
+  {
+   "seed": 2,
+   "months": 36,
+   "avgRevenue": 153095,
+   "avgWages": 6402,
+   "bowlsPerDay": 278.5,
+   "lostRatePct": 27,
+   "cash": 477551,
+   "tasteMax": 76
+  },
+  {
+   "seed": 3,
+   "months": 36,
+   "avgRevenue": 152470,
+   "avgWages": 5481,
+   "bowlsPerDay": 268.8,
+   "lostRatePct": 28,
+   "cash": 561822,
+   "tasteMax": 77
+  },
+  {
+   "seed": 4,
+   "months": 36,
+   "avgRevenue": 112108,
+   "avgWages": 8036,
+   "bowlsPerDay": 226.4,
+   "lostRatePct": 32,
+   "cash": 454827,
+   "tasteMax": 78
+  }
+ ]
+}

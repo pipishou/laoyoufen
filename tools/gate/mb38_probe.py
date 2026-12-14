@@ -39,6 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb38-2026-12-14")
 SEED_CACHE = os.path.join(GAME, "data", "standin-mb38.txt")
+SEED_JSON = os.path.join(GAME, "data", "standin-latest.json")  # 批 MB47′：替身自己写的 UTF-8 JSON
 LEDGER = os.path.join(GAME, "src", "ui", "panels", "ledger.ts")
 sys.path.insert(0, HERE)
 
@@ -46,6 +47,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 import probe_watchdog  # noqa: E402
 import probe_tree as _T  # noqa: E402  建树断言（不写死分支名）
 import probe_scope as _S  # noqa: E402  批内判据的适用范围（批 MB45′ 收口起，解 P1136 前半截）
+import dev_guard  # noqa: E402  批 MB47′（解 P1131）：dev/preview 判别力公共件
 
 if __name__ == "__main__":
     probe_watchdog.arm("mb38")
@@ -89,22 +91,42 @@ def src_digest():
     return _S.sim_digest()
 
 
+def head_short():
+    try:
+        p = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                           capture_output=True, text=True)
+        return (p.stdout or "").strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def standin_numbers_json():
+    """批 MB47′（解 P1128）：读替身自己写的 UTF-8 JSON。
+
+    返回 ((四个月均, commit 短哈希), "") 或 (None, 人话错误) —— 读不出时**显式给原因**，不静默当空。
+    """
+    rel = os.path.relpath(SEED_JSON, ROOT)
+    if not os.path.exists(SEED_JSON):
+        return None, "缺 %s（替身没产出读数；跑一次 --run-seeds）" % rel
+    try:
+        doc = json.loads(io.open(SEED_JSON, encoding="utf-8").read())
+        rows = doc.get("seeds") or []
+        nums = [int(round(float(r["avgRevenue"]))) for r in rows]
+        commit = str(doc.get("commit") or "")
+    except Exception as exc:  # noqa: BLE001
+        return None, "读 %s 失败：%s" % (rel, exc)
+    if not nums:
+        return None, "%s 里 seeds 是空的" % rel
+    return (nums, commit), ""
+
+
 # ───────────────────────── 四种子 ─────────────────────────
 
 
 def standin_numbers():
-    if not os.path.exists(SEED_CACHE):
-        return None, "缺缓存 %s（跑一次 --run-seeds）" % os.path.relpath(SEED_CACHE, ROOT)
-    nums, digest = [], ""
-    with io.open(SEED_CACHE, encoding="utf-8") as f:
-        for line in f:
-            m = SEED_LINE.search(line)
-            if m:
-                nums.append(int(m.group(2).replace(",", "")))
-            d = SRC_LINE.search(line)
-            if d:
-                digest = d.group(1)
-    return (nums, digest), ""
+    """兼容旧调用：读 JSON（MB47′ 起是唯一机器读数源）。"""
+    parsed, err = standin_numbers_json()
+    return (parsed, err) if parsed else (None, err)
 
 
 def run_standin():
@@ -131,14 +153,19 @@ def seeds_check(run_now):
         keep = run_standin()
         print("替身跑了 %d 行读数" % len(keep), flush=True)
     parsed, err = standin_numbers()
-    nums, digest = parsed if parsed else ([], "")
+    nums, commit = parsed if parsed else ([], "")
     if not nums:
-        ok("e_seeds_unchanged", False, err or "缓存里没解析到四个数")
+        ok("e_seeds_unchanged", False, err or "JSON 里没解析到四个数")
         return
-    fresh = digest == src_digest()
+    fresh = bool(commit) and commit == head_short()
+    why = ""
+    if not fresh:
+        why = "读数里的 commit %s ≠ 现在 HEAD %s（改过代码就要重跑 --run-seeds）" % (
+            commit or "(无)", head_short() or "(无)")
     ok("e_seeds_unchanged", nums == SEEDS_BASELINE and fresh,
-       "四种子 %s vs 基线 %s%s" % (nums, SEEDS_BASELINE,
-                                   "" if fresh else "；缓存里 sim 指纹 %s ≠ 现在 %s" % (digest, src_digest())))
+       "四种子 %s vs 基线 %s%s（读自 %s · commit %s）" % (
+           nums, SEEDS_BASELINE, "" if fresh else "；" + why,
+           os.path.relpath(SEED_JSON, ROOT), commit or "?"))
 
 
 def sim_untouched():
@@ -151,6 +178,20 @@ def sim_untouched():
     if not judge:
         ok("f_sim_untouched", True, "SKIP：" + why)
         return
+    # 批 MB47′：`f_sim_untouched` 的 diff 只在「从批起点切出、只含本批改动」的分支上成立。
+    # 在别的分支（如 MB47 自己的分支）跑，diff 里必然混着后续批次的合法改动 ⇒ 显式 SKIP。
+    if not (os.environ.get("LAOYOU_SIM_BASELINE") or "").strip():
+        try:
+            base = subprocess.run(["git", "merge-base", "main", "HEAD"], cwd=ROOT,
+                                  capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        except Exception:  # noqa: BLE001
+            base = ""
+        if base and not base.startswith(BASE_COMMIT):
+            ok("f_sim_untouched", True,
+               "SKIP：当前分支起点 %s ≠ 本批起点 %s：`f_sim_untouched` 只在从批起点切出、"
+               "只含本批改动的工作分支上成立（要在别处判请设 LAOYOU_SIM_BASELINE）"
+               % (base[:8], BASE_COMMIT))
+            return
     p = subprocess.run(["git", "diff", "--name-only", BASE_COMMIT, "--", "game/src/sim"],
                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     changed = [ln.strip() for ln in (p.stdout or "").splitlines() if ln.strip()]
@@ -404,23 +445,8 @@ def discriminative(p, url):
 
 
 def _serves_source(url):
-    """dev 服务器会直接把 .ts 源码发出来；preview 只会 404。"""
-    # 注意：vite 只监听 IPv6（::1），urllib 把 localhost 解析成 127.0.0.1 会直接连不上，
-    # 所以两个写法都要试（2026-12-14 踩到：dev 明明是 dev，却被判成 preview）。
-    base = url.rstrip("/")
-    cands = [base]
-    if "//localhost" in base:
-        cands.append(base.replace("//localhost", "//[::1]"))
-    for b in cands:
-        try:
-            with urllib.request.urlopen(b + "/src/ui/panels/ledger.ts", timeout=5) as r:
-                # 整个文件约 49 KB、`monthSplitHtml` 在 5 KB 之后，只读开头会误判成 preview
-                body = r.read(30000).decode("utf-8", "replace")
-            if "monthSplitHtml" in body:
-                return True
-        except Exception:
-            continue
-    return False
+    """（批 MB47′ 起）找公共件 dev_guard.serves_source —— **行为不变**：dev True / preview False。"""
+    return dev_guard.serves_source(url, "monthSplitHtml")
 
 
 def main():
