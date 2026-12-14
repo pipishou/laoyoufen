@@ -2927,3 +2927,13 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - **门（main 亲跑）**：tsc 0 · **212 文件 2 060 例** · build×2 逐字节相同（index-DuJE89H4.js 1 876 453 90507ECF2EF474A2 / index-DxewRTHe.css 91 082 30AC5B7F73CAE40F / 字体 694 824 4F0CCC75… / build id aeb4bc469）· 探针 **26 支 386 项全绿**（preview 21 支 + dev 5 支）· 帧差 30/30 0 px（未重存）· 眼门 stamp 213 真红 0 · ai_gate 4/4 · copy / debug_exit / audit_counts(96=96) / audit_pixel(sechd 64 · icon 60 · data-act 52) / gen:server 全过 · 长跑与上线读数见 MB45 文档 §十二·五。
 - **新缺口 P1136–P1140**：P1136 前半已做（剩任务书 llowed_paths）· P1137 已解 · P1138 e_seeds_unchanged 值/指纹混一条（留）· P1139 已解 · **P1140**（	ools/gate/ 201 支探针 vs 全门手抄 22 支名单，mb23b 长期不在名单里）排 MB47′。
 - **下一批**：MB44′（W2，judged_at 三支推广）已回执待合并；MB46′（W3，引导卡三件结案）在跑；MB47′（探针证据面 + P1140）排队。
+
+
+### 行 252 · 2026-12-15 · MB47′ 收口：探针证据面统一（dev 守卫 + 替身读数 JSON + seed_fresh）
+
+- **做了什么**：fork51 `3cd075eb` → merge `de40c9f9`。新增 `tools/gate/dev_guard.py`（`serves_source()` / `ok_or_skip()`）：preview 上「判别力」项**显式 SKIP**、dev 上真判；`mb42` 项数 11 → **12**（`c_binding_discriminative` 进默认运行）；`mb38`/`mb36`/`mb37` 改读替身自己写的 **UTF-8 JSON** `game/data/standin-latest.json`（`seed/avgRevenue/cash/tasteMax/commit/generatedAt`），不再 grep PowerShell 吐的 UTF-16 txt；`sim/standin.probe.ts` 输出面加 `TASTE_MAX_THIS_RUN` + `writeStandinJson()`（`git rev-parse --short HEAD`，写不进就抛）。
+- **主窗收口自修三处**：① `probe_scope.seed_fresh(commit)`（commit==HEAD 或祖先且之后 `game/src/sim` 零改动）—— 原 `commit == HEAD` 一提交 JSON 就永远不自洽，合并即红；② 在 main 重出替身 JSON（commit `35da3cfc`）；③ `mb40` 缓存 `standin-mb40.txt` 因 `standin.probe.ts` 动过而指纹过期，现跑替身（5 分钟）刷新后 11/11。
+- **读数**：四种子逐位不变 **124 013 / 153 095 / 152 470 / 112 108**（现金 605 758 / 477 551 / 561 822 / 454 827；tasteMax 76/76/77/78）；`tsc` 0 · vitest **212 文件 / 2 060 例** · build×2 逐字节相同（`index-CqdQQDTn.js` 1 876 453 `8C6D19C0D434DEDC` · `index.html` 1 959 `11B89B0A5F224D3B` · `sw.js` 4 477 `E1418872B6407377` · css `30AC5B7F73CAE40F` · 字体 `4F0CCC75…`）· 探针 preview 21 支 + dev 5 支 + `mb42 dev` 12/12 + `mb38 dev` 9/9 全绿 · 帧差 30/30 0 px（未重存）· 眼门 stamp 213 真红 0 · AI 4/4 · 长跑 9/9（第 37 天 · fps min 60.0 / avg 60.0 · 2 581 采样 · 堆 0.0 · 一句话接口 7 次 0.19/天）· copy/debug/counts(96=96)/pixel/gen 全过。
+- **新缺口 P1141–P1144**：P1141 新鲜度只认 commit（dirty 时假 fresh）· P1142 分支起点守卫 mb42/mb38 各一份 · P1143 `serves_source` 单路径单标识 · P1144 `generatedAt` 每次变。
+- **教训**：①「commit == HEAD」类新鲜度判据在「读数文件也进仓库」的仓里自相矛盾 ⇒ 判据要写「commit 是祖先且之后该目录零改动」；②扫批里紧邻 `--mutate` 的探针会撞上 Vite HMR 瞬时态（单跑 9/9），别急着重做产品；③`eye_gate` 会清空本批证据目录，跑完要 `git checkout --` 把提前提交的证据捞回来。
+- **还没做完**：部署仍卡阿里云 OAuth 令牌过期（需老板终端重登 `aliyun configure --mode OAuth --oauth-site-type CN --profile laoyou`）；副窗3 MB46′ 无回执（已两次问）。
