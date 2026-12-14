@@ -2905,3 +2905,12 @@ GAP 四轮第四节 B 条只剩这一半。BB′ 让玩家能「花钱把坏事�
 - **老探针逮到一条假红（教训）**：`mb28b c_narrow_375` —— 375×667 上「更早的 3 条没记」落在折线以下（`y=757` > `vh=667`），旧判据默认「不滚也必须可见」；实测真正可滚的是 `.modalbody`（`1015 > 716`），滚到底 `y=562`、命中 True。判据改成「先滚到底再判命中」，并立规矩：**「点得到」类判据必须写明在哪个滚动位置上判**。
 - **撞号让位**：主窗 P1119；副窗1 → P1120/P1121/P1122；副窗2 → P1123/P1124/P1125（两张文档同步改，探针/单测无引用）。
 - **下一批建议顺序**：P1120（维护恒 0 那格收不收行，先定口径）→ P1119（`MONTH_OFF_BOOK_ROWS` 绑定断言，防「加字段漏表静默少算」）→ P1123（576×432 命中 canvas 算不算正常）。
+
+### 行 250 · 2026-12-14 · 账外五笔改成派生表 + 判据写法立成第 7 条硬规则（MB42′ + MB43′ 合并批）
+
+- **MB42′（副窗1，`2478d496` → 合并 `66f50c96`）解 P1119**：`ui/panels/ledger.ts` 的 `MONTH_OFF_BOOK_ROWS` 从「一串手写字面量」改成「由 `OFF_BOOK_KEYS` 派生」——`as const satisfies readonly (keyof MonthRecord)[]` + `OFF_BOOK_LABELS: Record<OffBookKey,string>`（加 key 时**编译期**就要求补文案）+ 纯函数 `checkRowsBinding()`；`game/tools/mb42.test.ts` 8 例（含判别力：少一行/多一行/重复行三种必须失败、C5 白名单反查真记录上每个数字字段）、`tools/gate/mb42_probe.py` 11 项（`--mutate` 注掉一行必红，红样落证据）。**P1120 结案成文档结论**：恒 0 那格**照画 ¥0**（真 0 ≠ 没记；算式行会变 = 玩家每次重找位置；收行会让「没有维护费」与「维护费为 0」看起来一样）。
+- **MB43′（副窗2，`847ad0ea` → 合并 `0138a82e`，产品代码 0 行）**：`docs/23` 六条硬规则 → **七条**，第 7 条 **`判据·7`**「点得到类判据必须写明判定位置」（四要素 + 真实根因 `y=757>vh=667` / `.modalbody` 1015>716 / 滚到底 `scrollTop=299` 后 `y=562` + 反例句式 + `y/h/vh` 三条分诊 + 三条禁止）；`p1075_probe` 每条命中类判据行末自报 `@1280x800 landscape scroll=0`，`probe.json` 落 `judged_at`；`mb35b_probe:102-104` 注释更正（P1125）。
+- **门（main 上亲跑）**：tsc 0 · **211 文件 2 051 例** · build×3 逐字节相同（`index-C3WKOM08.js` 1 875 992 `7CDB9AA81C16EF99` / `index-DxewRTHe.css` 91 082 `30AC5B7F73CAE40F` / `index.html` 1 959 `48A1800C613FAD02` / `sw.js` 4 477 `CAB6B26DB8489DFE` / 字体 694 824 `4F0CCC75…`，build id `51a46380cc`）· **四种子逐位不变** 124 013 / 153 095 / 152 470 / 112 108（现金 605 758 / 477 551 / 561 822 / 454 827）· **探针 16 支 243 项全绿**（preview 12 支 194 + dev 4 支 49）· 帧差 **30/30 允许外 0 px**（DOM 与数字未变，**未重存基准**）· 眼门 stamp 213 真红 0 · AI 4 落点 ok · 长跑 9/9（28 天 · 一句话接口 0.11 次/天）· copy/debug/audit/gen 全过。
+- **两条经验**：①**「树自检」项跨树复跑必红**（`mb42 z_tree_assert` 在 main 上期望 `main`、`mb35b m_tree_is_fork52` 只认 fork52）⇒ 必须用 `LAOYOU_EXPECT_BRANCH` 显式指定或读结果时摘出去，别记成产品回归；②**绊线 ≠ 探测器** —— 副窗1 自报 `g_static_derived` 只扫一小段正则，真正守界的是单测 C1/C5。
+- **新缺口 P1126–P1131**：`b4` 原中心口径 · `mb35b` 窄屏竖向可滚无独立判据 · 替身读数应落 UTF-8 json（`Tee-Object` 是 UTF-16，读回 `[]` 像「经济被动了」）· `money()` 取整致合计可能差 1 元 · `OFF_BOOK_KEYS` 应挪 `sim/offbook.ts` · `mb42 c` 判别力依赖 dev 热更新。
+- **下一批**：`.junshi/handoff/fork52-mb44.md` 已锁（`judged_at` 推广到 `mb28b`/`mb30`/`mb35b` 三支 + **`scrolled_into_view_before_judging` 禁止直接写 `true`**，必须由前后两次 `scrollTop` 差值推出）；顺序 P1126 → P1127 → 推广。

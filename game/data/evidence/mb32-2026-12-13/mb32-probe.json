@@ -41,7 +41,7 @@
     "c_ui_uses_return": "C25 让界面自己拼金额（`-(rep.rent)`）⇒ 本项与 p_status_sentence 必红（证据 `D:/项目/REA/REA/重构/老友粉店/game/data/evidence/mb32-2026-12-13/ablate-ui.json`）",
     "e_old_save_no_money": "resumeSettle 里「标记 < 0 ⇒ 直接 return null」排在 closeMonth 之前（老档一分钱不动）",
     "p_boot": "进店后停在 prep（时钟不动，方便摆日子）",
-    "z_tree_assert": "期望来源 git · 期望 main · 实到 main/292dc642 · 本树 HEAD 292dc642",
+    "z_tree_assert": "期望来源 git · 期望 main · 实到 main/66f50c96 · 本树 HEAD 66f50c96",
     "p_day30_settles": "第 30 天打烊 → 月 1 / 日 1 / 标记 30 / 月账 1 条",
     "p_cash_delta_exact": "净额 -460000 分 · 月报各项和 -460000 分（回礼 0 − 房租 460000 − 分店 0 − 维护 0 + 年奖 0）· 栈归因 0 分（生产包压名失效）· 其余写入 11950 分（上限 20000）· 总差 -448050 分；成就 0→0",
     "p_dom_same_cash": "顶栏「¥1,520」/ 打烊单「¥1,520」（B01 同型：读屏的人只该看到一个数）",

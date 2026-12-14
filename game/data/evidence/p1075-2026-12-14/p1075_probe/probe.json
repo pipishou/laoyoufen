@@ -21,42 +21,42 @@
     {
       "name": "b1_1280x800_card_is_real_before",
       "ok": true,
-      "detail": "收起前 rect {'x': 371.2, 'y': 64.6, 'w': 312.5, 'h': 208.9} hidden=False display=flex（正当可见，不是白测）"
+      "detail": "收起前 rect {'x': 371.2, 'y': 64.6, 'w': 312.5, 'h': 208.9} hidden=False display=flex｜y=64.6 h=208.9 vh=800（正当可见，不是白测）@1280x800 landscape scroll=0"
     },
     {
       "name": "b2_1280x800_collapsed_box",
       "ok": true,
-      "detail": "收起后 rect {'x': 0, 'y': 0, 'w': 0, 'h': 0}（要求 w<1 && h<1；313×209 就是这个盒子没归零）"
+      "detail": "收起后 rect {'x': 0, 'y': 0, 'w': 0, 'h': 0}（要求 w<1 && h<1；313×209 就是这个盒子没归零）@1280x800 landscape scroll=0"
     },
     {
       "name": "b3_1280x800_hidden_and_display_none",
       "ok": true,
-      "detail": "收起后 hidden=True display=none（属性 + 计算样式两层都要对）"
+      "detail": "收起后 hidden=True display=none（属性 + 计算样式两层都要对） @1280x800 landscape scroll=0"
     },
     {
       "name": "b4_1280x800_hit_not_in_guide",
       "ok": true,
-      "detail": "原中心 {'x': 0, 'y': 0} 命中：body < html"
+      "detail": "原中心 {'x': 0, 'y': 0} 命中：body < html｜y=0.0 h=0.0 vh=800 @1280x800 landscape scroll=0"
     },
     {
       "name": "b1_576x432_card_is_real_before",
       "ok": true,
-      "detail": "收起前 rect {'x': 403.9, 'y': 124.9, 'w': 168.8, 'h': 300.6} hidden=False display=flex（正当可见，不是白测）"
+      "detail": "收起前 rect {'x': 403.9, 'y': 124.9, 'w': 168.8, 'h': 300.6} hidden=False display=flex｜y=124.9 h=300.6 vh=432（正当可见，不是白测）@576x432 landscape scroll=0"
     },
     {
       "name": "b2_576x432_collapsed_box",
       "ok": true,
-      "detail": "收起后 rect {'x': 0, 'y': 0, 'w': 0, 'h': 0}（要求 w<1 && h<1；313×209 就是这个盒子没归零）"
+      "detail": "收起后 rect {'x': 0, 'y': 0, 'w': 0, 'h': 0}（要求 w<1 && h<1；313×209 就是这个盒子没归零）@576x432 landscape scroll=0"
     },
     {
       "name": "b3_576x432_hidden_and_display_none",
       "ok": true,
-      "detail": "收起后 hidden=True display=none（属性 + 计算样式两层都要对）"
+      "detail": "收起后 hidden=True display=none（属性 + 计算样式两层都要对） @576x432 landscape scroll=0"
     },
     {
       "name": "b4_576x432_hit_not_in_guide",
       "ok": true,
-      "detail": "原中心 {'x': 0, 'y': 0} 命中：canvas < div#game < div#stage < body"
+      "detail": "原中心 {'x': 0, 'y': 0} 命中：canvas < div#game < div#stage < body｜y=0.0 h=0.0 vh=432 @576x432 landscape scroll=0"
     },
     {
       "name": "c_ablation_proves_discriminating",
@@ -74,6 +74,32 @@
       "vw": 1280,
       "vh": 800,
       "stage": "landscape",
+      "scroll": {
+        "scrolledIntoView": true,
+        "boxes": [
+          {
+            "sel": "html",
+            "scrollTop": 0,
+            "scrollHeight": 800,
+            "clientHeight": 800,
+            "scrollable": false
+          },
+          {
+            "sel": "body",
+            "scrollTop": 0,
+            "scrollHeight": 800,
+            "clientHeight": 800,
+            "scrollable": false
+          },
+          {
+            "sel": "div.modalbody",
+            "scrollTop": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "scrollable": false
+          }
+        ]
+      },
       "rect": {
         "x": 371.2,
         "y": 64.6,
@@ -96,10 +122,68 @@
         "h": 0
       }
     },
+    "1280x800.judged_at": {
+      "viewport": "1280x800",
+      "stage": "landscape",
+      "scrolled_into_view_before_judging": true,
+      "container": "无（内容不超出视口，判在顶部）",
+      "scrollTop": 0,
+      "scrollHeight": 800,
+      "clientHeight": 800,
+      "boxes": [
+        {
+          "sel": "html",
+          "scrollTop": 0,
+          "scrollHeight": 800,
+          "clientHeight": 800,
+          "scrollable": false
+        },
+        {
+          "sel": "body",
+          "scrollTop": 0,
+          "scrollHeight": 800,
+          "clientHeight": 800,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        }
+      ]
+    },
     "1280x800.after": {
       "vw": 1280,
       "vh": 800,
       "stage": "landscape",
+      "scroll": {
+        "scrolledIntoView": true,
+        "boxes": [
+          {
+            "sel": "html",
+            "scrollTop": 0,
+            "scrollHeight": 800,
+            "clientHeight": 800,
+            "scrollable": false
+          },
+          {
+            "sel": "body",
+            "scrollTop": 0,
+            "scrollHeight": 800,
+            "clientHeight": 800,
+            "scrollable": false
+          },
+          {
+            "sel": "div.modalbody",
+            "scrollTop": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "scrollable": false
+          }
+        ]
+      },
       "rect": {
         "x": 0,
         "y": 0,
@@ -126,6 +210,53 @@
       "vw": 576,
       "vh": 432,
       "stage": "landscape",
+      "scroll": {
+        "scrolledIntoView": true,
+        "boxes": [
+          {
+            "sel": "html",
+            "scrollTop": 0,
+            "scrollHeight": 432,
+            "clientHeight": 432,
+            "scrollable": false
+          },
+          {
+            "sel": "body",
+            "scrollTop": 0,
+            "scrollHeight": 600,
+            "clientHeight": 432,
+            "scrollable": true
+          },
+          {
+            "sel": "div.modalbody",
+            "scrollTop": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "scrollable": false
+          },
+          {
+            "sel": "div#hud",
+            "scrollTop": 0,
+            "scrollHeight": 781,
+            "clientHeight": 768,
+            "scrollable": true
+          },
+          {
+            "sel": "div#stage",
+            "scrollTop": 0,
+            "scrollHeight": 781,
+            "clientHeight": 768,
+            "scrollable": true
+          },
+          {
+            "sel": "body",
+            "scrollTop": 0,
+            "scrollHeight": 600,
+            "clientHeight": 432,
+            "scrollable": true
+          }
+        ]
+      },
       "rect": {
         "x": 403.9,
         "y": 124.9,
@@ -148,10 +279,110 @@
         "h": 0
       }
     },
+    "576x432.judged_at": {
+      "viewport": "576x432",
+      "stage": "landscape",
+      "scrolled_into_view_before_judging": true,
+      "container": "body",
+      "scrollTop": 0,
+      "scrollHeight": 600,
+      "clientHeight": 432,
+      "boxes": [
+        {
+          "sel": "html",
+          "scrollTop": 0,
+          "scrollHeight": 432,
+          "clientHeight": 432,
+          "scrollable": false
+        },
+        {
+          "sel": "body",
+          "scrollTop": 0,
+          "scrollHeight": 600,
+          "clientHeight": 432,
+          "scrollable": true
+        },
+        {
+          "sel": "div.modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "scrollTop": 0,
+          "scrollHeight": 781,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "scrollTop": 0,
+          "scrollHeight": 781,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "scrollTop": 0,
+          "scrollHeight": 600,
+          "clientHeight": 432,
+          "scrollable": true
+        }
+      ]
+    },
     "576x432.after": {
       "vw": 576,
       "vh": 432,
       "stage": "landscape",
+      "scroll": {
+        "scrolledIntoView": true,
+        "boxes": [
+          {
+            "sel": "html",
+            "scrollTop": 0,
+            "scrollHeight": 432,
+            "clientHeight": 432,
+            "scrollable": false
+          },
+          {
+            "sel": "body",
+            "scrollTop": 0,
+            "scrollHeight": 600,
+            "clientHeight": 432,
+            "scrollable": true
+          },
+          {
+            "sel": "div.modalbody",
+            "scrollTop": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "scrollable": false
+          },
+          {
+            "sel": "div#hud",
+            "scrollTop": 0,
+            "scrollHeight": 781,
+            "clientHeight": 768,
+            "scrollable": true
+          },
+          {
+            "sel": "div#stage",
+            "scrollTop": 0,
+            "scrollHeight": 781,
+            "clientHeight": 768,
+            "scrollable": true
+          },
+          {
+            "sel": "body",
+            "scrollTop": 0,
+            "scrollHeight": 600,
+            "clientHeight": 432,
+            "scrollable": true
+          }
+        ]
+      },
       "rect": {
         "x": 0,
         "y": 0,
@@ -176,5 +407,93 @@
     }
   },
   "pageErrors": [],
-  "minCardW": 120.0
+  "minCardW": 120.0,
+  "judged_at": [
+    {
+      "viewport": "1280x800",
+      "stage": "landscape",
+      "scrolled_into_view_before_judging": true,
+      "container": "无（内容不超出视口，判在顶部）",
+      "scrollTop": 0,
+      "scrollHeight": 800,
+      "clientHeight": 800,
+      "boxes": [
+        {
+          "sel": "html",
+          "scrollTop": 0,
+          "scrollHeight": 800,
+          "clientHeight": 800,
+          "scrollable": false
+        },
+        {
+          "sel": "body",
+          "scrollTop": 0,
+          "scrollHeight": 800,
+          "clientHeight": 800,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        }
+      ]
+    },
+    {
+      "viewport": "576x432",
+      "stage": "landscape",
+      "scrolled_into_view_before_judging": true,
+      "container": "body",
+      "scrollTop": 0,
+      "scrollHeight": 600,
+      "clientHeight": 432,
+      "boxes": [
+        {
+          "sel": "html",
+          "scrollTop": 0,
+          "scrollHeight": 432,
+          "clientHeight": 432,
+          "scrollable": false
+        },
+        {
+          "sel": "body",
+          "scrollTop": 0,
+          "scrollHeight": 600,
+          "clientHeight": 432,
+          "scrollable": true
+        },
+        {
+          "sel": "div.modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "scrollTop": 0,
+          "scrollHeight": 781,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "scrollTop": 0,
+          "scrollHeight": 781,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "scrollTop": 0,
+          "scrollHeight": 600,
+          "clientHeight": 432,
+          "scrollable": true
+        }
+      ]
+    }
+  ],
+  "judged_at_rule": "判据·7（docs/23 §六）：视口 + 屏 + 判前是否滚进视口 + scrollTop/scrollHeight/clientHeight"
 }

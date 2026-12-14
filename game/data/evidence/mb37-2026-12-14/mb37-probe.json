@@ -18,7 +18,7 @@
     "e_seeds_run": "实测四种子 [124013, 153095, 152470, 112108] vs 基线 [124013, 153095, 152470, 112108]（game\\data\\standin-mb37.txt）",
     "e_seeds_provable": "推理版：替身最高味道 78 ≤ 100 ⇒ 两条夹子结构上摸不到；四种子 [124013, 153095, 152470, 112108]（与基线一致=True）",
     "g_discriminative": "拆夹子后 味道 108 不再多=failed / 整条街的比价乘数=passed（应为红）；还原后全绿=True",
-    "f_tree_assert": "期望来源 git · 期望 main · 实到 main/292dc642 · 本树 HEAD 292dc642",
+    "f_tree_assert": "期望来源 git · 期望 main · 实到 main/66f50c96 · 本树 HEAD 66f50c96",
     "h_no_pageerror": "pageerror 0 条 · 噪声 1（/laoyou-api/ 404）"
   }
 }
