@@ -2937,3 +2937,13 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - **新缺口 P1141–P1144**：P1141 新鲜度只认 commit（dirty 时假 fresh）· P1142 分支起点守卫 mb42/mb38 各一份 · P1143 `serves_source` 单路径单标识 · P1144 `generatedAt` 每次变。
 - **教训**：①「commit == HEAD」类新鲜度判据在「读数文件也进仓库」的仓里自相矛盾 ⇒ 判据要写「commit 是祖先且之后该目录零改动」；②扫批里紧邻 `--mutate` 的探针会撞上 Vite HMR 瞬时态（单跑 9/9），别急着重做产品；③`eye_gate` 会清空本批证据目录，跑完要 `git checkout --` 把提前提交的证据捞回来。
 - **还没做完**：部署仍卡阿里云 OAuth 令牌过期（需老板终端重登 `aliyun configure --mode OAuth --oauth-site-type CN --profile laoyou`）；副窗3 MB46′ 无回执（已两次问）。
+
+### 行 253 · 2026-12-15 · MB46′ 收口：引导卡结案（三条过时断言按语义判 + 引导/恢复互斥守卫）
+
+- 接力：MB46′ 副窗3 卡在半路（`p1075 b5` 红），主窗诊断出 576×432 原中心落 `SPAN.chip.flow`（「客流 130/日」，非控件），改 `b5` 口径后接管收口。
+- 合并：fork53 `4f767b9b` → rebase `0a0c7853` 得 `e67d5b7c` → merge `--no-ff` = **`80d8a204`**（main）。
+- 这批改了什么：`mb23b c_guide_is_the_old_blocker` 按语义重写（卡可见 ⇒ 与三颗 `.fzbtn` 交叠 0、各自命中自身；按掉后仍自身）· `mb23b a_landscape_vertical` 按语义（竖屏块不得出现 `flex-wrap: wrap`）· `p1075 b5` 新增（原中心不得命中控件、不得仍在 `.guide`）· 新 `mb46_probe` 11 项 · 新 `mb46.test.ts` 5 例（互斥守卫 + 判别力自证）。
+- `game/src/**` 零改动；四种子逐位不变（124 013 / 153 095 / 152 470 / 112 108；现金 605 758 / 477 551 / 561 822 / 454 827）。
+- 全门：tsc 0 · vitest 213 文件 / 2 065 例 · build×2 相同（`index-CxOug5X-.js` 1 876 453 `F9E65772…` · css `30AC5B7F…` · build id `3e4510e92f`）· 探针 29 支 / 422 项全绿（扫批 493.4 s）· 帧差 30/30 · 眼门 `mb46-2026-12-15` stamp 213 真红 0 · ai_gate 4/4 · 长跑 9/9（第 37 天 · fps min 59.0 / avg 60.0）· copy/debug/audit/gen 全过。
+- 新缺口 **P1145–P1147**（b5 非控件即正常仍可能点在文字格上 · a_landscape_vertical 依赖 flex 默认值 · mb35b 注释无机检）。
+- 还没做：部署仍卡阿里云 OAuth 过期（需老板重登 `aliyun configure --mode OAuth --oauth-site-type CN --profile laoyou`）。
