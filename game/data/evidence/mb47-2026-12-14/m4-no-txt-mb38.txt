@@ -1,0 +1,14 @@
+﻿[watchdog] mb38 上表 420s：超时打栈并 exit 97
+PASS e_seeds_unchanged  · 四种子 [124013, 153095, 152470, 112108] vs 基线 [124013, 153095, 152470, 112108]（读自 game\data\standin-latest.json · commit c7b236d2）
+PASS f_sim_untouched  · SKIP：当前分支起点 c7b236d2 ≠ 本批起点 2cb3c056：`f_sim_untouched` 只在从批起点切出、只含本批改动的工作分支上成立（要在别处判请设 LAOYOU_SIM_BASELINE）
+PASS g_tree_assert  · 期望来源 env · 期望 batch/mb47-probe-evidence · 实到 batch/mb47-probe-evidence/c7b236d2 · 本树 HEAD c7b236d2
+PASS a_month_split_rows  · 五行 齐 · 标签 对 · 正文含驼峰字段名=否 · 屏上文字「零售净 ¥431 · 打包净 ¥813 · 比赛奖金 ¥1,200 · 事件红包 ¥350 · 回礼（含年礼） ¥97」
+PASS b_month_total_matches  · 五行读数 [431, 813, 1200, 350, 97]（应 [431, 813, 1200, 350, 97]）· 合计 22890（应 22890）· 整行「合计 ¥22,890（营收 ¥20,000 + 账外五笔 ¥2,890）· 其中分店 ¥3,000 · 合计按未取整累加，与逐行相加差 ¥1」
+PASS c_day_revenue_note  · 旁注「（含零售 ¥431）」应「（含零售 ¥431）」· 营业额「¥1,000」· 打烊单可见=True
+PASS d_legacy_dash  · 老档那一行「零售净 — · 打包净 — · 比赛奖金 — · 事件红包 — · 回礼（含年礼） — | 合计 —（营收 ¥15,000 + 账外五笔 —）· 其中分店 —」· 五行读数 ['—', '—', '—', '—', '—']（应五个都是 —）· 合计行「合计 —（营收 ¥15,000 + 账外五笔 —）· 其中分店 —」· 全表出现 NaN/undefined=否
+PASS h_no_pageerror  · pageerror 0 条
+PASS i_discriminative  · SKIP：http://localhost:4250/ 是构建产物 preview，不随源码改动变化；本项只在 dev 上有判别力
+
+9 项 · 9 过 · 0 红
+mb38_probe 9/9
+

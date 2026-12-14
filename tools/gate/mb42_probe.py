@@ -39,6 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb42-2026-12-14")
 SEED_CACHE = os.path.join(GAME, "data", "standin-mb42.txt")
+SEED_JSON = os.path.join(GAME, "data", "standin-latest.json")  # 批 MB47′：替身自己写的 UTF-8 JSON
 LEDGER = os.path.join(GAME, "src", "ui", "panels", "ledger.ts")
 # 批 MB45′ 起，清单的**唯一真源**在 sim（界面层只是 re-export）
 SRC_KEYS = os.path.join(GAME, "src", "sim", "offbook.ts")
@@ -49,6 +50,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 import probe_watchdog  # noqa: E402
 import probe_tree as _T  # noqa: E402
 import probe_scope as _S  # noqa: E402  批内判据的适用范围（批 MB45′ 收口起）
+import dev_guard  # noqa: E402  批 MB47′（解 P1131）：dev/preview 判别力 + ok_or_skip
 
 if __name__ == "__main__":
     probe_watchdog.arm("mb42")
@@ -99,7 +101,9 @@ def read_src_keys():
     if not os.path.exists(SRC_KEYS):
         print("[真源] 找不到 %s —— 清单是不是又搬家了？" % os.path.relpath(SRC_KEYS, ROOT), flush=True)
         return []
-    src = io.open(SRC_KEYS, encoding="utf-8").read()
+    # 读的时候保留原始行尾（newline=""）：这个仓是 CRLF，默认读法会把 CRLF 折成 LF，
+    # 还原时写回去的字节与原来不同 → `offbook.ts` 出现假 M。
+    src = io.open(SRC_KEYS, encoding="utf-8", newline="").read()
     body = code_only(src)
     m = re.search(r"export const OFF_BOOK_KEYS = \[(.*?)\]", body, re.S)
     if not m:
@@ -117,38 +121,58 @@ def sim_diff_lines():
     return rows, total
 
 
+def sim_scope_note():
+    """批 MB47′：`f_*_sim_untouched` 的适用范围守卫（同 `probe_scope.sim_scope` 的思路）。
+
+    这条判据问的是「**本批**有没有越界动 `game/src/sim/**`」，把 `git diff <批起点 36d189f2>`
+    当判据 —— 它只在**从 36d189f2 切出来、且只含本批改动**的工作分支上成立。
+    现在跑在别的分支（例如 MB47 的分支，起点是 c7b236d2）上：diff 里必然混着 MB42 之后
+    别的批次对 sim 的合法改动（MB45 把账外清单搬进 sim、MB47 改 standin.probe.ts 输出面）
+    ⇒ 同一支探针必红，红给出的理由 ≠ 它想守的东西。**显式 SKIP 并写明分支起点**，不许当通过。
+
+    返回 `(judge, reason)`；`LAOYOU_SIM_BASELINE` 显式指定时照旧判（见 probe_scope 文档）。
+    """
+    judge, why = _S.sim_scope()
+    if not judge:
+        return False, why
+    if (os.environ.get("LAOYOU_SIM_BASELINE") or "").strip():
+        return True, why
+    try:
+        base = subprocess.run(["git", "-C", ROOT, "merge-base", "main", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+    except Exception:  # noqa: BLE001
+        base = ""
+    if base and not base.startswith(BASE_COMMIT):
+        return False, ("当前分支起点 %s ≠ 本批起点 %s：`*_sim_untouched` 只在从批起点切出、"
+                       "只含本批改动的工作分支上成立（要在别处判请设 LAOYOU_SIM_BASELINE）"
+                       % (base[:8], BASE_COMMIT))
+    return True, why
+
+
 def standin_numbers(run_now):
     """读/跑替身四行读数。
 
-    **别用 PowerShell `Tee-Object` 落日志**（批 MB42′ 踩过）：它默认写 UTF-16，
-    再用 utf-8 读回来全是乱码，正则一条都匹配不到 ⇒ 四种子读成 `[]`，看起来像"没跑"。
-    这里直接 `subprocess` 收字节，先按 utf-8 解、不行再按 utf-16 解。
+    （批 MB47′ / 解 P1128）改读 **UTF-8 JSON** `game/data/standin-latest.json` —— 由替身
+    `standin.probe.ts` 自己写，不再经 PowerShell `Tee-Object`（默认 UTF-16LE，utf-8 读回
+    全是乱码 ⇒ 四种子读成 `[]`，看起来像"经济被动了"）。
+    读不出时**显式报错**（打印人话 + 返回空 ⇒ m 项红、进程非零退出），不静默当空。
     """
-    if run_now or not os.path.exists(SEED_CACHE):
-        proc = subprocess.run("npm run -s probe:standin", cwd=GAME, shell=True,
-                              capture_output=True)
-        raw = (proc.stdout or b"") + (proc.stderr or b"")
-        for enc in ("utf-8", "utf-16", "gbk"):
-            try:
-                text = raw.decode(enc)
-                if "月均营收" in text:
-                    break
-            except Exception:  # noqa: BLE001
-                continue
-        else:
-            text = raw.decode("utf-8", "replace")
-        io.open(SEED_CACHE, "w", encoding="utf-8", newline="").write(text)
-    else:
-        text = io.open(SEED_CACHE, encoding="utf-8", errors="replace").read()
-    nums = sorted((int(n), int(v.replace(",", ""))) for n, v in SEED_LINE.findall(text))
-    got = [v for _, v in nums]
+    if run_now or not os.path.exists(SEED_JSON):
+        subprocess.run("npm run -s probe:standin", cwd=GAME, shell=True, capture_output=True)
+    if not os.path.exists(SEED_JSON):
+        print("[替身] 没有 %s —— 替身没产出读数（不许静默当空）" % os.path.relpath(SEED_JSON, ROOT),
+              flush=True)
+        return []
+    try:
+        doc = json.loads(io.open(SEED_JSON, encoding="utf-8").read())
+        rows = doc.get("seeds") or []
+        got = [int(round(float(r["avgRevenue"]))) for r in rows]
+    except Exception as exc:  # noqa: BLE001
+        print("[替身] 读 %s 失败：%s" % (os.path.relpath(SEED_JSON, ROOT), exc), flush=True)
+        return []
     if not got:
-        # 缓存不可用（上一次被 UTF-16 日志污染，或替身跑挂了）：**不许静默返回空**——
-        # 空列表会让 m 项红成"四种子没读数"，看着像经济被动了，其实只是读不到。
-        print("[替身] 缓存里没读出四行，重跑一次 …", flush=True)
-        if os.path.exists(SEED_CACHE):
-            os.remove(SEED_CACHE)
-        return standin_numbers(True) if not run_now else []
+        print("[替身] %s 里 seeds 是空的 —— 替身没写读数" % os.path.relpath(SEED_JSON, ROOT), flush=True)
+        return []
     return got
 
 
@@ -268,7 +292,7 @@ def runtime_checks(p, url):
            "派生=%s · 文案表按 OffBookKey 穷举=%s · 表内手写字面量=%d"
            % (derived, labels_typed, literal_in_region))
 
-        judge, why = _S.sim_scope()
+        judge, why = sim_scope_note()
         if not judge:
             ok("f_sim_untouched", True, "SKIP：" + why)
         else:
@@ -282,17 +306,28 @@ def runtime_checks(p, url):
 
 def mutate_proof(p, url):
     """c：改源码注掉一行 → dev 重建 → a 必须红；还原 → 绿。判在 **Vite dev 转换后的模块**上。"""
-    src = io.open(LEDGER, encoding="utf-8").read()
-    assert '"contestPrize"' in src
-    broken = src.replace('  "contestPrize",\n', '', 1)
-    if broken == src:                                   # 行尾可能是 CRLF
-        broken = src.replace('  "contestPrize",\r\n', '', 1)
-    assert broken != src, "注掉 contestPrize 失败（拿不到那一行）"
+    # 批 MB47′（解 P1131）：preview 服务构建产物，改源码不会变 —— **显式 SKIP**，不静默、不假红。
+    if not dev_guard.serves_source(url, "monthSplitHtml"):
+        dev_guard.ok_or_skip(
+            "c_binding_discriminative", "skip",
+            "服务的是构建产物（preview），判别力另在 dev 上验（%s）" % url, ok=ok)
+        return
+    # 批 MB45′ 起清单真源搬到 `sim/offbook.ts`（界面层只是 re-export）——
+    # 注掉一行要注在**真源**上，注在 ledger.ts 里因为已经找不到那个字面量会直接断言失败。
+    # 按**字节**读改写：这个仓工作区是 CRLF，文本模式读进来再写回去会改成 LF，
+    # 还原时字节就与原来不同 → `offbook.ts` 出现假 M（实测踩过）。
+    raw = open(SRC_KEYS, "rb").read()
+    needle = b'  "contestPrize",\r\n'
+    if needle not in raw:
+        needle = b'  "contestPrize",\n'
+    assert needle in raw, "注掉 contestPrize 失败（拿不到那一行）"
+    broken = raw.replace(needle, b"", 1)
+    assert broken != raw
 
     browser = p.chromium.launch()
     pg = browser.new_page(viewport={"width": 1440, "height": 900})
     try:
-        io.open(LEDGER, "w", encoding="utf-8", newline="").write(broken)
+        open(SRC_KEYS, "wb").write(broken)
         pg.wait_for_timeout(1500)
         boot(pg, url)
         open_shop(pg)
@@ -302,7 +337,7 @@ def mutate_proof(p, url):
         red_ok = red["keys"] != WANT_KEYS and "contestPrize" not in red["keys"]
         red_sample = "FAIL a_rows_match_keys  · 源码 %s · DOM %s" % (read_src_keys(), red["keys"])
 
-        io.open(LEDGER, "w", encoding="utf-8", newline="").write(src)
+        open(SRC_KEYS, "wb").write(raw)
         pg.wait_for_timeout(1500)
         boot(pg, url)
         open_shop(pg)
@@ -320,7 +355,7 @@ def mutate_proof(p, url):
             "注掉 OFF_BOOK_KEYS 里的 \"contestPrize\" 后，dev 重建，a 项应红：\n%s\n\n还原后 DOM：%s\n"
             % (red_sample, green["keys"]))
     finally:
-        io.open(LEDGER, "w", encoding="utf-8", newline="").write(src)
+        open(SRC_KEYS, "wb").write(raw)
         browser.close()
 
 
@@ -337,7 +372,7 @@ def main():
         src_keys = read_src_keys()
         ok("a0_precheck_keys_known", src_keys == WANT_KEYS,
            "真源 %s 里的清单 %s" % (os.path.relpath(SRC_KEYS, ROOT), src_keys))
-        judge, why = _S.sim_scope()
+        judge, why = sim_scope_note()
         if not judge:
             ok("f_pre_sim_untouched", True, "SKIP：" + why)
         else:
@@ -351,6 +386,13 @@ def main():
             mutate_proof(p, args.url)
         else:
             runtime_checks(p, args.url)
+            # 批 MB47′（解 P1131）：c 在默认运行里也必须有记录 —— preview 走 SKIP，dev 上真判
+            if dev_guard.serves_source(args.url, "monthSplitHtml"):
+                mutate_proof(p, args.url)
+            else:
+                dev_guard.ok_or_skip(
+                    "c_binding_discriminative", "skip",
+                    "服务的是构建产物（preview），判别力另在 dev 上验（%s）" % args.url, ok=ok)
 
     if not args.mutate:
         nums = standin_numbers(args.run_seeds)

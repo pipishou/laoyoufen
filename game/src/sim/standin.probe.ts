@@ -34,6 +34,7 @@ import { enterTourney, tourneyViews } from "./tourneys";
 import { setDrinkTemp } from "./sides";
 import { activeCombos } from "./combo";
 import { FRENZY_MANUAL_MIN, frenzyManualCheck, frenzyManualStart, peakLeadAt, shiftCheck, shiftStart } from "./frenzy";
+import { execFileSync } from "node:child_process";
 
 /**
  * 「替身」＝游戏测试员：一个按规矩办事的假玩家，完整玩 36 个月，跑完还要交体检单。
@@ -272,6 +273,7 @@ function play(seed: number): GameState {
   // `let`：三拍（批 MB35′）落一次结果会换一个新对象（`settleBeat` 是纯函数），
   // 其余地方都是就地改（`advanceMinute(s)` 那种），两种都能接住。
   let s = createInitialState("standin", seed);
+  TASTE_MAX_THIS_RUN = 0;
   let lastMonth = 0;
   /** 最后「决定了做不做三拍」的那一天（判重，见开门那段） */
   let lastBeatDay = -1;
@@ -381,6 +383,7 @@ spendFavor(s);
       const wantTemp = seasonNow === "winter" ? "hot" : "ice";
       if (s.sides.drinkTemp !== wantTemp) setDrinkTemp(s, wantTemp);
       const tasteNow = scoreOf(s).total;
+      if (tasteNow > TASTE_MAX_THIS_RUN) TASTE_MAX_THIS_RUN = tasteNow;
 
       // 定价三段（P40）：
       //  ① 上月试涨价 → 这月看营收：跌 5% 以上就退（比看流失准；高产能店流失永远几十个百分点）；
@@ -613,6 +616,7 @@ spendFavor(s);
   }
 
   const sc = scoreOf(s);
+  if (sc.total > TASTE_MAX_THIS_RUN) TASTE_MAX_THIS_RUN = sc.total;
   const bs = s.beatStats ?? { good: 0, pass: 0, flunk: 0 };
   console.log(
     `\n=== 种子 ${seed} · 味道 ${sc.total} · 粉 ${noodleKindOf(s)} · 期末现金 ¥${Math.round(s.cash).toLocaleString("zh-CN")}` +
@@ -635,7 +639,7 @@ spendFavor(s);
 }
 
 describe("替身 36 个月", () => {
-  it("按朴素策略完整玩 3 年", () => {
+  it("按朴素策略完整玩 3 年", async () => {
     FLOW.spawnScale = 6;
     FLOW.serveMinutes = 1;
     FLOW.eatScale = 1;
@@ -649,6 +653,16 @@ describe("替身 36 个月", () => {
       const lost = s.months.reduce((n, m) => n + m.lost, 0);
       const cust = s.months.reduce((n, m) => n + m.customers, 0);
       const wages = s.months.reduce((n, m) => n + m.wages, 0);
+      STANDIN_ROWS.push({
+        seed,
+        months,
+        avgRevenue: Math.round(rev / months),
+        avgWages: Math.round(wages / months),
+        bowlsPerDay: Number((cust / (months * 30)).toFixed(1)),
+        lostRatePct: Math.round((lost / Math.max(1, cust + lost)) * 100),
+        cash: Math.round(s.cash),
+        tasteMax: TASTE_MAX_THIS_RUN,
+      });
       console.log(
         `\n[替身 ${seed}] ${months} 个月 · 月均营收 ¥${Math.round(rev / months).toLocaleString("zh-CN")}` +
           ` · 月均工资 ¥${Math.round(wages / months).toLocaleString("zh-CN")}` +
@@ -659,6 +673,9 @@ describe("替身 36 个月", () => {
           ` · 期末现金 ¥${Math.round(s.cash).toLocaleString("zh-CN")}`,
       );
     }
+    // 批 MB47′（解 P1128）：四行读完自己落 UTF-8 JSON（不经 PowerShell 重定向）
+    const out = await writeStandinJson();
+    console.log(`\n[替身读数已落盘] ${out}（4 种子，UTF-8 JSON）`);
   }, 900_000);
 });import { addDish, menuCap, selectDish, sellRecipe, syncEditing } from "./menu";
 import { addFavorFree, favorOf, useFavor } from "./favor";
@@ -667,6 +684,55 @@ import { addFavorFree, favorOf, useFavor } from "./favor";
 export let favorsUsed = 0;
 export let recipesSold = 0;
 export let tourneysPlayed = 0;
+
+// ── 批 MB47′（解 P1128）：替身读数落 UTF-8 JSON ─────────────────────────────
+// 以前靠 `npm run -s probe:standin | Tee-Object` 落 .txt = UTF-16LE，按 utf-8 读回来是乱码、
+// 四种子读成 `[]`，看着像「经济被动了」。现在由替身自己写 `game/data/standin-latest.json`。
+// 只记数值、不改模拟：下面两个变量只是「观测」。
+export interface StandinRow {
+  seed: number;
+  months: number;
+  avgRevenue: number;
+  avgWages: number;
+  bowlsPerDay: number;
+  lostRatePct: number;
+  cash: number;
+  tasteMax: number;
+}
+const STANDIN_ROWS: StandinRow[] = [];
+let TASTE_MAX_THIS_RUN = 0;
+
+/** 每种子跑完把这一行记下来（观测面，不改 s 的任何字段）。 */
+export function standinRowsSnapshot(): StandinRow[] {
+  return STANDIN_ROWS;
+}
+
+/**
+ * 把四行读数写进 `data/standin-latest.json`（UTF-8），带 `git rev-parse --short HEAD`
+ * 证明是哪份源码跑出来的。写不进就抛 —— 不许静默成功。
+ *
+ * 本仓没装 `@types/node`（见 `game/vite-build-info.d.ts`）：`node:fs` 的动态 import 用一行
+ * `@ts-expect-error` 压掉 TS2307；它只在 vitest（node 环境）里跑，不进浏览器包。
+ */
+export async function writeStandinJson(): Promise<string> {
+  // @ts-expect-error 本仓无 @types/node；运行期在 vitest/node 里能解析 node:fs
+  const fs = await import("node:fs");
+  let commit = "unknown";
+  try {
+    commit = String(execFileSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" })).trim();
+  } catch {
+    /* 没装 git 就落 unknown —— 读数仍在，来源老实标出来 */
+  }
+  const doc = {
+    format: "laoyoufen-standin-v1",
+    commit,
+    generatedAt: new Date().toISOString(),
+    seeds: STANDIN_ROWS,
+  };
+  const out = "data/standin-latest.json";
+  fs.writeFileSync(out, JSON.stringify(doc, null, 1) + "\n", "utf8");
+  return out;
+}
 let lastPruneMonth = -1;
 /** 批 AI′：替身一共换过几次底、开过几次袋装线 —— 报尾要看得见，不然等于没测（P389）。 */
 let baseSwitches = 0;

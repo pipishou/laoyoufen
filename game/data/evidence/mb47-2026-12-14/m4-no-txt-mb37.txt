@@ -1,0 +1,14 @@
+﻿[watchdog] mb37 上表 420s：超时打栈并 exit 97
+PASS w_wallet_cap  · 钱包两条：味道 108 / 130=passed / 夹的是「味道输入」=passed
+PASS s_shield_cap  · 护盾两条：味道 108 不再多压住=passed / 整条街的比价乘数=passed
+PASS d_dims_identical  · d 组（主窗点名）：108 vs 100 门店分与四维逐位相同，只有 total 变 = passed
+PASS p_standin_reach  · 替身摸到的最高味道 78（夹顶 100，距顶 22 分）· 读自 game\data\standin-latest.json
+PASS e_seeds_run  · 实测四种子 [124013, 153095, 152470, 112108] vs 基线 [124013, 153095, 152470, 112108]（game\data\standin-latest.json）
+PASS e_seeds_provable  · 推理版：替身最高味道 78 ≤ 100 ⇒ 两条夹子结构上摸不到；四种子 [124013, 153095, 152470, 112108]（与基线一致=True）
+PASS g_discriminative  · 拆夹子后 味道 108 不再多=failed / 整条街的比价乘数=passed（应为红）；还原后全绿=True
+PASS f_tree_assert  · 期望来源 env · 期望 batch/mb47-probe-evidence · 实到 batch/mb47-probe-evidence/c7b236d2 · 本树 HEAD c7b236d2
+PASS h_no_pageerror  · pageerror 0 条 · 噪声 1（/laoyou-api/ 404）
+
+9 项 · 9 过 · 0 红
+mb37_probe 9/9
+

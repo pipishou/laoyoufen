@@ -34,6 +34,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb36-2026-12-13")
 SEED_CACHE = os.path.join(GAME, "data", "standin-mb36.txt")
+# 批 MB47′（解 P1128）：替身读数改成替身自己写的 **UTF-8 JSON**（不再靠 PowerShell Tee-Object = UTF-16LE）
+SEED_JSON = os.path.join(GAME, "data", "standin-latest.json")
 CAP_TEST = os.path.join(GAME, "src", "sim", "score-cap.test.ts")
 sys.path.insert(0, HERE)
 
@@ -165,56 +167,60 @@ def src_digest():
     return h.hexdigest()[:16]
 
 
+def head_short():
+    try:
+        p = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                           capture_output=True, text=True)
+        return (p.stdout or "").strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def standin_numbers():
-    if not os.path.exists(SEED_CACHE):
-        return None, "缺缓存 %s" % os.path.relpath(SEED_CACHE, ROOT)
-    nums = []
-    digest = ""
-    with io.open(SEED_CACHE, encoding="utf-8") as f:
-        for line in f:
-            m = SEED_LINE.search(line)
-            if m:
-                nums.append(int(m.group(2).replace(",", "")))
-            d = SRC_LINE.search(line)
-            if d:
-                digest = d.group(1)
-    return (nums, digest), ""
+    """（批 MB47′）读 `game/data/standin-latest.json`（UTF-8 JSON，替身自己写）。
+
+    返回 ((四个月均, commit 短哈希), "") 或 (None, 人话错误) —— 读不出时**显式给原因**，不静默当空。
+    """
+    rel = os.path.relpath(SEED_JSON, ROOT)
+    if not os.path.exists(SEED_JSON):
+        return None, "缺 %s（替身没产出读数）" % rel
+    try:
+        doc = json.loads(io.open(SEED_JSON, encoding="utf-8").read())
+        rows = doc.get("seeds") or []
+        nums = [int(round(float(r["avgRevenue"]))) for r in rows]
+        commit = str(doc.get("commit") or "")
+    except Exception as exc:  # noqa: BLE001
+        return None, "读 %s 失败：%s" % (rel, exc)
+    if not nums:
+        return None, "%s 里 seeds 是空的" % rel
+    return (nums, commit), ""
 
 
 def run_standin():
-    """现跑替身并写缓存（8–10 分钟）。"""
-    env = dict(os.environ)
-    env["PYTHONIOENCODING"] = "utf-8"
-    p = subprocess.run(["npx", "vitest", "run", "--config", "vitest.probe.config.ts", "-t", "替身"],
-                       cwd=GAME, capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", shell=True, env=env)
-    text = (p.stdout or "") + "\n" + (p.stderr or "")
-    keep = [ln for ln in text.splitlines() if SEED_LINE.search(ln)]
-    os.makedirs(os.path.dirname(SEED_CACHE), exist_ok=True)
-    with io.open(SEED_CACHE, "w", encoding="utf-8", newline="\n") as f:
-        f.write("# 批 MB36′ 替身读数（`npm run -s probe:standin`，36 个月 × 4 种子）\n")
-        f.write("# 只留四个「月均营收」；基线 124013/153095/152470/118831\n")
-        f.write("# src-sha256 %s\n" % src_digest())
-        for ln in keep:
-            f.write(ln.strip() + "\n")
-    return keep
+    """现跑替身（8–10 分钟）。读数由替身自己写进 `data/standin-latest.json`，这里只负责起进程。"""
+    subprocess.run(["npx", "vitest", "run", "--config", "vitest.probe.config.ts", "-t", "替身"],
+                   cwd=GAME, shell=True)
+    return True
 
 
 def seeds_check(run_now):
     if run_now:
-        keep = run_standin()
-        print("替身跑了 %d 行读数" % len(keep), flush=True)
+        run_standin()
+        print("替身跑完，读数在 %s" % os.path.relpath(SEED_JSON, ROOT), flush=True)
     parsed, err = standin_numbers()
-    nums, digest = parsed if parsed else ([], "")
+    nums, commit = parsed if parsed else ([], "")
     if not nums:
-        ok("e_seeds_unchanged", False, err or "缓存里没解析到四个数")
+        ok("e_seeds_unchanged", False, err or "JSON 里没解析到四个数")
         return
-    fresh = digest == src_digest()
+    fresh = bool(commit) and commit == head_short()
     why = ""
     if not fresh:
-        why = "缓存里的源指纹 %s ≠ 现在的 %s（改过代码就要重跑 --run-seeds）" % (digest or "(无)", src_digest())
+        why = "读数里的 commit %s ≠ 现在 HEAD %s（改过代码就要重跑 --run-seeds）" % (
+            commit or "(无)", head_short() or "(无)")
     ok("e_seeds_unchanged", nums == SEEDS_BASELINE and fresh,
-       "四种子 %s vs 基线 %s%s" % (nums, SEEDS_BASELINE, "" if fresh else "；" + why))
+       "四种子 %s vs 基线 %s%s（读自 %s · commit %s）" % (
+           nums, SEEDS_BASELINE, "" if fresh else "；" + why,
+           os.path.relpath(SEED_JSON, ROOT), commit or "?"))
 
 
 # ───────────────────────── 界面 ─────────────────────────

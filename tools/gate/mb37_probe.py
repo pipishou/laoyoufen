@@ -60,6 +60,8 @@ SEED_LINE = re.compile(r"\[替身 \d+\].*月均营收 ¥([\d,]+)")
 TASTE_MONTH = re.compile(r"·\s*味\s*(\d+)")
 TASTE_SEED = re.compile(r"=== 种子 \d+ · 味道 (\d+)")
 SEED_CACHES = ["game/data/standin-mb37.txt", "game/data/standin-mb36.txt"]
+# 批 MB47′（解 P1128）：替身读数改读替身自己写的 UTF-8 JSON（.txt 老缓存不再读）
+SEED_JSON = os.path.join(ROOT, "game", "data", "standin-latest.json")
 STANDIN_CFG = "vitest.probe.config.ts"
 TEST_FILE = "src/sim/wallet-shield-cap.test.ts"
 
@@ -122,37 +124,34 @@ def cap_checks():
 
 
 def run_standin():
-    """现跑替身（36 个月 × 4 种，约 290 s），**保留完整输出** —— 味道读数就在其中。
+    """现跑替身（36 个月 × 4 种，约 290 s）。读数由替身自己写进 `data/standin-latest.json`。
 
     ⚠️ 替身是纯 CPU 单核拉满：跑之前确认没有别人（副窗2 / 长跑门）在跑，否则两边都慢。
     """
-    out = os.path.join(ROOT, "game", "data", "standin-mb37.txt")
-    p = subprocess.run(
+    subprocess.run(
         ["npx", "vitest", "run", "--config", STANDIN_CFG, "-t", "替身"],
-        cwd=GAME, capture_output=True, text=True, encoding="utf-8", errors="replace", shell=True,
+        cwd=GAME, shell=True,
     )
-    text = (p.stdout or "") + "\n" + (p.stderr or "")
-    with io.open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("# 批 MB37′ 现跑替身（36 个月 × 4 种子）· 完整输出，味道读数由本探针解析\n")
-        f.write(text)
-    return out
+    return SEED_JSON
 
 
 def standin_reach():
-    """替身 36 个月里摸到的最高味道（月读数与每种子收尾两处取大）+ 四种子月均。"""
-    path = None
-    for rel in SEED_CACHES:
-        if os.path.exists(os.path.join(ROOT, rel)):
-            path = os.path.join(ROOT, rel)
-            break
-    if path is None:
-        return None, [], "缺替身输出（%s）" % " / ".join(SEED_CACHES)
-    text = io.open(path, encoding="utf-8").read()
-    months = [int(x) for x in TASTE_MONTH.findall(text)]
-    seeds = [int(x) for x in TASTE_SEED.findall(text)]
-    best = max(months + seeds) if (months or seeds) else None
-    got = [int(x.replace(",", "")) for x in SEED_LINE.findall(text)]
-    return best, got, os.path.relpath(path, ROOT)
+    """（批 MB47′）读 `game/data/standin-latest.json`：四种子月均 + 替身摸到的最高味道。
+
+    味道取每种子 `tasteMax`（替身自己记的「月读数与收尾两处取大」）—— 与旧 .txt 口径一致。
+    """
+    if not os.path.exists(SEED_JSON):
+        return None, [], "缺 %s（替身没产出读数）" % os.path.relpath(SEED_JSON, ROOT)
+    try:
+        doc = json.loads(io.open(SEED_JSON, encoding="utf-8").read())
+        rows = doc.get("seeds") or []
+        got = [int(round(float(r["avgRevenue"]))) for r in rows]
+        tastes = [int(r["tasteMax"]) for r in rows if r.get("tasteMax") is not None]
+    except Exception as exc:  # noqa: BLE001
+        return None, [], "读 %s 失败：%s" % (os.path.relpath(SEED_JSON, ROOT), exc)
+    if not tastes or not got:
+        return None, got, "%s 里缺 tasteMax/avgRevenue（替身没写全）" % os.path.relpath(SEED_JSON, ROOT)
+    return max(tastes), got, os.path.relpath(SEED_JSON, ROOT)
 
 
 def standin_checks(run_now):

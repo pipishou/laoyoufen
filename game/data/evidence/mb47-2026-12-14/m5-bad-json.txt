@@ -1,0 +1,9 @@
+[watchdog] mb36 上表 420s：超时打栈并 exit 97
+PASS c_taste_clamp  · 四个出口逐条：①门店分=passed / ②容忍价=passed / ③来访系数=passed / ⑤菜单聚合=passed
+PASS d_total_still_108  · ④「夹的是出口不是总分」=passed（total 仍 108）
+FAIL e_seeds_unchanged  · 读 game\data\standin-latest.json 失败：Expecting value: line 1 column 47 (char 46)
+
+3 项 · 2 过 · 1 红
+红：e_seeds_unchanged
+mb36_probe 2/3
+
