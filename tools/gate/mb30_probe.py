@@ -37,6 +37,16 @@ import mb27c_probe as _P                  # noqa: E402  复用 hit_ok / TODAY
 from playwright.sync_api import sync_playwright  # noqa: E402
 # --- 看门狗（P1055）：一支卡死不许静默挂住整批，详见 probe_watchdog.py ---
 import probe_watchdog  # noqa: E402
+import judged_at  # noqa: E402  判据·7 公共采集（视口 + 屏 + 真滚过）
+
+# 判据·7：本支的容器期望值是**写死的**，不是「有可滚容器就算过」。
+# 任务书原话是「窄横屏 document 不可滚（overflow:hidden），判据写『不滚也在视口内』」。
+# 批 MB44′ 实测把这句话拆成两半，两半都要写死（别混成一句）：
+#   ① **文档级不可滚** —— html / body 都不出现竖向滚动（`document_scrollable == False`）；
+#   ② 但按钮所在的那一格**自己会滚** —— 打烊单正文 `.daybody` 是格内滚动容器
+#      （Chromium 四姿态实测 scrollTop 16/48/64/80/96；WebKit 五个姿态都 0，都是「本来就在底下」）。
+# 所以期望容器写死 `.daybody`；`document` 那半另用 `document_scrollable` 断言。
+EXPECT_CONTAINER = ".daybody"
 if __name__ == "__main__":
     probe_watchdog.arm("mb30")
 
@@ -80,6 +90,7 @@ LONG_TITLE = "隔壁陈姨说她侄子明天要带三个同事来吃老友粉顺
 
 checks = {}
 detail = {}
+JUDGED_AT = []          # 判据·7：每次 measure 的 judged_at（本支两引擎 × 四姿态 × 长短标题）
 
 
 def ok(name, cond, note=""):
@@ -300,11 +311,15 @@ def measure(pg, label, w, h, queue, long_title=False):
         pg.evaluate(SET_TITLE, LONG_TITLE)
         pg.wait_for_timeout(120)
     m = pg.evaluate(READ_MB30)
+    # 判据·7：这一格的「点得到」判在哪 —— 视口 + 屏 + 真滚过 + 容器（本支期望 none）
+    ja = judged_at.collect(pg, '[data-act="daynotemore"]', label="mb30/%s/%s" % (label, w), expect=EXPECT_CONTAINER)
+    JUDGED_AT.append(ja)
     if long_title:
         pg.evaluate(RESTORE_TITLE)
         pg.wait_for_timeout(80)
     if m:
         m["label"] = label
+        m["judged_at"] = ja
     return m
 
 
@@ -340,8 +355,21 @@ def checks_from(readings, tag, prefix):
        "%s 四姿态都放得下：%s" % (tag, " / ".join("%s=%s" % (k, fits_all[k]) for k in fits_all)))
 
     hits = {k: _P.hit_ok(plain.get(k)) for k, _, _ in POSES}
-    ok(prefix + "c_btn_hittable", all(hits.values()),
-       "%s 四姿态按钮都点得到自己：%s" % (tag, " / ".join("%s=%s" % (k, hits[k]) for k in hits)))
+    # 判据·7：容器期望写死 EXPECT_CONTAINER（窄横屏 document 不可滚），逐格对 container 与「真滚过」
+    ja_ok = {k: bool((((plain.get(k) or {}).get("judged_at")) or {}).get("container_matches")) for k, _, _ in POSES}
+    ja_c = {k: (((plain.get(k) or {}).get("judged_at")) or {}).get("container") for k, _, _ in POSES}
+    ja_s = {k: (((plain.get(k) or {}).get("judged_at")) or {}).get("scrollTop") for k, _, _ in POSES}
+    ja_v = {k: (((plain.get(k) or {}).get("judged_at")) or {}).get("scrolled_into_view_before_judging") for k, _, _ in POSES}
+    ja_doc = {k: (((plain.get(k) or {}).get("judged_at")) or {}).get("viewport_scrollable") for k, _, _ in POSES}
+    ok(prefix + "c_btn_hittable", all(hits.values()) and all(ja_ok.values())
+       # 文档级不许滚：html/body 出现竖向滚动即判据前提被破坏（格内 .daybody 滚动是允许的）
+       and not any(bool(v) for v in ja_doc.values()),
+       "%s 四姿态按钮都点得到自己：%s｜判据·7 容器期望 %s：%s · 文档可滚 %s · scrollTop %s · 判前真滚过 %s"
+       % (tag, " / ".join("%s=%s" % (k, hits[k]) for k in hits), EXPECT_CONTAINER,
+          " / ".join("%s=%s" % (k, ja_c[k]) for k, _, _ in POSES),
+          " / ".join("%s=%s" % (k, ja_doc[k]) for k, _, _ in POSES),
+          " / ".join("%s=%s" % (k, ja_s[k]) for k, _, _ in POSES),
+          " / ".join("%s=%s" % (k, ja_v[k]) for k, _, _ in POSES)))
 
     mins = {k: round(((plain.get(k) or {}).get("btn") or {}).get("h", 0)) for k, _, _ in POSES}
     ok(prefix + "d_min44", all(v >= 44 for v in mins.values()),
@@ -459,7 +487,12 @@ def main():
     if bad:
         print("红：" + ", ".join(bad))
     with io.open(os.path.join(EVID, "w1-probe.json"), "w", encoding="utf-8") as f:
-        json.dump({"checks": checks, "detail": detail}, f, ensure_ascii=False, indent=2)
+        json.dump({"checks": checks, "detail": detail,
+                   "judged_at": JUDGED_AT,
+                   "judged_at_rule": "判据·7（docs/23 §六）：视口 + 屏 + 判前**真滚过**（scrollIntoView 前后各读一次 "
+                                     "scrollTop，差值 ≠ 0 才算）· 容器期望写死 %s（窄横屏 document 不可滚，"
+                                     "判据是「不滚也在视口内」）· 采集件 tools/gate/judged_at.py" % EXPECT_CONTAINER},
+                  f, ensure_ascii=False, indent=2)
     return 1 if bad else 0
 
 

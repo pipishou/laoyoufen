@@ -21,6 +21,13 @@ from playwright.sync_api import sync_playwright
 
 # --- 看门狗（P1055）：一支卡死不许静默挂住整批，详见 probe_watchdog.py ---
 import probe_watchdog  # noqa: E402
+import judged_at  # noqa: E402  判据·7 公共采集（视口 + 屏 + 真滚过）
+
+# 判据·7：本支窄屏（375×667）的容器期望值是**写死的**，不是「有可滚容器就算过」。
+# 任务书写的期望是 `body 竖向可滚`（依据 clip.h=7729）。批 MB44′ 实测：clip.h 是文档撑开的高度没错，
+# 但**真正吃滚动的容器是面板正文 `.modalbody`**（scrollHeight 8425 / clientHeight 696 / scrollTop 581），
+# `viewport_scrollable=False`（视口试滚 50px 不动）。所以期望改写成实测值 `.modalbody`，并同步在批文档报偏差。
+EXPECT_CONTAINER = ".modalbody"
 # --- 建树指纹（批 MB34b / P1069 ①）：量到的到底是不是 fork52 这棵树 ---
 from probe_tree import check_tree  # noqa: E402
 
@@ -39,6 +46,7 @@ BUILD = "mb35b-2026-12-13"
 checks = {}
 detail = {}
 readings = {}
+JUDGED_AT = []          # 判据·7：本支每处「点得到」判据的 judged_at
 
 
 def ok(name, cond, note=""):
@@ -350,6 +358,11 @@ def main():
         open_beat(pg2, args.url)
         narrow = pg2.evaluate(SNAP)
         readings["narrow"] = narrow
+        # 判据·7：三颗键的「点得到」判在哪 —— 视口 + 屏 + 真滚过 + 容器（本支期望 body）
+        ja = judged_at.collect(pg2, '[data-beat-step="stir"]', label="mb35b/375x667", expect=EXPECT_CONTAINER)
+        readings["narrow_judged_at"] = ja
+        JUDGED_AT.append(ja)
+        ja_ok, ja_note = judged_at.check_container(ja, EXPECT_CONTAINER)
         nboxes = [s["box"] for s in narrow["steps"] if s["box"]]
         nmin = min([min(x["w"], x["h"]) for x in nboxes]) if nboxes else 0
         clip = narrow["clip"] or {}
@@ -361,8 +374,12 @@ def main():
             and nmin >= 43.5
             and all(s["hit"] == s["id"] for s in narrow["steps"])
             # 窄屏上真正怕的是**横向**被切掉（竖向能滚）；`clip.w <= 1` 就是「没横向溢出」
-            and (clip.get("w", 99) <= 1),
-            "min=%.1f w=%.1f h=%.1f hits=%s" % (nmin, clip.get("w", -1), clip.get("h", -1), [s["hit"] for s in narrow["steps"]]),
+            and (clip.get("w", 99) <= 1)
+            # 判据·7：容器写死 body（不是「有可滚容器就算」）
+            and ja_ok,
+            "min=%.1f w=%.1f h=%.1f hits=%s｜判据·7 %s · %s · %s"
+            % (nmin, clip.get("w", -1), clip.get("h", -1), [s["hit"] for s in narrow["steps"]],
+               judged_at.line(ja), ja_note, ja.get("scroll_note")),
         )
         if not args.no_shot:
             pg2.screenshot(path=os.path.join(EVID, "mb35b-narrow.png"))
@@ -443,7 +460,12 @@ def main():
     if bad:
         print("红：" + ", ".join(bad))
     with io.open(os.path.join(EVID, "probe.json"), "w", encoding="utf-8") as f:
-        json.dump({"checks": checks, "detail": detail}, f, ensure_ascii=False, indent=2)
+        json.dump({"checks": checks, "detail": detail,
+                   "judged_at": JUDGED_AT,
+                   "judged_at_rule": "判据·7（docs/23 §六）：视口 + 屏 + 判前**真滚过**（scrollIntoView 前后各读一次 "
+                                     "scrollTop，差值 ≠ 0 才算）· 容器期望写死 %s（375×667 实测：滚动容器是面板正文 "
+                                     ".modalbody，不是 body；视口不可滚）· 采集件 tools/gate/judged_at.py" % EXPECT_CONTAINER},
+                  f, ensure_ascii=False, indent=2)
     with io.open(os.path.join(EVID, "readings.json"), "w", encoding="utf-8") as f:
         json.dump(readings, f, ensure_ascii=False, indent=2)
     return 1 if bad else 0

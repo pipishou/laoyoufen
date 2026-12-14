@@ -19,6 +19,7 @@ import sys
 from playwright.sync_api import sync_playwright
 # --- 看门狗（P1055）：一支卡死不许静默挂住整批，详见 probe_watchdog.py ---
 import probe_watchdog  # noqa: E402
+import judged_at  # noqa: E402  判据·7 公共采集（视口 + 屏 + 真滚过）
 if __name__ == "__main__":
     probe_watchdog.arm("mb28b")
 
@@ -41,6 +42,7 @@ V_MB28T = "tools/mb28b.test.ts"
 checks = {}
 detail = {}
 readings = {}
+JUDGED_AT = []
 
 
 def ok(name, cond, note=""):
@@ -299,10 +301,15 @@ def runtime_checks(pg):
     pg.wait_for_timeout(400)
     open_ledger(pg)
     inj4 = inject(pg, 22, "丁")
-    # 账本页会随内容变长（MB40′ 之后更长）：先把真正的滚动容器 .modalbody 滚到底，
+    # 账本页会随内容变长（MB40′ 之后更长）：先把真正的滚动容器 .modalbody 滚到目标，
     # 再判「这一行在视口内、命中自身」。不滚就判 = 把「内容变长」误判成「被盖住」。
-    pg.evaluate("""() => { const s = document.querySelector('.modalbody'); if (s) s.scrollTop = s.scrollHeight; }""")
+    # 判据·7（MB44′）：滚动由公共件做，并**用前后 scrollTop 差值**证明真滚过，不许直接写 true。
+    # 本支容器写死 .modalbody（375×667 实测 scrollHeight 1015 > clientHeight 716）。
+    ja = judged_at.collect(pg, "[data-evlog-dropped]", label="mb28b/375x667", expect=".modalbody")
     pg.wait_for_timeout(300)
+    readings["narrow_judged_at"] = ja
+    JUDGED_AT.append(ja)
+    ja_ok, ja_note = judged_at.check_container(ja, ".modalbody")
     rd5 = pg.evaluate(READ)
     readings["dropped3_375x667"] = {"inject": inj4, "read": rd5}
     hit = rd5.get("dropHit") or {}
@@ -314,11 +321,13 @@ def runtime_checks(pg):
     ok("c_narrow_375",
        drop_ok(rd5.get("dropText"), 3) and hit.get("self") is True
        and rd5.get("overflowX") is False
-       and bool(onscreen and onscreen.get("inView")),
-       "段尾「%s」· 滚到底后在视口内=%s（y=%s h=%s vh=%s）· elementFromPoint 命中自身=%s · 横向溢出=%s"
+       and bool(onscreen and onscreen.get("inView")) and ja_ok,
+       "段尾「%s」· 滚到目标后在视口内=%s（y=%s h=%s vh=%s）· elementFromPoint 命中自身=%s · 横向溢出=%s"
+       "｜判据·7 %s · %s · %s"
        % (rd5.get("dropText"), onscreen and onscreen.get("inView"),
           onscreen and onscreen.get("y"), onscreen and onscreen.get("h"),
-          onscreen and onscreen.get("vh"), hit.get("self"), rd5.get("overflowX")))
+          onscreen and onscreen.get("vh"), hit.get("self"), rd5.get("overflowX"),
+          judged_at.line(ja), ja_note, ja.get("scroll_note")))
     shot(pg, "06-dropped3-375x667.png")
     pg.set_viewport_size({"width": 1280, "height": 800})
     pg.wait_for_timeout(300)
@@ -495,7 +504,11 @@ def main():
     if bad:
         print("红：" + ", ".join(bad))
     with io.open(os.path.join(EVID, "probe.json"), "w", encoding="utf-8") as f:
-        json.dump({"checks": checks, "detail": detail}, f, ensure_ascii=False, indent=2)
+        json.dump({"checks": checks, "detail": detail,
+                   "judged_at": JUDGED_AT,
+                   "judged_at_rule": "判据·7（docs/23 §六）：视口 + 屏 + 判前**真滚过**（scrollIntoView 前后各读一次 "
+                                     "scrollTop，差值 ≠ 0 才算）· 容器写死 .modalbody（375×667）· 采集件 tools/gate/judged_at.py"},
+                  f, ensure_ascii=False, indent=2)
     with io.open(os.path.join(EVID, "readings.json"), "w", encoding="utf-8") as f:
         json.dump(readings, f, ensure_ascii=False, indent=2)
     return 1 if bad else 0

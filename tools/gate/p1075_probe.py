@@ -53,6 +53,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 import probe_watchdog  # noqa: E402
+import judged_at  # noqa: E402  判据·7 公共采集（MB44′ 抽出，差值版「真滚过」）
 
 probe_watchdog.arm("p1075")
 
@@ -79,30 +80,6 @@ SNAP = r"""
     const cls = typeof n.className === "string" ? n.className.trim().split(/\s+/).filter(Boolean).join(".") : "";
     return n.tagName.toLowerCase() + (cls ? "." + cls : "") + (n.id ? "#" + n.id : "");
   };
-  const boxOf = (n) => (n ? {
-    sel: tagOf(n),
-    scrollTop: Math.round(n.scrollTop || 0),
-    scrollHeight: Math.round(n.scrollHeight || 0),
-    clientHeight: Math.round(n.clientHeight || 0),
-    scrollable: (n.scrollHeight || 0) > (n.clientHeight || 0) + 1,
-  } : null);
-
-  // 判据·7：判之前先把目标滚进视口（已可见时 scrollIntoView(nearest) 是空操作）
-  let scrolledIntoView = false;
-  const g0 = document.querySelector(".guide");
-  if (g0) {
-    try { g0.scrollIntoView({ block: "nearest", inline: "nearest" }); scrolledIntoView = true; } catch (e) {}
-  }
-  const boxes = [];
-  const push = (n) => { const s = boxOf(n); if (s) boxes.push(s); };
-  push(document.scrollingElement || document.documentElement);
-  push(document.body);
-  const mb = document.querySelector(".modalbody");
-  if (mb) push(mb);
-  let anc = g0 ? g0.parentElement : null;
-  let guard = 0;
-  while (anc && guard < 12) { if ((anc.scrollHeight || 0) > (anc.clientHeight || 0) + 1) push(anc); anc = anc.parentElement; guard++; }
-
   const g = document.querySelector(".guide");
   const cs = g ? getComputedStyle(g) : null;
   const b = g ? g.getBoundingClientRect() : null;
@@ -119,7 +96,6 @@ SNAP = r"""
   return {
     vw: innerWidth, vh: innerHeight,
     stage: document.documentElement.getAttribute("data-stage"),
-    scroll: { scrolledIntoView: scrolledIntoView, boxes: boxes },
     rect: r(g),
     hidden: g ? g.hidden : null,
     hasHiddenAttr: g ? g.hasAttribute("hidden") : null,
@@ -137,28 +113,6 @@ def check(name, ok, detail=""):
     ROWS.append({"name": name, "ok": bool(ok), "detail": detail})
     print(("  OK  " if ok else "  RED ") + name + (" · " + detail if detail else ""))
     return bool(ok)
-
-
-def judged_at_of(w, h, m):
-    """判据·7：这一条判据「判在哪」—— 视口 + 屏 + 滚动位置 + 判前是否滚进视口。"""
-    boxes = ((m or {}).get("scroll") or {}).get("boxes") or []
-    scrollers = [x for x in boxes if x.get("scrollable")]
-    primary = scrollers[0] if scrollers else None
-    return {
-        "viewport": "%dx%d" % (w, h),
-        "stage": (m or {}).get("stage"),
-        "scrolled_into_view_before_judging": bool(((m or {}).get("scroll") or {}).get("scrolledIntoView")),
-        "container": primary["sel"] if primary else "无（内容不超出视口，判在顶部）",
-        "scrollTop": primary["scrollTop"] if primary else 0,
-        "scrollHeight": primary["scrollHeight"] if primary else (m or {}).get("vh"),
-        "clientHeight": primary["clientHeight"] if primary else (m or {}).get("vh"),
-        "boxes": boxes,
-    }
-
-
-def at_suffix(j):
-    """输出行末的后缀形状：`@1280x800 landscape scroll=0`。"""
-    return "@%s %s scroll=%s" % (j["viewport"], j["stage"], j["scrollTop"])
 
 
 def read(rel):
@@ -210,12 +164,14 @@ def run_viewport(b, w, h, ablated):
     # 本探针只量几何，不模拟开店流程 ⇒ 直接推到 prep（与 .tmp_p1075_geo.py 同一手法）。
     pg.evaluate("() => { const a = window.__laoyou; if (a && a.state) { a.state.phase = 'prep'; a.refresh(); } }")
     pg.wait_for_timeout(500)
+    ja_before = judged_at.collect(pg, ".guide", label="%dx%d/before_dismiss" % (w, h))
+    ja_before["when"] = "before_dismiss"
     before = measure(pg)
+    ja_before["guide_box"] = before["rect"]          # 收起前那套盒（P1126）
     RUNTIME["%dx%d.before" % (w, h)] = before
-    ja_before = judged_at_of(w, h, before)
-    RUNTIME["%dx%d.judged_at" % (w, h)] = ja_before
+    RUNTIME["%dx%d.judged_at.before" % (w, h)] = ja_before
     JUDGED_AT.append(ja_before)
-    at = at_suffix(ja_before)
+    at = judged_at.suffix(ja_before)
     br = before["rect"] or {"x": 0, "y": 0, "w": 0, "h": 0}
     pg.screenshot(path=str(EVID / ("before-%dx%d.png" % (w, h))))
 
@@ -229,7 +185,12 @@ def run_viewport(b, w, h, ablated):
         " || document.querySelector('.gbtn.ghost'); if (d) d.click(); }"
     )
     pg.wait_for_timeout(500)
+    ja_after = judged_at.collect(pg, ".guide", label="%dx%d/after_dismiss" % (w, h))
+    ja_after["when"] = "after_dismiss"
     after = measure(pg)
+    ja_after["guide_box"] = after["rect"]            # 收起后那套盒（P1126：0×0 / hidden / display:none）
+    RUNTIME["%dx%d.judged_at.after" % (w, h)] = ja_after
+    JUDGED_AT.append(ja_after)
     RUNTIME["%dx%d.after" % (w, h)] = after
     pg.screenshot(path=str(EVID / ("after-%dx%d.png" % (w, h))))
 
@@ -243,8 +204,8 @@ def run_viewport(b, w, h, ablated):
           % (after["hidden"], after["display"]) + " " + at)
     check("b4_%dx%d_hit_not_in_guide" % (w, h),
           after["hitInGuide"] is False,
-          "原中心 %s 命中：%s｜y=%.1f h=%.1f vh=%d %s"
-          % (after["center"], after["hit"] or "—",
+          "原中心 center_before=%s → center_after=%s 命中：%s｜y=%.1f h=%.1f vh=%d %s"
+          % (before["center"], after["center"], after["hit"] or "—",
              (after["center"]["y"] if after["center"] else -1), rect["h"], after["vh"], at))
     ctx.close()
     return after
@@ -304,7 +265,9 @@ def main():
     payload = {"url": URL, "ablated": args.ablated, "ok": ok_all, "rows": ROWS,
                "runtime": RUNTIME, "pageErrors": PAGE_ERRORS, "minCardW": MIN_CARD_W,
                "judged_at": JUDGED_AT,
-               "judged_at_rule": "判据·7（docs/23 §六）：视口 + 屏 + 判前是否滚进视口 + scrollTop/scrollHeight/clientHeight"}
+    "judged_at_rule": "判据·7（docs/23 §六）：视口 + 屏 + 滚动位置 + 判前**真滚过**（scrollIntoView 前后各读一次 "
+                      "scrollTop，差值 ≠ 0 才算；只调用函数不算）。每视口两条：收起前/收起后，各带 guide_box（P1126）。"
+                      "采集件：tools/gate/judged_at.py"}
     (EVID / "probe.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     passed = sum(1 for r in ROWS if r["ok"])
     print("\n%d/%d true%s" % (passed, len(ROWS), "" if ok_all else "  —— 有红"))

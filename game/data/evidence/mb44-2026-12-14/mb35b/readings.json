@@ -1,0 +1,988 @@
+{
+  "first": {
+    "has_root": true,
+    "build": "mb35b-2026-12-13",
+    "hud_build": "mb35b-2026-12-13",
+    "rows": [
+      "blanch",
+      "stir",
+      "boil"
+    ],
+    "reads": [
+      "还没到这一拍",
+      "还没到这一拍",
+      "还没到这一拍"
+    ],
+    "meters": 3,
+    "line": "这一锅还没做：煸干水分 → 起锅 → 加汤，三下做完才出锅。",
+    "hint": "煸干水分 → 爆炒 5–6 秒 → 汤 80–100℃。一锅 6 碗、一轮 6 分钟，\n      摊到每碗 1 分钟 —— 做得糙也是这几分钟（耗时是产能，不是质量）。",
+    "steps": [
+      {
+        "id": "blanch",
+        "text": "煸干水分",
+        "off": false,
+        "disabled": false,
+        "box": {
+          "w": 100.00323486328125,
+          "h": 45.83477783203125,
+          "left": 984.8026733398438,
+          "top": 397.9165954589844,
+          "cx": 1034.8042907714844,
+          "cy": 420.833984375
+        },
+        "hit": "blanch"
+      },
+      {
+        "id": "stir",
+        "text": "起锅",
+        "off": true,
+        "disabled": true,
+        "box": {
+          "w": 67.71051025390625,
+          "h": 45.834808349609375,
+          "left": 1017.0953979492188,
+          "top": 407.2918701171875,
+          "cx": 1050.9506530761719,
+          "cy": 430.2092742919922
+        },
+        "hit": "stir"
+      },
+      {
+        "id": "boil",
+        "text": "加汤",
+        "off": true,
+        "disabled": true,
+        "box": {
+          "w": 67.71051025390625,
+          "h": 45.834808349609375,
+          "left": 1017.0953979492188,
+          "top": 407.2918701171875,
+          "cx": 1050.9506530761719,
+          "cy": 430.2092742919922
+        },
+        "hit": "boil"
+      }
+    ],
+    "clip": {
+      "h": 3260,
+      "w": 0
+    },
+    "dock": [
+      {
+        "tab": "recipe",
+        "box": {
+          "w": 95.8364028930664,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "staff",
+        "box": {
+          "w": 95.83639526367188,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "shop",
+        "box": {
+          "w": 95.83639526367188,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "contest",
+        "box": {
+          "w": 95.83636474609375,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "collection",
+        "box": {
+          "w": 95.83642578125,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "ledger",
+        "box": {
+          "w": 95.83636474609375,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      }
+    ],
+    "dock_min": 81.25262451171875,
+    "ptabs": [
+      {
+        "tab": "recipe",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "staff",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "shop",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "perk",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "contest",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "collection",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "ledger",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      }
+    ],
+    "ptabs_n": 7,
+    "strip": {
+      "scrollW": 459,
+      "clientW": 459,
+      "overflowX": "auto"
+    },
+    "opener": {
+      "box": {
+        "w": 931.27978515625,
+        "h": 45.834808349609375
+      },
+      "text": "做这一锅\n            煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃"
+    },
+    "fold_open": true,
+    "recipe_alive": {
+      "rgrid": 1,
+      "cards": 2,
+      "sliders": 13,
+      "tops": 21
+    }
+  },
+  "good": {
+    "has_root": true,
+    "build": "mb35b-2026-12-13",
+    "hud_build": "mb35b-2026-12-13",
+    "rows": [
+      "blanch",
+      "stir",
+      "boil"
+    ],
+    "reads": [
+      "还没到这一拍",
+      "还没到这一拍",
+      "还没到这一拍"
+    ],
+    "meters": 3,
+    "line": "这一锅（第 1 天）：煸干水分到位，爆炒到位，汤温到位。",
+    "hint": "煸干水分 → 爆炒 5–6 秒 → 汤 80–100℃。一锅 6 碗、一轮 6 分钟，\n      摊到每碗 1 分钟 —— 做得糙也是这几分钟（耗时是产能，不是质量）。",
+    "steps": [
+      {
+        "id": "blanch",
+        "text": "煸干水分",
+        "off": false,
+        "disabled": false,
+        "box": {
+          "w": 100.00323486328125,
+          "h": 45.83477783203125,
+          "left": 984.8026733398438,
+          "top": 397.9165954589844,
+          "cx": 1034.8042907714844,
+          "cy": 420.833984375
+        },
+        "hit": "blanch"
+      },
+      {
+        "id": "stir",
+        "text": "起锅",
+        "off": true,
+        "disabled": true,
+        "box": {
+          "w": 67.71051025390625,
+          "h": 45.834808349609375,
+          "left": 1017.0953979492188,
+          "top": 407.2918701171875,
+          "cx": 1050.9506530761719,
+          "cy": 430.2092742919922
+        },
+        "hit": "stir"
+      },
+      {
+        "id": "boil",
+        "text": "加汤",
+        "off": true,
+        "disabled": true,
+        "box": {
+          "w": 67.71051025390625,
+          "h": 45.834808349609375,
+          "left": 1017.0953979492188,
+          "top": 407.2918701171875,
+          "cx": 1050.9506530761719,
+          "cy": 430.2092742919922
+        },
+        "hit": "boil"
+      }
+    ],
+    "clip": {
+      "h": 3260,
+      "w": 0
+    },
+    "dock": [
+      {
+        "tab": "recipe",
+        "box": {
+          "w": 95.8364028930664,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "staff",
+        "box": {
+          "w": 95.83639526367188,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "shop",
+        "box": {
+          "w": 95.83639526367188,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "contest",
+        "box": {
+          "w": 95.83636474609375,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "collection",
+        "box": {
+          "w": 95.83642578125,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "ledger",
+        "box": {
+          "w": 95.83636474609375,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      }
+    ],
+    "dock_min": 81.25262451171875,
+    "ptabs": [
+      {
+        "tab": "recipe",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "staff",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "shop",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "perk",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "contest",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "collection",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "ledger",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      }
+    ],
+    "ptabs_n": 7,
+    "strip": {
+      "scrollW": 459,
+      "clientW": 459,
+      "overflowX": "auto"
+    },
+    "opener": {
+      "box": {
+        "w": 931.27978515625,
+        "h": 45.834808349609375
+      },
+      "text": "做这一锅\n            煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃"
+    },
+    "fold_open": true,
+    "recipe_alive": {
+      "rgrid": 1,
+      "cards": 2,
+      "sliders": 13,
+      "tops": 21
+    }
+  },
+  "lib": {
+    "per": 1,
+    "bowls": 6,
+    "mins": 6
+  },
+  "bad": {
+    "has_root": true,
+    "build": "mb35b-2026-12-13",
+    "hud_build": "mb35b-2026-12-13",
+    "rows": [
+      "blanch",
+      "stir",
+      "boil"
+    ],
+    "reads": [
+      "还没到这一拍",
+      "还没到这一拍",
+      "还没到这一拍"
+    ],
+    "meters": 3,
+    "line": "这一锅（第 1 天）：煸干水分欠火候，爆炒过火，汤温到位。",
+    "hint": "煸干水分 → 爆炒 5–6 秒 → 汤 80–100℃。一锅 6 碗、一轮 6 分钟，\n      摊到每碗 1 分钟 —— 做得糙也是这几分钟（耗时是产能，不是质量）。",
+    "steps": [
+      {
+        "id": "blanch",
+        "text": "煸干水分",
+        "off": false,
+        "disabled": false,
+        "box": {
+          "w": 100.00323486328125,
+          "h": 45.83477783203125,
+          "left": 984.8026733398438,
+          "top": 397.9165954589844,
+          "cx": 1034.8042907714844,
+          "cy": 420.833984375
+        },
+        "hit": "blanch"
+      },
+      {
+        "id": "stir",
+        "text": "起锅",
+        "off": true,
+        "disabled": true,
+        "box": {
+          "w": 67.71051025390625,
+          "h": 45.834808349609375,
+          "left": 1017.0953979492188,
+          "top": 407.2918701171875,
+          "cx": 1050.9506530761719,
+          "cy": 430.2092742919922
+        },
+        "hit": "stir"
+      },
+      {
+        "id": "boil",
+        "text": "加汤",
+        "off": true,
+        "disabled": true,
+        "box": {
+          "w": 67.71051025390625,
+          "h": 45.834808349609375,
+          "left": 1017.0953979492188,
+          "top": 407.2918701171875,
+          "cx": 1050.9506530761719,
+          "cy": 430.2092742919922
+        },
+        "hit": "boil"
+      }
+    ],
+    "clip": {
+      "h": 3260,
+      "w": 0
+    },
+    "dock": [
+      {
+        "tab": "recipe",
+        "box": {
+          "w": 95.8364028930664,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "staff",
+        "box": {
+          "w": 95.83639526367188,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "shop",
+        "box": {
+          "w": 95.83639526367188,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "contest",
+        "box": {
+          "w": 95.83636474609375,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "collection",
+        "box": {
+          "w": 95.83642578125,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      },
+      {
+        "tab": "ledger",
+        "box": {
+          "w": 95.83636474609375,
+          "h": 81.25262451171875
+        },
+        "inView": true
+      }
+    ],
+    "dock_min": 81.25262451171875,
+    "ptabs": [
+      {
+        "tab": "recipe",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "staff",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "shop",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "perk",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "contest",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "collection",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      },
+      {
+        "tab": "ledger",
+        "box": {
+          "w": 64.1622314453125,
+          "h": 45.834800720214844
+        }
+      }
+    ],
+    "ptabs_n": 7,
+    "strip": {
+      "scrollW": 459,
+      "clientW": 459,
+      "overflowX": "auto"
+    },
+    "opener": {
+      "box": {
+        "w": 931.27978515625,
+        "h": 45.834808349609375
+      },
+      "text": "做这一锅\n            煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃"
+    },
+    "fold_open": true,
+    "recipe_alive": {
+      "rgrid": 1,
+      "cards": 2,
+      "sliders": 13,
+      "tops": 21
+    }
+  },
+  "narrow": {
+    "has_root": true,
+    "build": "mb35b-2026-12-13",
+    "hud_build": "mb35b-2026-12-13",
+    "rows": [
+      "blanch",
+      "stir",
+      "boil"
+    ],
+    "reads": [
+      "还没到这一拍",
+      "还没到这一拍",
+      "还没到这一拍"
+    ],
+    "meters": 3,
+    "line": "这一锅还没做：煸干水分 → 起锅 → 加汤，三下做完才出锅。",
+    "hint": "煸干水分 → 爆炒 5–6 秒 → 汤 80–100℃。一锅 6 碗、一轮 6 分钟，\n      摊到每碗 1 分钟 —— 做得糙也是这几分钟（耗时是产能，不是质量）。",
+    "steps": [
+      {
+        "id": "blanch",
+        "text": "煸干水分",
+        "off": false,
+        "disabled": false,
+        "box": {
+          "w": 83.3280029296875,
+          "h": 43.99334716796875,
+          "left": 264.968994140625,
+          "top": 311.9588317871094,
+          "cx": 306.63299560546875,
+          "cy": 333.95550537109375
+        },
+        "hit": "blanch"
+      },
+      {
+        "id": "stir",
+        "text": "起锅",
+        "off": true,
+        "disabled": true,
+        "box": {
+          "w": 52.730987548828125,
+          "h": 43.99334716796875,
+          "left": 295.5660095214844,
+          "top": 311.94866943359375,
+          "cx": 321.93150329589844,
+          "cy": 333.9453430175781
+        },
+        "hit": "stir"
+      },
+      {
+        "id": "boil",
+        "text": "加汤",
+        "off": true,
+        "disabled": true,
+        "box": {
+          "w": 52.730987548828125,
+          "h": 43.993377685546875,
+          "left": 295.5660095214844,
+          "top": 311.9384765625,
+          "cx": 321.93150329589844,
+          "cy": 333.93516540527344
+        },
+        "hit": "boil"
+      }
+    ],
+    "clip": {
+      "h": 7729,
+      "w": 0
+    },
+    "dock": [
+      {
+        "tab": "recipe",
+        "box": {
+          "w": 58.590003967285156,
+          "h": 43.993408203125
+        },
+        "inView": true
+      },
+      {
+        "tab": "staff",
+        "box": {
+          "w": 58.590003967285156,
+          "h": 43.993408203125
+        },
+        "inView": true
+      },
+      {
+        "tab": "shop",
+        "box": {
+          "w": 58.589996337890625,
+          "h": 43.993408203125
+        },
+        "inView": true
+      },
+      {
+        "tab": "contest",
+        "box": {
+          "w": 58.589996337890625,
+          "h": 43.993408203125
+        },
+        "inView": true
+      },
+      {
+        "tab": "collection",
+        "box": {
+          "w": 58.589996337890625,
+          "h": 43.993408203125
+        },
+        "inView": true
+      },
+      {
+        "tab": "ledger",
+        "box": {
+          "w": 58.589996337890625,
+          "h": 43.993408203125
+        },
+        "inView": true
+      }
+    ],
+    "dock_min": 43.993408203125,
+    "ptabs": [
+      {
+        "tab": "recipe",
+        "box": {
+          "w": 61.5906982421875,
+          "h": 43.99336242675781
+        }
+      },
+      {
+        "tab": "staff",
+        "box": {
+          "w": 61.59070587158203,
+          "h": 43.99336242675781
+        }
+      },
+      {
+        "tab": "shop",
+        "box": {
+          "w": 61.59070587158203,
+          "h": 43.99336242675781
+        }
+      },
+      {
+        "tab": "perk",
+        "box": {
+          "w": 61.59070587158203,
+          "h": 43.99336242675781
+        }
+      },
+      {
+        "tab": "contest",
+        "box": {
+          "w": 61.59070587158203,
+          "h": 43.99336242675781
+        }
+      },
+      {
+        "tab": "collection",
+        "box": {
+          "w": 61.5906982421875,
+          "h": 43.99336242675781
+        }
+      },
+      {
+        "tab": "ledger",
+        "box": {
+          "w": 61.5906982421875,
+          "h": 43.99336242675781
+        }
+      }
+    ],
+    "ptabs_n": 7,
+    "strip": {
+      "scrollW": 690,
+      "clientW": 431,
+      "overflowX": "auto"
+    },
+    "opener": {
+      "box": {
+        "w": 347.634033203125,
+        "h": 59.240997314453125
+      },
+      "text": "做这一锅\n            煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃"
+    },
+    "fold_open": true,
+    "recipe_alive": {
+      "rgrid": 1,
+      "cards": 2,
+      "sliders": 13,
+      "tops": 21
+    }
+  },
+  "narrow_judged_at": {
+    "viewport": "375x667",
+    "stage": "portrait",
+    "target": "button.beatbtn.off",
+    "target_rect_before": {
+      "x": 295.6,
+      "y": 188.9,
+      "w": 52.7,
+      "h": 44
+    },
+    "target_in_view_before": true,
+    "invoked_scroll_into_view": true,
+    "scroll_top_before": [
+      581,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      99,
+      0
+    ],
+    "scroll_top_after": [
+      581,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      99,
+      0
+    ],
+    "scroll_delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scroll_moved_by": 0,
+    "scrolled_into_view_before_judging": false,
+    "container": ".modalbody",
+    "scrollTop": 581,
+    "scrollHeight": 8425,
+    "clientHeight": 696,
+    "any_scrollable": true,
+    "viewport_scrollable": false,
+    "document_scrollable": false,
+    "boxes": [
+      {
+        "sel": "div.modalbody",
+        "key": ".modalbody",
+        "scrollTop": 581,
+        "scrollHeight": 8425,
+        "clientHeight": 696,
+        "scrollable": true
+      },
+      {
+        "sel": "button.beatbtn.off",
+        "key": ".beatbtn",
+        "scrollTop": 0,
+        "scrollHeight": 62,
+        "clientHeight": 62,
+        "scrollable": false
+      },
+      {
+        "sel": "div.beatctl",
+        "key": ".beatctl",
+        "scrollTop": 0,
+        "scrollHeight": 68,
+        "clientHeight": 68,
+        "scrollable": false
+      },
+      {
+        "sel": "div.beatrow.todo",
+        "key": ".beatrow",
+        "scrollTop": 0,
+        "scrollHeight": 177,
+        "clientHeight": 177,
+        "scrollable": false
+      },
+      {
+        "sel": "div.sec.beatsec",
+        "key": ".sec",
+        "scrollTop": 0,
+        "scrollHeight": 854,
+        "clientHeight": 854,
+        "scrollable": false
+      },
+      {
+        "sel": "div",
+        "key": "div",
+        "scrollTop": 0,
+        "scrollHeight": 884,
+        "clientHeight": 884,
+        "scrollable": false
+      },
+      {
+        "sel": "details.beatfold",
+        "key": ".beatfold",
+        "scrollTop": 0,
+        "scrollHeight": 952,
+        "clientHeight": 952,
+        "scrollable": false
+      },
+      {
+        "sel": "section.pane",
+        "key": ".pane",
+        "scrollTop": 0,
+        "scrollHeight": 8405,
+        "clientHeight": 8405,
+        "scrollable": false
+      },
+      {
+        "sel": "div.modalbox.card",
+        "key": ".modalbox",
+        "scrollTop": 0,
+        "scrollHeight": 1002,
+        "clientHeight": 1002,
+        "scrollable": false
+      },
+      {
+        "sel": "div.modal",
+        "key": ".modal",
+        "scrollTop": 0,
+        "scrollHeight": 1024,
+        "clientHeight": 1024,
+        "scrollable": false
+      },
+      {
+        "sel": "div#hud",
+        "key": "#hud",
+        "scrollTop": 0,
+        "scrollHeight": 1024,
+        "clientHeight": 1024,
+        "scrollable": false
+      },
+      {
+        "sel": "div#stage",
+        "key": "#stage",
+        "scrollTop": 0,
+        "scrollHeight": 1024,
+        "clientHeight": 1024,
+        "scrollable": false
+      },
+      {
+        "sel": "body",
+        "key": "body",
+        "scrollTop": 99,
+        "scrollHeight": 846,
+        "clientHeight": 667,
+        "scrollable": true
+      },
+      {
+        "sel": "html",
+        "key": "html",
+        "scrollTop": 0,
+        "scrollHeight": 667,
+        "clientHeight": 667,
+        "scrollable": false
+      }
+    ],
+    "label": "mb35b/375x667",
+    "container_expected": ".modalbody",
+    "container_matches": true,
+    "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+  },
+  "strip_narrow": {
+    "tab": "ledger",
+    "right": 313.64141845703125,
+    "w": 375,
+    "n": 7,
+    "ids": [
+      "recipe",
+      "staff",
+      "shop",
+      "perk",
+      "contest",
+      "collection",
+      "ledger"
+    ]
+  },
+  "recipe_alive": {
+    "open": {
+      "rgrid": 1,
+      "cards": 2,
+      "sliders": 13,
+      "tops": 21
+    },
+    "closed": {
+      "rgrid": 1,
+      "cards": 2,
+      "sliders": 13,
+      "tops": 21
+    }
+  }
+}
