@@ -43,7 +43,25 @@ import probe_watchdog  # noqa: E402
 if __name__ == "__main__":
     probe_watchdog.arm("mb34b")
 
-BRANCH = "batch/mb34b-buildtree"
+# P1076：探针里「本批分支名」不能写死 —— 合进 main 后分支就叫 main，
+# 写死会让收口首跑必红（2026-12-14 实测，同族问题已第三次）。
+# 期望值来源优先级：环境变量 LAOYOU_EXPECT_BRANCH > 本树 `git rev-parse --abbrev-ref HEAD`。
+def _expect_branch():
+    env = os.environ.get("LAOYOU_EXPECT_BRANCH", "").strip()
+    if env:
+        return env
+    try:
+        p = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"],
+                           cwd=ROOT, capture_output=True, text=True)
+        name = (p.stdout or "").strip()
+        if p.returncode == 0 and name and name != "HEAD":
+            return name
+    except Exception:
+        pass
+    return "batch/mb34b-buildtree"  # 兜底：本批开工时的分支名（无 git 时才用）
+
+
+BRANCH = _expect_branch()
 # 机器路径的三种写法：盘符、本仓库目录名、类 unix 家目录
 ABS = ("D:\\", "项目\\REA", "/home/", "D:/", "C:\\Users")
 

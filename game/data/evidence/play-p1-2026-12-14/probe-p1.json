@@ -1,11 +1,11 @@
 {
-  "url": "http://localhost:4247/",
+  "url": "http://localhost:4246/",
   "tag": "p1",
   "rows": [
     {
       "key": "z_tree_assert",
       "ok": true,
-      "detail": "期望 play/p1（git-cwd） / 实到 play/p1 —— 对上"
+      "detail": "期望 main（git-cwd） / 实到 main —— 对上"
     },
     {
       "key": "p_coarse@667",

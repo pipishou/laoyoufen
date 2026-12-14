@@ -249,9 +249,15 @@ def boot(pg):
         pg.wait_for_timeout(160)
         pg.click("[data-open]")
         pg.wait_for_timeout(700)
-    if pg.query_selector(".gbtn.ghost"):
-        pg.click(".gbtn.ghost")
-        pg.wait_for_timeout(700)
+    # 引导卡的「先关掉」：MB37′（AI 玩家 P1 的 D01 修复）给 .guide 加了
+    # `[hidden]{display:none !important}` 的同权重写法，卡一旦收起按钮就**不可见**。
+    # 老写法 `query_selector` 拿到元素就点 ⇒ 撞 30s 超时（2026-12-14 实测）。
+    # 这里改成「看得见才点」，看不见=已经收起，跳过。
+    for gb in pg.query_selector_all(".gbtn.ghost"):
+        if gb.is_visible():
+            gb.click()
+            pg.wait_for_timeout(700)
+            break
 
 
 def open_ledger(pg):

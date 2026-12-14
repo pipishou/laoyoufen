@@ -204,9 +204,13 @@ def boot(pg):
         pg.wait_for_timeout(160)
         pg.click("[data-open]")
         pg.wait_for_timeout(700)
-    if pg.query_selector(".gbtn.ghost"):
-        pg.click(".gbtn.ghost")
-        pg.wait_for_timeout(700)
+    # 引导卡「先关掉」：MB37′ 的 D01 修复让卡收起后按钮不可见（`[hidden]{display:none}`），
+    # 老写法拿到元素就点 ⇒ 撞 30s 超时。改成「看得见才点」。
+    for gb in pg.query_selector_all(".gbtn.ghost"):
+        if gb.is_visible():
+            gb.click()
+            pg.wait_for_timeout(700)
+            break
 
 
 def open_ledger(pg):

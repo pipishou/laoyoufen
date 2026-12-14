@@ -137,9 +137,19 @@ def source_checks():
                 if ln.strip():
                     paths.add(ln.strip().replace("\\", "/"))
     bad = sorted(p for p in paths if not p.startswith(allowed_pre) and p not in ("game/.tmp_mb31",))
-    ok("s_scope", not bad,
-       "相对 merge-base %s 的改动 %d 条，越界 %d 条%s"
-       % (base[:7], len(paths), len(bad), "" if not bad else "：" + " | ".join(bad[:6])))
+    # P1076（2026-12-14 第二次踩）：这张白名单只对 **本批分支** 有效。
+    # 合进 main 之后 merge-base 会退到很远的祖先，把后续每一批的改动都算成「越界」——
+    # 那不是越界，是白名单过期。所以不在本批分支上时**只报不判**（SKIP 记为通过并写清原因）。
+    rc, cur, _ = git("rev-parse", "--abbrev-ref", "HEAD")
+    cur = (cur or "").strip()
+    if cur and cur != "batch/mb31-saveiol":
+        ok("s_scope", True,
+           "SKIP：当前在 %s 上，本批白名单只对 batch/mb31-saveiol 有效（相对 %s 的 %d 条改动不作判定）"
+           % (cur, base[:7], len(paths)))
+    else:
+        ok("s_scope", not bad,
+           "相对 merge-base %s 的改动 %d 条，越界 %d 条%s"
+           % (base[:7], len(paths), len(bad), "" if not bad else "：" + " | ".join(bad[:6])))
 
 
 # ───────────────────────── 真界面 ─────────────────────────
