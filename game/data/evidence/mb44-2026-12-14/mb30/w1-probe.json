@@ -1,0 +1,2711 @@
+{
+  "checks": {
+    "s_narrow_block": true,
+    "s_no_touch_base": true,
+    "s_resp_owns_scaling": true,
+    "j_econ": true,
+    "i_scope": true,
+    "a_a_body_floor_narrow": true,
+    "a_b_btn_fits_all": true,
+    "a_c_btn_hittable": true,
+    "a_d_min44": true,
+    "a_e_long_title_single": true,
+    "a_f_short_no_regress": true,
+    "a_g_grid_alive": true,
+    "h_discriminative": true,
+    "b_a_body_floor_narrow": true,
+    "b_b_btn_fits_all": true,
+    "b_c_btn_hittable": true,
+    "b_d_min44": true,
+    "b_e_long_title_single": true,
+    "b_f_short_no_regress": true,
+    "b_g_grid_alive": true,
+    "g_tests": true
+  },
+  "detail": {
+    "s_narrow_block": "窄横屏档在 hud.responsive.css：1 处；块内选择器 .daybox / .dayhd / .dttl / .daybody",
+    "s_no_touch_base": "hud.css 的 400 块仍是 1 处；新档没碰按钮（44 px 地板不许缩）",
+    "s_resp_owns_scaling": "新档只收字距与密度、不重定字号（字号地板 --t-0 / --t-2 在 :root 上，谁都不许就地改）",
+    "j_econ": "queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35 未动",
+    "i_scope": "代码面改动 5 条（noise 5；另有文档/账本 27 条由本窗写）",
+    "a_a_body_floor_narrow": "Chromium 窄横 401–480 档正文保底 ≥96：720x405=177 / 812x450=215",
+    "a_b_btn_fits_all": "Chromium 四姿态都放得下：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True",
+    "a_c_btn_hittable": "Chromium 四姿态按钮都点得到自己：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True｜判据·7 容器期望 .daybody：480x320=.daybody / 568x320=.daybody / 812x375=.daybody / 720x405=.daybody / 812x450=.daybody · 文档可滚 480x320=False / 568x320=False / 812x375=False / 720x405=False / 812x450=False · scrollTop 480x320=16 / 568x320=48 / 812x375=64 / 720x405=80 / 812x450=96 · 判前真滚过 480x320=True / 568x320=True / 812x375=False / 720x405=True / 812x450=False",
+    "a_d_min44": "Chromium 按钮高（屏幕 px，地板 44）：480x320=44 / 568x320=44 / 812x375=44 / 720x405=44 / 812x450=44",
+    "a_e_long_title_single": "Chromium 长标题（34 字）行数：480x320=1 / 568x320=1 / 812x375=1 / 720x405=1 / 812x450=1",
+    "a_f_short_no_regress": "Chromium 矮横两档正文高没变矮：480x320=107≥60 / 568x320=107≥100 / 812x375=152≥96",
+    "a_g_grid_alive": "Chromium 标题行与内容格都还在：grid 高 480x320=99 / 568x320=99 / 812x375=104 / 720x405=104 / 812x450=107",
+    "h_discriminative": "停掉 1 条窄横档 ⇒ 正文 152（须比还原大 15 以上：窄档还在压间距）· 还原 177（须≥96）；停掉 2 条单行档 ⇒ 标题 1 行（须 1 行，单行不再靠窄档兜）· 原样 1 行",
+    "b_a_body_floor_narrow": "WebKit 窄横 401–480 档正文保底 ≥96：720x405=177 / 812x450=216",
+    "b_b_btn_fits_all": "WebKit 四姿态都放得下：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True",
+    "b_c_btn_hittable": "WebKit 四姿态按钮都点得到自己：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True｜判据·7 容器期望 .daybody：480x320=.daybody / 568x320=.daybody / 812x375=.daybody / 720x405=.daybody / 812x450=.daybody · 文档可滚 480x320=False / 568x320=False / 812x375=False / 720x405=False / 812x450=False · scrollTop 480x320=0 / 568x320=0 / 812x375=0 / 720x405=0 / 812x450=0 · 判前真滚过 480x320=False / 568x320=False / 812x375=False / 720x405=False / 812x450=False",
+    "b_d_min44": "WebKit 按钮高（屏幕 px，地板 44）：480x320=44 / 568x320=44 / 812x375=44 / 720x405=44 / 812x450=44",
+    "b_e_long_title_single": "WebKit 长标题（34 字）行数：480x320=1 / 568x320=1 / 812x375=1 / 720x405=1 / 812x450=1",
+    "b_f_short_no_regress": "WebKit 矮横两档正文高没变矮：480x320=107≥60 / 568x320=107≥100 / 812x375=152≥96",
+    "b_g_grid_alive": "WebKit 标题行与内容格都还在：grid 高 480x320=99 / 568x320=99 / 812x375=104 / 720x405=104 / 812x450=107",
+    "g_tests": "rc=0 ·    Duration  1.98s (import 45%, tests 19%, worker 18%, transform 17%, environment 1%) /     Isolate  3 workers spawned · ~546ms startup each (spawn + environment, per file) /              at least ~1.09s faster with isolate: false — reuses workers across files instead of one per file"
+  },
+  "judged_at": [
+    {
+      "viewport": "480x320",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 91.2,
+        "y": 196.3,
+        "w": 297.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 16,
+      "scrolled_into_view_before_judging": true,
+      "container": ".daybody",
+      "scrollTop": 16,
+      "scrollHeight": 1822,
+      "clientHeight": 256,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 100,
+          "clientHeight": 100,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 16,
+          "scrollHeight": 1822,
+          "clientHeight": 256,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 544,
+          "clientHeight": 320,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 320,
+          "clientHeight": 320,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/480x320/480",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "真滚过：scrollTop 前 [0, 0, 0, 0, 0, 0, 0, 0, 0] → 后 [0, 0, 16, 0, 0, 0, 0, 0, 0]（Δ 16）"
+    },
+    {
+      "viewport": "480x320",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 91.2,
+        "y": 196.3,
+        "w": 297.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 16,
+      "scrolled_into_view_before_judging": true,
+      "container": ".daybody",
+      "scrollTop": 32,
+      "scrollHeight": 1822,
+      "clientHeight": 256,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 100,
+          "clientHeight": 100,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 32,
+          "scrollHeight": 1822,
+          "clientHeight": 256,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 544,
+          "clientHeight": 320,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 320,
+          "clientHeight": 320,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/480x320/480",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "真滚过：scrollTop 前 [0, 0, 16, 0, 0, 0, 0, 0, 0] → 后 [0, 0, 32, 0, 0, 0, 0, 0, 0]（Δ 16）"
+    },
+    {
+      "viewport": "568x320",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 135.2,
+        "y": 196.3,
+        "w": 297.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 16,
+      "scrolled_into_view_before_judging": true,
+      "container": ".daybody",
+      "scrollTop": 48,
+      "scrollHeight": 1822,
+      "clientHeight": 256,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 100,
+          "clientHeight": 100,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 48,
+          "scrollHeight": 1822,
+          "clientHeight": 256,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 544,
+          "clientHeight": 320,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 320,
+          "clientHeight": 320,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/568x320/568",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "真滚过：scrollTop 前 [0, 0, 32, 0, 0, 0, 0, 0, 0] → 后 [0, 0, 48, 0, 0, 0, 0, 0, 0]（Δ 16）"
+    },
+    {
+      "viewport": "568x320",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 135.2,
+        "y": 196.3,
+        "w": 297.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 16,
+      "scrolled_into_view_before_judging": true,
+      "container": ".daybody",
+      "scrollTop": 64,
+      "scrollHeight": 1822,
+      "clientHeight": 256,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 100,
+          "clientHeight": 100,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 64,
+          "scrollHeight": 1822,
+          "clientHeight": 256,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 544,
+          "clientHeight": 320,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 320,
+          "clientHeight": 320,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/568x320/568",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "真滚过：scrollTop 前 [0, 0, 48, 0, 0, 0, 0, 0, 0] → 后 [0, 0, 64, 0, 0, 0, 0, 0, 0]（Δ 16）"
+    },
+    {
+      "viewport": "812x375",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 231.7,
+        "y": 248.3,
+        "w": 348.6,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 64,
+      "scrollHeight": 1316,
+      "clientHeight": 311,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 84,
+          "clientHeight": 84,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 64,
+          "scrollHeight": 1316,
+          "clientHeight": 311,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 790,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 790,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 572,
+          "clientHeight": 375,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 375,
+          "clientHeight": 375,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/812x375/812",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "812x375",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 231.7,
+        "y": 248.3,
+        "w": 348.6,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 64,
+      "scrollHeight": 1316,
+      "clientHeight": 311,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 84,
+          "clientHeight": 84,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 64,
+          "scrollHeight": 1316,
+          "clientHeight": 311,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 790,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 790,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 572,
+          "clientHeight": 375,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 375,
+          "clientHeight": 375,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/812x375/812",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "720x405",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 171.8,
+        "y": 276.6,
+        "w": 376.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        80,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 16,
+      "scrolled_into_view_before_judging": true,
+      "container": ".daybody",
+      "scrollTop": 80,
+      "scrollHeight": 1176,
+      "clientHeight": 335,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 77,
+          "clientHeight": 77,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 80,
+          "scrollHeight": 1176,
+          "clientHeight": 335,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 785,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 785,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 587,
+          "clientHeight": 405,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 405,
+          "clientHeight": 405,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/720x405/720",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "真滚过：scrollTop 前 [0, 0, 64, 0, 0, 0, 0, 0, 0] → 后 [0, 0, 80, 0, 0, 0, 0, 0, 0]（Δ 16）"
+    },
+    {
+      "viewport": "720x405",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 171.8,
+        "y": 276.6,
+        "w": 376.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        80,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 16,
+      "scrolled_into_view_before_judging": true,
+      "container": ".daybody",
+      "scrollTop": 96,
+      "scrollHeight": 1176,
+      "clientHeight": 335,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 77,
+          "clientHeight": 77,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 96,
+          "scrollHeight": 1176,
+          "clientHeight": 335,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 785,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 785,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 587,
+          "clientHeight": 405,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 405,
+          "clientHeight": 405,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/720x405/720",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "真滚过：scrollTop 前 [0, 0, 80, 0, 0, 0, 0, 0, 0] → 后 [0, 0, 96, 0, 0, 0, 0, 0, 0]（Δ 16）"
+    },
+    {
+      "viewport": "812x450",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 196.8,
+        "y": 319.2,
+        "w": 418.3,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 96,
+      "scrollHeight": 1023,
+      "clientHeight": 368,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 69,
+          "clientHeight": 69,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 96,
+          "scrollHeight": 1023,
+          "clientHeight": 368,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 778,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 778,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 609,
+          "clientHeight": 450,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 450,
+          "clientHeight": 450,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/812x450/812",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "812x450",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 196.8,
+        "y": 319.2,
+        "w": 418.3,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 96,
+      "scrollHeight": 1023,
+      "clientHeight": 368,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 69,
+          "clientHeight": 69,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 96,
+          "scrollHeight": 1023,
+          "clientHeight": 368,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 778,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 778,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 609,
+          "clientHeight": 450,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 450,
+          "clientHeight": 450,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/812x450/812",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "480x320",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 91.2,
+        "y": 137.1,
+        "w": 297.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1821,
+      "clientHeight": 256,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 100,
+          "clientHeight": 100,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1821,
+          "clientHeight": 256,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 544,
+          "clientHeight": 320,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 320,
+          "clientHeight": 320,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/480x320/480",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "480x320",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 91.2,
+        "y": 137.1,
+        "w": 297.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1821,
+      "clientHeight": 256,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 100,
+          "clientHeight": 100,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1821,
+          "clientHeight": 256,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 544,
+          "clientHeight": 320,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 320,
+          "clientHeight": 320,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/480x320/480",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "568x320",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 135.2,
+        "y": 137.1,
+        "w": 297.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1821,
+      "clientHeight": 256,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 100,
+          "clientHeight": 100,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1821,
+          "clientHeight": 256,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 544,
+          "clientHeight": 320,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 320,
+          "clientHeight": 320,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/568x320/568",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "568x320",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 135.2,
+        "y": 137.1,
+        "w": 297.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1821,
+      "clientHeight": 256,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 100,
+          "clientHeight": 100,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1821,
+          "clientHeight": 256,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 830,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 544,
+          "clientHeight": 320,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 320,
+          "clientHeight": 320,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/568x320/568",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "812x375",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 231.7,
+        "y": 170.7,
+        "w": 348.6,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1316,
+      "clientHeight": 311,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 84,
+          "clientHeight": 84,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1316,
+          "clientHeight": 311,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 790,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 790,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 572,
+          "clientHeight": 375,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 375,
+          "clientHeight": 375,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/812x375/812",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "812x375",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 231.7,
+        "y": 170.7,
+        "w": 348.6,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1316,
+      "clientHeight": 311,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 84,
+          "clientHeight": 84,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1316,
+          "clientHeight": 311,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 790,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 790,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 572,
+          "clientHeight": 375,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 375,
+          "clientHeight": 375,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/812x375/812",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "720x405",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 171.8,
+        "y": 193.1,
+        "w": 376.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1176,
+      "clientHeight": 335,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 77,
+          "clientHeight": 77,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1176,
+          "clientHeight": 335,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 785,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 785,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 587,
+          "clientHeight": 405,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 405,
+          "clientHeight": 405,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/720x405/720",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "720x405",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 171.8,
+        "y": 193.1,
+        "w": 376.5,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1176,
+      "clientHeight": 335,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 77,
+          "clientHeight": 77,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1176,
+          "clientHeight": 335,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 785,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 785,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 587,
+          "clientHeight": 405,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 405,
+          "clientHeight": 405,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/720x405/720",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "812x450",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 196.8,
+        "y": 229.9,
+        "w": 418.3,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1023,
+      "clientHeight": 368,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 69,
+          "clientHeight": 69,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1023,
+          "clientHeight": 368,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 778,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 778,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 609,
+          "clientHeight": 450,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 450,
+          "clientHeight": 450,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/812x450/812",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    },
+    {
+      "viewport": "812x450",
+      "stage": "landscape",
+      "target": "button.daybtn.daymore",
+      "target_rect_before": {
+        "x": 196.8,
+        "y": 229.9,
+        "w": 418.3,
+        "h": 44
+      },
+      "target_in_view_before": true,
+      "invoked_scroll_into_view": true,
+      "scroll_top_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_top_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scroll_moved_by": 0,
+      "scrolled_into_view_before_judging": false,
+      "container": ".daybody",
+      "scrollTop": 0,
+      "scrollHeight": 1023,
+      "clientHeight": 368,
+      "any_scrollable": true,
+      "viewport_scrollable": false,
+      "document_scrollable": false,
+      "boxes": [
+        {
+          "sel": "div.modalbody",
+          "key": ".modalbody",
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollable": false
+        },
+        {
+          "sel": "button.daybtn.daymore",
+          "key": ".daybtn",
+          "scrollTop": 0,
+          "scrollHeight": 69,
+          "clientHeight": 69,
+          "scrollable": false
+        },
+        {
+          "sel": "div.daybody",
+          "key": ".daybody",
+          "scrollTop": 0,
+          "scrollHeight": 1023,
+          "clientHeight": 368,
+          "scrollable": true
+        },
+        {
+          "sel": "div.daybox.card",
+          "key": ".daybox",
+          "scrollTop": 0,
+          "scrollHeight": 746,
+          "clientHeight": 746,
+          "scrollable": false
+        },
+        {
+          "sel": "div.modal.dayreport",
+          "key": ".modal",
+          "scrollTop": 0,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollable": false
+        },
+        {
+          "sel": "div#hud",
+          "key": "#hud",
+          "scrollTop": 0,
+          "scrollHeight": 778,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "div#stage",
+          "key": "#stage",
+          "scrollTop": 0,
+          "scrollHeight": 778,
+          "clientHeight": 768,
+          "scrollable": true
+        },
+        {
+          "sel": "body",
+          "key": "body",
+          "scrollTop": 0,
+          "scrollHeight": 609,
+          "clientHeight": 450,
+          "scrollable": true
+        },
+        {
+          "sel": "html",
+          "key": "html",
+          "scrollTop": 0,
+          "scrollHeight": 450,
+          "clientHeight": 450,
+          "scrollable": false
+        }
+      ],
+      "label": "mb30/812x450/812",
+      "container_expected": ".daybody",
+      "container_matches": true,
+      "scroll_note": "目标本来就在视口内（scrollTop 前后都是 0）"
+    }
+  ],
+  "judged_at_rule": "判据·7（docs/23 §六）：视口 + 屏 + 判前**真滚过**（scrollIntoView 前后各读一次 scrollTop，差值 ≠ 0 才算）· 容器期望写死 .daybody（窄横屏 document 不可滚，判据是「不滚也在视口内」）· 采集件 tools/gate/judged_at.py"
+}
