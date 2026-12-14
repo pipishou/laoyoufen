@@ -35,6 +35,15 @@
 新增 `recipe-price` / `recipe-score` 两格，老 `recipe` 那格的镜头与基准**一个字没动**。
 全门现在 6 状态 × 3 视口 = 18 张。
 
+**批 MB41′ 修的两个洞（P1109）**：状态矩阵补的是「同一屏的其它块」，但它**仍然只覆盖四屏**
+——建店卡 / 店铺页 / 日结单 / 配方页。于是批 MB38′ 在**账本页月报**里插了「账外五笔 + 合计」、
+在**日结单营业额**旁边加了「（含零售 ¥X）」，帧差门照样报 `24/24 · 0 px`：
+账本页压根不在 `STATES` 里，日结单那一格也不是「今天有零售的那一单」。
+现在加 `ledger` 与 `closing-retail` 两屏（8 状态 × 3 视口 = 24 张）。
+
+判据不是「图能拍出来」，而是**它必须能红**：把月报里「账外五笔」改成「账外六笔」，
+新状态必须当场红；改回必须绿。拍得出来但红不了的基准，只是多了一张没人知道为什么在的图。
+
 怎么用：
 
     # 1) 先存基准（只在「改了外观且确认没问题」的批次之后做）
@@ -68,6 +77,10 @@ from typing import NamedTuple
 from build_stamp import read as read_stamp
 from build_stamp import words as stamp_words
 from probe_env import pw_url
+# 批 MB41′（P1109 / F6）：期望分支走 env > git > SKIP 三档，**这里不许写死分支名**（P1076）——
+# 写死 `batch/mb41-framecover` 之后，同一支门在 main 上跑就永远「期望不符」，
+# 人会学会忽略这行提示，于是它连提示的作用都没了。
+from probe_tree import expected_branch, head_of
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
@@ -464,14 +477,98 @@ STATES: list[State] = [
         selector=".scorebig",
         own=dict(RECIPE_OWN),
     ),
+    State(
+        # ⑦（批 MB41′ 新增，解 P1109）账本页 · 有月报（当期口径 + 老档口径各一条）
+        #
+        # 为什么必须进镜头：批 MB38′ 在这一屏的每条月报下面插了「账外五笔」一行与「合计」一行
+        # （`panels/ledger.ts` 的 `monthSplitHtml`），而这一屏**从来不在 STATES 里** ——
+        # 于是「把五行删掉」「把合计算错」「把老档的 — 画成 ¥0」三种改法，帧差门一张都拍不到。
+        #
+        # 为什么塞**两条**记录：当期口径那条有 `offBook` 五项（画钱），老档那条没有
+        # （画「—」）。只放一条当期记录，`yuanOrDash(null)` 那一支在门里永远没有画面，
+        # 而它正是「老档看起来像亏了/像零」这类回归的落点。
+        #
+        # 确定性：`s.months` 整个换掉（不是 push），面板缓存键里有 `s.months.length`，
+        # 所以长度从 0 → 2 必然重画；金额、客流、满意度全是常数，没有 `Date.now()` 派生值。
+        # `gradeLevel` / `cash` 照 P562 的规矩由这一屏自己声明（不写进 PIN）。
+        name="ledger",
+        script=r"""
+        (() => {
+          const s = window.__laoyou && window.__laoyou.state;
+          if (!s) return false;
+          s.gradeLevel = 1;
+          s.cash = 30000;
+          // 顺序：老记录在前、当期在后 —— 账本页是 `slice(-8).reverse()`，后塞的排最上。
+          s.months = [
+            {
+              // 老档口径：`offBook` 那五个字段**根本不存在**（模拟里 P1097 之前记的月报就这样）
+              month: 2, revenue: 12000, customers: 300, lost: 40, avgSat: 70,
+              wages: 2000, rent: 1500, profit: 4000, target: 12000, grade: "C",
+            },
+            {
+              month: 3, revenue: 20000, customers: 420, lost: 33, avgSat: 78,
+              wages: 3000, rent: 1500, branchCost: 3000, branchRevenue: 3000,
+              rivalGift: 120, upkeep: 180, profit: 8100, target: 18000, grade: "B",
+              packRevenue: 813, retailRevenue: 431, contestPrize: 1200,
+              eventCash: 350, giftReceived: 97,
+            },
+          ];
+          return true;
+        })()
+        """,
+        selector=".pane[data-pane='ledger']",
+        own={"gradeLevel": 1, "cash": 30000},
+    ),
+    State(
+        # ⑧（批 MB41′ 新增，解 P1109）日结单 · 今天**有零售**
+        #
+        # 为什么必须单列：批 MB38′ 在营业额后面加了「（含零售 ¥431）」这句旁注
+        # （`hud.ts` 的 `dayRevenueNote`，节点 `[data-day-rev-sub]`）。它只在
+        # `dayReport.retailNet > 0` 时出字，而老的 `closing` / `closing-wait` /
+        # `closing-queue` 三个夹具都没有 `retailNet` ⇒ 这句旁注在门里**一个字都没拍到过**。
+        # 有人把它删了、把脉络接错、或者让它变成天天的「（含零售 ¥0）」，24 张全 0 px。
+        #
+        # 数值口径照真实现：`recordDay()` 里 `rec.revenue = Math.round(rec.revenue + rt.net)`
+        # （`sim/state.ts`），所以营业额 410 + 零售 431.25 记成 841，旁注写 ¥431。
+        # 其余字段与老 `closing` 逐字相同（流失主因仍是 price），改坏了才好归因。
+        # 镜头沿用 `closing` 的 `.daybox`，不另造选择器。
+        name="closing-retail",
+        script=r"""
+        (() => {
+          const s = window.__laoyou && window.__laoyou.state;
+          if (!s) return false;
+          const q = 6, p = 3, w = 2;
+          s.phase = "closing";
+          s.dayReport = {
+            month: 3, day: 12, served: 41, lost: q + p + w, revenue: 841,
+            satSum: 41 * 78, satCount: 41, avgSat: 78,
+            lostQueue: q, lostPrice: p, lostWait: w,
+            cash: 30000,
+            // 这句旁注的唯一来源（`dayRevenueNote` 直接读它，界面不算数）
+            retailNet: 431.25,
+          };
+          s.flow.lostQueue = q; s.flow.lostPrice = p; s.flow.lostWait = w;
+          s.gradeLevel = 1;
+          s.cash = 30000;
+          return true;
+        })()
+        """,
+        selector=".daybox",
+        own={"gradeLevel": 1, "cash": 30000},
+    ),
 ]
 
 # 哪些状态活在面板里（要先把面板打开才截得到）。值是**面板页签 id**，不是状态名 ——
 # `recipe-price` / `recipe-score` 与 `recipe` 同在配方页（`data-tab2="recipe"`），
 # 只是镜头各自框一小块。写错这里的话截图会落在一张没画的空面板上（整块透明），
 # 而基准也会照着那张空图存下来 —— 那种假绿正是这一批要堵的。
+#
+# 批 MB41′（P1109）加了 `ledger`：账本页是面板里的一页（`panels.ts:100`
+# `<section class="pane" data-pane="ledger" hidden>`），不进这张表，`capture()` 就不会去切页签，
+# 截到的是**仍然 hidden 的空白 pane** —— 空图照样能存成基准，而且以后每次都绿。
 PANE_OF: dict[str, str] = {
     "shop": "shop",
+    "ledger": "ledger",
     "recipe": "recipe",
     "recipe-price": "recipe",
     "recipe-score": "recipe",
@@ -808,7 +905,7 @@ def main() -> int:
     ap.add_argument("--url", default=pw_url())
     ap.add_argument("--save-baseline", action="store_true", help="把这次截图存成基准（改了外观且确认没问题时才用）")
     ap.add_argument("--allow", action="append", default=[], help='允许变化的矩形："x,y,w,h"（CSS 像素），可重复')
-    ap.add_argument("--only", action="append", default=[], help="只跑这些状态（可重复），默认全跑")
+    ap.add_argument("--only", action="append", default=[], help="只跑这些状态（可重复，也可写 --only a,b）")
     # 批 MB13′ / P820：两个后门只为判别力（`mb13b_probe.py` 要用它们把病注回去）。
     # 正常跑门不要带 —— 不带就是「种子钉死 + 静定纪律」都在。
     ap.add_argument("--no-seed-pin", action="store_true", help="（判别力用）不钉名字种子 —— 恢复 P820 那 32 px 抖动")
@@ -828,6 +925,15 @@ def main() -> int:
     stamp = read_stamp()
     print(f"[framediff] 包：{stamp_words(stamp)}")
     print(f"[framediff] 目标：{args.url}")
+    # 批 MB41′（F6）：期望分支 env > 当前目录的 git > SKIP，三档都报出来。
+    # 用**当前目录**而不是 ROOT：换目录跑就能演示 SKIP 那一档（从别处跑不会误报成「期望不符」）。
+    # 它**只是提示，不判红**：这一支门常被拿来对照另一棵树的 dist（preview 服的是构建产物），
+    # 树不一致是环境常态、不是回归；真红在这里会教人天天 --allow 忽略。
+    want_branch, want_from = expected_branch()
+    print(
+        "[framediff] 建树：期望分支 %s · 来源 %s · 本树 HEAD %s"
+        % (want_branch or "SKIP（env 与 git 都没给，不猜分支）", want_from, head_of())
+    )
 
     boxes: list[tuple[int, int, int, int]] = []
     for spec in args.allow:
@@ -837,7 +943,13 @@ def main() -> int:
             return 2
         boxes.append(tuple(parts))  # type: ignore[arg-type]
 
-    states = [s for s in STATES if not args.only or s.name in args.only]
+    # 批 MB41′：`--only` 接受逗号写法（`--only ledger,closing-retail`）。
+    # 旧写法 `action="append"` 只认「一个 --only 一个状态」，于是任务书里那种逗号写法
+    # 会被当成**一个叫 "ledger,closing-retail" 的状态**，直接报「没有匹配的状态」并
+    # return 2 —— 而它的 exit code 与「跑绿了」不同、与「跑红了」相同（都是 1/2 里的 2），
+    # 很容易被读成「门红了」或干脆被 `| Tee-Object` 吞掉后当成跑过。这里拆开，两种写法都认。
+    only_names = [n.strip() for spec in args.only for n in spec.split(",") if n.strip()]
+    states = [s for s in STATES if not only_names or s.name in only_names]
     if not states:
         print(f"[framediff] --only 没有匹配的状态；可选：{[s.name for s in STATES]}")
         return 2

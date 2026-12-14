@@ -1,0 +1,73 @@
+{
+ "ledger": {
+  "rows": [
+   {
+    "name": "1 年 4 月B",
+    "meta": "营收 ¥20,000 / 目标 ¥18,000 · 客 420 · 满意 78 · 利润 ¥8,100",
+    "split": "零售净 ¥431 · 打包净 ¥813 · 比赛奖金 ¥1,200 · 事件红包 ¥350 · 回礼（含年礼） ¥97",
+    "total": "合计 ¥22,891（营收 ¥20,000 + 账外五笔 ¥2,891）· 其中分店 ¥3,000",
+    "cells": [
+     {
+      "key": "retailRevenue",
+      "text": "零售净 ¥431"
+     },
+     {
+      "key": "packRevenue",
+      "text": "打包净 ¥813"
+     },
+     {
+      "key": "contestPrize",
+      "text": "比赛奖金 ¥1,200"
+     },
+     {
+      "key": "eventCash",
+      "text": "事件红包 ¥350"
+     },
+     {
+      "key": "giftReceived",
+      "text": "回礼（含年礼） ¥97"
+     }
+    ],
+    "yuanZeroInSplit": false,
+    "yuanZeroInTotal": false,
+    "dashCount": 0
+   },
+   {
+    "name": "1 年 3 月C",
+    "meta": "营收 ¥12,000 / 目标 ¥12,000 · 客 300 · 满意 70 · 利润 ¥4,000",
+    "split": "零售净 — · 打包净 — · 比赛奖金 — · 事件红包 — · 回礼（含年礼） —",
+    "total": "合计 —（营收 ¥12,000 + 账外五笔 —）· 其中分店 —",
+    "cells": [
+     {
+      "key": "retailRevenue",
+      "text": "零售净 —"
+     },
+     {
+      "key": "packRevenue",
+      "text": "打包净 —"
+     },
+     {
+      "key": "contestPrize",
+      "text": "比赛奖金 —"
+     },
+     {
+      "key": "eventCash",
+      "text": "事件红包 —"
+     },
+     {
+      "key": "giftReceived",
+      "text": "回礼（含年礼） —"
+     }
+    ],
+    "yuanZeroInSplit": false,
+    "yuanZeroInTotal": false,
+    "dashCount": 5
+   }
+  ]
+ },
+ "closing-retail": {
+  "revenue": "¥841",
+  "note": "（含零售 ¥431）",
+  "shown": true
+ }
+}

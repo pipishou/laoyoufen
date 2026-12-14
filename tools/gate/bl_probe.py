@@ -204,6 +204,21 @@ def probe_manifest_pixels() -> None:
 
 
 # ---------------------------------------------------------- P551 改一像素层
+# 批 MB41′（P1109）：矩阵从 6 格长到 10 格。`closing-retail` 与 closing 族共用 `.daybox` ——
+# 它们本来就是同一块地、靠内容区分。原判据写「选择器全表唯一」，本意是
+# 「别用同一块地截两次互相掩盖」；口径改成「共用只许发生在下面这一族里」，
+# 新状态偷偷复用别人的镜头仍然会红，不必每加一格就回来改这条。
+SAME_SELECTOR_FAMILY = {"closing", "closing-wait", "closing-queue", "closing-retail"}
+
+
+def _share_violations(pairs) -> dict:
+    """pairs = [(name, selector)] → 越出共用族的选择器 → 用它的状态名。"""
+    share: dict = {}
+    for name, sel in pairs:
+        share.setdefault(sel, []).append(name)
+    return {sel: ns for sel, ns in share.items() if len(ns) > 1 and set(ns) - SAME_SELECTOR_FAMILY}
+
+
 def probe_state_matrix() -> None:
     names = [s[0] for s in framediff_probe.STATES]
     ok("p551_has_three_states", len(names) >= 3, f"状态 = {names}")
@@ -220,7 +235,12 @@ def probe_state_matrix() -> None:
         f"recipe 选择器 = {recipe_sel!r}；整页 .pane 高 2608px，招牌落在不可见区域，截整屏是一片空白",
     )
     selectors = [s[2] for s in framediff_probe.STATES]
-    ok("p551_selectors_distinct", len(set(selectors)) == len(selectors), f"{selectors}")
+    p551_share = _share_violations(list(zip(names, selectors)))
+    ok(
+        "p551_selectors_distinct",
+        not p551_share,
+        f"共用镜头只许在打烊族内（{sorted(SAME_SELECTOR_FAMILY)}）· 违规 {p551_share or '无'} · 共 {len(selectors)} 格",
+    )
 
     # 真判别力：把基准复制一份、只戳一个像素，diff 必须报非零
     with tempfile.TemporaryDirectory() as tmp:
@@ -332,9 +352,27 @@ def probe_recipe_split() -> None:
     score_sel = by["recipe-score"].selector if "recipe-score" in by else ""
     ok("p564_score_selector_is_scorebig", "scorebig" in (score_sel or ""), f"评分格 = {score_sel!r}")
     sels = [s.selector for s in framediff_probe.STATES]
-    ok("p564_selectors_distinct", len(set(sels)) == len(sels), "六格镜头互不相同（同一块地截两次会互相掩盖）")
+    p564_share = _share_violations([(s.name, s.selector) for s in framediff_probe.STATES])
+    ok(
+        "p564_selectors_distinct",
+        not p564_share,
+        f"共用镜头只许在打烊族内（同一块地截两次会互相掩盖）· 违规 {p564_share or '无'} · 共 {len(sels)} 格",
+    )
+    # 批 MB41′：原判据把张数写死 18（6 状态 × 3 视口），加两条状态后必然过期。
+    # 口径改成「矩阵 = 全部状态 × 3 视口，且每个状态每个视口都有基准图」——
+    # 以后加状态不用回来改数字，但少存一张基准仍然会红。
+    missing = [
+        f"{s.name}/{w}x{h}"
+        for s in framediff_probe.STATES
+        for (w, h) in framediff_probe.VIEWPORTS
+        if not (framediff_probe.BASELINE / s.name / f"{w}x{h}.png").exists()
+    ]
     shots = len(framediff_probe.STATES) * len(framediff_probe.VIEWPORTS)
-    ok("p564_matrix_is_18", shots == 18, f"{len(framediff_probe.STATES)} 状态 × {len(framediff_probe.VIEWPORTS)} 视口 = {shots} 张")
+    ok(
+        "p564_matrix_covers_all_states",
+        len(framediff_probe.VIEWPORTS) == 3 and len(framediff_probe.STATES) >= 10 and not missing,
+        f"{len(framediff_probe.STATES)} 状态 × {len(framediff_probe.VIEWPORTS)} 视口 = {shots} 张 · 缺基准 {missing or '无'}",
+    )
     pane = framediff_probe.PANE_OF
     ok(
         "p564_panel_states_have_pane",
