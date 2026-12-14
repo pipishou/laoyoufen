@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "a_cost_rows_order": true,
+    "b_no_estimate_calls": true,
+    "c_key_has_offbook": true,
+    "d_sim_untouched": true,
+    "m_seeds_unchanged": true,
+    "e_tree_assert": true,
+    "f_cost_rows_on_screen": true,
+    "g_calc_line": true,
+    "h_legacy_dash": true,
+    "i_so_far_live": true,
+    "j_no_pageerror": true
+  },
+  "detail": {
+    "a_cost_rows_order": "五格 ['rent', 'wages', 'branchCost', 'upkeep', 'rivalGift']（应 ['rent', 'wages', 'branchCost', 'upkeep', 'rivalGift']）· 类别 ['cost', 'cost', 'cost', 'cost', 'gift']",
+    "b_no_estimate_calls": "调用形态命中 无",
+    "c_key_has_offbook": "账本页 key 里缺 无",
+    "d_sim_untouched": "对 a68c8e48 比 game/src/sim/：改了 0 个",
+    "m_seeds_unchanged": "四种子 [124013, 153095, 152470, 112108] vs 基线 [124013, 153095, 152470, 112108]",
+    "e_tree_assert": "期望来源 git · 期望 batch/mb40-offbook-history · 实到 batch/mb40-offbook-history/a68c8e48 · 本树 HEAD a68c8e48",
+    "f_cost_rows_on_screen": "网格 ['rent', 'wages', 'branchCost', 'upkeep', 'rivalGift'] · 标签 ['−房租', '−工资', '−分店', '−维护', '+回礼'] · 正文含驼峰=否 · 脏字=无 · 屏上「−房租 ¥1,500 · −工资 ¥3,000 · −分店 ¥3,000 · −维护 ¥180 · +回礼 ¥97」",
+    "g_calc_line": "相符那条「算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 利润 ¥12,417 · 逐位相符」· 差一元那条「算式 ¥20,001 − 支出 ¥7,681 + 回礼 ¥97 = 利润 ¥12,417 · 营收取整 +¥1」（要求含「营收取整 ±¥1」）",
+    "h_legacy_dash": "「—」格 ['branchCost', 'upkeep', 'rivalGift']（应 branchCost/upkeep/rivalGift）· 同格出现 ¥0=否 · 结语「 回礼 — = 利润 ¥2,100 · 老档没记分店、维护、回礼，这条算式算不准」",
+    "i_so_far_live": "六格 ['monthRevenue', 'pack', 'retail', 'contest', 'event', 'gift'] · 营收 0→137（state 137）· 零售 0→137 · 结语「月底打烊时才扣房租、分店成本与设备维护 —— 利润要等月结算出来才准。」",
+    "j_no_pageerror": "pageerror 0 条"
+  }
+}

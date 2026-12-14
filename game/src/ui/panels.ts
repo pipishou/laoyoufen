@@ -407,7 +407,11 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       // **第二十次「键漏字段」（批 BE′）**：账本页末尾多了门路那一格（挂着哪几条、
       // 还剩几天、几位空着）。`investments` 与 `gradeLevel` 都不在原键里 ——
       // 不补的话，买完门路再翻账本，那一格永远停在「今天没挂门路」（1 / 3 位）。
-      key = `${s.months.length}|${s.years.length}|${s.pendingReport?.year ?? -1}|${s.finished}|${Math.floor(s.cash / 100)}|${Object.entries(s.investments ?? {}).map(([k, v]) => `${k}:${v}`).join(",")}|${s.gradeLevel}|${s.days.length}|${(s.events.log ?? []).map((r) => `${r.day}:${r.title}:${r.result}`).join("~")}|${s.month}:${s.day}|${ledgerMoreShown() ? "all" : "some"}|${s.events?.logDropped ?? 0}|${s.events?.logDroppedFirstDay ?? -1}:${s.events?.logDroppedLastDay ?? -1}:${s.events?.logDroppedLegacy === true ? 1 : 0}`;
+      key = `${s.months.length}|${s.years.length}|${s.pendingReport?.year ?? -1}|${s.finished}|${Math.floor(s.cash / 100)}|${Object.entries(s.investments ?? {}).map(([k, v]) => `${k}:${v}`).join(",")}|${s.gradeLevel}|${s.days.length}|${(s.events.log ?? []).map((r) => `${r.day}:${r.title}:${r.result}`).join("~")}|${s.month}:${s.day}|${ledgerMoreShown() ? "all" : "some"}|${s.events?.logDropped ?? 0}|${s.events?.logDroppedFirstDay ?? -1}:${s.events?.logDroppedLastDay ?? -1}:${s.events?.logDroppedLegacy === true ? 1 : 0}` +
+        // **又一次「键漏字段」（批 MB40′ / P1107）**：「本月至今」读的是月内累加器
+        // （`monthRevenue` / `offBook` 六笔 / `monthWages` / 客数 / 流失），这些每次卖出一碗都在变。
+        // 不进键的话，月中翻账本永远停在打开那一刻的数（玩家只会以为这一页是死的）。
+        `|${Math.round((s.monthRevenue ?? 0) * 100)}|${Math.round((s.monthWages ?? 0) * 100)}|${s.monthServed ?? 0}|${s.monthLost ?? 0}|${["pack", "retail", "contest", "event", "gift", "branchRevenue"].map((k) => Math.round(((s.offBook as Record<string, number> | undefined)?.[k] ?? 0) * 100)).join(",")}`;
       html = ledgerHtml(s);
     }
     if (keys[current] !== key) {

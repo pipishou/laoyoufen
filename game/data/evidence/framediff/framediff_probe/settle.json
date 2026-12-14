@@ -89,7 +89,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "34763|43943|1368|20623|667",
+   "sig": "34763|71219|1368|20395|667",
    "selector": ".pane[data-pane='ledger']"
   },
   {
@@ -189,7 +189,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "67050|35400|4875|36187|1024",
+   "sig": "67050|52800|4875|29949|1024",
    "selector": ".pane[data-pane='ledger']"
   },
   {
@@ -289,7 +289,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "104768|46759|19616|24961|900",
+   "sig": "104768|68439|19616|14120|900",
    "selector": ".pane[data-pane='ledger']"
   },
   {

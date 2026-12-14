@@ -178,6 +178,167 @@ export function yuanOrDash(v: number | null): string {
   return v === null ? "—" : money(v);
 }
 
+// ─────────────────── 批 MB40′（解 P1105）：把「利润怎么算出来的」摆到屏上 ───────────────────
+/**
+ * 缺口实况：`closeMonth` 早就算出了房租 / 工资 / 分店 / 维护 / 回礼五个数（`sim/ledger.ts:87-99`
+ * 与 `profit` 用的是同一批变量），但账本页只念一个 `profit` —— 玩家拿计算器一按对不上，
+ * 只能猜「利润是不是错了」。**这不是数据缺口，是界面缺口**：本批一个字段都不新增、
+ * `SAVE_VERSION` 不升、`sim/**` 一个字节不动（动了就是改经济，四种子会变）。
+ *
+ * 两件事必须写死：
+ * 1. `rent` / `wages` 是 `MonthRecord` 的**必填**字段（`save.ts` 的 `isMonthRecord` 强制它们是
+ *    有限数，缺了整份存档读不进来），所以老档能画「—」的只有 `branchCost` / `rivalGift` /
+ *    `upkeep` **三格**，不是五格。
+ * 2. `profit = Math.round(营收原始值 − 四项支出) + 回礼`，而 `m.revenue` 是**取整后**的营收
+ *    （`customer.ts:731` 累加的实收可能是小数）⇒ 拿屏上的营收按计算器，最多差 **¥1**。
+ *    这一元不许四舍五入糊过去，要**写在屏上**（`data-month-calc` 里的「取整 −¥1」）。
+ */
+export interface MonthCostRow {
+  key: string;
+  label: string;
+  yuan: number | null;
+  /** cost = 从利润里减掉的四项；gift = 加回来的那一项 */
+  kind: "cost" | "gift";
+}
+
+/** 五项的顺序与文案：房租 / 工资 / 分店 / 维护（减）+ 回礼（加） */
+export const MONTH_COST_ROWS: { key: keyof MonthRecord; label: string; kind: "cost" | "gift" }[] = [
+  { key: "rent", label: "房租", kind: "cost" },
+  { key: "wages", label: "工资", kind: "cost" },
+  { key: "branchCost", label: "分店", kind: "cost" },
+  { key: "upkeep", label: "维护", kind: "cost" },
+  { key: "rivalGift", label: "回礼", kind: "gift" },
+];
+
+/** 五项原样读字段（不做任何加总；缺字段就是 null，界面画「—」） */
+export function monthCostRows(m: MonthRecord): MonthCostRow[] {
+  return MONTH_COST_ROWS.map((r) => ({ key: String(r.key), label: r.label, yuan: amountOf(m[r.key]), kind: r.kind }));
+}
+
+/** 四项支出的和；**任一缺失就是 null**（缺一笔还给个和，等于编了个数） */
+export function monthCostSum(m: MonthRecord): number | null {
+  const rows = monthCostRows(m).filter((r) => r.kind === "cost");
+  if (rows.some((r) => r.yuan === null)) return null;
+  return rows.reduce((a, r) => a + (r.yuan as number), 0);
+}
+
+/** 加回来的那一项（回礼 / 街坊食材抵扣）；缺失为 null */
+export function monthGiftOf(m: MonthRecord): number | null {
+  return amountOf(m.rivalGift);
+}
+
+export interface MonthCalc {
+  /** 屏上营收（`m.revenue`，已取整） */
+  revenue: number | null;
+  /** 四项支出之和 */
+  costSum: number | null;
+  gift: number | null;
+  /** 算式结果 = 营收 − 支出之和 + 回礼；任一项缺失为 null */
+  result: number | null;
+  /** 记账利润（`m.profit`） */
+  profit: number;
+  /** 算式结果与利润的**整数差**（0 = 逐位相符；±1 = 营收取整造成）；不可算时为 null */
+  residual: number | null;
+}
+
+/**
+ * 把「营收 − 房租 − 工资 − 分店 − 维护 + 回礼 = 利润」这条算式复算一遍。
+ * `residual` 只可能是 0 或 ±1（`Math.round(a − S)` 与 `Math.round(a) − S` 的差），
+ * 所以差 1 元时界面能明确说「取整」，而不是让玩家觉得账错了。
+ */
+export function monthCalc(m: MonthRecord): MonthCalc {
+  const revenue = amountOf(m.revenue);
+  const costSum = monthCostSum(m);
+  const gift = monthGiftOf(m);
+  const result = revenue === null || costSum === null || gift === null ? null : revenue - costSum + gift;
+  return {
+    revenue,
+    costSum,
+    gift,
+    result,
+    profit: m.profit,
+    residual: result === null ? null : Math.round(result) - m.profit,
+  };
+}
+
+/** 「取整 −¥1」/「取整 +¥1」/「逐位相符」；算不出来时说清缺了哪几笔 */
+function monthCalcRemark(c: MonthCalc, m: MonthRecord): string {
+  if (c.result === null) {
+    const missing = monthCostRows(m)
+      .filter((r) => r.yuan === null)
+      .map((r) => r.label)
+      .join("、");
+    return `老档没记${missing}，这条算式算不准`;
+  }
+  if (c.residual === 0) return "逐位相符";
+  const sign = (c.residual as number) < 0 ? "−" : "+";
+  return `营收取整 ${sign}${money(Math.abs(c.residual as number))}`;
+}
+
+/** 月报的一行：四项支出 + 回礼（都带 data 标记，探针据此读数） */
+function monthCostHtml(m: MonthRecord): string {
+  const rows = monthCostRows(m);
+  const cells = rows
+    .map(
+      (r) =>
+        `<span class="lsi" data-cost="${r.key}">${r.kind === "gift" ? "+" : "−"}${r.label} ${yuanOrDash(r.yuan)}</span>`,
+    )
+    .join(" · ");
+  const c = monthCalc(m);
+  return `<div class="lmeta" data-month-cost>${cells}</div>
+          <div class="lmeta" data-month-calc>算式 ${yuanOrDash(c.revenue)} − 支出 ${yuanOrDash(c.costSum)} + 回礼 ${yuanOrDash(c.gift)} = 利润 ${money(c.profit)} · ${monthCalcRemark(c, m)}</div>`;
+}
+
+// ─────────────────── 批 MB40′（解 P1107）：本月至今（未结账也要能看） ───────────────────
+/**
+ * 为什么需要：月报只在**月底打烊那一刻**才出现，玩家手里只有 HUD 上「营收 ¥X / 目标 ¥Y」一行 ——
+ * 这个月到底收进来多少、花了多少，月中完全看不见。
+ *
+ * 一条硬边界：**只显示已经发生的数**。房租、分店成本、设备维护都是「月结时才扣」，
+ * 这里如果调 `monthlyRentOf` / `monthlyUpkeepOf` 去**预估**月底要扣多少，那就是拿今天的段位
+ * 编一个月底的数（段位会变、员工会变），等于在账本上写谎话。所以本段刻意不出现这两个函数
+ * （`mb40_probe.py` 里有一条静态检查盯着），末尾只留一句「利润等月结才准」。
+ */
+export interface MonthSoFarRow {
+  key: string;
+  label: string;
+  yuan: number;
+}
+
+/** 本月至今已发生的进项（账外那五笔缺省按 0：累加器没建 = 这个月还没这类流水） */
+export function monthSoFarRows(s: GameState): MonthSoFarRow[] {
+  const ob = s.offBook;
+  const n = (v: number | undefined): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+  return [
+    { key: "monthRevenue", label: "堂食 + 分店营收", yuan: n(s.monthRevenue) },
+    { key: "pack", label: "打包净", yuan: n(ob?.pack) },
+    { key: "retail", label: "零售净", yuan: n(ob?.retail) },
+    { key: "contest", label: "比赛奖金", yuan: n(ob?.contest) },
+    { key: "event", label: "事件红包", yuan: n(ob?.event) },
+    { key: "gift", label: "顾客回礼", yuan: n(ob?.gift) },
+  ];
+}
+
+/** 本月至今的实收合计（已发生的六笔之和，不含任何预估） */
+export function monthSoFarTotal(s: GameState): number {
+  return monthSoFarRows(s).reduce((a, r) => a + r.yuan, 0);
+}
+
+/** 本月至今的一段 HTML：一笔合计 + 六笔明细 + 已发工资与客流，末尾一句「等月结」（P1107） */
+function monthSoFarHtml(s: GameState): string {
+  const rows = monthSoFarRows(s);
+  const total = monthSoFarTotal(s);
+  const cells = rows
+    .map((r) => `<span class="lsi" data-sofar="${r.key}">${r.label} ${money(r.yuan)}</span>`)
+    .join(" · ");
+  return `<div class="lrow compact" data-month-sofar>
+          <div class="lname">本月至今${s.finished ? "" : " · 还没结账"}</div>
+          <div class="lmeta">实收 ${money(total)} · 工资已发 ${money(s.monthWages ?? 0)} · 客 ${s.monthServed ?? 0} · 流失 ${s.monthLost ?? 0}</div>
+          <div class="lmeta" data-sofar-detail>${cells}</div>
+          <div class="lmeta" data-sofar-note>月底打烊时才扣房租、分店成本与设备维护 —— 利润要等月结算出来才准。</div>
+        </div>`;
+}
+
 /** 月报某一行的明细 HTML：一行五笔 + 一行合计（都带 data 标记，探针据此读数） */
 function monthSplitHtml(m: MonthRecord): string {
   const rows = monthOffBookRows(m);
@@ -212,6 +373,7 @@ export function ledgerHtml(s: GameState): string {
         (m) => `<div class="lrow compact">
           <div class="lname">${Math.floor(m.month / 12) + 1} 年 ${(m.month % 12) + 1} 月<span class="grade g${m.grade}">${m.grade}</span></div>
           <div class="lmeta">营收 ${money(m.revenue)} / 目标 ${money(m.target)} · 客 ${m.customers} · 满意 ${m.avgSat} · 利润 ${money(m.profit)}</div>
+          ${monthCostHtml(m)}
           ${monthSplitHtml(m)}
         </div>`,
       )
@@ -229,7 +391,7 @@ export function ledgerHtml(s: GameState): string {
     return `${reportHtml}
     <!-- 批 P1-2026-12-14（P1-D14）：标题写「最近 8 个月」、正文却在当月写「还没走完一个月」，
          同一屏两句话打架。标题改成「已结算的月份（最多 8 期）」，只改措辞，数据源一分没动。 -->
-    <div class="sec"><div class="sechd">${icon("crate")}月度账本 · 已结算的月份（最多 8 期）</div>${months || `<div class="empty2">这个月还没结账 —— 月底打烊时出第一张月报。</div>`}</div>
+    <div class="sec"><div class="sechd">${icon("crate")}月度账本 · 已结算的月份（最多 8 期）</div>${monthSoFarHtml(s)}${months || `<div class="empty2">这个月还没结账 —— 月底打烊时出第一张月报。</div>`}</div>
       <div class="sec"><div class="sechd">${icon("crate")}年度成绩</div>${years || `<div class="empty2">满 12 个月出一次年度结算。</div>`}</div>
       ${streetLogSec(s)}${investLedgerSec(s)}`;
   }

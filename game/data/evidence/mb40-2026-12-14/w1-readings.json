@@ -1,0 +1,148 @@
+{
+  "cost": {
+    "hasCost": true,
+    "hasCalc": true,
+    "keys": [
+      "rent",
+      "wages",
+      "branchCost",
+      "upkeep",
+      "rivalGift"
+    ],
+    "labels": [
+      "−房租",
+      "−工资",
+      "−分店",
+      "−维护",
+      "+回礼"
+    ],
+    "values": [
+      1500,
+      3000,
+      3000,
+      180,
+      97
+    ],
+    "costText": "−房租 ¥1,500 · −工资 ¥3,000 · −分店 ¥3,000 · −维护 ¥180 · +回礼 ¥97",
+    "calcText": "算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 利润 ¥12,417 · 逐位相符",
+    "dashCells": [],
+    "hasZeroInDash": false,
+    "dirty": false
+  },
+  "off": {
+    "hasCost": true,
+    "hasCalc": true,
+    "keys": [
+      "rent",
+      "wages",
+      "branchCost",
+      "upkeep",
+      "rivalGift"
+    ],
+    "labels": [
+      "−房租",
+      "−工资",
+      "−分店",
+      "−维护",
+      "+回礼"
+    ],
+    "values": [
+      1500,
+      3001,
+      3000,
+      180,
+      97
+    ],
+    "costText": "−房租 ¥1,500 · −工资 ¥3,001 · −分店 ¥3,000 · −维护 ¥180 · +回礼 ¥97",
+    "calcText": "算式 ¥20,001 − 支出 ¥7,681 + 回礼 ¥97 = 利润 ¥12,417 · 营收取整 +¥1",
+    "dashCells": [],
+    "hasZeroInDash": false,
+    "dirty": false
+  },
+  "legacy": {
+    "hasCost": true,
+    "hasCalc": true,
+    "keys": [
+      "rent",
+      "wages",
+      "branchCost",
+      "upkeep",
+      "rivalGift"
+    ],
+    "labels": [
+      "−房租",
+      "−工资",
+      "−分店 —",
+      "−维护 —",
+      "+回礼 —"
+    ],
+    "values": [
+      1500,
+      2000,
+      null,
+      null,
+      null
+    ],
+    "costText": "−房租 ¥1,500 · −工资 ¥2,000 · −分店 — · −维护 — · +回礼 —",
+    "calcText": "算式 ¥15,000 − 支出 — + 回礼 — = 利润 ¥2,100 · 老档没记分店、维护、回礼，这条算式算不准",
+    "dashCells": [
+      "branchCost",
+      "upkeep",
+      "rivalGift"
+    ],
+    "hasZeroInDash": false,
+    "dirty": false
+  },
+  "sofarBefore": {
+    "hasBox": true,
+    "keys": [
+      "monthRevenue",
+      "pack",
+      "retail",
+      "contest",
+      "event",
+      "gift"
+    ],
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "text": "本月至今 · 还没结账\n          实收 ¥0 · 工资已发 ¥0 · 客 0 · 流失 0\n          堂食 + 分店营收 ¥0 · 打包净 ¥0 · 零售净 ¥0 · 比赛奖金 ¥0 · 事件红包 ¥0 · 顾客回礼 ¥0\n          月底打烊时才扣房租、分店成本与设备维护 —— 利润要等月结算出来才准。",
+    "note": "月底打烊时才扣房租、分店成本与设备维护 —— 利润要等月结算出来才准。",
+    "stateMonthRevenue": 0
+  },
+  "sofarAfter": {
+    "hasBox": true,
+    "keys": [
+      "monthRevenue",
+      "pack",
+      "retail",
+      "contest",
+      "event",
+      "gift"
+    ],
+    "values": [
+      137,
+      0,
+      137,
+      0,
+      0,
+      0
+    ],
+    "text": "本月至今 · 还没结账\n          实收 ¥274 · 工资已发 ¥0 · 客 0 · 流失 0\n          堂食 + 分店营收 ¥137 · 打包净 ¥0 · 零售净 ¥137 · 比赛奖金 ¥0 · 事件红包 ¥0 · 顾客回礼 ¥0\n          月底打烊时才扣房租、分店成本与设备维护 —— 利润要等月结算出来才准。",
+    "note": "月底打烊时才扣房租、分店成本与设备维护 —— 利润要等月结算出来才准。",
+    "stateMonthRevenue": 137
+  },
+  "pageerrors": [],
+  "sim": {
+    "game/src/sim/ledger.ts": "15f67b74f8fb106a",
+    "game/src/sim/state.ts": "a032be05cd45f335",
+    "game/src/sim/offbook.ts": "d8b0da97b7ac52a3",
+    "game/src/sim/save.ts": "763fd739e9de8497",
+    "game/src/sim/customer.ts": "e74e911a44349ae8"
+  }
+}
