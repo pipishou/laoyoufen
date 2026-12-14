@@ -299,14 +299,26 @@ def runtime_checks(pg):
     pg.wait_for_timeout(400)
     open_ledger(pg)
     inj4 = inject(pg, 22, "丁")
+    # 账本页会随内容变长（MB40′ 之后更长）：先把真正的滚动容器 .modalbody 滚到底，
+    # 再判「这一行在视口内、命中自身」。不滚就判 = 把「内容变长」误判成「被盖住」。
+    pg.evaluate("""() => { const s = document.querySelector('.modalbody'); if (s) s.scrollTop = s.scrollHeight; }""")
+    pg.wait_for_timeout(300)
     rd5 = pg.evaluate(READ)
     readings["dropped3_375x667"] = {"inject": inj4, "read": rd5}
     hit = rd5.get("dropHit") or {}
+    onscreen = pg.evaluate(
+        """() => { const d = document.querySelector('[data-evlog-dropped]');
+                   if (!d) return null; const r = d.getBoundingClientRect();
+                   return {y: Math.round(r.y), h: Math.round(r.height), vh: innerHeight,
+                           inView: r.y >= 0 && r.y + r.height <= innerHeight + 1}; }""")
     ok("c_narrow_375",
        drop_ok(rd5.get("dropText"), 3) and hit.get("self") is True
-       and rd5.get("overflowX") is False,
-       "段尾「%s」· elementFromPoint 命中自身=%s · 横向溢出=%s"
-       % (rd5.get("dropText"), hit.get("self"), rd5.get("overflowX")))
+       and rd5.get("overflowX") is False
+       and bool(onscreen and onscreen.get("inView")),
+       "段尾「%s」· 滚到底后在视口内=%s（y=%s h=%s vh=%s）· elementFromPoint 命中自身=%s · 横向溢出=%s"
+       % (rd5.get("dropText"), onscreen and onscreen.get("inView"),
+          onscreen and onscreen.get("y"), onscreen and onscreen.get("h"),
+          onscreen and onscreen.get("vh"), hit.get("self"), rd5.get("overflowX")))
     shot(pg, "06-dropped3-375x667.png")
     pg.set_viewport_size({"width": 1280, "height": 800})
     pg.wait_for_timeout(300)
