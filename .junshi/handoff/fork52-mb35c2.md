@@ -1,6 +1,8 @@
 # 任务书 · MB35c 二批（P1084 权重修正：把欠账清单打空）· 副窗2
 
-> 状态：**锁定 DO NOT START** —— 等 MB38′（副窗1）交回执、主窗发开工令（`probe:standin` 这条资源要排队，两个窗同时跑会互相拖慢，上批踩过 fps_min 29 < 30）。
+> 状态：**可开工（2026-12-14 13:32 主窗发放）** —— MB38′ 已合入并上线（main `9567af0e`，`game/src/sim/**` 零改动、不撞面）。本批从 `origin/main` 切 `batch/mb35c2-weight`。
+> `probe:standin` 这条资源**现在归你独占**：副窗1 本批（MB41′ 帧差补两屏）不跑替身、副窗3 只做探针，你要跑就跑，跑完在回执里贴原样输出行。
+> ⚠️ 基线四处写死（`mb35c_probe.py:150`、`mb36_probe.py:69`、`mb36_probe.py:196`、`mb37_probe.py:58`）**归主窗改**：你改完表后 `mb35c_probe` 的 `b2_flunk_is_never_profitable` 会**预期红 1 项**（期望集还是 `[2]`，实际变 `[]`），这是正常的，**不要自己动那四个文件**，回执里写清「这 1 项红是基线归 W0 改」。
 > 树：`.agents\worktrees\fork52` · 分支 `batch/mb35c2-weight`（发令后再切，从 `origin/main` 切）
 > dev：**4249** · preview 需要时 **4244**
 
