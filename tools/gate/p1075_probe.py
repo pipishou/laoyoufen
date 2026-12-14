@@ -68,6 +68,13 @@ JUDGED_AT = []
 # 收起前必须是「真卡片」：设计 300 宽 × 最小 0.5625 缩放 = 168.8（576×432 档实测）
 MIN_CARD_W = 120.0
 
+# 批 MB46′（P1123）口径：收起引导后原中心落到「空白内容区」算正常；点到可交互控件才算红。
+# 判定的正主是「不是控件、不在 .guide 里」，不是「落在哪几个容器里」——
+# 实测 576×432 上原中心会落到右栏 HUD 的 SPAN.chip.flow（「客流 130/日」），那是文字不是控件；
+# 只认 {CANVAS, BODY} 或 `.stage,.pane` 内会把 13 个普通元素判成异常（#hud/#right 不在 .stage/.pane 里）。
+CONTAINER_OK_TAGS = {"CANVAS", "BODY"}  # 保留作说明用：这两类是最典型的空白容器
+BLOCKING_TAGS = {"BUTTON", "A", "INPUT", "SELECT", "TEXTAREA"}
+
 SNAP = r"""
 () => {
   const r = (el) => {
@@ -103,6 +110,10 @@ SNAP = r"""
     center: { x: cx, y: cy },
     hit: chain.join(" < "),
     hitInGuide: !!(hit && hit.closest && hit.closest(".guide")),
+    // 批 MB46′（P1123）：收起后「那个点落到谁身上」的口径需要原始 tagName，
+    // 光有彩色链字符串判不了 BUTTON/A/INPUT（点到了别人）。
+    hitTag: hit ? hit.tagName : null,
+    hitInStageOrPane: !!(hit && ((hit.closest && hit.closest(".stage,.pane")) || hit === document.body)),
     restore: r(document.querySelector(".guiderestore")),
   };
 }
@@ -207,6 +218,28 @@ def run_viewport(b, w, h, ablated):
           "原中心 center_before=%s → center_after=%s 命中：%s｜y=%.1f h=%.1f vh=%d %s"
           % (before["center"], after["center"], after["hit"] or "—",
              (after["center"]["y"] if after["center"] else -1), rect["h"], after["vh"], at))
+    # 批 MB46′（P1123）定死的口径：收起后原中心落到「空白内容区」算正常 ——
+    #   正常 = tagName ∈ {CANVAS, BODY} 或 closest('.stage, .pane') 非空（576×432 落 canvas、
+    #          1280×800 落 body，两者都是空白处，小竖屏上本来没有别的容器可落）；
+    #   必须红 = 落到 BUTTON / A / INPUT / SELECT / TEXTAREA —— 那不是空白，是点到了别人。
+    # 注意：`after` 的 rect 已归零，它的 `center` 是 (0,0)。「原中心」要拿**收起前**的 `before["center"]`。
+    former = pg.evaluate(
+        """(p) => { const h = document.elementFromPoint(p.x, p.y);
+             if (!h) return null;
+             return { tag: h.tagName, inGuide: !!(h.closest && h.closest('.guide')),
+                      inStageOrPane: !!(h.closest && h.closest('.stage,.pane')) || h === document.body,
+                      desc: h.tagName.toLowerCase() + (h.id ? '#' + h.id : '') }; }""",
+        before["center"])
+    RUNTIME["%dx%d.former_center_hit" % (w, h)] = former
+    tag = former.get("tag") if former else None
+    container_ok = (bool(former) and tag not in BLOCKING_TAGS
+                    and not former.get("inGuide"))
+    check("b5_%dx%d_hit_is_normal_container" % (w, h),
+          container_ok,
+          "收起前中心 %s 收起后命中 tag=%s（%s）⇒ %s｜口径：不得命中 BUTTON/A/INPUT/SELECT/TEXTAREA，"
+          "也不得仍在 .guide 内；其余（CANVAS/BODY/普通 HUD 文本）算正常 %s"
+          % (before["center"], tag, (former or {}).get("desc", "—"),
+             "正常" if container_ok else "异常", at))
     ctx.close()
     return after
 

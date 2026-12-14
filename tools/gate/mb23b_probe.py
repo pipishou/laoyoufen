@@ -91,13 +91,18 @@ def part_a():
 
     acts = (rule_bodies(css, ".fzacts {") or [""])[0]
     portrait = rule_bodies(css, 'html[data-stage="portrait"] #right .frenzy {')
-    nowrap_all = css.count("flex-wrap: nowrap")
+    # 批 MB46′ 换口径：原判据要求竖屏守卫块里**字面写着** `flex-wrap: nowrap`，且全文件恰好 1 处。
+    # 实测现状是 `.frenzy` 不再声明 wrap（flex 的默认值就是 nowrap，行为一致），那一处 nowrap 已挪去
+    # 日记标题行（MB32′）。按字面量判会把「默认值」判成错。改成按**语义**判：竖屏块里不许出现
+    # `flex-wrap: wrap`（出现就是把三颗按钮又允许换行）。
+    portrait_no_wrap = bool(portrait) and not any("flex-wrap: wrap" in b for b in portrait)
     ok_dir = ("flex-direction: column" in acts
-              and any("flex-wrap: nowrap" in b for b in portrait)
-              and nowrap_all == 1
+              and portrait_no_wrap
               and "width: 100%" in body)
     check("a_landscape_vertical", ok_dir,
-          "`.fzacts` 列方向 路 横排只 1 处且在竖屏守卫块 路 `.fzbtn` 宽 100%")
+          "`.fzacts` 列方向 路 竖屏 `.frenzy` 不换行（显式 nowrap 或默认值均可） 路 `.fzbtn` 宽 100%%"
+          " ｜竖屏块 %d 段、wrap 字面 %s"
+          % (len(portrait), "有" if any("flex-wrap: wrap" in b for b in portrait) else "无"))
 
 
 # ---------------- B 组：单测 ----------------
@@ -273,15 +278,31 @@ def part_c(browser):
     ctx, pg = open_case(browser, 1440, 900, skip_guide=False)
     d_guide = pg.evaluate(MEASURE)
     RUNTIME["1440x900_guide"] = d_guide
-    # 命中的可能是 `.guide` 自己，也可能是它的 `.gbody` 子节点 —— 都算「被引导卡挡」
-    hit_guide = all("DIV.guide" in b["hitChain"] for b in d_guide["btns"])
+    # 批 MB46′ 定性（a）：断言前提过时，不是回归 —— 见 docs/引导卡结案MB46′-2026-12-14.md。
+    # 当年（2026-12-10）引导卡固定压在右下底栏；MB24′ 的 placeGuide() 之后卡片绕开锚点，
+    # 1440×900 实测与三颗 .fzbtn 交叠 0 px²（卡 351.57×209.73 @417.6,72.6），命中链 6 层直落
+    # BUTTON.fzbtn，卡中心仍可命中 DIV.gbody（它是可命中的真卡片，只是被摆开了）。
+    # 新判据：卡**可见** ⇒ 三颗按钮既不许被盖（交叠 0）又必须各自命中自身；收起后同样命中自身。
+    def _ov(b, g):
+        if not g or g["w"] <= 0:
+            return 0.0
+        w = min(b["right"], g["x"] + g["w"]) - max(b["x"], g["x"])
+        h = min(b["bottom"], g["y"] + g["h"]) - max(b["y"], g["y"])
+        return round(max(0.0, w) * max(0.0, h), 2)
+
+    gbox = d_guide.get("guide")
+    overlaps = [_ov(b, gbox) for b in d_guide["btns"]]
+    self_vis = [b["hitSelf"] for b in d_guide["btns"]]
+    card_visible = bool(gbox) and not gbox["hidden"] and gbox["w"] > 0
     pg.evaluate("() => { const k = document.querySelector('[data-guide-skip]'); if (k) k.click(); }")
     pg.wait_for_timeout(300)
     d_after = pg.evaluate(MEASURE)
     RUNTIME["1440x900_after_skip"] = d_after
     self_after = all(b["hitSelf"] for b in d_after["btns"])
-    check("c_guide_is_the_old_blocker", hit_guide and self_after,
-          "引导卡在时命中 %s 路 按掉后全自身 %s" % (d_guide["btns"][0]["hitTag"], self_after))
+    check("c_guide_is_the_old_blocker",
+          card_visible and all(o == 0 for o in overlaps) and all(self_vis) and self_after,
+          "卡可见=%s 交叠 %s px² ｜ 可见时命中 %s 自身 %s ｜ 按掉后全自身 %s"
+          % (card_visible, overlaps, [b["hitTag"] for b in d_guide["btns"]], self_vis, self_after))
     pg.screenshot(path=str(EVID / "fzbtn-1440-guide-on.png"))
     ctx.close()
 
