@@ -2399,7 +2399,7 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 ### 九十·四 数字与门读数（main 亲跑）
 
 - 四种子 **124 013 / 153 095 / 152 470 / 112 108**，现金 **605 758 / 477 551 / 561 822 / 454 827**（逐位等于基线）；三份 seeds 缓存按同一次真替身读数重写（带新指纹）。
-- `tsc` **0** · vitest **212 文件 / 2 060 例**（放宽两条超时后复跑全过）· build **×2 逐字节相同**（`index-DuJE89H4.js` 1 876 453 `90507ECF2EF474A2`、`index-DxewRTHe.css` 91 082 `30AC5B7F73CAE40F` 未变、字体 694 824 `4F0CCC75…`、build id `aaeb4bc469`）。
+- `tsc` **0** · vitest **212 文件 / 2 060 例**（另放宽三条重单测超时后复跑全过）· build **×2 逐字节相同**（`index-BayF5ReB.js` 1 876 453 `7938AAC74ADDFCF5`、`index-DxewRTHe.css` 91 082 `30AC5B7F73CAE40F` 未变、字体 694 824 `4F0CCC75…`、`index.html` 1 959 `21EE66B0BDBD339B`、`sw.js` 4 477 `B068178D8E27C17E`、build id `796ed5bbe0`）。
 - 探针 **26 支 / 386 项全绿**：preview 21 支（mb27 14 · mb27b 19 · mb27c 18 · mb28c 14 · mb30 21 · mb30b 15 · mb30c 18 · mb31 25 · mb32 28 · mb34 11 · mb35c 7 · mb36 9 · mb37 9 · mb38 9 · mb39 28 · mb40 11 · mb42 11 · mb45 8 · p1075 13 · mb_p1 11 · iphone_flow 30）＋ dev 5 支（mb28b 13 · mb28_old 12 · mb34b 8 · mb35 10 · mb35b 14）。
 - 帧差 **30/30 · 允许外 0 px**（未重存基准）；眼门 `--slug mb45-2026-12-14` 5 视口 ok · stamp 213 · 噪声 12 · 真红 0；`ai_gate` 4 个 `"ok": true`；copy / debug_exit / audit_counts（96=96）/ audit_pixel（sechd 64 · icon 60 · data-act 52）/ gen:server 全过。
 - 长跑与上线读数见 `docs/账外单一真源与取整口径MB45′-2026-12-14.md` §十二·五。
