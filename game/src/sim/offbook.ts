@@ -1,4 +1,4 @@
-import type { GameState, MonthOffBook } from "./state";
+import type { GameState, MonthOffBook, MonthRecord } from "./state";
 
 /**
  * 月内「账外」流水（批 P2 拆账 · 缺口 P1097 / P1098 / P1099）。
@@ -33,4 +33,50 @@ export function noteOffBook(state: GameState, kind: keyof MonthOffBook, amount: 
   if (!Number.isFinite(amount) || amount === 0) return;
   const ob = (state.offBook ??= { ...EMPTY_OFF_BOOK });
   ob[kind] = Math.round((ob[kind] + amount) * 100) / 100;
+}
+
+// ─────────────────── 批 MB45′（解 P1130）：账外清单的**唯一真源**住在 sim ───────────────────
+/**
+ * 为什么清单住在 `sim/` 而不是 `ui/panels/ledger.ts`：
+ *
+ * 这份清单一边连着**模拟层**（`noteOffBook` 记的七格、`closeMonth` 写进 `MonthRecord` 的六个字段），
+ * 一边连着**界面层**（月报五行）。它原来住在界面文件里，于是「加一笔账外收入」这件事，
+ * 改模拟的人根本不会想到去翻界面目录 —— 漏一行没人会红。
+ *
+ * 现在反过来：**模拟层是家的位置**，界面只 import（`ui/panels/ledger.ts` 是纯 re-export）。
+ * 想加一笔账外收入，第一步就得改这里；`satisfies readonly (keyof MonthRecord)[]` 会在编译期
+ * 挡住写错的字段名，`game/tools/mb45.test.ts` 会在运行时挡住「清单里有、真记录上没有」。
+ *
+ * ⚠️ 注意：这里只是**清单**，不是计算。`EMPTY_OFF_BOOK` 与 `noteOffBook()` 一个字节都没动 ——
+ * 本批不动任何记账与取整逻辑（四种子必须逐位不变）。
+ */
+export const OFF_BOOK_KEYS = [
+  "retailRevenue",
+  "packRevenue",
+  "contestPrize",
+  "eventCash",
+  "giftReceived",
+] as const satisfies readonly (keyof MonthRecord)[];
+
+export type OffBookKey = (typeof OFF_BOOK_KEYS)[number];
+
+/** 月报的六个「拆账字段」：`branchRevenue` 已含在 `revenue` 里，其余五笔在 `revenue` 之外 */
+export const MONTH_SPLIT_KEYS = [
+  "branchRevenue",
+  ...OFF_BOOK_KEYS,
+] as const satisfies readonly (keyof MonthRecord)[];
+
+/**
+ * 表与清单的双向核对（纯函数）。返回 missing/extra/dup 三张单子，
+ * 全空才算绑定成立 —— 单测的判别力自证（`new_key_without_row_fails`）也用它。
+ */
+export function checkRowsBinding(
+  rows: readonly { key: string }[],
+  keys: readonly string[],
+): { ok: boolean; missing: string[]; extra: string[]; dup: string[] } {
+  const inRows = rows.map((r) => r.key);
+  const missing = keys.filter((k) => !inRows.includes(k));
+  const extra = inRows.filter((k) => !keys.includes(k));
+  const dup = inRows.filter((k, i) => inRows.indexOf(k) !== i);
+  return { ok: missing.length === 0 && extra.length === 0 && dup.length === 0, missing, extra, dup };
 }

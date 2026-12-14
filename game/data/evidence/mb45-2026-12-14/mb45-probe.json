@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "a_single_source": true,
+  "f_sim_untouched": true,
+  "z_tree_assert": true,
+  "b_rows_match_keys": true,
+  "c_round_note_absent": true,
+  "e_total_text_intact": true,
+  "d_round_note_present": true,
+  "g_no_pageerror": true
+ },
+ "detail": {
+  "a_single_source": "sim 有真源=True · ui 无字面量=True · ui 是 re-export=True",
+  "f_sim_untouched": "对 30a89520 diff：0 行 []",
+  "z_tree_assert": "期望来源 git · 期望 batch/mb45-offbook-sim · 实到 batch/mb45-offbook-sim/30a89520 · 本树 HEAD 30a89520",
+  "b_rows_match_keys": "sim 清单 ['retailRevenue', 'packRevenue', 'contestPrize', 'eventCash', 'giftReceived'] · DOM ['retailRevenue', 'packRevenue', 'contestPrize', 'eventCash', 'giftReceived'] · 文案 ['零售净', '打包净', '比赛奖金', '事件红包', '回礼（含年礼）']",
+  "c_round_note_absent": "有提示=False · 合计行「合计 ¥22,890（营收 ¥20,000 + 账外五笔 ¥2,890）· 其中分店 ¥3,000」",
+  "e_total_text_intact": "数字 [22890, 20000, 2890, 3000]（应 [22890, 20000, 2890, …]）",
+  "d_round_note_present": "提示「合计按未取整累加，与逐行相加差 ¥2」· 合计 [22894]（应 ¥22894）· 逐行取整和 2896",
+  "g_no_pageerror": "pageerror 0 条 []"
+ }
+}
