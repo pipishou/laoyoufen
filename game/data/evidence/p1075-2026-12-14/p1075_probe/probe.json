@@ -1,0 +1,180 @@
+{
+  "url": "http://localhost:4249/",
+  "ablated": true,
+  "ok": false,
+  "rows": [
+    {
+      "name": "a1_hidden_rule_present",
+      "ok": false,
+      "detail": "guide.css: `.guide[hidden][hidden]{display:none}`（(0,3,0) > 横屏 .guide 的 (0,2,1)）"
+    },
+    {
+      "name": "a2_no_important_in_guide_css",
+      "ok": true,
+      "detail": "guide.css 全文不许有 !important（硬禁令：靠抬权重/硬压都会在下一层被顶回来）"
+    },
+    {
+      "name": "a3_dismiss_sets_hidden",
+      "ok": true,
+      "detail": "guide.ts 收起分支同时设 `save.hidden=true` 与 `wrap.hidden=true`（属性是这套显隐的唯一开关）"
+    },
+    {
+      "name": "b1_1280x800_card_is_real_before",
+      "ok": true,
+      "detail": "收起前 rect {'x': 371.2, 'y': 64.6, 'w': 312.5, 'h': 208.9} hidden=False display=flex（正当可见，不是白测）"
+    },
+    {
+      "name": "b2_1280x800_collapsed_box",
+      "ok": false,
+      "detail": "收起后 rect {'x': 371.2, 'y': 64.6, 'w': 312.5, 'h': 208.9}（要求 w<1 && h<1；313×209 就是这个盒子没归零）"
+    },
+    {
+      "name": "b3_1280x800_hidden_and_display_none",
+      "ok": false,
+      "detail": "收起后 hidden=True display=flex（属性 + 计算样式两层都要对）"
+    },
+    {
+      "name": "b4_1280x800_hit_not_in_guide",
+      "ok": false,
+      "detail": "原中心 {'x': 527, 'y': 169} 命中：div.gbody < div.guide < div#hud < div#stage"
+    },
+    {
+      "name": "b1_576x432_card_is_real_before",
+      "ok": true,
+      "detail": "收起前 rect {'x': 403.9, 'y': 124.9, 'w': 168.8, 'h': 300.6} hidden=False display=flex（正当可见，不是白测）"
+    },
+    {
+      "name": "b2_576x432_collapsed_box",
+      "ok": false,
+      "detail": "收起后 rect {'x': 403.9, 'y': 124.9, 'w': 168.8, 'h': 300.6}（要求 w<1 && h<1；313×209 就是这个盒子没归零）"
+    },
+    {
+      "name": "b3_576x432_hidden_and_display_none",
+      "ok": false,
+      "detail": "收起后 hidden=True display=flex（属性 + 计算样式两层都要对）"
+    },
+    {
+      "name": "b4_576x432_hit_not_in_guide",
+      "ok": false,
+      "detail": "原中心 {'x': 488, 'y': 275} 命中：div.gbody < div.guide < div#hud < div#stage"
+    },
+    {
+      "name": "c_ablation_proves_discriminating",
+      "ok": true,
+      "detail": "消融态下必须量到「盒子没归零或命中落回 .guide」：['1280x800', '576x432'] ⇒ 判别力成立（本跑应当整支红）"
+    },
+    {
+      "name": "d_no_pageerror",
+      "ok": true,
+      "detail": "0 条"
+    }
+  ],
+  "runtime": {
+    "1280x800.before": {
+      "vw": 1280,
+      "vh": 800,
+      "stage": "landscape",
+      "rect": {
+        "x": 371.2,
+        "y": 64.6,
+        "w": 312.5,
+        "h": 208.9
+      },
+      "hidden": false,
+      "hasHiddenAttr": false,
+      "display": "flex",
+      "center": {
+        "x": 527,
+        "y": 169
+      },
+      "hit": "div.gbody < div.guide < div#hud < div#stage",
+      "hitInGuide": true,
+      "restore": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    "1280x800.after": {
+      "vw": 1280,
+      "vh": 800,
+      "stage": "landscape",
+      "rect": {
+        "x": 371.2,
+        "y": 64.6,
+        "w": 312.5,
+        "h": 208.9
+      },
+      "hidden": true,
+      "hasHiddenAttr": true,
+      "display": "flex",
+      "center": {
+        "x": 527,
+        "y": 169
+      },
+      "hit": "div.gbody < div.guide < div#hud < div#stage",
+      "hitInGuide": true,
+      "restore": {
+        "x": 1088.4,
+        "y": 616.7,
+        "w": 72.4,
+        "h": 45.8
+      }
+    },
+    "576x432.before": {
+      "vw": 576,
+      "vh": 432,
+      "stage": "landscape",
+      "rect": {
+        "x": 403.9,
+        "y": 124.9,
+        "w": 168.8,
+        "h": 300.6
+      },
+      "hidden": false,
+      "hasHiddenAttr": false,
+      "display": "flex",
+      "center": {
+        "x": 488,
+        "y": 275
+      },
+      "hit": "div.gbody < div.guide < div#hud < div#stage",
+      "hitInGuide": true,
+      "restore": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    "576x432.after": {
+      "vw": 576,
+      "vh": 432,
+      "stage": "landscape",
+      "rect": {
+        "x": 403.9,
+        "y": 124.9,
+        "w": 168.8,
+        "h": 300.6
+      },
+      "hidden": true,
+      "hasHiddenAttr": true,
+      "display": "flex",
+      "center": {
+        "x": 488,
+        "y": 275
+      },
+      "hit": "div.gbody < div.guide < div#hud < div#stage",
+      "hitInGuide": true,
+      "restore": {
+        "x": 513.7,
+        "y": 313.8,
+        "w": 55.5,
+        "h": 44
+      }
+    }
+  },
+  "pageErrors": [],
+  "minCardW": 120.0
+}
