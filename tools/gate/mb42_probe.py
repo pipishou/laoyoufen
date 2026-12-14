@@ -40,12 +40,15 @@ GAME = os.path.join(ROOT, "game")
 EVID = os.path.join(GAME, "data", "evidence", "mb42-2026-12-14")
 SEED_CACHE = os.path.join(GAME, "data", "standin-mb42.txt")
 LEDGER = os.path.join(GAME, "src", "ui", "panels", "ledger.ts")
+# 批 MB45′ 起，清单的**唯一真源**在 sim（界面层只是 re-export）
+SRC_KEYS = os.path.join(GAME, "src", "sim", "offbook.ts")
 SEED_LOG = os.path.join(GAME, ".tmp_standin_mb42.log")
 sys.path.insert(0, HERE)
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 import probe_watchdog  # noqa: E402
 import probe_tree as _T  # noqa: E402
+import probe_scope as _S  # noqa: E402  批内判据的适用范围（批 MB45′ 收口起）
 
 if __name__ == "__main__":
     probe_watchdog.arm("mb42")
@@ -92,10 +95,15 @@ def code_only(src):
 
 
 def read_src_keys():
-    src = io.open(LEDGER, encoding="utf-8").read()
+    """从**真源**读清单。读不到就返回 `[]`，调用方 `a0` 会红并写明原因（不许静默空）。"""
+    if not os.path.exists(SRC_KEYS):
+        print("[真源] 找不到 %s —— 清单是不是又搬家了？" % os.path.relpath(SRC_KEYS, ROOT), flush=True)
+        return []
+    src = io.open(SRC_KEYS, encoding="utf-8").read()
     body = code_only(src)
     m = re.search(r"export const OFF_BOOK_KEYS = \[(.*?)\]", body, re.S)
     if not m:
+        print("[真源] %s 里没有 `export const OFF_BOOK_KEYS = [`" % os.path.relpath(SRC_KEYS, ROOT), flush=True)
         return []
     return re.findall(r'"([A-Za-z]+)"', m.group(1))
 
@@ -260,8 +268,12 @@ def runtime_checks(p, url):
            "派生=%s · 文案表按 OffBookKey 穷举=%s · 表内手写字面量=%d"
            % (derived, labels_typed, literal_in_region))
 
-        rows, total = sim_diff_lines()
-        ok("f_sim_untouched", total == 0, "对 %s diff game/src/sim/：改 %d 行（文件 %s）" % (BASE_COMMIT, total, rows))
+        judge, why = _S.sim_scope()
+        if not judge:
+            ok("f_sim_untouched", True, "SKIP：" + why)
+        else:
+            rows, total = sim_diff_lines()
+            ok("f_sim_untouched", total == 0, "对 %s diff game/src/sim/：改 %d 行（文件 %s）" % (BASE_COMMIT, total, rows))
 
         ok("e_pageerror", not errs, "pageerror %d 条 %s" % (len(errs), errs[:2]))
     finally:
@@ -323,9 +335,14 @@ def main():
 
     if not args.mutate:
         src_keys = read_src_keys()
-        ok("a0_precheck_keys_known", src_keys == WANT_KEYS, "源码清单 %s" % src_keys)
-        rows, total = sim_diff_lines()
-        ok("f_pre_sim_untouched", total == 0, "对 %s diff：%d 行" % (BASE_COMMIT, total))
+        ok("a0_precheck_keys_known", src_keys == WANT_KEYS,
+           "真源 %s 里的清单 %s" % (os.path.relpath(SRC_KEYS, ROOT), src_keys))
+        judge, why = _S.sim_scope()
+        if not judge:
+            ok("f_pre_sim_untouched", True, "SKIP：" + why)
+        else:
+            rows, total = sim_diff_lines()
+            ok("f_pre_sim_untouched", total == 0, "对 %s diff：%d 行" % (BASE_COMMIT, total))
         body = code_only(io.open(LEDGER, encoding="utf-8").read())
         ok("g_pre_static_derived", "OFF_BOOK_KEYS.map" in body, "派生检查（跑浏览器前先看一眼）")
 

@@ -2914,3 +2914,16 @@ GAP 四轮第四节 B 条只剩这一半。BB′ 让玩家能「花钱把坏事�
 - **两条经验**：①**「树自检」项跨树复跑必红**（`mb42 z_tree_assert` 在 main 上期望 `main`、`mb35b m_tree_is_fork52` 只认 fork52）⇒ 必须用 `LAOYOU_EXPECT_BRANCH` 显式指定或读结果时摘出去，别记成产品回归；②**绊线 ≠ 探测器** —— 副窗1 自报 `g_static_derived` 只扫一小段正则，真正守界的是单测 C1/C5。
 - **新缺口 P1126–P1131**：`b4` 原中心口径 · `mb35b` 窄屏竖向可滚无独立判据 · 替身读数应落 UTF-8 json（`Tee-Object` 是 UTF-16，读回 `[]` 像「经济被动了」）· `money()` 取整致合计可能差 1 元 · `OFF_BOOK_KEYS` 应挪 `sim/offbook.ts` · `mb42 c` 判别力依赖 dev 热更新。
 - **下一批**：`.junshi/handoff/fork52-mb44.md` 已锁（`judged_at` 推广到 `mb28b`/`mb30`/`mb35b` 三支 + **`scrolled_into_view_before_judging` 禁止直接写 `true`**，必须由前后两次 `scrollTop` 差值推出）；顺序 P1126 → P1127 → 推广。
+
+### 行 251 · 2026-12-15 · MB45′ 收口：账外单一真源 + 取整口径（主窗改五处）
+
+- **两件**：P1130 OFF_BOOK_KEYS 从 ui/panels/ledger.ts 搬进新 game/src/sim/offbook.ts（界面纯 re-export，s const satisfies readonly (keyof MonthRecord)[]，两处断言只搬不减）；P1129 取整口径我拍「A 案」＝合计照旧按未取整值算，只有「五行各自取整之和 ≠ 合计取整」时才补一句「合计按未取整累加，与逐行相加差 ¥N」——整数局面屏上一字不变（帧差/眼门不用重存）。副窗1 报的担心（真数据带角分月报多不多）我核了 sim/ledger.ts:89 
+evenue: Math.round(revenue) ⇒ 只有营收一条差钱通道，不成立。
+- **合并**：fork51 68c265d（9 改+新）→ git merge --no-ff = **544f9fc8**。
+- **主窗收口改的五处**：①新增 	ools/gate/probe_scope.py：sim_files() = glob game/src/sim/**/*.ts 非测试 **89 个**、sim_digest() 前 16 位 **98ac90dfc1c5c15f**、sim_scope() 在 main 上对 *_sim_untouched 类判据 **SKIP**（LAOYOU_SIM_BASELINE=<批起点> 可显式给基线）——修 P1136 前半（mb38 与 mb40 原来各手抄一张清单，38 含 branches.ts、40 含 save.ts，同一「sim 指纹」不是同一堆文件）；②mb38/mb40 改调它；③mb42 
+ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打印「清单是不是又搬家了」返回 []；④mb27b c_expanded_12_fits_viewport 口径更新（MB40′ 加「本月至今」段后：收起 5 条已 709/687、展开 12 条 759/687、滚动格 600/320）⇒ 新口径「rows==12 且滚动格 ch≤360 且 sh>ch 且 modalbody 溢出 ≤90」，复跑 19/19；⑤P1139 两条重单测贴超线：events.test.ts「每周最多一件」19276ms/20000ms、day-record-gift.test.ts「没有回礼的日子不留字段」5632ms/5000ms ⇒ 都放宽到 60 s 并注释。
+- **教训**：①探针的「源码指纹」用手抄清单必然漂移（两支清单还不一样）⇒ 一律 glob；②「合并后必然红」的判据要能**自判 scope**，不是靠人记得摘；③单测超时贴线在负载下假红，两次都栽在同一处（mb28b f_tests / 全量 vitest），放宽前先量「单跑多久」。
+- **数字**：四种子 **124 013 / 153 095 / 152 470 / 112 108**，现金 **605 758 / 477 551 / 561 822 / 454 827**（逐位不变）；三份 seeds 缓存按同一次真替身读数重写（带新指纹）。
+- **门（main 亲跑）**：tsc 0 · **212 文件 2 060 例** · build×2 逐字节相同（index-DuJE89H4.js 1 876 453 90507ECF2EF474A2 / index-DxewRTHe.css 91 082 30AC5B7F73CAE40F / 字体 694 824 4F0CCC75… / build id aeb4bc469）· 探针 **26 支 386 项全绿**（preview 21 支 + dev 5 支）· 帧差 30/30 0 px（未重存）· 眼门 stamp 213 真红 0 · ai_gate 4/4 · copy / debug_exit / audit_counts(96=96) / audit_pixel(sechd 64 · icon 60 · data-act 52) / gen:server 全过 · 长跑与上线读数见 MB45 文档 §十二·五。
+- **新缺口 P1136–P1140**：P1136 前半已做（剩任务书 llowed_paths）· P1137 已解 · P1138 e_seeds_unchanged 值/指纹混一条（留）· P1139 已解 · **P1140**（	ools/gate/ 201 支探针 vs 全门手抄 22 支名单，mb23b 长期不在名单里）排 MB47′。
+- **下一批**：MB44′（W2，judged_at 三支推广）已回执待合并；MB46′（W3，引导卡三件结案）在跑；MB47′（探针证据面 + P1140）排队。

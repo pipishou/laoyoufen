@@ -1,0 +1,89 @@
+# -*- coding: utf-8 -*-
+"""批内判据的**适用范围**守卫（批 MB45′ 收口起用，解 P1136 的前半截）。
+
+## 为什么要有这个文件
+
+`*_sim_untouched` 这类判据问的是「**本批**有没有越界动 `game/src/sim/**`」。
+它把 `git diff <批起点> -- game/src/sim` 当判据 —— 这个问句只在**该批的工作分支**上成立。
+
+合进 main 之后，main 上必然含本批改动 ⇒ 同一支探针在 main 上**必红**，
+而它红给出的理由（「改了 sim」）≠ 它想守的东西（「偷偷改经济」）。
+更坏的是：有人为了让门变绿，会把 `BASE_COMMIT` 改成本批的合并提交 —— 那等于把判据删掉。
+
+所以：**在 main 上显式 SKIP 并写明原因**，与 `i_discriminative`（非 dev 服务器）同类处理。
+`SKIP` 不是通过：它会在输出里留下 `SKIP：…` 与原因，读回执的人看得见「这一项在 main 上没判」。
+
+## 用法
+
+    from probe_scope import sim_scope
+    judge, reason = sim_scope()          # 默认读本仓 CWD 的当前分支
+    if not judge:
+        ok("f_sim_untouched", True, "SKIP：" + reason)
+    else:
+        ... 原来的 git diff 判据 ...
+
+要在一棵非 main 的树上判，什么都不用做（自动判）。
+要在 main 上判（例如想知道「自某个提交以来 sim 有没有被人动过」），显式给基线：
+
+    $env:LAOYOU_SIM_BASELINE = "544f9fc8"
+    python -X utf8 tools/gate/mb38_probe.py --url http://localhost:4246/
+"""
+import hashlib
+import io
+import os
+import subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ENV_KEY = "LAOYOU_SIM_BASELINE"
+
+
+def sim_files():
+    """`game/src/sim/` 下**全部**非测试 `.ts`（按相对路径排序）。
+
+    为什么不写死一张清单（批 MB45′ 收口改）：mb38 与 mb40 原来各自手抄了 5 个文件名，
+    两张清单**还不一样**（一个含 `branches.ts`、一个含 `save.ts`）⇒ 同一个「sim 指纹」
+    在两支探针里指的不是同一堆文件，且改 `sim/beat.ts` 之类根本进不了指纹。
+
+    为什么排除 `*.test.ts`：单测不是经济本体，改测试不该让「sim 指纹」变红；
+    `*.probe.ts`（替身驱动器）**要算**——它决定替身怎么打，改它四种子本来就该变。
+    """
+    base = os.path.join(ROOT, "game", "src", "sim")
+    out = []
+    for dirpath, _dirnames, names in os.walk(base):
+        for n in names:
+            if not n.endswith(".ts") or n.endswith(".test.ts") or n.endswith(".spec.ts"):
+                continue
+            out.append(os.path.relpath(os.path.join(dirpath, n), ROOT).replace("\\", "/"))
+    return sorted(out)
+
+
+def sim_digest():
+    """全部 sim `.ts` 的内容指纹（前 16 位十六进制）——**与文件路径一起入哈希**，改名也算变。"""
+    h = hashlib.sha256()
+    for rel in sim_files():
+        h.update(rel.encode("utf-8"))
+        h.update(io.open(os.path.join(ROOT, rel), "rb").read())
+    return h.hexdigest()[:16]
+
+
+def _branch(cwd):
+    p = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"],
+                       cwd=cwd, capture_output=True, text=True, encoding="utf-8")
+    return (p.stdout or "").strip()
+
+
+def sim_scope(cwd=None):
+    """返回 `(judge, reason)`。
+
+    - `judge=True`  → 调用方照原样做 `git diff BASE_COMMIT -- game/src/sim`
+    - `judge=False` → 调用方 `ok(name, True, "SKIP：" + reason)`，**不许**当成通过写进报告
+    """
+    cwd = cwd or ROOT
+    explicit = (os.environ.get(ENV_KEY) or "").strip()
+    if explicit:
+        return True, "env %s=%s（显式指定基线）" % (ENV_KEY, explicit)
+    branch = _branch(cwd)
+    if branch in ("main", "master", ""):
+        return False, ("当前在 %s 上：合并后必然含本批改动，`*_sim_untouched` 只在该批的"
+                       "工作分支上成立；要在 main 上判请设 %s=<批起点>" % (branch or "（取不到分支）", ENV_KEY))
+    return True, "当前分支 %s" % branch

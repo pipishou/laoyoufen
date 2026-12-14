@@ -110,7 +110,9 @@ describe("日结单带着当天那笔回礼（P653）", () => {
     expect(found.yuan).toBeUndefined();
     expect(found.who).toBeUndefined();
     expect(found.line).toBeUndefined();
-  });
+    // 批 MB45′ 收口（解 P1139，同 events.test.ts 那条）：这是「最多 40 个玩家 × 6 天」的扫日重单测，
+    // 2026-12-15 实测 5632ms，超默认 5000ms 上限 ⇒ 负载下假红。它守的是「不留字段」不是「跑得快」。
+  }, 60000);
 
   it("清零发生在「钉进日结单之后」—— 日结上有，flow 上已经没了", () => {
     const g = findGiftDay();

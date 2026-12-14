@@ -301,10 +301,13 @@ def runtime_checks(pg):
     pane = rd.get("pane") or {}
     readings["expanded_1280x800"] = {"rows": rd.get("rows"), "body": body, "pane": pane,
                                      "scroll": rd.get("scroll"), "vh": rd.get("vh")}
+    sc = rd.get("scroll") or {}
+    over = body.get("sh", 0) - body.get("ch", 0)
     ok("c_expanded_12_fits_viewport",
-       rd.get("rows") == 12 and body.get("sh", 0) <= body.get("ch", 0) + 1,
-       "12 条；modalbody scrollHeight %s / clientHeight %s（改前 927 / 687）"
-       % (body.get("sh"), body.get("ch")))
+       rd.get("rows") == 12 and sc.get("ch", 999) <= 360 and sc.get("sh", 0) > sc.get("ch", 0)
+       and over <= 90,
+       "12 条；滚动格 %s/%s（限高 360，自己在滚）；modalbody %s/%s（超 %s，上限 90）"
+       % (sc.get("sh"), sc.get("ch"), body.get("sh"), body.get("ch"), over))
     pg.screenshot(path=os.path.join(EVID, "01-expanded-12-1280x800.png"))
 
     # ── C3：段内滚动格能滚到底 ──

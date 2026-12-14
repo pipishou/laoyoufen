@@ -50,7 +50,8 @@ sys.path.insert(0, HERE)
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 import probe_watchdog  # noqa: E402
-import probe_tree as _T  # noqa: E402  建树断言（不写死分支名）
+import probe_tree as _T  # noqa: E402
+import probe_scope as _S  # noqa: E402  批内判据的适用范围（批 MB45′ 收口起）  建树断言（不写死分支名）
 
 if __name__ == "__main__":
     probe_watchdog.arm("mb40")
@@ -72,8 +73,7 @@ SEED_LINE = re.compile(r"\[替身 (\d)\].*月均营收 ¥([\d,]+)")
 SRC_LINE = re.compile(r"#\s*src-sha256 ([0-9a-f]{16})")
 
 # 只读指纹：这几个 sim 文件一个字节都不许动（动了就是改经济）
-SIM_FILES = ["game/src/sim/ledger.ts", "game/src/sim/state.ts", "game/src/sim/offbook.ts",
-             "game/src/sim/save.ts", "game/src/sim/customer.ts"]
+# 批 MB45′ 收口：清单改成 `probe_scope.sim_files()`（glob 全部 `game/src/sim/**/*.ts`）。
 
 WANT_COST_KEYS = ["rent", "wages", "branchCost", "upkeep", "rivalGift"]
 WANT_COST_LABELS = ["−房租", "−工资", "−分店", "−维护", "+回礼"]
@@ -100,18 +100,14 @@ LEGACY_MONTH = {"month": 1, "revenue": 15_000, "customers": 700, "lost": 90, "av
 def catchup_key():
     """本批改了哪些受保护文件（只读指纹，供证据留档）"""
     out = {}
-    for rel in SIM_FILES:
+    for rel in _S.sim_files():
         with io.open(os.path.join(ROOT, rel), "rb") as f:
             out[rel] = hashlib.sha256(f.read()).hexdigest()[:16]
     return out
 
 
 def src_digest():
-    h = hashlib.sha256()
-    for rel in SIM_FILES:
-        with io.open(os.path.join(ROOT, rel), "rb") as f:
-            h.update(f.read())
-    return h.hexdigest()[:16]
+    return _S.sim_digest()
 
 
 # ───────────────────────── 源码面 ─────────────────────────
@@ -157,6 +153,11 @@ def static_checks():
 
 
 def sim_untouched():
+    """本批有没有越界动 sim —— **只在本批工作分支上判**（main 上必然含本批改动，见 probe_scope）。"""
+    judge, why = _S.sim_scope()
+    if not judge:
+        ok("d_sim_untouched", True, "SKIP：" + why)
+        return
     p = subprocess.run(["git", "diff", "--name-only", BASE_COMMIT, "--", "game/src/sim"],
                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     changed = [ln.strip() for ln in (p.stdout or "").splitlines() if ln.strip()]

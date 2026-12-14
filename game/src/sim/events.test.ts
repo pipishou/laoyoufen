@@ -119,7 +119,11 @@ describe("事件脚本", () => {
       // 后续事件确实来过（不然这条排除就是张空头支票）
       expect(followUps).toBeGreaterThanOrEqual(1);
     }
-  }, 20000);
+    // 批 MB45′ 收口（解 P1139）：这条是 8 种子 × 60 天 × 每分钟的**重单测**，
+    // 2026-12-15 实测本机独占跑 **19276ms**，离原 20s 上限只剩 724ms ——
+    // 机器一有别的负载（dev server / 探针）就必红，mb28b 探针的 `f_tests`/`g3` 因此假红两次。
+    // 放宽到 60s：它要守的是「事件间隔 ≥7 天」，不是「跑得快」。
+  }, 60000);
 
   it("弹窗停表：pending 未处理时分钟数不推进", () => {
     const s = createInitialState("player-pause", 1);

@@ -1,13 +1,13 @@
 
- RUN  v5.1.0 D:/项目/REA/REA/重构/老友粉店/.agents/worktrees/fork51/game
+ RUN  v5.1.0 D:/项目/REA/REA/重构/老友粉店/game
 
- ↓ src/sim/flow-curve.probe.ts (1 test | 1 skipped)
+ ↓ src/sim/start.probe.ts (1 test | 1 skipped)
  ↓ src/sim/winnable.probe.ts (1 test | 1 skipped)
+ ↓ src/sim/flow-curve.probe.ts (1 test | 1 skipped)
  ↓ src/sim/quality.probe.ts (1 test | 1 skipped)
+ ↓ src/sim/flow-probe.probe.ts (1 test | 1 skipped)
  ↓ src/sim/rent-probe.probe.ts (1 test | 1 skipped)
  ↓ src/sim/flow-diag.probe.ts (1 test | 1 skipped)
- ↓ src/sim/start.probe.ts (1 test | 1 skipped)
- ↓ src/sim/flow-probe.probe.ts (1 test | 1 skipped)
 stdout | src/sim/standin.probe.ts > 替身 36 个月 > 按朴素策略完整玩 3 年
 
 === 种子 1 · 味道 76 · 粉 claypot · 期末现金 ¥605,758 · 扩建 4 次 · 雇人 2 人 · 买设备 12 次 · 置办 7 级 · 招牌 3 块 · 家当 12 件 · 换底 1 次 · 袋装线 1 次 · 搭配 8 组 · 人情 36 次 · 转手 0 款 · 赛事 25 场 · 成就 27 枚 · 三拍跳 540 天 · 三拍 good 252/pass 288/flunk 0（下锅 540 天） ===
@@ -287,12 +287,12 @@ M35 现金 ¥454,827 · 营收 ¥250,367 · 客 12857 · 流失 3% · 价 ¥12 �
 
 [替身 4] 36 个月 · 月均营收 ¥112,108 · 月均工资 ¥8,036 · 日均 226.4 碗 · 总流失率 32% · 热卖 432 次（手动 253）· 端碗 1080 次 · 加购 ¥153,218（占 3.7%，组合 35974 次） · 换底 4 次（想换 4 次，被钱挡 0 次）· 袋装线 开了 · 期末现金 ¥454,827
 
- ✓ src/sim/standin.probe.ts (1 test) 257552ms
+ ✓ src/sim/standin.probe.ts (1 test) 642534ms
    ✓ 替身 36 个月 (1)
-     ✓ 按朴素策略完整玩 3 年 257551ms
+     ✓ 按朴素策略完整玩 3 年 642494ms
 
  Test Files  1 passed | 7 skipped (8)
       Tests  1 passed | 7 skipped (8)
-   Start at  18:57:41
-   Duration  258.39s (tests 98%, transform 1%, import 1%)
+   Start at  23:30:41
+   Duration  644.92s (tests 98%, transform 1%)
 

@@ -45,6 +45,7 @@ sys.path.insert(0, HERE)
 from playwright.sync_api import sync_playwright  # noqa: E402
 import probe_watchdog  # noqa: E402
 import probe_tree as _T  # noqa: E402  建树断言（不写死分支名）
+import probe_scope as _S  # noqa: E402  批内判据的适用范围（批 MB45′ 收口起，解 P1136 前半截）
 
 if __name__ == "__main__":
     probe_watchdog.arm("mb38")
@@ -68,8 +69,8 @@ SEED_LINE = re.compile(r"\[替身 (\d)\].*月均营收 ¥([\d,]+)")
 SRC_LINE = re.compile(r"#\s*src-sha256 ([0-9a-f]{16})")
 
 # 本批「只读不写」的那几个 sim 文件：内容指纹变了就说明有人动了经济
-SIM_FILES = ["game/src/sim/offbook.ts", "game/src/sim/ledger.ts", "game/src/sim/state.ts",
-             "game/src/sim/customer.ts", "game/src/sim/branches.ts"]
+# 批 MB45′ 收口：清单改成 `probe_scope.sim_files()`（glob 全部 `game/src/sim/**/*.ts`）——
+# 原来手抄的 5 个名字与 mb40 那张还不一样，同一个「sim 指纹」两支探针指的不是同一堆文件。
 
 # 五行要念的人话（顺序即界面顺序）
 WANT_LABELS = ["零售净", "打包净", "比赛奖金", "事件红包", "回礼（含年礼）"]
@@ -85,11 +86,7 @@ DAY_RETAIL = 431.25
 
 
 def src_digest():
-    h = hashlib.sha256()
-    for rel in SIM_FILES:
-        with io.open(os.path.join(ROOT, rel), "rb") as f:
-            h.update(f.read())
-    return h.hexdigest()[:16]
+    return _S.sim_digest()
 
 
 # ───────────────────────── 四种子 ─────────────────────────
@@ -145,7 +142,15 @@ def seeds_check(run_now):
 
 
 def sim_untouched():
-    """硬判据①：`game/src/sim/**` 一个字节都不许动。"""
+    """硬判据①：`game/src/sim/**` 一个字节都不许动（**只在本批工作分支上判**）。
+
+    main 上合并后必然含本批改动 ⇒ 显式 SKIP 并写明原因（`SKIP` 不是通过，输出里看得见）。
+    要在 main 上判，设 `LAOYOU_SIM_BASELINE=<批起点>`。
+    """
+    judge, why = _S.sim_scope()
+    if not judge:
+        ok("f_sim_untouched", True, "SKIP：" + why)
+        return
     p = subprocess.run(["git", "diff", "--name-only", BASE_COMMIT, "--", "game/src/sim"],
                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     changed = [ln.strip() for ln in (p.stdout or "").splitlines() if ln.strip()]
