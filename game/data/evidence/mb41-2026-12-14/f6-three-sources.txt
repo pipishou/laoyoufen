@@ -1,0 +1,16 @@
+﻿# 批 MB41′ F6：期望分支三档（env > git > SKIP），只跑 --only ledger 求快
+[1] env
+
+[framediff] 建树：期望分支 batch/mb41-framecover · 来源 env · 本树 HEAD edcd0e73
+
+
+[2] git（不设 env，cwd 在 fork51）
+
+[framediff] 建树：期望分支 batch/mb41-framecover · 来源 git · 本树 HEAD edcd0e73
+
+
+[3] SKIP（cwd 不在任何仓库）
+
+[framediff] 建树：期望分支 SKIP（env 与 git 都没给，不猜分支） · 来源 none · 本树 HEAD edcd0e73
+
+
