@@ -4,7 +4,8 @@
 > 工作树：`D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52`（旧树已回收勿引用）
 > 分支：`batch/mb44-judged-at-wide`，从 `main`（起点以派活时 `git log -1` 为准）新建
 > 端口：dev **4248**、preview **4245**；收工不留端口
-> 状态：**锁定 DO NOT START**（等 MB42′+MB43′ 合并后解锁；本批唯一变因＝判据证据字段，产品代码 0 行）
+> 状态：**可开工**（2026-12-14 22:1x 主窗解锁发放；MB42′+MB43′ 已合并到 `22530111`；本批唯一变因＝判据证据字段，产品代码 0 行）
+> 并行：副窗1 同时在 `fork51` 跑 MB45′（P1130+P1129，会动 `game/src/sim/offbook.ts` 与 `ui/panels/ledger.ts`）——**你不要碰这两个文件**，两边树互不影响
 
 ---
 
@@ -37,7 +38,7 @@
 - **`game/src/**` 一行都不许动**（`git diff --stat -- game/src` 必须空）。
 - **不许**：动 `docs/ACCEPTANCE.md`、动 `.junshi/ledger.md`、动帧差基准、commit、push、deploy、跑 `eye_gate`/`ai_gate`/`playthrough_gate`、`session_create`。
 - 老探针会覆写别批已提交的证据：跑完 `git checkout -- game/data/evidence` 还原，本批证据只落 `mb44-2026-12-14/`。
-- 新缺口从 **P1129** 起（P1126–P1128 已占）。
+- 新缺口从 **P1132** 起（P1120–P1131 已占；副窗1 那批用 P1136 起，别撞）。**注**：原任务书写「P1129 起」是笔误 —— P1129 是副窗1 本批要解的「取整口径」，不许再占。
 
 ## 三、验收
 
@@ -48,7 +49,7 @@
 | M3 | 三支 `probe.json` 里都有 `judged_at`，且 `container` 与上表**逐支对上**（写死，不是「有就行」） |
 | M4 | `scrolled_into_view_before_judging` 由前后 `scrollTop` 差值推出；至少有一支能举出 `false` 的实例（目标本来就在视口内） |
 | M5 | `game/src/**` diff 0 文件；`npx tsc --noEmit` = 0 |
-| M6 | 新缺口从 P1129 起，文档写清现象/判据/为什么现在不做 |
+| M6 | 新缺口从 P1132 起，文档写清现象/判据/为什么现在不做 |
 
 ## 四、回执五段（缺段打回）
 
