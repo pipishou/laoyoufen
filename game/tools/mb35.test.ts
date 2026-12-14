@@ -84,10 +84,12 @@ describe("MB35′ A · 判档与边界", () => {
     const s = fresh();
     const a = scoreRecipe(s.recipe, s.price, noodleKindOf(s), { ...extraOf(s), beat: pass });
     const b = scoreRecipe(s.recipe, s.price, noodleKindOf(s), { ...extraOf(s), beat: under });
-    expect(a.soup - b.soup).toBe(2); // 表里 pass.soup = -1、missLow.soup = -3
+    // 批 MB35c2（P1084）：blanch.missLow.soup 由 −3 调到 −6（治「煸欠」净赚），
+    // 于是 pass(−1) 与欠火(−6) 的差距从 2 变成 5 —— 本例只验「欠火比及格更差」，差距随表变。
+    expect(a.soup - b.soup).toBe(5); // 表里 pass.soup = -1、missLow.soup = -6
   });
 
-  it("A3 煸过火（>90%）比欠火候更狠 —— 欠/过分开记（标准里 1 档 vs 2 档）", () => {
+  it("A3 煸过火（>90%）在面子上比欠火候更狠；味上现在两档同罚（批 MB35c2 改表）", () => {
     const under = judgeBeat({ blanch: 59, stir: 5.5, boil: 90 }, 1);
     const over = judgeBeat({ blanch: 96, stir: 5.5, boil: 90 }, 1);
     expect(over.blanch).toBe(0);
@@ -95,8 +97,13 @@ describe("MB35′ A · 判档与边界", () => {
     const s = fresh();
     const a = scoreRecipe(s.recipe, s.price, noodleKindOf(s), { ...extraOf(s), beat: under });
     const b = scoreRecipe(s.recipe, s.price, noodleKindOf(s), { ...extraOf(s), beat: over });
-    expect(a.soup - b.soup).toBe(3); // −3 对 −6
-    expect(a.charm - b.charm).toBe(3); // −1 对 −4
+    /**
+     * 批 MB35c2（P1084）把「煸欠」的味罚 −3 → −6，与「煸过」同价：
+     * 于是「过火更狠」在**味**上不再成立（差 0），只在**面子**上成立（−1 对 −4，差 3）。
+     * 这条不是把测试改绿，是把表的真相写清楚：欠/过的差别现在只剩面子。
+     */
+    expect(a.soup - b.soup).toBe(0); // −6 对 −6（改表前是 −3 对 −6 ⇒ 差 3）
+    expect(a.charm - b.charm).toBe(3); // −1 对 −4，不变
   });
 
   it("A4 爆炒窗口：4.99 / 5.0 / 6.0 / 6.01 ⇒ 0 / 1 / 1 / 0（闭区间）", () => {
