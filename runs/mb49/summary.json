@@ -1,0 +1,82 @@
+{
+  "run_id": "RUN-20261215-MB49",
+  "numbers": {
+    "items_total": 9,
+    "pass": 9,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 1,
+    "S1": 3,
+    "S2": 5,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "9 条 IT 全 pass；S0/S1 无未收敛；sim 零改动、四种子逐位不变；tsc 0、vitest 2112 例全绿、mb49_probe 13/13（含三处消融红样）、mb48a 12/12。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "设置里「上传试玩记录」按钮 ≥44px（375×667 与 1440×900）且可点",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-02",
+      "title": "点上传：mock 200 显示已上传(编号)、mock 500 显示没传上去且 pending 原因",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-03",
+      "title": "自动上传状态句如实读 uploadPending()/节流（不撒谎）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "P1153：375×667 下试玩须知被裁时给指引（走「指引可见」分支）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "P1151：坏档「导出这份存档」旁注说明它是原件不能导回",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-06",
+      "title": "P1152：设置里列出全部坏档备份并能逐份下载（逐字节等原文）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-07",
+      "title": "消融：注掉上传按钮/指引/状态句源码 → 对应判据必红（改完 finally 还原）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "本批零改 sim：git diff origin/main -- game/src/sim 为空；四种子逐位 = 69 889 / 81 324 / 85 613 / 83 044",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-09",
+      "title": "回归：tsc 0、vitest 全量全绿、mb49_probe 13/13、mb48a_probe 12/12",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

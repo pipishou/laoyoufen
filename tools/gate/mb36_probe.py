@@ -6,7 +6,7 @@
   b_icon48           P1059：48 图标真的用起来了（`.pane[data-pane='shop'] .shopmark .ic` 实测 48×48）
   c_taste_clamp      P1060：三个出口夹顶（门店分 / 容忍价 / 来访系数 / 菜单聚合）—— 由 `score-cap.test.ts` 机检
   d_total_still_108  P1060④：总分 `total` 仍能到 108（夹的是出口不是总分）
-  e_seeds_unchanged  四种子逐位不变（对基线 124 013 / 153 095 / 152 470 / 118 831）
+  e_seeds_unchanged  四种子逐位不变（对基线 69 889 / 81 324 / 85 613 / 83 044）
   f_tree_assert      建树断言（P1069②/P1076：不写死分支名，env > cwd git > SKIP）
   g_discriminative   判别力自证：把「喂进去的味道」那道夹子拆掉，c 必须红；还原后必须绿
 
@@ -69,7 +69,7 @@ BASELINE_COMMIT = "1b151e97"
 # 四种子基线：**批 MB35c 起换了主子**（种子4 118 831 → 112 108，因为替身开始按边际净和
 # 决定做不做三拍 ⇒ 种子4 的味道路径变了）。权威值写在 `docs/ACCEPTANCE.md` 当期与账本行，
 # 这里只是让本探针自己能判红；改基线必须两条一起改（`mb37_probe.py` 里同一条常量）。
-SEEDS_BASELINE = [124_013, 153_095, 152_470, 112_108]
+SEEDS_BASELINE = [69_889, 81_324, 85_613, 83_044]  # 批 MB51'（P1150 拆钱包地板）重立；基线权威值见 ACCEPTANCE 当期
 SEED_LINE = re.compile(r"\[替身 (\d)\].*月均营收 ¥([\d,]+)")
 
 
@@ -226,6 +226,8 @@ def seeds_check(run_now):
 
 def boot(pg, url):
     pg.goto(url, wait_until="load")
+    # 批 MB50' 起：新档首屏要等玩家第一次点按才拉 Phaser（canvas 随之出现）；探针模拟这次交互信号。
+    pg.evaluate("window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))")
     pg.wait_for_selector("#game canvas", timeout=25000)
     pg.wait_for_timeout(1200)
 

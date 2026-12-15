@@ -96,6 +96,8 @@ def git_diff_lines(paths):
 
 def boot(pg, url):
     pg.goto(url, wait_until="load")
+    # 批 MB50' 起：新档首屏要等玩家第一次点按才拉 Phaser（canvas 随之出现）；探针模拟这次交互信号。
+    pg.evaluate("window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))")
     pg.wait_for_selector("#game canvas", timeout=25000)
     pg.wait_for_timeout(1200)
 

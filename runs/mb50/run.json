@@ -1,0 +1,264 @@
+{
+  "id": "RUN-20261215-MB50",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · MB50′（首屏拆包：解 P1163）",
+    "profile": "P1",
+    "build": "main@6af28702（树提交 9a770d04 → merge 5667af87）",
+    "scope": "首屏 JS 拆包 / 懒加载 / 弱网 t_action"
+  },
+  "started_at": "2026-12-15T16:00:00+08:00",
+  "fact_sources": [
+    "docs/批MB50-首屏拆包-2026-12-15.md",
+    "game/data/evidence/mb50-2026-12-15/mb50-probe.json",
+    "副窗2 回执（MB50′）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "8 条 IT 全有结论；S0/S1 无未收敛才 pass",
+    "四种子逐位不变、帧差仍 30/30 0 px",
+    "弱网 t_action ≤3000 ms 且首屏 JS ≤改前 60%"
+  ],
+  "not_doing": [
+    {
+      "item": "第一点页签的 loading 提示",
+      "reason": "本批只做拆包；无 loading 记 P1181，上线后做"
+    },
+    {
+      "item": "真机弱网实测",
+      "reason": "本批用 CDP 150ms/1.6Mbps 替代；真机测一次记 P1170"
+    },
+    {
+      "item": "mb48b 探针（改前读数源）",
+      "reason": "它是改前读数源，原样保留不改"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 8,
+    "pass": 8,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 1,
+    "S1": 5,
+    "S2": 2,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "8 条 IT 全 pass；S0/S1 无未收敛；t_action 3867→2185 ms、首屏 JS 571 935→219 528 B（38.4%）、四种子逐位不变、帧差 30/30。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "弱网（150ms / 1.6Mbps）首屏 t_action ≤ 3000 ms",
+      "method": "探针 mb50_probe.py a_weaknet_t_action（preview，CDP 限速）",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "t_action 中位 ≤3000 ms；改前 3845–4121 ms",
+      "actual": "主窗复跑中位 2185 ms；证据 JSON：中位 2064 ms（2052/2062/2037/2066/2082/2070）· 门槛 ≤3000 · 改前 3867→3845–4121 ms",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb50-2026-12-15/mb50-probe.json",
+          "replay": "python -X utf8 tools/gate/mb50_probe.py --url http://localhost:4250/ --dev-url http://localhost:4252/"
+        },
+        {
+          "level": "E2",
+          "kind": "弱网读数",
+          "ref": "game/data/evidence/mb50-2026-12-15/weaknet-after.json"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "首屏 JS 传输字节 ≤ 改前 60%（≤343 161 B）",
+      "method": "探针 b_first_screen_js_bytes（encodedDataLength 汇总）",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "≤343 161 B（改前 571 935 B 的 60%）",
+      "actual": "中位 221 204 B（六次全 221 204）· 预算 ≤343 161 B；改前 571 935 B ⇒ 38.6%",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb50-2026-12-15/mb50-probe.json",
+          "replay": "python -X utf8 tools/gate/mb50_probe.py --url http://localhost:4250/ --dev-url http://localhost:4252/"
+        },
+        {
+          "level": "E2",
+          "kind": "弱网读数",
+          "ref": "game/data/evidence/mb50-2026-12-15/weaknet-after.json"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "第一屏网络请求里出现懒加载 chunk（拆包真生效）",
+      "method": "探针 c_chunks_loaded",
+      "channels": [
+        "C2"
+      ],
+      "expected": "≥1 个懒加载 chunk（如 setup-*.js）",
+      "actual": "懒加载 chunk：setup-Bk17HulC.js（后续点开面板再拉 panels/phaser/world/ledger/beat）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb50-2026-12-15/mb50-probe.json",
+          "replay": "python -X utf8 tools/gate/mb50_probe.py --url http://localhost:4246/ --dev-url http://localhost:4253/"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "按需点开账本/配方两屏都正常，开面板前不拉 panels",
+      "method": "探针 d_lazy_panel_works + 截图",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "账本/配方标题与内容渲染；开面板前已拉 panels.ts=False → 点页签后才拉=True；pageerror 0",
+      "actual": "账本 title='账本 · 月度与年度结算' bodyLen=309 · 配方 title='配方研发 · 汤 / 粉 / 浇头' price='¥9' · pageerror 0；panel-ledger.png / panel-recipe.png",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb50-2026-12-15/mb50-probe.json",
+          "replay": "python -X utf8 tools/gate/mb50_probe.py --url http://localhost:4246/ --dev-url http://localhost:4253/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb50-2026-12-15/panel-ledger.png",
+          "replay": "python -X utf8 tools/gate/mb50_probe.py --url http://localhost:4246/ --dev-url http://localhost:4253/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "消融：改回静态 import 重新 build ⇒ a/b 必红",
+      "method": "探针 f_mutate_red（--ablate）",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "红样含 a_weaknet_t_action 与 b_first_screen_js_bytes",
+      "actual": "red=['a_weaknet_t_action','b_first_screen_js_bytes'] · t_action=4814/4410 ms · script=[573072,573072] B",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "test",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "红样 JSON",
+          "ref": "game/data/evidence/mb50-2026-12-15/mutate-red.json",
+          "replay": "python -X utf8 tools/gate/mb50_probe.py --url http://localhost:4250/ --dev-url http://localhost:4252/ --ablate"
+        }
+      ],
+      "attribution_evidence": "消融为探针自证：改源码→重新 build→读数红→还原"
+    },
+    {
+      "id": "IT-06",
+      "title": "行为与数值不变：四种子逐位不变、帧差 30/30 0 px、pageerror 0",
+      "method": "四种子 + framediff + mb50_probe e_no_pageerror",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "四种子 = 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）；帧差 0 px；pageerror 0",
+      "actual": "四种子 69 889 / 81 324 / 85 613 / 83 044；帧差 30/30 允许外 0 px（未重存基准）；pageerror 0",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb50-2026-12-15/mb50-probe.json"
+        },
+        {
+          "level": "E2",
+          "kind": "替身 JSON",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "SW 不挡新 chunk（dev 与 preview 各一遍）",
+      "method": "探针 sw-check.json / sw-dev-check.json",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "SW 缓存 key 随 build id；assets/* 运行时缓存，新增 chunk 正常取到",
+      "actual": "sw-check.json（preview）与 sw-dev-check.json（dev）均过；SW 由 skipWaiting+clients.claim 接管（已记 P1194）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "证据 JSON",
+          "ref": "game/data/evidence/mb50-2026-12-15/sw-check.json",
+          "replay": "python -X utf8 tools/gate/mb50_probe.py --url http://localhost:4246/ --dev-url http://localhost:4253/"
+        },
+        {
+          "level": "E2",
+          "kind": "证据 JSON",
+          "ref": "game/data/evidence/mb50-2026-12-15/sw-dev-check.json",
+          "replay": "python -X utf8 tools/gate/mb50_probe.py --url http://localhost:4246/ --dev-url http://localhost:4253/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "回归：tsc 0、vitest 全量全绿、老探针复跑（MB50 后首屏交互一次才拉 Phaser）",
+      "method": "主窗亲跑 + 补六支探针/三门 pointerdown 触发",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "tsc 0；vitest 2112 例；扫批后仍全绿",
+      "actual": "tsc 0；vitest 2112 例全过（含 mb50.test 6 例）；补 pointerdown 触发的 6 支探针 + framediff + eye_gate + playthrough_gate 复跑全绿",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针补丁",
+          "ref": "tools/gate/mb50_probe.py",
+          "replay": "python -X utf8 tools/gate/mb50_probe.py --url http://localhost:4246/ --dev-url http://localhost:4253/"
+        }
+      ]
+    }
+  ]
+}

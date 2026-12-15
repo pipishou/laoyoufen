@@ -6,7 +6,7 @@
   b_month_total_matches 合计那一行 = 营收 + 五笔（页面上的字，不是代码里的公式）
   c_day_revenue_note   打烊单「营业额」旁的「（含零售 ¥X）」= 当天 `retailNet`
   d_legacy_dash        老档没有这些字段 ⇒ 画「—」，页面里一个 NaN / undefined 都没有
-  e_seeds_unchanged    四种子逐位不变（124 013 / 153 095 / 152 470 / 112 108）
+  e_seeds_unchanged    四种子逐位不变（69 889 / 81 324 / 85 613 / 83 044）
   f_sim_untouched      `game/src/sim/**` 一个字节都没动（对批起点提交做 git diff）
   g_tree_assert        建树断言（env > cwd git > SKIP，不写死分支名）
   h_no_pageerror       控制台 0 条 pageerror
@@ -66,7 +66,7 @@ def ok(name, cond, note=""):
 BASE_COMMIT = "2cb3c056"
 
 # 四种子基线：本批只改界面读法，四种子必须逐位不变
-SEEDS_BASELINE = [124_013, 153_095, 152_470, 112_108]
+SEEDS_BASELINE = [69_889, 81_324, 85_613, 83_044]  # 批 MB51'（P1150 拆钱包地板）重立；基线权威值见 ACCEPTANCE 当期
 SEED_LINE = re.compile(r"\[替身 (\d)\].*月均营收 ¥([\d,]+)")
 SRC_LINE = re.compile(r"#\s*src-sha256 ([0-9a-f]{16})")
 
@@ -141,7 +141,7 @@ def run_standin():
     os.makedirs(os.path.dirname(SEED_CACHE), exist_ok=True)
     with io.open(SEED_CACHE, "w", encoding="utf-8", newline="\n") as f:
         f.write("# 批 MB38′ 替身读数（`npm run -s probe:standin`，36 个月 × 4 种子）\n")
-        f.write("# 只留四个「月均营收」；基线 124013/153095/152470/112108\n")
+        f.write("# 只留四个「月均营收」；基线 69889/81324/85613/83044\n")
         f.write("# src-sha256 %s\n" % src_digest())
         for ln in keep:
             f.write(ln.strip() + "\n")
@@ -202,6 +202,8 @@ def sim_untouched():
 
 def boot(pg, url):
     pg.goto(url, wait_until="load")
+    # 批 MB50' 起：新档首屏要等玩家第一次点按才拉 Phaser（canvas 随之出现）；探针模拟这次交互信号。
+    pg.evaluate("window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))")
     pg.wait_for_selector("#game canvas", timeout=25000)
     pg.wait_for_timeout(1200)
 

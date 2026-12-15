@@ -79,7 +79,9 @@ def skip(name, reason):
 
 
 def new_page(b, w=1440, h=900, mobile=False):
-    kw = dict(viewport={"width": w, "height": h}, accept_downloads=True)
+    # 批 MB50′ 后 sw.js 会 skipWaiting + clients.claim 抢走页面；被 SW 接管的 fetch 不走
+    # Playwright 的 ctx.route ⇒ mock 200/500 失效（实测 http_404）。这里把 SW 挡掉，路由才生效。
+    kw = dict(viewport={"width": w, "height": h}, accept_downloads=True, service_workers="block")
     if mobile:
         kw.update(is_mobile=True, has_touch=True, device_scale_factor=3)
     ctx = b.new_context(**kw)

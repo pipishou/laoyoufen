@@ -55,7 +55,7 @@ def ok(name, cond, note=""):
 # 四种子基线（MB36′ 合并后主窗复核过的四个数）
 # 四种子基线：**批 MB35c 起换了主子**（种子4 118 831 → 112 108）。与 `mb36_probe.py` 同一条，
 # 两处必须一起改；权威值见 `docs/ACCEPTANCE.md` 当期与账本行。
-SEEDS_BASELINE = [124_013, 153_095, 152_470, 112_108]
+SEEDS_BASELINE = [69_889, 81_324, 85_613, 83_044]  # 批 MB51'（P1150 拆钱包地板）重立；基线权威值见 ACCEPTANCE 当期
 SEED_LINE = re.compile(r"\[替身 \d+\].*月均营收 ¥([\d,]+)")
 TASTE_MONTH = re.compile(r"·\s*味\s*(\d+)")
 TASTE_SEED = re.compile(r"=== 种子 \d+ · 味道 (\d+)")

@@ -1,0 +1,70 @@
+{
+  "run_id": "RUN-20261215-MB51",
+  "numbers": {
+    "items_total": 7,
+    "pass": 7,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 4,
+    "S2": 3,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "7 条 IT 全 pass；S0/S1 无未收敛；拆地板后涨价有代价（碗数 −57.1%、流失率 +12.4pt）；四种子新基线 69 889/81 324/85 613/83 044（旧 124 013/153 095/152 470/112 108，营收近乎腰斩、流失率 29%→73%）；4 条旧断言按分渠道计数改写；tsc 0、vitest 2112 例全绿、build×2 同。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "价格弹性成立：涨价有代价（五档价表：碗数下降、流失率上升）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-02",
+      "title": "消融：把 walletFloor 地板加回去 ⇒ a 必红",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-03",
+      "title": "随机流不错位：arriveOne 固定消耗 4 个 nextFloat，pickDish 对 roll 用法不变",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "lostPrice 路径活：构造态钱包 < 最便宜价 → lostPrice 0→1，reason 含看价牌掉头",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "四种子改写：新旧不同、4/4 种子在第 1 个月就分岔，并给逐月归因",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "4 条旧断言按分渠道计数改写（setup/wait-dominant/takeaway-rush/az-unlocks）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-07",
+      "title": "回归：tsc 0、vitest 全量 2112 例全过、build×2 逐字节同、其余三步基线已改新种子",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

@@ -2968,3 +2968,14 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 新缺口：**P1150–P1154**（副窗1：价格弹性为零 / 坏档导出不是信封 / 备份只看当下 / 须知首屏未量 / 手机看不到上传）· **P1160–P1164**（副窗2）· **P1170–P1173**（WebKit · 副窗3 空转）。
 - 副窗3 11:57–14:15 卡住（WebKit 脚本跑完空两小时没推进）；14:11 回来 → 主窗停手令 → 已清树回 `batch/mb46-guide-assert`（HEAD `e67d5b7c`）。
 - 文档：`docs/批MB48a-坏档提示与反馈入口-2026-12-15.md` / `docs/批MB48b-首屏与回收-2026-12-15.md` / `docs/批MB48c-WebKit全流程-2026-12-15.md`（各补收口节）；ACCEPTANCE 顶部当期行 + §五·九十四；runs/mb48 `run.json` + `summary.json` + `03-验收.md` + `04-JHC.md` + `evidence/`。
+
+
+### 行 256 · 2026-12-15 · MB49′/MB50′/MB51′：外测前必补 + 建议三支同批（反馈入口 + 首屏拆包 + 价格弹性）
+
+- 骨干：老板 m10195「外测前必须补、建议做（体验 / 数据）这两个做好编排推进」→ 编排三批并行：MB49′（副窗1 `batch/mb49-playtest-entry`，`d7d20e90`→merge `3ac6e491`）：手机设置里「上传试玩记录」按钮（≥44px）+ 状态句如实读 `uploadPending()` + 坏档备份列表逐份下载 + 坏档旁注 + 须知指引（P1153 走指引分支）；新 `game/src/ui/playtest.ts`、`game/tools/mb49.test.ts` 17 例、`tools/gate/mb49_probe.py` 13 项（含 `--mutate upload|hint|state`）。
+- MB50′（副窗2 `batch/mb50-firstpaint-split`，`9a770d04`→merge `5667af87`）：`main.ts` 首屏不再静态拉 phaser/world/panels/ledger/beat → 懒加载；弱网 t_action 3867→2185 ms（证据中位 2064）、首屏 JS 571 935→221 204 B（38.6%）；`mb50_probe` 7 项（需 preview+dev）、消融静态版红。
+- MB51′（原派副窗3 卡死 1h25m → 17:40 改派副窗1 `batch/mb51-price-elastic`，`648c4455`→merge `6af28702`）：`sim/customer.ts` `walletFloor` 原样返回 raw（签名保留）、`arriveOne` 随机消耗不变；新 `sim/price-elastic.ts`；五档价表 ¥9→¥15 碗数 −57.1%、流失率 71.0→83.4%。**四种子基线易主**：营收 **69 889 / 81 324 / 85 613 / 83 044**（旧 124 013 / 153 095 / 152 470 / 112 108）、现金 **128 937 / 119 205 / 161 907 / 110 839**；4 条旧断言授權后按分渠道计数改写（只改断言、不改 sim 行为）；mb36/37/38/40/42 五支 `SEEDS_BASELINE` 改新值。
+- 主窗亲跑：tsc 0；vitest **2112 例全过**（491.95 s）；build×2 逐字节同（build id `ee01d8b2ea`、`index-BIYgfISD.js` 579 932 `10616479391F935E`、`index-_JNXSb9X.css` 92 520 `FAF1E12A89422EA2`、字体 67 892 `C23B9ECC…`）；扫批全绿（6 支探针 + 3 门补 `pointerdown`：MB50′ 后首屏等首次点按才拉 Phaser；`mb49_probe` 加 `service_workers="block"`：SW claim 后 ctx.route 不拦）；帧差 30/30 0 px；眼门 `prelaunch-2026-12-15` stamp 215 真红 0；AI 4/4；长跑 9/9；copy/debug/audit/gen 全过。
+- 聚鲸测试：`runs/mb49`（9 IT pass）· `runs/mb50`（8 IT pass）· `runs/mb51`（7 IT pass）三条 `test_gate.py` PASS。
+- 新缺口：**P1174–P1179**（MB49）· **P1180–P1184**（MB50）· **P1185–P1189 预留未用** · **P1190**（mb50.test 依赖本地 dist）· **P1191–P1193**（MB51：waitShare / 单 seed 噪声 / churn 被价牌占）· **P1194**（首屏 canvas 依赖 pointerdown）· **P1195**（SW claim 抢请求，ctx.route 失效）。
+- 副窗3 16:13 派活后 1h25m 无动作 → 17:40 改派 MB51 给副窗1、发停手令；17:53 回执已停手。

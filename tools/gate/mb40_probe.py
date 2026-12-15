@@ -14,7 +14,7 @@
   i_so_far_live        「本月至今」跟着月内累加器走（改 state 再 refresh，屏上数字必须变）
   j_no_pageerror       控制台 0 条 pageerror
   k_discriminative     判别力自证：把 `data-month-calc` 改名 ⇒ g 必须红；还原 ⇒ 绿
-  m_seeds_unchanged    四种子逐位不变（124 013 / 153 095 / 152 470 / 112 108）
+  m_seeds_unchanged    四种子逐位不变（69 889 / 81 324 / 85 613 / 83 044）
 
 用法：
     python -X utf8 tools/gate/mb40_probe.py --url http://localhost:4247/
@@ -68,7 +68,7 @@ def ok(name, cond, note=""):
 
 # 本批起点（`batch/mb40-offbook-history` 从 main a68c8e48 切出）—— 判「sim 没动」的锚
 BASE_COMMIT = "a68c8e48"
-SEEDS_BASELINE = [124_013, 153_095, 152_470, 112_108]
+SEEDS_BASELINE = [69_889, 81_324, 85_613, 83_044]  # 批 MB51'（P1150 拆钱包地板）重立；基线权威值见 ACCEPTANCE 当期
 SEED_LINE = re.compile(r"\[替身 (\d)\].*月均营收 ¥([\d,]+)")
 SRC_LINE = re.compile(r"#\s*src-sha256 ([0-9a-f]{16})")
 
@@ -195,7 +195,7 @@ def run_standin():
     os.makedirs(os.path.dirname(SEED_CACHE), exist_ok=True)
     with io.open(SEED_CACHE, "w", encoding="utf-8", newline="\n") as f:
         f.write("# 批 MB40′ 替身读数（36 个月 × 4 种子）\n")
-        f.write("# 基线 124013/153095/152470/112108；本批不动经济 ⇒ 必须逐位相同\n")
+        f.write("# 基线 69889/81324/85613/83044；本批不动经济 ⇒ 必须逐位相同\n")
         f.write("# src-sha256 %s\n" % src_digest())
         for ln in keep:
             f.write(ln.strip() + "\n")
@@ -222,6 +222,8 @@ def seeds_check(run_now):
 
 def boot(pg, url):
     pg.goto(url, wait_until="load")
+    # 批 MB50' 起：新档首屏要等玩家第一次点按才拉 Phaser（canvas 随之出现）；探针模拟这次交互信号。
+    pg.evaluate("window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))")
     pg.wait_for_selector("#game canvas", timeout=25000)
     pg.wait_for_timeout(1200)
 

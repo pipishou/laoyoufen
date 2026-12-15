@@ -1,0 +1,290 @@
+{
+  "id": "RUN-20261215-MB49",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · MB49′（上线前必补：手机玩家试玩反馈入口）",
+    "profile": "P1",
+    "build": "main@6af28702（树提交 d7d20e90 → merge 3ac6e491）",
+    "scope": "试玩上传入口/状态句/须知指引/坏档备份清单"
+  },
+  "started_at": "2026-12-15T16:00:00+08:00",
+  "fact_sources": [
+    "docs/批MB49-试玩反馈入口-2026-12-15.md",
+    "game/data/evidence/mb49-2026-12-15/mb49-probe.json",
+    "副窗1 回执（MB49′）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "9 条 IT 全有结论；S0/S1 无未收敛才 pass",
+    "sim 零改动、四种子逐位等于 69 889/81 324/85 613/83 044",
+    "tsc 0 且 vitest 全绿"
+  ],
+  "not_doing": [
+    {
+      "item": "坏档备份清理策略",
+      "reason": "本批只做列表与逐份下载；清理策略另批（P1176）"
+    },
+    {
+      "item": "上传成功历史记录",
+      "reason": "本批只显示最近一次回执与当前 pending；历史留 P1178"
+    },
+    {
+      "item": "真机（iOS 实机）手点",
+      "reason": "本机无 iOS 实机；在 mb48c/上线后真机量"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 9,
+    "pass": 9,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 1,
+    "S1": 3,
+    "S2": 5,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "9 条 IT 全 pass；S0/S1 无未收敛；sim 零改动、四种子逐位不变；tsc 0、vitest 2112 例全绿、mb49_probe 13/13（含三处消融红样）、mb48a 12/12。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "设置里「上传试玩记录」按钮 ≥44px（375×667 与 1440×900）且可点",
+      "method": "单测 mb49.test.ts 17 例 + 探针 mb49_probe.py 13 项（dev 4253，带 VITE_API_BASE=/laoyou-api）",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "按钮存在、文字=上传试玩记录、rect ≥44×44、在 prefbody 里",
+      "actual": "375×667：95.7×44 · 1440×900：116×51.6 · 在 prefbody 里=True · 行名含「试玩记录」「上传试玩记录」",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb49-2026-12-15/mb49-probe.json",
+          "replay": "python -X utf8 tools/gate/mb49_probe.py --url http://localhost:4246/"
+        },
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/tools/mb49.test.ts",
+          "replay": "cd game && npx vitest run tools/mb49.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "点上传：mock 200 显示已上传(编号)、mock 500 显示没传上去且 pending 原因",
+      "method": "探针 mb49_probe.py mock 路由（service_workers=block，ctx.route 才拦得住 SW 接管后的 fetch）",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "200 → 试玩记录已上传（编号 mb49probe）；500 → 没传上去（http_500…）· pending=http_500",
+      "actual": "d_upload_success：状态栏「试玩记录已上传（编号 mb49probe）。」saveOk=1；e_upload_failure：「没传上去（http_500（服务器回 500）），之后联网会自动补。」pending=http_500",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb49-2026-12-15/mb49-probe.json",
+          "replay": "python -X utf8 tools/gate/mb49_probe.py --url http://localhost:4246/"
+        },
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/src/ui/playtest.ts",
+          "replay": "cd game && npx vitest run tools/mb49.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "自动上传状态句如实读 uploadPending()/节流（不撒谎）",
+      "method": "探针 b_upload_state_text（三轮）+ 单测 playtestUploadStateText",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "未玩够 10 分钟说「自动上传开着…玩够 10 分钟…」；pending 非空说「上次没传成功：<原因>」",
+      "actual": "online=True pending=None minutes=1 → 「自动上传开着：这一局玩够 10 分钟后开始自动匿名上传，现在才 1 分钟。」；失败后 → 「上次没传成功：http_500（服务器回 500），联网或继续玩之后会自动补传（也可以点上面的按钮马上再试）。」",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb49-2026-12-15/mb49-probe.json",
+          "replay": "python -X utf8 tools/gate/mb49_probe.py --url http://localhost:4246/"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "P1153：375×667 下试玩须知被裁时给指引（走「指引可见」分支）",
+      "method": "探针 c_notice_or_hint（量 rect/被哪层裁/hint 是否可视）+ views 三档量测",
+      "channels": [
+        "C2"
+      ],
+      "expected": "须知四行存在；若被裁则 hint 可见且含「试玩须知」",
+      "actual": "须知 4 行 · 须知可见=False（被裁 prefhelp[622,662]）· 指引可见=True y=390.6 h=112.8 · 文案「试玩须知在下面「操作一览」那一栏的最底下（往下滑）…」",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb49-2026-12-15/mb49-probe.json",
+          "replay": "python -X utf8 tools/gate/mb49_probe.py --url http://localhost:4246/"
+        },
+        {
+          "level": "E1",
+          "kind": "量测 JSON",
+          "ref": "game/data/evidence/mb49-2026-12-15/views-3-measure.json"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "P1151：坏档「导出这份存档」旁注说明它是原件不能导回",
+      "method": "探针 g_badsave_hint + 单测",
+      "channels": [
+        "C2"
+      ],
+      "expected": "旁注在人话里说清不是能导入的档",
+      "actual": "旁注「下载到的是上次存档的原文（不是能「导入存档」的档）；留在手机里发给开发者查问题用。」按钮=['导出这份存档', '知道了']",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb49-2026-12-15/mb49-probe.json",
+          "replay": "python -X utf8 tools/gate/mb49_probe.py --url http://localhost:4246/"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "P1152：设置里列出全部坏档备份并能逐份下载（逐字节等原文）",
+      "method": "探针 f_badsave_list / f2_badsave_download / g2_badsave_export_txt",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "注入 .bad 与 .bad.2 两份 → 列表 2 行、下载逐字节等于原文、按钮 ≥44",
+      "actual": "行数=2 键=['laoyou.save.v4.bad','laoyou.save.v4.bad.2'] · 按钮≥44=True · 两份下载等原文=True · 文件名 laoyoufen-badsave-20261215-205921.txt / …-2.txt",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb49-2026-12-15/mb49-probe.json",
+          "replay": "python -X utf8 tools/gate/mb49_probe.py --url http://localhost:4246/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "消融：注掉上传按钮/指引/状态句源码 → 对应判据必红（改完 finally 还原）",
+      "method": "探针 --mutate upload|hint|state（dev）",
+      "channels": [
+        "C2"
+      ],
+      "expected": "三处消融各至少一条红样",
+      "actual": "mutate-red-upload.txt / mutate-red-hint.txt / mutate-red-state.txt 三份红样在证据目录；还原后 13/13",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "红样文本",
+          "ref": "game/data/evidence/mb49-2026-12-15/mutate-red-upload.txt",
+          "replay": "python -X utf8 tools/gate/mb49_probe.py --url http://localhost:4253/ --mutate upload"
+        },
+        {
+          "level": "E2",
+          "kind": "红样文本",
+          "ref": "game/data/evidence/mb49-2026-12-15/mutate-red-hint.txt"
+        },
+        {
+          "level": "E2",
+          "kind": "红样文本",
+          "ref": "game/data/evidence/mb49-2026-12-15/mutate-red-state.txt"
+        }
+      ],
+      "attribution_evidence": "消融为探针自证：改源码 → 判据红 → 还原绿"
+    },
+    {
+      "id": "IT-08",
+      "title": "本批零改 sim：git diff origin/main -- game/src/sim 为空；四种子逐位 = 69 889 / 81 324 / 85 613 / 83 044",
+      "method": "探针 s_sim_untouched + 四种子",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "sim 零改动；四种子 = 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+      "actual": "s_sim_untouched：git diff origin/main -- game/src/sim = ''；四种子（MB51 后基线）= 69 889 / 81 324 / 85 613 / 83 044；现金 128 937 / 119 205 / 161 907 / 110 839",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb49-2026-12-15/mb49-probe.json",
+          "replay": "python -X utf8 tools/gate/mb49_probe.py --url http://localhost:4246/"
+        },
+        {
+          "level": "E2",
+          "kind": "替身 JSON",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "回归：tsc 0、vitest 全量全绿、mb49_probe 13/13、mb48a_probe 12/12",
+      "method": "主窗亲跑",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "tsc 0；vitest 全绿；mb49 13/13；mb48a 12/12",
+      "actual": "tsc 0；vitest 2112 例全过（含 mb49.test 17 例）；mb49 13/13；mb48a 12/12",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb49-2026-12-15/mb49-probe.json",
+          "replay": "python -X utf8 tools/gate/mb49_probe.py --url http://localhost:4246/"
+        }
+      ]
+    }
+  ]
+}

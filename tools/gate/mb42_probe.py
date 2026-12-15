@@ -10,7 +10,7 @@
   f_sim_untouched          对批起点 `36d189f2` diff `game/src/sim/` = 0 行
   g_static_derived         表必须是**派生**的（`OFF_BOOK_KEYS.map`），不允许退回手写字面量
   z_tree_assert            建树断言（env > cwd git > SKIP，不写死分支名）
-  m_seeds_unchanged        四种子逐位不变（124 013 / 153 095 / 152 470 / 112 108）
+  m_seeds_unchanged        四种子逐位不变（69 889 / 81 324 / 85 613 / 83 044）
 
 用法：
     npx vite --port 4247 --strictPort                      # 另开一个终端
@@ -66,7 +66,7 @@ def ok(name, cond, note=""):
 
 
 BASE_COMMIT = "36d189f2"
-SEEDS_BASELINE = [124_013, 153_095, 152_470, 112_108]
+SEEDS_BASELINE = [69_889, 81_324, 85_613, 83_044]  # 批 MB51'（P1150 拆钱包地板）重立；基线权威值见 ACCEPTANCE 当期
 SEED_LINE = re.compile(r"\[替身\s*(\d)\].*?月均营收\s*¥\s*([\d,]+)")
 
 WANT_KEYS = ["retailRevenue", "packRevenue", "contestPrize", "eventCash", "giftReceived"]
@@ -178,6 +178,8 @@ def standin_numbers(run_now):
 
 def boot(pg, url):
     pg.goto(url, wait_until="load")
+    # 批 MB50' 起：新档首屏要等玩家第一次点按才拉 Phaser（canvas 随之出现）；探针模拟这次交互信号。
+    pg.evaluate("window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))")
     pg.wait_for_selector("#game canvas", timeout=25000)
     pg.wait_for_timeout(1200)
 

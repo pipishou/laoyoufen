@@ -5,7 +5,8 @@
 > **这一份是唯一的「现在算什么算过关」入口。** 以后每跑一次整体验收，只改这一份里的日期、数字与文档链接，不再新开一份 `三维度整体验收-*.md`（解 P415：验收文档越攒越多，谁也说不清哪份是当期）。
 
 ## 一、当期是哪一份
-- **当期最后一批（2026-12-15 14:2x）**：[批MB48a-坏档提示与反馈入口-2026-12-15.md](批MB48a-坏档提示与反馈入口-2026-12-15.md) + [批MB48b-首屏与回收-2026-12-15.md](批MB48b-首屏与回收-2026-12-15.md) + [批MB48c-WebKit全流程-2026-12-15.md](批MB48c-WebKit全流程-2026-12-15.md)（**MB48′ 上线试玩就绪三支**：①坏档不静默覆盖（P1038）：读档失败先备份原文到 `laoyou.save.v4.bad`（不覆盖，第二份落 `.2`）、首屏提示 +「导出这份存档」、正常档零提示；②设置弹窗补「导出试玩记录」+ 四行试玩须知（≥44px）；③字体子集化 694 824 → **67 892 B**、缺字断言（注入「龘」必红）、逐像素 0 差；④本地 server e2e + 线上回收 97 条（32 300 分 / 13 536 碗 / 流失 49.5%）；⑤WebKit 无头走满 30 天（276 s，pageerror 0，消融必红）。全门：tsc 0 · vitest **216 文件 / 2 083 例** · 四种子逐位不变 · build×2 同哈希 · 探针 31 支全绿 · 帧差 30/30 · 眼门真红 0 · AI 4 落点 · 长跑 9/9 · 部署 `index-DFaDckwE.js`（md5 `785dd91a14e532acb3ef7975ecab37a6`，chunks 237）· `site_gate` 29/29 · 线上五文件 SHA256 逐字节同。测试判定 `runs/mb48/run.json` 17 pass / 1 fail（S2 弱网首屏时间未提前）→ 放行 pass）
+- **当期最后一批（2026-12-15 21:35）**：[批MB49-试玩反馈入口-2026-12-15.md](批MB49-试玩反馈入口-2026-12-15.md) + [批MB50-首屏拆包-2026-12-15.md](批MB50-首屏拆包-2026-12-15.md) + [批MB51-价格弹性-2026-12-15.md](批MB51-价格弹性-2026-12-15.md)（**外测前必补 + 建议，三支同批**：①MB49′ 手机玩家在设置里就能点「上传试玩记录」并看到回执/失败原因，坏档备份列表逐份下载、坏档导出旁注「不是能导入存档的档」，试玩须知被裁时给指引；②MB50′ 首屏拆包：phaser/world/panels/ledger/beat 改懒加载，弱网 t_action 3867→2185 ms（证据中位 2064 ms），首屏 JS 571 935→221 204 B（38.6%）；③MB51′ 拆钱包地板让价格弹性成立（¥9→¥15 碗数 −57.1%、流失率 71.0→83.4%），**四种子基线易主**：营收 69 889 / 81 324 / 85 613 / 83 044（旧 124 013 / 153 095 / 152 470 / 112 108），现金 128 937 / 119 205 / 161 907 / 110 839；4 条旧断言按分渠道计数改写。全门：tsc 0 · vitest **2112 例全过** · build×2 同哈希（`index-BIYgfISD.js` 579 932 `1061647939…` · `index-_JNXSb9X.css` 92 520 `FAF1E12A…` · build id `ee01d8b2ea`）· 探针扫批全绿 · 帧差 30/30 · 眼门 `prelaunch-2026-12-15` 真红 0 · AI 4/4 · 长跑 9/9。测试判定 `runs/mb49|mb50|mb51/run.json` 全 pass（9 + 8 + 7 条 IT））
+- **上一批（2026-12-15 14:2x）**：[批MB48a-坏档提示与反馈入口-2026-12-15.md](批MB48a-坏档提示与反馈入口-2026-12-15.md) + [批MB48b-首屏与回收-2026-12-15.md](批MB48b-首屏与回收-2026-12-15.md) + [批MB48c-WebKit全流程-2026-12-15.md](批MB48c-WebKit全流程-2026-12-15.md)（**MB48′ 上线试玩就绪三支**：①坏档不静默覆盖（P1038）：读档失败先备份原文到 `laoyou.save.v4.bad`（不覆盖，第二份落 `.2`）、首屏提示 +「导出这份存档」、正常档零提示；②设置弹窗补「导出试玩记录」+ 四行试玩须知（≥44px）；③字体子集化 694 824 → **67 892 B**、缺字断言（注入「龘」必红）、逐像素 0 差；④本地 server e2e + 线上回收 97 条（32 300 分 / 13 536 碗 / 流失 49.5%）；⑤WebKit 无头走满 30 天（276 s，pageerror 0，消融必红）。全门：tsc 0 · vitest **216 文件 / 2 083 例** · 四种子逐位不变 · build×2 同哈希 · 探针 31 支全绿 · 帧差 30/30 · 眼门真红 0 · AI 4 落点 · 长跑 9/9 · 部署 `index-DFaDckwE.js`（md5 `785dd91a14e532acb3ef7975ecab37a6`，chunks 237）· `site_gate` 29/29 · 线上五文件 SHA256 逐字节同。测试判定 `runs/mb48/run.json` 17 pass / 1 fail（S2 弱网首屏时间未提前）→ 放行 pass）
 - **上一批（2026-12-15 11:05）**：[阿里云凭证长期化-2026-12-15.md](阿里云凭证长期化-2026-12-15.md)（**运维批（玩法零改动）**：OAuth 刷新令牌 30 天过期断了部署 ⇒ 按官方文档换成 **RamRoleArn**：RAM 用户 `ai-deploy`（无控制台登录）+ 自定义策略 `ai-deploy-ecs`（只 Allow 6 个 ECS 动作）+ 角色 `ai-deploy-role` + `AliyunSTSAssumeRoleAccess`，主 profile `laoyou` 改为 RamRoleArn（CLI 自动换 STS，不再有 30 天过期）；实测 `sts GetCallerIdentity` = `assumed-role/ai-deploy-role/ai-deploy`、`ecs DescribeInstances` 命中 `i-7xvhaqyhhht7o1nhag7w`；**MB46′ 部署补完**：md5 `b1199c705add4279225be1a2712781e0`、441 块、`site_gate` 28/28、线上五文件 SHA256 与本地 dist 逐字节相同；`game/src/**` 零改动；新缺口 P1148（AK 轮换提醒）P1149（部署脚本缺凭证预检））
 - **上一批（2026-12-15 07:05）**：[引导卡结案MB46′-2026-12-14.md](引导卡结案MB46′-2026-12-14.md)（**MB46′：引导卡「挡按钮」不是回归，是断言前提过时**。1440×900 实测卡 `351.57×209.73 @417.6,72.6`，与三颗 `.fzbtn` 交叠 `[0,0,0] px²`、命中链 6 层直落 BUTTON、卡中心命中 `DIV.gbody`；`mb23b c_guide_is_the_old_blocker` 改按语义判（卡可见 ⇒ 交叠 0 且三颗自身命中，按掉后仍自身），`a_landscape_vertical` 改「竖屏块不得出现 flex-wrap: wrap」，`p1075` 新增 `b5` 口径（原中心不得命中控件、不得仍在 .guide；576×432 落 `SPAN.chip.flow` 判正常），新 `mb46_probe` 11 项 + `mb46.test.ts` 5 例（互斥守卫 + 判别力自证）；`game/src/**` 零改动。门：tsc 0 · vitest 213 文件 2065 例 · 探针 29 支 422 项全绿 · 帧差 30/30 · 长跑 9/9 · 四种子逐位不变）
 - **上一批（2026-12-15 02:20）**：[探针证据面MB47′-2026-12-14.md](探针证据面MB47′-2026-12-14.md)（**MB47′ 探针不再把「服务的是构建产物」写成绿**：新 `tools/gate/dev_guard.py` 在 preview 上显式 **SKIP**、在 dev 上真判；判据数从「数 `ok(`」改为读 checks 键；替身四行读数从 PowerShell 吐的 UTF-16 txt 换成替身自己写的 UTF-8 `game/data/standin-latest.json`（公式数 / 味道最高 tasteMax 都在）；主窗收口自修三处：`probe_scope.seed_fresh()`（「commit 是 HEAD 或 commit 之后 `game/src/sim` 零改动」，原来 `commit == HEAD` 一提交就永远不自洽）、在 main 上重出替身 JSON（四种子逐位不变）、`mb40` 缓存按新 sim 指纹现跑刷新；全门：tsc 0 · **212 文件 2 060 例** · build×2 逐字节相同（`index-CqdQQDTn.js` 1 876 453 `8C6D19C0…` / `index-html` `11B89B0A…` / `sw.js` `E1418872…`）· 四种子逐位不变 124 013 / 153 095 / 152 470 / 112 108（现金 605 758 / 477 551 / 561 822 / 454 827）· 探针 26 支 387 项全绿 + dev 两支真判 · 帧差 30/30 · 眼门 stamp 213 真红 0 · AI 4/4 · 长跑 9/9（第 37 天 · fps min 60.0）· 新缺口 P1141–P1144；部署仍卡阿里云 OAuth 过期）
@@ -2546,3 +2547,50 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 
 - `deploy\deploy-cli.ps1 -SkipBuild`：tar **0.68 MB** · md5 **`785dd91a14e532acb3ef7975ecab37a6`** · **237 块** · `service: active` · nginx ok + reloaded · 外网 8 项 ok · `线上产物版本 `assets/index-DFaDckwE.js`（与本地 dist 一致）`。
 - `site_gate` **29/29 true**；线上五文件 SHA256 与本地 `game/dist` 逐字节相同（见 `runs/mb48/evidence/it18-online-sha.txt`）。
+
+
+---
+
+## 五·九十五、MB49′/MB50′/MB51′ 收口：外测前必补 + 建议（三支同批，2026-12-15）
+
+### 九十五·一 合并在哪
+
+- MB49′（副窗1 / fork51 / `batch/mb49-playtest-entry`）树提交 `d7d20e90` → merge **`3ac6e491`**。
+- MB50′（副窗2 / fork52 / `batch/mb50-firstpaint-split`）树提交 `9a770d04` → merge **`5667af87`**。
+- MB51′（原派副窗3 卡死 → 17:40 改派副窗1 / fork51 / `batch/mb51-price-elastic`）树提交 `648c4455` → merge **`6af28702`**（main HEAD）。
+
+### 九十五·二 主窗亲跑读数（main，2026-12-15 19:50–21:2x）
+
+| 门 | 读数 |
+|---|---|
+| tsc | **0** |
+| vitest（`--no-file-parallelism`） | **2112 例全过**（491.95 s） |
+| build×2 | 逐字节相同：`index-BIYgfISD.js` 579 932 `10616479391F935E` · `index-_JNXSb9X.css` 92 520 `FAF1E12A89422EA2` · 字体 67 892 `C23B9ECC8F9138AA` · `index.html` 2 316 `2C3CC4286491CD7C` · `sw.js` 4 477 `B0F4A10D44D2CF63` · build id `ee01d8b2ea` |
+| 四种子（MB51′ 重立） | 营收 **69 889 / 81 324 / 85 613 / 83 044**（旧 124 013 / 153 095 / 152 470 / 112 108）；现金 **128 937 / 119 205 / 161 907 / 110 839**；日均碗 120.2 / 147.9 / 152.4 / 147.0；总流失率 73 / 66 / 65 / 66% |
+| 新探针 | `mb49` 13/13（含三处消融红样）· `mb50` 7/7（含消融红）· `mb51` 6/6 · `mb48a` 12/12 · `mb48b` 10/10 |
+| 老探针修补 | MB50′ 后首屏等 `pointerdown` 才拉 Phaser ⇒ 6 支探针 + 3 门补 `PointerEvent('pointerdown')`；`mb49_probe` 加 `service_workers="block"`（SW claim 后 ctx.route 不拦请求） |
+| 帧差 | **30/30 · 0 px**（未重存基准） |
+| 眼门 | `--slug prelaunch-2026-12-15`：5 视口 ok（602/500/518/1156/1310 色）· stamp 215 · 噪声 10 · 真红 0 |
+| AI 落点 | 4 个 `"ok": true` → 之后 rebuild 哈希不变（`ee01d8b2ea`） |
+| 长跑 | **9/9**（`playthrough_gate.py --minutes 5`，4246 清掉重复监听 pid 28040 后） |
+| 小门 | copy_gate ok · debug_exit_gate 4 条 ok · audit_counts 全过（槽格 96=96 / 设备 4=4 / 招牌 3=3）· audit_pixel ok（sechd 64 / icon( 60 / data-act 52）· `gen:server` 2 例过 |
+
+### 九十五·三 聚鲸测试判定（`runs/mb49|mb50|mb51/run.json`）
+
+- **mb49**：9 条 IT 全 pass（S0 1 / S1 3 / S2 5）→ 放行 pass；`test_gate.py` PASS。
+- **mb50**：8 条 IT 全 pass（S0 1 / S1 5 / S2 2）→ 放行 pass；`test_gate.py` PASS。
+- **mb51**：7 条 IT 全 pass（S1 4 / S2 3）→ 放行 pass；`test_gate.py` PASS。
+
+### 九十五·四 新缺口定号（P1174–P1195）
+
+- **P1174–P1179**（MB49′，副窗1 记）：阈值常量双写 · gc/settings 探针写死 7 行 · 坏档备份无清理 · force 仍受 10 分钟门槛 · 上传成功无历史 · 375 下按钮与状态句不同屏。
+- **P1180–P1184**（MB50′，副窗2 记）：mb25 源码字面引脚卡拆包 · 第一点页签才拉 panels 无 loading · SW 校验未进自动探针 · setup chunk 失败无提示 · `--ablate` 依赖 HEAD。
+- **P1185–P1189**：本批未被使用（预留未占，勿复用）。
+- **P1190**（主窗记）：`game/tools/mb50.test.ts` 第 6 条依赖本地 `dist/`，合并后 dist 是旧包 ⇒ 全量 vitest 先红一次，build 后 6/6（顺序脆）。
+- **P1191–P1193**（MB51′，副窗1 记）：wait-dominant 段 0 queue≈wait 成常态 · az-unlocks 单 seed 噪声大（端走类断言统一 5 seed 均值）· takeaway 总 churn 被价牌流失占大头（建议报告分渠道展示）。
+- **P1194**（主窗记）：MB50′ 拆包后首屏要等首次 `pointerdown` 才拉 Phaser/建 canvas ⇒ 老探针/门的「首屏即有 canvas」原假设过时，6 支探针 + 3 门补事件。
+- **P1195**（主窗记）：拆包后 SW `skipWaiting + clients.claim` 抢走页面，被 SW 接管的 fetch 不走 Playwright `ctx.route` ⇒ mb49_probe mock 200/500 失效，需 `service_workers="block"`。
+
+### 九十五·五 部署
+
+- 见下节回填（`deploy\deploy-cli.ps1 -SkipBuild` → `site_gate` → 线上五文件 SHA256 与 `game/dist` 逐字节比）。

@@ -590,6 +590,8 @@ def main() -> int:
         page.on("response", lambda r: bad_http.append(f"{r.status} {r.url}") if r.status >= 400 else None)
         page.add_init_script(INIT)
         page.goto(args.url, wait_until="load", timeout=30000)
+        # 批 MB50′ 起：新档首屏要等玩家第一次点按才拉 Phaser（canvas 随之出现）；这里模拟这次交互信号。
+        page.evaluate("window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))")
         page.wait_for_selector("#game canvas", timeout=15000)
         page.wait_for_timeout(1200)
 

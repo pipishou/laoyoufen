@@ -1,0 +1,76 @@
+{
+  "run_id": "RUN-20261215-MB50",
+  "numbers": {
+    "items_total": 8,
+    "pass": 8,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 1,
+    "S1": 5,
+    "S2": 2,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "8 条 IT 全 pass；S0/S1 无未收敛；t_action 3867→2185 ms、首屏 JS 571 935→219 528 B（38.4%）、四种子逐位不变、帧差 30/30。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "弱网（150ms / 1.6Mbps）首屏 t_action ≤ 3000 ms",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-02",
+      "title": "首屏 JS 传输字节 ≤ 改前 60%（≤343 161 B）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-03",
+      "title": "第一屏网络请求里出现懒加载 chunk（拆包真生效）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "按需点开账本/配方两屏都正常，开面板前不拉 panels",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-05",
+      "title": "消融：改回静态 import 重新 build ⇒ a/b 必红",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "行为与数值不变：四种子逐位不变、帧差 30/30 0 px、pageerror 0",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-07",
+      "title": "SW 不挡新 chunk（dev 与 preview 各一遍）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "回归：tsc 0、vitest 全量全绿、老探针复跑（MB50 后首屏交互一次才拉 Phaser）",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

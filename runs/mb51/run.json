@@ -1,0 +1,225 @@
+{
+  "id": "RUN-20261215-MB51",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · MB51′（价格弹性：拆钱包地板）",
+    "profile": "P1",
+    "build": "main@6af28702（树提交 648c4455 → merge 6af28702）",
+    "scope": "拆 walletFloor 地板 / 价格弹性 / 四种子重立"
+  },
+  "started_at": "2026-12-15T16:00:00+08:00",
+  "fact_sources": [
+    "docs/批MB51-价格弹性-2026-12-15.md",
+    "game/data/evidence/mb51-2026-12-15/mb51-probe.json",
+    "副窗1 回执（MB51′ 四断言改后复跑）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "7 条 IT 全有结论；S0/S1 无未收敛才 pass",
+    "新四种子与逐月归因落证据；基线写死处改毕",
+    "tsc 0 且 vitest 全绿"
+  ],
+  "not_doing": [
+    {
+      "item": "更温和的弹性档（价格系数/系数梯度）",
+      "reason": "本批按老板指令走拆地板 A 案；营收腰斩与流失率 73% 的取舍由老板拍板"
+    },
+    {
+      "item": "真实玩家 A/B 验证",
+      "reason": "上线后回收数据再看；本批只有替身与五档价表"
+    },
+    {
+      "item": "月报/报告分渠道展示流失",
+      "reason": "记 P1193，界面改动另批"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 7,
+    "pass": 7,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 4,
+    "S2": 3,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "7 条 IT 全 pass；S0/S1 无未收敛；拆地板后涨价有代价（碗数 −57.1%、流失率 +12.4pt）；四种子新基线 69 889/81 324/85 613/83 044（旧 124 013/153 095/152 470/112 108，营收近乎腰斩、流失率 29%→73%）；4 条旧断言按分渠道计数改写；tsc 0、vitest 2112 例全绿、build×2 同。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "价格弹性成立：涨价有代价（五档价表：碗数下降、流失率上升）",
+      "method": "探针 mb51_probe.py a_price_elasticity + price-table.json",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "¥9→¥15 碗数下降 ≥5%、流失率上升 ≥2pt、¥9 的 lostPrice>0",
+      "actual": "¥9→¥15：碗数 2116→908（−57.1%）· 流失率 71.0→83.4%（+12.4pt）· ¥9 lostPrice=1684；五档价表 ¥9/10/11/12/15 月营收 24 351/26 135/27 273/27 510/17 306",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb51-2026-12-15/mb51-probe.json",
+          "replay": "python -X utf8 tools/gate/mb51_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "价表",
+          "ref": "game/data/evidence/mb51-2026-12-15/price-table.json"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "消融：把 walletFloor 地板加回去 ⇒ a 必红",
+      "method": "探针 b_mutate_red（只改源码重跑，finally 还原）",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "a 判据红、¥9 的 lostPrice=0、源码还原=True",
+      "actual": "消融后 ¥9→¥15 碗数 2228→2131（4.4% 下降）· 流失率 65.9→52.2（−13.7pt）· ¥9 的 lostPrice=0 · 源码还原=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "test",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "红样文本",
+          "ref": "game/data/evidence/mb51-2026-12-15/b-mutate-red.txt",
+          "replay": "python -X utf8 tools/gate/mb51_probe.py --only mutate"
+        }
+      ],
+      "attribution_evidence": "消融为探针自证：改源码→红→还原"
+    },
+    {
+      "id": "IT-03",
+      "title": "随机流不错位：arriveOne 固定消耗 4 个 nextFloat，pickDish 对 roll 用法不变",
+      "method": "单测 c_rng_stream（mb51.test.ts 6 例）",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "用例 passed",
+      "actual": "c_rng_stream 用例 passed（每个来客固定抽 3 个 random，看价牌走的一文不少）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/tools/mb51.test.ts",
+          "replay": "cd game && npx vitest run tools/mb51.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "lostPrice 路径活：构造态钱包 < 最便宜价 → lostPrice 0→1，reason 含看价牌掉头",
+      "method": "单测 d_lost_price_alive 2 条",
+      "channels": [
+        "C2"
+      ],
+      "expected": "两条 passed",
+      "actual": "d_lost_price_alive 2 条 passed：最便宜 ¥9 时 ¥9 流失 0、¥12 流失 >0；构造态（钱包 < ¥100）lostPrice 0→1",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/tools/mb51.test.ts",
+          "replay": "cd game && npx vitest run tools/mb51.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "四种子改写：新旧不同、4/4 种子在第 1 个月就分岔，并给逐月归因",
+      "method": "probe:standin（36 月 × 4 种子）+ month-attribution.json",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "新营收录 [69889,81324,85613,83044]、新现金 [128937,119205,161907,110839]；点名第一步分岔",
+      "actual": "新营收 69 889/81 324/85 613/83 044（旧 124 013/153 095/152 470/112 108）；现金 128 937/119 205/161 907/110 839；日均碗 120.2/147.9/152.4/147.0；总流失率 73/66/65/66%；4 种子均在第 1 月分岔、36/36 月全不同；第一步分岔 = 第一个「钱包 raw < 最便宜款」的客人走 lostPrice",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身 JSON",
+          "ref": "game/data/evidence/mb51-2026-12-15/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        },
+        {
+          "level": "E2",
+          "kind": "归因",
+          "ref": "game/data/evidence/mb51-2026-12-15/month-attribution.json"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "4 条旧断言按分渠道计数改写（setup/wait-dominant/takeaway-rush/az-unlocks）",
+      "method": "单测定向复跑 30 例 + 全量 vitest",
+      "channels": [
+        "C2"
+      ],
+      "expected": "30 例全过；断言口径改分渠道但不减弱",
+      "actual": "4 文件定向复跑 30 例全过（13.85s）；setup lostQueue+lostWait=0；wait-dominant §3 12 天 waitShare 1.00 vs 0.52；takeaway qChurn<0.06；az-unlocks 5 seeds 均值 166.0→157.9/served 71.7→81.2",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "spec",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/src/sim/setup.test.ts",
+          "replay": "cd game && npx vitest run src/sim/setup.test.ts src/sim/wait-dominant.test.ts src/sim/takeaway-rush.test.ts src/sim/az-unlocks.test.ts"
+        }
+      ],
+      "attribution_evidence": "旧断言按总 lost 量写，拆地板后 lostPrice 成为主流失支 ⇒ 口径过期；改为分渠道计数（测试口径问题，非 sim 失效）"
+    },
+    {
+      "id": "IT-07",
+      "title": "回归：tsc 0、vitest 全量 2112 例全过、build×2 逐字节同、其余三步基线已改新种子",
+      "method": "主窗亲跑",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "tsc 0；vitest 全绿；build×2 相同；mb36/37/38/40/42 的 SEEDS_BASELINE 已换新值",
+      "actual": "tsc 0；vitest 2112 例全过（491.95 s）；build id ee01d8b2ea 两次相同；五支探针 SEEDS_BASELINE=[69_889,81_324,85_613,83_044]",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb51-2026-12-15/mb51-probe.json",
+          "replay": "python -X utf8 tools/gate/mb51_probe.py"
+        }
+      ]
+    }
+  ]
+}
