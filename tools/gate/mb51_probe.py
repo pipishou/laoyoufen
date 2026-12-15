@@ -38,6 +38,7 @@ EVID = os.path.join(GAME, "data", "evidence", "mb51-2026-12-15")
 sys.path.insert(0, HERE)
 import probe_watchdog  # noqa: E402
 import probe_tree as _T  # noqa: E402
+import probe_scope as _S  # noqa: E402  批 MB51′ 收口：seed_fresh（收口提交后 HEAD 变，commit==HEAD 必假）
 
 BASE_COMMIT = "3ac6e491"          # 本批分支点（MB51′ 任务书写的起点）
 CUSTOMER = os.path.join(GAME, "src", "sim", "customer.ts")
@@ -226,12 +227,12 @@ def main():
         seeds = sd.get("seeds") or []
         revs = [s.get("avgRevenue") for s in seeds]
         cash = [s.get("cash") for s in seeds]
-        fresh = (sd.get("commit") == head_short())
+        fresh, why_f = _S.seed_fresh(sd.get("commit") or "")
         changed = (revs != OLD_SEEDS_REVENUE) or (cash != OLD_SEEDS_CASH)
         full = len(seeds) == 4 and all(s.get("months") == 36 for s in seeds)
         ok("e_seeds_changed", fresh and changed and full,
-           "commit=%s/%s 新鲜=%s · 四种子变了=%s · 36个月=%s · 新营收 %r（旧 %r）· 新现金 %r"
-           % (sd.get("commit"), head_short(), fresh, changed, full, revs, OLD_SEEDS_REVENUE, cash))
+           "commit=%s/%s 新鲜=%s（%s）· 四种子变了=%s · 36个月=%s · 新营收 %r（旧 %r）· 新现金 %r"
+           % (sd.get("commit"), head_short(), fresh, why_f, changed, full, revs, OLD_SEEDS_REVENUE, cash))
     except Exception as e:
         ok("e_seeds_changed", False, "读 %s 失败：%s" % (STANDIN_JSON, e))
 
