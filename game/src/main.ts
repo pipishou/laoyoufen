@@ -14,6 +14,7 @@ import { enterTourney as enterTourneyImpl, tourneyGate } from "./sim/tourneys";
 import { startBgm } from "./audio/bgm";
 import { isMuted, toggleMuted, unlockAudio } from "./audio/engine";
 import { applyPrefs, loadPrefs } from "./ui/prefs";
+import { listBadSaveBackups } from "./ui/playtest";
 import { playSfx } from "./audio/sfx";
 import { EVENTS_BY_ID } from "./data/events";
 import { createGameConfig } from "./render/world";
@@ -311,6 +312,30 @@ const hud = mountHud(hudRoot, {
       return { ok: false, message: "试玩记录没导出来（浏览器没给下载），再点一次试试。" };
     }
   },
+  // 设置里「上传试玩记录」（批 MB49′，解 P1154）：手机上按不出 Shift+U，这里是那颗键的替代。
+  // `force=true` 只跳过 120 秒时间闸与 15 分钟进度闸；`sim/telemetry.ts:516` 的 10 分钟门槛照样生效
+  // （玩不够 10 分钟会得 skipped:"too_short"，界面照实说「没玩够 10 分钟」）。
+  // 成功/失败怎么念归 `ui/playtest.ts`（含原因与「之后会自动补」）。
+  onPlaytestUpload: () => uploadPlaytest(true),
+  // 「上传试玩记录」下面那句状态实况要的三个事实：现问 telemetry，界面不缓存、不推算。
+  getPlaytestUploadState: () => ({ enabled: uploadEnabled(), pending: uploadPending(), minutes: summarize().minutes }),
+  // 坏档备份清单（批 MB49′，解 P1152）：只读、只列实际存在的键；本批不做清理。
+  getBadSaveBackups: () => listBadSaveBackups(localStorage),
+  onBadSaveDownload: (key) => {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return { ok: false, message: "这份备份已经不在了（可能被浏览器清过缓存）。" };
+    // 同一秒里连点几份也别撞名：`.2` 那种序号带进文件名（浏览器否则会自己加「(1)」）。
+    const suffix = /\.(\d+)$/.exec(key)?.[1] ?? "";
+    const base = badSaveFileName(new Date());
+    const name = suffix ? base.replace(/\.txt$/, `-${suffix}.txt`) : base;
+    try {
+      downloadTextFile(name, raw);
+    } catch {
+      return { ok: false, message: "这份备份没导出来（浏览器没给下载），再点一次试试。" };
+    }
+    playSfx("ui");
+    return { ok: true, message: `已导出坏档备份：${name}。`, name };
+  },
   onEventChoice: (index) => {
     const pending = state.events.pending;
     const def = pending ? EVENTS_BY_ID.get(pending.id) : undefined;
@@ -351,7 +376,7 @@ const hud = mountHud(hudRoot, {
         return;
       }
       playSfx("ui");
-      hud.showToast(`坏档原件已导出：${name}`, "like");
+      hud.showToast(`坏档原件已导出：${name}（是原件，不能导回游戏）`, "like");
     });
   }
 }

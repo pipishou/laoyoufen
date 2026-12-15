@@ -3909,3 +3909,25 @@ html[data-stage="portrait"] #right .frenzy .fzacts {
   flex: 0 0 auto;
   white-space: nowrap;
 }
+/* 批 MB49′（解 P1154 / P1152）：上传按钮、坏档下载按钮同样不折行；
+   上传行下面那句「状态实况」是常驻信息，不再缩成 --t-3 那种脚注。 */
+.prefmodal .prefval[data-playtest-upload],
+.prefmodal .prefval[data-badsave-download] {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.prefmodal [data-upload-state] {
+  margin-top: 2px;
+  font-size: var(--t-0);
+  color: var(--wood);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+/* 批 MB49′（解 P1151）：坏档首屏提示里「这是原件、不能导回游戏」那一行。 */
+.badhint {
+  margin-top: 8px;
+  font-size: var(--t-0);
+  color: var(--wood);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
