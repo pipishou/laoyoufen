@@ -1,0 +1,18 @@
+{
+ "checks": {
+  "f_tree": true,
+  "a_price_elasticity": true,
+  "c_rng_stream": true,
+  "d_lost_price_alive": true,
+  "b_mutate_red": true,
+  "e_seeds_changed": true
+ },
+ "detail": {
+  "f_tree": "对上 · 期望来源 git · 期望 batch/mb51-price-elastic · 实到 batch/mb51-price-elastic/3ac6e491 · 起点 3ac6e491 之后 0 提交",
+  "a_price_elasticity": "¥9→¥15 碗数 2116→908（57.1% 下降）· 流失率 71.0→83.4（+12.4pt）· ¥9 的 lostPrice=1684 · vitest exit=0",
+  "c_rng_stream": "用例 [('c_rng_stream：每个来客固定抽 3 个 random，看价牌走的一文不少（每分钟 1 个来客骰）', 'passed')]",
+  "d_lost_price_alive": "用例 2 条 [('d_lost_price_alive：最便宜款 ¥9 时（售价顶住的构造态）¥9 流失 0、¥12 流失 >0', 'passed'), ('d_lost_price_alive：构造态（钱包 < 最便宜价 ¥100）下 lostPrice 从 0 → 1，且 lastLostReason 是真话', 'passed')]",
+  "b_mutate_red": "消融后 a 判据=红 · ¥9→¥15 碗数 2228→2131（4.4% 下降）· 流失率 65.9→52.2（-13.7pt）· ¥9 的 lostPrice=0 · vitest exit=0 · 源码还原=True",
+  "e_seeds_changed": "commit=3ac6e491/3ac6e491 新鲜=True · 四种子变了=True · 36个月=True · 新营收 [69889, 81324, 85613, 83044]（旧 [124013, 153095, 152470, 112108]）· 新现金 [128937, 119205, 161907, 110839]"
+ }
+}

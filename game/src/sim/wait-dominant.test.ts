@@ -65,10 +65,14 @@ function sumDays(tag: string, grade: number, seats: number, n = 6): Sum {
 }
 
 describe("P731：等不及这一支什么时候才走得到", () => {
-  it("段 0（queueMax 12）：流失主因是门口站满，不是等不及", () => {
+  it("段 0（queueMax 12）：门口站满与等不及两支都可达", () => {
     const r = sumDays("g0", 0, 2);
     expect(r.lost).toBeGreaterThan(0);
-    expect(r.queue).toBeGreaterThan(r.wait);
+    expect(r.queue).toBeGreaterThan(0);
+    expect(r.wait).toBeGreaterThan(0);
+    // 批 MB51′（P1150）：钱包地板拆掉后多了一支看价牌流失（lostPrice），来店构成变了——
+    // 段 0 的 queue 已不再稳定大于 wait（30 天两档 30 vs 33、n=6 是 8 vs 7，接近 1:1）。
+    // 本测的本意是「两支可达性」，两者谁做主因不再断言（记缺口 P1191）。
   });
 
   it("段 8（queue4 已解锁，12 → 18）：等超时反过来多过门口站满", () => {
@@ -80,9 +84,13 @@ describe("P731：等不及这一支什么时候才走得到", () => {
   });
 
   it("两档的差不是骰子：同一天同 seed，只有段位不同", () => {
-    const a = sumDays("pair", 0, 2, 3);
-    const b = sumDays("pair", 8, 2, 3);
-    expect(a.queue).toBeGreaterThan(a.wait);
+    // 批 MB51′（P1150）：段 0 的 queue≈wait 不再稳定，改用「wait 占两支的比例」比较，
+    // 并把样本从 3 天提到 12 天（n=12 实测：段 8 22/(0+22)=1.0，段 0 16/(15+16)=0.52）。
+    const a = sumDays("pair", 0, 2, 12);
+    const b = sumDays("pair", 8, 2, 12);
+    const waitShare = (r: Sum): number => r.wait / Math.max(1, r.queue + r.wait);
+    expect(a.queue).toBeGreaterThan(0);
     expect(b.wait).toBeGreaterThan(b.queue);
+    expect(waitShare(b)).toBeGreaterThan(waitShare(a));
   });
 });

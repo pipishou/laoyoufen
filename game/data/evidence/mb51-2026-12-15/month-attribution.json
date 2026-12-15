@@ -1,0 +1,514 @@
+{
+ "oldSrc": "runs\\mb35c2\\03-standin-raw.txt",
+ "newSrc": "game\\.tmp_mb51_standin.log",
+ "seeds": [
+  {
+   "seed": 1,
+   "oldSummary": {
+    "months": 36,
+    "avgRevenue": 124013,
+    "avgWages": 4586,
+    "bowlsPerDay": 227.9,
+    "lostRatePct": 29
+   },
+   "newSummary": {
+    "months": 36,
+    "avgRevenue": 69889,
+    "avgWages": 4757,
+    "bowlsPerDay": 120.2,
+    "lostRatePct": 73
+   },
+   "oldMonths": 36,
+   "newMonths": 36,
+   "firstDiff": {
+    "month": 1,
+    "old": {
+     "cash": 28934,
+     "revenue": 21877,
+     "customers": 2258,
+     "lostRate": 66,
+     "price": 9
+    },
+    "new": {
+     "cash": 28273,
+     "revenue": 20917,
+     "customers": 2136,
+     "lostRate": 72,
+     "price": 10
+    },
+    "diff": {
+     "cash": [
+      28934,
+      28273
+     ],
+     "revenue": [
+      21877,
+      20917
+     ],
+     "customers": [
+      2258,
+      2136
+     ],
+     "lostRate": [
+      66,
+      72
+     ],
+     "price": [
+      9,
+      10
+     ]
+    }
+   },
+   "diffMonthCount": 36,
+   "first3DiffMonths": [
+    {
+     "month": 1,
+     "diff": {
+      "cash": [
+       28934,
+       28273
+      ],
+      "revenue": [
+       21877,
+       20917
+      ],
+      "customers": [
+       2258,
+       2136
+      ],
+      "lostRate": [
+       66,
+       72
+      ],
+      "price": [
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "month": 2,
+     "diff": {
+      "cash": [
+       10044,
+       13325
+      ],
+      "revenue": [
+       41084,
+       45901
+      ],
+      "customers": [
+       3455,
+       3513
+      ],
+      "lostRate": [
+       64,
+       67
+      ],
+      "price": [
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "month": 3,
+     "diff": {
+      "cash": [
+       14643,
+       16770
+      ],
+      "revenue": [
+       45118,
+       50081
+      ],
+      "customers": [
+       3566,
+       3643
+      ],
+      "lostRate": [
+       56,
+       69
+      ],
+      "price": [
+       10,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "oldSummary": {
+    "months": 36,
+    "avgRevenue": 153095,
+    "avgWages": 6402,
+    "bowlsPerDay": 278.5,
+    "lostRatePct": 27
+   },
+   "newSummary": {
+    "months": 36,
+    "avgRevenue": 81324,
+    "avgWages": 5589,
+    "bowlsPerDay": 147.9,
+    "lostRatePct": 66
+   },
+   "oldMonths": 36,
+   "newMonths": 36,
+   "firstDiff": {
+    "month": 1,
+    "old": {
+     "cash": 28709,
+     "revenue": 21627,
+     "customers": 2246,
+     "lostRate": 67,
+     "price": 9
+    },
+    "new": {
+     "cash": 28155,
+     "revenue": 20958,
+     "customers": 2135,
+     "lostRate": 73,
+     "price": 9
+    },
+    "diff": {
+     "cash": [
+      28709,
+      28155
+     ],
+     "revenue": [
+      21627,
+      20958
+     ],
+     "customers": [
+      2246,
+      2135
+     ],
+     "lostRate": [
+      67,
+      73
+     ]
+    }
+   },
+   "diffMonthCount": 36,
+   "first3DiffMonths": [
+    {
+     "month": 1,
+     "diff": {
+      "cash": [
+       28709,
+       28155
+      ],
+      "revenue": [
+       21627,
+       20958
+      ],
+      "customers": [
+       2246,
+       2135
+      ],
+      "lostRate": [
+       67,
+       73
+      ]
+     }
+    },
+    {
+     "month": 2,
+     "diff": {
+      "cash": [
+       9391,
+       9362
+      ],
+      "revenue": [
+       41119,
+       41547
+      ],
+      "customers": [
+       3460,
+       3431
+      ],
+      "lostRate": [
+       63,
+       65
+      ]
+     }
+    },
+    {
+     "month": 3,
+     "diff": {
+      "cash": [
+       13824,
+       13771
+      ],
+      "revenue": [
+       45098,
+       48821
+      ],
+      "customers": [
+       3578,
+       3788
+      ],
+      "lostRate": [
+       56,
+       64
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "oldSummary": {
+    "months": 36,
+    "avgRevenue": 152470,
+    "avgWages": 5481,
+    "bowlsPerDay": 268.8,
+    "lostRatePct": 28
+   },
+   "newSummary": {
+    "months": 36,
+    "avgRevenue": 85613,
+    "avgWages": 5589,
+    "bowlsPerDay": 152.4,
+    "lostRatePct": 65
+   },
+   "oldMonths": 36,
+   "newMonths": 36,
+   "firstDiff": {
+    "month": 1,
+    "old": {
+     "cash": 28626,
+     "revenue": 21605,
+     "customers": 2238,
+     "lostRate": 67,
+     "price": 9
+    },
+    "new": {
+     "cash": 28652,
+     "revenue": 21011,
+     "customers": 2131,
+     "lostRate": 73,
+     "price": 9
+    },
+    "diff": {
+     "cash": [
+      28626,
+      28652
+     ],
+     "revenue": [
+      21605,
+      21011
+     ],
+     "customers": [
+      2238,
+      2131
+     ],
+     "lostRate": [
+      67,
+      73
+     ]
+    }
+   },
+   "diffMonthCount": 36,
+   "first3DiffMonths": [
+    {
+     "month": 1,
+     "diff": {
+      "cash": [
+       28626,
+       28652
+      ],
+      "revenue": [
+       21605,
+       21011
+      ],
+      "customers": [
+       2238,
+       2131
+      ],
+      "lostRate": [
+       67,
+       73
+      ]
+     }
+    },
+    {
+     "month": 2,
+     "diff": {
+      "cash": [
+       9476,
+       9950
+      ],
+      "revenue": [
+       41129,
+       41081
+      ],
+      "customers": [
+       3457,
+       3403
+      ],
+      "lostRate": [
+       63,
+       65
+      ]
+     }
+    },
+    {
+     "month": 3,
+     "diff": {
+      "cash": [
+       14348,
+       14802
+      ],
+      "revenue": [
+       45439,
+       49823
+      ],
+      "customers": [
+       3584,
+       3829
+      ],
+      "lostRate": [
+       56,
+       64
+      ],
+      "price": [
+       9,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "oldSummary": {
+    "months": 36,
+    "avgRevenue": 112108,
+    "avgWages": 8036,
+    "bowlsPerDay": 226.4,
+    "lostRatePct": 32
+   },
+   "newSummary": {
+    "months": 36,
+    "avgRevenue": 83044,
+    "avgWages": 5584,
+    "bowlsPerDay": 147.0,
+    "lostRatePct": 66
+   },
+   "oldMonths": 36,
+   "newMonths": 36,
+   "firstDiff": {
+    "month": 1,
+    "old": {
+     "cash": 28773,
+     "revenue": 22011,
+     "customers": 2282,
+     "lostRate": 67,
+     "price": 9
+    },
+    "new": {
+     "cash": 28139,
+     "revenue": 21074,
+     "customers": 2152,
+     "lostRate": 71,
+     "price": 9
+    },
+    "diff": {
+     "cash": [
+      28773,
+      28139
+     ],
+     "revenue": [
+      22011,
+      21074
+     ],
+     "customers": [
+      2282,
+      2152
+     ],
+     "lostRate": [
+      67,
+      71
+     ]
+    }
+   },
+   "diffMonthCount": 36,
+   "first3DiffMonths": [
+    {
+     "month": 1,
+     "diff": {
+      "cash": [
+       28773,
+       28139
+      ],
+      "revenue": [
+       22011,
+       21074
+      ],
+      "customers": [
+       2282,
+       2152
+      ],
+      "lostRate": [
+       67,
+       71
+      ]
+     }
+    },
+    {
+     "month": 2,
+     "diff": {
+      "cash": [
+       9173,
+       9095
+      ],
+      "revenue": [
+       40870,
+       41059
+      ],
+      "customers": [
+       3438,
+       3397
+      ],
+      "lostRate": [
+       64,
+       65
+      ],
+      "price": [
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "month": 3,
+     "diff": {
+      "cash": [
+       6567,
+       13441
+      ],
+      "revenue": [
+       42480,
+       48720
+      ],
+      "customers": [
+       3582,
+       3784
+      ],
+      "lostRate": [
+       56,
+       63
+      ],
+      "price": [
+       9,
+       10
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

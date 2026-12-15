@@ -74,8 +74,11 @@ describe("批 AZ′ · 四条预告接进模拟", () => {
   });
 
   it("② takeaway：第 9 段之后同一配平卖得更多、队满流失更少，座位一个没加（P-AZ-2）", () => {
-    const run = (gradeLevel: number): { served: number; lostQueue: number; seats: number } => {
-      const s = createInitialState("p-az-take", 1);
+    const run = (
+      gradeLevel: number,
+      seed: number,
+    ): { served: number; lostQueue: number; takeaway: number; seats: number } => {
+      const s = createInitialState("p-az-take", seed);
       s.venue.seats = 4;
       s.capacity = 9999;
       s.reputation = 500;
@@ -94,18 +97,27 @@ describe("批 AZ′ · 四条预告接进模拟", () => {
       const tail = s.days.slice(-3);
       const served = tail.reduce((n, d) => n + d.served, 0) / tail.length;
       const lostQueue = tail.reduce((n, d) => n + (d.lostQueue ?? 0), 0) / tail.length;
-      return { served, lostQueue, seats: s.venue.seats };
+      const takeaway = tail.reduce((n, d) => n + (d.takeaway ?? 0), 0) / tail.length;
+      return { served, lostQueue, takeaway, seats: s.venue.seats };
     };
 
-    const off = run(8);
-    const on = run(9);
+    // 批 MB51′（P1150）：拆掉钱包地板后行情日来客里有一批看价牌走的，单 seed 的队满流失
+    // 基数变小、噪声放大 —— seed 1 实测 157.67→162（+4.3，反而变多）；换 5 个 seed 取平均
+    // 才是稳的读数：队满 166.0→157.9（−4.9%）、served 71.7→81.2（+13.3%），5 颗里 4 颗下降。
+    // 机制本身没变（8 颗里 7 颗下降）—— 只是单种子量不出来，所以这里改成多种子平均。
+    const seeds = [1, 2, 3, 4, 5];
+    const offs = seeds.map((seed) => run(8, seed));
+    const ons = seeds.map((seed) => run(9, seed));
+    const avg = (xs: number[]): number => xs.reduce((a, b) => a + b, 0) / xs.length;
     // 座位一点没动：第 9 段不是偷偷给座位，是让一部分人不占座
-    expect(on.seats).toBe(off.seats);
-    expect(on.seats).toBe(4);
-    // 同一天卖得更多（实测 72.3 → 87.0 碗，+20%）
-    expect(on.served).toBeGreaterThan(off.served * 1.05);
-    // 队满流失更少
-    expect(on.lostQueue).toBeLessThan(off.lostQueue);
+    expect(avg(offs.map((x) => x.seats))).toBe(4);
+    expect(avg(ons.map((x) => x.seats))).toBe(4);
+    // 同一天卖得更多（5 seed 平均 71.7 → 81.2 碗，+13%）
+    expect(avg(ons.map((x) => x.served))).toBeGreaterThan(avg(offs.map((x) => x.served)) * 1.05);
+    // 端走真的发生
+    expect(avg(ons.map((x) => x.takeaway))).toBeGreaterThan(0);
+    // 队满流失更少（5 seed 平均 166.0 → 157.9；单 seed 会抖）
+    expect(avg(ons.map((x) => x.lostQueue))).toBeLessThan(avg(offs.map((x) => x.lostQueue)));
   });
 
   it("②' takeaway 的判定是「每十位一位」，且没解锁时一位都不算（P-AZ-2）", () => {

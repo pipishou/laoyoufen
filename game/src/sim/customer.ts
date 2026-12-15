@@ -442,12 +442,18 @@ export function isTakeawayGuest(
  * 抽出来的原因：来客从「每分钟一次伯努利」改成「每分钟一批」时，这段要能被循环调用。
  */
 /**
- * 钱包地板（数值校准）：开罗 Customers 表里最穷的钱包 840 也买得起最便宜那碗 800
- * —— **谁都吃得起一碗**，贵的款才要挑。这里把钱包抬到「至少买得起菜单上最便宜那一款」。
- * 没有这条，学生（预算 8）站在 ¥10 的价牌前只能掉头，价牌流失会掩盖掉真正该修的东西。
+ * 钱包地板（MB51′ · P1150：**已拆**）。
+ *
+ * 原来这里把钱包抬到「至少买得起菜单上最便宜那一款」（照开罗最穷钱包 840 ≥ 最便宜 800
+ * 的形状）。后果：`pickDish` 恒能挑到一款 ⇒ `flow.lostPrice` 是死代码 ⇒ 涨价不掉客、
+ * **价格弹性为零**（MB35′ 前的试玩 A/B：+¥1 营收 +9.6%、+¥2 +19.0%，流失率反而 70.4%→66.3%）。
+ *
+ * 现在原样返回 `raw`：客人兜里有多少就是多少，买不起最便宜那款就真的「看价牌走了」。
+ * 函数名与签名保留（`customer.ts` 调用方与 `calibration.test.ts` 还在用），语义＝进店时的可花预算。
+ * 注意：`src/data/manual.ts:95` 手册里「钱包硬地板」那句旧说法已随之过时，本批边界不改手册（记缺口）。
  */
-export function walletFloor(state: GameState, raw: number): number {
-  return Math.max(raw, cheapestPrice(state));
+export function walletFloor(_state: GameState, raw: number): number {
+  return raw;
 }
 
 /**
@@ -516,10 +522,11 @@ function arriveOne(state: GameState): void {
   const walletRaw =
     arch.budget * frenzyBudgetBoost(state) * tierBudgetPct(tier) * marketWalletMult(state);
   /**
-   * 钱包地板（数值校准）：开罗 Customers 表里最穷的钱包 840 也买得起最便宜那碗 800
-   * —— **谁都吃得起一碗**，贵的款才要挑。我们照这个形状，把钱包抬到「至少买得起
-   * 菜单上最便宜那一款」。没有这条，学生（预算 8）站在 ¥10 的价牌前只能掉头，
-   * 价牌流失会掩盖掉真正该修的东西。
+   * 钱包地板（MB51′ · P1150）：**已拆** —— `walletFloor` 现在原样返回 `walletRaw`。
+   * 原来它把钱包抬到「至少买得起最便宜那一款」，于是 `pickDish` 恒成功、`lostPrice`
+   * 成了死代码、涨价不掉客（价格弹性为零）。现在买不起就真的走，走的人数进
+   * `flow.lostPrice`，原因写进 `lastLostReason`（「看价牌走了」）。
+   * 这一处不消耗随机数：`dishRoll` 早已在前 4 个 `nextFloat` 里掷好，随机流不错位。
    */
   const wallet = walletFloor(state, walletRaw);
   const dish = pickDish(state, wallet, dishRoll);
