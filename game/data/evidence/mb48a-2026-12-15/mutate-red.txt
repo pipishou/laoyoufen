@@ -1,0 +1,2 @@
+FAIL a_notice_visible  · 提示不见了（红，符合预期）
+FAIL b_backup_equals_raw  · 备份键 None（红，符合预期）

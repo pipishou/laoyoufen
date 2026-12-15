@@ -54,7 +54,7 @@ import { setBone as setBoneImpl, setRice as setRiceImpl } from "./sim/materials"
 import { boneById, riceById } from "./data/grades";
 import type { ContestTypeId } from "./data/contest";
 import { dismissEvent, resolveEvent } from "./sim/events";
-import { deserialize, serialize, SAVE_STORAGE_KEY } from "./sim/save";
+import { serialize, SAVE_STORAGE_KEY } from "./sim/save";
 import { guideState, mountGuide, type Guide } from "./ui/guide";
 import {
   beaconPlaytest,
@@ -105,9 +105,18 @@ import { startArena } from "./sim/arena";
 import { beatOf, settleBeat } from "./sim/beat";
 import { beatVerdictText, type BeatId } from "./data/beat";
 import { beatRunReset, beatRunStep } from "./ui/panels/beat";
-import { mountHud } from "./ui/hud";
+import { mountBadSaveNotice, mountHud } from "./ui/hud";
 // 批 MB31′（解 P1034）：存档进出。界面只转发，校验与落库都在这一层
-import { applyImported, buildExportedText, checkImportText, downloadTextFile, exportFileName } from "./sim/save-io";
+import {
+  applyImported,
+  badSaveFileName,
+  buildExportedText,
+  checkImportText,
+  downloadTextFile,
+  exportFileName,
+  readBootSave,
+  type BadSaveNotice,
+} from "./sim/save-io";
 import { applyPalette } from "./ui/palette";
 import { mountIcons } from "./ui/icons";
 import { mountPanels, type Panels, type PanelTab } from "./ui/panels";
@@ -132,12 +141,25 @@ function newPlayerId(): string {
   return `p-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`;
 }
 
+/**
+ * 读档失败时的首屏提示（批 MB48a′，解 P1038）：原件备份落在哪个键、原文是什么。
+ * 挂完 hud 之后才弹得出来，所以先在模块级接住。
+ */
+let bootBadSave: BadSaveNotice | null = null;
+/** 读出来（不走裸变量：TS 按「赋过 null 就一直 null」把它窄成 never）。 */
+function takeBootBadSave(): BadSaveNotice | null {
+  const n = bootBadSave;
+  bootBadSave = null;
+  return n;
+}
+
 function loadOrCreate(): GameState {
   const raw = localStorage.getItem(SAVE_STORAGE_KEY);
-  if (raw) {
-    const loaded = deserialize(raw);
-    if (loaded) return loaded;
-  }
+  // 批 MB48a′（解 P1038）：读不进来时**先备份原件**（原样搬去 laoyou.save.v4.bad）再走新档。
+  // 旧写法直接 createInitialState()，一秒后 scheduleSave() 就把老档覆写没了、玩家零提示。
+  const boot = readBootSave(raw, localStorage);
+  if (boot.notice) bootBadSave = boot.notice;
+  if (boot.state) return boot.state;
   // 存档种子取时间戳：同一次开局内所有随机都走 state.rng
   return createInitialState(newPlayerId(), Date.now() & 0x7fffffff);
 }
@@ -279,6 +301,16 @@ const hud = mountHud(hudRoot, {
     tickFeedback();
     return { ok: true, message: `读回来了：第 ${state.day} 天、现金 ¥${Math.round(state.cash)}、账本 ${state.days.length} 条。` };
   },
+  // 设置里「导出试玩记录」（批 MB48a′，解 G5）：手机玩家够得到 Shift+E 那条路
+  onPlaytestExport: () => {
+    try {
+      const name = downloadPlaytest();
+      playSfx("ui");
+      return { ok: true, message: `已导出试玩记录：${name}。把这个文件发回给我们，最有用。`, name };
+    } catch {
+      return { ok: false, message: "试玩记录没导出来（浏览器没给下载），再点一次试试。" };
+    }
+  },
   onEventChoice: (index) => {
     const pending = state.events.pending;
     const def = pending ? EVENTS_BY_ID.get(pending.id) : undefined;
@@ -299,6 +331,30 @@ const hud = mountHud(hudRoot, {
     tickFeedback();
   },
 });
+
+/**
+ * 批 MB48a′（解 P1038）：坏档首屏提示。
+ *
+ * 挂 document.body 不走 #hud —— 首屏是「选铺面」那一屏（.setup z-index 10000），
+ * 会把 #hud 里的一切 .modal 盖住；而这一条恰恰必须开屏第一眼就能看到。
+ * 「导出这份存档」下回去的是备份的原文（与 laoyou.save.v4.bad 里那串逐字节相同）。
+ */
+{
+  const notice = takeBootBadSave();
+  if (notice) {
+    mountBadSaveNotice(document.body, notice, () => {
+      const name = badSaveFileName(new Date());
+      try {
+        downloadTextFile(name, notice.raw);
+      } catch {
+        hud.showToast("这份原件没导出来（浏览器没给下载），再点一次试试。", "info");
+        return;
+      }
+      playSfx("ui");
+      hud.showToast(`坏档原件已导出：${name}`, "like");
+    });
+  }
+}
 
 guide = mountGuide(hudRoot, () => {
   hud.showToast("引导完成，接下来看你自己", "info");

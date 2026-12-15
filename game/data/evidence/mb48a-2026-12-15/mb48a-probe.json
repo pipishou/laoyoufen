@@ -1,0 +1,141 @@
+{
+ "url": "http://localhost:4253/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb48a-badsave · 实到 batch/mb48a-badsave/3f876c40 · 本树 HEAD 3f876c40"
+  },
+  {
+   "name": "f_legal_no_notice",
+   "ok": true,
+   "detail": "重载后 notice=False bad=None saveLen=5243 phase=prep"
+  },
+  {
+   "name": "a_notice_visible",
+   "ok": true,
+   "detail": "visible=True z=11000 rect=[1440, 900] buttons=['导出这份存档', '知道了'] phase=setup"
+  },
+  {
+   "name": "a_notice_text",
+   "ok": true,
+   "detail": "正文：上次的存档读不进来，原件已留了一份（没动它）。这一局按新档开始 —— 想把原件存成文件，点「导出这份存档」。"
+  },
+  {
+   "name": "b_backup_equals_raw",
+   "ok": true,
+   "detail": "laoyou.save.v4.bad 长 29 B / 原文长 29 B / 相等=True"
+  },
+  {
+   "name": "c_export_download",
+   "ok": true,
+   "detail": "文件名 laoyoufen-badsave-20261215-124654.txt · 长 29 · 内容逐字节等于原文=True"
+  },
+  {
+   "name": "d_dismiss_removes",
+   "ok": true,
+   "detail": "点「知道了」后 .badnotice 已摘=True"
+  },
+  {
+   "name": "e_second_bad_not_cover",
+   "ok": true,
+   "detail": "旧键仍是第一份=True · 新键 .2 是第二份=True"
+  },
+  {
+   "name": "g_settings_buttons_44",
+   "ok": true,
+   "detail": "导出存档 44×44 · 导出试玩记录 95.7×44 · 弹窗可见=True"
+  },
+  {
+   "name": "g_playtest_notice_text",
+   "ok": true,
+   "detail": "须有小标题「试玩须知」+ 三段要点（试玩版/发回/匿名上传）；实际 117 字：· 这是试玩版，还有没做完的地方。 / · 遇到怪事请点上面「导出试玩记录」，把下载到的文件发回给我们。 / · 试玩记录会匿名上传（不注册、不登录、不填个人信息）；上传不成也照样能玩。 / · 「导出试玩记录」只在点它的时候下载，不会自己上传。"
+  },
+  {
+   "name": "h_playtest_download",
+   "ok": true,
+   "detail": "文件名 playtest-20261215.json · 681 B · JSON 可解析=True · days 是数组=True"
+  },
+  {
+   "name": "i_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "legal_reload": {
+   "notice": false,
+   "bad": null,
+   "saveLen": 5243,
+   "phase": "prep"
+  },
+  "bad_notice": {
+   "present": true,
+   "visible": true,
+   "z": "11000",
+   "text": "上次的存档读不进来，原件已留了一份（没动它）。这一局按新档开始 —— 想把原件存成文件，点「导出这份存档」。",
+   "title": "上次的存档读不进来",
+   "buttons": [
+    "导出这份存档",
+    "知道了"
+   ],
+   "rect": [
+    1440,
+    900
+   ],
+   "phase": "setup"
+  },
+  "export_download": {
+   "name": "laoyoufen-badsave-20261215-124654.txt",
+   "len": 29
+  },
+  "second_bad": {
+   "b1_eq_first": true,
+   "b2_eq_second": true
+  },
+  "settings_375": {
+   "dialog": true,
+   "exportSave": {
+    "w": 44,
+    "h": 44,
+    "x": 249.3,
+    "y": 397.1,
+    "display": "block",
+    "text": "导出"
+   },
+   "playtest": {
+    "w": 95.7,
+    "h": 44,
+    "x": 197.6,
+    "y": 491.6,
+    "display": "block",
+    "text": "导出试玩记录"
+   },
+   "importSave": {
+    "w": 44,
+    "h": 44,
+    "x": 249.3,
+    "y": 444.3,
+    "display": "block",
+    "text": "导入"
+   },
+   "notesText": "· 这是试玩版，还有没做完的地方。\n· 遇到怪事请点上面「导出试玩记录」，把下载到的文件发回给我们。\n· 试玩记录会匿名上传（不注册、不登录、不填个人信息）；上传不成也照样能玩。\n· 「导出试玩记录」只在点它的时候下载，不会自己上传。",
+   "helpHasNoticeTitle": true
+  },
+  "playtest_download": {
+   "name": "playtest-20261215.json",
+   "len": 681,
+   "days_is_list": true,
+   "keys": [
+    "client",
+    "days",
+    "device",
+    "exportedAt",
+    "summary",
+    "version"
+   ]
+  }
+ },
+ "pageErrors": []
+}

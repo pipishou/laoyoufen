@@ -28,6 +28,14 @@ import { deserialize, serialize } from "./save";
 export const SAVE_FILE_PREFIX = "laoyoufen-save";
 /** 信封格式标识：以后文件格式要变，改这一串，旧文件仍能被认出来并给出话术。 */
 export const SAVE_FILE_FORMAT = "laoyoufen-save-io-v1";
+/**
+ * 坏档备份键（批 MB48a′，解 P1038）。
+ *
+ * 读档读不进来时，把那串**原文**原样搬到这里，再走新档流程 —— 老代码直接
+ * `createInitialState()`，新档一秒后就把 `laoyou.save.v4` 覆写掉，原档没了、玩家零提示。
+ * 备份与正常存档是两个键：`serialize()`、导出、导入三条链路都不读它（判据 G3③）。
+ */
+export const BAD_SAVE_STORAGE_KEY = "laoyou.save.v4.bad";
 
 /**
  * FNV-1a 32 位（逐 UTF-16 码元两字节）。为什么不用 `crypto.subtle`：
@@ -50,12 +58,99 @@ export function checksumOf(text: string): string {
  * 所以两次导出的**内容**仍然逐字节相同（判据 A2），只有文件名不同。
  */
 export function exportFileName(day: number, at: Date): string {
-  const p = (n: number, w = 2): string => String(Math.floor(n)).padStart(w, "0");
-  const stamp =
-    `${at.getFullYear()}${p(at.getMonth() + 1)}${p(at.getDate())}` +
-    `-${p(at.getHours())}${p(at.getMinutes())}${p(at.getSeconds())}`;
+  const stamp = stampOf(at);
   const d = Number.isFinite(day) ? Math.max(1, Math.floor(day)) : 1;
   return `${SAVE_FILE_PREFIX}-${d}天-${stamp}.json`;
+}
+
+function stampOf(at: Date): string {
+  const p = (n: number, w = 2): string => String(Math.floor(n)).padStart(w, "0");
+  return (
+    `${at.getFullYear()}${p(at.getMonth() + 1)}${p(at.getDate())}` +
+    `-${p(at.getHours())}${p(at.getMinutes())}${p(at.getSeconds())}`
+  );
+}
+
+/**
+ * 坏档原文的导出文件名：`laoyoufen-badsave-<YYYYMMDD-HHmmss>.txt`。
+ * 用 `.txt` 不用 `.json`：原文本来就是坏的（截断/乱码/旧版本），别让系统当存档文件去「打开」。
+ */
+export function badSaveFileName(at: Date): string {
+  return `laoyoufen-badsave-${stampOf(at)}.txt`;
+}
+
+/** 一条坏档备份：实际落到的键 + 原文（与 localStorage 里那串逐字节相同） */
+export interface BadSaveBackup {
+  key: string;
+  raw: string;
+}
+
+/**
+ * 把读不进来的原件**原样**备份（批 MB48a′，解 P1038）。
+ *
+ * 同名键已被占时依次试 `laoyou.save.v4.bad.2`、`.3`… —— **绝不覆盖**上一份旧备份：
+ * 上一次的坏档可能是玩家唯一还能找回的东西。写不进去（配额满 / 隐身模式）返回 null，
+ * 调用方照样提示玩家，只是话术里不说「已留了一份」。
+ */
+export function backupBadSave(raw: string, store: Storage | null): BadSaveBackup | null {
+  if (!store) return null;
+  try {
+    let key = BAD_SAVE_STORAGE_KEY;
+    if (store.getItem(key) !== null) {
+      let n = 2;
+      while (n < 100 && store.getItem(`${BAD_SAVE_STORAGE_KEY}.${n}`) !== null) n++;
+      key = `${BAD_SAVE_STORAGE_KEY}.${n}`;
+    }
+    store.setItem(key, raw);
+    return { key, raw };
+  } catch {
+    return null;
+  }
+}
+
+/** 读档失败时给首屏提示用的一份说明（判据 G3：文案 + 备份键内容 = 原文） */
+export interface BadSaveNotice {
+  /** 给玩家看的一句话：说清发生了什么、原件怎么了 */
+  message: string;
+  /** 备份实际落在哪个键；没能备份时是 null */
+  backupKey: string | null;
+  /** 原件（「导出这份存档」下回去的就是这一串） */
+  raw: string;
+}
+
+export const BAD_SAVE_MESSAGE =
+  "上次的存档读不进来，原件已留了一份（没动它）。这一局按新档开始 —— 想把原件存成文件，点「导出这份存档」。";
+export const BAD_SAVE_MESSAGE_NO_BACKUP =
+  "上次的存档读不进来，但这台浏览器存不下东西，原件没能留一份。这一局按新档开始。";
+
+export interface BootSaveResult {
+  state: GameState | null;
+  notice: BadSaveNotice | null;
+}
+
+/**
+ * 开机读档（批 MB48a′，解 P1038）：只在这里走「读档失败 → 先备份原件 → 给提示」。
+ *
+ * **顺序不能倒**：备份必须在返回之前落好 —— main 拿到 `state === null` 就立刻建新档，
+ * 而新档的 `scheduleSave()` 一秒后会把 `laoyou.save.v4` 覆写成新档。
+ * 三类坏档（JSON 非法 / 字段校验不过 / 版本不认）在 `deserialize()` 里都是同一个 null，
+ * 所以这里不必分辨类型：拿不到 state 就是坏档（判据：三种坏档各一条）。
+ *
+ * 空串 / 从没存过档（null）走原路径：不备份、不出提示。
+ */
+export function readBootSave(raw: string | null | undefined, store: Storage | null): BootSaveResult {
+  if (raw === null || raw === undefined || raw === "") return { state: null, notice: null };
+  const loaded = deserialize(raw);
+  if (loaded) return { state: loaded, notice: null };
+  const backup = backupBadSave(raw, store);
+  return {
+    state: null,
+    notice: {
+      message: backup ? BAD_SAVE_MESSAGE : BAD_SAVE_MESSAGE_NO_BACKUP,
+      backupKey: backup ? backup.key : null,
+      raw,
+    },
+  };
 }
 
 /** 导出正文 = 信封（内含 `serialize()` 原文）。同一局面永远同一串字节。 */
