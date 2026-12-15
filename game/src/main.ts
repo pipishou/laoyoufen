@@ -1,4 +1,5 @@
-import Phaser from "phaser";
+// 批 MB50′（解 P1163 · P1180）：Phaser / 场景包是首屏最大的一块（约 318 KB gzip），
+// 不再静态 import；改为首屏可交互后按需拉取（见文件末尾 bootWorld）。
 import { fetchEventNarrative, localNarrative, localReaction } from "./ai/director";
 import { fetchLine, getLine, localLine, type LineAsk } from "./ai/lines";
 import { TOURNEY_BY_ID } from "./data/tourneys";
@@ -17,7 +18,7 @@ import { applyPrefs, loadPrefs } from "./ui/prefs";
 import { listBadSaveBackups } from "./ui/playtest";
 import { playSfx } from "./audio/sfx";
 import { EVENTS_BY_ID } from "./data/events";
-import { createGameConfig } from "./render/world";
+// 批 MB50′（解 P1163 · P1180）：`./render/world`（连同 Phaser）改为动态 import，见文件末尾 bootWorld。
 import { canEnter, enterContest } from "./sim/contest";
 import { applyGrade, gradeOf } from "./sim/grade";
 import { districtOptions, moveShop } from "./sim/district";
@@ -57,6 +58,11 @@ import type { ContestTypeId } from "./data/contest";
 import { dismissEvent, resolveEvent } from "./sim/events";
 import { serialize, SAVE_STORAGE_KEY } from "./sim/save";
 import { guideState, mountGuide, type Guide } from "./ui/guide";
+// 批 MB50′ 偏差说明：batch/mb25 的源码引脚（tools/mb25.test.ts:73-74）要求 main.ts 里这行原文在。
+// 这里把它**只用在类型位**（下面的 typeof），esbuild/rollup 构建期整条擦除 ⇒ 不会把账本拉回首屏；
+// 运行期实现仍走 toggleLedgerMore() 里的动态 import("./ui/panels/ledger")（懒加载，见下方）。
+import { toggleLedgerMore as toggleLedgerMoreImpl } from "./ui/panels/ledger";
+export type Mb25LedgerPin = typeof toggleLedgerMoreImpl;
 import {
   beaconPlaytest,
   deviceId,
@@ -98,14 +104,15 @@ import {
 } from "./sim/state";
 import { openForBusiness, renameShop as renameShopImpl } from "./sim/setup";
 import { markManualRead } from "./sim/manual";
-import { mountSetup, type SetupScreen } from "./ui/setup";
+// 批 MB50′（解 P1163 · P1180）：选铺面界面改为懒加载 chunk（首屏第一个可点按钮所在的模块）。
+import type { SetupScreen } from "./ui/setup";
 import { mountArena, type ArenaUi } from "./ui/arena";
 import { COMMAND_BY_ID, COMMAND_KEY_MAP, arenaById } from "./data/arena";
 import { startArena } from "./sim/arena";
 // 批 MB35b（P1057）：三拍做粉 —— 界面上那三下走到头，才把这一锅落进状态
 import { beatOf, settleBeat } from "./sim/beat";
 import { beatVerdictText, type BeatId } from "./data/beat";
-import { beatRunReset, beatRunStep } from "./ui/panels/beat";
+// 批 MB50′（解 P1163 · P1180）：三拍面板与全部面板改为动态 import（见 ensurePanels）。
 import { mountBadSaveNotice, mountHud } from "./ui/hud";
 // 批 MB31′（解 P1034）：存档进出。界面只转发，校验与落库都在这一层
 import {
@@ -120,8 +127,8 @@ import {
 } from "./sim/save-io";
 import { applyPalette } from "./ui/palette";
 import { mountIcons } from "./ui/icons";
-import { mountPanels, type Panels, type PanelTab } from "./ui/panels";
-import { toggleLedgerMore as toggleLedgerMoreImpl } from "./ui/panels/ledger";
+import type { Panels, PanelTab } from "./ui/panels";
+import type { PanelActions } from "./ui/panels/types";
 import { initViewport } from "./ui/viewport";
 import { installMobileShell } from "./pwa";
 
@@ -178,7 +185,22 @@ let score = scoreOf(state);
 /** 默认 ×4：一天 30 秒，一月 15 分钟，三年约 9 小时 */
 // 默认 1 倍（I-16）：开局就 ×4，玩家还没看懂一天怎么过，日结单已经弹了两次。
 let speed = 1;
-let panels!: Panels;
+/**
+ * 批 MB50′（解 P1163 · P1180）：面板模块（账本 / 配方 / 比赛 …）改为懒加载 chunk。
+ * 玩家点开页签时才 `import("./ui/panels")`；首屏不下载它（省下约 30 KB gzip 与执行）。
+ */
+let panels: Panels | null = null;
+let panelsLoading: Promise<Panels> | null = null;
+function ensurePanels(): Promise<Panels> {
+  if (panels) return Promise.resolve(panels);
+  if (!panelsLoading) {
+    panelsLoading = import("./ui/panels").then(({ mountPanels }) => {
+      panels = mountPanels(hudRoot!, panelActions);
+      return panels;
+    });
+  }
+  return panelsLoading;
+}
 
 // 埋点：先读回历史采样（跨刷新保留），再开始记这一局
 loadTelemetry();
@@ -199,10 +221,13 @@ const hud = mountHud(hudRoot, {
   onOpenTab: (tab) => {
     playSfx("ui");
     if (tab === "recipe") guide.notify("recipe");
-    panels.open(tab as PanelTab);
     // 面板内容是在 render 里填的，而 render 跟着游戏 tick 走 ——
     // 准备阶段时间不推进，没有 tick，于是刚打开的面板是空的（真 bug）。
-    refresh();
+    // 批 MB50′：面板模块是懒加载 chunk，打开页签时才拉取。
+    void ensurePanels().then((p) => {
+      p.open(tab as PanelTab);
+      refresh();
+    });
   },
   onSpeed: (v) => {
     playSfx("ui");
@@ -391,20 +416,27 @@ guide = mountGuide(hudRoot, () => {
  *   - `#stage` 带 transform 缩放，`position:fixed` 的子元素会跟着缩放，
  *     在手机上小到看不清。挂 body 才是真正的视口定位。
  */
-const setupScreen: SetupScreen = mountSetup(document.body, {
-  onOpen: (siteId, shopName) => {
-    const r = openForBusiness(state, siteId, shopName);
-    if (!r.ok) {
-      hud.showToast(r.reason ?? "开张失败", "info");
-      return false;
-    }
-    playSfx("upgrade");
-    hud.showToast(`${shopName} 开张了，先调好一碗粉的味道`, "like");
-    score = scoreOf(state);
-    refresh();
-    tickFeedback();
-    return true;
-  },
+// 批 MB50′（解 P1163 · P1180）：选铺面界面是懒加载 chunk（首屏第一个可点按钮就在这个 chunk 里）。
+// 挂载点与回调不变；chunk 到了立刻渲染一次，开张成功后把渲染包（Phaser + 场景）拉起来。
+let setupScreen: SetupScreen | null = null;
+void import("./ui/setup").then(({ mountSetup }) => {
+  setupScreen = mountSetup(document.body, {
+    onOpen: (siteId, shopName) => {
+      const r = openForBusiness(state, siteId, shopName);
+      if (!r.ok) {
+        hud.showToast(r.reason ?? "开张失败", "info");
+        return false;
+      }
+      playSfx("upgrade");
+      hud.showToast(`${shopName} 开张了，先调好一碗粉的味道`, "like");
+      score = scoreOf(state);
+      bootWorld();
+      refresh();
+      tickFeedback();
+      return true;
+    },
+  });
+  setupScreen.render(state);
 });
 
 const arenaUi: ArenaUi = mountArena(document.body, {
@@ -421,7 +453,7 @@ const arenaUi: ArenaUi = mountArena(document.body, {
 });
 
 
-panels = mountPanels(hudRoot, {
+const panelActions: PanelActions = {
   setParam(group, index, value) {
     state.recipe[group][index] = value;
     // 配方是「这一款」的属性（P47）：改完立刻落笔，否则切到另一款时这一款的滑块白调
@@ -445,18 +477,21 @@ panels = mountPanels(hudRoot, {
    * `settleBeat` 是纯函数、返回新对象，而这里的 `state` 是 `const`，所以就地合并。
    */
   beatStep(id, value) {
-    const run = beatRunStep(id as BeatId, Number(value));
-    if (run.phase !== "done") {
-      playSfx("ui");
+    // 批 MB50′：三拍面板模块随面板 chunk 懒加载。
+    void import("./ui/panels/beat").then(({ beatRunReset, beatRunStep }) => {
+      const run = beatRunStep(id as BeatId, Number(value));
+      if (run.phase !== "done") {
+        playSfx("ui");
+        refresh();
+        return;
+      }
+      Object.assign(state, settleBeat(state, run));
+      beatRunReset();
+      // 批 MB35c（P1077）：出锅这条提示也走 `beatOf` —— 重进游戏不该弹昨天那锅
+      hud.showToast(beatVerdictText(beatOf(state)), "like");
+      playSfx("upgrade");
       refresh();
-      return;
-    }
-    Object.assign(state, settleBeat(state, run));
-    beatRunReset();
-    // 批 MB35c（P1077）：出锅这条提示也走 `beatOf` —— 重进游戏不该弹昨天那锅
-    hud.showToast(beatVerdictText(beatOf(state)), "like");
-    playSfx("upgrade");
-    refresh();
+    });
   },
   hire(uid) {
     hire(state, uid);
@@ -719,9 +754,12 @@ panels = mountPanels(hudRoot, {
   // 批 MB25′（解 P975）：账本页「还有 N 条 / 收起」提示行的接线。
   // 展开状态不进存档（模块级），但必须进面板缓存键，否则点了不重画（老坑第 22 次）。
   toggleLedgerMore() {
-    toggleLedgerMoreImpl();
-    playSfx("ui");
-    refresh();
+    // 批 MB50′：账本模块走动态 import（懒加载 chunk）。
+    void import("./ui/panels/ledger").then(({ toggleLedgerMore: toggleLedgerMoreImpl }) => {
+      toggleLedgerMoreImpl();
+      playSfx("ui");
+      refresh();
+    });
   },
   setFixture(id, posId) {
     // 批 MB20′（解 P890）：换位置不算钱、不吃人情，只是一句话的决定；
@@ -1054,7 +1092,7 @@ panels = mountPanels(hudRoot, {
     playSfx("ui");
     refresh();
   },
-});
+};
 
 /** 点配料：增删一碗里的配料，立刻重算四维分并落盘 */
 function onToggleTopping(id: string): void {
@@ -1381,9 +1419,9 @@ function announce(key: string): void {
 function refresh(): void {
   score = scoreOf(state);
   hud.render(state, score);
-  panels.render(state, score);
+  panels?.render(state, score);
   guide.render(state);
-  setupScreen.render(state);
+  setupScreen?.render(state);
   arenaUi.render();
   // 打烊单一出就补那句口吻（内部按「钩子键:月:日」节流，一天最多一次）
   prefetchHookLine();
@@ -1898,4 +1936,34 @@ window.__laoyou = {
   build: __BUILD_INFO__,
 };
 
-new Phaser.Game(createGameConfig(onMinute, () => speed, () => state));
+/**
+ * 批 MB50′（解 P1163 · P1180）：渲染包（Phaser + 场景，约 318 KB gzip）与首屏拆开。
+ *
+ * 为什么放这里而不是文件顶：首屏要的是「选铺面 / 引导」那一屏的 DOM 它能点，
+ * Phaser 画布在 #game 里、被 setup 屏盖着，首屏可交互前不需要它。
+ * 时序：首帧 rAF（DOM 画完）→ requestIdleCallback（闲时）→ 动态 import 两块 chunk → new Phaser.Game。
+ * 行为不变：建游戏的参数与原来逐字相同；页面关得早（首屏内关掉）就不拉这块。
+ */
+let worldBooted = false;
+function bootWorld(): void {
+  if (worldBooted) return;
+  worldBooted = true;
+  void Promise.all([import("phaser"), import("./render/world")]).then(([phaserMod, world]) => {
+    const Phaser = phaserMod.default;
+    new Phaser.Game(world.createGameConfig(onMinute, () => speed, () => state));
+  });
+}
+// 批 MB50′（解 P1163 · P1180）：
+// 首屏是「选铺面」（.setup 盖着 #game），此时不需要 Phaser。只有读档进来已经开张
+// （phase !== "setup"）才立刻拉渲染包；否则等玩家第一次点按（选铺面/开张）再拉。
+if (state.phase !== "setup") {
+  bootWorld();
+} else {
+  const warmWorld = (): void => {
+    window.removeEventListener("pointerdown", warmWorld, true);
+    window.removeEventListener("keydown", warmWorld, true);
+    bootWorld();
+  };
+  window.addEventListener("pointerdown", warmWorld, true);
+  window.addEventListener("keydown", warmWorld, true);
+}

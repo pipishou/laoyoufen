@@ -1,0 +1,20 @@
+{
+ "checks": {
+  "a_weaknet_t_action": true,
+  "b_first_screen_js_bytes": true,
+  "c_chunks_loaded": true,
+  "e_no_pageerror": true,
+  "d_lazy_panel_works": true,
+  "g_tree": true,
+  "f_mutate_red": true
+ },
+ "detail": {
+  "a_weaknet_t_action": "中位 2185 ms（全 2180/2120/2152/2258/2220/2190）· 门槛 ≤3000 ms · 改前 3845–4121 ms",
+  "b_first_screen_js_bytes": "中位 219528 B（全 219528/219528/219528/219528/219528/219528）· 预算 ≤343161 B（改前 571935 B 的 60%）",
+  "c_chunks_loaded": "懒加载 chunk：setup-CPc7hvZJ.js",
+  "e_no_pageerror": "pageerror 0 条",
+  "d_lazy_panel_works": "账本 title='账本 · 月度与年度结算' bodyLen=309 · 配方 title='配方研发 · 汤 / 粉 / 浇头' price='¥9' · 开面板前已拉 panels.ts=False → 点页签后才拉=True · pageerror 0",
+  "g_tree": "期望来源 git · 期望 batch/mb50-firstpaint-split · 实到 batch/mb50-firstpaint-split/3954e081 · 本树 HEAD 3954e081",
+  "f_mutate_red": "静态 import 版必红：red=['a_weaknet_t_action', 'b_first_screen_js_bytes'] · t_action=4814/4410 ms · script=[573072, 573072] B"
+ }
+}

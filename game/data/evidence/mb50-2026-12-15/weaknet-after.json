@@ -1,0 +1,150 @@
+[
+ {
+  "viewport": "375x667",
+  "runs": [
+   {
+    "fcp": 2204,
+    "t_action": 2179.8999999910593,
+    "el": "设置",
+    "resources": [
+     "http://localhost:4250/assets/fusion-pixel-12px-proportional-sc-CZa7Umnj.woff2",
+     "http://localhost:4250/assets/index-DQL69Zgx.js",
+     "http://localhost:4250/assets/index-DCp6wp6x.css"
+    ],
+    "by_type": {
+     "Document": 1695,
+     "Font": 68212,
+     "Script": 219528,
+     "Stylesheet": 17985,
+     "Fetch": 0
+    },
+    "total_bytes": 307420,
+    "js_assets": [
+     "index-DQL69Zgx.js",
+     "setup-CPc7hvZJ.js"
+    ],
+    "errs": []
+   },
+   {
+    "fcp": 2144,
+    "t_action": 2119.7999999970198,
+    "el": "设置",
+    "resources": [
+     "http://localhost:4250/assets/fusion-pixel-12px-proportional-sc-CZa7Umnj.woff2",
+     "http://localhost:4250/assets/index-DQL69Zgx.js",
+     "http://localhost:4250/assets/index-DCp6wp6x.css"
+    ],
+    "by_type": {
+     "Document": 1695,
+     "Font": 68212,
+     "Script": 219528,
+     "Stylesheet": 17985,
+     "Fetch": 0
+    },
+    "total_bytes": 307420,
+    "js_assets": [
+     "index-DQL69Zgx.js",
+     "setup-CPc7hvZJ.js"
+    ],
+    "errs": []
+   },
+   {
+    "fcp": 2176,
+    "t_action": 2151.5,
+    "el": "设置",
+    "resources": [
+     "http://localhost:4250/assets/fusion-pixel-12px-proportional-sc-CZa7Umnj.woff2",
+     "http://localhost:4250/assets/index-DQL69Zgx.js",
+     "http://localhost:4250/assets/index-DCp6wp6x.css"
+    ],
+    "by_type": {
+     "Document": 1695,
+     "Font": 68212,
+     "Script": 219528,
+     "Stylesheet": 17985,
+     "Fetch": 0
+    },
+    "total_bytes": 307420,
+    "js_assets": [
+     "index-DQL69Zgx.js",
+     "setup-CPc7hvZJ.js"
+    ],
+    "errs": []
+   }
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "runs": [
+   {
+    "fcp": 2308,
+    "t_action": 2257.5999999940395,
+    "el": "设置",
+    "resources": [
+     "http://localhost:4250/assets/fusion-pixel-12px-proportional-sc-CZa7Umnj.woff2",
+     "http://localhost:4250/assets/index-DQL69Zgx.js",
+     "http://localhost:4250/assets/index-DCp6wp6x.css"
+    ],
+    "by_type": {
+     "Document": 1695,
+     "Font": 68212,
+     "Script": 219528,
+     "Stylesheet": 17985,
+     "Fetch": 0
+    },
+    "total_bytes": 307420,
+    "js_assets": [
+     "index-DQL69Zgx.js",
+     "setup-CPc7hvZJ.js"
+    ],
+    "errs": []
+   },
+   {
+    "fcp": 2268,
+    "t_action": 2220,
+    "el": "设置",
+    "resources": [
+     "http://localhost:4250/assets/fusion-pixel-12px-proportional-sc-CZa7Umnj.woff2",
+     "http://localhost:4250/assets/index-DQL69Zgx.js",
+     "http://localhost:4250/assets/index-DCp6wp6x.css"
+    ],
+    "by_type": {
+     "Document": 1695,
+     "Font": 68212,
+     "Script": 219528,
+     "Stylesheet": 17985,
+     "Fetch": 0
+    },
+    "total_bytes": 307420,
+    "js_assets": [
+     "index-DQL69Zgx.js",
+     "setup-CPc7hvZJ.js"
+    ],
+    "errs": []
+   },
+   {
+    "fcp": 2236,
+    "t_action": 2190,
+    "el": "设置",
+    "resources": [
+     "http://localhost:4250/assets/fusion-pixel-12px-proportional-sc-CZa7Umnj.woff2",
+     "http://localhost:4250/assets/index-DQL69Zgx.js",
+     "http://localhost:4250/assets/index-DCp6wp6x.css"
+    ],
+    "by_type": {
+     "Document": 1695,
+     "Font": 68212,
+     "Script": 219528,
+     "Stylesheet": 17985,
+     "Fetch": 0
+    },
+    "total_bytes": 307420,
+    "js_assets": [
+     "index-DQL69Zgx.js",
+     "setup-CPc7hvZJ.js"
+    ],
+    "errs": []
+   }
+  ]
+ }
+]
