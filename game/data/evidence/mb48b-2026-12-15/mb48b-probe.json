@@ -1,0 +1,26 @@
+{
+ "checks": {
+  "coverage_check": true,
+  "coverage_ablation_red": true,
+  "subset_size_le_150k": true,
+  "pixel_diff_zero": true,
+  "weaknet_bytes_saved": true,
+  "z_tree_assert": true,
+  "no_pageerror": true,
+  "font_gz_bytes": true,
+  "preload_font_present": true,
+  "first_actionable_ms": true
+ },
+ "detail": {
+  "coverage_check": "rc=0 · 源码字符 2398 个（全量有条形 2385，全量亦无走回落 13）；子集字形 2385 个；缺 0 个",
+  "coverage_ablation_red": "rc=1 · 源码字符 2399 个（全量有条形 2386，全量亦无走回落 13）；子集字形 2385 个；缺 1 个 | 走系统回落的字: ›−∞≈≠≤≥⌄⚠㎡️﻿🔥",
+  "subset_size_le_150k": "子集 68028 B（gzip 68054 B），全量留档 694824 B，门槛 ≤153600 B",
+  "pixel_diff_zero": "diff_px {'375x667': 0, '1440x900': 0}（固定 Date.now + UUID 后的 before/after）",
+  "weaknet_bytes_saved": "before 1286326 B（字体 695146）/ after 659776 B（字体 68348）· 省 48.7% · runs 6/6",
+  "z_tree_assert": "期望来源 git · 期望 batch/mb48b-firstpaint · 实到 batch/mb48b-firstpaint/3f876c40 · 本树 HEAD 3f876c40",
+  "no_pageerror": "pageerror 0 条",
+  "font_gz_bytes": "字体传输 68348 B（≤153600） · fusion-pixel-12px-proportional-sc.woff2",
+  "preload_font_present": "preload=[{'href': './src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2', 'type': 'font/woff2', 'crossorigin': True}] · fonts.check=True · loaded=['loaded']",
+  "first_actionable_ms": "t_action=709 ms · 元素='街边摊\\n        转让费 ' · FCP=724 ms（dev 本地不挂弱网）"
+ }
+}

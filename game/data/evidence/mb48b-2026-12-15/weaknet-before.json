@@ -1,0 +1,354 @@
+[
+ {
+  "viewport": "375x667",
+  "runs": [
+   {
+    "viewport": "375x667",
+    "t_action": 4015.8000000044703,
+    "el": "街边摊\n        ",
+    "fcp": 4036,
+    "fonts": [
+     {
+      "family": "Laoyou Pixel",
+      "status": "loaded",
+      "weight": "normal"
+     }
+    ],
+    "font_check": true,
+    "dcl": 4016.10000000149,
+    "load": 7407.60000000149,
+    "by_type": {
+     "Document": 1453,
+     "Script": 571935,
+     "Stylesheet": 17792,
+     "Font": 695146,
+     "Fetch": 0,
+     "Image": 0
+    },
+    "font_reqs": [
+     {
+      "url": "fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "bytes": 695146
+     }
+    ],
+    "total_bytes": 1286326,
+    "resources": [
+     {
+      "n": "http://localhost:4252/assets/index-s_RGzpHL.js",
+      "t": "script",
+      "s": 571424,
+      "e": 571124
+     },
+     {
+      "n": "http://localhost:4252/assets/index-DxewRTHe.css",
+      "t": "link",
+      "s": 17720,
+      "e": 17420
+     },
+     {
+      "n": "http://localhost:4252/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "t": "css",
+      "s": 695124,
+      "e": 694824
+     },
+     {
+      "n": "http://localhost:4252/laoyou-api/line",
+      "t": "fetch",
+      "s": 300,
+      "e": 0
+     }
+    ]
+   },
+   {
+    "viewport": "375x667",
+    "t_action": 3844.5,
+    "el": "街边摊\n        ",
+    "fcp": 3868,
+    "fonts": [
+     {
+      "family": "Laoyou Pixel",
+      "status": "loaded",
+      "weight": "normal"
+     }
+    ],
+    "font_check": true,
+    "dcl": 3844.8000000044703,
+    "load": 7396.70000000298,
+    "by_type": {
+     "Document": 1453,
+     "Script": 571935,
+     "Stylesheet": 17792,
+     "Font": 695146,
+     "Fetch": 0,
+     "Image": 0
+    },
+    "font_reqs": [
+     {
+      "url": "fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "bytes": 695146
+     }
+    ],
+    "total_bytes": 1286326,
+    "resources": [
+     {
+      "n": "http://localhost:4252/assets/index-s_RGzpHL.js",
+      "t": "script",
+      "s": 571424,
+      "e": 571124
+     },
+     {
+      "n": "http://localhost:4252/assets/index-DxewRTHe.css",
+      "t": "link",
+      "s": 17720,
+      "e": 17420
+     },
+     {
+      "n": "http://localhost:4252/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "t": "css",
+      "s": 695124,
+      "e": 694824
+     },
+     {
+      "n": "http://localhost:4252/laoyou-api/line",
+      "t": "fetch",
+      "s": 300,
+      "e": 0
+     }
+    ]
+   },
+   {
+    "viewport": "375x667",
+    "t_action": 4070.2000000029802,
+    "el": "街边摊\n        ",
+    "fcp": 4104,
+    "fonts": [
+     {
+      "family": "Laoyou Pixel",
+      "status": "loaded",
+      "weight": "normal"
+     }
+    ],
+    "font_check": true,
+    "dcl": 4070.60000000149,
+    "load": 7530,
+    "by_type": {
+     "Document": 1453,
+     "Script": 571935,
+     "Stylesheet": 17792,
+     "Font": 695146,
+     "Fetch": 0,
+     "Image": 0
+    },
+    "font_reqs": [
+     {
+      "url": "fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "bytes": 695146
+     }
+    ],
+    "total_bytes": 1286326,
+    "resources": [
+     {
+      "n": "http://localhost:4252/assets/index-s_RGzpHL.js",
+      "t": "script",
+      "s": 571424,
+      "e": 571124
+     },
+     {
+      "n": "http://localhost:4252/assets/index-DxewRTHe.css",
+      "t": "link",
+      "s": 17720,
+      "e": 17420
+     },
+     {
+      "n": "http://localhost:4252/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "t": "css",
+      "s": 695124,
+      "e": 694824
+     },
+     {
+      "n": "http://localhost:4252/laoyou-api/line",
+      "t": "fetch",
+      "s": 300,
+      "e": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "runs": [
+   {
+    "viewport": "1440x900",
+    "t_action": 3843.5,
+    "el": "街边摊\n        ",
+    "fcp": 3884,
+    "fonts": [
+     {
+      "family": "Laoyou Pixel",
+      "status": "loaded",
+      "weight": "normal"
+     }
+    ],
+    "font_check": true,
+    "dcl": 3843.8000000044703,
+    "load": 7480.60000000149,
+    "by_type": {
+     "Document": 1453,
+     "Script": 571935,
+     "Stylesheet": 17792,
+     "Font": 695146,
+     "Fetch": 0,
+     "Image": 0
+    },
+    "font_reqs": [
+     {
+      "url": "fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "bytes": 695146
+     }
+    ],
+    "total_bytes": 1286326,
+    "resources": [
+     {
+      "n": "http://localhost:4252/assets/index-s_RGzpHL.js",
+      "t": "script",
+      "s": 571424,
+      "e": 571124
+     },
+     {
+      "n": "http://localhost:4252/assets/index-DxewRTHe.css",
+      "t": "link",
+      "s": 17720,
+      "e": 17420
+     },
+     {
+      "n": "http://localhost:4252/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "t": "css",
+      "s": 695124,
+      "e": 694824
+     },
+     {
+      "n": "http://localhost:4252/laoyou-api/line",
+      "t": "fetch",
+      "s": 300,
+      "e": 0
+     }
+    ]
+   },
+   {
+    "viewport": "1440x900",
+    "t_action": 3885,
+    "el": "街边摊\n        ",
+    "fcp": 3924,
+    "fonts": [
+     {
+      "family": "Laoyou Pixel",
+      "status": "loaded",
+      "weight": "normal"
+     }
+    ],
+    "font_check": true,
+    "dcl": 3885.2000000029802,
+    "load": 7465.89999999851,
+    "by_type": {
+     "Document": 1453,
+     "Script": 571935,
+     "Stylesheet": 17792,
+     "Font": 695146,
+     "Fetch": 0,
+     "Image": 0
+    },
+    "font_reqs": [
+     {
+      "url": "fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "bytes": 695146
+     }
+    ],
+    "total_bytes": 1286326,
+    "resources": [
+     {
+      "n": "http://localhost:4252/assets/index-s_RGzpHL.js",
+      "t": "script",
+      "s": 571424,
+      "e": 571124
+     },
+     {
+      "n": "http://localhost:4252/assets/index-DxewRTHe.css",
+      "t": "link",
+      "s": 17720,
+      "e": 17420
+     },
+     {
+      "n": "http://localhost:4252/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "t": "css",
+      "s": 695124,
+      "e": 694824
+     },
+     {
+      "n": "http://localhost:4252/laoyou-api/line",
+      "t": "fetch",
+      "s": 300,
+      "e": 0
+     }
+    ]
+   },
+   {
+    "viewport": "1440x900",
+    "t_action": 3849.2999999970198,
+    "el": "街边摊\n        ",
+    "fcp": 3896,
+    "fonts": [
+     {
+      "family": "Laoyou Pixel",
+      "status": "loaded",
+      "weight": "normal"
+     }
+    ],
+    "font_check": true,
+    "dcl": 3849.7000000029802,
+    "load": 7444.89999999851,
+    "by_type": {
+     "Document": 1453,
+     "Script": 571935,
+     "Stylesheet": 17792,
+     "Font": 695146,
+     "Fetch": 0,
+     "Image": 0
+    },
+    "font_reqs": [
+     {
+      "url": "fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "bytes": 695146
+     }
+    ],
+    "total_bytes": 1286326,
+    "resources": [
+     {
+      "n": "http://localhost:4252/assets/index-s_RGzpHL.js",
+      "t": "script",
+      "s": 571424,
+      "e": 571124
+     },
+     {
+      "n": "http://localhost:4252/assets/index-DxewRTHe.css",
+      "t": "link",
+      "s": 17720,
+      "e": 17420
+     },
+     {
+      "n": "http://localhost:4252/assets/fusion-pixel-12px-proportional-sc-GgeyiBsk.woff2",
+      "t": "css",
+      "s": 695124,
+      "e": 694824
+     },
+     {
+      "n": "http://localhost:4252/laoyou-api/line",
+      "t": "fetch",
+      "s": 300,
+      "e": 0
+     }
+    ]
+   }
+  ]
+ }
+]
