@@ -2593,4 +2593,15 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 
 ### 九十五·五 部署
 
-- 见下节回填（`deploy\deploy-cli.ps1 -SkipBuild` → `site_gate` → 线上五文件 SHA256 与 `game/dist` 逐字节比）。
+### 九十五·五 部署
+
+- 第一次（build `ee01d8b2ea` / `assets/index-BIYgfISD.js`）：`deploy\deploy-cli.ps1 -SkipBuild` 成功 —— tar 0.68 MB · md5 `8f3075c6c777c4190e09a40d35018bcb` · 239 块 · `service: active` · nginx reloaded · `site_gate` 29/29 · 线上与 `game/dist` 逐字节同（`runs/mb50/evidence-online.txt` 的初版）。
+- 收口补记后再构建（build id **`8142f205fb`**，HEAD `323d4a5a`）×2 逐字节同：`index-C1ts6vOM.js` 579 932 `2646F1178E36E2C8` · `index-_JNXSb9X.css` 92 520 `FAF1E12A89422EA2` · 字体 67 892 `C23B9ECC8F9138AA` · `index.html` 2 316 `5ED978AF967EA8EF` · `sw.js` 4 477 `44F0E44A25312EDE` · beat 3 283 `91E97624…` / ledger 10 185 `EDDF2CF2…` / panels 89 724 `927ED27F…` / phaser 1 194 434 `031D7916…` / setup 3 872 `230396D4…` / world 11 119 `21ABD005…`。
+- 第二次部署（22:27–22:37）：tar 0.68 MB · md5 **`15ee76d4f0ae0698a49e30c14a0f13f9`** · 239 块 · 8 项外网检查 ok · 线上产物版本 `assets/index-C1ts6vOM.js`（与本地 dist 一致）· `site_gate` **29/29 true** · 11 个在线文件 SHA256 与 `game/dist` 全部 SAME（`runs/mb50/evidence-online.txt`）· health `playtests=97`。
+
+### 九十五·六 收口补记（主窗补，2026-12-15 22:4x）
+
+- `tools/gate/mb51_probe.py`：四种子新鲜度原用 `sd["commit"] == head_short()`，收口一提交就必假 ⇒ 改 `probe_scope.seed_fresh()`（commit `6c8f56ef`），复跑 **6/6**（「commit 6af28702 之后的提交没动过 game/src/sim」）。
+- `tools/gate/mb38_probe.py` / `mb42_probe.py` `boot()`：MB50′ 后新档首屏要等首次 `pointerdown` 才拉 Phaser；dev 下 `load` 事件早于监听注册，一次性 `PointerEvent` 会丢（`wait_for_selector("#game canvas")` 超时 25 s）⇒ 改为 300ms 间隔轮询重发、最多 25 s 直到 canvas 出现（commit `323d4a5a`）→ `mb42_probe` **12/12**（含 `c_binding_discriminative` 红/绿）、`mb38_probe` **9/9**（含 i 消融）。记 **P1196**（同 P1194 一类：老探针等 canvas 的时机假设）。
+- 扫批重跑（`runs/.tmp_sweep51.py`，34 支，`LAOYOU_EXPECT_BRANCH=main`）：**34/34 rc=0**（含 dev 7 支：mb42_dev 12/12、mb38_dev 9/9、mb34b_dev 8/8、mb28b_dev 13/13 等）。解析脚本把 `i_discriminative` 打出的红样例正文也数成 FAIL（`mb38_dev pass~16 fail~3`），以 rc=0 为准。
+- 三窗回执已发（均回「原地待命」）；`docs/批MB49…`/`MB50…`/`MB51…` 各补「收口补记」；账本行 257。

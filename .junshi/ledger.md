@@ -2979,3 +2979,10 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 聚鲸测试：`runs/mb49`（9 IT pass）· `runs/mb50`（8 IT pass）· `runs/mb51`（7 IT pass）三条 `test_gate.py` PASS。
 - 新缺口：**P1174–P1179**（MB49）· **P1180–P1184**（MB50）· **P1185–P1189 预留未用** · **P1190**（mb50.test 依赖本地 dist）· **P1191–P1193**（MB51：waitShare / 单 seed 噪声 / churn 被价牌占）· **P1194**（首屏 canvas 依赖 pointerdown）· **P1195**（SW claim 抢请求，ctx.route 失效）。
 - 副窗3 16:13 派活后 1h25m 无动作 → 17:40 改派 MB51 给副窗1、发停手令；17:53 回执已停手。
+
+### 行 257 · 2026-12-15 · MB49′/MB50′/MB51′ 收口补记（探针时机 + 两次部署）
+
+- `tools/gate/mb51_probe.py` 四种子新鲜度改 `probe_scope.seed_fresh`（`6c8f56ef`）→ 6/6；`mb38_probe.py`/`mb42_probe.py` `boot()` 改轮询重发 `pointerdown`（`323d4a5a`）→ mb42 12/12、mb38 9/9；新缺口 **P1196**（老探针等 canvas 的时机假设，同 P1194）。
+- 扫批重跑 34/34 rc=0（含 dev 7 支；`mb38_dev` 文本里 `fail~3` 是 `i_discriminative` 打印的红样例）。
+- 两次部署：第一次 build `ee01d8b2ea` / `index-BIYgfISD.js`，md5 `8f3075c6c777c4190e09a40d35018bcb`（239 块）；收口补记后重建 build id `8142f205fb`（HEAD `323d4a5a`、`index-C1ts6vOM.js` 579 932 `2646F117…`、`index.html` 2 316 `5ED978AF…`、`sw.js` 4 477 `44F0E44A…`）×2 逐字节同 → 第二次部署 md5 `15ee76d4f0ae0698a49e30c14a0f13f9`（239 块），`site_gate` 29/29，11 个在线文件 SHA256 与本地 `game/dist` 全 SAME（`runs/mb50/evidence-online.txt`），health `playtests=97`。
+- 三份批文档各补「收口补记」；三窗待命。
