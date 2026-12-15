@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-15T11:37:29.637Z",
+  "seed": 515051,
+  "days": 30,
+  "rows": [
+    {
+      "price": 9,
+      "bowls": 2116,
+      "customers": 7298,
+      "lost": 5182,
+      "lostPrice": 1684,
+      "lostRatePct": 71,
+      "revenue": 24351,
+      "days": 30
+    },
+    {
+      "price": 10,
+      "bowls": 2116,
+      "customers": 7671,
+      "lost": 5555,
+      "lostPrice": 2318,
+      "lostRatePct": 72.4,
+      "revenue": 26135,
+      "days": 30
+    },
+    {
+      "price": 11,
+      "bowls": 2059,
+      "customers": 8224,
+      "lost": 6165,
+      "lostPrice": 3702,
+      "lostRatePct": 75,
+      "revenue": 27273,
+      "days": 30
+    },
+    {
+      "price": 12,
+      "bowls": 1928,
+      "customers": 8473,
+      "lost": 6545,
+      "lostPrice": 4959,
+      "lostRatePct": 77.2,
+      "revenue": 27510,
+      "days": 30
+    },
+    {
+      "price": 15,
+      "bowls": 908,
+      "customers": 5458,
+      "lost": 4550,
+      "lostPrice": 4489,
+      "lostRatePct": 83.4,
+      "revenue": 17306,
+      "days": 30
+    }
+  ]
+}

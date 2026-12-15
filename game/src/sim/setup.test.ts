@@ -197,7 +197,13 @@ describe("2 座档不再是陷阱（批 BH′）", () => {
   }
 
   /** 开张 + 跑完一整天，取打烊单上的「卖出 / 走掉」 */
-  function oneDay(siteId: string, seed: number, pid = "p-bh"): { served: number; lost: number } {
+  function oneDay(siteId: string, seed: number, pid = "p-bh"): {
+    served: number;
+    lost: number;
+    lostPrice: number;
+    lostQueue: number;
+    lostWait: number;
+  } {
     const s = createInitialState(pid, seed);
     expect(openForBusiness(s, siteId, "探针老友粉").ok).toBe(true);
     let guard = 0;
@@ -211,13 +217,19 @@ describe("2 座档不再是陷阱（批 BH′）", () => {
     }
     const rep = s.dayReport;
     expect(rep).not.toBeNull();
-    return { served: rep!.served, lost: rep!.lost };
+    return {
+      served: rep!.served,
+      lost: rep!.lost,
+      lostPrice: rep!.lostPrice ?? 0,
+      lostQueue: rep!.lostQueue ?? 0,
+      lostWait: rep!.lostWait ?? 0,
+    };
   }
 
   const churn = (x: { served: number; lost: number }): number =>
     x.lost + x.served > 0 ? (x.lost / (x.lost + x.served)) * 100 : 0;
 
-  it("首日流失：2 座从 38% 降到 20% 上下（判据 ≤25%），4 座与 6 座仍是 0%", () => {
+  it("首日流失：2 座从 38% 降到 20% 上下（判据 ≤25%），4 座与 6 座的队满/等位流失仍是 0%", () => {
     // 批 EA′（P627）：这条判据原本在「一月整月没有行情」的世界里量的 —— 那个世界
     // 是 bug（绝对月 0 的池子空着）。现在一月也有行情，而行情日（逢圩日 +28% 进店、
     // −14% 耐心）本来就会把 2 座挤爆。所以**分两半量**：平静日守原来的 ≤25%，
@@ -230,8 +242,14 @@ describe("2 座档不再是陷阱（批 BH′）", () => {
     expect(avg).toBeLessThanOrEqual(25);
     // 单种子有波动（探针实测 27.1 / 26.4 / 0.0），但不许某一颗回到旧值附近
     for (const v of calmStall) expect(v).toBeLessThan(30);
-    for (const seed of seeds) expect(oneDay("alley", seed, calmPid("p-bh")).lost).toBe(0);
-    expect(oneDay("streetfront", 1, calmPid("p-bh")).lost).toBe(0);
+    // 批 MB51′（P1150）：钱包地板拆了，`lost` 现在含看价牌走的（lostPrice）——
+    // 这里要证的是「4 座 / 6 座平静日不靠座位或等位挤走人」，按渠道量：lostQueue + lostWait 恒 0。
+    for (const seed of seeds) {
+      const d = oneDay("alley", seed, calmPid("p-bh"));
+      expect(d.lostQueue + d.lostWait).toBe(0);
+    }
+    const d6 = oneDay("streetfront", 1, calmPid("p-bh"));
+    expect(d6.lostQueue + d6.lostWait).toBe(0);
 
     // ② 行情日：2 座仍然会掉三成（改前这个数字是 0%，因为一月压根没有行情）
     const rushStall = seeds.map((seed) => churn(oneDay("stall", seed, "p-bh-rush")));

@@ -1,47 +1,47 @@
 {
  "format": "laoyoufen-standin-v1",
- "commit": "cb6b9362",
- "generatedAt": "2026-12-15T05:57:38.245Z",
+ "commit": "3ac6e491",
+ "generatedAt": "2026-12-15T11:04:28.952Z",
  "seeds": [
   {
    "seed": 1,
    "months": 36,
-   "avgRevenue": 124013,
-   "avgWages": 4586,
-   "bowlsPerDay": 227.9,
-   "lostRatePct": 29,
-   "cash": 605758,
+   "avgRevenue": 69889,
+   "avgWages": 4757,
+   "bowlsPerDay": 120.2,
+   "lostRatePct": 73,
+   "cash": 128937,
    "tasteMax": 76
   },
   {
    "seed": 2,
    "months": 36,
-   "avgRevenue": 153095,
-   "avgWages": 6402,
-   "bowlsPerDay": 278.5,
-   "lostRatePct": 27,
-   "cash": 477551,
-   "tasteMax": 76
+   "avgRevenue": 81324,
+   "avgWages": 5589,
+   "bowlsPerDay": 147.9,
+   "lostRatePct": 66,
+   "cash": 119205,
+   "tasteMax": 77
   },
   {
    "seed": 3,
    "months": 36,
-   "avgRevenue": 152470,
-   "avgWages": 5481,
-   "bowlsPerDay": 268.8,
-   "lostRatePct": 28,
-   "cash": 561822,
-   "tasteMax": 77
+   "avgRevenue": 85613,
+   "avgWages": 5589,
+   "bowlsPerDay": 152.4,
+   "lostRatePct": 65,
+   "cash": 161907,
+   "tasteMax": 78
   },
   {
    "seed": 4,
    "months": 36,
-   "avgRevenue": 112108,
-   "avgWages": 8036,
-   "bowlsPerDay": 226.4,
-   "lostRatePct": 32,
-   "cash": 454827,
-   "tasteMax": 78
+   "avgRevenue": 83044,
+   "avgWages": 5584,
+   "bowlsPerDay": 147,
+   "lostRatePct": 66,
+   "cash": 110839,
+   "tasteMax": 77
   }
  ]
 }

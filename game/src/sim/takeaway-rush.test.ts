@@ -31,6 +31,9 @@ function rushPid(base: string): string {
 interface Cell {
   served: number;
   lost: number;
+  lostQueue: number;
+  lostPrice: number;
+  lostWait: number;
   takeaway: number;
 }
 
@@ -49,20 +52,40 @@ function oneDay(pid: string, siteId: string, grade: number): Cell {
   }
   const r = s.dayReport;
   if (!r) throw new Error(`第一天没跑完：${pid}`);
-  return { served: r.served, lost: r.lost, takeaway: r.takeaway ?? 0 };
+  return {
+    served: r.served,
+    lost: r.lost,
+    lostQueue: r.lostQueue ?? 0,
+    lostPrice: r.lostPrice ?? 0,
+    lostWait: r.lostWait ?? 0,
+    takeaway: r.takeaway ?? 0,
+  };
 }
 
 function group(n: number, siteId: string, grade: number): Cell {
   let served = 0;
   let lost = 0;
+  let lostQueue = 0;
+  let lostPrice = 0;
+  let lostWait = 0;
   let takeaway = 0;
   for (let i = 0; i < n; i += 1) {
     const c = oneDay(rushPid(`ga-rush-${siteId}-${grade}-${i}`), siteId, grade);
     served += c.served;
     lost += c.lost;
+    lostQueue += c.lostQueue;
+    lostPrice += c.lostPrice;
+    lostWait += c.lostWait;
     takeaway += c.takeaway;
   }
-  return { served: served / n, lost: lost / n, takeaway: takeaway / n };
+  return {
+    served: served / n,
+    lost: lost / n,
+    lostQueue: lostQueue / n,
+    lostPrice: lostPrice / n,
+    lostWait: lostWait / n,
+    takeaway: takeaway / n,
+  };
 }
 
 describe("行情日的端走加宽（GA′）", () => {
@@ -76,11 +99,17 @@ describe("行情日的端走加宽（GA′）", () => {
     expect(g9.served).toBeGreaterThan(g0.served + 5);
   }, 300_000);
 
-  it("4 座档：行情日的门满本来就是「座位到顶」，端走能把它压到很低", () => {
+  it("4 座档：行情日的队满流失由端走压低", () => {
     const g0 = group(8, "alley", 0);
     const g9 = group(8, "alley", 9);
-    expect(g0.lost / (g0.served + g0.lost)).toBeGreaterThan(0.1);
-    expect(g9.lost / (g9.served + g9.lost)).toBeLessThan(0.06);
+    // 批 MB51′（P1150）：钱包地板拆了，总流失现在有两支：队满 + 看价牌走的（行情日看牌价走的占大头：
+    // 段 0 实测 lost 24.5 = 队满 3.5 + 看牌价 21）。端走压的是「队满流失」这一支，
+    // 所以按队列口径量（qChurn 5.3% → 0%）；总 churn 已不能代表「门满」。
+    const qChurn = (c: Cell): number => c.lostQueue / (c.served + c.lostQueue);
+    expect(g0.lostQueue).toBeGreaterThan(0);
+    expect(g9.takeaway).toBeGreaterThan(0);
+    expect(qChurn(g9)).toBeLessThan(qChurn(g0));
+    expect(qChurn(g9)).toBeLessThan(0.06);
     expect(g9.served).toBeGreaterThan(g0.served + 10);
   }, 300_000);
 });

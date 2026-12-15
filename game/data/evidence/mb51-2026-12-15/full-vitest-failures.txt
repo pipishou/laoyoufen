@@ -1,0 +1,66 @@
+﻿⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/sim/az-unlocks.test.ts > 批 AZ′ · 四条预告接进模拟 > ② takeaway：第 9 段之后同一配平卖得更多、队满流失更少，座位一个没加（P-AZ-2）
+AssertionError: expected 162 to be less than 157.66666666666666
+ ❯ src/sim/az-unlocks.test.ts:108:26
+    106|     expect(on.served).toBeGreaterThan(off.served * 1.05);
+    107|     // 队满流失更少
+    108|     expect(on.lostQueue).toBeLessThan(off.lostQueue);
+       |                          ^
+    109|   });
+    110|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/sim/setup.test.ts > 2 座档不再是陷阱（批 BH′） > 首日流失：2 座从 38% 降到 20% 上下（判据 ≤25%），4 座与 6 座仍是 0%
+AssertionError: expected 17 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 17
+
+ ❯ src/sim/setup.test.ts:233:83
+    231|     // 单种子有波动（探针实测 27.1 / 26.4 / 0.0），但不许某一颗回到旧值附近
+    232|     for (const v of calmStall) expect(v).toBeLessThan(30);
+    233|     for (const seed of seeds) expect(oneDay("alley", seed, calmPid("p-…
+       |                                                                                   ^
+    234|     expect(oneDay("streetfront", 1, calmPid("p-bh")).lost).toBe(0);
+    235|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/sim/takeaway-rush.test.ts > 行情日的端走加宽（GA′） > 4 座档：行情日的门满本来就是「座位到顶」，端走能把它压到很低
+AssertionError: expected 0.17852161785216178 to be less than 0.06
+ ❯ src/sim/takeaway-rush.test.ts:83:45
+     81|     const g9 = group(8, "alley", 9);
+     82|     expect(g0.lost / (g0.served + g0.lost)).toBeGreaterThan(0.1);
+     83|     expect(g9.lost / (g9.served + g9.lost)).toBeLessThan(0.06);
+       |                                             ^
+     84|     expect(g9.served).toBeGreaterThan(g0.served + 10);
+     85|   }, 300_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/sim/wait-dominant.test.ts > P731：等不及这一支什么时候才走得到 > 两档的差不是骰子：同一天同 seed，只有段位不同
+AssertionError: expected 0 to be greater than 3
+ ❯ src/sim/wait-dominant.test.ts:85:21
+     83|     const a = sumDays("pair", 0, 2, 3);
+     84|     const b = sumDays("pair", 8, 2, 3);
+     85|     expect(a.queue).toBeGreaterThan(a.wait);
+       |                     ^
+     86|     expect(b.wait).toBeGreaterThan(b.queue);
+     87|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed | 214 passed (218)
+      Tests  4 failed | 2102 passed (2106)
+   Start at  19:07:31
+   Duration  508.44s (tests 82%, import 16%, transform 1%, worker 1%)
+
+    Isolate  218 workers spawned · ~453ms startup each (spawn + environment, per file)
+             at least ~98.20s faster with isolate: false — reuses workers across files instead of one per file
+
