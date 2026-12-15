@@ -1,0 +1,534 @@
+{
+  "id": "RUN-20261215-MB48",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB48′（上线试玩就绪：坏档提示与反馈入口 + 字体子集化与回收 + WebKit 全流程）",
+    "profile": "P1",
+    "build": "main@cb6b9362 + runs（最终包 build id e9d76055cf）",
+    "scope": "坏档提示/备份/导出 + 设置导出与须知 + 字体子集与缺字守卫 + 弱网脚本 + 数据回收 e2e + WebKit 走满 30 天 + 全门回归"
+  },
+  "started_at": "2026-12-15T10:30:00+08:00",
+  "fact_sources": [
+    "副窗1 回执（MB48a′）",
+    "副窗2 回执（MB48b′）",
+    "主窗亲跑（mb48a/mb48b/mb48c 探针、四种子、tsc、vitest、build×2、扫批、帧差、眼门、AI 门、长跑、小门、部署比对）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "18 条 IT 全有结论（pass / fail 如实写），S0/S1 无未收敛才放行 pass",
+    "四种子逐位等于 124 013 / 153 095 / 152 470 / 112 108（现金 605 758 / 477 551 / 561 822 / 454 827）",
+    "任一条 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 28/28 且线上五文件 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "真机（iOS 实机）手点一局",
+      "reason": "本机无 iOS 实机；引擎层用 Playwright WebKit 无头代替，dpr=3 无头性能问题已记 P1170"
+    },
+    {
+      "item": "价格弹性为零的机制修复（P1150 涨价不掉客）",
+      "reason": "会动全部四种子，须单独一批重立基线，不在本批"
+    },
+    {
+      "item": "弱网首屏 ≤3 秒（JS 拆包）",
+      "reason": "本批目标是字体这一刀与缺字断言；弱网瓶颈是 JS 571 935 B，已记 P1163"
+    },
+    {
+      "item": "web 端数据回收的定时归档入口",
+      "reason": "靠人工走 RunCommand 取 token 拉一次，已记 P1164"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 18,
+    "pass": 17,
+    "fail": 1,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 2,
+    "S1": 10,
+    "S2": 5,
+    "S3": 1
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "18 条 IT：17 pass / 1 fail（IT-07 S2 弱网首屏时间未提前，已记 P1163），S0/S1 无未收敛 → pass；全门：tsc 0、vitest 216 文件 2 083 例、build×2 逐字节同、四种子逐位不变、探针 31 支全绿、帧差 30/30、眼门真红 0、AI 4 落点、长跑 9/9、site_gate 29/29、线上五文件 SHA256 与本地逐字节同",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "坏档三种（非法 JSON / 校验失败 / 版本不认）都先备份原文到坏档键再走新档",
+      "method": "单测（mb48a.test.ts 10 例）+ 探针 mb48a_probe.py 12 项",
+      "channels": [
+        "C2",
+        "C4",
+        "C1"
+      ],
+      "expected": "提示可见、备份键内容 == 原文、正常档零提示、二次坏档不覆盖旧备份",
+      "actual": "探针 12/12：`a_notice_visible` visible=True z=11000 rect=[1440,900] 键两枚；`b_backup_equals_raw` laoyou.save.v4.bad 29 B == 原文 29 B True；`f_legal_no_notice` 重载 notice=False bad=None saveLen=5236 phase=prep；`e_second_bad_not_cover` 旧键仍第一份 True · 新键 .2 第二份 True；`d_dismiss_removes` True。单测 10/10 覆盖三种坏档",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb48a-2026-12-15/mb48a-probe.json",
+          "replay": "python -X utf8 tools/gate/mb48a_probe.py --url http://localhost:4252/"
+        },
+        {
+          "level": "E2",
+          "kind": "消融",
+          "ref": "game/data/evidence/mb48a-2026-12-15/mutate-red.txt",
+          "replay": "python -X utf8 tools/gate/mb48a_probe.py --url http://localhost:4252/ --mutate"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "「导出这份存档」下载到的就是坏档原文",
+      "method": "探针 download 事件 + 内容比对",
+      "channels": [
+        "C1",
+        "C4"
+      ],
+      "expected": "文件名/内容与原文一致",
+      "actual": "`c_export_download`：文件名 laoyoufen-badsave-20261215-131918.txt · 长 29 · 内容逐字节等于原文=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb48a-2026-12-15/mb48a-probe.json",
+          "replay": "python -X utf8 tools/gate/mb48a_probe.py --url http://localhost:4252/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "设置弹窗两枚导出按钮 ≥44px 且可点、手机视口可见",
+      "method": "探针量 rect + 真点下载 + 截图",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "h≥44、download 事件触发、JSON 含 days",
+      "actual": "`g_settings_buttons_44`：导出存档 44×44 · 导出试玩记录 95.7×44 · 弹窗可见=True（375×667）；`h_playtest_download`：playtest-20261215.json 681 B · JSON 可解析=True · days 是数组=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb48a-2026-12-15/mb48a-probe.json",
+          "replay": "python -X utf8 tools/gate/mb48a_probe.py --url http://localhost:4252/"
+        },
+        {
+          "level": "E3",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb48a-2026-12-15/settings-375x667.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "试玩须知文案不含别的作品名",
+      "method": "copy_gate + 探针文本断言",
+      "channels": [
+        "C2",
+        "C1"
+      ],
+      "expected": "命中 0",
+      "actual": "`copy_gate.py` exit 0：玩家可见文案 0 处别的作品名；`g_playtest_notice_text`：小标题『试玩须知』+ 四行（试玩版/发回/匿名上传不注册不登录不填个人信息/只在点它时下载），117 字",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "copy_gate 日志",
+          "ref": "runs/mb48/evidence/it04-copy-gate.txt",
+          "replay": "python -X utf8 tools/gate/copy_gate.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb48a-2026-12-15/mb48a-probe.json",
+          "replay": "python -X utf8 tools/gate/mb48a_probe.py --url http://localhost:4252/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "字体子集覆盖全部源码用字、无缺字",
+      "method": "subset-font.py --check + 注入生僻字 + 固定态像素差",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "覆盖率 100%；塞生僻字必红；像素 0 差",
+      "actual": "源码字符 2399 · 全量有条形 2386 · 子集字形 2386 · 缺 0；`--inject 龘` rc=1 缺 1 个点名 龘；`pixel_diff_zero` 375x667=0 / 1440x900=0（钉 Date.now + UUID 后 before/after）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb48b-2026-12-15/mb48b-probe.json",
+          "replay": "python -X utf8 tools/gate/mb48b_probe.py --url http://localhost:4252/"
+        },
+        {
+          "level": "E2",
+          "kind": "全量单测",
+          "ref": "runs/mb48/evidence/it13-vitest.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "字体体积：woff2 ≤ 150 KB（before/after gz 报数）",
+      "method": "探针读数 + 弱网证据",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "字节达标（≤153600 B）",
+      "actual": "子集 67 892 B（gzip 67 900 B），全量留档 694 824 B，门槛 ≤153 600 B；运行时字体传输 68 212 B（≤153 600）；弱网整页字体 695 146 → 68 348 B",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb48b-2026-12-15/mb48b-probe.json",
+          "replay": "python -X utf8 tools/gate/mb48b_probe.py --url http://localhost:4252/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "弱网（1.6 Mbps / 150 ms）首屏可开张时间 before/after",
+      "method": "preview(dist) CDP 弱网模拟，每视口 3 次",
+      "channels": [
+        "C9",
+        "C2"
+      ],
+      "expected": "报出两档实测值（规划期写 after ≤ before）",
+      "actual": "整页传输 1 286 326 → 659 776 B（−48.7%）、字体 695 146 → 68 348 B（−90.2%）；但首屏可点时间 375×667 三次 4016/3844/4070 → 4121/3932/4018 ms、1440×900 3844/3885/3849 → 4002/3964/3950 ms，未提前（噪声内）——弱网瓶颈是 JS 571 935 B 不是字体。规划期『after ≤ before』不成立，如实判 fail（S2，不挡放行）；已记 P1163",
+      "status": "fail",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "弱网下整页 after 659 776 B 中 JS 571 935 B 占 86.7%（docs/批MB48b-首屏与回收-2026-12-15.md §3.2/§3.3），字体这一刀只省字节不改首屏秒数；弱网读数两项见 game/data/evidence/mb48b-2026-12-15/weaknet-before.json / weaknet-after.json",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "弱网 JSON",
+          "ref": "game/data/evidence/mb48b-2026-12-15/weaknet-before.json",
+          "replay": "docs/批MB48b-首屏与回收-2026-12-15.md §3.2"
+        },
+        {
+          "level": "E2",
+          "kind": "弱网 JSON",
+          "ref": "game/data/evidence/mb48b-2026-12-15/weaknet-after.json"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "本地 server e2e：POST /playtest → 带 token GET 读回 → /stats +1；无 token 401",
+      "method": "起本地 server/app.py（--port 8790 --offline 临时 data 目录）跑脚本",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "health 200；POST /playtest 200 id=20261215-141825-97927761 days=1；带 token GET /playtest 200 含 device=mb48-selftest；/stats 200 n=1 minutes=120 bowls=30；无 token 401 · 错 token 401；CLI 缺 token exit 2 · 错 token exit 3 · 带 token exit 0（stats 打出 1 条 / 120 分钟 / 30 碗）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "e2e 输出",
+          "ref": "runs/mb48/evidence/it08-e2e.txt",
+          "replay": "python -X utf8 runs/mb48/evidence/e2e_local_server.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "线上 /stats 200、/playtest 带 token 可读回至少一条（脱敏）",
+      "method": "urllib 实测线上 /health /stats /playtest + 副窗2 带 token CLI 回收",
+      "channels": [
+        "C3",
+        "C1"
+      ],
+      "expected": "200 + 条数 + 字段齐",
+      "actual": "线上 /health 200 playtests=97（14:19）；匿名 /stats 401 · /playtest 401（均应 401）；带 token 回收（工具 tools/ops/fetch_playtests.py stats）：n=97 条、32 300 分钟、13 536 碗、流失 13 273（49.5%）、均价 ¥9.26、均味 69.24、日均 32.85 碗，报告 game/data/evidence/mb48b-2026-12-15/playtest-report.md",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "线上 API 日志",
+          "ref": "runs/mb48/evidence/it09-online-api.txt",
+          "replay": "python -X utf8 -c \"import urllib.request;print(urllib.request.urlopen('http://8.134.86.249/laoyou-api/health').read())\""
+        },
+        {
+          "level": "E1",
+          "kind": "副窗2 回收报告",
+          "ref": "game/data/evidence/mb48b-2026-12-15/playtest-report.md",
+          "replay": "LAOYOU_ADMIN_TOKEN=… python -X utf8 tools/ops/fetch_playtests.py stats"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "运营可一条命令拉试玩记录（tools/ops/fetch_playtests.py）",
+      "method": "脚本 --help + 本地实跑 stats/list/退出码",
+      "channels": [
+        "C3",
+        "C11"
+      ],
+      "expected": "可跑、不硬编码 token（只读 LAOYOU_ADMIN_TOKEN）",
+      "actual": "本地 e2e：stats 带 token rc=0 打出 1 条 / 120 分钟 / 30 碗；list rc=0 打表含 mb48-selftest；缺 token rc=2、错 token rc=3；脚本只从环境变量 LAOYOU_ADMIN_TOKEN 读 token（tools/ops/fetch_playtests.py L36-49）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "e2e 输出",
+          "ref": "runs/mb48/evidence/it08-e2e.txt",
+          "replay": "python -X utf8 tools/ops/fetch_playtests.py --help"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "WebKit 走满 30 天 / 或给已到天数与卡点；页面无白名单外 pageerror",
+      "method": "WebKit 探针 mb48c_webkit_run.py（8 分钟上限，dpr=1 手机视口 393×844）+ 消融",
+      "channels": [
+        "C1",
+        "C10",
+        "C6"
+      ],
+      "expected": "a_reached_day30 或如实报卡点",
+      "actual": "6/6 PASS：`a_reached_day30` 到 第 1 年 2 月 1 日（月 1 日 1）用时 276 s、动作 wait 2119 / next-day 30 / open 29 / event 10；`b_month_settled` months=1；`c_no_pageerror` 真红 0；`d_canvas_alive` [512,384]；`e_hud_sane` cash=¥37,918 date=第1年·2月·1日06:00；`f_shot` 三张。`--mutate`（__autoplay 空转）1 分钟到 月0 日2 ⇒ a/b 红、g_discriminative 绿。附注：dpr=3 无头 WebKit 仅 ~17 fps、×16 只走 4.6 游戏分/秒（P1170，MAX_FRAME_MS=250 封顶），dpr=1 12.4 分/秒",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb48c-2026-12-15/mb48c-probe.json",
+          "replay": "python -X utf8 tools/gate/mb48c_webkit_run.py --url http://localhost:4246/"
+        },
+        {
+          "level": "E2",
+          "kind": "消融 JSON",
+          "ref": "game/data/evidence/mb48c-2026-12-15/mb48c-mutate.json",
+          "replay": "python -X utf8 tools/gate/mb48c_webkit_run.py --url http://localhost:4246/ --mutate --minutes 1"
+        },
+        {
+          "level": "E2",
+          "kind": "跑批日志",
+          "ref": "runs/mb48/evidence/it11-webkit.txt"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "四种子逐位不变 124 013 / 153 095 / 152 470 / 112 108（现金 605 758 / 477 551 / 561 822 / 454 827）",
+      "method": "替身 probe:standin（4 种子 × 36 月）",
+      "channels": [
+        "C4",
+        "C5"
+      ],
+      "expected": "四位逐位相等",
+      "actual": "月均营收 124 013 / 153 095 / 152 470 / 112 108；现金 605 758 / 477 551 / 561 822 / 454 827；sim 指纹 1f241569f8756e1e（MB48a 只动 save-io.ts 不参与模拟）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身输出",
+          "ref": "runs/mb48/evidence/it12-seeds.txt",
+          "replay": "npm --prefix game run -s probe:standin"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "tsc 0、vitest 全绿（用例数 ≥ 2065）",
+      "method": "命令",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "exit 0",
+      "actual": "tsc --noEmit exit 0；vitest 216 文件 / 2 083 例全过（149.57 s）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "vitest 日志",
+          "ref": "runs/mb48/evidence/it13-vitest.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "build×2 逐字节相同",
+      "method": "npm run -s build 两次 + 哈希",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "同哈希",
+      "actual": "两次相同：index.html 2 316 792CE064… · sw.js 4 477 B97C7DAE… · 字体 67 892 C23B9ECC… · index-DCp6wp6x.css 92 208 4C54B14A… · index-DFaDckwE.js 1 880 104 E9E80F8A…；build id e9d76055cf",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "build 哈希 1",
+          "ref": "runs/mb48/evidence/it14-build-h1.txt",
+          "replay": "cd game && npm run -s build"
+        },
+        {
+          "level": "E2",
+          "kind": "build 哈希 2",
+          "ref": "runs/mb48/evidence/it14-build-h2.txt"
+        }
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "旧探针全套 + 新三支探针全绿",
+      "method": "扫批 runs/.tmp_sweep48.py（preview 22 + dev 9）逐支 420 s 超时",
+      "channels": [
+        "C3",
+        "C1"
+      ],
+      "expected": "全绿",
+      "actual": "31 支：30 支 rc=0；mb40 唯一红 = `m_seeds_unchanged` 缓存 sim 指纹 3badf2e9f4793615 ≠ 1f241569f8756e1e（MB48a 改 save-io.ts 使过期）；刷新替身缓存后 mb40 11/11 过（`runs/mb48/evidence/it15-mb40-fix.txt`），最终无红",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb48/evidence/it15-sweep.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep48.py"
+        },
+        {
+          "level": "E2",
+          "kind": "mb40 复跑",
+          "ref": "runs/mb48/evidence/it15-mb40-fix.txt",
+          "replay": "python -X utf8 tools/gate/mb40_probe.py --url http://localhost:4246/"
+        }
+      ]
+    },
+    {
+      "id": "IT-16",
+      "title": "帧差 30/30（字体替换若改像素须说明并重存基准）",
+      "method": "framediff_probe.py",
+      "channels": [
+        "C8",
+        "C1"
+      ],
+      "expected": "0 px 或说明",
+      "actual": "30/30 全通过 0 px（未重存基准；10 状态 × 3 视口）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "帧差日志",
+          "ref": "runs/mb48/evidence/it16-framediff.txt",
+          "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4246/"
+        }
+      ]
+    },
+    {
+      "id": "IT-17",
+      "title": "眼门真红 0 / AI 4 落点 / 长跑 9/9 / copy / debug_exit / audit_counts / audit_pixel / gen:server",
+      "method": "各门命令",
+      "channels": [
+        "C6",
+        "C8",
+        "C3"
+      ],
+      "expected": "全过",
+      "actual": "eye_gate 5 视口 ok（599/500/518/1152/1311 色）· stamp 213 · 噪声 10 · 真红 0；ai_gate 4 落点 ok true → 后 rebuild；playthrough 9/9（37 天 · fps min 56.0/avg 60.0 n=2350 · heap 0.0 · actions open 37/wait 2269/next-day 36/event 8 · line_calls 8=0.22/天 · 白名单外 console error 0 · 4xx 19 全在接口）；copy_gate ok；debug_exit_gate 4 条 ok；audit_counts 全过；audit_pixel ok（sechd 64 | icon( 60 | data-act 52）；gen:server 2 例过",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "眼门日志",
+          "ref": "runs/mb48/evidence/it17-eye.txt",
+          "replay": "python -X utf8 tools/gate/eye_gate.py shot --slug mb48-2026-12-15"
+        },
+        {
+          "level": "E2",
+          "kind": "AI 门日志",
+          "ref": "runs/mb48/evidence/it17-ai.txt",
+          "replay": "python -X utf8 tools/gate/ai_gate.py"
+        },
+        {
+          "level": "E2",
+          "kind": "长跑日志",
+          "ref": "runs/mb48/evidence/it17-playthrough.txt",
+          "replay": "python -X utf8 tools/gate/playthrough_gate.py --url http://localhost:4246/ --minutes 5"
+        }
+      ]
+    },
+    {
+      "id": "IT-18",
+      "title": "部署后 site_gate 28/28、线上五文件 SHA256 与本地逐字节相同",
+      "method": "deploy-cli.ps1 -SkipBuild + site_gate + urllib 取原始字节比 SHA256",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全 SAME",
+      "actual": "deploy-cli.ps1 -SkipBuild exit 0：tar 0.68 MB · md5 785dd91a14e532acb3ef7975ecab37a6 · chunks 237 · service active · nginx ok + reloaded · 线上产物 assets/index-DFaDckwE.js 与本地 dist 一致；site_gate 29/29 true；线上五文件 SHA256 与本地逐字节相同（index.html 2 316 792CE064… / sw.js 4 477 B97C7DAE… / 字体 67 892 C23B9ECC… / index-DCp6wp6x.css 92 208 4C54B14A… / index-DFaDckwE.js 1 880 104 E9E80F8A…），ALL_SAME=True，BUILD=e9d76055cf",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "部署日志",
+          "ref": "runs/mb48/evidence/it18-deploy.txt",
+          "replay": "deploy\\deploy-cli.ps1 -SkipBuild"
+        }
+      ]
+    }
+  ]
+}

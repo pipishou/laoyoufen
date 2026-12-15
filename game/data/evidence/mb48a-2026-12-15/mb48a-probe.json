@@ -1,16 +1,16 @@
 {
- "url": "http://localhost:4253/",
+ "url": "http://localhost:4252/",
  "ok": true,
  "rows": [
   {
    "name": "z_tree_assert",
    "ok": true,
-   "detail": "期望来源 git · 期望 batch/mb48a-badsave · 实到 batch/mb48a-badsave/3f876c40 · 本树 HEAD 3f876c40"
+   "detail": "期望来源 git · 期望 main · 实到 main/cb6b9362 · 本树 HEAD cb6b9362"
   },
   {
    "name": "f_legal_no_notice",
    "ok": true,
-   "detail": "重载后 notice=False bad=None saveLen=5243 phase=prep"
+   "detail": "重载后 notice=False bad=None saveLen=5236 phase=prep"
   },
   {
    "name": "a_notice_visible",
@@ -30,7 +30,7 @@
   {
    "name": "c_export_download",
    "ok": true,
-   "detail": "文件名 laoyoufen-badsave-20261215-124654.txt · 长 29 · 内容逐字节等于原文=True"
+   "detail": "文件名 laoyoufen-badsave-20261215-131918.txt · 长 29 · 内容逐字节等于原文=True"
   },
   {
    "name": "d_dismiss_removes",
@@ -67,7 +67,7 @@
   "legal_reload": {
    "notice": false,
    "bad": null,
-   "saveLen": 5243,
+   "saveLen": 5236,
    "phase": "prep"
   },
   "bad_notice": {
@@ -87,7 +87,7 @@
    "phase": "setup"
   },
   "export_download": {
-   "name": "laoyoufen-badsave-20261215-124654.txt",
+   "name": "laoyoufen-badsave-20261215-131918.txt",
    "len": 29
   },
   "second_bad": {

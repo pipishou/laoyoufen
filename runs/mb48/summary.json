@@ -1,0 +1,135 @@
+{
+  "run_id": "RUN-20261215-MB48",
+  "numbers": {
+    "items_total": 18,
+    "pass": 17,
+    "fail": 1,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 2,
+    "S1": 10,
+    "S2": 5,
+    "S3": 1
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "18 条 IT：17 pass / 1 fail（IT-07 S2 弱网首屏时间未提前，已记 P1163），S0/S1 无未收敛 → pass；全门：tsc 0、vitest 216 文件 2 083 例、build×2 逐字节同、四种子逐位不变、探针 31 支全绿、帧差 30/30、眼门真红 0、AI 4 落点、长跑 9/9、site_gate 29/29、线上五文件 SHA256 与本地逐字节同"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "坏档三种（非法 JSON / 校验失败 / 版本不认）都先备份原文到坏档键再走新档",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-02",
+      "title": "「导出这份存档」下载到的就是坏档原文",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-03",
+      "title": "设置弹窗两枚导出按钮 ≥44px 且可点、手机视口可见",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-04",
+      "title": "试玩须知文案不含别的作品名",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-05",
+      "title": "字体子集覆盖全部源码用字、无缺字",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "字体体积：woff2 ≤ 150 KB（before/after gz 报数）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-07",
+      "title": "弱网（1.6 Mbps / 150 ms）首屏可开张时间 before/after",
+      "status": "fail",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "本地 server e2e：POST /playtest → 带 token GET 读回 → /stats +1；无 token 401",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-09",
+      "title": "线上 /stats 200、/playtest 带 token 可读回至少一条（脱敏）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-10",
+      "title": "运营可一条命令拉试玩记录（tools/ops/fetch_playtests.py）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-11",
+      "title": "WebKit 走满 30 天 / 或给已到天数与卡点；页面无白名单外 pageerror",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-12",
+      "title": "四种子逐位不变 124 013 / 153 095 / 152 470 / 112 108（现金 605 758 / 477 551 / 561 822 / 454 827）",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-13",
+      "title": "tsc 0、vitest 全绿（用例数 ≥ 2065）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-14",
+      "title": "build×2 逐字节相同",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-15",
+      "title": "旧探针全套 + 新三支探针全绿",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-16",
+      "title": "帧差 30/30（字体替换若改像素须说明并重存基准）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-17",
+      "title": "眼门真红 0 / AI 4 落点 / 长跑 9/9 / copy / debug_exit / audit_counts / audit_pixel / gen:server",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-18",
+      "title": "部署后 site_gate 28/28、线上五文件 SHA256 与本地逐字节相同",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

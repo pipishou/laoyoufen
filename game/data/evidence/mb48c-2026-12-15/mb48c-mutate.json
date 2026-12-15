@@ -1,0 +1,94 @@
+{
+ "url": "http://localhost:4246/",
+ "mutate": true,
+ "elapsed": 60.1,
+ "actions": {
+  "mutate-wait": 480
+ },
+ "start": {
+  "month": 0,
+  "day": 1,
+  "months": 0,
+  "phase": "open",
+  "cashText": "¥15,007",
+  "dateText": "第 1 年 · 1 月 · 1 日06:40",
+  "canvas": [
+   512,
+   384
+  ],
+  "reportVisible": false
+ },
+ "end": {
+  "month": 0,
+  "day": 2,
+  "months": 0,
+  "phase": "closing",
+  "cashText": "¥16,072",
+  "dateText": "第 1 年 · 1 月 · 1 日14:00",
+  "canvas": [
+   512,
+   384
+  ],
+  "reportVisible": true
+ },
+ "errors": [],
+ "rows": [
+  {
+   "name": "a_reached_day30",
+   "ok": false,
+   "detail": "月 0 日 2（用时 60s · 动作 {'mutate-wait': 480}）"
+  },
+  {
+   "name": "b_month_settled",
+   "ok": false,
+   "detail": "months=0 · 月报可见=True"
+  },
+  {
+   "name": "c_no_pageerror",
+   "ok": true,
+   "detail": "真红 0 条 · 噪声 0 条"
+  },
+  {
+   "name": "d_canvas_alive",
+   "ok": true,
+   "detail": "canvas=[512, 384]"
+  },
+  {
+   "name": "e_hud_sane",
+   "ok": true,
+   "detail": "cash='¥16,072' date='第 1 年 · 1 月 · 1 日14:00'"
+  },
+  {
+   "name": "g_discriminative",
+   "ok": true,
+   "detail": "消融：__autoplay 空转 ⇒ 走到 月0 日2（未到 30 天）· a 判红"
+  }
+ ],
+ "trace_tail": [
+  {
+   "t": 59.5,
+   "m": 0,
+   "d": 2
+  },
+  {
+   "t": 59.6,
+   "m": 0,
+   "d": 2
+  },
+  {
+   "t": 59.7,
+   "m": 0,
+   "d": 2
+  },
+  {
+   "t": 59.8,
+   "m": 0,
+   "d": 2
+  },
+  {
+   "t": 60.0,
+   "m": 0,
+   "d": 2
+  }
+ ]
+}

@@ -2958,3 +2958,13 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 这次踩的坑（写进文档 §七）：OAuth 会话 cookie 是会话级（关浏览器即失效）；`login_aliyunid` 前缀判登录会假阳（要等 `login_aliyunid_ticket` + 二次确认）；授权是两跳（`/auth` 点完跳 `/consent` 再点同意）；这台机 200% 缩放 `GetWindowRect` 给逻辑像素（截图会被截成 1/4 的假象）；**最省事的授权方式是默认浏览器 + CLI 自带 127.0.0.1:12345 回调**。
 - 新缺口：**P1148**（AK 轮换/巡检靠人记）· **P1149**（`deploy-cli.ps1` 缺凭证预检，失效要到上传途中才炸）。
 - 文档：`docs/阿里云凭证长期化-2026-12-15.md`（新）；`docs/引导卡结案MB46′-2026-12-14.md` 增 §九 部署实录；`docs/ACCEPTANCE.md` 顶部当期行 + §五·九十三。
+
+### 行 255 · 2026-12-15 · MB48′ 上线试玩就绪（坏档提示 + 字体子集 + WebKit 全流程）
+
+- 三支同批：副窗1 `batch/mb48a-badsave`（`d6eb563a` → merge `e7db51fd`）：坏档三种先备份原文到 `laoyou.save.v4.bad`（不覆盖，第二份 `.2`）+ 首屏提示 +「导出这份存档」+ 设置里「导出试玩记录」与四行试玩须知（≥44px）；副窗2 `batch/mb48b-firstpaint`（`5097e539` → merge `486a9ae7`）：字体子集化 694 824 → **67 892 B**（主窗重切补「啃」字，`cb6b9362`）、缺字断言（注入「龘」必红）、逐像素 0 差、弱网脚本、本地 e2e + 线上回收 97 条（32 300 分 / 13 536 碗 / 流失 49.5%）；MB48c′ 主窗接手写 `tools/gate/mb48c_webkit_run.py`：WebKit 无头走满 30 天 276 s、pageerror 0、消融必红。
+- 主窗亲跑：tsc 0 · vitest **216 文件 / 2 083 例** · build×2 逐字节相同（`index-DFaDckwE.js` 1 880 104 `E9E80F8A…`、`index-DCp6wp6x.css` 92 208 `4C54B14A…`、字体 67 892 `C23B9ECC…`、build id `e9d76055cf`；AI 门后 rebuild 变 `index-D5xTntY5.js` `7277BB69…` / build id `fedf10880e`）· 四种子逐位不变 124 013 / 153 095 / 152 470 / 112 108（现金 605 758 / 477 551 / 561 822 / 454 827）· 扫批 31 支：30 绿 + mb40 因 sim 指纹过期（`3badf2e9f4793615` ≠ `1f241569f8756e1e`）红 → 刷缓存后 11/11 · 帧差 30/30 · 眼门真红 0 · AI 4 落点 ok · 长跑 9/9（37 天、fps min 56.0、堆 0.0、一句话接口 8 次 0.22/天）· copy/debug/audit/gen 全过。
+- 聚鲸测试 `runs/mb48/run.json`：18 条 IT，**17 pass / 1 fail（IT-07 S2：弱网首屏时间未提前——after ≈ before 4.0 s，瓶颈 JS 571 935 B，记 P1163）**，S0/S1 无未收敛 → 放行 pass；`test_gate.py` 绿。
+- 部署：tar 0.68 MB · md5 `785dd91a14e532acb3ef7975ecab37a6` · 237 块 · `service: active` · nginx reloaded · 线上 `assets/index-DFaDckwE.js` · `site_gate` 29/29 · 线上五文件 SHA256 与本地 dist 逐字节相同。
+- 新缺口：**P1150–P1154**（副窗1：价格弹性为零 / 坏档导出不是信封 / 备份只看当下 / 须知首屏未量 / 手机看不到上传）· **P1160–P1164**（副窗2）· **P1170–P1173**（WebKit · 副窗3 空转）。
+- 副窗3 11:57–14:15 卡住（WebKit 脚本跑完空两小时没推进）；14:11 回来 → 主窗停手令 → 已清树回 `batch/mb46-guide-assert`（HEAD `e67d5b7c`）。
+- 文档：`docs/批MB48a-坏档提示与反馈入口-2026-12-15.md` / `docs/批MB48b-首屏与回收-2026-12-15.md` / `docs/批MB48c-WebKit全流程-2026-12-15.md`（各补收口节）；ACCEPTANCE 顶部当期行 + §五·九十四；runs/mb48 `run.json` + `summary.json` + `03-验收.md` + `04-JHC.md` + `evidence/`。

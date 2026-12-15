@@ -1,0 +1,97 @@
+{
+ "url": "http://localhost:4246/",
+ "mutate": false,
+ "elapsed": 275.7,
+ "actions": {
+  "wait": 2119,
+  "next-day": 30,
+  "open": 29,
+  "event": 10
+ },
+ "start": {
+  "month": 0,
+  "day": 1,
+  "months": 0,
+  "phase": "open",
+  "cashText": "¥15,004",
+  "dateText": "第 1 年 · 1 月 · 1 日06:44",
+  "canvas": [
+   512,
+   384
+  ],
+  "reportVisible": false
+ },
+ "end": {
+  "month": 1,
+  "day": 1,
+  "months": 1,
+  "phase": "prep",
+  "cashText": "¥37,918",
+  "dateText": "第 1 年 · 2 月 · 1 日06:00",
+  "canvas": [
+   512,
+   384
+  ],
+  "reportVisible": false
+ },
+ "errors": [],
+ "rows": [
+  {
+   "name": "a_reached_day30",
+   "ok": true,
+   "detail": "月 1 日 1（用时 276s · 动作 {'wait': 2119, 'next-day': 30, 'open': 29, 'event': 10}）"
+  },
+  {
+   "name": "b_month_settled",
+   "ok": true,
+   "detail": "months=1 · 月报可见=False"
+  },
+  {
+   "name": "c_no_pageerror",
+   "ok": true,
+   "detail": "真红 0 条 · 噪声 0 条"
+  },
+  {
+   "name": "d_canvas_alive",
+   "ok": true,
+   "detail": "canvas=[512, 384]"
+  },
+  {
+   "name": "e_hud_sane",
+   "ok": true,
+   "detail": "cash='¥37,918' date='第 1 年 · 2 月 · 1 日06:00'"
+  },
+  {
+   "name": "f_shot",
+   "ok": true,
+   "detail": "01-start.png 35610B, 02-mid.png 23282B, 03-end.png 30735B"
+  }
+ ],
+ "trace_tail": [
+  {
+   "t": 275.1,
+   "m": 0,
+   "d": 30
+  },
+  {
+   "t": 275.2,
+   "m": 0,
+   "d": 30
+  },
+  {
+   "t": 275.3,
+   "m": 0,
+   "d": 30
+  },
+  {
+   "t": 275.5,
+   "m": 0,
+   "d": 30
+  },
+  {
+   "t": 275.6,
+   "m": 1,
+   "d": 1
+  }
+ ]
+}
