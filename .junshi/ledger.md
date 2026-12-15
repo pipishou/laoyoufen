@@ -2947,3 +2947,14 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 全门：tsc 0 · vitest 213 文件 / 2 065 例 · build×2 相同（`index-CxOug5X-.js` 1 876 453 `F9E65772…` · css `30AC5B7F…` · build id `3e4510e92f`）· 探针 29 支 / 422 项全绿（扫批 493.4 s）· 帧差 30/30 · 眼门 `mb46-2026-12-15` stamp 213 真红 0 · ai_gate 4/4 · 长跑 9/9（第 37 天 · fps min 59.0 / avg 60.0）· copy/debug/audit/gen 全过。
 - 新缺口 **P1145–P1147**（b5 非控件即正常仍可能点在文字格上 · a_landscape_vertical 依赖 flex 默认值 · mb35b 注释无机检）。
 - 还没做：部署仍卡阿里云 OAuth 过期（需老板重登 `aliyun configure --mode OAuth --oauth-site-type CN --profile laoyou`）。
+
+### 行 254 · 2026-12-15 · 运维补记：阿里云凭证长期化（OAuth 30 天 → RamRoleArn）+ MB46′ 补部署
+
+- 起因：MB46′ 收口后要部署，`deploy-cli.ps1` 报 `failed to refresh token: invalid_grant (Refresh token expired)`——OAuth 刷新令牌 30 天过期，这条路就断。
+- 查官方文档（`help.aliyun.com/zh/cli/oauth-credentials`、`/zh/ram/create-an-application`、`/zh/cli/configure-credentials`、`/zh/cli/ram-role-credentials`）：OAuth 刷新令牌有效期是应用侧参数、默认 30 天，`official-cli` 由平台定 ⇒ **延长不了**；官方推荐的长期做法是 **RamRoleArn**（低权限 AK 扮演 RAM 角色，CLI 自动换 STS）。
+- 落地：老板在默认浏览器登录授权一次恢复 OAuth（`sts` 返回 `acs:ram::1253357422696693:root`）→ 建 RAM 用户 `ai-deploy`（无控制台登录）+ 自定义策略 `ai-deploy-ecs`（只 Allow 6 个 ECS 动作）+ 角色 `ai-deploy-role`（信任该用户）+ 挂 `AliyunSTSAssumeRoleAccess` → 建 AK（Id 写到 `~/.aliyun/config.json`，secret 不入文档）→ `aliyun configure set --profile laoyou --mode RamRoleArn ...`。
+- 验证：`sts GetCallerIdentity` = `AssumedRoleUser` / `assumed-role/ai-deploy-role/ai-deploy`；`ecs DescribeInstances` 命中 `i-7xvhaqyhhht7o1nhag7w`；`deploy-cli.ps1 -SkipBuild` 第一次实跑 `deploy_exit=0`。
+- MB46′ 补部署：tar 1.26 MB · md5 `b1199c705add4279225be1a2712781e0` · `chunks = 441` · `service: active` · nginx ok + reloaded · 外网 8 项 ok · `线上产物版本 assets/index-CxOug5X-.js`；`site_gate` **28 / 28 true**；线上五文件与本地 dist SHA256 逐字节相同（`index.html` `559B30596060A96C…`、`sw.js` `CAA9AA3693EEEF46…`、字体 `4F0CCC75…`、js `F9E65772EA8875AB…`、css `30AC5B7F73CAE40F…`）。
+- 这次踩的坑（写进文档 §七）：OAuth 会话 cookie 是会话级（关浏览器即失效）；`login_aliyunid` 前缀判登录会假阳（要等 `login_aliyunid_ticket` + 二次确认）；授权是两跳（`/auth` 点完跳 `/consent` 再点同意）；这台机 200% 缩放 `GetWindowRect` 给逻辑像素（截图会被截成 1/4 的假象）；**最省事的授权方式是默认浏览器 + CLI 自带 127.0.0.1:12345 回调**。
+- 新缺口：**P1148**（AK 轮换/巡检靠人记）· **P1149**（`deploy-cli.ps1` 缺凭证预检，失效要到上传途中才炸）。
+- 文档：`docs/阿里云凭证长期化-2026-12-15.md`（新）；`docs/引导卡结案MB46′-2026-12-14.md` 增 §九 部署实录；`docs/ACCEPTANCE.md` 顶部当期行 + §五·九十三。

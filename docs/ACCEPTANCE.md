@@ -5,7 +5,8 @@
 > **这一份是唯一的「现在算什么算过关」入口。** 以后每跑一次整体验收，只改这一份里的日期、数字与文档链接，不再新开一份 `三维度整体验收-*.md`（解 P415：验收文档越攒越多，谁也说不清哪份是当期）。
 
 ## 一、当期是哪一份
-- **当期最后一批（2026-12-15 07:05）**：[引导卡结案MB46′-2026-12-14.md](引导卡结案MB46′-2026-12-14.md)（**MB46′：引导卡「挡按钮」不是回归，是断言前提过时**。1440×900 实测卡 `351.57×209.73 @417.6,72.6`，与三颗 `.fzbtn` 交叠 `[0,0,0] px²`、命中链 6 层直落 BUTTON、卡中心命中 `DIV.gbody`；`mb23b c_guide_is_the_old_blocker` 改按语义判（卡可见 ⇒ 交叠 0 且三颗自身命中，按掉后仍自身），`a_landscape_vertical` 改「竖屏块不得出现 flex-wrap: wrap」，`p1075` 新增 `b5` 口径（原中心不得命中控件、不得仍在 .guide；576×432 落 `SPAN.chip.flow` 判正常），新 `mb46_probe` 11 项 + `mb46.test.ts` 5 例（互斥守卫 + 判别力自证）；`game/src/**` 零改动。门：tsc 0 · vitest 213 文件 2065 例 · 探针 29 支 422 项全绿 · 帧差 30/30 · 长跑 9/9 · 四种子逐位不变）
+- **当期最后一批（2026-12-15 11:05）**：[阿里云凭证长期化-2026-12-15.md](阿里云凭证长期化-2026-12-15.md)（**运维批（玩法零改动）**：OAuth 刷新令牌 30 天过期断了部署 ⇒ 按官方文档换成 **RamRoleArn**：RAM 用户 `ai-deploy`（无控制台登录）+ 自定义策略 `ai-deploy-ecs`（只 Allow 6 个 ECS 动作）+ 角色 `ai-deploy-role` + `AliyunSTSAssumeRoleAccess`，主 profile `laoyou` 改为 RamRoleArn（CLI 自动换 STS，不再有 30 天过期）；实测 `sts GetCallerIdentity` = `assumed-role/ai-deploy-role/ai-deploy`、`ecs DescribeInstances` 命中 `i-7xvhaqyhhht7o1nhag7w`；**MB46′ 部署补完**：md5 `b1199c705add4279225be1a2712781e0`、441 块、`site_gate` 28/28、线上五文件 SHA256 与本地 dist 逐字节相同；`game/src/**` 零改动；新缺口 P1148（AK 轮换提醒）P1149（部署脚本缺凭证预检））
+- **上一批（2026-12-15 07:05）**：[引导卡结案MB46′-2026-12-14.md](引导卡结案MB46′-2026-12-14.md)（**MB46′：引导卡「挡按钮」不是回归，是断言前提过时**。1440×900 实测卡 `351.57×209.73 @417.6,72.6`，与三颗 `.fzbtn` 交叠 `[0,0,0] px²`、命中链 6 层直落 BUTTON、卡中心命中 `DIV.gbody`；`mb23b c_guide_is_the_old_blocker` 改按语义判（卡可见 ⇒ 交叠 0 且三颗自身命中，按掉后仍自身），`a_landscape_vertical` 改「竖屏块不得出现 flex-wrap: wrap」，`p1075` 新增 `b5` 口径（原中心不得命中控件、不得仍在 .guide；576×432 落 `SPAN.chip.flow` 判正常），新 `mb46_probe` 11 项 + `mb46.test.ts` 5 例（互斥守卫 + 判别力自证）；`game/src/**` 零改动。门：tsc 0 · vitest 213 文件 2065 例 · 探针 29 支 422 项全绿 · 帧差 30/30 · 长跑 9/9 · 四种子逐位不变）
 - **上一批（2026-12-15 02:20）**：[探针证据面MB47′-2026-12-14.md](探针证据面MB47′-2026-12-14.md)（**MB47′ 探针不再把「服务的是构建产物」写成绿**：新 `tools/gate/dev_guard.py` 在 preview 上显式 **SKIP**、在 dev 上真判；判据数从「数 `ok(`」改为读 checks 键；替身四行读数从 PowerShell 吐的 UTF-16 txt 换成替身自己写的 UTF-8 `game/data/standin-latest.json`（公式数 / 味道最高 tasteMax 都在）；主窗收口自修三处：`probe_scope.seed_fresh()`（「commit 是 HEAD 或 commit 之后 `game/src/sim` 零改动」，原来 `commit == HEAD` 一提交就永远不自洽）、在 main 上重出替身 JSON（四种子逐位不变）、`mb40` 缓存按新 sim 指纹现跑刷新；全门：tsc 0 · **212 文件 2 060 例** · build×2 逐字节相同（`index-CqdQQDTn.js` 1 876 453 `8C6D19C0…` / `index-html` `11B89B0A…` / `sw.js` `E1418872…`）· 四种子逐位不变 124 013 / 153 095 / 152 470 / 112 108（现金 605 758 / 477 551 / 561 822 / 454 827）· 探针 26 支 387 项全绿 + dev 两支真判 · 帧差 30/30 · 眼门 stamp 213 真红 0 · AI 4/4 · 长跑 9/9（第 37 天 · fps min 60.0）· 新缺口 P1141–P1144；部署仍卡阿里云 OAuth 过期）
 - **上一批（2026-12-15 00:4x）**：[账外单一真源与取整口径MB45′-2026-12-14.md](账外单一真源与取整口径MB45′-2026-12-14.md)（**MB45′：P1130 把 `OFF_BOOK_KEYS` 搬进 `game/src/sim/offbook.ts` 做唯一真源（界面纯 re-export，两处断言只搬不减），P1129 取整口径定为「合计按未取整值算 + 只有在整元会差 1 元时才补一句『合计按未取整累加，与逐行相加差 ¥N』」—— 整数局面屏上一字不变**；主窗收口另改五处：新增 `tools/gate/probe_scope.py` 统一 sim 指纹为 **glob 89 个文件** `98ac90dfc1c5c15f`、`mb42` 源码面改指 `sim/offbook.ts`（解 P1137）、`mb27b c` 判据口径更新（收起 709/687、展开 759/687、滚动格 600/320，新口径「滚动格限高且自己在滚 + modalbody 溢出 ≤90」）、两条重单测贴超时线放宽到 60s（P1139）；四种子逐位不变 124 013 / 153 095 / 152 470 / 112 108，现金 605 758 / 477 551 / 561 822 / 454 827；26 支探针 386 项全绿、帧差 30/30、眼门 stamp 213 真红 0）
 - **上一批（2026-12-14 19:4x）**：[绑定断言与账外定案MB42′-2026-12-14.md](绑定断言与账外定案MB42′-2026-12-14.md) + [批MB43′-判据7落地-2026-12-14.md](批MB43′-判据7落地-2026-12-14.md)（**MB42′ 账外五笔从手写表改成派生表**：OFF_BOOK_KEYS 为唯一清单，加账外字段忘了进表会被单测 C1/C5 与 mb42_probe 逮住（注掉一行必红）；**P1120 结案成文档结论：恒 0 照画 ¥0**；**MB43′ 判据写法立成第 7 条硬规则**：判据·7 要求「点得到/可见/不被遮挡」必须写明视口+屏+滚动位置+判前是否滚进视口，p1075_probe 每条命中类判据自报 @1280x800 landscape scroll=0 并落 judged_at，产品代码 0 行。全门：tsc 0 · **211 文件 2 051 例** · build×3 逐字节相同（index-C3WKOM08.js 1 875 992 7CDB9AA8…）· **四种子逐位不变** 124 013 / 153 095 / 152 470 / 112 108（现金 605 758 / 477 551 / 561 822 / 454 827）· **探针 16 支 243 项全绿** · 帧差 30/30 允许外 0 px · 眼门 stamp 213 真红 0 · 长跑 9/9 · 新缺口 P1126–P1131）：[月报可验算与本月至今MB40′-2026-12-14.md](月报可验算与本月至今MB40′-2026-12-14.md) + [P1075-引导卡命中区-2026-12-14.md](P1075-引导卡命中区-2026-12-14.md)（**MB40′ 月报给算式（P1105）+ 本月至今（P1107）**：月报多两行「−房租 ¥1,500 · −工资 ¥3,000 · −分店 ¥3,000 · −维护 ¥180 +回礼 ¥97」与「算式 ¥营收 − 支出 ¥和 + 回礼 = 利润 · 逐位相符」，月度账本标题下多一段「本月至今 · 还没结账」（实收 / 工资已发 / 客 / 流失 + 六格明细），老档缺格画「—」不画 ¥0；**P1075 引导卡命中区**：`313×209` 是引导卡**可见时**的盒子（设计 300×200 × 1.0417），收起后归零、命中落 `body`，`guide.css:31` 那行承重由新守卫探针 `p1075_probe` 13/13 钉住（消融即 6/13 红），产品代码 0 行。全门：tsc 0 · **210 文件 2 043 例** · build×3 逐字节相同（`index-DlF3p5dh.js` 1 875 937 `7E9FC54F…`）· **四种子逐位不变** 124 013 / 153 095 / 152 470 / 112 108（现金 605 758 / 477 551 / 561 822 / 454 827）· **探针 15 支 232 项全绿** · 帧差 30/30 允许外 0 px · 眼门 stamp 213 真红 0 · 长跑 9/9（fps min 58.0）· 合并后老探针逮到 `mb28b c_narrow_375` 一条假红（判据隐含「不用滚就在视口里」，实测是内容变长、`.modalbody` 滚到底后命中 True），已修判据并记进 §五·八十八·三）
@@ -2475,3 +2476,30 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 | **P1145** | `b5`「非控件即正常」仍允许点在 HUD 文字格上，只保证没点到按钮 | 能定义「可点但非预期」元素集（如 `[data-act]`）后，`b5` 加「不得命中 `[data-act]`」 | 本批目标是「引导卡不再挡按钮」，语义判已够 |
 | **P1146** | `a_landscape_vertical` 依赖 flex 默认值 nowrap（不再有字面量）；若哪天显式 `flex-wrap: wrap` 会红但错误信息只报「竖屏块 wrap」 | 红时把差异落到具体规则体（哪条 CSS 给了 wrap） | 现有三方信息（段数 + wrap 字面）已够定位 |
 | **P1147** | `mb35b_probe.py:102-107` 注释靠人眼同步，没有「注释与实现不一致」的机检（M4 靠人读） | 探针引旧规格时用 docs 锚点或单测钉住 | 注释过时属文档老化，不是回归 |
+
+## 五·九十三、运维补记：阿里云凭证长期化（OAuth 30 天 → RamRoleArn，2026-12-15）
+
+> 完整经过见 `docs/阿里云凭证长期化-2026-12-15.md`。本段只记「这次结了什么、还剩什么」。
+
+### 九十三·一 结论
+
+- 阿里云 CLI 的 OAuth 刷新令牌是**应用侧参数、默认 30 天**（`official-cli` 由平台定，用户改不了）⇒ OAuth 这条路**延长不了**。
+- 按官方文档换成 **RamRoleArn**：本机只存一把 **只能扮演角色** 的 RAM 用户 AK，CLI 每次调用自动用 STS 换 1 小时临时凭证，**不再有人工登录**。
+- 已建：RAM 用户 `ai-deploy`（不启用控制台登录）· 自定义策略 `ai-deploy-ecs`（只 Allow `ecs:RunCommand / DescribeInvocationResults / DescribeInstances / DescribeRegions / DescribeCommands / StopInvocation`）· 角色 `ai-deploy-role`（信任该用户）· 系统策略 `AliyunSTSAssumeRoleAccess`。
+- 主 profile `laoyou` 已从 OAuth 切成 RamRoleArn；`deploy\deploy-cli.ps1` 参数不用改（默认读 `laoyou`）。
+
+### 九十三·二 实测读数
+
+- `aliyun sts GetCallerIdentity --profile laoyou` → `"IdentityType":"AssumedRoleUser"`，`"Arn":"acs:ram::1253357422696693:assumed-role/ai-deploy-role/ai-deploy"`。
+- `aliyun ecs DescribeInstances --RegionId cn-guangzhou --PageSize 5` → 命中 `i-7xvhaqyhhht7o1nhag7w`。
+- `deploy\deploy-cli.ps1 -SkipBuild`：`deploy_exit=0`、tar 1.26 MB、md5 `b1199c705add4279225be1a2712781e0`、`chunks = 441`、`service: active`、nginx ok + reloaded、外网 8 项 ok、`线上产物版本 assets/index-CxOug5X-.js`。
+- `site_gate` **28 / 28 true**；线上五文件与本地 `game/dist` SHA256 逐字节相同（`index.html` 1 959 `559B30596060A96C…`、`sw.js` 4 477 `CAA9AA3693EEEF46…`、字体 694 824 `4F0CCC75…`、`index-CxOug5X-.js` 1 876 453 `F9E65772EA8875AB…`、`index-DxewRTHe.css` 91 082 `30AC5B7F73CAE40F…`）。
+- 这一步同时把 **MB46′ 的包**推上了线 —— 之前它卡在 `deploy-cli.ps1:23` 的 OAuth 刷新失败。
+
+### 九十三·三 本批新缺口
+
+| 号 | 一句话 | 判据 | 为什么现在不做 |
+| --- | --- | --- | --- |
+| **P1148** | 长期凭证的 AK 没有轮换/巡检机制（存在 `~/.aliyun/config.json`，什么时候该换靠人记） | 一个脚本能查「AK 创建天数 / 最近一次 `sts GetCallerIdentity` 成功」，超过 N 天提醒 | 本批目标是先不断线；轮换提醒下批顺手做 |
+| **P1149** | 凭证状态没有进部署预检：`deploy-cli.ps1` 一上来就调 ECS，凭证失效要在上传 441 块途中才炸 | 脚本开头加 `sts GetCallerIdentity`，失败直接给恢复提示退出 | 部署脚本是唯一部署通道，改动要单独验 |
+
