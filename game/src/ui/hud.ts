@@ -181,6 +181,12 @@ export interface HudOptions {
    * 界面这层手里一个字节的存档都不碰，判据 A3「拒绝时 localStorage 不变」才不会漏在 UI 里。
    */
   onSaveImport?: (text: string) => SaveActionResult;
+  /**
+   * 设置里「导出试玩记录」（批 MB48a′，解 G5）：把这次的摘要、每天的账与采样存成 JSON。
+   * 与「导出存档」同一条规矩 —— 存什么、叫什么名字都归 `sim/telemetry.ts` + main，
+   * HUD 只把结果念出来（`prefsSaveStatus`）。
+   */
+  onPlaytestExport?: () => SaveActionResult;
 }
 
 export interface Hud {
@@ -877,6 +883,13 @@ let lastMarketKey = "";
         <div class="prefhd2">操作一览</div>
         <div data-how-list>${howHtml()}</div>
         <div class="prefhint">点开一页就算翻过，与图鉴页那本手册同一本账；完整十六页在图鉴页。</div>
+        <div class="prefhd2">试玩须知</div>
+        <div class="prefnotes" data-playtest-notice>
+          <div>· 这是试玩版，还有没做完的地方。</div>
+          <div>· 遇到怪事请点上面「导出试玩记录」，把下载到的文件发回给我们。</div>
+          <div>· 试玩记录会匿名上传（不注册、不登录、不填个人信息）；上传不成也照样能玩。</div>
+          <div>· 「导出试玩记录」只在点它的时候下载，不会自己上传。</div>
+        </div>
       </div>
     </div>`;
   root.appendChild(prefsWrap);
@@ -955,6 +968,10 @@ let lastMarketKey = "";
         <div class="prefrow">
           <div class="preftext"><div class="prefname">导入存档</div><div class="prefhint" id="pref-hint-import">选一个之前导出的文件读回来；会盖掉现在的局面，读不回来就什么都不变</div></div>
           <button type="button" class="prefval step" data-save-import aria-describedby="pref-hint-import">导入</button>
+        </div>
+        <div class="prefrow">
+          <div class="preftext"><div class="prefname">试玩记录</div><div class="prefhint" id="pref-hint-playtest">把摘要、每天的账与采样存成 JSON 文件，遇到怪事时发回给我们</div></div>
+          <button type="button" class="prefval step" data-playtest-export aria-describedby="pref-hint-playtest">导出试玩记录</button>
         </div>`;
 
     // 批 MB′（解 P698 / P701）：解释句与「⌄ 下面还有」搬到页脚（`.preffoot`）里的小框中。
@@ -1129,6 +1146,11 @@ let lastMarketKey = "";
       // 「选文件」这句话不是错误，别留红色的 `data-save-ok=0`
       delete prefsSaveStatus.dataset.saveOk;
       prefsSaveFile.click();
+      return;
+    }
+    // 批 MB48a′（解 G5）：导出试玩记录 —— 与导出存档一样，结果由 main 给，HUD 只念
+    if (target.closest("[data-playtest-export]")) {
+      showSaveResult(opts.onPlaytestExport?.());
       return;
     }
     const btn = target.closest("[data-pref]") as HTMLElement | null;
@@ -1808,4 +1830,66 @@ const render = (s: GameState, score: RecipeScore): void => {
   };
 
   return { render, setEventNarrative, showToast };
+}
+
+/**
+ * 坏档首屏提示（批 MB48a′，解 P1038）：读档失败时告诉玩家「上次的存档读不进来，原件已留了一份」，
+ * 并给一枚「导出这份存档」把原件下回本地。
+ *
+ * 为什么挂 `host`（main 传 document.body）而不是 #hud：
+ * 首屏是「选铺面」那一屏 —— `setup.css` 的 `.setup` z-index 10000，会盖住 #hud 里
+ * 一切 `.modal`（z-index 50–96）。这一条恰恰必须开屏第一眼就看得到。
+ *
+ * 返回摘除函数，探针/测试点完「知道了」好把页面还原。
+ */
+export function mountBadSaveNotice(
+  host: HTMLElement,
+  notice: { message: string; raw: string; backupKey: string | null },
+  onExport: () => void,
+): () => void {
+  const wrap = document.createElement("div");
+  wrap.className = "badnotice";
+  wrap.dataset.badnotice = "1";
+  if (notice.backupKey) wrap.dataset.badBackupKey = notice.backupKey;
+  wrap.innerHTML =
+    '<div class="badbox card" role="alertdialog" aria-modal="true" aria-label="上次的存档读不进来">' +
+    '<div class="badttl">上次的存档读不进来</div>' +
+    '<p class="badbody" data-badnotice-body></p>' +
+    '<div class="badacts">' +
+    '<button type="button" class="badbtn" data-badnotice-export>导出这份存档</button>' +
+    '<button type="button" class="badbtn" data-badnotice-dismiss>知道了</button>' +
+    '</div></div>';
+  // message 用 textContent 写（不拼 HTML）：它带着玩家原文里的长度，拼字符串会被啃
+  const body = wrap.querySelector("[data-badnotice-body]") as HTMLElement;
+  body.textContent = notice.message;
+
+  const btns = Array.from(wrap.querySelectorAll<HTMLButtonElement>("button"));
+  const first = btns[0] ?? null;
+  const last = btns[btns.length - 1] ?? null;
+  const remove = (): void => {
+    document.removeEventListener("keydown", onKey);
+    wrap.remove();
+  };
+  const onKey = (ev: KeyboardEvent): void => {
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      remove();
+      return;
+    }
+    if (ev.key !== "Tab" || !first || !last) return;
+    const active = document.activeElement;
+    if (ev.shiftKey && (active === first || !wrap.contains(active))) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && active === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  };
+  wrap.querySelector("[data-badnotice-export]")?.addEventListener("click", () => onExport());
+  wrap.querySelector("[data-badnotice-dismiss]")?.addEventListener("click", () => remove());
+  document.addEventListener("keydown", onKey);
+  host.appendChild(wrap);
+  first?.focus();
+  return remove;
 }
