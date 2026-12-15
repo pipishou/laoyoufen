@@ -1,0 +1,55 @@
+{
+ "sw": {
+  "has": true,
+  "active": true,
+  "state": "activated",
+  "script": "http://localhost:4250/sw.js"
+ },
+ "controlled_after_reload": true,
+ "phase": "prep",
+ "canvas": 1,
+ "ledger": {
+  "hidden": false,
+  "len": 309
+ },
+ "recipe_title": "配方研发 · 汤 / 粉 / 浇头",
+ "assets": {
+  "world-CBP69BKh.js": {
+   "status": 200,
+   "sw": true
+  },
+  "phaser-CyhdGvU8.js": {
+   "status": 200,
+   "sw": true
+  },
+  "beat-CO-1PAlA.js": {
+   "status": 200,
+   "sw": true
+  },
+  "ledger-Ccqczbfi.js": {
+   "status": 200,
+   "sw": true
+  },
+  "panels-CwsEIbdQ.js": {
+   "status": 200,
+   "sw": true
+  }
+ },
+ "cache_keys": [
+  "index.html",
+  "manifest.json",
+  "icon-192.png",
+  "icon-512.png",
+  "",
+  "fusion-pixel-12px-proportional-sc-CZa7Umnj.woff2",
+  "index-DCp6wp6x.css",
+  "index-DQL69Zgx.js",
+  "setup-CPc7hvZJ.js",
+  "world-CBP69BKh.js",
+  "phaser-CyhdGvU8.js",
+  "ledger-Ccqczbfi.js",
+  "beat-CO-1PAlA.js",
+  "panels-CwsEIbdQ.js"
+ ],
+ "pageerrors": []
+}

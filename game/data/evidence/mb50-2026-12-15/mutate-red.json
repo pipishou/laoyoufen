@@ -1,0 +1,18 @@
+{
+ "what": "main.ts 改回 HEAD 静态 import 版重新 build",
+ "t_action": [
+  4814.4000000059605,
+  4409.70000000298
+ ],
+ "script_bytes": [
+  573072,
+  573072
+ ],
+ "chunks": [],
+ "js_budget": 343161,
+ "t_action_limit": 3000,
+ "red": [
+  "a_weaknet_t_action",
+  "b_first_screen_js_bytes"
+ ]
+}
