@@ -1,6 +1,7 @@
 import type { EventNarrative } from "../ai/director";
 import { playSfx } from "../audio/sfx";
 import { applyPrefs, defaultPrefs, leanNote, loadPrefs, nextVolume, prefAnnounce, prefAriaText, prefValueWord, savePrefs, togglePref, type Prefs } from "./prefs";
+import { badSaveBackupLabel, escapeText, playtestUploadResultText, playtestUploadStateText, type BadSaveBackupInfo, type PlaytestUploadResult, type PlaytestUploadState } from "./playtest";
 import { ARCHETYPE_BY_ID } from "../data/customers";
 import { EVENTS_BY_ID } from "../data/events";
 import { isPressureEvent } from "../sim/events";
@@ -187,6 +188,27 @@ export interface HudOptions {
    * HUD 只把结果念出来（`prefsSaveStatus`）。
    */
   onPlaytestExport?: () => SaveActionResult;
+  /**
+   * 设置里「上传试玩记录」（批 MB49′，解 P1154）：马上把这一份传一次，不看 10 分钟门槛。
+   *
+   * 为什么要有这颗按钮：手机上 Shift+U 按不出来（没有键盘），而「遇到怪事把文件发回」
+   * 在手机上意味着「先下载、再找文件、再发」，掉一步就断了。上传结果**由 main 给原文**
+   * （`uploadPlaytest()` 的返回值），怎么念归 HUD，句子在 `ui/playtest.ts` 里。
+   */
+  onPlaytestUpload?: () => Promise<PlaytestUploadResult> | PlaytestUploadResult;
+  /**
+   * 「上传试玩记录」下面那句状态实况要的三个事实：开没开、上次挂在哪、这一局多少分钟。
+   * 由 main 现问 `sim/telemetry.ts`（`uploadEnabled` / `uploadPending` / `summarize`）——
+   * 界面这层**不缓存、不推算**，否则「自动上传开着」会和真实行为对不上（那就是撒谎）。
+   */
+  getPlaytestUploadState?: () => PlaytestUploadState;
+  /**
+   * 设置里「坏档备份」（批 MB49′，解 P1152）：这台机器上实际存在的备份键与长度。
+   * 只读 —— 本批不做清理/上限，理由写在 `docs/批MB49-试玩反馈入口-2026-12-15.md` 的新缺口里。
+   */
+  getBadSaveBackups?: () => BadSaveBackupInfo[];
+  /** 点某一行的「下载」：把那份备份原文存成文件（内容与命名都归 main）。 */
+  onBadSaveDownload?: (key: string) => SaveActionResult;
 }
 
 export interface Hud {
@@ -874,6 +896,7 @@ let lastMarketKey = "";
            探针用 set_input_files 直接灌文件，同样不看可见性 —— 所以这里不必给它版面。 -->
       <input type="file" accept=".json,application/json" data-save-file hidden>
       <div class="preffoot">改了立刻生效。这份设置只记在这台机器上，不进存档；换台设备、清了缓存就回到默认。
+        <div class="prefnote" data-playtest-hint>试玩须知在下面「操作一览」那一栏的最底下（往下滑）；遇到怪事点上面「导出试玩记录」，把下载到的文件发回给我们。</div>
         <div class="prefnotewrap" data-pref-notewrap></div>
         <div class="prefnote" data-save-status role="status" aria-live="polite"></div>
         <button type="button" class="prefclose" data-prefs-dismiss>关闭</button>
@@ -919,6 +942,43 @@ let lastMarketKey = "";
     // 成功/失败分开标，探针与样式各读各的（失败时那句「你现在的局面没动」不能只靠颜色区分）
     if (r) prefsSaveStatus.dataset.saveOk = r.ok ? "1" : "0";
     else delete prefsSaveStatus.dataset.saveOk;
+  };
+
+  /**
+   * 批 MB49′（解 P1154）：上传行 + 一句状态实况。
+   *
+   * 状态句每次 `renderPrefs()` 现问一次（`opts.getPlaytestUploadState`），
+   * 不在 mount 时算一次就冻住 —— 玩家打开设置那一刻的「挂在哪 / 多少分钟」才是他看到的那句。
+   * 这一行是 `.prefrow` 里唯一的**两段说明**（hint + 状态），`aria-describedby` 两个 id 都指向。
+   */
+  const uploadRowHtml = (): string => {
+    const state = opts.getPlaytestUploadState?.() ?? { enabled: false, pending: null, minutes: 0 };
+    const text = escapeText(playtestUploadStateText(state));
+    return `<div class="prefrow">
+          <div class="preftext"><div class="prefname">上传试玩记录</div><div class="prefhint" id="pref-hint-upload">马上传一份给开发者；匿名，不注册、不登录</div><div class="prefnote" id="pref-upload-state" data-upload-state>${text}</div></div>
+          <button type="button" class="prefval step" data-playtest-upload aria-describedby="pref-hint-upload pref-upload-state">上传试玩记录</button>
+        </div>`;
+  };
+
+  /**
+   * 批 MB49′（解 P1152）：坏档备份的只读清单 —— 一条备份一行，名字 + 键 + 字节数 + 下载。
+   * 一份都没有时**整块不出现**（设置里不留一排空按钮；「没有」这件事首屏提示已经说过一次）。
+   */
+  const badSaveRowsHtml = (): string => {
+    const backups = opts.getBadSaveBackups?.() ?? [];
+    if (!backups.length) return "";
+    const head = `<div class="prefrow">
+          <div class="preftext"><div class="prefname">坏档备份</div><div class="prefhint">上次读不进来的存档原文，共 ${backups.length} 份；这里只能看和下载</div></div>
+        </div>`;
+    const items = backups
+      .map(
+        (b) => `<div class="prefrow" data-badsave-key="${escapeText(b.key)}">
+          <div class="preftext"><div class="prefname">${escapeText(badSaveBackupLabel(b.key))}</div><div class="prefhint">${escapeText(b.key)} · ${b.len.toLocaleString("zh-CN")} 字节</div></div>
+          <button type="button" class="prefval step" data-badsave-download="${escapeText(b.key)}">下载</button>
+        </div>`,
+      )
+      .join("");
+    return head + items;
   };
 
   const renderPrefs = (): void => {
@@ -972,7 +1032,7 @@ let lastMarketKey = "";
         <div class="prefrow">
           <div class="preftext"><div class="prefname">试玩记录</div><div class="prefhint" id="pref-hint-playtest">把摘要、每天的账与采样存成 JSON 文件，遇到怪事时发回给我们</div></div>
           <button type="button" class="prefval step" data-playtest-export aria-describedby="pref-hint-playtest">导出试玩记录</button>
-        </div>`;
+        </div>${uploadRowHtml()}${badSaveRowsHtml()}`;
 
     // 批 MB′（解 P698 / P701）：解释句与「⌄ 下面还有」搬到页脚（`.preffoot`）里的小框中。
     // 原来它跟在七行之后，实测三档视口首屏可见行数全是 **0**（整个在折线以下，
@@ -1151,6 +1211,38 @@ let lastMarketKey = "";
     // 批 MB48a′（解 G5）：导出试玩记录 —— 与导出存档一样，结果由 main 给，HUD 只念
     if (target.closest("[data-playtest-export]")) {
       showSaveResult(opts.onPlaytestExport?.());
+      return;
+    }
+    // 批 MB49′（解 P1154）：马上上传一次。`uploadPlaytest()` 是异步的，所以先写一句
+    // 「正在上传」，回来再念结果、并把状态实况重算一遍（pending 与分钟数都可能变了）。
+    if (target.closest("[data-playtest-upload]")) {
+      const run = opts.onPlaytestUpload;
+      if (!run) return;
+      prefsSaveStatus.textContent = "正在上传试玩记录…";
+      delete prefsSaveStatus.dataset.saveOk;
+      const refreshState = (): void => {
+        const line = prefsWrap.querySelector("[data-upload-state]") as HTMLElement | null;
+        if (line) {
+          line.textContent = playtestUploadStateText(opts.getPlaytestUploadState?.() ?? { enabled: false, pending: null, minutes: 0 });
+        }
+      };
+      void Promise.resolve(run())
+        .then((r) => {
+          showSaveResult({ ok: r.ok, message: playtestUploadResultText(r) });
+          refreshState();
+        })
+        .catch((err: unknown) => {
+          const why = err instanceof Error ? err.message : String(err);
+          showSaveResult({ ok: false, message: `没传上去（${why}），之后联网会自动补。` });
+          refreshState();
+        });
+      return;
+    }
+    // 批 MB49′（解 P1152）：下载某一份坏档备份 —— 原文怎么取、文件叫什么都在 main，HUD 只念结果。
+    if (target.closest("[data-badsave-download]")) {
+      const row = target.closest("[data-badsave-download]") as HTMLElement | null;
+      const key = String(row?.dataset.badsaveDownload ?? "");
+      if (key) showSaveResult(opts.onBadSaveDownload?.(key));
       return;
     }
     const btn = target.closest("[data-pref]") as HTMLElement | null;
@@ -1858,7 +1950,10 @@ export function mountBadSaveNotice(
     '<div class="badacts">' +
     '<button type="button" class="badbtn" data-badnotice-export>导出这份存档</button>' +
     '<button type="button" class="badbtn" data-badnotice-dismiss>知道了</button>' +
-    '</div></div>';
+    '</div>' +
+    // 批 MB49′（解 P1151）：说清下载到的是什么 —— 上次存档的**原文**，不是能「导入存档」的档
+    '<div class="badhint" data-badnotice-hint>下载到的是上次存档的原文（不是能「导入存档」的档）；留在手机里发给开发者查问题用。</div>' +
+    '</div>';
   // message 用 textContent 写（不拼 HTML）：它带着玩家原文里的长度，拼字符串会被啃
   const body = wrap.querySelector("[data-badnotice-body]") as HTMLElement;
   body.textContent = notice.message;

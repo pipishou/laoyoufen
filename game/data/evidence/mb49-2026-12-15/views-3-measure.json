@@ -1,0 +1,161 @@
+{
+  "375x667": {
+    "notice": {
+      "x": 82,
+      "y": 1019,
+      "w": 212,
+      "h": 220,
+      "bottom": 1239,
+      "clippedBy": "prefhelp[622,662]",
+      "inViewport": false
+    },
+    "hint": {
+      "x": 82,
+      "y": 391,
+      "w": 212,
+      "h": 113,
+      "bottom": 503,
+      "clippedBy": null,
+      "inViewport": true
+    },
+    "uploadBtn": {
+      "x": 198,
+      "y": 579,
+      "w": 96,
+      "h": 44,
+      "bottom": 623,
+      "clippedBy": "prefbody[61,331]",
+      "inViewport": true
+    },
+    "exportBtn": {
+      "x": 198,
+      "y": 492,
+      "w": 96,
+      "h": 44,
+      "bottom": 536,
+      "clippedBy": "prefbody[61,331]",
+      "inViewport": true
+    },
+    "prefbody": {
+      "y": 61,
+      "h": 415,
+      "scrollH": 934,
+      "scrollTop": 0
+    },
+    "prefhelp": {
+      "y": 622,
+      "h": 61,
+      "scrollH": 955
+    },
+    "box": {
+      "y": 4,
+      "h": 659
+    }
+  },
+  "393x844": {
+    "notice": {
+      "x": 81,
+      "y": 1154,
+      "w": 232,
+      "h": 200,
+      "bottom": 1354,
+      "clippedBy": "prefhelp[788,839]",
+      "inViewport": false
+    },
+    "hint": {
+      "x": 81,
+      "y": 562,
+      "w": 232,
+      "h": 92,
+      "bottom": 655,
+      "clippedBy": null,
+      "inViewport": true
+    },
+    "uploadBtn": {
+      "x": 216,
+      "y": 582,
+      "w": 96,
+      "h": 44,
+      "bottom": 626,
+      "clippedBy": "prefbody[62,503]",
+      "inViewport": true
+    },
+    "exportBtn": {
+      "x": 216,
+      "y": 494,
+      "w": 96,
+      "h": 44,
+      "bottom": 538,
+      "clippedBy": "prefbody[62,503]",
+      "inViewport": true
+    },
+    "prefbody": {
+      "y": 62,
+      "h": 647,
+      "scrollH": 895,
+      "scrollTop": 0
+    },
+    "prefhelp": {
+      "y": 788,
+      "h": 74,
+      "scrollH": 836
+    },
+    "box": {
+      "y": 4,
+      "h": 836
+    }
+  },
+  "1440x900": {
+    "notice": {
+      "x": 511,
+      "y": 1179,
+      "w": 417,
+      "h": 185,
+      "bottom": 1364,
+      "clippedBy": "prefhelp[716,891]",
+      "inViewport": false
+    },
+    "hint": {
+      "x": 523,
+      "y": 404,
+      "w": 394,
+      "h": 85,
+      "bottom": 489,
+      "clippedBy": null,
+      "inViewport": true
+    },
+    "uploadBtn": {
+      "x": 801,
+      "y": 922,
+      "w": 116,
+      "h": 52,
+      "bottom": 974,
+      "clippedBy": "prefbody[82,350]",
+      "inViewport": false
+    },
+    "exportBtn": {
+      "x": 801,
+      "y": 799,
+      "w": 116,
+      "h": 52,
+      "bottom": 850,
+      "clippedBy": "prefbody[82,350]",
+      "inViewport": true
+    },
+    "prefbody": {
+      "y": 82,
+      "h": 228,
+      "scrollH": 815,
+      "scrollTop": 0
+    },
+    "prefhelp": {
+      "y": 716,
+      "h": 149,
+      "scrollH": 553
+    },
+    "box": {
+      "y": 7,
+      "h": 886
+    }
+  }
+}
