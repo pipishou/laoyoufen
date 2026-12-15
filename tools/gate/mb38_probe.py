@@ -32,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -203,8 +204,18 @@ def sim_untouched():
 def boot(pg, url):
     pg.goto(url, wait_until="load")
     # 批 MB50' 起：新档首屏要等玩家第一次点按才拉 Phaser（canvas 随之出现）；探针模拟这次交互信号。
-    pg.evaluate("window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))")
-    pg.wait_for_selector("#game canvas", timeout=25000)
+    # dev 下 load 事件可能早于监听注册：一次性的 event 会丢 ⇒ 轮询重发直到 canvas 出现（最多 25s）。
+    deadline = time.time() + 25
+    while time.time() < deadline:
+        try:
+            pg.evaluate("window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))")
+            c = pg.locator("#game canvas")
+            if c.count() and c.first.is_visible():
+                break
+        except Exception:
+            pass
+        pg.wait_for_timeout(300)
+    pg.wait_for_selector("#game canvas", timeout=5000)
     pg.wait_for_timeout(1200)
 
 
