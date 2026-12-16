@@ -1,0 +1,176 @@
+{
+ "days": [
+  {
+   "month": 0,
+   "day": 2,
+   "cash": 15792,
+   "price": 10,
+   "served": 0,
+   "lost": 0,
+   "lostPrice": 0,
+   "report": {
+    "date": "第 1 年 · 1 月 · 1 日",
+    "settle": "还没到结账日",
+    "rev": "¥771",
+    "served": "61 碗",
+    "lost": "24 位",
+    "sat": "67",
+    "note": "今天站住了：一碗毛利约 ¥4.1，明天试试多卖几碗。 熟客「的士司机」回礼 ¥440：「呢啲八角我地山里摘，比出面买香。你收住用。」",
+    "cash": "¥15,792",
+    "revSub": "（含零售 ¥120）",
+    "hint": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+    "why": "先把锅烧热 · 头一天，别急着招呼人。锅烧到冒青烟，油一泼下去才香；粉下晚了，酸笋就只会在汤里飘着。 | 今天 24 位看了价牌就走。最便宜那款要 ¥10，街坊掏钱手是要停一下的。"
+   }
+  },
+  {
+   "month": 0,
+   "day": 3,
+   "cash": 17759,
+   "price": 10,
+   "served": 0,
+   "lost": 0,
+   "lostPrice": 0,
+   "report": {
+    "date": "第 1 年 · 1 月 · 2 日",
+    "settle": "还没到结账日",
+    "rev": "¥892",
+    "served": "70 碗",
+    "lost": "93 位",
+    "sat": "56",
+    "note": "走了 93 位：77 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2（第 1/4 步）。 出餐能力今天顶到 65 碗（卡在座位），上面那 77 位就是这么走的。 熟客「街坊阿叔」回礼 ¥1600：「我个仔满月，呢啲红鸡蛋你收住，街坊一人两只。」",
+    "cash": "¥17,759",
+    "revSub": "（含零售 ¥120）",
+    "hint": "",
+    "why": "一碗要有人等 · 有人肯在门口站着等，这店才算开张。让人等不要紧，要紧的是别让他等得不明不白。 | 今天 77 位站在门口没进来。就 4 张桌，一碗要吃上 7 分钟——今天出了 70 碗，已经顶到边了。"
+   }
+  },
+  {
+   "month": 0,
+   "day": 4,
+   "cash": 21290,
+   "price": 10,
+   "served": 0,
+   "lost": 0,
+   "lostPrice": 0,
+   "report": {
+    "date": "第 1 年 · 1 月 · 3 日",
+    "settle": "还没到结账日",
+    "rev": "¥901",
+    "served": "72 碗",
+    "lost": "122 位",
+    "sat": "57",
+    "note": "走了 122 位：93 位是门口站满了没进来。 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2（第 1/4 步）。 出餐能力今天顶到 65 碗（卡在座位），上面那 93 位就是这么走的。 熟客「批发老板」回礼 ¥2240：「你唔好推，呢啲嘢我地多到食唔完，摆喺你度有人食就唔浪费。」 约好的账：3 天后（1 月 6 日）· 老韦来还个人情。",
+    "cash": "¥21,290",
+    "revSub": "（含零售 ¥120）",
+    "hint": "",
+    "why": "酸笋先下锅 · 酸笋要挑脆的，闻着有点冲才对。冲劲一进锅就散了，剩下的才是老友味。 | 今天 93 位站在门口没进来。就 4 张桌，一碗要吃上 7 分钟——今天出了 72 碗，已经顶到边了。"
+   }
+  }
+ ],
+ "events": [
+  {
+   "title": "回南天",
+   "body": "清晨的骑楼还带着潮气，卷帘门刚推上去。回南天，玻璃全是水汽，地上返潮，客人进门差点滑一跤。",
+   "choices": [
+    {
+     "txt": "开除湿机¥-45 · 口碑 +0.1",
+     "dis": false
+    },
+    {
+     "txt": "铺块纸板硬扛口碑 -0.12",
+     "dis": false
+    }
+   ],
+   "pick": 0
+  },
+  {
+   "title": "酸笋坊阿婆",
+   "body": "锅里的水刚响，巷口已经有人探头。巷口酸笋坊的阿婆拎来一坛刚起的酸笋，掀开盖，酸香冲得人眯眼。她说今年的笋好，问你要不要。",
+   "choices": [
+    {
+     "txt": "整坛收下¥-120 · 酸笋热潮 +14",
+     "dis": false
+    },
+    {
+     "txt": "要半坛¥-60 · 酸笋热潮 +7",
+     "dis": false
+    },
+    {
+     "txt": "婉拒口碑 -0.05",
+     "dis": false
+    }
+   ],
+   "pick": 0
+  }
+ ],
+ "issues": [],
+ "shots": [
+  "mob1-ledger-end.png"
+ ],
+ "steps": 6,
+ "ledger": {
+  "title": "账本 · 月度与年度结算",
+  "bodyLen": 347,
+  "months": []
+ },
+ "final": {
+  "month": 0,
+  "day": 4,
+  "cash": 21290,
+  "phase": "prep",
+  "price": 10,
+  "served": 0,
+  "lost": 0,
+  "lostPrice": 0,
+  "lostQueue": 0,
+  "lostWait": 0,
+  "revToday": 0,
+  "off": {
+   "pack": 0,
+   "retail": 358.5,
+   "contest": 0,
+   "event": 835,
+   "gift": 4280
+  },
+  "guide": "⑤ 今天卖够 20 碗",
+  "guideStep": "5/5",
+  "guideVisible": false,
+  "clock": "06:00",
+  "cashText": "¥21,290",
+  "todayText": "0",
+  "toasts": [
+   "学生仔看价牌走了（最便宜 ¥10 超预算 ¥8）",
+   "成就 · 一百点人情（¥1000）：这条街欠你的人情，都记在账上。",
+   "新的一天，先看看配方和价牌"
+  ],
+  "dayReport": null,
+  "evt": null,
+  "panel": "账本 · 月度与年度结算",
+  "serve": {
+   "vis": false,
+   "dis": true,
+   "txt": "端碗·没客"
+  },
+  "pull": {
+   "vis": false,
+   "dis": false,
+   "txt": "招呼 ¥30"
+  },
+  "frenzy": {
+   "vis": false,
+   "dis": true,
+   "txt": "还差 25"
+  },
+  "openpill": {
+   "vis": true,
+   "dis": false,
+   "txt": "● 开门营业"
+  }
+ },
+ "errors": [
+  "console:Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "console:Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "console:Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

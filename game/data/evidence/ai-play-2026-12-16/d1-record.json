@@ -1,0 +1,419 @@
+{
+ "steps": [
+  {
+   "step": "setup",
+   "snap": {
+    "month": 0,
+    "day": 1,
+    "cash": 30000,
+    "phase": "setup",
+    "price": 9,
+    "served": 0,
+    "lost": 0,
+    "revToday": 0,
+    "toppings": 0,
+    "guide": "",
+    "guideStep": "",
+    "guideBody": "",
+    "guideVisible": false,
+    "score": null,
+    "grade": null,
+    "toasts": [],
+    "dayReport": null,
+    "evt": null,
+    "openpill": "● 还没开张",
+    "shiftServe": null,
+    "shiftPull": null,
+    "frenzyOpen": null,
+    "frenzyTxt": "热卖槽 0%（有人排队且满意才涨）",
+    "queue": "0/12",
+    "clock": null,
+    "panelOpen": false,
+    "panelTitle": null,
+    "prefsOpen": false
+   }
+  },
+  {
+   "step": "open-disabled",
+   "ok": true
+  },
+  {
+   "step": "pick site",
+   "snap": {
+    "month": 0,
+    "day": 1,
+    "cash": 30000,
+    "phase": "setup",
+    "price": 9,
+    "served": 0,
+    "lost": 0,
+    "revToday": 0,
+    "toppings": 0,
+    "guide": "",
+    "guideStep": "",
+    "guideBody": "",
+    "guideVisible": false,
+    "score": null,
+    "grade": null,
+    "toasts": [],
+    "dayReport": null,
+    "evt": null,
+    "openpill": "● 还没开张",
+    "shiftServe": null,
+    "shiftPull": null,
+    "frenzyOpen": null,
+    "frenzyTxt": "热卖槽 0%（有人排队且满意才涨）",
+    "queue": "0/12",
+    "clock": null,
+    "panelOpen": false,
+    "panelTitle": null,
+    "prefsOpen": false
+   }
+  },
+  {
+   "step": "opened",
+   "snap": {
+    "month": 0,
+    "day": 1,
+    "cash": 15000,
+    "phase": "prep",
+    "price": 9,
+    "served": 0,
+    "lost": 0,
+    "revToday": 0,
+    "toppings": 0,
+    "guide": "① 先把味道调起来",
+    "guideStep": "1/5",
+    "guideBody": "现在还没开门，时间不会走。点左下「配方」，把汤和粉的滑杆往右拨，把这碗调到 70 分以上——味道分决定来多少人、也决定他们肯出多少钱。",
+    "guideVisible": true,
+    "score": null,
+    "grade": null,
+    "toasts": [
+     "老友粉店 开张了，先调好一碗粉的味道"
+    ],
+    "dayReport": null,
+    "evt": null,
+    "openpill": "● 开门营业",
+    "shiftServe": null,
+    "shiftPull": null,
+    "frenzyOpen": null,
+    "frenzyTxt": "热卖槽 0%（有人排队且满意才涨）",
+    "queue": "0/12",
+    "clock": null,
+    "panelOpen": false,
+    "panelTitle": null,
+    "prefsOpen": false
+   }
+  },
+  {
+   "step": "recipe opened",
+   "snap": {
+    "month": 0,
+    "day": 1,
+    "cash": 15000,
+    "phase": "prep",
+    "price": 9,
+    "served": 0,
+    "lost": 0,
+    "revToday": 0,
+    "toppings": 0,
+    "guide": "① 先把味道调起来",
+    "guideStep": "1/5",
+    "guideBody": "现在还没开门，时间不会走。点左下「配方」，把汤和粉的滑杆往右拨，把这碗调到 70 分以上——味道分决定来多少人、也决定他们肯出多少钱。",
+    "guideVisible": true,
+    "score": "68",
+    "grade": "B",
+    "toasts": [
+     "老友粉店 开张了，先调好一碗粉的味道"
+    ],
+    "dayReport": null,
+    "evt": null,
+    "openpill": "● 开门营业",
+    "shiftServe": null,
+    "shiftPull": null,
+    "frenzyOpen": null,
+    "frenzyTxt": "热卖槽 0%（有人排队且满意才涨）",
+    "queue": "0/12",
+    "clock": null,
+    "panelOpen": true,
+    "panelTitle": "配方研发 · 汤 / 粉 / 浇头",
+    "prefsOpen": false
+   }
+  },
+  {
+   "step": "sliders",
+   "snap": {
+    "month": 0,
+    "day": 1,
+    "cash": 15000,
+    "phase": "prep",
+    "price": 9,
+    "served": 0,
+    "lost": 0,
+    "revToday": 0,
+    "toppings": 0,
+    "guide": "② 加两样浇头",
+    "guideStep": "2/5",
+    "guideBody": "第一排最左那两个：「酸笋」「豆豉」，各点一下加进这碗。浇头是味道的一部分，也占成本。",
+    "guideVisible": true,
+    "score": "71",
+    "grade": "B",
+    "toasts": [],
+    "dayReport": null,
+    "evt": null,
+    "openpill": "● 开门营业",
+    "shiftServe": null,
+    "shiftPull": null,
+    "frenzyOpen": null,
+    "frenzyTxt": "热卖槽 0%（有人排队且满意才涨）",
+    "queue": "0/12",
+    "clock": null,
+    "panelOpen": true,
+    "panelTitle": "配方研发 · 汤 / 粉 / 浇头",
+    "prefsOpen": false
+   }
+  },
+  {
+   "step": "toppings",
+   "snap": {
+    "month": 0,
+    "day": 1,
+    "cash": 15000,
+    "phase": "prep",
+    "price": 9,
+    "served": 0,
+    "lost": 0,
+    "revToday": 0,
+    "toppings": 2,
+    "guide": "③ 改个价试试",
+    "guideStep": "3/5",
+    "guideBody": "售价也在「配方」面板里。先用 ¥10 试一天：价太低赚不到工钱，太高街坊看价牌就走。价格随时能改，明天再看。",
+    "guideVisible": true,
+    "score": "71",
+    "grade": "B",
+    "toasts": [],
+    "dayReport": null,
+    "evt": null,
+    "openpill": "● 开门营业",
+    "shiftServe": null,
+    "shiftPull": null,
+    "frenzyOpen": null,
+    "frenzyTxt": "热卖槽 0%（有人排队且满意才涨）",
+    "queue": "0/12",
+    "clock": null,
+    "panelOpen": false,
+    "panelTitle": "配方研发 · 汤 / 粉 / 浇头",
+    "prefsOpen": false
+   }
+  },
+  {
+   "step": "price=10",
+   "snap": {
+    "month": 0,
+    "day": 1,
+    "cash": 15000,
+    "phase": "prep",
+    "price": 10,
+    "served": 0,
+    "lost": 0,
+    "revToday": 0,
+    "toppings": 2,
+    "guide": "④ 开门营业",
+    "guideStep": "4/5",
+    "guideBody": "右上角「● 开门营业」按下去，时间才开始走，客人陆续进店。营业时间 06:00–14:00。",
+    "guideVisible": true,
+    "score": "71",
+    "grade": "B",
+    "toasts": [],
+    "dayReport": null,
+    "evt": null,
+    "openpill": "● 开门营业",
+    "shiftServe": null,
+    "shiftPull": null,
+    "frenzyOpen": null,
+    "frenzyTxt": "热卖槽 0%（有人排队且满意才涨）",
+    "queue": "0/12",
+    "clock": null,
+    "panelOpen": true,
+    "panelTitle": "配方研发 · 汤 / 粉 / 浇头",
+    "prefsOpen": false
+   }
+  },
+  {
+   "step": "open day1",
+   "snap": {
+    "month": 0,
+    "day": 1,
+    "cash": 15000,
+    "phase": "open",
+    "price": 10,
+    "served": 0,
+    "lost": 0,
+    "revToday": 0,
+    "toppings": 2,
+    "guide": "⑤ 今天卖够 20 碗",
+    "guideStep": "5/5",
+    "guideBody": "客人落座后灶台自己出餐，14:00 自动打烊并报数。卖不动就趁明天开门前回去调味道和价格。",
+    "guideVisible": true,
+    "score": "71",
+    "grade": "B",
+    "toasts": [
+     "开门了，客人陆续进店",
+     "阿婆的笔记本 · 什么时候该涨价：价签动一次，老客心里都记着。想涨，挑人多、味道稳的时候，一次涨一块，别一次跳两块；想降，先想清楚是被人比下去了，还是自己手艺退步了。降价救不了难吃的东西，只会让难吃的东西卖得多。"
+    ],
+    "dayReport": null,
+    "evt": null,
+    "openpill": "● 营业中 · 06:04（还剩 119 分）",
+    "shiftServe": "端碗·没客",
+    "shiftPull": "招呼 ¥30",
+    "frenzyOpen": "还差 25",
+    "frenzyTxt": "热卖槽 0%（有人排队且满意才涨） · 今日动作 0/3",
+    "queue": "0/12",
+    "clock": null,
+    "panelOpen": false,
+    "panelTitle": "配方研发 · 汤 / 粉 / 浇头",
+    "prefsOpen": false
+   }
+  },
+  {
+   "step": "dayreport d1",
+   "snap": {
+    "month": 0,
+    "day": 2,
+    "cash": 15469,
+    "phase": "closing",
+    "price": 10,
+    "served": 0,
+    "lost": 0,
+    "revToday": 0,
+    "toppings": 2,
+    "guide": "⑤ 今天卖够 20 碗",
+    "guideStep": "5/5",
+    "guideBody": "客人落座后灶台自己出餐，14:00 自动打烊并报数。卖不动就趁明天开门前回去调味道和价格。",
+    "guideVisible": false,
+    "score": "71",
+    "grade": "B",
+    "toasts": [
+     "上班族把碗吃干净了（+1 点人情）",
+     "寒潮：风一起，来的人都点滚汤的，砂锅一天要洗几十个。",
+     "成就 · 第一碗（人情 +3）：头一碗端出去，手都是抖的。"
+    ],
+    "dayReport": {
+     "date": "第 1 年 · 1 月 · 1 日",
+     "settle": "还没到结账日",
+     "rev": "¥687",
+     "served": "53 碗",
+     "lost": "20 位",
+     "sat": "66",
+     "note": "今天站住了：一碗毛利约 ¥4.1，明天试试多卖几碗。 熟客「上班族」回礼 ¥120：「呢袋花生我地自己炒的，你摆喺柜台，客人等位可以食。」",
+     "cash": "¥15,469",
+     "revSub": "（含零售 ¥120）",
+     "hint": "现金变化含熟客回礼与事件，不总等于营业额减料钱",
+     "why": "先把锅烧热 · 头一天，别急着招呼人。锅烧到冒青烟，油一泼下去才香；粉下晚了，酸笋就只会在汤里飘着。 | 今天 20 位看了价牌就走。最便宜那款要 ¥10，街坊掏钱手是要停一下的。"
+    },
+    "evt": null,
+    "openpill": "○ 已打烊",
+    "shiftServe": null,
+    "shiftPull": null,
+    "frenzyOpen": null,
+    "frenzyTxt": "热卖槽 12%（有人排队且满意才涨）",
+    "queue": "0/12",
+    "clock": null,
+    "panelOpen": false,
+    "panelTitle": "配方研发 · 汤 / 粉 / 浇头",
+    "prefsOpen": false
+   }
+  },
+  {
+   "step": "tab recipe",
+   "title": {
+    "title": "配方研发 · 汤 / 粉 / 浇头",
+    "bodyLen": 2274,
+    "scrollH": 3383,
+    "clientH": 687
+   }
+  },
+  {
+   "step": "tab staff",
+   "title": {
+    "title": "员工 · 招募与疲劳",
+    "bodyLen": 305,
+    "scrollH": 534,
+    "clientH": 534
+   }
+  },
+  {
+   "step": "tab shop",
+   "title": {
+    "title": "店铺 · 门面与手艺",
+    "bodyLen": 14664,
+    "scrollH": 18516,
+    "clientH": 687
+   }
+  },
+  {
+   "step": "tab contest",
+   "title": {
+    "title": "全国老友粉大赛",
+    "bodyLen": 3228,
+    "scrollH": 3374,
+    "clientH": 687
+   }
+  },
+  {
+   "step": "tab collection",
+   "title": {
+    "title": "图鉴 · 收集进度",
+    "bodyLen": 2502,
+    "scrollH": 3229,
+    "clientH": 687
+   }
+  },
+  {
+   "step": "tab ledger",
+   "title": {
+    "title": "账本 · 月度与年度结算",
+    "bodyLen": 235,
+    "scrollH": 371,
+    "clientH": 371
+   }
+  },
+  {
+   "step": "prefs",
+   "up": {
+    "txt": "上传试玩记录",
+    "w": 116,
+    "h": 52,
+    "state": "上次没传成功：http_404（服务器回 404），联网或继续玩之后会自动补传（也可以点上面的按钮马上再试）。"
+   }
+  }
+ ],
+ "issues": [],
+ "shots": [
+  "d1-01-setup.png",
+  "d1-02-site-picked.png",
+  "d1-03-opened.png",
+  "d1-04-recipe.png",
+  "d1-05-recipe-adjusted.png",
+  "d1-06-toppings.png",
+  "d1-07-price10.png",
+  "d1-08-open-day1.png",
+  "d1-10-dayreport.png",
+  "d1-12-tab-recipe.png",
+  "d1-12-tab-staff.png",
+  "d1-12-tab-shop.png",
+  "d1-12-tab-contest.png",
+  "d1-12-tab-collection.png",
+  "d1-12-tab-ledger.png",
+  "d1-13-prefs.png",
+  "d1-13-prefs-after-upload.png",
+  "d1-14-reload.png"
+ ],
+ "open_disabled_before_pick": true,
+ "errors": [
+  "console:Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "console:Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "console:Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "console:Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}
