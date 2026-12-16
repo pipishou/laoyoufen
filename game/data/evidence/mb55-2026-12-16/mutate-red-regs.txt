@@ -1,0 +1,1 @@
+FAIL f_tight_entry_visible · vis=False display=none text='常客 15 喜好 72/72'（红，符合预期）

@@ -325,6 +325,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <div class="stat"><span class="k">评价</span><span class="stars" data-stars>☆☆☆☆☆</span><span class="v" data-rep>0.0</span></div>
     <div class="stat"><span class="k">今日客流</span><span class="v" data-today>0</span><span class="k" data-cap>/40</span><span class="bar-mini"><i data-flowbar></i></span></div>
     <div class="stat" data-regs-stat title="顾客的酸 / 辣 / 浓 / 淡偏好，对上几维就记几维；偏好发现得越多，常客回访越勤"><span class="k">常客</span><span class="v" data-regs>0</span><span class="k">喜好</span><span class="v" data-likes>0/${LIKES_TOTAL}</span></div>
+    <!-- 批 MB55′（解 P1202）：data-tight 时上面那格整格被 CSS 收起（顶栏塞不下），
+         这枚紧凑入口**只在 tight 时显示**（hud.responsive.css），点它开图鉴看全 -->
+    <button type="button" class="regsjump" data-regs-jump title="窄屏把「常客 / 喜好」从顶栏收起来了 —— 点这里开图鉴看全"><span class="k">常客</span> <b data-regs-jump-n>0</b> <span class="k">喜好</span> <b data-regs-jump-likes>0/${LIKES_TOTAL}</b></button>
     <div class="stat"><span class="k">员工</span><span class="v" data-staffn>0</span></div>
     <div class="spacer"></div>
     <button type="button" class="prefsbtn" data-prefs title="设置：音乐、音效、音量、高对比、大字、省电">设置</button>
@@ -725,6 +728,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     flowbar: q("[data-flowbar]"),
     regs: q("[data-regs]"),
     likes: q("[data-likes]"),
+    regsJump: q<HTMLButtonElement>("[data-regs-jump]"),
+    regsJumpN: q("[data-regs-jump-n]"),
+    regsJumpLikes: q("[data-regs-jump-likes]"),
     staffn: q("[data-staffn]"),
     rev: q("[data-rev]"),
     target: q("[data-target]"),
@@ -1376,6 +1382,14 @@ let lastMarketKey = "";
     });
   }
 
+  // 批 MB55′（解 P1202）：data-tight 下顶栏那格「常客/喜好」整格收起后，
+  // 这枚紧凑入口（只在 tight 时由 CSS 显示）点开图鉴页看全 —— 走已有的 onOpenTab 路，
+  // 不在 hud 里自己开面板（面板是 main 的懒加载模块，hud 手里没有它）。
+  const regsJump = root.querySelector<HTMLButtonElement>("[data-regs-jump]");
+  if (regsJump) {
+    regsJump.addEventListener("click", () => opts.onOpenTab?.("collection"));
+  }
+
   // 点一下排队里的人，他说一句（A12）：本地句立刻上屏，在线句随后替换
   el.custlist.addEventListener("click", (ev) => {
     const row = (ev.target as HTMLElement | null)?.closest?.("[data-uid]") as HTMLElement | null;
@@ -1616,8 +1630,12 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.today.textContent = String(s.todayCustomers);
     el.cap.textContent = `/${s.capacity}`;
     el.flowbar.style.width = `${Math.min(100, (s.todayCustomers / Math.max(1, s.capacity)) * 100)}%`;
-    el.regs.textContent = String(favoriteArchetypes(s).length);
-    el.likes.textContent = `${s.collection.likes.length}/${LIKES_TOTAL}`;
+    const regsN = favoriteArchetypes(s).length;
+    const likesTxt = `${s.collection.likes.length}/${LIKES_TOTAL}`;
+    el.regs.textContent = String(regsN);
+    el.likes.textContent = likesTxt;
+    el.regsJumpN.textContent = String(regsN);
+    el.regsJumpLikes.textContent = likesTxt;
     el.staffn.textContent = String(s.staff.roster.length);
     el.rev.textContent = Math.round(s.monthRevenue).toLocaleString("zh-CN");
     el.target.textContent = formatMoney(s.monthTarget);

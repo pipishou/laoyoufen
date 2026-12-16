@@ -1350,6 +1350,34 @@ html[data-stage="portrait"] .guide b {
 
   #topbar[data-tight] { gap: 6px; padding: 0 6px; }
   #topbar[data-tight] .stat[data-regs-stat] { display: none; }
+  /* 批 MB55′（解 P1202）：上面那条把「常客/喜好」整格收起后，顶栏仍要留一枚**可见可点**的
+     紧凑入口（hud.ts 的 [data-regs-jump]，点开图鉴看全）。常态（不 tight）不显示，外观逐像素不变；
+     这两条是新规则，不动上面两条被 mb52.test 钉死的字面，也不用 :has()（mb7.test 第 53 行）。
+     摆位：**绝对定位挂在顶栏下沿右侧**，不占 flex 流 —— 实测 1440×900 极端数据下顶栏
+     tight 态已严丝合缝（不加它是 1024/1024），塞进流里会溢 18px（本批实测），所以走
+     「别处」：仍可见、可点，但不算顶栏宽度。绝对定位子元素 right:4px 不越界，scrollWidth 不涨。 */
+  #topbar .regsjump { display: none; }
+  #topbar[data-tight] .regsjump {
+    display: inline-flex;
+    position: absolute;
+    top: 52px;
+    right: 4px;
+    align-items: center;
+    gap: 3px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 2px 6px 1px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    color: inherit;
+    font: inherit;
+    font-size: var(--t-0);
+    line-height: 1.2;
+    pointer-events: auto;
+    z-index: 40;
+  }
+  #topbar[data-tight] .regsjump .k { color: var(--wood); }
 }
 
 /* ================= 横屏顶栏：五枚数据排成一行（批 EB′ 解 P617） =================

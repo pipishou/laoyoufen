@@ -1,0 +1,225 @@
+{
+ "url": "http://localhost:4251/",
+ "dev": true,
+ "ok": true,
+ "rows": [
+  {
+   "name": "b_anchor_in_view_375",
+   "ok": true,
+   "detail": "scrollTop=245 inTopBand=True inView=True hd=[13.7, 162.1, 347.6, 25.4] body=[7.2, 157.1, 360.7, 502.6]"
+  },
+  {
+   "name": "d_tab_switch_resets_top",
+   "ok": true,
+   "detail": "切回店铺后 scrollTop=0"
+  },
+  {
+   "name": "c_anchor_in_view_390",
+   "ok": true,
+   "detail": "scrollTop=239 inTopBand=True inView=True hd=[14.2, 163.7, 361.6, 25.7] body=[7.4, 158.6, 375.1, 677.8]"
+  },
+  {
+   "name": "a_goto_opens_shop",
+   "ok": true,
+   "detail": "paneHidden=False modalHidden=False reportHidden=True scrollTop=166"
+  },
+  {
+   "name": "e_no_scroll_into_view",
+   "ok": true,
+   "detail": "剥注释后 .scrollIntoView( 出现 1 处；老 fold.scrollIntoView 在=True"
+  },
+  {
+   "name": "f_tight_entry_visible",
+   "ok": true,
+   "detail": "tight=True vis=True text='常客 15 喜好 72/72' hit=SPAN.k inside=True display=flex"
+  },
+  {
+   "name": "g_tight_entry_clickable",
+   "ok": true,
+   "detail": "paneVisible=True modalVisible=True 常客15=True 喜好72/72=True"
+  },
+  {
+   "name": "h_no_topbar_overflow",
+   "ok": true,
+   "detail": "1440 sw=1024/1024 · 1280 sw=1024/1024 · 375 sw=576/576"
+  },
+  {
+   "name": "i_normal_unchanged",
+   "ok": true,
+   "detail": "tight=False statDisplay=flex statVis=True btnVis=False"
+  },
+  {
+   "name": "s_sim_untouched",
+   "ok": true,
+   "detail": "sim 改动 0 个 []"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "goto_375": {
+   "hasBody": true,
+   "paneHidden": false,
+   "modalHidden": false,
+   "reportHidden": true,
+   "scrollTop": 245,
+   "scrollH": 31329,
+   "clientH": 772,
+   "bodyRect": [
+    7.2,
+    157.1,
+    360.7,
+    502.6
+   ],
+   "hdRect": [
+    13.7,
+    162.1,
+    347.6,
+    25.4
+   ],
+   "hdText": "店面 · 座位 4 · 灶位 1",
+   "inTopBand": true,
+   "inView": true
+  },
+  "tab_switch_375": {
+   "scrollTop": 0
+  },
+  "goto_390": {
+   "hasBody": true,
+   "paneHidden": false,
+   "modalHidden": false,
+   "reportHidden": true,
+   "scrollTop": 239,
+   "scrollH": 30357,
+   "clientH": 1001,
+   "bodyRect": [
+    7.4,
+    158.6,
+    375.1,
+    677.8
+   ],
+   "hdRect": [
+    14.2,
+    163.7,
+    361.6,
+    25.7
+   ],
+   "hdText": "店面 · 座位 4 · 灶位 1",
+   "inTopBand": true,
+   "inView": true
+  },
+  "goto_1440": {
+   "hasBody": true,
+   "paneHidden": false,
+   "modalHidden": false,
+   "reportHidden": true,
+   "scrollTop": 166,
+   "scrollH": 18290,
+   "clientH": 687,
+   "bodyRect": [
+    184.4,
+    82,
+    1071.1,
+    805.1
+   ],
+   "hdRect": [
+    196.2,
+    91.4,
+    1047.7,
+    37.5
+   ],
+   "hdText": "店面 · 座位 4 · 灶位 1",
+   "inTopBand": true,
+   "inView": true
+  },
+  "extreme_1440": {
+   "tight": true,
+   "sw": 1024,
+   "cw": 1024,
+   "btnDisplay": "flex",
+   "btnVis": true,
+   "btnRect": [
+    1159.5,
+    60.9,
+    155.9,
+    24.8
+   ],
+   "btnText": "常客 15 喜好 72/72",
+   "hit": "SPAN.k",
+   "hitInside": true,
+   "statDisplay": "none",
+   "statVis": false,
+   "regs": "15",
+   "likes": "72/72"
+  },
+  "collection": {
+   "paneVisible": true,
+   "modalVisible": true,
+   "sample": "浇头 0/21？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？ 顾客 0/24？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？ 口味喜好 72/72常客 15 位 —— 对上哪位顾客的口味，他就常来，回访更勤粉宽 0/24粉型 0/24汤种 0/24学生仔上班族街坊阿叔阿婆骑楼阿姨的士司机夜宵党外地游客美食博主工地大哥早班环卫带娃家长外卖骑手大学生批发老板退休教师KTV 下班夜市摊主外地出差情侣健身党网红主播老友常客避雨路人 评级 0/5？？？？？？？？？？ 赢过的省 0/34？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？？ 四维 · 九档客人评价一碗粉，只说这四句：够不够味、镬气有没有、够不够饱、好不好看味够不够味：酸、辣、咸、鲜压不压得住粉味镬镬气有没有：爆炒出来的锅边香，粉身挂不挂汤饱够不够饱：份量、主料、配料加起来压不压得住饿相好不好看：碗里分不分得清主次，端上桌有没有样子 成就 · 0 / 30 枚下一条最近：「口碑 4.0」 4 / 4开张头几天 0/5第一碗0 / 1一百位街坊0 / 100第二块牌子0 / 1添了第一件0 / 1街上第一件0 / 1一碗粉的手艺 0/6老友味凑齐0 / 1加料台摆开"
+  },
+  "extreme_1280": {
+   "tight": true,
+   "sw": 1024,
+   "cw": 1024,
+   "btnDisplay": "flex",
+   "btnVis": true,
+   "btnRect": [
+    988.2,
+    48.8,
+    128.1,
+    20.9
+   ],
+   "btnText": "常客 15 喜好 72/72",
+   "hit": "SPAN.k",
+   "hitInside": true,
+   "statDisplay": "none",
+   "statVis": false,
+   "regs": "15",
+   "likes": "72/72"
+  },
+  "extreme_375": {
+   "tight": false,
+   "sw": 576,
+   "cw": 576,
+   "btnDisplay": "none",
+   "btnVis": false,
+   "btnRect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "btnText": "常客 15 喜好 72/72",
+   "hit": null,
+   "hitInside": false,
+   "statDisplay": "flex",
+   "statVis": true,
+   "regs": "15",
+   "likes": "72/72"
+  },
+  "normal_1440": {
+   "tight": false,
+   "sw": 1024,
+   "cw": 1024,
+   "btnDisplay": "none",
+   "btnVis": false,
+   "btnRect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "btnText": "常客 0 喜好 0/72",
+   "hit": null,
+   "hitInside": false,
+   "statDisplay": "flex",
+   "statVis": true,
+   "regs": "0",
+   "likes": "0/72"
+  }
+ },
+ "pageErrors": []
+}
