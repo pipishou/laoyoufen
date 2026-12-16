@@ -48,6 +48,32 @@ const TABS: readonly { id: PanelTab; label: string }[] = [
 export type { PanelActions, PanelTab, Panels };
 
 /**
+ * 批 MB55′（解 P1205）：带锚点打开面板时，锚点上沿要落在滚动容器可视区顶下多少。
+ */
+export const ANCHOR_TOP_PAD = 8;
+
+/**
+ * 批 MB55′（解 P1205）：「滚到锚点」的算术部分（纯函数，可单测）。
+ *
+ * 参数全是「滚动容器坐标」：`scrollerTop` / `targetTop` 来自 `getBoundingClientRect()`
+ * （屏幕 px，带舞台缩放），`scrollTop` / `max` 来自 DOM（未缩放的布局 px）——
+ * 所以差值要先 ÷ `scale`（= 容器 rect.width ÷ clientWidth，与 centerTab 同一个坑）。
+ * 只给 `scrollTop` 一个目标值，**不做任何滚动行为**（不用 scrollIntoView：
+ * 它会连祖先容器一起滚，帧差门 768×1024 抓过整块位移 —— 见 centerTab 的注释）。
+ */
+export function anchorScrollTop(
+  scrollerTop: number,
+  targetTop: number,
+  scrollTop: number,
+  max: number,
+  scale: number,
+): number {
+  const k = scale > 0 ? scale : 1;
+  const want = scrollTop + (targetTop - scrollerTop) / k - ANCHOR_TOP_PAD;
+  return Math.max(0, Math.min(Math.max(0, max), Math.round(want)));
+}
+
+/**
  * 把一枚页签横向居中到它自己的条子里（批 BY′，解 P602）。
  *
  * 手机上七枚页签排到条子外面去，「手艺」正好落在可视区外，点不到。只改
@@ -148,6 +174,12 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
   /** 最近一次 render 的入参：切页签时要拿它就地重绘（见 show 里的注释） */
   let lastState: GameState | null = null;
   let lastScore: RecipeScore | null = null;
+  /**
+   * 批 MB55′（解 P1205）：带锚点打开时，要滚到的锚点名。只在 `open(tab, anchor)` 时设；
+   * 等 `renderPane` 把 innerHTML 写完再应用（不靠调用方碰运气 —— main 先 open 再 refresh，
+   * renderPane 会重写内容、滚动位置也会复位）。用一次就清掉；切页签（不带锚点）同样清。
+   */
+  let pendingAnchor: string | null = null;
   /** 粉型卡片单独缓存（配方页里既有滑块又有卡片，不能共用一个 key） */
 
   /** 九个「只在这一项变了才重画」的缓存键（原来散成十个 let，现在归一处） */
@@ -201,8 +233,9 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     caches,
   };
 
-  const show = (tab: PanelTab): void => {
+  const show = (tab: PanelTab, anchor?: string): void => {
     current = tab;
+    pendingAnchor = anchor ?? null;
     wrap.querySelectorAll<HTMLElement>("[data-pane]").forEach((p) => {
       p.hidden = p.dataset.pane !== tab;
     });
@@ -234,6 +267,11 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
         b.scrollTop = 0;
       });
     }
+    // 批 MB55′（解 P1205）：真正在滚的是 `.modalbody`（`.pane` 只是它的孩子）。
+    // 切页签 / 不带锚点打开一律回顶部（老行为）；带锚点的，等 renderPane 写完再滚
+    // （`applyPendingAnchor`）。
+    const scrollerEl = wrap.querySelector<HTMLElement>(".modalbody");
+    if (scrollerEl) scrollerEl.scrollTop = 0;
     // 切页签必须就地重绘。render() 只由外部 refresh()（每分钟 / 动作 / 底栏打开）驱动，
     // 顶栏切页签不触发 refresh —— 从未渲染过的页签就会是「标题对、正文空」。
     // 试玩报告 I-05 的四个空页签就是这么来的（底栏进入 18208 字符 / 顶栏切入 0 字符）。
@@ -243,9 +281,9 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     }
   };
 
-  const open = (tab: PanelTab): void => {
+  const open = (tab: PanelTab, anchor?: string): void => {
     wrap.hidden = false;
-    show(tab);
+    show(tab, anchor);
   };
   const close = (): void => {
     wrap.hidden = true;
@@ -363,6 +401,32 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     body.innerHTML = beatHtml(s);
   };
 
+  /**
+   * 批 MB55′（解 P1205）：把待决锚点应用成滚动容器的 `scrollTop`（只改这一个数，
+   * 不用 scrollIntoView）。`renderPane` 把 innerHTML 写完才调用 —— 早一步量到的几何
+   * 会在重写内容之后作废。锚点找不到时静默放弃（pendingAnchor 已清）。
+   */
+  const applyPendingAnchor = (): void => {
+    const name = pendingAnchor;
+    if (!name) return;
+    pendingAnchor = null;
+    const scroller = wrap.querySelector<HTMLElement>(".modalbody");
+    const pane = wrap.querySelector<HTMLElement>(`[data-pane="${current}"]`);
+    if (!scroller || !pane) return;
+    const target = pane.querySelector<HTMLElement>(`[data-anchor="${name}"]`);
+    if (!target) return;
+    const sr = scroller.getBoundingClientRect();
+    const scale = scroller.clientWidth > 0 ? sr.width / scroller.clientWidth : 1;
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    scroller.scrollTop = anchorScrollTop(
+      sr.top,
+      target.getBoundingClientRect().top,
+      scroller.scrollTop,
+      max,
+      scale,
+    );
+  };
+
   function renderPane(s: GameState, score: RecipeScore): void {
     // 配方页不是「整块 innerHTML 重写」，而是逐块就地更新（滑条要保住焦点与光标）
     if (current === "recipe") {
@@ -417,6 +481,7 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     if (keys[current] !== key) {
       keys[current] = key;
       body.innerHTML = html;
+      applyPendingAnchor();
     }
   }
 

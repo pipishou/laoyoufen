@@ -278,7 +278,10 @@ export function shopHtml(s: GameState, branchPick: string): string {
   const styleRows = B.styleRows;
   const bowlRows = B.bowlRows;
   const ups = B.ups;
-    return `${nameBox}${todayBox}${gc.ready ? "" : ""}<div class="sec">
+    // 批 MB55′（解 P1205）：扩店段挂 `data-anchor="shop-expand"` —— 「去店铺 ↳」要直接
+    // 把滚动容器落到这段（原本到的是店铺页顶部：换招牌 / 今日 / 门面，扩店段在首屏之下）。
+    // 锚点在外层 `.sec` 上（与抬头 `.sechd` 同起点），只作定位用，不动外观。
+    return `${nameBox}${todayBox}${gc.ready ? "" : ""}<div class="sec" data-anchor="shop-expand">
         <div class="sechd${hotSeat}">${icon("shop")}店面 · 座位 ${s.venue.seats} · 灶位 ${s.venue.stoves}</div>
         <div class="lmeta" data-exp-free style="padding:0 2px 8px">扩建一次要几万，等于一两个月的净利；但座位和灶位只从这里涨（灶位管几口锅能同时开火，设备那一栏管每口锅多快）。<b>前两步随时可动工，钱够就行</b> —— 后巷第 3 段解锁、二楼第 6 段解锁。</div>
         ${expRow}

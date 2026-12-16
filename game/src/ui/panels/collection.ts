@@ -15,6 +15,7 @@ import { manualRead, manualReadWords } from "../../sim/manual";
 import { districtPitchOf, mapCells, mapSize, mapSummary } from "../../sim/map";
 import { newsDate, newsEffectWords, newsList, newsSummary } from "../../sim/news";
 import { noteSummary, noteViews } from "../../sim/notebook";
+import { favoriteArchetypes } from "../../sim/regulars";
 import type { GameState } from "../../sim/state";
 import { nextTrophy, trophySummary, trophyViews } from "../../sim/trophies";
 import { icon } from "../icons";
@@ -25,6 +26,9 @@ import { icon } from "../icons";
 
 export function collectionHtml(s: GameState): string {
     const p = collectionProgress(s);
+    // 批 MB55′（解 P1202）：极端数值时顶栏的「常客/喜好」格会被 data-tight 收起，
+    // 图鉴是那两项的「别处入口」—— 这里补一行常客数（取值同 hud.ts:1619 的 favoriteArchetypes）。
+    const regsN = favoriteArchetypes(s).length;
     const chip = (name: string, unlocked: boolean): string =>
       `<span class="cchip${unlocked ? " on" : ""}">${unlocked ? name : "？？"}</span>`;
 
@@ -219,7 +223,7 @@ export function collectionHtml(s: GameState): string {
 
     return `<div class="sec"><div class="sechd">浇头 ${p.toppings}/${TOPPINGS.length}</div><div class="cgrid">${toppingChips}</div></div>
       <div class="sec"><div class="sechd">顾客 ${p.customers}/${CUSTOMER_ARCHETYPES.length}</div><div class="cgrid">${customerChips}</div></div>
-      <div class="sec"><div class="sechd">口味喜好 ${p.likes}/${LIKES_TOTAL}</div><div class="cgrid">${likeDimChips}</div><div class="cgrid">${likeChips}</div></div>
+      <div class="sec"><div class="sechd">口味喜好 ${p.likes}/${LIKES_TOTAL}</div><div class="lmeta" data-collection-regs>常客 ${regsN} 位 —— 对上哪位顾客的口味，他就常来，回访更勤</div><div class="cgrid">${likeDimChips}</div><div class="cgrid">${likeChips}</div></div>
       <div class="sec"><div class="sechd">评级 ${p.grades}/5</div><div class="cgrid">${gradeChips}</div></div>
       <div class="sec"><div class="sechd">赢过的省 ${p.provinces}/${CONTEST_RIVALS.length}</div><div class="cgrid">${provinceChips}</div></div>
       ${tierSec}
