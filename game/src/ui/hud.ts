@@ -33,6 +33,7 @@ import {
   waitHintOf,
 } from "./dayNote";
 import { isPortrait, openPillText } from "./pillText";
+import { TOAST_LIFETIME_MS, toastElapsedMs, toastLeftAfter, toastVisibleBy } from "./toast-clock";
 import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
 import { priceTolerance, SERVE_MINUTES } from "../sim/customer";
@@ -630,6 +631,50 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   toastWrap.id = "toasts";
   root.appendChild(toastWrap);
 
+  // 批 MB53′（解 P1204）：弹窗（面板页签 / 设置 / 打烊单）开着时，hud.css 把 #toasts 整块
+  // 藏成 display:none；旧的 window.setTimeout(() => node.remove(), 2800) 照走 ⇒ 关掉弹窗后
+  // 玩家永远看不到这条话。现在每条 toast 记剩余毫秒，共享一个 rAF 计时源，
+  // 只有 #toasts 真看得见时才递减（看不见 = 暂停，不是清零）。纯函数在 ./toast-clock。
+  type LiveToast = { node: HTMLElement; left: number };
+  const liveToasts: LiveToast[] = [];
+  let toastRaf = 0;
+  let toastLastTs = 0;
+
+  const toastWrapShown = (): boolean => {
+    try {
+      const cs = window.getComputedStyle(toastWrap);
+      return toastVisibleBy(cs.display, cs.visibility, toastWrap.getClientRects().length, document.hidden === true);
+    } catch {
+      return false;
+    }
+  };
+
+  const pumpToasts = (now: number): void => {
+    toastRaf = 0;
+    const visible = toastWrapShown();
+    const elapsed = toastElapsedMs(now, toastLastTs, visible);
+    toastLastTs = now;
+    for (let i = liveToasts.length - 1; i >= 0; i--) {
+      const item = liveToasts[i];
+      if (!item.node.isConnected) {
+        liveToasts.splice(i, 1);
+        continue;
+      }
+      item.left = toastLeftAfter(item.left, elapsed, visible);
+      if (item.left <= 0) {
+        item.node.remove();
+        liveToasts.splice(i, 1);
+      }
+    }
+    if (liveToasts.length > 0) scheduleToastPump();
+    else toastLastTs = 0;
+  };
+
+  const scheduleToastPump = (): void => {
+    if (toastRaf) return;
+    toastRaf = window.requestAnimationFrame(pumpToasts);
+  };
+
   const showToast = (text: string, kind: "info" | "like" = "info"): void => {
     if (!text) return;
     const node = document.createElement("div");
@@ -637,7 +682,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     node.textContent = text;
     toastWrap.appendChild(node);
     while (toastWrap.children.length > 3) toastWrap.firstElementChild?.remove();
-    window.setTimeout(() => node.remove(), 2800);
+    if (!toastRaf) toastLastTs = 0;
+    liveToasts.push({ node, left: TOAST_LIFETIME_MS });
+    scheduleToastPump();
   };
 
   evtChoices.addEventListener("click", (e) => {
