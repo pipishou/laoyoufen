@@ -167,7 +167,8 @@ export class WorldScene extends Phaser.Scene {
       this.syncAmbient(st);
     }
 
-    const minutes = this.clock.push(delta * this.getSpeed());
+    // 倍速交给 SimClock 在封顶之后乘（P1170：低帧率 + 高倍速不再被封顶吃掉）
+    const minutes = this.clock.push(delta, this.getSpeed());
     for (let i = 0; i < minutes; i++) this.onMinute();
   }
 
