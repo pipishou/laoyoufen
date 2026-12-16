@@ -1,21 +1,21 @@
 {
- "url": "http://localhost:4254/",
+ "url": "http://localhost:4250/",
  "ok": true,
  "rows": [
   {
    "name": "z_tree_assert",
    "ok": true,
-   "detail": "期望来源 git · 期望 batch/mb56-clock-fps · 实到 batch/mb56-clock-fps/6c55152f · 本树 HEAD 6c55152f"
+   "detail": "期望来源 env · 期望 main · 实到 main/00c71efb · 本树 HEAD 00c71efb"
   },
   {
    "name": "a_60fps_16x",
    "ok": true,
-   "detail": "×16 · 墙钟 3.02s · 游戏时钟 06:28→09:44（显示差 196 分）· 16.24 分/秒（门槛 15）· modal=False"
+   "detail": "×16 · 墙钟 3.02s · 游戏时钟 06:24→09:40（显示差 196 分）· 16.21 分/秒（门槛 15）· modal=False"
   },
   {
    "name": "b_lowfps_16x",
    "ok": true,
-   "detail": "raf 节流到约 20.3fps · ×16 · 墙钟 2.61s · 游戏时钟 06:12→08:44（显示差 152 分）· 14.56 分/秒（门槛 12）"
+   "detail": "raf 节流到约 20.3fps · ×16 · 墙钟 2.61s · 游戏时钟 06:08→08:36（显示差 148 分）· 14.20 分/秒（门槛 12）"
   },
   {
    "name": "c_source_clock",
@@ -25,7 +25,7 @@
   {
    "name": "d_sim_scope_only",
    "ok": true,
-   "detail": "git diff main -- game/src/sim = ['game/src/sim/clock.ts']"
+   "detail": "main 上无工作树 diff → 看最后改 clock.ts 的提交 38663ad1 ⇒ ['game/src/sim/clock.ts']"
   },
   {
    "name": "h_no_pageerror",
@@ -39,13 +39,13 @@
    "speed_on": true,
    "phase_a": "open",
    "phase_b": "open",
-   "clock_a": "06:28",
-   "clock_b": "09:44",
+   "clock_a": "06:24",
+   "clock_b": "09:40",
    "display_minutes": 196,
    "game_minutes_by_clock": 49.0,
    "state_minute_delta": 49,
-   "seconds": 3.016,
-   "rate_game_min_per_s": 16.24,
+   "seconds": 3.022,
+   "rate_game_min_per_s": 16.21,
    "raf_fps": null,
    "modal_a": false,
    "modal_b": false
@@ -55,13 +55,13 @@
    "speed_on": true,
    "phase_a": "open",
    "phase_b": "open",
-   "clock_a": "06:12",
-   "clock_b": "08:44",
-   "display_minutes": 152,
-   "game_minutes_by_clock": 38.0,
-   "state_minute_delta": 38,
-   "seconds": 2.609,
-   "rate_game_min_per_s": 14.56,
+   "clock_a": "06:08",
+   "clock_b": "08:36",
+   "display_minutes": 148,
+   "game_minutes_by_clock": 37.0,
+   "state_minute_delta": 37,
+   "seconds": 2.607,
+   "rate_game_min_per_s": 14.2,
    "raf_fps": 20.3,
    "modal_a": false,
    "modal_b": false

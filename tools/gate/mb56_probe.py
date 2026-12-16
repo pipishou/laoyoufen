@@ -265,18 +265,33 @@ def run_source_checks():
 
 
 def run_sim_scope():
+    how = "git diff main -- game/src/sim"
     try:
         d = subprocess.run(
             ["git", "diff", "--name-only", "main", "--", "game/src/sim"],
             cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
         ).stdout
         changed = sorted(x.strip() for x in d.splitlines() if x.strip())
+        if not changed:
+            # 收口合进 main 之后工作树 diff 为空：改判「最后改 clock.ts 的那个提交」
+            # 在 game/src/sim 下只动了 clock.ts（主窗收口补，2026-12-17）。
+            sha = subprocess.run(
+                ["git", "log", "-1", "--format=%h", "--", "game/src/sim/clock.ts"],
+                cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
+            ).stdout.strip()
+            if sha:
+                dd = subprocess.run(
+                    ["git", "show", "--name-only", "--format=", sha, "--", "game/src/sim"],
+                    cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                ).stdout
+                changed = sorted(x.strip() for x in dd.splitlines() if x.strip())
+            how = "main 上无工作树 diff → 看最后改 clock.ts 的提交 %s" % (sha or "?")
     except Exception as exc:  # noqa: BLE001
         changed = ["git 失败：%s" % exc]
     check(
         "d_sim_scope_only",
         changed == ["game/src/sim/clock.ts"],
-        "git diff main -- game/src/sim = %s" % changed,
+        "%s ⇒ %s" % (how, changed),
     )
 
 
