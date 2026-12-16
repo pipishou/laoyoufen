@@ -1,0 +1,1 @@
+FAIL x_modal_toast_survives  · 关弹窗后 toast 已被删（count=0，红，符合预期）
