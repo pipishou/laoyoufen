@@ -1,0 +1,57 @@
+[0/5] identity
+acs:ram::1253357422696693:assumed-role/ai-deploy-role/ai-deploy
+[1.5/5] server table
+   Duration  392ms (transform 54%, import 34%, tests 6%, worker 5%)
+
+[2/5] package
+      tar = 0.68 MB  md5 = 095fac63bbeaa0f3c16f59893ec28778
+[3/5] upload (base64 4000/块)
+      chunks = 240
+      远程准备第 1 次失败，退避重试
+      20 / 240
+      40 / 240
+      60 / 240
+      80 / 240
+      100 / 240
+      120 / 240
+      140 / 240
+      160 / 240
+      180 / 240
+      200 / 240
+      220 / 240
+      240 / 240
+095fac63bbeaa0f3c16f59893ec28778  /tmp/laoyoufen-deploy.tar.gz
+[4/5] install
+[deploy] python = /usr/local/bin/python3 (Python 3.11.12)
+[deploy] static -> /usr/share/nginx/html/laoyoufen (16 files)
+[deploy] app -> /opt/laoyoufen/app.py
+[deploy] service: active
+[deploy] digest timer: active  next: Thu 2026-12-17 03:18:51 CST
+  [443] laoyoufen-ip.conf: 已经 include 过，跳过
+  [443] x7k2-80-redirect.conf: 已经 include 过，跳过
+  [443] x7k2beta-ssl.conf: 已经 include 过，跳过
+  [443] 没有需要改的 server 块
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[deploy] nginx reloaded
+{"ok": true, "version": "1.0.0", "ai": true, "events": 93, "playtests": 97, "ts": "2026-12-16T22:12:43+0800"}
+  host-routed / -> 200
+  host-routed /laoyoufen/ -> 200
+  host-routed /laoyou-api/health -> 200
+  default-server /laoyoufen/ -> 200
+  https /x7k2beta/ -> 200
+  https /laoyoufen/ (no -k) -> 200
+  https /laoyou-api/health -> ok
+
+[deploy] done. 外网检查： http://8.134.86.249/laoyoufen/  与  http://8.134.86.249/laoyou-api/health
+[5/5] verify
+ok    home 目录页                                       200 (期望 200)  4260 B
+ok    game 首页                                        200 (期望 200)  2316 B
+ok    game api health                                200 (期望 200)  109 B
+ok    course-08                                      200 (期望 200)  128017 B
+ok    ai-course                                      200 (期望 200)  13227 B
+ok    beta http 必须跳 https                            301 (期望 301)  -> https://8.134.86.249/x7k2beta/
+ok    beta https 可达                                  200 (期望 200)  5503 B
+ok    线上产物版本                                         assets/index-CdYZyvcl.js （与本地 dist 一致）
+
+游戏地址： http://8.134.86.249/laoyoufen/

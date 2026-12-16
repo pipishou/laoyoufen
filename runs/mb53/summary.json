@@ -1,0 +1,94 @@
+{
+  "run_id": "RUN-20261216-MB53",
+  "numbers": {
+    "items_total": 11,
+    "pass": 11,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 5,
+    "S2": 6,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "11 条 IT 全 pass；S0/S1 无未收敛；P1204 已解：弹窗开着时 #toasts 被 CSS 藏（MB52′ 规则）不再让 2.8s 定时照走 —— showToast 改共享 rAF 计时源，只在可见时扣时间（隐藏 3.8s 仍在 / 关后可见 / 1.5s 仍在 / 3.7s 清）；消融 --mutate timer 必红；mb52_probe 18/18 不退、扫批 36 支全绿、帧差 30/30、眼门真红 0、AI 4 ok、长跑 9/9；四种子逐位不变 69 889/81 324/85 613/83 044；线上 16 文件全部 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "弹窗内点套餐触发 toast：隐藏 3.8s 仍在（暂停），关弹窗 0.2s 可见、1.5s 仍在、3.7s 后消失",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-02",
+      "title": "先发 toast 再开弹窗：弹窗期间暂停，关后继续走完剩余时间",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-03",
+      "title": "无弹窗常态 2.8s 寿命不变；连点 4 次上限 3 条顶掉最旧",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "消融判别力：--mutate timer（可见判据恒真）⇒ mb53_probe 必红，还原后复绿",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "tsc 0；vitest 221 文件 / 2 149 例全过（+1 文件 +19 例）；mb53.test.ts 19 例",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "边界：sim 0 改 / hud.css 0 改 / pageerror 0 / 四种子逐位不变（未跑替身）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-07",
+      "title": "不退：mb52_probe 18/18（MB52′ 五条界面事）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "扫批 36 支全绿（preview 28 + dev 8；mb50 需 --dev-url 4249）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-09",
+      "title": "帧差 30/30 · 0 px（hud.css 未动，未重存基准）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-10",
+      "title": "眼门 5 视口真红 0 / AI 4 ok / 长跑 9/9 / 小门全过 / build×2 同（e85288f87b）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-11",
+      "title": "部署后线上产物与本地 dist 逐字节相同、site_gate 29/29",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

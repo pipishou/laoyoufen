@@ -1,0 +1,8 @@
+      tar = 0.68 MB  md5 = 095fac63bbeaa0f3c16f59893ec28778
+      chunks = 240
+[deploy] static -> /usr/share/nginx/html/laoyoufen (16 files)
+[deploy] service: active
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[deploy] nginx reloaded
+[deploy] done. 外网检查： http://8.134.86.249/laoyoufen/  与  http://8.134.86.249/laoyou-api/health

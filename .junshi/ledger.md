@@ -2996,3 +2996,11 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 全门：tsc 0；vitest **220 文件 / 2 130 例**（162.47 s）；build×2 同 build id `96f55dd44a`（`index-BDHsBLnL.js` 581 109 `FFB8FB91…`）；扫批 36 支全绿。
 - 聚鲸测试：`runs/mb52`（11 条 IT 全 pass，S0 0 / S1 4 / S2 6 / S3 1）→ `test_gate.py runs\mb52` PASS。
 - 部署：md5 `a9755165186652a5bc03821cd4780f7c` · 239 块 · site_gate **29/29** · 线上 11 文件 SHA256 全 SAME · BUILD `96f55dd44a`。
+
+### 行 259 · 2026-12-16 · MB53′ 收口：P1204 弹窗期间 toast 计时（藏起来不算时间）
+
+- 副窗1（fork51 `batch/mb53-toast-pause`，起点 `cd6f885f`）`be0a3c76` → merge `292888e0`：新 `ui/toast-clock.ts` 68 行纯函数（`TOAST_LIFETIME_MS=2800`、`TOAST_FRAME_CAP_MS=250`、`toastVisibleBy/toastElapsedMs/toastLeftAfter/toastExpired`）；`hud.ts:634-688` `showToast` 改共享 rAF 计时源（可见才扣 · 单帧最多 250ms · 看不见暂停不清零）；`hud.css`/`main.ts`/`sim/**` 一字未改；`mb53.test.ts` 19 例；`mb53_probe.py` 18 项 + `--mutate timer`。
+- 主窗亲跑：tsc 0；vitest **221 文件 / 2 149 例全过**（183.55 s）；`mb53_probe` **18/18**、`mb52_probe` **18/18**、`mb34b_dev` **8/8**；扫批 36 支（首轮 35，`mb50` 缺 `--dev-url` rc=2 → 复跑 7/7 → 36/36）；帧差 30/30 · 0 px；眼门 5 视口真红 0；AI 门 4 ok；长跑 9/9；小门全过；build×2 同 build id `e85288f87b`（`index-CdYZyvcl.js` 581 891 `5072AA6A44C06AB8`）。
+- 聚鲸测试：`runs/mb53`（11 条 IT 全 pass，S0 0 / S1 5 / S2 6 / S3 0）→ `test_gate.py runs\mb53` PASS。
+- 部署：md5 `095fac63bbeaa0f3c16f59893ec28778` · 240 块 · site_gate **29/29** · 线上 16 文件 SHA256 全 SAME · BUILD `e85288f87b`。
+- 新缺口：P1208（toastout 动画与 JS 剩余不同步）· P1209（弹窗内未读标记）· P1210（单帧封顶 250ms 的卡顿代价）· P1211（rAF 接线无 DOM 单测）· P1212（弹窗期 rAF 泵每帧空转，主窗记）。

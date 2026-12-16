@@ -5,7 +5,8 @@
 > **这一份是唯一的「现在算什么算过关」入口。** 以后每跑一次整体验收，只改这一份里的日期、数字与文档链接，不再新开一份 `三维度整体验收-*.md`（解 P415：验收文档越攒越多，谁也说不清哪份是当期）。
 
 ## 一、当期是哪一份
-- **当期最后一批（2026-12-16 18:45）**：[批MB52-外测前界面五条-2026-12-16.md](批MB52-外测前界面五条-2026-12-16.md)（**MB52′ 外测前五条界面事（P1197–P1201，已解）**：①顶栏日期拆两行（1440/1280 固定 2 行不裁；576×432 / 375×667 仍 1 行；极端值 `data-tight` 隐藏常客格兜底）②弹窗（月报/设置/图鉴）打开时 `#toasts{display:none}`（原来 toast 压在正文上）③打烊单加「去店铺 ↳」≥44px 直达店铺页 ④月报「利润」改口径「结余（未扣料钱）」+ 算式行说明料钱不走这一行 ⑤合计行加注「含账外收入，不是到手钱」；主窗补 `f314aef4` 窄屏脚注两行网格修 mb28c 回归；四种子不变 69 889/81 324/85 613/83 044；`runs/mb52` 11 IT pass；部署 md5 `a9755165…` · 239 块 · site_gate 29/29 · 线上 11 文件全 SAME · BUILD `96f55dd44a`）
+- **当期最后一批（2026-12-16 22:25）**：[批MB53-弹窗期间toast计时-2026-12-16.md](批MB53-弹窗期间toast计时-2026-12-16.md)（**MB53′ 弹窗期间 toast 计时（P1204，已解）**：弹窗开着时 `#toasts` 被 CSS 藏（MB52′ 规则）不再让 2.8s 定时照走 —— `showToast` 改共享 rAF 计时源，只在可见时扣时间（隐藏 3.8s 仍在 · 关后 0.2s 可见 · 1.5s 仍在 · 3.7s 清）；`hud.css` 与 `sim/**` 一字未改、没跑替身（四种子不变 69 889/81 324/85 613/83 044）；`runs/mb53` 11 IT pass；部署 md5 `095fac63…` · 240 块 · site_gate 29/29 · 线上 16 文件全 SAME · BUILD `e85288f87b`）
+- **上一批（2026-12-16 18:45）**：[批MB52-外测前界面五条-2026-12-16.md](批MB52-外测前界面五条-2026-12-16.md)（**MB52′ 外测前五条界面事（P1197–P1201，已解）**：①顶栏日期拆两行（1440/1280 固定 2 行不裁；576×432 / 375×667 仍 1 行；极端值 `data-tight` 隐藏常客格兜底）②弹窗（月报/设置/图鉴）打开时 `#toasts{display:none}`（原来 toast 压在正文上）③打烊单加「去店铺 ↳」≥44px 直达店铺页 ④月报「利润」改口径「结余（未扣料钱）」+ 算式行说明料钱不走这一行 ⑤合计行加注「含账外收入，不是到手钱」；主窗补 `f314aef4` 窄屏脚注两行网格修 mb28c 回归；四种子不变 69 889/81 324/85 613/83 044；`runs/mb52` 11 IT pass；部署 md5 `a9755165…` · 239 块 · site_gate 29/29 · 线上 11 文件全 SAME · BUILD `96f55dd44a`）
 - **上一批（2026-12-15 21:35）**：[批MB49-试玩反馈入口-2026-12-15.md](批MB49-试玩反馈入口-2026-12-15.md) + [批MB50-首屏拆包-2026-12-15.md](批MB50-首屏拆包-2026-12-15.md) + [批MB51-价格弹性-2026-12-15.md](批MB51-价格弹性-2026-12-15.md)（**外测前必补 + 建议，三支同批**：①MB49′ 手机玩家在设置里就能点「上传试玩记录」并看到回执/失败原因，坏档备份列表逐份下载、坏档导出旁注「不是能导入存档的档」，试玩须知被裁时给指引；②MB50′ 首屏拆包：phaser/world/panels/ledger/beat 改懒加载，弱网 t_action 3867→2185 ms（证据中位 2064 ms），首屏 JS 571 935→221 204 B（38.6%）；③MB51′ 拆钱包地板让价格弹性成立（¥9→¥15 碗数 −57.1%、流失率 71.0→83.4%），**四种子基线易主**：营收 69 889 / 81 324 / 85 613 / 83 044（旧 124 013 / 153 095 / 152 470 / 112 108），现金 128 937 / 119 205 / 161 907 / 110 839；4 条旧断言按分渠道计数改写。全门：tsc 0 · vitest **2112 例全过** · build×2 同哈希（`index-BIYgfISD.js` 579 932 `1061647939…` · `index-_JNXSb9X.css` 92 520 `FAF1E12A…` · build id `ee01d8b2ea`）· 探针扫批全绿 · 帧差 30/30 · 眼门 `prelaunch-2026-12-15` 真红 0 · AI 4/4 · 长跑 9/9。测试判定 `runs/mb49|mb50|mb51/run.json` 全 pass（9 + 8 + 7 条 IT））
 - **上一批（2026-12-15 14:2x）**：[批MB48a-坏档提示与反馈入口-2026-12-15.md](批MB48a-坏档提示与反馈入口-2026-12-15.md) + [批MB48b-首屏与回收-2026-12-15.md](批MB48b-首屏与回收-2026-12-15.md) + [批MB48c-WebKit全流程-2026-12-15.md](批MB48c-WebKit全流程-2026-12-15.md)（**MB48′ 上线试玩就绪三支**：①坏档不静默覆盖（P1038）：读档失败先备份原文到 `laoyou.save.v4.bad`（不覆盖，第二份落 `.2`）、首屏提示 +「导出这份存档」、正常档零提示；②设置弹窗补「导出试玩记录」+ 四行试玩须知（≥44px）；③字体子集化 694 824 → **67 892 B**、缺字断言（注入「龘」必红）、逐像素 0 差；④本地 server e2e + 线上回收 97 条（32 300 分 / 13 536 碗 / 流失 49.5%）；⑤WebKit 无头走满 30 天（276 s，pageerror 0，消融必红）。全门：tsc 0 · vitest **216 文件 / 2 083 例** · 四种子逐位不变 · build×2 同哈希 · 探针 31 支全绿 · 帧差 30/30 · 眼门真红 0 · AI 4 落点 · 长跑 9/9 · 部署 `index-DFaDckwE.js`（md5 `785dd91a14e532acb3ef7975ecab37a6`，chunks 237）· `site_gate` 29/29 · 线上五文件 SHA256 逐字节同。测试判定 `runs/mb48/run.json` 17 pass / 1 fail（S2 弱网首屏时间未提前）→ 放行 pass）
 - **上一批（2026-12-15 11:05）**：[阿里云凭证长期化-2026-12-15.md](阿里云凭证长期化-2026-12-15.md)（**运维批（玩法零改动）**：OAuth 刷新令牌 30 天过期断了部署 ⇒ 按官方文档换成 **RamRoleArn**：RAM 用户 `ai-deploy`（无控制台登录）+ 自定义策略 `ai-deploy-ecs`（只 Allow 6 个 ECS 动作）+ 角色 `ai-deploy-role` + `AliyunSTSAssumeRoleAccess`，主 profile `laoyou` 改为 RamRoleArn（CLI 自动换 STS，不再有 30 天过期）；实测 `sts GetCallerIdentity` = `assumed-role/ai-deploy-role/ai-deploy`、`ecs DescribeInstances` 命中 `i-7xvhaqyhhht7o1nhag7w`；**MB46′ 部署补完**：md5 `b1199c705add4279225be1a2712781e0`、441 块、`site_gate` 28/28、线上五文件 SHA256 与本地 dist 逐字节相同；`game/src/**` 零改动；新缺口 P1148（AK 轮换提醒）P1149（部署脚本缺凭证预检））
@@ -2647,3 +2648,43 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 
 - `deploy\deploy-cli.ps1 -SkipBuild` 成功：tar 0.68 MB · md5 **`a9755165186652a5bc03821cd4780f7c`** · **239 块** · `service: active` · nginx reloaded · 外网 8 项 ok · 线上产物 `assets/index-BDHsBLnL.js`（与本地 dist 一致）。
 - `site_gate.py` **29/29 true**；`game/.tmp_online52.py` 线上 11 文件 SHA256 与 `game/dist` 全 SAME（`index.html` 2 316 `E4373D7B…` · `sw.js` 4 477 `B4DA11FA…` · 字体 67 892 `C23B9ECC…` · `index-BDHsBLnL.js` 581 109 `FFB8FB91…` · `index-DEtrbQgP.css` 93 466 `7F02755D…` · 6 assets）· `ALL_SAME=True` · `BUILD=96f55dd44a`。
+
+## 五·九十七、MB53′ 收口：P1204 弹窗期间 toast 计时（藏起来不算时间，2026-12-16）
+
+### 九十七·一 合并在哪
+
+- MB53′（副窗1 / fork51 / `batch/mb53-toast-pause`，起点 `main cd6f885f`）树提交 `be0a3c76` → merge **`292888e0`**（main）；证据提交 `9e913e2b`。
+- 新 `game/src/ui/toast-clock.ts`（68 行纯函数：`TOAST_LIFETIME_MS=2800`、`TOAST_FRAME_CAP_MS=250`、`toastVisibleBy/toastElapsedMs/toastLeftAfter/toastExpired`）；`hud.ts:634-688` `showToast` 改共享 rAF 计时源（只在 `#toasts` 真可见时扣，单帧最多 250ms，看不见 = 暂停不清零）；`hud.css` 未动、`main.ts` 未动、`sim/**` 未动。
+
+### 九十七·二 主窗亲跑读数（2026-12-16 21:2x–22:1x @4250 preview）
+
+| 门 | 读数 |
+|---|---|
+| tsc | **0** |
+| vitest（`--no-file-parallelism`） | **221 文件 / 2 149 例全过**（183.55 s；上批 220 / 2 130） |
+| 新探针 | `mb53_probe` **18/18**（弹窗内点套餐：隐藏 3.8s 后 count=3 · 关后 0.2s 可见 · 1.5s 仍在 · 3.7s 清；先发后开：暂停 3.8s 后仍 2 · 1.4s 剩 1 · 3.6s 清；常态 2.8s；≤3 上限；消融 timer 红样） |
+| 不退 | `mb52_probe` **18/18**；`mb34b_dev` **8/8** |
+| 扫批 | 36 支：首轮 35 rc=0，`mb50` rc=2（缺 `--dev-url`）→ 带 `--dev-url http://localhost:4249/` 复跑 **7/7** → **36/36 全绿** |
+| 帧差 | **30/30 · 0 px**（`hud.css` 未动，未重存基准） |
+| 眼门 | `--slug mb53-2026-12-16`：5 视口 ok（608/500/509/1150/1316 色）· stamp 218 · 噪声 10 · 真红 0 |
+| AI 落点 | 4 个 `"ok": true` |
+| 长跑 | **9/9**（`--minutes 5`：fps min 54.0 / avg 59.9 · 采样 2424 · 堆 0.0 · 一句话接口 8 次） |
+| 小门 | copy_gate ok · debug_exit_gate 4 条 ok · audit_counts 全过 · audit_pixel ok（sechd 64 / icon( 60 / data-act 52）· gen:server 2 例过 |
+| build×2 | 逐字节同 build id `e85288f87b`（`index-CdYZyvcl.js` 581 891 `5072AA6A44C06AB8` · `index-DEtrbQgP.css` 93 466 `7F02755DEB24D58A` · `index.html` 2 316 `A04F64D088655871` · `sw.js` 4 477 `3B54897120F23535` · 字体 67 892 `C23B9ECC8F9138AA`） |
+
+### 九十七·三 聚鲸测试判定（`runs/mb53/run.json`）
+
+- 11 条 IT 全 pass（S0 0 / S1 5 / S2 6 / S3 0）→ 放行 **pass**；`python -X utf8 D:\项目\JuJing\jujing-test\scripts\test_gate.py runs\mb53` **PASS**。
+
+### 九十七·四 本批新缺口（P1208–P1212）
+
+- **P1208**：`.toast` 2.35s 淡出动画与 JS 剩余时间在暂停场景不同步（可能刚露脸就淡出 / 0.45s 空档）。
+- **P1209**：弹窗开着时完全不知道有新 toast（无未读标记）。
+- **P1210**：单帧封顶 250ms 的代价（卡顿时 toast 实际停留比 2.8s 长）。
+- **P1211**：rAF 接线无 DOM 单测（Node 环境只能测纯函数，接线只在探针里覆盖）。
+- **P1212**：弹窗开着且有未消 toast 时 rAF 泵仍每帧跑（60/s `getComputedStyle`）；量级小，可换事件驱动另立批（主窗记）。
+
+### 九十七·五 部署
+
+- `deploy\deploy-cli.ps1 -SkipBuild` 成功：tar 0.68 MB · md5 **`095fac63bbeaa0f3c16f59893ec28778`** · **240 块** · `service: active` · nginx reloaded · 线上产物 `assets/index-CdYZyvcl.js`（与本地 dist 一致）。
+- `site_gate.py` **29/29 true**；线上 16 文件 SHA256 与 `game/dist` 全 SAME（`ALL_SAME=True` · `BUILD=e85288f87b`）。
