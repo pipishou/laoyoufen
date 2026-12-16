@@ -79,3 +79,28 @@ export function toastFadeOpacity(leftMs: number): number {
 export function toastExpired(leftMs: number): boolean {
   return !(leftMs > 0);
 }
+
+/**
+ * 批 MB57′（解 P1213）：未读浮层最多列几条。
+ * 未读队列按到达顺序排（旧→新），浮层要「最新在前」。
+ */
+export const UNREAD_VIEW_MAX = 3;
+
+/** 未读原文列表 → 浮层显示顺序：取最后 max 条，最新在前。脏 max 当 0 条。 */
+export function unreadNewestFirst(texts: readonly string[], max = UNREAD_VIEW_MAX): string[] {
+  const n = Number.isFinite(max) ? Math.floor(max) : 0;
+  if (n <= 0) return [];
+  return texts.slice(-n).reverse();
+}
+
+/** 批 MB57′（解 P1215）：未读标记的 aria-label（含「新消息 N」）；0 条给空串。 */
+export function unreadCountLabel(n: number): string {
+  if (!Number.isFinite(n) || n <= 0) return "";
+  return `新消息 ${Math.floor(n)} 条，点开看`;
+}
+
+/** 批 MB57′（解 P1215）：读屏播报（aria-live / role=status）的文案；0 条给空串。 */
+export function unreadLiveText(n: number): string {
+  if (!Number.isFinite(n) || n <= 0) return "";
+  return `新消息 ${Math.floor(n)} 条`;
+}

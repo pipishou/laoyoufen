@@ -1,0 +1,1013 @@
+{
+ "url": "http://localhost:4255/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb57-unread-a11y · 实到 batch/mb57-unread-a11y/e02c5bd4 · 本树 HEAD e02c5bd4"
+  },
+  {
+   "name": "a_init_hidden",
+   "ok": true,
+   "detail": "markVis=False viewVis=False"
+  },
+  {
+   "name": "b_mark_count",
+   "ok": true,
+   "detail": "mark='新消息 3' visible=True toasts=3"
+  },
+  {
+   "name": "b_mark_aria",
+   "ok": true,
+   "detail": "aria='新消息 3 条，点开看' hit=self"
+  },
+  {
+   "name": "b_live_region",
+   "ok": true,
+   "detail": "role=status aria-live=polite text='新消息 3 条'"
+  },
+  {
+   "name": "c_list_newest_first",
+   "ok": true,
+   "detail": "items=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算'] expected(newest first)=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']"
+  },
+  {
+   "name": "c_focus_in_view",
+   "ok": true,
+   "detail": "activeInView=True"
+  },
+  {
+   "name": "c_mark_hidden_while_view",
+   "ok": true,
+   "detail": "markHidden=True"
+  },
+  {
+   "name": "d_esc_returns_focus",
+   "ok": true,
+   "detail": "viewVis=False markVis=True activeIsMark=True"
+  },
+  {
+   "name": "e_enter_dismiss",
+   "ok": true,
+   "detail": "viewVis=False markVis=False markHidden=True"
+  },
+  {
+   "name": "f_entrance_once_seen",
+   "ok": true,
+   "detail": "after first visible: seen=True"
+  },
+  {
+   "name": "f_no_replay_on_resume",
+   "ok": true,
+   "detail": "resume1={'animationName': 'none', 'opacity': 1, 'seen': True} resume2={'animationName': 'none', 'opacity': 1, 'seen': True}"
+  },
+  {
+   "name": "vp_375x667_mark_44",
+   "ok": true,
+   "detail": "mark=75.8x44.0 @292.7,616.3 scale=0.6510000228881836"
+  },
+  {
+   "name": "vp_375x667_no_overlap",
+   "ok": true,
+   "detail": "inside=True markOverlaps=[] viewOverlaps=[] close=89.5x44.0 view=(97.8,553.6,270.7x106.7)"
+  },
+  {
+   "name": "vp_375x667_view_longtext",
+   "ok": true,
+   "detail": "viewFits=True itemEllipsis=True viewRect={'x': 95.1, 'y': 553.6, 'w': 273.4, 'h': 106.7}"
+  },
+  {
+   "name": "vp_768x1024_mark_44",
+   "ok": true,
+   "detail": "mark=78.0x44.0 @682.5,748.5 scale=0.75"
+  },
+  {
+   "name": "vp_768x1024_no_overlap",
+   "ok": true,
+   "detail": "inside=True markOverlaps=[] viewOverlaps=[] close=90.0x44.0 view=(494.7,683.9,265.8x108.6)"
+  },
+  {
+   "name": "vp_768x1024_view_longtext",
+   "ok": true,
+   "detail": "viewFits=True itemEllipsis=True viewRect={'x': 445.5, 'y': 683.9, 'w': 315, 'h': 108.6}"
+  },
+  {
+   "name": "vp_1440x900_mark_44",
+   "ok": true,
+   "detail": "mark=101.4x51.6 @1206.9,836.7 scale=1.1719000339508057"
+  },
+  {
+   "name": "vp_1440x900_no_overlap",
+   "ok": true,
+   "detail": "inside=True markOverlaps=[] viewOverlaps=[] close=114.3x51.6 view=(984.3,751.0,324.0x137.3)"
+  },
+  {
+   "name": "vp_1440x900_view_longtext",
+   "ok": true,
+   "detail": "viewFits=True itemEllipsis=True viewRect={'x': 816.1, 'y': 751.0, 'w': 492.2, 'h': 137.3}"
+  },
+  {
+   "name": "g_source_multiple",
+   "ok": true,
+   "detail": "unreadNewestFirst=True closeHandler=True"
+  },
+  {
+   "name": "g_mb52_rules_intact",
+   "ok": true,
+   "detail": "两条隐藏规则字面还在=True"
+  },
+  {
+   "name": "s_sim_untouched",
+   "ok": true,
+   "detail": "sim 改动 0 个 []"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "core_mark": {
+   "markExists": true,
+   "markHidden": false,
+   "markVis": true,
+   "markText": "新消息 3",
+   "markAria": "新消息 3 条，点开看",
+   "markRect": {
+    "x": 1206.9244384765625,
+    "y": 836.72705078125,
+    "w": 101.369384765625,
+    "h": 51.5635986328125,
+    "r": 1308.2938232421875,
+    "b": 888.2906494140625
+   },
+   "markHit": "self",
+   "markOverlaps": [],
+   "viewExists": true,
+   "viewHidden": true,
+   "viewVis": false,
+   "viewRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "b": 0
+   },
+   "viewOverlaps": [],
+   "items": [],
+   "closeRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "b": 0
+   },
+   "activeIsMark": false,
+   "activeInView": false,
+   "liveRole": "status",
+   "liveAria": "polite",
+   "liveText": "新消息 3 条",
+   "toasts": [
+    "套餐开了：饮料少收 ¥1，客人觉得划算",
+    "套餐关了",
+    "套餐开了：饮料少收 ¥1，客人觉得划算"
+   ],
+   "viewFits": true,
+   "itemEllipsis": false,
+   "vw": 1440,
+   "vh": 900,
+   "stageScale": 1.1719000339508057
+  },
+  "core_after": {
+   "view": {
+    "markExists": true,
+    "markHidden": true,
+    "markVis": false,
+    "markText": "新消息 3",
+    "markAria": "新消息 3 条，点开看",
+    "markRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "markHit": null,
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": false,
+    "viewVis": true,
+    "viewRect": {
+     "x": 984.263427734375,
+     "y": 728.1065673828125,
+     "w": 324.0303955078125,
+     "h": 160.18408203125,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "viewOverlaps": [],
+    "items": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "closeRect": {
+     "x": 1001.8419799804688,
+     "y": 821.4923095703125,
+     "w": 114.26031494140625,
+     "h": 51.5635986328125,
+     "r": 1116.102294921875,
+     "b": 873.055908203125
+    },
+    "activeIsMark": false,
+    "activeInView": true,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 3 条",
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "viewFits": true,
+    "itemEllipsis": false,
+    "vw": 1440,
+    "vh": 900,
+    "stageScale": 1.1719000339508057
+   },
+   "esc": {
+    "markExists": true,
+    "markHidden": false,
+    "markVis": true,
+    "markText": "新消息 3",
+    "markAria": "新消息 3 条，点开看",
+    "markRect": {
+     "x": 1206.9244384765625,
+     "y": 836.72705078125,
+     "w": 101.369384765625,
+     "h": 51.5635986328125,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "markHit": "self",
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "viewOverlaps": [],
+    "items": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "closeRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "activeIsMark": true,
+    "activeInView": false,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 3 条",
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "viewFits": true,
+    "itemEllipsis": false,
+    "vw": 1440,
+    "vh": 900,
+    "stageScale": 1.1719000339508057
+   },
+   "dismiss": {
+    "markExists": true,
+    "markHidden": true,
+    "markVis": false,
+    "markText": "新消息 3",
+    "markAria": null,
+    "markRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "markHit": null,
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "viewOverlaps": [],
+    "items": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "closeRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "activeIsMark": false,
+    "activeInView": false,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "",
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "viewFits": true,
+    "itemEllipsis": false,
+    "vw": 1440,
+    "vh": 900,
+    "stageScale": 1.1719000339508057
+   }
+  },
+  "anim": {
+   "under": {
+    "count": 3,
+    "toasts": [
+     {
+      "text": "水街老友粉 开张了，先调好一碗粉的味道",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": false
+     },
+     {
+      "text": "气价上调：灌气的三轮车来了，说这个月涨了，往后还得涨。",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": false
+     },
+     {
+      "text": "套餐开了：饮料少收 ¥1，客人觉得划算",
+      "animationName": "toastin",
+      "opacity": 0,
+      "seen": false,
+      "display": "block",
+      "checkVis": false
+     }
+    ],
+    "wrapDisplay": "none"
+   },
+   "s1": {
+    "count": 3,
+    "toasts": [
+     {
+      "text": "水街老友粉 开张了，先调好一碗粉的味道",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     },
+     {
+      "text": "气价上调：灌气的三轮车来了，说这个月涨了，往后还得涨。",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     },
+     {
+      "text": "套餐开了：饮料少收 ¥1，客人觉得划算",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     }
+    ],
+    "wrapDisplay": "flex"
+   },
+   "s2": {
+    "count": 3,
+    "toasts": [
+     {
+      "text": "水街老友粉 开张了，先调好一碗粉的味道",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     },
+     {
+      "text": "气价上调：灌气的三轮车来了，说这个月涨了，往后还得涨。",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     },
+     {
+      "text": "套餐开了：饮料少收 ¥1，客人觉得划算",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     }
+    ],
+    "wrapDisplay": "flex"
+   },
+   "s3": {
+    "count": 3,
+    "toasts": [
+     {
+      "text": "水街老友粉 开张了，先调好一碗粉的味道",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     },
+     {
+      "text": "气价上调：灌气的三轮车来了，说这个月涨了，往后还得涨。",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     },
+     {
+      "text": "套餐开了：饮料少收 ¥1，客人觉得划算",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     }
+    ],
+    "wrapDisplay": "flex"
+   },
+   "s4": {
+    "count": 3,
+    "toasts": [
+     {
+      "text": "水街老友粉 开张了，先调好一碗粉的味道",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     },
+     {
+      "text": "气价上调：灌气的三轮车来了，说这个月涨了，往后还得涨。",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     },
+     {
+      "text": "套餐开了：饮料少收 ¥1，客人觉得划算",
+      "animationName": "none",
+      "opacity": 1,
+      "seen": true,
+      "display": "block",
+      "checkVis": true
+     }
+    ],
+    "wrapDisplay": "flex"
+   }
+  },
+  "vp375x667": {
+   "mark": {
+    "markExists": true,
+    "markHidden": false,
+    "markVis": true,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "markRect": {
+     "x": 292.6873779296875,
+     "y": 616.3086547851562,
+     "w": 75.79061889648438,
+     "h": 43.99334716796875,
+     "r": 368.4779968261719,
+     "b": 660.302001953125
+    },
+    "markHit": "self",
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "viewOverlaps": [],
+    "items": [],
+    "closeRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "activeIsMark": false,
+    "activeInView": false,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 2 条",
+    "toasts": [
+     "水街粉店 开张了，先调好一碗粉的味道",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "viewFits": true,
+    "itemEllipsis": false,
+    "vw": 375,
+    "vh": 667,
+    "stageScale": 0.6510000228881836
+   },
+   "view": {
+    "markExists": true,
+    "markHidden": true,
+    "markVis": false,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "markRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "markHit": null,
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": false,
+    "viewVis": true,
+    "viewRect": {
+     "x": 97.82474517822266,
+     "y": 553.5888671875,
+     "w": 270.65325927734375,
+     "h": 106.713134765625,
+     "r": 368.4780044555664,
+     "b": 660.302001953125
+    },
+    "viewOverlaps": [],
+    "items": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "closeRect": {
+     "x": 107.5897445678711,
+     "y": 607.8456420898438,
+     "w": 89.51250457763672,
+     "h": 43.99334716796875,
+     "r": 197.1022491455078,
+     "b": 651.8389892578125
+    },
+    "activeIsMark": false,
+    "activeInView": true,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 2 条",
+    "toasts": [
+     "水街粉店 开张了，先调好一碗粉的味道",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "viewFits": true,
+    "itemEllipsis": false,
+    "vw": 375,
+    "vh": 667,
+    "stageScale": 0.6510000228881836
+   },
+   "longtext": {
+    "markExists": true,
+    "markHidden": true,
+    "markVis": false,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "markRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "markHit": null,
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": false,
+    "viewVis": true,
+    "viewRect": {
+     "x": 95.05799865722656,
+     "y": 553.5888671875,
+     "w": 273.41998291015625,
+     "h": 106.713134765625,
+     "r": 368.4779815673828,
+     "b": 660.302001953125
+    },
+    "viewOverlaps": [],
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社，别忘了让阿明把新到的豆豉搬进仓。今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社，别忘了让阿明把新到的豆豉搬进仓。今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社，别忘了让阿明把新到的豆豉搬进仓。",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "closeRect": {
+     "x": 104.822998046875,
+     "y": 607.8456420898438,
+     "w": 89.51249694824219,
+     "h": 43.99334716796875,
+     "r": 194.3354949951172,
+     "b": 651.8389892578125
+    },
+    "activeIsMark": false,
+    "activeInView": true,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 2 条",
+    "toasts": [
+     "水街粉店 开张了，先调好一碗粉的味道",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "viewFits": true,
+    "itemEllipsis": true,
+    "vw": 375,
+    "vh": 667,
+    "stageScale": 0.6510000228881836
+   }
+  },
+  "vp768x1024": {
+   "mark": {
+    "markExists": true,
+    "markHidden": false,
+    "markVis": true,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "markRect": {
+     "x": 682.51171875,
+     "y": 748.5078125,
+     "w": 77.98828125,
+     "h": 43.9921875,
+     "r": 760.5,
+     "b": 792.5
+    },
+    "markHit": "self",
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "viewOverlaps": [],
+    "items": [],
+    "closeRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "activeIsMark": false,
+    "activeInView": false,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 2 条",
+    "toasts": [
+     "秀灵老友粉铺 开张了，先调好一碗粉的味道",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "viewFits": true,
+    "itemEllipsis": false,
+    "vw": 768,
+    "vh": 1024,
+    "stageScale": 0.75
+   },
+   "view": {
+    "markExists": true,
+    "markHidden": true,
+    "markVis": false,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "markRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "markHit": null,
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": false,
+    "viewVis": true,
+    "viewRect": {
+     "x": 494.7421875,
+     "y": 683.8671875,
+     "w": 265.7578125,
+     "h": 108.6328125,
+     "r": 760.5,
+     "b": 792.5
+    },
+    "viewOverlaps": [],
+    "items": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "closeRect": {
+     "x": 505.9921875,
+     "y": 738.7578125,
+     "w": 89.96484375,
+     "h": 43.9921875,
+     "r": 595.95703125,
+     "b": 782.75
+    },
+    "activeIsMark": false,
+    "activeInView": true,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 2 条",
+    "toasts": [
+     "秀灵老友粉铺 开张了，先调好一碗粉的味道",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "viewFits": true,
+    "itemEllipsis": false,
+    "vw": 768,
+    "vh": 1024,
+    "stageScale": 0.75
+   },
+   "longtext": {
+    "markExists": true,
+    "markHidden": true,
+    "markVis": false,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "markRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "markHit": null,
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": false,
+    "viewVis": true,
+    "viewRect": {
+     "x": 445.5,
+     "y": 683.8671875,
+     "w": 315,
+     "h": 108.6328125,
+     "r": 760.5,
+     "b": 792.5
+    },
+    "viewOverlaps": [],
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社，别忘了让阿明把新到的豆豉搬进仓。今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社，别忘了让阿明把新到的豆豉搬进仓。今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社，别忘了让阿明把新到的豆豉搬进仓。",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "closeRect": {
+     "x": 456.75,
+     "y": 738.7578125,
+     "w": 89.96484375,
+     "h": 43.9921875,
+     "r": 546.71484375,
+     "b": 782.75
+    },
+    "activeIsMark": false,
+    "activeInView": true,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 2 条",
+    "toasts": [
+     "秀灵老友粉铺 开张了，先调好一碗粉的味道",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "viewFits": true,
+    "itemEllipsis": true,
+    "vw": 768,
+    "vh": 1024,
+    "stageScale": 0.75
+   }
+  },
+  "vp1440x900": {
+   "mark": {
+    "markExists": true,
+    "markHidden": false,
+    "markVis": true,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "markRect": {
+     "x": 1206.9244384765625,
+     "y": 836.72705078125,
+     "w": 101.369384765625,
+     "h": 51.5635986328125,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "markHit": "self",
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "viewOverlaps": [],
+    "items": [],
+    "closeRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "activeIsMark": false,
+    "activeInView": false,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 2 条",
+    "toasts": [
+     "猪肉起价：肉行的价牌一天换一次，猪杂比肉还贵。",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "viewFits": true,
+    "itemEllipsis": false,
+    "vw": 1440,
+    "vh": 900,
+    "stageScale": 1.1719000339508057
+   },
+   "view": {
+    "markExists": true,
+    "markHidden": true,
+    "markVis": false,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "markRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "markHit": null,
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": false,
+    "viewVis": true,
+    "viewRect": {
+     "x": 984.263427734375,
+     "y": 751.0318603515625,
+     "w": 324.0303955078125,
+     "h": 137.2587890625,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "viewOverlaps": [],
+    "items": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "closeRect": {
+     "x": 1001.8419799804688,
+     "y": 821.4923095703125,
+     "w": 114.26031494140625,
+     "h": 51.5635986328125,
+     "r": 1116.102294921875,
+     "b": 873.055908203125
+    },
+    "activeIsMark": false,
+    "activeInView": true,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 2 条",
+    "toasts": [
+     "猪肉起价：肉行的价牌一天换一次，猪杂比肉还贵。",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "viewFits": true,
+    "itemEllipsis": false,
+    "vw": 1440,
+    "vh": 900,
+    "stageScale": 1.1719000339508057
+   },
+   "longtext": {
+    "markExists": true,
+    "markHidden": true,
+    "markVis": false,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "markRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "markHit": null,
+    "markOverlaps": [],
+    "viewExists": true,
+    "viewHidden": false,
+    "viewVis": true,
+    "viewRect": {
+     "x": 816.0958251953125,
+     "y": 751.0318603515625,
+     "w": 492.197998046875,
+     "h": 137.2587890625,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "viewOverlaps": [],
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社，别忘了让阿明把新到的豆豉搬进仓。今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社，别忘了让阿明把新到的豆豉搬进仓。今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社，别忘了让阿明把新到的豆豉搬进仓。",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "closeRect": {
+     "x": 833.67431640625,
+     "y": 821.4923095703125,
+     "w": 114.26025390625,
+     "h": 51.5635986328125,
+     "r": 947.9345703125,
+     "b": 873.055908203125
+    },
+    "activeIsMark": false,
+    "activeInView": true,
+    "liveRole": "status",
+    "liveAria": "polite",
+    "liveText": "新消息 2 条",
+    "toasts": [
+     "猪肉起价：肉行的价牌一天换一次，猪杂比肉还贵。",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "viewFits": true,
+    "itemEllipsis": true,
+    "vw": 1440,
+    "vh": 900,
+    "stageScale": 1.1719000339508057
+   }
+  }
+ },
+ "pageErrors": []
+}
