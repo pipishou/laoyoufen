@@ -33,7 +33,13 @@ import {
   waitHintOf,
 } from "./dayNote";
 import { isPortrait, openPillText } from "./pillText";
-import { TOAST_LIFETIME_MS, toastElapsedMs, toastLeftAfter, toastVisibleBy } from "./toast-clock";
+import {
+  TOAST_LIFETIME_MS,
+  toastElapsedMs,
+  toastFadeOpacity,
+  toastLeftAfter,
+  toastVisibleBy,
+} from "./toast-clock";
 import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
 import { priceTolerance, SERVE_MINUTES } from "../sim/customer";
@@ -635,10 +641,65 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   // 藏成 display:none；旧的 window.setTimeout(() => node.remove(), 2800) 照走 ⇒ 关掉弹窗后
   // 玩家永远看不到这条话。现在每条 toast 记剩余毫秒，共享一个 rAF 计时源，
   // 只有 #toasts 真看得见时才递减（看不见 = 暂停，不是清零）。纯函数在 ./toast-clock。
-  type LiveToast = { node: HTMLElement; left: number };
+  type LiveToast = { node: HTMLElement; left: number; unread?: boolean; text?: string };
   const liveToasts: LiveToast[] = [];
   let toastRaf = 0;
   let toastLastTs = 0;
+
+  // 批 MB54′（解 P1209）：弹窗开着时 #toasts 被 CSS 藏起来，新来的 toast 玩家看不见。
+  // 未读标记浮在所有弹窗之上（.toastunread z-index 97 > 设置 96），点一下把最近一条原文摊开、
+  // 未读清零；关掉弹窗后 #toasts 自己可见 ⇒ 未读自动清零、标记消失。计时仍由 MB53′ 的 rAF 循环管。
+  const unreadBtn = document.createElement("button");
+  unreadBtn.type = "button";
+  unreadBtn.className = "toastunread";
+  unreadBtn.setAttribute("data-toast-unread", "");
+  unreadBtn.hidden = true;
+  unreadBtn.textContent = "新消息";
+  root.appendChild(unreadBtn);
+
+  const unreadView = document.createElement("div");
+  unreadView.className = "toastunreadview";
+  unreadView.setAttribute("data-toast-unread-view", "");
+  unreadView.hidden = true;
+  const unreadViewText = document.createElement("p");
+  unreadViewText.className = "tuvtext";
+  unreadViewText.setAttribute("data-toast-unread-text", "");
+  const unreadViewClose = document.createElement("button");
+  unreadViewClose.type = "button";
+  unreadViewClose.className = "tuvclose";
+  unreadViewClose.setAttribute("data-toast-unread-dismiss", "");
+  unreadViewClose.textContent = "知道了";
+  unreadView.append(unreadViewText, unreadViewClose);
+  root.appendChild(unreadView);
+
+  const anyModalOpen = (): boolean => root.querySelector(".modal:not([hidden])") !== null;
+
+  const unreadItems = (): LiveToast[] =>
+    liveToasts.filter((t) => t.unread === true && t.node.isConnected);
+
+  const syncUnreadMark = (): void => {
+    if (!anyModalOpen()) {
+      unreadBtn.hidden = true;
+      unreadView.hidden = true;
+      return;
+    }
+    const n = unreadItems().length;
+    unreadBtn.hidden = n === 0;
+    if (n > 0) unreadBtn.textContent = `新消息 ${n}`;
+  };
+
+  unreadBtn.addEventListener("click", () => {
+    const list = unreadItems();
+    if (list.length === 0) return;
+    const latest = list[list.length - 1];
+    unreadViewText.textContent = latest.text ?? latest.node.textContent ?? "";
+    unreadView.hidden = false;
+    for (const t of liveToasts) t.unread = false;
+    unreadBtn.hidden = true;
+  });
+  unreadViewClose.addEventListener("click", () => {
+    unreadView.hidden = true;
+  });
 
   const toastWrapShown = (): boolean => {
     try {
@@ -661,11 +722,16 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
         continue;
       }
       item.left = toastLeftAfter(item.left, elapsed, visible);
+      item.node.style.opacity = String(toastFadeOpacity(item.left));
       if (item.left <= 0) {
         item.node.remove();
         liveToasts.splice(i, 1);
       }
     }
+    if (visible) {
+      for (const t of liveToasts) t.unread = false;
+    }
+    syncUnreadMark();
     if (liveToasts.length > 0) scheduleToastPump();
     else toastLastTs = 0;
   };
@@ -684,6 +750,10 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     while (toastWrap.children.length > 3) toastWrap.firstElementChild?.remove();
     if (!toastRaf) toastLastTs = 0;
     liveToasts.push({ node, left: TOAST_LIFETIME_MS });
+    const added = liveToasts[liveToasts.length - 1];
+    added.text = text;
+    added.unread = anyModalOpen();
+    syncUnreadMark();
     scheduleToastPump();
   };
 

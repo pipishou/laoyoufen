@@ -1,0 +1,28 @@
+批 MB54′ 门与读数 · 2026-12-16
+================================
+
+tsc           : npx tsc --noEmit → exit 0
+build         : npm run -s build → exit 0 · build id = e3529301b4 · 9 个 assets
+vitest 全量    : npx vitest run --no-file-parallelism → exit 0
+                Test Files 222 passed (222) / Tests 2163 passed (2163)
+                Duration 147.92s（worker 149.6s），Start at 23:34:56
+                （批前 220 文件 2149 例；本批 +mb54.test.ts 14 例 → 222 / 2163）
+copy_gate     : ok —— 玩家可见文案 0 处别的作品名
+字体子集       : python -X utf8 scripts/subset-font.py --check → exit 0
+                源码字符 2399（全量有条形 2386 / 无走回落 13）；子集字形 2386；缺 0
+                （踩到：注释里写了罕见字「泵」→ 缺 1；改成「循环」后缺 0）
+gc_probe      : 19 / 20（PW_URL=http://localhost:4250/）
+                唯一红 = panel_seven_rows 老债（MB48a′/MB49′ 起面板多了 导出存档/导入存档/试玩记录/上传试玩记录 等行，
+                旧断言仍钉 7 行）；toast_anim_alive ok（toastin 仍在）、keep_alive_not_in_rule ok、no_econ_change ok
+framediff     : --url http://localhost:4250/ → exit 0
+                30/30 张（10 状态 × 3 视口）全 ok，允许外变化 0 px / 总变化 0 px，未需重存基准
+                HEAD aea3122d · 包 index-CvlKTTcO.js sha f3a409713af7 · built 2026-12-16T23:37:36
+mb54 probe    : preview 4250 → 21/21 PASS（mb54-probe.json / probe-preview-4250.txt）
+                dev 4249     → 21/21 PASS（probe-dev-4249.txt）
+mb52 probe    : preview 4250 → 18/18 PASS（b_toast_hidden_under_modal 未退）
+mb53 probe    : preview 4250 → 18/18 PASS（s_css_untouched 改为「两条隐藏规则字面 intact=True」）
+消融红样       : --mutate unread → FAIL b_unread_appears · 未读标记没出现（红，符合预期）
+                --mutate fade   → FAIL j_fade_synced · 删节点时 opacity=1（没淡出，红，符合预期）· removedDelayMs=2808.8
+                两次消融源码 finally 还原（git diff 确认）
+sim           : git diff main -- game/src/sim → 0 个文件（s_sim_untouched PASS）
+四种子         : 没跑替身（按任务书）；sim/** 一字节未动 ⇒ 逐位不变（69889 / 81324 / 85613 / 83044）
