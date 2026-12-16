@@ -284,6 +284,17 @@ const hud = mountHud(hudRoot, {
     refresh();
     tickFeedback();
   },
+  // 打烊单「去店铺 ↳」（批 MB52′，解 P1200）：关单（ackDayReport）+ 开店铺页签。
+  // 与 onOpenTab 走同一条懒加载面板路径，只是顺手把打烊单收掉 —— 不新开状态、不动存档。
+  onDayGotoShop: () => {
+    if (ackDayReport(state)) playSfx("ui");
+    refresh();
+    void ensurePanels().then((p) => {
+      p.open("shop");
+      refresh();
+    });
+    tickFeedback();
+  },
   // 补结条「知道了」（批 MB32′，解 P1033）：清掉提示，时钟恢复
   onAckSettle: () => {
     if (!ackSettleNotice(state)) return;

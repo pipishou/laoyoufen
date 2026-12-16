@@ -1,0 +1,1 @@
+FAIL a_topbar_1440  · lines=5 clipped=True h=95.6（红，符合预期）

@@ -1,0 +1,1 @@
+FAIL c_dayreport_goto_shop  · 打烊单上找不到 [data-day-goto-shop]（红，符合预期）

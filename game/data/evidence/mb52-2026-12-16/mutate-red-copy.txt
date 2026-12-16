@@ -1,0 +1,1 @@
+FAIL d_ledger_words  · 屏上出现『利润』/缺口径词：d1=False d2=False（红，符合预期）

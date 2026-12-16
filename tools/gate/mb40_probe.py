@@ -358,7 +358,7 @@ def runtime_checks(p, url):
           "有" if got.get("dirty") else "无", (got.get("costText") or "")[:100]))
 
     # g：算式这一行 — 先看逐位相符那条，再看差一元那条
-    calc_ok = (got.get("hasCalc") and "利润" in (got.get("calcText") or "")
+    calc_ok = (got.get("hasCalc") and "结余（未扣料钱）" in (got.get("calcText") or "")
                and "逐位相符" in (got.get("calcText") or ""))
     seed_month(pg, OFF_MONTH, "off")
     reopen_ledger(pg)

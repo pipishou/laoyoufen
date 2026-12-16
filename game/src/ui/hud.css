@@ -2207,6 +2207,19 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   color: var(--paper);
 }
 
+/* 批 MB52′（解 P1200）：打烊单脚注里的「去店铺 ↳」是**次要动作**（主按钮仍是「收工 ›」），
+   底色用纸色、投影收一格，不抢焦；高度地板与 `.daybtn` 同一条（44 屏幕 px），一个不降。 */
+.daybtn.quiet {
+  background: var(--cream);
+  box-shadow: 2px 2px 0 var(--shadow);
+  letter-spacing: 1px;
+}
+
+.daybtn.quiet:hover {
+  background: var(--bamboo);
+  color: var(--paper);
+}
+
 /*
  * 批 MB10′（解 P670）：手机竖屏上「现金 / 门路 / 明天继续」三件要同一排。
  *
@@ -2920,6 +2933,16 @@ html.prefs-big #hud .clock{font-size: var(--t-2)}
  * 回礼那笔钱不会丢：打烊单的说明句里本来就有「熟客回礼」那一句（`giftClause`）。
  */
 .dayreport:not([hidden]) ~ #toasts{display:none}
+
+/* 批 MB52′（解 P1198 / 黄-2）：上面那条只压住了打烊单（`.modal.dayreport`，它恰好排在 `#toasts` 前面）。
+   「月报 / 设置 / 图鉴」这些面板弹窗（批 MB50′ 起 panels 的 wrap 是懒加载后才 append 到 #hud 的）
+   排在 `#toasts` **后面**，兄弟选择器够不着 —— 于是 toast（z-index 80）压在 modal（50）的正文上：
+   AI 玩家 30 天截图里「街上听来的」那五行被 toast 盖住。弹窗开着时就把 toast 收起来（同上，用
+   display:none，不是光降 z-index：半透明遮罩下它依然亮着，MB4′ 已经踩过）。
+   为什么用 `:has()`：模态的位置在 #toasts 前后都有，兄弟选择器写不全；`:has()` 要 Chrome ≥105，
+   老安卓 WebView 不认 —— 但那条兄弟规则还在，打烊单照旧收；且不支持 `:has()` 的旧内核只是这一条被忽略，
+   不会把别的规则一起带坏（HUD 已有 `html:has(.eventmodal:not([hidden])) .guide` 同款写法，hud.css:1620）。 */
+html:has(.modal:not([hidden])) #toasts{display:none}
 
 /* 批 LA′（解 P686 连带，探针撞出来的）：设置弹窗被**首局引导**压住。
    `guide.css` 把 `.guide` 抬到 `z-index: 72`「压在面板之上，否则引导被页签面板盖住（I-03）」，

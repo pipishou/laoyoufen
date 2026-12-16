@@ -150,6 +150,15 @@ export interface HudOptions {
   /** 日结单「明天继续」：清掉日结、进次日准备 */
   onNextDay?: () => void;
   /**
+   * 打烊单上的「去店铺 ↳」（批 MB52′，解 P1200）。
+   *
+   * 打烊单里写着「卡在座位」（`lostQueue` 那一行），但这一屏原来只有一颗「收工 ›」——
+   * 玩家一关就忘了，30 天试玩报告里一次也没进过店铺页。这颗按钮只做两件事：
+   * 关打烊单（`ackDayReport`）+ 打开店铺页签，走的是已有的 `onOpenTab("shop")` 那条路。
+   * 为什么不在 hud 里自己开面板：面板是 main 的懒加载模块，hud 手里没有它。
+   */
+  onDayGotoShop?: () => void;
+  /**
    * 补结条「知道了」（批 MB32′，解 P1033）。
    *
    * 读档时发现整月没结，`resumeSettle()` 已经把账补了并把 `settleNotice` 挂上；
@@ -307,7 +316,10 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   root.innerHTML = `
   <div id="topbar">
     <div class="logo" data-shopname>老友粉店</div>
-    <div class="date">第 <b data-year>1</b> 年 · <b data-month>1</b> 月 · <b data-day>1</b> 日<span class="clock" data-clock>06:00</span></div>
+    <!-- 批 MB52′（P1197）：日期拆成两段（年·月 / 日·钟），CSS 才能在正常高度横屏把它钉成
+         固定两行。原来是一整行自然折行 —— 店名长 + 数值大时折成 3–4 行，被定高的顶栏上下裁掉。
+         data-year / data-month / data-day / data-clock 四个钩子与更新逻辑一字未动。 -->
+    <div class="date"><span class="d1">第 <b data-year>1</b> 年 · <b data-month>1</b> 月</span><span class="d2"><b data-day>1</b> 日<span class="clock" data-clock>06:00</span></span></div>
     <div class="stat"><span class="k">现金</span><span class="v" data-cash>¥0</span></div>
     <div class="stat"><span class="k">评价</span><span class="stars" data-stars>☆☆☆☆☆</span><span class="v" data-rep>0.0</span></div>
     <div class="stat"><span class="k">今日客流</span><span class="v" data-today>0</span><span class="k" data-cap>/40</span><span class="bar-mini"><i data-flowbar></i></span></div>
@@ -463,6 +475,11 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
              第二天要自己按右上「● 开门营业」）。改成「收工 ›」把动作说准；补的引导句放进 title，
              不加新的一行 —— 加了会把 daybody 挤矮（mb30 的 a_f/b_f_short_no_regress 实测 568x320
              正文 86 < 100 被判红），这行本来就是「不放新行」的地方。 -->
+        <!-- 批 MB52′（P1200）：单里写着「顶到 65 碗（卡在座位）」「119 位站在门口没进来」，
+             却只有一颗「收工 ›」—— 玩家看完就忘了去哪加座位。在「收工 ›」左边补一颗
+             「去店铺 ↳」：关单 + 打开店铺页签（走已有 onOpenTab("shop") 那条路）。
+             字比「收工 ›」轻（.daybtn.quiet），不抢主按钮的位置。 -->
+        <button type="button" class="daybtn quiet" data-day-goto-shop title="关掉这张单，打开店铺页 —— 座位、灶位、隔墙都在那一页">去店铺 ↳</button>
         <button type="button" class="daybtn" data-day-next title="关掉这张单，回到明早 06:00；开张要自己按右上「● 开门营业」">收工 ›</button>
       </div>
     </div>`;
@@ -587,6 +604,8 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   dayWrap.addEventListener("click", (e) => {
     const t = e.target as HTMLElement;
     if (t.closest("[data-day-next]")) opts.onNextDay?.();
+    // 批 MB52′（P1200）：「去店铺 ↳」= 关打烊单 + 开店铺页签，由 main 接线（hud 没有面板实例）
+    if (t.closest("[data-day-goto-shop]")) opts.onDayGotoShop?.();
     // 批 MB26′（解 P981）：「看全部 / 收起」只重画日注那一行，别的什么都不动
     if (t.closest('[data-act="daynotemore"]')) {
       toggleDayNoteMore();
