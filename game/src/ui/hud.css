@@ -2263,6 +2263,44 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  /* 批 MB52′（解 mb28c c_no_regress 回归）：脚注多了「去店铺 ↳」后，375/320 两档
+     `现金 + 门路 + 去店铺 + 收工` 四个块排不进一行（实测 375 需 420 CSS px > 394），
+     「收工 ›」被挤到第二行 ⇒ 打烊单正文从 386 掉到 363（320：300 → 278）。
+     窄屏改成两行网格：左侧「现金 / 门路」竖着叠成一列（两行加起来仍低于按钮的
+     44 屏幕 px 地板，不增行高），右侧两颗按钮并排、各跨两行；滚动暗示仍是最后一整行。
+     按钮 44 px 地板、`.dayfoot` 基样式与 `.dhint` 的 flex 规则一字节没动。 */
+  .dayfoot {
+    display: grid;
+    grid-template-columns: max-content 1fr auto auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+  }
+  .dayfoot .dcash {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .dayfoot .dslots {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    margin-left: 0;
+  }
+  .dayfoot .daybtn.quiet {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .dayfoot .daybtn:not(.quiet) {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .dayfoot .dhint {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
 }
 
 /* 矮屏档（MB28′ P1008）：视口高 ≤400 屏幕 px 时，日结单把宽度放开、头收一点、正文给保底，
