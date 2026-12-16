@@ -19,7 +19,8 @@
   e_ledger_total_note
       月报合计行含「含账外收入，不是到手钱」（P1201 的括注）。
   h_no_pageerror       pageerror 0 条
-  s_sim_untouched      git diff main -- game/src/sim 为空（本批不动 sim/**）
+  s_sim_untouched      git diff main -- game/src/sim 除 MB56′ 的 clock.ts 外为空
+                       （批 MB56′ · P1170 低帧率时钟：只允许 game/src/sim/clock.ts）
   z_tree_assert        建树断言（env > cwd git > SKIP；由 probe_tree 给）
   --mutate css|copy|toast|goto   消融自证（只在 dev 上跑）：
       css   → 拆掉 @media (min-height: 501px) 顶栏日期块 ⇒ a_topbar_1440 必红
@@ -715,7 +716,8 @@ def main():
         changed = [x for x in (d.stdout or "").splitlines() if x.strip()]
     except Exception as exc:  # noqa: BLE001
         changed = ["git 失败：%s" % exc]
-    check("s_sim_untouched", len(changed) == 0, "sim 改动 %d 个 %s" % (len(changed), changed[:3]))
+    other_sim = [x for x in changed if x != "game/src/sim/clock.ts"]
+    check("s_sim_untouched", len(other_sim) == 0, "sim 改动 %d 个 %s（MB56′ 只允许 clock.ts）" % (len(changed), changed[:3]))
     check("h_no_pageerror", len(PAGE_ERRORS) == 0, "pageerror %d 条 %s" % (len(PAGE_ERRORS), PAGE_ERRORS[:3]))
 
     ok_all = all(r["ok"] for r in ROWS)

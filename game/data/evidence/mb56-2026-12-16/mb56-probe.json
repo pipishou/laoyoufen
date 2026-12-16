@@ -1,0 +1,71 @@
+{
+ "url": "http://localhost:4254/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb56-clock-fps · 实到 batch/mb56-clock-fps/6c55152f · 本树 HEAD 6c55152f"
+  },
+  {
+   "name": "a_60fps_16x",
+   "ok": true,
+   "detail": "×16 · 墙钟 3.02s · 游戏时钟 06:28→09:44（显示差 196 分）· 16.24 分/秒（门槛 15）· modal=False"
+  },
+  {
+   "name": "b_lowfps_16x",
+   "ok": true,
+   "detail": "raf 节流到约 20.3fps · ×16 · 墙钟 2.61s · 游戏时钟 06:12→08:44（显示差 152 分）· 14.56 分/秒（门槛 12）"
+  },
+  {
+   "name": "c_source_clock",
+   "ok": true,
+   "detail": "MAX_FRAME_MS=1000:True · push(deltaMs, speed=1):True · 先封顶再乘:True · world 传 (delta,getSpeed) 且 dt 仍 250:True"
+  },
+  {
+   "name": "d_sim_scope_only",
+   "ok": true,
+   "detail": "git diff main -- game/src/sim = ['game/src/sim/clock.ts']"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "unthrottled": {
+   "speed": 16,
+   "speed_on": true,
+   "phase_a": "open",
+   "phase_b": "open",
+   "clock_a": "06:28",
+   "clock_b": "09:44",
+   "display_minutes": 196,
+   "game_minutes_by_clock": 49.0,
+   "state_minute_delta": 49,
+   "seconds": 3.016,
+   "rate_game_min_per_s": 16.24,
+   "raf_fps": null,
+   "modal_a": false,
+   "modal_b": false
+  },
+  "throttled": {
+   "speed": 16,
+   "speed_on": true,
+   "phase_a": "open",
+   "phase_b": "open",
+   "clock_a": "06:12",
+   "clock_b": "08:44",
+   "display_minutes": 152,
+   "game_minutes_by_clock": 38.0,
+   "state_minute_delta": 38,
+   "seconds": 2.609,
+   "rate_game_min_per_s": 14.56,
+   "raf_fps": 20.3,
+   "modal_a": false,
+   "modal_b": false
+  }
+ },
+ "pageErrors": []
+}

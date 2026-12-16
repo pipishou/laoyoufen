@@ -1,0 +1,14 @@
+批 MB56′（P1170 低帧率时钟）· 回归门读数（preview http://localhost:4254/，dev 4253 只跑消融）
+npx tsc --noEmit（cwd=game）→ exit 0
+npx vitest run --no-file-parallelism → 223 文件 / 2176 用例全过（175.25s）
+npm run -s build → 已产出 dist（preview 4254 服务）
+python -X utf8 tools/gate/copy_gate.py → ok（0 处别的作品名）
+game/scripts/subset-font.py --check → 源码字符 2399、子集字形 2386、缺 0（OK 子集覆盖全部源码字符）
+python -X utf8 tools/gate/mb56_probe.py --url http://localhost:4254/ → 6/6 PASS（a 16.24 分/秒、b 20.3fps 下 14.56 分/秒；消融红样见 mutate-red-clock.txt）
+python -X utf8 tools/gate/mb51_probe.py → 6 项 6 过 0 红
+python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4254/ → 18/18 PASS
+python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4254/ → 18/18 PASS
+python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4254/ → 21/21 PASS
+python -X utf8 tools/gate/playthrough_gate.py --url http://localhost:4254/ --minutes 5 → 9/9 全通过（40 天，fps min 56.0 / avg 60.0，堆增长 0.0，一句话接口 7 次，console error 20 条白名单外 0、4xx 20 条不在接口 0）
+python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4254/ → 全通过（30/30，10 状态 × 3 视口，允许外变化 0 px）
+standin 四种子复核 → 见 standin-four-seeds.txt（69889 / 81324 / 85613 / 83044，未变）
