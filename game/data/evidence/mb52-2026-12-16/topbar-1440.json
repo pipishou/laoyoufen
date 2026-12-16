@@ -1,0 +1,137 @@
+{
+ "base": {
+  "text": "第 1 年 · 1 月1 日06:00",
+  "rect": [
+   251.24,
+   3.87,
+   169.67,
+   49.66
+  ],
+  "tbRect": [
+   119.99,
+   -0.01,
+   1200.03,
+   60.94
+  ],
+  "clipped": false,
+  "linesRange": 5,
+  "byHeight": 2,
+  "lines": 2,
+  "h": 49.66,
+  "lh": 21.2,
+  "display": "flex",
+  "flexDir": "column",
+  "nowrap": "nowrap",
+  "tight": false,
+  "sw": 1024,
+  "cw": 1024
+ },
+ "long": {
+  "text": "第 1 年 · 1 月1 日06:00",
+  "rect": [
+   311.01,
+   3.87,
+   169.67,
+   49.66
+  ],
+  "tbRect": [
+   119.99,
+   -0.01,
+   1200.03,
+   60.94
+  ],
+  "clipped": false,
+  "linesRange": 5,
+  "byHeight": 2,
+  "lines": 2,
+  "h": 49.66,
+  "lh": 21.2,
+  "display": "flex",
+  "flexDir": "column",
+  "nowrap": "nowrap",
+  "tight": false,
+  "sw": 1024,
+  "cw": 1024
+ },
+ "long_likes": {
+  "text": "第 1 年 · 1 月1 日06:00",
+  "rect": [
+   311.01,
+   3.87,
+   169.67,
+   49.66
+  ],
+  "tbRect": [
+   119.99,
+   -0.01,
+   1200.03,
+   60.94
+  ],
+  "clipped": false,
+  "linesRange": 5,
+  "byHeight": 2,
+  "lines": 2,
+  "h": 49.66,
+  "lh": 21.2,
+  "display": "flex",
+  "flexDir": "column",
+  "nowrap": "nowrap",
+  "tight": false,
+  "sw": 1024,
+  "cw": 1024
+ },
+ "long_regs": {
+  "text": "第 1 年 · 1 月1 日06:00",
+  "rect": [
+   311.01,
+   3.87,
+   169.67,
+   49.66
+  ],
+  "tbRect": [
+   119.99,
+   -0.01,
+   1200.03,
+   60.94
+  ],
+  "clipped": false,
+  "linesRange": 5,
+  "byHeight": 2,
+  "lines": 2,
+  "h": 49.66,
+  "lh": 21.2,
+  "display": "flex",
+  "flexDir": "column",
+  "nowrap": "nowrap",
+  "tight": false,
+  "sw": 1024,
+  "cw": 1024
+ },
+ "all": {
+  "text": "第 1 年 · 1 月1 日06:00",
+  "rect": [
+   301.63,
+   3.87,
+   169.67,
+   49.66
+  ],
+  "tbRect": [
+   119.99,
+   -0.01,
+   1200.03,
+   60.94
+  ],
+  "clipped": false,
+  "linesRange": 5,
+  "byHeight": 2,
+  "lines": 2,
+  "h": 49.66,
+  "lh": 21.2,
+  "display": "flex",
+  "flexDir": "column",
+  "nowrap": "nowrap",
+  "tight": true,
+  "sw": 1024,
+  "cw": 1024
+ }
+}

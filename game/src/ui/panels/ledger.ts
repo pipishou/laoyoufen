@@ -336,7 +336,7 @@ function monthCostHtml(m: MonthRecord): string {
     .join(" · ");
   const c = monthCalc(m);
   return `<div class="lmeta" data-month-cost>${cells}</div>
-          <div class="lmeta" data-month-calc>算式 ${yuanOrDash(c.revenue)} − 支出 ${yuanOrDash(c.costSum)} + 回礼 ${yuanOrDash(c.gift)} = 利润 ${money(c.profit)} · ${monthCalcRemark(c, m)}</div>`;
+          <div class="lmeta" data-month-calc>算式 ${yuanOrDash(c.revenue)} − 支出 ${yuanOrDash(c.costSum)} + 回礼 ${yuanOrDash(c.gift)} = 结余（未扣料钱）${money(c.profit)} · ${monthCalcRemark(c, m)} · 料钱按碗从现金里扣，不在这一行</div>`;
 }
 
 // ─────────────────── 批 MB40′（解 P1107）：本月至今（未结账也要能看） ───────────────────
@@ -385,7 +385,7 @@ function monthSoFarHtml(s: GameState): string {
           <div class="lname">本月至今${s.finished ? "" : " · 还没结账"}</div>
           <div class="lmeta">实收 ${money(total)} · 工资已发 ${money(s.monthWages ?? 0)} · 客 ${s.monthServed ?? 0} · 流失 ${s.monthLost ?? 0}</div>
           <div class="lmeta" data-sofar-detail>${cells}</div>
-          <div class="lmeta" data-sofar-note>月底打烊时才扣房租、分店成本与设备维护 —— 利润要等月结算出来才准。</div>
+          <div class="lmeta" data-sofar-note>月底打烊时才扣房租、分店成本与设备维护 —— 结余（未扣料钱）要等月结算出来才准。</div>
         </div>`;
 }
 
@@ -402,7 +402,7 @@ function monthSplitHtml(m: MonthRecord): string {
   const note = monthRoundNote(m);
   const noteHtml = note ? ` · <span class="lmeta-sub" data-month-round>${note}</span>` : "";
   return `<div class="lmeta" data-month-split>${cells}</div>
-          <div class="lmeta" data-month-total>合计 ${yuanOrDash(total)}（营收 ${yuanOrDash(amountOf(m.revenue))} + 账外${offBookCountWord(OFF_BOOK_KEYS.length)}笔 ${yuanOrDash(off)}）· 其中分店 ${yuanOrDash(branch)}${noteHtml}</div>`;
+          <div class="lmeta" data-month-total>合计 ${yuanOrDash(total)}（营收 ${yuanOrDash(amountOf(m.revenue))} + 账外${offBookCountWord(OFF_BOOK_KEYS.length)}笔 ${yuanOrDash(off)}）· 其中分店 ${yuanOrDash(branch)} · 含账外收入，不是到手钱${noteHtml}</div>`;
 }
 
 
@@ -425,7 +425,7 @@ export function ledgerHtml(s: GameState): string {
       .map(
         (m) => `<div class="lrow compact">
           <div class="lname">${Math.floor(m.month / 12) + 1} 年 ${(m.month % 12) + 1} 月<span class="grade g${m.grade}">${m.grade}</span></div>
-          <div class="lmeta">营收 ${money(m.revenue)} / 目标 ${money(m.target)} · 客 ${m.customers} · 满意 ${m.avgSat} · 利润 ${money(m.profit)}</div>
+          <div class="lmeta">营收 ${money(m.revenue)} / 目标 ${money(m.target)} · 客 ${m.customers} · 满意 ${m.avgSat} · 结余（未扣料钱）${money(m.profit)}</div>
           ${monthCostHtml(m)}
           ${monthSplitHtml(m)}
         </div>`,

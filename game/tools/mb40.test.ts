@@ -199,7 +199,7 @@ describe("P1107 · 本月至今（B4）", () => {
     const s = fresh();
     const html = ledgerHtml(s);
     expect(html).toContain("月底打烊时才扣房租、分店成本与设备维护");
-    expect(html).toContain("利润要等月结算出来才准");
+    expect(html).toContain("结余（未扣料钱）要等月结算出来才准");
     // 本月至今里不许出现任何「预估支出」的口径
     expect(html).not.toContain("预计要扣");
     expect(html).not.toContain("预估");

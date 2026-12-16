@@ -1324,6 +1324,34 @@ html[data-stage="portrait"] .guide b {
 }
 
 
+/* ================= 正常高度的横屏顶栏：日期钉成两行（批 MB52′，解 P1197 / 黄-1） =================
+   现象（1440×900，顶栏高 52 舞台 px）：店名长（五里亭老友粉店）+ 喜好 72/72 或常客 15 →
+   日期被 flex 压成 3 行（h=71、y=-7，上下被定高的顶栏裁掉）；极端数值 4 行（h=96、y=-19）。
+   根因：`.date` 原本是一整行自然折行的文本，没有 nowrap、没有 flex:0 0 auto。
+   批 MB52′ 把模板拆成 `span.d1`（第 N 年 · N 月）/ `span.d2`（N 日 + 钟）两段，正常高度的
+   横屏（>500px）用 flex column 钉成固定两行：两行 × line-height 1.06 × t-3 约 43 舞台 px，
+   52 装得下。限制在 `min-height:501px` + `html[data-stage="landscape"]`：
+     · ≤500px 的矮横屏走下面「横屏顶栏」那整套 compact 规则（仍是 1 行，`.date{font-size:0}` +
+       `b::after` 补单位）—— 它在本规则之外不受影响；
+     · 375×667 等竖屏走 `html[data-stage="portrait"] #topbar .date`（nowrap 1 行）—— 也不受影响。
+   极端数值（长店名 + 满额数据）时靠 `data-tight`（`topbarNeedsTight()` 量出 scrollWidth 溢出
+   才打）：正常高度也照矮横屏同一顺序让位 —— 先摘装饰与常客/喜好，再收间距。 */
+@media (min-height: 501px) {
+  html[data-stage="landscape"] #topbar .date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    min-width: 0;
+    line-height: 1.06;
+  }
+  html[data-stage="landscape"] #topbar .date > span { display: block; }
+
+  #topbar[data-tight] { gap: 6px; padding: 0 6px; }
+  #topbar[data-tight] .stat[data-regs-stat] { display: none; }
+}
+
 /* ================= 横屏顶栏：五枚数据排成一行（批 EB′ 解 P617） =================
    舞台宽 1024、高 52（`#game` 的 top 依赖这 52，本批不动），而横屏能用的最大
    字号是 `--t-0` 的封顶 20 舞台 px（type-scale.css，P596 留下的几何上限）。
