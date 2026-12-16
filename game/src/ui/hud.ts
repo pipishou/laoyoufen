@@ -39,6 +39,9 @@ import {
   toastFadeOpacity,
   toastLeftAfter,
   toastVisibleBy,
+  unreadCountLabel,
+  unreadLiveText,
+  unreadNewestFirst,
 } from "./toast-clock";
 import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
@@ -650,8 +653,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   let toastLastTs = 0;
 
   // 批 MB54′（解 P1209）：弹窗开着时 #toasts 被 CSS 藏起来，新来的 toast 玩家看不见。
-  // 未读标记浮在所有弹窗之上（.toastunread z-index 97 > 设置 96），点一下把最近一条原文摊开、
-  // 未读清零；关掉弹窗后 #toasts 自己可见 ⇒ 未读自动清零、标记消失。计时仍由 MB53′ 的 rAF 循环管。
+  // 未读标记浮在所有弹窗之上（.toastunread z-index 97 > 设置 96）；批 MB57′（解 P1213/P1215）
+  // 改成点开列全部未读（最多 3 条，最新在前），底部「全部知道了」才清零。
+  // 关掉弹窗后 #toasts 自己可见 ⇒ 未读自动清零、标记消失。计时仍由 MB53′ 的 rAF 循环管。
   const unreadBtn = document.createElement("button");
   unreadBtn.type = "button";
   unreadBtn.className = "toastunread";
@@ -660,19 +664,31 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   unreadBtn.textContent = "新消息";
   root.appendChild(unreadBtn);
 
+  // 读屏播报面：视觉上不存在、无障碍树里在（与设置面板的 .prefsr 同一写法）。
+  const unreadLive = document.createElement("span");
+  unreadLive.className = "toastunreadsr";
+  unreadLive.setAttribute("role", "status");
+  unreadLive.setAttribute("aria-live", "polite");
+  unreadLive.setAttribute("aria-atomic", "true");
+  unreadLive.setAttribute("data-toast-unread-live", "");
+  root.appendChild(unreadLive);
+
   const unreadView = document.createElement("div");
   unreadView.className = "toastunreadview";
   unreadView.setAttribute("data-toast-unread-view", "");
+  unreadView.setAttribute("role", "group");
+  unreadView.setAttribute("aria-label", "未读消息");
+  unreadView.tabIndex = -1;
   unreadView.hidden = true;
-  const unreadViewText = document.createElement("p");
-  unreadViewText.className = "tuvtext";
-  unreadViewText.setAttribute("data-toast-unread-text", "");
+  const unreadViewList = document.createElement("div");
+  unreadViewList.className = "tuvlist";
+  unreadViewList.setAttribute("data-toast-unread-text", "");
   const unreadViewClose = document.createElement("button");
   unreadViewClose.type = "button";
   unreadViewClose.className = "tuvclose";
   unreadViewClose.setAttribute("data-toast-unread-dismiss", "");
-  unreadViewClose.textContent = "知道了";
-  unreadView.append(unreadViewText, unreadViewClose);
+  unreadViewClose.textContent = "全部知道了";
+  unreadView.append(unreadViewList, unreadViewClose);
   root.appendChild(unreadView);
 
   const anyModalOpen = (): boolean => root.querySelector(".modal:not([hidden])") !== null;
@@ -680,29 +696,75 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const unreadItems = (): LiveToast[] =>
     liveToasts.filter((t) => t.unread === true && t.node.isConnected);
 
+  let unreadViewOpen = false;
+
   const syncUnreadMark = (): void => {
     if (!anyModalOpen()) {
       unreadBtn.hidden = true;
       unreadView.hidden = true;
+      unreadViewOpen = false;
+      unreadLive.textContent = "";
       return;
     }
     const n = unreadItems().length;
-    unreadBtn.hidden = n === 0;
-    if (n > 0) unreadBtn.textContent = `新消息 ${n}`;
+    unreadBtn.hidden = n === 0 || unreadViewOpen;
+    if (n > 0) {
+      unreadBtn.textContent = `新消息 ${n}`;
+      unreadBtn.setAttribute("aria-label", unreadCountLabel(n));
+      const live = unreadLiveText(n);
+      if (unreadLive.textContent !== live) unreadLive.textContent = live;
+    } else {
+      unreadBtn.removeAttribute("aria-label");
+      unreadLive.textContent = "";
+      if (unreadViewOpen) {
+        unreadViewOpen = false;
+        unreadView.hidden = true;
+      }
+    }
   };
 
   unreadBtn.addEventListener("click", () => {
     const list = unreadItems();
     if (list.length === 0) return;
-    const latest = list[list.length - 1];
-    unreadViewText.textContent = latest.text ?? latest.node.textContent ?? "";
+    unreadViewList.textContent = "";
+    const texts = list.map((t) => t.text ?? t.node.textContent ?? "");
+    for (const text of unreadNewestFirst(texts)) {
+      const row = document.createElement("p");
+      row.className = "tuvitem";
+      row.setAttribute("data-toast-unread-item", "");
+      row.textContent = text;
+      row.title = text;
+      unreadViewList.appendChild(row);
+    }
+    unreadViewOpen = true;
     unreadView.hidden = false;
-    for (const t of liveToasts) t.unread = false;
-    unreadBtn.hidden = true;
+    syncUnreadMark();
+    unreadView.focus();
   });
   unreadViewClose.addEventListener("click", () => {
+    for (const t of liveToasts) t.unread = false;
+    unreadViewOpen = false;
     unreadView.hidden = true;
+    syncUnreadMark();
+    const back = root.querySelector<HTMLElement>(".modal:not([hidden]) [data-mclose]");
+    back?.focus();
   });
+  // Esc 只关浮层（capture 阶段先拿到，不让面板的 Esc 把整张面板关掉）；
+  // 关完焦点还回标记（未读还在 ⇒ 标记重新出现）。
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Escape" && !unreadView.hidden && unreadView.isConnected) {
+        e.preventDefault();
+        e.stopPropagation();
+        unreadViewOpen = false;
+        unreadView.hidden = true;
+        syncUnreadMark();
+        unreadBtn.focus();
+      }
+    },
+    true,
+  );
 
   const toastWrapShown = (): boolean => {
     try {
@@ -749,6 +811,13 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     const node = document.createElement("div");
     node.className = kind === "like" ? "toast like" : "toast";
     node.textContent = text;
+    // 批 MB57′（解 P1216）：进场动画只播一次 —— 播完打 data-toast-seen，
+    // CSS 见它就把 animation 关掉；否则关弹窗把 #toasts 从 display:none 放出来时
+    // 浏览器会把 toastin 再播一遍（弹一下）。
+    node.addEventListener("animationend", (ev) => {
+      if (ev.animationName !== "toastin") return;
+      node.setAttribute("data-toast-seen", "");
+    });
     toastWrap.appendChild(node);
     while (toastWrap.children.length > 3) toastWrap.firstElementChild?.remove();
     if (!toastRaf) toastLastTs = 0;

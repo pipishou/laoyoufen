@@ -1,0 +1,1 @@
+FAIL f_no_replay_on_resume  · 消融后 seen=False resume animationName='toastin' opacity=1（红样成立）

@@ -1,0 +1,1 @@
+FAIL b_live_region / d_esc_returns_focus  · 消融后 aria-live=None activeIsMark=False（红样成立）

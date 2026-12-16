@@ -130,10 +130,10 @@ describe("P1209 · 未读标记的结构、层序与点击", () => {
   it("弹窗判定只看 `.modal:not([hidden])`，展示/清零、点击后隐藏都在", () => {
     expect(HUD_TS).toContain('const anyModalOpen = (): boolean => root.querySelector(".modal:not([hidden])") !== null;');
     expect(HUD_TS).toContain('unreadBtn.addEventListener("click"');
-    expect(HUD_TS).toContain("unreadViewText.textContent = latest.text ?? latest.node.textContent ?? \"\";");
+    expect(HUD_TS).toContain("list.map((t) => t.text ?? t.node.textContent ?? \"\")");
     expect(HUD_TS).toContain("unreadView.hidden = false;");
     expect(HUD_TS).toContain("for (const t of liveToasts) t.unread = false;");
-    expect(HUD_TS).toContain("unreadBtn.hidden = true;");
+    expect(HUD_TS).toContain("unreadBtn.hidden = n === 0 || unreadViewOpen;");
   });
 
   it("showToast 记 text / unread 并同步标记；循环在 visible 时清未读并每帧同步", () => {
