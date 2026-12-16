@@ -17,7 +17,8 @@
       店铺页签里连点 4 次 [data-act="mealdeal"]（弹窗开着 ⇒ toast 暂停不会先走完）
       ⇒ #toasts 里只有 3 条、最旧那条被顶掉（文本序列对得上）。
   s_sim_untouched / s_css_untouched
-      git diff main -- game/src/sim 为空；game/src/ui/hud.css 没动（MB52′ 两条隐藏规则字面不变）。
+      git diff main -- game/src/sim 为空；game/src/ui/hud.css 里 MB52′ 两条隐藏规则字面不变
+      （批 MB54′ 改了 hud.css 的 toastout/标记样式，故 s_css_untouched 判「两条规则字面 intact」）。
   h_no_pageerror       pageerror 0 条
   z_tree_assert        建树断言（probe_tree：env > cwd git > SKIP）
   --mutate timer       消融自证（只在 dev 上跑）：把 pumpToasts 的 visible 改成恒 true
@@ -445,8 +446,14 @@ def main():
 
     sim_changed = _changed(["game/src/sim"])
     css_changed = _changed(["game/src/ui/hud.css"])
+    css_text = HUD_CSS.read_text(encoding="utf-8") if HUD_CSS.exists() else ""
+    hide_ok = (
+        ".dayreport:not([hidden]) ~ #toasts{display:none}" in css_text
+        and "html:has(.modal:not([hidden])) #toasts{display:none}" in css_text
+    )
     check("s_sim_untouched", len(sim_changed) == 0, "sim 改动 %d 个 %s" % (len(sim_changed), sim_changed[:3]))
-    check("s_css_untouched", len(css_changed) == 0, "hud.css 改动 %d 个 %s" % (len(css_changed), css_changed[:3]))
+    check("s_css_untouched", hide_ok, "hud.css 改动 %d 个 %s · 两条隐藏规则字面 intact=%s"
+          % (len(css_changed), css_changed[:3], hide_ok))
     check("h_no_pageerror", len(PAGE_ERRORS) == 0, "pageerror %d 条 %s" % (len(PAGE_ERRORS), PAGE_ERRORS[:3]))
 
     ok_all = all(r["ok"] for r in ROWS)

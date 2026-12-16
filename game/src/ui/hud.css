@@ -1788,7 +1788,8 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   background: rgba(59, 43, 29, 0.94);
   border: 2px solid var(--paper);
   box-shadow: 3px 3px 0 rgba(36, 28, 20, 0.45);
-  animation: toastin 0.18s ease-out, toastout 0.35s ease-in 2.35s forwards;
+  /* 批 MB54′（解 P1208）：退场改由 JS 按剩余毫秒每帧写 opacity，不再用固定 2.35s 的 toastout。 */
+  animation: toastin 0.18s ease-out;
 }
 
 /* 喜好「新发现」：开罗式高亮，和普通流水提示区分开 */
@@ -1808,14 +1809,6 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
     transform: none;
   }
 }
-
-@keyframes toastout {
-  to {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-
 
 /* 产能行：告诉玩家日上限从哪来 */
 .caprow{
@@ -3991,4 +3984,66 @@ html[data-stage="portrait"] #right .frenzy .fzacts {
   color: var(--wood);
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+/* 批 MB54′（解 P1209）：弹窗开着时 #toasts 被藏起来 —— 未读标记浮在所有弹窗之上
+   （z-index 97 > 设置 96），点开看最近一条原文。挂在 #hud 里用 absolute（不引 position: fixed），
+   热区沿用 44 屏幕 px 的地板。 */
+.toastunread {
+  --toast-unread-tap: 44px;
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  z-index: 97;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--toast-unread-tap, 44px);
+  min-height: var(--toast-unread-tap, 44px);
+  padding: 6px 12px;
+  border: 3px solid var(--ink);
+  background: var(--mustard);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--t-0);
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+.toastunread[hidden] { display: none; }
+
+.toastunreadview {
+  position: absolute;
+  left: 10px;
+  top: 58px;
+  z-index: 97;
+  max-width: min(420px, calc(100% - 20px));
+  padding: 10px 12px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow);
+  pointer-events: auto;
+}
+.toastunreadview[hidden] { display: none; }
+
+.toastunreadview .tuvtext {
+  margin: 0 0 8px;
+  font-size: var(--t-0);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.toastunreadview .tuvclose {
+  min-width: var(--toast-unread-tap, 44px);
+  min-height: var(--toast-unread-tap, 44px);
+  padding: 6px 12px;
+  border: 3px solid var(--ink);
+  background: var(--paper2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--t-0);
+  cursor: pointer;
+  pointer-events: auto;
 }

@@ -20,6 +20,13 @@ export const TOAST_LIFETIME_MS = 2800;
 export const TOAST_FRAME_CAP_MS = 250;
 
 /**
+ * 淡出用多久（批 MB54′，解 P1208）：剩余 ≤ 350ms 才开始淡。
+ * 旧写法是 CSS `toastout` 固定 2.35s 开始淡，和 JS 的 2800ms 删除各走各的；
+ * 现在每帧按剩余毫秒写 opacity —— 暂停 / 恢复后淡出与删除同源。
+ */
+export const TOAST_FADE_MS = 350;
+
+/**
  * `#toasts` 此刻算不算「看得见」。
  * - 页面本身被切到后台（`document.hidden`）⇒ 不算；
  * - `display:none`（弹窗 / 打烊单那两条规则）或 `visibility:hidden` ⇒ 不算；
@@ -60,6 +67,12 @@ export function toastLeftAfter(leftMs: number, elapsedMs: number, visible: boole
   if (!visible) return base;
   const elapsed = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
   return base - elapsed > 0 ? base - elapsed : 0;
+}
+
+/** 剩余毫秒 → 不透明度：剩 ≥ 350ms 是 1，最后 350ms 线性到 0。脏数按 0。 */
+export function toastFadeOpacity(leftMs: number): number {
+  if (!Number.isFinite(leftMs) || leftMs <= 0) return 0;
+  return Math.min(1, leftMs / TOAST_FADE_MS);
 }
 
 /** 剩余时间到点没有（`hud.ts` 据此 `remove()` 节点）。 */
