@@ -1,0 +1,16 @@
+[watchdog] mb50 上表 420s：超时打栈并 exit 97
+  375x667 t_action=2073 script=222134 total=310273 js=['index-BIQmx8xo.js', 'setup-DJblXxy9.js']
+  375x667 t_action=1986 script=222134 total=310273 js=['index-BIQmx8xo.js', 'setup-DJblXxy9.js']
+  375x667 t_action=2087 script=222134 total=310273 js=['index-BIQmx8xo.js', 'setup-DJblXxy9.js']
+  1440x900 t_action=2290 script=222134 total=310273 js=['index-BIQmx8xo.js', 'setup-DJblXxy9.js']
+  1440x900 t_action=2024 script=222134 total=310273 js=['index-BIQmx8xo.js', 'setup-DJblXxy9.js']
+  1440x900 t_action=2040 script=222134 total=310273 js=['index-BIQmx8xo.js', 'setup-DJblXxy9.js']
+PASS a_weaknet_t_action         · 中位 2056 ms（全 2073/1986/2087/2290/2024/2040）· 门槛 ≤3000 ms · 改前 3845–4121 ms
+PASS b_first_screen_js_bytes    · 中位 222134 B（全 222134/222134/222134/222134/222134/222134）· 预算 ≤343161 B（改前 571935 B 的 60%）
+PASS c_chunks_loaded            · 懒加载 chunk：setup-DJblXxy9.js
+PASS e_no_pageerror             · pageerror 0 条
+PASS d_lazy_panel_works         · 账本 title='账本 · 月度与年度结算' bodyLen=315 · 配方 title='配方研发 · 汤 / 粉 / 浇头' price='¥9' · 开面板前已拉 panels.ts=False → 点页签后才拉=True · pageerror 0
+PASS g_tree                     · 期望来源 env · 期望 main · 实到 main/292888e0 · 本树 HEAD 292888e0
+PASS f_mutate_red               · 静态 import 版必红：red=['a_weaknet_t_action', 'b_first_screen_js_bytes'] · t_action=4814/4410 ms · script=[573072, 573072] B
+
+7 项 7 过 0 红

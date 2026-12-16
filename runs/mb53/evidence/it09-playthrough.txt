@@ -1,0 +1,16 @@
+[playthrough] 自检端口表 4245-4248（4 个）
+[playthrough] 跑了 5 分钟 · 策略 a · 到第 37 天 · 动作 {'open': 37, 'wait': 2340, 'next-day': 36, 'event': 11}
+[playthrough] fps min 54.0 / avg 59.9（采样 2424 次）
+[playthrough] 堆采样 12 次 · 增长 0.0
+[playthrough] 一句话接口 8 次（0.22 次/天，上限 3.0）
+[playthrough] console error 22 条（其中不在白名单 0 条）· 4xx 22 条（不在接口 0 条）
+  ok    hud_alive
+  ok    days_reached
+  ok    phase_playing
+  ok    fps_min
+  ok    fps_avg
+  ok    errors_clean
+  ok    http_only_api
+  ok    api_budget
+  ok    heap_bounded
+[playthrough] 全通过 · 证据 → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\playthrough

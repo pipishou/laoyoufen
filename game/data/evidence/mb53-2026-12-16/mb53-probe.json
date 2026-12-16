@@ -5,12 +5,12 @@
   {
    "name": "z_tree_assert",
    "ok": true,
-   "detail": "期望来源 git · 期望 batch/mb53-toast-pause · 实到 batch/mb53-toast-pause/cd6f885f · 本树 HEAD cd6f885f"
+   "detail": "期望来源 env · 期望 main · 实到 main/292888e0 · 本树 HEAD 292888e0"
   },
   {
    "name": "x_modal_trigger",
    "ok": true,
-   "detail": "clicked=True texts=['南铁老友粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算'] display=none modal=modal"
+   "detail": "clicked=True texts=['三姐老友粉 开张了，先调好一碗粉的味道', '停水：水龙头只有气声，洗碗的水要去隔壁借。', '套餐开了：饮料少收 ¥1，客人觉得划算'] display=none modal=modal"
   },
   {
    "name": "x_modal_toast_hidden_under_modal",
@@ -20,17 +20,17 @@
   {
    "name": "x_modal_toast_paused_3s8",
    "ok": true,
-   "detail": "隐藏 3.8s 后 count=2 texts=['南铁老友粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算'] checkVis=False"
+   "detail": "隐藏 3.8s 后 count=3 texts=['三姐老友粉 开张了，先调好一碗粉的味道', '停水：水龙头只有气声，洗碗的水要去隔壁借。', '套餐开了：饮料少收 ¥1，客人觉得划算'] checkVis=False"
   },
   {
    "name": "x_modal_toast_visible_after_close",
    "ok": true,
-   "detail": "关弹窗 0.2s 后 count=2 display=flex checkVis=True texts=['南铁老友粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算']"
+   "detail": "关弹窗 0.2s 后 count=3 display=flex checkVis=True texts=['三姐老友粉 开张了，先调好一碗粉的味道', '停水：水龙头只有气声，洗碗的水要去隔壁借。', '套餐开了：饮料少收 ¥1，客人觉得划算']"
   },
   {
    "name": "x_modal_toast_still_there_1s5",
    "ok": true,
-   "detail": "关弹窗 1.5s 后 count=2 texts=['南铁老友粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算']"
+   "detail": "关弹窗 1.5s 后 count=3 texts=['三姐老友粉 开张了，先调好一碗粉的味道', '停水：水龙头只有气声，洗碗的水要去隔壁借。', '套餐开了：饮料少收 ¥1，客人觉得划算']"
   },
   {
    "name": "x_modal_toast_gone_by_3s8",
@@ -40,7 +40,7 @@
   {
    "name": "x_premodal_trigger",
    "ok": true,
-   "detail": "clicked=True texts=['共和粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己'] display=flex checkVis=True"
+   "detail": "clicked=True texts=['建政老友粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己'] display=flex checkVis=True"
   },
   {
    "name": "x_premodal_hidden_under_modal",
@@ -50,17 +50,17 @@
   {
    "name": "x_premodal_toast_paused_3s8",
    "ok": true,
-   "detail": "隐藏 3.8s 后 count=2 texts=['共和粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己']"
+   "detail": "隐藏 3.8s 后 count=2 texts=['建政老友粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己']"
   },
   {
    "name": "x_premodal_toast_visible_after_close",
    "ok": true,
-   "detail": "关弹窗 0.2s 后 count=2 display=flex checkVis=True texts=['共和粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己']"
+   "detail": "关弹窗 0.2s 后 count=2 display=flex checkVis=True texts=['建政老友粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己']"
   },
   {
    "name": "x_premodal_toast_still_there_1s2",
    "ok": true,
-   "detail": "关弹窗 1.4s 后 count=1 texts=['引导完成，接下来看你自己']"
+   "detail": "关弹窗 1.4s 后 count=2 texts=['建政老友粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己']"
   },
   {
    "name": "x_premodal_toast_gone_by_3s6",
@@ -70,7 +70,7 @@
   {
    "name": "x_visible_default_still_2s8",
    "ok": true,
-   "detail": "t=0 visible=True · 1.2s count=3 · 3.6s count=0 (elapsed=3.63s) · texts=['水街粉店 开张了，先调好一碗粉的味道', '赶圩日：天没亮就有人在巷口排队，赶完圩才想起吃粉。', '引导完成，接下来看你自己']"
+   "detail": "t=0 visible=True · 1.2s count=3 · 3.6s count=0 (elapsed=3.63s) · texts=['中山粉店 开张了，先调好一碗粉的味道', '猪肉起价：肉行的价牌一天换一次，猪杂比肉还贵。', '引导完成，接下来看你自己']"
   },
   {
    "name": "x_cap_three",
@@ -96,9 +96,10 @@
  "runtime": {
   "modal": {
    "trigger": {
-    "count": 2,
+    "count": 3,
     "texts": [
-     "南铁老友粉铺 开张了，先调好一碗粉的味道",
+     "三姐老友粉 开张了，先调好一碗粉的味道",
+     "停水：水龙头只有气声，洗碗的水要去隔壁借。",
      "套餐开了：饮料少收 ¥1，客人觉得划算"
     ],
     "firstCheckVis": false,
@@ -107,9 +108,10 @@
     "modalName": "modal"
    },
    "after_hidden_3s8": {
-    "count": 2,
+    "count": 3,
     "texts": [
-     "南铁老友粉铺 开张了，先调好一碗粉的味道",
+     "三姐老友粉 开张了，先调好一碗粉的味道",
+     "停水：水龙头只有气声，洗碗的水要去隔壁借。",
      "套餐开了：饮料少收 ¥1，客人觉得划算"
     ],
     "firstCheckVis": false,
@@ -118,9 +120,10 @@
     "modalName": "modal"
    },
    "after_close": {
-    "count": 2,
+    "count": 3,
     "texts": [
-     "南铁老友粉铺 开张了，先调好一碗粉的味道",
+     "三姐老友粉 开张了，先调好一碗粉的味道",
+     "停水：水龙头只有气声，洗碗的水要去隔壁借。",
      "套餐开了：饮料少收 ¥1，客人觉得划算"
     ],
     "firstCheckVis": true,
@@ -129,9 +132,10 @@
     "modalName": ""
    },
    "after_close_1s5": {
-    "count": 2,
+    "count": 3,
     "texts": [
-     "南铁老友粉铺 开张了，先调好一碗粉的味道",
+     "三姐老友粉 开张了，先调好一碗粉的味道",
+     "停水：水龙头只有气声，洗碗的水要去隔壁借。",
      "套餐开了：饮料少收 ¥1，客人觉得划算"
     ],
     "firstCheckVis": true,
@@ -152,7 +156,7 @@
    "trigger": {
     "count": 2,
     "texts": [
-     "共和粉店 开张了，先调好一碗粉的味道",
+     "建政老友粉店 开张了，先调好一碗粉的味道",
      "引导完成，接下来看你自己"
     ],
     "firstCheckVis": true,
@@ -163,7 +167,7 @@
    "under_modal": {
     "count": 2,
     "texts": [
-     "共和粉店 开张了，先调好一碗粉的味道",
+     "建政老友粉店 开张了，先调好一碗粉的味道",
      "引导完成，接下来看你自己"
     ],
     "firstCheckVis": false,
@@ -174,7 +178,7 @@
    "after_hidden_3s8": {
     "count": 2,
     "texts": [
-     "共和粉店 开张了，先调好一碗粉的味道",
+     "建政老友粉店 开张了，先调好一碗粉的味道",
      "引导完成，接下来看你自己"
     ],
     "firstCheckVis": false,
@@ -185,7 +189,7 @@
    "after_close": {
     "count": 2,
     "texts": [
-     "共和粉店 开张了，先调好一碗粉的味道",
+     "建政老友粉店 开张了，先调好一碗粉的味道",
      "引导完成，接下来看你自己"
     ],
     "firstCheckVis": true,
@@ -194,8 +198,9 @@
     "modalName": ""
    },
    "after_close_1s4": {
-    "count": 1,
+    "count": 2,
     "texts": [
+     "建政老友粉店 开张了，先调好一碗粉的味道",
      "引导完成，接下来看你自己"
     ],
     "firstCheckVis": true,
@@ -216,8 +221,8 @@
    "trigger": {
     "count": 3,
     "texts": [
-     "水街粉店 开张了，先调好一碗粉的味道",
-     "赶圩日：天没亮就有人在巷口排队，赶完圩才想起吃粉。",
+     "中山粉店 开张了，先调好一碗粉的味道",
+     "猪肉起价：肉行的价牌一天换一次，猪杂比肉还贵。",
      "引导完成，接下来看你自己"
     ],
     "firstCheckVis": true,
@@ -228,8 +233,8 @@
    "at_1s2": {
     "count": 3,
     "texts": [
-     "水街粉店 开张了，先调好一碗粉的味道",
-     "赶圩日：天没亮就有人在巷口排队，赶完圩才想起吃粉。",
+     "中山粉店 开张了，先调好一碗粉的味道",
+     "猪肉起价：肉行的价牌一天换一次，猪杂比肉还贵。",
      "引导完成，接下来看你自己"
     ],
     "firstCheckVis": true,

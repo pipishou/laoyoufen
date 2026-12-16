@@ -1,0 +1,13 @@
+[watchdog] mb34b 上表 420s：超时打栈并 exit 97
+本树 HEAD=292888e0 · 期望 branch=main
+PASS a_dev_reports_branch  · branch='main' sha='292888e0' dirty=False builtAt='2026-12-16T21:21:02+08:00'
+PASS b_dev_reports_sha  · dev.sha='292888e0' · 本树 HEAD='292888e0'
+PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/292888e0 · 本树 HEAD 292888e0
+PASS c_preview_matches_dev  · dev='292888e0' preview='292888e0'
+PASS c_curl_recognizes_tree  · dev /src/main.ts 含 "branch":"main" ⇒ True ‖ preview bundle 含 branch ⇒ True
+PASS g_no_unreplaced_token  · dev 残留 0 次 · 源码 2 次（应 2：声明 1 + 使用 1）
+PASS e_no_abs_path_in_bundle  · 扫 dist 全部 16 个文件（含 png/woff2），命中 0 处
+PASS f_gate_still_green  · debug_exit: exit=0 ·   no_debugger          ok |   no_localhost         ok ‖ copy: exit=0 · [copy-gate] ok —— 玩家可见文案 0 处别的作品名
+
+8 项 · 8 过 · 0 红
+mb34b_probe 8/8
