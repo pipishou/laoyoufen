@@ -1,0 +1,40 @@
+﻿[mb52] rc=0 26s fails=0 | PASS h_no_pageerror  · pageerror 0 条 [] / 18/18 PASS
+[mb46] rc=0 6s fails=0 | 11/11 true / probe.json -> D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb46-2026-12-14\mb46_probe\mb46-probe.json
+[mb23b] rc=0 13s fails=0 | 12/12 true / probe.json -> D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb23b-2026-12-10\mb23b_probe\probe.json
+[p1075] rc=0 6s fails=0 | 15/15 true / probe.json -> D:\项目\REA\REA\重构\老友粉店\game\data\evidence\p1075-2026-12-14\p1075_probe\probe.json
+[mb45] rc=0 8s fails=0 | PASS g_no_pageerror               · pageerror 0 条 [] / 8 项 8 过 0 红
+[mb42] rc=0 6s fails=0 | PASS m_seeds_unchanged  · 四种子 [69889, 81324, 85613, 83044] vs 基线 [69889, 81324, 85613, 83044] / 12 项 12 过 0 红
+[mb38] rc=0 10s fails=0 | 9 项 · 9 过 · 0 红 / mb38_probe 9/9
+[mb40] rc=0 12s fails=0 | PASS j_no_pageerror  · pageerror 0 条 / 11 项 11 过 0 红
+[mb39] rc=0 44s fails=0 | 注：393x844 几何：视口 393x844 / 模态 rect={'x': 0, 'y': 0, 'width': 393, 'height': 844} / 模态 scrollTop=0 scrollH=1237 / 页签条 rect={'x': 35, 'y': 228, 'width': 297, 'height': 47} / 文档高=844 / mb39_probe 28/28
+[mb32] rc=0 14s fails=0 | 28 项 · 28 过 · 0 红 / mb32_probe 28/28
+[mb30] rc=0 37s fails=0 | PASS g_tests  · rc=0 ·    Duration  575ms (import 46%, tests 24%, worker 17%, transform 12%, environment 1%) /     Isolate  3 workers spawned · ~151ms startup each (spawn + environment, per file) /              at least 
+[mb30b] rc=0 19s fails=0 | PASS g_tests  · rc=0 ·       Tests  28 passed (28) /    Start at  18:00:33 /    Duration  881ms (transform 55%, import 35%, tests 8%, worker 2%) / 15 项 · 15 过 · 0 红
+[mb30c] rc=0 14s fails=0 | PASS  no_pageerror  | 无 pageerror / 18/18 项通过
+[mb27] rc=0 6s fails=0 | d_no_clue_would_leak               PASS 不带线索的兜底 ⇒ 判据红；带线索的 ⇒ 绿 / 14/14 true → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb27-2026-12-12\mb27_probe\probe.json
+[mb27b] rc=0 21s fails=0 | PASS e_green_after_restore  · 还原后复跑：Tests  29 passed (29) / 19 项 · 19 过 · 0 红
+[mb27c] rc=0 15s fails=0 | PASS c_body_usable_320x568  · 320x568 正文高=324 · 底脚在视口内=True / 18 项 · 18 过 · 0 红
+[mb28c] rc=0 15s fails=0 | PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  18:01:46 /    Duration  363ms (import 47%, tests 20%, worker 18%, transform 15%, environment 1%) / 14 项 · 14 过 · 0 红
+[mb35c] rc=0 3s fails=0 | OK   e_gating_by_day —— 昨天 atDay 3 · 今天 beatOf=null · 今天三拍格 0 · 昨天 1 · total 差 1 / MB35C_PROBE 7/7 pass
+[mb36] rc=0 15s fails=0 | 9 项 · 9 过 · 0 红 / mb36_probe 9/9
+[mb37] rc=0 8s fails=0 | 9 项 · 9 过 · 0 红 / mb37_probe 9/9
+[mb31] rc=0 12s fails=0 | 25 项 · 25 过 · 0 红 / mb31_probe 25/25
+[mb_p1] rc=0 14s fails=0 | 11 项 · 11 过 · 0 红 / 证据：D:\项目\REA\REA\重构\老友粉店\game\data\evidence\play-p1-2026-12-14\probe-p1.json
+[mb48a] rc=0 8s fails=0 | 12/12 PASS / probe.json -> D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb48a-2026-12-15\mb48a-probe.json
+[mb49] rc=0 9s fails=0 | 13/13 PASS / probe.json -> D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb49-2026-12-15\mb49-probe.json
+[mb50] rc=0 28s fails=0 | PASS f_mutate_red               · 静态 import 版必红：red=['a_weaknet_t_action', 'b_first_screen_js_bytes'] · t_action=4814/4410 ms · script=[573072, 573072] B / 7 项 7 过 0 红
+[iphone_flow] rc=0 47s fails=0 | 证据：D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb31-2026-12-13\p1036 / 档位 5/5
+[mb51] rc=0 8s fails=0 | PASS e_seeds_changed          · commit=6af28702/f314aef4 新鲜=True（commit 6af28702 之后的提交没动过 game/src/sim）· 四种子变了=True · 36个月=True · 新营收 [69889, 81324, 85613, 83044]（旧 [124013, 153095, 152470, 112108]）· 新现金 [128937, 119205,
+[mb42_dev] rc=0 24s fails=1 | PASS m_seeds_unchanged  · 四种子 [69889, 81324, 85613, 83044] vs 基线 [69889, 81324, 85613, 83044] / 12 项 12 过 0 红
+[mb38_dev] rc=0 28s fails=3 | 9 项 · 9 过 · 0 红 / mb38_probe 9/9
+    FAIL a_month_split_rows  · 五行 缺/乱序 · 标签 不对（[]） · 正文含驼峰字段名=否 · 屏上文字「」
+    FAIL b_month_total_matches  · 五行读数 []（应 [431, 813, 1200, 350, 97]）· 合计 None（应 22890）· 整行「」
+    FAIL d_legacy_dash  · 老档那一行「 | 」· 五行读数 []（应五个都是 —）· 合计行「」· 全表出现 NaN/undefined=否
+[mb34b_dev] rc=1 8s fails=1 | 红：b_dev_reports_sha / mb34b_probe 7/8
+    FAIL b_dev_reports_sha  · dev.sha='3e495706' · 本树 HEAD='f314aef4'
+[mb35_dev] rc=0 5s fails=0 | OK  j_flip_identity · flipped=True（把缺省改成按全 2 算，四维立刻不同） / 10 项 · 10 过 · 0 红
+[mb35b_dev] rc=0 17s fails=0 | OK  l_recipe_intact · open={'rgrid': 1, 'cards': 2, 'sliders': 13, 'tops': 21} closed={'rgrid': 1, 'cards': 2, 'sliders': 13, 'tops': 21} / 14 项 · 14 过 · 0 红
+[mb28b_dev] rc=0 55s fails=0 | OK  g3_restore_green · 还原后：sha 一致=True · 单测 Tests  42 passed (42) · 段尾「更早的 3 条没记（1 月 10 日）」 / 13 项 · 13 过 · 0 红
+[mb28_old_dev] rc=0 5s fails=0 | 12/12 true / 证据：D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb28-2026-12-12\mb28_old_probe\probe.json
+[mb48b_dev] rc=0 6s fails=0 | PASS first_actionable_ms        · t_action=193 ms · 元素='设置' · FCP=200 ms（dev 本地不挂弱网） / 10 项 10 过 0 红
+=== done 2026-12-16 18:06:45 ===

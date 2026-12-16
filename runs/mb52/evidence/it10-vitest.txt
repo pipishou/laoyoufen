@@ -1,0 +1,14 @@
+﻿ ✓ tools/mb27c.test.ts (8 tests) 6ms
+ ✓ tools/mb16b.test.ts (5 tests) 5ms
+ ✓ src/ui/hud.test.ts (3 tests) 5ms
+ ✓ tools/tap-and-hints.test.ts (2 tests) 5ms
+ ✓ src/pwa.test.ts (5 tests) 4ms
+
+ Test Files  220 passed (220)
+      Tests  2130 passed (2130)
+   Start at  18:27:11
+   Duration  162.47s (tests 84%, import 14%, transform 1%, worker 1%)
+
+    Isolate  220 workers spawned · ~162ms startup each (spawn + environment, per file)
+             at least ~35.45s faster with isolate: false — reuses workers across files instead of one per file
+

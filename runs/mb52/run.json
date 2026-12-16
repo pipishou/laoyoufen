@@ -1,0 +1,398 @@
+{
+  "id": "RUN-20261216-MB52",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB52′（外测前五条界面事：顶栏日期 / 弹窗藏 toast / 打烊单去店铺 / 月报结余口径 / 合计括注 + 窄屏脚注回归修补）",
+    "profile": "P1",
+    "build": "main@f314aef4 + 收口 5cc29b64（build id 96f55dd44a）",
+    "scope": "hud.ts / hud.css / hud.responsive.css / panels/ledger.ts / main.ts + 单测 mb52.test.ts + 探针 mb52_probe.py + 帧差基线重存 + 全门回归 + 部署"
+  },
+  "started_at": "2026-12-16T16:30:00+08:00",
+  "fact_sources": [
+    "来源文档 docs/AI玩家实测-2026-12-16.md（红 0 / 黄 5 / 绿 12）",
+    "副窗1 回执（MB52′：commit dc4eb90a，18/18 探针，19 例单测）",
+    "主窗亲跑（mb52/mb28c/mb34b 探针、扫批 35 支、tsc、vitest 2130 例、build×2、帧差 30/30、眼门、AI 门、长跑 9/9、小门、部署比对）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "11 条 IT 全有结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "月报「结余」扣掉料钱（P1199-B / P1206）",
+      "reason": "要动 MonthRecord 与料钱口径，会动四种子 ⇒ 单独立批（数值批）"
+    },
+    {
+      "item": "真机 iOS 手点",
+      "reason": "本机无 iOS 实机；本批是界面文案/几何，量的是 Chromium 4 视口"
+    },
+    {
+      "item": "顶栏 data-tight 极端值常驻（P1202）",
+      "reason": "只在 5 位数多行极端态触发，正常营业不进入"
+    },
+    {
+      "item": "「去店铺 ↳」定位到座位/扩店段（P1205）",
+      "reason": "本批只开页签"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 11,
+    "pass": 11,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 4,
+    "S2": 6,
+    "S3": 1
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "11 条 IT 全 pass；S0/S1 无未收敛；界面五条（顶栏日期不裁 / 弹窗藏 toast / 打烊单去店铺 / 月报结余口径 / 合计括注）全部落地且消融四项必红；窄屏打烊单脚注回归（mb28c）已修；四种子逐位不变 69 889/81 324/85 613/83 044；tsc 0、vitest 220 文件 2130 例、build×2 同、帧差 30/30、眼门真红 0、AI 4、长跑 9/9；线上与本地 dist 逐字节相同、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "顶栏日期 1440×900 / 1280×800 不裁（短名 / 长名 / 长名+喜好 / 长名+常客 / 全极端 五态）",
+      "method": "mb52_probe a_topbar_1440 / a_topbar_1280（各 5 例：base/long/long_likes/long_regs/all）",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "5 例全 clipped=false 且 lines≤2",
+      "actual": "a_topbar_1440：base/long/long_likes/long_regs/all 全 lines=2 clipped=False；a_topbar_1280：5 例全 lines=2 clipped=False（屏上文字「第 1 年 · 1 月1 日06:00」）。改前：长名 + 喜好 72/72 或常客 15 折 3 行 h=71 y=-7 被 52 高顶栏裁；极端值 4 行 h=96 y=-19",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb52-2026-12-16/mb52-probe.json",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb52-2026-12-16/topbar-1440.png",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "576×432 compact 与 375×667 竖屏仍 1 行不裁",
+      "method": "mb52_probe a_topbar_576x432 / a_topbar_375x667",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "两者 5 例全 lines==1 且 clipped=false",
+      "actual": "a_topbar_576x432：5 例全 lines=1 clipped=False；a_topbar_375x667：5 例全 lines=1 clipped=False（竖屏 dateW≈318.9，@media max-width:420px 规则未动）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb52-2026-12-16/mb52-probe.json",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "弹窗（月报 / 设置 / 图鉴）打开时 toast 不可见，关闭后 toast 可见",
+      "method": "mb52_probe b_toast_*（html:has(.modal:not([hidden])) #toasts{display:none}）",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "常态 display=flex 可见；三种弹窗下 display=none；关后新 toast 可见",
+      "actual": "b_toast_base_visible display=flex checkVis=True；b_toast_under_ledger / settings / collection display=none checkVis=False；b_toast_after_close display=flex checkVis=True；b_toast_hidden_under_modal base=True ledger=True prefs=True collection=True after=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb52-2026-12-16/mb52-probe.json",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb52-2026-12-16/toast-under-modal.png",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "月报不再出现无限定语「利润」；算式行说明料钱；逐位复算",
+      "method": "mb52_probe d_ledger_* + mb40_probe c_calc_line",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "屏上无裸「利润」；算式行含「料钱」；20 000 − 7 680 + 97 = 12 417",
+      "actual": "d_ledger_calc_words：算式「¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 逐位相符 · 料钱按碗从现金里扣，不在这一行」；d_ledger_no_bare_profit：屏上含『利润』False；d_ledger_formula：{'rev':20000,'cost':7680,'gift':97,'result':12417,'calc':12417}；mb40_probe 11/11（c_calc_line PASS）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb52-2026-12-16/mb52-probe.json",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb52-2026-12-16/ledger-words.png",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "打烊单 [data-day-goto-shop] 点后开店铺页签并关单",
+      "method": "mb52_probe c_dayreport_goto_shop + mb27b_probe",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "按钮 ≥44px；点后店铺面板可见、打烊单隐藏、dayReport=false；mb27b 仍绿",
+      "actual": "c_dayreport_goto_shop：按钮「去店铺 ↳」h=51.6 · 之后 paneExists=true paneHidden=false modalHidden=false reportHidden=true title='店铺 · 门面与手艺' dayReport=false；mb27b_probe 19/19",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb52-2026-12-16/mb52-probe.json",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb52-2026-12-16/dayreport-after-goto.png",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "月报合计行带注（含账外收入，不是到手钱）",
+      "method": "mb52_probe e_ledger_total_note",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "合计行文本含注",
+      "actual": "e_ledger_total_note：合计「合计 ¥22,891（营收 ¥20,000 + 账外五笔 ¥2,891）· 其中分店 ¥3,000 · 含账外收入，不是到手钱」",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb52-2026-12-16/mb52-probe.json",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "四种子逐位不变（未动 sim；本批没跑替身）",
+      "method": "standin-latest.json + mb42/mb40/mb36/mb37/mb38 m_seeds_unchanged + mb52 s_sim_untouched",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "营收 69 889 / 81 324 / 85 613 / 83 044；现金 128 937 / 119 205 / 161 907 / 110 839",
+      "actual": "mb42 m_seeds_unchanged PASS：四种子 [69889, 81324, 85613, 83044] vs 基线 [69889, 81324, 85613, 83044]（mb40/mb36/mb37/mb38 同）；mb52 s_sim_untouched：sim 改动 0 个 []；mb51 e_seeds_changed 仍读旧基线 124013…→新 69889…；git diff f314aef4^ -- game/src/sim 空",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "python -X utf8 tools/gate/mb42_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "扫批日志（mb42/mb40/mb36/mb37/mb38 行）",
+          "ref": "runs/mb52/evidence/it08-sweep.txt",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "受文案/布局影响的旧探针全部同步并绿（含 mb28c 回归修补）",
+      "method": "扫批 35 支（preview 20 + dev 8 + ...）+ 复跑 mb28c / mb34b_dev",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "逐支 rc=0",
+      "actual": "扫批 35 支：首轮 34 rc=0；唯一 rc=1 = mb34b_dev（dev 4249 build.sha=3e495706 旧）；mb28c c_no_regress 红（375x667 363<386 / 320x568 278<300）→ hud.css 窄屏脚注两行网格（f314aef4）→ mb28c 14/14（375x667 410 / 320x568 324）；重起 dev + 重建后 mb34b 8/8。其余：mb52 18/18 · mb46 11/11 · mb23b 12/12 · p1075 15/15 · mb45 8/8 · mb42 12/12 · mb38 9/9 · mb40 11/11 · mb39 28/28 · mb32 28/28 · mb30 21/21 · mb30b 15/15 · mb30c 18/18 · mb27 14/14 · mb27b 19/19 · mb27c 18/18 · mb35c 7/7 · mb36 9/9 · mb37 9/9 · mb31 25/25 · mb_p1 11/11 · mb48a 12/12 · mb49 13/13 · mb50 7/7 · mb51 6/6 · iphone_flow 5/5 · dev 7 支全绿（mb42_dev 12/12 · mb38_dev 9/9 · mb35_dev 10/10 · mb35b_dev 14/14 · mb28b_dev 13/13 · mb28_old_dev 12/12 · mb48b_dev 10/10）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb52/evidence/it08-sweep.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep52.py（收口已删；逐支：python -X utf8 tools/gate/<name>_probe.py --url http://localhost:4250/）"
+        },
+        {
+          "level": "E2",
+          "kind": "复跑读数",
+          "ref": "runs/mb52/evidence/it08-reruns.txt",
+          "replay": "python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "消融判别力：撤 CSS / 换文案 / 撤 toast 规则 / 撤按钮 ⇒ mb52_probe 必红",
+      "method": "mb52_probe --mutate（css / copy / toast / goto）",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "四项各红、还原后复绿",
+      "actual": "mutate-red-css.txt：FAIL a_topbar_1440 lines=5 clipped=True h=95.6；mutate-red-copy.txt：FAIL d_ledger_words 屏上出现『利润』/缺口径词 d1=False d2=False；mutate-red-toast.txt：FAIL b_toast_hidden_under_modal display=flex checkVis=True；mutate-red-goto.txt：FAIL c_dayreport_goto_shop 打烊单上找不到 [data-day-goto-shop]",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "game/data/evidence/mb52-2026-12-16/mutate-red-css.txt",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/ --mutate"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "game/data/evidence/mb52-2026-12-16/mutate-red-toast.txt",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/ --mutate"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "game/data/evidence/mb52-2026-12-16/mutate-red-goto.txt",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/ --mutate"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "game/data/evidence/mb52-2026-12-16/mutate-red-copy.txt",
+          "replay": "python -X utf8 tools/gate/mb52_probe.py --url http://localhost:4250/ --mutate"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "五门：tsc 0、vitest 220 文件 2130 例全过、build×2 同、帧差 30/30、眼门真红 0、AI 4、长跑 9/9",
+      "method": "主窗亲跑（4250 preview）",
+      "channels": [
+        "C2",
+        "C7"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0；vitest Test Files 220 passed (220) · Tests 2130 passed (2130) · 162.47 s；build×2 同 build id 96f55dd44a（index-BDHsBLnL.js 581 109 FFB8FB91… · index-DEtrbQgP.css 93 466 7F02755D… · index.html 2 316 E4373D7B… · sw.js 4 477 B4DA11FA…）；framediff 30/30 全通过 0 px（重存 closing 四状态 375x667 基线）；eye_gate 5 视口 ok（605/500/503/1143/1316 色）stamp 215 噪声 10 真红 0；ai_gate 4 个 ok:true；playthrough 9/9（fps min 54.0 / avg 59.9 · 采样 2430 · 堆 0.0 · 一句话接口 7 次 0.19/天）；copy_gate ok；debug_exit_gate ok；audit_counts ok；audit_pixel ok（sechd 64 · icon( 60 · data-act 52）；gen:server 2 例过",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门读数汇总",
+          "ref": "runs/mb52/evidence/it10-gates.txt",
+          "replay": "cd game && npx tsc --noEmit; npx vitest run --no-file-parallelism; npm run -s build"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 尾",
+          "ref": "runs/mb52/evidence/it10-vitest.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "build 哈希",
+          "ref": "runs/mb52/evidence/it10-build.txt",
+          "replay": "cd game && npm run -s build"
+        },
+        {
+          "level": "E2",
+          "kind": "AI 门",
+          "ref": "runs/mb52/evidence/it10-ai.json",
+          "replay": "python -X utf8 tools/gate/ai_gate.py"
+        },
+        {
+          "level": "E1",
+          "kind": "眼门 stamp",
+          "ref": "game/data/evidence/mb52-2026-12-16/stamp.txt",
+          "replay": "python -X utf8 tools/gate/eye_gate.py shot --slug mb52-2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "部署后线上产物与本地 dist 逐字节相同、site_gate 29/29",
+      "method": "deploy-cli.ps1 -SkipBuild + urllib 逐文件 SHA256 + site_gate",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全部 SAME；site_gate 29/29",
+      "actual": "deploy-cli.ps1 -SkipBuild exit 0 · tar 0.68 MB · md5 a9755165186652a5bc03821cd4780f7c · chunks 239 · service active · nginx reloaded · 线上产物 assets/index-BDHsBLnL.js（与本地 dist 一致）；site_gate 29/29 true；线上 11 个文件 SHA256 与本地 dist 全部 SAME（index.html 2 316 E4373D7B… / sw.js 4 477 B4DA11FA… / 字体 67 892 C23B9ECC… / index-BDHsBLnL.js 581 109 FFB8FB91… / index-DEtrbQgP.css 93 466 7F02755D… / 其余 6 个 assets 同），ALL_SAME=True，BUILD=96f55dd44a",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "部署日志",
+          "ref": "runs/mb52/evidence/it11-deploy.txt",
+          "replay": "deploy\\deploy-cli.ps1 -SkipBuild"
+        },
+        {
+          "level": "E2",
+          "kind": "线上 SHA256 比对",
+          "ref": "runs/mb52/evidence/it11-online-sha.txt",
+          "replay": "python -X utf8 game/.tmp_online52.py"
+        },
+        {
+          "level": "E2",
+          "kind": "site_gate 输出",
+          "ref": "runs/mb52/evidence/it11-site-gate.txt",
+          "replay": "python -X utf8 tools/gate/site_gate.py"
+        }
+      ]
+    }
+  ]
+}

@@ -2986,3 +2986,13 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 扫批重跑 34/34 rc=0（含 dev 7 支；`mb38_dev` 文本里 `fail~3` 是 `i_discriminative` 打印的红样例）。
 - 两次部署：第一次 build `ee01d8b2ea` / `index-BIYgfISD.js`，md5 `8f3075c6c777c4190e09a40d35018bcb`（239 块）；收口补记后重建 build id `8142f205fb`（HEAD `323d4a5a`、`index-C1ts6vOM.js` 579 932 `2646F117…`、`index.html` 2 316 `5ED978AF…`、`sw.js` 4 477 `44F0E44A…`）×2 逐字节同 → 第二次部署 md5 `15ee76d4f0ae0698a49e30c14a0f13f9`（239 块），`site_gate` 29/29，11 个在线文件 SHA256 与本地 `game/dist` 全 SAME（`runs/mb50/evidence-online.txt`），health `playtests=97`。
 - 三份批文档各补「收口补记」；三窗待命。
+
+
+### 行 258 · 2026-12-16 · MB52′ 收口：外测前五条界面事（顶栏日期 / 弹窗藏 toast / 打烊单去店铺 / 月报结余口径 / 合计括注）
+
+- 来源：`docs/AI玩家实测-2026-12-16.md`（红 0 / 黄 5 / 绿 12）→ 黄 5 条全部落成界面/文案（P1197–P1201）。
+- 副窗1（fork51 `batch/mb52-ui-fix`）`dc4eb90a` → merge `3e495706`：`hud.ts` 日期拆 `.d1/.d2` 两段 + 打烊单 `[data-day-goto-shop]`「去店铺 ↳」（h=51.6）+ `onDayGotoShop`；`panels/ledger.ts` 月报「结余（未扣料钱）」+ 算式行说明料钱 + 合计注「含账外收入，不是到手钱」；`hud.css` `html:has(.modal:not([hidden])) #toasts{display:none}`；`hud.responsive.css` `@media (min-height:501px)` 两行顶栏（`data-tight` 隐藏 `data-regs-stat`）；`mb52.test.ts` 19 例；`mb52_probe` 18/18 + 消融四红样；帧差重存 5 状态；新缺口 P1202–P1207。
+- 主窗：合并后扫批 35 支逮到 mb28c `c_no_regress` 红（375×667 363<386 · 320×568 278<300 = 新按钮让 `.dayfoot` 折行）→ `hud.css` `@media (max-width:420px)` 打烊单脚注改两行网格（`f314aef4`）→ mb28c 14/14（410 / 324）；重起 dev 4249 + 重建 → mb34b_dev 8/8（dev sha == HEAD）；帧差重存 closing 四状态 375 基线 → 30/30 · 0 px；眼门 5 视口真红 0；ai_gate 4 ok；长跑 9/9；小门全过。
+- 全门：tsc 0；vitest **220 文件 / 2 130 例**（162.47 s）；build×2 同 build id `96f55dd44a`（`index-BDHsBLnL.js` 581 109 `FFB8FB91…`）；扫批 36 支全绿。
+- 聚鲸测试：`runs/mb52`（11 条 IT 全 pass，S0 0 / S1 4 / S2 6 / S3 1）→ `test_gate.py runs\mb52` PASS。
+- 部署：md5 `a9755165186652a5bc03821cd4780f7c` · 239 块 · site_gate **29/29** · 线上 11 文件 SHA256 全 SAME · BUILD `96f55dd44a`。

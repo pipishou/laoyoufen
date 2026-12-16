@@ -1,0 +1,94 @@
+{
+  "run_id": "RUN-20261216-MB52",
+  "numbers": {
+    "items_total": 11,
+    "pass": 11,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 4,
+    "S2": 6,
+    "S3": 1
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "11 条 IT 全 pass；S0/S1 无未收敛；界面五条（顶栏日期不裁 / 弹窗藏 toast / 打烊单去店铺 / 月报结余口径 / 合计括注）全部落地且消融四项必红；窄屏打烊单脚注回归（mb28c）已修；四种子逐位不变 69 889/81 324/85 613/83 044；tsc 0、vitest 220 文件 2130 例、build×2 同、帧差 30/30、眼门真红 0、AI 4、长跑 9/9；线上与本地 dist 逐字节相同、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "顶栏日期 1440×900 / 1280×800 不裁（短名 / 长名 / 长名+喜好 / 长名+常客 / 全极端 五态）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-02",
+      "title": "576×432 compact 与 375×667 竖屏仍 1 行不裁",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-03",
+      "title": "弹窗（月报 / 设置 / 图鉴）打开时 toast 不可见，关闭后 toast 可见",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "月报不再出现无限定语「利润」；算式行说明料钱；逐位复算",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "打烊单 [data-day-goto-shop] 点后开店铺页签并关单",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-06",
+      "title": "月报合计行带注（含账外收入，不是到手钱）",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-07",
+      "title": "四种子逐位不变（未动 sim；本批没跑替身）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-08",
+      "title": "受文案/布局影响的旧探针全部同步并绿（含 mb28c 回归修补）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-09",
+      "title": "消融判别力：撤 CSS / 换文案 / 撤 toast 规则 / 撤按钮 ⇒ mb52_probe 必红",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-10",
+      "title": "五门：tsc 0、vitest 220 文件 2130 例全过、build×2 同、帧差 30/30、眼门真红 0、AI 4、长跑 9/9",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-11",
+      "title": "部署后线上产物与本地 dist 逐字节相同、site_gate 29/29",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

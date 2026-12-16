@@ -1,0 +1,5 @@
+﻿补跑（主窗亲跑，重建后）：
+- mb28c_probe --url http://localhost:4250/（hud.css 打烊单脚注两行网格修后）: 14/14 过 · c_no_regress 1280x720 431>=431 · 375x667 410>=386 · 320x568 324>=300 · a_short_btn_fits 568x320 正文高=107 按钮高=44 · g_tests 20 passed
+- mb34b_probe --url http://localhost:4249/（dev 4249 重起于 f314aef4、main 上 build 重烙后）: 8/8 PASS · a_dev_reports_branch branch='main' sha='f314aef4' · b_dev_reports_sha dev.sha='f314aef4' == HEAD 'f314aef4' · c_preview_matches_dev dev='f314aef4' preview='f314aef4' · c_curl_recognizes_tree True/True · d_wrong_branch_red ok=False · e_no_abs_path_in_bundle 0 · f_gate_still_green ok · g_no_unreplaced_token dev 残留 0
+- 首发扫批里 mb34b_dev rc=1 的原因：dev 4249 在 f314aef4 之前启动（build.sha=3e495706 冻结）⇒ 停 dev 重起 + 提交后重建后 8/8（环境时序，非产品）
+- mb38_dev / mb42_dev 扫批输出里的 3 条 / 1 条 FAIL 是 i_discriminative 红样打印（rc=0，9/9 与 12/12）

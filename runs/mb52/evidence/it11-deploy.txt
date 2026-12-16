@@ -1,0 +1,40 @@
+﻿      160 / 239
+      180 / 239
+      200 / 239
+      220 / 239
+a9755165186652a5bc03821cd4780f7c  /tmp/laoyoufen-deploy.tar.gz
+[4/5] install
+[deploy] python = /usr/local/bin/python3 (Python 3.11.12)
+[deploy] static -> /usr/share/nginx/html/laoyoufen (16 files)
+[deploy] app -> /opt/laoyoufen/app.py
+[deploy] service: active
+[deploy] digest timer: active  next: Thu 2026-12-17 03:13:26 CST
+  [443] laoyoufen-ip.conf: 已经 include 过，跳过
+  [443] x7k2-80-redirect.conf: 已经 include 过，跳过
+  [443] x7k2beta-ssl.conf: 已经 include 过，跳过
+  [443] 没有需要改的 server 块
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[deploy] nginx reloaded
+{"ok": true, "version": "1.0.0", "ai": true, "events": 93, "playtests": 97, "ts": "2026-12-16T18:42:20+0800"}
+  host-routed / -> 200
+  host-routed /laoyoufen/ -> 200
+  host-routed /laoyou-api/health -> 200
+  default-server /laoyoufen/ -> 200
+  https /x7k2beta/ -> 200
+  https /laoyoufen/ (no -k) -> 200
+  https /laoyou-api/health -> ok
+
+[deploy] done. 外网检查： http://8.134.86.249/laoyoufen/  与  http://8.134.86.249/laoyou-api/health
+[5/5] verify
+ok    home 目录页                                       200 (期望 200)  4260 B
+ok    game 首页                                        200 (期望 200)  2316 B
+ok    game api health                                200 (期望 200)  109 B
+ok    course-08                                      200 (期望 200)  128017 B
+ok    ai-course                                      200 (期望 200)  13227 B
+ok    beta http 必须跳 https                            301 (期望 301)  -> https://8.134.86.249/x7k2beta/
+ok    beta https 可达                                  200 (期望 200)  5503 B
+ok    线上产物版本                                         assets/index-BDHsBLnL.js （与本地 dist 一致）
+
+游戏地址： http://8.134.86.249/laoyoufen/
+䕄䱐奏䕟䥘㵔൜

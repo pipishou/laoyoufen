@@ -1,0 +1,10 @@
+﻿[主窗亲跑 2026-12-16 18:07-18:27 @ 4250 preview，build 96f55dd44a]
+- tsc --noEmit: exit 0
+- vitest run --no-file-parallelism: Test Files 220 passed (220) · Tests 2130 passed (2130) · 162.47s
+- build ×2: 相同（见 it10-build.txt）
+- framediff_probe: 全通过（30 张 = 10 状态 × 3 视口，允许外逐点相同）· 重存 4 个打烊状态 375x667 基线（baseline.prev.20261216181401 留存）· ledger 基线沿用 17:09 重存
+- eye_gate shot --slug mb52-2026-12-16: 375x667 605 色 · 667x375 500 色 · 390x844 503 色 · 768x1024 1143 色 · 1440x900 1316 色 · stamp 215 条 · 噪声 10 · 真红 0
+- ai_gate: exit 0 · 4 个 ok:true（0 个 ok:false）· 之后重建同 build id 96f55dd44a
+- playthrough_gate --minutes 5: 9/9 全过 · fps min 54.0 / avg 59.9（采样 2430）· heap 0.0 · 一句话接口 7 次（0.19/天）· console error 19 白名单外 0 · 4xx 19 不在接口 0
+- copy_gate ok（0 处别作品名）· debug_exit_gate ok（4 条）· audit_counts 全过 · audit_pixel ok（sechd 64 | icon( 60 | data-act 52，15 文件）· gen:server 2 例过
+- mb52_probe --url http://localhost:4250/（重跑补眼门清图后）: 18/18 PASS
