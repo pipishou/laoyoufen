@@ -1,0 +1,1 @@
+FAIL d_collection_regs_visible_375 · regsVis=False text=''（红，符合预期）

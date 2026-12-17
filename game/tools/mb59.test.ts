@@ -8,7 +8,8 @@
     P1220  hud 打烊单模板有 [data-day-note-shop]，只在日注含「店铺页的」时显形，
            点击走 onDayGotoShop（关单 + 带锚点开店铺页）。
     P1221  极端态夹具抽成 game/tools/fixtures/extreme-topbar.json，本文件 import，
-           并核对 mb55_probe.py 内联 JS 数值一致、mb59_probe.py 读同一份 JSON。
+           并核对 mb59_probe.py 读同一份 JSON；批 MB63′（P1243）起 mb55_probe.py 也改读同一份 JSON，
+           不再内联数值字面。
     P1222  图鉴页「常客 N 位」是可见文本（不是只有 title）。
 */
 import { describe, expect, it } from "vitest";
@@ -96,7 +97,7 @@ describe("P1220 · 打烊单「店铺页的…」旁有可点入口 [data-day-no
 });
 
 describe("P1221 · 极端顶栏夹具沉淀成共享 JSON", () => {
-  it("夹具数值与 mb55_probe.py 内联 SET_EXTREME_JS 一致", () => {
+  it("夹具数值齐；mb55_probe.py 改读同一份 JSON、不再内联数值字面（MB63′ P1243）", () => {
     expect(EXTREME.shopName).toBe("五里亭老友粉店");
     expect(EXTREME.cash).toBe(1234567);
     expect(EXTREME.reputation).toBe(9.9);
@@ -105,15 +106,13 @@ describe("P1221 · 极端顶栏夹具沉淀成共享 JSON", () => {
     expect(EXTREME.likes).toBe(72);
     expect(EXTREME.regulars).toBe(15);
     expect(EXTREME.roster).toBe(12);
-    expect(MB55_PROBE).toContain(`s.shopName = '${EXTREME.shopName}';`);
-    expect(MB55_PROBE).toContain(`s.cash = ${EXTREME.cash};`);
-    expect(MB55_PROBE).toContain(`s.reputation = ${EXTREME.reputation};`);
-    expect(MB55_PROBE).toContain(`s.todayCustomers = ${EXTREME.todayCustomers};`);
-    expect(MB55_PROBE).toContain(`s.capacity = ${EXTREME.capacity};`);
-    expect(MB55_PROBE).toContain(`for (let i = 0; i < ${EXTREME.regulars}; i++)`);
-    expect(MB55_PROBE).toContain(`for (let i = 0; i < ${EXTREME.roster}; i++)`);
-    expect(MB55_PROBE).toContain('mb55like');
-    expect(MB55_PROBE).toContain("likeHits: 999999");
+    expect(EXTREME.regular).toMatchObject({ visits: 1, satSum: 100, likeHits: 999999,
+      giftCount: 0, lastDay: 0, favTopping: "" });
+    expect(MB55_PROBE).toContain("extreme-topbar.json");
+    expect(MB55_PROBE).toContain("load_fixture");
+    expect(MB55_PROBE).toContain("pg.evaluate(SET_EXTREME_JS, load_fixture())");
+    expect(MB55_PROBE).not.toContain("collection.likes = []");
+    expect(MB55_PROBE).not.toContain(`s.cash = ${EXTREME.cash};`);
   });
 
   it("mb59_probe.py 读同一份 fixtures/extreme-topbar.json（不另写一份数字）", () => {

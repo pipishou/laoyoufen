@@ -410,13 +410,21 @@ def mutate(b, which):
         HUD_TS.write_bytes(orig)
 
 
-def _changed(paths):
+def _changed(paths, base="main"):
     try:
-        d = subprocess.run(["git", "diff", "--name-only", "main", "--"] + paths, cwd=str(ROOT),
+        d = subprocess.run(["git", "diff", "--name-only", base, "--"] + paths, cwd=str(ROOT),
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         return [x for x in (d.stdout or "").splitlines() if x.strip()]
     except Exception as exc:  # noqa: BLE001
         return ["git 失败：%s" % exc]
+
+
+def _sim_changed():
+    """批 MB63′（P1251）：sim 的对比基线走 probe_scope.sim_baseline_ref()；None → (None, src, None)。"""
+    base, base_src = _S.sim_baseline_ref()
+    if base is None:
+        return None, base_src, None
+    return base, base_src, _changed(["game/src/sim"], base=base)
 
 
 def main():
@@ -446,17 +454,21 @@ def main():
         run_cap(b)
         b.close()
 
-    sim_changed = _changed(["game/src/sim"])
+    sim_base, sim_base_src, sim_changed = _sim_changed()
     css_changed = _changed(["game/src/ui/hud.css"])
     css_text = HUD_CSS.read_text(encoding="utf-8") if HUD_CSS.exists() else ""
     hide_ok = (
         ".dayreport:not([hidden]) ~ #toasts{display:none}" in css_text
         and "html:has(.modal:not([hidden])) #toasts{display:none}" in css_text
     )
-    other_sim, allow_sim = _S.sim_outside_allowed(sim_changed)
-    check("s_sim_untouched", len(other_sim) == 0,
-          "sim 改动 %d 个 %s（登记表 tools/gate/allow-sim.json 允许 %d 个：%s）"
-          % (len(sim_changed), sim_changed[:3], len(allow_sim), allow_sim[:3]))
+    if sim_base is None:
+        check("s_sim_untouched", True, "SKIP：" + sim_base_src)
+    else:
+        other_sim, allow_sim = _S.sim_outside_allowed(sim_changed)
+        check("s_sim_untouched", len(other_sim) == 0,
+              "基线 %s（%s）· sim 改动 %d 个 %s（登记表 allow-sim.json 允许 %d 个：%s）"
+              % (sim_base, sim_base_src, len(sim_changed), sim_changed[:3],
+                 len(allow_sim), allow_sim[:3]))
     check("s_css_untouched", hide_ok, "hud.css 改动 %d 个 %s · 两条隐藏规则字面 intact=%s"
           % (len(css_changed), css_changed[:3], hide_ok))
     check("h_no_pageerror", len(PAGE_ERRORS) == 0, "pageerror %d 条 %s" % (len(PAGE_ERRORS), PAGE_ERRORS[:3]))

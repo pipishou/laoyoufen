@@ -1,0 +1,1 @@
+FAIL a_compact_tight_entry_844 · display=none vis=False inside=False（红，符合预期）

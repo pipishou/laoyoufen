@@ -1,0 +1,76 @@
+{
+ "checks": [
+  {
+   "name": "a_mb52_registry",
+   "ok": true,
+   "note": "走 sim_outside_allowed=True · 仍写死 clock.ts=False"
+  },
+  {
+   "name": "a_mb53_registry",
+   "ok": true,
+   "note": "走 sim_outside_allowed=True · 仍写死 clock.ts=False"
+  },
+  {
+   "name": "a_mb54_registry",
+   "ok": true,
+   "note": "走 sim_outside_allowed=True · 仍写死 clock.ts=False"
+  },
+  {
+   "name": "b_registry_default",
+   "ok": true,
+   "note": "登记表 ['game/src/sim/clock.ts'] · 字段齐=True"
+  },
+  {
+   "name": "c_registry_empty_red",
+   "ok": true,
+   "note": "空表 → 越界 ['game/src/sim/clock.ts', 'game/src/sim/beat.ts']"
+  },
+  {
+   "name": "d_registry_bad_red",
+   "ok": true,
+   "note": "坏表 → 越界 ['game/src/sim/clock.ts']"
+  },
+  {
+   "name": "e_baseline_ref",
+   "ok": true,
+   "note": "ref=main（来源：本地 main）"
+  },
+  {
+   "name": "e2_baseline_env",
+   "ok": true,
+   "note": "env 覆盖 → None（env LAOYOU_SIM_BASELINE=deadbeef 不是这个仓库里能解析的提交）"
+  },
+  {
+   "name": "f_mb49_no_origin",
+   "ok": true,
+   "note": "用 sim_baseline_ref=True · 代码里写死 origin/main=False"
+  },
+  {
+   "name": "g_mb40_stale_hint",
+   "ok": true,
+   "note": "过期场景 m_seeds_unchanged=False · 文案含提示=True · 源码含 --auto-reseed=True"
+  },
+  {
+   "name": "h_standin_warn",
+   "ok": true,
+   "note": "低阈值 → exit 3 · 告警=True"
+  },
+  {
+   "name": "h2_standin_checkload",
+   "ok": true,
+   "note": "--check-load 高阈值（不带 --fail-on-load）→ exit 0"
+  },
+  {
+   "name": "i_standin_runjson",
+   "ok": true,
+   "note": "文件字段 ['wall_seconds', 'started_at', 'ended_at', 'before', 'after'] · 耗时 0.2"
+  },
+  {
+   "name": "j_src_untouched",
+   "ok": true,
+   "note": "git diff main -- game/src 行数 0"
+  }
+ ],
+ "passed": 14,
+ "total": 14
+}

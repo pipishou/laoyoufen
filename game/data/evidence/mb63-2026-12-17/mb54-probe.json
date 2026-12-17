@@ -1,0 +1,384 @@
+{
+ "url": "http://localhost:4251/",
+ "ok": false,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb63-gate-tail · 实到 batch/mb63-gate-tail/19942706 · 本树 HEAD 19942706"
+  },
+  {
+   "name": "a_unread_hidden_initially",
+   "ok": true,
+   "detail": "exists=True hidden=True display=none checkVis=False text=新消息 viewVis=False"
+  },
+  {
+   "name": "b_unread_appears",
+   "ok": true,
+   "detail": "clicked=True marker=True text=新消息 1 px={'x': 1206.9244384765625, 'y': 836.72705078125, 'w': 101.369384765625, 'h': 51.5635986328125} modal=modal"
+  },
+  {
+   "name": "f_modal_still_hides_toasts",
+   "ok": true,
+   "detail": "modal=modal #toasts display=none firstCheckVis=False texts=['邕江老友粉店 开张了，先调好一碗粉的味道', '停水：水龙头只有气声，洗碗的水要去隔壁借。', '套餐开了：饮料少收 ¥1，客人觉得划算']"
+  },
+  {
+   "name": "e_unread_clickable",
+   "ok": true,
+   "detail": "hit=self px={'x': 1206.9244384765625, 'y': 836.72705078125, 'w': 101.369384765625, 'h': 51.5635986328125}"
+  },
+  {
+   "name": "h_count_two",
+   "ok": true,
+   "detail": "text=新消息 2 visible=True texts=['停水：水龙头只有气声，洗碗的水要去隔壁借。', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了']"
+  },
+  {
+   "name": "h_close_click_not_blocked",
+   "ok": true,
+   "detail": "clicked=True closed=True err= marker=False"
+  },
+  {
+   "name": "g_after_close_resumes_0s",
+   "ok": true,
+   "detail": "display=flex checkVis=True count=3 texts=['停水：水龙头只有气声，洗碗的水要去隔壁借。', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了'] opacity=1"
+  },
+  {
+   "name": "g_after_close_resumes_1s2",
+   "ok": true,
+   "detail": "count=3 display=flex checkVis=True opacity=1 texts=['停水：水龙头只有气声，洗碗的水要去隔壁借。', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了']"
+  },
+  {
+   "name": "g_after_close_resumes_gone",
+   "ok": true,
+   "detail": "关后约 3.3s count=0 texts=[]"
+  },
+  {
+   "name": "c_unread_click_shows_text",
+   "ok": true,
+   "detail": "clicked=True viewVis=True viewText=套餐开了：饮料少收 ¥1，客人觉得划算 toastText=套餐开了：饮料少收 ¥1，客人觉得划算"
+  },
+  {
+   "name": "d_unread_clears",
+   "ok": true,
+   "detail": "marker hidden=True display=none checkVis=False"
+  },
+  {
+   "name": "i_hidden_still_paused_3s8",
+   "ok": true,
+   "detail": "隐藏 3.8s 后 count=2 display=none texts=['阿婆老友粉 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算']"
+  },
+  {
+   "name": "i_no_early_fade",
+   "ok": true,
+   "detail": "started=True closed=True at200={'dt': 193.5, 'opacity': 0.990408, 'display': 'flex'} at1500={'dt': 1505.4, 'opacity': 1, 'display': 'flex'}"
+  },
+  {
+   "name": "j_fade_synced",
+   "ok": true,
+   "detail": "last={'dt': 2787.4, 'opacity': 0.000285714} removedDelayMs=2806.4 fade={'n': 25, 'first': 1.0, 'last': 0.0, 'min': 0.0, 'max': 1.0, 'mono': True} notEarly=True"
+  },
+  {
+   "name": "k_trigger_visible",
+   "ok": true,
+   "detail": "clicked=True texts=['建政粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己'] display=flex checkVis=True"
+  },
+  {
+   "name": "k_still_there_under_modal_3s8",
+   "ok": true,
+   "detail": "隐藏 3.8s 后 count=1 display=none texts=['引导完成，接下来看你自己']"
+  },
+  {
+   "name": "k_paused_left_small",
+   "ok": true,
+   "detail": "started=True closed=True at200={'dt': 206.9, 'opacity': 0.381143, 'display': 'flex'} removedDelayMs=339.5"
+  },
+  {
+   "name": "l_source_sync",
+   "ok": true,
+   "detail": ".toast 规则=True · js 每帧写 opacity=True · toastout keyframe 已删=True"
+  },
+  {
+   "name": "s_sim_untouched",
+   "ok": false,
+   "detail": "基线 bd121a204230f45d454e970e64db76c566ac532a（env LAOYOU_SIM_BASELINE=bd121a204230f45d454e970e64db76c566ac532a）· sim 改动 202 个 ['game/src/sim/advice.test.ts', 'game/src/sim/advice.ts', 'game/src/sim/align.test.ts']（登记表 allow-sim.json 允许 1 个：['game/src/sim/clock.ts']）"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "unreadA": {
+   "init": {
+    "exists": true,
+    "hidden": true,
+    "text": "新消息",
+    "display": "none",
+    "checkVis": false,
+    "px": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": null,
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewText": "",
+    "modalOpen": false,
+    "modalName": "",
+    "toastDisplay": "flex"
+   },
+   "marker1": {
+    "exists": true,
+    "hidden": false,
+    "text": "新消息 1",
+    "display": "flex",
+    "checkVis": true,
+    "px": {
+     "x": 1206.9244384765625,
+     "y": 836.72705078125,
+     "w": 101.369384765625,
+     "h": 51.5635986328125
+    },
+    "hit": "self",
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewText": "",
+    "modalOpen": true,
+    "modalName": "modal",
+    "toastDisplay": "none"
+   },
+   "marker2": {
+    "exists": true,
+    "hidden": false,
+    "text": "新消息 2",
+    "display": "flex",
+    "checkVis": true,
+    "px": {
+     "x": 1206.9244384765625,
+     "y": 836.72705078125,
+     "w": 101.369384765625,
+     "h": 51.5635986328125
+    },
+    "hit": "self",
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewText": "",
+    "modalOpen": true,
+    "modalName": "modal",
+    "toastDisplay": "none"
+   },
+   "after_close": {
+    "count": 3,
+    "texts": [
+     "停水：水龙头只有气声，洗碗的水要去隔壁借。",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "firstCheckVis": true,
+    "firstOpacity": 1,
+    "display": "flex",
+    "modalOpen": false,
+    "modalName": ""
+   },
+   "mid_1s2": {
+    "count": 3,
+    "texts": [
+     "停水：水龙头只有气声，洗碗的水要去隔壁借。",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "firstCheckVis": true,
+    "firstOpacity": 1,
+    "display": "flex",
+    "modalOpen": false,
+    "modalName": ""
+   },
+   "gone": {
+    "count": 0,
+    "texts": [],
+    "firstCheckVis": null,
+    "firstOpacity": null,
+    "display": "flex",
+    "modalOpen": false,
+    "modalName": ""
+   },
+   "close_err": ""
+  },
+  "unreadB": {
+   "toast_text": "套餐开了：饮料少收 ¥1，客人觉得划算",
+   "before": {
+    "exists": true,
+    "hidden": false,
+    "text": "新消息 1",
+    "display": "flex",
+    "checkVis": true,
+    "px": {
+     "x": 1206.9244384765625,
+     "y": 836.72705078125,
+     "w": 101.369384765625,
+     "h": 51.5635986328125
+    },
+    "hit": "self",
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewText": "",
+    "modalOpen": true,
+    "modalName": "modal",
+    "toastDisplay": "none"
+   },
+   "after_click": {
+    "exists": true,
+    "hidden": true,
+    "text": "新消息 1",
+    "display": "none",
+    "checkVis": false,
+    "px": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": null,
+    "viewExists": true,
+    "viewHidden": false,
+    "viewVis": true,
+    "viewText": "套餐开了：饮料少收 ¥1，客人觉得划算",
+    "modalOpen": true,
+    "modalName": "modal",
+    "toastDisplay": "none"
+   },
+   "after_dismiss": {
+    "exists": true,
+    "hidden": true,
+    "text": "新消息 1",
+    "display": "none",
+    "checkVis": false,
+    "px": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "hit": null,
+    "viewExists": true,
+    "viewHidden": true,
+    "viewVis": false,
+    "viewText": "套餐开了：饮料少收 ¥1，客人觉得划算",
+    "modalOpen": true,
+    "modalName": "modal",
+    "toastDisplay": "none"
+   }
+  },
+  "fadeDefault": {
+   "paused": {
+    "count": 2,
+    "texts": [
+     "阿婆老友粉 开张了，先调好一碗粉的味道",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "firstCheckVis": false,
+    "firstOpacity": 1,
+    "display": "none",
+    "modalOpen": true,
+    "modalName": "modal"
+   },
+   "analysis": {
+    "closeAt": 7869.5,
+    "removedAt": 10675.90000000596,
+    "nSamples": 169,
+    "at200": {
+     "dt": 193.5,
+     "opacity": 0.990408,
+     "display": "flex"
+    },
+    "at1500": {
+     "dt": 1505.4,
+     "opacity": 1,
+     "display": "flex"
+    },
+    "last": {
+     "dt": 2787.4,
+     "opacity": 0.000285714
+    },
+    "removedDelayMs": 2806.4,
+    "fade": {
+     "n": 25,
+     "first": 1.0,
+     "last": 0.0,
+     "min": 0.0,
+     "max": 1.0,
+     "mono": true
+    },
+    "noEarlyFade": true,
+    "fadeOk": true,
+    "notEarlyRemoval": true,
+    "ok": true
+   }
+  },
+  "pausedSmall": {
+   "trigger": {
+    "count": 2,
+    "texts": [
+     "建政粉店 开张了，先调好一碗粉的味道",
+     "引导完成，接下来看你自己"
+    ],
+    "firstCheckVis": true,
+    "firstOpacity": 1,
+    "display": "flex",
+    "modalOpen": false,
+    "modalName": ""
+   },
+   "under_modal": {
+    "count": 1,
+    "texts": [
+     "引导完成，接下来看你自己"
+    ],
+    "firstCheckVis": false,
+    "firstOpacity": 1,
+    "display": "none",
+    "modalOpen": true,
+    "modalName": "modal"
+   },
+   "analysis": {
+    "closeAt": 9821.899999976158,
+    "removedAt": 10161.399999976158,
+    "nSamples": 21,
+    "at200": {
+     "dt": 206.9,
+     "opacity": 0.381143,
+     "display": "flex"
+    },
+    "at1500": {
+     "dt": 323.8,
+     "opacity": 0.0477143,
+     "display": "flex"
+    },
+    "last": {
+     "dt": 323.8,
+     "opacity": 0.0477143
+    },
+    "removedDelayMs": 339.5,
+    "fade": {
+     "n": 20,
+     "first": 0.953,
+     "last": 0.048,
+     "min": 0.048,
+     "max": 0.953,
+     "mono": true
+    },
+    "noEarlyFade": true,
+    "fadeOk": true,
+    "notEarlyRemoval": false,
+    "ok": true
+   }
+  }
+ },
+ "pageErrors": []
+}

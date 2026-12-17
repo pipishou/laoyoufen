@@ -35,6 +35,7 @@ from playwright.sync_api import sync_playwright
 import probe_watchdog  # noqa: E402
 if __name__ == "__main__":
     probe_watchdog.arm("mb27b")
+import probe_scope as _S  # noqa: E402  登记表读取（批 MB63′ P1240）
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -113,22 +114,9 @@ def test_checks():
 
 
 # ───────────────────────── F. 边界 ─────────────────────────
-ALLOWED = [
-    "game/src/ui/panels/ledger.ts",
-    "game/src/ui/panels/ledger.test.ts",
-    "game/tools/mb27b.test.ts",
-    "tools/gate/mb27b_probe.py",
-    "docs/账本展开适配MB27′-2026-12-12.md",
-    "game/data/evidence/mb27b-2026-12-12/",
-    # 批 MB30′ 起一条树三窗并作：这条判据在 worktree 模式下只判 `game/src/`，
-    # 而本批另外两窗按任务书本来就要动这几个产品文件（W1 量尺 / W2 老档）。
-    "game/src/ui/hud.responsive.css",
-    "game/src/ui/hud.css",
-    "game/src/sim/events.ts",
-    "game/src/sim/save.ts",
-    "game/src/sim/state.ts",
-    "game/src/ui/panels.ts",
-]
+# 批 MB63′（P1240）：白名单不再写死在本文件里，改读登记表 tools/gate/allow-edit.json
+# （probe_scope.allowed_edit_paths；env LAOYOU_EDIT_ALLOW 可覆盖）。
+# 登记表缺失 / 坏 JSON / 空表 → 空集合 ⇒ 默认一个都不放行（判别力保留）。
 NOISE = ("game/data/evidence/", ".tmp_", ".junshi/", "docs/", "tools/gate/")
 
 
@@ -162,9 +150,11 @@ def boundary_checks():
         paths = _paths_from_worktree()
         mode = "worktree（只判产品代码）"
         scoped = [p for p in paths if not p.startswith(NOISE) and p.startswith("game/src/")]
-    extra = [p for p in scoped if not any(p == a or p.startswith(a) for a in ALLOWED)]
+    allow = _S.allowed_edit_paths()
+    extra = [p for p in scoped if not any(p == a or p.startswith(a) for a in allow)]
     ok("f_boundary_respected", not extra,
-       "%s 判 %d 个路径（原 %d），越界：%s" % (mode, len(scoped), len(paths), ", ".join(extra) or "无"))
+       "%s 判 %d 个路径（原 %d），登记表允许 %d 条，越界：%s"
+       % (mode, len(scoped), len(paths), len(allow), ", ".join(extra) or "无"))
 
 
 # ───────────────────────── 真界面 ─────────────────────────

@@ -170,9 +170,12 @@ def sim_untouched():
                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
                        errors="replace")
     changed = [ln.strip() for ln in (p.stdout or "").splitlines() if ln.strip()]
-    ok("d_sim_untouched", not changed,
-       "对 %s（基线来源：%s）比 game/src/sim/：改了 %d 个%s" % (
-           base, base_src, len(changed), "" if not changed else "：" + ", ".join(changed)))
+    # 批 MB63′（P1254）：白名单改读登记表 tools/gate/allow-sim.json，和 mb52/53/54 同一把尺。
+    other, allow = _S.sim_outside_allowed(changed)
+    ok("d_sim_untouched", not other,
+       "对 %s（基线来源：%s）比 game/src/sim/：改了 %d 个（登记表允许 %d 个：%s），越界 %d 个%s" % (
+           base, base_src, len(changed), len(allow), allow[:3], len(other),
+           "" if not other else "：" + ", ".join(other)))
 
 
 # ───────────────────────── 四种子 ─────────────────────────

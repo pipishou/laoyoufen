@@ -1,0 +1,756 @@
+{
+ "url": "http://localhost:4251/",
+ "ok": false,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb63-gate-tail · 实到 batch/mb63-gate-tail/19942706 · 本树 HEAD 19942706"
+  },
+  {
+   "name": "a_topbar_1440",
+   "ok": true,
+   "detail": "base: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long_likes: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long_regs: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; all: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00"
+  },
+  {
+   "name": "a_topbar_1280",
+   "ok": true,
+   "detail": "base: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long_likes: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long_regs: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; all: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00"
+  },
+  {
+   "name": "a_topbar_576x432",
+   "ok": true,
+   "detail": "base: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long_likes: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long_regs: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; all: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00"
+  },
+  {
+   "name": "a_topbar_375x667",
+   "ok": true,
+   "detail": "base: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long_likes: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long_regs: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; all: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00"
+  },
+  {
+   "name": "b_toast_base_visible",
+   "ok": true,
+   "detail": "display=flex checkVis=True"
+  },
+  {
+   "name": "b_toast_under_ledger",
+   "ok": true,
+   "detail": "display=none checkVis=False modal=modal"
+  },
+  {
+   "name": "b_toast_under_settings",
+   "ok": true,
+   "detail": "display=none checkVis=False modal=modal prefmodal"
+  },
+  {
+   "name": "b_toast_under_collection",
+   "ok": true,
+   "detail": "display=none checkVis=False modal=modal"
+  },
+  {
+   "name": "b_toast_after_close",
+   "ok": true,
+   "detail": "display=flex checkVis=True"
+  },
+  {
+   "name": "b_toast_hidden_under_modal",
+   "ok": true,
+   "detail": "base=True ledger=True prefs=True collection=True after=True"
+  },
+  {
+   "name": "c_dayreport_goto_shop",
+   "ok": true,
+   "detail": "按钮 '去店铺 ↳' h=51.6 · 之后 {\"paneExists\": true, \"paneHidden\": false, \"modalHidden\": false, \"reportHidden\": true, \"title\": \"店铺 · 门面与手艺\", \"paneRect\": {\"w\": 1047.7, \"h\": 21385.8}, \"dayReport\": false}"
+  },
+  {
+   "name": "d_ledger_calc_words",
+   "ok": true,
+   "detail": "算式 算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 逐位相符 · 料钱按碗从现金里扣，不在这一行"
+  },
+  {
+   "name": "d_ledger_no_bare_profit",
+   "ok": true,
+   "detail": "屏上含『利润』：False"
+  },
+  {
+   "name": "d_ledger_formula",
+   "ok": true,
+   "detail": "复算 {'rev': 20000, 'cost': 7680, 'gift': 97, 'result': 12417, 'calc': 12417}"
+  },
+  {
+   "name": "e_ledger_total_note",
+   "ok": true,
+   "detail": "合计 合计 ¥22,891（营收 ¥20,000 + 账外五笔 ¥2,891）· 其中分店 ¥3,000 · 含账外收入，不是到手钱"
+  },
+  {
+   "name": "s_sim_untouched",
+   "ok": false,
+   "detail": "基线 bd121a204230f45d454e970e64db76c566ac532a（env LAOYOU_SIM_BASELINE=bd121a204230f45d454e970e64db76c566ac532a）· sim 改动 202 个 ['game/src/sim/advice.test.ts', 'game/src/sim/advice.ts', 'game/src/sim/align.test.ts']（登记表 allow-sim.json 允许 1 个：['game/src/sim/clock.ts']）"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "a_topbar_1440": {
+   "base": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     251.24,
+     3.87,
+     169.67,
+     49.66
+    ],
+    "tbRect": [
+     119.99,
+     -0.01,
+     1200.03,
+     60.94
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 49.66,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "long": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     311.01,
+     3.87,
+     169.67,
+     49.66
+    ],
+    "tbRect": [
+     119.99,
+     -0.01,
+     1200.03,
+     60.94
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 49.66,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "long_likes": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     311.01,
+     3.87,
+     169.67,
+     49.66
+    ],
+    "tbRect": [
+     119.99,
+     -0.01,
+     1200.03,
+     60.94
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 49.66,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "long_regs": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     311.01,
+     3.87,
+     169.67,
+     49.66
+    ],
+    "tbRect": [
+     119.99,
+     -0.01,
+     1200.03,
+     60.94
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 49.66,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "all": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     301.63,
+     3.87,
+     169.67,
+     49.66
+    ],
+    "tbRect": [
+     119.99,
+     -0.01,
+     1200.03,
+     60.94
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 49.66,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": true,
+    "sw": 1024,
+    "cw": 1024
+   }
+  },
+  "a_topbar_1280": {
+   "base": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     223.32,
+     3.44,
+     150.82,
+     44.14
+    ],
+    "tbRect": [
+     106.65,
+     -0.01,
+     1066.7,
+     54.17
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 44.14,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "long": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     276.45,
+     3.44,
+     150.82,
+     44.14
+    ],
+    "tbRect": [
+     106.65,
+     -0.01,
+     1066.7,
+     54.17
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 44.14,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "long_likes": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     276.45,
+     3.44,
+     150.82,
+     44.14
+    ],
+    "tbRect": [
+     106.65,
+     -0.01,
+     1066.7,
+     54.17
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 44.14,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "long_regs": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     276.45,
+     3.44,
+     150.82,
+     44.14
+    ],
+    "tbRect": [
+     106.65,
+     -0.01,
+     1066.7,
+     54.17
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 44.14,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "all": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     268.11,
+     3.44,
+     150.82,
+     44.14
+    ],
+    "tbRect": [
+     106.65,
+     -0.01,
+     1066.7,
+     54.17
+    ],
+    "clipped": false,
+    "linesRange": 5,
+    "byHeight": 2,
+    "lines": 2,
+    "h": 44.14,
+    "lh": 21.2,
+    "display": "flex",
+    "flexDir": "column",
+    "nowrap": "nowrap",
+    "tight": true,
+    "sw": 1024,
+    "cw": 1024
+   }
+  },
+  "a_topbar_576x432": {
+   "base": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     1.13,
+     6.63,
+     41.03,
+     14.31
+    ],
+    "tbRect": [
+     0,
+     0,
+     576,
+     29.25
+    ],
+    "clipped": false,
+    "linesRange": 1,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 14.31,
+    "lh": 25.44,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": true,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "long": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     1.13,
+     6.63,
+     41.03,
+     14.31
+    ],
+    "tbRect": [
+     0,
+     0,
+     576,
+     29.25
+    ],
+    "clipped": false,
+    "linesRange": 1,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 14.31,
+    "lh": 25.44,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": true,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "long_likes": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     1.13,
+     6.63,
+     41.03,
+     14.31
+    ],
+    "tbRect": [
+     0,
+     0,
+     576,
+     29.25
+    ],
+    "clipped": false,
+    "linesRange": 1,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 14.31,
+    "lh": 25.44,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": true,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "long_regs": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     1.13,
+     6.63,
+     41.03,
+     14.31
+    ],
+    "tbRect": [
+     0,
+     0,
+     576,
+     29.25
+    ],
+    "clipped": false,
+    "linesRange": 1,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 14.31,
+    "lh": 25.44,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": true,
+    "sw": 1024,
+    "cw": 1024
+   },
+   "all": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     1.13,
+     6.63,
+     41.03,
+     14.31
+    ],
+    "tbRect": [
+     0,
+     0,
+     576,
+     29.25
+    ],
+    "clipped": false,
+    "linesRange": 1,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 14.31,
+    "lh": 25.44,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": true,
+    "sw": 1024,
+    "cw": 1024
+   }
+  },
+  "a_topbar_375x667": {
+   "base": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     190.13,
+     5.68,
+     179.65,
+     17.43
+    ],
+    "tbRect": [
+     0.01,
+     0.19,
+     374.98,
+     138.73
+    ],
+    "clipped": false,
+    "linesRange": 2,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 17.43,
+    "lh": 22.79,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 576,
+    "cw": 576
+   },
+   "long": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     190.13,
+     5.68,
+     179.65,
+     17.43
+    ],
+    "tbRect": [
+     0.01,
+     0.19,
+     374.98,
+     138.73
+    ],
+    "clipped": false,
+    "linesRange": 2,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 17.43,
+    "lh": 22.79,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 576,
+    "cw": 576
+   },
+   "long_likes": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     190.13,
+     5.68,
+     179.65,
+     17.43
+    ],
+    "tbRect": [
+     0.01,
+     0.19,
+     374.98,
+     138.73
+    ],
+    "clipped": false,
+    "linesRange": 2,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 17.43,
+    "lh": 22.79,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 576,
+    "cw": 576
+   },
+   "long_regs": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     190.13,
+     5.68,
+     179.65,
+     17.43
+    ],
+    "tbRect": [
+     0.01,
+     0.19,
+     374.98,
+     138.73
+    ],
+    "clipped": false,
+    "linesRange": 2,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 17.43,
+    "lh": 22.79,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 576,
+    "cw": 576
+   },
+   "all": {
+    "text": "第 1 年 · 1 月1 日06:00",
+    "rect": [
+     190.13,
+     5.68,
+     179.65,
+     17.43
+    ],
+    "tbRect": [
+     0.01,
+     0.19,
+     374.98,
+     138.73
+    ],
+    "clipped": false,
+    "linesRange": 2,
+    "byHeight": 1,
+    "lines": 1,
+    "h": 17.43,
+    "lh": 22.79,
+    "display": "block",
+    "flexDir": "row",
+    "nowrap": "nowrap",
+    "tight": false,
+    "sw": 576,
+    "cw": 576
+   }
+  },
+  "toast": {
+   "base": {
+    "display": "flex",
+    "toastDisplay": "block",
+    "checkVis": true,
+    "rect": {
+     "w": 162.3,
+     "h": 41.7,
+     "top": 711.6
+    },
+    "modal": null,
+    "modalCount": 0
+   },
+   "under_ledger": {
+    "display": "none",
+    "toastDisplay": "block",
+    "checkVis": false,
+    "rect": {
+     "w": 0,
+     "h": 0,
+     "top": 0
+    },
+    "modal": "modal",
+    "modalCount": 1
+   },
+   "after_close": {
+    "display": "flex",
+    "toastDisplay": "block",
+    "checkVis": true,
+    "rect": {
+     "w": 223.8,
+     "h": 41.7,
+     "top": 711.6
+    },
+    "modal": null,
+    "modalCount": 0
+   },
+   "under_prefs": {
+    "display": "none",
+    "toastDisplay": "block",
+    "checkVis": false,
+    "rect": {
+     "w": 0,
+     "h": 0,
+     "top": 0
+    },
+    "modal": "modal prefmodal",
+    "modalCount": 1
+   },
+   "under_collection": {
+    "display": "none",
+    "toastDisplay": "block",
+    "checkVis": false,
+    "rect": {
+     "w": 0,
+     "h": 0,
+     "top": 0
+    },
+    "modal": "modal",
+    "modalCount": 1
+   }
+  },
+  "goto": {
+   "before": {
+    "hasBtn": true,
+    "text": "去店铺 ↳",
+    "h": 51.6,
+    "reportVisible": true,
+    "dayReport": true
+   },
+   "after": {
+    "paneExists": true,
+    "paneHidden": false,
+    "modalHidden": false,
+    "reportHidden": true,
+    "title": "店铺 · 门面与手艺",
+    "paneRect": {
+     "w": 1047.7,
+     "h": 21385.8
+    },
+    "dayReport": false
+   }
+  },
+  "ledger": {
+   "verdict": {
+    "d1": true,
+    "d2": true,
+    "d3": true,
+    "e1": true,
+    "e2": true,
+    "formula": {
+     "rev": 20000,
+     "cost": 7680,
+     "gift": 97,
+     "result": 12417,
+     "calc": 12417
+    },
+    "calc": "算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 逐位相符 · 料钱按碗从现金里扣，不在这一行",
+    "total": "合计 ¥22,891（营收 ¥20,000 + 账外五笔 ¥2,891）· 其中分店 ¥3,000 · 含账外收入，不是到手钱",
+    "bareProfit": false
+   },
+   "calc": "算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 逐位相符 · 料钱按碗从现金里扣，不在这一行",
+   "total": "合计 ¥22,891（营收 ¥20,000 + 账外五笔 ¥2,891）· 其中分店 ¥3,000 · 含账外收入，不是到手钱",
+   "lrows": [
+    "本月至今 · 还没结账 实收 ¥0 · 工资已发 ¥0 · 客 0 · 流失 0 堂食 + 分店营收 ¥0 · 打包净 ¥0 · 零售净 ¥0 · 比赛奖金 ¥0 · 事件红包 ¥0 · 顾客回礼 ¥0 月底打烊时才扣房租、分店成本与设备维护 —— 结余（未扣料钱）要等月结算出来才准。",
+    "1 年 1 月B 营收 ¥20,000 / 目标 ¥18,000 · 客 900 · 满意 71 · 结余（未扣料钱）¥12,417 −房租 ¥1,500 · −工资 ¥3,000 · −分店 ¥3,000 · −维护 ¥180 · +回礼 ¥97 算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 逐位相符 · 料钱按碗从现金里扣，不在这一行 零售净 ¥431 · 打包净 ¥813 · 比赛奖金 ¥1,200 · 事件红包 ¥350 · 回礼（含年礼） ¥97 合计 ¥22,891（营收 ¥20,000 + 账外五笔 ¥2,891）· 其中分店 ¥3,000 · 含账外收入，不是到手钱"
+   ],
+   "sample": "月度账本 · 已结算的月份（最多 8 期）\n本月至今 · 还没结账\n实收 ¥0 · 工资已发 ¥0 · 客 0 · 流失 0\n堂食 + 分店营收 ¥0 · 打包净 ¥0 · 零售净 ¥0 · 比赛奖金 ¥0 · 事件红包 ¥0 · 顾客回礼 ¥0\n月底打烊时才扣房租、分店成本与设备维护 —— 结余（未扣料钱）要等月结算出来才准。\n1 年 1 月B\n营收 ¥20,000 / 目标 ¥18,000 · 客 900 · 满意 71 · 结余（未扣料钱）¥12,417\n−房租 ¥1,500 · −工资 ¥3,000 · −分店 ¥3,000 · −维护 ¥180 · +回礼 ¥97\n算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 逐位相符 · 料钱按碗从现金里扣，不在这一行\n零售净 ¥431 · 打包净 ¥813 · 比赛奖金 ¥1,200 · 事件红包 ¥350 · 回礼（含年礼） ¥97\n合计 ¥22,891（营收 ¥20,000 + 账外五笔 ¥2,891）· 其中分店 ¥3,000 · 含账外收入，不是到手钱\n年度成绩\n满 12 个月出一次年度结算。\n门路 · 0 / 2 位\n今天没挂门路。"
+  }
+ },
+ "pageErrors": []
+}
