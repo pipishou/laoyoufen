@@ -1,0 +1,1306 @@
+{
+ "url": "http://localhost:4250/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb62-unread-tail · 实到 batch/mb62-unread-tail/19942706 · 本树 HEAD 19942706"
+  },
+  {
+   "name": "p1236_covered_zero",
+   "ok": true,
+   "detail": "mark='新消息 3' aria='新消息 3 条，点开看' live='新消息 3 条'"
+  },
+  {
+   "name": "p1235_expand_survives",
+   "ok": true,
+   "detail": "expandedText='套餐开了：饮料少收 ¥1，客人觉得划算' afterItems=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了'] afterExpanded=['false', 'true', 'false'] idx=1"
+  },
+  {
+   "name": "p1235_new_item_collapsed",
+   "ok": true,
+   "detail": "afterExpanded[0]=false"
+  },
+  {
+   "name": "p1236_covered_aria_live",
+   "ok": true,
+   "detail": "mark='新消息 3 · 还有 1 条被覆盖' aria='新消息 3 条，还有 1 条被覆盖，点开看' live='新消息 3 条，还有 1 条被覆盖'"
+  },
+  {
+   "name": "p1238_guide_runtime",
+   "ok": true,
+   "detail": "guide computed z-index='72'"
+  },
+  {
+   "name": "p1239_esc_only_view",
+   "ok": true,
+   "detail": "viewVis=False modalOpen=True markVis=True activeIsMark=True"
+  },
+  {
+   "name": "p1239_listener_balance",
+   "ok": true,
+   "detail": "base=0 open=1 afterEsc=0 added=2 removed=2"
+  },
+  {
+   "name": "p1237_375x667_longtext",
+   "ok": true,
+   "detail": "ellipsis=True noClip=True expanded=['true'] ws=['normal'] scrollH=[133] clientH=[133] viewSW=414 viewCW=414 viewSH=228 viewCH=228"
+  },
+  {
+   "name": "p1237_375x667_live_combo",
+   "ok": true,
+   "detail": "afterCombo itemsExpanded=['false', 'true'] ws=['nowrap', 'normal'] items=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']"
+  },
+  {
+   "name": "p1237_768x1024_longtext",
+   "ok": true,
+   "detail": "ellipsis=True noClip=True expanded=['true'] ws=['normal'] scrollH=[86] clientH=[86] viewSW=414 viewCW=414 viewSH=173 viewCH=173"
+  },
+  {
+   "name": "p1237_768x1024_live_combo",
+   "ok": true,
+   "detail": "afterCombo itemsExpanded=['false', 'true'] ws=['nowrap', 'normal'] items=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']"
+  },
+  {
+   "name": "p1237_1440x900_longtext",
+   "ok": true,
+   "detail": "ellipsis=True noClip=True expanded=['true'] ws=['normal'] scrollH=[47] clientH=[47] viewSW=414 viewCW=414 viewSH=119 viewCH=119"
+  },
+  {
+   "name": "p1237_1440x900_live_combo",
+   "ok": true,
+   "detail": "afterCombo itemsExpanded=['false', 'true'] ws=['nowrap', 'normal'] items=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']"
+  },
+  {
+   "name": "p1238_guide_source",
+   "ok": true,
+   "detail": "guide block=True restore block=True hasNumeric=False"
+  },
+  {
+   "name": "p1238_tokens_source",
+   "ok": true,
+   "detail": "hud.css :root --z-guide=72 / --z-guide-restore=41"
+  },
+  {
+   "name": "s_sim_untouched",
+   "ok": true,
+   "detail": "sim 改动 0 个 []"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "p1235_1236": {
+   "s0": {
+    "markVisible": true,
+    "markHidden": false,
+    "markText": "新消息 3",
+    "markAria": "新消息 3 条，点开看",
+    "liveText": "新消息 3 条",
+    "viewVisible": false,
+    "viewHidden": true,
+    "items": [],
+    "itemsExpanded": [],
+    "itemsWhiteSpace": [],
+    "itemsTextOverflow": [],
+    "itemsOverflow": [],
+    "itemsScrollW": [],
+    "itemsClientW": [],
+    "itemsScrollH": [],
+    "itemsClientH": [],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 0,
+    "viewClientW": 0,
+    "viewScrollH": 0,
+    "viewClientH": 0,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "activeInView": false,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 0,
+     "added": 1,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 1440,
+    "vh": 900
+   },
+   "open": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 3",
+    "markAria": "新消息 3 条，点开看",
+    "liveText": "新消息 3 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "itemsExpanded": [
+     "false",
+     "false",
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap",
+     "nowrap",
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis",
+     "ellipsis",
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "hidden",
+     "hidden",
+     "hidden"
+    ],
+    "itemsScrollW": [
+     237,
+     237,
+     237
+    ],
+    "itemsClientW": [
+     237,
+     237,
+     237
+    ],
+    "itemsScrollH": [
+     28,
+     28,
+     28
+    ],
+    "itemsClientH": [
+     28,
+     28,
+     28
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 261,
+    "viewClientW": 261,
+    "viewScrollH": 155,
+    "viewClientH": 155,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 995.396484375,
+     "y": 699.98095703125,
+     "w": 312.8973388671875,
+     "h": 188.3096923828125,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 1440,
+    "vh": 900
+   },
+   "expanded": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 3",
+    "markAria": "新消息 3 条，点开看",
+    "liveText": "新消息 3 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "itemsExpanded": [
+     "true",
+     "false",
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "normal",
+     "nowrap",
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "clip",
+     "ellipsis",
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "visible",
+     "hidden",
+     "hidden"
+    ],
+    "itemsScrollW": [
+     237,
+     237,
+     237
+    ],
+    "itemsClientW": [
+     237,
+     237,
+     237
+    ],
+    "itemsScrollH": [
+     28,
+     28,
+     28
+    ],
+    "itemsClientH": [
+     28,
+     28,
+     28
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 261,
+    "viewClientW": 261,
+    "viewScrollH": 155,
+    "viewClientH": 155,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 995.396484375,
+     "y": 699.98095703125,
+     "w": 312.8973388671875,
+     "h": 188.3096923828125,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 1440,
+    "vh": 900
+   },
+   "after": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 3 · 还有 1 条被覆盖",
+    "markAria": "新消息 3 条，还有 1 条被覆盖，点开看",
+    "liveText": "新消息 3 条，还有 1 条被覆盖",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "itemsExpanded": [
+     "false",
+     "true",
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap",
+     "normal",
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis",
+     "clip",
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "hidden",
+     "visible",
+     "hidden"
+    ],
+    "itemsScrollW": [
+     241,
+     241,
+     241
+    ],
+    "itemsClientW": [
+     241,
+     241,
+     241
+    ],
+    "itemsScrollH": [
+     28,
+     28,
+     28
+    ],
+    "itemsClientH": [
+     28,
+     28,
+     28
+    ],
+    "coveredHidden": false,
+    "coveredText": "还有 1 条被覆盖（只保留最近 3 条）",
+    "viewScrollW": 265,
+    "viewClientW": 265,
+    "viewScrollH": 180,
+    "viewClientH": 180,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 990.7089233398438,
+     "y": 670.8116455078125,
+     "w": 317.58489990234375,
+     "h": 217.47900390625,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "activeInView": false,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 1440,
+    "vh": 900
+   },
+   "afterEsc": {
+    "markVisible": true,
+    "markHidden": false,
+    "markText": "新消息 3 · 还有 1 条被覆盖",
+    "markAria": "新消息 3 条，还有 1 条被覆盖，点开看",
+    "liveText": "新消息 3 条，还有 1 条被覆盖",
+    "viewVisible": false,
+    "viewHidden": true,
+    "items": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "itemsExpanded": [
+     "false",
+     "true",
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap",
+     "normal",
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis",
+     "clip",
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "hidden",
+     "visible",
+     "hidden"
+    ],
+    "itemsScrollW": [
+     0,
+     0,
+     0
+    ],
+    "itemsClientW": [
+     0,
+     0,
+     0
+    ],
+    "itemsScrollH": [
+     0,
+     0,
+     0
+    ],
+    "itemsClientH": [
+     0,
+     0,
+     0
+    ],
+    "coveredHidden": false,
+    "coveredText": "还有 1 条被覆盖（只保留最近 3 条）",
+    "viewScrollW": 0,
+    "viewClientW": 0,
+    "viewScrollH": 0,
+    "viewClientH": 0,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "activeInView": false,
+    "activeIsMark": true,
+    "modalOpen": true,
+    "toasts": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "kb": {
+     "live": 0,
+     "added": 2,
+     "removed": 2
+    },
+    "guideZ": "72",
+    "vw": 1440,
+    "vh": 900
+   }
+  },
+  "vp375x667": {
+   "before": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "itemsExpanded": [
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "hidden"
+    ],
+    "itemsScrollW": [
+     376
+    ],
+    "itemsClientW": [
+     376
+    ],
+    "itemsScrollH": [
+     39
+    ],
+    "itemsClientH": [
+     39
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 400,
+    "viewClientW": 400,
+    "viewScrollH": 135,
+    "viewClientH": 135,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 104.00924682617188,
+     "y": 568.6737670898438,
+     "w": 264.46875,
+     "h": 91.62823486328125,
+     "r": 368.4779968261719,
+     "b": 660.302001953125
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 375,
+    "vh": 667
+   },
+   "col": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社。"
+    ],
+    "itemsExpanded": [
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "hidden"
+    ],
+    "itemsScrollW": [
+     1183
+    ],
+    "itemsClientW": [
+     390
+    ],
+    "itemsScrollH": [
+     39
+    ],
+    "itemsClientH": [
+     39
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 414,
+    "viewClientW": 414,
+    "viewScrollH": 135,
+    "viewClientH": 135,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 95.05799865722656,
+     "y": 568.6737670898438,
+     "w": 273.41998291015625,
+     "h": 91.62823486328125,
+     "r": 368.4779815673828,
+     "b": 660.302001953125
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 375,
+    "vh": 667
+   },
+   "expanded": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社。"
+    ],
+    "itemsExpanded": [
+     "true"
+    ],
+    "itemsWhiteSpace": [
+     "normal"
+    ],
+    "itemsTextOverflow": [
+     "clip"
+    ],
+    "itemsOverflow": [
+     "visible"
+    ],
+    "itemsScrollW": [
+     390
+    ],
+    "itemsClientW": [
+     390
+    ],
+    "itemsScrollH": [
+     133
+    ],
+    "itemsClientH": [
+     133
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 414,
+    "viewClientW": 414,
+    "viewScrollH": 228,
+    "viewClientH": 228,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 95.05799865722656,
+     "y": 507.7950744628906,
+     "w": 273.41998291015625,
+     "h": 152.50692749023438,
+     "r": 368.4779815673828,
+     "b": 660.302001953125
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 375,
+    "vh": 667
+   },
+   "combo": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "liveText": "新消息 2 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "itemsExpanded": [
+     "false",
+     "true"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap",
+     "normal"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis",
+     "clip"
+    ],
+    "itemsOverflow": [
+     "hidden",
+     "visible"
+    ],
+    "itemsScrollW": [
+     376,
+     376
+    ],
+    "itemsClientW": [
+     376,
+     376
+    ],
+    "itemsScrollH": [
+     39,
+     39
+    ],
+    "itemsClientH": [
+     39,
+     39
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 400,
+    "viewClientW": 400,
+    "viewScrollH": 174,
+    "viewClientH": 174,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 104.00924682617188,
+     "y": 543.1728515625,
+     "w": 264.46875,
+     "h": 117.129150390625,
+     "r": 368.4779968261719,
+     "b": 660.302001953125
+    },
+    "activeInView": false,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 375,
+    "vh": 667
+   }
+  },
+  "vp768x1024": {
+   "before": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "itemsExpanded": [
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "hidden"
+    ],
+    "itemsScrollW": [
+     315
+    ],
+    "itemsClientW": [
+     315
+    ],
+    "itemsScrollH": [
+     34
+    ],
+    "itemsClientH": [
+     34
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 339,
+    "viewClientW": 339,
+    "viewScrollH": 121,
+    "viewClientH": 121,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 501.8671875,
+     "y": 697.4375,
+     "w": 258.6328125,
+     "h": 95.0625,
+     "r": 760.5,
+     "b": 792.5
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 768,
+    "vh": 1024
+   },
+   "col": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社。"
+    ],
+    "itemsExpanded": [
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "hidden"
+    ],
+    "itemsScrollW": [
+     989
+    ],
+    "itemsClientW": [
+     390
+    ],
+    "itemsScrollH": [
+     34
+    ],
+    "itemsClientH": [
+     34
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 414,
+    "viewClientW": 414,
+    "viewScrollH": 121,
+    "viewClientH": 121,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 445.5,
+     "y": 697.4375,
+     "w": 315,
+     "h": 95.0625,
+     "r": 760.5,
+     "b": 792.5
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 768,
+    "vh": 1024
+   },
+   "expanded": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社。"
+    ],
+    "itemsExpanded": [
+     "true"
+    ],
+    "itemsWhiteSpace": [
+     "normal"
+    ],
+    "itemsTextOverflow": [
+     "clip"
+    ],
+    "itemsOverflow": [
+     "visible"
+    ],
+    "itemsScrollW": [
+     390
+    ],
+    "itemsClientW": [
+     390
+    ],
+    "itemsScrollH": [
+     86
+    ],
+    "itemsClientH": [
+     86
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 414,
+    "viewClientW": 414,
+    "viewScrollH": 173,
+    "viewClientH": 173,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 445.5,
+     "y": 658.296875,
+     "w": 315,
+     "h": 134.203125,
+     "r": 760.5,
+     "b": 792.5
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 768,
+    "vh": 1024
+   },
+   "combo": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "liveText": "新消息 2 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "itemsExpanded": [
+     "false",
+     "true"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap",
+     "normal"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis",
+     "clip"
+    ],
+    "itemsOverflow": [
+     "hidden",
+     "visible"
+    ],
+    "itemsScrollW": [
+     315,
+     315
+    ],
+    "itemsClientW": [
+     315,
+     315
+    ],
+    "itemsScrollH": [
+     34,
+     34
+    ],
+    "itemsClientH": [
+     34,
+     34
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 339,
+    "viewClientW": 339,
+    "viewScrollH": 155,
+    "viewClientH": 155,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 501.8671875,
+     "y": 671.8671875,
+     "w": 258.6328125,
+     "h": 120.6328125,
+     "r": 760.5,
+     "b": 792.5
+    },
+    "activeInView": false,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 768,
+    "vh": 1024
+   }
+  },
+  "vp1440x900": {
+   "before": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "itemsExpanded": [
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "hidden"
+    ],
+    "itemsScrollW": [
+     237
+    ],
+    "itemsClientW": [
+     237
+    ],
+    "itemsScrollH": [
+     28
+    ],
+    "itemsClientH": [
+     28
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 261,
+    "viewClientW": 261,
+    "viewScrollH": 100,
+    "viewClientH": 100,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 995.396484375,
+     "y": 764.5819091796875,
+     "w": 312.8973388671875,
+     "h": 123.708740234375,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 1440,
+    "vh": 900
+   },
+   "col": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社。"
+    ],
+    "itemsExpanded": [
+     "false"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis"
+    ],
+    "itemsOverflow": [
+     "hidden"
+    ],
+    "itemsScrollW": [
+     743
+    ],
+    "itemsClientW": [
+     390
+    ],
+    "itemsScrollH": [
+     28
+    ],
+    "itemsClientH": [
+     28
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 414,
+    "viewClientW": 414,
+    "viewScrollH": 100,
+    "viewClientH": 100,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 816.0958251953125,
+     "y": 764.5819091796875,
+     "w": 492.197998046875,
+     "h": 123.708740234375,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 1440,
+    "vh": 900
+   },
+   "expanded": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社。"
+    ],
+    "itemsExpanded": [
+     "true"
+    ],
+    "itemsWhiteSpace": [
+     "normal"
+    ],
+    "itemsTextOverflow": [
+     "clip"
+    ],
+    "itemsOverflow": [
+     "visible"
+    ],
+    "itemsScrollW": [
+     390
+    ],
+    "itemsClientW": [
+     390
+    ],
+    "itemsScrollH": [
+     47
+    ],
+    "itemsClientH": [
+     47
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 414,
+    "viewClientW": 414,
+    "viewScrollH": 119,
+    "viewClientH": 119,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 816.0958251953125,
+     "y": 741.6566162109375,
+     "w": 492.197998046875,
+     "h": 146.634033203125,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 1440,
+    "vh": 900
+   },
+   "combo": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 2",
+    "markAria": "新消息 2 条，点开看",
+    "liveText": "新消息 2 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "items": [
+     "套餐关了",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "itemsExpanded": [
+     "false",
+     "true"
+    ],
+    "itemsWhiteSpace": [
+     "nowrap",
+     "normal"
+    ],
+    "itemsTextOverflow": [
+     "ellipsis",
+     "clip"
+    ],
+    "itemsOverflow": [
+     "hidden",
+     "visible"
+    ],
+    "itemsScrollW": [
+     237,
+     237
+    ],
+    "itemsClientW": [
+     237,
+     237
+    ],
+    "itemsScrollH": [
+     28,
+     28
+    ],
+    "itemsClientH": [
+     28,
+     28
+    ],
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 261,
+    "viewClientW": 261,
+    "viewScrollH": 127,
+    "viewClientH": 127,
+    "viewOverflowY": "auto",
+    "viewRect": {
+     "x": 995.396484375,
+     "y": 732.2813720703125,
+     "w": 312.8973388671875,
+     "h": 156.00927734375,
+     "r": 1308.2938232421875,
+     "b": 888.2906494140625
+    },
+    "activeInView": false,
+    "activeIsMark": false,
+    "modalOpen": true,
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算",
+     "套餐关了"
+    ],
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "guideZ": "72",
+    "vw": 1440,
+    "vh": 900
+   }
+  }
+ },
+ "pageErrors": []
+}
