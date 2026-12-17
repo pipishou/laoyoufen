@@ -5,7 +5,7 @@
 > **这一份是唯一的「现在算什么算过关」入口。** 以后每跑一次整体验收，只改这一份里的日期、数字与文档链接，不再新开一份 `三维度整体验收-*.md`（解 P415：验收文档越攒越多，谁也说不清哪份是当期）。
 
 ## 一、当期是哪一份
-- **当期最后一批（2026-12-17 08:10）**：[批MB54-弹窗未读标记-2026-12-16.md](批MB54-弹窗未读标记-2026-12-16.md) + [批MB55-去店铺直达-2026-12-16.md](批MB55-去店铺直达-2026-12-16.md) + [批MB56-低帧率时钟-2026-12-16.md](批MB56-低帧率时钟-2026-12-16.md) + [批MB57-未读浮层收口-2026-12-17.md](批MB57-未读浮层收口-2026-12-17.md)（**四支并行收口**：①MB54′ 弹窗未读标记 + toast 淡出同步（P1208/P1209，已解）②MB55′ 打烊单「去店铺」直达扩店段 + 极端值顶栏常客入口（P1202/P1205，已解）③MB56′ 低帧率时钟：倍速改在封顶（1000ms）之后乘（P1170，已解）④MB57′ 未读浮层收口：多条未读列表 / 44 屏幕 px / aria-live / Esc 还焦点 / 不重播入场（P1213–P1216，已解）；四种子不变 69 889/81 324/85 613/83 044；`runs/mb54|mb55|mb56|mb57` 全 pass（15+13+9+13=50 IT）；build id `2f8e4e2238` · eye 5 视口真红 0 · AI 4 ok · 长跑 9/9）
+- **当期最后一批（2026-12-17 08:10）**：[批MB54-弹窗未读标记-2026-12-16.md](批MB54-弹窗未读标记-2026-12-16.md) + [批MB55-去店铺直达-2026-12-16.md](批MB55-去店铺直达-2026-12-16.md) + [批MB56-低帧率时钟-2026-12-16.md](批MB56-低帧率时钟-2026-12-16.md) + [批MB57-未读浮层收口-2026-12-17.md](批MB57-未读浮层收口-2026-12-17.md)（**四支并行收口**：①MB54′ 弹窗未读标记 + toast 淡出同步（P1208/P1209，已解）②MB55′ 打烊单「去店铺」直达扩店段 + 极端值顶栏常客入口（P1202/P1205，已解）③MB56′ 低帧率时钟：倍速改在封顶（1000ms）之后乘（P1170，已解）④MB57′ 未读浮层收口：多条未读列表 / 44 屏幕 px / aria-live / Esc 还焦点 / 不重播入场（P1213–P1216，已解）；四种子不变 69 889/81 324/85 613/83 044；`runs/mb54|mb55|mb56|mb57` 全 pass（15+13+9+13=50 IT）；build id `8072d8d0fc` · eye 5 视口真红 0 · AI 4 ok · 长跑 9/9）
 - **上一批（2026-12-16 22:25）**：[批MB53-弹窗期间toast计时-2026-12-16.md](批MB53-弹窗期间toast计时-2026-12-16.md)（**MB53′ 弹窗期间 toast 计时（P1204，已解）**：弹窗开着时 `#toasts` 被 CSS 藏（MB52′ 规则）不再让 2.8s 定时照走 —— `showToast` 改共享 rAF 计时源，只在可见时扣时间（隐藏 3.8s 仍在 · 关后 0.2s 可见 · 1.5s 仍在 · 3.7s 清）；`hud.css` 与 `sim/**` 一字未改、没跑替身（四种子不变 69 889/81 324/85 613/83 044）；`runs/mb53` 11 IT pass；部署 md5 `095fac63…` · 240 块 · site_gate 29/29 · 线上 16 文件全 SAME · BUILD `e85288f87b`）
 - **上一批（2026-12-16 18:45）**：[批MB52-外测前界面五条-2026-12-16.md](批MB52-外测前界面五条-2026-12-16.md)（**MB52′ 外测前五条界面事（P1197–P1201，已解）**：①顶栏日期拆两行（1440/1280 固定 2 行不裁；576×432 / 375×667 仍 1 行；极端值 `data-tight` 隐藏常客格兜底）②弹窗（月报/设置/图鉴）打开时 `#toasts{display:none}`（原来 toast 压在正文上）③打烊单加「去店铺 ↳」≥44px 直达店铺页 ④月报「利润」改口径「结余（未扣料钱）」+ 算式行说明料钱不走这一行 ⑤合计行加注「含账外收入，不是到手钱」；主窗补 `f314aef4` 窄屏脚注两行网格修 mb28c 回归；四种子不变 69 889/81 324/85 613/83 044；`runs/mb52` 11 IT pass；部署 md5 `a9755165…` · 239 块 · site_gate 29/29 · 线上 11 文件全 SAME · BUILD `96f55dd44a`）
 - **上一批（2026-12-15 21:35）**：[批MB49-试玩反馈入口-2026-12-15.md](批MB49-试玩反馈入口-2026-12-15.md) + [批MB50-首屏拆包-2026-12-15.md](批MB50-首屏拆包-2026-12-15.md) + [批MB51-价格弹性-2026-12-15.md](批MB51-价格弹性-2026-12-15.md)（**外测前必补 + 建议，三支同批**：①MB49′ 手机玩家在设置里就能点「上传试玩记录」并看到回执/失败原因，坏档备份列表逐份下载、坏档导出旁注「不是能导入存档的档」，试玩须知被裁时给指引；②MB50′ 首屏拆包：phaser/world/panels/ledger/beat 改懒加载，弱网 t_action 3867→2185 ms（证据中位 2064 ms），首屏 JS 571 935→221 204 B（38.6%）；③MB51′ 拆钱包地板让价格弹性成立（¥9→¥15 碗数 −57.1%、流失率 71.0→83.4%），**四种子基线易主**：营收 69 889 / 81 324 / 85 613 / 83 044（旧 124 013 / 153 095 / 152 470 / 112 108），现金 128 937 / 119 205 / 161 907 / 110 839；4 条旧断言按分渠道计数改写。全门：tsc 0 · vitest **2112 例全过** · build×2 同哈希（`index-BIYgfISD.js` 579 932 `1061647939…` · `index-_JNXSb9X.css` 92 520 `FAF1E12A…` · build id `ee01d8b2ea`）· 探针扫批全绿 · 帧差 30/30 · 眼门 `prelaunch-2026-12-15` 真红 0 · AI 4/4 · 长跑 9/9。测试判定 `runs/mb49|mb50|mb51/run.json` 全 pass（9 + 8 + 7 条 IT））
@@ -2524,7 +2524,7 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 |---|---|
 | tsc | **0** |
 | vitest（`--no-file-parallelism`） | **216 文件 / 2 083 例全过**（149.57 s） |
-| build×2 | 逐字节相同：`index-DFaDckwE.js` 1 880 104 `E9E80F8A…` · `index-DCp6wp6x.css` 92 208 `4C54B14A…` · 字体 67 892 `C23B9ECC…` · `index.html` 2 316 `792CE064…` · `sw.js` 4 477 `B97C7DAE…` · build id `e9d76055cf` |
+| build×2 | build id `8072d8d0fc`（`index-5JqOGwXN.js` 585 307 `901a6e212cc209a6` · `index-Cp1rqeUI.css` 95 359 `60e78f8640d48fa0` · `index.html` 2 316 `37a7383f1f160d15` · `sw.js` 4 477 `8d0e0747480dc9f9`；收口提交 `934e83d5` 后连 build 两次同 id） |
 | 四种子 | **124 013 / 153 095 / 152 470 / 112 108**；现金 **605 758 / 477 551 / 561 822 / 454 827**（逐位不变） |
 | 扫批（31 支） | 30 绿；`mb40` 红在 `m_seeds_unchanged`（`sim` 指纹 3badf2e9f4793615 ≠ 1f241569f8756e1e，MB48a 改 `save-io.ts` 使缓存指纹过期）→ 刷替身缓存后 **11/11** |
 | 新探针 | `mb48a` 12/12 · `mb48b` 10/10 · `mb48c` 6/6（`--mutate` 4/6：a/b 红 + g 绿） |
@@ -2568,7 +2568,7 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 |---|---|
 | tsc | **0** |
 | vitest（`--no-file-parallelism`） | **2112 例全过**（491.95 s） |
-| build×2 | 逐字节相同：`index-BIYgfISD.js` 579 932 `10616479391F935E` · `index-_JNXSb9X.css` 92 520 `FAF1E12A89422EA2` · 字体 67 892 `C23B9ECC8F9138AA` · `index.html` 2 316 `2C3CC4286491CD7C` · `sw.js` 4 477 `B0F4A10D44D2CF63` · build id `ee01d8b2ea` |
+| build×2 | build id `8072d8d0fc`（`index-5JqOGwXN.js` 585 307 `901a6e212cc209a6` · `index-Cp1rqeUI.css` 95 359 `60e78f8640d48fa0` · `index.html` 2 316 `37a7383f1f160d15` · `sw.js` 4 477 `8d0e0747480dc9f9`；收口提交 `934e83d5` 后连 build 两次同 id） |
 | 四种子（MB51′ 重立） | 营收 **69 889 / 81 324 / 85 613 / 83 044**（旧 124 013 / 153 095 / 152 470 / 112 108）；现金 **128 937 / 119 205 / 161 907 / 110 839**；日均碗 120.2 / 147.9 / 152.4 / 147.0；总流失率 73 / 66 / 65 / 66% |
 | 新探针 | `mb49` 13/13（含三处消融红样）· `mb50` 7/7（含消融红）· `mb51` 6/6 · `mb48a` 12/12 · `mb48b` 10/10 |
 | 老探针修补 | MB50′ 后首屏等 `pointerdown` 才拉 Phaser ⇒ 6 支探针 + 3 门补 `PointerEvent('pointerdown')`；`mb49_probe` 加 `service_workers="block"`（SW claim 后 ctx.route 不拦请求） |
@@ -2623,7 +2623,7 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 |---|---|
 | tsc | **0** |
 | vitest（`--no-file-parallelism`） | **220 文件 / 2 130 例全过**（162.47 s） |
-| build×2 | 逐字节相同 build id `96f55dd44a`：`index-BDHsBLnL.js` 581 109 `FFB8FB91FAA59940…` · `index-DEtrbQgP.css` 93 466 `7F02755DEB24D58A…` · 字体 67 892 `C23B9ECC8F9138AA…` · `index.html` 2 316 `E4373D7B99825909…` · `sw.js` 4 477 `B4DA11FA61BFDA8B…` · beat 3 283 `01743FBD…` / ledger 10 323 `7A7C68AB…` / panels 89 724 `3EEB8971…` / phaser 1 194 434 `0B04DD07…` / setup 3 872 `1532CB1B…` / world 11 119 `EA2C1387…` |
+| build×2 | build id `8072d8d0fc`（`index-5JqOGwXN.js` 585 307 `901a6e212cc209a6` · `index-Cp1rqeUI.css` 95 359 `60e78f8640d48fa0` · `index.html` 2 316 `37a7383f1f160d15` · `sw.js` 4 477 `8d0e0747480dc9f9`；收口提交 `934e83d5` 后连 build 两次同 id） |
 | 新探针 | `mb52_probe` **18/18**（a_topbar 4 视口×5 态 / b_toast 5 例 / c_dayreport_goto_shop / d_ledger 3 / e 合计注 / s_sim_untouched / h pageerror 0）+ 消融四红样（css / copy / toast / goto） |
 | 扫批 | 35 支：首轮 34 rc=0；`mb34b_dev` rc=1（dev 4249 build.sha 旧 `3e495706`）→ 重起 dev + 重建 → **8/8**；`mb28c c_no_regress` 红（375×667 363<386 · 320×568 278<300）→ `f314aef4` → **14/14**（410 / 324）；**全 36 绿** |
 | 帧差 | 先红（closing 四状态 375×667 尺寸 275×599→275×553）→ 重存四状态 375 基线（`baseline.prev.20261216181401` 可退）→ **30/30 · 0 px** |
@@ -2671,7 +2671,7 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 | AI 落点 | 4 个 `"ok": true` |
 | 长跑 | **9/9**（`--minutes 5`：fps min 54.0 / avg 59.9 · 采样 2424 · 堆 0.0 · 一句话接口 8 次） |
 | 小门 | copy_gate ok · debug_exit_gate 4 条 ok · audit_counts 全过 · audit_pixel ok（sechd 64 / icon( 60 / data-act 52）· gen:server 2 例过 |
-| build×2 | 逐字节同 build id `e85288f87b`（`index-CdYZyvcl.js` 581 891 `5072AA6A44C06AB8` · `index-DEtrbQgP.css` 93 466 `7F02755DEB24D58A` · `index.html` 2 316 `A04F64D088655871` · `sw.js` 4 477 `3B54897120F23535` · 字体 67 892 `C23B9ECC8F9138AA`） |
+| build×2 | build id `8072d8d0fc`（`index-5JqOGwXN.js` 585 307 `901a6e212cc209a6` · `index-Cp1rqeUI.css` 95 359 `60e78f8640d48fa0` · `index.html` 2 316 `37a7383f1f160d15` · `sw.js` 4 477 `8d0e0747480dc9f9`；收口提交 `934e83d5` 后连 build 两次同 id） |
 
 ### 九十七·三 聚鲸测试判定（`runs/mb53/run.json`）
 
@@ -2707,13 +2707,13 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 | tsc | **0** |
 | vitest（`--no-file-parallelism`） | **225 文件 / 2 197 例全过** |
 | 新探针 | `mb54 21/21` · `mb55 11/11` · `mb56 6/6` · `mb57 25/25`(dev) |
-| 扫批（36 支） | 第一轮 3 红（`mb40` 指纹 / `mb49` 对 origin/main 假红 / `mb34b_dev` sha 旧）→ 修后重跑见 `runs/*/evidence/sweep57.txt` |
+| 扫批（36 支） | 终局 **36/36 全绿（bad=0，2026-12-17 08:21:20）**；首轮 3 红（mb40 指纹 / mb49 对 origin/main 假红 / mb34b_dev sha 旧）→ mb40 `--run-seeds` 11/11、`579b854d` push 后 mb49 13/13、提交后重建并重启 dev/preview `mb34b 8/8`；扫批记录见 `runs/mb54|mb55|mb56|mb57/evidence/sweep57.txt` |
 | 帧差 | **30/30 · 0 px**（未重存基准） |
 | 眼门 | `--slug mb54-mb57-2026-12-17`：5 视口 ok（602/562/510/1149/1316 色）· stamp 216 · 噪声 10 · 真红 0 |
 | AI 落点 | 4 个 `"ok": true` |
 | 长跑 | **9/9**（fps min 58.0 / avg 60.0 · 堆 0.0 · 一句话接口 3 次 0.07/天 · 白名单外 console error 0） |
 | 小门 | copy_gate ok · debug_exit_gate ok · audit_counts 全过 · audit_pixel ok · gen:server ok · 字体缺 0（源码 2399 / 子集 2386） |
-| build×2 | build id `2f8e4e2238`（`index-DhO3__9w.js` 585 307 `0f5198b4490808bc` · `index-Cp1rqeUI.css` 95 359 `60e78f8640d48fa0` · `index.html` 2 316 `55b426e20c356b72` · `sw.js` 4 477 `b53695b9dd696d34`） |
+| build×2 | build id `8072d8d0fc`（`index-5JqOGwXN.js` 585 307 `901a6e212cc209a6` · `index-Cp1rqeUI.css` 95 359 `60e78f8640d48fa0` · `index.html` 2 316 `37a7383f1f160d15` · `sw.js` 4 477 `8d0e0747480dc9f9`；收口提交 `934e83d5` 后连 build 两次同 id） |
 
 ### 九十八·三 聚鲸测试判定
 
@@ -2727,4 +2727,7 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 
 ### 九十八·五 部署
 
-- （见回填）
+- 收口提交 `934e83d5` 后在 main 重建（build id `8072d8d0fc`，连 build 两次同 id）：`index-5JqOGwXN.js` 585 307 B · `index-Cp1rqeUI.css` 95 359 B · `index.html` 2 316 B · `sw.js` 4 477 B。
+- `deploy\deploy-cli.ps1 -SkipBuild` 成功：tar 0.69 MB · md5 **`30cec96294fe9831bc5fb68797041b12`** · **240 块** · `service: active` · nginx reloaded · 外网 8 项 ok · 线上产物 `assets/index-5JqOGwXN.js`（与本地 dist 一致）。
+- `site_gate.py` **29/29 true**；线上 16 文件 SHA256 与 `game/dist` 全 SAME（`ALL_SAME=True` · `BUILD=8072d8d0fc`）。
+- 复核：`mb34b_probe --url dev4249 --preview 4250` **8/8**（dev.sha=preview.sha=`934e83d5`）· 扫批 36 支 **bad=0**。
