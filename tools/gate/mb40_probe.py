@@ -15,10 +15,13 @@
   j_no_pageerror       控制台 0 条 pageerror
   k_discriminative     判别力自证：把 `data-month-calc` 改名 ⇒ g 必须红；还原 ⇒ 绿
   m_seeds_unchanged    四种子逐位不变（69 889 / 81 324 / 85 613 / 83 044）
+                       · 缓存过期（sim 指纹变了）时红样带「缓存来自 commit … 请跑 --run-seeds」提示；
+                         `--auto-reseed` 可让探针自动重跑（默认关）
 
 用法：
     python -X utf8 tools/gate/mb40_probe.py --url http://localhost:4247/
     python -X utf8 tools/gate/mb40_probe.py --url http://localhost:4247/ --run-seeds   # 现跑替身
+    python -X utf8 tools/gate/mb40_probe.py --url http://localhost:4247/ --auto-reseed    # 过期自动重跑
     python -X utf8 tools/gate/mb40_probe.py --only f_cost_rows_on_screen
 
 三条本批当场写下的防假绿（前两条来自 MB38′ 踩过的坑）：
@@ -71,6 +74,7 @@ BASE_COMMIT = "a68c8e48"
 SEEDS_BASELINE = [69_889, 81_324, 85_613, 83_044]  # 批 MB51'（P1150 拆钱包地板）重立；基线权威值见 ACCEPTANCE 当期
 SEED_LINE = re.compile(r"\[替身 (\d)\].*月均营收 ¥([\d,]+)")
 SRC_LINE = re.compile(r"#\s*src-sha256 ([0-9a-f]{16})")
+COMMIT_LINE = re.compile(r"#\s*commit ([0-9a-f]{7,40})")
 
 # 只读指纹：这几个 sim 文件一个字节都不许动（动了就是改经济）
 # 批 MB45′ 收口：清单改成 `probe_scope.sim_files()`（glob 全部 `game/src/sim/**/*.ts`）。
@@ -153,17 +157,22 @@ def static_checks():
 
 
 def sim_untouched():
-    """本批有没有越界动 sim —— **只在本批工作分支上判**（main 上必然含本批改动，见 probe_scope）。"""
-    judge, why = _S.sim_scope()
-    if not judge:
-        ok("d_sim_untouched", True, "SKIP：" + why)
+    """自基线（env LAOYOU_SIM_BASELINE → 本地 main → origin/main）以来 sim 有没有被越界动过。
+
+    批 MB61′（同 P1233）：不再拿本批当初的 BASE_COMMIT 比 —— 合并后 main 往前走，
+    那个提交已经老得必然对不上，在任何工作分支上都会假红；改按基线 ref 判。
+    """
+    base, base_src = _S.sim_baseline_ref()
+    if base is None:
+        ok("d_sim_untouched", True, "SKIP：" + base_src)
         return
-    p = subprocess.run(["git", "diff", "--name-only", BASE_COMMIT, "--", "game/src/sim"],
-                       cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    p = subprocess.run(["git", "diff", "--name-only", base, "--", "game/src/sim"],
+                       cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace")
     changed = [ln.strip() for ln in (p.stdout or "").splitlines() if ln.strip()]
     ok("d_sim_untouched", not changed,
-       "对 %s 比 game/src/sim/：改了 %d 个%s" % (BASE_COMMIT, len(changed),
-                                                "" if not changed else "：" + ", ".join(changed)))
+       "对 %s（基线来源：%s）比 game/src/sim/：改了 %d 个%s" % (
+           base, base_src, len(changed), "" if not changed else "：" + ", ".join(changed)))
 
 
 # ───────────────────────── 四种子 ─────────────────────────
@@ -172,7 +181,7 @@ def sim_untouched():
 def standin_numbers():
     if not os.path.exists(SEED_CACHE):
         return None, "缺缓存 %s（跑一次 --run-seeds）" % os.path.relpath(SEED_CACHE, ROOT)
-    nums, digest = [], ""
+    nums, digest, commit = [], "", ""
     with io.open(SEED_CACHE, encoding="utf-8") as f:
         for line in f:
             mm = SEED_LINE.search(line)
@@ -181,7 +190,10 @@ def standin_numbers():
             dd = SRC_LINE.search(line)
             if dd:
                 digest = dd.group(1)
-    return (nums, digest), ""
+            cc = COMMIT_LINE.search(line)
+            if cc:
+                commit = cc.group(1)
+    return (nums, digest, commit), ""
 
 
 def run_standin():
@@ -196,25 +208,48 @@ def run_standin():
     with io.open(SEED_CACHE, "w", encoding="utf-8", newline="\n") as f:
         f.write("# 批 MB40′ 替身读数（36 个月 × 4 种子）\n")
         f.write("# 基线 69889/81324/85613/83044；本批不动经济 ⇒ 必须逐位相同\n")
+        try:
+            hd = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                                capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        except Exception:  # noqa: BLE001
+            hd = ""
+        f.write("# commit %s\n" % (hd or "?"))
         f.write("# src-sha256 %s\n" % src_digest())
         for ln in keep:
             f.write(ln.strip() + "\n")
     return keep
 
 
-def seeds_check(run_now):
+def seeds_check(run_now, auto_reseed=False):
+    if not run_now:
+        parsed0, _err0 = standin_numbers()
+        if parsed0 and parsed0[1] and parsed0[1] != src_digest() and auto_reseed:
+            print("[mb40] 缓存指纹过期（%s ≠ %s）→ --auto-reseed 自动重跑替身"
+                  % (parsed0[1], src_digest()), flush=True)
+            run_now = True
     if run_now:
         keep = run_standin()
         print("替身跑了 %d 行读数" % len(keep), flush=True)
     parsed, err = standin_numbers()
-    nums, digest = parsed if parsed else ([], "")
+    nums, digest, cache_commit = parsed if parsed else ([], "", "")
     if not nums:
         ok("m_seeds_unchanged", False, err or "缓存里没解析到四个数")
         return
-    fresh = digest == src_digest()
+    now_digest = src_digest()
+    fresh = digest == now_digest
+    stale_note = ""
+    if not fresh:
+        try:
+            now_commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                                        capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        except Exception:  # noqa: BLE001
+            now_commit = "?"
+        stale_note = ("缓存过期：缓存来自 commit %s（sim 指纹 %s），现在 commit %s / sim 指纹 %s "
+                      "—— 请跑 `--run-seeds` 重跑（约 250s），或加 `--auto-reseed` 让探针自动重跑"
+                      % (cache_commit or "未记", digest or "未记", now_commit or "?", now_digest))
     ok("m_seeds_unchanged", nums == SEEDS_BASELINE and fresh,
        "四种子 %s vs 基线 %s%s" % (nums, SEEDS_BASELINE,
-                                  "" if fresh else "；缓存 sim 指纹 %s ≠ 现在 %s" % (digest, src_digest())))
+                                  "" if fresh else "；" + stale_note))
 
 
 # ───────────────────────── 浏览器 ─────────────────────────
@@ -456,13 +491,15 @@ def main():
     ap.add_argument("--url", default="http://localhost:4247/")
     ap.add_argument("--only", default="")
     ap.add_argument("--run-seeds", action="store_true")
+    ap.add_argument("--auto-reseed", action="store_true",
+                    help="缓存 sim 指纹过期时自动重跑替身（默认关：只打印过期提示）")
     ap.add_argument("--mutate", action="store_true", help="只跑判别力自证")
     args = ap.parse_args()
 
     if not args.mutate:
         static_checks()
         sim_untouched()
-        seeds_check(args.run_seeds)
+        seeds_check(args.run_seeds, args.auto_reseed)
 
     with sync_playwright() as p:
         if args.mutate:

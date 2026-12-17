@@ -17,7 +17,7 @@
   k_paused_left_small        先等 2.3s（left≈0.5s）再开弹窗藏 3.8s → 关后 0.2s 还在且 opacity>0.2
   l_source_sync              源码：.toast 不含 toastout / forwards；hud.ts 每帧写 toastFadeOpacity
   z_tree_assert              建树断言（probe_tree：env > cwd git > SKIP）
-  s_sim_untouched            git diff main -- game/src/sim 除 MB56′ 的 clock.ts 外为空
+  s_sim_untouched            git diff main -- game/src/sim 里不在 tools/gate/allow-sim.json 登记表内的为空
   h_no_pageerror             pageerror 0 条
   --mutate unread | fade     消融自证（只在 dev 跑）：
                               unread → 标记永远不出现 ⇒ b 必红；
@@ -53,6 +53,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 import dev_guard  # noqa: E402
 import probe_watchdog  # noqa: E402
 import probe_tree  # noqa: E402
+import probe_scope as _S  # noqa: E402
 
 URL = os.environ.get("PW_URL", "http://localhost:4250/")
 HUD_TS = GAME / "src" / "ui" / "hud.ts"
@@ -687,8 +688,10 @@ def main():
 
     run_source_sync()
     sim_changed = _changed(["game/src/sim"])
-    other_sim = [x for x in sim_changed if x != "game/src/sim/clock.ts"]
-    check("s_sim_untouched", len(other_sim) == 0, "sim 改动 %d 个 %s（MB56′ 只允许 clock.ts）" % (len(sim_changed), sim_changed[:3]))
+    other_sim, allow_sim = _S.sim_outside_allowed(sim_changed)
+    check("s_sim_untouched", len(other_sim) == 0,
+          "sim 改动 %d 个 %s（登记表 tools/gate/allow-sim.json 允许 %d 个：%s）"
+          % (len(sim_changed), sim_changed[:3], len(allow_sim), allow_sim[:3]))
     check("h_no_pageerror", len(PAGE_ERRORS) == 0, "pageerror %d 条 %s" % (len(PAGE_ERRORS), PAGE_ERRORS[:3]))
 
     ok_all = all(r["ok"] for r in ROWS)

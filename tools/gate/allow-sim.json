@@ -1,0 +1,10 @@
+{
+  "note": "批 MB61′（P1225）· game/src/sim/ 允许改动的登记表。探针 s_sim_untouched 读这张表，不再在判断里写死文件名；allowed 为空时默认一个都不许改。",
+  "allowed": [
+    {
+      "path": "game/src/sim/clock.ts",
+      "batch": "MB56′",
+      "why": "P1170 低帧率时钟：MB56′ 允许改 clock.ts（已合入 main）；登记在案供只含该批改动的工作分支使用"
+    }
+  ]
+}

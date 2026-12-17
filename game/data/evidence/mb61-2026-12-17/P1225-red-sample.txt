@@ -1,0 +1,14 @@
+P1225 红样 · mb52/53/54 的 s_sim_untouched 改读登记表 tools/gate/allow-sim.json
+
+① 默认登记表（allow-sim.json = clock.ts）：
+  changed=['game/src/sim/clock.ts', 'game/src/sim/beat.ts'] → 越界=['game/src/sim/beat.ts']（允许=['game/src/sim/clock.ts']）→ 红
+  （beat.ts 不在登记表 → 红；clock.ts 在登记表 → 不红）
+
+② 登记表清空（allowed: [] 的临时表）：
+  changed=['game/src/sim/clock.ts'] → 越界=['game/src/sim/clock.ts']（允许=[]）→ 红
+  （说明：不是「变松」—— 清单空了，连 clock.ts 都算越界）
+
+③ 登记表坏 JSON：
+  changed=['game/src/sim/clock.ts'] → 越界=['game/src/sim/clock.ts']（允许=[]）→ 红
+
+grep 'clock.ts' tools/gate/mb52_probe.py mb53_probe.py mb54_probe.py → 0 行（无写死路径）

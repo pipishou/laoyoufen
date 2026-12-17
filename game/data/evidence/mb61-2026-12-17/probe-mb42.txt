@@ -1,0 +1,15 @@
+[watchdog] mb42 上表 420s：超时打栈并 exit 97
+PASS a0_precheck_keys_known  · 真源 game\src\sim\offbook.ts 里的清单 ['retailRevenue', 'packRevenue', 'contestPrize', 'eventCash', 'giftReceived']
+PASS f_pre_sim_untouched  · SKIP：当前分支起点 07fce6c2 ≠ 本批起点 36d189f2：`*_sim_untouched` 只在从批起点切出、只含本批改动的工作分支上成立（要在别处判请设 LAOYOU_SIM_BASELINE）
+PASS g_pre_static_derived  · 派生检查（跑浏览器前先看一眼）
+PASS z_tree_assert  · 期望来源 git · 期望 batch/mb61-gate-hardening · 实到 batch/mb61-gate-hardening/07fce6c2 · 本树 HEAD 07fce6c2
+PASS a_rows_match_keys  · 源码 ['retailRevenue', 'packRevenue', 'contestPrize', 'eventCash', 'giftReceived'] · DOM ['retailRevenue', 'packRevenue', 'contestPrize', 'eventCash', 'giftReceived'] · 文案 ['零售净', '打包净', '比赛奖金', '事件红包', '回礼（含年礼）']
+PASS b_sum_equals_rows  · 五行 [431, 813, 1200, 350, 97] = 2891.00（应 2891.00）· 屏上「账外五笔」2891.00 · 合计行 22891.00（应 22891.00）
+PASS d_no_camel_on_screen  · 驼峰命中 0 处 []
+PASS g_static_derived  · 派生=True · 文案表按 OffBookKey 穷举=True · 表内手写字面量=0
+PASS f_sim_untouched  · SKIP：当前分支起点 07fce6c2 ≠ 本批起点 36d189f2：`*_sim_untouched` 只在从批起点切出、只含本批改动的工作分支上成立（要在别处判请设 LAOYOU_SIM_BASELINE）
+PASS e_pageerror  · pageerror 0 条 []
+PASS c_binding_discriminative  · 注掉 contestPrize 后 DOM ['retailRevenue', 'packRevenue', 'eventCash', 'giftReceived']（应缺）· 还原后 DOM ['retailRevenue', 'packRevenue', 'contestPrize', 'eventCash', 'giftReceived'] · 红样：FAIL a_rows_match_keys  · 源码 ['retailRevenue', 'packRevenue', 'eventCash', 'giftReceived'] · DOM ['retailRevenue', 'packRevenue', 'eventCash', 'giftReceived']
+PASS m_seeds_unchanged  · 四种子 [69889, 81324, 85613, 83044] vs 基线 [69889, 81324, 85613, 83044]
+
+12 项 12 过 0 红

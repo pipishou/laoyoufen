@@ -1,0 +1,22 @@
+[watchdog] mb53 上表 420s：超时打栈并 exit 97
+URL http://localhost:4255/ mutate=None
+PASS z_tree_assert  · 期望来源 git · 期望 batch/mb61-gate-hardening · 实到 batch/mb61-gate-hardening/07fce6c2 · 本树 HEAD 07fce6c2
+PASS x_modal_trigger  · clicked=True texts=['阿婆粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算'] display=none modal=modal
+PASS x_modal_toast_hidden_under_modal  · display=none checkVis=False
+PASS x_modal_toast_paused_3s8  · 隐藏 3.8s 后 count=2 texts=['阿婆粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算'] checkVis=False
+PASS x_modal_toast_visible_after_close  · 关弹窗 0.2s 后 count=2 display=flex checkVis=True texts=['阿婆粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算']
+PASS x_modal_toast_still_there_1s5  · 关弹窗 1.5s 后 count=2 texts=['阿婆粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算']
+PASS x_modal_toast_gone_by_3s8  · 关弹窗 3.7s 后 count=0 texts=[]
+PASS x_premodal_trigger  · clicked=True texts=['共和老友粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己'] display=flex checkVis=True
+PASS x_premodal_hidden_under_modal  · display=none checkVis=False modal=modal
+PASS x_premodal_toast_paused_3s8  · 隐藏 3.8s 后 count=2 texts=['共和老友粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己']
+PASS x_premodal_toast_visible_after_close  · 关弹窗 0.2s 后 count=2 display=flex checkVis=True texts=['共和老友粉店 开张了，先调好一碗粉的味道', '引导完成，接下来看你自己']
+PASS x_premodal_toast_still_there_1s2  · 关弹窗 1.4s 后 count=1 texts=['引导完成，接下来看你自己']
+PASS x_premodal_toast_gone_by_3s6  · 关弹窗 3.6s 后 count=0 texts=[]
+PASS x_visible_default_still_2s8  · t=0 visible=True · 1.2s count=3 · 3.6s count=0 (elapsed=3.63s) · texts=['五里亭粉店 开张了，先调好一碗粉的味道', '寒潮：风一起，来的人都点滚汤的，砂锅一天要洗几十个。', '引导完成，接下来看你自己']
+PASS x_cap_three  · was=False count=3 texts=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了'] expect=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了']
+PASS s_sim_untouched  · sim 改动 0 个 []（登记表 tools/gate/allow-sim.json 允许 1 个：['game/src/sim/clock.ts']）
+PASS s_css_untouched  · hud.css 改动 0 个 [] · 两条隐藏规则字面 intact=True
+PASS h_no_pageerror  · pageerror 0 条 []
+
+18/18 PASS  
