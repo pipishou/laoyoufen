@@ -116,8 +116,9 @@ describe("引导卡结构契约（防止算式被挪回事件处理里）", () =
     expect(GUIDE.match(/relayout\(/g)!.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("CSS 没被这批改坏：`.guide` 仍有 z-index 72 与描边，`.gbtn` 仍有 44 地板", () => {
-    expect(CSS).toMatch(/\.guide\{[^}]*z-index:72/);
+  it("CSS 没被这批改坏：`.guide` 仍压在面板之上（z-index 走 --z-guide=72）与描边，`.gbtn` 仍有 44 地板", () => {
+    // 批 MB62′（P1238）：z-index 72 改走 var(--z-guide)，数值不变
+    expect(CSS).toMatch(/\.guide\{[^}]*z-index:var\(--z-guide\)/);
     expect(CSS).toContain(".guide .gbtn{");
     expect(CSS).toMatch(/\.guide \.gbtn\{[^}]*min-height: max\(44px, calc\(44px \* var\(--stage-inv, 1\)\)\)/);
   });

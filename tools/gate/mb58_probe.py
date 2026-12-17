@@ -2,7 +2,7 @@
 """批 MB58′（P1217 / P1228 / P1229 / P1230 / P1231 / P1232）· 未读浮层收口二探针。
 
 判据：
-  p1217_covered          弹窗里连点 4 次套餐：标记「新消息 3 · 还有 1 条被覆盖」、读屏只念「新消息 3 条」、
+  p1217_covered          弹窗里连点 4 次套餐：标记「新消息 3 · 还有 1 条被覆盖」、读屏 aria/live 也念「还有 1 条被覆盖」、
                          浮层里覆盖说明「还有 1 条被覆盖（只保留最近 3 条）」；列出的 3 条 == #toasts 倒序
   p1228_live_append      浮层开着时再点 1 次：列表实时多出新那条（items == 倒序 toasts）、覆盖数变 2
   p1229_focus_trap       role=dialog + aria-modal=true + aria-label；Tab ×8 / Shift+Tab ×6 焦点始终在浮层内
@@ -246,7 +246,8 @@ def verdict_1217(s):
     return bool(
         "新消息 3" in (s["markText"] or "")
         and "还有 1 条被覆盖" in (s["markText"] or "")
-        and s["liveText"] == "新消息 3 条"
+        and "还有 1 条被覆盖" in (s["markAria"] or "")
+        and s["liveText"] == "新消息 3 条，还有 1 条被覆盖"
         and s["viewVisible"]
         and s["coveredHidden"] is False
         and "还有 1 条被覆盖" in (s["coveredText"] or "")

@@ -87,21 +87,35 @@ export function toastExpired(leftMs: number): boolean {
 export const UNREAD_VIEW_MAX = 3;
 
 /** 未读原文列表 → 浮层显示顺序：取最后 max 条，最新在前。脏 max 当 0 条。 */
-export function unreadNewestFirst(texts: readonly string[], max = UNREAD_VIEW_MAX): string[] {
+export function unreadNewestFirst<T>(items: readonly T[], max = UNREAD_VIEW_MAX): T[] {
   const n = Number.isFinite(max) ? Math.floor(max) : 0;
   if (n <= 0) return [];
-  return texts.slice(-n).reverse();
+  return items.slice(-n).reverse();
 }
 
-/** 批 MB57′（解 P1215）：未读标记的 aria-label（含「新消息 N」）；0 条给空串。 */
-export function unreadCountLabel(n: number): string {
+/**
+ * 批 MB57′（解 P1215）：未读标记的 aria-label（含「新消息 N」）；0 条给空串。
+ * 批 MB62′（解 P1236）：covered > 0 时把「还有 M 条被覆盖」也念出来；0 保持旧读法。
+ */
+export function unreadCountLabel(n: number, covered = 0): string {
   if (!Number.isFinite(n) || n <= 0) return "";
+  const base = `新消息 ${Math.floor(n)} 条`;
+  if (Number.isFinite(covered) && covered > 0) {
+    return `${base}，还有 ${Math.floor(covered)} 条被覆盖，点开看`;
+  }
   return `新消息 ${Math.floor(n)} 条，点开看`;
 }
 
-/** 批 MB57′（解 P1215）：读屏播报（aria-live / role=status）的文案；0 条给空串。 */
-export function unreadLiveText(n: number): string {
+/**
+ * 批 MB57′（解 P1215）：读屏播报（aria-live / role=status）的文案；0 条给空串。
+ * 批 MB62′（解 P1236）：covered > 0 时把「还有 M 条被覆盖」也念出来；0 保持旧读法。
+ */
+export function unreadLiveText(n: number, covered = 0): string {
   if (!Number.isFinite(n) || n <= 0) return "";
+  const base = `新消息 ${Math.floor(n)} 条`;
+  if (Number.isFinite(covered) && covered > 0) {
+    return `${base}，还有 ${Math.floor(covered)} 条被覆盖`;
+  }
   return `新消息 ${Math.floor(n)} 条`;
 }
 

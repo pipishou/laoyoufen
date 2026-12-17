@@ -716,6 +716,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   let unreadCovered = 0;
   let unreadViewSig = "";
   let unreadEscBound = false;
+  // 批 MB62′（解 P1235）：重画时保住已展开的条目（按 LiveToast 对象身份，重复文本也分得开）。
+  const expandedUnread = new Set<LiveToast>();
+  const rowSource = new WeakMap<HTMLElement, LiveToast>();
 
   // 批 MB58′（解 P1232）：Esc 只在浮层开着时挂 capture 监听，关了就解绑 —— 不再常驻全局。
   const bindUnreadEsc = (): void => {
@@ -725,11 +728,16 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   };
   // 事件先拿到，不让面板的 Esc 把整张面板关掉；关完焦点还回标记。
   function onUnreadEsc(e: KeyboardEvent): void {
+    if (!unreadView.isConnected) {
+      unbindUnreadEsc();
+      return;
+    }
     if (e.key === "Escape" && !unreadView.hidden && unreadView.isConnected) {
       e.preventDefault();
       e.stopPropagation();
       unreadViewOpen = false;
       unreadView.hidden = true;
+      expandedUnread.clear();
       unbindUnreadEsc();
       syncUnreadMark();
       unreadBtn.focus();
@@ -744,14 +752,22 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   // 批 MB58′（解 P1228）：浮层里的条目是可点的按钮，点一下展开全文、再点收起（解 P1230）。
   const unreadSigOf = (texts: string[], covered: number): string =>
     `${texts.length}\u0001${covered}\u0001${texts.join("\u0002")}`;
-  const renderUnreadRows = (texts: string[], covered: number): void => {
+  const renderUnreadRows = (texts: string[], covered: number, sources: LiveToast[] = []): void => {
     unreadViewList.textContent = "";
-    for (const text of texts) {
+    for (let i = 0; i < texts.length; i++) {
+      const text = texts[i];
+      const src = sources[i];
       const row = document.createElement("button");
       row.type = "button";
       row.className = "tuvitem";
       row.setAttribute("data-toast-unread-item", "");
-      row.setAttribute("aria-expanded", "false");
+      if (src && expandedUnread.has(src)) {
+        row.setAttribute("aria-expanded", "true");
+        row.setAttribute("data-expanded", "");
+      } else {
+        row.setAttribute("aria-expanded", "false");
+      }
+      if (src) rowSource.set(row, src);
       row.textContent = text;
       row.title = text;
       unreadViewList.appendChild(row);
@@ -768,6 +784,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       unreadViewOpen = false;
       unreadLive.textContent = "";
       unreadCovered = 0;
+      expandedUnread.clear();
       unreadViewSig = "";
       unbindUnreadEsc();
       return;
@@ -777,8 +794,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     unreadBtn.hidden = n === 0 || unreadViewOpen;
     if (n > 0) {
       unreadBtn.textContent = unreadMarkText(n, unreadCovered);
-      unreadBtn.setAttribute("aria-label", unreadCountLabel(n));
-      const live = unreadLiveText(n);
+      if (unreadCovered > 0) unreadBtn.setAttribute("aria-label", unreadCountLabel(n, unreadCovered));
+      else unreadBtn.setAttribute("aria-label", unreadCountLabel(n));
+      const live = unreadCovered > 0 ? unreadLiveText(n, unreadCovered) : unreadLiveText(n);
       if (unreadLive.textContent !== live) unreadLive.textContent = live;
     } else {
       unreadBtn.removeAttribute("aria-label");
@@ -788,6 +806,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
         unreadView.hidden = true;
       }
       unreadCovered = 0;
+      expandedUnread.clear();
       unreadViewSig = "";
       unbindUnreadEsc();
     }
@@ -797,7 +816,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       const sig = unreadSigOf(texts, unreadCovered);
       if (sig !== unreadViewSig) {
         unreadViewSig = sig;
-        renderUnreadRows(unreadNewestFirst(texts), unreadCovered);
+        renderUnreadRows(unreadNewestFirst(texts), unreadCovered, unreadNewestFirst(items));
       }
     }
   };
@@ -805,9 +824,10 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   unreadBtn.addEventListener("click", () => {
     const list = unreadItems();
     if (list.length === 0) return;
+    expandedUnread.clear();
     unreadViewList.textContent = "";
     const texts = list.map((t) => t.text ?? t.node.textContent ?? "");
-    renderUnreadRows(unreadNewestFirst(texts), unreadCovered);
+    renderUnreadRows(unreadNewestFirst(texts), unreadCovered, unreadNewestFirst(list));
     unreadViewOpen = true;
     unreadView.hidden = false;
     unreadViewSig = unreadSigOf(texts, unreadCovered);
@@ -820,6 +840,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     unreadViewOpen = false;
     unreadView.hidden = true;
     unreadCovered = 0;
+    expandedUnread.clear();
     unreadViewSig = "";
     unbindUnreadEsc();
     syncUnreadMark();
@@ -847,6 +868,11 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     const item = (e.target as HTMLElement).closest<HTMLElement>("[data-toast-unread-item]");
     if (!item) return;
     const expanded = item.getAttribute("aria-expanded") === "true";
+    const src = rowSource.get(item);
+    if (src) {
+      if (expanded) expandedUnread.delete(src);
+      else expandedUnread.add(src);
+    }
     item.setAttribute("aria-expanded", expanded ? "false" : "true");
     if (expanded) item.removeAttribute("data-expanded");
     else item.setAttribute("data-expanded", "");

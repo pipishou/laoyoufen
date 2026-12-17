@@ -50,10 +50,15 @@ describe("P1217 · 被顶掉的未读要明说（不再静默变小）", () => {
     expect(unreadCoveredText(1)).toBe("还有 1 条被覆盖（只保留最近 3 条）");
   });
 
-  it("aria-live 仍只念「新消息 N 条」，不把覆盖说明塞进读屏播报", () => {
+  it("aria-live：covered=0 仍是旧读法；covered>0 加念「还有 N 条被覆盖」", () => {
     expect(unreadLiveText(3)).toBe("新消息 3 条");
     expect(unreadCountLabel(3)).toBe("新消息 3 条，点开看");
-    expect(HUD_TS).toContain("const live = unreadLiveText(n);");
+    expect(unreadLiveText(3, -1)).toBe("新消息 3 条");
+    expect(unreadCountLabel(3, Number.NaN)).toBe("新消息 3 条，点开看");
+    expect(unreadLiveText(3, 1)).toBe("新消息 3 条，还有 1 条被覆盖");
+    expect(unreadCountLabel(3, 1)).toBe("新消息 3 条，还有 1 条被覆盖，点开看");
+    expect(HUD_TS).toContain("const live = unreadCovered > 0 ? unreadLiveText(n, unreadCovered) : unreadLiveText(n);");
+    expect(HUD_TS).toContain("unreadBtn.setAttribute(\"aria-label\", unreadCountLabel(n, unreadCovered));");
   });
 
   it("showToast 顶掉最旧一条时：它要是未读就记一笔 unreadCovered", () => {
@@ -70,8 +75,8 @@ describe("P1217 · 被顶掉的未读要明说（不再静默变小）", () => {
 
 describe("P1228 · 浮层开着时新来的未读实时进列表", () => {
   it("渲染抽成 renderUnreadRows，点标记与 syncUnreadMark 共用", () => {
-    expect(HUD_TS).toContain("const renderUnreadRows = (texts: string[], covered: number): void => {");
-    expect(HUD_TS).toContain("renderUnreadRows(unreadNewestFirst(texts), unreadCovered);");
+    expect(HUD_TS).toContain("const renderUnreadRows = (texts: string[], covered: number, sources: LiveToast[] = []): void => {");
+    expect(HUD_TS).toContain("renderUnreadRows(unreadNewestFirst(texts), unreadCovered, unreadNewestFirst(list));");
   });
 
   it("syncUnreadMark 在 unreadViewOpen 时按签名重渲染（只变才重画，不打断展开）", () => {
@@ -79,7 +84,7 @@ describe("P1228 · 浮层开着时新来的未读实时进列表", () => {
     expect(HUD_TS).toContain("const sig = unreadSigOf(texts, unreadCovered);");
     expect(HUD_TS).toContain("unreadViewSig = unreadSigOf(texts, unreadCovered);");
     expect(HUD_TS).toContain("if (sig !== unreadViewSig) {");
-    expect(HUD_TS).toContain("renderUnreadRows(unreadNewestFirst(texts), unreadCovered);");
+    expect(HUD_TS).toContain("renderUnreadRows(unreadNewestFirst(texts), unreadCovered, unreadNewestFirst(items));");
   });
 });
 

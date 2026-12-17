@@ -24,11 +24,12 @@
   --sour: var(--green);
 
   /* 批 MB58′（解 P1231）：层序统一 token。数值一个不改（mb18 的梯子仍是 72 < 80 < 82 < 90 < 96）。
-     guide.css 的 .guide 还是字面 72（那文件不归本批动），这里留一份对照值。 */
+     批 MB62′（解 P1238）：guide.css 的 .guide / .guiderestore 也改走这里的 token。 */
   --z-modal: 50;
   --z-settle: 60;
   --z-dayreport-base: 70;
   --z-guide: 72;
+  --z-guide-restore: 41;
   --z-toast: 80;
   --z-event: 82;
   --z-dayreport: 90;
