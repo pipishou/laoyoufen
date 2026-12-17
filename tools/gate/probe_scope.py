@@ -62,11 +62,18 @@ def sim_files():
 
 
 def sim_digest():
-    """全部 sim `.ts` 的内容指纹（前 16 位十六进制）——**与文件路径一起入哈希**，改名也算变。"""
+    """全部 sim `.ts` 的内容指纹（前 16 位十六进制）——**与文件路径一起入哈希**，改名也算变。
+
+    批 MB63′ 收口（主窗补，2026-12-17）：先**把 `\\r\\n` 归一成 `\\n`** 再入哈希。
+    原因：`core.autocrlf=true` 下不同 worktree 的检出换行可能不同（主树 LF、副窗树 CRLF），
+    同一份源码算出的指纹就不一样 —— 实测 main `f4685ec9fff58507` vs fork52 `3e0d1745ea681ce1`，
+    于是 `mb40` 的 `m_seeds_unchanged` 在跨树时假红（「缓存过期」，其实只差换行）。
+    指纹要的是**内容**，不是检出形态。
+    """
     h = hashlib.sha256()
     for rel in sim_files():
         h.update(rel.encode("utf-8"))
-        h.update(io.open(os.path.join(ROOT, rel), "rb").read())
+        h.update(io.open(os.path.join(ROOT, rel), "rb").read().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:16]
 
 
