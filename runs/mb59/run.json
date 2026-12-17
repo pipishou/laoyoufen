@@ -4,7 +4,7 @@
   "object": {
     "name": "老友粉店 · batch MB59′（直达与紧凑补全：P1218 / P1219 / P1220 / P1221 / P1222）",
     "profile": "P1",
-    "build": "main@35cad474（merge MB58′/MB59′/MB60′/MB61′）+ e2161857（替身复核/缓存）+ build id 99466fd0b0",
+    "build": "main@35cad474（merge MB58′/MB59′/MB60′/MB61′）+ e2161857（替身复核/缓存）+ build id f977459bb1",
     "scope": "ui/panels/types.ts + ui/panels.ts + ui/hud.ts + ui/hud.responsive.css + fixture + mb59.test.ts + mb59_probe.py"
   },
   "started_at": "2026-12-17T11:00:00+08:00",
@@ -399,7 +399,7 @@
         "C4"
       ],
       "expected": "全过",
-      "actual": "tsc 0；vitest Test Files 228 passed · Tests 2240 passed；build id 99466fd0b0；copy_gate ok；字体缺 0",
+      "actual": "tsc 0；vitest Test Files 228 passed · Tests 2240 passed；build id f977459bb1；copy_gate ok；字体缺 0",
       "status": "pass",
       "severity": "S1",
       "attribution": "unknown",
