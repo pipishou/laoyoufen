@@ -54,6 +54,7 @@ ROOT = HERE.parents[1]
 GAME = ROOT / "game"
 EVID = GAME / "data" / "evidence" / "mb55-2026-12-16"
 EVID.mkdir(parents=True, exist_ok=True)
+FIXTURE = GAME / "tools" / "fixtures" / "extreme-topbar.json"  # 批 MB63′（P1243）：与 mb59 读同一份
 sys.path.insert(0, str(HERE))
 
 from playwright.sync_api import sync_playwright  # noqa: E402
@@ -273,25 +274,26 @@ def source_check_no_scroll_into_view():
 
 # --------------- 极端值：常客/喜好紧凑入口 ---------------
 
+def load_fixture():
+    """批 MB63′（P1243）：极端顶栏数值只来自 game/tools/fixtures/extreme-topbar.json，不再内联。"""
+    return json.loads(FIXTURE.read_text(encoding="utf-8"))
+
+
 SET_EXTREME_JS = r"""
-() => {
+(fx) => {
   const s = window.__laoyou.state;
-  const totalText = (document.querySelector('[data-likes]') || {}).textContent || '';
-  const m = /\/(\d+)\s*$/.exec(totalText);
-  const N = m ? Number(m[1]) : 72;
-  s.shopName = '五里亭老友粉店';
-  s.cash = 1234567;
-  s.reputation = 9.9;
-  s.todayCustomers = 999;
-  s.capacity = 999;
-  s.collection.likes = [];
-  for (let i = 0; i < N; i++) s.collection.likes.push('mb55like' + i);
-  s.regulars = {};
-  for (let i = 0; i < 15; i++) s.regulars['mb55reg' + i] = { visits: 1, satSum: 100, likeHits: 999999, giftCount: 0, lastDay: 0, favTopping: '' };
+  s.shopName = fx.shopName;
+  s.cash = fx.cash;
+  s.reputation = fx.reputation;
+  s.todayCustomers = fx.todayCustomers;
+  s.capacity = fx.capacity;
+  s.collection.likes = Array.from({ length: fx.likes }, (_, i) => 'mb55like' + i);
+  s.regulars = Object.fromEntries(
+    Array.from({ length: fx.regulars }, (_, i) => ['mb55reg' + i, Object.assign({}, fx.regular)]));
   const base = (s.staff.candidates && s.staff.candidates[0]) ||
     { uid: 'x', templateId: 't', name: '帮工', role: 'server', skill: 20, wage: 100, fatigue: 0, resting: false };
   s.staff.roster = [];
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < fx.roster; i++) {
     const mm = Object.assign({}, base);
     mm.uid = 'mb55-' + i;
     s.staff.roster.push(mm);
@@ -299,7 +301,7 @@ SET_EXTREME_JS = r"""
   window.__laoyou.refresh();
   // 刷两次：第一次换字、第二次按新字长量 tight（同 mb52_probe）
   window.__laoyou.refresh();
-  return { N };
+  return { N: fx.likes };
 }"""
 
 MEASURE_TIGHT_JS = r"""
@@ -363,7 +365,7 @@ def run_tight(b):
     ctx, pg = new_page(b, 1440, 900)
     boot(pg)
     enter_game(pg)
-    pg.evaluate(SET_EXTREME_JS)
+    pg.evaluate(SET_EXTREME_JS, load_fixture())
     pg.wait_for_timeout(250)
     m = pg.evaluate(MEASURE_TIGHT_JS)
     pg.screenshot(path=str(EVID / "tight-entry-1440.png"))
@@ -402,7 +404,7 @@ def run_tight(b):
     ctx, pg = new_page(b, 1280, 720)
     boot(pg)
     enter_game(pg)
-    pg.evaluate(SET_EXTREME_JS)
+    pg.evaluate(SET_EXTREME_JS, load_fixture())
     pg.wait_for_timeout(250)
     m1280 = pg.evaluate(MEASURE_TIGHT_JS)
     RUNTIME["extreme_1280"] = m1280
@@ -412,7 +414,7 @@ def run_tight(b):
     ctx, pg = new_page(b, 375, 667)
     boot(pg)
     enter_game(pg)
-    pg.evaluate(SET_EXTREME_JS)
+    pg.evaluate(SET_EXTREME_JS, load_fixture())
     pg.wait_for_timeout(250)
     m375 = pg.evaluate(MEASURE_TIGHT_JS)
     RUNTIME["extreme_375"] = m375
@@ -497,7 +499,7 @@ def mutate(b, which):
             ctx, pg = new_page(b, 1440, 900)
             boot(pg)
             enter_game(pg)
-            pg.evaluate(SET_EXTREME_JS)
+            pg.evaluate(SET_EXTREME_JS, load_fixture())
             pg.wait_for_timeout(250)
             m = pg.evaluate(MEASURE_TIGHT_JS)
             ok = _is_entry(m)

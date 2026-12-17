@@ -37,6 +37,8 @@ import subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ENV_KEY = "LAOYOU_SIM_BASELINE"
 ALLOW_REGISTRY = os.path.join(ROOT, "tools", "gate", "allow-sim.json")
+ENV_EDIT_KEY = "LAOYOU_EDIT_ALLOW"
+ALLOW_EDIT_REGISTRY = os.path.join(ROOT, "tools", "gate", "allow-edit.json")
 
 
 def sim_files():
@@ -120,19 +122,13 @@ def seed_fresh(commit, cwd=None):
     return True, "commit %s 之后的提交没动过 game/src/sim" % commit
 
 
-def allowed_sim_paths(registry=None):
-    """批 MB61′（P1225）：`game/src/sim/**` 里**登记在案**允许改的文件集合。
+def _load_allowed_paths(path):
+    """登记表 → 允许路径集合（`{"allowed": [{"path": ...} | "path", ...]}`）。
 
-    登记表 `tools/gate/allow-sim.json`（可用 env `LAOYOU_SIM_ALLOW` 覆盖路径）：
-        {"allowed": [{"path": "game/src/sim/clock.ts", "batch": "MB56′", "why": "..."}]}
-
-    - 文件缺失 / 坏 JSON / `allowed` 空 → **空集合**（默认一个 sim 文件都不许改，
-      与 MB49′ 起的旧行为一致）。
-    - 探针不再在判断里写死文件名；改哪几个 sim 文件只能在登记表里加条目。
+    文件缺失 / 坏 JSON / `allowed` 空 → **空集合**（默认一个都不许改）。
     """
-    p = registry or (os.environ.get("LAOYOU_SIM_ALLOW") or "").strip() or ALLOW_REGISTRY
     try:
-        with io.open(p, encoding="utf-8") as f:
+        with io.open(path, encoding="utf-8") as f:
             data = json.load(f)
     except Exception:  # noqa: BLE001
         return set()
@@ -151,10 +147,44 @@ def allowed_sim_paths(registry=None):
     return out
 
 
+def allowed_sim_paths(registry=None):
+    """批 MB61′（P1225）：`game/src/sim/**` 里**登记在案**允许改的文件集合。
+
+    登记表 `tools/gate/allow-sim.json`（可用 env `LAOYOU_SIM_ALLOW` 覆盖路径）：
+        {"allowed": [{"path": "game/src/sim/clock.ts", "batch": "MB56′", "why": "..."}]}
+
+    - 文件缺失 / 坏 JSON / `allowed` 空 → **空集合**（默认一个 sim 文件都不许改，
+      与 MB49′ 起的旧行为一致）。
+    - 探针不再在判断里写死文件名；改哪几个 sim 文件只能在登记表里加条目。
+    """
+    p = registry or (os.environ.get("LAOYOU_SIM_ALLOW") or "").strip() or ALLOW_REGISTRY
+    return _load_allowed_paths(p)
+
+
 def sim_outside_allowed(changed, registry=None):
     """`changed` 里不在登记表允许清单中的项 → `(others, allowed)`。"""
     allow = allowed_sim_paths(registry)
     others = [c for c in changed if c.replace("\\", "/") not in allow]
+    return others, sorted(allow)
+
+
+def allowed_edit_paths(registry=None):
+    """批 MB63′（P1240）：mb27b 边界判据的「允许改动」登记表（tools/gate/allow-edit.json）。
+
+    与 `allowed_sim_paths` 同一套读法：env `LAOYOU_EDIT_ALLOW` 可覆盖路径；
+    缺文件 / 坏 JSON / 空表 → 空集合（默认一个都不许改，不放行通配）。
+    `_pending/` 不参与；目录条目以 `/` 结尾，按前缀匹配由调用方处理。
+    """
+    p = registry or (os.environ.get(ENV_EDIT_KEY) or "").strip() or ALLOW_EDIT_REGISTRY
+    return _load_allowed_paths(p)
+
+
+def edit_outside_allowed(changed, registry=None):
+    """`changed` 里不在 allow-edit 登记表（含目录前缀条目）中的项 → `(others, allowed)`。"""
+    allow = allowed_edit_paths(registry)
+    others = [c for c in changed
+              if not any(c.replace("\\", "/") == a or c.replace("\\", "/").startswith(a)
+                         for a in allow)]
     return others, sorted(allow)
 
 
@@ -167,7 +197,12 @@ def sim_baseline_ref(cwd=None):
     cwd = cwd or ROOT
     explicit = (os.environ.get(ENV_KEY) or "").strip()
     if explicit:
-        return explicit, "env %s=%s" % (ENV_KEY, explicit)
+        # 批 MB63′：显式基线先验一下能不能解析 —— 写错/树里没有的 ref 不能当空 diff 混过去（假绿）。
+        p = subprocess.run(["git", "rev-parse", "--verify", "--quiet", explicit + "^{commit}"],
+                           cwd=cwd, capture_output=True, text=True, encoding="utf-8")
+        if (p.stdout or "").strip():
+            return explicit, "env %s=%s" % (ENV_KEY, explicit)
+        return None, "env %s=%s 不是这个仓库里能解析的提交" % (ENV_KEY, explicit)
     for ref, src in (("refs/heads/main", "本地 main"), ("refs/heads/master", "本地 master"),
                      ("refs/remotes/origin/main", "origin/main")):
         p = subprocess.run(["git", "rev-parse", "--verify", "--quiet", ref],

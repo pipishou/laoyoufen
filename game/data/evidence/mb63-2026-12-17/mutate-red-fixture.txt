@@ -1,0 +1,1 @@
+FAIL c_p1221_fixture_shared · fixture=extreme-topbar.json（likes=72 regulars=15 roster=None）缺键=['roster']/[]；mb55_probe 读同一份 JSON=True；内联字面已删=True（红，符合预期）

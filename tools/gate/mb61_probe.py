@@ -95,7 +95,8 @@ def main():
     try:
         os.environ[S.ENV_KEY] = "deadbeef"
         ref2, src2 = S.sim_baseline_ref()
-        ok("e2_baseline_env", ref2 == "deadbeef" and "env" in src2,
+        # 批 MB63′（P1251）：env 基线要先能解析成提交；解析不了 → None + 原因（不许拿空 diff 假绿）
+        ok("e2_baseline_env", ref2 is None and "env" in src2 and "不是" in src2,
            "env 覆盖 → %s（%s）" % (ref2, src2))
     finally:
         if env_old is None:

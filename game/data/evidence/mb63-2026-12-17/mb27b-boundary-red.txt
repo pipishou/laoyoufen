@@ -1,0 +1,3 @@
+FAIL f_boundary_respected  · worktree（只判产品代码） 判 1 个路径（原 25），登记表允许 12 条，越界：game/src/ui/icons.ts
+19 项 · 18 过 · 1 红
+红：f_boundary_respected

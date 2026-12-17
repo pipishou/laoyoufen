@@ -11,8 +11,12 @@
     python -X utf8 tools/gate/standin_wrapper.py --fail-on-load       # 竞争时直接退出，不跑
     python -X utf8 tools/gate/standin_wrapper.py --cmd "echo hi"      # 自测：换一条短命令代替替身
 
+批 MB63′（P1250）：`game/package.json` 的 `probe:standin` 改走本 wrapper
+（`python -X utf8 ../tools/gate/standin_wrapper.py`，npm 的 cwd 是 game）。
+默认命令因此改为直接起 vitest（不再 `npm run probe:standin`，否则会自己调自己）。
+
 退出码：0 正常；3 被 `--fail-on-load` 拦下（有竞争）；其他 = 替身进程的退出码。
-`standin-run.json` 默认落 `game/data/evidence/mb61-2026-12-17/standin-run.json`（`--out` 可改）。
+`standin-run.json` 默认落 `game/data/evidence/mb63-2026-12-17/standin-run.json`（`--out` 可改）。
 """
 import argparse
 import datetime
@@ -25,8 +29,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 GAME = os.path.join(ROOT, "game")
-EVID = os.path.join(GAME, "data", "evidence", "mb61-2026-12-17")
-DEFAULT_CMD = ["npm", "run", "-s", "probe:standin"]
+EVID = os.path.join(GAME, "data", "evidence", "mb63-2026-12-17")
+DEFAULT_CMD = "npx vitest run --config vitest.probe.config.ts -t 替身"
 
 try:
     import psutil  # type: ignore
@@ -80,10 +84,17 @@ def _competitors():
     if psutil is None:
         return out
     me = os.getpid()
+    # 自己的祖先进程（npm / 壳）不算竞争：`npm run -s probe:standin` 拉起本 wrapper 时，
+    # 父 npm 进程的命令行里就带 probe:standin —— 不排掉就会自己报自己。
+    ancestors = set()
+    try:
+        ancestors = {p.pid for p in psutil.Process(me).parents()}
+    except Exception:  # noqa: BLE001
+        pass
     try:
         for proc in psutil.process_iter(["pid", "name", "cmdline"]):
             try:
-                if proc.info["pid"] == me:
+                if proc.info["pid"] == me or proc.info["pid"] in ancestors:
                     continue
                 name = (proc.info.get("name") or "").lower()
                 # 只看真正的可执行进程：cmd/powershell/外壳进程的命令行里常带
@@ -91,7 +102,11 @@ def _competitors():
                 if not (name.startswith("node") or name.startswith("python")):
                     continue
                 cmd = " ".join(proc.info.get("cmdline") or [])
+                # 批 MB63′（P1253）：`probe:standin` 改走本 wrapper 后，另一个窗起的替身
+                # 最外层是 python `standin_wrapper.py`（命令行里没有 probe:standin / vitest），
+                # 只认 probe:standin 会漏掉它 —— 把 wrapper 自己也认进来。
                 if ("standin.probe" in cmd or "probe:standin" in cmd
+                        or "standin_wrapper" in cmd
                         or ("vitest" in cmd and name.startswith("node"))):
                     out.append({"pid": proc.info["pid"], "name": proc.info.get("name"),
                                 "cmd": cmd[:160]})
@@ -152,7 +167,7 @@ def main():
         print("[standin] --fail-on-load：检测到竞争，不跑替身（exit 3）", flush=True)
         return 3
 
-    cmd = args.cmd or "npm run -s probe:standin"
+    cmd = args.cmd or DEFAULT_CMD
     t0 = time.time()
     started = _now_iso()
     shell = isinstance(cmd, str)

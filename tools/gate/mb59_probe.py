@@ -13,7 +13,8 @@
   b2_note_shop_hidden_without_clause
       日注不含「店铺页的」时，[data-day-note-shop] hidden。
   c_p1221_fixture_shared
-      game/tools/fixtures/extreme-topbar.json 存在，数值与 mb55_probe.py 内联 SET_EXTREME_JS 一致。
+      game/tools/fixtures/extreme-topbar.json 存在且字段齐；mb55_probe.py 改读同一份 JSON
+      （批 MB63′ P1243：不再内联数值字面），mb59_probe.py 也读它。
   d_collection_regs_visible_375
       375×667 图鉴页 [data-collection-regs] 可见文本含「常客 15 位」（不是只有 title）。
   e_p1218_source
@@ -25,9 +26,12 @@
       git diff HEAD -- game/src/sim 为空（本批不动 sim）。
   h_no_pageerror
       pageerror 0 条。
-  --mutate compact|notelink
+  --mutate compact|notelink|regs|ascast|fixture
       compact  → 往 compact 块的 .regsjump 规则里塞 display:none !important ⇒ a 必红
       notelink → 把 dayNoteShop.hidden 恒置 true ⇒ b 必红
+      regs     → 把图鉴页的 data-collection-regs 行改名（选择器找不到）⇒ d 必红（批 MB63′ P1242）
+      ascast   → 在 main.ts 备注里塞回禁用字面 as (tab: PanelTab ⇒ e 必红（批 MB63′ P1242）
+      fixture  → 把夹具 JSON 的 roster 键删掉 ⇒ c 必红（批 MB63′ P1242）
       （只在 dev 上跑：preview 是构建产物，改了源码看不见）
 
 用法：
@@ -438,7 +442,7 @@ def run_collection(b, fx):
 
 # --------------- 源码与夹具的一致性 ---------------
 
-def source_checks():
+def _e_p1218_ok():
     main_src = MAIN_TS.read_text(encoding="utf-8")
     types_src = TYPES_TS.read_text(encoding="utf-8")
     ok_e = (
@@ -446,30 +450,44 @@ def source_checks():
         and 'p.open("shop", "shop-expand")' in main_src
         and "open(tab: PanelTab, anchor?: string): void;" in types_src
     )
-    check("e_p1218_source", ok_e,
-          "main无as断言=%s 带锚点调用=%s types带anchor=%s"
-          % ("as (tab: PanelTab" not in main_src,
-             'p.open("shop", "shop-expand")' in main_src,
-             "open(tab: PanelTab, anchor?: string): void;" in types_src))
+    note = ("main无as断言=%s 带锚点调用=%s types带anchor=%s"
+            % ("as (tab: PanelTab" not in main_src,
+               'p.open("shop", "shop-expand")' in main_src,
+               "open(tab: PanelTab, anchor?: string): void;" in types_src))
+    return ok_e, note
 
+
+def _c_p1221_ok():
     try:
         fx = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        need_keys = ("shopName", "cash", "reputation", "todayCustomers", "capacity",
+                     "likes", "regulars", "roster", "regular")
+        miss = [k for k in need_keys if k not in fx]
+        reg = fx.get("regular") or {}
+        need_reg = ("visits", "satSum", "likeHits", "giftCount", "lastDay", "favTopping")
+        miss_reg = [k for k in need_reg if k not in reg]
         probe = MB55_PROBE.read_text(encoding="utf-8")
-        ok_c = (
-            fx["shopName"] == "五里亭老友粉店"
-            and probe.find("s.shopName = '%s';" % fx["shopName"]) >= 0
-            and probe.find("s.cash = %d;" % fx["cash"]) >= 0
-            and probe.find("s.reputation = %s;" % fx["reputation"]) >= 0
-            and probe.find("s.todayCustomers = %d;" % fx["todayCustomers"]) >= 0
-            and probe.find("s.capacity = %d;" % fx["capacity"]) >= 0
-            and probe.find("i < %d; i++) s.regulars" % fx["regulars"]) >= 0
-            and probe.find("i < %d; i++)" % fx["roster"]) >= 0
-        )
-        check("c_p1221_fixture_shared", ok_c,
-              "fixture=%s（likes=%d regulars=%d roster=%d）与 mb55_probe.py 内联字面一致=%s"
-              % (FIXTURE.name, fx["likes"], fx["regulars"], fx["roster"], ok_c))
+        reads_fixture = ("extreme-topbar.json" in probe and "load_fixture" in probe
+                         and "pg.evaluate(SET_EXTREME_JS, load_fixture())" in probe)
+        inline_gone = ("collection.likes = []" not in probe
+                       and ("s.cash = %s;" % fx.get("cash")) not in probe)
+        ok_c = (not miss and not miss_reg and reads_fixture and inline_gone
+                and fx["shopName"] == "五里亭老友粉店"
+                and int(fx["likes"]) > 0 and int(fx["regulars"]) > 0 and int(fx["roster"]) > 0)
+        note = ("fixture=%s（likes=%s regulars=%s roster=%s）缺键=%s/%s；"
+                "mb55_probe 读同一份 JSON=%s；内联字面已删=%s"
+                % (FIXTURE.name, fx.get("likes"), fx.get("regulars"), fx.get("roster"),
+                   miss, miss_reg, reads_fixture, inline_gone))
+        return ok_c, note
     except Exception as exc:  # noqa: BLE001
-        check("c_p1221_fixture_shared", False, "读夹具失败：%s" % exc)
+        return False, "读夹具失败：%s" % exc
+
+
+def source_checks():
+    ok_e, note_e = _e_p1218_ok()
+    check("e_p1218_source", ok_e, note_e)
+    ok_c, note_c = _c_p1221_ok()
+    check("c_p1221_fixture_shared", ok_c, note_c)
 
     try:
         d = subprocess.run(
@@ -512,8 +530,44 @@ def _mut_notelink():
     return orig, text.replace(needle, "dayNoteShop.hidden = true; // mb59 mutate", 1)
 
 
+COLLECTION_TS = GAME / "src" / "ui" / "panels" / "collection.ts"
+
+
+def _mut_regs():
+    """把图鉴页那行的 data-collection-regs 改名 ⇒ 选择器找不到 ⇒ d 必红。"""
+    orig = COLLECTION_TS.read_bytes()
+    text = orig.decode("utf-8")
+    needle = "data-collection-regs>常客"
+    if needle not in text:
+        return None
+    return orig, text.replace(needle, "data-collection-regx>常客", 1)
+
+
+def _mut_ascast():
+    """往 main.ts 末尾注一行含禁用字面 as (tab: PanelTab 的注释 ⇒ e 必红。"""
+    orig = MAIN_TS.read_bytes()
+    text = orig.decode("utf-8")
+    return orig, text + '\n// mb59 mutate: as (tab: PanelTab\n'
+
+
+def _mut_fixture():
+    """把夹具 JSON 的 roster 键删掉 ⇒ c 必红。"""
+    orig = FIXTURE.read_bytes()
+    data = json.loads(orig.decode("utf-8"))
+    if "roster" not in data:
+        return None
+    data.pop("roster")
+    return orig, json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
 def mutate(b, which):
-    path, fn = {"compact": (RESP_CSS, _mut_compact), "notelink": (HUD_TS, _mut_notelink)}[which]
+    path, fn = {
+        "compact": (RESP_CSS, _mut_compact),
+        "notelink": (HUD_TS, _mut_notelink),
+        "regs": (COLLECTION_TS, _mut_regs),
+        "ascast": (MAIN_TS, _mut_ascast),
+        "fixture": (FIXTURE, _mut_fixture),
+    }[which]
     pair = fn()
     if pair is None:
         print("!! 找不到消融锚点（源码改过？）：%s" % which, flush=True)
@@ -535,7 +589,7 @@ def mutate(b, which):
                 else "display=%s vis=%s inside=%s（红，符合预期）" % (m.get("btnDisplay"), m.get("btnVis"), m.get("hitInside"))
             )
             ctx.close()
-        else:
+        elif which == "notelink":
             ctx, pg = new_page(b, 375, 667)
             boot(pg)
             enter_game(pg)
@@ -548,6 +602,29 @@ def mutate(b, which):
                 else "btnHidden=%s vis=%s（红，符合预期）" % (m.get("btnHidden"), m.get("btnVis"))
             )
             ctx.close()
+        elif which == "regs":
+            ctx, pg = new_page(b, 375, 667)
+            boot(pg)
+            enter_game(pg)
+            set_extreme(pg, fx)
+            pg.evaluate("() => document.querySelector('[data-tab=\"collection\"]')?.click()")
+            pg.wait_for_timeout(700)
+            m = pg.evaluate(COLLECTION_MEASURE_JS)
+            ok = bool(m.get("paneVisible") and m.get("regsVis") and m.get("regsInView")
+                      and re.search(r"常客\s*15\s*位", m.get("regsText") or ""))
+            line = ("PASS " if ok else "FAIL ") + "d_collection_regs_visible_375 · " + (
+                "「常客 N 位」仍可见（消融后应红，没红！）" if ok
+                else "regsVis=%s text=%r（红，符合预期）" % (m.get("regsVis"), (m.get("regsText") or "")[:40])
+            )
+            ctx.close()
+        elif which == "ascast":
+            ok_e, note_e = _e_p1218_ok()
+            line = ("PASS " if ok_e else "FAIL ") + "e_p1218_source · " + note_e + (
+                "（消融后应红，没红！）" if ok_e else "（红，符合预期）")
+        else:  # fixture
+            ok_c, note_c = _c_p1221_ok()
+            line = ("PASS " if ok_c else "FAIL ") + "c_p1221_fixture_shared · " + note_c + (
+                "（消融后应红，没红！）" if ok_c else "（红，符合预期）")
         ok_red = "PASS " not in line
         print(line, flush=True)
         (EVID / ("mutate-red-%s.txt" % which)).write_text(line + "\n", encoding="utf-8")
@@ -562,7 +639,7 @@ def main():
     probe_watchdog.arm("mb59")
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=URL)
-    ap.add_argument("--mutate", choices=["compact", "notelink"], default=None)
+    ap.add_argument("--mutate", choices=["compact", "notelink", "regs", "ascast", "fixture"], default=None)
     args = ap.parse_args()
     URL = args.url
     print("URL", URL, "mutate=%s" % args.mutate, flush=True)

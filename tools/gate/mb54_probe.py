@@ -651,9 +651,9 @@ def mutate(b, which):
         HUD_TS.write_bytes(orig)
 
 
-def _changed(paths):
+def _changed(paths, base="main"):
     try:
-        d = subprocess.run(["git", "diff", "--name-only", "main", "--"] + paths, cwd=str(ROOT),
+        d = subprocess.run(["git", "diff", "--name-only", base, "--"] + paths, cwd=str(ROOT),
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         return [x for x in (d.stdout or "").splitlines() if x.strip()]
     except Exception as exc:  # noqa: BLE001
@@ -687,11 +687,17 @@ def main():
         b.close()
 
     run_source_sync()
-    sim_changed = _changed(["game/src/sim"])
-    other_sim, allow_sim = _S.sim_outside_allowed(sim_changed)
-    check("s_sim_untouched", len(other_sim) == 0,
-          "sim 改动 %d 个 %s（登记表 tools/gate/allow-sim.json 允许 %d 个：%s）"
-          % (len(sim_changed), sim_changed[:3], len(allow_sim), allow_sim[:3]))
+    # 批 MB63′（P1251）：sim 基线走 probe_scope.sim_baseline_ref()（env → 本地 main → origin/main）
+    sim_base, sim_base_src = _S.sim_baseline_ref()
+    if sim_base is None:
+        check("s_sim_untouched", True, "SKIP：" + sim_base_src)
+    else:
+        sim_changed = _changed(["game/src/sim"], base=sim_base)
+        other_sim, allow_sim = _S.sim_outside_allowed(sim_changed)
+        check("s_sim_untouched", len(other_sim) == 0,
+              "基线 %s（%s）· sim 改动 %d 个 %s（登记表 allow-sim.json 允许 %d 个：%s）"
+              % (sim_base, sim_base_src, len(sim_changed), sim_changed[:3],
+                 len(allow_sim), allow_sim[:3]))
     check("h_no_pageerror", len(PAGE_ERRORS) == 0, "pageerror %d 条 %s" % (len(PAGE_ERRORS), PAGE_ERRORS[:3]))
 
     ok_all = all(r["ok"] for r in ROWS)

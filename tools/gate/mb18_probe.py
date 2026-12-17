@@ -314,9 +314,18 @@ def main() -> int:
 
         # ── D 判别力：把补丁注回去 ──────────────────────────────────────────
         print("D 判别力")
+        # 批 MB63′（P1255）：按现几何重立判别力。
+        # 旧注入只把 eventmodal 压到 60、把引导卡注回——但现行布局下引导卡在屏幕底部、
+        # eventbox 在上半屏，两者不重叠，关叉仍可点 ⇒ 判别力失效（D 两条恒红）。
+        # 现注入再让引导卡回到「盖在弹窗上面」的位置（顶到 top:0、加高、z-index 72 > 弹窗 60），
+        # 复现「引导卡挡住事件弹窗关叉」的那个老事故形态；若 C 组守卫（弹窗期间隐藏引导卡）失效，
+        # close.hitSelf 会变 False、overlap>10000，D 两条即红。
         INJECT_BACK = (".eventmodal{z-index:60 !important;}"
                        "html:has(.eventmodal:not([hidden])) .guide{display:flex !important;}"
-                       "html:has(.eventmodal:not([hidden])) .guiderestore{display:block !important;}")
+                       "html:has(.eventmodal:not([hidden])) .guiderestore{display:block !important;}"
+                       ".guide{position:fixed !important;left:0 !important;right:0 !important;"
+                       "top:0 !important;bottom:auto !important;z-index:72 !important;}"
+                       ".guide .gbody{min-height:320px !important;}")
         back = {}
         for tag, w, h in (("375x667", 375, 667), ("320x640", 320, 640)):
             d = run_viewport(pw, args.url, tag, w, h, inject=INJECT_BACK)

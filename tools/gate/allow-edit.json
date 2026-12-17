@@ -1,0 +1,65 @@
+{
+  "note": "批 MB63′（P1240）· mb27b_probe 的边界判据（f_boundary_respected）允许改动的登记表。探针不再在代码里写死 ALLOWED 清单；这张表缺条目 / 坏 JSON / 空表 = 一个都不许改（默认不放行）。只登记明确路径，不支持通配。可用 env LAOYOU_EDIT_ALLOW 指向别的登记表（测判别力用）。",
+  "allowed": [
+    {
+      "path": "game/src/ui/panels/ledger.ts",
+      "batch": "MB27′",
+      "why": "账本「街上听来的」展开适配（P997/P998）"
+    },
+    {
+      "path": "game/src/ui/panels/ledger.test.ts",
+      "batch": "MB27′",
+      "why": "同上，面板单测"
+    },
+    {
+      "path": "game/tools/mb27b.test.ts",
+      "batch": "MB27′",
+      "why": "同上，结构断言"
+    },
+    {
+      "path": "tools/gate/mb27b_probe.py",
+      "batch": "MB27′",
+      "why": "同上，探针本体"
+    },
+    {
+      "path": "docs/账本展开适配MB27′-2026-12-12.md",
+      "batch": "MB27′",
+      "why": "同上，批次文档"
+    },
+    {
+      "path": "game/data/evidence/mb27b-2026-12-12/",
+      "batch": "MB27′",
+      "why": "同上，证据目录"
+    },
+    {
+      "path": "game/src/ui/hud.responsive.css",
+      "batch": "MB30′",
+      "why": "批 MB30′ 起一条树三窗并作：worktree 模式下本判据只判 game/src/，同批另两窗按任务书会动这几个产品文件"
+    },
+    {
+      "path": "game/src/ui/hud.css",
+      "batch": "MB30′",
+      "why": "同上（W1 量尺 / W2 老档 同批并作）"
+    },
+    {
+      "path": "game/src/sim/events.ts",
+      "batch": "MB30′",
+      "why": "同上（W1 量尺 / W2 老档 同批并作）"
+    },
+    {
+      "path": "game/src/sim/save.ts",
+      "batch": "MB30′",
+      "why": "同上（W1 量尺 / W2 老档 同批并作）"
+    },
+    {
+      "path": "game/src/sim/state.ts",
+      "batch": "MB30′",
+      "why": "同上（W1 量尺 / W2 老档 同批并作）"
+    },
+    {
+      "path": "game/src/ui/panels.ts",
+      "batch": "MB30′",
+      "why": "同上（W1 量尺 / W2 老档 同批并作）"
+    }
+  ]
+}

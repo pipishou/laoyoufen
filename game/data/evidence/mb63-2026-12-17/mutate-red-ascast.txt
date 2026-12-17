@@ -1,0 +1,1 @@
+FAIL e_p1218_source · main无as断言=False 带锚点调用=True types带anchor=True（红，符合预期）

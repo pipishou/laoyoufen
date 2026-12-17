@@ -712,15 +712,23 @@ def main():
         run_ledger(b)
         b.close()
 
-    try:
-        d = subprocess.run(["git", "diff", "--name-only", "main", "--", "game/src/sim"], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
-        changed = [x for x in (d.stdout or "").splitlines() if x.strip()]
-    except Exception as exc:  # noqa: BLE001
-        changed = ["git 失败：%s" % exc]
-    other_sim, allow_sim = _S.sim_outside_allowed(changed)
-    check("s_sim_untouched", len(other_sim) == 0,
-          "sim 改动 %d 个 %s（登记表 tools/gate/allow-sim.json 允许 %d 个：%s）"
-          % (len(changed), changed[:3], len(allow_sim), allow_sim[:3]))
+    # 批 MB63′（P1251）：基线改走 probe_scope.sim_baseline_ref()（env → 本地 main → origin/main）；
+    # 取不到基线就 SKIP（写明原因），不拿写死的 "main" 硬比。
+    base, base_src = _S.sim_baseline_ref()
+    if base is None:
+        check("s_sim_untouched", True, "SKIP：" + base_src)
+    else:
+        try:
+            d = subprocess.run(["git", "diff", "--name-only", base, "--", "game/src/sim"],
+                               cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
+                               errors="replace")
+            changed = [x for x in (d.stdout or "").splitlines() if x.strip()]
+        except Exception as exc:  # noqa: BLE001
+            changed = ["git 失败：%s" % exc]
+        other_sim, allow_sim = _S.sim_outside_allowed(changed)
+        check("s_sim_untouched", len(other_sim) == 0,
+              "基线 %s（%s）· sim 改动 %d 个 %s（登记表 allow-sim.json 允许 %d 个：%s）"
+              % (base, base_src, len(changed), changed[:3], len(allow_sim), allow_sim[:3]))
     check("h_no_pageerror", len(PAGE_ERRORS) == 0, "pageerror %d 条 %s" % (len(PAGE_ERRORS), PAGE_ERRORS[:3]))
 
     ok_all = all(r["ok"] for r in ROWS)
