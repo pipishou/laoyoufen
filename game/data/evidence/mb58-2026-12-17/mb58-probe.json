@@ -1,0 +1,477 @@
+{
+ "url": "http://localhost:4250/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb58-unread-live · 实到 batch/mb58-unread-live/45d89503 · 本树 HEAD 45d89503"
+  },
+  {
+   "name": "p1217_covered",
+   "ok": true,
+   "detail": "mark='新消息 3 · 还有 1 条被覆盖' aria='新消息 3 条，点开看' live='新消息 3 条' covered='还有 1 条被覆盖（只保留最近 3 条）' items=3 toasts=3"
+  },
+  {
+   "name": "p1229_dialog_attrs",
+   "ok": true,
+   "detail": "role='dialog' aria-modal='true' aria-label='未读消息' viewVis=True"
+  },
+  {
+   "name": "p1228_live_append",
+   "ok": true,
+   "detail": "items=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算'] toasts=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算'] covered='还有 2 条被覆盖（只保留最近 3 条）' mark='新消息 3 · 还有 2 条被覆盖'"
+  },
+  {
+   "name": "p1229_focus_trap",
+   "ok": true,
+   "detail": "tab×8 inside=True · shift+tab×6 inside=True"
+  },
+  {
+   "name": "p1232_esc_listener_bound",
+   "ok": true,
+   "detail": "base=0 open=1 added=2 removed=1"
+  },
+  {
+   "name": "p1229_esc_only_view",
+   "ok": true,
+   "detail": "viewVis=False markVis=True activeIsMark=True modal=modal"
+  },
+  {
+   "name": "p1232_esc_listener_unbound",
+   "ok": true,
+   "detail": "base=0 after-esc=0 added=2 removed=2"
+  },
+  {
+   "name": "p1230_375_long_text",
+   "ok": true,
+   "detail": "collapse ellipsis=True · expanded full=True (expanded=true ws=normal itemScrollH=133 clientH=133 viewScrollW=414 clientW=414) · recollapse=True"
+  },
+  {
+   "name": "p1230_1440_default",
+   "ok": true,
+   "detail": "ws=nowrap overflow=ellipsis viewScrollW=261 clientW=261"
+  },
+  {
+   "name": "p1231_tokens_source",
+   "ok": true,
+   "detail": "tokens={'--z-modal': '50', '--z-settle': '60', '--z-dayreport-base': '70', '--z-guide': '72', '--z-toast': '80', '--z-event': '82', '--z-dayreport': '90', '--z-prefs': '96', '--z-unread': '97'} · rules=.modal=True; .eventmodal=True; #toasts=True; .dayreport=True; .settlebar=True; .modal.dayreport=True; .modal.prefmodal=True; .toastunread=True; .toastunreadview=True"
+  },
+  {
+   "name": "p1231_tokens_runtime",
+   "ok": true,
+   "detail": "computed={'panel': '50', 'toasts': '80', 'event': '82', 'dayreport': '90', 'prefmodal': '96', 'settle': '60', 'mark': '97', 'view': '97'} tokens={'modal': '50', 'settle': '60', 'dayBase': '70', 'guide': '72', 'toast': '80', 'event': '82', 'day': '90', 'prefs': '96', 'unread': '97'}"
+  },
+  {
+   "name": "p1232_source_pair",
+   "ok": true,
+   "detail": "add/remove 成对 + bind/unbind + handler"
+  },
+  {
+   "name": "s_sim_untouched",
+   "ok": true,
+   "detail": "sim 改动 0 个 []"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "after_open": {
+   "markVisible": false,
+   "markHidden": true,
+   "markText": "新消息 3 · 还有 1 条被覆盖",
+   "markAria": "新消息 3 条，点开看",
+   "liveText": "新消息 3 条",
+   "viewVisible": true,
+   "viewHidden": false,
+   "viewRole": "dialog",
+   "viewAriaModal": "true",
+   "viewAria": "未读消息",
+   "items": [
+    "套餐关了",
+    "套餐开了：饮料少收 ¥1，客人觉得划算",
+    "套餐关了"
+   ],
+   "itemTags": [
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ],
+   "itemExpanded": "false",
+   "itemWhiteSpace": "nowrap",
+   "itemTextOverflow": "ellipsis",
+   "itemOverflow": "hidden",
+   "itemScrollW": 241,
+   "itemClientW": 241,
+   "itemScrollH": 28,
+   "itemClientH": 28,
+   "coveredHidden": false,
+   "coveredText": "还有 1 条被覆盖（只保留最近 3 条）",
+   "viewScrollW": 265,
+   "viewClientW": 265,
+   "viewScrollH": 180,
+   "viewClientH": 180,
+   "viewRect": {
+    "x": 990.7089233398438,
+    "y": 670.8116455078125,
+    "w": 317.58489990234375,
+    "h": 217.47900390625,
+    "r": 1308.2938232421875,
+    "b": 888.2906494140625
+   },
+   "activeInView": true,
+   "activeIsMark": false,
+   "activeTag": "DIV",
+   "modalOpen": true,
+   "modalName": "modal",
+   "toasts": [
+    "套餐关了",
+    "套餐开了：饮料少收 ¥1，客人觉得划算",
+    "套餐关了"
+   ],
+   "toastWrapDisplay": "none",
+   "kb": {
+    "live": 1,
+    "added": 2,
+    "removed": 1
+   },
+   "tokens": {
+    "modal": "50",
+    "settle": "60",
+    "dayBase": "70",
+    "guide": "72",
+    "toast": "80",
+    "event": "82",
+    "day": "90",
+    "prefs": "96",
+    "unread": "97"
+   },
+   "z": {
+    "panel": "50",
+    "toasts": "80",
+    "event": "82",
+    "dayreport": "90",
+    "prefmodal": "96",
+    "settle": "60",
+    "mark": "97",
+    "view": "97"
+   },
+   "vw": 1440,
+   "vh": 900
+  },
+  "vp375": {
+   "before": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "viewRole": "dialog",
+    "viewAriaModal": "true",
+    "viewAria": "未读消息",
+    "items": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "itemTags": [
+     "BUTTON"
+    ],
+    "itemExpanded": "false",
+    "itemWhiteSpace": "nowrap",
+    "itemTextOverflow": "ellipsis",
+    "itemOverflow": "hidden",
+    "itemScrollW": 376,
+    "itemClientW": 376,
+    "itemScrollH": 39,
+    "itemClientH": 39,
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 400,
+    "viewClientW": 400,
+    "viewScrollH": 135,
+    "viewClientH": 135,
+    "viewRect": {
+     "x": 104.00924682617188,
+     "y": 568.6737670898438,
+     "w": 264.46875,
+     "h": 91.62823486328125,
+     "r": 368.4779968261719,
+     "b": 660.302001953125
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "activeTag": "DIV",
+    "modalOpen": true,
+    "modalName": "modal",
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "toastWrapDisplay": "none",
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "tokens": {
+     "modal": "50",
+     "settle": "60",
+     "dayBase": "70",
+     "guide": "72",
+     "toast": "80",
+     "event": "82",
+     "day": "90",
+     "prefs": "96",
+     "unread": "97"
+    },
+    "z": {
+     "panel": "50",
+     "toasts": "80",
+     "event": "82",
+     "dayreport": "90",
+     "prefmodal": "96",
+     "settle": "60",
+     "mark": "97",
+     "view": "97"
+    },
+    "vw": 375,
+    "vh": 667
+   },
+   "after_inject": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "viewRole": "dialog",
+    "viewAriaModal": "true",
+    "viewAria": "未读消息",
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社。"
+    ],
+    "itemTags": [
+     "BUTTON"
+    ],
+    "itemExpanded": "false",
+    "itemWhiteSpace": "nowrap",
+    "itemTextOverflow": "ellipsis",
+    "itemOverflow": "hidden",
+    "itemScrollW": 1183,
+    "itemClientW": 390,
+    "itemScrollH": 39,
+    "itemClientH": 39,
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 414,
+    "viewClientW": 414,
+    "viewScrollH": 135,
+    "viewClientH": 135,
+    "viewRect": {
+     "x": 95.05799865722656,
+     "y": 568.6737670898438,
+     "w": 273.41998291015625,
+     "h": 91.62823486328125,
+     "r": 368.4779815673828,
+     "b": 660.302001953125
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "activeTag": "DIV",
+    "modalOpen": true,
+    "modalName": "modal",
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "toastWrapDisplay": "none",
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "tokens": {
+     "modal": "50",
+     "settle": "60",
+     "dayBase": "70",
+     "guide": "72",
+     "toast": "80",
+     "event": "82",
+     "day": "90",
+     "prefs": "96",
+     "unread": "97"
+    },
+    "z": {
+     "panel": "50",
+     "toasts": "80",
+     "event": "82",
+     "dayreport": "90",
+     "prefmodal": "96",
+     "settle": "60",
+     "mark": "97",
+     "view": "97"
+    },
+    "vw": 375,
+    "vh": 667
+   },
+   "expanded": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "viewRole": "dialog",
+    "viewAriaModal": "true",
+    "viewAria": "未读消息",
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社。"
+    ],
+    "itemTags": [
+     "BUTTON"
+    ],
+    "itemExpanded": "true",
+    "itemWhiteSpace": "normal",
+    "itemTextOverflow": "clip",
+    "itemOverflow": "visible",
+    "itemScrollW": 390,
+    "itemClientW": 390,
+    "itemScrollH": 133,
+    "itemClientH": 133,
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 414,
+    "viewClientW": 414,
+    "viewScrollH": 228,
+    "viewClientH": 228,
+    "viewRect": {
+     "x": 95.05799865722656,
+     "y": 507.7950744628906,
+     "w": 273.41998291015625,
+     "h": 152.50692749023438,
+     "r": 368.4779815673828,
+     "b": 660.302001953125
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "activeTag": "BUTTON",
+    "modalOpen": true,
+    "modalName": "modal",
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "toastWrapDisplay": "none",
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "tokens": {
+     "modal": "50",
+     "settle": "60",
+     "dayBase": "70",
+     "guide": "72",
+     "toast": "80",
+     "event": "82",
+     "day": "90",
+     "prefs": "96",
+     "unread": "97"
+    },
+    "z": {
+     "panel": "50",
+     "toasts": "80",
+     "event": "82",
+     "dayreport": "90",
+     "prefmodal": "96",
+     "settle": "60",
+     "mark": "97",
+     "view": "97"
+    },
+    "vw": 375,
+    "vh": 667
+   },
+   "collapsed_again": {
+    "markVisible": false,
+    "markHidden": true,
+    "markText": "新消息 1",
+    "markAria": "新消息 1 条，点开看",
+    "liveText": "新消息 1 条",
+    "viewVisible": true,
+    "viewHidden": false,
+    "viewRole": "dialog",
+    "viewAriaModal": "true",
+    "viewAria": "未读消息",
+    "items": [
+     "今天下午的老师傅又来了，说这锅汤火候正好，添了一碗粉还加了两份酸笋，顺便提醒今晚八点前要把明日订单报给合作社。"
+    ],
+    "itemTags": [
+     "BUTTON"
+    ],
+    "itemExpanded": "false",
+    "itemWhiteSpace": "nowrap",
+    "itemTextOverflow": "ellipsis",
+    "itemOverflow": "hidden",
+    "itemScrollW": 1183,
+    "itemClientW": 390,
+    "itemScrollH": 39,
+    "itemClientH": 39,
+    "coveredHidden": true,
+    "coveredText": "",
+    "viewScrollW": 414,
+    "viewClientW": 414,
+    "viewScrollH": 135,
+    "viewClientH": 135,
+    "viewRect": {
+     "x": 95.05799865722656,
+     "y": 568.6737670898438,
+     "w": 273.41998291015625,
+     "h": 91.62823486328125,
+     "r": 368.4779815673828,
+     "b": 660.302001953125
+    },
+    "activeInView": true,
+    "activeIsMark": false,
+    "activeTag": "BUTTON",
+    "modalOpen": true,
+    "modalName": "modal",
+    "toasts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "toastWrapDisplay": "none",
+    "kb": {
+     "live": 1,
+     "added": 2,
+     "removed": 1
+    },
+    "tokens": {
+     "modal": "50",
+     "settle": "60",
+     "dayBase": "70",
+     "guide": "72",
+     "toast": "80",
+     "event": "82",
+     "day": "90",
+     "prefs": "96",
+     "unread": "97"
+    },
+    "z": {
+     "panel": "50",
+     "toasts": "80",
+     "event": "82",
+     "dayreport": "90",
+     "prefmodal": "96",
+     "settle": "60",
+     "mark": "97",
+     "view": "97"
+    },
+    "vw": 375,
+    "vh": 667
+   }
+  }
+ },
+ "pageErrors": []
+}

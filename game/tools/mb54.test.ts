@@ -110,19 +110,20 @@ describe("P1209 · 未读标记的结构、层序与点击", () => {
     expect(HUD_TS).toContain("root.appendChild(unreadView)");
     expect(HUD_TS).toMatch(/unreadBtn\.hidden\s*=\s*true;/);
     expect(HUD_TS).toContain('unreadBtn.textContent = "新消息"');
-    expect(HUD_TS).toContain("unreadBtn.textContent = `新消息 ${n}`");
+    // 批 MB58′（P1217）：条数文案改走 helper（有被顶掉的未读时把「还有 N 条被覆盖」也念出来）
+    expect(HUD_TS).toContain("unreadBtn.textContent = unreadMarkText(n, unreadCovered);");
   });
 
-  it("标记 CSS：z-index 97（盖过设置 96）、pointer-events auto、44 地板、hidden 藏", () => {
+  it("标记 CSS：z-index var(--z-unread)=97（盖过设置 96）、pointer-events auto、44 地板、hidden 藏", () => {
     const block = cssBlock(CSS_CODE, ".toastunread");
     expect(block).toMatch(/position:\s*absolute/);
-    expect(block).toMatch(/z-index:\s*97/);
+    expect(block).toMatch(/z-index:\s*var\(--z-unread\)/);
     expect(block).toMatch(/pointer-events:\s*auto/);
     expect(block).toMatch(/min-width:\s*var\(--toast-unread-tap,\s*44px\)/);
     expect(block).toMatch(/min-height:\s*var\(--toast-unread-tap,\s*44px\)/);
     expect(CSS_CODE).toContain(".toastunread[hidden] { display: none; }");
     const view = cssBlock(CSS_CODE, ".toastunreadview");
-    expect(view).toMatch(/z-index:\s*97/);
+    expect(view).toMatch(/z-index:\s*var\(--z-unread\)/);
     expect(view).toMatch(/pointer-events:\s*auto/);
     expect(CSS_CODE).toContain(".toastunreadview[hidden] { display: none; }");
   });

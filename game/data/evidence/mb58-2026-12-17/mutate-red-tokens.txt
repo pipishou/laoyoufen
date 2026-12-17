@@ -1,0 +1,1 @@
+FAIL p_tokens  · 消融后没能通过（红，符合预期） · computed={'panel': '50', 'toasts': '1', 'event': '82', 'dayreport': '90', 'prefmodal': '96', 'settle': '60', 'mark': '97', 'view': '97'} tokens={'modal': '50', 'settle': '60', 'dayBase': '70', 'guide': '72', 'toast': '1', 'event': '82', 'day': '90', 'prefs': '96', 'unread': '97'}
