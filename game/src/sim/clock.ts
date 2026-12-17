@@ -12,8 +12,17 @@ export const MS_PER_MINUTE = 1000;
  */
 export const MAX_FRAME_MS = 1000;
 
+/**
+ * 批 MB60′（P1223）：可见期「极低帧率」单帧的计入口径。
+ * 0.5fps（2000ms 一帧）这类卡顿仍按真实经过时间算（这里给 4000ms 的容差）；
+ * 只有超过 4000ms 的一跳（挂起 / 断点后的大 delta）才视为异常，退回 MAX_FRAME_MS 的旧顶 1fps。
+ */
+export const MAX_VISIBLE_FRAME_MS = 4000;
+
 export class SimClock {
   private acc = 0;
+  /** 批 MB60′（P1227）：页面隐藏（切后台/锁屏）期间时钟暂停、回来不补。不读 DOM，由 Scene 喂。 */
+  private hidden = false;
 
   constructor(private readonly msPerMinute: number = MS_PER_MINUTE) {
     if (!(msPerMinute > 0)) throw new Error("msPerMinute 必须大于 0");
@@ -28,11 +37,23 @@ export class SimClock {
   push(deltaMs: number, speed = 1): number {
     if (!Number.isFinite(deltaMs) || deltaMs <= 0) return 0;
     if (!Number.isFinite(speed) || speed <= 0) return 0;
-    const wall = Math.min(deltaMs, MAX_FRAME_MS);
+    if (this.hidden) return 0;
+    // 批 MB60′（P1223）：≤4000ms 的可见帧按真实墙钟算（2000ms 的 0.5fps 帧不再被砍半）；
+    // 超过 4000ms 的单帧视为挂起/大跳，退回旧顶（1fps 的 MAX_FRAME_MS），不当成真走过的时间。
+    const wall = deltaMs <= MAX_VISIBLE_FRAME_MS ? deltaMs : Math.min(deltaMs, MAX_FRAME_MS);
     this.acc += wall * speed;
     const minutes = Math.floor(this.acc / this.msPerMinute);
     this.acc -= minutes * this.msPerMinute;
     return minutes;
+  }
+
+  /** 批 MB60′（P1227）：hidden=true 期间 push 一律 0（蓄时余数保留），回来不补隐藏那段。 */
+  setHidden(hidden: boolean): void {
+    this.hidden = hidden;
+  }
+
+  isHidden(): boolean {
+    return this.hidden;
   }
 
   reset(): void {

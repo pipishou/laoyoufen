@@ -96,6 +96,8 @@ export class WorldScene extends Phaser.Scene {
   private getSpeed: () => number = () => 1;
   private getState: () => GameState | null = () => null;
   private readonly clock = new SimClock();
+  /** 批 MB60′（P1224 · P1227）：自有墙钟上一帧的时刻（ms）；0 = 尚无基准（首帧 / 可见性刚切回）。 */
+  private lastWall = 0;
 
   private player!: Phaser.GameObjects.Sprite;
   private ground!: Phaser.GameObjects.Graphics;
@@ -153,6 +155,20 @@ export class WorldScene extends Phaser.Scene {
 
     const st = this.getState();
     if (st) this.redrawShop(st);
+
+    // 批 MB60′（P1227）：切后台 / 锁屏 / 页面隐藏期间时钟暂停，回来不补（隐藏那帧只作废基准）。
+    if (typeof document !== "undefined") {
+      const onVisibility = (): void => {
+        this.lastWall = 0;
+        this.clock.setHidden(document.hidden);
+      };
+      document.addEventListener("visibilitychange", onVisibility);
+      this.events.once("shutdown", () => {
+        document.removeEventListener("visibilitychange", onVisibility);
+        this.clock.setHidden(false);
+        this.lastWall = 0;
+      });
+    }
   }
 
   update(_time: number, delta: number): void {
@@ -165,6 +181,21 @@ export class WorldScene extends Phaser.Scene {
       this.syncActors(st, dt);
       this.syncStaff(st);
       this.syncAmbient(st);
+    }
+
+    // 批 MB60′（P1224）：时钟喂自有墙钟（performance.now 差值），不喂 Phaser 的 delta ——
+    // Phaser TimeStep 前 120 帧的 panic 冷却会把 10fps 的 100ms 夹成 16.67ms，开局前十几秒时钟被压低；
+    // 动画（movePlayer / syncActors）仍用上面那行 Phaser 的 delta，dt 行不动。
+    // 批 MB60′（P1227）：document.hidden 期间暂停、回来不补 —— 隐藏帧记 0，回前台第一帧只建基准。
+    const hidden = typeof document !== "undefined" && document.hidden;
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    this.clock.setHidden(hidden);
+    if (hidden || this.lastWall === 0) {
+      this.lastWall = now;
+      delta = 0;
+    } else {
+      delta = now - this.lastWall;
+      this.lastWall = now;
     }
 
     // 倍速交给 SimClock 在封顶之后乘（P1170：低帧率 + 高倍速不再被封顶吃掉）
