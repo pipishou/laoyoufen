@@ -120,6 +120,13 @@ SEED_PIN = "Date.now = () => %d;" % SEED_PIN_MS
 SETTLE_CSS = (
     "*,*::before,*::after{animation-play-state:paused!important;"
     "transition:none!important;caret-color:transparent!important}"
+    # 批 MB58′ 收口（主窗补，2026-12-17）：元素截图走 captureBeyondViewport，Chromium 会把
+    # 布局宽度临时改成 clip 宽度 → 顶栏量出 `data-tight` → hud.ts 的 announceTight 掉一条
+    # 「窄屏：年份、常客与喜好先收起…」toast → 若这时弹窗正开着，MB54′ 的未读标记
+    # （`[data-toast-unread]`）就会出现，实测 shop/1440x900 多 2023 px（边界 1011,755–1048,810，
+    # 标记被 pane 右边缘裁一半）。这是截图机制自身的伪影，不是画面变化：
+    # 在静定 CSS 里把未读标记按住（数值上===清掉那条随机 toast）。
+    " [data-toast-unread],[data-toast-unread-view]{display:none!important}"
 )
 
 # 布局签名：截图目标的盒子（×100 取整，避免亚像素噪声）+ 文档总高。
@@ -205,6 +212,21 @@ PIN = r"""
   // 不拿 --allow 抹平 —— 那一格是**测试夹具**，不是画面的一部分。
   s.playerId = "framediff-fixture-player";
   s.connectCode = "TESTCD";
+  // 批 MB58′ 收口（主窗补，2026-12-17）：这九个瞬态信号被 main.ts 的 tickFeedback
+  // 消费成 showToast（`hud.showToast(s.flow.lastLikeFound)` 等）。它们什么时候被置上
+  // 取决于「PIN 之前那几百毫秒走过了几个游戏分钟」——时机不定。一旦在**弹窗已经打开**
+  // 之后被消费，MB54′ 的未读标记（`[data-toast-unread]`）就会出现在这一屏的截图里：
+  // 实测 shop/1440x900 在 1011,755–1048,810 多出 2023 px（标记被 pane 右边缘裁掉一半）。
+  // 清掉它们，截图才不含这条随机 toast；要留的 toast（如开张那句）由状态脚本自己触发。
+  s.flow.lastLikeFound = null;
+  s.flow.lastGift = null;
+  s.flow.lastLostReason = null;
+  s.flow.lastFrenzy = null;
+  s.flow.lastFavor = null;
+  s.flow.lastStreet = null;
+  s.flow.lastSides = null;
+  s.flow.lastFlavor = null;
+  s.flow.lastTier = null;
   return true;
 })()
 """
@@ -773,8 +795,20 @@ def capture(
                     if pane:
                         # 面板里的状态：数据已经摆好，现在开面板切到那一页（面板打开时才画）。
                         page.evaluate("() => document.querySelector('[data-tab=\"recipe\"]')?.click()")
+                        # 批 MB58′ 收口（主窗补，2026-12-17）：面板是动态 import（MB50′），
+                        # 冷启动时第一次点击后 300ms 未必已挂上 —— 曾偶发「点完 tab 没开面板，
+                        # 截图变成整页 375x667 而不是 pane（尺寸变了 (349,20533)→(375,667)）」。
+                        # 等面板真的开了再点页签、再等目标 pane 出现。
+                        try:
+                            page.wait_for_selector(".modal:not([hidden]) [data-tab2]", timeout=5000)
+                        except Exception:  # noqa: BLE001
+                            pass
                         page.wait_for_timeout(300)
                         page.evaluate(f"() => document.querySelector('[data-tab2=\"{pane}\"]')?.click()")
+                        try:
+                            page.wait_for_selector(st.selector, timeout=5000)
+                        except Exception:  # noqa: BLE001
+                            pass
                         page.wait_for_timeout(450)
 
                 # 换完面板文字会再触发一次排版，字体状态可能又变了 —— 再等一次（便宜）
