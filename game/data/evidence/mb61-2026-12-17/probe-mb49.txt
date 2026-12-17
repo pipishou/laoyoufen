@@ -1,0 +1,18 @@
+[watchdog] mb49 上表 420s：超时打栈并 exit 97
+URL http://localhost:4255/ mutate=None
+PASS z_tree_assert  · 期望来源 git · 期望 batch/mb61-gate-hardening · 实到 batch/mb61-gate-hardening/07fce6c2 · 本树 HEAD 07fce6c2
+PASS s_sim_untouched  · git diff main -- game/src/sim = ''（基线来源：本地 main）
+PASS a_upload_button_44  · 「上传试玩记录」95.7×44 · 在 prefbody 里=True · 行名=['音乐', '音效', '音量', '高对比', '大字', '省电', '恢复默认', '导出存档', '导入存档', '试玩记录', '上传试玩记录']
+PASS b_upload_state_text  · online=False pending=None minutes=1 · 状态句：自动上传没开：这个页面没配上报地址。想交记录就点上面的「导出试玩记录」，把文件发回给我们。
+PASS c_notice_or_hint  · 须知 4 行 · 须知可见=False（被裁 prefhelp[622,662]）· 指引可见=True y=390.6 h=112.8（被裁 None）· 指引：试玩须知在下面「操作一览」那一栏的最底下（往下滑）；遇到怪事点上面「导出试玩记录」，把下载到的文件发回给我们。
+PASS a2_upload_button_44_1440  · 1440×900：116×51.6
+SKIP d_upload_success  · dev 没设 VITE_API_BASE（uploadEnabled() false），上传分支留给带 API_BASE 的跑法
+SKIP e_upload_failure  · 同上
+PASS f_badsave_list  · 行数=2 键=['laoyou.save.v4.bad', 'laoyou.save.v4.bad.2'] 名字=['坏档备份', '坏档备份 2'] 长度在行里=True 按钮≥44=True 表头=坏档备份上次读不进来的存档原文，共 2 份；这里只能看和下载
+PASS f2_badsave_download  · 第一份 laoyoufen-badsave-20261217-121918.txt（等原文=True）· 第二份 laoyoufen-badsave-20261217-121918-2.txt（等原文=True）
+PASS g_badsave_hint  · 旁注：下载到的是上次存档的原文（不是能「导入存档」的档）；留在手机里发给开发者查问题用。 · 按钮=['导出这份存档', '知道了']
+PASS g2_badsave_export_txt  · 文件名：laoyoufen-badsave-20261217-121919.txt
+PASS h_no_pageerror  · pageerror 0 条 []
+
+13/13 PASS  
+probe.json -> D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\game\data\evidence\mb49-2026-12-15\mb49-probe.json

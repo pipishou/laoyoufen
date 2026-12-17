@@ -1,0 +1,14 @@
+[watchdog] mb40 上表 420s：超时打栈并 exit 97
+PASS a_cost_rows_order  · 五格 ['rent', 'wages', 'branchCost', 'upkeep', 'rivalGift']（应 ['rent', 'wages', 'branchCost', 'upkeep', 'rivalGift']）· 类别 ['cost', 'cost', 'cost', 'cost', 'gift']
+PASS b_no_estimate_calls  · 调用形态命中 无
+PASS c_key_has_offbook  · 账本页 key 里缺 无
+PASS d_sim_untouched  · 对 main（基线来源：本地 main）比 game/src/sim/：改了 0 个
+FAIL m_seeds_unchanged  · 四种子 [69889, 81324, 85613, 83044] vs 基线 [69889, 81324, 85613, 83044]；缓存过期：缓存来自 commit 未记（sim 指纹 d78666a9bcb742be），现在 commit 07fce6c2 / sim 指纹 be8f230a07425eb9 —— 请跑 `--run-seeds` 重跑（约 250s），或加 `--auto-reseed` 让探针自动重跑
+PASS e_tree_assert  · 期望来源 git · 期望 batch/mb61-gate-hardening · 实到 batch/mb61-gate-hardening/07fce6c2 · 本树 HEAD 07fce6c2
+PASS f_cost_rows_on_screen  · 网格 ['rent', 'wages', 'branchCost', 'upkeep', 'rivalGift'] · 标签 ['−房租', '−工资', '−分店', '−维护', '+回礼'] · 正文含驼峰=否 · 脏字=无 · 屏上「−房租 ¥1,500 · −工资 ¥3,000 · −分店 ¥3,000 · −维护 ¥180 · +回礼 ¥97」
+PASS g_calc_line  · 相符那条「算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 逐位相符 · 料钱按碗从现金里扣，不在这一行」· 差一元那条「算式 ¥20,001 − 支出 ¥7,681 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 营收取整 +¥1 · 料钱按碗从现金里扣，不在这一行」（要求含「营收取整 ±¥1」）
+PASS h_legacy_dash  · 「—」格 ['branchCost', 'upkeep', 'rivalGift']（应 branchCost/upkeep/rivalGift）· 同格出现 ¥0=否 · 结语「· 老档没记分店、维护、回礼，这条算式算不准 · 料钱按碗从现金里扣，不在这一行」
+PASS i_so_far_live  · 六格 ['monthRevenue', 'pack', 'retail', 'contest', 'event', 'gift'] · 营收 0→137（state 137）· 零售 0→137 · 结语「月底打烊时才扣房租、分店成本与设备维护 —— 结余（未扣料钱）要等月结算出来才准」
+PASS j_no_pageerror  · pageerror 0 条
+
+11 项 10 过 1 红

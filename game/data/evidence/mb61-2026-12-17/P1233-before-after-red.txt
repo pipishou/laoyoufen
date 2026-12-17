@@ -1,0 +1,25 @@
+P1233 红样对照 · mb49_probe.s_sim_untouched
+场景：「本地 main 上有已提交未推送的合并」= 用本批合并前基线 a68c8e48 当作还没被 push 上去的 origin/main
+
+改动前（git diff <未推送基线> origin/main 型）→ 红：
+  game/src/sim/az-unlocks.test.ts
+  game/src/sim/calibration.test.ts
+  game/src/sim/clock.ts
+  game/src/sim/customer.ts
+  game/src/sim/day-record-gift.test.ts
+  game/src/sim/determinism.test.ts
+  game/src/sim/events.test.ts
+  game/src/sim/offbook.ts
+  game/src/sim/price-elastic.ts
+  game/src/sim/save-io.ts
+  game/src/sim/setup.test.ts
+  game/src/sim/standin.probe.ts
+  game/src/sim/takeaway-rush.test.ts
+  game/src/sim/wait-dominant.test.ts
+  改了 14 个 → s_sim_untouched = 红（假红：这些是已并入本地 main 的改动，不是本批越界）
+
+改动后（sim_baseline_ref() → 本地 main）→ 绿：
+  （git diff main -- game/src/sim 为空）
+  改了 0 个 → s_sim_untouched = 绿（PASS）
+
+实测 mb49_probe.py 本轮 13/13 PASS（见 probe-mb49.txt）

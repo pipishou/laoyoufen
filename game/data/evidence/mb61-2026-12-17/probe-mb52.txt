@@ -1,0 +1,22 @@
+[watchdog] mb52 上表 420s：超时打栈并 exit 97
+URL http://localhost:4255/ mutate=None
+PASS z_tree_assert  · 期望来源 git · 期望 batch/mb61-gate-hardening · 实到 batch/mb61-gate-hardening/07fce6c2 · 本树 HEAD 07fce6c2
+PASS a_topbar_1440  · base: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long_likes: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long_regs: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; all: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00
+PASS a_topbar_1280  · base: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long_likes: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; long_regs: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00; all: lines=2 clipped=False text=第 1 年 · 1 月1 日06:00
+PASS a_topbar_576x432  · base: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long_likes: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long_regs: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; all: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00
+PASS a_topbar_375x667  · base: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long_likes: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; long_regs: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00; all: lines=1 clipped=False text=第 1 年 · 1 月1 日06:00
+PASS b_toast_base_visible  · display=flex checkVis=True
+PASS b_toast_under_ledger  · display=none checkVis=False modal=modal
+PASS b_toast_under_settings  · display=none checkVis=False modal=modal prefmodal
+PASS b_toast_under_collection  · display=none checkVis=False modal=modal
+PASS b_toast_after_close  · display=flex checkVis=True
+PASS b_toast_hidden_under_modal  · base=True ledger=True prefs=True collection=True after=True
+PASS c_dayreport_goto_shop  · 按钮 '去店铺 ↳' h=51.6 · 之后 {"paneExists": true, "paneHidden": false, "modalHidden": false, "reportHidden": true, "title": "店铺 · 门面与手艺", "paneRect": {"w": 1047.7, "h": 21385.8}, "dayReport": false}
+PASS d_ledger_calc_words  · 算式 算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 逐位相符 · 料钱按碗从现金里扣，不在这一行
+PASS d_ledger_no_bare_profit  · 屏上含『利润』：False
+PASS d_ledger_formula  · 复算 {'rev': 20000, 'cost': 7680, 'gift': 97, 'result': 12417, 'calc': 12417}
+PASS e_ledger_total_note  · 合计 合计 ¥22,891（营收 ¥20,000 + 账外五笔 ¥2,891）· 其中分店 ¥3,000 · 含账外收入，不是到手钱
+PASS s_sim_untouched  · sim 改动 0 个 []（登记表 tools/gate/allow-sim.json 允许 1 个：['game/src/sim/clock.ts']）
+PASS h_no_pageerror  · pageerror 0 条 []
+
+18/18 PASS  

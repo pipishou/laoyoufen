@@ -17,7 +17,7 @@
       店铺页签里连点 4 次 [data-act="mealdeal"]（弹窗开着 ⇒ toast 暂停不会先走完）
       ⇒ #toasts 里只有 3 条、最旧那条被顶掉（文本序列对得上）。
   s_sim_untouched / s_css_untouched
-      sim：除 MB56′ 的 game/src/sim/clock.ts 外不许改；
+      sim：只许改 tools/gate/allow-sim.json 登记表里登记的文件（默认空 = 一个都不许改）；
       git diff main -- game/src/sim 为空；game/src/ui/hud.css 里 MB52′ 两条隐藏规则字面不变
       （批 MB54′ 改了 hud.css 的 toastout/标记样式，故 s_css_untouched 判「两条规则字面 intact」）。
   h_no_pageerror       pageerror 0 条
@@ -55,6 +55,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 import dev_guard  # noqa: E402
 import probe_watchdog  # noqa: E402
 import probe_tree  # noqa: E402
+import probe_scope as _S  # noqa: E402
 
 URL = os.environ.get("PW_URL", "http://localhost:4250/")
 HUD_TS = GAME / "src" / "ui" / "hud.ts"
@@ -452,8 +453,10 @@ def main():
         ".dayreport:not([hidden]) ~ #toasts{display:none}" in css_text
         and "html:has(.modal:not([hidden])) #toasts{display:none}" in css_text
     )
-    other_sim = [x for x in sim_changed if x != "game/src/sim/clock.ts"]
-    check("s_sim_untouched", len(other_sim) == 0, "sim 改动 %d 个 %s（MB56′ 只允许 clock.ts）" % (len(sim_changed), sim_changed[:3]))
+    other_sim, allow_sim = _S.sim_outside_allowed(sim_changed)
+    check("s_sim_untouched", len(other_sim) == 0,
+          "sim 改动 %d 个 %s（登记表 tools/gate/allow-sim.json 允许 %d 个：%s）"
+          % (len(sim_changed), sim_changed[:3], len(allow_sim), allow_sim[:3]))
     check("s_css_untouched", hide_ok, "hud.css 改动 %d 个 %s · 两条隐藏规则字面 intact=%s"
           % (len(css_changed), css_changed[:3], hide_ok))
     check("h_no_pageerror", len(PAGE_ERRORS) == 0, "pageerror %d 条 %s" % (len(PAGE_ERRORS), PAGE_ERRORS[:3]))

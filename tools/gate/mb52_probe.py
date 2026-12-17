@@ -19,8 +19,8 @@
   e_ledger_total_note
       月报合计行含「含账外收入，不是到手钱」（P1201 的括注）。
   h_no_pageerror       pageerror 0 条
-  s_sim_untouched      git diff main -- game/src/sim 除 MB56′ 的 clock.ts 外为空
-                       （批 MB56′ · P1170 低帧率时钟：只允许 game/src/sim/clock.ts）
+  s_sim_untouched      git diff main -- game/src/sim 里不在 tools/gate/allow-sim.json 登记表内的为空
+                       （批 MB61′ 起读登记表，不再在判断里写死 sim 文件名；登记表为空 = 一个都不许改）
   z_tree_assert        建树断言（env > cwd git > SKIP；由 probe_tree 给）
   --mutate css|copy|toast|goto   消融自证（只在 dev 上跑）：
       css   → 拆掉 @media (min-height: 501px) 顶栏日期块 ⇒ a_topbar_1440 必红
@@ -58,6 +58,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 import dev_guard  # noqa: E402
 import probe_watchdog  # noqa: E402
 import probe_tree  # noqa: E402
+import probe_scope as _S  # noqa: E402
 
 URL = os.environ.get("PW_URL", "http://localhost:4250/")
 HUD_TS = GAME / "src" / "ui" / "hud.ts"
@@ -716,8 +717,10 @@ def main():
         changed = [x for x in (d.stdout or "").splitlines() if x.strip()]
     except Exception as exc:  # noqa: BLE001
         changed = ["git 失败：%s" % exc]
-    other_sim = [x for x in changed if x != "game/src/sim/clock.ts"]
-    check("s_sim_untouched", len(other_sim) == 0, "sim 改动 %d 个 %s（MB56′ 只允许 clock.ts）" % (len(changed), changed[:3]))
+    other_sim, allow_sim = _S.sim_outside_allowed(changed)
+    check("s_sim_untouched", len(other_sim) == 0,
+          "sim 改动 %d 个 %s（登记表 tools/gate/allow-sim.json 允许 %d 个：%s）"
+          % (len(changed), changed[:3], len(allow_sim), allow_sim[:3]))
     check("h_no_pageerror", len(PAGE_ERRORS) == 0, "pageerror %d 条 %s" % (len(PAGE_ERRORS), PAGE_ERRORS[:3]))
 
     ok_all = all(r["ok"] for r in ROWS)

@@ -16,7 +16,8 @@
                           键名、字节数；下载按钮 h≥44；逐份下载内容 == 原文；第二份文件名带 -2
   g_badsave_hint          坏档首屏提示里那行旁注（「不是能『导入存档』的档」）可见；导出文件名 .txt
   h_no_pageerror          pageerror 0 条
-  s_sim_untouched         `git diff origin/main -- game/src/sim` 为空（本批不动 sim/**）
+  s_sim_untouched         `git diff <基线ref> -- game/src/sim` 为空（基线：env LAOYOU_SIM_BASELINE →
+                          本地 main → origin/main；批 MB61′ P1233 起不再依赖 origin/main 是否推送）
   z_tree_assert           建树断言（env > cwd git > SKIP；由 probe_tree 给）
   --mutate upload|hint|state  消融自证（只在 dev 上跑）：
                           upload → 拆掉上传行 ⇒ a 必红
@@ -53,6 +54,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 import dev_guard  # noqa: E402
 import probe_watchdog  # noqa: E402
 import probe_tree  # noqa: E402
+import probe_scope as _S  # noqa: E402
 
 URL = os.environ.get("PW_URL", "http://localhost:4253/")
 HUD_TS = GAME / "src" / "ui" / "hud.ts"
@@ -203,15 +205,20 @@ def run_settings(b):
     tree_ok, tree_why = probe_tree.check_tree(pg)
     check("z_tree_assert", tree_ok, tree_why)
 
-    # sim 一个字节也不许动
-    try:
-        diff = subprocess.run(
-            ["git", "diff", "--name-only", "origin/main", "--", "game/src/sim"],
-            cwd=str(ROOT), capture_output=True, text=True, timeout=30,
-        ).stdout.strip()
-    except Exception as exc:  # noqa: BLE001
-        diff = "git 失败：%s" % exc
-    check("s_sim_untouched", diff == "", "git diff origin/main -- game/src/sim = %r" % diff[:160])
+    # sim 一个字节也不许动（批 MB61′ P1233：按基线 ref 判，不看 origin/main 有没有 push）
+    base, base_src = _S.sim_baseline_ref()
+    if base is None:
+        check("s_sim_untouched", True, "SKIP：%s" % base_src)
+    else:
+        try:
+            diff = subprocess.run(
+                ["git", "diff", "--name-only", base, "--", "game/src/sim"],
+                cwd=str(ROOT), capture_output=True, text=True, timeout=30,
+            ).stdout.strip()
+        except Exception as exc:  # noqa: BLE001
+            diff = "git 失败：%s" % exc
+        check("s_sim_untouched", diff == "",
+              "git diff %s -- game/src/sim = %r（基线来源：%s）" % (base, diff[:160], base_src))
 
     enter_game(pg)
     open_settings(pg)
