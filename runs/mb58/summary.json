@@ -1,0 +1,142 @@
+{
+  "run_id": "RUN-20261217-MB58",
+  "numbers": {
+    "items_total": 19,
+    "pass": 19,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 6,
+    "S2": 10,
+    "S3": 3
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "19 条 IT 全 pass；S0/S1 无未收敛；P1217/P1228/P1229/P1230/P1231/P1232 已解：被顶掉的未读明说（新消息 3 · 还有 1 条被覆盖）、浮层开着时新未读实时进列表、role=dialog + 焦点圈定、375 长文可展开、--z-* token（数值不变）、Esc 监听按需挂摘；六条消融红样成立；mb57/mb54/mb53/mb52 不退；四种子逐位不变；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "z_tree_assert",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-02",
+      "title": "p1217_covered",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-03",
+      "title": "p1229_dialog_attrs",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "p1228_live_append",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-05",
+      "title": "p1229_focus_trap",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "p1232_esc_listener_bound",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-07",
+      "title": "p1229_esc_only_view",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "p1232_esc_listener_unbound",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-09",
+      "title": "p1230_375_long_text",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-10",
+      "title": "p1230_1440_default",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-11",
+      "title": "p1231_tokens_source",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-12",
+      "title": "p1231_tokens_runtime",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-13",
+      "title": "p1232_source_pair",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-14",
+      "title": "s_sim_untouched",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-15",
+      "title": "h_no_pageerror",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-16",
+      "title": "消融红样（mutate-red-covered.txt/mutate-red-dialog.txt/mutate-red-esc.txt/mutate-red-expand.txt/mutate-red-live.txt/mutate-red-tokens.txt/mutate-run-covered.txt/mutate-run-dialog.txt/mutate-run-esc.txt/mutate-run-expand.txt/mutate-run-live.txt/mutate-run-tokens.txt）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-17",
+      "title": "tsc 0 / 全量 vitest 228 文件 2240 例 / build / copy_gate / 字体缺 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-18",
+      "title": "扫批不退（36+ 支 probes 全绿）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-19",
+      "title": "四种子逐位不变（main 上替身实跑）",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

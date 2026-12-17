@@ -1,0 +1,14 @@
+PASS a_mb52_registry · 走 sim_outside_allowed=True · 仍写死 clock.ts=False
+PASS a_mb53_registry · 走 sim_outside_allowed=True · 仍写死 clock.ts=False
+PASS a_mb54_registry · 走 sim_outside_allowed=True · 仍写死 clock.ts=False
+PASS b_registry_default · 登记表 ['game/src/sim/clock.ts'] · 字段齐=True
+PASS c_registry_empty_red · 空表 → 越界 ['game/src/sim/clock.ts', 'game/src/sim/beat.ts']
+PASS d_registry_bad_red · 坏表 → 越界 ['game/src/sim/clock.ts']
+PASS e_baseline_ref · ref=main（来源：本地 main）
+PASS e2_baseline_env · env 覆盖 → deadbeef（env LAOYOU_SIM_BASELINE=deadbeef）
+PASS f_mb49_no_origin · 用 sim_baseline_ref=True · 代码里写死 origin/main=False
+PASS g_mb40_stale_hint · 过期场景 m_seeds_unchanged=False · 文案含提示=True · 源码含 --auto-reseed=True
+PASS h_standin_warn · 低阈值 → exit 3 · 告警=True
+PASS h2_standin_checkload · --check-load 高阈值（不带 --fail-on-load）→ exit 0
+PASS i_standin_runjson · 文件字段 ['wall_seconds', 'started_at', 'ended_at', 'before', 'after'] · 耗时 0.08
+PASS j_src_untouched · git diff main -- game/src 行数 0

@@ -1,0 +1,15 @@
+PASS z_tree_assert · 期望来源 git · 期望 batch/mb58-unread-live · 实到 batch/mb58-unread-live/45d89503 · 本树 HEAD 45d89503
+PASS p1217_covered · mark='新消息 3 · 还有 1 条被覆盖' aria='新消息 3 条，点开看' live='新消息 3 条' covered='还有 1 条被覆盖（只保留最近 3 条）' items=3 toasts=3
+PASS p1229_dialog_attrs · role='dialog' aria-modal='true' aria-label='未读消息' viewVis=True
+PASS p1228_live_append · items=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算'] toasts=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算'] covered='还有 2 条被覆盖（只保留最近 3 条）' mark='新消息 3 · 还有 2 条被覆盖'
+PASS p1229_focus_trap · tab×8 inside=True · shift+tab×6 inside=True
+PASS p1232_esc_listener_bound · base=0 open=1 added=2 removed=1
+PASS p1229_esc_only_view · viewVis=False markVis=True activeIsMark=True modal=modal
+PASS p1232_esc_listener_unbound · base=0 after-esc=0 added=2 removed=2
+PASS p1230_375_long_text · collapse ellipsis=True · expanded full=True (expanded=true ws=normal itemScrollH=133 clientH=133 viewScrollW=414 clientW=414) · recollapse=True
+PASS p1230_1440_default · ws=nowrap overflow=ellipsis viewScrollW=261 clientW=261
+PASS p1231_tokens_source · tokens={'--z-modal': '50', '--z-settle': '60', '--z-dayreport-base': '70', '--z-guide': '72', '--z-toast': '80', '--z-event': '82', '--z-dayreport': '90', '--z-prefs': '96', '--z-unread': '97'} · rules=.modal=True; .eventmodal=True; #toasts=True; .dayreport=True; .settlebar=True; .modal.dayreport=True; .modal.prefmodal=True; .toastunread=True; .toastunreadview=True
+PASS p1231_tokens_runtime · computed={'panel': '50', 'toasts': '80', 'event': '82', 'dayreport': '90', 'prefmodal': '96', 'settle': '60', 'mark': '97', 'view': '97'} tokens={'modal': '50', 'settle': '60', 'dayBase': '70', 'guide': '72', 'toast': '80', 'event': '82', 'day': '90', 'prefs': '96', 'unread': '97'}
+PASS p1232_source_pair · add/remove 成对 + bind/unbind + handler
+PASS s_sim_untouched · sim 改动 0 个 []
+PASS h_no_pageerror · pageerror 0 条 []

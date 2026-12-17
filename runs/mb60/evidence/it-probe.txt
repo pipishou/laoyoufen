@@ -1,0 +1,9 @@
+PASS z_tree_assert · 期望来源 env · 期望 main · 实到 main/35cad474 · 本树 HEAD 35cad474
+PASS a_500ms_16x · 500ms/帧（约2fps）· ×16 · 墙钟 3.04s · +49 分 → 16.10 分/秒（门槛 12；旧口径 8）
+PASS b_2000ms_16x · 2000ms/帧（0.5fps）· ×16 · 墙钟 4.02s · +64 分 → 15.91 分/秒（门槛 12；旧 1fps 顶只剩 8）
+PASS c_10fps_cold_1x · 10fps · 不预热 · ×1 · 墙钟 10.06s · +10 分（期望 10±2）· phase prep→open
+PASS d_10fps_cold_16x · 10fps · 不预热 · ×16 · 墙钟 10.07s · +158 分（期望 ~160；旧 panic 冷却明显偏低）· 门槛 ≥120
+PASS e_hidden_pause_1x · ×1 · 隐藏 3.01s 期间 +0 分（须 0）· 回前台立刻 True · 首帧窗 0.62s 内 +0（须 ≤2）· 随后 1 秒 +1 分
+PASS f_hidden_16x_nocatchup · ×16 · 隐藏 3.01s 期间 +0 分（须 0；若补 3 秒×16 会是 48）· 首帧窗 +0（须 ≤2）· 随后 1.02s 内 +16 ≤ 18（=1秒×16+2）
+PASS g_source_clock · MAX_VISIBLE_FRAME_MS:True hidden门:True 分流:True 墙钟+hidden:True dt250与push:True
+PASS h_no_pageerror · pageerror 0 条 []

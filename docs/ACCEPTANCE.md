@@ -5,7 +5,8 @@
 > **这一份是唯一的「现在算什么算过关」入口。** 以后每跑一次整体验收，只改这一份里的日期、数字与文档链接，不再新开一份 `三维度整体验收-*.md`（解 P415：验收文档越攒越多，谁也说不清哪份是当期）。
 
 ## 一、当期是哪一份
-- **当期最后一批（2026-12-17 08:10）**：[批MB54-弹窗未读标记-2026-12-16.md](批MB54-弹窗未读标记-2026-12-16.md) + [批MB55-去店铺直达-2026-12-16.md](批MB55-去店铺直达-2026-12-16.md) + [批MB56-低帧率时钟-2026-12-16.md](批MB56-低帧率时钟-2026-12-16.md) + [批MB57-未读浮层收口-2026-12-17.md](批MB57-未读浮层收口-2026-12-17.md)（**四支并行收口**：①MB54′ 弹窗未读标记 + toast 淡出同步（P1208/P1209，已解）②MB55′ 打烊单「去店铺」直达扩店段 + 极端值顶栏常客入口（P1202/P1205，已解）③MB56′ 低帧率时钟：倍速改在封顶（1000ms）之后乘（P1170，已解）④MB57′ 未读浮层收口：多条未读列表 / 44 屏幕 px / aria-live / Esc 还焦点 / 不重播入场（P1213–P1216，已解）；四种子不变 69 889/81 324/85 613/83 044；`runs/mb54|mb55|mb56|mb57` 全 pass（15+13+9+13=50 IT）；build id `8072d8d0fc` · eye 5 视口真红 0 · AI 4 ok · 长跑 9/9）
+- **当期最后一批（2026-12-17 14:05）**：[批MB58-未读浮层收口二-2026-12-17.md](批MB58-未读浮层收口二-2026-12-17.md) + [批MB59-直达与紧凑补全-2026-12-17.md](批MB59-直达与紧凑补全-2026-12-17.md) + [批MB60-极低帧率与切后台-2026-12-17.md](批MB60-极低帧率与切后台-2026-12-17.md) + [批MB61-探针门治-2026-12-17.md](批MB61-探针门治-2026-12-17.md)（**四支并行收口，P1217–P1234 全部关闭**：①MB58′ 未读浮层二（被顶掉明说 / 浮层实时 / dialog+焦点圈定 / 375 长文展开 / --z-* token / Esc 按需挂摘）②MB59′ 直达与紧凑补全（open(tab, anchor?) 进类型层 / 844×390 tight 入口 / 打烊单店铺句直达 / 夹具抽 JSON / 图鉴常客行可见）③MB60′ 极低帧率与切后台（MAX_VISIBLE_FRAME_MS=4000 / 自有墙钟绕开 panic 冷却 / 切后台暂停不补）④MB61′ 探针门治（sim 豁免改登记表 / 替身负载体检 / mb49 基线 ref / mb40 过期提示 + --auto-reseed）；四种子不变 69 889/81 324/85 613/83 044；`runs/mb58|mb59|mb60|mb61` 全 pass（19+15+13+17=64 IT）；build id `807837ae8e` · eye 5 视口真红 0 · AI 4 ok · 长跑 9/9）
+- **上一批（2026-12-17 08:10）**：[批MB54-弹窗未读标记-2026-12-16.md](批MB54-弹窗未读标记-2026-12-16.md) + [批MB55-去店铺直达-2026-12-16.md](批MB55-去店铺直达-2026-12-16.md) + [批MB56-低帧率时钟-2026-12-16.md](批MB56-低帧率时钟-2026-12-16.md) + [批MB57-未读浮层收口-2026-12-17.md](批MB57-未读浮层收口-2026-12-17.md)（**四支并行收口**：①MB54′ 弹窗未读标记 + toast 淡出同步（P1208/P1209，已解）②MB55′ 打烊单「去店铺」直达扩店段 + 极端值顶栏常客入口（P1202/P1205，已解）③MB56′ 低帧率时钟：倍速改在封顶（1000ms）之后乘（P1170，已解）④MB57′ 未读浮层收口：多条未读列表 / 44 屏幕 px / aria-live / Esc 还焦点 / 不重播入场（P1213–P1216，已解）；四种子不变 69 889/81 324/85 613/83 044；`runs/mb54|mb55|mb56|mb57` 全 pass（15+13+9+13=50 IT）；build id `8072d8d0fc` · eye 5 视口真红 0 · AI 4 ok · 长跑 9/9）
 - **上一批（2026-12-16 22:25）**：[批MB53-弹窗期间toast计时-2026-12-16.md](批MB53-弹窗期间toast计时-2026-12-16.md)（**MB53′ 弹窗期间 toast 计时（P1204，已解）**：弹窗开着时 `#toasts` 被 CSS 藏（MB52′ 规则）不再让 2.8s 定时照走 —— `showToast` 改共享 rAF 计时源，只在可见时扣时间（隐藏 3.8s 仍在 · 关后 0.2s 可见 · 1.5s 仍在 · 3.7s 清）；`hud.css` 与 `sim/**` 一字未改、没跑替身（四种子不变 69 889/81 324/85 613/83 044）；`runs/mb53` 11 IT pass；部署 md5 `095fac63…` · 240 块 · site_gate 29/29 · 线上 16 文件全 SAME · BUILD `e85288f87b`）
 - **上一批（2026-12-16 18:45）**：[批MB52-外测前界面五条-2026-12-16.md](批MB52-外测前界面五条-2026-12-16.md)（**MB52′ 外测前五条界面事（P1197–P1201，已解）**：①顶栏日期拆两行（1440/1280 固定 2 行不裁；576×432 / 375×667 仍 1 行；极端值 `data-tight` 隐藏常客格兜底）②弹窗（月报/设置/图鉴）打开时 `#toasts{display:none}`（原来 toast 压在正文上）③打烊单加「去店铺 ↳」≥44px 直达店铺页 ④月报「利润」改口径「结余（未扣料钱）」+ 算式行说明料钱不走这一行 ⑤合计行加注「含账外收入，不是到手钱」；主窗补 `f314aef4` 窄屏脚注两行网格修 mb28c 回归；四种子不变 69 889/81 324/85 613/83 044；`runs/mb52` 11 IT pass；部署 md5 `a9755165…` · 239 块 · site_gate 29/29 · 线上 11 文件全 SAME · BUILD `96f55dd44a`）
 - **上一批（2026-12-15 21:35）**：[批MB49-试玩反馈入口-2026-12-15.md](批MB49-试玩反馈入口-2026-12-15.md) + [批MB50-首屏拆包-2026-12-15.md](批MB50-首屏拆包-2026-12-15.md) + [批MB51-价格弹性-2026-12-15.md](批MB51-价格弹性-2026-12-15.md)（**外测前必补 + 建议，三支同批**：①MB49′ 手机玩家在设置里就能点「上传试玩记录」并看到回执/失败原因，坏档备份列表逐份下载、坏档导出旁注「不是能导入存档的档」，试玩须知被裁时给指引；②MB50′ 首屏拆包：phaser/world/panels/ledger/beat 改懒加载，弱网 t_action 3867→2185 ms（证据中位 2064 ms），首屏 JS 571 935→221 204 B（38.6%）；③MB51′ 拆钱包地板让价格弹性成立（¥9→¥15 碗数 −57.1%、流失率 71.0→83.4%），**四种子基线易主**：营收 69 889 / 81 324 / 85 613 / 83 044（旧 124 013 / 153 095 / 152 470 / 112 108），现金 128 937 / 119 205 / 161 907 / 110 839；4 条旧断言按分渠道计数改写。全门：tsc 0 · vitest **2112 例全过** · build×2 同哈希（`index-BIYgfISD.js` 579 932 `1061647939…` · `index-_JNXSb9X.css` 92 520 `FAF1E12A…` · build id `ee01d8b2ea`）· 探针扫批全绿 · 帧差 30/30 · 眼门 `prelaunch-2026-12-15` 真红 0 · AI 4/4 · 长跑 9/9。测试判定 `runs/mb49|mb50|mb51/run.json` 全 pass（9 + 8 + 7 条 IT））
@@ -2731,3 +2732,43 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 - `deploy\deploy-cli.ps1 -SkipBuild` 成功：tar 0.69 MB · md5 **`30cec96294fe9831bc5fb68797041b12`** · **240 块** · `service: active` · nginx reloaded · 外网 8 项 ok · 线上产物 `assets/index-5JqOGwXN.js`（与本地 dist 一致）。
 - `site_gate.py` **29/29 true**；线上 16 文件 SHA256 与 `game/dist` 全 SAME（`ALL_SAME=True` · `BUILD=8072d8d0fc`）。
 - 复核：`mb34b_probe --url dev4249 --preview 4250` **8/8**（dev.sha=preview.sha=`934e83d5`）· 扫批 36 支 **bad=0**。
+
+## 五·九十九、MB58′–MB61′ 收口：把 P1217–P1234 全部关掉（2026-12-17）
+
+### 九十九·一 合并在哪
+
+- MB58′（副窗1 / fork51 / `batch/mb58-unread-live`，树 `51d97d64`）→ merge **`42a2751c`**：`ui/hud.ts` 未读浮层二段（P1217 被覆盖明说 `unreadMarkText`、P1228 实时重画 `renderUnreadRows` + `unreadSigOf`、P1229 `role=dialog`/`aria-modal`/Tab 圈定、P1230 375 长文展开 `aria-expanded`、P1231 `:root --z-*` token 数值不变、P1232 `bindUnreadEsc/unbindUnreadEsc` 按需挂摘）；`mb58.test.ts` 21 例；`mb58_probe.py` 15 项 + 六条消融；档案 `docs/批MB58-未读浮层收口二-2026-12-17.md`。
+- MB59′（副窗2 / fork52 / `batch/mb59-anchor-compact`，树 `406372e6`）→ merge **`ca134030`**：`panels/types.ts:126 open(tab, anchor?)`、`main.ts:292-297` 删就地断言、`hud.responsive.css:1500-1526` max-height:500 补 `.regsjump`、`hud.ts` 日注旁 `data-day-note-shop`、`game/tools/fixtures/extreme-topbar.json`、`mb59.test.ts` 10 例、`mb59_probe.py` 11 项；framediff 基准重存（closing-wait/closing-queue 多一颗按钮）；档案 `docs/批MB59-直达与紧凑补全-2026-12-17.md`。
+- MB60′（副窗3 / fork53 / `batch/mb60-clock-bg`，树 `2408c30f`）→ merge **`35cad474`**：`sim/clock.ts` `MAX_VISIBLE_FRAME_MS=4000` + `setHidden/isHidden`、`render/world.ts` 自有 `performance.now` 墙钟 + `visibilitychange` 的 hidden 门；`mb60.test.ts` 12 例、`mb60_probe.py` 9 项 + `--mutate lowfps|hidden`；档案 `docs/批MB60-极低帧率与切后台-2026-12-17.md`（W3 交付后会话卡住无回执，主窗补写文档、在其树提交并合并）。
+- MB61′（副窗2 / fork52 / `batch/mb61-gate-hardening`，树 `408f9a77`）→ merge **`da4d590f`**：`probe_scope.py` `ALLOW_REGISTRY` + `sim_outside_allowed` + `sim_baseline_ref`、`allow-sim.json`、`mb52/53/54_probe` 走登记表、`mb49_probe` 基线改 ref、`mb40_probe` 过期提示 + `--auto-reseed`、`standin_wrapper.py`、`mb61_probe.py` 14 项；档案 `docs/批MB61-探针门治-2026-12-17.md`。
+- 主窗补：`07fce6c2`（帧差 shop/1440 假红根因：captureBeyondViewport 改布局宽 → `announceTight` toast → MB54′ 未读标记入镜；PIN 清 9 个瞬态 flow 信号 + SETTLE_CSS 按住未读标记 + 等面板动态 import 再点页签；重存 baseline 去掉误入镜标记）· `3451a915` / 之后 main 上 `mb40 --run-seeds`（MB60 改 sim 后指纹变）· `e2161857`（MB60 后替身复核 69 889/81 324/85 613/83 044 + 缓存刷新 + mb60 探针 main 读数）。
+
+### 九十九·二 主窗亲跑读数表
+
+| 门 | 读数 |
+|---|---|
+| tsc | **0** |
+| vitest（`--no-file-parallelism`） | **228 文件 / 2 240 例全过** |
+| 新探针 | `mb58 15/15` · `mb59 11/11` · `mb60 9/9` · `mb61 14/14` |
+| 扫批（43 支） | 首轮 **bad=1**（`mb34b_dev c_preview_matches_dev`：preview sha 35cad474 落后于 dev e2161857）→ 重建 + 重启 preview 后 `mb34b 8/8`；其余全 rc=0 |
+| 帧差 | **30/30 · 0 px**（基准含 MB59′ 的 closing-wait/closing-queue 重存） |
+| 眼门 | `--slug mb58-mb61-2026-12-17`：5 视口 ok（595/500/509/1148/1318 色）· stamp 216 · 噪声 12 · 真红 0 |
+| AI 落点 | 4 ok（exit 0） |
+| 长跑 | **9/9**（fps min 58.0 / avg 60.0 · 堆 0.0 · 一句话 8 次 0.2/天 · 白名单外 console error 0 · 4xx 22 全在接口） |
+| 小门 | copy_gate ok · debug_exit_gate ok · audit_counts 全过 · audit_pixel ok（sechd 64 · icon( 60 · data-act 52）· gen:server ok · 字体缺 0 |
+| 四种子 | 逐位不变 **69 889 / 81 324 / 85 613 / 83 044**（现金 128 937 / 119 205 / 161 907 / 110 839） |
+| build | build id `807837ae8e`（main `e2161857` 之后，`index-*.js` 待回填） |
+
+### 九十九·三 聚鲸测试判定
+
+- `runs/mb58` 19 IT pass（S0 0 / S1 6 / S2 10 / S3 3）、`runs/mb59` 15 IT pass（S1 7 / S2 5 / S3 3）、`runs/mb60` 13 IT pass（S1 9 / S2 2 / S3 2）、`runs/mb61` 17 IT pass（S1 7 / S2 9 / S3 1）；四份 `test_gate.py runs\mb58|mb59|mb60|mb61` 全 **PASS**。
+
+### 九十九·四 缺口账
+
+- 本批解：**P1217、P1228–P1232**（MB58′）· **P1218–P1222**（MB59′）· **P1223、P1224、P1227**（MB60′）· **P1225、P1226、P1233、P1234**（MB61′）。到此 **P1217–P1234 全部关闭**。
+- 新开：**P1235–P1239**（MB58′）· **P1240–P1243**（MB59′）· **P1250–P1254**（MB61′）；MB60′ 未报新缺口（P1245–P1249 保留未用）。
+- 主窗新记 **P1255**：`mb18_probe` D 判别力两条（`d_zindex_back_breaks` / `d_overlap_back`）已过时——注回旧 CSS 也不再造成重叠（布局早已变），与 MB58′ 的 `--z-*` token 无关。判据：重立判别力注入（按现几何）。
+
+### 九十九·五 部署
+
+- （见回填）

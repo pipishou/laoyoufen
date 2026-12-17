@@ -1,0 +1,584 @@
+{
+  "id": "RUN-20261217-MB58",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB58′（未读浮层收口二：P1217 / P1228 / P1229 / P1230 / P1231 / P1232）",
+    "profile": "P1",
+    "build": "main@35cad474（merge MB58′/MB59′/MB60′/MB61′）+ e2161857（替身复核/缓存）+ build id 99466fd0b0",
+    "scope": "ui/hud.ts + ui/hud.css + ui/toast-clock.ts + mb58.test.ts + mb58_probe.py"
+  },
+  "started_at": "2026-12-17T11:00:00+08:00",
+  "fact_sources": [
+    "缺陷回归：docs/ACCEPTANCE.md §五·九十八·四（P1217–P1234）",
+    "副窗回执（mb58 树提交，probe 读数，消融红样）",
+    "主窗亲跑（main 合并后复跑探针、扫批、替身、五门、部署比对）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "P1235–P1239（浮层重画收起展开态 / 读屏不念被覆盖 / 768 展开态 / guide.css 还字面 72 / 重复挂载 Esc 顺序）",
+      "reason": "已记缺口，本批只收 P1217/P1228–P1232"
+    },
+    {
+      "item": "真机触屏量尺",
+      "reason": "本机 Playwright 是桌面 context 三视口"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 19,
+    "pass": 19,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 6,
+    "S2": 10,
+    "S3": 3
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "19 条 IT 全 pass；S0/S1 无未收敛；P1217/P1228/P1229/P1230/P1231/P1232 已解：被顶掉的未读明说（新消息 3 · 还有 1 条被覆盖）、浮层开着时新未读实时进列表、role=dialog + 焦点圈定、375 长文可展开、--z-* token（数值不变）、Esc 监听按需挂摘；六条消融红样成立；mb57/mb54/mb53/mb52 不退；四种子逐位不变；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "z_tree_assert",
+      "method": "z_tree_assert（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 z_tree_assert 为 true",
+      "actual": "PASS z_tree_assert · 期望来源 git · 期望 batch/mb58-unread-live · 实到 batch/mb58-unread-live/45d89503 · 本树 HEAD 45d89503",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "p1217_covered",
+      "method": "p1217_covered（mb58_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1217_covered 为 true",
+      "actual": "PASS p1217_covered · mark='新消息 3 · 还有 1 条被覆盖' aria='新消息 3 条，点开看' live='新消息 3 条' covered='还有 1 条被覆盖（只保留最近 3 条）' items=3 toasts=3",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "p1229_dialog_attrs",
+      "method": "p1229_dialog_attrs（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 p1229_dialog_attrs 为 true",
+      "actual": "PASS p1229_dialog_attrs · role='dialog' aria-modal='true' aria-label='未读消息' viewVis=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "p1228_live_append",
+      "method": "p1228_live_append（mb58_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1228_live_append 为 true",
+      "actual": "PASS p1228_live_append · items=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算'] toasts=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算'] covered='还有 2 条被覆盖（只保留最近 3 条）' mark='新消息 3 · 还有 2 条被覆盖'",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "p1229_focus_trap",
+      "method": "p1229_focus_trap（mb58_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1229_focus_trap 为 true",
+      "actual": "PASS p1229_focus_trap · tab×8 inside=True · shift+tab×6 inside=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "p1232_esc_listener_bound",
+      "method": "p1232_esc_listener_bound（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 p1232_esc_listener_bound 为 true",
+      "actual": "PASS p1232_esc_listener_bound · base=0 open=1 added=2 removed=1",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "p1229_esc_only_view",
+      "method": "p1229_esc_only_view（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 p1229_esc_only_view 为 true",
+      "actual": "PASS p1229_esc_only_view · viewVis=False markVis=True activeIsMark=True modal=modal",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "p1232_esc_listener_unbound",
+      "method": "p1232_esc_listener_unbound（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 p1232_esc_listener_unbound 为 true",
+      "actual": "PASS p1232_esc_listener_unbound · base=0 after-esc=0 added=2 removed=2",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "p1230_375_long_text",
+      "method": "p1230_375_long_text（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 p1230_375_long_text 为 true",
+      "actual": "PASS p1230_375_long_text · collapse ellipsis=True · expanded full=True (expanded=true ws=normal itemScrollH=133 clientH=133 viewScrollW=414 clientW=414) · recollapse=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "p1230_1440_default",
+      "method": "p1230_1440_default（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 p1230_1440_default 为 true",
+      "actual": "PASS p1230_1440_default · ws=nowrap overflow=ellipsis viewScrollW=261 clientW=261",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "p1231_tokens_source",
+      "method": "p1231_tokens_source（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 p1231_tokens_source 为 true",
+      "actual": "PASS p1231_tokens_source · tokens={'--z-modal': '50', '--z-settle': '60', '--z-dayreport-base': '70', '--z-guide': '72', '--z-toast': '80', '--z-event': '82', '--z-dayreport': '90', '--z-prefs': '96', '--z-unread': '97'} · rules=.modal=True; .eventmodal=True; #toasts=True; .dayreport=True; .settlebar=True; .modal.dayreport=True; .modal.prefmodal=True; .toastunread=True; .toastunreadview=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "p1231_tokens_runtime",
+      "method": "p1231_tokens_runtime（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 p1231_tokens_runtime 为 true",
+      "actual": "PASS p1231_tokens_runtime · computed={'panel': '50', 'toasts': '80', 'event': '82', 'dayreport': '90', 'prefmodal': '96', 'settle': '60', 'mark': '97', 'view': '97'} tokens={'modal': '50', 'settle': '60', 'dayBase': '70', 'guide': '72', 'toast': '80', 'event': '82', 'day': '90', 'prefs': '96', 'unread': '97'}",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "p1232_source_pair",
+      "method": "p1232_source_pair（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 p1232_source_pair 为 true",
+      "actual": "PASS p1232_source_pair · add/remove 成对 + bind/unbind + handler",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "s_sim_untouched",
+      "method": "s_sim_untouched（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 s_sim_untouched 为 true",
+      "actual": "PASS s_sim_untouched · sim 改动 0 个 []",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "h_no_pageerror",
+      "method": "h_no_pageerror（mb58_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 h_no_pageerror 为 true",
+      "actual": "PASS h_no_pageerror · pageerror 0 条 []",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb58-2026-12-17/mb58-probe.json",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb58/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb58_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-16",
+      "title": "消融红样（mutate-red-covered.txt/mutate-red-dialog.txt/mutate-red-esc.txt/mutate-red-expand.txt/mutate-red-live.txt/mutate-red-tokens.txt/mutate-run-covered.txt/mutate-run-dialog.txt/mutate-run-esc.txt/mutate-run-expand.txt/mutate-run-live.txt/mutate-run-tokens.txt）",
+      "method": "mb58_probe --mutate",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "红样成立",
+      "actual": "FAIL p_covered  · 消融后没能通过（红，符合预期） · mark='新消息 3' covered='' items=0 / FAIL p_dialog  · 消融后没能通过（红，符合预期） · role='group' aria-modal='true' / FAIL p_esc  · 消融后没能通过（红，符合预期） · base=0 after=1 added=2 removed=1 viewHidden=True / FAIL p_expand  · 消融后没能通过（红，符合预期） · expanded='false' ws='nowrap'",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb58/evidence/mutate-red-covered.txt",
+          "replay": "见 mb58_probe --mutate"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb58/evidence/mutate-red-dialog.txt",
+          "replay": "见 mb58_probe --mutate"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb58/evidence/mutate-red-esc.txt",
+          "replay": "见 mb58_probe --mutate"
+        }
+      ]
+    },
+    {
+      "id": "IT-17",
+      "title": "tsc 0 / 全量 vitest 228 文件 2240 例 / build / copy_gate / 字体缺 0",
+      "method": "主窗亲跑 tsc, vitest --no-file-parallelism, build, copy_gate, subset-font",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0；vitest Test Files 228 passed · Tests 2240 passed；build id 99466fd0b0；copy_gate ok；字体缺 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb58/evidence/gates.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 日志",
+          "ref": "runs/.tmp_vit60.log",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-18",
+      "title": "扫批不退（36+ 支 probes 全绿）",
+      "method": "主窗 sweep61",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "bad=0",
+      "actual": "见 runs/mb58/evidence/sweep61.txt",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb58/evidence/sweep61.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep61.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-19",
+      "title": "四种子逐位不变（main 上替身实跑）",
+      "method": "npm run -s probe:standin",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "69889/81324/85613/83044",
+      "actual": "standin-latest.json commit 35cad474，四种子 69889/81324/85613/83044（现金 128937/119205/161907/110839）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ]
+    }
+  ]
+}

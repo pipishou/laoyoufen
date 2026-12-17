@@ -1,0 +1,466 @@
+{
+  "id": "RUN-20261217-MB59",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB59′（直达与紧凑补全：P1218 / P1219 / P1220 / P1221 / P1222）",
+    "profile": "P1",
+    "build": "main@35cad474（merge MB58′/MB59′/MB60′/MB61′）+ e2161857（替身复核/缓存）+ build id 99466fd0b0",
+    "scope": "ui/panels/types.ts + ui/panels.ts + ui/hud.ts + ui/hud.responsive.css + fixture + mb59.test.ts + mb59_probe.py"
+  },
+  "started_at": "2026-12-17T11:00:00+08:00",
+  "fact_sources": [
+    "缺陷回归：docs/ACCEPTANCE.md §五·九十八·四（P1217–P1234）",
+    "副窗回执（mb59 树提交，probe 读数，消融红样）",
+    "主窗亲跑（main 合并后复跑探针、扫批、替身、五门、部署比对）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "P1240–P1243（mb27b 白名单 / 打烊单两个去店铺按钮 / 无消融的三项 / mb55_probe 仍内联夹具）",
+      "reason": "已记缺口，本批只收 P1218–P1222"
+    },
+    {
+      "item": "真机触屏量尺",
+      "reason": "本机 Playwright 桌面三视口"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 15,
+    "pass": 15,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 7,
+    "S2": 5,
+    "S3": 3
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "15 条 IT 全 pass；S0/S1 无未收敛；P1218/P1219/P1220/P1221/P1222 已解：open(tab, anchor?) 进类型层并删 main 断言、844×390 tight 态有可点常客入口、打烊单「店铺页的…」带直达按钮滚到扩店段、极端夹具抽 extreme-topbar.json 两处共用、图鉴常客行 375 可见；消融 compact/notelink 红样成立；mb55/mb52 不退；四种子逐位不变；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "needs_dev_server",
+      "method": "needs_dev_server（mb59_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 needs_dev_server 为 true",
+      "actual": "PASS needs_dev_server · dev_guard.serves_source=True",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "a_compact_tight_entry_844",
+      "method": "a_compact_tight_entry_844（mb59_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 a_compact_tight_entry_844 为 true",
+      "actual": "PASS a_compact_tight_entry_844 · tight=True display=flex pe=auto vis=True rect=[565.2, 26.4, 114.8, 18.7] hit=SPAN.k inside=True text='常客 15 喜好 72/72'",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "a2_normal_tight_entry_1440",
+      "method": "a2_normal_tight_entry_1440（mb59_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 a2_normal_tight_entry_1440 为 true",
+      "actual": "PASS a2_normal_tight_entry_1440 · tight=True display=flex pe=auto rect=[1159.5, 60.9, 155.9, 24.8] inside=True text='常客 15 喜好 72/72'",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "f_no_topbar_overflow",
+      "method": "f_no_topbar_overflow（mb59_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 f_no_topbar_overflow 为 true",
+      "actual": "PASS f_no_topbar_overflow · 844 sw=1024/1024 · 576 sw=1024/1024",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "b2_note_shop_hidden_without_clause",
+      "method": "b2_note_shop_hidden_without_clause（mb59_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 b2_note_shop_hidden_without_clause 为 true",
+      "actual": "PASS b2_note_shop_hidden_without_clause · note='今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。' btnHidden=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "b_note_shop_entry_375",
+      "method": "b_note_shop_entry_375（mb59_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 b_note_shop_entry_375 为 true",
+      "actual": "PASS b_note_shop_entry_375 · visible=True(btnHidden=False hitInside=True note含=True) · click=True scrollTop=276 inTopBand=True inView=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "d_collection_regs_visible_375",
+      "method": "d_collection_regs_visible_375（mb59_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 d_collection_regs_visible_375 为 true",
+      "actual": "PASS d_collection_regs_visible_375 · pane=True vis=True inView=True text='常客 15 位 —— 对上哪位顾客的口味，他就常来，回访更勤'",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "e_p1218_source",
+      "method": "e_p1218_source（mb59_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 e_p1218_source 为 true",
+      "actual": "PASS e_p1218_source · main无as断言=True 带锚点调用=True types带anchor=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "c_p1221_fixture_shared",
+      "method": "c_p1221_fixture_shared（mb59_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 c_p1221_fixture_shared 为 true",
+      "actual": "PASS c_p1221_fixture_shared · fixture=extreme-topbar.json（likes=72 regulars=15 roster=12）与 mb55_probe.py 内联字面一致=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "g_sim_untouched",
+      "method": "g_sim_untouched（mb59_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 g_sim_untouched 为 true",
+      "actual": "PASS g_sim_untouched · sim 改动 0 个 []",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "h_no_pageerror",
+      "method": "h_no_pageerror（mb59_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 h_no_pageerror 为 true",
+      "actual": "PASS h_no_pageerror · pageerror 0 条 []",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb59-2026-12-17/mb59-probe.json",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb59/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "消融红样（mutate-red-compact.txt/mutate-red-notelink.txt）",
+      "method": "mb59_probe --mutate",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "红样成立",
+      "actual": "FAIL a_compact_tight_entry_844 · display=none vis=False inside=False（红，符合预期） / FAIL b_note_shop_entry_375 · btnHidden=True vis=False（红，符合预期）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb59/evidence/mutate-red-compact.txt",
+          "replay": "见 mb59_probe --mutate"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb59/evidence/mutate-red-notelink.txt",
+          "replay": "见 mb59_probe --mutate"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "tsc 0 / 全量 vitest 228 文件 2240 例 / build / copy_gate / 字体缺 0",
+      "method": "主窗亲跑 tsc, vitest --no-file-parallelism, build, copy_gate, subset-font",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0；vitest Test Files 228 passed · Tests 2240 passed；build id 99466fd0b0；copy_gate ok；字体缺 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb59/evidence/gates.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 日志",
+          "ref": "runs/.tmp_vit60.log",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "扫批不退（36+ 支 probes 全绿）",
+      "method": "主窗 sweep61",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "bad=0",
+      "actual": "见 runs/mb59/evidence/sweep61.txt",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb59/evidence/sweep61.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep61.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "四种子逐位不变（main 上替身实跑）",
+      "method": "npm run -s probe:standin",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "69889/81324/85613/83044",
+      "actual": "standin-latest.json commit 35cad474，四种子 69889/81324/85613/83044（现金 128937/119205/161907/110839）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ]
+    }
+  ]
+}

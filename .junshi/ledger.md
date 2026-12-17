@@ -3012,3 +3012,11 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 聚鲸测试：`runs/mb54` 15 IT · `runs/mb55` 13 IT · `runs/mb56` 9 IT · `runs/mb57` 13 IT，四份全 pass，`test_gate.py` PASS。
 - 部署：收口提交 `934e83d5` 后重建（build id `8072d8d0fc`）→ md5 `30cec96294fe9831bc5fb68797041b12` · 240 块 · site_gate 29/29 · 线上 16 文件 SHA256 全 SAME · `mb34b_dev` 8/8。
 - 缺口：解 P1208/P1209 · P1202/P1205 · P1170 · P1213–P1216；仍开 P1217 · P1218–P1232；主窗新记 P1233（mb49 对 origin/main 假红）· P1234（mb40 缓存指纹需 --run-seeds）。
+
+### 行 261 · 2026-12-17 · MB58′–MB61′ 收口：P1217–P1234 全部关闭
+
+- 合并：MB58′（副窗1 fork51 `batch/mb58-unread-live` 树 `51d97d64`）→ `42a2751c`；MB59′（副窗2 fork52 `batch/mb59-anchor-compact` 树 `406372e6`）→ `ca134030`；MB60′（副窗3 fork53 `batch/mb60-clock-bg` 树 `2408c30f`，W3 卡住由主窗代提交/代写文档）→ `35cad474`；MB61′（副窗2 fork52 `batch/mb61-gate-hardening` 树 `408f9a77`）→ `da4d590f`。
+- 主窗补：`07fce6c2`（帧差 shop/1440 假红根因修：PIN 清 9 瞬态 flow 信号 + SETTLE_CSS 按住未读标记 + 等面板 import；基准去标记）· `e2161857`（MB60 后替身复核 + mb40 缓存刷新 + mb60 探针 main 读数）。
+- 门：tsc 0；vitest **228 文件 / 2 240 例全过**；新探针 mb58 15/15 · mb59 11/11 · mb60 9/9 · mb61 14/14；扫批 43 支首轮 bad=1（mb34b 预览 sha 落后 → 重建后 8/8）；帧差 30/30 · 0 px；眼门 mb58-mb61-2026-12-17 5 视口真红 0；AI 4 ok；长跑 9/9；四种子逐位不变 69 889/81 324/85 613/83 044；build id `807837ae8e`。
+- 聚鲸测试：`runs/mb58` 19 IT · `runs/mb59` 15 IT · `runs/mb60` 13 IT · `runs/mb61` 17 IT，四份全 pass，`test_gate.py` PASS。
+- 缺口：解 P1217/P1228–P1232 · P1218–P1222 · P1223/P1224/P1227 · P1225/P1226/P1233/P1234 → **P1217–P1234 全关**；新开 P1235–P1239 · P1240–P1243 · P1250–P1254；主窗新记 P1255（mb18_probe D 判别力过时）。

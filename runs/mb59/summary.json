@@ -1,0 +1,118 @@
+{
+  "run_id": "RUN-20261217-MB59",
+  "numbers": {
+    "items_total": 15,
+    "pass": 15,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 7,
+    "S2": 5,
+    "S3": 3
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "15 条 IT 全 pass；S0/S1 无未收敛；P1218/P1219/P1220/P1221/P1222 已解：open(tab, anchor?) 进类型层并删 main 断言、844×390 tight 态有可点常客入口、打烊单「店铺页的…」带直达按钮滚到扩店段、极端夹具抽 extreme-topbar.json 两处共用、图鉴常客行 375 可见；消融 compact/notelink 红样成立；mb55/mb52 不退；四种子逐位不变；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "needs_dev_server",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-02",
+      "title": "a_compact_tight_entry_844",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-03",
+      "title": "a2_normal_tight_entry_1440",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "f_no_topbar_overflow",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "b2_note_shop_hidden_without_clause",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-06",
+      "title": "b_note_shop_entry_375",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-07",
+      "title": "d_collection_regs_visible_375",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-08",
+      "title": "e_p1218_source",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-09",
+      "title": "c_p1221_fixture_shared",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-10",
+      "title": "g_sim_untouched",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-11",
+      "title": "h_no_pageerror",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-12",
+      "title": "消融红样（mutate-red-compact.txt/mutate-red-notelink.txt）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-13",
+      "title": "tsc 0 / 全量 vitest 228 文件 2240 例 / build / copy_gate / 字体缺 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-14",
+      "title": "扫批不退（36+ 支 probes 全绿）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-15",
+      "title": "四种子逐位不变（main 上替身实跑）",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

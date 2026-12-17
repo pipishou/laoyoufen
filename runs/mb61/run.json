@@ -1,0 +1,522 @@
+{
+  "id": "RUN-20261217-MB61",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB61′（探针门治：P1225 / P1226 / P1233 / P1234）",
+    "profile": "P1",
+    "build": "main@35cad474（merge MB58′/MB59′/MB60′/MB61′）+ e2161857（替身复核/缓存）+ build id 99466fd0b0",
+    "scope": "tools/gate/probe_scope.py + allow-sim.json + mb52/53/54_probe + mb49_probe + mb40_probe + standin_wrapper.py + mb61_probe.py"
+  },
+  "started_at": "2026-12-17T11:00:00+08:00",
+  "fact_sources": [
+    "缺陷回归：docs/ACCEPTANCE.md §五·九十八·四（P1217–P1234）",
+    "副窗回执（mb61 树提交，probe 读数，消融红样）",
+    "主窗亲跑（main 合并后复跑探针、扫批、替身、五门、部署比对）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "P1250–P1254（probe:standin 接 wrapper / mb52-54 改用 sim_baseline_ref / standin-mb40 缺 commit 行 / --fail-on-load 实测 / mb40 d_sim_untouched 未接登记表）",
+      "reason": "已记缺口"
+    },
+    {
+      "item": "game/src/** 任何改动",
+      "reason": "本批是探针批，产品源码零改动"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 17,
+    "pass": 17,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 7,
+    "S2": 9,
+    "S3": 1
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "17 条 IT 全 pass；S0/S1 无未收敛；P1225/P1226/P1233/P1234 已解：sim 豁免改 allow-sim.json 登记表（空表/坏表都红）、standin_wrapper 负载检查与耗时落盘、mb49 基线改 sim_baseline_ref 不再怕未 push、mb40 缓存过期带旧/新 commit 与指纹提示并加 --auto-reseed；mb61 14/14；mb49 13/13、mb40 11/11、mb52 18/18、mb53 18/18、mb54 21/21、mb56 6/6、mb57 25/25、mb55 11/11、mb59 11/11、framediff 30/30；四种子逐位不变。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "a_mb52_registry",
+      "method": "a_mb52_registry（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 a_mb52_registry 为 true",
+      "actual": "PASS a_mb52_registry · 走 sim_outside_allowed=True · 仍写死 clock.ts=False",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "a_mb53_registry",
+      "method": "a_mb53_registry（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 a_mb53_registry 为 true",
+      "actual": "PASS a_mb53_registry · 走 sim_outside_allowed=True · 仍写死 clock.ts=False",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "a_mb54_registry",
+      "method": "a_mb54_registry（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 a_mb54_registry 为 true",
+      "actual": "PASS a_mb54_registry · 走 sim_outside_allowed=True · 仍写死 clock.ts=False",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "b_registry_default",
+      "method": "b_registry_default（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 b_registry_default 为 true",
+      "actual": "PASS b_registry_default · 登记表 ['game/src/sim/clock.ts'] · 字段齐=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "c_registry_empty_red",
+      "method": "c_registry_empty_red（mb61_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 c_registry_empty_red 为 true",
+      "actual": "PASS c_registry_empty_red · 空表 → 越界 ['game/src/sim/clock.ts', 'game/src/sim/beat.ts']",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "d_registry_bad_red",
+      "method": "d_registry_bad_red（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 d_registry_bad_red 为 true",
+      "actual": "PASS d_registry_bad_red · 坏表 → 越界 ['game/src/sim/clock.ts']",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "e_baseline_ref",
+      "method": "e_baseline_ref（mb61_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 e_baseline_ref 为 true",
+      "actual": "PASS e_baseline_ref · ref=main（来源：本地 main）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "e2_baseline_env",
+      "method": "e2_baseline_env（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 e2_baseline_env 为 true",
+      "actual": "PASS e2_baseline_env · env 覆盖 → deadbeef（env LAOYOU_SIM_BASELINE=deadbeef）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "f_mb49_no_origin",
+      "method": "f_mb49_no_origin（mb61_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 f_mb49_no_origin 为 true",
+      "actual": "PASS f_mb49_no_origin · 用 sim_baseline_ref=True · 代码里写死 origin/main=False",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "g_mb40_stale_hint",
+      "method": "g_mb40_stale_hint（mb61_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 g_mb40_stale_hint 为 true",
+      "actual": "PASS g_mb40_stale_hint · 过期场景 m_seeds_unchanged=False · 文案含提示=True · 源码含 --auto-reseed=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "h_standin_warn",
+      "method": "h_standin_warn（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 h_standin_warn 为 true",
+      "actual": "PASS h_standin_warn · 低阈值 → exit 3 · 告警=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "h2_standin_checkload",
+      "method": "h2_standin_checkload（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 h2_standin_checkload 为 true",
+      "actual": "PASS h2_standin_checkload · --check-load 高阈值（不带 --fail-on-load）→ exit 0",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "i_standin_runjson",
+      "method": "i_standin_runjson（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 i_standin_runjson 为 true",
+      "actual": "PASS i_standin_runjson · 文件字段 ['wall_seconds', 'started_at', 'ended_at', 'before', 'after'] · 耗时 0.08",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "j_src_untouched",
+      "method": "j_src_untouched（mb61_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 j_src_untouched 为 true",
+      "actual": "PASS j_src_untouched · git diff main -- game/src 行数 0",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb61-2026-12-17/mb61-probe.json",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb61/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb61_probe.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "tsc 0 / 全量 vitest 228 文件 2240 例 / build / copy_gate / 字体缺 0",
+      "method": "主窗亲跑 tsc, vitest --no-file-parallelism, build, copy_gate, subset-font",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0；vitest Test Files 228 passed · Tests 2240 passed；build id 99466fd0b0；copy_gate ok；字体缺 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb61/evidence/gates.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 日志",
+          "ref": "runs/.tmp_vit60.log",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-16",
+      "title": "扫批不退（36+ 支 probes 全绿）",
+      "method": "主窗 sweep61",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "bad=0",
+      "actual": "见 runs/mb61/evidence/sweep61.txt",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb61/evidence/sweep61.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep61.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-17",
+      "title": "四种子逐位不变（main 上替身实跑）",
+      "method": "npm run -s probe:standin",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "69889/81324/85613/83044",
+      "actual": "standin-latest.json commit 35cad474，四种子 69889/81324/85613/83044（现金 128937/119205/161907/110839）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ]
+    }
+  ]
+}

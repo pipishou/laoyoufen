@@ -1,0 +1,11 @@
+PASS needs_dev_server · dev_guard.serves_source=True
+PASS a_compact_tight_entry_844 · tight=True display=flex pe=auto vis=True rect=[565.2, 26.4, 114.8, 18.7] hit=SPAN.k inside=True text='常客 15 喜好 72/72'
+PASS a2_normal_tight_entry_1440 · tight=True display=flex pe=auto rect=[1159.5, 60.9, 155.9, 24.8] inside=True text='常客 15 喜好 72/72'
+PASS f_no_topbar_overflow · 844 sw=1024/1024 · 576 sw=1024/1024
+PASS b2_note_shop_hidden_without_clause · note='今天站住了：一碗毛利约 ¥4.2，明天试试多卖几碗。' btnHidden=True
+PASS b_note_shop_entry_375 · visible=True(btnHidden=False hitInside=True note含=True) · click=True scrollTop=276 inTopBand=True inView=True
+PASS d_collection_regs_visible_375 · pane=True vis=True inView=True text='常客 15 位 —— 对上哪位顾客的口味，他就常来，回访更勤'
+PASS e_p1218_source · main无as断言=True 带锚点调用=True types带anchor=True
+PASS c_p1221_fixture_shared · fixture=extreme-topbar.json（likes=72 regulars=15 roster=12）与 mb55_probe.py 内联字面一致=True
+PASS g_sim_untouched · sim 改动 0 个 []
+PASS h_no_pageerror · pageerror 0 条 []

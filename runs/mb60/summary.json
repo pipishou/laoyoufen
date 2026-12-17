@@ -1,0 +1,106 @@
+{
+  "run_id": "RUN-20261217-MB60",
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 9,
+    "S2": 2,
+    "S3": 2
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "13 条 IT 全 pass；S0/S1 无未收敛；P1223/P1224/P1227 已解：MAX_VISIBLE_FRAME_MS=4000 让 0.5fps×16 达 15.9 分/秒（旧 8）、自有 performance.now 墙钟绕开 Phaser panic 冷却（10fps 不预热 +10/+158 分）、切后台/隐藏期间 +0 且回前台不补（×1 与 ×16）；两条消融红样成立；四种子逐位不变；mb56/mb42/mb51 不退；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "z_tree_assert",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-02",
+      "title": "a_500ms_16x",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-03",
+      "title": "b_2000ms_16x",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-04",
+      "title": "c_10fps_cold_1x",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-05",
+      "title": "d_10fps_cold_16x",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "e_hidden_pause_1x",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-07",
+      "title": "f_hidden_16x_nocatchup",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-08",
+      "title": "g_source_clock",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-09",
+      "title": "h_no_pageerror",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-10",
+      "title": "消融红样（mutate-red-hidden.txt/mutate-red-lowfps.txt）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-11",
+      "title": "tsc 0 / 全量 vitest 228 文件 2240 例 / build / copy_gate / 字体缺 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-12",
+      "title": "扫批不退（36+ 支 probes 全绿）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-13",
+      "title": "四种子逐位不变（main 上替身实跑）",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

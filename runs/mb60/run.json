@@ -1,0 +1,410 @@
+{
+  "id": "RUN-20261217-MB60",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB60′（极低帧率与切后台：P1223 / P1224 / P1227）",
+    "profile": "P1",
+    "build": "main@35cad474（merge MB58′/MB59′/MB60′/MB61′）+ e2161857（替身复核/缓存）+ build id 99466fd0b0",
+    "scope": "sim/clock.ts + render/world.ts + mb56.test.ts + mb60.test.ts + mb60_probe.py"
+  },
+  "started_at": "2026-12-17T11:00:00+08:00",
+  "fact_sources": [
+    "缺陷回归：docs/ACCEPTANCE.md §五·九十八·四（P1217–P1234）",
+    "副窗回执（mb60 树提交，probe 读数，消融红样）",
+    "主窗亲跑（main 合并后复跑探针、扫批、替身、五门、部署比对）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "同批的 MB58′/MB59′/MB61′ 行为",
+      "reason": "另有各自 run.json"
+    },
+    {
+      "item": "真机 iOS 手点",
+      "reason": "Chromium 节流模拟"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 9,
+    "S2": 2,
+    "S3": 2
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "13 条 IT 全 pass；S0/S1 无未收敛；P1223/P1224/P1227 已解：MAX_VISIBLE_FRAME_MS=4000 让 0.5fps×16 达 15.9 分/秒（旧 8）、自有 performance.now 墙钟绕开 Phaser panic 冷却（10fps 不预热 +10/+158 分）、切后台/隐藏期间 +0 且回前台不补（×1 与 ×16）；两条消融红样成立；四种子逐位不变；mb56/mb42/mb51 不退；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "z_tree_assert",
+      "method": "z_tree_assert（mb60_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 z_tree_assert 为 true",
+      "actual": "PASS z_tree_assert · 期望来源 env · 期望 main · 实到 main/35cad474 · 本树 HEAD 35cad474",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb60-2026-12-17/mb60-probe.json",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb60/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "a_500ms_16x",
+      "method": "a_500ms_16x（mb60_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 a_500ms_16x 为 true",
+      "actual": "PASS a_500ms_16x · 500ms/帧（约2fps）· ×16 · 墙钟 3.04s · +49 分 → 16.10 分/秒（门槛 12；旧口径 8）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb60-2026-12-17/mb60-probe.json",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb60/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "b_2000ms_16x",
+      "method": "b_2000ms_16x（mb60_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 b_2000ms_16x 为 true",
+      "actual": "PASS b_2000ms_16x · 2000ms/帧（0.5fps）· ×16 · 墙钟 4.02s · +64 分 → 15.91 分/秒（门槛 12；旧 1fps 顶只剩 8）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb60-2026-12-17/mb60-probe.json",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb60/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "c_10fps_cold_1x",
+      "method": "c_10fps_cold_1x（mb60_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 c_10fps_cold_1x 为 true",
+      "actual": "PASS c_10fps_cold_1x · 10fps · 不预热 · ×1 · 墙钟 10.06s · +10 分（期望 10±2）· phase prep→open",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb60-2026-12-17/mb60-probe.json",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb60/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "d_10fps_cold_16x",
+      "method": "d_10fps_cold_16x（mb60_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 d_10fps_cold_16x 为 true",
+      "actual": "PASS d_10fps_cold_16x · 10fps · 不预热 · ×16 · 墙钟 10.07s · +158 分（期望 ~160；旧 panic 冷却明显偏低）· 门槛 ≥120",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb60-2026-12-17/mb60-probe.json",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb60/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "e_hidden_pause_1x",
+      "method": "e_hidden_pause_1x（mb60_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 e_hidden_pause_1x 为 true",
+      "actual": "PASS e_hidden_pause_1x · ×1 · 隐藏 3.01s 期间 +0 分（须 0）· 回前台立刻 True · 首帧窗 0.62s 内 +0（须 ≤2）· 随后 1 秒 +1 分",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb60-2026-12-17/mb60-probe.json",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb60/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "f_hidden_16x_nocatchup",
+      "method": "f_hidden_16x_nocatchup（mb60_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 f_hidden_16x_nocatchup 为 true",
+      "actual": "PASS f_hidden_16x_nocatchup · ×16 · 隐藏 3.01s 期间 +0 分（须 0；若补 3 秒×16 会是 48）· 首帧窗 +0（须 ≤2）· 随后 1.02s 内 +16 ≤ 18（=1秒×16+2）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb60-2026-12-17/mb60-probe.json",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb60/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "g_source_clock",
+      "method": "g_source_clock（mb60_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 g_source_clock 为 true",
+      "actual": "PASS g_source_clock · MAX_VISIBLE_FRAME_MS:True hidden门:True 分流:True 墙钟+hidden:True dt250与push:True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb60-2026-12-17/mb60-probe.json",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb60/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "h_no_pageerror",
+      "method": "h_no_pageerror（mb60_probe）",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "探针行 h_no_pageerror 为 true",
+      "actual": "PASS h_no_pageerror · pageerror 0 条 []",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb60-2026-12-17/mb60-probe.json",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb60/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb60_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "消融红样（mutate-red-hidden.txt/mutate-red-lowfps.txt）",
+      "method": "mb60_probe --mutate",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "红样成立",
+      "actual": "FAIL e_hidden_16x · 消融后（摘掉 hidden 门）隐藏 3.02s 期间涨了 33 分（应 >0 才算红样） · 首帧 0 · 回后1s 0 / FAIL b_2000ms_16x · 消融后（旧 1fps 顶）约 7.85 分/秒（<12 红，符合预期） · 32 分 / 4.08s",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb60/evidence/mutate-red-hidden.txt",
+          "replay": "见 mb60_probe --mutate"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb60/evidence/mutate-red-lowfps.txt",
+          "replay": "见 mb60_probe --mutate"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "tsc 0 / 全量 vitest 228 文件 2240 例 / build / copy_gate / 字体缺 0",
+      "method": "主窗亲跑 tsc, vitest --no-file-parallelism, build, copy_gate, subset-font",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0；vitest Test Files 228 passed · Tests 2240 passed；build id 99466fd0b0；copy_gate ok；字体缺 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb60/evidence/gates.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 日志",
+          "ref": "runs/.tmp_vit60.log",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "扫批不退（36+ 支 probes 全绿）",
+      "method": "主窗 sweep61",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "bad=0",
+      "actual": "见 runs/mb60/evidence/sweep61.txt",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb60/evidence/sweep61.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep61.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "四种子逐位不变（main 上替身实跑）",
+      "method": "npm run -s probe:standin",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "69889/81324/85613/83044",
+      "actual": "standin-latest.json commit 35cad474，四种子 69889/81324/85613/83044（现金 128937/119205/161907/110839）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "run_id": "RUN-20261217-MB61",
+  "numbers": {
+    "items_total": 17,
+    "pass": 17,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 7,
+    "S2": 9,
+    "S3": 1
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "17 条 IT 全 pass；S0/S1 无未收敛；P1225/P1226/P1233/P1234 已解：sim 豁免改 allow-sim.json 登记表（空表/坏表都红）、standin_wrapper 负载检查与耗时落盘、mb49 基线改 sim_baseline_ref 不再怕未 push、mb40 缓存过期带旧/新 commit 与指纹提示并加 --auto-reseed；mb61 14/14；mb49 13/13、mb40 11/11、mb52 18/18、mb53 18/18、mb54 21/21、mb56 6/6、mb57 25/25、mb55 11/11、mb59 11/11、framediff 30/30；四种子逐位不变。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "a_mb52_registry",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-02",
+      "title": "a_mb53_registry",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-03",
+      "title": "a_mb54_registry",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "b_registry_default",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "c_registry_empty_red",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "d_registry_bad_red",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-07",
+      "title": "e_baseline_ref",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-08",
+      "title": "e2_baseline_env",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-09",
+      "title": "f_mb49_no_origin",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-10",
+      "title": "g_mb40_stale_hint",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-11",
+      "title": "h_standin_warn",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-12",
+      "title": "h2_standin_checkload",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-13",
+      "title": "i_standin_runjson",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-14",
+      "title": "j_src_untouched",
+      "status": "pass",
+      "severity": "S3"
+    },
+    {
+      "id": "IT-15",
+      "title": "tsc 0 / 全量 vitest 228 文件 2240 例 / build / copy_gate / 字体缺 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-16",
+      "title": "扫批不退（36+ 支 probes 全绿）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-17",
+      "title": "四种子逐位不变（main 上替身实跑）",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}
