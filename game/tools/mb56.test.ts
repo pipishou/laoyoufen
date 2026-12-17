@@ -95,11 +95,12 @@ describe("P1170 · 封顶边界与其他入参", () => {
     expect(new SimClock().push(30_000)).not.toBe(30);
   });
 
-  it("1fps 整帧不封（1000ms 全算），超过 1fps 的才被切到 1000ms", () => {
+  it("1fps 整帧不封（1000ms 全算）；MB60′ 起 4000ms 内的极低帧率帧也全算（2500ms×16=40）", () => {
     expect(new SimClock().push(1000, 1)).toBe(1);
     expect(new SimClock().push(1001, 1)).toBe(1);
     expect(new SimClock().push(1000, 16)).toBe(16);
-    expect(new SimClock().push(2500, 16)).toBe(16);
+    // 批 MB60′（P1223）：2500ms 是 0.4fps 的可见帧，按真实墙钟算 2500×16=40000ms → 40 分（旧口径砍到 1000 给 16）。
+    expect(new SimClock().push(2500, 16)).toBe(40);
   });
 
   it("旧行为不变：默认 speed=1；push(60_000) 在 SimClock(100) 下等于 floor(MAX_FRAME_MS/100)", () => {
