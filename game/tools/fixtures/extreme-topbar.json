@@ -1,0 +1,19 @@
+{
+  "_note": "批 MB59′（P1221）：顶栏极端数据夹具。mb59.test.ts 直接 import 它，tools/gate/mb59_probe.py 读同一份 JSON 构造极端态；mb55_probe.py 内联的 SET_EXTREME_JS 数值须与本文件一致（mb59.test.ts 会核）。",
+  "shopName": "五里亭老友粉店",
+  "cash": 1234567,
+  "reputation": 9.9,
+  "todayCustomers": 999,
+  "capacity": 999,
+  "likes": 72,
+  "regulars": 15,
+  "roster": 12,
+  "regular": {
+    "visits": 1,
+    "satSum": 100,
+    "likeHits": 999999,
+    "giftCount": 0,
+    "lastDay": 0,
+    "favTopping": ""
+  }
+}

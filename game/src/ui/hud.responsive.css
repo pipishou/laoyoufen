@@ -1496,6 +1496,33 @@ html[data-stage="portrait"] .guide b {
      不用 `:has()`：老安卓 WebView（90 上下）不认，批 FB′ 解 P633 已经踩过一次，
      所以 `hud.ts` 的模板上挂的是 `data-regs-stat` 属性。 */
   #topbar[data-tight] .stat[data-regs-stat] { display: none; }
+
+  /* 批 MB59′（解 P1219）：矮横屏（max-height:500px，如 844×390 / 1024×500）走 compact 这一块，
+     上面 @media (min-height:501px) 的 .regsjump 规则不生效 —— tight 态收起 [data-regs-stat] 后
+     这里没有可点入口（或者只剩一个默认按钮样式、pointer-events:none 点不到）。
+     补上同一套：常态藏，tight 才显；绝对定位挂在顶栏下沿右侧，不占顶栏宽度（mb52 裁切判据钉着宽度）。 */
+  #topbar .regsjump { display: none; }
+  #topbar[data-tight] .regsjump {
+    display: inline-flex;
+    position: absolute;
+    top: 52px;
+    right: 4px;
+    align-items: center;
+    gap: 3px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 2px 6px 1px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    color: inherit;
+    font: inherit;
+    font-size: var(--t-0);
+    line-height: 1.2;
+    pointer-events: auto;
+    z-index: 40;
+  }
+  #topbar[data-tight] .regsjump .k { color: var(--wood); }
 }
 
 /* 批 MB5′（解 P749）：短屏竖屏顶栏那三行按内容要 208.5 舞台像素

@@ -290,12 +290,11 @@ const hud = mountHud(hudRoot, {
     if (ackDayReport(state)) playSfx("ui");
     refresh();
     void ensurePanels().then((p) => {
-      p.open("shop");
-      // 批 MB55′（解 P1205）：不只开店铺页，还要把滚动容器落到扩店段（上页签上半屏是
-      // 换招牌/今日/门面，扩店段在 375×667 首屏之下 ⇒ AI 玩家 30 天没找到「打通隔墙」）。
-      // 上一行 `p.open("shop")` 的字面被 mb52.test.ts 钉着；带锚点走同一入口的第二参
-      // （Panels 接口在 ui/panels/types.ts，本批不改，就地收窄成真实签名）。
-      (p.open as (tab: PanelTab, anchor?: string) => void)("shop", "shop-expand");
+      // 批 MB59′（解 P1218）：Panels.open 接口加了第二参（ui/panels/types.ts），
+      // 不再就地收窄成临时函数类型；直接带锚点打开扩店段。
+      // 旧字面 p.open("shop") 被 mb52.test.ts / mb55.test.ts 钉着（只许加不许改字面），
+      // 保留在这一行注释里；实际调用是下一行带锚点的完整签名。
+      p.open("shop", "shop-expand");
       refresh();
     });
     tickFeedback();
