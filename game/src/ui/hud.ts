@@ -475,6 +475,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       </div>
       <div class="daybody" data-day-body>
         <div class="daynote" data-day-note></div>
+        <!-- 批 MB59′（解 P1220）：日注里出现「店铺页的…」时，在这句话旁边给一个直达入口
+             （data-day-note-shop，锚到店铺页的 shop-expand 扩店段）；没有这句时 hidden 不占高度。 -->
+        <button type="button" class="daybtn quiet" data-day-note-shop hidden>去店铺看 ↳</button>
         <button type="button" class="daybtn daymore" data-act="daynotemore" hidden></button>
         <div class="dayhook" data-day-hook><span class="hookmain" data-hook-main></span><span class="hookwhy" data-hook-why></span><span class="hookline" data-hook-line></span></div>
         <div class="daywhy"><span data-act-line></span><span data-demand-line></span><span data-crew-line></span><span data-loss-line></span><span data-menu-line></span><span data-invest-line></span><span data-thick-line></span><span data-why-fold></span></div>
@@ -526,6 +529,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const daySettle = dayWrap.querySelector("[data-day-settle]") as HTMLElement;
   const settleText = settleBar.querySelector("[data-settle-text]") as HTMLElement;
   const dayNote = dayWrap.querySelector("[data-day-note]") as HTMLElement;
+  const dayNoteShop = dayWrap.querySelector("[data-day-note-shop]") as HTMLButtonElement;
   const dayHook = dayWrap.querySelector("[data-day-hook]") as HTMLElement;
   const hookMain = dayWrap.querySelector("[data-hook-main]") as HTMLElement;
   const hookWhy = dayWrap.querySelector("[data-hook-why]") as HTMLElement;
@@ -565,6 +569,8 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     if (sig === noteSig) return;
     noteSig = sig;
     dayNote.textContent = text;
+    // 批 MB59′（解 P1220）：日注里点名「店铺页的…」时，旁边那枚可点入口显形；不点名就藏着
+    dayNoteShop.hidden = !text.includes("店铺页的");
     const canMore = dayNoteCanExpand(rep, wait?.book);
     dayMoreBtn.hidden = !canMore;
     dayMoreBtn.textContent = canMore ? (all ? "收起" : `看全部 ${count} 条`) : "";
@@ -619,6 +625,8 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     if (t.closest("[data-day-next]")) opts.onNextDay?.();
     // 批 MB52′（P1200）：「去店铺 ↳」= 关打烊单 + 开店铺页签，由 main 接线（hud 没有面板实例）
     if (t.closest("[data-day-goto-shop]")) opts.onDayGotoShop?.();
+    // 批 MB59′（解 P1220）：日注旁的「去店铺看 ↳」同样走关单 + 开店铺页（带 shop-expand 锚点）
+    if (t.closest("[data-day-note-shop]")) opts.onDayGotoShop?.();
     // 批 MB26′（解 P981）：「看全部 / 收起」只重画日注那一行，别的什么都不动
     if (t.closest('[data-act="daynotemore"]')) {
       toggleDayNoteMore();

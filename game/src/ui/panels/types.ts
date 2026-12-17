@@ -123,7 +123,7 @@ export interface PanelActions {
 }
 
 export interface Panels {
-  open(tab: PanelTab): void;
+  open(tab: PanelTab, anchor?: string): void;
   close(): void;
   isOpen(): boolean;
   render(state: GameState, score: RecipeScore): void;

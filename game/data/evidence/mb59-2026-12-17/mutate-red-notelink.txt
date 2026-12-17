@@ -1,0 +1,1 @@
+FAIL b_note_shop_entry_375 · btnHidden=True vis=False（红，符合预期）
