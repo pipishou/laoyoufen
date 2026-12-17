@@ -131,9 +131,10 @@ describe("P1215 · 键盘与读屏", () => {
     expect(sr).toContain("width: 1px;");
   });
 
-  it("标记带条数 aria-label，浮层是可聚焦的 group，开时焦点进", () => {
+  it("标记带条数 aria-label，浮层是可聚焦的 dialog（aria-modal），开时焦点进", () => {
     expect(HUD_CODE).toContain('unreadBtn.setAttribute("aria-label", unreadCountLabel(n))');
-    expect(HUD_CODE).toContain('unreadView.setAttribute("role", "group")');
+    expect(HUD_CODE).toContain('unreadView.setAttribute("role", "dialog")');
+    expect(HUD_CODE).toContain('unreadView.setAttribute("aria-modal", "true")');
     expect(HUD_CODE).toContain('unreadView.setAttribute("aria-label", "未读消息")');
     expect(HUD_CODE).toContain("unreadView.tabIndex = -1;");
     const start = HUD_CODE.indexOf('unreadBtn.addEventListener("click"');
@@ -149,8 +150,10 @@ describe("P1215 · 键盘与读屏", () => {
     expect(win).toContain("e.preventDefault()");
     expect(win).toContain("e.stopPropagation()");
     expect(win).toContain("unreadBtn.focus()");
-    expect(HUD_CODE.slice(Math.max(0, i - 300), i)).toContain('window.addEventListener(');
-    expect(HUD_CODE.slice(i, i + 520)).toMatch(/,\s*true,\s*\)/);
+    // 批 MB58′（P1232）：监听改成按需挂/解绑（bindUnreadEsc / unbindUnreadEsc），所以不再贴着
+    // Esc 那段写 addEventListener —— 改判「挂与解绑成对、都是同一 handler + capture=true」。
+    expect(HUD_CODE).toContain('window.addEventListener("keydown", onUnreadEsc, true);');
+    expect(HUD_CODE).toContain('window.removeEventListener("keydown", onUnreadEsc, true);');
   });
 });
 

@@ -104,3 +104,21 @@ export function unreadLiveText(n: number): string {
   if (!Number.isFinite(n) || n <= 0) return "";
   return `新消息 ${Math.floor(n)} 条`;
 }
+
+/**
+ * 批 MB58′（解 P1217）：未读标记的可见文案。
+ * 旧 bug：连发 4 条时最老那条被 DOM 上限顶掉，计数从 4 悄悄变成 3，玩家永远不知道。
+ * 现在只要树里真有被顶掉的未读，就把「还有 N 条被覆盖」跟在数字后面。
+ */
+export function unreadMarkText(n: number, covered = 0): string {
+  if (!Number.isFinite(n) || n <= 0) return "";
+  const base = `新消息 ${Math.floor(n)}`;
+  if (!Number.isFinite(covered) || covered <= 0) return base;
+  return `${base} · 还有 ${Math.floor(covered)} 条被覆盖`;
+}
+
+/** 批 MB58′（解 P1217）：浮层里的被覆盖说明；没有被顶掉的未读时给空串。 */
+export function unreadCoveredText(covered: number): string {
+  if (!Number.isFinite(covered) || covered <= 0) return "";
+  return `还有 ${Math.floor(covered)} 条被覆盖（只保留最近 ${UNREAD_VIEW_MAX} 条）`;
+}

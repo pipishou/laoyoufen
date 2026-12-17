@@ -40,7 +40,9 @@ import {
   toastLeftAfter,
   toastVisibleBy,
   unreadCountLabel,
+  unreadCoveredText,
   unreadLiveText,
+  unreadMarkText,
   unreadNewestFirst,
 } from "./toast-clock";
 import { actTodayLine } from "../sim/script-days";
@@ -676,19 +678,24 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const unreadView = document.createElement("div");
   unreadView.className = "toastunreadview";
   unreadView.setAttribute("data-toast-unread-view", "");
-  unreadView.setAttribute("role", "group");
+  unreadView.setAttribute("role", "dialog");
+  unreadView.setAttribute("aria-modal", "true");
   unreadView.setAttribute("aria-label", "未读消息");
   unreadView.tabIndex = -1;
   unreadView.hidden = true;
   const unreadViewList = document.createElement("div");
   unreadViewList.className = "tuvlist";
   unreadViewList.setAttribute("data-toast-unread-text", "");
+  const unreadViewCovered = document.createElement("p");
+  unreadViewCovered.className = "tuvcovered";
+  unreadViewCovered.setAttribute("data-toast-unread-covered", "");
+  unreadViewCovered.hidden = true;
   const unreadViewClose = document.createElement("button");
   unreadViewClose.type = "button";
   unreadViewClose.className = "tuvclose";
   unreadViewClose.setAttribute("data-toast-unread-dismiss", "");
   unreadViewClose.textContent = "全部知道了";
-  unreadView.append(unreadViewList, unreadViewClose);
+  unreadView.append(unreadViewList, unreadViewCovered, unreadViewClose);
   root.appendChild(unreadView);
 
   const anyModalOpen = (): boolean => root.querySelector(".modal:not([hidden])") !== null;
@@ -697,6 +704,54 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     liveToasts.filter((t) => t.unread === true && t.node.isConnected);
 
   let unreadViewOpen = false;
+  // 批 MB58′（解 P1217）：被 DOM 上限顶掉的未读条数（只在弹窗开着、新 toast 顶掉旧未读时累加）。
+  let unreadCovered = 0;
+  let unreadViewSig = "";
+  let unreadEscBound = false;
+
+  // 批 MB58′（解 P1232）：Esc 只在浮层开着时挂 capture 监听，关了就解绑 —— 不再常驻全局。
+  const bindUnreadEsc = (): void => {
+    if (unreadEscBound) return;
+    window.addEventListener("keydown", onUnreadEsc, true);
+    unreadEscBound = true;
+  };
+  // 事件先拿到，不让面板的 Esc 把整张面板关掉；关完焦点还回标记。
+  function onUnreadEsc(e: KeyboardEvent): void {
+    if (e.key === "Escape" && !unreadView.hidden && unreadView.isConnected) {
+      e.preventDefault();
+      e.stopPropagation();
+      unreadViewOpen = false;
+      unreadView.hidden = true;
+      unbindUnreadEsc();
+      syncUnreadMark();
+      unreadBtn.focus();
+    }
+  }
+  const unbindUnreadEsc = (): void => {
+    if (!unreadEscBound) return;
+    window.removeEventListener("keydown", onUnreadEsc, true);
+    unreadEscBound = false;
+  };
+
+  // 批 MB58′（解 P1228）：浮层里的条目是可点的按钮，点一下展开全文、再点收起（解 P1230）。
+  const unreadSigOf = (texts: string[], covered: number): string =>
+    `${texts.length}\u0001${covered}\u0001${texts.join("\u0002")}`;
+  const renderUnreadRows = (texts: string[], covered: number): void => {
+    unreadViewList.textContent = "";
+    for (const text of texts) {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "tuvitem";
+      row.setAttribute("data-toast-unread-item", "");
+      row.setAttribute("aria-expanded", "false");
+      row.textContent = text;
+      row.title = text;
+      unreadViewList.appendChild(row);
+    }
+    const coveredText = unreadCoveredText(covered);
+    unreadViewCovered.textContent = coveredText;
+    unreadViewCovered.hidden = coveredText === "";
+  };
 
   const syncUnreadMark = (): void => {
     if (!anyModalOpen()) {
@@ -704,12 +759,16 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       unreadView.hidden = true;
       unreadViewOpen = false;
       unreadLive.textContent = "";
+      unreadCovered = 0;
+      unreadViewSig = "";
+      unbindUnreadEsc();
       return;
     }
-    const n = unreadItems().length;
+    const items = unreadItems();
+    const n = items.length;
     unreadBtn.hidden = n === 0 || unreadViewOpen;
     if (n > 0) {
-      unreadBtn.textContent = `新消息 ${n}`;
+      unreadBtn.textContent = unreadMarkText(n, unreadCovered);
       unreadBtn.setAttribute("aria-label", unreadCountLabel(n));
       const live = unreadLiveText(n);
       if (unreadLive.textContent !== live) unreadLive.textContent = live;
@@ -720,6 +779,18 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
         unreadViewOpen = false;
         unreadView.hidden = true;
       }
+      unreadCovered = 0;
+      unreadViewSig = "";
+      unbindUnreadEsc();
+    }
+    if (unreadViewOpen) {
+      // 批 MB58′（解 P1228）：浮层开着时新来的未读也实时进列表；签名不变不重画（不打断展开）。
+      const texts = items.map((t) => t.text ?? t.node.textContent ?? "");
+      const sig = unreadSigOf(texts, unreadCovered);
+      if (sig !== unreadViewSig) {
+        unreadViewSig = sig;
+        renderUnreadRows(unreadNewestFirst(texts), unreadCovered);
+      }
     }
   };
 
@@ -728,16 +799,11 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     if (list.length === 0) return;
     unreadViewList.textContent = "";
     const texts = list.map((t) => t.text ?? t.node.textContent ?? "");
-    for (const text of unreadNewestFirst(texts)) {
-      const row = document.createElement("p");
-      row.className = "tuvitem";
-      row.setAttribute("data-toast-unread-item", "");
-      row.textContent = text;
-      row.title = text;
-      unreadViewList.appendChild(row);
-    }
+    renderUnreadRows(unreadNewestFirst(texts), unreadCovered);
     unreadViewOpen = true;
     unreadView.hidden = false;
+    unreadViewSig = unreadSigOf(texts, unreadCovered);
+    bindUnreadEsc();
     syncUnreadMark();
     unreadView.focus();
   });
@@ -745,26 +811,38 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     for (const t of liveToasts) t.unread = false;
     unreadViewOpen = false;
     unreadView.hidden = true;
+    unreadCovered = 0;
+    unreadViewSig = "";
+    unbindUnreadEsc();
     syncUnreadMark();
     const back = root.querySelector<HTMLElement>(".modal:not([hidden]) [data-mclose]");
     back?.focus();
   });
-  // Esc 只关浮层（capture 阶段先拿到，不让面板的 Esc 把整张面板关掉）；
-  // 关完焦点还回标记（未读还在 ⇒ 标记重新出现）。
-  window.addEventListener(
-    "keydown",
-    (e) => {
-      if (e.key === "Escape" && !unreadView.hidden && unreadView.isConnected) {
-        e.preventDefault();
-        e.stopPropagation();
-        unreadViewOpen = false;
-        unreadView.hidden = true;
-        syncUnreadMark();
-        unreadBtn.focus();
-      }
-    },
-    true,
-  );
+  // 批 MB58′（解 P1229）：浮层当成模态对话框 —— Tab / Shift+Tab 只在浮层里的按钮之间打环。
+  unreadView.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || unreadView.hidden || !unreadView.isConnected) return;
+    const focusables = Array.from(
+      unreadView.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => el.getClientRects().length > 0);
+    if (focusables.length === 0) return;
+    const active = document.activeElement as HTMLElement | null;
+    const idx = active ? focusables.indexOf(active) : -1;
+    e.preventDefault();
+    const next = e.shiftKey
+      ? focusables[idx <= 0 ? focusables.length - 1 : idx - 1]
+      : focusables[idx < 0 || idx === focusables.length - 1 ? 0 : idx + 1];
+    next.focus();
+  });
+  unreadViewList.addEventListener("click", (e) => {
+    const item = (e.target as HTMLElement).closest<HTMLElement>("[data-toast-unread-item]");
+    if (!item) return;
+    const expanded = item.getAttribute("aria-expanded") === "true";
+    item.setAttribute("aria-expanded", expanded ? "false" : "true");
+    if (expanded) item.removeAttribute("data-expanded");
+    else item.setAttribute("data-expanded", "");
+  });
 
   const toastWrapShown = (): boolean => {
     try {
@@ -819,7 +897,13 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       node.setAttribute("data-toast-seen", "");
     });
     toastWrap.appendChild(node);
-    while (toastWrap.children.length > 3) toastWrap.firstElementChild?.remove();
+    while (toastWrap.children.length > 3) {
+      const oldest = toastWrap.firstElementChild as HTMLElement | null;
+      if (!oldest) break;
+      const rec = liveToasts.find((t) => t.node === oldest);
+      if (rec?.unread) unreadCovered += 1;
+      oldest.remove();
+    }
     if (!toastRaf) toastLastTs = 0;
     liveToasts.push({ node, left: TOAST_LIFETIME_MS });
     const added = liveToasts[liveToasts.length - 1];

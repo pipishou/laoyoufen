@@ -35,13 +35,24 @@ function blockOf(src: string, selector: string): string | null {
 function zIndexOf(src: string, selector: string): number | null {
   const b = blockOf(src, selector);
   if (b === null) return null;
-  const m = /z-index:\s*(-?\d+)/.exec(b);
+  const m = /z-index:\s*(?:var\((--[a-z0-9-]+)\)|(-?\d+))/.exec(b);
+  if (!m) return null;
+  if (m[2] !== undefined) return Number(m[2]);
+  // 批 MB58′（P1231）：层级走 :root 的 --z-* token
+  return tokenOf(hudForTokens, m[1]!);
+}
+
+let hudForTokens = "";
+function tokenOf(src: string, name: string): number | null {
+  const clean = stripComments(src);
+  const m = new RegExp(`${name.replace(/[-]/g, "\\-")}:\\s*(-?\\d+)\\s*;`).exec(clean);
   return m ? Number(m[1]) : null;
 }
 
 describe("P870 事件弹窗压在引导卡之上", () => {
   const hud = read("hud.css");
   const guide = read("guide.css");
+  hudForTokens = hud;
 
   it("层序是一条递增的梯子：引导 72 < toast 80 < 事件 82 < 打烊单 90 < 设置 96", () => {
     expect(zIndexOf(guide, ".guide")).toBe(72);
@@ -55,10 +66,13 @@ describe("P870 事件弹窗压在引导卡之上", () => {
 
   it("事件弹窗再没有第二处把 z-index 写回 60 或更低", () => {
     const clean = stripComments(hud);
-    // 任何 `.eventmodal ... { ... z-index: n ... }`，n 都必须 ≥ 80
-    const re = /\.eventmodal[^{}]*\{[^{}]*z-index:\s*(-?\d+)/g;
+    // 任何 `.eventmodal ... { ... z-index: n / var(--z-x) ... }`，算出来的 n 都必须 ≥ 80
+    const re = /\.eventmodal[^{}]*\{[^{}]*z-index:\s*(?:var\((--[a-z0-9-]+)\)|(-?\d+))/g;
     const ns: number[] = [];
-    for (let m = re.exec(clean); m; m = re.exec(clean)) ns.push(Number(m[1]));
+    for (let m = re.exec(clean); m; m = re.exec(clean)) {
+      const v = m[2] !== undefined ? Number(m[2]) : tokenOf(hud, m[1]!);
+      if (v !== null) ns.push(v);
+    }
     expect(ns.length).toBeGreaterThan(0);
     for (const n of ns) expect(n).toBeGreaterThanOrEqual(80);
   });

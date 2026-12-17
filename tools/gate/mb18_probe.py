@@ -68,8 +68,21 @@ def rule_zindex(src: str, selector: str) -> int | None:
     m = re.search(pat, clean)
     if not m:
         return None
-    z = re.search(r"z-index:\s*(-?\d+)", m.group(1))
-    return int(z.group(1)) if z else None
+    # 批 MB58′（P1231）：层级改走 :root 的 --z-* token —— 解析 var(--z-x) 到数值
+    z = re.search(r"z-index:\s*(?:var\((--[a-z0-9-]+)\)|(-?\d+))", m.group(1))
+    if not z:
+        return None
+    if z.group(2) is not None:
+        return int(z.group(2))
+    return Z_TOKENS.get(z.group(1) or "")
+
+
+Z_TOKENS: dict[str, int] = {}
+
+
+def load_z_tokens(src: str) -> dict[str, int]:
+    clean = strip_comments(src)
+    return {name: int(v) for name, v in re.findall(r"(--z-[a-z0-9-]+):\s*(-?\d+)\s*;", clean)}
 
 
 def run_vitest(rel: str) -> tuple[bool, str]:
@@ -215,6 +228,7 @@ def main() -> int:
     hud = read(HUD_CSS)
     guide_css = read(GUIDE_CSS)
     hud_clean = strip_comments(hud)
+    Z_TOKENS.update(load_z_tokens(hud))
 
     # ── A 源码 ──────────────────────────────────────────────────────────────
     print("A 源码")
@@ -241,7 +255,8 @@ def main() -> int:
     check("a_has_yield_rule", a_has_rule)
 
     def a_no_stale():
-        zs = [int(n) for n in re.findall(r"\.eventmodal[^{}]*\{[^{}]*z-index:\s*(-?\d+)", hud_clean)]
+        raw = re.findall(r"\.eventmodal[^{}]*\{[^{}]*z-index:\s*(?:var\((--[a-z0-9-]+)\)|(-?\d+))", hud_clean)
+        zs = [int(v) if v else int(Z_TOKENS.get(k, -1)) for k, v in raw]
         return (bool(zs) and all(z >= 80 for z in zs), "eventmodal z=%s（都要 ≥80）" % zs)
 
     check("a_no_stale_60", a_no_stale)

@@ -22,6 +22,19 @@
   --sky: var(--blue);
   --chili: var(--red);
   --sour: var(--green);
+
+  /* 批 MB58′（解 P1231）：层序统一 token。数值一个不改（mb18 的梯子仍是 72 < 80 < 82 < 90 < 96）。
+     guide.css 的 .guide 还是字面 72（那文件不归本批动），这里留一份对照值。 */
+  --z-modal: 50;
+  --z-settle: 60;
+  --z-dayreport-base: 70;
+  --z-guide: 72;
+  --z-toast: 80;
+  --z-event: 82;
+  --z-dayreport: 90;
+  --z-prefs: 96;
+  --z-unread: 97;
+  --z-badnotice: 11000;
 }
 
 * {
@@ -847,7 +860,7 @@ button.pill:active:not([disabled]) {
 .modal {
   position: absolute;
   inset: 0;
-  z-index: 50;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1607,7 +1620,7 @@ button.pill:active:not([disabled]) {
        引导 72 < toast 80 < **事件 82** < 打烊单 90 < 设置 96
      事件弹窗是**要玩家选一个**的模态，它该压住 toast；打烊单是一次性的结算阅读，
      仍留在它之上（两者同时出现时以结算为准）。设置弹窗是 96（批 LA′ 解 P686 定的）。 */
-  z-index: 82;
+  z-index: var(--z-event);
   background: rgba(36, 28, 20, 0.42);
 }
 
@@ -1775,7 +1788,7 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  z-index: 80;
+  z-index: var(--z-toast);
   pointer-events: none;
 }
 
@@ -1858,7 +1871,7 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
 
 /* ---------- 日结单：打烊报数（对齐开罗「閉店→売上/客数」） ---------- */
 .dayreport {
-  z-index: 70;
+  z-index: var(--z-dayreport-base);
   background: rgba(36, 28, 20, 0.46);
 }
 
@@ -1959,7 +1972,7 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   left: 50%;
   top: 8px;
   transform: translateX(-50%);
-  z-index: 60;
+  z-index: var(--z-settle);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2950,7 +2963,7 @@ html.prefs-big #hud .clock{font-size: var(--t-2)}
 
 /* 试玩 11-24 第 1 条：打烊单弹出时，toast（z-index 80）正好压在「明天继续」旁边那几行上，
    第一眼要等 toast 褪去（约 8 秒）才读得到钩子。打烊单是这一刻唯一该读的东西，抬到 toast 之上。 */
-.modal.dayreport{z-index:90}
+.modal.dayreport{z-index:var(--z-dayreport)}
 /* 反过来，打烊单开着时把 toast 往上挪，免得挡住「明天继续」这个按钮 */
 .dayreport:not([hidden]) ~ #toasts{bottom:auto;top:16px}
 /*
@@ -2982,7 +2995,7 @@ html:has(.modal:not([hidden])) #toasts{display:none}
    `prefmodal_fits_viewports` 在 375 与 320 宽上各红一次，7 行里 1 行点不到）。
    页签面板要继续被引导压住（I-03 的诉求没变），**设置弹窗是例外**：它是模态，
    开着的时候底下不该有任何东西能接事件。抬到 96 —— 高于引导 72、toast 80、打烊单 90。 */
-.modal.prefmodal{z-index:96}
+.modal.prefmodal{z-index:var(--z-prefs)}
 
 /* ── 手艺点数树（批 K′）──────────────────────────────────────
    四条线各用已有色（镬气红 / 刀工金 / 记性绿 / 人情蓝），不新增色板；
@@ -3909,7 +3922,7 @@ html[data-stage="portrait"] #right .frenzy .fzacts {
   --badnotice-tap: 44px;
   position: absolute;
   inset: 0;
-  z-index: 11000;
+  z-index: var(--z-badnotice);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3996,7 +4009,7 @@ html[data-stage="portrait"] #right .frenzy .fzacts {
   position: absolute;
   right: 10px;
   bottom: 10px;
-  z-index: 97;
+  z-index: var(--z-unread);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4020,9 +4033,11 @@ html[data-stage="portrait"] #right .frenzy .fzacts {
   position: absolute;
   right: 10px;
   bottom: 10px;
-  z-index: 97;
+  z-index: var(--z-unread);
   width: max-content;
   max-width: min(420px, calc(100% - 20px));
+  max-height: calc(100% - 20px);
+  overflow-y: auto;
   overflow-wrap: anywhere;
   padding: 10px 12px;
   border: 3px solid var(--ink);
@@ -4041,6 +4056,15 @@ html[data-stage="portrait"] #right .frenzy .fzacts {
 .toastunreadview .tuvitem {
   margin: 0;
   max-width: 100%;
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: inherit;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4048,6 +4072,24 @@ html[data-stage="portrait"] #right .frenzy .fzacts {
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
+
+/* 批 MB58′（解 P1230）：点一下条目展开全文（触屏上才读得到被省略号吃掉的后半句），
+   再点收起。默认那一行省略号不动 —— mb57 的 vp_*_view_longtext 量的就是默认态。 */
+.toastunreadview .tuvitem[aria-expanded="true"] {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* 批 MB58′（解 P1217）：被 3 条上限顶掉的未读，浮层里给一行说明（不被顶掉时不占位）。 */
+.toastunreadview .tuvcovered {
+  margin: 0 0 6px;
+  font-size: var(--t-0);
+  color: var(--wood);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.toastunreadview .tuvcovered[hidden] { display: none; }
 
 .toastunreadview .tuvclose {
   min-width: var(--toast-unread-tap, 44px);

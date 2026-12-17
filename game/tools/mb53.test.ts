@@ -150,7 +150,10 @@ describe("P1204 · hud.ts 的接线（源码断言）", () => {
   });
 
   it("最多 3 条、超出顶掉最旧那条的规则原样保留", () => {
-    expect(HUD_TS).toContain("while (toastWrap.children.length > 3) toastWrap.firstElementChild?.remove();");
+    // 批 MB58′（P1217）：顶掉最旧时记一笔「被覆盖」再 remove；上限 3 与顶最旧不变
+    expect(HUD_TS).toContain("while (toastWrap.children.length > 3) {");
+    expect(HUD_TS).toContain("const oldest = toastWrap.firstElementChild as HTMLElement | null;");
+    expect(HUD_TS).toMatch(/oldest\.remove\(\);/);
   });
 
   it("隐藏规则两条（MB52′ 加的）一个字没动", () => {
