@@ -1,0 +1,454 @@
+{
+  "id": "RUN-20261217-MB57",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB57′（未读浮层收口 P1213–P1216）",
+    "profile": "P1",
+    "build": "main@c02318f1（merge MB54′/55′/56′/57′）+ b35ecece（mb56 探针收口修补/替身重跑）+ build id 2f8e4e2238",
+    "scope": "ui/hud.ts + ui/hud.css + ui/toast-clock.ts + mb57.test.ts + mb57_probe.py"
+  },
+  "started_at": "2026-12-17T06:30:00+08:00",
+  "fact_sources": [
+    "缺陷回归：docs/ACCEPTANCE.md §五·九十七 P1213–P1216",
+    "副窗2 回执（MB57′ commit 6cd1a729，mb57_probe 25/25，三消融红样，三视口读数）",
+    "主窗亲跑（main 合并后 mb57 25/25(dev)、mb54/mb53/mb52/mb56 不退、扫批、帧差、眼门、AI 门、长跑）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "P1228–P1232（浮层 live 刷新、role=dialog/focus trap、触屏长文、z-index token、Esc 监听常驻）",
+      "reason": "已记缺口，本批只收 P1213–P1216"
+    },
+    {
+      "item": "真机触屏（is_mobile/has_touch）量尺",
+      "reason": "本机 Playwright 量的是桌面 context 的 3 视口"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 5,
+    "S2": 8,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "13 条 IT 全 pass；S0/S1 无未收敛；P1213/P1214/P1215/P1216 已解：未读浮层列 3 条最新在前、全部知道了才清、标记落右下且 44 屏幕 px、aria-label/live 区/焦点入浮层/Esc 还焦点、恢复不重播入场；三消融红样成立；mb54/mb53/mb52/mb27b 不退；四种子逐位不变；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "P1213 多条未读：标记显示条数，点开浮层列全部未读（最多 3 条，最新在前）",
+      "method": "mb57_probe b_mark_count / c_list_newest_first",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "标记=新消息 3；浮层 3 条最新在前",
+      "actual": "PASS b_mark_count · mark='新消息 3' visible=True toasts=3 ｜ PASS c_list_newest_first · items=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算'] expected(newest first)=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb57-2026-12-17/mb57-probe.json",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb57/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb57-2026-12-17/vp-1440x900-view.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "P1213 只有点「全部知道了」才清零隐藏",
+      "method": "mb57_probe e_enter_dismiss / d_esc_returns_focus",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "点了全藏",
+      "actual": "PASS e_enter_dismiss · viewVis=False markVis=False markHidden=True ｜ PASS d_esc_returns_focus · viewVis=False markVis=True activeIsMark=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb57-2026-12-17/mb57-probe.json",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb57/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb57-2026-12-17/vp-375x667-mark.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "P1214 三视口标记 ≥44 屏幕 px、不盖控件、不越界",
+      "method": "mb57_probe vp_375x667_mark_44 / vp_768x1024_mark_44 / vp_1440x900_mark_44 / *_no_overlap",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "三视口 44px、无重叠、无越界",
+      "actual": "PASS vp_375x667_mark_44 · mark=75.8x44.0 @292.7,616.3 scale=0.6510000228881836 ｜ PASS vp_768x1024_mark_44 · mark=78.0x44.0 @682.5,748.5 scale=0.75 ｜ PASS vp_1440x900_mark_44 · mark=101.4x51.6 @1206.9,836.7 scale=1.1719000339508057",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb57-2026-12-17/mb57-probe.json",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb57/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb57-2026-12-17/vp-768x1024-mark.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "P1214 浮层不越界 + 长文省略号（三视口）",
+      "method": "mb57_probe vp_*_view_longtext / *_no_overlap",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "三视口 viewFits + itemEllipsis",
+      "actual": "PASS vp_375x667_view_longtext · viewFits=True itemEllipsis=True viewRect={'x': 95.1, 'y': 553.6, 'w': 273.4, 'h': 106.7} ｜ PASS vp_1440x900_view_longtext · viewFits=True itemEllipsis=True viewRect={'x': 816.1, 'y': 751.0, 'w': 492.2, 'h': 137.3}",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb57-2026-12-17/mb57-probe.json",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb57/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb57-2026-12-17/vp-375x667-view.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "P1215 aria-label / role=status aria-live=polite / 浮层可聚焦焦点入内",
+      "method": "mb57_probe b_mark_aria / b_live_region / c_focus_in_view / c_mark_hidden_while_view",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "读屏可读、焦点入浮层、浮层开着时标记隐藏",
+      "actual": "PASS b_mark_aria · aria='新消息 3 条，点开看' hit=self ｜ PASS b_live_region · role=status aria-live=polite text='新消息 3 条' ｜ PASS c_focus_in_view · activeInView=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb57-2026-12-17/mb57-probe.json",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb57/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/tools/mb57.test.ts",
+          "replay": "cd game && npx vitest run tools/mb57.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "P1215 Esc 只关浮层并把焦点还给标记",
+      "method": "mb57_probe d_esc_returns_focus",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "viewVis=False markVis=True activeIsMark=True",
+      "actual": "PASS d_esc_returns_focus · viewVis=False markVis=True activeIsMark=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb57-2026-12-17/mb57-probe.json",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb57/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "P1216 恢复不重播入场（首次 animationend 后 animation:none）",
+      "method": "mb57_probe f_entrance_once_seen / f_no_replay_on_resume",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "两次恢复都是 animationName='none' opacity=1",
+      "actual": "PASS f_entrance_once_seen · after first visible: seen=True ｜ PASS f_no_replay_on_resume · resume1={'animationName': 'none', 'opacity': 1, 'seen': True} resume2={'animationName': 'none', 'opacity': 1, 'seen': True}",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb57-2026-12-17/mb57-probe.json",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb57/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "源码 + 单测：多条未读纯函数 / 两条隐藏规则字面 intact",
+      "method": "mb57_probe g_source_multiple / g_mb52_rules_intact + mb57.test.ts 14 例",
+      "channels": [
+        "C0",
+        "C2"
+      ],
+      "expected": "断言过",
+      "actual": "PASS g_source_multiple · unreadNewestFirst=True closeHandler=True ｜ PASS g_mb52_rules_intact · 两条隐藏规则字面还在=True ｜ mb57.test.ts 14 例（vitest 225/2197 全过）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb57-2026-12-17/mb57-probe.json",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/tools/mb57.test.ts",
+          "replay": "cd game && npx vitest run tools/mb57.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "消融 a11y / anim / list 三样各红一条",
+      "method": "mb57_probe --mutate a11y|anim|list",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "红样成立",
+      "actual": "FAIL b_live_region / d_esc_returns_focus  · 消融后 aria-live=None activeIsMark=False（红样成立）｜FAIL f_no_replay_on_resume  · 消融后 seen=False resume animationName='toastin' opacity=1（红样成立）｜FAIL c_list_newest_first  · 消融后浮层只列 1 条（#toasts 有 3 条）（红样成立）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb57/evidence/mutate-red-a11y.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/ --mutate a11y"
+        },
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb57/evidence/mutate-red-anim.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/ --mutate anim"
+        },
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb57/evidence/mutate-red-list.txt",
+          "replay": "python -X utf8 tools/gate/mb57_probe.py --url http://localhost:4249/ --mutate list"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "不退：mb54 21/21、mb53 18/18、mb52 18/18、mb27b 19/19、mb42 12/12、mb38 9/9",
+      "method": "主窗亲跑（main 合并后）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全过",
+      "actual": "main 上 mb54 21/21 · mb53 18/18 · mb52 18/18 · mb27b 19/19 · mb42 12/12 · mb38 9/9",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb57/evidence/sweep57.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep57.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "tsc、全量 vitest、build、copy_gate、字体缺 0",
+      "method": "主窗亲跑",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "Test Files  225 passed (225) Tests  2197 passed (2197) · tsc 0 · build 2f8e4e2238 · copy ok · 字体缺 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb57/evidence/gates.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "全量单测日志",
+          "ref": "runs/mb57/evidence/vitest.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "四种子逐位不变",
+      "method": "逐位核对 + main 上替身重跑",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "69889/81324/85613/83044",
+      "actual": "standin-latest.json commit=00c71efb，四种子 69889/81324/85613/83044（现金 128937/119205/161907/110839）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        },
+        {
+          "level": "E2",
+          "kind": "扫批日志（四种子行）",
+          "ref": "runs/mb57/evidence/sweep57.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep57.py"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "全门：扫批全绿 / 帧差 30/30 / 眼门真红 0 / AI 4 ok / 长跑 9/9",
+      "method": "主窗亲跑",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "全过",
+      "actual": "扫批见 sweep57.txt · framediff 30/30 · eye 5 视口真红 0 · ai_gate 4 ok · playthrough 9/9",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb57/evidence/gates.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "全量单测日志",
+          "ref": "runs/mb57/evidence/vitest.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb57/evidence/sweep57.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep57.py"
+        }
+      ]
+    }
+  ]
+}

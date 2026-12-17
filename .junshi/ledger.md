@@ -3004,3 +3004,10 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 聚鲸测试：`runs/mb53`（11 条 IT 全 pass，S0 0 / S1 5 / S2 6 / S3 0）→ `test_gate.py runs\mb53` PASS。
 - 部署：md5 `095fac63bbeaa0f3c16f59893ec28778` · 240 块 · site_gate **29/29** · 线上 16 文件 SHA256 全 SAME · BUILD `e85288f87b`。
 - 新缺口：P1208（toastout 动画与 JS 剩余不同步）· P1209（弹窗内未读标记）· P1210（单帧封顶 250ms 的卡顿代价）· P1211（rAF 接线无 DOM 单测）· P1212（弹窗期 rAF 泵每帧空转，主窗记）。
+
+### 行 260 · 2026-12-17 · MB54′–MB57′ 四支并行收口（P1208/P1209 · P1202/P1205 · P1170 · P1213–P1216）
+
+- 副窗1：`batch/mb54-toast-unread` 树 `50dc6f5a` → merge `6c55152f`（未读标记 + 淡出同步）；`batch/mb56-clock-fps` 树 `38663ad1` → merge `00c71efb`（低帧率时钟：倍速改封顶之后乘）。副窗2：`batch/mb55-shop-goto` 树 `8da5739e` → merge `7dd4ab32`（去店铺直达扩店 + 极端值常客入口）；`batch/mb57-unread-a11y` 树 `6cd1a729` → merge `c02318f1`（未读浮层收口）。
+- 主窗收口修补：`b35ecece`（mb56 探针 main 兜底 + main 上替身重跑）、`579b854d`（`--run-seeds` 刷新 standin-mb40 缓存）。扫批 36 支见各批 evidence；帧差 30/30 · 0 px；眼门 `mb54-mb57-2026-12-17` 5 视口真红 0；AI 4 ok；长跑 9/9；vitest 225/2197；build id `2f8e4e2238`。
+- 聚鲸测试：`runs/mb54` 15 IT · `runs/mb55` 13 IT · `runs/mb56` 9 IT · `runs/mb57` 13 IT，四份全 pass，`test_gate.py` PASS。
+- 缺口：解 P1208/P1209 · P1202/P1205 · P1170 · P1213–P1216；仍开 P1217 · P1218–P1232；主窗新记 P1233（mb49 对 origin/main 假红）· P1234（mb40 缓存指纹需 --run-seeds）。

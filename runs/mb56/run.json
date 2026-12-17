@@ -1,0 +1,302 @@
+{
+  "id": "RUN-20261217-MB56",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB56′（P1170 低帧率下游戏时钟匀速）",
+    "profile": "P1",
+    "build": "main@c02318f1（merge MB54′/55′/56′/57′）+ b35ecece（mb56 探针收口修补/替身重跑）+ build id 2f8e4e2238",
+    "scope": "sim/clock.ts（MAX_FRAME_MS=1000、push(deltaMs, speed) 先封顶再乘）+ render/world.ts + mb56.test.ts + mb56_probe.py"
+  },
+  "started_at": "2026-12-17T06:30:00+08:00",
+  "fact_sources": [
+    "缺陷回归：docs/ACCEPTANCE.md §五·九十七 P1170（低帧率时钟变慢）",
+    "副窗1 回执（MB56′ commit 38663ad1，mb56_probe 6/6，消融红样，四种子不变）",
+    "主窗亲跑（main 合并后 mb56 6/6、替身重跑、扫批、帧差、眼门、AI 门、长跑）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "同次收口批 MB54′/MB55′/MB57′",
+      "reason": "另有各自 run.json"
+    },
+    {
+      "item": "真机低帧率（3fps）手测",
+      "reason": "量的是 Chromium 节流 20fps + 单测 3fps 纯函数"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 9,
+    "pass": 9,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 5,
+    "S2": 4,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "9 条 IT 全 pass；S0/S1 无未收敛；P1170 已解：倍速改在封顶之后乘（wall=min(delta,1000) * speed），20fps×16 从旧 2.29 分/秒 提到 14.20 分/秒（门槛 12），60fps×16 16.21 分/秒；大 delta 仍封顶；旧语义不变；消融红样成立；四种子逐位不变；mb51/mb52/mb53/mb54/帧差/长跑 不变；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "60fps ×16：每秒 ≈16 游戏分（允许 ±5%）",
+      "method": "mb56_probe a_60fps_16x + mb56.test.ts",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "15.2–16.8",
+      "actual": "PASS a_60fps_16x · ×16 · 墙钟 3.02s · 游戏时钟 06:24→09:40（显示差 196 分）· 16.21 分/秒（门槛 15）· modal=False ｜ 单测：60fps×16：1 秒约 16 分钟（±1）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb56-2026-12-16/mb56-probe.json",
+          "replay": "python -X utf8 tools/gate/mb56_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb56/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb56_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "17fps（delta 59ms）×16：≥14 分/秒（旧 4.25）",
+      "method": "mb56_probe b_lowfps_16x",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "≥ 12–14",
+      "actual": "PASS b_lowfps_16x · raf 节流到约 20.3fps · ×16 · 墙钟 2.61s · 游戏时钟 06:08→08:36（显示差 148 分）· 14.20 分/秒（门槛 12） ｜ 单测：17fps×16 ≥ 15 分钟（旧 ~4）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb56-2026-12-16/mb56-probe.json",
+          "replay": "python -X utf8 tools/gate/mb56_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb56/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb56_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "3fps（delta 333ms）×1：≈1 分/秒（MAX_FRAME_MS=1000）",
+      "method": "mb56.test.ts 3fps×1 / 3fps×16",
+      "channels": [
+        "C2"
+      ],
+      "expected": "≥ 0.95 或口径写明",
+      "actual": "3fps×1：60 帧 ≈ 19.98 分钟 ≥18（旧 15）；3fps×16 仍 16 倍速（≈319.7 分钟）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/tools/mb56.test.ts",
+          "replay": "cd game && npx vitest run tools/mb56.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "超大 delta（30s）仍被封顶、不跳 30 分",
+      "method": "mb56.test.ts 封顶边界 + clock.ts 源码 hunk",
+      "channels": [
+        "C0",
+        "C2"
+      ],
+      "expected": "≤ MAX_FRAME_MS 对应分钟",
+      "actual": "一次 30 秒 delta：1× 只补 1 分钟、16× 只补 16 分钟；1fps 整帧 1000ms 全算，超 1fps 才切到 1000ms；clock.ts:13/31/32 MAX_FRAME_MS=1000、wall=Math.min(deltaMs,MAX_FRAME_MS)、acc += wall*speed",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/tools/mb56.test.ts",
+          "replay": "cd game && npx vitest run tools/mb56.test.ts"
+        },
+        {
+          "level": "E2",
+          "kind": "源码",
+          "ref": "game/src/sim/clock.ts",
+          "replay": "Select-String -Path game/src/sim/clock.ts -Pattern MAX_FRAME_MS"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "旧语义不变：push(60_000)（默认 speed=1）同旧值；负/NaN 返 0",
+      "method": "mb56.test.ts 旧行为不变 / 非正数",
+      "channels": [
+        "C2"
+      ],
+      "expected": "同现有 6 例",
+      "actual": "默认 speed=1；push(60_000) 在 SimClock(100) 下等于 floor(MAX_FRAME_MS/60_000) 对应分钟；非正数/NaN/Infinity 的 delta 或 speed 都不推进",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/tools/mb56.test.ts",
+          "replay": "cd game && npx vitest run tools/mb56.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "world.ts 改 clock.push(delta, this.getSpeed())，syncActors 的 min(delta,250) 保留",
+      "method": "mb56_probe c_source_clock",
+      "channels": [
+        "C0"
+      ],
+      "expected": "断言过",
+      "actual": "PASS c_source_clock · MAX_FRAME_MS=1000:True · push(deltaMs, speed=1):True · 先封顶再乘:True · world 传 (delta,getSpeed) 且 dt 仍 250:True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb56-2026-12-16/mb56-probe.json",
+          "replay": "python -X utf8 tools/gate/mb56_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb56/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb56_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "消融 --mutate clock（回旧公式）红",
+      "method": "mb56_probe --mutate clock",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "红样成立",
+      "actual": "FAIL b_lowfps_16x  · 消融后（先乘后封 250ms）约 19.9fps ×16 只有 2.29 分/秒（< 12；红，符合预期） · 时钟 06:04→06:28 · 墙钟 2.62s",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb56/evidence/mutate-red-clock.txt",
+          "replay": "python -X utf8 tools/gate/mb56_probe.py --url http://localhost:4249/ --mutate clock"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "四种子逐位不变 69889/81324/85613/83044（probe:standin 实数）",
+      "method": "npm run -s probe:standin（main 00c71efb）",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "逐位一致",
+      "actual": "standin-latest.json commit=00c71efb，四种子 69889/81324/85613/83044（现金 128937/119205/161907/110839）；mb51 6/6 新鲜=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        },
+        {
+          "level": "E2",
+          "kind": "扫批日志（四种子行）",
+          "ref": "runs/mb56/evidence/sweep57.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep57.py"
+        },
+        {
+          "level": "E2",
+          "kind": "替身四种子",
+          "ref": "game/data/evidence/mb56-2026-12-16/standin-four-seeds.txt",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "不退：mb51_probe 6/6、playthrough_gate 9/9、framediff 30/30、tsc、全量 vitest、build、copy_gate、字体缺 0",
+      "method": "主窗亲跑",
+      "channels": [
+        "C1",
+        "C2",
+        "C8"
+      ],
+      "expected": "全过",
+      "actual": "mb51 6/6 · playthrough 9/9（fps min 58.0 / avg 60.0）· framediff 30/30 · tsc 0 · Test Files  225 passed (225) Tests  2197 passed (2197) · build 2f8e4e2238 · copy ok · 字体缺 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb56/evidence/gates.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "全量单测日志",
+          "ref": "runs/mb56/evidence/vitest.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "回归门读数",
+          "ref": "game/data/evidence/mb56-2026-12-16/regression-gates.txt",
+          "replay": "cat game/data/evidence/mb56-2026-12-16/regression-gates.txt"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+PASS z_tree_assert · 期望来源 git · 期望 batch/mb57-unread-a11y · 实到 batch/mb57-unread-a11y/e02c5bd4 · 本树 HEAD e02c5bd4
+PASS a_init_hidden · markVis=False viewVis=False
+PASS b_mark_count · mark='新消息 3' visible=True toasts=3
+PASS b_mark_aria · aria='新消息 3 条，点开看' hit=self
+PASS b_live_region · role=status aria-live=polite text='新消息 3 条'
+PASS c_list_newest_first · items=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算'] expected(newest first)=['套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']
+PASS c_focus_in_view · activeInView=True
+PASS c_mark_hidden_while_view · markHidden=True
+PASS d_esc_returns_focus · viewVis=False markVis=True activeIsMark=True
+PASS e_enter_dismiss · viewVis=False markVis=False markHidden=True
+PASS f_entrance_once_seen · after first visible: seen=True
+PASS f_no_replay_on_resume · resume1={'animationName': 'none', 'opacity': 1, 'seen': True} resume2={'animationName': 'none', 'opacity': 1, 'seen': True}
+PASS vp_375x667_mark_44 · mark=75.8x44.0 @292.7,616.3 scale=0.6510000228881836
+PASS vp_375x667_no_overlap · inside=True markOverlaps=[] viewOverlaps=[] close=89.5x44.0 view=(97.8,553.6,270.7x106.7)
+PASS vp_375x667_view_longtext · viewFits=True itemEllipsis=True viewRect={'x': 95.1, 'y': 553.6, 'w': 273.4, 'h': 106.7}
+PASS vp_768x1024_mark_44 · mark=78.0x44.0 @682.5,748.5 scale=0.75
+PASS vp_768x1024_no_overlap · inside=True markOverlaps=[] viewOverlaps=[] close=90.0x44.0 view=(494.7,683.9,265.8x108.6)
+PASS vp_768x1024_view_longtext · viewFits=True itemEllipsis=True viewRect={'x': 445.5, 'y': 683.9, 'w': 315, 'h': 108.6}
+PASS vp_1440x900_mark_44 · mark=101.4x51.6 @1206.9,836.7 scale=1.1719000339508057
+PASS vp_1440x900_no_overlap · inside=True markOverlaps=[] viewOverlaps=[] close=114.3x51.6 view=(984.3,751.0,324.0x137.3)
+PASS vp_1440x900_view_longtext · viewFits=True itemEllipsis=True viewRect={'x': 816.1, 'y': 751.0, 'w': 492.2, 'h': 137.3}
+PASS g_source_multiple · unreadNewestFirst=True closeHandler=True
+PASS g_mb52_rules_intact · 两条隐藏规则字面还在=True
+PASS s_sim_untouched · sim 改动 0 个 []
+PASS h_no_pageerror · pageerror 0 条 []

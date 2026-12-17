@@ -1,0 +1,106 @@
+{
+  "run_id": "RUN-20261217-MB55",
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 7,
+    "S2": 6,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "13 条 IT 全 pass；S0/S1 无未收敛；P1202/P1205 已解：打烊单「去店铺」直达并滚到扩店段（375/390/1440 三档命中）、自动滚一次后切页签归零；极端值下顶栏让出常客/喜好入口且可点开图鉴；消融 anchor/regs 红样成立；mb27b/mb27/mb30/framediff 不退；四种子逐位不变；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "打烊单点「去店铺」→ 打开店铺页",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-02",
+      "title": "375×667 打开即见扩店段（scrollTop>0 且在视口上部）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-03",
+      "title": "390×844 同上",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "手动切页签仍回顶部（不残留锚点）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "新代码不用 scrollIntoView",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-06",
+      "title": "极端数据 1440×900：常客/喜好可见且可点、无溢出",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-07",
+      "title": "点入口打开图鉴，显示常客 15 / 喜好 72/72",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "1280×720 极端数据顶栏不溢出",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-09",
+      "title": "常态（非 tight）顶栏不变、mb52_probe 18/18 不退",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-10",
+      "title": "消融 anchor / regs 各红一条",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-11",
+      "title": "不退：mb27b 19/19、mb27 14/14、mb30 21、framediff 30/30（或重存写明）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-12",
+      "title": "tsc、全量 vitest、build、copy_gate、字体缺 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-13",
+      "title": "四种子逐位不变",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

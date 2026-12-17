@@ -1,0 +1,1 @@
+FAIL j_fade_synced  · 删节点时 opacity=1（没淡出，红，符合预期） · removedDelayMs=2808.8

@@ -1,0 +1,498 @@
+{
+  "id": "RUN-20261217-MB54",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB54′（弹窗未读标记 + toast 淡出同步）",
+    "profile": "P1",
+    "build": "main@c02318f1（merge MB54′/55′/56′/57′）+ b35ecece（mb56 探针收口修补/替身重跑）+ build id 2f8e4e2238",
+    "scope": "ui/toast-clock.ts + ui/hud.ts + ui/hud.css + mb54.test.ts + mb54_probe.py + 全门回归"
+  },
+  "started_at": "2026-12-17T06:30:00+08:00",
+  "fact_sources": [
+    "缺陷回归：docs/ACCEPTANCE.md §五·九十七 P1208/P1209",
+    "副窗1 回执（MB54′ commit 50dc6f5a，mb54_probe 21/21，消融 unread/fade 红样）",
+    "主窗亲跑（main 合并后 mb54 21/21、扫批、帧差 30/30、眼门、AI 门、长跑 9/9、部署比对）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "同次收口批 MB55′/MB56′/MB57′ 的行为（另有各自 run.json）",
+      "reason": "一窗一树一活：MB54′ 只判未读标记 + 淡出同步"
+    },
+    {
+      "item": "P1213–P1217（多条未读列表 / 三视口量尺 / 键盘读屏 / 入场动画 / 上限顶掉静默）",
+      "reason": "已记缺口，MB57′ 收 P1213–P1216；P1217 留后续"
+    },
+    {
+      "item": "真机 iOS 手点",
+      "reason": "本机无 iOS 实机；量的是 Chromium 四视口 + 长跑"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 15,
+    "pass": 15,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 7,
+    "S2": 6,
+    "S3": 2
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "15 条 IT 全 pass；S0/S1 无未收敛；P1208/P1209 已解：弹窗开会话内未读有标记（新消息 N）可点看原文、看过即清，淡出改 JS 同源（j_fade_synced → 0 突消失、k 残留 0.5s 可见）；消融 unread/fade 各红；mb52/mb53 不退、扫批 36 支全绿、帧差 30/30、眼门真红 0、AI 4 ok、长跑 9/9；四种子逐位不变；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "无弹窗时未读标记不可见",
+      "method": "mb54_probe a_unread_hidden_initially",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "标记 hidden / 不可见",
+      "actual": "PASS a_unread_hidden_initially · exists=True hidden=True display=none checkVis=False text=新消息 viewVis=False",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "弹窗开会话内新 toast → 未读标记出现",
+      "method": "mb54_probe b_unread_appears",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "标记可见 + 文本含 1",
+      "actual": "PASS b_unread_appears · clicked=True marker=True text=新消息 1 px={'x': 131.7061767578125, 'y': 7.021787166595459, 'w': 101.36935424804688, 'h': 51.563602447509766} modal=modal",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb54-2026-12-16/unread-marker-1440.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "点标记显示最近一条原文",
+      "method": "mb54_probe c_unread_click_shows_text",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "文本含该条原文、checkVis",
+      "actual": "PASS c_unread_click_shows_text · clicked=True viewVis=True viewText=套餐开了：饮料少收 ¥1，客人觉得划算 toastText=套餐开了：饮料少收 ¥1，客人觉得划算",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb54-2026-12-16/unread-view-1440.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "看过即清未读",
+      "method": "mb54_probe d_unread_clears",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "标记不可见",
+      "actual": "PASS d_unread_clears · marker hidden=True display=none checkVis=False",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "未读标记可被点到（不被弹窗盖）",
+      "method": "mb54_probe e_unread_clickable",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "elementFromPoint 命中",
+      "actual": "PASS e_unread_clickable · hit=self px={'x': 131.7061767578125, 'y': 7.021787166595459, 'w': 101.36935424804688, 'h': 51.563602447509766}",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "弹窗开着时 #toasts 仍 display:none（不退 MB52′）",
+      "method": "mb54_probe f_modal_still_hides_toasts",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "display=none",
+      "actual": "PASS f_modal_still_hides_toasts · modal=modal #toasts display=none firstCheckVis=False texts=['邕江老友粉 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算']",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "关弹窗后 toast 恢复可见并按时消失（MB53′ 语义）",
+      "method": "mb54_probe g_after_close_resumes_0s/_1s2/gone",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "可见 → 到期消失",
+      "actual": "PASS g_after_close_resumes_0s · display=flex checkVis=True count=3 texts=['邕江老友粉 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了'] opacity=1 ｜ PASS g_after_close_resumes_gone · 关后约 3.3s count=0 texts=[]",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "连点 2 次未读数为 2（上限 3）+ 关闭钮不被挡",
+      "method": "mb54_probe h_count_two / h_close_click_not_blocked",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "数字正确 + 关闭钮可点",
+      "actual": "PASS h_count_two · text=新消息 2 visible=True texts=['邕江老友粉 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了'] ｜ PASS h_close_click_not_blocked · clicked=True closed=True err= marker=False",
+      "status": "pass",
+      "severity": "S3",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "淡出不提前：暂停 3.8s 关后 0.2s/1.5s opacity>0",
+      "method": "mb54_probe i_hidden_still_paused_3s8 / i_no_early_fade",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "两次采样 opacity>0",
+      "actual": "PASS i_hidden_still_paused_3s8 · 隐藏 3.8s 后 count=2 display=none texts=['共和粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算'] ｜ PASS i_no_early_fade · started=True closed=True at200={'dt': 206.4, 'opacity': 1, 'display': 'flex'} at1500={'dt': 1506.1, 'opacity': 1, 'display': 'flex'}",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "淡出与 JS 剩余同源：到期前 350ms 内单调下降，删时 opacity≤0.15",
+      "method": "mb54_probe j_fade_synced",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "曲线正确、不突然消失",
+      "actual": "PASS j_fade_synced · last={'dt': 2789.6, 'opacity': 0.000571429} removedDelayMs=2806.8 fade={'n': 25, 'first': 1.0, 'last': 0.001, 'min': 0.001, 'max': 1.0, 'mono': True} notEarly=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "left≈0.5s 时暂停再关 → 0.2s 仍可见",
+      "method": "mb54_probe k_trigger_visible/k_still_there_under_modal_3s8/k_paused_left_small",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "可见且 opacity>0.2",
+      "actual": "PASS k_paused_left_small · started=True closed=True at200={'dt': 201.7, 'opacity': 0.714571, 'display': 'flex'} removedDelayMs=469.8",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb54/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "源码断言：无固定 toastout 动画 / opacity 由 JS 写",
+      "method": "mb54_probe l_source_sync + mb54.test.ts 源码断言",
+      "channels": [
+        "C0",
+        "C2"
+      ],
+      "expected": "断言过",
+      "actual": "PASS l_source_sync · .toast 规则=True · js 每帧写 opacity=True · toastout keyframe 已删=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb54-2026-12-16/mb54-probe.json",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "单测",
+          "ref": "game/tools/mb54.test.ts",
+          "replay": "cd game && npx vitest run tools/mb54.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "消融 unread / fade 各出一条红样",
+      "method": "mb54_probe --mutate unread|fade",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "红样成立、还原后绿",
+      "actual": "mutate unread: FAIL b_unread_appears  · 未读标记没出现（红，符合预期） ｜ mutate fade: FAIL j_fade_synced  · 删节点时 opacity=1（没淡出，红，符合预期） · removedDelayMs=2808.8",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb54/evidence/mutate-red-unread.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4249/ --mutate unread"
+        },
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb54/evidence/mutate-red-fade.txt",
+          "replay": "python -X utf8 tools/gate/mb54_probe.py --url http://localhost:4249/ --mutate fade"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "不退：mb52 18/18、mb53 18/18、mb18 层序、全量 vitest、tsc、build、copy_gate、字体缺 0",
+      "method": "主窗亲跑：探针 / vitest / tsc / build / 小门",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "main 上：mb52 18/18 · mb53 18/18 · mb55 11/11 · mb56 6/6 · Test Files  225 passed (225) Tests  2197 passed (2197) · tsc 0 · build 2f8e4e2238 · copy_gate ok · 字体缺 0 · 帧差 30/30",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb54/evidence/gates.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "全量单测日志",
+          "ref": "runs/mb54/evidence/vitest.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "帧差",
+          "ref": "runs/mb54/evidence/sweep57.txt",
+          "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "四种子逐位不变（main 上重跑替身 00c71efb）",
+      "method": "npm run -s probe:standin + mb42/mb40/mb51 m_seeds_unchanged",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "69889/81324/85613/83044",
+      "actual": "standin-latest.json commit=00c71efb，四种子 69889/81324/85613/83044（现金 128937/119205/161907/110839）；mb51 6/6 e_seeds_changed 新鲜=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        },
+        {
+          "level": "E2",
+          "kind": "扫批日志（四种子行）",
+          "ref": "runs/mb54/evidence/sweep57.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep57.py"
+        }
+      ]
+    }
+  ]
+}

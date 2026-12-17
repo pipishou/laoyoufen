@@ -1,0 +1,1 @@
+FAIL b_anchor_in_view_375 · scrollTop=0 inTopBand=True inView=True（红，符合预期）

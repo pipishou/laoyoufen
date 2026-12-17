@@ -1,0 +1,6 @@
+PASS z_tree_assert · 期望来源 env · 期望 main · 实到 main/00c71efb · 本树 HEAD 00c71efb
+PASS a_60fps_16x · ×16 · 墙钟 3.02s · 游戏时钟 06:24→09:40（显示差 196 分）· 16.21 分/秒（门槛 15）· modal=False
+PASS b_lowfps_16x · raf 节流到约 20.3fps · ×16 · 墙钟 2.61s · 游戏时钟 06:08→08:36（显示差 148 分）· 14.20 分/秒（门槛 12）
+PASS c_source_clock · MAX_FRAME_MS=1000:True · push(deltaMs, speed=1):True · 先封顶再乘:True · world 传 (delta,getSpeed) 且 dt 仍 250:True
+PASS d_sim_scope_only · main 上无工作树 diff → 看最后改 clock.ts 的提交 38663ad1 ⇒ ['game/src/sim/clock.ts']
+PASS h_no_pageerror · pageerror 0 条 []

@@ -1,0 +1,11 @@
+PASS b_anchor_in_view_375 · scrollTop=245 inTopBand=True inView=True hd=[13.7, 162.1, 347.6, 25.4] body=[7.2, 157.1, 360.7, 502.6]
+PASS d_tab_switch_resets_top · 切回店铺后 scrollTop=0
+PASS c_anchor_in_view_390 · scrollTop=239 inTopBand=True inView=True hd=[14.2, 163.7, 361.6, 25.7] body=[7.4, 158.6, 375.1, 677.8]
+PASS a_goto_opens_shop · paneHidden=False modalHidden=False reportHidden=True scrollTop=166
+PASS e_no_scroll_into_view · 剥注释后 .scrollIntoView( 出现 1 处；老 fold.scrollIntoView 在=True
+PASS f_tight_entry_visible · tight=True vis=True text='常客 15 喜好 72/72' hit=SPAN.k inside=True display=flex
+PASS g_tight_entry_clickable · paneVisible=True modalVisible=True 常客15=True 喜好72/72=True
+PASS h_no_topbar_overflow · 1440 sw=1024/1024 · 1280 sw=1024/1024 · 375 sw=576/576
+PASS i_normal_unchanged · tight=False statDisplay=flex statVis=True btnVis=False
+PASS s_sim_untouched · sim 改动 0 个 []
+PASS h_no_pageerror · pageerror 0 条 []

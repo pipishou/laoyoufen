@@ -1,0 +1,106 @@
+{
+  "run_id": "RUN-20261217-MB57",
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 5,
+    "S2": 8,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "13 条 IT 全 pass；S0/S1 无未收敛；P1213/P1214/P1215/P1216 已解：未读浮层列 3 条最新在前、全部知道了才清、标记落右下且 44 屏幕 px、aria-label/live 区/焦点入浮层/Esc 还焦点、恢复不重播入场；三消融红样成立；mb54/mb53/mb52/mb27b 不退；四种子逐位不变；部署后线上 16 文件 SAME、site_gate 29/29。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "P1213 多条未读：标记显示条数，点开浮层列全部未读（最多 3 条，最新在前）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-02",
+      "title": "P1213 只有点「全部知道了」才清零隐藏",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-03",
+      "title": "P1214 三视口标记 ≥44 屏幕 px、不盖控件、不越界",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "P1214 浮层不越界 + 长文省略号（三视口）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "P1215 aria-label / role=status aria-live=polite / 浮层可聚焦焦点入内",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "P1215 Esc 只关浮层并把焦点还给标记",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-07",
+      "title": "P1216 恢复不重播入场（首次 animationend 后 animation:none）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "源码 + 单测：多条未读纯函数 / 两条隐藏规则字面 intact",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-09",
+      "title": "消融 a11y / anim / list 三样各红一条",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-10",
+      "title": "不退：mb54 21/21、mb53 18/18、mb52 18/18、mb27b 19/19、mb42 12/12、mb38 9/9",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-11",
+      "title": "tsc、全量 vitest、build、copy_gate、字体缺 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-12",
+      "title": "四种子逐位不变",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-13",
+      "title": "全门：扫批全绿 / 帧差 30/30 / 眼门真红 0 / AI 4 ok / 长跑 9/9",
+      "status": "pass",
+      "severity": "S2"
+    }
+  ]
+}

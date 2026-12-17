@@ -1,0 +1,1 @@
+FAIL b_unread_appears  · 未读标记没出现（红，符合预期）

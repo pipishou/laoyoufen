@@ -1,0 +1,9 @@
+tsc --noEmit exit 0
+vitest --no-file-parallelism: Test Files  225 passed (225) Tests  2197 passed (2197)
+build id: 2f8e4e2238（×2 同 index.html SHA256；index-DhO3__9w.js 585307 / index-Cp1rqeUI.css 95359）
+framediff_probe: 30/30 全通过 · 0 px（10 状态 × 3 视口）
+eye_gate shot --slug mb54-mb57-2026-12-17: 5 视口 ok（602/562/510/1149/1316 色）· stamp 216 · 噪声 10 · 真红 0
+ai_gate: 4 ok exit 0
+playthrough_gate --url http://localhost:4250/ --minutes 5: 9/9（fps min 58.0 / avg 60.0 · 堆 0.0 · 一句话 3 次 0.07/天 · 4xx 17 全在接口）
+copy_gate ok · debug_exit_gate ok · audit_counts ok · audit_pixel ok · gen:server ok
+subset-font --check: 源码 2399 / 子集 2386 / 缺 0
