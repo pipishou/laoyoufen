@@ -1,31 +1,31 @@
 {
- "url": "http://127.0.0.1:4253/",
+ "url": "http://localhost:4249/",
  "ok": true,
  "rows": [
   {
    "name": "z_tree_assert",
    "ok": true,
-   "detail": "期望来源 git · 期望 batch/mb60-clock-bg · 实到 batch/mb60-clock-bg/45d89503 · 本树 HEAD 45d89503"
+   "detail": "期望来源 env · 期望 main · 实到 main/35cad474 · 本树 HEAD 35cad474"
   },
   {
    "name": "a_500ms_16x",
    "ok": true,
-   "detail": "500ms/帧（约2fps）· ×16 · 墙钟 3.05s · +49 分 → 16.04 分/秒（门槛 12；旧口径 8）"
+   "detail": "500ms/帧（约2fps）· ×16 · 墙钟 3.04s · +49 分 → 16.10 分/秒（门槛 12；旧口径 8）"
   },
   {
    "name": "b_2000ms_16x",
    "ok": true,
-   "detail": "2000ms/帧（0.5fps）· ×16 · 墙钟 4.06s · +64 分 → 15.76 分/秒（门槛 12；旧 1fps 顶只剩 8）"
+   "detail": "2000ms/帧（0.5fps）· ×16 · 墙钟 4.02s · +64 分 → 15.91 分/秒（门槛 12；旧 1fps 顶只剩 8）"
   },
   {
    "name": "c_10fps_cold_1x",
    "ok": true,
-   "detail": "10fps · 不预热 · ×1 · 墙钟 10.07s · +10 分（期望 10±2）· phase prep→open"
+   "detail": "10fps · 不预热 · ×1 · 墙钟 10.06s · +10 分（期望 10±2）· phase prep→open"
   },
   {
    "name": "d_10fps_cold_16x",
    "ok": true,
-   "detail": "10fps · 不预热 · ×16 · 墙钟 10.02s · +158 分（期望 ~160；旧 panic 冷却明显偏低）· 门槛 ≥120"
+   "detail": "10fps · 不预热 · ×16 · 墙钟 10.07s · +158 分（期望 ~160；旧 panic 冷却明显偏低）· 门槛 ≥120"
   },
   {
    "name": "e_hidden_pause_1x",
@@ -35,7 +35,7 @@
   {
    "name": "f_hidden_16x_nocatchup",
    "ok": true,
-   "detail": "×16 · 隐藏 3.02s 期间 +0 分（须 0；若补 3 秒×16 会是 48）· 首帧窗 +0（须 ≤2）· 随后 1.02s 内 +16 ≤ 18（=1秒×16+2）"
+   "detail": "×16 · 隐藏 3.01s 期间 +0 分（须 0；若补 3 秒×16 会是 48）· 首帧窗 +0（须 ≤2）· 随后 1.02s 内 +16 ≤ 18（=1秒×16+2）"
   },
   {
    "name": "g_source_clock",
@@ -51,11 +51,11 @@
  "runtime": {
   "tree_assert": {
    "ok": true,
-   "why": "期望来源 git · 期望 batch/mb60-clock-bg · 实到 batch/mb60-clock-bg/45d89503 · 本树 HEAD 45d89503"
+   "why": "期望来源 env · 期望 main · 实到 main/35cad474 · 本树 HEAD 35cad474"
   },
   "lowfps_500ms_16x": {
    "speed": 16,
-   "secs": 3.05,
+   "secs": 3.04,
    "before": {
     "absMin": 0,
     "day": 1,
@@ -77,12 +77,12 @@
     "modal": false
    },
    "game_minutes": 49,
-   "rate": 16.04,
+   "rate": 16.1,
    "modal_b": false
   },
   "lowfps_2000ms_16x": {
    "speed": 16,
-   "secs": 4.06,
+   "secs": 4.02,
    "before": {
     "absMin": 0,
     "day": 1,
@@ -104,12 +104,12 @@
     "modal": false
    },
    "game_minutes": 64,
-   "rate": 15.76,
+   "rate": 15.91,
    "modal_b": false
   },
   "cold_10fps_1x": {
    "speed": 1,
-   "secs": 10.07,
+   "secs": 10.06,
    "before": {
     "absMin": 0,
     "day": 1,
@@ -127,7 +127,7 @@
     "phase": "open",
     "min": 10,
     "clock": "06:40",
-    "raf": 178,
+    "raf": 160,
     "modal": false
    },
    "game_minutes": 10,
@@ -136,7 +136,7 @@
   },
   "cold_10fps_16x": {
    "speed": 16,
-   "secs": 10.02,
+   "secs": 10.07,
    "before": {
     "absMin": 0,
     "day": 1,
@@ -144,7 +144,7 @@
     "phase": "prep",
     "min": 0,
     "clock": "06:00",
-    "raf": 28,
+    "raf": 27,
     "modal": false
    },
    "after": {
@@ -158,12 +158,12 @@
     "modal": false
    },
    "game_minutes": 158,
-   "rate": 15.76,
+   "rate": 15.69,
    "modal_b": false
   },
   "hidden_1x_baseline": {
    "speed": 1,
-   "secs": 2.24,
+   "secs": 2.26,
    "before": {
     "absMin": 0,
     "day": 1,
@@ -181,11 +181,11 @@
     "phase": "open",
     "min": 3,
     "clock": "06:12",
-    "raf": 13,
+    "raf": 12,
     "modal": false
    },
    "game_minutes": 3,
-   "rate": 1.34,
+   "rate": 1.33,
    "modal_b": false
   },
   "hidden_1x": {
@@ -199,7 +199,7 @@
     "phase": "open",
     "min": 3,
     "clock": "06:12",
-    "raf": 13,
+    "raf": 12,
     "modal": false
    },
    "h1": {
@@ -209,7 +209,7 @@
     "phase": "open",
     "min": 3,
     "clock": "06:12",
-    "raf": 20,
+    "raf": 18,
     "modal": false
    },
    "v0": {
@@ -219,7 +219,7 @@
     "phase": "open",
     "min": 3,
     "clock": "06:12",
-    "raf": 20,
+    "raf": 18,
     "modal": false
    },
    "v1": {
@@ -229,7 +229,7 @@
     "phase": "open",
     "min": 3,
     "clock": "06:12",
-    "raf": 22,
+    "raf": 20,
     "modal": false
    },
    "v2": {
@@ -239,19 +239,19 @@
     "phase": "open",
     "min": 4,
     "clock": "06:16",
-    "raf": 24,
+    "raf": 22,
     "modal": false
    },
    "first_frame_dm": 0,
    "after_1s_dm": 1,
-   "after_1s_secs": 1.02,
-   "after_rate": 0.98,
+   "after_1s_secs": 1.01,
+   "after_rate": 0.99,
    "first_frame_window_secs": 0.62,
    "v0_equals_h1": true
   },
   "hidden_16x_baseline": {
    "speed": 16,
-   "secs": 2.25,
+   "secs": 2.26,
    "before": {
     "absMin": 0,
     "day": 1,
@@ -263,77 +263,77 @@
     "modal": false
    },
    "after": {
-    "absMin": 32,
+    "absMin": 33,
     "day": 1,
     "month": 0,
     "phase": "open",
-    "min": 32,
-    "clock": "08:08",
-    "raf": 13,
+    "min": 33,
+    "clock": "08:12",
+    "raf": 12,
     "modal": false
    },
-   "game_minutes": 32,
-   "rate": 14.24,
+   "game_minutes": 33,
+   "rate": 14.62,
    "modal_b": false
   },
   "hidden_16x": {
    "speed": 16,
-   "hidden_secs": 3.02,
+   "hidden_secs": 3.01,
    "hidden_dm": 0,
    "h0": {
-    "absMin": 32,
+    "absMin": 33,
     "day": 1,
     "month": 0,
     "phase": "open",
-    "min": 32,
-    "clock": "08:08",
-    "raf": 13,
+    "min": 33,
+    "clock": "08:12",
+    "raf": 12,
     "modal": false
    },
    "h1": {
-    "absMin": 32,
+    "absMin": 33,
     "day": 1,
     "month": 0,
     "phase": "open",
-    "min": 32,
-    "clock": "08:08",
-    "raf": 20,
+    "min": 33,
+    "clock": "08:12",
+    "raf": 19,
     "modal": false
    },
    "v0": {
-    "absMin": 32,
+    "absMin": 33,
     "day": 1,
     "month": 0,
     "phase": "open",
-    "min": 32,
-    "clock": "08:08",
-    "raf": 20,
+    "min": 33,
+    "clock": "08:12",
+    "raf": 19,
     "modal": false
    },
    "v1": {
-    "absMin": 32,
+    "absMin": 33,
     "day": 1,
     "month": 0,
     "phase": "open",
-    "min": 32,
-    "clock": "08:08",
-    "raf": 22,
+    "min": 33,
+    "clock": "08:12",
+    "raf": 21,
     "modal": false
    },
    "v2": {
-    "absMin": 48,
+    "absMin": 49,
     "day": 1,
     "month": 0,
     "phase": "open",
-    "min": 48,
-    "clock": "09:12",
-    "raf": 24,
+    "min": 49,
+    "clock": "09:16",
+    "raf": 23,
     "modal": false
    },
    "first_frame_dm": 0,
    "after_1s_dm": 16,
    "after_1s_secs": 1.02,
-   "after_rate": 15.68,
+   "after_rate": 15.76,
    "first_frame_window_secs": 0.62,
    "v0_equals_h1": true
   }
