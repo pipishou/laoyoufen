@@ -1,0 +1,22 @@
+[
+ {
+  "name": "mutate_hide_red:iphone-13-mut",
+  "ok": false,
+  "detail": "盖住后命中不达标 0 枚："
+ },
+ {
+  "name": "mutate_hide_tab_red:iphone-13-mut",
+  "ok": true,
+  "detail": "盖住后活动页签 hitSelf=False got=null"
+ },
+ {
+  "name": "mutate_hide_restored:iphone-13-mut",
+  "ok": false,
+  "detail": "移除后 bad=0 · tab hitSelf=False"
+ },
+ {
+  "name": "mutate_hide_has_red_row",
+  "ok": false,
+  "detail": "红样文件 mutate-red-hide.txt 已写"
+ }
+]

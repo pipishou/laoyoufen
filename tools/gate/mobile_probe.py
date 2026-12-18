@@ -56,6 +56,7 @@ INDEX_HTML = GAME / "index.html"
 DEVICES = [
     ("iphone-se3", "iPhone SE (3rd gen)", 375, 667),
     ("iphone-13", "iPhone 13", 390, 844),
+    ("iphone-13-safari", "iPhone 13", 390, 664),   # MB66′：真机 Safari 地址栏占位后的可视高度
     ("pixel-7", "Pixel 7", 412, 915),
     ("galaxy-s8", "Galaxy S8", 360, 740),
     ("ipad-mini", "iPad Mini", 768, 1024),
@@ -253,6 +254,10 @@ def run_device(b, devices, key, dev_name, w, h, do_rotate=False, do_addressbar=F
     pg.evaluate("() => { const s = window.__laoyou.state; s.dayReport = null; window.__laoyou.refresh(); }")
     pg.wait_for_timeout(300)
 
+    # 4b) MB66′ 三把尺：配方页 + 员工页签（可见重叠 · 命中不被遮 · 活动页签 · 触摸拖动）
+    import mb66_probe as M66
+    out["mb66"] = M66.run_panel_checks(pg, ctx, key, check)
+
     agg = judge_screens(key, screens)
     phase_open = screens["hud"].get("phase") == "open"
     check("playable:%s" % key, phase_open and panel_open and day_ok,
@@ -356,7 +361,7 @@ def main():
     probe_watchdog.arm("mobile")
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=URL)
-    ap.add_argument("--mutate", choices=["font"], default=None)
+    ap.add_argument("--mutate", choices=["font", "overlap", "hide"], default=None)
     ap.add_argument("--only", default="", help="只跑某几档（逗号分隔 key）")
     args = ap.parse_args()
     URL = args.url
@@ -367,6 +372,13 @@ def main():
         devices = p.devices
         b = p.chromium.launch()
         if args.mutate:
+            if args.mutate in ("overlap", "hide"):
+                import mb66_probe as M66
+                mrows, red_ok = M66.run_mutate(b, devices, "iPhone 13", 390, 844, args.mutate, url=URL)
+                ROWS.extend(mrows)
+                print(("消融自证：%s 红样成立" if red_ok else "消融自证：%s 没红！") % args.mutate, flush=True)
+                b.close()
+                return 0 if red_ok else 1
             if not dev_guard.serves_source(URL, "text-size-adjust", "/src/ui/mobile.css", 30000):
                 print("SKIP：服务的是构建产物（preview），消融要在 dev 上跑", flush=True)
                 b.close()
