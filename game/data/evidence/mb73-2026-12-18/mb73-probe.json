@@ -1,0 +1,78 @@
+{
+ "url": "http://localhost:4253/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb73-viewport-a11y · 实到 batch/mb73-viewport-a11y/e70f0bef · 本树 HEAD e70f0bef"
+  },
+  {
+   "name": "p1258_standalone_fallback",
+   "ok": true,
+   "detail": "单独加载 guide.css（未加载 hud.css :root 令牌）时 z-index: guide='72' restore='41'（期望 72/41）"
+  },
+  {
+   "name": "p1295_vv_resize_recalc",
+   "ok": true,
+   "detail": "before={\"left\": 127, \"sw\": 665, \"cw\": 538, \"active\": \"ledger\", \"inside\": true, \"activeRect\": {\"x\": 315.4, \"r\": 377}, \"stripRect\": {\"x\": 14.2, \"r\": 378.5}} | 置0={\"left\": 0, \"sw\": 665, \"cw\": 538, \"active\": \"ledger\", \"inside\": false, \"activeRect\": {\"x\": 401.4, \"r\": 463}, \"stripRect\": {\"x\": 14.2, \"r\": 378.5}} | vv={\"ok\": true, \"vh\": 422, \"innerH\": 844} | after={\"left\": 127, \"sw\": 665, \"cw\": 538, \"active\": \"ledger\", \"inside\": true, \"activeRect\": {\"x\": 315.4, \"r\": 377}, \"stripRect\": {\"x\": 14.2, \"r\": 378.5}}"
+  },
+  {
+   "name": "p1296_aria_respect",
+   "ok": true,
+   "detail": "base={\"text\": \"配方研发 · 汤 / 粉 / 浇头\", \"title\": \"配方研发 · 汤 / 粉 / 浇头\", \"aria\": \"配方研发 · 汤 / 粉 / 浇头\"} | 带data-aria-label={\"text\": \"员工 · 招募与疲劳\", \"title\": \"员工 · 招募与疲劳\", \"aria\": \"专属页签说明：配方研发\"} | 去掉后={\"text\": \"配方研发 · 汤 / 粉 / 浇头\", \"title\": \"配方研发 · 汤 / 粉 / 浇头\", \"aria\": \"配方研发 · 汤 / 粉 / 浇头\"}"
+  },
+  {
+   "name": "p1297_observer_50toggles",
+   "ok": true,
+   "detail": "新建 observer 数 开关前=3 开关 50 次后=3（须相等）；面板重开=True"
+  },
+  {
+   "name": "p1259_esc_selfclean_removed",
+   "ok": true,
+   "detail": "base=0 open={\"live\": 1, \"view\": true, \"items\": 3} removedDom=True 旧实例离场后 Esc={\"live\": 0, \"removed\": 2} 再 Esc={\"live\": 0, \"removed\": 2}"
+  },
+  {
+   "name": "p1267_keyboard_half_vv",
+   "ok": true,
+   "detail": "键盘前 vvH=844 vh=844 price={\"x\": 90, \"y\": 782.7, \"r\": 177, \"b\": 826.7, \"w\": 86.9, \"h\": 44, \"vis\": true} | 键盘后 vvH=422 vh=422 溢出=0 stage={\"x\": -0.0, \"y\": 0.1, \"r\": 390, \"b\": 421.9, \"w\": 390, \"h\": 421.8, \"vis\": true} price={\"x\": 90, \"y\": 360.8, \"r\": 177, \"b\": 404.8, \"w\": 86.9, \"h\": 44, \"vis\": true} close={\"x\": 334.5, \"y\": 10.9, \"r\": 378.5, \"b\": 54.9, \"w\": 44, \"h\": 44, \"vis\": true} tabOn={\"x\": 15.6, \"y\": 61.7, \"r\": 77.2, \"b\": 105.7, \"w\": 61.6, \"h\": 44, \"vis\": true}"
+  },
+  {
+   "name": "p1268_safe40_four_screens",
+   "ok": true,
+   "detail": "注入 40px 安全区后 body padding=(40px,40px) · 四屏={'setup': {'overflowX': 0, 'stage_b': 757.3, 'vh': 844}, 'hud': {'overflowX': 0, 'stage_b': 757.3, 'vh': 844}, 'shop': {'overflowX': 0, 'stage_b': 757.3, 'vh': 844}, 'dayreport': {'overflowX': 0, 'stage_b': 757.3, 'vh': 844}} · 出界/溢出屏=无"
+  },
+  {
+   "name": "s_vv_resize_wiring",
+   "ok": true,
+   "detail": "window.resize 与 visualViewport.resize 共用 schedule"
+  },
+  {
+   "name": "s_aria_respect_source",
+   "ok": true,
+   "detail": "data-aria-label 优先、否则全文"
+  },
+  {
+   "name": "s_observer_cleanup_source",
+   "ok": true,
+   "detail": "重挂前 disconnect + 离场 isConnected 自清 + 保留旧接线字面"
+  },
+  {
+   "name": "s_guide_fallback_source",
+   "ok": true,
+   "detail": "guide.css 两处 var 带回退值，无硬编码数字 z-index"
+  },
+  {
+   "name": "s_esc_selfclean_source",
+   "ok": true,
+   "detail": "onUnreadEsc 旧实例离场自清 + 解绑成对"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {},
+ "pageErrors": []
+}

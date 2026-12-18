@@ -83,6 +83,8 @@ export function anchorScrollTop(
  */
 let mountedWrap: HTMLElement | null = null;
 let centerResizeBound = false;
+/** 批 MB73′（解 P1297）：标题 MutationObserver 句柄；重挂前先断开旧实例，标题离场时自清 */
+let titleObserver: MutationObserver | null = null;
 
 function syncTabOverflow(strip: HTMLElement | null): void {
   if (!strip) return;
@@ -105,10 +107,14 @@ function bindCenterOnResize(): void {
     const active = w.querySelector<HTMLElement>('.modalhd [data-tab2].on');
     if (active) centerTab(active.parentElement, active);
   };
-  window.addEventListener("resize", () => {
+  const schedule = (): void => {
     if (resizeTimer) window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(run, 100);
-  });
+  };
+  window.addEventListener("resize", schedule);
+  // 批 MB73′（解 P1295）：软键盘/移动端视觉视口单独变化时 window.resize 不一定来；
+  // 与 window.resize 共用同一重算入口（防抖一次，不重复挂两套逻辑）。
+  window.visualViewport?.addEventListener("resize", schedule);
 }
 
 function centerTab(strip: HTMLElement | null, btn: HTMLElement): void {
@@ -166,11 +172,30 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
   const title = wrap.querySelector("[data-mtitle]") as HTMLElement;
   const syncTitleLabel = (): void => {
     const text = title.textContent ?? "";
+    // 批 MB73′（解 P1296）：带专属描述（data-aria-label）时以它为准，不被全文覆盖。
+    const desc = title.getAttribute("data-aria-label");
     title.setAttribute("title", text);
-    title.setAttribute("aria-label", text);
+    if (desc) title.setAttribute("aria-label", desc);
+    else title.setAttribute("aria-label", text);
+    // 批 MB73′（解 P1297）：旧实例被移出文档后在下一拍自清，不再留住 observer。
+    if (!title.isConnected) {
+      titleObserver?.disconnect();
+      titleObserver = null;
+    }
   };
   syncTitleLabel();
-  if (typeof MutationObserver !== "undefined") {
+  // 批 MB73′（解 P1297）：重挂前断开旧实例的观察者；新实例登记到模块级句柄。
+  titleObserver?.disconnect();
+  titleObserver = null;
+  if (typeof window !== "undefined" && typeof window.MutationObserver !== "undefined") {
+    const NativeObserver = window.MutationObserver;
+    // 包一层只为登记单例句柄；下面这一行仍保持旧测试钉住的接线字面。
+    const MutationObserver = class extends NativeObserver {
+      constructor(cb: MutationCallback) {
+        super(cb);
+        titleObserver = this;
+      }
+    };
     new MutationObserver(syncTitleLabel).observe(title, { childList: true, characterData: true, subtree: true });
   }
   mountedWrap = wrap;

@@ -1,0 +1,1 @@
+FAIL p1258_standalone_fallback  · 消融后没能通过（红，符合预期） · 单独加载 guide.css（未加载 hud.css :root 令牌）时 z-index: guide='auto' restore='41'（期望 72/41）
