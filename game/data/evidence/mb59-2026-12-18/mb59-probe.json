@@ -1,0 +1,173 @@
+{
+ "url": "http://localhost:4249/",
+ "dev": true,
+ "ok": true,
+ "rows": [
+  {
+   "name": "needs_dev_server",
+   "ok": true,
+   "detail": "dev_guard.serves_source=True"
+  },
+  {
+   "name": "a_compact_tight_entry_844",
+   "ok": true,
+   "detail": "tight=True display=flex pe=auto vis=True rect=[565.2, 26.4, 114.8, 18.7] hit=SPAN.k inside=True text='常客 15 喜好 72/72'"
+  },
+  {
+   "name": "a2_normal_tight_entry_1440",
+   "ok": true,
+   "detail": "tight=True display=flex pe=auto rect=[1159.5, 60.9, 155.9, 24.8] inside=True text='常客 15 喜好 72/72'"
+  },
+  {
+   "name": "f_no_topbar_overflow",
+   "ok": true,
+   "detail": "844 sw=1024/1024 · 576 sw=1024/1024"
+  },
+  {
+   "name": "b2_note_shop_hidden_without_clause",
+   "ok": true,
+   "detail": "note='今天站住了：一碗毛利约 ¥4.2。今天赶圩日，坐满了一轮接一轮。' btnHidden=True"
+  },
+  {
+   "name": "b_note_shop_entry_375",
+   "ok": true,
+   "detail": "visible=True(btnHidden=False hitInside=True note含=True) · click=True scrollTop=276 inTopBand=True inView=True"
+  },
+  {
+   "name": "d_collection_regs_visible_375",
+   "ok": true,
+   "detail": "pane=True vis=True inView=True text='常客 15 位 —— 对上哪位顾客的口味，他就常来，回访更勤'"
+  },
+  {
+   "name": "e_p1218_source",
+   "ok": true,
+   "detail": "main无as断言=True 带锚点调用=True types带anchor=True"
+  },
+  {
+   "name": "c_p1221_fixture_shared",
+   "ok": true,
+   "detail": "fixture=extreme-topbar.json（likes=72 regulars=15 roster=12）缺键=[]/[]；mb55_probe 读同一份 JSON=True；内联字面已删=True"
+  },
+  {
+   "name": "g_sim_untouched",
+   "ok": true,
+   "detail": "sim 改动 0 个 []"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "extreme_844": {
+   "tight": true,
+   "sw": 1024,
+   "cw": 1024,
+   "btnDisplay": "flex",
+   "btnPe": "auto",
+   "btnVis": true,
+   "btnRect": [
+    565.2,
+    26.4,
+    114.8,
+    18.7
+   ],
+   "btnText": "常客 15 喜好 72/72",
+   "hit": "SPAN.k",
+   "hitInside": true
+  },
+  "extreme_1440": {
+   "tight": true,
+   "sw": 1024,
+   "cw": 1024,
+   "btnDisplay": "flex",
+   "btnPe": "auto",
+   "btnVis": true,
+   "btnRect": [
+    1159.5,
+    60.9,
+    155.9,
+    24.8
+   ],
+   "btnText": "常客 15 喜好 72/72",
+   "hit": "SPAN.k",
+   "hitInside": true
+  },
+  "extreme_576": {
+   "tight": true,
+   "sw": 1024,
+   "cw": 1024,
+   "btnDisplay": "flex",
+   "btnPe": "auto",
+   "btnVis": true,
+   "btnRect": [
+    457.7,
+    29.3,
+    116,
+    19
+   ],
+   "btnText": "常客 15 喜好 72/72",
+   "hit": "SPAN.k",
+   "hitInside": true
+  },
+  "note_no_clause": {
+   "reportHidden": false,
+   "noteText": "今天站住了：一碗毛利约 ¥4.2。今天赶圩日，坐满了一轮接一轮。",
+   "btnHidden": true,
+   "btnVis": false,
+   "btnText": "去店铺看 ↳",
+   "btnRect": null,
+   "hitInside": false
+  },
+  "note_with_clause": {
+   "reportHidden": false,
+   "noteText": "走了 20 位：12 位是门口站满了没进来。 —— 今天赶圩日，来的人比平时多；想全接住得加座或加灶。 店铺页的「打通隔墙，多摆两张桌」随时能买，¥12,000 就能动工 —— 座位 +2（第 1/4 步）。 出餐能力今天顶到 65 碗（卡在座位），上面那 12 位就是这么走的。",
+   "btnHidden": false,
+   "btnVis": true,
+   "btnText": "去店铺看 ↳",
+   "btnRect": [
+    52.7,
+    387.9,
+    99.6,
+    44
+   ],
+   "hitInside": true
+  },
+  "note_click_anchor": {
+   "hasBody": true,
+   "paneHidden": false,
+   "modalHidden": false,
+   "reportHidden": true,
+   "scrollTop": 276,
+   "bodyRect": [
+    7.2,
+    110.3,
+    360.7,
+    549.3
+   ],
+   "hdRect": [
+    13.7,
+    115.4,
+    347.6,
+    25.4
+   ],
+   "hdText": "店面 · 座位 4 · 灶位 1",
+   "inTopBand": true,
+   "inView": true
+  },
+  "collection_375": {
+   "paneVisible": true,
+   "regsVis": true,
+   "regsInView": true,
+   "regsText": "常客 15 位 —— 对上哪位顾客的口味，他就常来，回访更勤",
+   "regsRect": [
+    13.7,
+    381.1,
+    347.6,
+    35.2
+   ]
+  }
+ },
+ "pageErrors": []
+}
