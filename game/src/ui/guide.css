@@ -7,6 +7,8 @@
   bottom:96px;
   /* 压在面板（modal）之上，否则引导被页签面板盖住（I-03） */
   z-index:var(--z-guide);
+  /* 批 MB73′（解 P1258）：单独加载本文件时 --z-guide 未定义也不能落 auto；先写无回退的老写法兼容旧判据，再写回退值 */
+  z-index:var(--z-guide, 72);
   width:min(300px,56%);
   max-height:52%;
   overflow:auto;
@@ -94,6 +96,8 @@
   right:12px;
   bottom:132px;
   z-index:var(--z-guide-restore);
+  /* 批 MB73′（解 P1258）：同上，回退值 41 与 hud.css :root --z-guide-restore 一致 */
+  z-index:var(--z-guide-restore, 41);
   appearance:none;
   border:2px solid var(--ink);
   background:var(--paper2);
