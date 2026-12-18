@@ -154,6 +154,41 @@ body {
     }
   }
 
+  /* 矮视口横屏的面板头（批 MB70′，解 P1281）：MB65′ 的两行头只盖了 `max-width: 767px`，
+     844×390（iPhone 13 横屏）宽 844 不命中，老病复发：`.mtitle` 只剩 14.4×192 竖排、
+     「图鉴」页签被 × 压住 44×43.8。这里另起一块只放 `.modalhd/.mtabs` 这组规则 ——
+     不把 `(max-height: 420px)` 拼进上面那个 767 块，因为那块里还混着 `.setup .sbtn` /
+     `.arena .abtn` 等屏幕坐标系的规则，拼进去会误伤矮桌面窗。断点取 max-height 420：
+     实测两条横屏红是 390 高（844×390）和 360 高（740×360），420 留出安全区；竖屏
+     390×844 等高度远大于 420，不受影响，仍走上面 767 块。 */
+  @media (max-height: 420px) {
+    .modalhd {
+      flex-wrap: wrap;
+      align-content: center;
+    }
+
+    .modalhd .mtitle {
+      flex: 1 1 0;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modalhd .mclose {
+      order: 2;
+    }
+
+    .modalhd .mtabs {
+      order: 3;
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      scroll-snap-type: none;
+    }
+  }
+
   /* A. 屏幕坐标系的浮层：44 就是 44 */
   .setup .sbtn,
   .arena .abtn {
