@@ -1,0 +1,1 @@
+FAIL mutate_snap · 消融红样成立（红，符合预期） · sl=527 snap=x inside=True hit=True sw/cw=1330/803

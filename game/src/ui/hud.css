@@ -911,6 +911,13 @@ button.pill:active:not([disabled]) {
   gap: 3px;
 }
 
+/* 批 MB69′（P1276）：页签条横滑溢出且右边还有内容时，右端渐隐作可见提示；
+   不新增节点、不挡点击（pointer-events 由条子自身继承），也不压住文字。 */
+.mtabs[data-more-right] {
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0, rgba(0,0,0,1) calc(100% - 22px), rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,1) 0, rgba(0,0,0,1) calc(100% - 22px), rgba(0,0,0,0) 100%);
+}
+
 .mtabs button {
   font-family: inherit;
   font-size: var(--t-0);
