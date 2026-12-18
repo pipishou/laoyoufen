@@ -1,0 +1,3901 @@
+{
+ "url": "http://localhost:4257/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "a_767x800_title_readable",
+   "ok": true,
+   "detail": "title=配方研发 · 汤 / 粉 / 浇(647.1575317382812) strip=538/538 sl=0 snap=none mask=none active=recipe inside=True pane=recipe"
+  },
+  {
+   "name": "b_767x800_recipe_visible",
+   "ok": true,
+   "detail": "title=配方研发 · 汤 / 粉 / 浇(647.1575317382812) strip=538/538 sl=0 snap=none mask=none active=recipe inside=True pane=recipe"
+  },
+  {
+   "name": "e_767x800_tab_floor",
+   "ok": true,
+   "detail": "tabs=[('recipe', 82.0, 58.6), ('staff', 82.0, 58.6), ('shop', 82.0, 58.6), ('perk', 82.0, 58.6), ('contest', 82.0, 58.6), ('collection', 82.0, 58.6), ('ledger', 82.0, 58.6)]"
+  },
+  {
+   "name": "c_767x800_last_tab_clickable",
+   "ok": true,
+   "detail": "title=账本 · 月度与年度结算(647.1575317382812) strip=538/538 sl=0 snap=none mask=none active=ledger inside=True pane=ledger"
+  },
+  {
+   "name": "a_768x800_title_readable",
+   "ok": true,
+   "detail": "title=配方研发 · 汤 / 粉 / 浇(165.3515625) strip=603/603 sl=0 snap=none mask=none active=recipe inside=True pane=recipe"
+  },
+  {
+   "name": "b_768x800_recipe_visible",
+   "ok": true,
+   "detail": "title=配方研发 · 汤 / 粉 / 浇(165.3515625) strip=603/603 sl=0 snap=none mask=none active=recipe inside=True pane=recipe"
+  },
+  {
+   "name": "e_768x800_tab_floor",
+   "ok": true,
+   "detail": "tabs=[('recipe', 61.6, 44.0), ('staff', 61.6, 44.0), ('shop', 61.6, 44.0), ('perk', 61.6, 44.0), ('contest', 61.6, 44.0), ('collection', 61.6, 44.0), ('ledger', 61.6, 44.0)]"
+  },
+  {
+   "name": "c_768x800_last_tab_clickable",
+   "ok": true,
+   "detail": "title=账本 · 月度与年度结算(165.3515625) strip=603/603 sl=0 snap=none mask=none active=ledger inside=True pane=ledger"
+  },
+  {
+   "name": "p1273_recipe_initial_inside",
+   "ok": true,
+   "detail": "title=配方研发 · 汤 / 粉 / 浇(314.8726806640625) strip=665/538 sl=0 snap=none mask=linear-gradient(90 active=recipe inside=True pane=recipe"
+  },
+  {
+   "name": "p1273_resize_back_inside",
+   "ok": true,
+   "detail": "start=title=账本 · 月度与年度结算(314.8726806640625) strip=665/538 sl=127 snap=none mask=none active=ledger inside=True pane=ledger wide=title=账本 · 月度与年度结算(351.6481628417969) strip=606/538 sl=68 snap=none mask=none active=ledger inside=True pane=ledger back=title=账本 · 月度与年度结算(314.8726806640625) strip=665/538 sl=127 snap=none mask=none active=ledger inside=True pane=ledger"
+  },
+  {
+   "name": "p1273_rotate_back_inside",
+   "ok": true,
+   "detail": "landscape=title=账本 · 月度与年度结算(344.22314453125) strip=1017/898 sl=119 snap=none mask=none active=ledger inside=True pane=ledger back=title=账本 · 月度与年度结算(314.8726806640625) strip=665/538 sl=127 snap=none mask=none active=ledger inside=True pane=ledger"
+  },
+  {
+   "name": "p1276_overflow_hint_visible",
+   "ok": true,
+   "detail": "strip=665/538 left=0 attr=True/True mask=linear-gradient(90deg, r children=7/7 visible_inside=5"
+  },
+  {
+   "name": "p1276_hint_clears_at_right_end",
+   "ok": true,
+   "detail": "strip=665/538 left=127 moreRight=False mask=none"
+  },
+  {
+   "name": "p1275_normal_title_attr",
+   "ok": true,
+   "detail": "title='配方研发 · 汤 / 粉 / 浇头' attr='配方研发 · 汤 / 粉 / 浇头' aria='配方研发 · 汤 / 粉 / 浇头'"
+  },
+  {
+   "name": "p1275_long_title_attr_full",
+   "ok": true,
+   "detail": "textLen=42 attrLen=42 ariaLen=42 overflow=True sw/cw=952/465"
+  },
+  {
+   "name": "p1275_show_updates_title",
+   "ok": true,
+   "detail": "title='员工 · 招募与疲劳' attr='员工 · 招募与疲劳'"
+  },
+  {
+   "name": "p1274_snap_off_768",
+   "ok": true,
+   "detail": "root150=603/603 overflow=False; forced: sl=527 sw/cw=1330/803 snap=none active=ledger inside=True hit=True"
+  },
+  {
+   "name": "p1276_no_hint_when_no_overflow",
+   "ok": true,
+   "detail": "strip=459/459 attr=False/False mask=none title=配方研发 · 汤 / 粉 / 浇(443.9670104980469) strip=459/459 sl=0 snap=none mask=none active=recipe inside=True pane=recipe"
+  },
+  {
+   "name": "p1277_320x568_ledger_body_not_worse",
+   "ok": true,
+   "detail": "bodyH=376.1 (base 376.1) lines=15 (base 15) pane=ledger"
+  },
+  {
+   "name": "p1277_320x568_collection_body_not_worse",
+   "ok": true,
+   "detail": "bodyH=454.8 (base 454.8) lines=17 (base 17) pane=collection"
+  },
+  {
+   "name": "p1277_667x375_ledger_body_not_worse",
+   "ok": true,
+   "detail": "bodyH=213.3 (base 213.3) lines=9 (base 9) pane=ledger"
+  },
+  {
+   "name": "p1277_667x375_collection_body_not_worse",
+   "ok": true,
+   "detail": "bodyH=213.3 (base 213.3) lines=9 (base 9) pane=collection"
+  },
+  {
+   "name": "s_p1273_resize_wiring",
+   "ok": true,
+   "detail": "centerTab=907 bind=554 show=1223"
+  },
+  {
+   "name": "s_p1274_snap_none_global",
+   "ok": true,
+   "detail": "mtabs blocks=2; ['none', 'none']"
+  },
+  {
+   "name": "s_p1275_title_sync",
+   "ok": true,
+   "detail": "titleAttr=True aria=True observer=True showSync=True"
+  },
+  {
+   "name": "s_p1276_mask_and_signal",
+   "ok": true,
+   "detail": "mask=257 sync=452"
+  },
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb69-panelhead-tail · 实到 batch/mb69-panelhead-tail/24d573a8 · 本树 HEAD 24d573a8"
+  },
+  {
+   "name": "s_sim_untouched",
+   "ok": true,
+   "detail": "sim 改动 0 个 []"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  }
+ ],
+ "runtime": {
+  "edge_767x800_recipe": {
+   "vw": 767,
+   "vh": 800,
+   "modalOpen": true,
+   "pane": "recipe",
+   "hd": {
+    "x": 14.646805763244629,
+    "y": 15.167618751525879,
+    "w": 737.7063598632812,
+    "h": 147.80760192871094,
+    "r": 752.3531656265259,
+    "b": 162.97522068023682
+   },
+   "body": {
+    "x": 14.646805763244629,
+    "y": 162.9752197265625,
+    "w": 737.7063598632812,
+    "h": 621.857177734375,
+    "r": 752.3531656265259,
+    "b": 784.8323974609375
+   },
+   "bodyClientH": 467,
+   "bodyScrollH": 3609,
+   "textLines": 56,
+   "title": {
+    "text": "配方研发 · 汤 / 粉 / 浇头",
+    "attr": "配方研发 · 汤 / 粉 / 浇头",
+    "aria": "配方研发 · 汤 / 粉 / 浇头",
+    "rect": {
+     "x": 27.962804794311523,
+     "y": 41.799617767333984,
+     "w": 647.1575317382812,
+     "h": 18.642398834228516,
+     "r": 675.1203365325928,
+     "b": 60.4420166015625
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 486,
+    "cw": 486,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "nowrap",
+     "textOverflow": "ellipsis",
+     "overflow": "hidden"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 27.962804794311523,
+     "y": 91.06881713867188,
+     "w": 716.4007568359375,
+     "h": 65.24839782714844,
+     "r": 744.363561630249,
+     "b": 156.3172149658203
+    },
+    "left": 0,
+    "sw": 538,
+    "cw": 538,
+    "overflow": false,
+    "attrOverflow": false,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "recipe",
+    "rect": {
+     "x": 30.626005172729492,
+     "y": 93.73201751708984,
+     "w": 82.01823425292969,
+     "h": 58.59040069580078,
+     "r": 112.64423942565918,
+     "b": 152.32241821289062
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 30.626005172729492,
+      "y": 93.73201751708984,
+      "w": 82.01823425292969,
+      "h": 58.59040069580078,
+      "r": 112.64423942565918,
+      "b": 152.32241821289062
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 117.97064208984375,
+      "y": 93.73201751708984,
+      "w": 82.01823425292969,
+      "h": 58.59040069580078,
+      "r": 199.98887634277344,
+      "b": 152.32241821289062
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 205.31527709960938,
+      "y": 93.73201751708984,
+      "w": 82.01821899414062,
+      "h": 58.59040069580078,
+      "r": 287.33349609375,
+      "b": 152.32241821289062
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 292.659912109375,
+      "y": 93.73201751708984,
+      "w": 82.01821899414062,
+      "h": 58.59040069580078,
+      "r": 374.6781311035156,
+      "b": 152.32241821289062
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 380.0045471191406,
+      "y": 93.73201751708984,
+      "w": 82.01821899414062,
+      "h": 58.59040069580078,
+      "r": 462.02276611328125,
+      "b": 152.32241821289062
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 467.34918212890625,
+      "y": 93.73201751708984,
+      "w": 82.01824951171875,
+      "h": 58.59040069580078,
+      "r": 549.367431640625,
+      "b": 152.32241821289062
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 554.6937866210938,
+      "y": 93.73201751708984,
+      "w": 82.01824951171875,
+      "h": 58.59040069580078,
+      "r": 636.7120361328125,
+      "b": 152.32241821289062
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 685.773193359375,
+    "y": 21.825618743896484,
+    "w": 58.59039306640625,
+    "h": 58.590396881103516,
+    "r": 744.3635864257812,
+    "b": 80.416015625
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "edge_767x800_ledger": {
+   "vw": 767,
+   "vh": 800,
+   "modalOpen": true,
+   "pane": "ledger",
+   "hd": {
+    "x": 14.646805763244629,
+    "y": 97.0610122680664,
+    "w": 737.7063598632812,
+    "h": 147.80758666992188,
+    "r": 752.3531656265259,
+    "b": 244.86859893798828
+   },
+   "body": {
+    "x": 14.646805763244629,
+    "y": 244.8686065673828,
+    "w": 737.7063598632812,
+    "h": 458.07037353515625,
+    "r": 752.3531656265259,
+    "b": 702.9389801025391
+   },
+   "bodyClientH": 344,
+   "bodyScrollH": 344,
+   "textLines": 10,
+   "title": {
+    "text": "账本 · 月度与年度结算",
+    "attr": "账本 · 月度与年度结算",
+    "aria": "账本 · 月度与年度结算",
+    "rect": {
+     "x": 27.962804794311523,
+     "y": 123.6930160522461,
+     "w": 647.1575317382812,
+     "h": 18.64240264892578,
+     "r": 675.1203365325928,
+     "b": 142.33541870117188
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 486,
+    "cw": 486,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "nowrap",
+     "textOverflow": "ellipsis",
+     "overflow": "hidden"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 27.962804794311523,
+     "y": 172.96221923828125,
+     "w": 716.4007568359375,
+     "h": 65.24839782714844,
+     "r": 744.363561630249,
+     "b": 238.2106170654297
+    },
+    "left": 0,
+    "sw": 538,
+    "cw": 538,
+    "overflow": false,
+    "attrOverflow": false,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "ledger",
+    "rect": {
+     "x": 554.6937866210938,
+     "y": 175.6254119873047,
+     "w": 82.01824951171875,
+     "h": 58.59039306640625,
+     "r": 636.7120361328125,
+     "b": 234.21580505371094
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 30.626005172729492,
+      "y": 175.6254119873047,
+      "w": 82.01823425292969,
+      "h": 58.59039306640625,
+      "r": 112.64423942565918,
+      "b": 234.21580505371094
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 117.97064208984375,
+      "y": 175.6254119873047,
+      "w": 82.01823425292969,
+      "h": 58.59039306640625,
+      "r": 199.98887634277344,
+      "b": 234.21580505371094
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 205.31527709960938,
+      "y": 175.6254119873047,
+      "w": 82.01821899414062,
+      "h": 58.59039306640625,
+      "r": 287.33349609375,
+      "b": 234.21580505371094
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 292.659912109375,
+      "y": 175.6254119873047,
+      "w": 82.01821899414062,
+      "h": 58.59039306640625,
+      "r": 374.6781311035156,
+      "b": 234.21580505371094
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 380.0045471191406,
+      "y": 175.6254119873047,
+      "w": 82.01821899414062,
+      "h": 58.59039306640625,
+      "r": 462.02276611328125,
+      "b": 234.21580505371094
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 467.34918212890625,
+      "y": 175.6254119873047,
+      "w": 82.01824951171875,
+      "h": 58.59039306640625,
+      "r": 549.367431640625,
+      "b": 234.21580505371094
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 554.6937866210938,
+      "y": 175.6254119873047,
+      "w": 82.01824951171875,
+      "h": 58.59039306640625,
+      "r": 636.7120361328125,
+      "b": 234.21580505371094
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 685.773193359375,
+    "y": 103.7190170288086,
+    "w": 58.59039306640625,
+    "h": 58.59040069580078,
+    "r": 744.3635864257812,
+    "b": 162.30941772460938
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "edge_768x800_recipe": {
+   "vw": 768,
+   "vh": 800,
+   "modalOpen": true,
+   "pane": "recipe",
+   "hd": {
+    "x": 41.25,
+    "y": 120.25,
+    "w": 685.5,
+    "h": 55.2421875,
+    "r": 726.75,
+    "b": 175.4921875
+   },
+   "body": {
+    "x": 41.25,
+    "y": 175.4921875,
+    "w": 685.5,
+    "h": 504.2578125,
+    "r": 726.75,
+    "b": 679.75
+   },
+   "bodyClientH": 672,
+   "bodyScrollH": 4490,
+   "textLines": 63,
+   "title": {
+    "text": "配方研发 · 汤 / 粉 / 浇头",
+    "attr": "配方研发 · 汤 / 粉 / 浇头",
+    "aria": "配方研发 · 汤 / 粉 / 浇头",
+    "rect": {
+     "x": 48.75,
+     "y": 129.87109375,
+     "w": 165.3515625,
+     "h": 36,
+     "r": 214.1015625,
+     "b": 165.87109375
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 220,
+    "cw": 220,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "normal",
+     "textOverflow": "clip",
+     "overflow": "visible"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 220.1015625,
+     "y": 124,
+     "w": 452.15625,
+     "h": 47.7421875,
+     "r": 672.2578125,
+     "b": 171.7421875
+    },
+    "left": 0,
+    "sw": 603,
+    "cw": 603,
+    "overflow": false,
+    "attrOverflow": false,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "recipe",
+    "rect": {
+     "x": 221.6015625,
+     "y": 125.5,
+     "w": 61.59375,
+     "h": 43.9921875,
+     "r": 283.1953125,
+     "b": 169.4921875
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 221.6015625,
+      "y": 125.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 283.1953125,
+      "b": 169.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 286.1953125,
+      "y": 125.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 347.7890625,
+      "b": 169.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 350.7890625,
+      "y": 125.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 412.3828125,
+      "b": 169.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 415.3828125,
+      "y": 125.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 476.9765625,
+      "b": 169.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 479.9765625,
+      "y": 125.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 541.5703125,
+      "b": 169.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 544.5703125,
+      "y": 125.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 606.1640625,
+      "b": 169.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 609.1640625,
+      "y": 125.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 670.7578125,
+      "b": 169.4921875
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 678.2578125,
+    "y": 125.875,
+    "w": 43.9921875,
+    "h": 43.9921875,
+    "r": 722.25,
+    "b": 169.8671875
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "edge_768x800_ledger": {
+   "vw": 768,
+   "vh": 800,
+   "modalOpen": true,
+   "pane": "ledger",
+   "hd": {
+    "x": 41.25,
+    "y": 213.00390625,
+    "w": 685.5,
+    "h": 55.2421875,
+    "r": 726.75,
+    "b": 268.24609375
+   },
+   "body": {
+    "x": 41.25,
+    "y": 268.24609375,
+    "w": 685.5,
+    "h": 318.75,
+    "r": 726.75,
+    "b": 586.99609375
+   },
+   "bodyClientH": 425,
+   "bodyScrollH": 425,
+   "textLines": 10,
+   "title": {
+    "text": "账本 · 月度与年度结算",
+    "attr": "账本 · 月度与年度结算",
+    "aria": "账本 · 月度与年度结算",
+    "rect": {
+     "x": 48.75,
+     "y": 222.625,
+     "w": 165.3515625,
+     "h": 36,
+     "r": 214.1015625,
+     "b": 258.625
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 220,
+    "cw": 220,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "normal",
+     "textOverflow": "clip",
+     "overflow": "visible"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 220.1015625,
+     "y": 216.75390625,
+     "w": 452.15625,
+     "h": 47.7421875,
+     "r": 672.2578125,
+     "b": 264.49609375
+    },
+    "left": 0,
+    "sw": 603,
+    "cw": 603,
+    "overflow": false,
+    "attrOverflow": false,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "ledger",
+    "rect": {
+     "x": 609.1640625,
+     "y": 218.25390625,
+     "w": 61.59375,
+     "h": 43.9921875,
+     "r": 670.7578125,
+     "b": 262.24609375
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 221.6015625,
+      "y": 218.25390625,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 283.1953125,
+      "b": 262.24609375
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 286.1953125,
+      "y": 218.25390625,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 347.7890625,
+      "b": 262.24609375
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 350.7890625,
+      "y": 218.25390625,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 412.3828125,
+      "b": 262.24609375
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 415.3828125,
+      "y": 218.25390625,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 476.9765625,
+      "b": 262.24609375
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 479.9765625,
+      "y": 218.25390625,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 541.5703125,
+      "b": 262.24609375
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 544.5703125,
+      "y": 218.25390625,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 606.1640625,
+      "b": 262.24609375
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 609.1640625,
+      "y": 218.25390625,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 670.7578125,
+      "b": 262.24609375
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 678.2578125,
+    "y": 218.62890625,
+    "w": 43.9921875,
+    "h": 43.9921875,
+    "r": 722.25,
+    "b": 262.62109375
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "resize_390_430_390": {
+   "start": {
+    "vw": 390,
+    "vh": 664,
+    "modalOpen": true,
+    "pane": "ledger",
+    "hd": {
+     "x": 7.443293571472168,
+     "y": 107.90106964111328,
+     "w": 375.1134033203125,
+     "h": 103.5539779663086,
+     "r": 382.55669689178467,
+     "b": 211.45504760742188
+    },
+    "body": {
+     "x": 7.443293571472168,
+     "y": 211.45504760742188,
+     "w": 375.1134033203125,
+     "h": 344.6438903808594,
+     "r": 382.55669689178467,
+     "b": 556.0989379882812
+    },
+    "bodyClientH": 509,
+    "bodyScrollH": 509,
+    "textLines": 12,
+    "title": {
+     "text": "账本 · 月度与年度结算",
+     "attr": "账本 · 月度与年度结算",
+     "aria": "账本 · 月度与年度结算",
+     "rect": {
+      "x": 14.214293479919434,
+      "y": 124.1408920288086,
+      "w": 314.8726806640625,
+      "h": 18.281700134277344,
+      "r": 329.08697414398193,
+      "b": 142.42259216308594
+     },
+     "visible": true,
+     "inside": true,
+     "overlaps": [],
+     "sw": 465,
+     "cw": 465,
+     "overflowing": false,
+     "style": {
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden"
+     }
+    },
+    "strip": {
+     "rect": {
+      "x": 14.214293479919434,
+      "y": 160.69371032714844,
+      "w": 364.27978515625,
+      "h": 47.37583923339844,
+      "r": 378.49407863616943,
+      "b": 208.06954956054688
+     },
+     "left": 127,
+     "sw": 665,
+     "cw": 538,
+     "overflow": true,
+     "attrOverflow": true,
+     "moreRight": false,
+     "snap": "none",
+     "mask": "none",
+     "childCount": 7,
+     "buttonCount": 7,
+     "visible": true,
+     "insideHd": true
+    },
+    "active": {
+     "id": "ledger",
+     "rect": {
+      "x": 315.3968505859375,
+      "y": 162.04791259765625,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 376.99176025390625,
+      "b": 206.0382537841797
+     },
+     "visible": true,
+     "inside": true,
+     "hit": false
+    },
+    "tabs": [
+     {
+      "id": "recipe",
+      "visible": true,
+      "rect": {
+       "x": -70.42321014404297,
+       "y": 162.04791259765625,
+       "w": 61.59494400024414,
+       "h": 43.99034118652344,
+       "r": -8.828266143798828,
+       "b": 206.0382537841797
+      },
+      "inside": false,
+      "hit": false
+     },
+     {
+      "id": "staff",
+      "visible": true,
+      "rect": {
+       "x": -6.119865894317627,
+       "y": 162.04791259765625,
+       "w": 61.594940185546875,
+       "h": 43.99034118652344,
+       "r": 55.47507429122925,
+       "b": 206.0382537841797
+      },
+      "inside": false,
+      "hit": false
+     },
+     {
+      "id": "shop",
+      "visible": true,
+      "rect": {
+       "x": 58.183475494384766,
+       "y": 162.04791259765625,
+       "w": 61.59494400024414,
+       "h": 43.99034118652344,
+       "r": 119.7784194946289,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "perk",
+      "visible": true,
+      "rect": {
+       "x": 122.48681640625,
+       "y": 162.04791259765625,
+       "w": 61.594940185546875,
+       "h": 43.99034118652344,
+       "r": 184.08175659179688,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "contest",
+      "visible": true,
+      "rect": {
+       "x": 186.7901611328125,
+       "y": 162.04791259765625,
+       "w": 61.594940185546875,
+       "h": 43.99034118652344,
+       "r": 248.38510131835938,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "collection",
+      "visible": true,
+      "rect": {
+       "x": 251.09349060058594,
+       "y": 162.04791259765625,
+       "w": 61.59492492675781,
+       "h": 43.99034118652344,
+       "r": 312.68841552734375,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "ledger",
+      "visible": true,
+      "rect": {
+       "x": 315.3968505859375,
+       "y": 162.04791259765625,
+       "w": 61.59490966796875,
+       "h": 43.99034118652344,
+       "r": 376.99176025390625,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     }
+    ],
+    "tabCount": 7,
+    "titleTabOverlaps": [],
+    "closeRect": {
+     "x": 334.5037841796875,
+     "y": 111.28656768798828,
+     "w": 43.99029541015625,
+     "h": 43.99034881591797,
+     "r": 378.49407958984375,
+     "b": 155.27691650390625
+    },
+    "closeVisible": true,
+    "closeHit": true
+   },
+   "wide": {
+    "vw": 430,
+    "vh": 932,
+    "modalOpen": true,
+    "pane": "ledger",
+    "hd": {
+     "x": 8.21949577331543,
+     "y": 233.88514709472656,
+     "w": 413.56103515625,
+     "h": 105.16319274902344,
+     "r": 421.78053092956543,
+     "b": 339.04833984375
+    },
+    "body": {
+     "x": 8.21949577331543,
+     "y": 339.04833984375,
+     "w": 413.56103515625,
+     "h": 359.0665283203125,
+     "r": 421.78053092956543,
+     "b": 698.1148681640625
+    },
+    "bodyClientH": 481,
+    "bodyScrollH": 481,
+    "textLines": 12,
+    "title": {
+     "text": "账本 · 月度与年度结算",
+     "attr": "账本 · 月度与年度结算",
+     "aria": "账本 · 月度与年度结算",
+     "rect": {
+      "x": 15.68449592590332,
+      "y": 250.28482055664062,
+      "w": 351.6481628417969,
+      "h": 18.662506103515625,
+      "r": 367.3326587677002,
+      "b": 268.94732666015625
+     },
+     "visible": true,
+     "inside": true,
+     "overlaps": [],
+     "sw": 471,
+     "cw": 471,
+     "overflowing": false,
+     "style": {
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden"
+     }
+    },
+    "strip": {
+     "rect": {
+      "x": 15.68449592590332,
+      "y": 287.58648681640625,
+      "w": 401.61700439453125,
+      "h": 47.729339599609375,
+      "r": 417.30150032043457,
+      "b": 335.3158264160156
+     },
+     "left": 68,
+     "sw": 606,
+     "cw": 538,
+     "overflow": true,
+     "attrOverflow": true,
+     "moreRight": false,
+     "snap": "none",
+     "mask": "none",
+     "childCount": 7,
+     "buttonCount": 7,
+     "visible": true,
+     "insideHd": true
+    },
+    "active": {
+     "id": "ledger",
+     "rect": {
+      "x": 353.9189758300781,
+      "y": 289.0794982910156,
+      "w": 61.597930908203125,
+      "h": 43.996856689453125,
+      "r": 415.51690673828125,
+      "b": 333.07635498046875
+     },
+     "visible": true,
+     "inside": true,
+     "hit": false
+    },
+    "tabs": [
+     {
+      "id": "recipe",
+      "visible": true,
+      "rect": {
+       "x": -33.584503173828125,
+       "y": 289.0794982910156,
+       "w": 61.59791564941406,
+       "h": 43.996856689453125,
+       "r": 28.013412475585938,
+       "b": 333.07635498046875
+      },
+      "inside": false,
+      "hit": false
+     },
+     {
+      "id": "staff",
+      "visible": true,
+      "rect": {
+       "x": 30.99941062927246,
+       "y": 289.0794982910156,
+       "w": 61.59791564941406,
+       "h": 43.996856689453125,
+       "r": 92.59732627868652,
+       "b": 333.07635498046875
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "shop",
+      "visible": true,
+      "rect": {
+       "x": 95.58332824707031,
+       "y": 289.0794982910156,
+       "w": 61.59791564941406,
+       "h": 43.996856689453125,
+       "r": 157.18124389648438,
+       "b": 333.07635498046875
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "perk",
+      "visible": true,
+      "rect": {
+       "x": 160.167236328125,
+       "y": 289.0794982910156,
+       "w": 61.59791564941406,
+       "h": 43.996856689453125,
+       "r": 221.76515197753906,
+       "b": 333.07635498046875
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "contest",
+      "visible": true,
+      "rect": {
+       "x": 224.75115966796875,
+       "y": 289.0794982910156,
+       "w": 61.597900390625,
+       "h": 43.996856689453125,
+       "r": 286.34906005859375,
+       "b": 333.07635498046875
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "collection",
+      "visible": true,
+      "rect": {
+       "x": 289.3350830078125,
+       "y": 289.0794982910156,
+       "w": 61.597900390625,
+       "h": 43.996856689453125,
+       "r": 350.9329833984375,
+       "b": 333.07635498046875
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "ledger",
+      "visible": true,
+      "rect": {
+       "x": 353.9189758300781,
+       "y": 289.0794982910156,
+       "w": 61.597930908203125,
+       "h": 43.996856689453125,
+       "r": 415.51690673828125,
+       "b": 333.07635498046875
+      },
+      "inside": true,
+      "hit": false
+     }
+    ],
+    "tabCount": 7,
+    "titleTabOverlaps": [],
+    "closeRect": {
+     "x": 373.3046569824219,
+     "y": 237.61764526367188,
+     "w": 43.996856689453125,
+     "h": 43.996856689453125,
+     "r": 417.301513671875,
+     "b": 281.614501953125
+    },
+    "closeVisible": true,
+    "closeHit": false
+   },
+   "back": {
+    "vw": 390,
+    "vh": 664,
+    "modalOpen": true,
+    "pane": "ledger",
+    "hd": {
+     "x": 7.443293571472168,
+     "y": 107.90106964111328,
+     "w": 375.1134033203125,
+     "h": 103.5539779663086,
+     "r": 382.55669689178467,
+     "b": 211.45504760742188
+    },
+    "body": {
+     "x": 7.443293571472168,
+     "y": 211.45504760742188,
+     "w": 375.1134033203125,
+     "h": 344.6438903808594,
+     "r": 382.55669689178467,
+     "b": 556.0989379882812
+    },
+    "bodyClientH": 509,
+    "bodyScrollH": 509,
+    "textLines": 12,
+    "title": {
+     "text": "账本 · 月度与年度结算",
+     "attr": "账本 · 月度与年度结算",
+     "aria": "账本 · 月度与年度结算",
+     "rect": {
+      "x": 14.214293479919434,
+      "y": 124.1408920288086,
+      "w": 314.8726806640625,
+      "h": 18.281700134277344,
+      "r": 329.08697414398193,
+      "b": 142.42259216308594
+     },
+     "visible": true,
+     "inside": true,
+     "overlaps": [],
+     "sw": 465,
+     "cw": 465,
+     "overflowing": false,
+     "style": {
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden"
+     }
+    },
+    "strip": {
+     "rect": {
+      "x": 14.214293479919434,
+      "y": 160.69371032714844,
+      "w": 364.27978515625,
+      "h": 47.37583923339844,
+      "r": 378.49407863616943,
+      "b": 208.06954956054688
+     },
+     "left": 127,
+     "sw": 665,
+     "cw": 538,
+     "overflow": true,
+     "attrOverflow": true,
+     "moreRight": false,
+     "snap": "none",
+     "mask": "none",
+     "childCount": 7,
+     "buttonCount": 7,
+     "visible": true,
+     "insideHd": true
+    },
+    "active": {
+     "id": "ledger",
+     "rect": {
+      "x": 315.3968505859375,
+      "y": 162.04791259765625,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 376.99176025390625,
+      "b": 206.0382537841797
+     },
+     "visible": true,
+     "inside": true,
+     "hit": false
+    },
+    "tabs": [
+     {
+      "id": "recipe",
+      "visible": true,
+      "rect": {
+       "x": -70.42321014404297,
+       "y": 162.04791259765625,
+       "w": 61.59494400024414,
+       "h": 43.99034118652344,
+       "r": -8.828266143798828,
+       "b": 206.0382537841797
+      },
+      "inside": false,
+      "hit": false
+     },
+     {
+      "id": "staff",
+      "visible": true,
+      "rect": {
+       "x": -6.119865894317627,
+       "y": 162.04791259765625,
+       "w": 61.594940185546875,
+       "h": 43.99034118652344,
+       "r": 55.47507429122925,
+       "b": 206.0382537841797
+      },
+      "inside": false,
+      "hit": false
+     },
+     {
+      "id": "shop",
+      "visible": true,
+      "rect": {
+       "x": 58.183475494384766,
+       "y": 162.04791259765625,
+       "w": 61.59494400024414,
+       "h": 43.99034118652344,
+       "r": 119.7784194946289,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "perk",
+      "visible": true,
+      "rect": {
+       "x": 122.48681640625,
+       "y": 162.04791259765625,
+       "w": 61.594940185546875,
+       "h": 43.99034118652344,
+       "r": 184.08175659179688,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "contest",
+      "visible": true,
+      "rect": {
+       "x": 186.7901611328125,
+       "y": 162.04791259765625,
+       "w": 61.594940185546875,
+       "h": 43.99034118652344,
+       "r": 248.38510131835938,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "collection",
+      "visible": true,
+      "rect": {
+       "x": 251.09349060058594,
+       "y": 162.04791259765625,
+       "w": 61.59492492675781,
+       "h": 43.99034118652344,
+       "r": 312.68841552734375,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "ledger",
+      "visible": true,
+      "rect": {
+       "x": 315.3968505859375,
+       "y": 162.04791259765625,
+       "w": 61.59490966796875,
+       "h": 43.99034118652344,
+       "r": 376.99176025390625,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     }
+    ],
+    "tabCount": 7,
+    "titleTabOverlaps": [],
+    "closeRect": {
+     "x": 334.5037841796875,
+     "y": 111.28656768798828,
+     "w": 43.99029541015625,
+     "h": 43.99034881591797,
+     "r": 378.49407958984375,
+     "b": 155.27691650390625
+    },
+    "closeVisible": true,
+    "closeHit": true
+   }
+  },
+  "resize_rotate": {
+   "landscape": {
+    "vw": 664,
+    "vh": 390,
+    "modalOpen": true,
+    "pane": "ledger",
+    "hd": {
+     "x": 132.65658569335938,
+     "y": 4.7974066734313965,
+     "w": 398.6867980957031,
+     "h": 98.0223159790039,
+     "r": 531.3433837890625,
+     "b": 102.8197226524353
+    },
+    "body": {
+     "x": 132.65658569335938,
+     "y": 102.8197250366211,
+     "w": 398.6867980957031,
+     "h": 227.38287353515625,
+     "r": 531.3433837890625,
+     "b": 330.20259857177734
+    },
+    "bodyClientH": 521,
+    "bodyScrollH": 693,
+    "textLines": 10,
+    "title": {
+     "text": "账本 · 月度与年度结算",
+     "attr": "账本 · 月度与年度结算",
+     "aria": "账本 · 月度与年度结算",
+     "rect": {
+      "x": 137.01858520507812,
+      "y": 19.812227249145508,
+      "w": 344.22314453125,
+      "h": 18.320402145385742,
+      "r": 481.2417297363281,
+      "b": 38.13262939453125
+     },
+     "visible": true,
+     "inside": true,
+     "overlaps": [],
+     "sw": 789,
+     "cw": 789,
+     "overflowing": false,
+     "style": {
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden"
+     }
+    },
+    "strip": {
+     "rect": {
+      "x": 137.01858520507812,
+      "y": 54.46286392211914,
+      "w": 391.7076110839844,
+      "h": 46.17586135864258,
+      "r": 528.7261962890625,
+      "b": 100.63872528076172
+     },
+     "left": 119,
+     "sw": 1017,
+     "cw": 898,
+     "overflow": true,
+     "attrOverflow": true,
+     "moreRight": false,
+     "snap": "none",
+     "mask": "none",
+     "childCount": 7,
+     "buttonCount": 7,
+     "visible": true,
+     "insideHd": true
+    },
+    "active": {
+     "id": "ledger",
+     "rect": {
+      "x": 466.0496826171875,
+      "y": 55.33526611328125,
+      "w": 61.599609375,
+      "h": 43.99485778808594,
+      "r": 527.6492919921875,
+      "b": 99.33012390136719
+     },
+     "visible": true,
+     "inside": true,
+     "hit": true
+    },
+    "tabs": [
+     {
+      "id": "recipe",
+      "visible": true,
+      "rect": {
+       "x": 85.98318481445312,
+       "y": 55.33526611328125,
+       "w": 61.59962463378906,
+       "h": 43.99485778808594,
+       "r": 147.5828094482422,
+       "b": 99.33012390136719
+      },
+      "inside": false,
+      "hit": false
+     },
+     {
+      "id": "staff",
+      "visible": true,
+      "rect": {
+       "x": 149.32760620117188,
+       "y": 55.33526611328125,
+       "w": 61.599609375,
+       "h": 43.99485778808594,
+       "r": 210.92721557617188,
+       "b": 99.33012390136719
+      },
+      "inside": true,
+      "hit": true
+     },
+     {
+      "id": "shop",
+      "visible": true,
+      "rect": {
+       "x": 212.67202758789062,
+       "y": 55.33526611328125,
+       "w": 61.599609375,
+       "h": 43.99485778808594,
+       "r": 274.2716369628906,
+       "b": 99.33012390136719
+      },
+      "inside": true,
+      "hit": true
+     },
+     {
+      "id": "perk",
+      "visible": true,
+      "rect": {
+       "x": 276.0164489746094,
+       "y": 55.33526611328125,
+       "w": 61.599609375,
+       "h": 43.99485778808594,
+       "r": 337.6160583496094,
+       "b": 99.33012390136719
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "contest",
+      "visible": true,
+      "rect": {
+       "x": 339.36083984375,
+       "y": 55.33526611328125,
+       "w": 61.599639892578125,
+       "h": 43.99485778808594,
+       "r": 400.9604797363281,
+       "b": 99.33012390136719
+      },
+      "inside": true,
+      "hit": true
+     },
+     {
+      "id": "collection",
+      "visible": true,
+      "rect": {
+       "x": 402.7052917480469,
+       "y": 55.33526611328125,
+       "w": 61.599609375,
+       "h": 43.99485778808594,
+       "r": 464.3049011230469,
+       "b": 99.33012390136719
+      },
+      "inside": true,
+      "hit": true
+     },
+     {
+      "id": "ledger",
+      "visible": true,
+      "rect": {
+       "x": 466.0496826171875,
+       "y": 55.33526611328125,
+       "w": 61.599609375,
+       "h": 43.99485778808594,
+       "r": 527.6492919921875,
+       "b": 99.33012390136719
+      },
+      "inside": true,
+      "hit": true
+     }
+    ],
+    "tabCount": 7,
+    "titleTabOverlaps": [],
+    "closeRect": {
+     "x": 484.7313232421875,
+     "y": 6.9784064292907715,
+     "w": 43.994873046875,
+     "h": 43.9948616027832,
+     "r": 528.7261962890625,
+     "b": 50.973268032073975
+    },
+    "closeVisible": true,
+    "closeHit": true
+   },
+   "back": {
+    "vw": 390,
+    "vh": 664,
+    "modalOpen": true,
+    "pane": "ledger",
+    "hd": {
+     "x": 7.443293571472168,
+     "y": 107.90106964111328,
+     "w": 375.1134033203125,
+     "h": 103.5539779663086,
+     "r": 382.55669689178467,
+     "b": 211.45504760742188
+    },
+    "body": {
+     "x": 7.443293571472168,
+     "y": 211.45504760742188,
+     "w": 375.1134033203125,
+     "h": 344.6438903808594,
+     "r": 382.55669689178467,
+     "b": 556.0989379882812
+    },
+    "bodyClientH": 509,
+    "bodyScrollH": 509,
+    "textLines": 12,
+    "title": {
+     "text": "账本 · 月度与年度结算",
+     "attr": "账本 · 月度与年度结算",
+     "aria": "账本 · 月度与年度结算",
+     "rect": {
+      "x": 14.214293479919434,
+      "y": 124.1408920288086,
+      "w": 314.8726806640625,
+      "h": 18.281700134277344,
+      "r": 329.08697414398193,
+      "b": 142.42259216308594
+     },
+     "visible": true,
+     "inside": true,
+     "overlaps": [],
+     "sw": 465,
+     "cw": 465,
+     "overflowing": false,
+     "style": {
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis",
+      "overflow": "hidden"
+     }
+    },
+    "strip": {
+     "rect": {
+      "x": 14.214293479919434,
+      "y": 160.69371032714844,
+      "w": 364.27978515625,
+      "h": 47.37583923339844,
+      "r": 378.49407863616943,
+      "b": 208.06954956054688
+     },
+     "left": 127,
+     "sw": 665,
+     "cw": 538,
+     "overflow": true,
+     "attrOverflow": true,
+     "moreRight": false,
+     "snap": "none",
+     "mask": "none",
+     "childCount": 7,
+     "buttonCount": 7,
+     "visible": true,
+     "insideHd": true
+    },
+    "active": {
+     "id": "ledger",
+     "rect": {
+      "x": 315.3968505859375,
+      "y": 162.04791259765625,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 376.99176025390625,
+      "b": 206.0382537841797
+     },
+     "visible": true,
+     "inside": true,
+     "hit": true
+    },
+    "tabs": [
+     {
+      "id": "recipe",
+      "visible": true,
+      "rect": {
+       "x": -70.42321014404297,
+       "y": 162.04791259765625,
+       "w": 61.59494400024414,
+       "h": 43.99034118652344,
+       "r": -8.828266143798828,
+       "b": 206.0382537841797
+      },
+      "inside": false,
+      "hit": false
+     },
+     {
+      "id": "staff",
+      "visible": true,
+      "rect": {
+       "x": -6.119865894317627,
+       "y": 162.04791259765625,
+       "w": 61.594940185546875,
+       "h": 43.99034118652344,
+       "r": 55.47507429122925,
+       "b": 206.0382537841797
+      },
+      "inside": false,
+      "hit": true
+     },
+     {
+      "id": "shop",
+      "visible": true,
+      "rect": {
+       "x": 58.183475494384766,
+       "y": 162.04791259765625,
+       "w": 61.59494400024414,
+       "h": 43.99034118652344,
+       "r": 119.7784194946289,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": true
+     },
+     {
+      "id": "perk",
+      "visible": true,
+      "rect": {
+       "x": 122.48681640625,
+       "y": 162.04791259765625,
+       "w": 61.594940185546875,
+       "h": 43.99034118652344,
+       "r": 184.08175659179688,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "contest",
+      "visible": true,
+      "rect": {
+       "x": 186.7901611328125,
+       "y": 162.04791259765625,
+       "w": 61.594940185546875,
+       "h": 43.99034118652344,
+       "r": 248.38510131835938,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": false
+     },
+     {
+      "id": "collection",
+      "visible": true,
+      "rect": {
+       "x": 251.09349060058594,
+       "y": 162.04791259765625,
+       "w": 61.59492492675781,
+       "h": 43.99034118652344,
+       "r": 312.68841552734375,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": true
+     },
+     {
+      "id": "ledger",
+      "visible": true,
+      "rect": {
+       "x": 315.3968505859375,
+       "y": 162.04791259765625,
+       "w": 61.59490966796875,
+       "h": 43.99034118652344,
+       "r": 376.99176025390625,
+       "b": 206.0382537841797
+      },
+      "inside": true,
+      "hit": true
+     }
+    ],
+    "tabCount": 7,
+    "titleTabOverlaps": [],
+    "closeRect": {
+     "x": 334.5037841796875,
+     "y": 111.28656768798828,
+     "w": 43.99029541015625,
+     "h": 43.99034881591797,
+     "r": 378.49407958984375,
+     "b": 155.27691650390625
+    },
+    "closeVisible": true,
+    "closeHit": true
+   }
+  },
+  "hint_390": {
+   "vw": 390,
+   "vh": 664,
+   "modalOpen": true,
+   "pane": "recipe",
+   "hd": {
+    "x": 7.443293571472168,
+    "y": 7.6691083908081055,
+    "w": 375.1134033203125,
+    "h": 103.55398559570312,
+    "r": 382.55669689178467,
+    "b": 111.22309398651123
+   },
+   "body": {
+    "x": 7.443293571472168,
+    "y": 111.22309112548828,
+    "w": 375.1134033203125,
+    "h": 545.1078491210938,
+    "r": 382.55669689178467,
+    "b": 656.330940246582
+   },
+   "bodyClientH": 805,
+   "bodyScrollH": 7134,
+   "textLines": 69,
+   "title": {
+    "text": "配方研发 · 汤 / 粉 / 浇头",
+    "attr": "配方研发 · 汤 / 粉 / 浇头",
+    "aria": "配方研发 · 汤 / 粉 / 浇头",
+    "rect": {
+     "x": 14.214293479919434,
+     "y": 23.90892791748047,
+     "w": 314.8726806640625,
+     "h": 18.281700134277344,
+     "r": 329.08697414398193,
+     "b": 42.19062805175781
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 465,
+    "cw": 465,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "nowrap",
+     "textOverflow": "ellipsis",
+     "overflow": "hidden"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 14.214293479919434,
+     "y": 60.46175003051758,
+     "w": 364.27978515625,
+     "h": 47.3758430480957,
+     "r": 378.49407863616943,
+     "b": 107.83759307861328
+    },
+    "left": 0,
+    "sw": 665,
+    "cw": 538,
+    "overflow": true,
+    "attrOverflow": true,
+    "moreRight": true,
+    "snap": "none",
+    "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 22px), rgba(0, 0, 0, 0) 100%)",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "recipe",
+    "rect": {
+     "x": 15.568493843078613,
+     "y": 61.815948486328125,
+     "w": 61.59494400024414,
+     "h": 43.99034118652344,
+     "r": 77.16343784332275,
+     "b": 105.80628967285156
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 15.568493843078613,
+      "y": 61.815948486328125,
+      "w": 61.59494400024414,
+      "h": 43.99034118652344,
+      "r": 77.16343784332275,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 79.87183380126953,
+      "y": 61.815948486328125,
+      "w": 61.594947814941406,
+      "h": 43.99034118652344,
+      "r": 141.46678161621094,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 144.1751708984375,
+      "y": 61.815948486328125,
+      "w": 61.594940185546875,
+      "h": 43.99034118652344,
+      "r": 205.77011108398438,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 208.478515625,
+      "y": 61.815948486328125,
+      "w": 61.594970703125,
+      "h": 43.99034118652344,
+      "r": 270.073486328125,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 272.7818603515625,
+      "y": 61.815948486328125,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 334.37677001953125,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 337.085205078125,
+      "y": 61.815948486328125,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 398.68011474609375,
+      "b": 105.80628967285156
+     },
+     "inside": false,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 401.3885498046875,
+      "y": 61.815948486328125,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 462.98345947265625,
+      "b": 105.80628967285156
+     },
+     "inside": false,
+     "hit": false
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 334.5037841796875,
+    "y": 11.054608345031738,
+    "w": 43.99029541015625,
+    "h": 43.99034118652344,
+    "r": 378.49407958984375,
+    "b": 55.044949531555176
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "hint_390_end": {
+   "vw": 390,
+   "vh": 664,
+   "modalOpen": true,
+   "pane": "ledger",
+   "hd": {
+    "x": 7.443293571472168,
+    "y": 107.90106964111328,
+    "w": 375.1134033203125,
+    "h": 103.5539779663086,
+    "r": 382.55669689178467,
+    "b": 211.45504760742188
+   },
+   "body": {
+    "x": 7.443293571472168,
+    "y": 211.45504760742188,
+    "w": 375.1134033203125,
+    "h": 344.6438903808594,
+    "r": 382.55669689178467,
+    "b": 556.0989379882812
+   },
+   "bodyClientH": 509,
+   "bodyScrollH": 509,
+   "textLines": 12,
+   "title": {
+    "text": "账本 · 月度与年度结算",
+    "attr": "账本 · 月度与年度结算",
+    "aria": "账本 · 月度与年度结算",
+    "rect": {
+     "x": 14.214293479919434,
+     "y": 124.1408920288086,
+     "w": 314.8726806640625,
+     "h": 18.281700134277344,
+     "r": 329.08697414398193,
+     "b": 142.42259216308594
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 465,
+    "cw": 465,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "nowrap",
+     "textOverflow": "ellipsis",
+     "overflow": "hidden"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 14.214293479919434,
+     "y": 160.69371032714844,
+     "w": 364.27978515625,
+     "h": 47.37583923339844,
+     "r": 378.49407863616943,
+     "b": 208.06954956054688
+    },
+    "left": 127,
+    "sw": 665,
+    "cw": 538,
+    "overflow": true,
+    "attrOverflow": true,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "ledger",
+    "rect": {
+     "x": 315.3968505859375,
+     "y": 162.04791259765625,
+     "w": 61.59490966796875,
+     "h": 43.99034118652344,
+     "r": 376.99176025390625,
+     "b": 206.0382537841797
+    },
+    "visible": true,
+    "inside": true,
+    "hit": false
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": -70.42321014404297,
+      "y": 162.04791259765625,
+      "w": 61.59494400024414,
+      "h": 43.99034118652344,
+      "r": -8.828266143798828,
+      "b": 206.0382537841797
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": -6.119865894317627,
+      "y": 162.04791259765625,
+      "w": 61.594940185546875,
+      "h": 43.99034118652344,
+      "r": 55.47507429122925,
+      "b": 206.0382537841797
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 58.183475494384766,
+      "y": 162.04791259765625,
+      "w": 61.59494400024414,
+      "h": 43.99034118652344,
+      "r": 119.7784194946289,
+      "b": 206.0382537841797
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 122.48681640625,
+      "y": 162.04791259765625,
+      "w": 61.594940185546875,
+      "h": 43.99034118652344,
+      "r": 184.08175659179688,
+      "b": 206.0382537841797
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 186.7901611328125,
+      "y": 162.04791259765625,
+      "w": 61.594940185546875,
+      "h": 43.99034118652344,
+      "r": 248.38510131835938,
+      "b": 206.0382537841797
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 251.09349060058594,
+      "y": 162.04791259765625,
+      "w": 61.59492492675781,
+      "h": 43.99034118652344,
+      "r": 312.68841552734375,
+      "b": 206.0382537841797
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 315.3968505859375,
+      "y": 162.04791259765625,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 376.99176025390625,
+      "b": 206.0382537841797
+     },
+     "inside": true,
+     "hit": false
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 334.5037841796875,
+    "y": 111.28656768798828,
+    "w": 43.99029541015625,
+    "h": 43.99034881591797,
+    "r": 378.49407958984375,
+    "b": 155.27691650390625
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "title_long": {
+   "vw": 390,
+   "vh": 664,
+   "modalOpen": true,
+   "pane": "recipe",
+   "hd": {
+    "x": 7.443293571472168,
+    "y": 7.6691083908081055,
+    "w": 375.1134033203125,
+    "h": 103.55398559570312,
+    "r": 382.55669689178467,
+    "b": 111.22309398651123
+   },
+   "body": {
+    "x": 7.443293571472168,
+    "y": 111.22309112548828,
+    "w": 375.1134033203125,
+    "h": 545.1078491210938,
+    "r": 382.55669689178467,
+    "b": 656.330940246582
+   },
+   "bodyClientH": 805,
+   "bodyScrollH": 7134,
+   "textLines": 69,
+   "title": {
+    "text": "老友粉店面板标题很长很长用来测试窄屏截断也能读到全文并且不会压住下面的页签和关闭按钮",
+    "attr": "老友粉店面板标题很长很长用来测试窄屏截断也能读到全文并且不会压住下面的页签和关闭按钮",
+    "aria": "老友粉店面板标题很长很长用来测试窄屏截断也能读到全文并且不会压住下面的页签和关闭按钮",
+    "rect": {
+     "x": 14.214293479919434,
+     "y": 23.90892791748047,
+     "w": 314.8726806640625,
+     "h": 18.281700134277344,
+     "r": 329.08697414398193,
+     "b": 42.19062805175781
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 952,
+    "cw": 465,
+    "overflowing": true,
+    "style": {
+     "whiteSpace": "nowrap",
+     "textOverflow": "ellipsis",
+     "overflow": "hidden"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 14.214293479919434,
+     "y": 60.46175003051758,
+     "w": 364.27978515625,
+     "h": 47.3758430480957,
+     "r": 378.49407863616943,
+     "b": 107.83759307861328
+    },
+    "left": 0,
+    "sw": 665,
+    "cw": 538,
+    "overflow": true,
+    "attrOverflow": true,
+    "moreRight": true,
+    "snap": "none",
+    "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 22px), rgba(0, 0, 0, 0) 100%)",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "recipe",
+    "rect": {
+     "x": 15.568493843078613,
+     "y": 61.815948486328125,
+     "w": 61.59494400024414,
+     "h": 43.99034118652344,
+     "r": 77.16343784332275,
+     "b": 105.80628967285156
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 15.568493843078613,
+      "y": 61.815948486328125,
+      "w": 61.59494400024414,
+      "h": 43.99034118652344,
+      "r": 77.16343784332275,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 79.87183380126953,
+      "y": 61.815948486328125,
+      "w": 61.594947814941406,
+      "h": 43.99034118652344,
+      "r": 141.46678161621094,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 144.1751708984375,
+      "y": 61.815948486328125,
+      "w": 61.594940185546875,
+      "h": 43.99034118652344,
+      "r": 205.77011108398438,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 208.478515625,
+      "y": 61.815948486328125,
+      "w": 61.594970703125,
+      "h": 43.99034118652344,
+      "r": 270.073486328125,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 272.7818603515625,
+      "y": 61.815948486328125,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 334.37677001953125,
+      "b": 105.80628967285156
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 337.085205078125,
+      "y": 61.815948486328125,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 398.68011474609375,
+      "b": 105.80628967285156
+     },
+     "inside": false,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 401.3885498046875,
+      "y": 61.815948486328125,
+      "w": 61.59490966796875,
+      "h": 43.99034118652344,
+      "r": 462.98345947265625,
+      "b": 105.80628967285156
+     },
+     "inside": false,
+     "hit": false
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 334.5037841796875,
+    "y": 11.054608345031738,
+    "w": 43.99029541015625,
+    "h": 43.99034118652344,
+    "r": 378.49407958984375,
+    "b": 55.044949531555176
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "snap_768_root150": {
+   "vw": 768,
+   "vh": 1024,
+   "modalOpen": true,
+   "pane": "recipe",
+   "hd": {
+    "x": 41.25,
+    "y": 232.25,
+    "w": 685.5,
+    "h": 55.2421875,
+    "r": 726.75,
+    "b": 287.4921875
+   },
+   "body": {
+    "x": 41.25,
+    "y": 287.4921875,
+    "w": 685.5,
+    "h": 504.2578125,
+    "r": 726.75,
+    "b": 791.75
+   },
+   "bodyClientH": 672,
+   "bodyScrollH": 4490,
+   "textLines": 63,
+   "title": {
+    "text": "配方研发 · 汤 / 粉 / 浇头",
+    "attr": "配方研发 · 汤 / 粉 / 浇头",
+    "aria": "配方研发 · 汤 / 粉 / 浇头",
+    "rect": {
+     "x": 48.75,
+     "y": 241.87109375,
+     "w": 165.3515625,
+     "h": 36,
+     "r": 214.1015625,
+     "b": 277.87109375
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 220,
+    "cw": 220,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "normal",
+     "textOverflow": "clip",
+     "overflow": "visible"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 220.1015625,
+     "y": 236,
+     "w": 452.15625,
+     "h": 47.7421875,
+     "r": 672.2578125,
+     "b": 283.7421875
+    },
+    "left": 0,
+    "sw": 603,
+    "cw": 603,
+    "overflow": false,
+    "attrOverflow": false,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "recipe",
+    "rect": {
+     "x": 221.6015625,
+     "y": 237.5,
+     "w": 61.59375,
+     "h": 43.9921875,
+     "r": 283.1953125,
+     "b": 281.4921875
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 221.6015625,
+      "y": 237.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 283.1953125,
+      "b": 281.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 286.1953125,
+      "y": 237.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 347.7890625,
+      "b": 281.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 350.7890625,
+      "y": 237.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 412.3828125,
+      "b": 281.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 415.3828125,
+      "y": 237.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 476.9765625,
+      "b": 281.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 479.9765625,
+      "y": 237.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 541.5703125,
+      "b": 281.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 544.5703125,
+      "y": 237.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 606.1640625,
+      "b": 281.4921875
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 609.1640625,
+      "y": 237.5,
+      "w": 61.59375,
+      "h": 43.9921875,
+      "r": 670.7578125,
+      "b": 281.4921875
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 678.2578125,
+    "y": 237.875,
+    "w": 43.9921875,
+    "h": 43.9921875,
+    "r": 722.25,
+    "b": 281.8671875
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "snap_768_forced": {
+   "vw": 768,
+   "vh": 1024,
+   "modalOpen": true,
+   "pane": "ledger",
+   "hd": {
+    "x": 41.25,
+    "y": 260,
+    "w": 685.5,
+    "h": 185.25,
+    "r": 726.75,
+    "b": 445.25
+   },
+   "body": {
+    "x": 41.25,
+    "y": 445.25,
+    "w": 685.5,
+    "h": 318.75,
+    "r": 726.75,
+    "b": 764
+   },
+   "bodyClientH": 425,
+   "bodyScrollH": 425,
+   "textLines": 10,
+   "title": {
+    "text": "账本 · 月度与年度结算",
+    "attr": "账本 · 月度与年度结算",
+    "aria": "账本 · 月度与年度结算",
+    "rect": {
+     "x": 48.75,
+     "y": 263.75,
+     "w": 15,
+     "h": 177.75,
+     "r": 63.75,
+     "b": 441.5
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 20,
+    "cw": 20,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "normal",
+     "textOverflow": "clip",
+     "overflow": "visible"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 69.75,
+     "y": 305,
+     "w": 602.5078125,
+     "h": 95.25,
+     "r": 672.2578125,
+     "b": 400.25
+    },
+    "left": 527,
+    "sw": 1330,
+    "cw": 803,
+    "overflow": true,
+    "attrOverflow": true,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "ledger",
+    "rect": {
+     "x": 531,
+     "y": 306.5,
+     "w": 139.5,
+     "h": 91.5,
+     "r": 670.5,
+     "b": 398
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": -324,
+      "y": 306.5,
+      "w": 139.5,
+      "h": 91.5,
+      "r": -184.5,
+      "b": 398
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": -181.5,
+      "y": 306.5,
+      "w": 139.5,
+      "h": 91.5,
+      "r": -42,
+      "b": 398
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": -39,
+      "y": 306.5,
+      "w": 139.5,
+      "h": 91.5,
+      "r": 100.5,
+      "b": 398
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 103.5,
+      "y": 306.5,
+      "w": 139.5,
+      "h": 91.5,
+      "r": 243,
+      "b": 398
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 246,
+      "y": 306.5,
+      "w": 139.5,
+      "h": 91.5,
+      "r": 385.5,
+      "b": 398
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 388.5,
+      "y": 306.5,
+      "w": 139.5,
+      "h": 91.5,
+      "r": 528,
+      "b": 398
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 531,
+      "y": 306.5,
+      "w": 139.5,
+      "h": 91.5,
+      "r": 670.5,
+      "b": 398
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 678.2578125,
+    "y": 330.62890625,
+    "w": 43.9921875,
+    "h": 43.9921875,
+    "r": 722.25,
+    "b": 374.62109375
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "desktop_1440": {
+   "vw": 1440,
+   "vh": 900,
+   "modalOpen": true,
+   "pane": "recipe",
+   "hd": {
+    "x": 184.44168090820312,
+    "y": 12.881287574768066,
+    "w": 1071.11669921875,
+    "h": 69.14210510253906,
+    "r": 1255.5583801269531,
+    "b": 82.02339267730713
+   },
+   "body": {
+    "x": 184.44168090820312,
+    "y": 82.02339172363281,
+    "w": 1071.11669921875,
+    "h": 805.0952758789062,
+    "r": 1255.5583801269531,
+    "b": 887.1186676025391
+   },
+   "bodyClientH": 687,
+   "bodyScrollH": 3365,
+   "textLines": 80,
+   "title": {
+    "text": "配方研发 · 汤 / 粉 / 浇头",
+    "attr": "配方研发 · 汤 / 粉 / 浇头",
+    "aria": "配方研发 · 汤 / 粉 / 浇头",
+    "rect": {
+     "x": 196.16067504882812,
+     "y": 36.90523910522461,
+     "w": 443.9670104980469,
+     "h": 21.094200134277344,
+     "r": 640.127685546875,
+     "b": 57.99943923950195
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 379,
+    "cw": 379,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "normal",
+     "textOverflow": "clip",
+     "overflow": "visible"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 649.5028686523438,
+     "y": 18.740787506103516,
+     "w": 538.0852661132812,
+     "h": 57.423099517822266,
+     "r": 1187.588134765625,
+     "b": 76.16388702392578
+    },
+    "left": 0,
+    "sw": 459,
+    "cw": 459,
+    "overflow": false,
+    "attrOverflow": false,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "recipe",
+    "rect": {
+     "x": 651.8466796875,
+     "y": 21.08458709716797,
+     "w": 72.18170166015625,
+     "h": 51.5635986328125,
+     "r": 724.0283813476562,
+     "b": 72.64818572998047
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 651.8466796875,
+      "y": 21.08458709716797,
+      "w": 72.18170166015625,
+      "h": 51.5635986328125,
+      "r": 724.0283813476562,
+      "b": 72.64818572998047
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 728.7160034179688,
+      "y": 21.08458709716797,
+      "w": 72.18170166015625,
+      "h": 51.5635986328125,
+      "r": 800.897705078125,
+      "b": 72.64818572998047
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 805.5853271484375,
+      "y": 21.08458709716797,
+      "w": 72.18170166015625,
+      "h": 51.5635986328125,
+      "r": 877.7670288085938,
+      "b": 72.64818572998047
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 882.4546508789062,
+      "y": 21.08458709716797,
+      "w": 72.18170166015625,
+      "h": 51.5635986328125,
+      "r": 954.6363525390625,
+      "b": 72.64818572998047
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 959.323974609375,
+      "y": 21.08458709716797,
+      "w": 72.181640625,
+      "h": 51.5635986328125,
+      "r": 1031.505615234375,
+      "b": 72.64818572998047
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 1036.193359375,
+      "y": 21.08458709716797,
+      "w": 72.181640625,
+      "h": 51.5635986328125,
+      "r": 1108.375,
+      "b": 72.64818572998047
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 1113.0626220703125,
+      "y": 21.08458709716797,
+      "w": 72.181640625,
+      "h": 51.5635986328125,
+      "r": 1185.2442626953125,
+      "b": 72.64818572998047
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 1196.9632568359375,
+    "y": 21.6705379486084,
+    "w": 51.5635986328125,
+    "h": 51.5635986328125,
+    "r": 1248.52685546875,
+    "b": 73.2341365814209
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "body_320x568_ledger": {
+   "vw": 320,
+   "vh": 568,
+   "modalOpen": true,
+   "pane": "ledger",
+   "hd": {
+    "x": 6.098797798156738,
+    "y": 45.543434143066406,
+    "w": 307.8023986816406,
+    "h": 100.7719497680664,
+    "r": 313.90119647979736,
+    "b": 146.3153839111328
+   },
+   "body": {
+    "x": 6.098797798156738,
+    "y": 146.3153839111328,
+    "w": 307.8023986816406,
+    "h": 376.14117431640625,
+    "r": 313.90119647979736,
+    "b": 522.4565582275391
+   },
+   "bodyClientH": 677,
+   "bodyScrollH": 677,
+   "textLines": 15,
+   "title": {
+    "text": "账本 · 月度与年度结算",
+    "attr": "账本 · 月度与年度结算",
+    "aria": "账本 · 月度与年度结算",
+    "rect": {
+     "x": 11.654797554016113,
+     "y": 61.152320861816406,
+     "w": 250.47142028808594,
+     "h": 18.334800720214844,
+     "r": 262.12621784210205,
+     "b": 79.48712158203125
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 451,
+    "cw": 451,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "nowrap",
+     "textOverflow": "ellipsis",
+     "overflow": "hidden"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 11.654797554016113,
+     "y": 96.76280975341797,
+     "w": 298.91278076171875,
+     "h": 46.774574279785156,
+     "r": 310.56757831573486,
+     "b": 143.53738403320312
+    },
+    "left": 266,
+    "sw": 804,
+    "cw": 538,
+    "overflow": true,
+    "attrOverflow": true,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "ledger",
+    "rect": {
+     "x": 247.87159729003906,
+     "y": 97.87400817871094,
+     "w": 61.59349060058594,
+     "h": 43.99656677246094,
+     "r": 309.465087890625,
+     "b": 141.87057495117188
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": -135.0236053466797,
+      "y": 97.87400817871094,
+      "w": 61.593475341796875,
+      "h": 43.99656677246094,
+      "r": -73.43013000488281,
+      "b": 141.87057495117188
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": -71.20773315429688,
+      "y": 97.87400817871094,
+      "w": 61.593467712402344,
+      "h": 43.99656677246094,
+      "r": -9.614265441894531,
+      "b": 141.87057495117188
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": -7.39186429977417,
+      "y": 97.87400817871094,
+      "w": 61.593467712402344,
+      "h": 43.99656677246094,
+      "r": 54.201603412628174,
+      "b": 141.87057495117188
+     },
+     "inside": false,
+     "hit": true
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 56.42400360107422,
+      "y": 97.87400817871094,
+      "w": 61.593467712402344,
+      "h": 43.99656677246094,
+      "r": 118.01747131347656,
+      "b": 141.87057495117188
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 120.2398681640625,
+      "y": 97.87400817871094,
+      "w": 61.593475341796875,
+      "h": 43.99656677246094,
+      "r": 181.83334350585938,
+      "b": 141.87057495117188
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 184.0557403564453,
+      "y": 97.87400817871094,
+      "w": 61.59346008300781,
+      "h": 43.99656677246094,
+      "r": 245.64920043945312,
+      "b": 141.87057495117188
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 247.87159729003906,
+      "y": 97.87400817871094,
+      "w": 61.59349060058594,
+      "h": 43.99656677246094,
+      "r": 309.465087890625,
+      "b": 141.87057495117188
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 266.571044921875,
+    "y": 48.321434020996094,
+    "w": 43.99652099609375,
+    "h": 43.99657440185547,
+    "r": 310.56756591796875,
+    "b": 92.31800842285156
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "body_320x568_collection": {
+   "vw": 320,
+   "vh": 568,
+   "modalOpen": true,
+   "pane": "collection",
+   "hd": {
+    "x": 6.098797798156738,
+    "y": 6.200009346008301,
+    "w": 307.8023986816406,
+    "h": 100.77194213867188,
+    "r": 313.90119647979736,
+    "b": 106.97195148468018
+   },
+   "body": {
+    "x": 6.098797798156738,
+    "y": 106.97195434570312,
+    "w": 307.8023986816406,
+    "h": 454.8280944824219,
+    "r": 313.90119647979736,
+    "b": 561.800048828125
+   },
+   "bodyClientH": 819,
+   "bodyScrollH": 6494,
+   "textLines": 17,
+   "title": {
+    "text": "图鉴 · 收集进度",
+    "attr": "图鉴 · 收集进度",
+    "aria": "图鉴 · 收集进度",
+    "rect": {
+     "x": 11.654797554016113,
+     "y": 21.808897018432617,
+     "w": 250.47142028808594,
+     "h": 18.33479881286621,
+     "r": 262.12621784210205,
+     "b": 40.14369583129883
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 451,
+    "cw": 451,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "nowrap",
+     "textOverflow": "ellipsis",
+     "overflow": "hidden"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 11.654797554016113,
+     "y": 57.41938400268555,
+     "w": 298.91278076171875,
+     "h": 46.77457046508789,
+     "r": 310.56757831573486,
+     "b": 104.19395446777344
+    },
+    "left": 266,
+    "sw": 804,
+    "cw": 538,
+    "overflow": true,
+    "attrOverflow": true,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "collection",
+    "rect": {
+     "x": 184.0557403564453,
+     "y": 58.530582427978516,
+     "w": 61.59346008300781,
+     "h": 43.996578216552734,
+     "r": 245.64920043945312,
+     "b": 102.52716064453125
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": -135.0236053466797,
+      "y": 58.530582427978516,
+      "w": 61.593475341796875,
+      "h": 43.996578216552734,
+      "r": -73.43013000488281,
+      "b": 102.52716064453125
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": -71.20773315429688,
+      "y": 58.530582427978516,
+      "w": 61.593467712402344,
+      "h": 43.996578216552734,
+      "r": -9.614265441894531,
+      "b": 102.52716064453125
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": -7.39186429977417,
+      "y": 58.530582427978516,
+      "w": 61.593467712402344,
+      "h": 43.996578216552734,
+      "r": 54.201603412628174,
+      "b": 102.52716064453125
+     },
+     "inside": false,
+     "hit": true
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 56.42400360107422,
+      "y": 58.530582427978516,
+      "w": 61.593467712402344,
+      "h": 43.996578216552734,
+      "r": 118.01747131347656,
+      "b": 102.52716064453125
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 120.2398681640625,
+      "y": 58.530582427978516,
+      "w": 61.593475341796875,
+      "h": 43.996578216552734,
+      "r": 181.83334350585938,
+      "b": 102.52716064453125
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 184.0557403564453,
+      "y": 58.530582427978516,
+      "w": 61.59346008300781,
+      "h": 43.996578216552734,
+      "r": 245.64920043945312,
+      "b": 102.52716064453125
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 247.87159729003906,
+      "y": 58.530582427978516,
+      "w": 61.59349060058594,
+      "h": 43.996578216552734,
+      "r": 309.465087890625,
+      "b": 102.52716064453125
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 266.571044921875,
+    "y": 8.978009223937988,
+    "w": 43.99652099609375,
+    "h": 43.99657440185547,
+    "r": 310.56756591796875,
+    "b": 52.97458362579346
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "body_667x375_ledger": {
+   "vw": 667,
+   "vh": 375,
+   "modalOpen": true,
+   "pane": "ledger",
+   "hd": {
+    "x": 143.06809997558594,
+    "y": 4.570898056030273,
+    "w": 380.86376953125,
+    "h": 97.57290649414062,
+    "r": 523.9318695068359,
+    "b": 102.1438045501709
+   },
+   "body": {
+    "x": 143.06809997558594,
+    "y": 102.14380645751953,
+    "w": 380.86376953125,
+    "h": 213.2852783203125,
+    "r": 523.9318695068359,
+    "b": 315.42908477783203
+   },
+   "bodyClientH": 512,
+   "bodyScrollH": 709,
+   "textLines": 9,
+   "title": {
+    "text": "账本 · 月度与年度结算",
+    "attr": "账本 · 月度与年度结算",
+    "aria": "账本 · 月度与年度结算",
+    "rect": {
+     "x": 147.23509216308594,
+     "y": 19.689294815063477,
+     "w": 326.86859130859375,
+     "h": 17.918100357055664,
+     "r": 474.1036834716797,
+     "b": 37.60739517211914
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 784,
+    "cw": 784,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "nowrap",
+     "textOverflow": "ellipsis",
+     "overflow": "hidden"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 147.23509216308594,
+     "y": 53.98240280151367,
+     "w": 374.19659423828125,
+     "h": 46.07790756225586,
+     "r": 521.4316864013672,
+     "b": 100.06031036376953
+    },
+    "left": 165,
+    "sw": 1063,
+    "cw": 898,
+    "overflow": true,
+    "attrOverflow": true,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "ledger",
+    "rect": {
+     "x": 458.9136657714844,
+     "y": 54.81580352783203,
+     "w": 61.600006103515625,
+     "h": 43.994407653808594,
+     "r": 520.513671875,
+     "b": 98.81021118164062
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 79.31299591064453,
+      "y": 54.81580352783203,
+      "w": 61.59998321533203,
+      "h": 43.994407653808594,
+      "r": 140.91297912597656,
+      "b": 98.81021118164062
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 142.57977294921875,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 204.17974853515625,
+      "b": 98.81021118164062
+     },
+     "inside": false,
+     "hit": true
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 205.8465576171875,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 267.446533203125,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 269.11334228515625,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 330.71331787109375,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 332.380126953125,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 393.9801025390625,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 395.64691162109375,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 457.24688720703125,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 458.9136657714844,
+      "y": 54.81580352783203,
+      "w": 61.600006103515625,
+      "h": 43.994407653808594,
+      "r": 520.513671875,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 477.4372863769531,
+    "y": 6.654397964477539,
+    "w": 43.994415283203125,
+    "h": 43.994407653808594,
+    "r": 521.4317016601562,
+    "b": 50.64880561828613
+   },
+   "closeVisible": true,
+   "closeHit": true
+  },
+  "body_667x375_collection": {
+   "vw": 667,
+   "vh": 375,
+   "modalOpen": true,
+   "pane": "collection",
+   "hd": {
+    "x": 143.06809997558594,
+    "y": 4.570898056030273,
+    "w": 380.86376953125,
+    "h": 97.57290649414062,
+    "r": 523.9318695068359,
+    "b": 102.1438045501709
+   },
+   "body": {
+    "x": 143.06809997558594,
+    "y": 102.14380645751953,
+    "w": 380.86376953125,
+    "h": 213.2852783203125,
+    "r": 523.9318695068359,
+    "b": 315.42908477783203
+   },
+   "bodyClientH": 512,
+   "bodyScrollH": 7167,
+   "textLines": 9,
+   "title": {
+    "text": "图鉴 · 收集进度",
+    "attr": "图鉴 · 收集进度",
+    "aria": "图鉴 · 收集进度",
+    "rect": {
+     "x": 147.23509216308594,
+     "y": 19.689294815063477,
+     "w": 326.86859130859375,
+     "h": 17.918100357055664,
+     "r": 474.1036834716797,
+     "b": 37.60739517211914
+    },
+    "visible": true,
+    "inside": true,
+    "overlaps": [],
+    "sw": 784,
+    "cw": 784,
+    "overflowing": false,
+    "style": {
+     "whiteSpace": "nowrap",
+     "textOverflow": "ellipsis",
+     "overflow": "hidden"
+    }
+   },
+   "strip": {
+    "rect": {
+     "x": 147.23509216308594,
+     "y": 53.98240280151367,
+     "w": 374.19659423828125,
+     "h": 46.07790756225586,
+     "r": 521.4316864013672,
+     "b": 100.06031036376953
+    },
+    "left": 165,
+    "sw": 1063,
+    "cw": 898,
+    "overflow": true,
+    "attrOverflow": true,
+    "moreRight": false,
+    "snap": "none",
+    "mask": "none",
+    "childCount": 7,
+    "buttonCount": 7,
+    "visible": true,
+    "insideHd": true
+   },
+   "active": {
+    "id": "collection",
+    "rect": {
+     "x": 395.64691162109375,
+     "y": 54.81580352783203,
+     "w": 61.5999755859375,
+     "h": 43.994407653808594,
+     "r": 457.24688720703125,
+     "b": 98.81021118164062
+    },
+    "visible": true,
+    "inside": true,
+    "hit": true
+   },
+   "tabs": [
+    {
+     "id": "recipe",
+     "visible": true,
+     "rect": {
+      "x": 79.31299591064453,
+      "y": 54.81580352783203,
+      "w": 61.59998321533203,
+      "h": 43.994407653808594,
+      "r": 140.91297912597656,
+      "b": 98.81021118164062
+     },
+     "inside": false,
+     "hit": false
+    },
+    {
+     "id": "staff",
+     "visible": true,
+     "rect": {
+      "x": 142.57977294921875,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 204.17974853515625,
+      "b": 98.81021118164062
+     },
+     "inside": false,
+     "hit": true
+    },
+    {
+     "id": "shop",
+     "visible": true,
+     "rect": {
+      "x": 205.8465576171875,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 267.446533203125,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "perk",
+     "visible": true,
+     "rect": {
+      "x": 269.11334228515625,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 330.71331787109375,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": false
+    },
+    {
+     "id": "contest",
+     "visible": true,
+     "rect": {
+      "x": 332.380126953125,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 393.9801025390625,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "collection",
+     "visible": true,
+     "rect": {
+      "x": 395.64691162109375,
+      "y": 54.81580352783203,
+      "w": 61.5999755859375,
+      "h": 43.994407653808594,
+      "r": 457.24688720703125,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": true
+    },
+    {
+     "id": "ledger",
+     "visible": true,
+     "rect": {
+      "x": 458.9136657714844,
+      "y": 54.81580352783203,
+      "w": 61.600006103515625,
+      "h": 43.994407653808594,
+      "r": 520.513671875,
+      "b": 98.81021118164062
+     },
+     "inside": true,
+     "hit": true
+    }
+   ],
+   "tabCount": 7,
+   "titleTabOverlaps": [],
+   "closeRect": {
+    "x": 477.4372863769531,
+    "y": 6.654397964477539,
+    "w": 43.994415283203125,
+    "h": 43.994407653808594,
+    "r": 521.4317016601562,
+    "b": 50.64880561828613
+   },
+   "closeVisible": true,
+   "closeHit": true
+  }
+ },
+ "pageErrors": []
+}

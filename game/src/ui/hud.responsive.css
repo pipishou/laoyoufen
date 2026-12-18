@@ -101,7 +101,9 @@ body {
   .mtabs {
     gap: 4px;
     padding: 2px 2px 3px;
-    scroll-snap-type: x proximity;
+    /* 批 MB69′（P1274）：超过 767 时不再吸附 —— 768 宽放大字号后点最后一枚页签，
+       proximity 会把 centerTab 补的 scrollLeft 吸回左端；窄屏原先已关，这里统一关掉。 */
+    scroll-snap-type: none;
     -webkit-overflow-scrolling: touch;
   }
 

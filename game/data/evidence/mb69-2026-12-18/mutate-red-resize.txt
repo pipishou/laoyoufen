@@ -1,0 +1,1 @@
+FAIL mutate_resize · 消融红样成立（红，符合预期） · title=账本 · 月度与年度结算(314.8726806640625) strip=665/538 sl=68 snap=none mask=linear-gradient(to active=ledger inside=False pane=ledger

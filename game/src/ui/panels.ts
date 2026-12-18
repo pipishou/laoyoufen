@@ -81,8 +81,39 @@ export function anchorScrollTop(
  * 在 768×1024 抓到过整块 pane 位移（顶部 800 px 全变）。条子已经装得下就什么都不做，
  * 桌面端因此零变化。
  */
+let mountedWrap: HTMLElement | null = null;
+let centerResizeBound = false;
+
+function syncTabOverflow(strip: HTMLElement | null): void {
+  if (!strip) return;
+  const overflow = strip.scrollWidth > strip.clientWidth + 1;
+  if (overflow) strip.setAttribute("data-overflow", "");
+  else strip.removeAttribute("data-overflow");
+  const moreRight = overflow && strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1;
+  if (moreRight) strip.setAttribute("data-more-right", "");
+  else strip.removeAttribute("data-more-right");
+}
+
+function bindCenterOnResize(): void {
+  if (centerResizeBound || typeof window === "undefined") return;
+  centerResizeBound = true;
+  let resizeTimer = 0;
+  const run = (): void => {
+    resizeTimer = 0;
+    const w = mountedWrap;
+    if (!w || w.hidden) return;
+    const active = w.querySelector<HTMLElement>('.modalhd [data-tab2].on');
+    if (active) centerTab(active.parentElement, active);
+  };
+  window.addEventListener("resize", () => {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(run, 100);
+  });
+}
+
 function centerTab(strip: HTMLElement | null, btn: HTMLElement): void {
   if (!strip) return;
+  syncTabOverflow(strip);
   const box = strip.getBoundingClientRect();
   const me = btn.getBoundingClientRect();
   if (!(box.width > 0) || !(me.width > 0)) return;
@@ -107,6 +138,7 @@ function centerTab(strip: HTMLElement | null, btn: HTMLElement): void {
   // 挪最小距离，不强行居中：居中会把已经看得见的那几枚推出去。
   if (me.right > rightLimit) strip.scrollLeft += (me.right - rightLimit + 6) / scale;
   else strip.scrollLeft += (me.left - box.left - 6) / scale;
+  syncTabOverflow(strip);
 }
 
 export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
@@ -132,6 +164,24 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
   root.appendChild(wrap);
 
   const title = wrap.querySelector("[data-mtitle]") as HTMLElement;
+  const syncTitleLabel = (): void => {
+    const text = title.textContent ?? "";
+    title.setAttribute("title", text);
+    title.setAttribute("aria-label", text);
+  };
+  syncTitleLabel();
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(syncTitleLabel).observe(title, { childList: true, characterData: true, subtree: true });
+  }
+  mountedWrap = wrap;
+  bindCenterOnResize();
+  const tabStrip = wrap.querySelector<HTMLElement>(".modalhd .mtabs");
+  if (tabStrip && typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(() => syncTabOverflow(tabStrip));
+    ro.observe(tabStrip);
+    for (const b of tabStrip.querySelectorAll("button")) ro.observe(b);
+  }
+  tabStrip?.addEventListener("scroll", () => syncTabOverflow(tabStrip), { passive: true });
   const priceInput = wrap.querySelector("[data-price]") as HTMLInputElement;
   const priceV = wrap.querySelector("[data-pricev]") as HTMLElement;
   const scoreBig = wrap.querySelector("[data-scorebig]") as HTMLElement;
@@ -261,6 +311,7 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       }
     });
     title.textContent = TAB_TITLE[tab];
+    syncTitleLabel();
     // 试玩 11-21：配方页留下的滚动位置会被店铺接着用，栏目标题（和红标）跑到视野外。
     // 换页签就是「重新看这一页」，滚动位置不该继承。
     const paneEl = wrap.querySelector<HTMLElement>(`[data-pane="${tab}"]`);
