@@ -4,7 +4,7 @@
   "object": {
     "name": "老友粉店 · batch MB63′（探针门面收尾 P1240/P1242/P1243/P1250/P1251/P1253/P1254/P1255）",
     "profile": "P1",
-    "build": "main@6ae2ba4c（merge MB62′/MB63′/MB64′，含 25853093、a548129f sim_digest 归一、9ec333fe 缓存） + build id 06167778c5",
+    "build": "main@6ae2ba4c（merge MB62′/MB63′/MB64′，含 25853093、a548129f sim_digest 归一、9ec333fe 缓存） + build id ce27439a0b",
     "scope": "tools/gate/** + game/package.json(probe:standin) + allow-edit.json + standin_wrapper + mb18/mb52-54/mb40/mb55/mb59 probes"
   },
   "started_at": "2026-12-17T21:00:00+08:00",
@@ -293,7 +293,7 @@
         "C4"
       ],
       "expected": "全过",
-      "actual": "tsc 0；vitest 230 文件 2258 例全过；build id 06167778c5；copy ok；字体缺 0",
+      "actual": "tsc 0；vitest 230 文件 2258 例全过；build id ce27439a0b；copy ok；字体缺 0",
       "status": "pass",
       "severity": "S1",
       "attribution": "unknown",

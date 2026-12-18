@@ -1,6 +1,6 @@
 tsc --noEmit exit 0
 vitest --no-file-parallelism: Test Files 230 passed (230) · Tests 2258 passed (2258)
-build id: 06167778c5
+build id: ce27439a0b
 framediff_probe: 30/30 全通过 · 0 px
 eye_gate shot --slug mb62-mb64-2026-12-18: 5 视口 ok（593/499/501/1130/1320 色）· stamp 217 · 噪声 10 · 真红 0
 ai_gate: 4 ok exit 0
