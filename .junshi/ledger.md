@@ -3047,4 +3047,4 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 门：tsc 0；vitest 239 文件 / 2349 例；mb73 14 · mb72 20 · mb71 15 · mb70 36 · mb69 29 · mb68 13 · mb66 8 · mb65 35 · mobile 117 · mb59 11 · mb40 11 · mb51 6 · mb34b 8；framediff 30/30（closing 重存基准）；眼门 5 视口真红 0；AI 4 ok；长跑 9/9；四种子不变。
 - 聚鲸测试：runs/mb71|mb72|mb73 三份（30 IT：29 pass + 1 not_run S2），test_gate PASS。
 - 缺口：解 P1258/P1259/P1261/P1267/P1268/P1279/P1280/P1288–P1299/P1300–P1302；新开 P1303–P1321；主窗新记 P1322–P1323。
-- 部署：clean build×2 build id {{BUILD}} → md5 {{MD5}} · {{BLOCKS}} 块 · site_gate {{SITE}} · 线上 16 文件全 SAME。
+- 部署：clean build×2 build id ceb7bb2b05 → md5 4f853f1de28eb2db00fbbb3e09d106f0 · 241 块 · site_gate 29/29 · 线上 16 文件全 SAME。
