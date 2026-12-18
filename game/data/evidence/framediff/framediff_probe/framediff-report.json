@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4250/",
+ "url": "http://localhost:4251/",
  "allow": [],
  "states": [
   "setup",
@@ -116,11 +116,11 @@
    "size_mismatch": false,
    "now": [
     316,
-    564
+    516
    ],
    "baseline": [
     316,
-    564
+    516
    ],
    "outside": 0,
    "total": 0,
@@ -172,11 +172,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    704
+    754
    ],
    "baseline": [
     494,
-    704
+    754
    ],
    "outside": 0,
    "total": 0,
@@ -186,11 +186,11 @@
    "size_mismatch": false,
    "now": [
     275,
-    591
+    635
    ],
    "baseline": [
     275,
-    591
+    635
    ],
    "outside": 0,
    "total": 0,
@@ -214,11 +214,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    646
+    698
    ],
    "baseline": [
     494,
-    646
+    698
    ],
    "outside": 0,
    "total": 0,
@@ -270,11 +270,11 @@
    "size_mismatch": false,
    "now": [
     184,
-    48
+    47
    ],
    "baseline": [
     184,
-    48
+    47
    ],
    "outside": 0,
    "total": 0,
@@ -312,11 +312,11 @@
    "size_mismatch": false,
    "now": [
     148,
-    32
+    33
    ],
    "baseline": [
     148,
-    32
+    33
    ],
    "outside": 0,
    "total": 0,
@@ -354,11 +354,11 @@
    "size_mismatch": false,
    "now": [
     349,
-    751
+    750
    ],
    "baseline": [
     349,
-    751
+    750
    ],
    "outside": 0,
    "total": 0,
@@ -410,11 +410,11 @@
    "size_mismatch": false,
    "now": [
     316,
-    564
+    530
    ],
    "baseline": [
     316,
-    564
+    530
    ],
    "outside": 0,
    "total": 0,
@@ -457,7 +457,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34763|2053198|1368|16229|667",
+    "sig": "34763|2053198|1368|11552|667",
     "selector": ".pane[data-pane='shop']"
    },
    {
@@ -487,7 +487,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "27342|59085|5079|3807|667",
+    "sig": "27342|63485|5079|1608|667",
     "selector": ".daybox"
    },
    {
@@ -497,7 +497,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18252|49719|1368|453977|667",
+    "sig": "18252|49719|1368|444353|667",
     "selector": "[data-signature]"
    },
    {
@@ -507,7 +507,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18252|4660|1368|507082|667",
+    "sig": "18252|4660|1368|497457|667",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -517,7 +517,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "14688|3190|20793|45605|667",
+    "sig": "14688|3190|20793|35980|667",
     "selector": ".scorebig"
    },
    {
@@ -527,7 +527,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34763|74930|1368|20395|667",
+    "sig": "34763|74930|1368|12072|667",
     "selector": ".pane[data-pane='ledger']"
    },
    {
@@ -567,7 +567,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "31500|56238|22650|23081|1024",
+    "sig": "31500|51539|22650|25430|1024",
     "selector": ".daybox"
    },
    {
@@ -637,7 +637,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "31500|56400|22650|23000|1024",
+    "sig": "31500|52814|22650|24793|1024",
     "selector": ".daybox"
    },
    {
@@ -677,7 +677,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "49220|70233|47390|9883|900",
+    "sig": "49220|75390|47390|7305|900",
     "selector": ".daybox"
    },
    {
@@ -687,7 +687,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "49220|64539|47390|12731|900",
+    "sig": "49220|69695|47390|10152|900",
     "selector": ".daybox"
    },
    {
@@ -747,12 +747,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-BDHsBLnL.js",
-  "sha256": "ffb8fb91faa59940d28c5310dfab0f3970dfcd417d825959caae45de914af425",
-  "bytes": 581109,
-  "built_at": "2026-12-16T18:09:34",
-  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "f314aef4",
+  "asset": "assets/index-Cajuh6Sl.js",
+  "sha256": "5426bec3d1255daf0c0a023e2e62204d322839d07c893c7476350fe949ce26e2",
+  "bytes": 588130,
+  "built_at": "2026-12-18T18:15:47",
+  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52",
+  "head": "e70f0bef",
   "derived": true
  },
  "states_redness": {

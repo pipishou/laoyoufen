@@ -19,7 +19,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "34763|2053198|1368|16229|667",
+   "sig": "34763|2053198|1368|11552|667",
    "selector": ".pane[data-pane='shop']"
   },
   {
@@ -49,7 +49,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "27342|59085|5079|3807|667",
+   "sig": "27342|63485|5079|1608|667",
    "selector": ".daybox"
   },
   {
@@ -59,7 +59,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "18252|49719|1368|453977|667",
+   "sig": "18252|49719|1368|444353|667",
    "selector": "[data-signature]"
   },
   {
@@ -69,7 +69,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "18252|4660|1368|507082|667",
+   "sig": "18252|4660|1368|497457|667",
    "selector": "label.sl:has(input[data-price])"
   },
   {
@@ -79,7 +79,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "14688|3190|20793|45605|667",
+   "sig": "14688|3190|20793|35980|667",
    "selector": ".scorebig"
   },
   {
@@ -89,7 +89,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "34763|74930|1368|20395|667",
+   "sig": "34763|74930|1368|12072|667",
    "selector": ".pane[data-pane='ledger']"
   },
   {
@@ -129,7 +129,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "31500|56238|22650|23081|1024",
+   "sig": "31500|51539|22650|25430|1024",
    "selector": ".daybox"
   },
   {
@@ -199,7 +199,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "31500|56400|22650|23000|1024",
+   "sig": "31500|52814|22650|24793|1024",
    "selector": ".daybox"
   },
   {
@@ -239,7 +239,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "49220|70233|47390|9883|900",
+   "sig": "49220|75390|47390|7305|900",
    "selector": ".daybox"
   },
   {
@@ -249,7 +249,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "49220|64539|47390|12731|900",
+   "sig": "49220|69695|47390|10152|900",
    "selector": ".daybox"
   },
   {

@@ -1,0 +1,16 @@
+[watchdog] mb72 上表 420s：超时打栈并 exit 97
+PASS a_normal_16宽不溢出不压字  · 4/4 ok; 红: []
+PASS a_p1288_901_1023宽三档打烊单脚全ok  · 红: []
+PASS b_p1289_430_900大额现金1234567不溢出  · 红: []
+PASS b_p1289_430_900超长门路不溢出  · 红: []
+PASS b_p1289_901_1023大额与长门路不溢出  · 红: []
+PASS b_p1289_375_390大额与长门路不溢出  · 红: []
+PASS c_p1291_430_900现金标签可见  · 红: []; 读数: {430: ('static', 36.1)}
+PASS c_p1291_375_390现金标签仍视觉隐藏  · 红: []
+PASS c_p1291_430_900按钮不被首列挤坏  · quiet/next 均 ≥44×44 且 inside
+FAIL e_p1294_375_667可读提示在右端淡出区不压字  · content='none' pe=none hintBox={} centroids_in=[]
+FAIL e_p1294_390_844可读提示在右端淡出区不压字  · content='none' pe=none hintBox={} centroids_in=[]
+FAIL e_p1294_430_932可读提示在右端淡出区不压字  · content='none' pe=none hintBox={} centroids_in=[]
+PASS e_p1294_1440无溢出无提示  · moreRight=False content=none
+
+SUM 10/13 pass · mutate=hint · 35.5s → D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\game\data\evidence\mb72-2026-12-18\mb72_probe_mutate-hint.json
