@@ -313,6 +313,17 @@ def _changed(paths):
         out = [x for x in (d.stdout or "").splitlines() if x.strip()]
         if out or "game/src" not in paths:
             return out
+        # 主窗收口补（2026-12-18 夜）：main 上 MB72/MB73 合并后，上面那段「最后改 panels.ts /
+        # hud.responsive.css 的提交」会把后两批的 hud.css / guide.css 也算进来（假红）。改为先按
+        # 「MB70 的合并提交」第一父 diff 判本批在 game/src 下动的文件（应恰好 2 个）。
+        mg = subprocess.run(["git", "log", "--merges", "-i", "--grep=mb70", "-1", "--format=%H"], cwd=str(ROOT),
+                            capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
+        if mg:
+            dm = subprocess.run(["git", "diff", mg + "^1", mg, "--name-only", "--", "game/src"], cwd=str(ROOT),
+                                capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+            merged = [x.strip() for x in dm.splitlines() if x.strip()]
+            if merged:
+                return merged
         # 收口合进 main 之后工作树 diff 为空：改判「最后改 panels.ts / hud.responsive.css 的提交」
         # 在 game/src 下动了哪些文件（主窗收口补，2026-12-18，与 mb56_probe.run_sim_scope 同款兜底）。
         seen = []
