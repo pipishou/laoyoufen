@@ -374,7 +374,7 @@ def main():
         if args.mutate:
             if args.mutate in ("overlap", "hide"):
                 import mb66_probe as M66
-                mrows, red_ok = M66.run_mutate(b, devices, "iPhone 13", 390, 844, args.mutate)
+                mrows, red_ok = M66.run_mutate(b, devices, "iPhone 13", 390, 844, args.mutate, url=URL)
                 ROWS.extend(mrows)
                 print(("消融自证：%s 红样成立" if red_ok else "消融自证：%s 没红！") % args.mutate, flush=True)
                 b.close()

@@ -343,7 +343,7 @@ def _clear_hide(pg):
     pg.evaluate("() => { const d = document.getElementById('mb66-mut-hide'); if (d) d.remove(); }")
 
 
-def run_mutate(b, devices, dev_name, w, h, which, key="iphone-13-mut"):
+def run_mutate(b, devices, dev_name, w, h, which, key="iphone-13-mut", url=None):
     """消融：注入 → 跑尺子（必红）→ 移除 → 复跑（必绿）→ 落红样文本。返回 (rows, red_ok)。"""
     out_rows = []
 
@@ -362,7 +362,7 @@ def run_mutate(b, devices, dev_name, w, h, which, key="iphone-13-mut"):
         lines = []
         what = MUTATE_OVERLAP_CSS if which == "overlap" else "div#mb66-mut-hide \u76d6\u4f4f .mtabs"
         title = ("MB66\u2032 \u6d88\u878d\u7ea2\u6837 \u00b7 %s\uff08dev \u6ce8\u5165\uff1a%s\uff09\n"
-                 "\u8bbe\u5907 %s %s\u00d7%s \u00b7 PW_URL=%s\n") % (which, what, dev_name, w, h, M.URL)
+                 "\u8bbe\u5907 %s %s\u00d7%s \u00b7 PW_URL=%s\n") % (which, what, dev_name, w, h, url or M.URL)
         lines.append(title)
         if which == "overlap":
             data_on = pg.evaluate(RULERS_JS, {"overlapSel": OVERLAP_SEL, "hitSel": HIT_SEL, "minPx": OVERLAP_MIN_PX})

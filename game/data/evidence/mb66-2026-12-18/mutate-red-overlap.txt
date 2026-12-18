@@ -1,5 +1,5 @@
 MB66′ 消融红样 · overlap（dev 注入：.modalhd{position:relative !important}.modal:not([hidden]) .mtitle{position:absolute !important;left:8px !important;top:6px !important;width:15px !important;min-width:15px !important;max-width:15px !important;height:180px !important;overflow:hidden !important;z-index:9 !important;background:#333 !important;}）
-设备 iphone-13-safari 390×844 · PW_URL=http://localhost:4251/
-[注入前] m66_overlap:iphone-13-mut:recipe boxes=22 overlaps=1
-[FAIL] m66_overlap:iphone-13-mut:recipe boxes=23 overlaps=2：div.mtitle«配方研发 · 汤 / 粉» × button«店铺» 10.2×44.0 · div.mtitle«配方研发 · 汤 / 粉» × button.beatopen«做这一锅 煸干水分 · » 8.8×60.3
-[移除后] FAIL m66_overlap:iphone-13-mut:recipe boxes=22 overlaps=1
+设备 iPhone 13 390×844 · PW_URL=http://localhost:4251/
+[注入前] m66_overlap:iphone-13-mut:recipe boxes=24 overlaps=0
+[FAIL] m66_overlap:iphone-13-mut:recipe boxes=24 overlaps=3：div.mtitle«配方研发 · 汤 / 粉» × button.on«配方» 7.4×44.0 · div.mtitle«配方研发 · 汤 / 粉» × button.mclose«×» 8.8×43.3 · div.mtitle«配方研发 · 汤 / 粉» × button.beatopen«做这一锅 煸干水分 · » 8.8×17.0
+[移除后] PASS m66_overlap:iphone-13-mut:recipe boxes=24 overlaps=0

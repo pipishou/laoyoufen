@@ -1,6 +1,6 @@
 MB66′ 消融红样 · hide（dev 注入：div#mb66-mut-hide 盖住 .mtabs）
-设备 iphone-13-safari 390×844 · PW_URL=http://localhost:4251/
-[注入前] m66_hit:iphone-13-mut:recipe bad=0 · tab hitSelf=False
-[注入后 {'x': 34.98702621459961, 'y': 84.64807891845703, 'w': 294.1047668457031, 'h': 47.37584686279297}] m66_hit:iphone-13-mut:recipe checked=9 bad=0：
-[注入后] m66_tab:iphone-13-mut:recipe active=button.on«配方» hitSelf=False got=null
-[移除后] PASS m66_hit:iphone-13-mut:recipe bad=0 · tab hitSelf=False
+设备 iPhone 13 390×844 · PW_URL=http://localhost:4251/
+[注入前] m66_hit:iphone-13-mut:recipe bad=0 · tab hitSelf=True
+[注入后 {'x': 20.999997652552036, 'y': 88.96874169590284, 'w': 537.9999179958178, 'h': 69.96874576481264, 'sc': 0.6771000756157769}] m66_hit:iphone-13-mut:recipe checked=11 bad=6：button.on«配方»@(46.4,83.8)→div#mb66-mut-hide · button«员工»@(110.7,83.8)→div#mb66-mut-hide · button«店铺»@(175,83.8)→div#mb66-mut-hide · button«手艺»@(239.3,83.8)→div#mb66-mut-hide · button«比赛»@(303.6,83.8)→div#mb66-mut-hide · button«图鉴»@(357.8,83.8)→div#mb66-mut-hide
+[注入后] m66_tab:iphone-13-mut:recipe active=button.on«配方» hitSelf=False got=div#mb66-mut-hide
+[移除后] PASS m66_hit:iphone-13-mut:recipe bad=0 · tab hitSelf=True
