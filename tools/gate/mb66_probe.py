@@ -117,21 +117,25 @@ RULERS_JS = r"""
     }
   }
 
-  // ── 2) 命中：可见区域中心 elementFromPoint 必须是自身/子节点/同一 label ──
+  // ── 2) 命中：中心 + 四角 elementFromPoint 必须是自身/子节点/同一 label ──
+  // P1279：命中检测 = 中心 + 四角（内缩 15%）都点到自身/子节点/同一 label
   const hit = {checked: 0, bad: [], skipped: 0, clipped: 0, disabled: 0};
+  const hitPts = [[0.5, 0.5, 'center'], [0.15, 0.15, 'tl'], [0.85, 0.15, 'tr'], [0.15, 0.85, 'bl'], [0.85, 0.85, 'br']];
   for (const el of root.querySelectorAll(opts.hitSel)) {
     if (!visible(el)) continue;
     const c = clipRect(el);
     if (c.w < 2 || c.h < 2) { hit.skipped++; hit.clipped++; continue; }
     if (el.disabled || el.getAttribute('aria-disabled') === 'true') { hit.skipped++; hit.disabled++; continue; }
     hit.checked++;
-    const e = document.elementFromPoint(c.cx, c.cy);
     const lab = el.closest('label');
-    const ok = !!e && (e === el || el.contains(e) || (!!lab && e.closest('label') === lab));
-    if (!ok) hit.bad.push({k: keyOf(el), at: [c.cx, c.cy], got: e ? keyOf(e) : 'null'});
+    for (const [fx, fy, pname] of hitPts) {
+      const px = c.x + c.w * fx, py = c.y + c.h * fy;
+      const e = pname === 'center' ? document.elementFromPoint(c.cx, c.cy) : document.elementFromPoint(px, py);
+      const ok = !!e && (e === el || el.contains(e) || (!!lab && e.closest('label') === lab));
+      if (!ok) hit.bad.push({k: keyOf(el), at: [V(px), V(py)], got: e ? keyOf(e) : 'null', pt: pname});
+    }
   }
 
-  // ── 页签条 / 标题（「活动页签是否在条内且点得动」）──
   let head = null;
   if (overlay) {
     const box = overlay.querySelector('.modalbox') || overlay;
@@ -178,7 +182,8 @@ def _fmt_overlap(o):
 
 
 def _fmt_bad(b):
-    return "%s@(%s,%s)\u2192%s" % (b["k"], b["at"][0], b["at"][1], b["got"])
+    pt = ("[%s]" % b["pt"]) if b.get("pt") else ""
+    return "%s@(%s,%s)%s\u2192%s" % (b["k"], b["at"][0], b["at"][1], pt, b["got"])
 
 
 def run_rulers(pg, ctx, key, pane, check, allow=None, tag="m66"):
@@ -343,6 +348,30 @@ def _clear_hide(pg):
     pg.evaluate("() => { const d = document.getElementById('mb66-mut-hide'); if (d) d.remove(); }")
 
 
+def _inj_hit(pg):
+    """P1279 消融：盖住活动页签的左上 25%，中心仍能命中。"""
+    return pg.evaluate(
+        "() => {"
+        " const m = document.querySelector('.modal:not([hidden])'); if (!m) return null;"
+        " const tabs = [...m.querySelectorAll('.mtabs button')];"
+        " const el = tabs.find((b) => b.classList.contains('on')) || tabs.find((b) => {"
+        " const r = b.getBoundingClientRect(); return r.width > 20 && r.height > 12; });"
+        " if (!el) return null;"
+        " const mr = m.getBoundingClientRect(), r = el.getBoundingClientRect();"
+        " const sc = (mr.width / (m.offsetWidth || mr.width)) || 1;"
+        " const x = (r.left - mr.left) / sc, y = (r.top - mr.top) / sc, w = r.width / sc, h = r.height / sc;"
+        " let d = document.getElementById('mb66-mut-hit');"
+        " if (!d) { d = document.createElement('div'); d.id = 'mb66-mut-hit'; m.appendChild(d); }"
+        " d.style.cssText = 'position:absolute;left:' + x + 'px;top:' + y + 'px;width:' + (w * 0.25) + 'px;height:' + (h * 0.25) + 'px;background:rgba(255,0,0,.35);z-index:9999;pointer-events:auto;';"
+        " d.textContent = '';"
+        " return {x:x, y:y, w:w, h:h, sc:sc, tab: (el.textContent || '').trim()};"
+        "}")
+
+
+def _clear_hit(pg):
+    pg.evaluate("() => { const d = document.getElementById('mb66-mut-hit'); if (d) d.remove(); }")
+
+
 def run_mutate(b, devices, dev_name, w, h, which, key="iphone-13-mut", url=None):
     """消融：注入 → 跑尺子（必红）→ 移除 → 复跑（必绿）→ 落红样文本。返回 (rows, red_ok)。"""
     out_rows = []
@@ -360,7 +389,11 @@ def run_mutate(b, devices, dev_name, w, h, which, key="iphone-13-mut", url=None)
         M.js_click(pg, '[data-tab="recipe"]')
         pg.wait_for_timeout(700)
         lines = []
-        what = MUTATE_OVERLAP_CSS if which == "overlap" else "div#mb66-mut-hide \u76d6\u4f4f .mtabs"
+        what = {
+            "overlap": MUTATE_OVERLAP_CSS,
+            "hide": "div#mb66-mut-hide 盖住 .mtabs",
+            "hit": "div#mb66-mut-hit 盖住活动页签左上角（中心不动）",
+        }.get(which, which)
         title = ("MB66\u2032 \u6d88\u878d\u7ea2\u6837 \u00b7 %s\uff08dev \u6ce8\u5165\uff1a%s\uff09\n"
                  "\u8bbe\u5907 %s %s\u00d7%s \u00b7 PW_URL=%s\n") % (which, what, dev_name, w, h, url or M.URL)
         lines.append(title)
@@ -371,23 +404,23 @@ def run_mutate(b, devices, dev_name, w, h, which, key="iphone-13-mut", url=None)
             pg.screenshot(path=str(EVID / "mutate-overlap-on.png"))
             data_red = pg.evaluate(RULERS_JS, {"overlapSel": OVERLAP_SEL, "hitSel": HIT_SEL, "minPx": OVERLAP_MIN_PX})
             ov_red = [o for o in data_red["overlaps"] if not overlap_allowed(o["a"], o["b"])]
-            lines.append("[\u6ce8\u5165\u524d] m66_overlap:%s:recipe boxes=%d overlaps=%d\n" % (key, data_on["boxes"], len(data_on["overlaps"])))
-            lines.append("[%s] m66_overlap:%s:recipe boxes=%d overlaps=%d\uff1a%s\n" % (
+            lines.append("[注入前] m66_overlap:%s:recipe boxes=%d overlaps=%d\n" % (key, data_on["boxes"], len(data_on["overlaps"])))
+            lines.append("[%s] m66_overlap:%s:recipe boxes=%d overlaps=%d：%s\n" % (
                 "FAIL" if ov_red else "PASS", key, data_red["boxes"], len(ov_red),
-                " \u00b7 ".join(_fmt_overlap(o) for o in ov_red[:8])))
+                " · ".join(_fmt_overlap(o) for o in ov_red[:8])))
             out_rows.append({"name": "mutate_overlap_red:%s" % key, "ok": len(ov_red) > 0,
-                             "detail": "\u6ce8\u5165\u540e\u91cd\u53e0 %d \u6761\uff1a%s" % (len(ov_red), " \u00b7 ".join(_fmt_overlap(o) for o in ov_red[:4]))})
+                             "detail": "注入后重叠 %d 条：%s" % (len(ov_red), " · ".join(_fmt_overlap(o) for o in ov_red[:4]))})
             _clear_overlap(pg)
             pg.wait_for_timeout(200)
             data_ok = pg.evaluate(RULERS_JS, {"overlapSel": OVERLAP_SEL, "hitSel": HIT_SEL, "minPx": OVERLAP_MIN_PX})
             ov_ok = [o for o in data_ok["overlaps"] if not overlap_allowed(o["a"], o["b"])]
-            lines.append("[\u79fb\u9664\u540e] %s m66_overlap:%s:recipe boxes=%d overlaps=%d\n" % (
+            lines.append("[移除后] %s m66_overlap:%s:recipe boxes=%d overlaps=%d\n" % (
                 "PASS" if not ov_ok else "FAIL", key, data_ok["boxes"], len(ov_ok)))
             out_rows.append({"name": "mutate_overlap_restored:%s" % key, "ok": not ov_ok,
-                             "detail": "\u79fb\u9664\u540e\u91cd\u53e0 %d \u6761" % len(ov_ok)})
+                             "detail": "移除后重叠 %d 条" % len(ov_ok)})
             red_ok = len(ov_red) > 0 and not ov_ok
             fname = "mutate-red-overlap.txt"
-        else:
+        elif which == "hide":
             data_on = pg.evaluate(RULERS_JS, {"overlapSel": OVERLAP_SEL, "hitSel": HIT_SEL, "minPx": OVERLAP_MIN_PX})
             info = _inj_hide(pg)
             pg.wait_for_timeout(200)
@@ -395,29 +428,61 @@ def run_mutate(b, devices, dev_name, w, h, which, key="iphone-13-mut", url=None)
             data_red = pg.evaluate(RULERS_JS, {"overlapSel": OVERLAP_SEL, "hitSel": HIT_SEL, "minPx": OVERLAP_MIN_PX})
             act = (data_red.get("head") or {}).get("active") or {}
             bad_red = data_red["hit"]["bad"]
-            lines.append("[\u6ce8\u5165\u524d] m66_hit:%s:recipe bad=%d \u00b7 tab hitSelf=%s\n" % (
+            lines.append("[注入前] m66_hit:%s:recipe bad=%d · tab hitSelf=%s\n" % (
                 key, len(data_on["hit"]["bad"]), ((data_on.get("head") or {}).get("active") or {}).get("hitSelf")))
-            lines.append("[\u6ce8\u5165\u540e %s] m66_hit:%s:recipe checked=%d bad=%d\uff1a%s\n" % (
+            lines.append("[注入后 %s] m66_hit:%s:recipe checked=%d bad=%d：%s\n" % (
                 info, key, data_red["hit"]["checked"], len(bad_red),
-                " \u00b7 ".join(_fmt_bad(b) for b in bad_red[:8])))
-            lines.append("[\u6ce8\u5165\u540e] m66_tab:%s:recipe active=%s hitSelf=%s got=%s\n" % (
+                " · ".join(_fmt_bad(b) for b in bad_red[:8])))
+            lines.append("[注入后] m66_tab:%s:recipe active=%s hitSelf=%s got=%s\n" % (
                 key, act.get("k"), act.get("hitSelf"), act.get("got")))
             red_ok_hit = len(bad_red) > 0
             red_ok_tab = act.get("hitSelf") is False
             out_rows.append({"name": "mutate_hide_red:%s" % key, "ok": red_ok_hit,
-                             "detail": "\u76d6\u4f4f\u540e\u547d\u4e2d\u4e0d\u8fbe\u6807 %d \u679a\uff1a%s" % (len(bad_red), " \u00b7 ".join(_fmt_bad(b) for b in bad_red[:4]))})
+                             "detail": "盖住后命中不达标 %d 枚：%s" % (len(bad_red), " · ".join(_fmt_bad(b) for b in bad_red[:4]))})
             out_rows.append({"name": "mutate_hide_tab_red:%s" % key, "ok": red_ok_tab,
-                             "detail": "\u76d6\u4f4f\u540e\u6d3b\u52a8\u9875\u7b7e hitSelf=%s got=%s" % (act.get("hitSelf"), act.get("got"))})
+                             "detail": "盖住后活动页签 hitSelf=%s got=%s" % (act.get("hitSelf"), act.get("got"))})
             _clear_hide(pg)
             pg.wait_for_timeout(200)
             data_ok = pg.evaluate(RULERS_JS, {"overlapSel": OVERLAP_SEL, "hitSel": HIT_SEL, "minPx": OVERLAP_MIN_PX})
             act_ok = (data_ok.get("head") or {}).get("active") or {}
-            lines.append("[\u79fb\u9664\u540e] %s m66_hit:%s:recipe bad=%d \u00b7 tab hitSelf=%s\n" % (
+            lines.append("[移除后] %s m66_hit:%s:recipe bad=%d · tab hitSelf=%s\n" % (
                 "PASS" if not data_ok["hit"]["bad"] else "FAIL", key, len(data_ok["hit"]["bad"]), act_ok.get("hitSelf")))
             out_rows.append({"name": "mutate_hide_restored:%s" % key, "ok": not data_ok["hit"]["bad"] and bool(act_ok.get("hitSelf")),
-                             "detail": "\u79fb\u9664\u540e bad=%d \u00b7 tab hitSelf=%s" % (len(data_ok["hit"]["bad"]), act_ok.get("hitSelf"))})
+                             "detail": "移除后 bad=%d · tab hitSelf=%s" % (len(data_ok["hit"]["bad"]), act_ok.get("hitSelf"))})
             red_ok = red_ok_hit and red_ok_tab and not data_ok["hit"]["bad"]
             fname = "mutate-red-hide.txt"
+        else:
+            # P1279：只盖住活动页签的一个角 → 角点命中必红，中心仍应命中
+            data_on = pg.evaluate(RULERS_JS, {"overlapSel": OVERLAP_SEL, "hitSel": HIT_SEL, "minPx": OVERLAP_MIN_PX})
+            info = _inj_hit(pg)
+            pg.wait_for_timeout(200)
+            pg.screenshot(path=str(EVID / "mutate-hit-on.png"))
+            data_red = pg.evaluate(RULERS_JS, {"overlapSel": OVERLAP_SEL, "hitSel": HIT_SEL, "minPx": OVERLAP_MIN_PX})
+            act = (data_red.get("head") or {}).get("active") or {}
+            bad_red = data_red["hit"]["bad"]
+            lines.append("[注入前] m66_hit:%s:recipe bad=%d · tab hitSelf=%s\n" % (
+                key, len(data_on["hit"]["bad"]), ((data_on.get("head") or {}).get("active") or {}).get("hitSelf")))
+            lines.append("[注入后 %s] m66_hit:%s:recipe checked=%d bad=%d：%s\n" % (
+                info, key, data_red["hit"]["checked"], len(bad_red),
+                " · ".join(_fmt_bad(b) for b in bad_red[:8])))
+            lines.append("[注入后] m66_tab:%s:recipe active=%s hitSelf=%s got=%s（只盖非中心角）\n" % (
+                key, act.get("k"), act.get("hitSelf"), act.get("got")))
+            red_ok_hit = len(bad_red) > 0
+            red_ok_center = act.get("hitSelf") is True
+            out_rows.append({"name": "mutate_hit_red:%s" % key, "ok": red_ok_hit,
+                             "detail": "只盖一角后命中不达标 %d 枚：%s" % (len(bad_red), " · ".join(_fmt_bad(b) for b in bad_red[:5]))})
+            out_rows.append({"name": "mutate_hit_center_stays:%s" % key, "ok": red_ok_center,
+                             "detail": "只盖一角后活动页签中心仍 hitSelf=%s got=%s" % (act.get("hitSelf"), act.get("got"))})
+            _clear_hit(pg)
+            pg.wait_for_timeout(200)
+            data_ok = pg.evaluate(RULERS_JS, {"overlapSel": OVERLAP_SEL, "hitSel": HIT_SEL, "minPx": OVERLAP_MIN_PX})
+            act_ok = (data_ok.get("head") or {}).get("active") or {}
+            lines.append("[移除后] %s m66_hit:%s:recipe bad=%d · tab hitSelf=%s\n" % (
+                "PASS" if not data_ok["hit"]["bad"] else "FAIL", key, len(data_ok["hit"]["bad"]), act_ok.get("hitSelf")))
+            out_rows.append({"name": "mutate_hit_restored:%s" % key, "ok": not data_ok["hit"]["bad"] and bool(act_ok.get("hitSelf")),
+                             "detail": "移除后 bad=%d · tab hitSelf=%s" % (len(data_ok["hit"]["bad"]), act_ok.get("hitSelf"))})
+            red_ok = red_ok_hit and red_ok_center and not data_ok["hit"]["bad"]
+            fname = "mutate-red-hit.txt"
         EVID.mkdir(parents=True, exist_ok=True)
         (EVID / fname).write_text("".join(lines), encoding="utf-8")
         red_ok = rec("mutate_%s_has_red_row" % which, red_ok,
@@ -441,7 +506,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="MB66\u2032 \u624b\u673a\u63a2\u9488\u4e09\u628a\u5c3a")
     ap.add_argument("--url", default=None)
     ap.add_argument("--only", default="")
-    ap.add_argument("--mutate", choices=["overlap", "hide"], default=None)
+    ap.add_argument("--mutate", choices=["overlap", "hide", "hit"], default=None)
     ap.add_argument("--device", default="iphone-13-safari")
     args = ap.parse_args(argv)
     import mobile_probe as M

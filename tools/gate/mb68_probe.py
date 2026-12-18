@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 GAME = os.path.join(ROOT, "game")
 sys.path.insert(0, HERE)
+import probe_watchdog  # noqa: E402
 
 # 与 ios_probe.py 同构：iPhone UA + is_mobile + has_touch；视口逐档替换。
 IPHONE = dict(device_scale_factor=3, is_mobile=True, has_touch=True,
@@ -177,6 +178,7 @@ def run_width(browser, url, w, h, mutate, shots_dir):
 
 
 def main():
+    probe_watchdog.arm("mb68")
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4254/")
     ap.add_argument("--tag", default="after")

@@ -76,6 +76,22 @@ def launch(pw):
     raise RuntimeError("无可用浏览器")
 
 
+def _run_capture_text(cmd: list[str], timeout: float) -> str:
+    """P1300：子进程 stdout 容错壳（坏字节不抛 UnicodeDecodeError，stdout=None 不抛 AttributeError）。"""
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=timeout)
+    except Exception as exc:  # noqa: BLE001
+        print("[playthrough] 进程输出读不到（按空表继续）：%s" % exc)
+        return ""
+    out = getattr(proc, "stdout", None)
+    if out is None:
+        print("[playthrough] 进程输出 stdout 为空（按空表继续）")
+        return ""
+    if isinstance(out, (bytes, bytearray)):
+        out = out.decode("utf-8", errors="replace")
+    return out
+
+
 def busy_neighbours() -> list[str]:
     """批 BT′ / P526：找会抢主线程的邻居进程（替身就是最典型的那一个）。
 
@@ -88,29 +104,12 @@ def busy_neighbours() -> list[str]:
     解析与判定都走 `parse_ps_procs()`（纯函数，可拿真 macOS 样本单测）。
     """
     if os.name != "nt":
-        try:
-            out = subprocess.run(
-                ["ps", "-eo", PS_FORMAT],
-                capture_output=True,
-                text=True,
-                timeout=30,
-            ).stdout
-        except Exception:  # noqa: BLE001 —— 查不到就当没有，别把门卡死
-            return []
-        return parse_ps_procs(out)
+        return parse_ps_procs(_run_capture_text(["ps", "-eo", PS_FORMAT], 30))
     script = (
         "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | "
         "Select-Object -ExpandProperty CommandLine"
     )
-    try:
-        out = subprocess.run(
-            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
-            capture_output=True,
-            text=True,
-            timeout=20,
-        ).stdout
-    except Exception:  # noqa: BLE001 —— 查不到就当没有，别把门卡死
-        return []
+    out = _run_capture_text(["powershell", "-NoProfile", "-NonInteractive", "-Command", script], 20)
     keys = BUSY_KEYS
     hits = [line.strip() for line in out.splitlines() if line.strip() and any(k in line for k in keys)]
     return hits[:4]
@@ -231,16 +230,7 @@ def port_owners(ports: tuple[int, ...] = GATE_PORTS) -> list[str]:
     是按 `f"port={port} "` 做子串匹配的。
     """
     if os.name != "nt":
-        try:
-            out = subprocess.run(
-                ["lsof", "-nP", "-iTCP", "-sTCP:LISTEN"],
-                capture_output=True,
-                text=True,
-                timeout=30,
-            ).stdout
-        except Exception:  # noqa: BLE001 —— 查不到就当没有，别把门卡死
-            return []
-        return parse_lsof_listen(out, ports)
+        return parse_lsof_listen(_run_capture_text(["lsof", "-nP", "-iTCP", "-sTCP:LISTEN"], 30), ports)
     script = (
         "$p=@(" + ",".join(str(p) for p in ports) + ");"
         "Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |"
@@ -249,15 +239,7 @@ def port_owners(ports: tuple[int, ...] = GATE_PORTS) -> list[str]:
         " $n=(Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName;"
         ' "port=$($_.LocalPort) pid=$($_.OwningProcess) name=$n" }'
     )
-    try:
-        out = subprocess.run(
-            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
-            capture_output=True,
-            text=True,
-            timeout=30,
-        ).stdout
-    except Exception:  # noqa: BLE001 —— 查不到就当没有，别把门卡死
-        return []
+    out = _run_capture_text(["powershell", "-NoProfile", "-NonInteractive", "-Command", script], 30)
     return [line.strip() for line in out.splitlines() if line.strip()]
 
 
@@ -398,16 +380,7 @@ def stray_rows() -> list[tuple[int, str, str]]:
     """把进程的 (pid, 名字, 完整命令行) 抓回来；判定交给 `stray_hits`。"""
     if os.name != "nt":
         # 批 MB17′ / P866：macOS / Linux 走 ps。`-o pid=,comm=,args=` 的 `=` 是「不要表头」。
-        try:
-            out = subprocess.run(
-                ["ps", "-eo", PS_FORMAT],
-                capture_output=True,
-                text=True,
-                timeout=30,
-            ).stdout
-        except Exception:  # noqa: BLE001
-            return []
-        return parse_ps_rows(out)
+        return parse_ps_rows(_run_capture_text(["ps", "-eo", PS_FORMAT], 30))
     script = (
         "Get-CimInstance Win32_Process |"
         # 批 MB16′ / P854：Playwright 在 Windows 上可能直接用 node 拉起浏览器，
@@ -415,15 +388,7 @@ def stray_rows() -> list[tuple[int, str, str]]:
         ' Where-Object { $_.Name -match "^(msedge|chrome|headless_shell|chromium|brave|node)\\.exe$" -and $_.CommandLine } |'
         ' ForEach-Object { "$($_.ProcessId)`t$($_.Name)`t$($_.CommandLine)" }'
     )
-    try:
-        out = subprocess.run(
-            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
-            capture_output=True,
-            text=True,
-            timeout=30,
-        ).stdout
-    except Exception:  # noqa: BLE001
-        return []
+    out = _run_capture_text(["powershell", "-NoProfile", "-NonInteractive", "-Command", script], 30)
     return parse_win_rows(out)
 
 
@@ -477,6 +442,25 @@ def preflight_issues(
     for line in strays:
         issues.append("残留浏览器 %s" % line)
     return issues
+
+
+def port_conflict_commands(issues: list[str]) -> list[str]:
+    """P1301：把 preflight_issues 里的 port/pid 变成可直接粘贴的查看/清理命令。"""
+    pairs: list[tuple[int, int]] = []
+    for line in issues:
+        for m in re.finditer(r"port=(\d+)\s+pid=(\d+)", line):
+            key = (int(m.group(1)), int(m.group(2)))
+            if key not in pairs:
+                pairs.append(key)
+    out: list[str] = []
+    for port, pid in pairs:
+        if os.name == "nt":
+            out.append("看 %d 端口：Get-NetTCPConnection -LocalPort %d -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess" % (port, port))
+            out.append("清进程 %d：Get-Process -Id %d | Stop-Process" % (pid, pid))
+        else:
+            out.append("看 %d 端口：lsof -nP -iTCP:%d -sTCP:LISTEN" % (port, port))
+            out.append("清进程 %d：kill %d" % (pid, pid))
+    return out
 
 
 def main() -> int:
@@ -540,7 +524,10 @@ def main() -> int:
             print(f"[playthrough]   {line}")
         if not args.allow_busy:
             print("[playthrough] 先清掉再来：")
-            print("[playthrough]   看端口 Get-NetTCPConnection -State Listen | Where-Object { @(%s) -contains $_.LocalPort }" % (",".join(str(p) for p in gate_ports)))
+            for hint in port_conflict_commands(issues):
+                print("[playthrough]   " + hint)
+            if os.name == "nt":
+                print("[playthrough]   看端口 Get-NetTCPConnection -State Listen | Where-Object { @(%s) -contains $_.LocalPort }" % (",".join(str(p) for p in gate_ports)))
             print("[playthrough]   清残留 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*remote-debugging-pipe*' -or $_.CommandLine -like '*remote-debugging-port*' } | ForEach-Object { Stop-Process -Id $_.ProcessId }")
             print("[playthrough] 确实要现在就跑，加 --allow-busy")
             return 4
