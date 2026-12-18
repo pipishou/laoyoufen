@@ -1,0 +1,20 @@
+# MB71′–MB73′ 主窗收口门读数（main @ aaa9b6af · build id bd47a24d73）
+
+tsc --noEmit: rc=0
+vitest --no-file-parallelism: 239 文件 / 2349 例全过（142.89s）
+build: bd47a24d73 ×2（逐字节同；9 assets · sw.js 3264 → 3262 B）
+eye_gate: shot --slug mb71-mb73-2026-12-18 → 5 视口 ok（375x667 612 色 / 667x375 499 / 390x844 505 / 768x1024 1127 / 1440x900 1317）· stamp 217 · 噪声 10 · 白名单 0 · 真红 0
+ai_gate: rc=0 · 4 项全 ok
+playthrough_gate --minutes 5: 9/9（策略 a · 第 40 天 · 动作 open 40 / wait 2476 / next-day 39 / event 9 · fps min 58.0 / avg 60.0（采样 2564） · 一句话 8 次 0.2/天 · console error 20 白名单外 0 · 4xx 20 全在接口 · 堆 0.0）
+copy_gate: ok —— 玩家可见文案 0 处别的作品名
+debug_exit_gate: rc=0（window 出口仅 __laoyou；no_debugger ok；no_localhost ok；扫 7 个 dist js，挂出 window 出口 __laoyou）
+audit_counts: 对账全过
+audit_pixel: ok（15 文件 · sechd 64 · icon( 60 · data-act 种类 52）
+gen:server: rc=0
+subset-font --check: OK 子集覆盖全部源码字符
+mb34b_probe: 8/8（dev 4249 与 preview 4250 同 sha 3dc9ab86 时）
+mb51_probe: 6/6（e_seeds 新鲜 True · 四种子 [69889,81324,85613,83044]）
+四种子: 69889 / 81324 / 85613 / 83044（现金 128937 / 119205 / 161907 / 110839）逐位不变
+
+说明：mb70_probe 的 s_src_scope 在 main 上被后续批 hud.css/guide.css 算进（假红）→ c82ee033 改为按 MB70 合并提交 5de1820a 第一父 diff 判 → 36/36；
+mb59_probe 需 dev（4249）才 serves_source → 11/11；主窗在 dev 4249 重启后 mb34b 8/8。

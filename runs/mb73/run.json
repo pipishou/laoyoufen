@@ -1,0 +1,336 @@
+{
+ "id": "RUN-20261218-MB73",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB73′（视口与监听卫生 P1295/P1296/P1297/P1258/P1259/P1267/P1268）",
+  "profile": "P1",
+  "build": "main@4571786f（merge MB73′；收口 aaa9b6af）+ build id bd47a24d73",
+  "scope": "panels.ts visualViewport resize 共用/aria 尊重 data-aria-label/MutationObserver 断连自清 + guide.css z-index 回退 + 键盘/安全区模拟量测"
+ },
+ "started_at": "2026-12-18T21:15:00+08:00",
+ "fact_sources": [
+  "缺陷回归：docs/ACCEPTANCE.md 五·一百零一 与本批任务书 .junshi/handoff/fork53-mb73.md",
+  "副窗3 起草（代码/探针/证据/文档）+ 主窗接手收尾（消融、文档、合并验证）",
+  "主窗亲跑（合并后 main：探针、回归、眼门、AI 门、长跑、全量 vitest、build）"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1315–P1321",
+   "reason": "本批新记（软键盘/safe-area 只是模拟、P1260 消融未补、guide.css 两行并存、其它 --z-* 令牌未排查、其它 document 监听未自清、data-aria-label 只圈 mtitle）"
+  },
+  {
+   "item": "IT-06 未跑（mb62 三档消融）",
+   "reason": "已在 run.json 记 not_run（S2，不阻断）；记 P1317"
+  },
+  {
+   "item": "真机 iOS/Safari（P1266）· 微信 X5（P1270）",
+   "reason": "本机无真机/无微信容器"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 10,
+  "pass": 9,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 1,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 3,
+  "S2": 7,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT：9 pass / 1 not_run（IT-06 为 S2，不属 S0/S1 阻断，记 P1317）；S0/S1 无未收敛；vv resize/aria/observer/guide z 回退四改生效（14/14）、三档消融红样成立（vv/aria/fallback）；模拟键盘与安全区四屏无溢出；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "visualViewport resize 共用重算（P1295）",
+   "method": "mb73_probe 模拟 vv 高度减半",
+   "channels": [
+    "C2",
+    "C1"
+   ],
+   "expected": "重算触发、不溢出",
+   "actual": "p1295 PASS：before left=127 sw=665 cw=538 inside=true；置 0 后 left=0 inside=false；vv vh 422 innerH 844；after left=127 inside=true",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb73/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb73_probe.py --url http://localhost:4250/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb73-2026-12-18/mb73-probe.json",
+     "replay": "game/data/evidence/mb73-2026-12-18/mb73-probe.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "aria-label 尊重 data-aria-label（P1296）",
+   "method": "单测/探针",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "有专属描述时优先",
+   "actual": "p1296 PASS：base aria=text；带 data-aria-label → aria=「专属页签说明：配方研发」；去掉后回全文",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb73-2026-12-18/mb73-probe.json",
+     "replay": "game/data/evidence/mb73-2026-12-18/mb73-probe.json"
+    },
+    {
+     "level": "E1",
+     "kind": "截图",
+     "ref": "game/data/evidence/mb73-2026-12-18/p1296-aria-desc-390x844.png",
+     "replay": "game/data/evidence/mb73-2026-12-18/p1296-aria-desc-390x844.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "observer 断连（P1297）",
+   "method": "开关面板 50 次",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "观察者数不增",
+   "actual": "p1297 PASS：开关前=3 开关 50 次后=3；面板重开 True",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb73-2026-12-18/mb73-probe.json",
+     "replay": "game/data/evidence/mb73-2026-12-18/mb73-probe.json"
+    },
+    {
+     "level": "E1",
+     "kind": "截图",
+     "ref": "game/data/evidence/mb73-2026-12-18/p1297-observer-50toggles.png",
+     "replay": "game/data/evidence/mb73-2026-12-18/p1297-observer-50toggles.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "guide.css z-index 回退（P1258）",
+   "method": "源码/单测",
+   "channels": [
+    "C0",
+    "C1"
+   ],
+   "expected": "var(--z-guide, 96)",
+   "actual": "p1258 PASS：单独加载 guide.css（无 hud.css :root）时 guide='72' restore='41'；T1 计划表里 96 为笔误，源码实值 --z-guide 72 / --z-guide-restore 41",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb73-2026-12-18/mb73-probe.json",
+     "replay": "game/data/evidence/mb73-2026-12-18/mb73-probe.json"
+    },
+    {
+     "level": "E1",
+     "kind": "源码摘录",
+     "ref": "runs/mb73/evidence/it04-source.txt",
+     "replay": "runs/mb73/evidence/it04-source.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "旧实例 Esc 残留（P1259）",
+   "method": "单测/探针",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "卸载后解绑/自清",
+   "actual": "p1259 PASS：open live=1 items=3；removedDom=True 后 Esc live=0（不再触发）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb73-2026-12-18/mb73-probe.json",
+     "replay": "game/data/evidence/mb73-2026-12-18/mb73-probe.json"
+    },
+    {
+     "level": "E1",
+     "kind": "截图",
+     "ref": "game/data/evidence/mb73-2026-12-18/p1259-esc-removed-view.png",
+     "replay": "game/data/evidence/mb73-2026-12-18/p1259-esc-removed-view.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "mb62 三档消融（P1260）",
+   "method": "--mutate 三档",
+   "channels": [
+    "C2",
+    "C0"
+   ],
+   "expected": "红样成立",
+   "actual": "未做：mb62_probe 仍只有 --mutate {expand,covered} 两档，没补 P1237–P1239 第三档 → not_run，记新缺口 P1317",
+   "status": "not_run",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E1",
+     "kind": "未测登记",
+     "ref": "runs/mb73/evidence/it06-notrun.txt",
+     "replay": "runs/mb73/evidence/it06-notrun.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "软键盘模拟（vv 高度减半四屏）",
+   "method": "mb73_probe",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "输入框可见、无溢出",
+   "actual": "p1267 PASS：vv 844→422 溢出 0；stage h=421.8；price y=782.7→360.8 可见；mclose、页签 on 均可见",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb73-2026-12-18/mb73-probe.json",
+     "replay": "game/data/evidence/mb73-2026-12-18/mb73-probe.json"
+    },
+    {
+     "level": "E1",
+     "kind": "键盘截图",
+     "ref": "game/data/evidence/mb73-2026-12-18/p1267-keyboard-390x422.png",
+     "replay": "game/data/evidence/mb73-2026-12-18/p1267-keyboard-390x422.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "safe-area 40px 注入四屏",
+   "method": "mb73_probe",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "无溢出、舞台装得下",
+   "actual": "p1268 PASS：body padding=(40,40)；setup/hud/shop/dayreport 四屏 overflowX=0、stage_b=757.3",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb73-2026-12-18/mb73-probe.json",
+     "replay": "game/data/evidence/mb73-2026-12-18/mb73-probe.json"
+    },
+    {
+     "level": "E1",
+     "kind": "安全区截图",
+     "ref": "game/data/evidence/mb73-2026-12-18/p1268-safe40-hud.png",
+     "replay": "game/data/evidence/mb73-2026-12-18/p1268-safe40-hud.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-09",
+   "title": "旧探针不退",
+   "method": "全量回归",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "全绿",
+   "actual": "mb73 14/14 · mb72 20/20 · mb71 15/15 · mb70 36/36 · mb69 29/29 · mb68 13/13 · mb66 8/8 · mb65 35/35 · mobile 117/117 · mb62 18/18 · mb55 11/11 · mb52 18/18 · mb53 18/18 · mb54 21/21 · mb27b 19/19 · mb40 11/11 · mb51 6/6 · mb34b 8/8 · framediff 30/30",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "回归汇总",
+     "ref": "runs/mb73/evidence/regression.txt",
+     "replay": "runs/mb73/evidence/regression.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "帧差输出",
+     "ref": "runs/mb73/evidence/framediff.txt",
+     "replay": "runs/mb73/evidence/framediff.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-10",
+   "title": "门：tsc/vitest/四种子",
+   "method": "tsc + vitest + 替身核验",
+   "channels": [
+    "C4",
+    "C3"
+   ],
+   "expected": "全过、四种子不变",
+   "actual": "tsc 0；vitest 239 文件 / 2349 例；build bd47a24d73 ×2；mb73.test.ts 7 例；四种子 [69889,81324,85613,83044] 逐位不变",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb73/evidence/gates.txt",
+     "replay": "runs/mb73/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 日志",
+     "ref": "runs/mb73/evidence/it10-vitest.txt",
+     "replay": "cd game && npx vitest run --no-file-parallelism"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+playthrough_gate 先占 4246（残留 vite preview pid 1328）再跑：rc=4
+[playthrough] 开跑前自检没通过：
+[playthrough]   端口被占 port=4246 pid=1328 name=node（不是 --url 那个端口）
+[playthrough]   先清掉再来：
+[playthrough]   看 4246 端口：Get-NetTCPConnection -LocalPort 4246 -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess
+[playthrough]   清进程 1328：Get-Process -Id 1328 | Stop-Process
+[playthrough] 确实要现在就跑，加 --allow-busy
+→ Stop-Process -Id 1328 后同命令 rc=0 · 9/9 ok

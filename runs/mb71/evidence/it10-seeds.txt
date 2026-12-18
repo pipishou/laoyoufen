@@ -1,0 +1,26 @@
+[watchdog] mb40 上表 420s：超时打栈并 exit 97
+PASS a_cost_rows_order  · 五格 ['rent', 'wages', 'branchCost', 'upkeep', 'rivalGift']（应 ['rent', 'wages', 'branchCost', 'upkeep', 'rivalGift']）· 类别 ['cost', 'cost', 'cost', 'cost', 'gift']
+PASS b_no_estimate_calls  · 调用形态命中 无
+PASS c_key_has_offbook  · 账本页 key 里缺 无
+PASS d_sim_untouched  · 对 main（基线来源：本地 main）比 game/src/sim/：改了 0 个（登记表允许 1 个：['game/src/sim/clock.ts']），越界 0 个
+PASS m_seeds_unchanged  · 四种子 [69889, 81324, 85613, 83044] vs 基线 [69889, 81324, 85613, 83044]
+PASS e_tree_assert  · 期望来源 git · 期望 main · 实到 main/0651645c · 本树 HEAD 0651645c
+PASS f_cost_rows_on_screen  · 网格 ['rent', 'wages', 'branchCost', 'upkeep', 'rivalGift'] · 标签 ['−房租', '−工资', '−分店', '−维护', '+回礼'] · 正文含驼峰=否 · 脏字=无 · 屏上「−房租 ¥1,500 · −工资 ¥3,000 · −分店 ¥3,000 · −维护 ¥180 · +回礼 ¥97」
+PASS g_calc_line  · 相符那条「算式 ¥20,000 − 支出 ¥7,680 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 逐位相符 · 料钱按碗从现金里扣，不在这一行」· 差一元那条「算式 ¥20,001 − 支出 ¥7,681 + 回礼 ¥97 = 结余（未扣料钱）¥12,417 · 营收取整 +¥1 · 料钱按碗从现金里扣，不在这一行」（要求含「营收取整 ±¥1」）
+PASS h_legacy_dash  · 「—」格 ['branchCost', 'upkeep', 'rivalGift']（应 branchCost/upkeep/rivalGift）· 同格出现 ¥0=否 · 结语「· 老档没记分店、维护、回礼，这条算式算不准 · 料钱按碗从现金里扣，不在这一行」
+PASS i_so_far_live  · 六格 ['monthRevenue', 'pack', 'retail', 'contest', 'event', 'gift'] · 营收 0→137（state 137）· 零售 0→137 · 结语「月底打烊时才扣房租、分店成本与设备维护 —— 结余（未扣料钱）要等月结算出来才准」
+PASS j_no_pageerror  · pageerror 0 条
+
+11 项 11 过 0 红
+
+
+===== mb51 =====
+[watchdog] mb51 上表 420s：超时打栈并 exit 97
+PASS f_tree                   · 对上 · 期望来源 git · 期望 main · 实到 main/3dc9ab86 · 起点 3ac6e491 之后 94 提交
+PASS a_price_elasticity       · ¥9→¥15 碗数 2116→908（57.1% 下降）· 流失率 71.0→83.4（+12.4pt）· ¥9 的 lostPrice=1684 · vitest exit=0
+PASS c_rng_stream             · 用例 [('c_rng_stream：每个来客固定抽 3 个 random，看价牌走的一文不少（每分钟 1 个来客骰）', 'passed')]
+PASS d_lost_price_alive       · 用例 2 条 [('d_lost_price_alive：最便宜款 ¥9 时（售价顶住的构造态）¥9 流失 0、¥12 流失 >0', 'passed'), ('d_lost_price_alive：构造态（钱包 < 最便宜价 ¥100）下 lostPrice 从 0 → 1，且 lastLostReason 是真话', 'passed')]
+PASS b_mutate_red             · 消融后 a 判据=红 · ¥9→¥15 碗数 2228→2131（4.4% 下降）· 流失率 65.9→52.2（-13.7pt）· ¥9 的 lostPrice=0 · vitest exit=0 · 源码还原=True
+PASS e_seeds_changed          · commit=e70f0bef/3dc9ab86 新鲜=True（commit e70f0bef 之后的提交没动过 game/src/sim）· 四种子变了=True · 36个月=True · 新营收 [69889, 81324, 85613, 83044]（旧 [124013, 153095, 152470, 112108]）· 新现金 [128937, 119205, 161907, 110839]
+
+6 项 6 过 0 红

@@ -1,0 +1,78 @@
+{
+ "run_id": "RUN-20261218-MB71",
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 5,
+  "S2": 5,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT 全 pass；S0/S1 无未收敛；探针卫生七条全绿（mb66 8/8、mb71 15/15、mb68 13/13、mb59 11/11、mobile 117/117）；长跑 9/9；消融红样成立；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "命中检测多点：mb66_probe 8/8 + 旧 117 不退",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "hit 消融必红（只盖非中心区，按点命中改判）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "证据目录不覆盖（按内容 sha256 比 32 文件，不按 mtime）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "默认 URL 4250 + 默认 slug mobile-2026-12-18",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "mb68_probe 接 watchdog（420s 超时打栈 exit 97）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "mb59 --mutate 落新目录（旧目录不动）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "长跑解码不崩（_run_capture_text 容错 + 9/9）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "端口冲突提示（4246 被占给 pid/清理命令，--allow-busy 可继续）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-09",
+   "title": "tsc + vitest 全量（mb71.test.ts 7 例）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-10",
+   "title": "四种子不变",
+   "status": "pass"
+  }
+ ]
+}

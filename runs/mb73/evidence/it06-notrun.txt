@@ -1,0 +1,3 @@
+IT-06（mb62 三档消融，S2）未跑：mb62_probe 的 --mutate 仍只有 expand|covered 两档，
+未补 P1237–P1239 的第三档（W3 在 MB73 时未做，记新缺口 P1317）。
+按判定纪律标 not_run（S2，不阻断放行），不写成 pass。

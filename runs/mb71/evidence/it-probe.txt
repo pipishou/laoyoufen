@@ -1,0 +1,18 @@
+[watchdog] mb71 上表 420s：超时打栈并 exit 97
+PASS s_game_src_untouched  · git diff main -- game/src 改动=''
+PASS s_mb66_multipoint  · 多点=True · def _inj_hit=True · mutate hit=True
+PASS s_mobile_defaults  · default slug / URL 4250 / 旧 --mutate 三档不变
+PASS s_mb59_evid  · default 新目录 + --evid + _evid_dir
+PASS s_mb68_watchdog  · import + arm
+PASS s_playthrough_decode  · 容错壳 + None/bytes 分支
+PASS s_playthrough_port_help  · 端口查看/清理命令 + --allow-busy
+PASS p1280_old_mobile_untouched  · 文件 32 个（sha256） · 基线一致=True
+PASS p1298_mobile_defaults_runtime  · slug=mobile-2026-12-18 url=http://localhost:4250/ evid=D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mobile-2026-12-18
+PASS p1279_hit_mutation_red  · 只盖一角后命中不达标 1 枚：button.on«配方»@(24.8,68.4)[tl]→div#mb66-mut-hit
+PASS p1279_hit_center_stays  · 只盖一角后活动页签中心仍 hitSelf=True got=button.on«配方»
+PASS p1300_decode_runtime  · rc=0 out="[playthrough] 进程输出 stdout 为空（按空表继续）\nONE=''\nTWO='����'\nTYPES=str,str"
+PASS p1301_port_commands  · rc=4 out="  清残留 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*remote-debugging-pipe*' -or $_.CommandLine -like '*remote-debugging-port*' } | ForEach-Object { Stop-Process -Id $_.ProcessId }\n[playthrough] 确实要现在就跑，加 --allow-busy"
+PASS p1301_allow_busy  · rc=0 out='rough]   · 开跑前自检：端口被占 port=4246 pid=23916 name=python（不是 --url 那个端口）\n[playthrough] 只做自检（--preflight-only）：端口表 4245-4248 · 问题 1 条\n[playthrough] 放行（--allow-busy）1 条：开跑前自检：端口被占 port=4246 pid=23916 name=python（不是 --url 那个端口）'
+PASS s_mb71_test_present  · mb71.test.ts 例数=7
+
+15/15 PASS  

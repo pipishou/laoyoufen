@@ -1,0 +1,78 @@
+{
+ "run_id": "RUN-20261218-MB73",
+ "numbers": {
+  "items_total": 10,
+  "pass": 9,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 1,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 3,
+  "S2": 7,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT：9 pass / 1 not_run（IT-06 为 S2，不属 S0/S1 阻断，记 P1317）；S0/S1 无未收敛；vv resize/aria/observer/guide z 回退四改生效（14/14）、三档消融红样成立（vv/aria/fallback）；模拟键盘与安全区四屏无溢出；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "visualViewport resize 共用重算（P1295）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "aria-label 尊重 data-aria-label（P1296）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "observer 断连（P1297）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "guide.css z-index 回退（P1258）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "旧实例 Esc 残留（P1259）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "mb62 三档消融（P1260）",
+   "status": "not_run"
+  },
+  {
+   "id": "IT-07",
+   "title": "软键盘模拟（vv 高度减半四屏）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "safe-area 40px 注入四屏",
+   "status": "pass"
+  },
+  {
+   "id": "IT-09",
+   "title": "旧探针不退",
+   "status": "pass"
+  },
+  {
+   "id": "IT-10",
+   "title": "门：tsc/vitest/四种子",
+   "status": "pass"
+  }
+ ]
+}

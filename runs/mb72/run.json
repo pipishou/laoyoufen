@@ -1,0 +1,331 @@
+{
+ "id": "RUN-20261218-MB72",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB72′（宽屏档位量全 P1288/P1289/P1290/P1291/P1293/P1294/P1299）",
+  "profile": "P1",
+  "build": "main@fe8943b7（merge MB72′；收口 aaa9b6af）+ build id bd47a24d73",
+  "scope": "hud.css 打烊单脚 430–1023 两行网格/±宽档、hud.responsive.css --t-tab rem 口径、data-more-right 「»」提示——纯样式与量尺"
+ },
+ "started_at": "2026-12-18T21:40:00+08:00",
+ "fact_sources": [
+  "缺陷回归：docs/ACCEPTANCE.md 五·一百零一 与本批任务书 .junshi/handoff/fork52-mb72.md",
+  "副窗2 回执（分支读数 + 探针 + 消融红样）",
+  "主窗亲跑（合并后 main：探针、帧差、全量 vitest、build）"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1308–P1314",
+   "reason": "本批新记（framediff 无 --viewports、≤420 现金标签隐藏、320×640 大额未量、--t-tab 两套口径、读屏器未实测、全档出图未做、横屏头未压）"
+  },
+  {
+   "item": "真机 iOS/Safari（P1266）",
+   "reason": "本机没有真机"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 4,
+  "S2": 6,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT 全 pass；S0/S1 无未收敛；三宽档 20/20、17 档四文案 0 溢出、--t-tab 随根字号放大真溢出可横滑、提示不压字；帧差 30/30（768×1024 closing 重存基准）；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "901–1023 宽量测（960×800 / 912×1368 / 1000×700）",
+   "method": "mb72_probe world 三宽档",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "打烊单脚不溢出、标题一行、末页签可点",
+   "actual": "mb72_probe 20/20（dev 4249，107.4s）：三宽档打烊单四文案全 ok、面板头一行、末页签可点",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb72/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb72_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb72-2026-12-18/mb72_probe.json",
+     "replay": "game/data/evidence/mb72-2026-12-18/mb72_probe.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "大额现金 / 长门路 430–900（17 档 × 4 文案）",
+   "method": "合成数据 17 档",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "不溢出、不压字",
+   "actual": "17 档 × 4 文案全 ok；430–900 首列改 minmax(0,1fr) 0 auto auto、.dslots 可换行（overflow-wrap:anywhere）；0 溢出",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb72/evidence/it-probe.txt",
+     "replay": "runs/mb72/evidence/it-probe.txt"
+    },
+    {
+     "level": "E1",
+     "kind": "大额截图",
+     "ref": "game/data/evidence/mb72-2026-12-18/430x932-dayfoot-biglong.png",
+     "replay": "game/data/evidence/mb72-2026-12-18/430x932-dayfoot-biglong.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "framediff 覆盖 430–820 · 重存 768×1024 closing 基准",
+   "method": "framediff_probe",
+   "channels": [
+    "C2",
+    "C7"
+   ],
+   "expected": "覆盖或重存（备份旧基准）",
+   "actual": "framediff_probe 仍 3 视口（无 --viewports → 记 P1308）；768×1024 closing 四态因网格变化重存基准（旧基准备份于 evidence/mb72-2026-12-18/framediff-baseline-old-2026-12-18/）后 30/30 · 0 px",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "帧差输出",
+     "ref": "runs/mb72/evidence/framediff.txt",
+     "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4250/"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "900 网格 .dcashlab / .dslots 标签可见",
+   "method": "430–900 量",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "标签可见、列不挤坏",
+   "actual": "430–900 现金标签可见（.dcash nowrap · .dslots 换行）；375/390 仍只读屏（记 P1309）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb72/evidence/it-probe.txt",
+     "replay": "runs/mb72/evidence/it-probe.txt"
+    },
+    {
+     "level": "E1",
+     "kind": "窄屏截图",
+     "ref": "game/data/evidence/mb72-2026-12-18/375x667-dayfoot.png",
+     "replay": "game/data/evidence/mb72-2026-12-18/375x667-dayfoot.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "根字号 150%/250% 驱动 --t-tab",
+   "method": "768×1024 根字号放大",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "能触到溢出路径、横滑可到末页签",
+   "actual": "--t-tab 改 rem 口径（min(2.5rem, max(0.75rem, calc(0.8125rem / var(--stage-scale,1))))）：150% → 26.00px；250% → 43.33px 真溢出 sw817>cw803、data-more-right=true、横滑末页签可点；16px 与旧值逐位同",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb72/evidence/it-probe.txt",
+     "replay": "runs/mb72/evidence/it-probe.txt"
+    },
+    {
+     "level": "E1",
+     "kind": "放大截图",
+     "ref": "game/data/evidence/mb72-2026-12-18/768x1024-root150-tabs-hint.png",
+     "replay": "game/data/evidence/mb72-2026-12-18/768x1024-root150-tabs-hint.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "data-more-right 可读提示（» + 读屏 alt，不压字）",
+   "method": "三视口检查",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "不压字、不破 44 地板",
+   "actual": "375/390/430 出现 20×20「»」+ aria 提示「右边还有页签：往右滑看全」；压页签中心 0 个；1440 无溢出不出现",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb72/evidence/it-probe.txt",
+     "replay": "runs/mb72/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "横屏正文可视高",
+   "method": "844×390 / 740×360",
+   "channels": [
+    "C2",
+    "C7"
+   ],
+   "expected": "≥3 行 或 文档写清取舍+读数",
+   "actual": "844×390 正文可视 20 行、740×360 15 行；modalbody 227.4/199.1 px 不压头高（取舍记 P1314）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb72/evidence/it-probe.txt",
+     "replay": "runs/mb72/evidence/it-probe.txt"
+    },
+    {
+     "level": "E1",
+     "kind": "横屏截图",
+     "ref": "game/data/evidence/mb72-2026-12-18/844x390-landscape-recipe.png",
+     "replay": "game/data/evidence/mb72-2026-12-18/844x390-landscape-recipe.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "旧探针不退",
+   "method": "全量回归",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "全绿",
+   "actual": "mobile 117/117 · mb65 35/35 · mb69 29/29 · mb70 36/36（修 s_src_scope 假红后）· mb68 13/13 · mb71 15/15 · mb73 14/14 · mb55 11/11 · mb52 18/18 · mb54 21/21 · mb62 18/18 · mb27b 19/19 · mb40 11/11 · framediff 30/30",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "回归汇总",
+     "ref": "runs/mb72/evidence/regression.txt",
+     "replay": "runs/mb72/evidence/regression.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "帧差输出",
+     "ref": "runs/mb72/evidence/framediff.txt",
+     "replay": "runs/mb72/evidence/framediff.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-09",
+   "title": "消融红样（dayfoot / ttab / hint）",
+   "method": "--mutate 三档",
+   "channels": [
+    "C2"
+   ],
+   "expected": "红样成立",
+   "actual": "三档红样成立：mutate-red-dayfoot（7/11）/ttab（10/13）/hint（10/13）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "dayfoot 红样",
+     "ref": "game/data/evidence/mb72-2026-12-18/mutate-red-dayfoot.txt",
+     "replay": "python -X utf8 tools/gate/mb72_probe.py --url http://localhost:4249/ --mutate dayfoot"
+    },
+    {
+     "level": "E2",
+     "kind": "ttab 红样",
+     "ref": "game/data/evidence/mb72-2026-12-18/mutate-red-ttab.txt",
+     "replay": "game/data/evidence/mb72-2026-12-18/mutate-red-ttab.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "hint 红样",
+     "ref": "game/data/evidence/mb72-2026-12-18/mutate-red-hint.txt",
+     "replay": "game/data/evidence/mb72-2026-12-18/mutate-red-hint.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-10",
+   "title": "门：tsc/vitest/四种子",
+   "method": "tsc + vitest + 替身核验",
+   "channels": [
+    "C4",
+    "C3"
+   ],
+   "expected": "全过、四种子不变",
+   "actual": "tsc 0；vitest 239 文件 / 2349 例；build bd47a24d73 ×2；四种子 [69889,81324,85613,83044] 逐位不变",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb72/evidence/gates.txt",
+     "replay": "runs/mb72/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 日志",
+     "ref": "runs/mb72/evidence/it10-vitest.txt",
+     "replay": "cd game && npx vitest run --no-file-parallelism"
+    }
+   ]
+  }
+ ]
+}

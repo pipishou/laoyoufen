@@ -1,0 +1,78 @@
+{
+ "run_id": "RUN-20261218-MB72",
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 4,
+  "S2": 6,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT 全 pass；S0/S1 无未收敛；三宽档 20/20、17 档四文案 0 溢出、--t-tab 随根字号放大真溢出可横滑、提示不压字；帧差 30/30（768×1024 closing 重存基准）；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "901–1023 宽量测（960×800 / 912×1368 / 1000×700）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "大额现金 / 长门路 430–900（17 档 × 4 文案）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "framediff 覆盖 430–820 · 重存 768×1024 closing 基准",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "900 网格 .dcashlab / .dslots 标签可见",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "根字号 150%/250% 驱动 --t-tab",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "data-more-right 可读提示（» + 读屏 alt，不压字）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "横屏正文可视高",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "旧探针不退",
+   "status": "pass"
+  },
+  {
+   "id": "IT-09",
+   "title": "消融红样（dayfoot / ttab / hint）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-10",
+   "title": "门：tsc/vitest/四种子",
+   "status": "pass"
+  }
+ ]
+}

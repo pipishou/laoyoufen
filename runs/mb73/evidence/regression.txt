@@ -1,0 +1,22 @@
+# 主窗 main 复跑回归（2026-12-18 夜，HEAD aaa9b6af / build bd47a24d73）
+
+mb73_probe: 14/14 PASS
+mb72_probe (dev 4249): 20/20 PASS（107.4s）
+mb71_probe: 15/15 PASS
+mb70_probe (dev 4249): 36/36 PASS（修 s_src_scope 假红 c82ee033 后）
+mb69_probe: 29/29 PASS
+mb68_probe: 13/13（SUM tag=after mutate=None drop=[]）
+mb66_probe (dev 4249): 8/8 passed
+mb65_probe: 35/35 PASS
+mb62_probe: 18/18 PASS
+mb59_probe (dev 4249): 11/11 PASS
+mb55_probe: 11/11 PASS
+mb53_probe: 18/18 PASS
+mb54_probe: 21/21 PASS
+mb52_probe: 18/18 PASS
+mb27b_probe: 19 项 19 过 0 红
+mb40_probe: 11 项 11 过 0 红（m_seeds_unchanged 四种子 == 基线）
+mb51_probe: 6/6（e_seeds_changed 新鲜 True）
+mb34b_probe (dev 4249 + preview 4250): 8/8（dev.sha == preview.sha == HEAD 3dc9ab86 时）
+mobile_probe (preview 4250, slug mobile-2026-12-18): 117/117 PASS
+framediff_probe (preview 4250): 30/30 · 0 px（10 状态 × 3 视口）

@@ -1,0 +1,332 @@
+{
+ "id": "RUN-20261218-MB71",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB71′（探针卫生七条 P1279/P1280/P1298/P1292/P1261/P1300/P1301）",
+  "profile": "P1",
+  "build": "main@002e8940（merge MB71′；收口 aaa9b6af）+ build id bd47a24d73",
+  "scope": "探针/门工具链维修（mb66_probe 命中多点、mobile_probe 默认值/指纹 sha256、mb68 watchdog、mb59 --evid、playthrough_gate 解码与端口自检）——不动 game/src"
+ },
+ "started_at": "2026-12-18T20:30:00+08:00",
+ "fact_sources": [
+  "缺陷回归：docs/ACCEPTANCE.md 五·一百零一 与本批任务书 .junshi/handoff/fork51-mb71.md",
+  "副窗1 回执（分支读数 + 探针 + 消融红样）",
+  "主窗亲跑（合并后 main：探针、长跑、眼门、AI 门、全量 vitest、build）"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1303–P1307",
+   "reason": "本批新记（旧 mobile 指纹 mtime、默认 slug 固定日期、POSIX 打印 Windows 命令、hit 消融只一机一点、mb59 --evid 无根守卫）"
+  },
+  {
+   "item": "真机 iOS/Safari（P1266）",
+   "reason": "本机没有真机"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 5,
+  "S2": 5,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT 全 pass；S0/S1 无未收敛；探针卫生七条全绿（mb66 8/8、mb71 15/15、mb68 13/13、mb59 11/11、mobile 117/117）；长跑 9/9；消融红样成立；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "命中检测多点：mb66_probe 8/8 + 旧 117 不退",
+   "method": "mb66_probe --url dev 4249 + mobile_probe preview 4250",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "命中多点全绿；旧 117 不退",
+   "actual": "mb66_probe 8/8（dev 4249）；mobile_probe 117/117（slug mobile-2026-12-18）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb71/evidence/it01-mb66.txt",
+     "replay": "runs/mb71/evidence/it01-mb66.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "mobile 探针 JSON",
+     "ref": "game/data/evidence/mobile-2026-12-18/mobile-probe.json",
+     "replay": "python -X utf8 tools/gate/mobile_probe.py --url http://localhost:4250/ --slug mobile-2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "hit 消融必红（只盖非中心区，按点命中改判）",
+   "method": "--mutate hit",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "只盖非中心区 → 判据红",
+   "actual": "红样成立：注入 div#mb66-mut-hit 盖活动页签左上角 → m66_hit bad=1；移除后 PASS",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "game/data/evidence/mb71-2026-12-18/mutate-red-hit.txt",
+     "replay": "python -X utf8 tools/gate/mb66_probe.py --url http://localhost:4249/ --mutate hit"
+    },
+    {
+     "level": "E1",
+     "kind": "注入图",
+     "ref": "game/data/evidence/mb71-2026-12-18/mutate-hit-on.png",
+     "replay": "game/data/evidence/mb71-2026-12-18/mutate-hit-on.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "证据目录不覆盖（按内容 sha256 比 32 文件，不按 mtime）",
+   "method": "mobile_probe 与 p1280 核验",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "旧目录不动；p1280 PASS",
+   "actual": "p1280_old_mobile_untouched PASS：旧 mobile-2026-12-17 的 32 个文件内容 sha256 基线一致（改判内容口径，修掉跨树 mtime 假红）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "mb71 探针 JSON",
+     "ref": "game/data/evidence/mb71-2026-12-18/mb71-probe.json",
+     "replay": "python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb71/evidence/it-probe.txt",
+     "replay": "runs/mb71/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "默认 URL 4250 + 默认 slug mobile-2026-12-18",
+   "method": "不传参 mobile_probe",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "走 4250 服务；slug 默认当天",
+   "actual": "p1298_mobile_defaults_runtime PASS；不传参 117/117 走 http://localhost:4250/、slug mobile-2026-12-18",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "不传参输出",
+     "ref": "runs/mb71/evidence/it04-mobile-default.txt",
+     "replay": "python -X utf8 tools/gate/mobile_probe.py"
+    },
+    {
+     "level": "E2",
+     "kind": "不传参日志（W1）",
+     "ref": "game/data/evidence/mb71-2026-12-18/mobile-default-noarg.txt",
+     "replay": "game/data/evidence/mb71-2026-12-18/mobile-default-noarg.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "mb68_probe 接 watchdog（420s 超时打栈 exit 97）",
+   "method": "源码检查 + main 复跑 mb68",
+   "channels": [
+    "C0",
+    "C2"
+   ],
+   "expected": "已接 arm(\"mb68\")；13/13",
+   "actual": "mb68_probe 已接 probe_watchdog arm(\"mb68\")；main 复跑 13/13",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "mb68 输出",
+     "ref": "runs/mb71/evidence/it05-mb68.txt",
+     "replay": "python -X utf8 tools/gate/mb68_probe.py --url http://localhost:4250/"
+    },
+    {
+     "level": "E1",
+     "kind": "W1 运行日志",
+     "ref": "game/data/evidence/mb71-2026-12-18/mb68-run.txt",
+     "replay": "game/data/evidence/mb71-2026-12-18/mb68-run.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "mb59 --mutate 落新目录（旧目录不动）",
+   "method": "--mutate 红样",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "红样在新目录；旧目录不动",
+   "actual": "新 evid 目录落红样（as-cast 断言红）；main 复跑 mb59 11/11（dev 4249）；旧目录不被改写",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "game/data/evidence/mb71-2026-12-18/mutate-red-ascast.txt",
+     "replay": "python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4249/ --mutate ascast"
+    },
+    {
+     "level": "E2",
+     "kind": "mb59 输出",
+     "ref": "runs/mb71/evidence/it06-mb59.txt",
+     "replay": "runs/mb71/evidence/it06-mb59.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "长跑解码不崩（_run_capture_text 容错 + 9/9）",
+   "method": "playthrough_gate --minutes 5",
+   "channels": [
+    "C1",
+    "C4"
+   ],
+   "expected": "不 UnicodeDecodeError / AttributeError；9/9",
+   "actual": "playthrough_gate --minutes 5 rc=0 · 9/9（策略 a · 第 40 天 · fps min 58.0 / avg 60.0（2564）· 一句话 8 次 0.2/天 · console error 20 白名单外 0）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "长跑输出",
+     "ref": "runs/mb71/evidence/it07-playthrough.txt",
+     "replay": "python -X utf8 tools/gate/playthrough_gate.py --url http://localhost:4250/ --minutes 5"
+    },
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb71/evidence/gates.txt",
+     "replay": "runs/mb71/evidence/gates.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "端口冲突提示（4246 被占给 pid/清理命令，--allow-busy 可继续）",
+   "method": "占 4246 再跑长跑自检",
+   "channels": [
+    "C2",
+    "C1"
+   ],
+   "expected": "明确提示 + --allow-busy 可继续",
+   "actual": "首跑自检 rc=4 报 port=4246 pid=1328 name=node 并给清理命令；kill 后同命令 9/9",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E1",
+     "kind": "冲突输出",
+     "ref": "runs/mb71/evidence/it08-portconflict.txt",
+     "replay": "python -X utf8 tools/gate/playthrough_gate.py --url http://localhost:4250/ --minutes 5"
+    }
+   ]
+  },
+  {
+   "id": "IT-09",
+   "title": "tsc + vitest 全量（mb71.test.ts 7 例）",
+   "method": "tsc + vitest --no-file-parallelism",
+   "channels": [
+    "C4",
+    "C7"
+   ],
+   "expected": "全过；新增例 ≥2",
+   "actual": "tsc 0；vitest 239 文件 / 2349 例全过（142.89s）；mb71.test.ts 7 例",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "vitest 日志",
+     "ref": "runs/mb71/evidence/it09-vitest.txt",
+     "replay": "cd game && npx vitest run --no-file-parallelism"
+    },
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb71/evidence/gates.txt",
+     "replay": "runs/mb71/evidence/gates.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-10",
+   "title": "四种子不变",
+   "method": "probe_scope 新鲜度 + mb40 缓存核验",
+   "channels": [
+    "C3",
+    "C4"
+   ],
+   "expected": "69889/81324/85613/83044",
+   "actual": "mb40 11/11（m_seeds_unchanged 四种子 [69889,81324,85613,83044]）；mb51 6/6（e_seeds 新鲜 True：e70f0bef 之后无 sim 改动）；现金 128937/119205/161907/110839",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "seeds 输出",
+     "ref": "runs/mb71/evidence/it10-seeds.txt",
+     "replay": "python -X utf8 tools/gate/mb40_probe.py --url http://localhost:4250/"
+    },
+    {
+     "level": "E2",
+     "kind": "替身基线",
+     "ref": "game/data/standin-latest.json",
+     "replay": "game/data/standin-latest.json"
+    }
+   ]
+  }
+ ]
+}
