@@ -394,7 +394,10 @@ def discriminative(pg):
     """注掉新档 ⇒ 窄横正文必须掉到保底以下；注掉单行规则 ⇒ 长标题必须换行；撤掉 ⇒ 都必须回绿。"""
     queue = _C.long_book(_P.TODAY, 20)
     # 用 720×405：这是改前实测最窄的一格（正文 61），能真正把「有没有这一档」量出来。
-    pg.set_viewport_size({"width": 720, "height": 405})
+    # 收口（2026-12-18，MB68′ 之后）：720 宽也命中 MB68 的「宽 ≤900 且高 ≥401」两行打烊单脚，
+    # 脚变高把正文压低，停窄档只剩 +5。改判据不改产品：判别力改在 1000×405 量 —— 同一条
+    # 窄横档（min-height 401–480）仍命中，但宽度 >900 不吃 MB68 的脚网格，原来的 +15 语义回来。
+    pg.set_viewport_size({"width": int(os.environ.get("MB30_DISC_W", "1000")), "height": 405})
     pg.wait_for_timeout(240)
     _C.set_report(pg, 5, 10, queue)
     pg.wait_for_timeout(160)
