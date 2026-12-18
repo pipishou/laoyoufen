@@ -310,7 +310,24 @@ def _changed(paths):
     try:
         d = subprocess.run(["git", "diff", "--name-only", "main", "--"] + paths, cwd=str(ROOT),
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
-        return [x for x in (d.stdout or "").splitlines() if x.strip()]
+        out = [x for x in (d.stdout or "").splitlines() if x.strip()]
+        if out or "game/src" not in paths:
+            return out
+        # 收口合进 main 之后工作树 diff 为空：改判「最后改 panels.ts / hud.responsive.css 的提交」
+        # 在 game/src 下动了哪些文件（主窗收口补，2026-12-18，与 mb56_probe.run_sim_scope 同款兜底）。
+        seen = []
+        for p in ("game/src/ui/panels.ts", "game/src/ui/hud.responsive.css"):
+            sha = subprocess.run(["git", "log", "-1", "--format=%h", "--", p], cwd=str(ROOT),
+                                 capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
+            if not sha:
+                continue
+            dd = subprocess.run(["git", "show", "--name-only", "--format=", sha, "--", "game/src"], cwd=str(ROOT),
+                                capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+            for x in dd.splitlines():
+                x = x.strip()
+                if x and x not in seen:
+                    seen.append(x)
+        return seen
     except Exception as exc:  # noqa: BLE001
         return ["git 失败：%s" % exc]
 
