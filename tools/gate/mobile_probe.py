@@ -21,9 +21,10 @@
   横屏两档：iPhone 13 844×390 · Galaxy S8 740×360
 
 跑法：
-  python -X utf8 tools/gate/mobile_probe.py --url http://localhost:4254/        # preview（默认）
-  python -X utf8 tools/gate/mobile_probe.py --url http://localhost:4253/ --mutate font   # dev 消融
-证据落 game/data/evidence/mobile-2026-12-17/。
+  python -X utf8 tools/gate/mobile_probe.py --url http://localhost:4250/        # preview（默认）
+  python -X utf8 tools/gate/mobile_probe.py --url http://localhost:4249/ --mutate font   # dev 消融
+  python -X utf8 tools/gate/mobile_probe.py --slug mb71-mobile-2026-12-18      # 证据目录换新批
+证据默认落 game/data/evidence/mobile-2026-12-18/（--slug / MOBILE_SLUG 可改；不覆盖旧批 2026-12-17）。
 """
 import argparse
 import json
@@ -37,8 +38,8 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 GAME = ROOT / "game"
-EVID = GAME / "data" / "evidence" / "mobile-2026-12-17"
-EVID.mkdir(parents=True, exist_ok=True)
+DEFAULT_SLUG = "mobile-2026-12-18"
+EVID = GAME / "data" / "evidence" / DEFAULT_SLUG
 sys.path.insert(0, str(HERE))
 
 from playwright.sync_api import sync_playwright  # noqa: E402
@@ -47,7 +48,7 @@ import probe_tree  # noqa: E402
 import dev_guard  # noqa: E402
 import tap_floor  # noqa: E402
 
-URL = os.environ.get("PW_URL", "http://localhost:4254/")
+URL = os.environ.get("PW_URL", "http://localhost:4250/")
 MOBILE_CSS = GAME / "src" / "ui" / "mobile.css"
 ARENA_CSS = GAME / "src" / "ui" / "arena.css"
 INDEX_HTML = GAME / "index.html"
@@ -357,16 +358,24 @@ def run_mutate_font(b, devices):
 
 
 def main():
-    global URL
+    global URL, EVID
     probe_watchdog.arm("mobile")
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=URL)
     ap.add_argument("--mutate", choices=["font", "overlap", "hide"], default=None)
     ap.add_argument("--only", default="", help="只跑某几档（逗号分隔 key）")
+    ap.add_argument("--slug", default=os.environ.get("MOBILE_SLUG", DEFAULT_SLUG),
+                    help="证据目录名（默认 MOBILE_SLUG 或 %s）" % DEFAULT_SLUG)
     args = ap.parse_args()
     URL = args.url
+    slug = (args.slug or DEFAULT_SLUG).strip()
+    if not slug or "/" in slug or "\\" in slug or ".." in slug:
+        print("bad --slug: %r" % slug, flush=True)
+        return 2
+    EVID = GAME / "data" / "evidence" / slug
+    EVID.mkdir(parents=True, exist_ok=True)
     only = [x.strip() for x in args.only.split(",") if x.strip()]
-    print("URL", URL, "mutate=%s" % args.mutate, flush=True)
+    print("URL", URL, "mutate=%s" % args.mutate, "evid=%s" % EVID.name, flush=True)
 
     with sync_playwright() as p:
         devices = p.devices

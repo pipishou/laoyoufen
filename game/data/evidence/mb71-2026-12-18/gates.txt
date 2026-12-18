@@ -1,0 +1,14 @@
+MB71′ 门读数（2026-12-18，fork51 / batch/mb71-probe-hygiene）
+- tsc --noEmit: exit 0
+- vitest 全量: 237 文件 / 2321 例全过（exit 0；见 vitest-full.txt）
+- build: exit 0，build id 304748e537
+- copy_gate.py: ok（玩家可见文案 0 处别的作品名）
+- subset-font.py --check: 源码字符 2399；子集字形 2386；缺 0；OK
+- mobile_probe（--slug mb71-2026-12-18，URL 4250）：117/117 PASS（mobile-117.txt）
+- mobile_probe（不传参数：默认 slug mobile-2026-12-18 + URL 4250）：117/117 PASS（mobile-default-noarg.txt）
+- 旧目录 mtime（game/data/evidence/mobile-2026-12-17）：before 2026-12-18T08:16:59.6096329Z == after 2026-12-18T08:16:59.6096329Z（SAME=True）
+- mb66_probe 独立（iphone-13-safari，recipe+staff）：8/8 ok（mb66-standalone.json / .txt）
+- mb66 --mutate hit 红样：命中不达标 1 枚（button.on«配方»@(24.8,68.4)[tl]→div#mb66-mut-hit）；中心仍 hitSelf=True（mutate-red-hit.txt）
+- mb68_probe（preview 4250）：13/13 ok（mb68-run.json / .txt）
+- mb59_probe --mutate ascast --evid mb71-2026-12-18：exit 0，红样成立；红样落本目录 mutate-red-ascast.txt
+- mb71_probe（preview 4250）：15/15 PASS（mb71-probe.txt）

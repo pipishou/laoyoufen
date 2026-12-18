@@ -1,0 +1,6 @@
+MB66′ 消融红样 · hit（dev 注入：div#mb66-mut-hit 盖住活动页签左上角（中心不动））
+设备 iphone-13-safari 390×844 · PW_URL=http://localhost:4250/
+[注入前] m66_hit:iphone-13-mb71:recipe bad=0 · tab hitSelf=True
+[注入后 {'x': 22.9999979655451, 'y': 90.96873919195833, 'w': 90.96874482583345, 'h': 64.9687435738612, 'sc': 0.6771000756157769, 'tab': '配方'}] m66_hit:iphone-13-mb71:recipe checked=11 bad=1：button.on«配方»@(24.8,68.4)[tl]→div#mb66-mut-hit
+[注入后] m66_tab:iphone-13-mb71:recipe active=button.on«配方» hitSelf=True got=button.on«配方»（只盖非中心角）
+[移除后] PASS m66_hit:iphone-13-mb71:recipe bad=0 · tab hitSelf=True

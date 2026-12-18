@@ -1,0 +1,4089 @@
+{
+ "url": "http://localhost:4250/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb71-probe-hygiene · 实到 batch/mb71-probe-hygiene/e70f0bef · 本树 HEAD e70f0bef"
+  },
+  {
+   "name": "m66_overlap:iphone-se3:recipe",
+   "ok": true,
+   "detail": "可见盒 22 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:iphone-se3:recipe",
+   "ok": true,
+   "detail": "控件 10 枚 · 不达标 0 · 跳过 55（屏外/裁剪 48 · 禁用 7）"
+  },
+  {
+   "name": "m66_tab:iphone-se3:recipe",
+   "ok": true,
+   "detail": "活动页签 button.on«配方» rect ×61.6×44 @(15,61.1) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 301×18.2 fs 21.504px · 条 sl=0 sw=690 cw=538"
+  },
+  {
+   "name": "m66_drag_soup:iphone-se3",
+   "ok": true,
+   "detail": "soup:0 40 → 89（须变） "
+  },
+  {
+   "name": "m66_drag_beat:iphone-se3",
+   "ok": true,
+   "detail": "beat blanch 75 → 86（须变） "
+  },
+  {
+   "name": "m66_overlap:iphone-se3:staff",
+   "ok": true,
+   "detail": "可见盒 13 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:iphone-se3:staff",
+   "ok": true,
+   "detail": "控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）"
+  },
+  {
+   "name": "m66_tab:iphone-se3:staff",
+   "ok": true,
+   "detail": "活动页签 button.on«员工» rect ×61.6×44 @(79.2,84.6) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 301×18.2 fs 21.504px · 条 sl=0 sw=690 cw=538"
+  },
+  {
+   "name": "overflow:iphone-se3",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:iphone-se3",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:iphone-se3",
+   "ok": true,
+   "detail": "可见可点 113 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:iphone-se3",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:iphone-se3",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:iphone-se3",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "m66_overlap:iphone-13:recipe",
+   "ok": true,
+   "detail": "可见盒 24 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:iphone-13:recipe",
+   "ok": true,
+   "detail": "控件 11 枚 · 不达标 0 · 跳过 54（屏外/裁剪 47 · 禁用 7）"
+  },
+  {
+   "name": "m66_tab:iphone-13:recipe",
+   "ok": true,
+   "detail": "活动页签 button.on«配方» rect ×61.6×44 @(15.6,61.8) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538"
+  },
+  {
+   "name": "m66_drag_soup:iphone-13",
+   "ok": true,
+   "detail": "soup:0 40 → 89（须变） "
+  },
+  {
+   "name": "m66_drag_beat:iphone-13",
+   "ok": true,
+   "detail": "beat blanch 75 → 86（须变） "
+  },
+  {
+   "name": "m66_overlap:iphone-13:staff",
+   "ok": true,
+   "detail": "可见盒 13 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:iphone-13:staff",
+   "ok": true,
+   "detail": "控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）"
+  },
+  {
+   "name": "m66_tab:iphone-13:staff",
+   "ok": true,
+   "detail": "活动页签 button.on«员工» rect ×61.6×44 @(79.9,169.5) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538"
+  },
+  {
+   "name": "overflow:iphone-13",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:iphone-13",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:iphone-13",
+   "ok": true,
+   "detail": "可见可点 113 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:iphone-13",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:iphone-13",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:iphone-13",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "rotate:iphone-13",
+   "ok": true,
+   "detail": "→844x390 stage=landscape 溢出=0 stage 446.7x335 @(198.7,-0.0) 视口 844x390"
+  },
+  {
+   "name": "rotate_back:iphone-13",
+   "ok": true,
+   "detail": "→390x844 stage=portrait 溢出=0 stage 390x843.7 @(-0.0,0.2) 视口 390x844"
+  },
+  {
+   "name": "addressbar:iphone-13",
+   "ok": true,
+   "detail": "高 844→764 · stage=portrait 溢出=0 stage 390x763.8 @(-0.0,0.1) 视口 390x764"
+  },
+  {
+   "name": "m66_overlap:iphone-13-safari:recipe",
+   "ok": true,
+   "detail": "可见盒 22 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:iphone-13-safari:recipe",
+   "ok": true,
+   "detail": "控件 10 枚 · 不达标 0 · 跳过 55（屏外/裁剪 48 · 禁用 7）"
+  },
+  {
+   "name": "m66_tab:iphone-13-safari:recipe",
+   "ok": true,
+   "detail": "活动页签 button.on«配方» rect ×61.6×44 @(15.6,61.8) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538"
+  },
+  {
+   "name": "m66_drag_soup:iphone-13-safari",
+   "ok": true,
+   "detail": "soup:0 40 → 89（须变） "
+  },
+  {
+   "name": "m66_drag_beat:iphone-13-safari",
+   "ok": true,
+   "detail": "beat blanch 75 → 86（须变） "
+  },
+  {
+   "name": "m66_overlap:iphone-13-safari:staff",
+   "ok": true,
+   "detail": "可见盒 13 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:iphone-13-safari:staff",
+   "ok": true,
+   "detail": "控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）"
+  },
+  {
+   "name": "m66_tab:iphone-13-safari:staff",
+   "ok": true,
+   "detail": "活动页签 button.on«员工» rect ×61.6×44 @(79.9,79.5) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538"
+  },
+  {
+   "name": "overflow:iphone-13-safari",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:iphone-13-safari",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:iphone-13-safari",
+   "ok": true,
+   "detail": "可见可点 113 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:iphone-13-safari",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:iphone-13-safari",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:iphone-13-safari",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "m66_overlap:pixel-7:recipe",
+   "ok": true,
+   "detail": "可见盒 24 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:pixel-7:recipe",
+   "ok": true,
+   "detail": "控件 11 枚 · 不达标 0 · 跳过 54（屏外/裁剪 47 · 禁用 7）"
+  },
+  {
+   "name": "m66_tab:pixel-7:recipe",
+   "ok": true,
+   "detail": "活动页签 button.on«配方» rect ×61.6×44 @(16.4,62.7) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 335.1×18.6 fs 19.5734px · 条 sl=0 sw=631 cw=538"
+  },
+  {
+   "name": "m66_drag_soup:pixel-7",
+   "ok": true,
+   "detail": "soup:0 40 → 90（须变） "
+  },
+  {
+   "name": "m66_drag_beat:pixel-7",
+   "ok": true,
+   "detail": "beat blanch 75 → 86（须变） "
+  },
+  {
+   "name": "m66_overlap:pixel-7:staff",
+   "ok": true,
+   "detail": "可见盒 13 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:pixel-7:staff",
+   "ok": true,
+   "detail": "控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）"
+  },
+  {
+   "name": "m66_tab:pixel-7:staff",
+   "ok": true,
+   "detail": "活动页签 button.on«员工» rect ×61.6×44 @(80.9,201.2) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 335.1×18.6 fs 19.5734px · 条 sl=0 sw=631 cw=538"
+  },
+  {
+   "name": "overflow:pixel-7",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:pixel-7",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:pixel-7",
+   "ok": true,
+   "detail": "可见可点 114 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:pixel-7",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:pixel-7",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:pixel-7",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "m66_overlap:galaxy-s8:recipe",
+   "ok": true,
+   "detail": "可见盒 23 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:galaxy-s8:recipe",
+   "ok": true,
+   "detail": "控件 10 枚 · 不达标 0 · 跳过 55（屏外/裁剪 48 · 禁用 7）"
+  },
+  {
+   "name": "m66_tab:galaxy-s8:recipe",
+   "ok": true,
+   "detail": "活动页签 button.on«配方» rect ×61.6×44 @(14.4,60.2) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 287.3×18.8 fs 22.4px · 条 sl=0 sw=718 cw=538"
+  },
+  {
+   "name": "m66_drag_soup:galaxy-s8",
+   "ok": true,
+   "detail": "soup:0 40 → 89（须变） "
+  },
+  {
+   "name": "m66_drag_beat:galaxy-s8",
+   "ok": true,
+   "detail": "beat blanch 75 → 86（须变） "
+  },
+  {
+   "name": "m66_overlap:galaxy-s8:staff",
+   "ok": true,
+   "detail": "可见盒 13 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:galaxy-s8:staff",
+   "ok": true,
+   "detail": "控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）"
+  },
+  {
+   "name": "m66_tab:galaxy-s8:staff",
+   "ok": true,
+   "detail": "活动页签 button.on«员工» rect ×61.6×44 @(78.5,122.1) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 287.3×18.8 fs 22.4px · 条 sl=0 sw=718 cw=538"
+  },
+  {
+   "name": "overflow:galaxy-s8",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:galaxy-s8",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:galaxy-s8",
+   "ok": true,
+   "detail": "可见可点 109 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:galaxy-s8",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:galaxy-s8",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:galaxy-s8",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "m66_overlap:ipad-mini:recipe",
+   "ok": true,
+   "detail": "可见盒 23 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:ipad-mini:recipe",
+   "ok": true,
+   "detail": "控件 11 枚 · 不达标 0 · 跳过 54（屏外/裁剪 47 · 禁用 7）"
+  },
+  {
+   "name": "m66_tab:ipad-mini:recipe",
+   "ok": true,
+   "detail": "活动页签 button.on«配方» rect ×61.6×44 @(221.6,125.5) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 165.4×36 fs 17.9995px · 条 sl=0 sw=603 cw=603"
+  },
+  {
+   "name": "m66_drag_soup:ipad-mini",
+   "ok": true,
+   "detail": "soup:0 40 → 90（须变） "
+  },
+  {
+   "name": "m66_drag_beat:ipad-mini",
+   "ok": true,
+   "detail": "beat blanch 75 → 86（须变） "
+  },
+  {
+   "name": "m66_overlap:ipad-mini:staff",
+   "ok": true,
+   "detail": "可见盒 14 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:ipad-mini:staff",
+   "ok": true,
+   "detail": "控件 8 枚 · 不达标 0 · 跳过 3（屏外/裁剪 0 · 禁用 3）"
+  },
+  {
+   "name": "m66_tab:ipad-mini:staff",
+   "ok": true,
+   "detail": "活动页签 button.on«员工» rect ×61.6×44 @(286.2,135) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 165.4×18 fs 17.9995px · 条 sl=0 sw=603 cw=603"
+  },
+  {
+   "name": "overflow:ipad-mini",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:ipad-mini",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:ipad-mini",
+   "ok": true,
+   "detail": "可见可点 137 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:ipad-mini",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:ipad-mini",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:ipad-mini",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "m66_overlap:iphone-13-land:recipe",
+   "ok": true,
+   "detail": "可见盒 17 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:iphone-13-land:recipe",
+   "ok": true,
+   "detail": "控件 11 枚 · 不达标 0 · 跳过 54（屏外/裁剪 53 · 禁用 1）"
+  },
+  {
+   "name": "m66_tab:iphone-13-land:recipe",
+   "ok": true,
+   "detail": "活动页签 button.on«配方» rect ×61.6×44 @(227.9,55.3) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 344.2×18.3 fs 30.9487px · 条 sl=0 sw=1017 cw=898"
+  },
+  {
+   "name": "m66_drag_soup:iphone-13-land",
+   "ok": true,
+   "detail": "soup:0 40 → 89（须变） "
+  },
+  {
+   "name": "m66_drag_beat:iphone-13-land",
+   "ok": true,
+   "detail": "beat blanch 75 → 85（须变） "
+  },
+  {
+   "name": "m66_overlap:iphone-13-land:staff",
+   "ok": true,
+   "detail": "可见盒 12 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:iphone-13-land:staff",
+   "ok": true,
+   "detail": "控件 8 枚 · 不达标 0 · 跳过 3（屏外/裁剪 2 · 禁用 1）"
+  },
+  {
+   "name": "m66_tab:iphone-13-land:staff",
+   "ok": true,
+   "detail": "活动页签 button.on«员工» rect ×61.6×44 @(291.2,55.3) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 344.2×18.3 fs 30.9487px · 条 sl=0 sw=1017 cw=898"
+  },
+  {
+   "name": "overflow:iphone-13-land",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:iphone-13-land",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:iphone-13-land",
+   "ok": true,
+   "detail": "可见可点 40 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:iphone-13-land",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:iphone-13-land",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:iphone-13-land",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "m66_overlap:galaxy-s8-land:recipe",
+   "ok": true,
+   "detail": "可见盒 15 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:galaxy-s8-land:recipe",
+   "ok": true,
+   "detail": "控件 9 枚 · 不达标 0 · 跳过 56（屏外/裁剪 55 · 禁用 1）"
+  },
+  {
+   "name": "m66_tab:galaxy-s8-land:recipe",
+   "ok": true,
+   "detail": "活动页签 button.on«配方» rect ×61.6×44 @(193.3,54.3) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 309.4×17.9 fs 33.993px · 条 sl=0 sw=1114 cw=898"
+  },
+  {
+   "name": "m66_drag_soup:galaxy-s8-land",
+   "ok": true,
+   "detail": "soup:0 40 → 89（须变） "
+  },
+  {
+   "name": "m66_drag_beat:galaxy-s8-land",
+   "ok": true,
+   "detail": "beat blanch 75 → 85（须变） "
+  },
+  {
+   "name": "m66_overlap:galaxy-s8-land:staff",
+   "ok": true,
+   "detail": "可见盒 11 枚 · 重叠 0 条"
+  },
+  {
+   "name": "m66_hit:galaxy-s8-land:staff",
+   "ok": true,
+   "detail": "控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 3 · 禁用 1）"
+  },
+  {
+   "name": "m66_tab:galaxy-s8-land:staff",
+   "ok": true,
+   "detail": "活动页签 button.on«员工» rect ×61.6×44 @(256.5,54.3) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 309.4×17.9 fs 33.993px · 条 sl=0 sw=1114 cw=898"
+  },
+  {
+   "name": "overflow:galaxy-s8-land",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:galaxy-s8-land",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:galaxy-s8-land",
+   "ok": true,
+   "detail": "可见可点 35 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:galaxy-s8-land",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:galaxy-s8-land",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:galaxy-s8-land",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "g_source",
+   "ok": true,
+   "detail": "arena 100vh:True 100dvh兜底:True · mobile.css text-size-adjust:True 输入框16:True · preload 先于样式:True 引用 mobile.css:True"
+  }
+ ],
+ "runtime": {
+  "iphone-se3": {
+   "viewport": [
+    375,
+    667
+   ],
+   "mb66": {
+    "recipe": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 10,
+      "bad": [],
+      "skipped": 55,
+      "clipped": 48,
+      "disabled": 7
+     },
+     "head": {
+      "mtitle": {
+       "x": 13.7,
+       "y": 23.5,
+       "w": 301,
+       "h": 18.2,
+       "r": 314.7,
+       "b": 41.7,
+       "fs": "21.504px"
+      },
+      "strip": {
+       "x": 13.7,
+       "y": 59.8,
+       "w": 350.2,
+       "h": 47.2,
+       "r": 363.9,
+       "b": 107.1,
+       "sw": 690,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«配方»",
+       "r": {
+        "x": 15,
+        "y": 61.1,
+        "w": 61.6,
+        "h": 44,
+        "r": 76.6,
+        "b": 105.1
+       },
+       "vis": {
+        "x": 15,
+        "y": 61.1,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«配方»"
+      },
+      "tabs": [
+       {
+        "k": "button.on«配方»",
+        "on": true,
+        "r": {
+         "x": 15,
+         "y": 61.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 76.6,
+         "b": 105.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«员工»",
+        "on": false,
+        "r": {
+         "x": 79.2,
+         "y": 61.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 140.8,
+         "b": 105.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 143.4,
+         "y": 61.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 205,
+         "b": 105.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 207.6,
+         "y": 61.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 269.2,
+         "b": 105.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 271.8,
+         "y": 61.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 333.4,
+         "b": 105.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 336,
+         "y": 61.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 397.5,
+         "b": 105.1
+        },
+        "w": 28,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 400.2,
+         "y": 61.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 461.7,
+         "b": 105.1
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 22
+    },
+    "drag_soup": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 89,
+     "from": 121.2,
+     "to": 157.0,
+     "y": 384.9,
+     "why": ""
+    },
+    "drag_beat": {
+     "ok": true,
+     "sel": "[data-beat-input=\"blanch\"]",
+     "before": 75,
+     "after": 86,
+     "from": 198.5,
+     "to": 222.8,
+     "y": 384.9,
+     "why": ""
+    },
+    "staff": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 7,
+      "bad": [],
+      "skipped": 4,
+      "clipped": 1,
+      "disabled": 3
+     },
+     "head": {
+      "mtitle": {
+       "x": 13.7,
+       "y": 46.9,
+       "w": 301,
+       "h": 18.2,
+       "r": 314.7,
+       "b": 65.2,
+       "fs": "21.504px"
+      },
+      "strip": {
+       "x": 13.7,
+       "y": 83.3,
+       "w": 350.2,
+       "h": 47.2,
+       "r": 363.9,
+       "b": 130.5,
+       "sw": 690,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«员工»",
+       "r": {
+        "x": 79.2,
+        "y": 84.6,
+        "w": 61.6,
+        "h": 44,
+        "r": 140.8,
+        "b": 128.6
+       },
+       "vis": {
+        "x": 79.2,
+        "y": 84.6,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«员工»"
+      },
+      "tabs": [
+       {
+        "k": "button«配方»",
+        "on": false,
+        "r": {
+         "x": 15,
+         "y": 84.6,
+         "w": 61.6,
+         "h": 44,
+         "r": 76.6,
+         "b": 128.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button.on«员工»",
+        "on": true,
+        "r": {
+         "x": 79.2,
+         "y": 84.6,
+         "w": 61.6,
+         "h": 44,
+         "r": 140.8,
+         "b": 128.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 143.4,
+         "y": 84.6,
+         "w": 61.6,
+         "h": 44,
+         "r": 205,
+         "b": 128.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 207.6,
+         "y": 84.6,
+         "w": 61.6,
+         "h": 44,
+         "r": 269.2,
+         "b": 128.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 271.8,
+         "y": 84.6,
+         "w": 61.6,
+         "h": 44,
+         "r": 333.4,
+         "b": 128.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 336,
+         "y": 84.6,
+         "w": 61.6,
+         "h": 44,
+         "r": 397.5,
+         "b": 128.6
+        },
+        "w": 28,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 400.2,
+         "y": 84.6,
+         "w": 61.6,
+         "h": 44,
+         "r": 461.7,
+         "b": 128.6
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 13
+    }
+   },
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 194,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 24.58,
+     "w": 76.8,
+     "h": 22.8,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0.2,
+      "right": 375,
+      "bottom": 666.8,
+      "w": 375,
+      "h": 666.6
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 194,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0.2,
+      "right": 375,
+      "bottom": 666.8,
+      "w": 375,
+      "h": 666.6
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0.2,
+      "right": 375,
+      "bottom": 666.8,
+      "w": 375,
+      "h": 666.6
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 24.58,
+       "w": 76.8,
+       "h": 22.8
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0.2,
+      "right": 375,
+      "bottom": 666.8,
+      "w": 375,
+      "h": 666.6
+     },
+     "inputs": []
+    }
+   }
+  },
+  "iphone-13": {
+   "viewport": [
+    390,
+    844
+   ],
+   "mb66": {
+    "recipe": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 11,
+      "bad": [],
+      "skipped": 54,
+      "clipped": 47,
+      "disabled": 7
+     },
+     "head": {
+      "mtitle": {
+       "x": 14.2,
+       "y": 23.9,
+       "w": 314.9,
+       "h": 18.3,
+       "r": 329.1,
+       "b": 42.1,
+       "fs": "20.6766px"
+      },
+      "strip": {
+       "x": 14.2,
+       "y": 60.4,
+       "w": 364.3,
+       "h": 47.4,
+       "r": 378.5,
+       "b": 107.8,
+       "sw": 665,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«配方»",
+       "r": {
+        "x": 15.6,
+        "y": 61.8,
+        "w": 61.6,
+        "h": 44,
+        "r": 77.2,
+        "b": 105.8
+       },
+       "vis": {
+        "x": 15.6,
+        "y": 61.8,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«配方»"
+      },
+      "tabs": [
+       {
+        "k": "button.on«配方»",
+        "on": true,
+        "r": {
+         "x": 15.6,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 77.2,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«员工»",
+        "on": false,
+        "r": {
+         "x": 79.9,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 141.5,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 144.2,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 205.8,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 208.5,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 270.1,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 272.8,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 334.4,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 337.1,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 398.7,
+         "b": 105.8
+        },
+        "w": 41.4,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 401.4,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 463,
+         "b": 105.8
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 24
+    },
+    "drag_soup": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 89,
+     "from": 126.0,
+     "to": 163.5,
+     "y": 473.8,
+     "why": ""
+    },
+    "drag_beat": {
+     "ok": true,
+     "sel": "[data-beat-input=\"blanch\"]",
+     "before": 75,
+     "after": 86,
+     "from": 208.2,
+     "to": 233.8,
+     "y": 454.1,
+     "why": ""
+    },
+    "staff": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 7,
+      "bad": [],
+      "skipped": 4,
+      "clipped": 1,
+      "disabled": 3
+     },
+     "head": {
+      "mtitle": {
+       "x": 14.2,
+       "y": 131.6,
+       "w": 314.9,
+       "h": 18.3,
+       "r": 329.1,
+       "b": 149.8,
+       "fs": "20.6766px"
+      },
+      "strip": {
+       "x": 14.2,
+       "y": 168.1,
+       "w": 364.3,
+       "h": 47.4,
+       "r": 378.5,
+       "b": 215.5,
+       "sw": 665,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«员工»",
+       "r": {
+        "x": 79.9,
+        "y": 169.5,
+        "w": 61.6,
+        "h": 44,
+        "r": 141.5,
+        "b": 213.5
+       },
+       "vis": {
+        "x": 79.9,
+        "y": 169.5,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«员工»"
+      },
+      "tabs": [
+       {
+        "k": "button«配方»",
+        "on": false,
+        "r": {
+         "x": 15.6,
+         "y": 169.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 77.2,
+         "b": 213.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button.on«员工»",
+        "on": true,
+        "r": {
+         "x": 79.9,
+         "y": 169.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 141.5,
+         "b": 213.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 144.2,
+         "y": 169.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 205.8,
+         "b": 213.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 208.5,
+         "y": 169.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 270.1,
+         "b": 213.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 272.8,
+         "y": 169.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 334.4,
+         "b": 213.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 337.1,
+         "y": 169.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 398.7,
+         "b": 213.5
+        },
+        "w": 41.4,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 401.4,
+         "y": 169.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 463,
+         "b": 213.5
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 13
+    }
+   },
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 209,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 23.63,
+     "w": 79.9,
+     "h": 23,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 843.8,
+      "w": 390,
+      "h": 843.7
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 209,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 843.8,
+      "w": 390,
+      "h": 843.7
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 843.8,
+      "w": 390,
+      "h": 843.7
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 23.63,
+       "w": 79.9,
+       "h": 23
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 843.8,
+      "w": 390,
+      "h": 843.7
+     },
+     "inputs": []
+    }
+   },
+   "rotate": {
+    "land": {
+     "kind": "landscape",
+     "overflowX": 0
+    },
+    "back": {
+     "kind": "portrait",
+     "overflowX": 0
+    }
+   },
+   "addressbar": {
+    "vh": 764,
+    "stageKind": "portrait",
+    "overflowX": 0,
+    "stage": {
+     "x": -0.0,
+     "y": 0.1,
+     "right": 390,
+     "bottom": 763.9,
+     "w": 390,
+     "h": 763.8
+    }
+   }
+  },
+  "iphone-13-safari": {
+   "viewport": [
+    390,
+    664
+   ],
+   "mb66": {
+    "recipe": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 10,
+      "bad": [],
+      "skipped": 55,
+      "clipped": 48,
+      "disabled": 7
+     },
+     "head": {
+      "mtitle": {
+       "x": 14.2,
+       "y": 23.9,
+       "w": 314.9,
+       "h": 18.3,
+       "r": 329.1,
+       "b": 42.2,
+       "fs": "20.6766px"
+      },
+      "strip": {
+       "x": 14.2,
+       "y": 60.5,
+       "w": 364.3,
+       "h": 47.4,
+       "r": 378.5,
+       "b": 107.8,
+       "sw": 665,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«配方»",
+       "r": {
+        "x": 15.6,
+        "y": 61.8,
+        "w": 61.6,
+        "h": 44,
+        "r": 77.2,
+        "b": 105.8
+       },
+       "vis": {
+        "x": 15.6,
+        "y": 61.8,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«配方»"
+      },
+      "tabs": [
+       {
+        "k": "button.on«配方»",
+        "on": true,
+        "r": {
+         "x": 15.6,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 77.2,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«员工»",
+        "on": false,
+        "r": {
+         "x": 79.9,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 141.5,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 144.2,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 205.8,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 208.5,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 270.1,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 272.8,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 334.4,
+         "b": 105.8
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 337.1,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 398.7,
+         "b": 105.8
+        },
+        "w": 41.4,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 401.4,
+         "y": 61.8,
+         "w": 61.6,
+         "h": 44,
+         "r": 463,
+         "b": 105.8
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 22
+    },
+    "drag_soup": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 89,
+     "from": 126.0,
+     "to": 163.5,
+     "y": 383.8,
+     "why": ""
+    },
+    "drag_beat": {
+     "ok": true,
+     "sel": "[data-beat-input=\"blanch\"]",
+     "before": 75,
+     "after": 86,
+     "from": 208.2,
+     "to": 233.8,
+     "y": 383.8,
+     "why": ""
+    },
+    "staff": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 7,
+      "bad": [],
+      "skipped": 4,
+      "clipped": 1,
+      "disabled": 3
+     },
+     "head": {
+      "mtitle": {
+       "x": 14.2,
+       "y": 41.6,
+       "w": 314.9,
+       "h": 18.3,
+       "r": 329.1,
+       "b": 59.8,
+       "fs": "20.6766px"
+      },
+      "strip": {
+       "x": 14.2,
+       "y": 78.1,
+       "w": 364.3,
+       "h": 47.4,
+       "r": 378.5,
+       "b": 125.5,
+       "sw": 665,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«员工»",
+       "r": {
+        "x": 79.9,
+        "y": 79.5,
+        "w": 61.6,
+        "h": 44,
+        "r": 141.5,
+        "b": 123.5
+       },
+       "vis": {
+        "x": 79.9,
+        "y": 79.5,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«员工»"
+      },
+      "tabs": [
+       {
+        "k": "button«配方»",
+        "on": false,
+        "r": {
+         "x": 15.6,
+         "y": 79.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 77.2,
+         "b": 123.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button.on«员工»",
+        "on": true,
+        "r": {
+         "x": 79.9,
+         "y": 79.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 141.5,
+         "b": 123.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 144.2,
+         "y": 79.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 205.8,
+         "b": 123.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 208.5,
+         "y": 79.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 270.1,
+         "b": 123.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 272.8,
+         "y": 79.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 334.4,
+         "b": 123.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 337.1,
+         "y": 79.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 398.7,
+         "b": 123.5
+        },
+        "w": 41.4,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 401.4,
+         "y": 79.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 463,
+         "b": 123.5
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 13
+    }
+   },
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 209,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 23.63,
+     "w": 79.9,
+     "h": 23,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 663.8,
+      "w": 390,
+      "h": 663.6
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 209,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 663.8,
+      "w": 390,
+      "h": 663.6
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 663.8,
+      "w": 390,
+      "h": 663.6
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 23.63,
+       "w": 79.9,
+       "h": 23
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 663.8,
+      "w": 390,
+      "h": 663.6
+     },
+     "inputs": []
+    }
+   }
+  },
+  "pixel-7": {
+   "viewport": [
+    412,
+    915
+   ],
+   "mb66": {
+    "recipe": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 11,
+      "bad": [],
+      "skipped": 54,
+      "clipped": 47,
+      "disabled": 7
+     },
+     "head": {
+      "mtitle": {
+       "x": 15,
+       "y": 24.2,
+       "w": 335.1,
+       "h": 18.6,
+       "r": 350.1,
+       "b": 42.8,
+       "fs": "19.5734px"
+      },
+      "strip": {
+       "x": 15,
+       "y": 61.2,
+       "w": 384.8,
+       "h": 47.6,
+       "r": 399.8,
+       "b": 108.8,
+       "sw": 631,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«配方»",
+       "r": {
+        "x": 16.4,
+        "y": 62.7,
+        "w": 61.6,
+        "h": 44,
+        "r": 78,
+        "b": 106.6
+       },
+       "vis": {
+        "x": 16.4,
+        "y": 62.7,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«配方»"
+      },
+      "tabs": [
+       {
+        "k": "button.on«配方»",
+        "on": true,
+        "r": {
+         "x": 16.4,
+         "y": 62.7,
+         "w": 61.6,
+         "h": 44,
+         "r": 78,
+         "b": 106.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«员工»",
+        "on": false,
+        "r": {
+         "x": 80.9,
+         "y": 62.7,
+         "w": 61.6,
+         "h": 44,
+         "r": 142.5,
+         "b": 106.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 145.4,
+         "y": 62.7,
+         "w": 61.6,
+         "h": 44,
+         "r": 207,
+         "b": 106.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 209.8,
+         "y": 62.7,
+         "w": 61.6,
+         "h": 44,
+         "r": 271.4,
+         "b": 106.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 274.3,
+         "y": 62.7,
+         "w": 61.6,
+         "h": 44,
+         "r": 335.9,
+         "b": 106.6
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 338.7,
+         "y": 62.7,
+         "w": 61.6,
+         "h": 44,
+         "r": 400.3,
+         "b": 106.6
+        },
+        "w": 61.1,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 403.2,
+         "y": 62.7,
+         "w": 61.6,
+         "h": 44,
+         "r": 464.8,
+         "b": 106.6
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 24
+    },
+    "drag_soup": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 90,
+     "from": 133.1,
+     "to": 173.0,
+     "y": 509.5,
+     "why": ""
+    },
+    "drag_beat": {
+     "ok": true,
+     "sel": "[data-beat-input=\"blanch\"]",
+     "before": 75,
+     "after": 86,
+     "from": 222.5,
+     "to": 250.0,
+     "y": 459.0,
+     "why": ""
+    },
+    "staff": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 7,
+      "bad": [],
+      "skipped": 4,
+      "clipped": 1,
+      "disabled": 3
+     },
+     "head": {
+      "mtitle": {
+       "x": 15,
+       "y": 162.8,
+       "w": 335.1,
+       "h": 18.6,
+       "r": 350.1,
+       "b": 181.4,
+       "fs": "19.5734px"
+      },
+      "strip": {
+       "x": 15,
+       "y": 199.8,
+       "w": 384.8,
+       "h": 47.6,
+       "r": 399.8,
+       "b": 247.4,
+       "sw": 631,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«员工»",
+       "r": {
+        "x": 80.9,
+        "y": 201.2,
+        "w": 61.6,
+        "h": 44,
+        "r": 142.5,
+        "b": 245.2
+       },
+       "vis": {
+        "x": 80.9,
+        "y": 201.2,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«员工»"
+      },
+      "tabs": [
+       {
+        "k": "button«配方»",
+        "on": false,
+        "r": {
+         "x": 16.4,
+         "y": 201.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 78,
+         "b": 245.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button.on«员工»",
+        "on": true,
+        "r": {
+         "x": 80.9,
+         "y": 201.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 142.5,
+         "b": 245.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 145.4,
+         "y": 201.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 207,
+         "b": 245.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 209.8,
+         "y": 201.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 271.4,
+         "b": 245.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 274.3,
+         "y": 201.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 335.9,
+         "b": 245.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 338.7,
+         "y": 201.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 400.3,
+         "b": 245.2
+        },
+        "w": 61.1,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 403.2,
+         "y": 201.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 464.8,
+         "b": 245.2
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 13
+    }
+   },
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 231,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 22.37,
+     "w": 84.4,
+     "h": 23.6,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.1,
+      "right": 412,
+      "bottom": 914.9,
+      "w": 412,
+      "h": 914.9
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 231,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.1,
+      "right": 412,
+      "bottom": 914.9,
+      "w": 412,
+      "h": 914.9
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.1,
+      "right": 412,
+      "bottom": 914.9,
+      "w": 412,
+      "h": 914.9
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 22.37,
+       "w": 84.4,
+       "h": 23.6
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.1,
+      "right": 412,
+      "bottom": 914.9,
+      "w": 412,
+      "h": 914.9
+     },
+     "inputs": []
+    }
+   }
+  },
+  "galaxy-s8": {
+   "viewport": [
+    360,
+    740
+   ],
+   "mb66": {
+    "recipe": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 10,
+      "bad": [],
+      "skipped": 55,
+      "clipped": 48,
+      "disabled": 7
+     },
+     "head": {
+      "mtitle": {
+       "x": 13.1,
+       "y": 22.6,
+       "w": 287.3,
+       "h": 18.8,
+       "r": 300.4,
+       "b": 41.4,
+       "fs": "22.4px"
+      },
+      "strip": {
+       "x": 13.1,
+       "y": 59,
+       "w": 336.3,
+       "h": 47.1,
+       "r": 349.4,
+       "b": 106.1,
+       "sw": 718,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«配方»",
+       "r": {
+        "x": 14.4,
+        "y": 60.2,
+        "w": 61.6,
+        "h": 44,
+        "r": 76,
+        "b": 104.2
+       },
+       "vis": {
+        "x": 14.4,
+        "y": 60.2,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«配方»"
+      },
+      "tabs": [
+       {
+        "k": "button.on«配方»",
+        "on": true,
+        "r": {
+         "x": 14.4,
+         "y": 60.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 76,
+         "b": 104.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«员工»",
+        "on": false,
+        "r": {
+         "x": 78.5,
+         "y": 60.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 140.1,
+         "b": 104.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 142.6,
+         "y": 60.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 204.2,
+         "b": 104.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 206.7,
+         "y": 60.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 268.2,
+         "b": 104.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 270.7,
+         "y": 60.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 332.3,
+         "b": 104.2
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 334.8,
+         "y": 60.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 396.4,
+         "b": 104.2
+        },
+        "w": 14.5,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 398.9,
+         "y": 60.2,
+         "w": 61.6,
+         "h": 44,
+         "r": 460.5,
+         "b": 104.2
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 23
+    },
+    "drag_soup": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 89,
+     "from": 116.4,
+     "to": 150.5,
+     "y": 421.3,
+     "why": ""
+    },
+    "drag_beat": {
+     "ok": true,
+     "sel": "[data-beat-input=\"blanch\"]",
+     "before": 75,
+     "after": 86,
+     "from": 188.7,
+     "to": 211.8,
+     "y": 421.4,
+     "why": ""
+    },
+    "staff": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 7,
+      "bad": [],
+      "skipped": 4,
+      "clipped": 1,
+      "disabled": 3
+     },
+     "head": {
+      "mtitle": {
+       "x": 13.1,
+       "y": 84.5,
+       "w": 287.3,
+       "h": 18.8,
+       "r": 300.4,
+       "b": 103.3,
+       "fs": "22.4px"
+      },
+      "strip": {
+       "x": 13.1,
+       "y": 120.9,
+       "w": 336.3,
+       "h": 47.1,
+       "r": 349.4,
+       "b": 168,
+       "sw": 718,
+       "cw": 538,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«员工»",
+       "r": {
+        "x": 78.5,
+        "y": 122.1,
+        "w": 61.6,
+        "h": 44,
+        "r": 140.1,
+        "b": 166.1
+       },
+       "vis": {
+        "x": 78.5,
+        "y": 122.1,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«员工»"
+      },
+      "tabs": [
+       {
+        "k": "button«配方»",
+        "on": false,
+        "r": {
+         "x": 14.4,
+         "y": 122.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 76,
+         "b": 166.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button.on«员工»",
+        "on": true,
+        "r": {
+         "x": 78.5,
+         "y": 122.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 140.1,
+         "b": 166.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 142.6,
+         "y": 122.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 204.2,
+         "b": 166.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 206.7,
+         "y": 122.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 268.2,
+         "b": 166.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 270.7,
+         "y": 122.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 332.3,
+         "b": 166.1
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 334.8,
+         "y": 122.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 396.4,
+         "b": 166.1
+        },
+        "w": 14.5,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 398.9,
+         "y": 122.1,
+         "w": 61.6,
+         "h": 44,
+         "r": 460.5,
+         "b": 166.1
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 13
+    }
+   },
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 181.7,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 25.6,
+     "w": 73.8,
+     "h": 23.8,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0,
+      "right": 360,
+      "bottom": 740,
+      "w": 360,
+      "h": 740
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 181.7,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0,
+      "right": 360,
+      "bottom": 740,
+      "w": 360,
+      "h": 740
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0,
+      "right": 360,
+      "bottom": 740,
+      "w": 360,
+      "h": 740
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 25.6,
+       "w": 73.8,
+       "h": 23.8
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0,
+      "right": 360,
+      "bottom": 740,
+      "w": 360,
+      "h": 740
+     },
+     "inputs": []
+    }
+   }
+  },
+  "ipad-mini": {
+   "viewport": [
+    768,
+    1024
+   ],
+   "mb66": {
+    "recipe": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 11,
+      "bad": [],
+      "skipped": 54,
+      "clipped": 47,
+      "disabled": 7
+     },
+     "head": {
+      "mtitle": {
+       "x": 48.8,
+       "y": 129.9,
+       "w": 165.4,
+       "h": 36,
+       "r": 214.1,
+       "b": 165.9,
+       "fs": "17.9995px"
+      },
+      "strip": {
+       "x": 220.1,
+       "y": 124,
+       "w": 452.2,
+       "h": 47.7,
+       "r": 672.3,
+       "b": 171.7,
+       "sw": 603,
+       "cw": 603,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«配方»",
+       "r": {
+        "x": 221.6,
+        "y": 125.5,
+        "w": 61.6,
+        "h": 44,
+        "r": 283.2,
+        "b": 169.5
+       },
+       "vis": {
+        "x": 221.6,
+        "y": 125.5,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«配方»"
+      },
+      "tabs": [
+       {
+        "k": "button.on«配方»",
+        "on": true,
+        "r": {
+         "x": 221.6,
+         "y": 125.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 283.2,
+         "b": 169.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«员工»",
+        "on": false,
+        "r": {
+         "x": 286.2,
+         "y": 125.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 347.8,
+         "b": 169.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 350.8,
+         "y": 125.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 412.4,
+         "b": 169.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 415.4,
+         "y": 125.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 477,
+         "b": 169.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 480,
+         "y": 125.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 541.6,
+         "b": 169.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 544.6,
+         "y": 125.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 606.2,
+         "b": 169.5
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 609.2,
+         "y": 125.5,
+         "w": 61.6,
+         "h": 44,
+         "r": 670.8,
+         "b": 169.5
+        },
+        "w": 61.6,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 23
+    },
+    "drag_soup": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 90,
+     "from": 272.6,
+     "to": 439.8,
+     "y": 427.6,
+     "why": ""
+    },
+    "drag_beat": {
+     "ok": true,
+     "sel": "[data-beat-input=\"blanch\"]",
+     "before": 75,
+     "after": 86,
+     "from": 472.5,
+     "to": 531.6,
+     "y": 428.0,
+     "why": ""
+    },
+    "staff": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 8,
+      "bad": [],
+      "skipped": 3,
+      "clipped": 0,
+      "disabled": 3
+     },
+     "head": {
+      "mtitle": {
+       "x": 48.8,
+       "y": 148.4,
+       "w": 165.4,
+       "h": 18,
+       "r": 214.1,
+       "b": 166.4,
+       "fs": "17.9995px"
+      },
+      "strip": {
+       "x": 220.1,
+       "y": 133.5,
+       "w": 452.2,
+       "h": 47.7,
+       "r": 672.3,
+       "b": 181.3,
+       "sw": 603,
+       "cw": 603,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«员工»",
+       "r": {
+        "x": 286.2,
+        "y": 135,
+        "w": 61.6,
+        "h": 44,
+        "r": 347.8,
+        "b": 179
+       },
+       "vis": {
+        "x": 286.2,
+        "y": 135,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«员工»"
+      },
+      "tabs": [
+       {
+        "k": "button«配方»",
+        "on": false,
+        "r": {
+         "x": 221.6,
+         "y": 135,
+         "w": 61.6,
+         "h": 44,
+         "r": 283.2,
+         "b": 179
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button.on«员工»",
+        "on": true,
+        "r": {
+         "x": 286.2,
+         "y": 135,
+         "w": 61.6,
+         "h": 44,
+         "r": 347.8,
+         "b": 179
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 350.8,
+         "y": 135,
+         "w": 61.6,
+         "h": 44,
+         "r": 412.4,
+         "b": 179
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 415.4,
+         "y": 135,
+         "w": 61.6,
+         "h": 44,
+         "r": 477,
+         "b": 179
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 480,
+         "y": 135,
+         "w": 61.6,
+         "h": 44,
+         "r": 541.6,
+         "b": 179
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 544.6,
+         "y": 135,
+         "w": 61.6,
+         "h": 44,
+         "r": 606.2,
+         "b": 179
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 609.2,
+         "y": 135,
+         "w": 61.6,
+         "h": 44,
+         "r": 670.8,
+         "b": 179
+        },
+        "w": 61.6,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 14
+    }
+   },
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 567,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 20,
+     "w": 88.5,
+     "h": 23.3,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 0,
+      "y": 112,
+      "right": 768,
+      "bottom": 688,
+      "w": 768,
+      "h": 576
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 567,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 0,
+      "y": 112,
+      "right": 768,
+      "bottom": 688,
+      "w": 768,
+      "h": 576
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 0,
+      "y": 112,
+      "right": 768,
+      "bottom": 688,
+      "w": 768,
+      "h": 576
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 20,
+       "w": 88.5,
+       "h": 23.3
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 0,
+      "y": 112,
+      "right": 768,
+      "bottom": 688,
+      "w": 768,
+      "h": 576
+     },
+     "inputs": []
+    }
+   }
+  },
+  "iphone-13-land": {
+   "viewport": [
+    844,
+    390
+   ],
+   "mb66": {
+    "recipe": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 11,
+      "bad": [],
+      "skipped": 54,
+      "clipped": 53,
+      "disabled": 1
+     },
+     "head": {
+      "mtitle": {
+       "x": 227,
+       "y": 19.8,
+       "w": 344.2,
+       "h": 18.3,
+       "r": 571.2,
+       "b": 38.1,
+       "fs": "30.9487px"
+      },
+      "strip": {
+       "x": 227,
+       "y": 54.5,
+       "w": 391.7,
+       "h": 46.2,
+       "r": 618.7,
+       "b": 100.6,
+       "sw": 1017,
+       "cw": 898,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«配方»",
+       "r": {
+        "x": 227.9,
+        "y": 55.3,
+        "w": 61.6,
+        "h": 44,
+        "r": 289.5,
+        "b": 99.3
+       },
+       "vis": {
+        "x": 227.9,
+        "y": 55.3,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«配方»"
+      },
+      "tabs": [
+       {
+        "k": "button.on«配方»",
+        "on": true,
+        "r": {
+         "x": 227.9,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 289.5,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«员工»",
+        "on": false,
+        "r": {
+         "x": 291.2,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 352.8,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 354.6,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 416.2,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 417.9,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 479.5,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 481.3,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 542.9,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 544.6,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 606.2,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 608,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 669.6,
+         "b": 99.3
+        },
+        "w": 10.8,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 17
+    },
+    "drag_soup": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 89,
+     "from": 357.7,
+     "to": 452.4,
+     "y": 217.1,
+     "why": ""
+    },
+    "drag_beat": {
+     "ok": true,
+     "sel": "[data-beat-input=\"blanch\"]",
+     "before": 75,
+     "after": 85,
+     "from": 455.3,
+     "to": 486.6,
+     "y": 216.8,
+     "why": ""
+    },
+    "staff": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 8,
+      "bad": [],
+      "skipped": 3,
+      "clipped": 2,
+      "disabled": 1
+     },
+     "head": {
+      "mtitle": {
+       "x": 227,
+       "y": 19.8,
+       "w": 344.2,
+       "h": 18.3,
+       "r": 571.2,
+       "b": 38.1,
+       "fs": "30.9487px"
+      },
+      "strip": {
+       "x": 227,
+       "y": 54.5,
+       "w": 391.7,
+       "h": 46.2,
+       "r": 618.7,
+       "b": 100.6,
+       "sw": 1017,
+       "cw": 898,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«员工»",
+       "r": {
+        "x": 291.2,
+        "y": 55.3,
+        "w": 61.6,
+        "h": 44,
+        "r": 352.8,
+        "b": 99.3
+       },
+       "vis": {
+        "x": 291.2,
+        "y": 55.3,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«员工»"
+      },
+      "tabs": [
+       {
+        "k": "button«配方»",
+        "on": false,
+        "r": {
+         "x": 227.9,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 289.5,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button.on«员工»",
+        "on": true,
+        "r": {
+         "x": 291.2,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 352.8,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 354.6,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 416.2,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 417.9,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 479.5,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 481.3,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 542.9,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 544.6,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 606.2,
+         "b": 99.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 608,
+         "y": 55.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 669.6,
+         "b": 99.3
+        },
+        "w": 10.8,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 12
+    }
+   },
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 591,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 34.39,
+     "w": 51.5,
+     "h": 20.9,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 198.7,
+      "y": -0.0,
+      "right": 645.3,
+      "bottom": 335,
+      "w": 446.7,
+      "h": 335
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 591,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 198.7,
+      "y": -0.0,
+      "right": 645.3,
+      "bottom": 335,
+      "w": 446.7,
+      "h": 335
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 198.7,
+      "y": -0.0,
+      "right": 645.3,
+      "bottom": 335,
+      "w": 446.7,
+      "h": 335
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 34.39,
+       "w": 51.5,
+       "h": 20.9
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 198.7,
+      "y": -0.0,
+      "right": 645.3,
+      "bottom": 335,
+      "w": 446.7,
+      "h": 335
+     },
+     "inputs": []
+    }
+   }
+  },
+  "galaxy-s8-land": {
+   "viewport": [
+    740,
+    360
+   ],
+   "mb66": {
+    "recipe": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 9,
+      "bad": [],
+      "skipped": 56,
+      "clipped": 55,
+      "disabled": 1
+     },
+     "head": {
+      "mtitle": {
+       "x": 192.5,
+       "y": 19.4,
+       "w": 309.4,
+       "h": 17.9,
+       "r": 501.9,
+       "b": 37.3,
+       "fs": "33.993px"
+      },
+      "strip": {
+       "x": 192.5,
+       "y": 53.5,
+       "w": 356.6,
+       "h": 46,
+       "r": 549.1,
+       "b": 99.5,
+       "sw": 1114,
+       "cw": 898,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«配方»",
+       "r": {
+        "x": 193.3,
+        "y": 54.3,
+        "w": 61.6,
+        "h": 44,
+        "r": 254.9,
+        "b": 98.3
+       },
+       "vis": {
+        "x": 193.3,
+        "y": 54.3,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«配方»"
+      },
+      "tabs": [
+       {
+        "k": "button.on«配方»",
+        "on": true,
+        "r": {
+         "x": 193.3,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 254.9,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«员工»",
+        "on": false,
+        "r": {
+         "x": 256.5,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 318.1,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 319.7,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 381.2,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 382.8,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 444.4,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 446,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 507.6,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 509.2,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 570.8,
+         "b": 98.3
+        },
+        "w": 39.9,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 572.4,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 634,
+         "b": 98.3
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 15
+    },
+    "drag_soup": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 89,
+     "from": 311.6,
+     "to": 397.3,
+     "y": 201.7,
+     "why": ""
+    },
+    "drag_beat": {
+     "ok": true,
+     "sel": "[data-beat-input=\"blanch\"]",
+     "before": 75,
+     "after": 85,
+     "from": 396.4,
+     "to": 424.3,
+     "y": 201.2,
+     "why": ""
+    },
+    "staff": {
+     "overlaps": [],
+     "overlaps_raw": [],
+     "hit": {
+      "checked": 7,
+      "bad": [],
+      "skipped": 4,
+      "clipped": 3,
+      "disabled": 1
+     },
+     "head": {
+      "mtitle": {
+       "x": 192.5,
+       "y": 19.4,
+       "w": 309.4,
+       "h": 17.9,
+       "r": 501.9,
+       "b": 37.3,
+       "fs": "33.993px"
+      },
+      "strip": {
+       "x": 192.5,
+       "y": 53.5,
+       "w": 356.6,
+       "h": 46,
+       "r": 549.1,
+       "b": 99.5,
+       "sw": 1114,
+       "cw": 898,
+       "sl": 0
+      },
+      "active": {
+       "k": "button.on«员工»",
+       "r": {
+        "x": 256.5,
+        "y": 54.3,
+        "w": 61.6,
+        "h": 44,
+        "r": 318.1,
+        "b": 98.3
+       },
+       "vis": {
+        "x": 256.5,
+        "y": 54.3,
+        "w": 61.6,
+        "h": 44
+       },
+       "inView": true,
+       "full": true,
+       "hitSelf": true,
+       "got": "button.on«员工»"
+      },
+      "tabs": [
+       {
+        "k": "button«配方»",
+        "on": false,
+        "r": {
+         "x": 193.3,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 254.9,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button.on«员工»",
+        "on": true,
+        "r": {
+         "x": 256.5,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 318.1,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«店铺»",
+        "on": false,
+        "r": {
+         "x": 319.7,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 381.2,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«手艺»",
+        "on": false,
+        "r": {
+         "x": 382.8,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 444.4,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«比赛»",
+        "on": false,
+        "r": {
+         "x": 446,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 507.6,
+         "b": 98.3
+        },
+        "w": 61.6,
+        "h": 44
+       },
+       {
+        "k": "button«图鉴»",
+        "on": false,
+        "r": {
+         "x": 509.2,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 570.8,
+         "b": 98.3
+        },
+        "w": 39.9,
+        "h": 44
+       },
+       {
+        "k": "button«账本»",
+        "on": false,
+        "r": {
+         "x": 572.4,
+         "y": 54.3,
+         "w": 61.6,
+         "h": 44,
+         "r": 634,
+         "b": 98.3
+        },
+        "w": 0,
+        "h": 44
+       }
+      ]
+     },
+     "boxes": 11
+    }
+   },
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 539,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 37.77,
+     "w": 46.9,
+     "h": 19.9,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 166.7,
+      "y": 0,
+      "right": 573.3,
+      "bottom": 305,
+      "w": 406.6,
+      "h": 305
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 539,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 166.7,
+      "y": 0,
+      "right": 573.3,
+      "bottom": 305,
+      "w": 406.6,
+      "h": 305
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 166.7,
+      "y": 0,
+      "right": 573.3,
+      "bottom": 305,
+      "w": 406.6,
+      "h": 305
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 37.77,
+       "w": 46.9,
+       "h": 19.9
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 166.7,
+      "y": 0,
+      "right": 573.3,
+      "bottom": 305,
+      "w": 406.6,
+      "h": 305
+     },
+     "inputs": []
+    }
+   }
+  }
+ },
+ "pageErrors": []
+}

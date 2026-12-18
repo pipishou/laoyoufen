@@ -1,0 +1,42 @@
+[
+ {
+  "name": "m66_overlap:iphone-13-safari:recipe",
+  "ok": true,
+  "detail": "可见盒 24 枚 · 重叠 0 条"
+ },
+ {
+  "name": "m66_hit:iphone-13-safari:recipe",
+  "ok": true,
+  "detail": "控件 11 枚 · 不达标 0 · 跳过 54（屏外/裁剪 47 · 禁用 7）"
+ },
+ {
+  "name": "m66_tab:iphone-13-safari:recipe",
+  "ok": true,
+  "detail": "活动页签 button.on«配方» rect ×61.6×44 @(15.6,61.8) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538"
+ },
+ {
+  "name": "m66_drag_soup:iphone-13-safari",
+  "ok": true,
+  "detail": "soup:0 40 → 89（须变） "
+ },
+ {
+  "name": "m66_drag_beat:iphone-13-safari",
+  "ok": true,
+  "detail": "beat blanch 75 → 86（须变） "
+ },
+ {
+  "name": "m66_overlap:iphone-13-safari:staff",
+  "ok": true,
+  "detail": "可见盒 13 枚 · 重叠 0 条"
+ },
+ {
+  "name": "m66_hit:iphone-13-safari:staff",
+  "ok": true,
+  "detail": "控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）"
+ },
+ {
+  "name": "m66_tab:iphone-13-safari:staff",
+  "ok": true,
+  "detail": "活动页签 button.on«员工» rect ×61.6×44 @(79.9,169.5) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538"
+ }
+]

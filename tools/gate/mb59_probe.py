@@ -40,7 +40,7 @@
     python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4251/ --mutate compact
     python -X utf8 tools/gate/mb59_probe.py --url http://localhost:4251/ --mutate notelink
 
-证据落 game/data/evidence/mb59-2026-12-17/。
+证据默认落 game/data/evidence/mb59-2026-12-18/；--evid <目录名|路径>（或 MB59_EVID）可换本批目录，不覆盖旧批。
 """
 import argparse
 import json
@@ -56,8 +56,17 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 GAME = ROOT / "game"
-EVID = GAME / "data" / "evidence" / "mb59-2026-12-17"
-EVID.mkdir(parents=True, exist_ok=True)
+DEFAULT_EVID = GAME / "data" / "evidence" / "mb59-2026-12-18"
+EVID = DEFAULT_EVID
+
+
+def _evid_dir(value: str) -> Path:
+    p = Path(value)
+    if p.is_absolute():
+        return p
+    if len(p.parts) == 1:
+        return GAME / "data" / "evidence" / p
+    return ROOT / p
 FIXTURE = GAME / "tools" / "fixtures" / "extreme-topbar.json"
 sys.path.insert(0, str(HERE))
 
@@ -635,14 +644,18 @@ def mutate(b, which):
 
 
 def main():
-    global URL
+    global URL, EVID
     probe_watchdog.arm("mb59")
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=URL)
     ap.add_argument("--mutate", choices=["compact", "notelink", "regs", "ascast", "fixture"], default=None)
+    ap.add_argument("--evid", default=os.environ.get("MB59_EVID", ""),
+                    help="证据目录（默认 game/data/evidence/mb59-2026-12-18；可传目录名或路径）")
     args = ap.parse_args()
     URL = args.url
-    print("URL", URL, "mutate=%s" % args.mutate, flush=True)
+    EVID = _evid_dir(args.evid.strip()) if args.evid.strip() else DEFAULT_EVID
+    EVID.mkdir(parents=True, exist_ok=True)
+    print("URL", URL, "mutate=%s" % args.mutate, "evid=%s" % EVID, flush=True)
     is_dev = dev_guard.serves_source(URL, "data-day-note-shop", "/src/ui/hud.ts", 60000)
     print("serves_source(dev)=%s" % is_dev, flush=True)
 
