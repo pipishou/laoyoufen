@@ -1,0 +1,14 @@
+[watchdog] mb72 上表 420s：超时打栈并 exit 97
+PASS a_normal_16宽不溢出不压字  · 3/3 ok; 红: []
+FAIL a_p1288_901_1023宽三档打烊单脚全ok  · 红: ['960x800/long', '960x800/biglong']
+PASS a_p1288_960_912面板头一行且末页签可点  · 960/912: [True]
+FAIL b_p1289_430_900大额现金1234567不溢出  · 红: ["430x932/big: {'cash': True, 'slots': True, 'quiet': True, 'next': False}", "430x932/biglong: {'cash': False, 'slots': False, 'quiet': False, 'next': False}", "900x900/biglong: {'cash': False, 'slots': False, 'quiet': False, 'next': False}"]
+FAIL b_p1289_430_900超长门路不溢出  · 红: ["430x932/long: {'cash': False, 'slots': False, 'quiet': False, 'next': False}", "430x932/biglong: {'cash': False, 'slots': False, 'quiet': False, 'next': False}", "900x900/long: {'cash': False, 'slots': False, 'quiet': False, 'next': False}", "900x900/biglong: {'cash': False, 'slots': False, 'quiet': False, 'next': False}"]
+FAIL b_p1289_901_1023大额与长门路不溢出  · 红: ['960x800/long', '960x800/biglong']
+PASS b_p1289_375_390大额与长门路不溢出  · 红: []
+PASS c_p1291_430_900现金标签可见  · 红: []; 读数: {430: ('static', 36.1), 900: ('static', 35.4)}
+PASS c_p1291_375_390现金标签仍视觉隐藏  · 红: []
+PASS c_p1291_430_900按钮不被首列挤坏  · quiet/next 均 ≥44×44 且 inside
+PASS e_p1294_430_932可读提示在右端淡出区不压字  · content='"»" / "右边还有页签：往右滑看全"' pe=none hintBox={'x': 399.8, 'y': 91.6, 'w': 20, 'h': 20, 'r': 419.8, 'b': 111.6} centroids_in=[]
+
+SUM 7/11 pass · mutate=dayfoot · 23.7s → D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\game\data\evidence\mb72-2026-12-18\mb72_probe_mutate-dayfoot.json

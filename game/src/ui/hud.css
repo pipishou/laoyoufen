@@ -918,6 +918,44 @@ button.pill:active:not([disabled]) {
   mask-image: linear-gradient(to right, rgba(0,0,0,1) 0, rgba(0,0,0,1) calc(100% - 22px), rgba(0,0,0,0) 100%);
 }
 
+/* 批 MB72′（解 P1294）：`data-more-right` 原来只有渐隐 mask，读屏/键盘不知道「还能右滑看全」。
+   panels.ts 不在本批白名单，所以提示用 CSS 生成内容挂在 `.modalhd` 上：
+   · 可见文字是右端淡出区里的一枚 `»`（pointer-events: none，不挡任何页签的点击）；
+   · 读屏拿 slash 后的替代文本（Chromium/WebKit 会把它念成「右边还有页签：往右滑看全」）；
+   · 只在 data-more-right 存在（确实溢出）时出现，不溢出/无溢出时零痕迹（1440 桌面不受影响）。
+   位置取 `.modalhd` 右下角 —— 两行头时页签条占满第二行，右下角就是条的右端淡出区；
+   单行头（≥768 且大字号放大到溢出）时留出 × 按钮的 52px（44 地板 + 8 gap）。 */
+.modalhd:has(.mtabs[data-more-right]) {
+  position: relative;
+}
+
+.modalhd:has(.mtabs[data-more-right])::after {
+  content: "»" / "右边还有页签：往右滑看全";
+  position: absolute;
+  right: 48px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  line-height: 18px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mustard);
+  background: rgba(36, 28, 20, 0.72);
+  border: 1px solid var(--mustard);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 窄屏 / 矮横屏是两行头：页签条独占第二行，右端淡出区就是 .modalhd 的右下角 */
+@media (max-width: 767px), (max-height: 420px) {
+  .modalhd:has(.mtabs[data-more-right])::after {
+    right: 2px;
+    bottom: 2px;
+  }
+}
+
 .mtabs button {
   font-family: inherit;
   font-size: var(--t-0);
@@ -2365,6 +2403,48 @@ html:has(.eventmodal:not([hidden])) .guiderestore {
   }
   .daybody {
     min-height: calc(56px / var(--stage-scale, 1));
+  }
+}
+
+/*
+ * 批 MB72′（解 P1289 / P1291）：两行网格的首列原来是 `max-content`（现金 + 门路两行的
+ * 最大内容宽）。现金位数多一位、或门路名拉长，首列就变宽，把自动列挤窄、把按钮挤出脚框
+ * （mb72_probe 改前读数：现金 1234567 在 430/480/540/600/667/768/820/900 八档溢出，
+ * 长门路在 430–900 溢出，960×800 / 912×1368 溢出 221/245 px）。
+ * 改法：首列吃 `minmax(0, 1fr)` 的弹性宽（原来是 max-content + 空 1fr 第二列；现在把
+ * 第二列收成 0，弹性全给首列），文字到边会换行而不是撑破脚框；`dcash b`（金额本身）
+ * 仍 nowrap 不折断。短文案（默认 30551 / 门路 1/2 位）行为逐像素不变：首列内容左对齐、
+ * 按钮右对齐，位置与改前相同。
+ * 另外 >900 的桌面单行 flex 档（960×800、912×1368 等 901–1023 宽）也给 `.dslots`
+ * 可换行（flex 可缩到 0、overflow-wrap:anywhere），金额仍 nowrap。
+ */
+@media (max-width: 420px), (max-width: 900px) and (min-height: 401px), (min-width: 667px) and (max-width: 900px) and (max-height: 400px) {
+  .dayfoot {
+    grid-template-columns: minmax(0, 1fr) 0 auto auto;
+  }
+  .dayfoot .dcash,
+  .dayfoot .dslots {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .dayfoot .dcash {
+    white-space: normal;
+  }
+  .dayfoot .dcash b {
+    white-space: nowrap;
+  }
+  .dayfoot .dslots {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 901px) {
+  .dayfoot .dslots {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
