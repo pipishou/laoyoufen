@@ -1,0 +1,1 @@
+FAIL mutate_scrollinto · 消融红样成立（红，符合预期） · 740×360 点 beat-open 后 hd.y 4.4→-97.3 · hud.y 0→-101.6 · box.y 3.2→-98.5 · body.st 0→0 · doc.st 0→0

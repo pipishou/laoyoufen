@@ -73,11 +73,16 @@ describe("P1205 · 带锚点打开店铺页（只滚 scrollTop，不用 scrollIn
     expect(PANELS_TS).toContain("scroller.scrollTop = anchorScrollTop(");
     // 真正在滚的是 .modalbody
     expect(PANELS_TS).toContain('wrap.querySelector<HTMLElement>(".modalbody")');
-    // 剥掉注释后，全文只剩老的那一处 fold.scrollIntoView（data-beat-open），新代码一处都没有
+    // MB70′ P1278：data-beat-open 也不再 scrollIntoView（那会把 #hud/#stage/body 一起滚走），
+    // 改成只设 .modalbody 的 scrollTop + focus({preventScroll:true})。剥掉注释后全文 0 处。
     const code = stripComments(PANELS_TS);
     const hits = code.match(/\.scrollIntoView\(/g) ?? [];
-    expect(hits.length).toBe(1);
-    expect(code).toContain("fold.scrollIntoView({ block: \"start\" })");
+    expect(hits.length).toBe(0);
+    expect(code).toContain("first.focus({ preventScroll: true })");
+    expect(code).toContain("scroller.scrollTop = anchorScrollTop(");
+    const beatAt = code.indexOf('if (t.closest("[data-beat-open]"))');
+    expect(beatAt).toBeGreaterThan(0);
+    expect(code.slice(beatAt, beatAt + 1200)).toContain("anchorScrollTop(");
     expect(PANELS_TS).toContain('`[data-anchor="${name}"]`');
   });
 

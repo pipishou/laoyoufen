@@ -11,8 +11,8 @@
   d_tab_switch_resets_top
       手动切到别的页签再切回店铺 → `.modalbody` scrollTop == 0（原行为）。
   e_no_scroll_into_view
-      源码断言：剥掉注释后的 panels.ts 里只剩老的那一处 `fold.scrollIntoView`（data-beat-open），
-      新代码一处都没有（锚点只改 scrollTop）。
+  源码断言：剥掉注释后的 panels.ts 里 `.scrollIntoView(` 0 处（P1205 锚点只改 scrollTop；
+  最后那处 `fold.scrollIntoView` 已在 MB70′ P1278 改成只设 `.modalbody` 的 scrollTop）。
   f_tight_entry_visible
       极端数据 1440×900：有一枚 checkVisibility() 的元素含「常客 15」和「喜好 72/72」，
       且 elementFromPoint（它的中心）命中它自己或它的后代。
@@ -258,17 +258,17 @@ def run_goto(b):
 
 
 def source_check_no_scroll_into_view():
-    """e：剥注释后 panels.ts 里只剩老的那一处 fold.scrollIntoView（data-beat-open）。"""
+    """e：剥注释后 panels.ts 里 0 处 scrollIntoView（MB70′ P1278 把最后那处 data-beat-open 也拿掉了）。"""
     src = PANELS_TS.read_text(encoding="utf-8")
     code = re.sub(r"/\*[\s\S]*?\*/", "", src)
     code = re.sub(r"(^|[^:])//[^\n]*", r"\1", code, flags=re.M)
     hits = re.findall(r"\.scrollIntoView\(", code)
     has_old = 'fold.scrollIntoView({ block: "start" })' in code
-    ok = len(hits) == 1 and has_old
+    ok = len(hits) == 0 and not has_old
     check(
         "e_no_scroll_into_view",
         ok,
-        "剥注释后 .scrollIntoView( 出现 %d 处；老 fold.scrollIntoView 在=%s" % (len(hits), has_old),
+        "剥注释后 .scrollIntoView( 出现 %d 处（判据 0）；老 fold.scrollIntoView 在=%s（判据 False）" % (len(hits), has_old),
     )
 
 

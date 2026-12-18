@@ -363,10 +363,27 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       if (fold) {
         fold.open = true;
         if (lastState) renderBeatBlock(lastState);
-        fold.scrollIntoView({ block: "start" });
-        // 收起-展开这一步不触发 render，滑块焦点留在入口键上没必要 —— 交给 details 自己
+        // 批 MB70′（解 P1278）：原来这里用 fold.scrollIntoView({ block: "start" }) + first?.focus()。
+        // 740×360 实测点开后 hd y 4→−97、#hud y 0→−102；844×390 上 body.scrollTop 0→150、
+        // #stage y 0→−150 —— 这两个调用会把**所有**祖先滚动容器一起滚（面板头被顶出视口）。
+        // 照 applyPendingAnchor 的手法：只给 .modalbody 的 scrollTop 一个目标值（scale 换算）。
+        const scroller = fold.closest<HTMLElement>(".modalbody") ?? wrap.querySelector<HTMLElement>(".modalbody");
+        if (scroller) {
+          const sr = scroller.getBoundingClientRect();
+          const scale = scroller.clientWidth > 0 ? sr.width / scroller.clientWidth : 1;
+          const max = scroller.scrollHeight - scroller.clientHeight;
+          scroller.scrollTop = anchorScrollTop(
+            sr.top,
+            fold.getBoundingClientRect().top,
+            scroller.scrollTop,
+            max,
+            scale,
+          );
+        }
+        // 收起-展开这一步不触发 render，滑块焦点留在入口键上没必要 —— 交给 details 自己；
+        // focus 必须 preventScroll，否则浏览器又会为了露出焦点把外层容器滚走。
         const first = fold.querySelector<HTMLElement>("[data-beat-step]");
-        first?.focus();
+        if (first && typeof first.focus === "function") first.focus({ preventScroll: true });
       }
       return;
     }
