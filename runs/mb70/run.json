@@ -1,0 +1,271 @@
+{
+ "id": "RUN-20261218-MB70",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB70′（横屏两处真红 P1281/P1278）",
+  "profile": "P1",
+  "build": "main@5de1820a（merge MB70′）+ build id f43e9a94f4",
+  "scope": "game/src/ui/hud.responsive.css @media(max-height:420px) modalhd 两行头 + panels.ts data-beat-open 只滚 .modalbody"
+ },
+ "started_at": "2026-12-18T16:00:00+08:00",
+ "fact_sources": [
+  "缺陷回归：docs/ACCEPTANCE.md 五·一百·四 / 五·一百·五 与本批任务书",
+  "副窗回执（分支读数 + 探针 + 消融红样）",
+  "主窗亲跑（合并后 main：探针、帧差、全量 vitest、build、部署）"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1298 / P1299",
+   "reason": "本批新记（mobile_probe 默认 URL 漂移、横屏两行头下 .modalbody 可视高偏小）"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 8,
+  "pass": 8,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 6,
+  "S2": 2,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "8 条 IT 全 pass；S0/S1 无未收敛；P1281 补 max-height:420 两行头、P1278 三拍展开改为只滚 .modalbody 不再滚祖先：844×390 标题 344.2×18.3、重叠 0；mobile_probe 117/117；消融红样成立；旧探针不退；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "修前：mobile_probe 113/117（4 红）复现",
+   "method": "mobile_probe（MB66 合并后 main d6387393 状态下）",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "4 红在",
+   "actual": "113/117：iphone-13-land overlap 图鉴×mclose 44.0×43.8、title 14.4×192.4；galaxy-s8-land hit/tab 红；drag 全过",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "修前探针 JSON",
+     "ref": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json",
+     "replay": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json"
+    },
+    {
+     "level": "E2",
+     "kind": "日志",
+     "ref": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.log",
+     "replay": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.log"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "844×390 标题不竖排、不压页签、活动页签在条内",
+   "method": "mb70_probe p1281_*",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "全绿",
+   "actual": ".mtitle 14.4×192.4 → 344.2×18.3 nowrap；重叠 44.0×43.8 → 0；标题底 199.4 → 38.1；条顶 80.1 → 54.5；配方 @(227.9,55.3) hit=self",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb70-2026-12-18/mb70-probe.json",
+     "replay": "game/data/evidence/mb70-2026-12-18/mb70-probe.json"
+    },
+    {
+     "level": "E2",
+     "kind": "主窗复跑",
+     "ref": "runs/mb70/evidence/it-probe.txt",
+     "replay": "runs/mb70/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "修后 mobile_probe 117/117（8 档）",
+   "method": "mobile_probe",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "117/117",
+   "actual": "主窗亲跑 117/117 PASS（8 档 5 竖 3 横）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "主窗运行日志",
+     "ref": "runs/mb66/evidence/mobile-probe-main.txt",
+     "replay": "runs/mb66/evidence/mobile-probe-main.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "740×360 / 844×390 点三拍：hd.y≥0、#hud/#stage 不动、块可见",
+   "method": "mb70_probe p1278_*",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "通过",
+   "actual": "844×390：hd 4.8→4.8（不再 −196.9）、hud/stage/body 全 0 变化、fold y −181.3→106.2；740×360：hd 4.4→4.4、fold −140.9→104.7；切员工命中 8 枚",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb70-2026-12-18/mb70-probe.json",
+     "replay": "game/data/evidence/mb70-2026-12-18/mb70-probe.json"
+    },
+    {
+     "level": "E2",
+     "kind": "主窗复跑",
+     "ref": "runs/mb70/evidence/it-probe.txt",
+     "replay": "runs/mb70/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "panels.ts 剥注释后 scrollIntoView 0 处",
+   "method": "mb70.test / mb70_probe s_scrollintoview_zero",
+   "channels": [
+    "C9"
+   ],
+   "expected": "0",
+   "actual": "0 处（原最后一条 fold.scrollIntoView 换成 anchorScrollTop 只设 .modalbody.scrollTop + focus preventScroll）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb70-2026-12-18/mb70-probe.json",
+     "replay": "game/data/evidence/mb70-2026-12-18/mb70-probe.json"
+    },
+    {
+     "level": "E2",
+     "kind": "单测",
+     "ref": "game/tools/mb70.test.ts",
+     "replay": "game/tools/mb70.test.ts"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "消融：断点回退 / scrollIntoView 回退 必红",
+   "method": "mb70_probe --mutate",
+   "channels": [
+    "C2",
+    "C9"
+   ],
+   "expected": "红样",
+   "actual": "breakpoint 红回 14.4×192.4 + 重叠 1；scrollinto 红回 hd 4.4→−97.3",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "红样",
+     "ref": "game/data/evidence/mb70-2026-12-18/mutate-red-breakpoint.txt",
+     "replay": "game/data/evidence/mb70-2026-12-18/mutate-red-breakpoint.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "红样",
+     "ref": "game/data/evidence/mb70-2026-12-18/mutate-red-scrollinto.txt",
+     "replay": "game/data/evidence/mb70-2026-12-18/mutate-red-scrollinto.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "回归：mb65 35/35 · mb69 29/29 · mb52/54/55/62/27b · framediff · iphone_flow · h5",
+   "method": "原样跑",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "全绿",
+   "actual": "主窗复跑：mb55 11/11、mb69 29/29、mb65 35/35、mb52 18/18、mb54 21/21、mb53 18/18、mb62 18/18、mb27b 19/19、mb40 11/11；framediff 30/30",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "回归日志",
+     "ref": "runs/mb70/evidence/regression.txt",
+     "replay": "runs/mb70/evidence/regression.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "帧差日志",
+     "ref": "runs/mb70/evidence/framediff.txt",
+     "replay": "runs/mb70/evidence/framediff.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "tsc · vitest · build · 四种子不变",
+   "method": "主窗亲跑",
+   "channels": [
+    "C1",
+    "C4"
+   ],
+   "expected": "过",
+   "actual": "tsc 0；vitest 235/2304 全过；build f43e9a94f4 ×2；四种子逐位不变",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb70/evidence/gates.txt",
+     "replay": "runs/mb70/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 日志",
+     "ref": "runs/mb70/evidence/vitest.txt",
+     "replay": "runs/mb70/evidence/vitest.txt"
+    }
+   ]
+  }
+ ]
+}

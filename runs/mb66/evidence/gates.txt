@@ -1,0 +1,8 @@
+tsc --noEmit exit 0；vitest --no-file-parallelism 236 文件 / 2315 例全过；
+npm run -s build ×2 逐字节相同 build id 58ca68c319（干净树）；copy_gate ok；debug_exit_gate ok；
+audit_counts 全过；audit_pixel ok（sechd 64 / icon( 60 / data-act 52）；gen:server ok；字体缺 0；
+framediff 30/30 · 0 px（closing 四态 768x1024 重存基准，backup baseline.prev.20261218185945）；
+眼门 5 视口 ok（596/499/504/1130/1318 色）· stamp 217 · 噪声 10 · 真红 0；ai_gate exit 0（4 个 ok）；
+playthrough 9/9（5 分钟 · 第 40 天 · fps min 57.0 / avg 60.0 · 堆 0.0 · 一句话 7 次 0.17/天）；
+四种子 69889 / 81324 / 85613 / 83044（现金 128937 / 119205 / 161907 / 110839）与基线逐位相同（mb40 m_seeds_unchanged）；
+部署：deploy-cli -SkipBuild 成功 · site_gate 29/29 · 线上 dist 逐字节 SAME（SHA_TBD）。

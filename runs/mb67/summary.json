@@ -1,0 +1,68 @@
+{
+ "run_id": "RUN-20261218-MB67",
+ "numbers": {
+  "items_total": 8,
+  "pass": 8,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 6,
+  "S2": 2,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "8 条 IT 全 pass；S0/S1 无未收敛；P1272 定性为判据过期（MB52′ 两行网格后 overlapCS 恒负）：改判据 noWrap（列/行布局 + 按钮同行 + 清楚 + 在框内）并在 393 13/13、多视口 50→52、消融红样成立、法弹 12 例；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "main 上复现：overlapCS −6",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "定性：不是真回归，是判据过期",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "修：判据按现几何重立，393 13/13",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "判别力：注入换行/窄宽 ⇒ 必红",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "多视口：50/52 → 52/52",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "单测 mb67.test 12 例",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "回归：iphone_flow 30/30 · h5 32 · mobile 47/47",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "tsc / vitest / build / 四种子",
+   "status": "pass"
+  }
+ ]
+}

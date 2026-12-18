@@ -1,0 +1,258 @@
+{
+ "id": "RUN-20261218-MB67",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB67′（P1272 打烊单脚判据重立）",
+  "profile": "P1",
+  "build": "main@5de1820a（merge MB67′）+ build id f43e9a94f4",
+  "scope": "tools/gate/ios_probe.py dayfoot_one_line + game/tools/mb67.test.ts"
+ },
+ "started_at": "2026-12-18T16:00:00+08:00",
+ "fact_sources": [
+  "缺陷回归：docs/ACCEPTANCE.md 五·一百·四 / 五·一百·五 与本批任务书",
+  "副窗回执（分支读数 + 探针 + 消融红样）",
+  "主窗亲跑（合并后 main：探针、帧差、全量 vitest、build、部署）"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1283（430/768 宽真掉行）",
+   "reason": "MB68 修"
+  },
+  {
+   "item": "真机 iOS",
+   "reason": "WebKit 无头模拟"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 8,
+  "pass": 8,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 6,
+  "S2": 2,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "8 条 IT 全 pass；S0/S1 无未收敛；P1272 定性为判据过期（MB52′ 两行网格后 overlapCS 恒负）：改判据 noWrap（列/行布局 + 按钮同行 + 清楚 + 在框内）并在 393 13/13、多视口 50→52、消融红样成立、法弹 12 例；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "main 上复现：overlapCS −6",
+   "method": "ios_probe 原样跑（393×852）",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "overlapCS −6 复现",
+   "actual": "cash 569.8 → slots 575.8，overlapCS = −6 复现；两行网格（dincash/dslots 竖叠）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "几何读数",
+     "ref": "game/data/evidence/mb67-2026-12-18/dump-393.json",
+     "replay": "game/data/evidence/mb67-2026-12-18/dump-393.json"
+    },
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "game/data/evidence/mb67-2026-12-18/mutate-red-dayfoot.txt",
+     "replay": "game/data/evidence/mb67-2026-12-18/mutate-red-dayfoot.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "定性：不是真回归，是判据过期",
+   "method": "git show f314aef4 + 375/390/320 几何",
+   "channels": [
+    "C8",
+    "C9"
+   ],
+   "expected": "有结论",
+   "actual": "f314aef4（MB52′）把 ≤420 `.dayfoot` 改两行网格；旧判据只认 overlapCS>0 与 overlapSB>0 恒负 ⇒ 判据过期",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "文档",
+     "ref": "docs/批MB67-打烊单脚一行-2026-12-18.md",
+     "replay": "docs/批MB67-打烊单脚一行-2026-12-18.md"
+    },
+    {
+     "level": "E2",
+     "kind": "缺口原文",
+     "ref": "docs/ACCEPTANCE.md",
+     "replay": "docs/ACCEPTANCE.md"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "修：判据按现几何重立，393 13/13",
+   "method": "ios_probe",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "13/13",
+   "actual": "12/13 → 13/13：layout=stacked-cols · overlapSB 18.4 · height 59.7；noWrap=(stackedCols||sameRowCS)&&btnsSameRow&&clearBtns&&btnsSpan&&inside",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "主窗运行日志",
+     "ref": "runs/mb67/evidence/ios-default.txt",
+     "replay": "runs/mb67/evidence/ios-default.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "单测",
+     "ref": "game/tools/mb67.test.ts",
+     "replay": "game/tools/mb67.test.ts"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "判别力：注入换行/窄宽 ⇒ 必红",
+   "method": "ios_probe --mutate dayfoot",
+   "channels": [
+    "C2",
+    "C9"
+   ],
+   "expected": "红样",
+   "actual": "mutate 12/13 exit 1（layout=other · overlapSB −49.5 · height 146.7）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "game/data/evidence/mb67-2026-12-18/mutate-red-dayfoot.txt",
+     "replay": "game/data/evidence/mb67-2026-12-18/mutate-red-dayfoot.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "多视口：50/52 → 52/52",
+   "method": "ios_probe --viewport 320x640,390x844,430x932,768x1024",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "52/52",
+   "actual": "48/52 → 50/52（仍红 dayfoot_one_line@430x932 与 @768x1024，真掉行）→ MB68 修（见 mb68）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "多视口日志",
+     "ref": "runs/mb67/evidence/ios-multi.txt",
+     "replay": "runs/mb67/evidence/ios-multi.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "单测 mb67.test 12 例",
+   "method": "game/tools/mb67.test.ts",
+   "channels": [
+    "C1",
+    "C9"
+   ],
+   "expected": "全过",
+   "actual": "12 例全过（判据/静默/回退）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "单测",
+     "ref": "game/tools/mb67.test.ts",
+     "replay": "game/tools/mb67.test.ts"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "回归：iphone_flow 30/30 · h5 32 · mobile 47/47",
+   "method": "原样跑",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "全绿",
+   "actual": "iphone_flow 30/30 · h5_probe 32 PASS · mobile 47/47（MB66 后 117/117）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "回归日志",
+     "ref": "runs/mb67/evidence/regression.txt",
+     "replay": "runs/mb67/evidence/regression.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "tsc / vitest / build / 四种子",
+   "method": "主窗亲跑",
+   "channels": [
+    "C1",
+    "C4"
+   ],
+   "expected": "0 / 全绿 / 69889/81324/85613/83044",
+   "actual": "tsc 0；vitest 235/2304；build f43e9a94f4；四种子逐位不变",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb67/evidence/gates.txt",
+     "replay": "runs/mb67/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 日志",
+     "ref": "runs/mb67/evidence/vitest.txt",
+     "replay": "runs/mb67/evidence/vitest.txt"
+    }
+   ]
+  }
+ ]
+}

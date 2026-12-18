@@ -1,0 +1,68 @@
+{
+ "run_id": "RUN-20261218-MB69",
+ "numbers": {
+  "items_total": 8,
+  "pass": 8,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 4,
+  "S2": 4,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "8 条 IT 全 pass；S0/S1 无未收敛；P1273–P1277 全解：resize/旋转重算 centerTab、全局关 scroll-snap、title/aria 全文 + MutationObserver、溢出横滑 mask 提示、小屏正文不差（376.1/15 等）；五档消融红样齐；旧探针不退；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "P1273：改宽/转屏后活动页签仍在条内",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "P1274：768 溢出时点最后一枚不被吸回",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "P1275：标题 title/aria = 全文",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "P1276：溢出有横滑提示且不压字",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "P1277：小屏正文可见高度与首屏行数",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "消融：resize/snap/title/hint/body 各必红",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "回归：mb65 35/35 · mb52 18/18 · mb54 21/21 · mb55 11/11 · mb62 18/18 · mb27b 19/19 · framediff",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "tsc · vitest · build · 四种子不变",
+   "status": "pass"
+  }
+ ]
+}

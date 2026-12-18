@@ -1,0 +1,51 @@
+ 1/47 mb53        rc=0  35.1s :: PASS h_no_pageerror  · pageerror 0 条 [] | 18/18 PASS
+ 2/47 mb52        rc=0  28.5s :: PASS h_no_pageerror  · pageerror 0 条 [] | 18/18 PASS
+ 3/47 mb46        rc=0   7.2s :: OK  m2_i_guide_restore_exclusive_stateA · 展开态：guide.visible=True restore.visible=False（必须 true/false） | 11/11 true
+ 4/47 mb23b       rc=0  15.0s :: 12/12 true
+ 5/47 p1075       rc=0   8.6s :: OK  a3_dismiss_sets_hidden · guide.ts 收起分支同时设 `save.hidden=true` 与 `wrap.hidden=true`（属性是这套显隐的唯一开关） | 15/15 true
+ 6/47 mb45        rc=0   8.7s :: PASS d_round_note_present         · 提示「合计按未取整累加，与逐行相加差 ¥2」· 合计 [22894]（应 ¥22894）· 逐行取整和 2896 | PASS g_no_pageerror               · pageerror 0 条 []
+ 7/47 mb42        rc=0  10.6s :: PASS c_binding_discriminative  · SKIP：服务的是构建产物（preview），判别力另在 dev 上验（http://localhost:4250/） | PASS m_seeds_unchanged  · 四种子 [69889, 81324, 85613, 83044] vs 基线 [69889, 81324, 85613, 83044]
+ 8/47 mb38        rc=0  14.8s :: PASS i_discriminative  · SKIP：http://localhost:4250/ 是构建产物 preview，不随源码改动变化；本项只在 dev 上有判别力 | 9 项 · 9 过 · 0 红
+ 9/47 mb40        rc=0  12.3s :: PASS i_so_far_live  · 六格 ['monthRevenue', 'pack', 'retail', 'contest', 'event', 'gift'] · 营收 0→137（state 137）· 零售 0→137 · 结语「月底打烊时才扣房租、分店成本与设备维护 —— 结余（未扣料钱）要等月结算出来才准」 | PASS j_no_pageerror  · pageerror 0 条
+10/47 mb39        rc=0  45.7s :: PASS e6_no_pageerror  · pageerror/console.error 0 条 [] | 28 项 · 28 过 · 0 红
+11/47 mb32        rc=0  14.9s :: PASS p_no_pageerror  · pageerror 0 条 | 28 项 · 28 过 · 0 红
+12/47 mb30        rc=1  37.8s :: PASS g_tests  · rc=0 ·    Duration  568ms (import 45%, tests 25%, worker 18%, transform 12%, environment 1%) /     Isolate  3 workers spawned · ~150ms startup each (spawn + environment, per file) /              at least ~301ms faster with isolate: false — reuses workers across files instead of one p
+13/47 mb30b       rc=0  18.6s :: PASS g_tests  · rc=0 ·       Tests  28 passed (28) /    Start at  19:20:02 /    Duration  698ms (transform 52%, import 35%, tests 11%, worker 3%) | 15 项 · 15 过 · 0 红
+14/47 mb30c       rc=0  14.1s :: PASS  r_f_report_really_open  | 打烊单开着，读到的就是『约好的账』那一行 | PASS  no_pageerror  | 无 pageerror
+15/47 mb27        rc=0   6.5s :: d_no_clue_would_leak               PASS 不带线索的兜底 ⇒ 判据红；带线索的 ⇒ 绿 | 14/14 true → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb27-2026-12-12\mb27_probe\probe.json
+16/47 mb27b       rc=0  20.8s :: PASS e_green_after_restore  · 还原后复跑：Tests  29 passed (29) | 19 项 · 19 过 · 0 红
+17/47 mb27c       rc=0  15.7s :: PASS c_body_usable_320x568  · 320x568 正文高=324 · 底脚在视口内=True | 18 项 · 18 过 · 0 红
+18/47 mb28c       rc=0  15.1s :: PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  19:21:14 /    Duration  387ms (import 47%, tests 21%, worker 18%, transform 14%, environment 1%) | 14 项 · 14 过 · 0 红
+19/47 mb35c       rc=0   3.2s :: 
+20/47 mb36        rc=0  15.9s :: PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True | 9 项 · 9 过 · 0 红
+21/47 mb37        rc=0   8.8s :: PASS h_no_pageerror  · pageerror 0 条 · 噪声 1（/laoyou-api/ 404） | 9 项 · 9 过 · 0 红
+22/47 mb31        rc=0  12.3s :: PASS p_no_pageerror  · pageerror 0 条 | 25 项 · 25 过 · 0 红
+23/47 mb_p1       rc=0  15.2s :: OK  p_coarse@667 · pointer:coarse=True · #phone-dock data-mode=strip（前提读数，恒 true） | 11 项 · 11 过 · 0 红
+24/47 mb48a       rc=0   8.3s :: PASS i_no_pageerror  · pageerror 0 条 [] | 12/12 PASS
+25/47 mb49        rc=0   9.0s :: PASS h_no_pageerror  · pageerror 0 条 [] | 13/13 PASS
+26/47 mb50        rc=0  29.6s :: PASS g_tree                     · 期望来源 git · 期望 main · 实到 main/df1495a6 · 本树 HEAD df1495a6 | PASS f_mutate_red               · 静态 import 版必红：red=['a_weaknet_t_action', 'b_first_screen_js_bytes'] · t_action=4814/4410 ms · script=[573072, 573072] B
+27/47 mb51        rc=0   8.4s :: PASS b_mutate_red             · 消融后 a 判据=红 · ¥9→¥15 碗数 2228→2131（4.4% 下降）· 流失率 65.9→52.2（-13.7pt）· ¥9 的 lostPrice=0 · vitest exit=0 · 源码还原=True | PASS e_seeds_changed          · commit=a548129f/df1495a6 新鲜=True（commit a548129f 之后的提交没动过 game/src/sim）· 四种子变了=True · 36个月=True · 新营收 [69889, 81324, 85613
+28/47 iphone_flow rc=0  48.7s :: 30 项 · 30 过 · 0 红
+29/47 mb54        rc=0  33.7s :: PASS h_no_pageerror  · pageerror 0 条 [] | 21/21 PASS
+30/47 mb55        rc=0  30.0s :: PASS h_no_pageerror · pageerror 0 条 [] | 11/11 PASS
+31/47 mb62        rc=0  30.4s :: PASS h_no_pageerror  · pageerror 0 条 [] | 18/18 PASS
+32/47 mb65        rc=0  52.6s :: PASS h_no_pageerror  · pageerror 0 条 [] | 35/35 PASS
+33/47 mb66        rc=0  10.2s :: PASS m66_hit:iphone-13-safari:staff  · 控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3） | PASS m66_tab:iphone-13-safari:staff  · 活动页签 button.on«员工» rect ×61.6×44 @(79.9,169.5) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538
+34/47 mb67        rc=0  21.1s :: 13/13 true · 视口 393x852 · UA=Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Apple
+35/47 mb68        rc=0  51.3s :: 
+36/47 mb69        rc=0  43.6s :: PASS h_no_pageerror  · pageerror 0 条 [] | 29/29 PASS
+37/47 mb70        rc=0  30.3s :: PASS h_no_pageerror  · pageerror 0 条 [] | 36/36 PASS
+38/47 mobile      rc=0  96.1s :: PASS g_source  · arena 100vh:True 100dvh兜底:True · mobile.css text-size-adjust:True 输入框16:True · preload 先于样式:True 引用 mobile.css:True | 117/117 PASS
+39/47 h5          rc=2   4.2s :: 
+40/47 mb42d       rc=0  24.1s :: PASS c_binding_discriminative  · 注掉 contestPrize 后 DOM ['retailRevenue', 'packRevenue', 'eventCash', 'giftReceived']（应缺）· 还原后 DOM ['retailRevenue', 'packRevenue', 'contestPrize', 'eventCash', 'giftReceived'] · 红样：FAIL a_rows_match_keys  · 源码 ['retailRevenue', 'packRevenue', 'eventCash', 'giftReceive
+41/47 mb38d       rc=0  28.1s :: PASS i_discriminative  · 拆掉插五行那行后 a=红（应红）· 还原后 a=绿（应绿） | 9 项 · 9 过 · 0 红
+42/47 mb35d       rc=0   5.5s :: 10 项 · 10 过 · 0 红
+43/47 mb35bd      rc=0  16.5s :: 14 项 · 14 过 · 0 红
+44/47 mb28bd      rc=0  55.7s :: 13 项 · 13 过 · 0 红
+45/47 mb28od      rc=0   4.6s :: f_dev_serves_new_impl              PASS dev server 转换产物 10095 字，含 INLINE_ID（新实现真的在跑） | 12/12 true
+46/47 mb48bd      rc=0   6.2s :: PASS preload_font_present       · preload=[{'href': './src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2', 'type': 'font/woff2', 'crossorigin': True}] · fonts.check=True · loaded=['loaded'] | PASS first_actionable_ms        · t_action=215 ms · 元素='设置' · FCP=224 ms（dev 本地不挂弱网）
+47/47 mb34bd      rc=0  13.0s :: PASS f_gate_still_green  · debug_exit: exit=0 ·   no_debugger          ok |   no_localhost         ok ‖ copy: exit=0 · [copy-gate] ok —— 玩家可见文案 0 处别的作品名 | 8 项 · 8 过 · 0 红
+=== done 2026-12-18 19:33:12 bad=2 ===
+=== 复跑（主窗，19:34–19:36）===
+h5      PW_URL=http://localhost:4250/ python tools/gate/h5_probe.py -> 32 条 ALL PASS rc=0
+mb30    python tools/gate/mb30_probe.py --url http://localhost:4250/ -> 21 项 21 过 0 红 rc=0（h_discriminative 改 1000×405 量：停窄档 152 vs 还原 177 = +25）

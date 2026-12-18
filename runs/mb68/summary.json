@@ -1,0 +1,63 @@
+{
+ "run_id": "RUN-20261218-MB68",
+ "numbers": {
+  "items_total": 7,
+  "pass": 7,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 5,
+  "S2": 2,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "7 条 IT 全 pass；S0/S1 无未收敛；P1283 修复：两行网格启用上限从 420 扩到 900（复合媒体，421–666 矮屏例外保住 mb28c 判别），13 档 7/13→13/13、ios 多视口 50/52→52/52；消融 flex/column 红样成立；framediff closing 四态 768×1024 重存基准后 30/30；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "改前 6 档掉行复现",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "改后 13 档 13/13 · drop=[]（主窗亲跑）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "768/820 改网格、1024/1440 单行形态不动",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "ios_probe 默认 13/13 · 多视口 52/52（主窗）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "消融 flex / column 必红",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "回归：iphone_flow/h5/mobile/mb28c/mb52…全绿",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "tsc · vitest · build · 四种子口径不变",
+   "status": "pass"
+  }
+ ]
+}

@@ -3030,3 +3030,12 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 聚鲸测试：`runs/mb62` 22 IT · `runs/mb63` 13 IT · `runs/mb64` 53 IT，三份全 pass，`test_gate.py` PASS。
 - 缺口：解 P1235–P1239 · P1240/P1242/P1243/P1250/P1251/P1253/P1254/P1255；P1252 上一轮已解；新开 P1256–P1260 · P1261–P1265 · P1266–P1270；主窗新记 P1271（sim_digest 换行，已修）、P1272（ios_probe dayfoot_one_line 主干旧红）。
 - 部署：commit `60c86494` 后 clean build×2 build id `ce27439a0b` → md5 `7f46713451251c742c9a022316060c64` · 241 块 · site_gate 29/29 · 线上 16 文件 SHA256 全 SAME · `assets/index-PYMXR0Q8.js`。
+
+### 行 263 · 2026-12-18 · MB65′–MB70′ 收口：手机面板头全链路六支并行
+
+- 背景：12-18 真机反馈「面板挤成一团 / 点不动 / 拖不动」→ 主窗 Playwright 复现，旧 mobile_probe 47/47 全绿却漏了配方/员工页签。
+- 合并：MB65′（fork51 351e1472）→ 53ee22e1 · MB66′（fork52 8b047212）→ d6387393 · MB67′（fork53 403e16c2）→ 1b9d6aeb · MB68′（fork53 0eb32b98）→ df1495a6 · MB69′（fork51 9f10bc0b）→ f9872cd8 · MB70′（fork52 2570b605）→ 5de1820a；主窗补 8ba5b9ce（mb70_probe main 兜底）。
+- 门：tsc 0；vitest **236 文件 / 2315 例**；手机探针 117/117；mb65 35 · mb68 13 · mb69 29 · mb70 36 · ios 13+52；扫批 47 支；帧差 30/30（closing 四态 768×1024 重存基准）；眼门 5 视口真红 0；AI 4 ok；长跑 9/9；四种子不变。
+- 聚鲸测试：runs/mb65..mb70 六份全 pass（共 54 IT），test_gate PASS。
+- 缺口：解 P1272 · P1273–P1277 · P1278 · P1281 · P1283；新开 P1273–P1277 · P1278–P1281 · P1283 · P1288–P1299；主窗新记 P1300–P1302。
+- 部署：commit 后 clean build×2 build id `58ca68c319` → md5 `80294ad648cb5109b6e71ad73ddc6161` · 241 块 · site_gate 29/29 · 线上 16 文件全 SAME。

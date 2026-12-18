@@ -1,0 +1,317 @@
+{
+ "id": "RUN-20261218-MB66",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB66′（手机探针三把尺：重叠/命中/触摸拖）",
+  "profile": "P1",
+  "build": "main@5de1820a（merge MB66′）+ build id f43e9a94f4",
+  "scope": "tools/gate/mobile_probe.py + tools/gate/mb66_probe.py + game/tools/mb66.test.ts"
+ },
+ "started_at": "2026-12-18T16:00:00+08:00",
+ "fact_sources": [
+  "缺陷回归：docs/ACCEPTANCE.md 五·一百·四 / 五·一百·五 与本批任务书",
+  "副窗回执（分支读数 + 探针 + 消融红样）",
+  "主窗亲跑（合并后 main：探针、帧差、全量 vitest、build、部署）"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1278 / P1281（横屏红）",
+   "reason": "探针量出、MB70 修"
+  },
+  {
+   "item": "真机触摸",
+   "reason": "CDP 触摸模拟非真机"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 5,
+  "S2": 5,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT 全 pass；S0/S1 无未收敛；旧探针 47 条全绿时漏掉 390 宽竖排与页签被挤出，本批补三把尺后修前 91/117 红样、修后 main 上 117/117；消融 overlap/hide 红样成立；mb66.test 11 例全过；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "重叠检测能抓到 390 配方页 mtitle×店铺（修前红样）",
+   "method": "mobile-probe-prefix-red.json（修前 main 1a6dc175）",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "报出重叠 15.3~15.4×44 一条",
+   "actual": "修前 117 条中 91/117（26 红：m66_overlap 12 条 div.mtitle×button«店铺» 15.3~15.4×44；m66_tab 14 条 配方 x=−120.1 / 员工 −55.8）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "修前探针 JSON",
+     "ref": "game/data/evidence/mb66-2026-12-18/mobile-probe-prefix-red.json",
+     "replay": "game/data/evidence/mb66-2026-12-18/mobile-probe-prefix-red.json"
+    },
+    {
+     "level": "E2",
+     "kind": "修前日志",
+     "ref": "game/data/evidence/mb66-2026-12-18/mobile-probe-prefix-red.log",
+     "replay": "game/data/evidence/mb66-2026-12-18/mobile-probe-prefix-red.log"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "修复后（MB65 合并）重叠为 0",
+   "method": "mobile_probe 全量（合并后 main 5de1820a）",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "117/117",
+   "actual": "主窗亲跑 mobile_probe: 117/117 PASS（8 档 5 竖 3 横）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "主窗运行日志",
+     "ref": "runs/mb66/evidence/mobile-probe-main.txt",
+     "replay": "runs/mb66/evidence/mobile-probe-main.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "分支修复后 JSON",
+     "ref": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json",
+     "replay": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "命中检测：屏外/被盖页签报出",
+   "method": "消融注入整屏盖层 --mutate hide",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "报出",
+   "actual": "mutate-red-hide.txt 红样成立",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "game/data/evidence/mb66-2026-12-18/mutate-red-hide.txt",
+     "replay": "game/data/evidence/mb66-2026-12-18/mutate-red-hide.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "触摸拖动真改值",
+   "method": "CDP 触摸拖 soup:0 40→90、beat 75→87",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "值变",
+   "actual": "m66_drag_soup / m66_drag_beat 全过（soup 40→89、blanch 75→85）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json",
+     "replay": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json"
+    },
+    {
+     "level": "E2",
+     "kind": "主窗运行日志",
+     "ref": "runs/mb66/evidence/mobile-probe-main.txt",
+     "replay": "runs/mb66/evidence/mobile-probe-main.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "覆盖扩到配方/员工 + 8 档设备",
+   "method": "5 竖 + 3 横全跑",
+   "channels": [
+    "C2"
+   ],
+   "expected": "全跑 · pageerror 0",
+   "actual": "8 档：iphone-se3 / iphone-13 / iphone-13-safari / pixel-7 / galaxy-s8 竖 + iphone-13-land / galaxy-s8-land / ipad-mini；pageerror 0",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json",
+     "replay": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "旧 47 条不退",
+   "method": "mobile_probe 全量",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "47 条语义不变全绿",
+   "actual": "旧 47 条 + 新增全过（117/117）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json",
+     "replay": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json"
+    },
+    {
+     "level": "E2",
+     "kind": "主窗运行日志",
+     "ref": "runs/mb66/evidence/mobile-probe-main.txt",
+     "replay": "runs/mb66/evidence/mobile-probe-main.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "--mutate overlap/hide 红样成立",
+   "method": "mb66_probe --mutate",
+   "channels": [
+    "C2",
+    "C9"
+   ],
+   "expected": "红 → 还原绿",
+   "actual": "mutate-red-overlap.txt / mutate-red-hide.txt 红样成立",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "game/data/evidence/mb66-2026-12-18/mutate-red-overlap.txt",
+     "replay": "game/data/evidence/mb66-2026-12-18/mutate-red-overlap.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "game/data/evidence/mb66-2026-12-18/mutate-red-hide.txt",
+     "replay": "game/data/evidence/mb66-2026-12-18/mutate-red-hide.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "单测钉可见性过滤/白名单/阈值",
+   "method": "game/tools/mb66.test.ts（11 条）",
+   "channels": [
+    "C1",
+    "C9"
+   ],
+   "expected": "全过",
+   "actual": "11 例全过；mb66-standalone.json 4 项",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "单测",
+     "ref": "game/tools/mb66.test.ts",
+     "replay": "game/tools/mb66.test.ts"
+    },
+    {
+     "level": "E2",
+     "kind": "独立探针",
+     "ref": "game/data/evidence/mb66-2026-12-18/mb66-standalone.json",
+     "replay": "game/data/evidence/mb66-2026-12-18/mb66-standalone.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-09",
+   "title": "--only / --mutate font 仍可用",
+   "method": "手动跑",
+   "channels": [
+    "C2"
+   ],
+   "expected": "通过",
+   "actual": "旧档位仍可用（--only、font 消融）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json",
+     "replay": "game/data/evidence/mb66-2026-12-18/mobile-probe-fixed.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-10",
+   "title": "tsc / vitest / build",
+   "method": "主窗亲跑",
+   "channels": [
+    "C1"
+   ],
+   "expected": "0 / 全绿 / 同",
+   "actual": "tsc 0；vitest 235/2304 全过；build id f43e9a94f4（×2 同）；四种子不变",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb66/evidence/gates.txt",
+     "replay": "runs/mb66/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 日志",
+     "ref": "runs/mb66/evidence/vitest.txt",
+     "replay": "runs/mb66/evidence/vitest.txt"
+    }
+   ]
+  }
+ ]
+}

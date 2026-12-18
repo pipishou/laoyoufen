@@ -1,0 +1,254 @@
+{
+ "id": "RUN-20261218-MB68",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB68′（打烊单脚宽屏 P1283）",
+  "profile": "P1",
+  "build": "main@df1495a6（merge MB68′）+ 收口重建（build id 见 gates.txt）",
+  "scope": "game/src/ui/hud.css .dayfoot 两行网格复合媒体（≤420 / 421–900 且高≥401 / ≥667 横屏）+ mb68_probe.py + mb68.test.ts"
+ },
+ "started_at": "2026-12-18T16:00:00+08:00",
+ "fact_sources": [
+  "缺陷回归：docs/ACCEPTANCE.md 五·一百·四 / 五·一百·五 与本批任务书",
+  "副窗回执（分支读数 + 探针 + 消融红样）",
+  "主窗亲跑（合并后 main：探针、帧差、全量 vitest、build、部署）"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1288–P1292",
+   "reason": "本批新记（901–1023 未量、大额现金未测、framediff 不含 dayreport、dcashlab 首列未单量、探针未接 watchdog）"
+  },
+  {
+   "item": "真机 iOS",
+   "reason": "WebKit 无头模拟"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 7,
+  "pass": 7,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 5,
+  "S2": 2,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "7 条 IT 全 pass；S0/S1 无未收敛；P1283 修复：两行网格启用上限从 420 扩到 900（复合媒体，421–666 矮屏例外保住 mb28c 判别），13 档 7/13→13/13、ios 多视口 50/52→52/52；消融 flex/column 红样成立；framediff closing 四态 768×1024 重存基准后 30/30；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "改前 6 档掉行复现",
+   "method": "mb68_probe widths_before.json（修前 CSS）",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "7/13 · drop 6 档",
+   "actual": "7/13 ok · drop=['430x932','480x800','540x800','667x375','768x1024','820x1180']；430 quiet y=572.2 vs next 619.2；768 脚高 105.2",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "修前读数",
+     "ref": "game/data/evidence/mb68-2026-12-18/widths_before.json",
+     "replay": "game/data/evidence/mb68-2026-12-18/widths_before.json"
+    },
+    {
+     "level": "E2",
+     "kind": "主窗探针输出",
+     "ref": "runs/mb68/evidence/it-probe.txt",
+     "replay": "runs/mb68/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "改后 13 档 13/13 · drop=[]（主窗亲跑）",
+   "method": "mb68_probe（main df1495a6）",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "13/13 · drop=[]",
+   "actual": "主窗亲跑 13/13 ok · drop=[]：430/480/540/667×375/768/820 全部 grid·stacked-cols、quiet/next 同行、按钮 h≥44；≤420 四档高度逐位不变",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "主窗读数",
+     "ref": "runs/mb68/evidence/mb68-after-main.json",
+     "replay": "runs/mb68/evidence/mb68-after-main.json"
+    },
+    {
+     "level": "E2",
+     "kind": "分支改后读数",
+     "ref": "game/data/evidence/mb68-2026-12-18/widths_after.json",
+     "replay": "game/data/evidence/mb68-2026-12-18/widths_after.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "768/820 改网格、1024/1440 单行形态不动",
+   "method": "mb68_probe 读数",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "≥768 两行网格 · >900 单行不变",
+   "actual": "768/820 → grid stacked-cols（脚高 105.2→58.2 / 106.4→59.2）；1024×768 flex row 63.0、1440×900 flex row 73.8 与改前逐位相同",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "改后读数",
+     "ref": "game/data/evidence/mb68-2026-12-18/widths_after.json",
+     "replay": "game/data/evidence/mb68-2026-12-18/widths_after.json"
+    },
+    {
+     "level": "E2",
+     "kind": "主窗读数",
+     "ref": "runs/mb68/evidence/mb68-after-main.json",
+     "replay": "runs/mb68/evidence/mb68-after-main.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "ios_probe 默认 13/13 · 多视口 52/52（主窗）",
+   "method": "ios_probe（4250）",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "全绿",
+   "actual": "默认 393×852 13/13；--viewport 320x640,390x844,430x932,768x1024 → 52/52（分支当初 50/52 红在 430/768，本批修后 52/52）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "主窗日志",
+     "ref": "runs/mb68/evidence/ios-default-main.txt",
+     "replay": "runs/mb68/evidence/ios-default-main.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "主窗日志",
+     "ref": "runs/mb68/evidence/ios-multi-main.txt",
+     "replay": "runs/mb68/evidence/ios-multi-main.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "消融 flex / column 必红",
+   "method": "mb68_probe --mutate",
+   "channels": [
+    "C2",
+    "C9"
+   ],
+   "expected": "红样",
+   "actual": "flex → 5/13 ok drop 8 档（exit 1）；column → 0/13 ok 全 drop（exit 1）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "红样",
+     "ref": "game/data/evidence/mb68-2026-12-18/mutate-red-flex.txt",
+     "replay": "game/data/evidence/mb68-2026-12-18/mutate-red-flex.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "红样",
+     "ref": "game/data/evidence/mb68-2026-12-18/mutate-red-column.txt",
+     "replay": "game/data/evidence/mb68-2026-12-18/mutate-red-column.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "回归：iphone_flow/h5/mobile/mb28c/mb52…全绿",
+   "method": "主窗扫批（4250/4249）",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "全绿",
+   "actual": "扫批 46 支见 runs/mb68/evidence/regression.txt；mb28c 14/14（g_tests 20 例过）；mobile 117/117；ios 13/13 + 52/52；framediff 30/30",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "扫批日志",
+     "ref": "runs/mb68/evidence/regression.txt",
+     "replay": "runs/mb68/evidence/regression.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "mb28c 主窗日志",
+     "ref": "runs/mb68/evidence/mb28c-main.txt",
+     "replay": "runs/mb68/evidence/mb28c-main.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "tsc · vitest · build · 四种子口径不变",
+   "method": "主窗亲跑",
+   "channels": [
+    "C1",
+    "C4"
+   ],
+   "expected": "过",
+   "actual": "tsc 0；vitest 236 文件 / 2315 例全过；build 见 gates.txt；四种子逐位不变（mb40 m_seeds_unchanged）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb68/evidence/gates.txt",
+     "replay": "runs/mb68/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 日志",
+     "ref": "runs/mb68/evidence/vitest.txt",
+     "replay": "runs/mb68/evidence/vitest.txt"
+    }
+   ]
+  }
+ ]
+}

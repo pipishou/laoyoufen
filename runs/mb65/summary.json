@@ -1,0 +1,93 @@
+{
+ "run_id": "RUN-20261218-MB65",
+ "numbers": {
+  "items_total": 13,
+  "pass": 13,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 7,
+  "S2": 6,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "13 条 IT 全 pass；S0/S1 无未收敛；390 宽面板头两行：标题 15.4×195 竖排 → 314.9×18.3 一行；页签 15.6..77.2 完整在条；320/375/430/667×375 同绿；1440 单行不变；消融红样成立；旧探针不退；四种子逐位不变；部署 site_gate 29/29 线上 SAME。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "390×664 下 .mtitle 不再 15px 宽竖排",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "标题不压页签",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "活动页签完整可见",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "七枚页签都能滚到并点到",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "44px 地板保持",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "375/320/430/667×375 四档同样成立",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "桌面 1440×900 不变",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "禁 scrollIntoView（本批不新增）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-09",
+   "title": "消融：头改回不换行 ⇒ 必红",
+   "status": "pass"
+  },
+  {
+   "id": "IT-10",
+   "title": "旧探针不退",
+   "status": "pass"
+  },
+  {
+   "id": "IT-11",
+   "title": "四种子逐位不变",
+   "status": "pass"
+  },
+  {
+   "id": "IT-12",
+   "title": "tsc · vitest · build",
+   "status": "pass"
+  },
+  {
+   "id": "IT-13",
+   "title": "部署上线",
+   "status": "pass"
+  }
+ ]
+}

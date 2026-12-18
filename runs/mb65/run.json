@@ -1,0 +1,391 @@
+{
+ "id": "RUN-20261218-MB65",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB65′（窄屏面板头两行）",
+  "profile": "P1",
+  "build": "main@5de1820a（merge MB65′/66′/67′/69′/70′）+ build id f43e9a94f4",
+  "scope": "game/src/ui/panels.ts centerTab + game/src/ui/hud.responsive.css @media(max-width:767px) modalhd 两行头"
+ },
+ "started_at": "2026-12-18T16:00:00+08:00",
+ "fact_sources": [
+  "缺陷回归：docs/ACCEPTANCE.md 五·一百·四 / 五·一百·五 与本批任务书",
+  "副窗回执（分支读数 + 探针 + 消融红样）",
+  "主窗亲跑（合并后 main：探针、帧差、全量 vitest、build、部署）"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1273–P1277",
+   "reason": "本批只修窄屏面板头两行（旧不换行 15px 竖排/页签被挤出）；尾巴由 MB69 处理"
+  },
+  {
+   "item": "真机 Safari / 键盘弹起",
+   "reason": "本机只有 Playwright Chromium"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 13,
+  "pass": 13,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 7,
+  "S2": 6,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "13 条 IT 全 pass；S0/S1 无未收敛；390 宽面板头两行：标题 15.4×195 竖排 → 314.9×18.3 一行；页签 15.6..77.2 完整在条；320/375/430/667×375 同绿；1440 单行不变；消融红样成立；旧探针不退；四种子逐位不变；部署 site_gate 29/29 线上 SAME。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "390×664 下 .mtitle 不再 15px 宽竖排",
+   "method": "mb65_probe a_390x664_title_readable",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "标题一行（宽 ≥120 屏 px、高 ≤50）",
+   "actual": "PASS a_390x664_title_readable · title=314.9x18.3 overlaps=[] strip=x14.2..378.5 sl=0 active=recipe x15.6..77.2 inside=True（改前 15.4×195.0）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb65-2026-12-18/mb65-probe.json",
+     "replay": "game/data/evidence/mb65-2026-12-18/mb65-probe.json"
+    },
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb65/evidence/it-probe.txt",
+     "replay": "runs/mb65/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "标题不压页签",
+   "method": "mb65_probe overlaps=[]",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "mtitle × 任一页签 0 条重叠",
+   "actual": "PASS b_390x664_recipe_visible · overlaps=[]",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb65-2026-12-18/mb65-probe.json",
+     "replay": "game/data/evidence/mb65-2026-12-18/mb65-probe.json"
+    },
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb65/evidence/it-probe.txt",
+     "replay": "runs/mb65/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "活动页签完整可见",
+   "method": "mb65_probe c_390_staff_click / c_390x664_click_all",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "recipe/staff/ledger 均完整在条内",
+   "actual": "recipe x15.6..77.2 inside=True；切 staff x79.9..141.5；滚到 ledger x315.4..377.0 sl=127",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb65-2026-12-18/mb65-probe.json",
+     "replay": "game/data/evidence/mb65-2026-12-18/mb65-probe.json"
+    },
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb65/evidence/it-probe.txt",
+     "replay": "runs/mb65/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "七枚页签都能滚到并点到",
+   "method": "mb65_probe c_*_click_all",
+   "channels": [
+    "C2"
+   ],
+   "expected": "各档 failed=[]",
+   "actual": "c_390x664 / 375x667 / 320x568 / 430x932 / 667x375 各档 failed=[] · last=ledger",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb65-2026-12-18/mb65-probe.json",
+     "replay": "game/data/evidence/mb65-2026-12-18/mb65-probe.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "44px 地板保持",
+   "method": "mb65_probe e_*_tab_floor",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "每枚页签 ≥44×44 屏 px",
+   "actual": "各档 tabs 61.6×44.0（1440 档 72.2×51.6）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb65-2026-12-18/mb65-probe.json",
+     "replay": "game/data/evidence/mb65-2026-12-18/mb65-probe.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "375/320/430/667×375 四档同样成立",
+   "method": "mb65_probe 各档 a/b/e/c",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "同判据全过",
+   "actual": "375×667 title 301.0×18.2 · 320×568 250.5×18.3 · 430×932 351.6×18.7 · 667×375 326.9×17.9 均 overlaps=[] inside=True",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb65-2026-12-18/mb65-probe.json",
+     "replay": "game/data/evidence/mb65-2026-12-18/mb65-probe.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "桌面 1440×900 不变",
+   "method": "mb65_probe f_1440x900_desktop_unchanged + framediff",
+   "channels": [
+    "C2",
+    "C7"
+   ],
+   "expected": "单行头不变 · framediff 30/30",
+   "actual": "hd=69.1 singleRow=True hdWrap=nowrap；framediff 30/30 0 px（375×667 五帧重存，备份 baseline.prev.20261218165230）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb65-2026-12-18/mb65-probe.json",
+     "replay": "game/data/evidence/mb65-2026-12-18/mb65-probe.json"
+    },
+    {
+     "level": "E2",
+     "kind": "帧差日志",
+     "ref": "runs/mb65/evidence/framediff.txt",
+     "replay": "runs/mb65/evidence/framediff.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "禁 scrollIntoView（本批不新增）",
+   "method": "mb65.test 源码断言",
+   "channels": [
+    "C1",
+    "C9"
+   ],
+   "expected": "panels.ts 不新增 scrollIntoView",
+   "actual": "mb65.test 全过；本批只在 centerTab 加跳过 data-tab2 的兄弟节点",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "单测",
+     "ref": "game/tools/mb65.test.ts",
+     "replay": "game/tools/mb65.test.ts"
+    }
+   ]
+  },
+  {
+   "id": "IT-09",
+   "title": "消融：头改回不换行 ⇒ 必红",
+   "method": "mb65_probe --mutate head",
+   "channels": [
+    "C2",
+    "C9"
+   ],
+   "expected": "消融必红 → 还原绿",
+   "actual": "FAIL a_390_title_readable · title={'w':0,'h':18.28} hdWrap=nowrap（红样成立）；还原后 35/35",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "game/data/evidence/mb65-2026-12-18/mutate-red-head.txt",
+     "replay": "python -X utf8 tools/gate/mb65_probe.py --url <url> --mutate head"
+    },
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb65/evidence/it-probe.txt",
+     "replay": "runs/mb65/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-10",
+   "title": "旧探针不退",
+   "method": "mb52 18/18 · mb53 18/18 · mb54 21/21 · mb55 11/11 · mb59 dev 11/11 · mb62 18/18 · mb27b 19/19",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "全绿",
+   "actual": "主窗在 main 上复跑：mb55 11/11、mb69 29/29、mb65 35/35、mb52 18/18、mb54 21/21、mb53 18/18、mb62 18/18、mb27b 19/19、mb40 11/11 全 rc=0",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "回归日志",
+     "ref": "runs/mb65/evidence/regression.txt",
+     "replay": "runs/mb65/evidence/regression.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "分支回归摘要",
+     "ref": "game/data/evidence/mb65-2026-12-18/regression-summary.txt",
+     "replay": "game/data/evidence/mb65-2026-12-18/regression-summary.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-11",
+   "title": "四种子逐位不变",
+   "method": "替身缓存读数（mb40 m_seeds_unchanged）",
+   "channels": [
+    "C3",
+    "C4"
+   ],
+   "expected": "69889/81324/85613/83044（现金 128937/119205/161907/110839）",
+   "actual": "mb40 11/11 · 69889/81324/85613/83044 与基线逐位相同",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "替身读数",
+     "ref": "game/data/standin-latest.json",
+     "replay": "game/data/standin-latest.json"
+    },
+    {
+     "level": "E2",
+     "kind": "回归日志",
+     "ref": "runs/mb65/evidence/regression.txt",
+     "replay": "runs/mb65/evidence/regression.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-12",
+   "title": "tsc · vitest · build",
+   "method": "主窗亲跑（合并后）",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "tsc 0 / 全绿 / build 同",
+   "actual": "tsc 0；vitest 235 文件 / 2304 例全过；build id f43e9a94f4（×2 同）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb65/evidence/gates.txt",
+     "replay": "runs/mb65/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 日志",
+     "ref": "runs/mb65/evidence/vitest.txt",
+     "replay": "runs/mb65/evidence/vitest.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-13",
+   "title": "部署上线",
+   "method": "deploy-cli -SkipBuild + site_gate + 线上 SHA",
+   "channels": [
+    "C3",
+    "C4"
+   ],
+   "expected": "site_gate 29/29 · ALL_SAME",
+   "actual": "见 gates.txt（收口统一部署）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb65/evidence/gates.txt",
+     "replay": "runs/mb65/evidence/gates.txt"
+    }
+   ]
+  }
+ ]
+}

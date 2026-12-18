@@ -1,0 +1,78 @@
+{
+ "run_id": "RUN-20261218-MB66",
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 5,
+  "S2": 5,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT 全 pass；S0/S1 无未收敛；旧探针 47 条全绿时漏掉 390 宽竖排与页签被挤出，本批补三把尺后修前 91/117 红样、修后 main 上 117/117；消融 overlap/hide 红样成立；mb66.test 11 例全过；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "重叠检测能抓到 390 配方页 mtitle×店铺（修前红样）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "修复后（MB65 合并）重叠为 0",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "命中检测：屏外/被盖页签报出",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "触摸拖动真改值",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "覆盖扩到配方/员工 + 8 档设备",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "旧 47 条不退",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "--mutate overlap/hide 红样成立",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "单测钉可见性过滤/白名单/阈值",
+   "status": "pass"
+  },
+  {
+   "id": "IT-09",
+   "title": "--only / --mutate font 仍可用",
+   "status": "pass"
+  },
+  {
+   "id": "IT-10",
+   "title": "tsc / vitest / build",
+   "status": "pass"
+  }
+ ]
+}

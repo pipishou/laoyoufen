@@ -1,0 +1,271 @@
+{
+ "id": "RUN-20261218-MB69",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB69′（面板头小尾巴 P1273–P1277）",
+  "profile": "P1",
+  "build": "main@5de1820a（merge MB69′）+ build id f43e9a94f4",
+  "scope": "game/src/ui/panels.ts centerTab/show/resize + hud.css mask + hud.responsive.css snap"
+ },
+ "started_at": "2026-12-18T16:00:00+08:00",
+ "fact_sources": [
+  "缺陷回归：docs/ACCEPTANCE.md 五·一百·四 / 五·一百·五 与本批任务书",
+  "副窗回执（分支读数 + 探针 + 消融红样）",
+  "主窗亲跑（合并后 main：探针、帧差、全量 vitest、build、部署）"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1293–P1297",
+   "reason": "本批新记（768 根字号不驱动 --t-tab、mask 无读屏提示等）"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 8,
+  "pass": 8,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 0,
+  "S1": 4,
+  "S2": 4,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "8 条 IT 全 pass；S0/S1 无未收敛；P1273–P1277 全解：resize/旋转重算 centerTab、全局关 scroll-snap、title/aria 全文 + MutationObserver、溢出横滑 mask 提示、小屏正文不差（376.1/15 等）；五档消融红样齐；旧探针不退；四种子逐位不变。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "P1273：改宽/转屏后活动页签仍在条内",
+   "method": "mb69_probe p1273_*",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "都在条内",
+   "actual": "resize 390→430→390 scrollLeft 127→68→127；旋转 664×390 119；active 始终在条内（inside=True）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb69-2026-12-18/mb69-probe.json",
+     "replay": "game/data/evidence/mb69-2026-12-18/mb69-probe.json"
+    },
+    {
+     "level": "E2",
+     "kind": "主窗复跑",
+     "ref": "runs/mb69/evidence/it-probe.txt",
+     "replay": "runs/mb69/evidence/it-probe.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "P1274：768 溢出时点最后一枚不被吸回",
+   "method": "mb69_probe p1274_snap_off_768",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "scrollLeft>0 · 可点 · snap=none",
+   "actual": "768 强制 --t-tab:80px 后 sw/cw=1330/803、点 ledger 后 sl=527、snap=none、active inside/hit",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb69-2026-12-18/mb69-probe.json",
+     "replay": "game/data/evidence/mb69-2026-12-18/mb69-probe.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "P1275：标题 title/aria = 全文",
+   "method": "mb69_probe p1275_*",
+   "channels": [
+    "C2"
+   ],
+   "expected": "title 一致（含截断/更新）",
+   "actual": "正常标题 attrLen 一致；长标题注入 42 字后 title/aria 42 字；show 后更新",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb69-2026-12-18/mb69-probe.json",
+     "replay": "game/data/evidence/mb69-2026-12-18/mb69-probe.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "P1276：溢出有横滑提示且不压字",
+   "method": "mb69_probe p1276_*",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "过",
+   "actual": "390 溢出条 sw/cw=665/538、末端 scrollLeft=127、mask 消失；无溢出无 hint；mask=257",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb69-2026-12-18/mb69-probe.json",
+     "replay": "game/data/evidence/mb69-2026-12-18/mb69-probe.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "P1277：小屏正文可见高度与首屏行数",
+   "method": "mb69_probe p1277_*_body_not_worse",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "不比改前差",
+   "actual": "320×568 账本 376.1/15、图鉴 454.8/17；667×375 213.3/9、213.3/9（与改前逐项一致）",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb69-2026-12-18/mb69-probe.json",
+     "replay": "game/data/evidence/mb69-2026-12-18/mb69-probe.json"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "消融：resize/snap/title/hint/body 各必红",
+   "method": "mb69_probe --mutate",
+   "channels": [
+    "C2",
+    "C9"
+   ],
+   "expected": "红样",
+   "actual": "resize `sl=68 active=ledger inside=False`；snap `snap=x`；title `attrLen=0 ariaLen=42`；hint `mask=none moreRight=True`；body `bodyH=166.7 base376.1`",
+   "status": "pass",
+   "severity": "S2",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "红样",
+     "ref": "game/data/evidence/mb69-2026-12-18/mutate-red-resize.txt",
+     "replay": "game/data/evidence/mb69-2026-12-18/mutate-red-resize.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "红样",
+     "ref": "game/data/evidence/mb69-2026-12-18/mutate-red-snap.txt",
+     "replay": "game/data/evidence/mb69-2026-12-18/mutate-red-snap.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "红样",
+     "ref": "game/data/evidence/mb69-2026-12-18/mutate-red-title.txt",
+     "replay": "game/data/evidence/mb69-2026-12-18/mutate-red-title.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "红样",
+     "ref": "game/data/evidence/mb69-2026-12-18/mutate-red-hint.txt",
+     "replay": "game/data/evidence/mb69-2026-12-18/mutate-red-hint.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "红样",
+     "ref": "game/data/evidence/mb69-2026-12-18/mutate-red-body.txt",
+     "replay": "game/data/evidence/mb69-2026-12-18/mutate-red-body.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "回归：mb65 35/35 · mb52 18/18 · mb54 21/21 · mb55 11/11 · mb62 18/18 · mb27b 19/19 · framediff",
+   "method": "原样跑",
+   "channels": [
+    "C2",
+    "C8"
+   ],
+   "expected": "全绿",
+   "actual": "主窗复跑：mb55 11/11、mb69 29/29、mb65 35/35、mb52 18/18、mb54 21/21、mb53 18/18、mb62 18/18、mb27b 19/19；framediff 30/30",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "回归日志",
+     "ref": "runs/mb69/evidence/regression.txt",
+     "replay": "runs/mb69/evidence/regression.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "帧差日志",
+     "ref": "runs/mb69/evidence/framediff.txt",
+     "replay": "runs/mb69/evidence/framediff.txt"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "tsc · vitest · build · 四种子不变",
+   "method": "主窗亲跑",
+   "channels": [
+    "C1",
+    "C4"
+   ],
+   "expected": "过",
+   "actual": "tsc 0；vitest 235/2304 全过；build f43e9a94f4 ×2；四种子 69889/81324/85613/83044 不变",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb69/evidence/gates.txt",
+     "replay": "runs/mb69/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 日志",
+     "ref": "runs/mb69/evidence/vitest.txt",
+     "replay": "runs/mb69/evidence/vitest.txt"
+    }
+   ]
+  }
+ ]
+}
