@@ -1,0 +1,1498 @@
+{
+ "url": "http://127.0.0.1:4254/",
+ "tag": "before",
+ "mutate": null,
+ "engine": "webkit",
+ "created_at": "2026-12-18 17:14:01",
+ "widths": {
+  "320x640": {
+   "viewport": [
+    320,
+    640
+   ],
+   "read": {
+    "vw": 320,
+    "vh": 640,
+    "display": "grid",
+    "gtc": "103.8125px 5.46875px 145.109375px 121.609375px",
+    "gtr": "36.09375px 39.09375px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 6px",
+    "padding": "6px 10px 16px",
+    "foot": {
+     "x": 45,
+     "y": 445.1,
+     "w": 230,
+     "h": 56.8,
+     "right": 275,
+     "bottom": 501.9,
+     "sh": 101,
+     "ch": 101
+    },
+    "cash": {
+     "x": 50.5,
+     "y": 450.7,
+     "w": 57.7,
+     "h": 16.7,
+     "right": 108.2,
+     "bottom": 467.4,
+     "sh": 30,
+     "ch": 30
+    },
+    "slots": {
+     "x": 50.5,
+     "y": 473,
+     "w": 57.7,
+     "h": 18.3,
+     "right": 108.2,
+     "bottom": 491.3,
+     "sh": 33,
+     "ch": 33
+    },
+    "quiet": {
+     "x": 117.9,
+     "y": 449,
+     "w": 80.6,
+     "h": 44,
+     "right": 198.6,
+     "bottom": 493,
+     "sh": 73,
+     "ch": 73
+    },
+    "next": {
+     "x": 201.9,
+     "y": 449,
+     "w": 67.6,
+     "h": 44,
+     "right": 269.5,
+     "bottom": 493,
+     "sh": 73,
+     "ch": 73
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": true
+    }
+   },
+   "metrics": {
+    "layout": "stacked-cols",
+    "overlapCS": -5.6,
+    "overlapSB": 18.3,
+    "sameRowCS": false,
+    "stackedCols": true,
+    "btnsSameRow": true,
+    "clearBtns": true,
+    "btnsSpan": true,
+    "inside": true,
+    "noWrap": true,
+    "oneLine": true,
+    "ok": true,
+    "drop": false,
+    "height": 56.8
+   },
+   "pageerrors": []
+  },
+  "375x667": {
+   "viewport": [
+    375,
+    667
+   ],
+   "read": {
+    "vw": 375,
+    "vh": 667,
+    "display": "grid",
+    "gtc": "89.03125px 46.3125px 130.140625px 110.515625px",
+    "gtr": "29.78125px 33.796875px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 6px",
+    "padding": "6px 10px 16px",
+    "foot": {
+     "x": 52.7,
+     "y": 462.7,
+     "w": 269.5,
+     "h": 59,
+     "right": 322.3,
+     "bottom": 521.7,
+     "sh": 90,
+     "ch": 90
+    },
+    "cash": {
+     "x": 59.3,
+     "y": 469.2,
+     "w": 58,
+     "h": 15.6,
+     "right": 117.2,
+     "bottom": 484.8,
+     "sh": 24,
+     "ch": 24
+    },
+    "slots": {
+     "x": 59.3,
+     "y": 491.1,
+     "w": 58,
+     "h": 18.2,
+     "right": 117.2,
+     "bottom": 509.4,
+     "sh": 28,
+     "ch": 28
+    },
+    "quiet": {
+     "x": 155.2,
+     "y": 467.3,
+     "w": 84.7,
+     "h": 44,
+     "right": 239.9,
+     "bottom": 511.3,
+     "sh": 62,
+     "ch": 62
+    },
+    "next": {
+     "x": 243.8,
+     "y": 467.3,
+     "w": 71.9,
+     "h": 44,
+     "right": 315.7,
+     "bottom": 511.3,
+     "sh": 62,
+     "ch": 62
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": true
+    }
+   },
+   "metrics": {
+    "layout": "stacked-cols",
+    "overlapCS": -6.3,
+    "overlapSB": 18.3,
+    "sameRowCS": false,
+    "stackedCols": true,
+    "btnsSameRow": true,
+    "clearBtns": true,
+    "btnsSpan": true,
+    "inside": true,
+    "noWrap": true,
+    "oneLine": true,
+    "ok": true,
+    "drop": false,
+    "height": 59
+   },
+   "pageerrors": []
+  },
+  "390x844": {
+   "viewport": [
+    390,
+    844
+   ],
+   "read": {
+    "vw": 390,
+    "vh": 844,
+    "display": "grid",
+    "gtc": "85.71875px 55.46875px 126.78125px 108.03125px",
+    "gtr": "28.984375px 31.984375px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 6px",
+    "padding": "6px 10px 16px",
+    "foot": {
+     "x": 54.8,
+     "y": 552.9,
+     "w": 280.3,
+     "h": 59.6,
+     "right": 335.2,
+     "bottom": 612.5,
+     "sh": 87,
+     "ch": 87
+    },
+    "cash": {
+     "x": 61.6,
+     "y": 559.3,
+     "w": 58,
+     "h": 16.3,
+     "right": 119.7,
+     "bottom": 575.6,
+     "sh": 24,
+     "ch": 24
+    },
+    "slots": {
+     "x": 61.6,
+     "y": 581.6,
+     "w": 58,
+     "h": 18.3,
+     "right": 119.7,
+     "bottom": 599.9,
+     "sh": 27,
+     "ch": 27
+    },
+    "quiet": {
+     "x": 165.3,
+     "y": 557.6,
+     "w": 85.8,
+     "h": 44,
+     "right": 251.2,
+     "bottom": 601.6,
+     "sh": 59,
+     "ch": 59
+    },
+    "next": {
+     "x": 255.2,
+     "y": 557.6,
+     "w": 73.1,
+     "h": 44,
+     "right": 328.4,
+     "bottom": 601.6,
+     "sh": 59,
+     "ch": 59
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": true
+    }
+   },
+   "metrics": {
+    "layout": "stacked-cols",
+    "overlapCS": -6.0,
+    "overlapSB": 18.3,
+    "sameRowCS": false,
+    "stackedCols": true,
+    "btnsSameRow": true,
+    "clearBtns": true,
+    "btnsSpan": true,
+    "inside": true,
+    "noWrap": true,
+    "oneLine": true,
+    "ok": true,
+    "drop": false,
+    "height": 59.6
+   },
+   "pageerrors": []
+  },
+  "393x852": {
+   "viewport": [
+    393,
+    852
+   ],
+   "read": {
+    "vw": 393,
+    "vh": 852,
+    "display": "grid",
+    "gtc": "85.078125px 57.21875px 126.140625px 107.5625px",
+    "gtr": "28.734375px 31.75px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 6px",
+    "padding": "6px 10px 16px",
+    "foot": {
+     "x": 55.3,
+     "y": 547,
+     "w": 282.5,
+     "h": 59.7,
+     "right": 337.7,
+     "bottom": 606.7,
+     "sh": 86,
+     "ch": 86
+    },
+    "cash": {
+     "x": 62.1,
+     "y": 553.4,
+     "w": 58,
+     "h": 16.4,
+     "right": 120.1,
+     "bottom": 569.8,
+     "sh": 24,
+     "ch": 24
+    },
+    "slots": {
+     "x": 62.1,
+     "y": 575.8,
+     "w": 58,
+     "h": 18.4,
+     "right": 120.1,
+     "bottom": 594.2,
+     "sh": 27,
+     "ch": 27
+    },
+    "quiet": {
+     "x": 167.4,
+     "y": 551.8,
+     "w": 86.1,
+     "h": 44,
+     "right": 253.4,
+     "bottom": 595.8,
+     "sh": 58,
+     "ch": 58
+    },
+    "next": {
+     "x": 257.5,
+     "y": 551.8,
+     "w": 73.4,
+     "h": 44,
+     "right": 330.9,
+     "bottom": 595.8,
+     "sh": 58,
+     "ch": 58
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": true
+    }
+   },
+   "metrics": {
+    "layout": "stacked-cols",
+    "overlapCS": -6.0,
+    "overlapSB": 18.4,
+    "sameRowCS": false,
+    "stackedCols": true,
+    "btnsSameRow": true,
+    "clearBtns": true,
+    "btnsSpan": true,
+    "inside": true,
+    "noWrap": true,
+    "oneLine": true,
+    "ok": true,
+    "drop": false,
+    "height": 59.7
+   },
+   "pageerrors": []
+  },
+  "430x932": {
+   "viewport": [
+    430,
+    932
+   ],
+   "read": {
+    "vw": 430,
+    "vh": 932,
+    "display": "flex",
+    "gtc": "none",
+    "gtr": "none",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 10px",
+    "padding": "6px 14px 12px",
+    "foot": {
+     "x": 60.5,
+     "y": 567,
+     "w": 309.1,
+     "h": 105.2,
+     "right": 369.5,
+     "bottom": 672.2,
+     "sh": 140,
+     "ch": 140
+    },
+    "cash": {
+     "x": 70.9,
+     "y": 584.9,
+     "w": 89.6,
+     "h": 18.7,
+     "right": 160.6,
+     "bottom": 603.6,
+     "sh": 25,
+     "ch": 25
+    },
+    "slots": {
+     "x": 175.5,
+     "y": 584.9,
+     "w": 58.2,
+     "h": 18.7,
+     "right": 233.7,
+     "bottom": 603.6,
+     "sh": 25,
+     "ch": 25
+    },
+    "quiet": {
+     "x": 270.3,
+     "y": 572.2,
+     "w": 88.8,
+     "h": 44,
+     "right": 359.1,
+     "bottom": 616.2,
+     "sh": 53,
+     "ch": 53
+    },
+    "next": {
+     "x": 282.7,
+     "y": 619.2,
+     "w": 76.3,
+     "h": 44,
+     "right": 359.1,
+     "bottom": 663.2,
+     "sh": 53,
+     "ch": 53
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": false
+    }
+   },
+   "metrics": {
+    "layout": "row",
+    "overlapCS": 18.7,
+    "overlapSB": -15.6,
+    "sameRowCS": true,
+    "stackedCols": false,
+    "btnsSameRow": false,
+    "clearBtns": true,
+    "btnsSpan": false,
+    "inside": true,
+    "noWrap": false,
+    "oneLine": true,
+    "ok": false,
+    "drop": true,
+    "height": 105.2
+   },
+   "pageerrors": []
+  },
+  "480x800": {
+   "viewport": [
+    480,
+    800
+   ],
+   "read": {
+    "vw": 480,
+    "vh": 800,
+    "display": "flex",
+    "gtc": "none",
+    "gtr": "none",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 10px",
+    "padding": "6px 14px 12px",
+    "foot": {
+     "x": 67.5,
+     "y": 503.5,
+     "w": 345,
+     "h": 107.2,
+     "right": 412.5,
+     "bottom": 610.7,
+     "sh": 128,
+     "ch": 128
+    },
+    "cash": {
+     "x": 79.2,
+     "y": 522.2,
+     "w": 90.1,
+     "h": 18.3,
+     "right": 169.3,
+     "bottom": 540.5,
+     "sh": 22,
+     "ch": 22
+    },
+    "slots": {
+     "x": 185.9,
+     "y": 522.2,
+     "w": 58.5,
+     "h": 18.3,
+     "right": 244.4,
+     "bottom": 540.5,
+     "sh": 22,
+     "ch": 22
+    },
+    "quiet": {
+     "x": 308.3,
+     "y": 509.4,
+     "w": 92.6,
+     "h": 44,
+     "right": 400.8,
+     "bottom": 553.4,
+     "sh": 47,
+     "ch": 47
+    },
+    "next": {
+     "x": 320.5,
+     "y": 556.7,
+     "w": 80.3,
+     "h": 44,
+     "right": 400.8,
+     "bottom": 600.7,
+     "sh": 47,
+     "ch": 47
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": false
+    }
+   },
+   "metrics": {
+    "layout": "row",
+    "overlapCS": 18.3,
+    "overlapSB": -16.2,
+    "sameRowCS": true,
+    "stackedCols": false,
+    "btnsSameRow": false,
+    "clearBtns": true,
+    "btnsSpan": false,
+    "inside": true,
+    "noWrap": false,
+    "oneLine": true,
+    "ok": false,
+    "drop": true,
+    "height": 107.2
+   },
+   "pageerrors": []
+  },
+  "540x800": {
+   "viewport": [
+    540,
+    800
+   ],
+   "read": {
+    "vw": 540,
+    "vh": 800,
+    "display": "flex",
+    "gtc": "none",
+    "gtr": "none",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 10px",
+    "padding": "6px 14px 12px",
+    "foot": {
+     "x": 75.9,
+     "y": 497.3,
+     "w": 388.1,
+     "h": 109.5,
+     "right": 464.1,
+     "bottom": 606.9,
+     "sh": 116,
+     "ch": 116
+    },
+    "cash": {
+     "x": 89.1,
+     "y": 516.5,
+     "w": 90.6,
+     "h": 18.8,
+     "right": 179.7,
+     "bottom": 535.2,
+     "sh": 20,
+     "ch": 20
+    },
+    "slots": {
+     "x": 198.4,
+     "y": 516.5,
+     "w": 58.8,
+     "h": 18.8,
+     "right": 257.3,
+     "bottom": 535.2,
+     "sh": 20,
+     "ch": 20
+    },
+    "quiet": {
+     "x": 353.9,
+     "y": 503.9,
+     "w": 97,
+     "h": 44,
+     "right": 450.9,
+     "bottom": 547.9,
+     "sh": 41,
+     "ch": 41
+    },
+    "next": {
+     "x": 365.8,
+     "y": 551.6,
+     "w": 85.1,
+     "h": 44,
+     "right": 450.9,
+     "bottom": 595.6,
+     "sh": 41,
+     "ch": 41
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": false
+    }
+   },
+   "metrics": {
+    "layout": "row",
+    "overlapCS": 18.7,
+    "overlapSB": -16.4,
+    "sameRowCS": true,
+    "stackedCols": false,
+    "btnsSameRow": false,
+    "clearBtns": true,
+    "btnsSpan": false,
+    "inside": true,
+    "noWrap": false,
+    "oneLine": true,
+    "ok": false,
+    "drop": true,
+    "height": 109.5
+   },
+   "pageerrors": []
+  },
+  "600x800": {
+   "viewport": [
+    600,
+    800
+   ],
+   "read": {
+    "vw": 600,
+    "vh": 800,
+    "display": "flex",
+    "gtc": "none",
+    "gtr": "none",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 10px",
+    "padding": "6px 14px 12px",
+    "foot": {
+     "x": 84.4,
+     "y": 524.3,
+     "w": 431.3,
+     "h": 65.6,
+     "right": 515.6,
+     "bottom": 589.9,
+     "sh": 62,
+     "ch": 62
+    },
+    "cash": {
+     "x": 99,
+     "y": 545.2,
+     "w": 91.1,
+     "h": 18.8,
+     "right": 190.1,
+     "bottom": 563.9,
+     "sh": 18,
+     "ch": 18
+    },
+    "slots": {
+     "x": 210.9,
+     "y": 545.2,
+     "w": 59.1,
+     "h": 18.8,
+     "right": 270.1,
+     "bottom": 563.9,
+     "sh": 18,
+     "ch": 18
+    },
+    "quiet": {
+     "x": 289.8,
+     "y": 531.6,
+     "w": 101.5,
+     "h": 45.8,
+     "right": 391.3,
+     "bottom": 577.4,
+     "sh": 38,
+     "ch": 38
+    },
+    "next": {
+     "x": 411.1,
+     "y": 531.6,
+     "w": 89.9,
+     "h": 45.8,
+     "right": 501,
+     "bottom": 577.4,
+     "sh": 38,
+     "ch": 38
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": false
+    }
+   },
+   "metrics": {
+    "layout": "row",
+    "overlapCS": 18.7,
+    "overlapSB": 18.7,
+    "sameRowCS": true,
+    "stackedCols": false,
+    "btnsSameRow": true,
+    "clearBtns": true,
+    "btnsSpan": true,
+    "inside": true,
+    "noWrap": true,
+    "oneLine": true,
+    "ok": true,
+    "drop": false,
+    "height": 65.6
+   },
+   "pageerrors": []
+  },
+  "667x375": {
+   "viewport": [
+    667,
+    375
+   ],
+   "read": {
+    "vw": 667,
+    "vh": 375,
+    "display": "flex",
+    "gtc": "none",
+    "gtr": "none",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 10px",
+    "padding": "6px 14px 12px",
+    "foot": {
+     "x": 184.7,
+     "y": 215.4,
+     "w": 297.5,
+     "h": 97.6,
+     "right": 482.3,
+     "bottom": 312.9,
+     "sh": 233,
+     "ch": 233
+    },
+    "cash": {
+     "x": 190.6,
+     "y": 231.3,
+     "w": 84.9,
+     "h": 17.9,
+     "right": 275.5,
+     "bottom": 249.2,
+     "sh": 43,
+     "ch": 43
+    },
+    "slots": {
+     "x": 283.8,
+     "y": 231.3,
+     "w": 55.3,
+     "h": 17.9,
+     "right": 339.1,
+     "bottom": 249.2,
+     "sh": 43,
+     "ch": 43
+    },
+    "quiet": {
+     "x": 403.8,
+     "y": 218.3,
+     "w": 72.6,
+     "h": 44,
+     "right": 476.4,
+     "bottom": 262.3,
+     "sh": 100,
+     "ch": 100
+    },
+    "next": {
+     "x": 416.8,
+     "y": 263.9,
+     "w": 59.7,
+     "h": 44,
+     "right": 476.4,
+     "bottom": 307.9,
+     "sh": 100,
+     "ch": 100
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": false
+    }
+   },
+   "metrics": {
+    "layout": "row",
+    "overlapCS": 17.9,
+    "overlapSB": -14.7,
+    "sameRowCS": true,
+    "stackedCols": false,
+    "btnsSameRow": false,
+    "clearBtns": true,
+    "btnsSpan": false,
+    "inside": true,
+    "noWrap": false,
+    "oneLine": true,
+    "ok": false,
+    "drop": true,
+    "height": 97.6
+   },
+   "pageerrors": []
+  },
+  "768x1024": {
+   "viewport": [
+    768,
+    1024
+   ],
+   "read": {
+    "vw": 768,
+    "vh": 1024,
+    "display": "flex",
+    "gtc": "none",
+    "gtr": "none",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 10px",
+    "padding": "6px 14px 12px",
+    "foot": {
+     "x": 228.8,
+     "y": 498,
+     "w": 310.5,
+     "h": 105.2,
+     "right": 539.3,
+     "bottom": 603.2,
+     "sh": 139,
+     "ch": 139
+    },
+    "cash": {
+     "x": 239.3,
+     "y": 516.4,
+     "w": 86.6,
+     "h": 17.6,
+     "right": 325.9,
+     "bottom": 534.1,
+     "sh": 24,
+     "ch": 24
+    },
+    "slots": {
+     "x": 340.9,
+     "y": 516.4,
+     "w": 56.3,
+     "h": 17.6,
+     "right": 397.1,
+     "bottom": 534.1,
+     "sh": 24,
+     "ch": 24
+    },
+    "quiet": {
+     "x": 441.8,
+     "y": 503.3,
+     "w": 87,
+     "h": 44,
+     "right": 528.8,
+     "bottom": 547.3,
+     "sh": 53,
+     "ch": 53
+    },
+    "next": {
+     "x": 453.8,
+     "y": 550.3,
+     "w": 75,
+     "h": 44,
+     "right": 528.8,
+     "bottom": 594.2,
+     "sh": 53,
+     "ch": 53
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": false
+    }
+   },
+   "metrics": {
+    "layout": "row",
+    "overlapCS": 17.7,
+    "overlapSB": -16.2,
+    "sameRowCS": true,
+    "stackedCols": false,
+    "btnsSameRow": false,
+    "clearBtns": true,
+    "btnsSpan": false,
+    "inside": true,
+    "noWrap": false,
+    "oneLine": true,
+    "ok": false,
+    "drop": true,
+    "height": 105.2
+   },
+   "pageerrors": []
+  },
+  "820x1180": {
+   "viewport": [
+    820,
+    1180
+   ],
+   "read": {
+    "vw": 820,
+    "vh": 1180,
+    "display": "flex",
+    "gtc": "none",
+    "gtr": "none",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 10px",
+    "padding": "6px 14px 12px",
+    "foot": {
+     "x": 244.2,
+     "y": 576.9,
+     "w": 331.5,
+     "h": 106.4,
+     "right": 575.8,
+     "bottom": 683.3,
+     "sh": 132,
+     "ch": 132
+    },
+    "cash": {
+     "x": 255.4,
+     "y": 595.7,
+     "w": 86.9,
+     "h": 17.6,
+     "right": 342.3,
+     "bottom": 613.3,
+     "sh": 22,
+     "ch": 22
+    },
+    "slots": {
+     "x": 358.3,
+     "y": 595.7,
+     "w": 56.4,
+     "h": 17.6,
+     "right": 414.7,
+     "bottom": 613.3,
+     "sh": 22,
+     "ch": 22
+    },
+    "quiet": {
+     "x": 475.4,
+     "y": 582.5,
+     "w": 89.1,
+     "h": 44,
+     "right": 564.6,
+     "bottom": 626.5,
+     "sh": 49,
+     "ch": 49
+    },
+    "next": {
+     "x": 487.2,
+     "y": 629.7,
+     "w": 77.3,
+     "h": 44,
+     "right": 564.6,
+     "bottom": 673.7,
+     "sh": 49,
+     "ch": 49
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": false
+    }
+   },
+   "metrics": {
+    "layout": "row",
+    "overlapCS": 17.6,
+    "overlapSB": -16.4,
+    "sameRowCS": true,
+    "stackedCols": false,
+    "btnsSameRow": false,
+    "clearBtns": true,
+    "btnsSpan": false,
+    "inside": true,
+    "noWrap": false,
+    "oneLine": true,
+    "ok": false,
+    "drop": true,
+    "height": 106.4
+   },
+   "pageerrors": []
+  },
+  "1024x768": {
+   "viewport": [
+    1024,
+    768
+   ],
+   "read": {
+    "vw": 1024,
+    "vh": 768,
+    "display": "flex",
+    "gtc": "none",
+    "gtr": "none",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 10px",
+    "padding": "6px 14px 12px",
+    "foot": {
+     "x": 305,
+     "y": 502,
+     "w": 414,
+     "h": 63,
+     "right": 719,
+     "bottom": 565,
+     "sh": 62,
+     "ch": 62
+    },
+    "cash": {
+     "x": 319,
+     "y": 522,
+     "w": 87.9,
+     "h": 18,
+     "right": 406.9,
+     "bottom": 540,
+     "sh": 18,
+     "ch": 18
+    },
+    "slots": {
+     "x": 426.9,
+     "y": 522,
+     "w": 57,
+     "h": 18,
+     "right": 483.9,
+     "bottom": 540,
+     "sh": 18,
+     "ch": 18
+    },
+    "quiet": {
+     "x": 502.3,
+     "y": 509,
+     "w": 97.7,
+     "h": 44,
+     "right": 600,
+     "bottom": 553,
+     "sh": 38,
+     "ch": 38
+    },
+    "next": {
+     "x": 618.5,
+     "y": 509,
+     "w": 86.5,
+     "h": 44,
+     "right": 705,
+     "bottom": 553,
+     "sh": 38,
+     "ch": 38
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": false
+    }
+   },
+   "metrics": {
+    "layout": "row",
+    "overlapCS": 18,
+    "overlapSB": 18,
+    "sameRowCS": true,
+    "stackedCols": false,
+    "btnsSameRow": true,
+    "clearBtns": true,
+    "btnsSpan": true,
+    "inside": true,
+    "noWrap": true,
+    "oneLine": true,
+    "ok": true,
+    "drop": false,
+    "height": 63
+   },
+   "pageerrors": []
+  },
+  "1440x900": {
+   "viewport": [
+    1440,
+    900
+   ],
+   "read": {
+    "vw": 1440,
+    "vh": 900,
+    "display": "flex",
+    "gtc": "none",
+    "gtr": "none",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "gap": "4px 10px",
+    "padding": "6px 14px 12px",
+    "foot": {
+     "x": 477.4,
+     "y": 588.3,
+     "w": 485.2,
+     "h": 73.8,
+     "right": 962.6,
+     "bottom": 662.2,
+     "sh": 62,
+     "ch": 62
+    },
+    "cash": {
+     "x": 493.8,
+     "y": 611.8,
+     "w": 103,
+     "h": 21.1,
+     "right": 596.8,
+     "bottom": 632.9,
+     "sh": 18,
+     "ch": 18
+    },
+    "slots": {
+     "x": 620.2,
+     "y": 611.8,
+     "w": 66.8,
+     "h": 21.1,
+     "right": 687,
+     "bottom": 632.9,
+     "sh": 18,
+     "ch": 18
+    },
+    "quiet": {
+     "x": 708.7,
+     "y": 596.5,
+     "w": 114.5,
+     "h": 51.6,
+     "right": 823.2,
+     "bottom": 648.1,
+     "sh": 38,
+     "ch": 38
+    },
+    "next": {
+     "x": 844.8,
+     "y": 596.5,
+     "w": 101.4,
+     "h": 51.6,
+     "right": 946.2,
+     "bottom": 648.1,
+     "sh": 38,
+     "ch": 38
+    },
+    "hint": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "hint2": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0,
+     "sh": 0,
+     "ch": 0
+    },
+    "texts": {
+     "cash": "现金 ¥30,551",
+     "slots": "门路 0/2",
+     "quiet": "去店铺 ↳",
+     "next": "收工 ›"
+    },
+    "mq": {
+     "w420": false
+    }
+   },
+   "metrics": {
+    "layout": "row",
+    "overlapCS": 21.1,
+    "overlapSB": 21.1,
+    "sameRowCS": true,
+    "stackedCols": false,
+    "btnsSameRow": true,
+    "clearBtns": true,
+    "btnsSpan": true,
+    "inside": true,
+    "noWrap": true,
+    "oneLine": true,
+    "ok": true,
+    "drop": false,
+    "height": 73.8
+   },
+   "pageerrors": []
+  }
+ },
+ "summary": {
+  "total": 13,
+  "ok": 7,
+  "drop": [
+   "430x932",
+   "480x800",
+   "540x800",
+   "667x375",
+   "768x1024",
+   "820x1180"
+  ],
+  "noWrapFalse": [
+   "430x932",
+   "480x800",
+   "540x800",
+   "667x375",
+   "768x1024",
+   "820x1180"
+  ]
+ }
+}

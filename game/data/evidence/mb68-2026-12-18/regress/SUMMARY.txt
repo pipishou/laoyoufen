@@ -1,0 +1,13 @@
+START
+ios_default exit=0 secs=21
+ios_multi exit=0 secs=82
+iphone_flow exit=0 secs=50
+h5 exit=0 secs=32
+mobile exit=1 secs=100
+mb28c exit=1 secs=15
+mb52 exit=0 secs=28
+mb54 exit=0 secs=33
+mb55 exit=0 secs=30
+mb65 exit=0 secs=53
+framediff exit=1 secs=157
+DONE
