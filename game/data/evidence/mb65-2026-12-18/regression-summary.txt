@@ -1,0 +1,9 @@
+mb52_probe.py preview 4258 exit=0
+mb53_probe.py preview 4258 exit=0
+mb54_probe.py preview 4258 exit=0
+mb55_probe.py preview 4258 exit=0
+mb62_probe.py preview 4258 exit=0
+mb27b_probe.py preview 4258 exit=0
+mb59_probe.py preview 4258 exit=1（仅 needs_dev_server 的 dev_guard 拒 preview，功能项无红）
+mb59_probe.py dev 4249 exit=0（11/11 全过）
+framediff_probe.py preview 4258：重存 5 个 375x667 状态基准后 30/30 通过、0 px
