@@ -1,0 +1,22 @@
+# MB67′ 消融红样：--mutate dayfoot（注入 .dayfoot{display:flex;flex-direction:column} 强制按钮掉行）
+# 命令：python -X utf8 tools/gate/ios_probe.py --url http://127.0.0.1:4254/ --mutate dayfoot --out-dir game/data/evidence/mb67-2026-12-18/ios_mutate
+# 期望：dayfoot_one_line 判红（掉行被抓到），exit 1。实测 exit=1
+
+
+== 393x852（默认/主视口） ==
+  ✓ tap_floor[hud] · 21 枚 · 不达标 0
+  ✓ tap_floor[prefs] · 35 枚 · 不达标 0
+  ✓ tap_floor[dayreport] · 23 枚 · 不达标 0
+  ✓ tap_floor[reduced] · 21 枚 · 不达标 0
+  ✓ tap_floor[shop] · 109 枚 · 不达标 0 · 滚 34 步 · 到底 True · 打开 True
+  ✓ tap_floor[recipe] · 51 枚 · 不达标 0 · 滚 8 步 · 到底 True · 打开 True
+  ✓ pill_two_lines[hud] · {'text': '● 开门营业', 'w': 152.8, 'h': 44, 'x': 234.7, 'y': 99.6, 'ws': 'pre-line', 'lines': 2, 'overflow': 0}
+  ✓ bar_no_overflow[hud] · scroll 190 / client 190 · overflow-y hidden
+  ✓ pill_two_lines[reduced] · {'text': '● 开门营业', 'w': 152.8, 'h': 44, 'x': 234.7, 'y': 99.6, 'ws': 'pre-line', 'lines': 2, 'overflow': 0}
+  ✓ bar_no_overflow[reduced] · scroll 190 / client 190 · overflow-y hidden
+  ✗ dayfoot_one_line · {'cash': {'w': 53.3, 'h': 16.4, 'x': 169.8, 'y': 508.3}, 'slots': {'w': 58, 'h': 18.4, 'x': 167.5, 'y': 527.4}, 'btn': {'w': 73.4, 'h': 44, 'x': 257.5, 'y': 595.3}, 'quiet': {'w': 86.1, 'h': 44, 'x': 244.8, 'y': 548.6}, 'overlapCS': -2.7, 'overlapSB': -49.5, 'layout': 'other', 'sameRowCS': False, 'stackedCols': False, 'btnsSameRow': False, 'clearBtns': True, 'btnsSpan': False, 'inside': True, 'noWrap': False, 'oneLine': True, 'height': 146.7}
+  ✓ anim_fallback · animation-timeline=True · dvh=True · env(safe-area)=True
+  ✓ console_clean · 白名单 2 条 · 判红 0 条
+
+12/13 true · 视口 393x852 · UA=Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Apple
+→ D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork53\game\data\evidence\mb67-2026-12-18\ios_mutate\ios_probe.json

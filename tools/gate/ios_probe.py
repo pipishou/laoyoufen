@@ -70,6 +70,11 @@ IPHONE = dict(viewport={"width": 393, "height": 852}, device_scale_factor=3,
               user_agent=("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
                           "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"))
 
+# 批 MB67′（P1272）：消融自证用 —— 注入「按钮掉行」的坏布局，dayfoot_one_line 必须因此判红。
+# 只证判别力；这个 CSS 只在 --mutate dayfoot 时注入，任何正常路径都不会加载。
+MUTATE_CSS = {
+    "dayfoot": ".dayfoot{display:flex!important;flex-direction:column!important;align-items:flex-start!important;}",
+}
 DEFAULT_VIEWPORTS = [(393, 852)]
 
 # 粗指针口径（批 MB11′ 起从 `tap_floor.py` 取，不再在这里写第二份）：
@@ -131,19 +136,40 @@ MEASURE = r"""
   if (bar) out.bar = { ...box(bar), scrollH: bar.scrollHeight, clientH: bar.clientHeight,
                        overflowY: getComputedStyle(bar).overflowY };
 
-  // 4) 打烊单三件
+  // 4) 打烊单脚（批 MB67′ · P1272 重立几何判据）：
+  //    ≤420 窄屏（MB52′）是两行网格：左列「现金 / 门路」竖叠同列（stackedCols），
+  //    右两颗按钮（.daybtn.quiet + [data-day-next]）并排一行、纵向跨住左列两行（btnsSpan）；
+  //    >420 宽度是旧 flex：现金/门路同行（sameRowCS），按钮同行。
+  //    两种排法都算过；唯一判红的是「掉行」—— 按钮掉到块下面 / 按钮自己换行 / 压住左块 / 出脚框。
+  //    旧判据 `overlapCS > 0 && overlapSB > 0` 要求现金与门路横向同一行，对 MB52′ 的两行网格是过期的。
   const foot = document.querySelector('.dayfoot');
   if (foot) {
     const cash = foot.querySelector('.dcash'), slots = foot.querySelector('.dslots'), btn = foot.querySelector('[data-day-next]');
     if (cash && slots && btn) {
       const c = cash.getBoundingClientRect(), s = slots.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      const fr = foot.getBoundingClientRect();
+      const qel = foot.querySelector('.daybtn.quiet');
+      const q = qel ? qel.getBoundingClientRect() : null;
       const overlap = (a, b2) => Math.min(a.bottom, b2.bottom) - Math.max(a.top, b2.top);
+      const r1 = (v) => Math.round(v*10)/10;
+      const btns = q ? [q, b] : [b];
+      const sameRowCS = overlap(c, s) > 0 && Math.abs(c.top - s.top) <= 3;
+      const stackedCols = s.top >= c.bottom - 1 && Math.abs(s.left - c.left) <= 2;
+      const blockRight = Math.max(c.right, s.right);
+      const blockTop = Math.min(c.top, s.top), blockBottom = Math.max(c.bottom, s.bottom);
+      const btnsSameRow = btns.every(x => Math.abs(x.top - btns[0].top) <= 1) && (!q || q.right <= b.left + 0.5);
+      const clearBtns = btns.every(x => blockRight <= x.left + 0.5);
+      const btnsSpan = btns.every(x => x.top <= blockTop + 6 && x.bottom >= blockBottom - 6);
+      const inside = btns.every(x => x.left >= fr.left - 0.5 && x.right <= fr.right + 0.5 && x.top >= fr.top - 0.5 && x.bottom <= fr.bottom - 0.5);
       out.foot = {
-        cash: box(cash), slots: box(slots), btn: box(btn),
-        overlapCS: Math.round(overlap(c, s)*10)/10,
-        overlapSB: Math.round(overlap(s, b)*10)/10,
+        cash: box(cash), slots: box(slots), btn: box(btn), quiet: qel ? box(qel) : null,
+        overlapCS: r1(overlap(c, s)),
+        overlapSB: r1(overlap(s, b)),
+        layout: stackedCols ? 'stacked-cols' : (sameRowCS ? 'row' : 'other'),
+        sameRowCS, stackedCols, btnsSameRow, clearBtns, btnsSpan, inside,
+        noWrap: (stackedCols || sameRowCS) && btnsSameRow && clearBtns && btnsSpan && inside,
         oneLine: [cash, slots, btn].every(el => el.scrollHeight <= el.clientHeight + 1),
-        height: Math.round(foot.getBoundingClientRect().height*10)/10,
+        height: Math.round(fr.height*10)/10,
       };
     }
   }
@@ -359,7 +385,7 @@ def tap_fail(rows):
     return [r for r in rows if r["h"] < hmin - TOL or r["w"] < wmin - TOL]
 
 
-def run_viewport(browser, w, h, default_shot, trace_dir=None, inject_404=False):
+def run_viewport(browser, w, h, default_shot, trace_dir=None, inject_404=False, mutate=None):
     """跑一档视口。返回 {res, verdicts, console}；判据就在这里判，主流程只负责汇总。"""
     tag = vp_tag(w, h)
     res, fails = {}, []
@@ -388,6 +414,8 @@ def run_viewport(browser, w, h, default_shot, trace_dir=None, inject_404=False):
         ctx.tracing.start(screenshots=True, snapshots=True)
     pg.on("console", lambda m: console_errs.append(console_row(m)) if m.type == "error" else None)
     open_app(pg)
+    if mutate in MUTATE_CSS:
+        pg.add_style_tag(content=MUTATE_CSS[mutate])
     if inject_404:
         # 自证用：一个没人认识的资源 404，白名单必须把它判红。
         # 只用 fetch 不够 —— 404 是**正常响应**，浏览器不会往 console 里写 error（实测 0 条，
@@ -483,7 +511,10 @@ def run_viewport(browser, w, h, default_shot, trace_dir=None, inject_404=False):
                   f"scroll {b['scrollH']} / client {b['clientH']} · overflow-y {b['overflowY']}")
 
     f = res["dayreport"]["foot"]
-    judge("dayfoot_one_line", bool(f) and f["overlapCS"] > 0 and f["overlapSB"] > 0 and f["oneLine"],
+    # 批 MB67′（P1272）：旧判据要 overlapCS>0 && overlapSB>0（现金/门路/按钮同一横行），
+    # 对 MB52′ 窄屏两行网格（现金/门路竖叠同列、按钮跨两行）过期 → 按现几何重立：
+    # 读 noWrap（两种排法之一 + 按钮同行 + 不压左块 + 纵向跨住左块 + 不出脚框），同样抓「掉行」。
+    judge("dayfoot_one_line", bool(f) and bool(f.get("noWrap")) and bool(f.get("oneLine")),
           f"{f}" if f else "打烊单三件没找齐")
 
     a = res["hud"]["anim"]
@@ -510,6 +541,8 @@ def main():
     ap.add_argument("--trace", default=None, help="给主视口落 Playwright trace 的目录（trace-<tag>.zip）")
     ap.add_argument("--inject-404", action="store_true", dest="inject_404",
                     help="自证：页面里 fetch 一个不存在的资源，console_clean 必须因此判红")
+    ap.add_argument("--mutate", default=None, choices=sorted(MUTATE_CSS),
+                    help="消融自证：注入坏布局让 dayfoot_one_line 必红（只证判别力，不该见绿）")
     args = ap.parse_args()
     URL = args.url
     if args.out_dir:
@@ -521,7 +554,8 @@ def main():
         trace_dir = args.trace if os.path.isabs(args.trace) else os.path.join(ROOT, args.trace)
 
     res = {"url": URL, "viewports": {}, "verdicts": {}, "console": [], "console_allowed": [],
-           "console_red": [], "flags": {"inject404": bool(args.inject_404), "trace": trace_dir}}
+           "console_red": [], "flags": {"inject404": bool(args.inject_404), "trace": trace_dir,
+                                        "mutate": args.mutate}}
     fails = []
 
     with sync_playwright() as pw:
@@ -533,7 +567,8 @@ def main():
             # 判据名与顶层摊平看「是不是第一个」（老探针读顶层键）。
             default_shot = (w, h) == tuple(DEFAULT_VIEWPORTS[0])
             print(f"\n== {tag}{'（默认/主视口）' if primary else ''} ==")
-            r = run_viewport(browser, w, h, default_shot, trace_dir=trace_dir, inject_404=args.inject_404)
+            r = run_viewport(browser, w, h, default_shot, trace_dir=trace_dir, inject_404=args.inject_404,
+                             mutate=args.mutate)
             res["viewports"][tag] = {**r["res"], "verdicts": r["verdicts"],
                                      "console": r["console"], "console_red": r["console_red"],
                                      "console_allowed": r["console_allowed"]}
