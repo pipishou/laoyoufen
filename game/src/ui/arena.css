@@ -19,6 +19,8 @@
 .arena .abox {
   width: min(640px, 100%);
   max-height: calc(100vh - 32px);
+  /* 批 MB64′：地址栏收缩时 vh 不跟着变，dvh 跟；老浏览器不认 dvh 时回落到上一行 */
+  max-height: calc(100dvh - 32px);
   overflow: auto;
   background: var(--paper2);
   border: 4px solid var(--ink);

@@ -1,0 +1,37 @@
+/* 批 MB64′（2026-12-17）· 手机浏览器适配兜底（方案见 docs/手机浏览器适配方案-2026-12-17.md）
+   这个文件刻意不进 fs_probe 的六个字号 token 清单：
+   它只处理「屏幕像素口径」的事（iOS 聚焦放大 / 系统自动放大字号 / 粗指针触控地板），
+   不参与舞台内字号阶（那是 type-scale.css 的事）。 */
+
+/* 1) iOS 横屏时会自己把正文字号放大，这里关掉（浏览器替玩家做缩放的兜底） */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 2) iOS Safari 聚焦输入框时若 computed font-size < 16px 会把整页放大：
+      输入框字号给 16px 地板；桌面/竖屏本来更大（var(--t-1) > 16）则不变，观感由 max() 保住。
+      只对粗指针（触屏）生效：桌面鼠标档的输入框观感一个像素不动（framediff 基准不变）。 */
+@media (pointer: coarse) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]),
+  select,
+  textarea {
+    font-size: max(16px, var(--t-1, 16px));
+  }
+
+  /* 3) 粗指针触控地板（tap_floor.TOUCH_FLOOR：高 43.5 / 宽 27.5 屏幕 px）：
+        建店屏的店名 chip（原本 26 高）与窄横屏顶栏的「常客/喜好」紧凑入口（原本 18 高）
+        在真机触屏上点不中。只对 pointer: coarse 生效 —— 桌面/鼠标档观感不变。 */
+  .namechips .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  #topbar[data-tight] .regsjump {
+    box-sizing: border-box;
+    /* 它在 #stage 里（随舞台缩放）：地板要用 44 屏幕 px ÷ 舞台缩放的 --tap-floor，
+       写死 44px 在 844×390 只落到 22 屏幕 px。 */
+    min-height: var(--tap-floor, max(44px, var(--tap-min, 44px)));
+  }
+}

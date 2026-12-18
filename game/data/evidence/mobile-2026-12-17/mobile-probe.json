@@ -1,0 +1,981 @@
+{
+ "url": "http://localhost:4254/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb64-mobile-matrix · 实到 batch/mb64-mobile-matrix/19942706 · 本树 HEAD 19942706"
+  },
+  {
+   "name": "overflow:iphone-se3",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:iphone-se3",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:iphone-se3",
+   "ok": true,
+   "detail": "可见可点 112 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:iphone-se3",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:iphone-se3",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:iphone-se3",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "overflow:iphone-13",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:iphone-13",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:iphone-13",
+   "ok": true,
+   "detail": "可见可点 113 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:iphone-13",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:iphone-13",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:iphone-13",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "rotate:iphone-13",
+   "ok": true,
+   "detail": "→844x390 stage=landscape 溢出=0 stage 446.7x335 @(198.7,-0.0) 视口 844x390"
+  },
+  {
+   "name": "rotate_back:iphone-13",
+   "ok": true,
+   "detail": "→390x844 stage=portrait 溢出=0 stage 390x843.7 @(-0.0,0.2) 视口 390x844"
+  },
+  {
+   "name": "addressbar:iphone-13",
+   "ok": true,
+   "detail": "高 844→764 · stage=portrait 溢出=0 stage 390x763.8 @(-0.0,0.1) 视口 390x764"
+  },
+  {
+   "name": "overflow:pixel-7",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:pixel-7",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:pixel-7",
+   "ok": true,
+   "detail": "可见可点 113 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:pixel-7",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:pixel-7",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:pixel-7",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "overflow:galaxy-s8",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:galaxy-s8",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:galaxy-s8",
+   "ok": true,
+   "detail": "可见可点 108 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:galaxy-s8",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:galaxy-s8",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:galaxy-s8",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "overflow:ipad-mini",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:ipad-mini",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:ipad-mini",
+   "ok": true,
+   "detail": "可见可点 136 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:ipad-mini",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:ipad-mini",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:ipad-mini",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "overflow:iphone-13-land",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:iphone-13-land",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:iphone-13-land",
+   "ok": true,
+   "detail": "可见可点 40 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:iphone-13-land",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:iphone-13-land",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:iphone-13-land",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "overflow:galaxy-s8-land",
+   "ok": true,
+   "detail": "各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）"
+  },
+  {
+   "name": "stage_fits:galaxy-s8-land",
+   "ok": true,
+   "detail": "各屏 #stage 占位在视口内"
+  },
+  {
+   "name": "tap_floor:galaxy-s8-land",
+   "ok": true,
+   "detail": "可见可点 35 枚 · 不达标 0"
+  },
+  {
+   "name": "input_font:galaxy-s8-land",
+   "ok": true,
+   "detail": "文本输入框 2 个 · 最小字号 16 · 不达标 0"
+  },
+  {
+   "name": "playable:galaxy-s8-land",
+   "ok": true,
+   "detail": "phase=open · 店铺面板开=True · 打烊单可见=True"
+  },
+  {
+   "name": "pageerror:galaxy-s8-land",
+   "ok": true,
+   "detail": "pageerror 0 条 []"
+  },
+  {
+   "name": "g_source",
+   "ok": true,
+   "detail": "arena 100vh:True 100dvh兜底:True · mobile.css text-size-adjust:True 输入框16:True · preload 先于样式:True 引用 mobile.css:True"
+  }
+ ],
+ "runtime": {
+  "iphone-se3": {
+   "viewport": [
+    375,
+    667
+   ],
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 194,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 24.58,
+     "w": 76.8,
+     "h": 22.8,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0.2,
+      "right": 375,
+      "bottom": 666.8,
+      "w": 375,
+      "h": 666.6
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 194,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0.2,
+      "right": 375,
+      "bottom": 666.8,
+      "w": 375,
+      "h": 666.6
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0.2,
+      "right": 375,
+      "bottom": 666.8,
+      "w": 375,
+      "h": 666.6
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 24.58,
+       "w": 76.8,
+       "h": 22.8
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0.2,
+      "right": 375,
+      "bottom": 666.8,
+      "w": 375,
+      "h": 666.6
+     },
+     "inputs": []
+    }
+   }
+  },
+  "iphone-13": {
+   "viewport": [
+    390,
+    844
+   ],
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 209,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 23.63,
+     "w": 79.9,
+     "h": 23,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 843.8,
+      "w": 390,
+      "h": 843.7
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 209,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 843.8,
+      "w": 390,
+      "h": 843.7
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 843.8,
+      "w": 390,
+      "h": 843.7
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 23.63,
+       "w": 79.9,
+       "h": 23
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.2,
+      "right": 390,
+      "bottom": 843.8,
+      "w": 390,
+      "h": 843.7
+     },
+     "inputs": []
+    }
+   },
+   "rotate": {
+    "land": {
+     "kind": "landscape",
+     "overflowX": 0
+    },
+    "back": {
+     "kind": "portrait",
+     "overflowX": 0
+    }
+   },
+   "addressbar": {
+    "vh": 764,
+    "stageKind": "portrait",
+    "overflowX": 0,
+    "stage": {
+     "x": -0.0,
+     "y": 0.1,
+     "right": 390,
+     "bottom": 763.9,
+     "w": 390,
+     "h": 763.8
+    }
+   }
+  },
+  "pixel-7": {
+   "viewport": [
+    412,
+    915
+   ],
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 231,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 22.37,
+     "w": 84.4,
+     "h": 23.6,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.1,
+      "right": 412,
+      "bottom": 914.9,
+      "w": 412,
+      "h": 914.9
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 231,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.1,
+      "right": 412,
+      "bottom": 914.9,
+      "w": 412,
+      "h": 914.9
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.1,
+      "right": 412,
+      "bottom": 914.9,
+      "w": 412,
+      "h": 914.9
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 22.37,
+       "w": 84.4,
+       "h": 23.6
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": -0.0,
+      "y": 0.1,
+      "right": 412,
+      "bottom": 914.9,
+      "w": 412,
+      "h": 914.9
+     },
+     "inputs": []
+    }
+   }
+  },
+  "galaxy-s8": {
+   "viewport": [
+    360,
+    740
+   ],
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 181.7,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 25.6,
+     "w": 73.8,
+     "h": 23.8,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0,
+      "right": 360,
+      "bottom": 740,
+      "w": 360,
+      "h": 740
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 181.7,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0,
+      "right": 360,
+      "bottom": 740,
+      "w": 360,
+      "h": 740
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0,
+      "right": 360,
+      "bottom": 740,
+      "w": 360,
+      "h": 740
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 25.6,
+       "w": 73.8,
+       "h": 23.8
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "portrait",
+     "stage": {
+      "x": 0,
+      "y": 0,
+      "right": 360,
+      "bottom": 740,
+      "w": 360,
+      "h": 740
+     },
+     "inputs": []
+    }
+   }
+  },
+  "ipad-mini": {
+   "viewport": [
+    768,
+    1024
+   ],
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 567,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 20,
+     "w": 88.5,
+     "h": 23.3,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 0,
+      "y": 112,
+      "right": 768,
+      "bottom": 688,
+      "w": 768,
+      "h": 576
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 567,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 0,
+      "y": 112,
+      "right": 768,
+      "bottom": 688,
+      "w": 768,
+      "h": 576
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 0,
+      "y": 112,
+      "right": 768,
+      "bottom": 688,
+      "w": 768,
+      "h": 576
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 20,
+       "w": 88.5,
+       "h": 23.3
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 0,
+      "y": 112,
+      "right": 768,
+      "bottom": 688,
+      "w": 768,
+      "h": 576
+     },
+     "inputs": []
+    }
+   }
+  },
+  "iphone-13-land": {
+   "viewport": [
+    844,
+    390
+   ],
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 591,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 34.39,
+     "w": 51.5,
+     "h": 20.9,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 198.7,
+      "y": -0.0,
+      "right": 645.3,
+      "bottom": 335,
+      "w": 446.7,
+      "h": 335
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 591,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 198.7,
+      "y": -0.0,
+      "right": 645.3,
+      "bottom": 335,
+      "w": 446.7,
+      "h": 335
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 198.7,
+      "y": -0.0,
+      "right": 645.3,
+      "bottom": 335,
+      "w": 446.7,
+      "h": 335
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 34.39,
+       "w": 51.5,
+       "h": 20.9
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 198.7,
+      "y": -0.0,
+      "right": 645.3,
+      "bottom": 335,
+      "w": 446.7,
+      "h": 335
+     },
+     "inputs": []
+    }
+   }
+  },
+  "galaxy-s8-land": {
+   "viewport": [
+    740,
+    360
+   ],
+   "overflow": {
+    "setup": 0,
+    "hud": 0,
+    "shop": 0,
+    "dayreport": 0
+   },
+   "stageBad": {},
+   "tapBad": [],
+   "inputs": [
+    {
+     "id": "shopname",
+     "cls": "ninput",
+     "fs": 16,
+     "w": 539,
+     "h": 34,
+     "screen": "setup"
+    },
+    {
+     "id": "",
+     "cls": "",
+     "fs": 37.77,
+     "w": 46.9,
+     "h": 19.9,
+     "screen": "shop"
+    }
+   ],
+   "screens": {
+    "setup": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 166.7,
+      "y": 0,
+      "right": 573.3,
+      "bottom": 305,
+      "w": 406.6,
+      "h": 305
+     },
+     "inputs": [
+      {
+       "id": "shopname",
+       "cls": "ninput",
+       "fs": 16,
+       "w": 539,
+       "h": 34
+      }
+     ]
+    },
+    "hud": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 166.7,
+      "y": 0,
+      "right": 573.3,
+      "bottom": 305,
+      "w": 406.6,
+      "h": 305
+     },
+     "inputs": []
+    },
+    "shop": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 166.7,
+      "y": 0,
+      "right": 573.3,
+      "bottom": 305,
+      "w": 406.6,
+      "h": 305
+     },
+     "inputs": [
+      {
+       "id": "",
+       "cls": "",
+       "fs": 37.77,
+       "w": 46.9,
+       "h": 19.9
+      }
+     ]
+    },
+    "dayreport": {
+     "overflowX": 0,
+     "stageKind": "landscape",
+     "stage": {
+      "x": 166.7,
+      "y": 0,
+      "right": 573.3,
+      "bottom": 305,
+      "w": 406.6,
+      "h": 305
+     },
+     "inputs": []
+    }
+   }
+  }
+ },
+ "pageErrors": []
+}
