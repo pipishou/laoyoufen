@@ -15,6 +15,7 @@
   python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/ --evid mb71-2026-12-18
 """
 import argparse
+import hashlib
 import json
 import os
 import socket
@@ -53,15 +54,48 @@ def _run(cmd, cwd=ROOT, timeout=120, env=None):
                           encoding="utf-8", errors="replace", timeout=timeout, env=env)
 
 
+def _sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def _fingerprint(dirp):
+    """按内容比（size + sha256），不比 mtime；跨 worktree / checkout 不假红。"""
     out = []
     if not dirp.exists():
         return out
     for p in sorted(dirp.rglob("*")):
         if p.is_file():
-            st = p.stat()
-            out.append([str(p.relative_to(dirp)).replace("\\", "/"), st.st_mtime_ns, st.st_size])
+            out.append([str(p.relative_to(dirp)).replace("\\", "/"), p.stat().st_size, _sha256_file(p)])
     return out
+
+
+def _is_content_fp(fp):
+    """新格式：[[rel, size:int, sha256:64位hex], ...]。"""
+    if not isinstance(fp, list):
+        return False
+    for row in fp:
+        if not (isinstance(row, list) and len(row) == 3 and isinstance(row[0], str)
+                and isinstance(row[1], int) and not isinstance(row[1], bool)
+                and isinstance(row[2], str) and len(row[2]) == 64
+                and all(c in "0123456789abcdef" for c in row[2])):
+            return False
+    return True
+
+
+def _is_legacy_fp(fp):
+    """旧格式：[[rel, mtime_ns:int, size:int], ...]（没有 sha256，允许重建）。"""
+    if not isinstance(fp, list):
+        return False
+    for row in fp:
+        if not (isinstance(row, list) and len(row) == 3 and isinstance(row[0], str)
+                and isinstance(row[1], int) and not isinstance(row[1], bool)
+                and isinstance(row[2], int) and not isinstance(row[2], bool)):
+            return False
+    return True
 
 
 def _py(code, cwd=ROOT, env=None):
@@ -131,7 +165,7 @@ def main():
           and "--allow-busy" in play,
           "端口查看/清理命令 + --allow-busy")
 
-    # P1280：旧证据目录指纹（若首次运行则建基线）
+    # P1280：旧证据目录内容指纹（size + sha256；不比 mtime；若首次运行则建基线）
     fp_file = EVID / "old-mobile-fingerprint.json"
     cur_fp = _fingerprint(OLD_MOBILE)
     if fp_file.exists():
@@ -139,12 +173,20 @@ def main():
             base_fp = json.loads(fp_file.read_text(encoding="utf-8"))
         except Exception:
             base_fp = None
-        check("p1280_old_mobile_untouched", base_fp == cur_fp,
-              "文件 %d 个 · 基线一致=%s" % (len(cur_fp), base_fp == cur_fp))
+        if _is_content_fp(base_fp):
+            check("p1280_old_mobile_untouched", bool(cur_fp) and base_fp == cur_fp,
+                  "文件 %d 个（sha256） · 基线一致=%s" % (len(cur_fp), base_fp == cur_fp))
+        elif _is_legacy_fp(base_fp):
+            fp_file.write_text(json.dumps(cur_fp, ensure_ascii=False), encoding="utf-8")
+            check("p1280_old_mobile_untouched", bool(cur_fp),
+                  "旧基线无 sha256 → 已按内容重建 %d 个文件（size+sha256）" % len(cur_fp))
+        else:
+            check("p1280_old_mobile_untouched", False,
+                  "基线不可读或格式不符：%s" % fp_file.name)
     else:
         fp_file.write_text(json.dumps(cur_fp, ensure_ascii=False), encoding="utf-8")
         check("p1280_old_mobile_untouched", bool(cur_fp),
-              "建立基线 %d 个文件（之后跑 mobile_probe 再复验）" % len(cur_fp))
+              "建立内容基线（size+sha256） %d 个文件" % len(cur_fp))
 
     # P1280/P1298：导入即读默认值（不写文件）
     code = (
