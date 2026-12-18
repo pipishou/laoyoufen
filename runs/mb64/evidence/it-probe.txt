@@ -1,0 +1,47 @@
+PASS z_tree_assert · 期望来源 git · 期望 batch/mb64-mobile-matrix · 实到 batch/mb64-mobile-matrix/19942706 · 本树 HEAD 19942706
+PASS overflow:iphone-se3 · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-se3 · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-se3 · 可见可点 112 枚 · 不达标 0
+PASS input_font:iphone-se3 · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:iphone-se3 · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:iphone-se3 · pageerror 0 条 []
+PASS overflow:iphone-13 · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-13 · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-13 · 可见可点 113 枚 · 不达标 0
+PASS input_font:iphone-13 · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:iphone-13 · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:iphone-13 · pageerror 0 条 []
+PASS rotate:iphone-13 · →844x390 stage=landscape 溢出=0 stage 446.7x335 @(198.7,-0.0) 视口 844x390
+PASS rotate_back:iphone-13 · →390x844 stage=portrait 溢出=0 stage 390x843.7 @(-0.0,0.2) 视口 390x844
+PASS addressbar:iphone-13 · 高 844→764 · stage=portrait 溢出=0 stage 390x763.8 @(-0.0,0.1) 视口 390x764
+PASS overflow:pixel-7 · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:pixel-7 · 各屏 #stage 占位在视口内
+PASS tap_floor:pixel-7 · 可见可点 113 枚 · 不达标 0
+PASS input_font:pixel-7 · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:pixel-7 · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:pixel-7 · pageerror 0 条 []
+PASS overflow:galaxy-s8 · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:galaxy-s8 · 各屏 #stage 占位在视口内
+PASS tap_floor:galaxy-s8 · 可见可点 108 枚 · 不达标 0
+PASS input_font:galaxy-s8 · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:galaxy-s8 · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:galaxy-s8 · pageerror 0 条 []
+PASS overflow:ipad-mini · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:ipad-mini · 各屏 #stage 占位在视口内
+PASS tap_floor:ipad-mini · 可见可点 136 枚 · 不达标 0
+PASS input_font:ipad-mini · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:ipad-mini · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:ipad-mini · pageerror 0 条 []
+PASS overflow:iphone-13-land · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-13-land · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-13-land · 可见可点 40 枚 · 不达标 0
+PASS input_font:iphone-13-land · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:iphone-13-land · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:iphone-13-land · pageerror 0 条 []
+PASS overflow:galaxy-s8-land · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:galaxy-s8-land · 各屏 #stage 占位在视口内
+PASS tap_floor:galaxy-s8-land · 可见可点 35 枚 · 不达标 0
+PASS input_font:galaxy-s8-land · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:galaxy-s8-land · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:galaxy-s8-land · pageerror 0 条 []
+PASS g_source · arena 100vh:True 100dvh兜底:True · mobile.css text-size-adjust:True 输入框16:True · preload 先于样式:True 引用 mobile.css:True

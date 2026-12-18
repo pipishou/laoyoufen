@@ -1,0 +1,662 @@
+{
+  "id": "RUN-20261218-MB62",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB62′（未读浮层收尾 P1235–P1239）",
+    "profile": "P1",
+    "build": "main@6ae2ba4c（merge MB62′/MB63′/MB64′，含 25853093、a548129f sim_digest 归一、9ec333fe 缓存） + build id 06167778c5",
+    "scope": "ui/hud.ts + ui/hud.css + ui/toast-clock.ts + ui/guide.css + mb62.test.ts + mb62_probe.py"
+  },
+  "started_at": "2026-12-17T21:00:00+08:00",
+  "fact_sources": [
+    "缺陷回归：P1235–P1239（MB58′ 新缺口）",
+    "副窗1 回执（MB62′ 提交 d767ad71，probe 18/18，消融红样，旧门不退）",
+    "主窗亲跑（main 合并后复跑 mb62/mb58/mb57/mb54/mb53/mb52/mb55、扫批 45、替身、五门、部署比对）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "P1256–P1260（展开态重开保留 / 稳定 id / z token 无回退 / 残留监听实测 / P1237-39 无消融）",
+      "reason": "已记缺口，下一批"
+    },
+    {
+      "item": "真机触屏量尺",
+      "reason": "Chromium 三视口"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 22,
+    "pass": 22,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 3,
+    "S2": 19,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "18 条 IT 全 pass；S0/S1 无未收敛；P1235–P1239 已解（重画保展开 / 读屏念覆盖数 / 三视口展开态与实时重画 / guide 层值走 token / Esc 按需监听单测）；两消融红样成立；旧门全不退；四种子逐位不变；部署后 site_gate 29/29、线上 16 文件 SAME。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "z_tree_assert",
+      "method": "z_tree_assert（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 z_tree_assert 为 true",
+      "actual": "PASS z_tree_assert · 期望来源 git · 期望 batch/mb62-unread-tail · 实到 batch/mb62-unread-tail/19942706 · 本树 HEAD 19942706",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "p1236_covered_zero",
+      "method": "p1236_covered_zero（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1236_covered_zero 为 true",
+      "actual": "PASS p1236_covered_zero · mark='新消息 3' aria='新消息 3 条，点开看' live='新消息 3 条'",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "p1235_expand_survives",
+      "method": "p1235_expand_survives（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1235_expand_survives 为 true",
+      "actual": "PASS p1235_expand_survives · expandedText='套餐开了：饮料少收 ¥1，客人觉得划算' afterItems=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了'] afterExpanded=['false', 'true', 'false'] idx=1",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "p1235_new_item_collapsed",
+      "method": "p1235_new_item_collapsed（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1235_new_item_collapsed 为 true",
+      "actual": "PASS p1235_new_item_collapsed · afterExpanded[0]=false",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "p1236_covered_aria_live",
+      "method": "p1236_covered_aria_live（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1236_covered_aria_live 为 true",
+      "actual": "PASS p1236_covered_aria_live · mark='新消息 3 · 还有 1 条被覆盖' aria='新消息 3 条，还有 1 条被覆盖，点开看' live='新消息 3 条，还有 1 条被覆盖'",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "p1238_guide_runtime",
+      "method": "p1238_guide_runtime（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1238_guide_runtime 为 true",
+      "actual": "PASS p1238_guide_runtime · guide computed z-index='72'",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "p1239_esc_only_view",
+      "method": "p1239_esc_only_view（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1239_esc_only_view 为 true",
+      "actual": "PASS p1239_esc_only_view · viewVis=False modalOpen=True markVis=True activeIsMark=True",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "p1239_listener_balance",
+      "method": "p1239_listener_balance（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1239_listener_balance 为 true",
+      "actual": "PASS p1239_listener_balance · base=0 open=1 afterEsc=0 added=2 removed=2",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "p1237_375x667_longtext",
+      "method": "p1237_375x667_longtext（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1237_375x667_longtext 为 true",
+      "actual": "PASS p1237_375x667_longtext · ellipsis=True noClip=True expanded=['true'] ws=['normal'] scrollH=[133] clientH=[133] viewSW=414 viewCW=414 viewSH=228 viewCH=228",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "p1237_375x667_live_combo",
+      "method": "p1237_375x667_live_combo（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1237_375x667_live_combo 为 true",
+      "actual": "PASS p1237_375x667_live_combo · afterCombo itemsExpanded=['false', 'true'] ws=['nowrap', 'normal'] items=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "p1237_768x1024_longtext",
+      "method": "p1237_768x1024_longtext（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1237_768x1024_longtext 为 true",
+      "actual": "PASS p1237_768x1024_longtext · ellipsis=True noClip=True expanded=['true'] ws=['normal'] scrollH=[86] clientH=[86] viewSW=414 viewCW=414 viewSH=173 viewCH=173",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "p1237_768x1024_live_combo",
+      "method": "p1237_768x1024_live_combo（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1237_768x1024_live_combo 为 true",
+      "actual": "PASS p1237_768x1024_live_combo · afterCombo itemsExpanded=['false', 'true'] ws=['nowrap', 'normal'] items=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "p1237_1440x900_longtext",
+      "method": "p1237_1440x900_longtext（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1237_1440x900_longtext 为 true",
+      "actual": "PASS p1237_1440x900_longtext · ellipsis=True noClip=True expanded=['true'] ws=['normal'] scrollH=[47] clientH=[47] viewSW=414 viewCW=414 viewSH=119 viewCH=119",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "p1237_1440x900_live_combo",
+      "method": "p1237_1440x900_live_combo（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1237_1440x900_live_combo 为 true",
+      "actual": "PASS p1237_1440x900_live_combo · afterCombo itemsExpanded=['false', 'true'] ws=['nowrap', 'normal'] items=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "p1238_guide_source",
+      "method": "p1238_guide_source（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1238_guide_source 为 true",
+      "actual": "PASS p1238_guide_source · guide block=True restore block=True hasNumeric=False",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-16",
+      "title": "p1238_tokens_source",
+      "method": "p1238_tokens_source（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 p1238_tokens_source 为 true",
+      "actual": "PASS p1238_tokens_source · hud.css :root --z-guide=72 / --z-guide-restore=41",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-17",
+      "title": "s_sim_untouched",
+      "method": "s_sim_untouched（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 s_sim_untouched 为 true",
+      "actual": "PASS s_sim_untouched · sim 改动 0 个 []",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-18",
+      "title": "h_no_pageerror",
+      "method": "h_no_pageerror（mb62_probe）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "探针行 h_no_pageerror 为 true",
+      "actual": "PASS h_no_pageerror · pageerror 0 条 []",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb62-2026-12-17/mb62-probe.json",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb62/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb62_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "title": "消融 unread/flat 红样（expand 与 covered）",
+      "method": "mb62_probe --mutate expand|covered",
+      "channels": [
+        "C2",
+        "C9"
+      ],
+      "expected": "红样成立",
+      "actual": "expand: FAIL p_expand · 消融后 afterExpanded=['false','false','false']；covered: FAIL p_covered · live='新消息 3 条'",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb62/evidence/mutate-red-expand.txt",
+          "replay": "mb62_probe --mutate expand"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb62/evidence/mutate-red-covered.txt",
+          "replay": "mb62_probe --mutate covered"
+        }
+      ],
+      "id": "IT-19"
+    },
+    {
+      "title": "tsc 0 / vitest 230·2258 / build / copy_gate / 字体缺 0",
+      "method": "主窗亲跑",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0；vitest 230 文件 2258 例全过；build id 06167778c5；copy ok；字体缺 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb62/evidence/gates.txt",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 日志",
+          "ref": "runs/.tmp_vit62.log",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        }
+      ],
+      "id": "IT-20"
+    },
+    {
+      "title": "扫批 45 支全绿（不退旧门）",
+      "method": "sweep62",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "bad=0",
+      "actual": "sweep62 45 支 rc=0 · bad=0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb62/evidence/sweep62.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep62.py"
+        }
+      ],
+      "id": "IT-21"
+    },
+    {
+      "title": "四种子逐位不变",
+      "method": "standin",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "69889/81324/85613/83044",
+      "actual": "standin-latest commit a548129f · 69889/81324/85613/83044（现金 128937/119205/161907/110839）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ],
+      "id": "IT-22"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+tsc --noEmit exit 0
+vitest --no-file-parallelism: Test Files 230 passed (230) · Tests 2258 passed (2258)
+build id: 06167778c5
+framediff_probe: 30/30 全通过 · 0 px
+eye_gate shot --slug mb62-mb64-2026-12-18: 5 视口 ok（593/499/501/1130/1320 色）· stamp 217 · 噪声 10 · 真红 0
+ai_gate: 4 ok exit 0
+playthrough_gate --url http://localhost:4250/ --minutes 5: 9/9（fps min 58.0 / avg 60.0 · 堆 0.0 · 一句话 7 次 0.17/天）
+sweep62: 45 支全 rc=0 · bad=0（含 mobile 47/47、mb62 18/18、mb61 14/14、mb51 6/6）
+h5_probe 32 条 ALL PASS · iphone_flow_probe 30/30 · ios_probe 12/13（dayfoot_one_line 主干旧红，非本批）
+copy_gate ok · debug_exit_gate ok · audit_counts ok · audit_pixel ok · gen:server ok · 字体缺 0

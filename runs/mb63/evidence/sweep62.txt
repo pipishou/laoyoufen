@@ -1,0 +1,47 @@
+=== sweep62 start 2026-12-18 09:31:06 ===
+mb62         rc=0  28.5s  18/18 PASS
+mb58         rc=0  24.5s  15/15 PASS
+mb55         rc=0  23.5s  576/576 PASS
+mb54         rc=0  31.7s  21/21 PASS
+mb53         rc=0  33.4s  18/18 PASS
+mb52         rc=0  25.2s  18/18 PASS
+mb56         rc=0  22.3s  6/6 PASS
+mb46         rc=0   6.3s  11/11 true
+mb23b        rc=0  12.1s  12/12 true
+p1075        rc=0   5.6s  15/15 true
+mb45         rc=0   9.4s  
+mb42         rc=0   6.1s  
+mb38         rc=0   9.6s  9/9 过
+mb40         rc=0  11.6s  
+mb39         rc=0  43.7s  28/28 过
+mb32         rc=0  14.0s  28/28 过
+mb30         rc=0  37.2s  21/21 过
+mb30b        rc=0  17.6s  15/15 过
+mb30c        rc=0  13.7s  
+mb27         rc=0   6.0s  14/14 true
+mb27b        rc=0  19.9s  19/19 过
+mb27c        rc=0  15.2s  18/18 过
+mb28c        rc=0  14.5s  14/14 过
+mb35c        rc=0   3.6s  
+mb36         rc=0  14.8s  9/9 过
+mb37         rc=0   8.2s  9/9 过
+mb31         rc=0  11.8s  25/25 过
+mb_p1        rc=0  14.0s  11/11 过
+mb48a        rc=0   7.5s  12/12 PASS
+mb49         rc=0   8.4s  13/13 PASS
+mb50         rc=0  24.4s  
+mobile       rc=0  45.2s  47/47 PASS
+mb51         rc=0   7.7s  
+mb61         rc=0   6.7s  14/14 PASS
+mb57_dev     rc=0  29.1s  25/25 PASS
+mb59_dev     rc=0  18.1s  1024/1024 PASS
+mb60_dev     rc=0  58.5s  9/9 PASS
+mb42_dev     rc=0  18.3s  
+mb38_dev     rc=0  23.4s  9/9 过 | FAIL a_month_split_rows  · 五行 缺/乱序 · 标签 不对（[]） · 正文含驼峰字段名=否 · 屏上文字「」
+mb35_dev     rc=0   3.0s  10/10 过
+mb35b_dev    rc=0  13.4s  14/14 过
+mb28b_dev    rc=0  52.8s  13/13 过
+mb28_old_dev rc=0   2.5s  12/12 true
+mb48b_dev    rc=0   3.4s  6/6 PASS
+mb34b_dev    rc=0   3.8s  8/8 过
+=== done 2026-12-18 09:44:36 bad=0 ===

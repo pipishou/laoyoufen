@@ -1,0 +1,18 @@
+PASS z_tree_assert · 期望来源 git · 期望 batch/mb62-unread-tail · 实到 batch/mb62-unread-tail/19942706 · 本树 HEAD 19942706
+PASS p1236_covered_zero · mark='新消息 3' aria='新消息 3 条，点开看' live='新消息 3 条'
+PASS p1235_expand_survives · expandedText='套餐开了：饮料少收 ¥1，客人觉得划算' afterItems=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了'] afterExpanded=['false', 'true', 'false'] idx=1
+PASS p1235_new_item_collapsed · afterExpanded[0]=false
+PASS p1236_covered_aria_live · mark='新消息 3 · 还有 1 条被覆盖' aria='新消息 3 条，还有 1 条被覆盖，点开看' live='新消息 3 条，还有 1 条被覆盖'
+PASS p1238_guide_runtime · guide computed z-index='72'
+PASS p1239_esc_only_view · viewVis=False modalOpen=True markVis=True activeIsMark=True
+PASS p1239_listener_balance · base=0 open=1 afterEsc=0 added=2 removed=2
+PASS p1237_375x667_longtext · ellipsis=True noClip=True expanded=['true'] ws=['normal'] scrollH=[133] clientH=[133] viewSW=414 viewCW=414 viewSH=228 viewCH=228
+PASS p1237_375x667_live_combo · afterCombo itemsExpanded=['false', 'true'] ws=['nowrap', 'normal'] items=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']
+PASS p1237_768x1024_longtext · ellipsis=True noClip=True expanded=['true'] ws=['normal'] scrollH=[86] clientH=[86] viewSW=414 viewCW=414 viewSH=173 viewCH=173
+PASS p1237_768x1024_live_combo · afterCombo itemsExpanded=['false', 'true'] ws=['nowrap', 'normal'] items=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']
+PASS p1237_1440x900_longtext · ellipsis=True noClip=True expanded=['true'] ws=['normal'] scrollH=[47] clientH=[47] viewSW=414 viewCW=414 viewSH=119 viewCH=119
+PASS p1237_1440x900_live_combo · afterCombo itemsExpanded=['false', 'true'] ws=['nowrap', 'normal'] items=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算']
+PASS p1238_guide_source · guide block=True restore block=True hasNumeric=False
+PASS p1238_tokens_source · hud.css :root --z-guide=72 / --z-guide-restore=41
+PASS s_sim_untouched · sim 改动 0 个 []
+PASS h_no_pageerror · pageerror 0 条 []

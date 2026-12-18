@@ -1,0 +1,160 @@
+{
+  "run_id": "RUN-20261218-MB62",
+  "numbers": {
+    "items_total": 22,
+    "pass": 22,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 3,
+    "S2": 19,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "18 条 IT 全 pass；S0/S1 无未收敛；P1235–P1239 已解（重画保展开 / 读屏念覆盖数 / 三视口展开态与实时重画 / guide 层值走 token / Esc 按需监听单测）；两消融红样成立；旧门全不退；四种子逐位不变；部署后 site_gate 29/29、线上 16 文件 SAME。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "z_tree_assert",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-02",
+      "title": "p1236_covered_zero",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-03",
+      "title": "p1235_expand_survives",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "p1235_new_item_collapsed",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "p1236_covered_aria_live",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-06",
+      "title": "p1238_guide_runtime",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-07",
+      "title": "p1239_esc_only_view",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "p1239_listener_balance",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-09",
+      "title": "p1237_375x667_longtext",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-10",
+      "title": "p1237_375x667_live_combo",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-11",
+      "title": "p1237_768x1024_longtext",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-12",
+      "title": "p1237_768x1024_live_combo",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-13",
+      "title": "p1237_1440x900_longtext",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-14",
+      "title": "p1237_1440x900_live_combo",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-15",
+      "title": "p1238_guide_source",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-16",
+      "title": "p1238_tokens_source",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-17",
+      "title": "s_sim_untouched",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-18",
+      "title": "h_no_pageerror",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-19",
+      "title": "消融 unread/flat 红样（expand 与 covered）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-20",
+      "title": "tsc 0 / vitest 230·2258 / build / copy_gate / 字体缺 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-21",
+      "title": "扫批 45 支全绿（不退旧门）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-22",
+      "title": "四种子逐位不变",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

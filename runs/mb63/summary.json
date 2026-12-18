@@ -1,0 +1,106 @@
+{
+  "run_id": "RUN-20261218-MB63",
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 4,
+    "S2": 9,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "13 条 IT 全 pass；S0/S1 无未收敛；P1240/P1242/P1243/P1250/P1251/P1253/P1254/P1255 已解；主窗另修 sim_digest 换行归一（a548129f）与 mb40 缓存刷新（9ec333fe）；旧门全不退；四种子逐位不变；部署后 site_gate 29/29、线上 16 文件 SAME。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "P1240 · mb27b ALLOWED 白名单从登记表读（allow-edit.json）+ 越界仍红",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-02",
+      "title": "P1242 · mb59_probe 补 --mutate regs/ascast/fixture 三支消融",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-03",
+      "title": "P1243 · mb55_probe 读 extreme-topbar.json（删掉内联 SET_EXTREME）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "P1250 · package.json 的 probe:standin 接 standin_wrapper.py（实跑 exit 0）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "P1251 · mb52/53/54 的 s_sim_untouched 基线改 sim_baseline_ref + 登记表",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-06",
+      "title": "P1253 · standin_wrapper 竞争检测真双跑（占位进程 → exit 3）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-07",
+      "title": "P1254 · mb40 d_sim_untouched 接登记表 + sim_baseline_ref",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "P1255 · mb18_probe D 判别力按现几何重立（15/15）",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-09",
+      "title": "边界：MB63 批 game/src 零改动",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-10",
+      "title": "扫批 45 支全绿（不退旧门）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-11",
+      "title": "tsc 0 / vitest 230·2258 / build / copy_gate / 字体缺 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-12",
+      "title": "四种子逐位不变",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-13",
+      "title": "全门：帧差 30/30 / 眼门真红 0 / AI 4 ok / 长跑 9/9",
+      "status": "pass",
+      "severity": "S2"
+    }
+  ]
+}

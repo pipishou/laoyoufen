@@ -1,0 +1,1 @@
+FAIL p_expand  · 消融后没能通过（红，符合预期） · afterItems=['套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划算', '套餐关了'] afterExpanded=['false', 'false', 'false'] idx=1

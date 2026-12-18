@@ -1,0 +1,355 @@
+{
+  "id": "RUN-20261218-MB63",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店 · batch MB63′（探针门面收尾 P1240/P1242/P1243/P1250/P1251/P1253/P1254/P1255）",
+    "profile": "P1",
+    "build": "main@6ae2ba4c（merge MB62′/MB63′/MB64′，含 25853093、a548129f sim_digest 归一、9ec333fe 缓存） + build id 06167778c5",
+    "scope": "tools/gate/** + game/package.json(probe:standin) + allow-edit.json + standin_wrapper + mb18/mb52-54/mb40/mb55/mb59 probes"
+  },
+  "started_at": "2026-12-17T21:00:00+08:00",
+  "fact_sources": [
+    "缺陷回归：P1240/P1242/P1243/P1250/P1251/P1253/P1254/P1255",
+    "副窗2 回执（MB63′ 提交 8f33d5c6，红样与绿样，四种子逐位不变）",
+    "主窗亲跑（合并后复跑 mb27b/mb18/mb59/mb52-55/mb40/mb49/mb61、扫批 45、替身、五门、部署比对）"
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+    "四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+    "任一 S0/S1 未收敛即停：不许合并、不许部署",
+    "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+  ],
+  "not_doing": [
+    {
+      "item": "P1261–P1265（红样路径写死 / mb40 缓存过期 / wrapper 只认 node/python / mb18 合成 CSS / sim_baseline_ref 影响其他调用方）",
+      "reason": "已记缺口，下一批"
+    },
+    {
+      "item": "game/src/** 动手",
+      "reason": "本批是探针批，产品源码零改动"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 4,
+    "S2": 9,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "13 条 IT 全 pass；S0/S1 无未收敛；P1240/P1242/P1243/P1250/P1251/P1253/P1254/P1255 已解；主窗另修 sim_digest 换行归一（a548129f）与 mb40 缓存刷新（9ec333fe）；旧门全不退；四种子逐位不变；部署后 site_gate 29/29、线上 16 文件 SAME。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "title": "P1240 · mb27b ALLOWED 白名单从登记表读（allow-edit.json）+ 越界仍红",
+      "method": "mb27b_probe / allow-edit.json",
+      "channels": [
+        "C0",
+        "C1"
+      ],
+      "expected": "main 19/19；越界红",
+      "actual": "mb27b 19/19（main）；往 game/src/ui/icons.ts 追加一行 → f_boundary_respected 红（越界该文件），还原 19/19",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb63-2026-12-17/mb27b-probe.json",
+          "replay": "python -X utf8 tools/gate/mb27b_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb63/evidence/mb27b-boundary-red.txt",
+          "replay": "runs/mb63/evidence/mb27b-boundary-red.txt"
+        }
+      ],
+      "id": "IT-01"
+    },
+    {
+      "title": "P1242 · mb59_probe 补 --mutate regs/ascast/fixture 三支消融",
+      "method": "mb59_probe --mutate",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "11/11 + 三红样",
+      "actual": "mb59 11/11；regs → FAIL d_collection_regs_visible_375；ascast → FAIL e_p1218_source；fixture → FAIL c_p1221_fixture_shared（缺键 ['roster']）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb63/evidence/mutate-red-regs.txt",
+          "replay": "mb59_probe --mutate regs"
+        },
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb63/evidence/mutate-red-ascast.txt",
+          "replay": "mb59_probe --mutate ascast"
+        }
+      ],
+      "id": "IT-02"
+    },
+    {
+      "title": "P1243 · mb55_probe 读 extreme-topbar.json（删掉内联 SET_EXTREME）",
+      "method": "mb55_probe",
+      "channels": [
+        "C0",
+        "C1"
+      ],
+      "expected": "11/11 且内联字面消失",
+      "actual": "mb55 11/11；mb55_probe 从 game/tools/fixtures/extreme-topbar.json 读；mb59.test 增加 fixture↔probe 一致性断言",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb63-2026-12-17/mb55-probe.json",
+          "replay": "python -X utf8 tools/gate/mb55_probe.py --url http://localhost:4250/"
+        }
+      ],
+      "id": "IT-03"
+    },
+    {
+      "title": "P1250 · package.json 的 probe:standin 接 standin_wrapper.py（实跑 exit 0）",
+      "method": "npm run -s probe:standin",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "能起并落 standin-run.json",
+      "actual": "package.json probe:standin = python -X utf8 ../tools/gate/standin_wrapper.py；实跑 462.65s exit 0；standin-run.json 已落",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "standin-run",
+          "ref": "game/data/evidence/mb63-2026-12-17/standin-run.json",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ],
+      "id": "IT-04"
+    },
+    {
+      "title": "P1251 · mb52/53/54 的 s_sim_untouched 基线改 sim_baseline_ref + 登记表",
+      "method": "三支探针 + LAOYOU_SIM_BASELINE 红样",
+      "channels": [
+        "C0",
+        "C1"
+      ],
+      "expected": "18/18·18/18·21/21；旧基线红",
+      "actual": "main 上 18/18、18/18、21/21；LAOYOU_SIM_BASELINE=bd121a20 → 三支各报 sim 改动 202 个红（17/18、17/18、20/21）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "红样",
+          "ref": "runs/mb63/evidence/sim-baseline-red.txt",
+          "replay": "LAOYOU_SIM_BASELINE=bd121a20 跑三支"
+        }
+      ],
+      "id": "IT-05"
+    },
+    {
+      "title": "P1253 · standin_wrapper 竞争检测真双跑（占位进程 → exit 3）",
+      "method": "standin_wrapper --check-load --fail-on-load",
+      "channels": [
+        "C4"
+      ],
+      "expected": "竞争告警/exit 3；单跑 exit 0",
+      "actual": "另起 python sleep 12s 占位 → 竞争进程 1 个 exit 3；单跑 exit 0；npm 路径自检不误报",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "standin-run",
+          "ref": "runs/mb63/evidence/standin-run.json",
+          "replay": "runs/mb63/evidence/standin-run.json"
+        }
+      ],
+      "id": "IT-06"
+    },
+    {
+      "title": "P1254 · mb40 d_sim_untouched 接登记表 + sim_baseline_ref",
+      "method": "mb40_probe",
+      "channels": [
+        "C0",
+        "C1"
+      ],
+      "expected": "11/11；登记内不红、登记外红",
+      "actual": "mb40 11/11（main）；LAOYOU_SIM_BASELINE=bd121a20 → 越界 201 个红",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针",
+          "ref": "game/data/evidence/mb63-2026-12-17/mb40-probe.json",
+          "replay": "python -X utf8 tools/gate/mb40_probe.py --url http://localhost:4250/"
+        }
+      ],
+      "id": "IT-07"
+    },
+    {
+      "title": "P1255 · mb18_probe D 判别力按现几何重立（15/15）",
+      "method": "mb18_probe",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "15/15",
+      "actual": "注入 .guide{position:fixed;top:0;z-index:72}+.guide .gbody{min-height:320px} 复现引导卡盖事件弹窗关叉 → 坏/好分明；15/15",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针",
+          "ref": "runs/mb63/evidence/mb18/mb18_probe/probe.json",
+          "replay": "python -X utf8 tools/gate/mb18_probe.py --url http://localhost:4250/"
+        }
+      ],
+      "id": "IT-08"
+    },
+    {
+      "title": "边界：MB63 批 game/src 零改动",
+      "method": "git",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "0 行",
+      "actual": "回执：git diff main -- game/src = 0 行（MB62/MB64 各自在同批另算）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "边界",
+          "ref": "runs/mb63/evidence/gates.txt",
+          "replay": "runs/mb63/evidence/gates.txt"
+        }
+      ],
+      "id": "IT-09"
+    },
+    {
+      "title": "扫批 45 支全绿（不退旧门）",
+      "method": "sweep62",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "bad=0",
+      "actual": "sweep62 45 支 rc=0 · bad=0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "扫批日志",
+          "ref": "runs/mb63/evidence/sweep62.txt",
+          "replay": "python -X utf8 runs/.tmp_sweep62.py"
+        }
+      ],
+      "id": "IT-10"
+    },
+    {
+      "title": "tsc 0 / vitest 230·2258 / build / copy_gate / 字体缺 0",
+      "method": "主窗亲跑",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0；vitest 230 文件 2258 例全过；build id 06167778c5；copy ok；字体缺 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb63/evidence/gates.txt",
+          "replay": "runs/mb63/evidence/gates.txt"
+        }
+      ],
+      "id": "IT-11"
+    },
+    {
+      "title": "四种子逐位不变",
+      "method": "standin",
+      "channels": [
+        "C0",
+        "C4"
+      ],
+      "expected": "69889/81324/85613/83044",
+      "actual": "standin-latest commit a548129f · 69889/81324/85613/83044（现金 128937/119205/161907/110839）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "替身读数",
+          "ref": "game/data/standin-latest.json",
+          "replay": "cd game && npm run -s probe:standin"
+        }
+      ],
+      "id": "IT-12"
+    },
+    {
+      "title": "全门：帧差 30/30 / 眼门真红 0 / AI 4 ok / 长跑 9/9",
+      "method": "主窗亲跑",
+      "channels": [
+        "C1",
+        "C8"
+      ],
+      "expected": "全过",
+      "actual": "framediff 30/30·0px；eye 5 视口真红 0；ai 4 ok；playthrough 9/9",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门禁读数",
+          "ref": "runs/mb63/evidence/gates.txt",
+          "replay": "runs/mb63/evidence/gates.txt"
+        }
+      ],
+      "id": "IT-13"
+    }
+  ]
+}

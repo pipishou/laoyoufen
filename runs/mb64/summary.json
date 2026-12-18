@@ -1,0 +1,346 @@
+{
+  "run_id": "RUN-20261218-MB64",
+  "numbers": {
+    "items_total": 53,
+    "pass": 53,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 4,
+    "S2": 49,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "52 条 IT 全 pass；S0/S1 无未收敛；手机浏览器适配成熟方案已落地：设备矩阵 7 档 47 项全绿（修前 32/47），补 100dvh 兜底、mobile.css 的 text-size-adjust 与输入框 16px（防 iOS 聚焦放大）、粗指针 44 地板；framediff 30/30 未重存基准；四种子逐位不变；部署 site_gate 29/29、线上 16 文件 SAME。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "z_tree_assert",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-02",
+      "title": "overflow:iphone-se3",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-03",
+      "title": "stage_fits:iphone-se3",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-04",
+      "title": "tap_floor:iphone-se3",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-05",
+      "title": "input_font:iphone-se3",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-06",
+      "title": "playable:iphone-se3",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-07",
+      "title": "pageerror:iphone-se3",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-08",
+      "title": "overflow:iphone-13",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-09",
+      "title": "stage_fits:iphone-13",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-10",
+      "title": "tap_floor:iphone-13",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-11",
+      "title": "input_font:iphone-13",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-12",
+      "title": "playable:iphone-13",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-13",
+      "title": "pageerror:iphone-13",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-14",
+      "title": "rotate:iphone-13",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-15",
+      "title": "rotate_back:iphone-13",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-16",
+      "title": "addressbar:iphone-13",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-17",
+      "title": "overflow:pixel-7",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-18",
+      "title": "stage_fits:pixel-7",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-19",
+      "title": "tap_floor:pixel-7",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-20",
+      "title": "input_font:pixel-7",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-21",
+      "title": "playable:pixel-7",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-22",
+      "title": "pageerror:pixel-7",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-23",
+      "title": "overflow:galaxy-s8",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-24",
+      "title": "stage_fits:galaxy-s8",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-25",
+      "title": "tap_floor:galaxy-s8",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-26",
+      "title": "input_font:galaxy-s8",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-27",
+      "title": "playable:galaxy-s8",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-28",
+      "title": "pageerror:galaxy-s8",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-29",
+      "title": "overflow:ipad-mini",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-30",
+      "title": "stage_fits:ipad-mini",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-31",
+      "title": "tap_floor:ipad-mini",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-32",
+      "title": "input_font:ipad-mini",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-33",
+      "title": "playable:ipad-mini",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-34",
+      "title": "pageerror:ipad-mini",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-35",
+      "title": "overflow:iphone-13-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-36",
+      "title": "stage_fits:iphone-13-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-37",
+      "title": "tap_floor:iphone-13-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-38",
+      "title": "input_font:iphone-13-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-39",
+      "title": "playable:iphone-13-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-40",
+      "title": "pageerror:iphone-13-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-41",
+      "title": "overflow:galaxy-s8-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-42",
+      "title": "stage_fits:galaxy-s8-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-43",
+      "title": "tap_floor:galaxy-s8-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-44",
+      "title": "input_font:galaxy-s8-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-45",
+      "title": "playable:galaxy-s8-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-46",
+      "title": "pageerror:galaxy-s8-land",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-47",
+      "title": "g_source",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-48",
+      "title": "消融 --mutate font（输入框字号 10px）红样",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-49",
+      "title": "手机旧门：h5_probe 32 ALL PASS · iphone_flow 30/30 · ios_probe 12/13（dayfoot 主干旧红）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-50",
+      "title": "tsc 0 / vitest 230·2258 / build / copy_gate / 字体缺 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-51",
+      "title": "扫批 45 支全绿（含 mobile 47/47）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-52",
+      "title": "四种子逐位不变",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-53",
+      "title": "全门：帧差 30/30 / 眼门真红 0 / AI 4 ok / 长跑 9/9",
+      "status": "pass",
+      "severity": "S2"
+    }
+  ]
+}

@@ -3021,3 +3021,11 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 聚鲸测试：`runs/mb58` 19 IT · `runs/mb59` 15 IT · `runs/mb60` 13 IT · `runs/mb61` 17 IT，四份全 pass，`test_gate.py` PASS。
 - 缺口：解 P1217/P1228–P1232 · P1218–P1222 · P1223/P1224/P1227 · P1225/P1226/P1233/P1234 → **P1217–P1234 全关**；新开 P1235–P1239 · P1240–P1243 · P1250–P1254；主窗新记 P1255（mb18_probe D 判别力过时）。
 - 部署：commit `8a811ca4` 后 clean build×2 build id `f977459bb1` → md5 `ccc749f6b6a71827c23e9f70d16cee25` · 240 块 · site_gate 29/29 · 线上 16 文件 SHA256 全 SAME · `assets/index-Bf8jJCOw.js`。
+
+### 行 262 · 2026-12-18 · MB62′–MB64′ 收口：P1235–P1255 全关 + 手机浏览器适配成熟方案
+
+- 合并：MB62′（副窗1 fork51 `batch/mb62-unread-tail` 树 `d767ad71`）→ `22dd67da`；MB63′（副窗2 fork52 `batch/mb63-gate-tail` 树 `8f33d5c6`）→ `25853093`；MB64′（副窗3 fork53 `batch/mb64-mobile-matrix` 树 `e4c092ab`）→ `6ae2ba4c`。
+- 主窗补：`a548129f`（`sim_digest` 归一换行再哈希）· `9ec333fe`（main 上 `--run-seeds` 刷 mb40 缓存 11/11）。
+- 门：tsc 0；vitest **230 文件 / 2 258 例全过**；新探针 mb62 18/18 · mobile 47/47；扫批 45 支全绿；帧差 30/30 · 0 px；眼门 5 视口真红 0；AI 4 ok；长跑 9/9（首跑 fps_min 14.0 重跑 58.0）；h5 32 ALL PASS · iphone_flow 30/30 · ios 12/13（dayfoot 主干旧红）；四种子逐位不变；build id `06167778c5`。
+- 聚鲸测试：`runs/mb62` 22 IT · `runs/mb63` 13 IT · `runs/mb64` 53 IT，三份全 pass，`test_gate.py` PASS。
+- 缺口：解 P1235–P1239 · P1240/P1242/P1243/P1250/P1251/P1253/P1254/P1255；P1252 上一轮已解；新开 P1256–P1260 · P1261–P1265 · P1266–P1270；主窗新记 P1271（sim_digest 换行，已修）、P1272（ios_probe dayfoot_one_line 主干旧红）。
