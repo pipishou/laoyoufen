@@ -86,10 +86,13 @@ function centerTab(strip: HTMLElement | null, btn: HTMLElement): void {
   const box = strip.getBoundingClientRect();
   const me = btn.getBoundingClientRect();
   if (!(box.width > 0) || !(me.width > 0)) return;
-  // 条子末尾还跟着关闭键（`.x`）等兄弟节点，它们也占条子的宽度：
+  // 条子末尾若还有关闭键等**非页签**兄弟，它们也占条子的宽度；
   // 只按 box.right 判会把最后一枚页签推到关闭键底下（横屏 667 实测差 24 px）。
+  // 页签本身不是尾巴：MB65′ 390 宽把后面六枚页签都算进 tail，rightLimit 成负数，
+  // 当前激活的「配方」被顶到 x=-120，整条被滚过 231 px。
   let tail = 0;
   for (let sib = btn.nextElementSibling; sib; sib = sib.nextElementSibling) {
+    if (sib.matches("[data-tab2]")) continue;
     const r = sib.getBoundingClientRect();
     if (r.width > 0) tail += r.width + 6;
   }

@@ -118,6 +118,40 @@ body {
     scroll-snap-align: start;
   }
 
+  /* 窄屏面板头（批 MB65′）：`.mtitle` 的 `flex:1` 和页签条挤在一行时，标题只剩十几像素，
+     中文被迫一字一行，竖向长高压住页签。改成两行：第一行标题 + ×，第二行页签条独占整宽。
+     DOM 顺序是标题→页签条→×，所以用 order 把 × 拉回第一行；页签条 `flex-basis:100%` 换行。
+     768×1024、1440×900 不命中，仍走原来的单行。 */
+  @media (max-width: 767px) {
+    .modalhd {
+      flex-wrap: wrap;
+      align-content: center;
+    }
+
+    .modalhd .mtitle {
+      flex: 1 1 0;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modalhd .mclose {
+      order: 2;
+    }
+
+    .modalhd .mtabs {
+      order: 3;
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      /* 320 宽实测：`x proximity` 会把 centerTab 刚补的 45 布局 px 立刻吸回 0，
+         第六枚页签只露出 35/62，点不到。此处关掉吸附，仍保留横滑与惯性。 */
+      scroll-snap-type: none;
+    }
+  }
+
   /* A. 屏幕坐标系的浮层：44 就是 44 */
   .setup .sbtn,
   .arena .abtn {
