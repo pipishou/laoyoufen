@@ -1,0 +1,92 @@
+{
+ "url": "http://localhost:4253/",
+ "ok": true,
+ "rows": [
+  {
+   "name": "a_goal_visible",
+   "ok": true,
+   "detail": "goal=做一碗 70 分以上的老友粉（味道 68 / 70）"
+  },
+  {
+   "name": "b_goal_clear",
+   "ok": true,
+   "detail": "blocked_by=none"
+  },
+  {
+   "name": "c_goal_cta",
+   "ok": true,
+   "detail": "cta=69x44 hit=True opened=True"
+  },
+  {
+   "name": "d_coach",
+   "ok": true,
+   "detail": "inpane=True text=把「韧性」往右拉到 100（味道分 68 → 73 · 目标 70，还差 2 分）\n先关掉\n不用教了 slider_in_view=True overlap=False"
+  },
+  {
+   "name": "e_drag_to_70",
+   "ok": true,
+   "detail": "text=达标 72 分！去加浇头 ›\n下一步 ›\n先关掉\n不用教了"
+  },
+  {
+   "name": "f_back_to_hud",
+   "ok": true,
+   "detail": "goal=点两下浇头加进这碗（0 / 2） targets=['top.sourbamboo', 'top.douchi'] coach=点这两枚浇头加进这碗（0 / 2）\n先关掉\n不用教了"
+  },
+  {
+   "name": "g_topping_tap",
+   "ok": true,
+   "detail": "goal=开门营业 hl=True coach=客人要来了，点开门营业\n先关掉\n不用教了"
+  },
+  {
+   "name": "h_open_tap",
+   "ok": true,
+   "detail": "phase=open goal=今天卖够 20 碗（已卖 0 / 20） bad=[]"
+  },
+  {
+   "name": "i_hide_restore",
+   "ok": true,
+   "detail": "hid=True restore_back=True"
+  },
+  {
+   "name": "j_reload_persist",
+   "ok": true,
+   "detail": "passed=True reload_goal=True skip_visible=True after_skip_goal=False after_skip_reload_none=True"
+  },
+  {
+   "name": "k_no_overflow",
+   "ok": true,
+   "detail": "overflow_ok=True pageerrors=0 []"
+  },
+  {
+   "name": "size_375x667",
+   "ok": true,
+   "detail": "a=True b=True cta=True open=True coach=True ovf=True []"
+  },
+  {
+   "name": "size_390x844",
+   "ok": true,
+   "detail": "a=True b=True cta=True open=True coach=True ovf=True []"
+  },
+  {
+   "name": "size_430x932",
+   "ok": true,
+   "detail": "a=True b=True cta=True open=True coach=True ovf=True []"
+  },
+  {
+   "name": "l_desktop",
+   "ok": true,
+   "detail": "a=True b=True cta=True open=True coach=True []"
+  },
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb76-guide2 · 实到 batch/mb76-guide2/13fe133e · 本树 HEAD 13fe133e"
+  },
+  {
+   "name": "s_sim_untouched",
+   "ok": true,
+   "detail": "sim 改动 0 个 []"
+  }
+ ],
+ "pageErrors": []
+}

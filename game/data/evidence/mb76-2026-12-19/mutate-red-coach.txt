@@ -1,0 +1,1 @@
+FAIL mutate_coach - 消融红样成立（红，符合预期） - coach_on=True inPane=True visible=False text=把「韧性」往右拉到 100（味道分 68 → 73 · 目标 70，还差 2 分
