@@ -1,0 +1,73 @@
+{
+  "slug": "mobile-ui-redo-2026-12-19",
+  "title": "手机端 UI / 人机交互重做（MB74′–MB76′）",
+  "status": "approved",
+  "sources": [
+    "docs/研究-游戏UI与人机交互-2026-12-19.md",
+    ".junshi/decision-cards/2026-12-19-手机UI重做方向.md"
+  ],
+  "brief": "简便的操作、简洁直观的界面、让人舒服的 UI（老板 m18491）",
+  "measured_baseline": {
+    "viewport": "360x800 (dsf 2, is_mobile)",
+    "restore_overlap_openpill_px": [59, 44],
+    "float_card": { "box_h": 80.6, "content_h": 209.3, "clipped_h": 128.7 },
+    "right_card": { "box_y": [496.3, 606], "frenzy_vs_queue_sat_overlap_px": 22.5 },
+    "recipe_pane_h": 4920.8,
+    "recipe_rcol_w": 175.2,
+    "recipe_rcol_narrow_visible_h": 212.5,
+    "recipe_rcol_narrow_scroll_h": 2115
+  },
+  "principles": [
+    "一屏一事：每个状态只有一个主行动；准备阶段主行动=● 开门营业（大、红、不被任何东西压住）",
+    "信息三级：一眼级（现金/评价/日期）常驻不折行；在场级（今日客流/候餐/浇头）有数据就短行显示；收起级（常客/喜好/员工/热卖槽）默认不占整块",
+    "卡片不裁字：可见卡片内子元素必须落在卡片内（scrollHeight<=clientHeight+2 或内容不被 overflow 裁）；放不下就拆卡/收起/省略+可展开",
+    "渐进披露：默认只给现在要用的；高级/长说明折叠到 <details> 或二级入口",
+    "就地引导：目标条常驻 + 在对应界面（配方页内/浇头旁/开门按钮旁）就地提示 + 高亮要点的那个控件",
+    "一次只亮一件事：同一时刻最多 1 个高亮圈 + 1 条指引 + 1 个主行动",
+    "toast 与浮层不得压住主行动、当前目标、浇头盘、底部页签",
+    "沿用现有纸墨像素风（--paper/--ink/--red/--mustard/--wood/--cream）与 2px 描边/2px 硬阴影；不引外部库/字体/图片"
+  ],
+  "tokens": {
+    "tap_min_css_px": 44,
+    "primary_cta_min_css_px": [120, 44],
+    "gap_min_css_px": 6,
+    "font_min_css_px": 12,
+    "card_pad_css_px": 6,
+    "border": "2px solid var(--ink)",
+    "shadow": "2px 2px 0 rgba(59,43,29,.35)",
+    "z_guide": 72,
+    "z_guide_restore": 41
+  },
+  "mobile_breakpoints": {
+    "phone_max_width": 520,
+    "two_line_modalhd_max_width": 767,
+    "landscape_short_max_height": 420
+  },
+  "batches": {
+    "MB74": {
+      "owner": "W1/fork51",
+      "branch": "batch/mb74-hud-mobile",
+      "scope": ["game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/hud.responsive.css", "game/src/ui/mobile.css", "game/src/ui/phoneDock.ts"],
+      "judge": "360x800 / 375x667 / 390x844 / 360x640 下：卡片不裁字、无有害重叠、主 CTA 完整可见且命中；? 引导 零重叠；toast 不压主行动/浇头/页签；四种子不变；旧探针全过"
+    },
+    "MB75": {
+      "owner": "W2/fork52",
+      "branch": "batch/mb75-recipe-mobile",
+      "scope": ["game/src/ui/panels/recipe.ts", "game/src/ui/panels.ts", "game/src/ui/panels-mobile.css (new)", "game/index.html (+1 link)"],
+      "judge": "360x800 下配方页：默认折叠态 pane 高 <= 3 屏；首屏可见评分摘要 + 至少 2 个可调滑杆；单列全宽、无 175px 左列长条；滑杆可 CDP 触摸改值；保留 data-param/data-price/data-pricev/data-scorebig/data-grade/data-pane 钩子；桌面 1440 不变"
+    },
+    "MB76": {
+      "owner": "W3/fork53",
+      "branch": "batch/mb76-guide2",
+      "scope": ["game/src/ui/guide.ts", "game/src/ui/guide.css"],
+      "judge": "首局目标=做一碗 70 分以上的老友粉：目标条常驻显示进度 68/70 + 可点 CTA；进配方页有就地提示并高亮对应滑杆；达标→加浇头（高亮两枚）→开门（高亮）→卖 20 碗；先关掉/恢复/不用教了/刷新记忆都对；任何提示不压它指的目标"
+    }
+  },
+  "forbidden": [
+    "不动 sim/玩法数值",
+    "不改 guide.css 的 .guiderestore 手机位置（W1 在 mobile.css 用 #hud .guiderestore 覆盖）",
+    "不改别人的文件（见 batches.*.scope）",
+    "不写死像素定位跨模块元素（运行时量 DOM）"
+  ],
+  "new_gap_blocks": { "MB74": "P1324–P1328", "MB75": "P1329–P1334", "MB76": "P1335–P1341", "main": "从 P1342 起" }
+}
