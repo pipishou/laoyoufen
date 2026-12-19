@@ -1,0 +1,1 @@
+FAIL restore_free+overlap · 消融红样成立（红，符合预期） · restore · restore.rect={'x': 174, 'y': 39, 'w': 58.9, 'h': 44, 'r': 232.9, 'b': 83} hits=[':热潮'] overlap=1

@@ -414,6 +414,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       <div class="tierrow" data-tiers></div>
       <div class="mktrow" data-market></div>
     </div>
+    <button type="button" class="dishmore" data-dish-more aria-expanded="false" title="展开味道四维与今日行情">详情</button>
   </div>
 
   <div id="tray" class="card">
@@ -423,6 +424,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
 
   <div id="bottombar">
     ${menuBtns}
+    <button type="button" class="dockmore" data-dock-more aria-expanded="false" title="更多：倍速与存档">更多</button>
     <div class="speedbox">
       <div class="speedttl">时间</div>
       <div class="speedbtns">${speedBtns}</div>
@@ -1029,6 +1031,11 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     openpill: q<HTMLButtonElement>("[data-openpill]"),
     topbar: q<HTMLElement>("#topbar"),
     date: q(".date"),
+    rightCard: q<HTMLElement>("#right"),
+    floatCard: q<HTMLElement>("#float"),
+    dishMore: q<HTMLButtonElement>("[data-dish-more]"),
+    bottombar: q<HTMLElement>("#bottombar"),
+    dockMore: q<HTMLButtonElement>("[data-dock-more]"),
   };
 
   let lastToday = -1;
@@ -1138,6 +1145,21 @@ let lastMarketKey = "";
       const v = Number(btn.dataset.speed);
       if (Number.isFinite(v) && v > 0) opts.onSpeed?.(v);
     });
+  });
+  // 手机竖屏（MB74′）：味道卡默认只留一眼能读的分数；四维九档与行情收进「详情」。
+  el.dishMore.addEventListener("click", () => {
+    const open = el.floatCard.classList.toggle("dish-open");
+    el.dishMore.setAttribute("aria-expanded", String(open));
+    el.dishMore.textContent = open ? "收起" : "详情";
+  });
+  // 手机竖屏（MB74′）：底栏回到单行六页签；倍速/存续退到「更多」，点开再出现。
+  const setDockMore = (open: boolean): void => {
+    el.bottombar.setAttribute("data-more", open ? "1" : "0");
+    el.dockMore.setAttribute("aria-expanded", String(open));
+    el.dockMore.textContent = open ? "收起" : "更多";
+  };
+  el.dockMore.addEventListener("click", () => {
+    setDockMore(el.bottombar.getAttribute("data-more") !== "1");
   });
 
   /**
@@ -1970,9 +1992,16 @@ const render = (s: GameState, score: RecipeScore): void => {
       (shiftUsedToday(s, "serve") ? 1 : 0) +
       (shiftUsedToday(s, "pull") ? 1 : 0);
     const actTag = s.phase === "open" ? ` · 今日动作 ${actsUsed}/3` : "";
-    el.frenzytxt.textContent = live
+    const fzFull = live
       ? `🔥 热卖中 · 还剩 ${fzLeft} 分（人比平时多一倍）${actTag}`
       : `热卖槽 ${Math.round(s.frenzy.gauge)}%（有人排队且满意才涨）${actTag}`;
+    const fzPortrait = typeof document !== "undefined" && document.documentElement.dataset.stage === "portrait";
+    el.frenzytxt.title = fzFull;
+    el.frenzytxt.textContent = fzPortrait
+      ? live
+        ? `热卖中 ${fzLeft} 分`
+        : `热卖 ${Math.round(s.frenzy.gauge)}%`
+      : fzFull;
     el.frenzybar.style.width = live ? "100%" : `${Math.round(s.frenzy.gauge)}%`;
     el.frenzy.className = `frenzy${live ? " live" : ""}`;
     // 手动开热卖（批 MB20′，解 P891）：能不能点、按钮上写什么，全照 `frenzyManualCheck()`
@@ -1984,6 +2013,7 @@ const render = (s: GameState, score: RecipeScore): void => {
     // phase 一辈子停在 setup/closing —— 把 phase 写进规则，替身就一次都按不到，见 frenzy.ts 注释）。
     // 事件 / 落场 / 日结单这三种挡法仍由 sim 报上来：它们会真的把槽白花掉。
     const fzOpenPhase = s.phase === "open";
+    el.rightCard.dataset.live = fzOpenPhase ? "1" : "0";
     el.fzbtn.hidden = !fzOpenPhase || fzCheck.block === "no-state";
     el.fzbtn.disabled = !fzCheck.ok;
     // 文案一律短：三个按钮在 320 档要塞进 ~308 屏幕 px 的一行（量过：写全「开热卖 · 用满槽」
@@ -2072,6 +2102,7 @@ const render = (s: GameState, score: RecipeScore): void => {
                   ? "落场结束之后才能喊"
                   : "现在喊不了";
     const custKey = s.flow.customers.map((c) => `${c.id}${c.status[0]}${c.elapsed}${c.regular ? "R" : ""}${c.tier ?? ""}`).join("|");
+    el.custlist.toggleAttribute("data-has-cust", s.flow.customers.length > 0);
     if (custKey !== lastCustKey) {
       lastCustKey = custKey;
       // 顾客行带「钱包」：定价是否偏高必须让玩家看得见，否则涨价像白捡钱
@@ -2105,6 +2136,12 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.total.textContent = String(score.total);
     el.subs.textContent = `汤 ${score.soup} · 粉 ${score.noodle} · 魅 ${score.charm} · 门店 ${score.storeScore}`;
     el.econ.textContent = `售价 ¥${score.price} · 成本 ¥${score.cost.toFixed(1)} · 毛利 ¥${score.margin.toFixed(1)}`;
+    if (fzPortrait) {
+      // 竖屏一行读完：紧凑排版由界面做，数值一个不改；完整句子仍在 title 里。
+      el.subs.textContent = `汤${score.soup} 粉${score.noodle} 魅${score.charm} 店${score.storeScore}`;
+      el.econ.textContent = `售价${score.price} 成本${score.cost.toFixed(1)} 毛利${score.margin.toFixed(1)}`;
+      el.subs.title = `汤 ${score.soup} · 粉 ${score.noodle} · 魅 ${score.charm} · 门店 ${score.storeScore}`;
+    }
     // 三段并行的读法挂在 title 上：浮层不能变胖，但鼠标停一下要能看出卡在哪一段（批次二）
     {
       const sm = stageMinutes(s);
@@ -2238,13 +2275,23 @@ const render = (s: GameState, score: RecipeScore): void => {
      * 开罗的 frenzy 槽一直挂在画面上，玩家随时看得到自己的火候。
      */
     const span = `一碗约 ${bowlSpan.toFixed(1)} 分`;
-    el.cooknow.textContent = !cooking
+    const cookSentence = !cooking
       ? `等客落座 · ${span}钟`
       : done
         ? `盛装 · 撒葱花与酸料 · ${s.venue.stoves} 口灶 · ${span}`
         : half
           ? `合煮 · 高汤下锅 · 还要 ${left} 分钟 · ${span}`
           : `炒料 + 煮粉 双锅并行 · 还要 ${left} 分钟 · ${span}`;
+    el.cooknow.title = fzPortrait ? cookSentence : "";
+    el.cooknow.textContent = !fzPortrait
+      ? cookSentence
+      : !cooking
+        ? `等客 · 一碗约 ${bowlSpan.toFixed(1)} 分钟`
+        : done
+          ? `盛装 · ${s.venue.stoves}口灶 · 一碗约 ${bowlSpan.toFixed(1)} 分钟`
+          : half
+            ? `合煮·还要${left}分钟·一碗约${bowlSpan.toFixed(1)}分钟`
+            : `双锅并行·还要${left}分钟·一碗约${bowlSpan.toFixed(1)}分钟`;
 
     const muted = opts.getAudioMuted?.() ?? false;
     el.audio.textContent = muted ? "静音" : "音乐";
