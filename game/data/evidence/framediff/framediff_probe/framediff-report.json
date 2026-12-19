@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4251/",
+ "url": "http://localhost:4252/",
  "allow": [],
  "states": [
   "setup",
@@ -227,12 +227,12 @@
   "recipe/375x667.png": {
    "size_mismatch": false,
    "now": [
-    184,
-    498
+    347,
+    396
    ],
    "baseline": [
-    184,
-    498
+    347,
+    396
    ],
    "outside": 0,
    "total": 0,
@@ -269,12 +269,12 @@
   "recipe-price/375x667.png": {
    "size_mismatch": false,
    "now": [
-    184,
-    47
+    349,
+    48
    ],
    "baseline": [
-    184,
-    47
+    349,
+    48
    ],
    "outside": 0,
    "total": 0,
@@ -311,12 +311,12 @@
   "recipe-score/375x667.png": {
    "size_mismatch": false,
    "now": [
-    148,
-    33
+    335,
+    28
    ],
    "baseline": [
-    148,
-    33
+    335,
+    28
    ],
    "outside": 0,
    "total": 0,
@@ -497,7 +497,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18252|49719|1368|444353|667",
+    "sig": "34503|39564|1498|158852|667",
     "selector": "[data-signature]"
    },
    {
@@ -507,7 +507,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18252|4660|1368|497457|667",
+    "sig": "34763|4660|1368|87211|667",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -517,7 +517,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "14688|3190|20793|35980|667",
+    "sig": "33461|2669|2019|29552|667",
     "selector": ".scorebig"
    },
    {
@@ -747,12 +747,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-Cajuh6Sl.js",
-  "sha256": "5426bec3d1255daf0c0a023e2e62204d322839d07c893c7476350fe949ce26e2",
-  "bytes": 588130,
-  "built_at": "2026-12-18T18:15:47",
+  "asset": "assets/index-DJZPg1jW.js",
+  "sha256": "f513f28d7b23ebe3705bfa0fe5ee6c700f8432c0599f4e2e2cb25cf0b458c7dc",
+  "bytes": 588129,
+  "built_at": "2026-12-19T19:00:45",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52",
-  "head": "e70f0bef",
+  "head": "13fe133e",
   "derived": true
  },
  "states_redness": {

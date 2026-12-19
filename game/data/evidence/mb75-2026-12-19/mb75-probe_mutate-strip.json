@@ -1,0 +1,5003 @@
+{
+ "url": "http://localhost:4251/",
+ "created_at": "2026-12-19 18:21:28",
+ "needs_dev_server": true,
+ "mutate": "strip",
+ "viewports": {
+  "360x800": {
+   "viewport": [
+    360,
+    800
+   ],
+   "mobile": true,
+   "m": {
+    "vw": 360,
+    "vh": 800,
+    "stageScale": "0.6250",
+    "box": {
+     "x": 5,
+     "y": 5,
+     "w": 350,
+     "h": 790,
+     "r": 355,
+     "b": 795
+    },
+    "hd": {
+     "x": 6.9,
+     "y": 6.9,
+     "w": 346.3,
+     "h": 102.4,
+     "r": 353.1,
+     "b": 109.2
+    },
+    "body": {
+     "x": 6.9,
+     "y": 109.2,
+     "w": 346.3,
+     "h": 683.9,
+     "r": 353.1,
+     "b": 793.1
+    },
+    "bodyCH": 1094,
+    "bodySH": 3984,
+    "bodyCW": 554,
+    "bodySW": 554,
+    "pane": {
+     "x": 13.1,
+     "y": 114.2,
+     "w": 333.8,
+     "h": 2477.5,
+     "r": 346.9,
+     "b": 2591.8
+    },
+    "paneCH": 3964,
+    "paneSH": 3964,
+    "paneCW": 534,
+    "paneSW": 534,
+    "rgrid": {
+     "dir": "row",
+     "disp": "flex",
+     "gap": "8px"
+    },
+    "cols": [
+     {
+      "cls": "rcol narrow",
+      "r": {
+       "x": 13.1,
+       "y": 249.5,
+       "w": 153.5,
+       "h": 230,
+       "r": 166.6,
+       "b": 479.5
+      },
+      "pos": "sticky",
+      "ov": "auto",
+      "ovx": "auto",
+      "mh": "368px",
+      "sh": 392,
+      "ch": 364,
+      "sw": 242,
+      "cw": 242
+     },
+     {
+      "cls": "rcol",
+      "r": {
+       "x": 171.6,
+       "y": 249.5,
+       "w": 153.5,
+       "h": 2342.3,
+       "r": 325.2,
+       "b": 2591.8
+      },
+      "pos": "static",
+      "ov": "visible",
+      "ovx": "visible",
+      "mh": "none",
+      "sh": 3748,
+      "ch": 3748,
+      "sw": 246,
+      "cw": 246
+     }
+    ],
+    "details": [
+     {
+      "cls": "beatfold",
+      "open": false
+     },
+     {
+      "cls": "rmore",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": true
+     }
+    ],
+    "scorebig": {
+     "r": {
+      "x": 20.6,
+      "y": 312.4,
+      "w": 22.7,
+      "h": 21.3,
+      "r": 43.3,
+      "b": 333.7
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "68"
+    },
+    "grade": {
+     "r": {
+      "x": 48.3,
+      "y": 316.2,
+      "w": 16.1,
+      "h": 19.4,
+      "r": 64.4,
+      "b": 335.5
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "B"
+    },
+    "rdims": {
+     "r": {
+      "x": 19.4,
+      "y": 336.8,
+      "w": 141,
+      "h": 44.5,
+      "r": 160.4,
+      "b": 381.3
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "汤 59 · 粉 79 · 魅 30 · 门店 66"
+    },
+    "rline": {
+     "r": {
+      "x": 19.4,
+      "y": 381.3,
+      "w": 141,
+      "h": 44.5,
+      "r": 160.4,
+      "b": 425.8
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+    },
+    "dishnameEl": {
+     "r": {
+      "x": 19.4,
+      "y": 283.9,
+      "w": 141,
+      "h": 27.3,
+      "r": 160.4,
+      "b": 311.2
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "老友粉"
+    },
+    "ranges": [
+     {
+      "k": "beat:blanch",
+      "vis": false,
+      "r": {
+       "x": 25.6,
+       "y": 460,
+       "w": 221.5,
+       "h": 44,
+       "r": 247.1,
+       "b": 504
+      },
+      "w": 221.5,
+      "h": 44,
+      "val": 75,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:stir",
+      "vis": false,
+      "r": {
+       "x": 25.6,
+       "y": 581.4,
+       "w": 252,
+       "h": 44,
+       "r": 277.6,
+       "b": 625.4
+      },
+      "w": 252,
+      "h": 44,
+      "val": 5.5,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:boil",
+      "vis": false,
+      "r": {
+       "x": 25.6,
+       "y": 702.8,
+       "w": 252,
+       "h": 44,
+       "r": 277.6,
+       "b": 746.8
+      },
+      "w": 252,
+      "h": 44,
+      "val": 90,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:0",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 283.9,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 327.9
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 40,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:1",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 330.4,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 374.3
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 45,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:2",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 376.8,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 420.8
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 55,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:3",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 423.3,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 467.3
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:4",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 469.8,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 513.8
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:5",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 516.3,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 560.3
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 45,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:6",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 562.8,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 606.8
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 40,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:7",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 609.3,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 653.3
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 55,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "price",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 688.9,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 732.9
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 9,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "noodle:0",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 768.6,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 812.5
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 50,
+      "inBand": false,
+      "hit": true
+     },
+     {
+      "k": "noodle:1",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 815,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 859
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 40,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:2",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 861.5,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 905.5
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 55,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:3",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 908,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 952
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 50,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:4",
+      "vis": true,
+      "r": {
+       "x": 241.6,
+       "y": 954.5,
+       "w": 58.5,
+       "h": 44,
+       "r": 300.2,
+       "b": 998.5
+      },
+      "w": 58.5,
+      "h": 44,
+      "val": 35,
+      "inBand": false,
+      "hit": false
+     }
+    ],
+    "firstScreenRanges": [
+     "soup:0",
+     "soup:1",
+     "soup:2",
+     "soup:3",
+     "soup:4",
+     "soup:5",
+     "soup:6",
+     "soup:7",
+     "price"
+    ],
+    "taps": [
+     {
+      "tag": "button",
+      "cls": "beatopen",
+      "txt": "做这一锅\n         ",
+      "w": 333.8,
+      "h": 77.5,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "beatfoldhd",
+      "txt": "三拍做粉 · 煸 / 炒 /",
+      "w": 331.3,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "评分细目 · 酸香与成本点开",
+      "w": 138.5,
+      "h": 58.8,
+      "isRange": false
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:0",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:1",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:2",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:3",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:4",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:5",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:6",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:7",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:0",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:1",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:2",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:3",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:4",
+      "w": 58.5,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "菜单 · 今天卖几款 1/1",
+      "w": 151,
+      "h": 127.5,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "汤底 · 骨汤打底，再加一味",
+      "w": 151,
+      "h": 107.5,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "主料 · 这碗是什么肉 碎肉",
+      "w": 151,
+      "h": 127.5,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "份量 · 二两还是三两 二两",
+      "w": 151,
+      "h": 104.4,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "粉型 · 卖哪种粉 切粉（宽",
+      "w": 151,
+      "h": 107.5,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "进货 · 米与骨 晚籼米 ·",
+      "w": 151,
+      "h": 107.5,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "招牌 · 门口立一块 一块都",
+      "w": 151,
+      "h": 147.5,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 68.5,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 68.5,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 68.5,
+      "h": 44,
+      "isRange": false
+     }
+    ],
+    "overlaps": [],
+    "leafSW": [],
+    "clipped": [],
+    "ctlCount": 56,
+    "beatOpen": {
+     "r": {
+      "x": 13.1,
+      "y": 114.2,
+      "w": 333.8,
+      "h": 77.5,
+      "r": 346.9,
+      "b": 191.7
+     },
+     "vis": true,
+     "text": "做这一锅\n            煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃"
+    },
+    "beatfold": {
+     "r": {
+      "x": 13.1,
+      "y": 196.7,
+      "w": 333.8,
+      "h": 46.5,
+      "r": 346.9,
+      "b": 243.2
+     },
+     "vis": false,
+     "text": "三拍做粉 · 煸 / 炒 / 汤\n              点开填三段读数\n            \n            \n  \n    三拍做粉 · 一"
+    },
+    "menuBox": {
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "b": 0
+     },
+     "vis": false,
+     "text": "老友粉\n            ¥9\n          \n          叫\n          \n          骨汤+酸笋\n          味"
+    },
+    "rfoldMenuOpen": false
+   },
+   "judge": {
+    "single_col": {
+     "ok": false,
+     "why": "rgrid dir=row; rcol w=153.5 < 267.0; narrow w=153.5 < 267.0; narrow position=sticky; narrow overflow=auto; narrow 内滚 sh=392 ch=364; 两列仍并排 narrow.b=479.5 col.y=249.5",
+     "col": {
+      "x": 171.6,
+      "y": 249.5,
+      "w": 153.5,
+      "h": 2342.3,
+      "r": 325.2,
+      "b": 2591.8
+     },
+     "narrow": {
+      "x": 13.1,
+      "y": 249.5,
+      "w": 153.5,
+      "h": 230,
+      "r": 166.6,
+      "b": 479.5
+     }
+    },
+    "pane_height": {
+     "ok": false,
+     "h": 2477.5,
+     "limit": 2400
+    },
+    "summary_on_first_screen": {
+     "ok": true,
+     "scorebig": {
+      "r": {
+       "x": 20.6,
+       "y": 312.4,
+       "w": 22.7,
+       "h": 21.3,
+       "r": 43.3,
+       "b": 333.7
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "68"
+     },
+     "grade": {
+      "r": {
+       "x": 48.3,
+       "y": 316.2,
+       "w": 16.1,
+       "h": 19.4,
+       "r": 64.4,
+       "b": 335.5
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "B"
+     },
+     "rdims": {
+      "r": {
+       "x": 19.4,
+       "y": 336.8,
+       "w": 141,
+       "h": 44.5,
+       "r": 160.4,
+       "b": 381.3
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "汤 59 · 粉 79 · 魅 30 · 门店 66"
+     },
+     "rline": {
+      "r": {
+       "x": 19.4,
+       "y": 381.3,
+       "w": 141,
+       "h": 44.5,
+       "r": 160.4,
+       "b": 425.8
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+     }
+    },
+    "controls_on_first_screen": {
+     "ok": true,
+     "firstScreenRanges": [
+      "soup:0",
+      "soup:1",
+      "soup:2",
+      "soup:3",
+      "soup:4",
+      "soup:5",
+      "soup:6",
+      "soup:7",
+      "price"
+     ]
+    },
+    "no_clip": {
+     "ok": true,
+     "why": ""
+    },
+    "tap_floor": {
+     "ok": true,
+     "count": 27,
+     "bad": []
+    },
+    "overlap": {
+     "ok": true,
+     "overlaps": [],
+     "count": 0
+    }
+   },
+   "drag_soup": {
+    "ok": true,
+    "drag": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 88,
+     "from": 266.2,
+     "to": 289.5,
+     "y": 305.9,
+     "why": ""
+    },
+    "scoreBefore": "68",
+    "scoreAfter": "66",
+    "valBefore": 40
+   },
+   "drag_price": {
+    "ok": true,
+    "drag": {
+     "ok": true,
+     "sel": "[data-price]",
+     "before": 9,
+     "after": 17,
+     "from": 255.0,
+     "to": 275.6,
+     "y": 450.9,
+     "why": ""
+    },
+    "pricevBefore": "¥9",
+    "pricevAfter": "¥17",
+    "rlineBefore": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2",
+    "rlineAfter": "售价 ¥17 · 成本 ¥4.8 · 毛利 ¥12.2"
+   },
+   "expand_works": {
+    "ok": true,
+    "scoremore": {
+     "open": true,
+     "subsRect": {
+      "w": 131,
+      "h": 260
+     },
+     "subsVisible": true,
+     "subsText": "酸香34豆豉咸鲜90汤厚30咸度90鲜度50辣度40蒜香40"
+    },
+    "menu": {
+     "open": true,
+     "menuRect": {
+      "w": 151,
+      "h": 434.3
+     },
+     "cards": 2
+    },
+    "beat": {
+     "open": true,
+     "knob": true,
+     "drag": {
+      "ok": true,
+      "sel": "[data-beat-input=\"blanch\"]",
+      "before": 75,
+      "after": 86,
+      "from": 188.7,
+      "to": 211.8,
+      "y": 451.4,
+      "why": ""
+     }
+    }
+   },
+   "pageerrors": []
+  },
+  "375x667": {
+   "viewport": [
+    375,
+    667
+   ],
+   "mobile": true,
+   "m": {
+    "vw": 375,
+    "vh": 667,
+    "stageScale": "0.6510",
+    "box": {
+     "x": 5.2,
+     "y": 5.4,
+     "w": 364.6,
+     "h": 656.2,
+     "r": 369.8,
+     "b": 661.6
+    },
+    "hd": {
+     "x": 7.2,
+     "y": 7.3,
+     "w": 360.7,
+     "h": 103,
+     "r": 367.8,
+     "b": 110.3
+    },
+    "body": {
+     "x": 7.2,
+     "y": 110.3,
+     "w": 360.7,
+     "h": 549.3,
+     "r": 367.8,
+     "b": 659.7
+    },
+    "bodyCH": 844,
+    "bodySH": 3629,
+    "bodyCW": 554,
+    "bodySW": 554,
+    "pane": {
+     "x": 13.7,
+     "y": 115.5,
+     "w": 347.6,
+     "h": 2349.7,
+     "r": 361.3,
+     "b": 2465.2
+    },
+    "paneCH": 3609,
+    "paneSH": 3609,
+    "paneCW": 534,
+    "paneSW": 534,
+    "rgrid": {
+     "dir": "row",
+     "disp": "flex",
+     "gap": "8px"
+    },
+    "cols": [
+     {
+      "cls": "rcol narrow",
+      "r": {
+       "x": 13.7,
+       "y": 233.1,
+       "w": 159.9,
+       "h": 199.7,
+       "r": 173.6,
+       "b": 432.8
+      },
+      "pos": "sticky",
+      "ov": "auto",
+      "ovx": "auto",
+      "mh": "306.82px",
+      "sh": 358,
+      "ch": 303,
+      "sw": 242,
+      "cw": 242
+     },
+     {
+      "cls": "rcol",
+      "r": {
+       "x": 178.8,
+       "y": 233.1,
+       "w": 159.9,
+       "h": 2232.2,
+       "r": 338.7,
+       "b": 2465.2
+      },
+      "pos": "static",
+      "ov": "visible",
+      "ovx": "visible",
+      "mh": "none",
+      "sh": 3429,
+      "ch": 3429,
+      "sw": 246,
+      "cw": 246
+     }
+    ],
+    "details": [
+     {
+      "cls": "beatfold",
+      "open": false
+     },
+     {
+      "cls": "rmore",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": true
+     }
+    ],
+    "scorebig": {
+     "r": {
+      "x": 21.5,
+      "y": 296.8,
+      "w": 23.6,
+      "h": 22.1,
+      "r": 45.1,
+      "b": 319
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "68"
+    },
+    "grade": {
+     "r": {
+      "x": 50.4,
+      "y": 301.4,
+      "w": 16.4,
+      "h": 19.5,
+      "r": 66.8,
+      "b": 320.9
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "B"
+    },
+    "rdims": {
+     "r": {
+      "x": 20.2,
+      "y": 322.2,
+      "w": 146.9,
+      "h": 44.6,
+      "r": 167.1,
+      "b": 366.8
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "汤 59 · 粉 79 · 魅 30 · 门店 66"
+    },
+    "rline": {
+     "r": {
+      "x": 20.2,
+      "y": 366.8,
+      "w": 146.9,
+      "h": 44.6,
+      "r": 167.1,
+      "b": 411.4
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+    },
+    "dishnameEl": {
+     "r": {
+      "x": 20.2,
+      "y": 268.2,
+      "w": 146.9,
+      "h": 27.3,
+      "r": 167.1,
+      "b": 295.5
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "老友粉"
+    },
+    "ranges": [
+     {
+      "k": "beat:blanch",
+      "vis": false,
+      "r": {
+       "x": 26.7,
+       "y": 446.9,
+       "w": 233.1,
+       "h": 44,
+       "r": 259.8,
+       "b": 490.9
+      },
+      "w": 233.1,
+      "h": 44,
+      "val": 75,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:stir",
+      "vis": false,
+      "r": {
+       "x": 26.7,
+       "y": 569.9,
+       "w": 263.7,
+       "h": 44,
+       "r": 290.4,
+       "b": 613.9
+      },
+      "w": 263.7,
+      "h": 44,
+      "val": 5.5,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:boil",
+      "vis": false,
+      "r": {
+       "x": 26.7,
+       "y": 692.9,
+       "w": 263.7,
+       "h": 44,
+       "r": 290.4,
+       "b": 736.9
+      },
+      "w": 263.7,
+      "h": 44,
+      "val": 90,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:0",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 268.2,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 312.2
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 40,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:1",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 314.8,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 358.8
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 45,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:2",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 361.4,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 405.4
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 55,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:3",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 408,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 452
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:4",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 454.6,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 498.6
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:5",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 501.2,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 545.2
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 45,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:6",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 547.8,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 591.8
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 40,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:7",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 594.4,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 638.4
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 55,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "price",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 674.9,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 718.9
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 9,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:0",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 755.3,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 799.3
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 50,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:1",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 801.9,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 845.9
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 40,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:2",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 848.5,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 892.5
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 55,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:3",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 895.1,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 939.1
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 50,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:4",
+      "vis": true,
+      "r": {
+       "x": 251.7,
+       "y": 941.7,
+       "w": 60.9,
+       "h": 44,
+       "r": 312.7,
+       "b": 985.7
+      },
+      "w": 60.9,
+      "h": 44,
+      "val": 35,
+      "inBand": false,
+      "hit": false
+     }
+    ],
+    "firstScreenRanges": [
+     "soup:0",
+     "soup:1",
+     "soup:2",
+     "soup:3",
+     "soup:4",
+     "soup:5",
+     "soup:6",
+     "soup:7"
+    ],
+    "taps": [
+     {
+      "tag": "button",
+      "cls": "beatopen",
+      "txt": "做这一锅\n         ",
+      "w": 347.6,
+      "h": 59.2,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "beatfoldhd",
+      "txt": "三拍做粉 · 煸 / 炒 /",
+      "w": 345,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "评分细目 · 酸香与成本点开",
+      "w": 144.3,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:0",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:1",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:2",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:3",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:4",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:5",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:6",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:7",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:0",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:1",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:2",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:3",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:4",
+      "w": 60.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "菜单 · 今天卖几款 1/1",
+      "w": 157.3,
+      "h": 108.7,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "汤底 · 骨汤打底，再加一味",
+      "w": 157.3,
+      "h": 108.7,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "主料 · 这碗是什么肉 碎肉",
+      "w": 157.3,
+      "h": 128.9,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "份量 · 二两还是三两 二两",
+      "w": 157.3,
+      "h": 88.5,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "粉型 · 卖哪种粉 切粉（宽",
+      "w": 157.3,
+      "h": 108.7,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "进货 · 米与骨 晚籼米 ·",
+      "w": 157.3,
+      "h": 108.7,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "招牌 · 门口立一块 一块都",
+      "w": 157.3,
+      "h": 128.9,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 69,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 69,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 69,
+      "h": 44,
+      "isRange": false
+     }
+    ],
+    "overlaps": [],
+    "leafSW": [],
+    "clipped": [],
+    "ctlCount": 56,
+    "beatOpen": {
+     "r": {
+      "x": 13.7,
+      "y": 115.5,
+      "w": 347.6,
+      "h": 59.2,
+      "r": 361.3,
+      "b": 174.8
+     },
+     "vis": true,
+     "text": "做这一锅\n            煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃"
+    },
+    "beatfold": {
+     "r": {
+      "x": 13.7,
+      "y": 180,
+      "w": 347.6,
+      "h": 46.6,
+      "r": 361.3,
+      "b": 226.6
+     },
+     "vis": false,
+     "text": "三拍做粉 · 煸 / 炒 / 汤\n              点开填三段读数\n            \n            \n  \n    三拍做粉 · 一"
+    },
+    "menuBox": {
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "b": 0
+     },
+     "vis": false,
+     "text": "老友粉\n            ¥9\n          \n          叫\n          \n          骨汤+酸笋\n          味"
+    },
+    "rfoldMenuOpen": false
+   },
+   "judge": {
+    "single_col": {
+     "ok": false,
+     "why": "rgrid dir=row; rcol w=159.9 < 278.1; narrow w=159.9 < 278.1; narrow position=sticky; narrow overflow=auto; narrow 内滚 sh=358 ch=303; 两列仍并排 narrow.b=432.8 col.y=233.1",
+     "col": {
+      "x": 178.8,
+      "y": 233.1,
+      "w": 159.9,
+      "h": 2232.2,
+      "r": 338.7,
+      "b": 2465.2
+     },
+     "narrow": {
+      "x": 13.7,
+      "y": 233.1,
+      "w": 159.9,
+      "h": 199.7,
+      "r": 173.6,
+      "b": 432.8
+     }
+    },
+    "pane_height": {
+     "ok": false,
+     "h": 2349.7,
+     "limit": 2001
+    },
+    "summary_on_first_screen": {
+     "ok": true,
+     "scorebig": {
+      "r": {
+       "x": 21.5,
+       "y": 296.8,
+       "w": 23.6,
+       "h": 22.1,
+       "r": 45.1,
+       "b": 319
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "68"
+     },
+     "grade": {
+      "r": {
+       "x": 50.4,
+       "y": 301.4,
+       "w": 16.4,
+       "h": 19.5,
+       "r": 66.8,
+       "b": 320.9
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "B"
+     },
+     "rdims": {
+      "r": {
+       "x": 20.2,
+       "y": 322.2,
+       "w": 146.9,
+       "h": 44.6,
+       "r": 167.1,
+       "b": 366.8
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "汤 59 · 粉 79 · 魅 30 · 门店 66"
+     },
+     "rline": {
+      "r": {
+       "x": 20.2,
+       "y": 366.8,
+       "w": 146.9,
+       "h": 44.6,
+       "r": 167.1,
+       "b": 411.4
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+     }
+    },
+    "controls_on_first_screen": {
+     "ok": true,
+     "firstScreenRanges": [
+      "soup:0",
+      "soup:1",
+      "soup:2",
+      "soup:3",
+      "soup:4",
+      "soup:5",
+      "soup:6",
+      "soup:7"
+     ]
+    },
+    "no_clip": {
+     "ok": true,
+     "why": ""
+    },
+    "tap_floor": {
+     "ok": true,
+     "count": 27,
+     "bad": []
+    },
+    "overlap": {
+     "ok": true,
+     "overlaps": [],
+     "count": 0
+    }
+   },
+   "drag_soup": {
+    "ok": true,
+    "drag": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 89,
+     "from": 277.3,
+     "to": 301.8,
+     "y": 290.2,
+     "why": ""
+    },
+    "scoreBefore": "68",
+    "scoreAfter": "65",
+    "valBefore": 40
+   },
+   "drag_price": {
+    "ok": true,
+    "drag": {
+     "ok": true,
+     "sel": "[data-price]",
+     "before": 9,
+     "after": 17,
+     "from": 265.4,
+     "to": 287.1,
+     "y": 385.0,
+     "why": ""
+    },
+    "pricevBefore": "¥9",
+    "pricevAfter": "¥17",
+    "rlineBefore": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2",
+    "rlineAfter": "售价 ¥17 · 成本 ¥4.8 · 毛利 ¥12.2"
+   },
+   "expand_works": {
+    "ok": true,
+    "scoremore": {
+     "open": true,
+     "subsRect": {
+      "w": 136.5,
+      "h": 253.9
+     },
+     "subsVisible": true,
+     "subsText": "酸香32豆豉咸鲜90汤厚30咸度90鲜度50辣度40蒜香40"
+    },
+    "menu": {
+     "open": true,
+     "menuRect": {
+      "w": 157.3,
+      "h": 434.1
+     },
+     "cards": 2
+    },
+    "beat": {
+     "open": true,
+     "knob": true,
+     "drag": {
+      "ok": true,
+      "sel": "[data-beat-input=\"blanch\"]",
+      "before": 75,
+      "after": 86,
+      "from": 198.5,
+      "to": 222.8,
+      "y": 384.9,
+      "why": ""
+     }
+    }
+   },
+   "pageerrors": []
+  },
+  "390x844": {
+   "viewport": [
+    390,
+    844
+   ],
+   "mobile": true,
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "stageScale": "0.6771",
+    "box": {
+     "x": 5.4,
+     "y": 5.6,
+     "w": 379.2,
+     "h": 832.8,
+     "r": 384.6,
+     "b": 838.4
+    },
+    "hd": {
+     "x": 7.4,
+     "y": 7.6,
+     "w": 375.1,
+     "h": 103.6,
+     "r": 382.6,
+     "b": 111.2
+    },
+    "body": {
+     "x": 7.4,
+     "y": 111.2,
+     "w": 375.1,
+     "h": 725.2,
+     "r": 382.6,
+     "b": 836.4
+    },
+    "bodyCH": 1071,
+    "bodySH": 3473,
+    "bodyCW": 554,
+    "bodySW": 554,
+    "pane": {
+     "x": 14.2,
+     "y": 116.6,
+     "w": 361.6,
+     "h": 2338.3,
+     "r": 375.8,
+     "b": 2454.9
+    },
+    "paneCH": 3453,
+    "paneSH": 3453,
+    "paneCW": 534,
+    "paneSW": 534,
+    "rgrid": {
+     "dir": "row",
+     "disp": "flex",
+     "gap": "8px"
+    },
+    "cols": [
+     {
+      "cls": "rcol narrow",
+      "r": {
+       "x": 14.2,
+       "y": 235.7,
+       "w": 166.3,
+       "h": 237.9,
+       "r": 180.5,
+       "b": 473.6
+      },
+      "pos": "sticky",
+      "ov": "auto",
+      "ovx": "auto",
+      "mh": "388.24px",
+      "sh": 347,
+      "ch": 347,
+      "sw": 242,
+      "cw": 242
+     },
+     {
+      "cls": "rcol",
+      "r": {
+       "x": 185.9,
+       "y": 235.7,
+       "w": 166.3,
+       "h": 2219.2,
+       "r": 352.3,
+       "b": 2454.9
+      },
+      "pos": "static",
+      "ov": "visible",
+      "ovx": "visible",
+      "mh": "none",
+      "sh": 3277,
+      "ch": 3277,
+      "sw": 246,
+      "cw": 246
+     }
+    ],
+    "details": [
+     {
+      "cls": "beatfold",
+      "open": false
+     },
+     {
+      "cls": "rmore",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": true
+     }
+    ],
+    "scorebig": {
+     "r": {
+      "x": 22.3,
+      "y": 300.3,
+      "w": 24.6,
+      "h": 23,
+      "r": 46.9,
+      "b": 323.3
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "68"
+    },
+    "grade": {
+     "r": {
+      "x": 52.4,
+      "y": 305,
+      "w": 16.8,
+      "h": 20.3,
+      "r": 69.2,
+      "b": 325.3
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "B"
+    },
+    "rdims": {
+     "r": {
+      "x": 21,
+      "y": 326.7,
+      "w": 152.8,
+      "h": 44.7,
+      "r": 173.8,
+      "b": 371.4
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "汤 59 · 粉 79 · 魅 30 · 门店 66"
+    },
+    "rline": {
+     "r": {
+      "x": 21,
+      "y": 371.4,
+      "w": 152.8,
+      "h": 44.7,
+      "r": 173.8,
+      "b": 416.1
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+    },
+    "dishnameEl": {
+     "r": {
+      "x": 21,
+      "y": 271.6,
+      "w": 152.8,
+      "h": 27.3,
+      "r": 173.8,
+      "b": 298.9
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "老友粉"
+    },
+    "ranges": [
+     {
+      "k": "beat:blanch",
+      "vis": false,
+      "r": {
+       "x": 27.8,
+       "y": 432.1,
+       "w": 244.6,
+       "h": 44,
+       "r": 272.4,
+       "b": 476.1
+      },
+      "w": 244.6,
+      "h": 44,
+      "val": 75,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:stir",
+      "vis": false,
+      "r": {
+       "x": 27.8,
+       "y": 556.8,
+       "w": 275.3,
+       "h": 44,
+       "r": 303.1,
+       "b": 600.8
+      },
+      "w": 275.3,
+      "h": 44,
+      "val": 5.5,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:boil",
+      "vis": false,
+      "r": {
+       "x": 27.8,
+       "y": 681.4,
+       "w": 275.3,
+       "h": 44,
+       "r": 303.1,
+       "b": 725.4
+      },
+      "w": 275.3,
+      "h": 44,
+      "val": 90,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:0",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 271.6,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 315.6
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 40,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:1",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 318.3,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 362.3
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 45,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:2",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 365,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 409
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 55,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:3",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 411.7,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 455.7
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:4",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 458.4,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 502.4
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:5",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 505.1,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 549.1
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 45,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:6",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 551.8,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 595.8
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 40,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:7",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 598.5,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 642.5
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 55,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "price",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 679.7,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 723.7
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 9,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "noodle:0",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 761,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 805
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "noodle:1",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 807.7,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 851.7
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 40,
+      "inBand": false,
+      "hit": true
+     },
+     {
+      "k": "noodle:2",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 854.4,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 898.4
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 55,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:3",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 901.1,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 945.1
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 50,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:4",
+      "vis": true,
+      "r": {
+       "x": 261.8,
+       "y": 947.8,
+       "w": 63.4,
+       "h": 44,
+       "r": 325.2,
+       "b": 991.8
+      },
+      "w": 63.4,
+      "h": 44,
+      "val": 35,
+      "inBand": false,
+      "hit": false
+     }
+    ],
+    "firstScreenRanges": [
+     "soup:0",
+     "soup:1",
+     "soup:2",
+     "soup:3",
+     "soup:4",
+     "soup:5",
+     "soup:6",
+     "soup:7",
+     "price",
+     "noodle:0"
+    ],
+    "taps": [
+     {
+      "tag": "button",
+      "cls": "beatopen",
+      "txt": "做这一锅\n         ",
+      "w": 361.6,
+      "h": 60.3,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "beatfoldhd",
+      "txt": "三拍做粉 · 煸 / 炒 /",
+      "w": 358.9,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "评分细目 · 酸香与成本点开",
+      "w": 150.1,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:0",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:1",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:2",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:3",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:4",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:5",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:6",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:7",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:0",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:1",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:2",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:3",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:4",
+      "w": 63.4,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "菜单 · 今天卖几款 1/1",
+      "w": 163.6,
+      "h": 109.7,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "汤底 · 骨汤打底，再加一味",
+      "w": 163.6,
+      "h": 89.4,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "主料 · 这碗是什么肉 碎肉",
+      "w": 163.6,
+      "h": 130,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "份量 · 二两还是三两 二两",
+      "w": 163.6,
+      "h": 89.4,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "粉型 · 卖哪种粉 切粉（宽",
+      "w": 163.6,
+      "h": 106.3,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "进货 · 米与骨 晚籼米 ·",
+      "w": 163.6,
+      "h": 89.4,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "招牌 · 门口立一块 一块都",
+      "w": 163.6,
+      "h": 130,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 69.5,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 69.5,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 69.5,
+      "h": 44,
+      "isRange": false
+     }
+    ],
+    "overlaps": [],
+    "leafSW": [],
+    "clipped": [],
+    "ctlCount": 56,
+    "beatOpen": {
+     "r": {
+      "x": 14.2,
+      "y": 116.6,
+      "w": 361.6,
+      "h": 60.3,
+      "r": 375.8,
+      "b": 176.8
+     },
+     "vis": true,
+     "text": "做这一锅\n            煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃"
+    },
+    "beatfold": {
+     "r": {
+      "x": 14.2,
+      "y": 182.3,
+      "w": 361.6,
+      "h": 46.7,
+      "r": 375.8,
+      "b": 229
+     },
+     "vis": false,
+     "text": "三拍做粉 · 煸 / 炒 / 汤\n              点开填三段读数\n            \n            \n  \n    三拍做粉 · 一"
+    },
+    "menuBox": {
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "b": 0
+     },
+     "vis": false,
+     "text": "老友粉\n            ¥9\n          \n          叫\n          \n          骨汤+酸笋\n          味"
+    },
+    "rfoldMenuOpen": false
+   },
+   "judge": {
+    "single_col": {
+     "ok": false,
+     "why": "rgrid dir=row; rcol w=166.3 < 289.3; narrow w=166.3 < 289.3; narrow position=sticky; narrow overflow=auto; 两列仍并排 narrow.b=473.6 col.y=235.7",
+     "col": {
+      "x": 185.9,
+      "y": 235.7,
+      "w": 166.3,
+      "h": 2219.2,
+      "r": 352.3,
+      "b": 2454.9
+     },
+     "narrow": {
+      "x": 14.2,
+      "y": 235.7,
+      "w": 166.3,
+      "h": 237.9,
+      "r": 180.5,
+      "b": 473.6
+     }
+    },
+    "pane_height": {
+     "ok": true,
+     "h": 2338.3,
+     "limit": 2532
+    },
+    "summary_on_first_screen": {
+     "ok": true,
+     "scorebig": {
+      "r": {
+       "x": 22.3,
+       "y": 300.3,
+       "w": 24.6,
+       "h": 23,
+       "r": 46.9,
+       "b": 323.3
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "68"
+     },
+     "grade": {
+      "r": {
+       "x": 52.4,
+       "y": 305,
+       "w": 16.8,
+       "h": 20.3,
+       "r": 69.2,
+       "b": 325.3
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "B"
+     },
+     "rdims": {
+      "r": {
+       "x": 21,
+       "y": 326.7,
+       "w": 152.8,
+       "h": 44.7,
+       "r": 173.8,
+       "b": 371.4
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "汤 59 · 粉 79 · 魅 30 · 门店 66"
+     },
+     "rline": {
+      "r": {
+       "x": 21,
+       "y": 371.4,
+       "w": 152.8,
+       "h": 44.7,
+       "r": 173.8,
+       "b": 416.1
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+     }
+    },
+    "controls_on_first_screen": {
+     "ok": true,
+     "firstScreenRanges": [
+      "soup:0",
+      "soup:1",
+      "soup:2",
+      "soup:3",
+      "soup:4",
+      "soup:5",
+      "soup:6",
+      "soup:7",
+      "price",
+      "noodle:0"
+     ]
+    },
+    "no_clip": {
+     "ok": true,
+     "why": ""
+    },
+    "tap_floor": {
+     "ok": true,
+     "count": 27,
+     "bad": []
+    },
+    "overlap": {
+     "ok": true,
+     "overlaps": [],
+     "count": 0
+    }
+   },
+   "drag_soup": {
+    "ok": true,
+    "drag": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 89,
+     "from": 288.3,
+     "to": 314.0,
+     "y": 293.6,
+     "why": ""
+    },
+    "scoreBefore": "68",
+    "scoreAfter": "65",
+    "valBefore": 40
+   },
+   "drag_price": {
+    "ok": true,
+    "drag": {
+     "ok": true,
+     "sel": "[data-price]",
+     "before": 9,
+     "after": 17,
+     "from": 275.9,
+     "to": 298.6,
+     "y": 473.6,
+     "why": ""
+    },
+    "pricevBefore": "¥9",
+    "pricevAfter": "¥17",
+    "rlineBefore": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2",
+    "rlineAfter": "售价 ¥17 · 成本 ¥4.8 · 毛利 ¥12.2"
+   },
+   "expand_works": {
+    "ok": true,
+    "scoremore": {
+     "open": true,
+     "subsRect": {
+      "w": 141.9,
+      "h": 255.3
+     },
+     "subsVisible": true,
+     "subsText": "酸香32豆豉咸鲜90汤厚30咸度90鲜度50辣度40蒜香40"
+    },
+    "menu": {
+     "open": true,
+     "menuRect": {
+      "w": 163.6,
+      "h": 389.2
+     },
+     "cards": 2
+    },
+    "beat": {
+     "open": true,
+     "knob": true,
+     "drag": {
+      "ok": true,
+      "sel": "[data-beat-input=\"blanch\"]",
+      "before": 75,
+      "after": 86,
+      "from": 208.2,
+      "to": 233.8,
+      "y": 454.1,
+      "why": ""
+     }
+    }
+   },
+   "pageerrors": []
+  },
+  "430x932": {
+   "viewport": [
+    430,
+    932
+   ],
+   "mobile": true,
+   "m": {
+    "vw": 430,
+    "vh": 932,
+    "stageScale": "0.7465",
+    "box": {
+     "x": 6,
+     "y": 6.2,
+     "w": 418,
+     "h": 919.7,
+     "r": 424,
+     "b": 925.8
+    },
+    "hd": {
+     "x": 8.2,
+     "y": 8.4,
+     "w": 413.6,
+     "h": 105.2,
+     "r": 421.8,
+     "b": 113.6
+    },
+    "body": {
+     "x": 8.2,
+     "y": 113.6,
+     "w": 413.6,
+     "h": 810,
+     "r": 421.8,
+     "b": 923.6
+    },
+    "bodyCH": 1085,
+    "bodySH": 3062,
+    "bodyCW": 554,
+    "bodySW": 554,
+    "pane": {
+     "x": 15.7,
+     "y": 119.5,
+     "w": 398.6,
+     "h": 2270.8,
+     "r": 414.3,
+     "b": 2390.3
+    },
+    "paneCH": 3042,
+    "paneSH": 3042,
+    "paneCW": 534,
+    "paneSW": 534,
+    "rgrid": {
+     "dir": "row",
+     "disp": "flex",
+     "gap": "8px"
+    },
+    "cols": [
+     {
+      "cls": "rcol narrow",
+      "r": {
+       "x": 15.7,
+       "y": 241.9,
+       "w": 183.4,
+       "h": 244.1,
+       "r": 199,
+       "b": 486
+      },
+      "pos": "sticky",
+      "ov": "auto",
+      "ovx": "auto",
+      "mh": "428.72px",
+      "sh": 323,
+      "ch": 323,
+      "sw": 242,
+      "cw": 242
+     },
+     {
+      "cls": "rcol",
+      "r": {
+       "x": 205,
+       "y": 241.9,
+       "w": 183.4,
+       "h": 2148.4,
+       "r": 388.4,
+       "b": 2390.3
+      },
+      "pos": "static",
+      "ov": "visible",
+      "ovx": "visible",
+      "mh": "none",
+      "sh": 2878,
+      "ch": 2878,
+      "sw": 246,
+      "cw": 246
+     }
+    ],
+    "details": [
+     {
+      "cls": "beatfold",
+      "open": false
+     },
+     {
+      "cls": "rmore",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": false
+     },
+     {
+      "cls": "rfold",
+      "open": true
+     }
+    ],
+    "scorebig": {
+     "r": {
+      "x": 24.6,
+      "y": 308,
+      "w": 27.1,
+      "h": 25.4,
+      "r": 51.8,
+      "b": 333.4
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "68"
+    },
+    "grade": {
+     "r": {
+      "x": 57.7,
+      "y": 314.7,
+      "w": 17.8,
+      "h": 20.9,
+      "r": 75.6,
+      "b": 335.6
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "B"
+    },
+    "rdims": {
+     "r": {
+      "x": 23.1,
+      "y": 337.1,
+      "w": 168.4,
+      "h": 45,
+      "r": 191.6,
+      "b": 382.1
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "汤 59 · 粉 79 · 魅 30 · 门店 66"
+    },
+    "rline": {
+     "r": {
+      "x": 23.1,
+      "y": 382.1,
+      "w": 168.4,
+      "h": 45,
+      "r": 191.6,
+      "b": 427.1
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+    },
+    "dishnameEl": {
+     "r": {
+      "x": 23.1,
+      "y": 279.2,
+      "w": 168.4,
+      "h": 27.3,
+      "r": 191.6,
+      "b": 306.5
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "老友粉"
+    },
+    "ranges": [
+     {
+      "k": "beat:blanch",
+      "vis": false,
+      "r": {
+       "x": 30.6,
+       "y": 441.2,
+       "w": 275.5,
+       "h": 44,
+       "r": 306.1,
+       "b": 485.2
+      },
+      "w": 275.5,
+      "h": 44,
+      "val": 75,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:stir",
+      "vis": false,
+      "r": {
+       "x": 30.6,
+       "y": 568.8,
+       "w": 306.4,
+       "h": 44,
+       "r": 337.1,
+       "b": 612.8
+      },
+      "w": 306.4,
+      "h": 44,
+      "val": 5.5,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:boil",
+      "vis": false,
+      "r": {
+       "x": 30.6,
+       "y": 696.4,
+       "w": 306.4,
+       "h": 44,
+       "r": 337.1,
+       "b": 740.4
+      },
+      "w": 306.4,
+      "h": 44,
+      "val": 90,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:0",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 279.2,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 323.2
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 40,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:1",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 326.2,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 370.2
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 45,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:2",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 373.2,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 417.2
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 55,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:3",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 420.2,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 464.2
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:4",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 467.2,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 511.2
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:5",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 514.1,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 558.1
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 45,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:6",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 561.1,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 605.1
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 40,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "soup:7",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 608.1,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 652.1
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 55,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "price",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 690.9,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 734.9
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 9,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "noodle:0",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 773.7,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 817.7
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 50,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "noodle:1",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 820.7,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 864.7
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 40,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "noodle:2",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 867.7,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 911.7
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 55,
+      "inBand": true,
+      "hit": true
+     },
+     {
+      "k": "noodle:3",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 914.7,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 958.7
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 50,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:4",
+      "vis": true,
+      "r": {
+       "x": 288.6,
+       "y": 961.7,
+       "w": 69.9,
+       "h": 44,
+       "r": 358.5,
+       "b": 1005.7
+      },
+      "w": 69.9,
+      "h": 44,
+      "val": 35,
+      "inBand": false,
+      "hit": false
+     }
+    ],
+    "firstScreenRanges": [
+     "soup:0",
+     "soup:1",
+     "soup:2",
+     "soup:3",
+     "soup:4",
+     "soup:5",
+     "soup:6",
+     "soup:7",
+     "price",
+     "noodle:0",
+     "noodle:1",
+     "noodle:2"
+    ],
+    "taps": [
+     {
+      "tag": "button",
+      "cls": "beatopen",
+      "txt": "做这一锅\n         ",
+      "w": 398.6,
+      "h": 62,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "beatfoldhd",
+      "txt": "三拍做粉 · 煸 / 炒 /",
+      "w": 395.6,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "评分细目 · 酸香与成本点开",
+      "w": 165.4,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:0",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:1",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:2",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:3",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:4",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:5",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:6",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:7",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:0",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:1",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:2",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:3",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:4",
+      "w": 69.9,
+      "h": 44,
+      "isRange": true
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "菜单 · 今天卖几款 1/1",
+      "w": 180.4,
+      "h": 89.6,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "汤底 · 骨汤打底，再加一味",
+      "w": 180.4,
+      "h": 89.6,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "主料 · 这碗是什么肉 碎肉",
+      "w": 180.4,
+      "h": 109.7,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "份量 · 二两还是三两 二两",
+      "w": 180.4,
+      "h": 86.6,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "粉型 · 卖哪种粉 切粉（宽",
+      "w": 180.4,
+      "h": 89.6,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "进货 · 米与骨 晚籼米 ·",
+      "w": 180.4,
+      "h": 89.6,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "rfoldhd",
+      "txt": "招牌 · 门口立一块 一块都",
+      "w": 180.4,
+      "h": 129.9,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 70.9,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 70.9,
+      "h": 44,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 70.9,
+      "h": 44,
+      "isRange": false
+     }
+    ],
+    "overlaps": [],
+    "leafSW": [],
+    "clipped": [],
+    "ctlCount": 56,
+    "beatOpen": {
+     "r": {
+      "x": 15.7,
+      "y": 119.5,
+      "w": 398.6,
+      "h": 62,
+      "r": 414.3,
+      "b": 181.5
+     },
+     "vis": true,
+     "text": "做这一锅\n            煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃"
+    },
+    "beatfold": {
+     "r": {
+      "x": 15.7,
+      "y": 187.5,
+      "w": 398.6,
+      "h": 47,
+      "r": 414.3,
+      "b": 234.4
+     },
+     "vis": false,
+     "text": "三拍做粉 · 煸 / 炒 / 汤\n              点开填三段读数\n            \n            \n  \n    三拍做粉 · 一"
+    },
+    "menuBox": {
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "b": 0
+     },
+     "vis": false,
+     "text": "老友粉\n            ¥9\n          \n          叫\n          \n          骨汤+酸笋\n          味"
+    },
+    "rfoldMenuOpen": false
+   },
+   "judge": {
+    "single_col": {
+     "ok": false,
+     "why": "rgrid dir=row; rcol w=183.4 < 318.9; narrow w=183.4 < 318.9; narrow position=sticky; narrow overflow=auto; 两列仍并排 narrow.b=486.0 col.y=241.9",
+     "col": {
+      "x": 205,
+      "y": 241.9,
+      "w": 183.4,
+      "h": 2148.4,
+      "r": 388.4,
+      "b": 2390.3
+     },
+     "narrow": {
+      "x": 15.7,
+      "y": 241.9,
+      "w": 183.4,
+      "h": 244.1,
+      "r": 199,
+      "b": 486
+     }
+    },
+    "pane_height": {
+     "ok": true,
+     "h": 2270.8,
+     "limit": 2796
+    },
+    "summary_on_first_screen": {
+     "ok": true,
+     "scorebig": {
+      "r": {
+       "x": 24.6,
+       "y": 308,
+       "w": 27.1,
+       "h": 25.4,
+       "r": 51.8,
+       "b": 333.4
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "68"
+     },
+     "grade": {
+      "r": {
+       "x": 57.7,
+       "y": 314.7,
+       "w": 17.8,
+       "h": 20.9,
+       "r": 75.6,
+       "b": 335.6
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "B"
+     },
+     "rdims": {
+      "r": {
+       "x": 23.1,
+       "y": 337.1,
+       "w": 168.4,
+       "h": 45,
+       "r": 191.6,
+       "b": 382.1
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "汤 59 · 粉 79 · 魅 30 · 门店 66"
+     },
+     "rline": {
+      "r": {
+       "x": 23.1,
+       "y": 382.1,
+       "w": 168.4,
+       "h": 45,
+       "r": 191.6,
+       "b": 427.1
+      },
+      "vis": true,
+      "inBand": true,
+      "hit": true,
+      "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+     }
+    },
+    "controls_on_first_screen": {
+     "ok": true,
+     "firstScreenRanges": [
+      "soup:0",
+      "soup:1",
+      "soup:2",
+      "soup:3",
+      "soup:4",
+      "soup:5",
+      "soup:6",
+      "soup:7",
+      "price",
+      "noodle:0",
+      "noodle:1",
+      "noodle:2"
+     ]
+    },
+    "no_clip": {
+     "ok": true,
+     "why": ""
+    },
+    "tap_floor": {
+     "ok": true,
+     "count": 27,
+     "bad": []
+    },
+    "overlap": {
+     "ok": true,
+     "overlaps": [],
+     "count": 0
+    }
+   },
+   "drag_soup": {
+    "ok": true,
+    "drag": {
+     "ok": true,
+     "sel": "[data-param=\"soup:0\"]",
+     "before": 40,
+     "after": 90,
+     "from": 317.8,
+     "to": 346.7,
+     "y": 301.2,
+     "why": ""
+    },
+    "scoreBefore": "68",
+    "scoreAfter": "65",
+    "valBefore": 40
+   },
+   "drag_price": {
+    "ok": true,
+    "drag": {
+     "ok": true,
+     "sel": "[data-price]",
+     "before": 9,
+     "after": 17,
+     "from": 303.8,
+     "to": 329.4,
+     "y": 518.8,
+     "why": ""
+    },
+    "pricevBefore": "¥9",
+    "pricevAfter": "¥17",
+    "rlineBefore": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2",
+    "rlineAfter": "售价 ¥17 · 成本 ¥4.8 · 毛利 ¥12.2"
+   },
+   "expand_works": {
+    "ok": true,
+    "scoremore": {
+     "open": true,
+     "subsRect": {
+      "w": 156.5,
+      "h": 262
+     },
+     "subsVisible": true,
+     "subsText": "酸香30豆豉咸鲜90汤厚30咸度90鲜度50辣度41蒜香40"
+    },
+    "menu": {
+     "open": true,
+     "menuRect": {
+      "w": 180.4,
+      "h": 399.2
+     },
+     "cards": 2
+    },
+    "beat": {
+     "open": true,
+     "knob": true,
+     "drag": {
+      "ok": true,
+      "sel": "[data-beat-input=\"blanch\"]",
+      "before": 75,
+      "after": 86,
+      "from": 234.2,
+      "to": 263.2,
+      "y": 463.2,
+      "why": ""
+     }
+    }
+   },
+   "pageerrors": []
+  },
+  "1440x900": {
+   "viewport": [
+    1440,
+    900
+   ],
+   "mobile": false,
+   "m": {
+    "vw": 1440,
+    "vh": 900,
+    "stageScale": "1.1719",
+    "box": {
+     "x": 180.9,
+     "y": 9.4,
+     "w": 1078.1,
+     "h": 881.3,
+     "r": 1259.1,
+     "b": 890.6
+    },
+    "hd": {
+     "x": 184.4,
+     "y": 12.9,
+     "w": 1071.1,
+     "h": 69.1,
+     "r": 1255.6,
+     "b": 82
+    },
+    "body": {
+     "x": 184.4,
+     "y": 82,
+     "w": 1071.1,
+     "h": 805.1,
+     "r": 1255.6,
+     "b": 887.1
+    },
+    "bodyCH": 687,
+    "bodySH": 3653,
+    "bodyCW": 914,
+    "bodySW": 914,
+    "pane": {
+     "x": 196.2,
+     "y": 91.4,
+     "w": 1047.7,
+     "h": 4257.8,
+     "r": 1243.8,
+     "b": 4349.2
+    },
+    "paneCH": 3633,
+    "paneSH": 3633,
+    "paneCW": 894,
+    "paneSW": 894,
+    "rgrid": {
+     "dir": "row",
+     "disp": "flex",
+     "gap": "12px"
+    },
+    "cols": [
+     {
+      "cls": "rcol",
+      "r": {
+       "x": 196.2,
+       "y": 220.3,
+       "w": 481.9,
+       "h": 4128.9,
+       "r": 678.1,
+       "b": 4349.2
+      },
+      "pos": "static",
+      "ov": "visible",
+      "ovx": "visible",
+      "mh": "none",
+      "sh": 3523,
+      "ch": 3523,
+      "sw": 411,
+      "cw": 411
+     },
+     {
+      "cls": "rcol narrow",
+      "r": {
+       "x": 692.1,
+       "y": 220.3,
+       "w": 481.9,
+       "h": 485.2,
+       "r": 1174.1,
+       "b": 705.5
+      },
+      "pos": "sticky",
+      "ov": "auto",
+      "ovx": "auto",
+      "mh": "414px",
+      "sh": 931,
+      "ch": 410,
+      "sw": 407,
+      "cw": 407
+     }
+    ],
+    "details": [
+     {
+      "cls": "beatfold",
+      "open": false
+     }
+    ],
+    "scorebig": {
+     "r": {
+      "x": 706.2,
+      "y": 362.7,
+      "w": 42.6,
+      "h": 39.8,
+      "r": 748.8,
+      "b": 402.5
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "68"
+    },
+    "grade": {
+     "r": {
+      "x": 758.2,
+      "y": 377.9,
+      "w": 25.8,
+      "h": 25.8,
+      "r": 783.9,
+      "b": 403.7
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "B"
+    },
+    "rdims": null,
+    "rline": null,
+    "dishnameEl": {
+     "r": {
+      "x": 703.9,
+      "y": 275.4,
+      "w": 458.5,
+      "h": 30.5,
+      "r": 1162.4,
+      "b": 305.9
+     },
+     "vis": true,
+     "inBand": true,
+     "hit": true,
+     "text": "老友粉"
+    },
+    "ranges": [
+     {
+      "k": "beat:blanch",
+      "vis": false,
+      "r": {
+       "x": 219.6,
+       "y": 440.6,
+       "w": 878.9,
+       "h": 51.6,
+       "r": 1098.5,
+       "b": 492.2
+      },
+      "w": 878.9,
+      "h": 51.6,
+      "val": 75,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:stir",
+      "vis": false,
+      "r": {
+       "x": 219.6,
+       "y": 603.5,
+       "w": 915.3,
+       "h": 51.6,
+       "r": 1134.9,
+       "b": 655.1
+      },
+      "w": 915.3,
+      "h": 51.6,
+      "val": 5.5,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "beat:boil",
+      "vis": false,
+      "r": {
+       "x": 219.6,
+       "y": 766.4,
+       "w": 915.3,
+       "h": 51.6,
+       "r": 1134.9,
+       "b": 818
+      },
+      "w": 915.3,
+      "h": 51.6,
+      "val": 90,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:0",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 1091.1,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 1142.7
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 40,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:1",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 1147.4,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 1199
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 45,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:2",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 1203.6,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 1255.2
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 55,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:3",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 1259.9,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 1311.5
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 50,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:4",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 1316.1,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 1367.7
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 50,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:5",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 1372.4,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 1424
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 45,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:6",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 1428.6,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 1480.2
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 40,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "soup:7",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 1484.9,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 1536.5
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 55,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:0",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 3105.6,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 3157.1
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 50,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:1",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 3161.8,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 3213.4
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 40,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:2",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 3218.1,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 3269.6
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 55,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:3",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 3274.3,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 3325.9
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 50,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "noodle:4",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 3330.6,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 3382.1
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 35,
+      "inBand": false,
+      "hit": false
+     },
+     {
+      "k": "price",
+      "vis": true,
+      "r": {
+       "x": 327.4,
+       "y": 4295.3,
+       "w": 303.8,
+       "h": 51.6,
+       "r": 631.2,
+       "b": 4346.9
+      },
+      "w": 303.8,
+      "h": 51.6,
+      "val": 9,
+      "inBand": false,
+      "hit": false
+     }
+    ],
+    "firstScreenRanges": [],
+    "taps": [
+     {
+      "tag": "button",
+      "cls": "beatopen",
+      "txt": "做这一锅\n         ",
+      "w": 1047.7,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "summary",
+      "cls": "beatfoldhd",
+      "txt": "三拍做粉 · 煸 / 炒 /",
+      "w": 1043,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "dhead",
+      "txt": "老友粉\n          ",
+      "w": 208.1,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "dbtn on",
+      "txt": "在架",
+      "w": 100.5,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "dbtn",
+      "txt": "转手",
+      "w": 100.6,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "mact",
+      "txt": "火",
+      "w": 51.6,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "mact",
+      "txt": "料",
+      "w": 51.6,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "mact",
+      "txt": "碗",
+      "w": 51.6,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "mact",
+      "txt": "价",
+      "w": 51.6,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "dcard add",
+      "txt": "菜单位满了（1/1）· 评到",
+      "w": 236.3,
+      "h": 391.4,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard bcard on",
+      "txt": "老友底\n          ",
+      "w": 154.4,
+      "h": 234.5,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard bcard locked",
+      "txt": "番茄底\n          ",
+      "w": 154.4,
+      "h": 234.5,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard bcard locked",
+      "txt": "猪脚底\n          ",
+      "w": 154.4,
+      "h": 234.5,
+      "isRange": false
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:0",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:1",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:2",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:3",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:4",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:5",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:6",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "soup:7",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard on",
+      "txt": "碎肉\n          基",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard locked",
+      "txt": "猪杂\n          满",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard locked",
+      "txt": "牛肉\n          满",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard locked",
+      "txt": "牛杂\n          满",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard locked",
+      "txt": "猪脚\n          满",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard locked",
+      "txt": "烧鸭\n          满",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard locked",
+      "txt": "牛腩\n          满",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard locked",
+      "txt": "三鲜\n          满",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard locked",
+      "txt": "鱼片\n          满",
+      "w": 236.3,
+      "h": 164.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard mcard",
+      "txt": "素粉\n          基",
+      "w": 236.3,
+      "h": 164.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "pbtn on",
+      "txt": "二两菜单价就是这个",
+      "w": 236.3,
+      "h": 93.1,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "pbtn",
+      "txt": "三两成本 +¥1.2 · 卖",
+      "w": 236.3,
+      "h": 93.1,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard on",
+      "txt": "切粉（宽扁）\n       ",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard locked",
+      "txt": "圆粉（细圆）\n       ",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard locked",
+      "txt": "伊面\n          全",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard locked",
+      "txt": "湿面（碱水）\n       ",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard locked",
+      "txt": "干捞老友粉\n        ",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "ncard locked",
+      "txt": "砂锅老友粉\n        ",
+      "w": 236.3,
+      "h": 144.7,
+      "isRange": false
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:0",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:1",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:2",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:3",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "noodle:4",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn on",
+      "txt": "晚籼米料钱不动",
+      "w": 146.6,
+      "h": 85.5,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn",
+      "txt": "早籼米每碗 −¥0.35 ·",
+      "w": 146.6,
+      "h": 85.5,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn",
+      "txt": "陈米每碗 −¥0.65 · ",
+      "w": 146.6,
+      "h": 85.5,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn on",
+      "txt": "脊骨料钱不动",
+      "w": 146.6,
+      "h": 85.5,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn",
+      "txt": "筒骨每碗 +¥0.50 · ",
+      "w": 146.6,
+      "h": 85.5,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "mbtn",
+      "txt": "猪头骨每碗 −¥0.35 ·",
+      "w": 146.6,
+      "h": 85.5,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 86.7,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 86.7,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "button",
+      "cls": "",
+      "txt": "段位不够",
+      "w": 86.7,
+      "h": 51.6,
+      "isRange": false
+     },
+     {
+      "tag": "input",
+      "cls": "",
+      "txt": "",
+      "w": 303.8,
+      "h": 51.6,
+      "isRange": true
+     }
+    ],
+    "overlaps": [],
+    "leafSW": [],
+    "clipped": [],
+    "ctlCount": 100,
+    "beatOpen": {
+     "r": {
+      "x": 196.2,
+      "y": 91.4,
+      "w": 1047.7,
+      "h": 51.6,
+      "r": 1243.8,
+      "b": 143
+     },
+     "vis": true,
+     "text": "做这一锅\n            煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃"
+    },
+    "beatfold": {
+     "r": {
+      "x": 196.2,
+      "y": 152.3,
+      "w": 1047.7,
+      "h": 56.3,
+      "r": 1243.8,
+      "b": 208.6
+     },
+     "vis": false,
+     "text": "三拍做粉 · 煸 / 炒 / 汤\n              点开填三段读数\n            \n            \n  \n    三拍做粉 · 一"
+    },
+    "menuBox": {
+     "r": {
+      "x": 196.2,
+      "y": 273,
+      "w": 481.9,
+      "h": 391.4,
+      "r": 678.1,
+      "b": 664.5
+     },
+     "vis": true,
+     "text": "老友粉\n            ¥9\n          \n          叫\n          \n          骨汤+酸笋\n          味"
+    },
+    "rfoldMenuOpen": null
+   },
+   "desktop_same": {
+    "ok": false,
+    "diffs": [
+     "rcol.w 481.9≠719.5",
+     "rcol.h 4128.9≠3791.1",
+     "narrow.x 692.1≠929.8",
+     "narrow.w 481.9≠314.1",
+     "narrow.h 485.2≠1229.4",
+     "pane.h 4257.8≠3920.0"
+    ],
+    "sideBySide": true,
+    "rcol": {
+     "x": 196.2,
+     "y": 220.3,
+     "w": 481.9,
+     "h": 4128.9,
+     "r": 678.1,
+     "b": 4349.2
+    },
+    "narrow": {
+     "x": 692.1,
+     "y": 220.3,
+     "w": 481.9,
+     "h": 485.2,
+     "r": 1174.1,
+     "b": 705.5
+    },
+    "pane": {
+     "x": 196.2,
+     "y": 91.4,
+     "w": 1047.7,
+     "h": 4257.8,
+     "r": 1243.8,
+     "b": 4349.2
+    }
+   },
+   "pageerrors": []
+  }
+ },
+ "checks": [
+  {
+   "name": "single_col:360x800",
+   "ok": false,
+   "detail": "rcol 宽 153.5 / narrow 宽 153.5 · rgrid dir=row; rcol w=153.5 < 267.0; narrow w=153.5 < 267.0; narrow position=sticky; narrow overflow=auto; narrow 内滚 sh=392 ch=364; 两列仍并排 narrow.b=479.5 col.y=249.5"
+  },
+  {
+   "name": "pane_height:360x800",
+   "ok": false,
+   "detail": "pane 2477.5 ≤ 2400（3×800）"
+  },
+  {
+   "name": "summary_on_first_screen:360x800",
+   "ok": true,
+   "detail": "scorebig={'x': 20.6, 'y': 312.4, 'w': 22.7, 'h': 21.3, 'r': 43.3, 'b': 333.7} grade={'x': 48.3, 'y': 316.2, 'w': 16.1, 'h': 19.4, 'r': 64.4, 'b': 335.5} rdims='汤 59 · 粉 79 · 魅 30 · 门店 66' rline='售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2'"
+  },
+  {
+   "name": "controls_on_first_screen:360x800",
+   "ok": true,
+   "detail": "首屏可拖滑杆 9 根：['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5', 'soup:6', 'soup:7', 'price']"
+  },
+  {
+   "name": "no_clip:360x800",
+   "ok": true,
+   "detail": "body/pane 无横向溢出、无裁切"
+  },
+  {
+   "name": "tap_floor:360x800",
+   "ok": true,
+   "detail": "可见 27 枚；不达标 0"
+  },
+  {
+   "name": "overlap:360x800",
+   "ok": true,
+   "detail": "两两零重叠（56 控件）"
+  },
+  {
+   "name": "drag_soup:360x800",
+   "ok": true,
+   "detail": "值 40→88 · 分数 68→66"
+  },
+  {
+   "name": "drag_price:360x800",
+   "ok": true,
+   "detail": "值 9→17 · pricev ¥9→¥17"
+  },
+  {
+   "name": "expand_works:360x800",
+   "ok": true,
+   "detail": "细目 open=True subs=True · 菜单 open=True cards=2 · 三拍 open=True blanch 75→86"
+  },
+  {
+   "name": "pageerror:360x800",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "single_col:375x667",
+   "ok": false,
+   "detail": "rcol 宽 159.9 / narrow 宽 159.9 · rgrid dir=row; rcol w=159.9 < 278.1; narrow w=159.9 < 278.1; narrow position=sticky; narrow overflow=auto; narrow 内滚 sh=358 ch=303; 两列仍并排 narrow.b=432.8 col.y=233.1"
+  },
+  {
+   "name": "pane_height:375x667",
+   "ok": false,
+   "detail": "pane 2349.7 ≤ 2001（3×667）"
+  },
+  {
+   "name": "summary_on_first_screen:375x667",
+   "ok": true,
+   "detail": "scorebig={'x': 21.5, 'y': 296.8, 'w': 23.6, 'h': 22.1, 'r': 45.1, 'b': 319} grade={'x': 50.4, 'y': 301.4, 'w': 16.4, 'h': 19.5, 'r': 66.8, 'b': 320.9} rdims='汤 59 · 粉 79 · 魅 30 · 门店 66' rline='售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2'"
+  },
+  {
+   "name": "controls_on_first_screen:375x667",
+   "ok": true,
+   "detail": "首屏可拖滑杆 8 根：['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5', 'soup:6', 'soup:7']"
+  },
+  {
+   "name": "no_clip:375x667",
+   "ok": true,
+   "detail": "body/pane 无横向溢出、无裁切"
+  },
+  {
+   "name": "tap_floor:375x667",
+   "ok": true,
+   "detail": "可见 27 枚；不达标 0"
+  },
+  {
+   "name": "overlap:375x667",
+   "ok": true,
+   "detail": "两两零重叠（56 控件）"
+  },
+  {
+   "name": "drag_soup:375x667",
+   "ok": true,
+   "detail": "值 40→89 · 分数 68→65"
+  },
+  {
+   "name": "drag_price:375x667",
+   "ok": true,
+   "detail": "值 9→17 · pricev ¥9→¥17"
+  },
+  {
+   "name": "expand_works:375x667",
+   "ok": true,
+   "detail": "细目 open=True subs=True · 菜单 open=True cards=2 · 三拍 open=True blanch 75→86"
+  },
+  {
+   "name": "pageerror:375x667",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "single_col:390x844",
+   "ok": false,
+   "detail": "rcol 宽 166.3 / narrow 宽 166.3 · rgrid dir=row; rcol w=166.3 < 289.3; narrow w=166.3 < 289.3; narrow position=sticky; narrow overflow=auto; 两列仍并排 narrow.b=473.6 col.y=235.7"
+  },
+  {
+   "name": "pane_height:390x844",
+   "ok": true,
+   "detail": "pane 2338.3 ≤ 2532（3×844）"
+  },
+  {
+   "name": "summary_on_first_screen:390x844",
+   "ok": true,
+   "detail": "scorebig={'x': 22.3, 'y': 300.3, 'w': 24.6, 'h': 23, 'r': 46.9, 'b': 323.3} grade={'x': 52.4, 'y': 305, 'w': 16.8, 'h': 20.3, 'r': 69.2, 'b': 325.3} rdims='汤 59 · 粉 79 · 魅 30 · 门店 66' rline='售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2'"
+  },
+  {
+   "name": "controls_on_first_screen:390x844",
+   "ok": true,
+   "detail": "首屏可拖滑杆 10 根：['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5', 'soup:6', 'soup:7', 'price', 'noodle:0']"
+  },
+  {
+   "name": "no_clip:390x844",
+   "ok": true,
+   "detail": "body/pane 无横向溢出、无裁切"
+  },
+  {
+   "name": "tap_floor:390x844",
+   "ok": true,
+   "detail": "可见 27 枚；不达标 0"
+  },
+  {
+   "name": "overlap:390x844",
+   "ok": true,
+   "detail": "两两零重叠（56 控件）"
+  },
+  {
+   "name": "drag_soup:390x844",
+   "ok": true,
+   "detail": "值 40→89 · 分数 68→65"
+  },
+  {
+   "name": "drag_price:390x844",
+   "ok": true,
+   "detail": "值 9→17 · pricev ¥9→¥17"
+  },
+  {
+   "name": "expand_works:390x844",
+   "ok": true,
+   "detail": "细目 open=True subs=True · 菜单 open=True cards=2 · 三拍 open=True blanch 75→86"
+  },
+  {
+   "name": "pageerror:390x844",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "single_col:430x932",
+   "ok": false,
+   "detail": "rcol 宽 183.4 / narrow 宽 183.4 · rgrid dir=row; rcol w=183.4 < 318.9; narrow w=183.4 < 318.9; narrow position=sticky; narrow overflow=auto; 两列仍并排 narrow.b=486.0 col.y=241.9"
+  },
+  {
+   "name": "pane_height:430x932",
+   "ok": true,
+   "detail": "pane 2270.8 ≤ 2796（3×932）"
+  },
+  {
+   "name": "summary_on_first_screen:430x932",
+   "ok": true,
+   "detail": "scorebig={'x': 24.6, 'y': 308, 'w': 27.1, 'h': 25.4, 'r': 51.8, 'b': 333.4} grade={'x': 57.7, 'y': 314.7, 'w': 17.8, 'h': 20.9, 'r': 75.6, 'b': 335.6} rdims='汤 59 · 粉 79 · 魅 30 · 门店 66' rline='售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2'"
+  },
+  {
+   "name": "controls_on_first_screen:430x932",
+   "ok": true,
+   "detail": "首屏可拖滑杆 12 根：['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5', 'soup:6', 'soup:7', 'price', 'noodle:0', 'noodle:1', 'noodle:2']"
+  },
+  {
+   "name": "no_clip:430x932",
+   "ok": true,
+   "detail": "body/pane 无横向溢出、无裁切"
+  },
+  {
+   "name": "tap_floor:430x932",
+   "ok": true,
+   "detail": "可见 27 枚；不达标 0"
+  },
+  {
+   "name": "overlap:430x932",
+   "ok": true,
+   "detail": "两两零重叠（56 控件）"
+  },
+  {
+   "name": "drag_soup:430x932",
+   "ok": true,
+   "detail": "值 40→90 · 分数 68→65"
+  },
+  {
+   "name": "drag_price:430x932",
+   "ok": true,
+   "detail": "值 9→17 · pricev ¥9→¥17"
+  },
+  {
+   "name": "expand_works:430x932",
+   "ok": true,
+   "detail": "细目 open=True subs=True · 菜单 open=True cards=2 · 三拍 open=True blanch 75→86"
+  },
+  {
+   "name": "pageerror:430x932",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "desktop_same",
+   "ok": false,
+   "detail": "并排✓ rcol.w 481.9≠719.5; rcol.h 4128.9≠3791.1; narrow.x 692.1≠929.8; narrow.w 481.9≠314.1; narrow.h 485.2≠1229.4; pane.h 4257.8≠3920.0"
+  },
+  {
+   "name": "source_checks",
+   "ok": true,
+   "detail": "link 在 mobile.css 之后:True · @media520 块:True · 钩子齐:True · 7 个折叠 + beatfold:True"
+  }
+ ],
+ "elapsed_s": 45.3,
+ "summary": {
+  "total": 46,
+  "pass": 39,
+  "fail": [
+   "single_col:360x800",
+   "pane_height:360x800",
+   "single_col:375x667",
+   "pane_height:375x667",
+   "single_col:390x844",
+   "single_col:430x932",
+   "desktop_same"
+  ]
+ }
+}

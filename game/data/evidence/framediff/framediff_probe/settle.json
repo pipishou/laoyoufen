@@ -59,7 +59,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "18252|49719|1368|444353|667",
+   "sig": "34503|39564|1498|158852|667",
    "selector": "[data-signature]"
   },
   {
@@ -69,7 +69,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "18252|4660|1368|497457|667",
+   "sig": "34763|4660|1368|87211|667",
    "selector": "label.sl:has(input[data-price])"
   },
   {
@@ -79,7 +79,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "14688|3190|20793|35980|667",
+   "sig": "33461|2669|2019|29552|667",
    "selector": ".scorebig"
   },
   {
