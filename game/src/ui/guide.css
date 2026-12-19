@@ -236,3 +236,118 @@ html[data-stage="landscape"] .guide .gfoot {
     flex: 1 1 44%;
   }
 }
+
+/* ── 批 MB76′（P1299 / P1300 / P1301 / P1311）：首局目标条 + 就地小教练 ──
+   旧 .guide 卡退役（DOM 还在，给旧探针当钩子），展示位换成两件东西：
+   .guide-goal  —— 一根窄条：当前目标 + 进度 + 一个 CTA（z 压在面板下面，不抢输入）
+   .guide-coach —— 贴在当前要点的控件旁边的一句话 + 三个键（下一步 / 先关掉 / 不用教了）
+   坐标由 guide.ts 的 placeGoalBar / placeCoach 算（舞台 px，绝对定位在 #hud 里）。 */
+.guide-goal{
+  position:absolute;
+  left:0; top:0;
+  z-index:var(--z-goal, 40);
+  box-sizing:border-box;
+  background:var(--paper2);
+  border:3px solid var(--ink);
+  box-shadow:3px 3px 0 rgba(59,43,29,.32);
+  padding:6px 8px 7px;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:var(--t-0);
+  line-height:1.35;
+  color:var(--ink);
+  pointer-events:auto;
+}
+.guide-goal[hidden][hidden]{display:none}
+.guide-goal .gg-row{display:flex; align-items:center; gap:8px}
+.guide-goal .gg-label{
+  flex:0 0 auto;
+  background:var(--ink);
+  color:var(--paper2);
+  font-weight:800;
+  padding:1px 6px;
+  letter-spacing:.5px;
+}
+.guide-goal .gg-text{flex:1 1 auto; font-weight:700; min-width:0}
+.guide-goal .gg-cta{
+  flex:0 0 auto;
+  appearance:none;
+  border:2px solid var(--ink);
+  background:var(--red);
+  color:var(--paper2);
+  font:inherit;
+  font-weight:800;
+  padding:4px 12px;
+  min-height:max(44px, var(--tap-min, 44px));
+  min-width:max(44px, var(--tap-min, 44px));
+  cursor:pointer;
+  box-shadow:2px 2px 0 rgba(59,43,29,.35);
+}
+.guide-goal .gg-cta[hidden]{display:none}
+.guide-goal .gg-cta:active{transform:translate(1px,1px); box-shadow:none}
+.guide-goal .gg-x{
+  flex:0 0 auto;
+  appearance:none;
+  border:2px solid var(--ink);
+  background:var(--paper2);
+  color:var(--ink);
+  font:inherit;
+  font-weight:700;
+  padding:4px 8px;
+  min-height:max(44px, var(--tap-min, 44px));
+  min-width:max(44px, var(--tap-min, 44px));
+  cursor:pointer;
+}
+.guide-goal .gg-x:active{transform:translate(1px,1px)}
+.guide-goal .gg-bar{
+  margin-top:5px;
+  height:6px;
+  background:rgba(59,43,29,.16);
+  border:1px solid rgba(59,43,29,.45);
+}
+.guide-goal .gg-fill{display:block; height:100%; width:0; background:var(--red); transition:width .2s}
+
+.guide-coach{
+  position:absolute;
+  left:0; top:0;
+  z-index:var(--z-guide, 72);
+  box-sizing:border-box;
+  background:var(--paper2);
+  border:3px solid var(--red);
+  box-shadow:4px 4px 0 rgba(59,43,29,.35);
+  padding:7px 9px 8px;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:var(--t-0);
+  line-height:1.4;
+  color:var(--ink);
+  max-width:300px;
+  pointer-events:none;
+}
+.guide-coach[hidden][hidden]{display:none}
+.guide-coach .gc-text{font-weight:700}
+.guide-coach .gc-foot{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.guide-coach .gc-btn{
+  pointer-events:auto;
+  appearance:none;
+  border:2px solid var(--ink);
+  background:var(--paper2);
+  color:var(--ink);
+  font:inherit;
+  padding:4px 10px;
+  cursor:pointer;
+  min-height:max(44px, var(--tap-min, 44px));
+  min-width:max(44px, var(--tap-min, 44px));
+  box-shadow:2px 2px 0 rgba(59,43,29,.35);
+}
+.guide-coach .gc-btn.gc-main{background:var(--red); color:var(--paper2)}
+.guide-coach .gc-btn:active{transform:translate(1px,1px); box-shadow:none}
+.guide-coach .gc-btn[hidden]{display:none}
+/* 配方页里的「就地」形态：由 guide.ts 插进 .pane[data-pane='recipe'] 最前面，页内吸顶 */
+.guide-coach[data-guide-in-pane="1"]{
+  position:sticky;
+  left:auto; top:0;
+  width:100%;
+  max-width:none;
+  margin:0 0 8px;
+  z-index:var(--z-guide-inline, 62);
+  pointer-events:auto;
+}

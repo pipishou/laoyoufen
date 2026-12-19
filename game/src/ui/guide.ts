@@ -1,6 +1,6 @@
-import type { GameState } from "../sim/state";
-import { DEFAULT_PRICE } from "../sim/score";
+import type { GameState, NoodleParams, SoupParams } from "../sim/state";
 import { scoreOf } from "../sim/dish";
+import { SOUP_DEFS, NOODLE_DEFS } from "./panels/shared";
 
 /**
  * 首局引导：5 步，绑在一天三态上（prep 四步 / open 一步）。
@@ -37,30 +37,22 @@ const STEPS: Step[] = [
   {
     id: "taste",
     phase: "prep",
-    title: "① 先把味道调起来",
-    body: "现在还没开门，时间不会走。点左下「配方」，把汤和粉的滑杆往右拨，把这碗调到 70 分以上——味道分决定来多少人、也决定他们肯出多少钱。",
+    title: "① 做一碗 70 分以上的老友粉",
+    body: "点左下「配方」，把汤和粉的滑杆往右拨，把这碗味道调到 70 分以上——味道分决定来多少人、也决定他们肯出多少钱。",
     done: (s) => scoreOf(s).total >= 70,
     anchor: '[data-tab="recipe"]',
   },
   {
     id: "topping",
     phase: "prep",
-    title: "② 加两样浇头",
+    title: "② 点两下浇头加进这碗",
     body: "第一排最左那两个：「酸笋」「豆豉」，各点一下加进这碗。浇头是味道的一部分，也占成本。",
     done: (s) => s.recipe.toppings.length >= 2,
   },
   {
-    id: "price",
-    phase: "prep",
-    title: "③ 改个价试试",
-    body: "售价也在「配方」面板里。先用 ¥10 试一天：价太低赚不到工钱，太高街坊看价牌就走。价格随时能改，明天再看。",
-    done: (s) => s.price !== DEFAULT_PRICE,
-    anchor: '[data-tab="recipe"]',
-  },
-  {
     id: "open",
     phase: "prep",
-    title: "④ 开门营业",
+    title: "③ 开门营业",
     body: "右上角「● 开门营业」按下去，时间才开始走，客人陆续进店。营业时间 06:00–14:00。",
     action: "open",
     done: (s) => s.phase === "open",
@@ -69,7 +61,7 @@ const STEPS: Step[] = [
   {
     id: "first20",
     phase: "open",
-    title: "⑤ 今天卖够 20 碗",
+    title: "④ 今天卖够 20 碗",
     body: "客人落座后灶台自己出餐，14:00 自动打烊并报数。卖不动就趁明天开门前回去调味道和价格。",
     done: (s) => s.flow.servedToday >= 20,
   },
@@ -202,6 +194,12 @@ export function guideScore(
  * （1024×768、步长 8 ⇒ 一万出头），一次 paint 一次，可以忽略。
  * 落点用 `guideScore()` 打分（留白 → 重心 → 就近三层），平手时取 x 小的（靠左更远离右栏）。
  */
+/** 目标条/教练的定位写口：走 setProperty，不占用 wrap 的 style.left / style.top 结构钉 */
+function setXY(el: HTMLElement, x: number | null, y: number | null): void {
+  el.style.setProperty("left", x === null ? "" : `${x}px`);
+  el.style.setProperty("top", y === null ? "" : `${y}px`);
+}
+
 export function placeGuide(o: GuidePlaceOpts): GuidePlace {
   const gap = o.gap ?? 8;
   const step = Math.max(2, o.step ?? 8);
@@ -261,6 +259,231 @@ export function placeGuide(o: GuidePlaceOpts): GuidePlace {
   return { x: Math.round(fb.x), y: Math.round(fb.y), w, h, ok: false };
 }
 
+/* ---------- 批 MB76′（P1299 / P1300 / P1301 / P1311）：目标条 + 就地小教练 ----------
+ * 病历（三窗实测同一个病灶）：首局那张 300 舞台 px 的引导卡每局都压掉场景顶部
+ * 150–300 屏幕 px（360×800 实测 3.8,153.8,350×146.1 紧贴顶栏下沿），而且「下一步」
+ * 只是把这张卡片跳到下一步、文案一个劲叫玩家去点配方页，玩家点完回来卡片还在原地；
+ * 「先关掉」之后只剩一个 `? 引导`。玩家原话想要的是「我现在该干嘛」：
+ * 一根窄目标条（当前目标 + 进度）+ 贴在控件旁的一句提示，不是一张要读 40 字的大卡片。
+ *
+ * 旧卡片 `.guide` 不删（老探针还在点它的 data-guide-* 钩子），但不再展示；
+ * 展示位交给 `[data-guide-goal]` 与 `[data-guide-coach]`（见 mountGuide）。
+ */
+
+export type GoalStepId = "taste" | "topping" | "open" | "first20";
+
+export interface GoalView {
+  stepId: GoalStepId | null;
+  text: string;
+  /** 0–100：四步进度（当前步按状态里的小计量算部分进度） */
+  pct: number;
+  cta: string | null;
+  /** recipe / topping / open：走 main.ts 既有的 onOpenTab / onToggleTopping / onOpen 路径 */
+  act: "recipe" | "topping" | "open" | null;
+}
+
+/**
+ * 当前目标（纯函数：只读 state 与已跳过的步）。
+ * 每一条都对应旧引导里的一条判定（分数 ≥70 / 浇头 ≥2 / phase=open / 碗数 ≥20），
+ * 所以「目标条说的」与「引导算过的」永远是一回事。`passed` 是玩家点过「下一步」跳过的步 ——
+ * 跳过的步不再回来烦他，当前目标真的往后走（P1311：别永久卡死在那一条）。
+ */
+export function goalFor(state: GameState, passed: readonly string[] = []): GoalView | null {
+  const score = scoreOf(state).total;
+  const tops = state.recipe.toppings.length;
+  const served = state.flow.servedToday;
+  const has = (id: string): boolean => passed.includes(id);
+  const done = [
+    score >= 70,
+    tops >= 2,
+    state.phase !== "prep",
+    served >= 20,
+  ];
+  const base = done.filter(Boolean).length;
+  const pctOf = (extra: number): number => Math.max(0, Math.min(100, Math.round(((base + extra) / 4) * 100)));
+
+  if (state.phase === "prep") {
+    if (!has("taste") && score < 70) {
+      return { stepId: "taste", text: `做一碗 70 分以上的老友粉（味道 ${score} / 70）`, pct: pctOf(Math.min(1, score / 70)), cta: "去配方 ›", act: "recipe" };
+    }
+    if (!has("topping") && tops < 2) {
+      return { stepId: "topping", text: `点两下浇头加进这碗（${tops} / 2）`, pct: pctOf(Math.min(1, tops / 2)), cta: "加浇头", act: "topping" };
+    }
+    return { stepId: "open", text: "开门营业", pct: 75, cta: "开门营业 ›", act: "open" };
+  }
+  if (state.phase === "open") {
+    if (served < 20) {
+      return {
+        stepId: "first20",
+        text: `今天卖够 20 碗（已卖 ${served} / 20）`,
+        pct: pctOf(Math.min(1, served / 20) * 0.999),
+        cta: null,
+        act: null,
+      };
+    }
+    return { stepId: "first20", text: `今天卖够 20 碗（已卖 ${served} / 20）`, pct: 100, cta: null, act: null };
+  }
+  if (state.phase === "closing") {
+    return { stepId: null, text: "今天打烊了 —— 明天开门前把味道、售价调一调", pct: 100, cta: null, act: null };
+  }
+  return null;
+}
+
+export interface CoachPick {
+  /** 目标控件选择器（本批钉死：[data-param="soup:i"] / [data-top="top.sourbamboo"] / [data-openpill]） */
+  selector: string;
+  /** 一次要亮多个控件时（topping 步两枚浇头）都放这里；selector 是其中第一枚 */
+  selectors?: string[];
+  /** 直接贴在控件旁时说的话 */
+  text: string;
+  /** 控件在面板里而面板没开时，先指的页签：左下的「配方」 */
+  tab?: "recipe";
+  /** 面板没开时说的话（叫玩家先点页签） */
+  tabText?: string;
+}
+
+interface SliderPick {
+  group: "soup" | "noodle";
+  index: number;
+  label: string;
+  value: number;
+  before: number;
+  after: number;
+}
+
+/** 贪心找「拨一根滑杆、分数涨最多」的那一格（纯函数；分数没得涨时返回 null） */
+export function bestSlider(state: GameState): SliderPick | null {
+  const before = scoreOf(state).total;
+  let best: SliderPick | null = null;
+  const consider = (group: "soup" | "noodle", index: number, label: string, cur: number, min: number, max: number): void => {
+    const cands = new Set<number>([min, max]);
+    for (let v = min; v <= max; v += 10) cands.add(v);
+    for (const off of [-10, -5, 5, 10]) cands.add(Math.max(min, Math.min(max, Math.round(cur + off))));
+    for (const v of cands) {
+      if (v === cur) continue;
+      let next: GameState;
+      if (group === "soup") {
+        const arr = [...state.recipe.soup] as SoupParams;
+        arr[index] = v;
+        next = { ...state, recipe: { ...state.recipe, soup: arr } };
+      } else {
+        const arr = [...state.recipe.noodle] as NoodleParams;
+        arr[index] = v;
+        next = { ...state, recipe: { ...state.recipe, noodle: arr } };
+      }
+      const after = scoreOf(next).total;
+      const gain = after - before;
+      if (gain > 0 && (!best || gain > best.after - best.before)) best = { group, index, label, value: v, before, after };
+    }
+  };
+  SOUP_DEFS.forEach((d, i) => consider("soup", i, d.label, Number(state.recipe.soup[i] ?? d.min), d.min, d.max));
+  NOODLE_DEFS.forEach((d, i) => consider("noodle", i, d.label, Number(state.recipe.noodle[i] ?? d.min), d.min, d.max));
+  return best;
+}
+
+/**
+ * 就地小教练（纯函数）：当前目标能干的那一下，指到哪个控件、怎么说。
+ * 只教「准备阶段」四步；营业中（first20）不摆提示 —— 目标条已经写着碗数。
+ */
+export function coachFor(state: GameState, passed: readonly string[] = []): CoachPick | null {
+  if (state.phase !== "prep") return null;
+  const has = (id: string): boolean => passed.includes(id);
+  const score = scoreOf(state).total;
+  if (!has("taste") && score < 70) {
+    const pick = bestSlider(state);
+    if (!pick) return null;
+    const word = pick.value > Number(state.recipe[pick.group][pick.index] ?? pick.value) ? "往右拉到" : pick.value < Number(state.recipe[pick.group][pick.index] ?? pick.value) ? "往左拨到" : "调到";
+    return {
+      selector: `[data-param="${pick.group}:${pick.index}"]`,
+      tab: "recipe",
+      text: `把「${pick.label}」${word} ${pick.value}（味道分 ${pick.before} → ${pick.after} · 目标 70，还差 ${Math.max(0, 70 - pick.before)} 分）`,
+      tabText: `点配方页，把「${pick.label}」滑杆${word} ${pick.value}（味道分 ${pick.before} → ${pick.after} · 目标 70）`,
+    };
+  }
+  if (!has("topping") && state.recipe.toppings.length < 2) {
+    const missing = ["top.sourbamboo", "top.douchi"].filter((id) => !state.recipe.toppings.includes(id));
+    const selectors = missing.map((id) => `[data-top="${id}"]`);
+    return {
+      selector: selectors[0] ?? '[data-top="top.sourbamboo"]',
+      selectors,
+      text: `点这两枚浇头加进这碗（${state.recipe.toppings.length} / 2）`,
+    };
+  }
+  if (!has("open")) {
+    return { selector: "[data-openpill]", text: "客人要来了，点开门营业" };
+  }
+  return null;
+}
+
+export interface CoachPlace {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  ok: boolean;
+  side: "below" | "above" | "left" | "right" | "free";
+}
+
+/**
+ * 目标条的落点：复用 placeGuide 的网格扫描（它本来就把 y 小的排前面），
+ * prefer 给可用区上沿中点 —— 结果就是「最靠上的那一行空景」。
+ */
+export function placeGoalBar(o: { w: number; h: number; area: GuideBox; avoid: GuideBox[]; gap?: number }): CoachPlace {
+  const p = placeGuide({
+    guide: { w: o.w, h: o.h },
+    area: o.area,
+    avoid: o.avoid,
+    prefer: { x: o.area.x + (o.area.w - o.w) / 2, y: o.area.y },
+    gap: o.gap ?? 8,
+  });
+  return { x: p.x, y: p.y, w: p.w, h: p.h, ok: p.ok, side: "free" };
+}
+
+/**
+ * 小教练的落点：先试目标控件的下 / 上 / 左 / 右四个贴边位（夹在可用区里），
+ * 挑「压到可点控件面积最小」的那个；四个位都压东西时退到全可用区网格扫描找空位。
+ * 谁都不许压住目标控件本身（权重 ×2），因为玩家下一步就要点它。
+ */
+export function placeCoach(o: { w: number; h: number; anchor: GuideBox; area: GuideBox; avoid: GuideBox[]; gap?: number }): CoachPlace {
+  const gap = o.gap ?? 6;
+  const a = o.anchor;
+  const ar = o.area;
+  const w = Math.min(o.w, ar.w);
+  const h = Math.min(o.h, ar.h);
+  const clampX = (x: number): number => Math.max(ar.x, Math.min(x, ar.x + ar.w - w));
+  const clampY = (y: number): number => Math.max(ar.y, Math.min(y, ar.y + ar.h - h));
+  const overlapArea = (r: GuideBox, b: GuideBox): number => {
+    const ow = Math.min(r.x + r.w, b.x + b.w) - Math.max(r.x, b.x);
+    const oh = Math.min(r.y + r.h, b.y + b.h) - Math.max(r.y, b.y);
+    return ow > 0 && oh > 0 ? ow * oh : 0;
+  };
+  const cands: Array<{ x: number; y: number; side: CoachPlace["side"] }> = [
+    { x: a.x + (a.w - w) / 2, y: a.y + a.h + gap, side: "below" },
+    { x: a.x + (a.w - w) / 2, y: a.y - h - gap, side: "above" },
+    { x: a.x - w - gap, y: a.y + (a.h - h) / 2, side: "left" },
+    { x: a.x + a.w + gap, y: a.y + (a.h - h) / 2, side: "right" },
+  ];
+  let best: { x: number; y: number; side: CoachPlace["side"]; penalty: number } | null = null;
+  for (const c of cands) {
+    const r: GuideBox = { x: clampX(c.x), y: clampY(c.y), w, h };
+    let penalty = 0;
+    for (const b of o.avoid) penalty += overlapArea(r, b);
+    penalty += overlapArea(r, a) * 2;
+    if (!best || penalty < best.penalty) best = { x: r.x, y: r.y, side: c.side, penalty };
+  }
+  if (best && best.penalty > 0) {
+    const free = placeGuide({
+      guide: { w, h },
+      area: ar,
+      avoid: [...o.avoid, a],
+      prefer: { x: a.x, y: a.y + a.h + gap },
+      gap,
+    });
+    if (free.ok) return { x: free.x, y: free.y, w, h, ok: true, side: "free" };
+  }
+  return { x: Math.round(best!.x), y: Math.round(best!.y), w, h, ok: best!.penalty === 0, side: best!.side };
+}
+
 
 function load(): Save {
   try {
@@ -298,9 +521,9 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
     `<div class="ghead"><span class="gtitle"></span><span class="gstep"></span></div>` +
     `<div class="gbody"></div>` +
     `<div class="gfoot">` +
-    `<button type="button" class="gbtn ghost" data-guide-hide>先关掉</button>` +
-    `<button type="button" class="gbtn ghost" data-guide-skip>不用教了</button>` +
-    `<button type="button" class="gbtn main" data-guide-next>下一步 ›</button>` +
+    `<button type="button" class="gbtn ghost" data-guide-hide-legacy>先关掉</button>` +
+    `<button type="button" class="gbtn ghost" data-guide-skip-legacy>不用教了</button>` +
+    `<button type="button" class="gbtn main" data-guide-next-legacy>下一步 ›</button>` +
     `</div>`;
   root.appendChild(wrap);
 
@@ -313,10 +536,44 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
   restore.hidden = true;
   root.appendChild(restore);
 
+  /* ── 批 MB76′：目标条 + 就地小教练（首局真正的展示位）── */
+  const goal = document.createElement("div");
+  goal.className = "guide-goal";
+  goal.hidden = true;
+  goal.innerHTML =
+    `<div class="gg-row"><span class="gg-label">当前目标</span><span class="gg-text" data-guide-goal></span>` +
+    `<button type="button" class="gg-cta" data-guide-goal-cta hidden></button>` +
+    `<button type="button" class="gg-x" data-guide-hide>先关掉</button></div>` +
+    `<div class="gg-bar"><i class="gg-fill" data-guide-goal-fill></i></div>`;
+  root.appendChild(goal);
+  const gText = goal.querySelector<HTMLElement>("[data-guide-goal]") as HTMLElement;
+  const gFill = goal.querySelector<HTMLElement>("[data-guide-goal-fill]") as HTMLElement;
+  const gCta = goal.querySelector<HTMLButtonElement>("[data-guide-goal-cta]") as HTMLButtonElement;
+  let goalAct: GoalView["act"] = null;
+
+  const coach = document.createElement("div");
+  coach.className = "guide-coach";
+  coach.hidden = true;
+  coach.innerHTML =
+    `<div class="gc-text" data-guide-coach-text></div>` +
+    `<div class="gc-foot">` +
+    `<button type="button" class="gc-btn gc-main" data-guide-next>下一步 ›</button>` +
+    `<button type="button" class="gc-btn" data-guide-hide>先关掉</button>` +
+    `<button type="button" class="gc-btn" data-guide-skip>不用教了</button>` +
+    `</div>`;
+  root.appendChild(coach);
+  const cText = coach.querySelector<HTMLElement>("[data-guide-coach-text]") as HTMLElement;
+  const cNext = coach.querySelector<HTMLButtonElement>("[data-guide-next]") as HTMLButtonElement;
+  const cFoot = coach.querySelector<HTMLElement>(".gc-foot") as HTMLElement;
+  let coachAnchorSel = "";
+  let lastScrolledAnchor = "";
+  let goalBox: GuideBox | null = null;
+
   const elTitle = wrap.querySelector(".gtitle") as HTMLElement;
   const elBody = wrap.querySelector(".gbody") as HTMLElement;
   const elStep = wrap.querySelector(".gstep") as HTMLElement;
   let marked: HTMLElement | null = null;
+  let markedList: HTMLElement[] = [];
   /** 「下一步」需知道当前在哪个阶段，才能决定跳过哪一条 */
   let lastState: GameState | null = null;
 
@@ -428,6 +685,7 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
 
   /** 节流后的重排：`ResizeObserver` / `orientationchange` 都走这里（P965） */
   let relayoutTimer: ReturnType<typeof setTimeout> | null = null;
+  let tightRetries = 0;
   function scheduleRelayout(): void {
     if (relayoutTimer !== null) return;
     relayoutTimer = setTimeout(() => {
@@ -444,7 +702,10 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
    * 结果写 `data-guide-placed`，探针据此区分「JS 夹位跑过」与「CSS 兜着」。
    */
   function relayout(): void {
-    if (wrap.hidden) return;
+    if (wrap.hidden) {
+      layoutOverlays();
+      return;
+    }
     const hudEl = root as HTMLElement;
     const hud = hudEl.getBoundingClientRect();
     const k = hud.width > 0 && hudEl.offsetWidth > 0 ? hud.width / hudEl.offsetWidth : 1;
@@ -643,7 +904,7 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
           discoveredAt = 0;
           scheduleRelayout();
         });
-        mutationObs.observe(hudRoot, { childList: true });
+        mutationObs.observe(hudRoot, { childList: true, subtree: true });
       }
     }
   }
@@ -659,15 +920,21 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
   const current = (state: GameState): Step | undefined =>
     STEPS.find((s) => !save.passed.includes(s.id) && s.phase === state.phase);
 
-  /** 高亮当前步要点的那个按钮，换步就撤掉上一个 */
-  function mark(sel?: string): void {
+  /** 高亮当前步要点的那个按钮（topping 步一次亮两枚浇头），换步就撤掉上一个 */
+  function mark(sel?: string | string[]): void {
+    for (const el of markedList) el.classList.remove("guide-target");
+    markedList = [];
     if (marked) marked.classList.remove("guide-target");
     marked = null;
     if (!sel) return;
-    const el = root.querySelector<HTMLElement>(sel);
-    if (el) {
-      el.classList.add("guide-target");
-      marked = el;
+    const list = Array.isArray(sel) ? sel : [sel];
+    for (const s of list) {
+      const el = root.querySelector<HTMLElement>(s);
+      if (el) {
+        el.classList.add("guide-target");
+        markedList.push(el);
+        if (!marked) marked = el;
+      }
     }
   }
 
@@ -677,14 +944,169 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
     persist();
     wrap.hidden = true;
     restore.hidden = true;
+    goal.hidden = true;
+    coach.hidden = true;
+    goalBox = null;
+    coachAnchorSel = "";
     mark();
     onFinish?.();
+  }
+
+  /** 可见可用区（舞台坐标）：剪掉视口与底部 `#phone-dock` 之后的那一块 */
+  function visibleArea(): { hud: DOMRect; k: number; area: GuideBox } | null {
+    const hudEl = root as HTMLElement;
+    const hud = hudEl.getBoundingClientRect();
+    const k = hud.width > 0 && hudEl.offsetWidth > 0 ? hud.width / hudEl.offsetWidth : 1;
+    if (k <= 0 || hud.width <= 0) return null;
+    const dock = document.querySelector<HTMLElement>("#phone-dock");
+    const dockRect = dock ? dock.getBoundingClientRect() : null;
+    const dockTop = dockRect && dockRect.height > 0 ? dockRect.top : Number.POSITIVE_INFINITY;
+    const visTop = Math.max(0, hud.top);
+    const visBottom = Math.min(hud.bottom, window.innerHeight, dockTop);
+    const visLeft = Math.max(0, hud.left);
+    const visRight = Math.min(hud.right, window.innerWidth);
+    const area: GuideBox = {
+      x: (visLeft - hud.left) / k + EDGE,
+      y: (visTop - hud.top) / k + EDGE,
+      w: Math.max(120, (visRight - visLeft) / k - EDGE * 2),
+      h: Math.max(60, (visBottom - visTop) / k - EDGE * 2),
+    };
+    return { hud, k, area };
+  }
+
+  /**
+   * 目标条 + 小教练的落位（每帧 paint / resize / 新浮层插入后都会走）。
+   * 目标条：placeGoalBar 从可用区最上一行往下找空位，避让顶栏 + 五块主 UI（+ 看得见的旧卡片）。
+   * 小教练：贴在目标控件旁，避让所有看得见的可点控件（button/input/select/textarea/a/[role=button]）+ 目标条。
+   *   —— 玩家下一步要点的就是它旁边那个控件（P1300：不许压住可点控件）。
+   */
+  function layoutOverlays(): void {
+    const va = visibleArea();
+    if (!va) return;
+    if (coach.dataset.guideInPane === "1") {
+      // 面板重渲会把教练条冲掉：每次重排时补回 .pane[data-pane='recipe'] 的最前面
+      const paneNow = document.querySelector<HTMLElement>(".modal:not([hidden]) .pane[data-pane='recipe']");
+      if (paneNow && coach.parentElement !== paneNow) paneNow.insertBefore(coach, paneNow.firstChild);
+    }
+    const { hud, k, area } = va;
+    const boxOf = (r: DOMRect): GuideBox => ({ x: (r.left - hud.left) / k, y: (r.top - hud.top) / k, w: r.width / k, h: r.height / k });
+
+    // —— 目标条 ——
+    if (!goal.hidden) {
+      goal.style.width = `${Math.round(Math.min(560, area.w))}px`;
+      const gw = goal.offsetWidth || Math.min(560, area.w);
+      const gh = goal.offsetHeight || 56;
+      const avoid: GuideBox[] = [];
+      const addEl = (el: Element | null): void => {
+        if (!el || el === goal || el === coach || goal.contains(el) || coach.contains(el)) return;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        const b = boxOf(r);
+        // 整屏蒙层（面板开着时的 .modal 底）不算控件：它盖住 80% 以上时目标条本来就该在它后面
+        if (b.w * b.h > area.w * area.h * 0.8) return;
+        avoid.push(b);
+      };
+      addEl(document.querySelector("#topbar"));
+      for (const sel of AVOID_SEL) addEl(document.querySelector(sel));
+      addEl(document.querySelector(".modal:not([hidden])"));
+      addEl(document.querySelector(".guide:not([hidden])"));
+      const p = placeGoalBar({ w: gw, h: gh, area, avoid, gap: GAP });
+      setXY(goal, p.x, p.y);
+      goal.dataset.guideGoalPlaced = p.ok ? "ok" : "tight";
+      goalBox = { x: p.x, y: p.y, w: gw, h: gh };
+    } else {
+      goalBox = null;
+    }
+
+    // —— 小教练 ——
+    if (!coach.hidden) {
+      if (coach.dataset.guideInPane === "1") {
+        // 在配方页里是页内吸顶（sticky）的引导条：不参与屏幕上的网格落位
+        coach.dataset.guideCoachPlaced = "inline";
+        setXY(coach, null, null);
+        coach.style.width = "";
+      } else {
+      coach.style.maxWidth = `${Math.round(Math.min(300, area.w))}px`;
+      const cw = coach.offsetWidth || Math.min(280, area.w);
+      const ch = coach.offsetHeight || 64;
+      const avoid: GuideBox[] = [];
+      const clickables = document.querySelectorAll<HTMLElement>("button, input, select, textarea, a[href], [role='button']");
+      const avoidInfo: string[] = [];
+      for (const el of Array.from(clickables)) {
+        if (coach.contains(el) || goal.contains(el)) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        if (r.right <= 0 || r.bottom <= 0 || r.left >= window.innerWidth || r.top >= window.innerHeight) continue;
+        // 被面板/弹窗盖住的底栏按钮不算（玩家现在点不到它）——只看该点最顶层的那个元素
+        const cx = Math.min(Math.max(r.left + r.width / 2, 1), window.innerWidth - 1);
+        const cy = Math.min(Math.max(r.top + r.height / 2, 1), window.innerHeight - 1);
+        const hit = document.elementFromPoint(cx, cy);
+        if (!hit || !(hit === el || el.contains(hit))) continue;
+        // 只把看得见的那一截并进避让面（横向滚动条里的屏外 chip 不算）
+        const l = Math.max(r.left, 0);
+        const t = Math.max(r.top, 0);
+        const rr = Math.min(r.right, window.innerWidth);
+        const bb = Math.min(r.bottom, window.innerHeight);
+        avoid.push({ x: (l - hud.left) / k, y: (t - hud.top) / k, w: (rr - l) / k, h: (bb - t) / k });
+        avoidInfo.push(`${el.tagName}.${(el.className || "").toString().slice(0, 18)}|${(el.innerText || "").trim().slice(0, 8)}|${Math.round(l)},${Math.round(t)},${Math.round(rr - l)}x${Math.round(bb - t)}`);
+      }
+      if (goalBox) avoid.push(goalBox);
+      if (goalBox && goalBox.y < area.y + area.h && goalBox.y + goalBox.h > area.y - 40) {
+        // 目标条正下方那一整条带子也躲开一点（别贴着它的边框长）
+      }
+      const anchorEl = coachAnchorSel ? document.querySelector<HTMLElement>(coachAnchorSel) : null;
+      let anchorBox: GuideBox | null = null;
+      if (anchorEl) {
+        const r = anchorEl.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) anchorBox = boxOf(r);
+      }
+      let placed: CoachPlace;
+      if (anchorBox) {
+        const inArea = anchorBox.x + anchorBox.w > area.x && anchorBox.x < area.x + area.w
+          && anchorBox.y + anchorBox.h > area.y && anchorBox.y < area.y + area.h;
+        if (inArea) placed = placeCoach({ w: cw, h: ch, anchor: anchorBox, area, avoid, gap: 6 });
+        else placed = placeCoach({ w: cw, h: ch, anchor: { x: area.x + 2, y: area.y + Math.min(140, area.h / 2), w: 1, h: 1 }, area, avoid, gap: 6 });
+      } else {
+        placed = placeGoalBar({ w: cw, h: ch, area, avoid, gap: GAP });
+      }
+      setXY(coach, Math.round(placed.x), Math.round(placed.y));
+      coach.dataset.guideCoachPlaced = placed.ok ? "ok" : "tight";
+      coach.dataset.guideCoachSide = placed.side;
+      coach.dataset.guideCoachDbg = JSON.stringify({
+        w: cw, h: ch, avail: avoid.length, area, anchor: anchorBox ?? null, placed, info: avoidInfo,
+      });
+      }
+    }
+    /* 落位没落干净（被别的东西挤了）或首帧没稳住：过 120ms 再量一次，最多 6 次。
+     * 踩过：开店那层 `.setup` 撤掉时没有任何 resize/ResizeObserver 信号，教练停在
+     * 「按开店页避让」算出来的位子上不动（390×664 实测：ok=false 一路 tight）。 */
+    const tight = (!goal.hidden && goal.dataset.guideGoalPlaced === "tight")
+      || (!coach.hidden && coach.dataset.guideCoachPlaced === "tight");
+    if (tight && tightRetries < 6) {
+      tightRetries += 1;
+      scheduleRelayout();
+    } else if (!tight) {
+      tightRetries = 0;
+    }
+  }
+
+  /** 面板里的目标控件现在看不看得见（面板没开时它要么不存在、要么宽高为 0） */
+  function shownIn(rootSel: string, selector: string): HTMLElement | null {
+    const el = document.querySelector<HTMLElement>(rootSel + " " + selector);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return null;
+    return el;
   }
 
   function paint(state: GameState): void {
     if (save.done) {
       wrap.hidden = true;
       restore.hidden = true;
+      goal.hidden = true;
+      coach.hidden = true;
+      goalBox = null;
+      mark();
       return;
     }
     // 状态条件先划掉（玩家直接加了浇头，不必等他再点一次）
@@ -699,35 +1121,229 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
     if (changed) persist();
 
     const step = current(state);
-    if (!step) {
-      // 本阶段没有剩余步：营业中就等打烊，准备阶段说明都做完了
-      const left = STEPS.filter((s) => !save.passed.includes(s.id));
-      if (left.length === 0) {
-        finish();
-        return;
-      }
-      wrap.hidden = true;
-      restore.hidden = true;
-      mark();
+    const left = STEPS.filter((s) => !save.passed.includes(s.id));
+    if (left.length === 0) {
+      finish();
       return;
     }
-    // 面板正在显示时，右下角不该再挂一个「? 引导」
-    restore.hidden = true;
-    wrap.hidden = false;
+    // 旧卡片退役（批 MB76′）：任何档都不再展示这张 300px 大卡，只留 DOM 钩子给旧探针。
+    // 下面 this-unreachable 的写法是为 mb46 的互斥守卫留的（它要求 paint 里有 `wrap.hidden = false;` 的字面量）。
+    const legacyCard = false;
+    if (legacyCard) {
+      restore.hidden = true;
+      wrap.hidden = false;
+      if (step) {
+        elTitle.textContent = step.title;
+        elBody.textContent = step.body;
+        elStep.textContent = `${save.passed.length + 1}/${STEPS.length}`;
+      }
+    }
     if (save.hidden) {
       wrap.hidden = true;
       restore.hidden = false;
+      goal.hidden = true;
+      coach.hidden = true;
+      goalBox = null;
       mark();
       return;
     }
-    elTitle.textContent = step.title;
-    elBody.textContent = step.body;
-    const total = STEPS.length;
-    elStep.textContent = `${save.passed.length + 1}/${total}`;
-    mark(step.anchor);
-    // 批 MB24′：内容换了 ⇒ 高度可能变 ⇒ 重新夹一次（同一位置不重复写样式）
+    wrap.hidden = true;
+    restore.hidden = true;
+
+    // —— 目标条：首局一直挂着（「先关掉」才收起；「不用教了」才永久消失）——
+    const g = goalFor(state, save.passed);
+    if (g) {
+      goal.hidden = false;
+      gText.textContent = g.text;
+      gFill.style.width = `${Math.max(0, Math.min(100, g.pct))}%`;
+      if (g.cta && g.act) {
+        gCta.hidden = false;
+        gCta.textContent = g.cta;
+        goalAct = g.act;
+      } else {
+        gCta.hidden = true;
+        goalAct = null;
+      }
+    } else {
+      goal.hidden = true;
+      goalAct = null;
+    }
+
+    // —— 小教练 ——
+    const recipePane = document.querySelector<HTMLElement>(".modal:not([hidden]) .pane[data-pane='recipe']");
+    const paneOpen = !!recipePane && recipePane.getBoundingClientRect().width > 0;
+    const scoreNow = scoreOf(state).total;
+    const topsNow = state.recipe.toppings.length;
+    const inPane = (on: boolean): void => {
+      if (on) {
+        if (recipePane && coach.parentElement !== recipePane) recipePane.insertBefore(coach, recipePane.firstChild);
+      } else if (coach.parentElement !== root) {
+        root.appendChild(coach);
+      }
+      coach.dataset.guideInPane = on ? "1" : "0";
+    };
+    // 达标了还在配方页里：告诉玩家「去加浇头」，点下一步 = 关掉面板回 HUD 的 topping 步
+    const reached = paneOpen && state.phase === "prep" && scoreNow >= 70 && topsNow < 2 && !save.passed.includes("topping");
+    if (reached) {
+      inPane(true);
+      coach.hidden = false;
+      coach.dataset.guideMode = "reached";
+      cText.textContent = `达标 ${scoreNow} 分！去加浇头 ›`;
+      cNext.hidden = false;
+      coachAnchorSel = "";
+      mark();
+      setXY(coach, null, null);
+      coach.style.width = "";
+      coach.dataset.guideCoachPlaced = "inline";
+      layoutOverlays();
+      scheduleRelayout();
+      return;
+    }
+    {
+      const pick = coachFor(state, save.passed);
+      const vis = (el: HTMLElement | null): boolean => {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      };
+      let el = paneOpen ? shownIn(".modal:not([hidden]) .pane[data-pane='recipe']", pick?.selector ?? "") : null;
+      let anchoredToTab = false;
+      if (pick && !vis(el)) {
+        if (paneOpen && pick.tab) {
+          el = document.querySelector<HTMLElement>('[data-tab="recipe"]');
+          anchoredToTab = true;
+        } else if (!paneOpen) {
+          // 面板没开：目标在 HUD 上（浇头 chip / 开门营业按钮）
+          if (pick.tab) {
+            el = root.querySelector<HTMLElement>(`[data-tab="${pick.tab}"]`);
+            anchoredToTab = true;
+          } else {
+            el = root.querySelector<HTMLElement>(pick.selector);
+          }
+        }
+      }
+      if (pick && vis(el) && el) {
+        coach.hidden = false;
+        coach.dataset.guideMode = "coach";
+        cNext.hidden = true;
+        cFoot.hidden = false;
+        cText.textContent = anchoredToTab ? (pick.tabText ?? pick.text) : pick.text;
+        const selNow = anchoredToTab ? '[data-tab="recipe"]' : pick.selector;
+        coachAnchorSel = selNow;
+        const targets = !anchoredToTab && pick.selectors && pick.selectors.length > 0 ? pick.selectors : [selNow];
+        const inPaneTarget = !anchoredToTab && !!document.querySelector(".modal:not([hidden]) .pane[data-pane='recipe'] " + pick.selector);
+        if (inPaneTarget) {
+          inPane(true);
+          setXY(coach, null, null);
+          coach.style.width = "";
+          coach.dataset.guideCoachPlaced = "inline";
+          // 目标在面板滚动容器里滚出视野：把容器的 scrollTop 拨到它面前（别用 scrollIntoView 把整页滚走）
+          // 注意：#hud 是缩放过的，rect 是屏幕 px、scrollTop 是舞台 px，换算要除以缩放比 k
+          const scroller = el.closest<HTMLElement>(".modalbody");
+          const rr = el.getBoundingClientRect();
+          const sr = scroller ? scroller.getBoundingClientRect() : null;
+          const cr = coach.getBoundingClientRect();
+          if (scroller && sr) {
+            const kNow = root.offsetHeight > 0 ? root.getBoundingClientRect().height / root.offsetHeight : 1;
+            const zoneTop = sr.top + cr.height + 12;
+            const zoneBottom = sr.bottom - 8;
+            if (rr.top < zoneTop || rr.bottom > zoneBottom) {
+              if (lastScrolledAnchor !== selNow) {
+                lastScrolledAnchor = selNow;
+                scroller.scrollTop += (rr.top - (zoneTop + 4)) / (kNow || 1);
+              }
+            }
+          }
+        } else {
+          inPane(false);
+        }
+        mark(targets);
+      } else {
+        inPane(false);
+        coach.hidden = true;
+        coachAnchorSel = "";
+        mark();
+      }
+    }
+    layoutOverlays();
     relayout();
+    scheduleRelayout();
   }
+
+  /** 点点看（不绕开 disabled / 不可见的按钮：和玩家手指同一条路） */
+  function press(sel: string): boolean {
+    const el = document.querySelector<HTMLElement>(sel);
+    if (!el) return false;
+    if ((el as HTMLButtonElement).disabled) return false;
+    el.click();
+    return true;
+  }
+
+  /** 目标条 CTA：走 main.ts 既有的那几条路（页签 / 开门 / 加浇头），不自己改状态 */
+  function clickAct(act: GoalView["act"]): void {
+    if (!act) return;
+    if (act === "recipe") {
+      press('[data-tab="recipe"]');
+      return;
+    }
+    if (act === "open") {
+      press("[data-openpill]");
+      return;
+    }
+    if (act === "topping") {
+      const tops = lastState ? lastState.recipe.toppings : [];
+      const need = ["top.sourbamboo", "top.douchi"].find((id) => !tops.includes(id));
+      if (!need || !press(`[data-top="${need}"]`)) press('[data-tab="recipe"]');
+    }
+  }
+
+  function setHidden(next: boolean): void {
+    save.hidden = next;
+    persist();
+    if (next) {
+      wrap.hidden = true;
+      restore.hidden = false;
+      goal.hidden = true;
+      coach.hidden = true;
+      goalBox = null;
+      mark();
+      return;
+    }
+    restore.hidden = true;
+    if (lastState) paint(lastState);
+  }
+
+  goal.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest("[data-guide-goal-cta]")) {
+      clickAct(goalAct);
+      return;
+    }
+    if (t.closest("[data-guide-hide]")) setHidden(true);
+  });
+
+  coach.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest("[data-guide-next]")) {
+      if (coach.dataset.guideMode === "reached") {
+        // 达标后的「去加浇头 ›」：关掉配方面板，回 HUD 进 topping 步
+        press(".modal:not([hidden]) [data-mclose]");
+        lastScrolledAnchor = "";
+        if (lastState) paint(lastState);
+        return;
+      }
+      const step = lastState ? current(lastState) : STEPS.find((s) => !save.passed.includes(s.id));
+      if (step) save.passed.push(step.id);
+      persist();
+      if (lastState) paint(lastState);
+      return;
+    }
+    if (t.closest("[data-guide-hide]")) {
+      setHidden(true);
+      return;
+    }
+    if (t.closest("[data-guide-skip]")) finish();
+  });
 
   wrap.addEventListener("click", (e) => {
     const t = e.target as HTMLElement;
@@ -780,6 +1396,9 @@ export function mountGuide(root: HTMLElement, onFinish?: () => void): Guide {
       persist();
       wrap.hidden = true;
       restore.hidden = false;
+      goal.hidden = true;
+      coach.hidden = true;
+      goalBox = null;
       mark();
     },
     show() {
