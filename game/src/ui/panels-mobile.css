@@ -1,0 +1,100 @@
+/* ── 批 MB75′：配方面板手机版重做（解「手机点配方只有左侧 175px 长条下滑」） ──────
+
+   只在 ≤520px 宽的手机竖屏生效，只作用于 `.pane[data-pane="recipe"]`。
+   hud.css / hud.responsive.css 一条规则都不改（桌面两列 rect 原样）；
+   结构由 recipe.ts 的 recipeMobileHtml() 在 mountPanels 时按 matchMedia('(max-width:520px)') 选定：
+     · `.rcol.narrow`（实时评分）提到最前 → 普通文档流里的全宽块，不吸顶、不封顶、不内滚；
+     · 常显：三拍入口 / 评分摘要（大分 + 等级 + 四维 + 售价成本行）/ 汤底 8 参 / 售价 / 米粉 5 参；
+   · 折叠（`<details>`）：菜单、骨汤底料、主料、份量、粉型、进货、评分细目默认收起；招牌默认展开可收起（帧差门老镜头抓默认态 [data-signature]）。
+   所有折叠头吃 `--tap-floor`（44 屏幕像素地板，hud.responsive.css:29）。 */
+
+@media (max-width: 520px) {
+  /* 1) 单列全宽：.rgrid 纵向排；两列都吃满面板内容宽，不再有 46% 窄侧栏 */
+  .pane[data-pane="recipe"] .rgrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .pane[data-pane="recipe"] .rcol,
+  .pane[data-pane="recipe"] .rcol.narrow {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  /* 2) 实时评分 = 普通文档流里的全宽块（覆盖 hud.css:1043 的 sticky/overlay 那条手机规则） */
+  .pane[data-pane="recipe"] .rcol.narrow {
+    position: static;
+    top: auto;
+    align-self: stretch;
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+    background: var(--paper);
+    z-index: auto;
+  }
+
+  /* 3) 顶部摘要：四维 + 售价/成本两行（renderRecipe 写进 [data-rdims] / [data-rline]） */
+  .pane[data-pane="recipe"] .rdims,
+  .pane[data-pane="recipe"] .rline {
+    font-size: var(--t-0);
+    line-height: 1.5;
+    padding: 2px 2px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .pane[data-pane="recipe"] .rdims { color: var(--ink); font-weight: 700; }
+  .pane[data-pane="recipe"] .rline { color: var(--ink2); }
+  .pane[data-pane="recipe"] .rcol.narrow .scorebig { padding: 2px 2px; }
+
+  /* 4) 折叠块：默认收起（招牌 signature 折叠在模板里带 open），一行一个 ≥44 屏幕像素高的折叠头 */
+  .pane[data-pane="recipe"] details.rfold,
+  .pane[data-pane="recipe"] details.rmore {
+    margin: 6px 0 0;
+    border: 2px solid var(--ink);
+    background: var(--paper2);
+  }
+  .pane[data-pane="recipe"] details.rfold > summary,
+  .pane[data-pane="recipe"] details.rmore > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap-floor, max(44px, var(--tap-min)));
+    padding: 2px 6px;
+    box-sizing: border-box;
+    cursor: pointer;
+    list-style: none;
+  }
+  .pane[data-pane="recipe"] details.rfold > summary::-webkit-details-marker,
+  .pane[data-pane="recipe"] details.rmore > summary::-webkit-details-marker {
+    display: none;
+  }
+  .pane[data-pane="recipe"] .rfoldhd > .sechd {
+    flex: 1 1 auto;
+    display: block;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .pane[data-pane="recipe"] .rfoldtt {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--t-0);
+    letter-spacing: 1px;
+  }
+  .pane[data-pane="recipe"] .rfoldhint {
+    flex: 0 0 auto;
+    font-size: var(--t-0);
+    color: var(--wood);
+  }
+  .pane[data-pane="recipe"] .rfoldhint::after { content: " ▸"; }
+  .pane[data-pane="recipe"] details[open] > summary .rfoldhint::after { content: " ▾"; }
+  .pane[data-pane="recipe"] details.rfold > :not(summary),
+  .pane[data-pane="recipe"] details.rmore > :not(summary) {
+    padding: 0 6px 6px;
+    box-sizing: border-box;
+  }
+  .pane[data-pane="recipe"] details.rmore > .rmorebody > .dishnote:empty { display: none; }
+}

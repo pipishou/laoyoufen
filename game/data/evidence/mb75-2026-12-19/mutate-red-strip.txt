@@ -1,0 +1,11 @@
+mutate=strip
+SUM 39/46 pass
+failed=7
+
+FAIL single_col:360x800  · rcol 宽 153.5 / narrow 宽 153.5 · rgrid dir=row; rcol w=153.5 < 267.0; narrow w=153.5 < 267.0; narrow position=sticky; narrow overflow=auto; narrow 内滚 sh=392 ch=364; 两列仍并排 narrow.b=479.5 col.y=249.5
+FAIL pane_height:360x800  · pane 2477.5 ≤ 2400（3×800）
+FAIL single_col:375x667  · rcol 宽 159.9 / narrow 宽 159.9 · rgrid dir=row; rcol w=159.9 < 278.1; narrow w=159.9 < 278.1; narrow position=sticky; narrow overflow=auto; narrow 内滚 sh=358 ch=303; 两列仍并排 narrow.b=432.8 col.y=233.1
+FAIL pane_height:375x667  · pane 2349.7 ≤ 2001（3×667）
+FAIL single_col:390x844  · rcol 宽 166.3 / narrow 宽 166.3 · rgrid dir=row; rcol w=166.3 < 289.3; narrow w=166.3 < 289.3; narrow position=sticky; narrow overflow=auto; 两列仍并排 narrow.b=473.6 col.y=235.7
+FAIL single_col:430x932  · rcol 宽 183.4 / narrow 宽 183.4 · rgrid dir=row; rcol w=183.4 < 318.9; narrow w=183.4 < 318.9; narrow position=sticky; narrow overflow=auto; 两列仍并排 narrow.b=486.0 col.y=241.9
+FAIL desktop_same  · 并排✓ rcol.w 481.9≠719.5; rcol.h 4128.9≠3791.1; narrow.x 692.1≠929.8; narrow.w 481.9≠314.1; narrow.h 485.2≠1229.4; pane.h 4257.8≠3920.0
