@@ -1,0 +1,17 @@
+[
+  {
+    "a": "#float",
+    "b": "#float [data-dish-more]",
+    "reason": "详情按钮是招牌分卡自身的操作钮（同一组件内部的叠放；按钮与其它控件无相交）"
+  },
+  {
+    "a": "#right",
+    "b": "#right .fzbtn",
+    "reason": "热卖操作按钮嵌在候餐卡内（同一组件内部的叠放；按钮彼此无相交）"
+  },
+  {
+    "a": "#tray",
+    "b": "#tray [data-top]",
+    "reason": "配料 chips 是浇头托盘卡自身的可点项（同一组件内部的叠放；chips 彼此有 gap）"
+  }
+]

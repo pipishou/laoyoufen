@@ -35,3 +35,788 @@ html {
     min-height: var(--tap-floor, max(44px, var(--tap-min, 44px)));
   }
 }
+
+/* 批 MB74′（2026-12-19）· 手机主界面重做（一屏一事 / 信息分级 / 卡片不裁字）
+   只在竖屏舞台生效；桌面 1440×900 与平板 768×1024 不命中。新增的两个入口在
+   非竖屏 display:none，DOM 存在但完全不占布局。 */
+#float .dishmore,
+#bottombar .dockmore {
+  display: none;
+}
+
+html[data-stage="portrait"] {
+  /* 短的 360×640（舞台 576×1024 / HUD 半区 592）先把五段压到能装下：
+     顶栏 158 + 现炒 118 + 候餐 132 + 浇头 106 + 底栏 78 = 592。
+     更高的手机多出来的 HUD 高度按比例分给五段，避免出现悬空的空白带。 */
+  --pd-top: calc(158px + (var(--pd-hud-h) - 592px) * 0.05);
+  --pd-cook: calc(118px + (var(--pd-hud-h) - 592px) * 0.12);
+  --pd-right: calc(132px + (var(--pd-hud-h) - 592px) * 0.60);
+  --pd-tray: calc(106px + (var(--pd-hud-h) - 592px) * 0.18);
+  --pd-bottom: calc(78px + (var(--pd-hud-h) - 592px) * 0.05);
+}
+
+/* 顶栏：第一行招牌 + 日期，第二行五格指标（主指标大，常客/喜好 2×2），
+   第三行 4 枚操作 + 两行营业胶囊。所有按钮至少 var(--tap-floor) 屏幕 44px。 */
+html[data-stage="portrait"] #topbar {
+  width: var(--stage-w);
+  height: var(--pd-top);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.32fr) minmax(0, 0.96fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  padding: 1px 4px;
+  gap: 0 2px;
+  border-bottom-width: 2px;
+  box-shadow: 0 2px 0 rgba(195, 173, 132, 0.6);
+}
+
+html[data-stage="portrait"] #topbar .logo {
+  max-width: 190px;
+  padding: 1px 5px 0;
+  border-width: 2px;
+  font-size: var(--t-0);
+  line-height: 1.05;
+  letter-spacing: 1px;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+html[data-stage="portrait"] #topbar .date {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3px;
+  font-size: var(--t-0);
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+html[data-stage="portrait"] #topbar .date .d1,
+html[data-stage="portrait"] #topbar .date .d2 {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+html[data-stage="portrait"] #topbar .date b,
+html[data-stage="portrait"] #topbar .date .clock {
+  margin-left: 0;
+  font-size: var(--t-0);
+}
+
+html[data-stage="portrait"] #topbar .stat {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  justify-items: center;
+  align-content: center;
+  align-items: center;
+  column-gap: 2px;
+  row-gap: 0;
+  font-size: var(--t-0);
+  line-height: 1.05;
+}
+
+html[data-stage="portrait"] #topbar .stat:not([data-regs-stat]) > .k:first-child {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: center;
+}
+
+html[data-stage="portrait"] #topbar .stat:has([data-stars]) .stars {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+}
+
+html[data-stage="portrait"] #topbar .stat:has([data-stars]) .v {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+}
+
+html[data-stage="portrait"] #topbar .stat:has([data-today]) .v {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+}
+
+html[data-stage="portrait"] #topbar .stat:has([data-today]) .k[data-cap] {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+}
+
+html[data-stage="portrait"] #topbar .stat:not([data-regs-stat]):not(:has([data-stars])):not(:has([data-today])) > .v {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: center;
+}
+
+html[data-stage="portrait"] #topbar .stat .stars {
+  font-size: var(--t-0);
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+
+html[data-stage="portrait"] #topbar .stat .k {
+  font-size: var(--t-0);
+}
+
+html[data-stage="portrait"] #topbar .stat .v {
+  font-size: var(--t-1);
+  line-height: 1.05;
+}
+
+html[data-stage="portrait"] #topbar .stat[data-regs-stat] {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  justify-items: start;
+  align-content: center;
+  align-items: center;
+  column-gap: 3px;
+  row-gap: 0;
+}
+
+html[data-stage="portrait"] #topbar .stat[data-regs-stat] .v {
+  font-size: var(--t-0);
+  line-height: 1.05;
+}
+
+html[data-stage="portrait"] #topbar .prefsbtn,
+html[data-stage="portrait"] #topbar .audio,
+html[data-stage="portrait"] #topbar .morebtn,
+html[data-stage="portrait"] #topbar .pill {
+  box-sizing: border-box;
+  min-height: var(--tap-floor);
+  margin: 0;
+  padding: 2px 3px;
+  border-width: 2px;
+  font-size: var(--t-0);
+  line-height: 1.05;
+}
+
+html[data-stage="portrait"] #topbar .pill {
+  padding: 2px 4px;
+  line-height: 1;
+  white-space: pre-line;
+}
+
+/* 现炒 / 味道：并排两张卡，不再把味道维塞进竖条。 */
+html[data-stage="portrait"] #cook,
+html[data-stage="portrait"] #float {
+  top: var(--pd-y-cook);
+  height: var(--pd-cook);
+  border-width: 2px;
+  box-shadow: 2px 2px 0 rgba(195, 173, 132, 0.85);
+}
+
+html[data-stage="portrait"] #cook {
+  left: 8px;
+  width: 218px;
+  padding: 1px 3px 2px;
+  overflow: hidden;
+}
+
+html[data-stage="portrait"] #cook .cookttl {
+  padding: 0 1px 1px;
+  border-bottom: 1px dashed var(--shadow);
+  background: transparent;
+  color: var(--wood);
+  font-size: var(--t-0);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+html[data-stage="portrait"] #cook .cookstage {
+  gap: 2px;
+  padding: 2px 0 1px;
+}
+
+html[data-stage="portrait"] #cook .cookstage span {
+  padding: 1px 0 0;
+  border-width: 1px;
+  font-size: var(--t-0);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+html[data-stage="portrait"] #cook .cookbar {
+  height: 6px;
+  margin: 1px 1px 0;
+  border-width: 1px;
+}
+
+html[data-stage="portrait"] #cook .cooknow {
+  padding: 1px 1px 0;
+  font-size: var(--t-0);
+  line-height: 1.08;
+}
+
+html[data-stage="portrait"] #float {
+  left: 230px;
+  width: 338px;
+  display: block;
+  padding: 2px 4px;
+  overflow: hidden;
+}
+
+html[data-stage="portrait"] #float .ico {
+  display: none;
+}
+
+html[data-stage="portrait"] #float > div {
+  min-width: 0;
+  padding-right: calc(var(--tap-floor) + 2px);
+}
+
+html[data-stage="portrait"] #float .t1 {
+  font-size: var(--t-1);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+html[data-stage="portrait"] #float .t1 b {
+  font-size: var(--t-1);
+}
+
+html[data-stage="portrait"] #float .t2 {
+  font-size: var(--t-0);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+html[data-stage="portrait"] #float .tierrow,
+html[data-stage="portrait"] #float .mktrow {
+  display: none;
+}
+
+html[data-stage="portrait"] #float .dishmore {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--tap-floor);
+  min-height: var(--tap-floor);
+  margin: 0;
+  padding: 2px;
+  border: 2px solid var(--ink);
+  background: var(--paper2);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  font-family: inherit;
+  font-size: var(--t-0);
+  line-height: 1.05;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+html[data-stage="portrait"] #float.dish-open {
+  left: 8px;
+  right: 8px;
+  top: calc(var(--pd-y-game) + 52px);
+  width: auto;
+  z-index: 80;
+  height: auto;
+  max-height: calc(var(--pd-canvas-h) - 52px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: rgba(255, 248, 230, 0.99);
+}
+
+html[data-stage="portrait"] #hud:has(#float.dish-open) .guiderestore {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html[data-stage="portrait"] #float.dish-open > div {
+  padding-top: calc(var(--tap-floor) + 3px);
+  padding-right: 0;
+}
+
+html[data-stage="portrait"] #float.dish-open .tierrow,
+html[data-stage="portrait"] #float.dish-open .trow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-0);
+  line-height: 1.35;
+}
+
+html[data-stage="portrait"] #float.dish-open .tierrow {
+  display: grid;
+  gap: 5px;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--shadow);
+}
+
+html[data-stage="portrait"] #float.dish-open .tdim {
+  width: auto;
+  min-width: 1.3em;
+  flex: 0 0 auto;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+html[data-stage="portrait"] #float.dish-open .tcells {
+  flex: 0 0 auto;
+  gap: 2px;
+  align-items: center;
+}
+
+html[data-stage="portrait"] #float.dish-open .tcells i {
+  width: 8px;
+  height: 12px;
+  border-width: 1px;
+}
+
+html[data-stage="portrait"] #float.dish-open .tword {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+html[data-stage="portrait"] #float.dish-open .mktrow {
+  display: none;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--shadow);
+  white-space: normal;
+  font-size: var(--t-0);
+  line-height: 1.35;
+}
+
+html[data-stage="portrait"] #float.dish-open .mktrow.on {
+  display: block;
+}
+
+/* 候餐卡：默认把「标题/空态/排队满意/热卖」收进一段有界限的区域。
+   营业中隐藏大标题（与胶囊重复），顾客行横滑，按钮出现时整行留 tap floor。 */
+html[data-stage="portrait"] #right {
+  left: 8px;
+  right: 8px;
+  top: var(--pd-y-right);
+  width: auto;
+  height: var(--pd-right);
+  min-height: 0;
+  max-height: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  column-gap: 4px;
+  row-gap: 0;
+  align-content: start;
+  padding: 2px 4px;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 rgba(195, 173, 132, 0.85);
+  overflow: hidden;
+}
+
+html[data-stage="portrait"] #right .ttl {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 1px 1px;
+  border-bottom: 1px dashed var(--shadow);
+  background: transparent;
+  color: var(--wood);
+  font-size: var(--t-0);
+  line-height: 1.05;
+  letter-spacing: 1px;
+}
+
+html[data-stage="portrait"] #right[data-live="1"] .ttl {
+  display: none;
+}
+
+html[data-stage="portrait"] #right .custlist {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 2px;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px dashed var(--shadow);
+  scrollbar-width: none;
+}
+
+html[data-stage="portrait"] #right .custlist::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-stage="portrait"] #right[data-live="1"] .custlist:not([data-has-cust]) {
+  display: none;
+}
+
+html[data-stage="portrait"] #right .custlist .cust {
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 0 2px 1px;
+  border-bottom: 0;
+  font-size: var(--t-0);
+  line-height: 1.05;
+}
+
+html[data-stage="portrait"] #right .custlist .cust > * {
+  white-space: nowrap;
+}
+
+html[data-stage="portrait"] #right .custlist .cust .tag {
+  flex: 0 0 auto;
+  min-width: 16px;
+  height: auto;
+  padding: 0 1px;
+  border-width: 1px;
+  font-size: var(--t-0);
+  line-height: 1.05;
+}
+
+html[data-stage="portrait"] #right .custlist .empty {
+  width: 100%;
+  padding: 0 2px;
+  border: 0;
+  color: var(--wood);
+  font-size: var(--t-0);
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-stage="portrait"] #right .row {
+  min-width: 0;
+  gap: 2px;
+  padding: 0 2px;
+  line-height: 1.05;
+}
+
+html[data-stage="portrait"] #right .row.queue {
+  padding-top: 0;
+  border-top: 0;
+}
+
+html[data-stage="portrait"] #right .row .nm,
+html[data-stage="portrait"] #right .row .pct {
+  flex: 0 0 auto;
+  width: auto;
+  font-size: var(--t-0);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+html[data-stage="portrait"] #right .row .track {
+  flex: 1 1 auto;
+  min-width: 12px;
+  height: 8px;
+  border-width: 1px;
+}
+
+html[data-stage="portrait"] #right .caprow {
+  display: none;
+}
+
+html[data-stage="portrait"] #right .frenzy {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: static;
+  min-height: 0;
+  margin: 0;
+  padding: 0 2px;
+  border-top: 1px dashed var(--shadow);
+  background: transparent;
+  overflow: hidden;
+}
+
+html[data-stage="portrait"] #right .frenzy .fzbar {
+  display: none;
+}
+
+html[data-stage="portrait"] #right .frenzy .fztxt {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: var(--t-0);
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-stage="portrait"] #right .frenzy .fzacts {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-stage="portrait"] #right .frenzy .fzbtn {
+  width: auto;
+  min-width: var(--tap-floor);
+  min-height: var(--tap-floor);
+  margin: 0;
+  padding: 2px 4px;
+  border-width: 2px;
+  font-size: var(--t-0);
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+html[data-stage="portrait"] #right .frenzy .fzbtn[hidden] {
+  display: none;
+}
+
+html[data-stage="portrait"] #right[data-live="1"] .frenzy {
+  min-height: var(--tap-floor);
+}
+
+/* 浇头条：标题一行（含还能横滑的提示），下面只露一排可点的 44px 料名。 */
+html[data-stage="portrait"] #tray {
+  left: 8px;
+  right: 8px;
+  top: var(--pd-y-tray);
+  bottom: auto;
+  width: auto;
+  height: var(--pd-tray);
+  padding: 1px 4px 2px;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 rgba(195, 173, 132, 0.85);
+  overflow: hidden;
+}
+
+html[data-stage="portrait"] #tray .trayttl {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0 0 1px;
+  padding: 0 0 1px;
+  border-bottom-width: 1px;
+  font-size: var(--t-0);
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+html[data-stage="portrait"] #tray .trayttl::after {
+  content: "左右滑 →";
+  flex: 0 0 auto;
+  margin-left: auto;
+  float: none;
+  font-size: var(--t-0);
+  opacity: 0.65;
+}
+
+html[data-stage="portrait"] #tray .chips {
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+html[data-stage="portrait"] #tray .chips::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-stage="portrait"] #tray .chips .chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: var(--tap-floor);
+  min-height: var(--tap-floor);
+  margin: 0;
+  padding: 2px 6px;
+  border-width: 2px;
+  font-size: var(--t-0);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* 底栏：一行六页签 + 「更多」。倍速与存档在点开「更多」时作为浮层出现，
+   默认屏上只留一屏一事，但数据一直在 DOM 里可展开查看。 */
+html[data-stage="portrait"] #bottombar {
+  left: 0;
+  bottom: 0;
+  width: var(--stage-w);
+  height: var(--pd-bottom);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+  column-gap: 3px;
+  row-gap: 0;
+  align-items: center;
+  padding: 2px 4px;
+  border-top-width: 2px;
+  box-shadow: 0 -2px 0 rgba(195, 173, 132, 0.6);
+  overflow: visible;
+}
+
+html[data-stage="portrait"] #bottombar .btn,
+html[data-stage="portrait"] #bottombar .dockmore {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  height: var(--tap-floor);
+  min-height: var(--tap-floor);
+  margin: 0;
+  padding: 2px 1px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  font-family: inherit;
+  font-size: var(--t-0);
+  line-height: 1.05;
+  letter-spacing: 0;
+  touch-action: manipulation;
+}
+
+html[data-stage="portrait"] #bottombar .btn .ico {
+  width: 24px;
+  height: 24px;
+}
+
+html[data-stage="portrait"] #bottombar .dockmore {
+  pointer-events: auto;
+  cursor: pointer;
+  background: var(--paper2);
+}
+
+html[data-stage="portrait"] #bottombar .speedbox,
+html[data-stage="portrait"] #bottombar .status {
+  display: none;
+}
+
+html[data-stage="portrait"] #bottombar[data-more="1"] {
+  grid-template-columns: var(--tap-floor) repeat(4, var(--tap-floor)) minmax(0, 1fr);
+}
+
+html[data-stage="portrait"] #bottombar[data-more="1"] .btn {
+  display: none;
+}
+
+html[data-stage="portrait"] #bottombar[data-more="1"] .dockmore {
+  grid-column: 1;
+  grid-row: 1;
+  background: var(--mustard);
+}
+
+html[data-stage="portrait"] #bottombar[data-more="1"] .speedbox {
+  display: flex;
+  grid-column: 2 / 6;
+  grid-row: 1;
+  position: static;
+  width: auto;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+html[data-stage="portrait"] #bottombar[data-more="1"] .speedttl {
+  display: none;
+}
+
+html[data-stage="portrait"] #bottombar .speedbtns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+html[data-stage="portrait"] #bottombar .spd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--tap-floor);
+  min-height: var(--tap-floor);
+  height: var(--tap-floor);
+  margin: 0;
+  padding: 0 2px;
+  border-width: 2px;
+  font-size: var(--t-0);
+  line-height: 1;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+html[data-stage="portrait"] #bottombar[data-more="1"] .status {
+  display: flex;
+  grid-column: 6;
+  grid-row: 1;
+  flex-direction: column;
+  justify-content: center;
+  position: static;
+  width: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--wood);
+  font-size: var(--t-0);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 飘字挪到店景上方：不盖营业胶囊、页签、浇头与底栏。 */
+html[data-stage="portrait"] #toasts {
+  top: calc(var(--pd-y-game) + 8px);
+  bottom: auto;
+  left: 50%;
+  width: calc(100% - 24px);
+  transform: translateX(-50%);
+}
+
+html[data-stage="portrait"] #toasts .toast {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 3px 8px;
+  font-size: var(--t-0);
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* 「显示引导」放到店景右下角：不压胶囊/页签/料名，也不挡顶部飘字。 */
+html[data-stage="portrait"] .guiderestore {
+  top: calc(var(--pd-y-game) + var(--pd-canvas-h) - var(--tap-floor) - 8px);
+  right: 8px;
+  bottom: auto;
+  left: auto;
+  box-sizing: border-box;
+  min-width: var(--tap-floor);
+  min-height: var(--tap-floor);
+  padding: 6px 10px;
+  font-size: var(--t-0);
+  line-height: 1;
+}
