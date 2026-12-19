@@ -1,0 +1,78 @@
+{
+ "run_id": "RUN-20261219-MB75",
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 4,
+  "S1": 6,
+  "S2": 0,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT：10 pass / 0 fail；S0 4 条、S1 6 条全部有 E2 证据且双通道；mb75_probe 46/46（合并后 main@aa04b71b）；单列全宽 333.8、pane 1890.8 ≤ 2400、首屏可拖滑杆 6 根（改前 0）；消融 strip 39/46、tall 24/46 均红；桌面两列不变；framediff 30/30。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "配方面板单列全宽、无窄侧栏内滚（.rcol 与 .rcol.narrow 同宽）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "默认折叠高度 ≤3 屏（pane 高 ≤ 3×vh）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "首屏见评分摘要 + 可调滑杆（首屏可拖滑杆 ≥2）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "触摸拖滑杆 → 分数/售价实时变",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "不裁字、无横向溢出",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "折叠里功能可用（7 组 details + scoremore 默认关、展开可点）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "桌面两列不回归（1440×900 走 recipeDesktopHtml）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "消融：strip / tall 两档均红",
+   "status": "pass"
+  },
+  {
+   "id": "IT-09",
+   "title": "旧探针回归不退",
+   "status": "pass"
+  },
+  {
+   "id": "IT-10",
+   "title": "门：tsc / vitest / build / copy",
+   "status": "pass"
+  }
+ ]
+}

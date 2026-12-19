@@ -307,8 +307,11 @@ def boot(pg):
     pg.wait_for_timeout(160)
     pg.click("[data-open]")
     pg.wait_for_timeout(700)
-    if pg.query_selector(".gbtn.ghost"):
-        pg.click(".gbtn.ghost")
+    # MB76′ 起旧 9 步卡退成 hidden legacy（按钮仍在 DOM 且排在前面），新教练的「先关掉」也是 .gbtn.ghost。
+    # 只点**可见**的那一枚（收口主窗改，原为 pg.click(".gbtn.ghost") 会点到隐藏 legacy 而 30s 超时）。
+    ghosts = [g for g in pg.query_selector_all(".gbtn.ghost") if g.is_visible()]
+    if ghosts:
+        ghosts[0].click()
         pg.wait_for_timeout(700)
     pg.wait_for_timeout(2400)
 

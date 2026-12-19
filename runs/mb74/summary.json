@@ -1,0 +1,78 @@
+{
+ "run_id": "RUN-20261219-MB74",
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 3,
+  "S1": 7,
+  "S2": 0,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT：10 pass / 0 fail；S0 3 条、S1 7 条全部有 E2 证据且双通道；mb74_probe 88/88（合并后 main@aa04b71b），消融 clip / restore 均红；360–430 宽 5 档 + 1440×900 / 768×1024 全部通过；旧探针与 framediff 无回归；sim 零改动。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "卡片不裁字（#cook/#float/#right/#tray scrollH ≤ clientH）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "无有害重叠（红对 0；恢复按钮不压主按钮/页签/浇头/卡片）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "主 CTA「开门营业」完整可见且命中自身（宽 ≥120 高 ≥44）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "toast 不压主行动/页签/浇头/底栏",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "信息分级：顶栏 stat 不折行不溢出",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "触控地板 ≥44×44 + 无横向溢出（详情 44×44、更多 44×44、浇头 44 地板横滑）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "桌面/平板不回归（1440×900、768×1024；固定种子基线 diff ≤2px）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "消融：clip / restore 两档均红（exit 1）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-09",
+   "title": "旧探针回归不退（含 framediff 30/30）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-10",
+   "title": "门：tsc / vitest / build / copy / 四种子零改动",
+   "status": "pass"
+  }
+ ]
+}

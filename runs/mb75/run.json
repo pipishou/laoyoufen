@@ -1,0 +1,338 @@
+{
+ "id": "RUN-20261219-MB75",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB75′（配方面板手机重做 P1329–P1334 / P1342；panels/recipe.ts + panels-mobile.css + index.html）",
+  "profile": "P1",
+  "build": "main@aa04b71b（merge MB76′；13fe133e（方案/文档）→ c64fc49e（merge MB74′）→ e8e82d32（merge MB75′）→ aa04b71b（merge MB76′））+ build id a671750223",
+  "scope": "手机（≤520px）配方面板由「左窄栏 + 右 sticky 内滚」改为单列全宽：桌面模板 recipeDesktopHtml 保留、新增 recipeMobileHtml；7 组 details 默认折叠 + 评分摘要常驻；首屏见评分与可拖滑杆；桌面 0 变化"
+ },
+ "started_at": "2026-12-19T16:55:00+08:00",
+ "fact_sources": [
+  "缺陷/需求来源：老板 m18491 试玩反馈（手机端界面挤压、点配方只有左侧长条下滑、引导差）与 .junshi/handoff/fork51-mb74.md / fork52-mb75.md / fork53-mb76.md",
+  "调研与方案：docs/研究-游戏UI与人机交互-2026-12-19.md、docs/设计/手机UI重做-2026-12-19/design.json、docs/产品/手机UI重做-2026-12-19/product.json",
+  "副窗执行（代码/单测/探针/证据/文档初稿）+ 主窗合并、修补（mb74_probe 范围守卫、mb26c_probe 只点可见按钮）、主窗亲跑全部门与探针"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "只改界面与引导：四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1329–P1334 + P1342",
+   "reason": "本批新记（原 P1335 与 MB76 预分配撞号，主窗收口更正为 P1342；见 docs/批MB75-配方面板手机重做-2026-12-19.md §⑦）"
+  },
+  {
+   "item": "真机 iOS/Safari（P1266）· 微信 X5（P1270）",
+   "reason": "本机无真机/无微信容器，仅 Chromium 设备仿真"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 4,
+  "S1": 6,
+  "S2": 0,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT：10 pass / 0 fail；S0 4 条、S1 6 条全部有 E2 证据且双通道；mb75_probe 46/46（合并后 main@aa04b71b）；单列全宽 333.8、pane 1890.8 ≤ 2400、首屏可拖滑杆 6 根（改前 0）；消融 strip 39/46、tall 24/46 均红；桌面两列不变；framediff 30/30。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "配方面板单列全宽、无窄侧栏内滚（.rcol 与 .rcol.narrow 同宽）",
+   "method": "mb75_probe single_col 4 手机档",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "rcol 宽 = narrow 宽；narrow 不再 sticky 内滚",
+   "actual": "PASS single_col:360x800 · rcol 宽 333.8 / narrow 宽 333.8（改前 175.2 / 154×212.5 sticky 内滚）；375×667 / 390×844 / 430×932 同过",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb75/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb75-2026-12-19/mb75-probe.json",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "默认折叠高度 ≤3 屏（pane 高 ≤ 3×vh）",
+   "method": "mb75_probe pane_height 4 手机档",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "pane 高度 ≤ 3×视口高",
+   "actual": "PASS pane_height:360x800 · pane 1890.8 ≤ 2400（改前 4920.8；塌缩 1457.6）；375×667 / 390×844 / 430×932 同过",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb75/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb75-2026-12-19/mb75-probe.json",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "首屏见评分摘要 + 可调滑杆（首屏可拖滑杆 ≥2）",
+   "method": "mb75_probe summary_on_first_screen / controls_on_first_screen",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "scorebig/grade 在首屏；首屏可拖滑杆 ≥2",
+   "actual": "PASS summary_on_first_screen:360x800 · scorebig x=20.6 y=312.4 在首屏；controls_on_first_screen 首屏可拖滑杆 6 根 soup:0..5（改前 0 根）",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb75/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb75-2026-12-19/mb75-probe.json",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "触摸拖滑杆 → 分数/售价实时变",
+   "method": "mb75_probe 触摸拖拽（CDP Input.dispatchTouchEvent）+ mb76 e_drag_to_70 联动",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "拖动后滑杆值变化、分数/售价回写",
+   "actual": "PASS（mb75_probe 46/46 含触摸拖拽判据）；mb76 e_drag_to_70：把「韧性」拉到 100 → 味道分 68→73（达标）",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb75/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "JSON",
+     "ref": "game/data/evidence/mb75-2026-12-19/mb75-probe.json",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "不裁字、无横向溢出",
+   "method": "mb75_probe no_clip",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "body/pane 无横向溢出、无裁切",
+   "actual": "PASS no_clip:360x800 · body/pane 无横向溢出、无裁切；4 档同过",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb75/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb75-2026-12-19/mb75-probe.json",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "折叠里功能可用（7 组 details + scoremore 默认关、展开可点）",
+   "method": "mb75_probe tap_floor / overlap / source_checks",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "展开后控件可见可点、两两零重叠",
+   "actual": "PASS tap_floor:360x800 可见 27 枚不达标 0；overlap 两两零重叠（56 控件）；source_checks link 在 mobile.css 之后 True · @media520 块 True · 钩子齐 True · 7 个折叠 + beatfold True",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb75/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb75-2026-12-19/mb75-probe.json",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "桌面两列不回归（1440×900 走 recipeDesktopHtml）",
+   "method": "mb75_probe 1440×900 + framediff",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "桌面两列、±0px；桌面不被手机 CSS 命中",
+   "actual": "桌面 1440×900 两列布局 ±0px（mobile 版在 @media (max-width:520px) 才出现）；framediff 30/30（重存 recipe 三态 baseline.prev.20261219220249）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb75/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "帧差日志",
+     "ref": "runs/mb75/evidence/framediff.txt",
+     "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4250/"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "消融：strip / tall 两档均红",
+   "method": "mb75_probe --mutate strip / --mutate tall",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "两档都红",
+   "actual": "mutate strip → 39/46；mutate tall → 24/46（见 evidence/mutate-red-strip.txt / mutate-red-tall.txt）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "runs/mb75/evidence/mutate-red-strip.txt",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/ --mutate strip"
+    },
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "runs/mb75/evidence/mutate-red-tall.txt",
+     "replay": "python -X utf8 tools/gate/mb75_probe.py --url http://localhost:4249/ --mutate tall"
+    }
+   ]
+  },
+  {
+   "id": "IT-09",
+   "title": "旧探针回归不退",
+   "method": "主窗扫批 + framediff",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "mobile/旧批探针全绿",
+   "actual": "mobile 117/117（修复 P1335 toastunread 浮层遮挡后单跑全绿）· mb66 8/8 · mb65 35/35 · mb69 29/29 · mb72 20/20 · mb68 13/13 · mb52 18/18 · mb53 18/18 · mb54 21/21 · mb55 11/11 · mb62 18/18 · mb40 11/11 · mb28c 14/14 · mb30 21/21 · framediff 30/30",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "扫批汇总",
+     "ref": "runs/mb75/evidence/regression.txt",
+     "replay": "python -X utf8 game/.tmp_sweepG.py"
+    },
+    {
+     "level": "E2",
+     "kind": "帧差日志",
+     "ref": "runs/mb75/evidence/framediff.txt",
+     "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4250/"
+    }
+   ]
+  },
+  {
+   "id": "IT-10",
+   "title": "门：tsc / vitest / build / copy",
+   "method": "五门 + 小门",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "tsc 0；vitest 全过；build id 稳定；copy ok",
+   "actual": "tsc rc=0；vitest 242 文件 / 2391 例全过（181.33s，主窗合并后）；分支持 240 文件 / 2365 例；build a671750223；copy ok；sim 未动",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb75/evidence/gates.txt",
+     "replay": "runs/mb75/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 尾",
+     "ref": "runs/mb75/evidence/vitest.txt",
+     "replay": "npx vitest run --no-file-parallelism"
+    }
+   ]
+  }
+ ]
+}

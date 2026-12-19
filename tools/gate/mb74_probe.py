@@ -577,6 +577,12 @@ def main():
     try:
         changed = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", "main", "--", "game/src"], text=True, encoding="utf-8", errors="replace").splitlines()
         changed = [x.strip() for x in changed if x.strip()]
+        if not changed:
+            # 收口合并到 main 后自比为空：回落到承载本批的合并提交第一父 diff（同 mb70 口径）
+            mg = subprocess.check_output(["git", "-C", str(ROOT), "log", "--merges", "-i", "--grep=mb74", "-1", "--format=%H"], text=True, encoding="utf-8", errors="replace").strip()
+            if mg:
+                changed = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", mg + "^1", mg, "--", "game/src"], text=True, encoding="utf-8", errors="replace").splitlines()
+                changed = [x.strip() for x in changed if x.strip()]
         allowed_src = sorted(["game/src/ui/hud.ts", "game/src/ui/mobile.css"])
         check("s_only_two_src_files", sorted(changed) == allowed_src, "changed=%s" % changed)
         simdiff = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", "main", "--", "game/src/sim"], text=True, encoding="utf-8", errors="replace").strip()

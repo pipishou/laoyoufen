@@ -1,0 +1,15 @@
+老友粉店 · MB74′–MB76′ 收口门（主窗亲跑 · 2026-12-19）
+被测 main@aa04b71b = 13fe133e（方案/文档）→ c64fc49e（merge MB74′）→ e8e82d32（merge MB75′）→ aa04b71b（merge MB76′）
+build id：a671750223（收口提交 `8999ecdf` 后干净树 npm run -s build ×2 同值；dist/sw.js BUILD=a671750223；index-BW2DoSvv.js / index-B4T5ABGe.css / font fusion-pixel-12px-proportional-sc-CZa7Umnj.woff2）
+（注：上表各道门与探针在提交前的工作树上跑，那次构建的 stamp 为 979aa5b79e —— vite 把 git sha 与 builtAt 注入包，重新构建即换名；同一份源码，收口提交后三支新探针已在最终构建上复核全过）
+tsc --noEmit：rc=0（0 行输出）
+vitest run --no-file-parallelism：242 文件 / 2391 例全部通过（181.33s，runs/.tmp_vit74.log）
+指令模拟零改动：git diff c5dbb10f HEAD -- game/src/sim → 0 行；四种子 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）不变（mb40 11/11）
+framediff：30/30 · 0 px（重存 recipe / recipe-price / recipe-score 三态；baseline.prev.20261219220249；runs/.tmp_frame_main2.log）
+eye_gate：shot --slug mb74-mb76-2026-12-19 → 5 视口 ok（375x667 625 色 · 667x375 499 · 390x844 569 · 768x1024 1129 · 1440x900 1313）· stamp 218 · 噪声 10 · 白名单 0 · 真红 0
+ai_gate：rc=0 · 4 个 ok（runs/.tmp_ai74.log）；ai_gate 后重建 → build id a671750223
+playthrough_gate：--minutes 5 · 策略 a · 第 40 天 · 动作 open 40 / wait 2281 / next-day 39 / event 11 · fps min 34.0 / avg 59.7（采样 2371）· 堆增长 0.0 · 一句话 3 次（0.07/天）· console error 17（白名单外 0）· 4xx 17（接口外 0）→ 9/9 ok
+copy_gate：ok（玩家可见文案 0 处别的作品名）
+audit_counts：对账全过；audit_pixel：sechd 75 / icon( 71 / data-act 52
+subset-font --check：源码 2399 / 子集 2386 / 缺 0
+gen:server：rc=0；debug_exit_gate：dist_found / window_exits_known / no_debugger / no_localhost 全 ok

@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4252/",
+ "url": "http://localhost:4250/",
  "allow": [],
  "states": [
   "setup",
@@ -256,11 +256,11 @@
    "size_mismatch": false,
    "now": [
     720,
-    420
+    419
    ],
    "baseline": [
     720,
-    420
+    419
    ],
    "outside": 0,
    "total": 0,
@@ -298,11 +298,11 @@
    "size_mismatch": false,
    "now": [
     720,
-    58
+    57
    ],
    "baseline": [
     720,
-    58
+    57
    ],
    "outside": 0,
    "total": 0,
@@ -312,11 +312,11 @@
    "size_mismatch": false,
    "now": [
     335,
-    28
+    27
    ],
    "baseline": [
     335,
-    28
+    27
    ],
    "outside": 0,
    "total": 0,
@@ -497,7 +497,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34503|39564|1498|158852|667",
+    "sig": "34503|39564|1498|171407|667",
     "selector": "[data-signature]"
    },
    {
@@ -507,7 +507,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34763|4660|1368|87211|667",
+    "sig": "34763|4660|1368|99766|667",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -517,7 +517,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "33461|2669|2019|29552|667",
+    "sig": "33461|2669|2019|42107|667",
     "selector": ".scorebig"
    },
    {
@@ -597,7 +597,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "46050|34798|4875|321073|1024",
+    "sig": "46050|34798|4875|333765|1024",
     "selector": "[data-signature]"
    },
    {
@@ -607,7 +607,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "46050|4699|4875|359471|1024",
+    "sig": "46050|4699|4875|372163|1024",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -617,7 +617,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18600|4425|52575|52373|1024",
+    "sig": "18600|4425|52575|65064|1024",
     "selector": ".scorebig"
    },
    {
@@ -697,7 +697,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "71955|41837|19616|346995|900",
+    "sig": "71955|41837|19616|360681|900",
     "selector": "[data-signature]"
    },
    {
@@ -707,7 +707,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "71955|5625|19616|394105|900",
+    "sig": "71955|5625|19616|407791|900",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -717,7 +717,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "29063|5508|94149|35566|900",
+    "sig": "29063|5508|94149|49252|900",
     "selector": ".scorebig"
    },
    {
@@ -747,12 +747,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-DJZPg1jW.js",
-  "sha256": "f513f28d7b23ebe3705bfa0fe5ee6c700f8432c0599f4e2e2cb25cf0b458c7dc",
-  "bytes": 588129,
-  "built_at": "2026-12-19T19:00:45",
-  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52",
-  "head": "13fe133e",
+  "asset": "assets/index-Lw5lxbI3.js",
+  "sha256": "72bf8271bb52f1039cc64c95339f37aebd892696f84b78ea9267823258e84584",
+  "bytes": 602459,
+  "built_at": "2026-12-19T21:25:57",
+  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
+  "head": "aa04b71b",
   "derived": true
  },
  "states_redness": {

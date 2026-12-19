@@ -3048,3 +3048,14 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 聚鲸测试：runs/mb71|mb72|mb73 三份（30 IT：29 pass + 1 not_run S2），test_gate PASS。
 - 缺口：解 P1258/P1259/P1261/P1267/P1268/P1279/P1280/P1288–P1299/P1300–P1302；新开 P1303–P1321；主窗新记 P1322–P1323。
 - 部署：clean build×2 build id ceb7bb2b05 → md5 4f853f1de28eb2db00fbbb3e09d106f0 · 241 块 · site_gate 29/29 · 线上 16 文件全 SAME。
+
+### 行 265 · 2026-12-19 · MB74′–MB76′ 收口：手机端 UI / 人机交互重做第一轮
+- 背景：老板 m18491 试玩反馈——手机端界面还是有问题（相互挤压、文字被裁、? 引导压住开门营业、toast 压页签/浇头）；点击配方只有左侧长条下滑；首局引导太差（第一步就是制作一碗 70 分以上老友粉，要围绕这个目标在对应界面做好指引）。目标「简便的操作、简洁直观的界面、让人舒服的 UI」。
+- 先调研再动手：互联网 / GitHub / DSH 插件 → `docs/研究-游戏UI与人机交互-2026-12-19.md` · `docs/设计/手机UI重做-2026-12-19/design.json` · `docs/产品/手机UI重做-2026-12-19/product.json` · `.junshi/decision-cards/2026-12-19-手机UI重做方向.md` · 三份任务书 · 三份 T1 计划 → 提交 `13fe133e`。
+- 合并：MB74′（fork51 `9321cfda`）→ `c64fc49e`；MB75′（fork52 `3f1793aa`）→ `e8e82d32`（framediff baseline owner 冲突取 ours 后主窗重存）；MB76′（fork53 `742bae6a`）→ `aa04b71b`。主窗补：`tools/gate/mb74_probe.py` 范围守卫（按 MB74 合并第一父 diff）· `tools/gate/mb26c_probe.py` boot 只点可见 `.gbtn.ghost`。
+- 改了什么：MB74 手机主界面（hud.ts / mobile.css）——顶栏两行、stat 不折行、开门 CTA ≥120×44 不再被压、恢复按钮挪到场景右下 58.9×44、toast 挪场景顶部、底部 6 页签 +「更多」44×44 折叠速度/存档、浇头 44 地板横滑；MB75 配方面板手机版（recipe.ts 拆 recipeDesktopHtml / recipeMobileHtml + panels-mobile.css + index.html 一 link）——单列全宽 175.2→333.8、7 组 details 默认折叠、评分摘要常驻、首屏可拖滑杆 0→6、pane 4920.8→1890.8；MB76 首局引导 2（guide.ts / guide.css）——HUD 常驻目标条「做一碗 70 分以上的老友粉（味道 68 / 70）」+「去配方 ›」→ 配方页内 coach「把韧性往右拉到 100，还差 2 分」+ 高亮滑杆 → 达标 → 两枚浇头 → 开门 → 卖够 20 碗；旧 9 步卡 hidden legacy。
+- 门：tsc 0；vitest 242 文件 / 2391 例全过（181.33s）；build clean ×2 `{{BUILD}}`；mb74 88/88 · mb75 46/46 · mb76 17/17；扫批 32 支 30 绿 + mb46/mb23b 旧判据过期（mb76_probe 替代）+ mb28c/mb30 修 mb26c_probe 后复跑绿；framediff 30/30（重存 recipe 三态 `baseline.prev.20261219220249`）；眼门 5 视口 625/499/569/1129/1313 色 stamp 218 真红 0；AI 4 ok；长跑 9/9（fps min 34.0 / avg 59.7 · 一句话 3 次 0.07/天 · 堆 0.0）；copy ok；四种子不变 69 889 / 81 324 / 85 613 / 83 044。
+- 聚鲸测试：`runs/mb74|mb75|mb76` 三份（33 IT 全 pass），`test_gate.py` 三份 PASS。
+- 缺口：解老板 m18491 三类 UI/HCI 反馈；新开 P1324–P1342（MB74 P1324–P1328 · MB75 P1329–P1334 + P1342 · MB76 P1335–P1341）+ 主窗 P1343。
+- 部署：clean build `{{BUILD}}` → md5 `{{MD5}}` · `{{BLOCKS}}` 块 · tar `{{TAR}} MB` · site_gate {{SITE}} · 线上 16 文件全 SAME。
+

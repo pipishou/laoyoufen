@@ -1,0 +1,60 @@
+=== 主窗回归扫批（合并树 aa04b71b + tools/gate/mb26c_probe.py 修补）===
+--- 第 1 轮（32 支，bad=4）---
+mobile       rc=0      99s | 117/117 PASS  
+mb65         rc=0      54s | 35/35 PASS  
+mb66         rc=0      12s | === MB66 8/8 passed ===
+mb69         rc=0      45s | 29/29 PASS  
+mb68         rc=0      53s | SUM tag=after mutate=None 13/13 ok · drop=[] → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb68-2026-12-18\widths_after.json
+mb62         rc=0      33s | 18/18 PASS  
+mb71         rc=0      22s | 15/15 PASS  
+mb40         rc=0      12s | 11 项 11 过 0 红
+mb52         rc=0      29s | 18/18 PASS  
+mb53         rc=0      35s | 18/18 PASS  
+mb54         rc=0      34s | 21/21 PASS  
+mb55         rc=0      31s | 11/11 PASS  
+mb28c        rc=1      35s |        - waiting 500ms
+mb30         rc=1      35s |        - waiting 500ms
+mb31         rc=0      12s | mb31_probe 25/25
+mb36         rc=0      18s | mb36_probe 9/9
+mb37         rc=0       9s | mb37_probe 9/9
+mb45         rc=0       9s | 8 项 8 过 0 红
+mb46         rc=1       8s | probe.json -> D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb46-2026-12-14\mb46_probe\mb46-probe.json
+mb23b        rc=1      16s | probe.json -> D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb23b-2026-12-10\mb23b_probe\probe.json
+mb32         rc=0      15s | mb32_probe 28/28
+mb_p1        rc=0      12s | 证据：D:\项目\REA\REA\重构\老友粉店\game\data\evidence\play-p1-2026-12-14\probe-p1.json
+mb49         rc=0       9s | probe.json -> D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb49-2026-12-15\mb49-probe.json
+h5           rc=0      37s | [h5] 证据 → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\bw-2026-12-01\h5_probe
+iphone_flow  rc=0      50s | 档位 5/5
+mb51         rc=0      10s | 6 项 6 过 0 红
+mb50         rc=0      30s | 7 项 7 过 0 红
+mb34b        rc=0      13s | mb34b_probe 8/8
+mb59         rc=0      23s | 11/11 PASS  
+mb70         rc=0      33s | 36/36 PASS  
+mb72         rc=0     118s | SUM 20/20 pass · mutate=None · 113.7s → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb72-2026-12-18\mb72_probe.json
+mb73         rc=0      43s | 14/14 PASS  
+=== done 994s jobs=32 bad=4 ===
+
+--- 第 2 轮（mb26c_probe.py helper 修补后复跑 mb28c / mb30）---
+mb28c        rc=0      15s | 14 项 · 14 过 · 0 红
+mb30         rc=0      37s | 21 项 · 21 过 · 0 红
+=== done 53s jobs=2 bad=0 ===
+
+--- 判读 ---
+绿 30 支：mobile 117/117 · mb65 35/35 · mb66 8/8 · mb69 29/29 · mb68 13/13 · mb62 18/18 · mb71 15/15 · mb40 11/11 · mb52 18/18 · mb53 18/18 · mb54 21/21 · mb55 11/11 · mb31 25/25 · mb36 9/9 · mb37 9/9 · mb45 8/8 · mb32 28/28 · mb_p1 rc0 · mb49 rc0 · h5 32 条 ALL PASS · iphone_flow 30/30 · mb51 6/6 · mb50 7/7 · mb34b 8/8 · mb59 11/11 · mb70 36/36 · mb72 20/20（dev）· mb73 14/14 · mb28c 14/14（修后）· mb30 21/21（修后）
+红 2 支 = 旧 9 步引导卡判据过期（非行为回归）：mb46 rc=1（m2_i_guide_restore_exclusive_stateA · 旧卡 hidden legacy 不再可见）与 mb23b rc=1（c_guide_is_the_old_blocker · 旧卡可见=False）；MB76 改用 4 步目标卡，替代判据为 mb76_probe 17/17；W3 文档 §五已列 9 条过期旧判据；按判据过期记录，不改旧探针。
+红 2 支 = 探针 helper 点到 MB76 留下的 hidden legacy 按钮（locator resolved to 2 elements · element is not visible）：修 tools/gate/mb26c_probe.py boot() 只点可见的 .gbtn.ghost → mb28c 14/14、mb30 21/21 复跑绿。
+
+=== framediff（主窗，preview 4250）===
+  ok   recipe-price/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-price/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-score/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-score/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-score/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   ledger/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   ledger/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   ledger/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-retail/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-retail/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-retail/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+[framediff] 全通过（30 张 = 10 状态 × 3 视口，允许外逐点相同）
+说明：首跑 9 屏红（recipe / recipe-price / recipe-score × 375x667 / 768x1024 / 1440x900），同一块画面 1px 级渲染差（配方页顶部多 in-pane 教练/goal 条 + 价签字）；W2 已重存过 375 的 3 态，MB76 后又微变 → 主窗 --only recipe,recipe-price,recipe-score --save-baseline 重存（工具自建 baseline.prev.20261219220249），全量复跑 30/30 · 0 px。

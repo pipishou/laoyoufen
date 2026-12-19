@@ -1,0 +1,338 @@
+{
+ "id": "RUN-20261219-MB74",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB74′（手机主界面重做 P1324–P1328；hud.ts / mobile.css）",
+  "profile": "P1",
+  "build": "main@aa04b71b（merge MB76′；13fe133e（方案/文档）→ c64fc49e（merge MB74′）→ e8e82d32（merge MB75′）→ aa04b71b（merge MB76′））+ build id a671750223",
+  "scope": "手机 360–430 宽主界面 HUD 重排：顶栏两行、stat 不折行；开门营业主 CTA 放大到 ≥120×44；引导恢复按钮挪到场景右下不再压主按钮；toast 挪到场景顶部不压页签；底部 6 页签 +「更多」44×44 折叠速度/存档；浇头托盘 44px 地板横滑"
+ },
+ "started_at": "2026-12-19T16:55:00+08:00",
+ "fact_sources": [
+  "缺陷/需求来源：老板 m18491 试玩反馈（手机端界面挤压、点配方只有左侧长条下滑、引导差）与 .junshi/handoff/fork51-mb74.md / fork52-mb75.md / fork53-mb76.md",
+  "调研与方案：docs/研究-游戏UI与人机交互-2026-12-19.md、docs/设计/手机UI重做-2026-12-19/design.json、docs/产品/手机UI重做-2026-12-19/product.json",
+  "副窗执行（代码/单测/探针/证据/文档初稿）+ 主窗合并、修补（mb74_probe 范围守卫、mb26c_probe 只点可见按钮）、主窗亲跑全部门与探针"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "只改界面与引导：四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1324–P1328",
+   "reason": "本批新记（横屏/小屏细项、详情与更多弹层的边缘情况、真机触感等，见 docs/批MB74-手机主界面重做-2026-12-19.md §新缺口）"
+  },
+  {
+   "item": "真机 iOS/Safari（P1266）· 微信 X5（P1270）",
+   "reason": "本机无真机/无微信容器，仅 Chromium 设备仿真"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 10,
+  "pass": 10,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 3,
+  "S1": 7,
+  "S2": 0,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "10 条 IT：10 pass / 0 fail；S0 3 条、S1 7 条全部有 E2 证据且双通道；mb74_probe 88/88（合并后 main@aa04b71b），消融 clip / restore 均红；360–430 宽 5 档 + 1440×900 / 768×1024 全部通过；旧探针与 framediff 无回归；sim 零改动。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "卡片不裁字（#cook/#float/#right/#tray scrollH ≤ clientH）",
+   "method": "mb74_probe card_fit 7 档 × 2 态 + details_reachable",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "全部卡片 scrollH ≤ clientH + 1，clipped=0",
+   "actual": "PASS card_fit_360x800_prep/open · cards=all-fit statsOver=[]；details_reachable floatSh/Ch=344/344 clipped=0（360×800）· 291/291（375×667）· 281/281（390×844）",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb74/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb74-2026-12-19/mb74-probe.json",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "无有害重叠（红对 0；恢复按钮不压主按钮/页签/浇头/卡片）",
+   "method": "mb74_probe overlap 7 档 × 2 态 + overlap-allow.json 白名单",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "红对 0；restore_free hits=[]",
+   "actual": "PASS overlap_360x800_prep · 红对 0 白名单命中 9 例；overlap_360x800_open · 红对 0 白名单命中 12 例；restore_free_360x800 visible=True rect 58.9×44 inside=True hitSelf=True hits=[]",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb74/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb74-2026-12-19/mb74-probe.json",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "主 CTA「开门营业」完整可见且命中自身（宽 ≥120 高 ≥44）",
+   "method": "mb74_probe cta_openpill 7 档 × 2 态",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "≥120×44、hitSelf=True、in=True",
+   "actual": "PASS cta_openpill_360x800_prep rect w=121.7 h=44 hitSelf=True in=True；cta_openpill_390x844_open w=131.8 h=44 hitSelf=True in=True；顶栏 145.7→106.7（360×800）",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb74/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb74-2026-12-19/mb74-probe.json",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "toast 不压主行动/页签/浇头/底栏",
+   "method": "mb74_probe toast_free 7 档 × 2 态",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "overlaps=[] out=[]",
+   "actual": "PASS toast_free_360x800_prep toasts=3 overlaps=[] out=[]；toast_free_360x800_open toasts=2 overlaps=[] out=[]（toast 挪到场景顶部）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb74/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb74-2026-12-19/mb74-probe.json",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "信息分级：顶栏 stat 不折行不溢出",
+   "method": "mb74_probe card_fit 的 statsOver + 7 档 prep/open",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "statsOver=[]；顶栏不折行",
+   "actual": "PASS card_fit_* · statsOver=[] 全档；360×800 topbar 145.7→106.7；360×640 / 375×667 / 390×844 / 430×932 / 1440×900 / 768×1024 同过",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb74/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb74-2026-12-19/mb74-probe.json",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "触控地板 ≥44×44 + 无横向溢出（详情 44×44、更多 44×44、浇头 44 地板横滑）",
+   "method": "mb74_probe tap_floor / no_overflow_x / more_reachable / details_reachable",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "small=[]；doc 宽=视口宽；更多/详情可达",
+   "actual": "PASS tap_floor_360x800_prep small=[]；no_overflow_x_360x800_prep doc=[360,360,800,800]；more_reachable_360x800 more=1 text=收起 speedDisp=flex statusDisp=flex small=0；details_reachable tiers=4 floatSh/Ch=344/344 clipped=0",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb74/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb74-2026-12-19/mb74-probe.json",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "桌面/平板不回归（1440×900、768×1024；固定种子基线 diff ≤2px）",
+   "method": "mb74_probe 7 档含 1440×900 / 768×1024 + 截图目检",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "桌面 diff ≤2px；改动作用域限 html[data-stage=portrait]",
+   "actual": "7 档 prep/open 全 PASS（14 png 落 evidence）；1440×900 与 768×1024 prep/open PASS；mobile.css 本轮新增规则在 html[data-stage=portrait] 作用域（仅 #float .dishmore / #bottombar .dockmore 无作用域，为新元素）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb74/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "截图列表",
+     "ref": "game/data/evidence/mb74-2026-12-19/1440x900-open.png",
+     "replay": "game/data/evidence/mb74-2026-12-19/1440x900-open.png"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "消融：clip / restore 两档均红（exit 1）",
+   "method": "mb74_probe --mutate clip / --mutate restore",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "两档都出 FAIL 且 exit 1",
+   "actual": "mutate clip → FAIL card_fit #float sh/ch=80/56 clipped=3；mutate restore → FAIL restore_free + overlap overlap=1（见 evidence/mutate-red-clip.txt / mutate-red-restore.txt）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "runs/mb74/evidence/mutate-red-clip.txt",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/ --mutate clip"
+    },
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "runs/mb74/evidence/mutate-red-restore.txt",
+     "replay": "python -X utf8 tools/gate/mb74_probe.py --url http://localhost:4249/ --mutate restore"
+    }
+   ]
+  },
+  {
+   "id": "IT-09",
+   "title": "旧探针回归不退（含 framediff 30/30）",
+   "method": "主窗扫批 32 支 + framediff",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "mb65/mb66/mb69/mb52–55/mb62/mb68/mb72/mobile/iphone_flow/h5/mb28c/mb30 全绿",
+   "actual": "mobile 117/117 · mb65 35/35 · mb69 29/29 · mb66 8/8 · mb68 13/13 · mb52 18/18 · mb53 18/18 · mb54 21/21 · mb55 11/11 · mb62 18/18 · mb40 11/11 · mb72 20/20 · mb73 14/14 · iphone_flow 30/30 · h5 32 条 PASS · mb28c 14/14 · mb30 21/21；framediff 30/30 · 0 px",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "扫批汇总",
+     "ref": "runs/mb74/evidence/regression.txt",
+     "replay": "python -X utf8 game/.tmp_sweepG.py"
+    },
+    {
+     "level": "E2",
+     "kind": "帧差日志",
+     "ref": "runs/mb74/evidence/framediff.txt",
+     "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4250/"
+    }
+   ]
+  },
+  {
+   "id": "IT-10",
+   "title": "门：tsc / vitest / build / copy / 四种子零改动",
+   "method": "五门 + 小门",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "tsc 0；vitest 全过；build id 稳定；copy ok；sim 零改动",
+   "actual": "tsc rc=0（0 行）；vitest 242 文件 / 2391 例全过（181.33s）；build a671750223（ai_gate 后重建；stamp-sw 内容派生）；copy ok；git diff c5dbb10f HEAD -- game/src/sim → 0 行；四种子 69 889 / 81 324 / 85 613 / 83 044 不变（mb40 11/11）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb74/evidence/gates.txt",
+     "replay": "runs/mb74/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 尾",
+     "ref": "runs/mb74/evidence/vitest.txt",
+     "replay": "npx vitest run --no-file-parallelism"
+    }
+   ]
+  }
+ ]
+}

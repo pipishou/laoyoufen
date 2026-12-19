@@ -1,6 +1,6 @@
 {
- "at": "2026-12-19T19:38:04",
- "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork51",
+ "at": "2026-12-19T22:02:49",
+ "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
  "url": "http://localhost:4250/",
  "states": [
   "closing",
@@ -16,12 +16,12 @@
  ],
  "build": {
   "missing": false,
-  "asset": "assets/index-DFpYS7wB.js",
-  "sha256": "6e139bb469525d486b76e656b65f55db59c32a7b258d2cbf518d98a051b86523",
-  "bytes": 589791,
-  "built_at": "2026-12-19T19:12:29",
-  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork51",
-  "head": "13fe133e",
+  "asset": "assets/index-Lw5lxbI3.js",
+  "sha256": "72bf8271bb52f1039cc64c95339f37aebd892696f84b78ea9267823258e84584",
+  "bytes": 602459,
+  "built_at": "2026-12-19T21:25:57",
+  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
+  "head": "aa04b71b",
   "derived": true
  }
 }

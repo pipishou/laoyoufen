@@ -1,0 +1,426 @@
+{
+ "id": "RUN-20261219-MB76",
+ "mode": "T2",
+ "object": {
+  "name": "老友粉店 · batch MB76′（首局引导 2：目标条 + 页内教练 P1335–P1341；guide.ts + guide.css）",
+  "profile": "P1",
+  "build": "main@aa04b71b（merge MB76′；13fe133e（方案/文档）→ c64fc49e（merge MB74′）→ e8e82d32（merge MB75′）→ aa04b71b（merge MB76′））+ build id a671750223",
+  "scope": "首局引导由旧 9 步弹窗卡改为「目标条（HUD 顶部常驻：做一碗 70 分以上的老友粉 · 味道 68/70 · 去配方 ›）+ 页内教练（配方面板内 sticky coach：把「韧性」往右拉到 100，还差 2 分；高亮滑杆；达标 → 去加浇头 ›）」4 步目标链：味道 70 → 两枚浇头 → 开门 → 卖够 20 碗；旧卡 hidden legacy 保留"
+ },
+ "started_at": "2026-12-19T16:55:00+08:00",
+ "fact_sources": [
+  "缺陷/需求来源：老板 m18491 试玩反馈（手机端界面挤压、点配方只有左侧长条下滑、引导差）与 .junshi/handoff/fork51-mb74.md / fork52-mb75.md / fork53-mb76.md",
+  "调研与方案：docs/研究-游戏UI与人机交互-2026-12-19.md、docs/设计/手机UI重做-2026-12-19/design.json、docs/产品/手机UI重做-2026-12-19/product.json",
+  "副窗执行（代码/单测/探针/证据/文档初稿）+ 主窗合并、修补（mb74_probe 范围守卫、mb26c_probe 只点可见按钮）、主窗亲跑全部门与探针"
+ ],
+ "schema": 2,
+ "exit_conditions": [
+  "全部 IT 有证据与结论；S0/S1 无未收敛才可 pass",
+  "只改界面与引导：四种子逐位等于 69 889 / 81 324 / 85 613 / 83 044（现金 128 937 / 119 205 / 161 907 / 110 839）",
+  "任一 S0/S1 未收敛即停：不许合并、不许部署",
+  "部署后 site_gate 29/29 且线上全部产物 SHA256 与本地 dist 逐字节相同才记账放行"
+ ],
+ "not_doing": [
+  {
+   "item": "P1335–P1341",
+   "reason": "本批新记（引导文案未进 ACC 红线、in-pane sticky 只验 Chromium、旧 class 双号未归一、scrollTop 缩放 k 未单测、v1→v2 迁移未测、d_coach 视图余量、MutationObserver subtree 性能）"
+  },
+  {
+   "item": "旧 9 步卡的过期判据（mb46 / mb23b）",
+   "reason": "MB76 用 4 步目标卡替代旧卡；旧判据由新判据 mb76_probe 17/17 替代，按判据过期记录，不改旧探针（见 docs/批MB76-首局引导2-2026-12-19.md §五）"
+  },
+  {
+   "item": "真机 iOS/Safari（P1266）· 微信 X5（P1270）",
+   "reason": "本机无真机/无微信容器，仅 Chromium 设备仿真"
+  }
+ ],
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "numbers": {
+  "items_total": 13,
+  "pass": 13,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 7,
+  "S1": 6,
+  "S2": 0,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "13 条 IT：13 pass / 0 fail；S0 7 条、S1 6 条全部有 E2 证据且双通道；mb76_probe 17/17（合并后 main@aa04b71b）；目标条 70 分常驻、coach 文案「还差 2 分」、拖到 73 达标、两枚浇头 → 开门 → 卖够 20 碗链路全通；goal / coach 消融均红；旧 9 步卡判据过期已记录由新判据替代；sim 零改动。",
+  "owner": "lead"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "目标条常驻：含 70 分目标与进度（味道 68 / 70）",
+   "method": "mb76_probe a_goal_visible",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "goal 文本含「70」与当前分/目标分",
+   "actual": "PASS a_goal_visible - goal=做一碗 70 分以上的老友粉（味道 68 / 70）",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-02",
+   "title": "目标条不压主按钮/页签/浇头/卡片（零交叠）",
+   "method": "mb76_probe b_goal_clear",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "blocked_by=none",
+   "actual": "PASS b_goal_clear - blocked_by=none",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-03",
+   "title": "「去配方 ›」CTA ≥44×44 命中自身且点击打开配方面板",
+   "method": "mb76_probe c_goal_cta",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "cta 高 ≥44、hit=True、opened=True",
+   "actual": "PASS c_goal_cta - cta=69×44 hit=True opened=True",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-04",
+   "title": "配方页内 coach 文本 + 还差几分 + 高亮滑杆不压控件",
+   "method": "mb76_probe d_coach",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "inpane=True；滑杆在视口内；无重叠",
+   "actual": "PASS d_coach - inpane=True text=把「韧性」往右拉到 100（味道分 68 → 73 · 目标 70，还差 2 分）；slider_in_view=True overlap=False",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-05",
+   "title": "触摸拖滑杆分数涨到达标 → 出达标文案与下一步 CTA",
+   "method": "mb76_probe e_drag_to_70",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "拖后分数 ≥70；文案切到达标",
+   "actual": "PASS e_drag_to_70 - text=达标 73 分！去加浇头 ›",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-06",
+   "title": "下一步关面板回 HUD：两枚浇头高亮、目标条更新",
+   "method": "mb76_probe f_back_to_hud",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "goal=点两下浇头加进这碗（0 / 2）；targets 两枚",
+   "actual": "PASS f_back_to_hud - goal=点两下浇头加进这碗（0 / 2） targets=['top.sourbamboo', 'top.douchi'] coach=点这两枚浇头加进这碗（0 / 2）",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-07",
+   "title": "点两枚浇头 → 进 open 步并高亮开门营业",
+   "method": "mb76_probe g_topping_tap",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "goal=开门营业 hl=True",
+   "actual": "PASS g_topping_tap - goal=开门营业 hl=True coach=客人要来了，点开门营业",
+   "status": "pass",
+   "severity": "S0",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-08",
+   "title": "点开门 → 进 first20「今天卖够 20 碗（已卖 0 / 20）」",
+   "method": "mb76_probe h_open_tap",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "phase=open；goal=今天卖够 20 碗（已卖 0 / 20）",
+   "actual": "PASS h_open_tap - phase=open goal=今天卖够 20 碗（已卖 0 / 20） bad=[]",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-09",
+   "title": "先关掉 → 恢复按钮回来；不用教了 → 记忆 done、刷新不复活",
+   "method": "mb76_probe i_hide_restore / j_reload_persist",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "hid=True restore_back=True；reload 后 goal 状态正确",
+   "actual": "PASS i_hide_restore hid=True restore_back=True；PASS j_reload_persist passed=True reload_goal=True skip_visible=True after_skip_goal=False after_skip_reload_none=True",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-10",
+   "title": "无横向溢出无 pageerror；其它手机档与桌面 1440×900 可用",
+   "method": "mb76_probe k_no_overflow / size_375x667 / size_390x844 / size_430x932 / l_desktop",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "overflow_ok=True pageerrors=0；各档 a/b/cta/open/coach 全 True",
+   "actual": "PASS k_no_overflow overflow_ok=True pageerrors=0；size_375x667 / 390x844 / 430x932 全 True；l_desktop True",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    },
+    {
+     "level": "E2",
+     "kind": "探针 JSON",
+     "ref": "game/data/evidence/mb76-2026-12-19/mb76-probe.json",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-11",
+   "title": "消融：goal / coach 两档均红（exit 1）",
+   "method": "mb76_probe --mutate goal / --mutate coach",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "两档都出 FAIL",
+   "actual": "mutate goal → FAIL b_goal_clear blocked_by=['[data-openpill]', '#topbar button'×3]；mutate coach → FAIL d_coach=False visible=False（见 evidence/mutate-red-goal.txt / mutate-red-coach.txt）",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "runs/mb76/evidence/mutate-red-goal.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/ --mutate goal"
+    },
+    {
+     "level": "E2",
+     "kind": "消融红样",
+     "ref": "runs/mb76/evidence/mutate-red-coach.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/ --mutate coach"
+    }
+   ]
+  },
+  {
+   "id": "IT-12",
+   "title": "旧探针回归不退",
+   "method": "W3 分支回归 + 主窗扫批复验",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "旧批探针全绿",
+   "actual": "W3 分支：mb62 18 · mb53 18 · mb54 21 · mb55 11 · mb69 29 · mb65 35 · mb66 8 · mb52 18 · mb40 11 · mobile 117/117 · mb72 20 全 PASS；主窗合并后扫批：mb68 13/13 · iphone_flow 30/30 · mb70 36/36 · mb73 14/14 · mobile 117/117；mb70 35/36、mb27b 18/19 仅旧白名单红；mb46/mb23b 旧 9 步卡判据过期由 mb76_probe 17/17 替代",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "扫批汇总",
+     "ref": "runs/mb76/evidence/regression.txt",
+     "replay": "python -X utf8 game/.tmp_sweepG.py"
+    },
+    {
+     "level": "E2",
+     "kind": "探针输出",
+     "ref": "runs/mb76/evidence/it-probe.txt",
+     "replay": "python -X utf8 tools/gate/mb76_probe.py --url http://localhost:4249/"
+    }
+   ]
+  },
+  {
+   "id": "IT-13",
+   "title": "门：mb76.test.ts ≥10 例 / tsc / vitest / build / copy / sim 零改动",
+   "method": "五门 + 单测",
+   "channels": [
+    "C1",
+    "C2"
+   ],
+   "expected": "mb76.test.ts ≥10；tsc 0；vitest 全过；build 稳定；copy ok",
+   "actual": "mb76.test.ts 17 例；tsc rc=0；vitest 242 文件 / 2391 例全过（181.33s，主窗合并后；W3 分支 241 文件/2366 例）；build a671750223（ai_gate 后重建）；copy ok；git diff c5dbb10f HEAD -- game/src/sim 0 行",
+   "status": "pass",
+   "severity": "S1",
+   "attribution": "unknown",
+   "evidence": [
+    {
+     "level": "E2",
+     "kind": "门读数",
+     "ref": "runs/mb76/evidence/gates.txt",
+     "replay": "runs/mb76/evidence/gates.txt"
+    },
+    {
+     "level": "E2",
+     "kind": "vitest 尾",
+     "ref": "runs/mb76/evidence/vitest.txt",
+     "replay": "npx vitest run --no-file-parallelism"
+    }
+   ]
+  }
+ ]
+}

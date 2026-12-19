@@ -1,0 +1,93 @@
+{
+ "run_id": "RUN-20261219-MB76",
+ "numbers": {
+  "items_total": 13,
+  "pass": 13,
+  "fail": 0,
+  "blocked": 0,
+  "not_run": 0,
+  "flaky": 0,
+  "S0": 7,
+  "S1": 6,
+  "S2": 0,
+  "S3": 0
+ },
+ "release": {
+  "verdict": "pass",
+  "reason": "13 条 IT：13 pass / 0 fail；S0 7 条、S1 6 条全部有 E2 证据且双通道；mb76_probe 17/17（合并后 main@aa04b71b）；目标条 70 分常驻、coach 文案「还差 2 分」、拖到 73 达标、两枚浇头 → 开门 → 卖够 20 碗链路全通；goal / coach 消融均红；旧 9 步卡判据过期已记录由新判据替代；sim 零改动。",
+  "owner": "lead"
+ },
+ "gates": {
+  "G-T0": "pass",
+  "G-T1": "pass",
+  "G-T2": "pass",
+  "G-T3": "pass"
+ },
+ "items": [
+  {
+   "id": "IT-01",
+   "title": "目标条常驻：含 70 分目标与进度（味道 68 / 70）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-02",
+   "title": "目标条不压主按钮/页签/浇头/卡片（零交叠）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-03",
+   "title": "「去配方 ›」CTA ≥44×44 命中自身且点击打开配方面板",
+   "status": "pass"
+  },
+  {
+   "id": "IT-04",
+   "title": "配方页内 coach 文本 + 还差几分 + 高亮滑杆不压控件",
+   "status": "pass"
+  },
+  {
+   "id": "IT-05",
+   "title": "触摸拖滑杆分数涨到达标 → 出达标文案与下一步 CTA",
+   "status": "pass"
+  },
+  {
+   "id": "IT-06",
+   "title": "下一步关面板回 HUD：两枚浇头高亮、目标条更新",
+   "status": "pass"
+  },
+  {
+   "id": "IT-07",
+   "title": "点两枚浇头 → 进 open 步并高亮开门营业",
+   "status": "pass"
+  },
+  {
+   "id": "IT-08",
+   "title": "点开门 → 进 first20「今天卖够 20 碗（已卖 0 / 20）」",
+   "status": "pass"
+  },
+  {
+   "id": "IT-09",
+   "title": "先关掉 → 恢复按钮回来；不用教了 → 记忆 done、刷新不复活",
+   "status": "pass"
+  },
+  {
+   "id": "IT-10",
+   "title": "无横向溢出无 pageerror；其它手机档与桌面 1440×900 可用",
+   "status": "pass"
+  },
+  {
+   "id": "IT-11",
+   "title": "消融：goal / coach 两档均红（exit 1）",
+   "status": "pass"
+  },
+  {
+   "id": "IT-12",
+   "title": "旧探针回归不退",
+   "status": "pass"
+  },
+  {
+   "id": "IT-13",
+   "title": "门：mb76.test.ts ≥10 例 / tsc / vitest / build / copy / sim 零改动",
+   "status": "pass"
+  }
+ ]
+}
