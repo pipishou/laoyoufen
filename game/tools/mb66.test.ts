@@ -99,8 +99,9 @@ describe("MB66′ 手机探针三把尺 · 源码契约", () => {
     expect(M66).toContain('abs(after - before) >= 0.5');
   });
 
-  it("尺子 3：soup:0（40→~90）与 beat 先点 [data-beat-open] 再拖 [data-beat-input=\"blanch\"]（75→~87）", () => {
+  it("尺子 3：soup:0（40→~90）与 beat 先切「火候」子页（[data-recipe-sub=\"heat\"]）再点 [data-beat-open] 拖 [data-beat-input=\"blanch\"]（75→~87）", () => {
     expect(M66).toContain("touch_drag(pg, ctx, '[data-param=\"soup:0\"]', 0.90)");
+    expect(M66).toContain("js_click('[data-recipe-sub=\"heat\"]')");
     expect(M66).toContain("js_click(\"[data-beat-open]\")");
     expect(M66).toContain("touch_drag(pg, ctx, '[data-beat-input=\"blanch\"]', 0.86)");
   });

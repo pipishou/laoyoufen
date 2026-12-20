@@ -94,12 +94,12 @@ describe("MB76 goalFor —— 四步主线", () => {
 });
 
 describe("MB76 coachFor —— 就地教练", () => {
-  it("初始局：锚 recipe 页签，指向 noodle:3 韧性滑杆，文案带 味道分 68 → 73", () => {
+  it("初始局：锚 recipe 页签，指向默认「调味」页可见的 soup:0 酸笋发酵滑杆，文案带 味道分 68 → 71（MB79′ 授权改落点）", () => {
     const c = coachFor(fresh(), []);
     expect(c?.tab).toBe("recipe");
-    expect(c?.selector).toBe('[data-param="noodle:3"]');
-    expect(c?.text).toContain("韧性");
-    expect(c?.text).toContain("味道分 68 → 73");
+    expect(c?.selector).toBe('[data-param="soup:0"]');
+    expect(c?.text).toContain("酸笋发酵");
+    expect(c?.text).toContain("味道分 68 → 71");
   });
 
   it("passed taste：指向两枚未加的浇头 chip，文案含 浇头 与 0 / 2", () => {

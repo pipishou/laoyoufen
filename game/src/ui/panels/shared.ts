@@ -39,13 +39,17 @@ export function money(n: number): string {
   return `¥${Math.round(n).toLocaleString("zh-CN")}`;
 }
 
-export function sliderRows(group: "soup" | "noodle", defs: readonly ParamDef[]): string {
+export function sliderRows(group: "soup" | "noodle", defs: readonly ParamDef[], start = 0): string {
   return defs
     .map(
-      (d, i) =>
+      (d, k) => {
+        const i = k + start;
+        return (
         `<label class="sl"><span class="slk">${d.label}</span>` +
         `<input type="range" min="${d.min}" max="${d.max}" step="${d.step}" data-param="${group}:${i}">` +
-        `<b data-slval="${group}:${i}">0</b></label>`,
+        `<b data-slval="${group}:${i}">0</b></label>`
+        );
+      },
     )
     .join("");
 }
