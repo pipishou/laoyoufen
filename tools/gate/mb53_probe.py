@@ -148,11 +148,18 @@ TOAST_STATE_JS = r"""
   const tw = document.querySelector('#toasts');
   const nodes = tw ? Array.from(tw.querySelectorAll('.toast')) : [];
   const cs = tw ? getComputedStyle(tw) : null;
-  const first = nodes[0] || null;
+  // MB77′：隐藏时未读仍可排队；容器可见时只有最新一条真正显示（旧节点可能留在 DOM 供未读语义）。
+  // checkVisibility 以实际渲染为准，因此 firstCheckVis 表示“至少一条真正可见”，texts 仍保留节点原文。
+  const visibleNodes = nodes.filter((n) => n.checkVisibility ? !!n.checkVisibility() : (getComputedStyle(n).display !== 'none'));
+  const first = visibleNodes[0] || null;
+  const displayed = nodes.filter((n) => { const s = getComputedStyle(n); return s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > .05; });
   const modal = document.querySelector('.modal:not([hidden])');
   return {
     count: nodes.length,
     texts: nodes.map((n) => (n.textContent || '').trim()),
+    visibleCount: visibleNodes.length,
+    visibleTexts: visibleNodes.map((n) => (n.textContent || '').trim()),
+    displayedTexts: displayed.map((n) => (n.textContent || '').trim()),
     firstCheckVis: first && first.checkVisibility ? !!first.checkVisibility() : null,
     display: cs ? cs.display : null,
     modalOpen: !!modal,
@@ -231,7 +238,7 @@ def run_modal(b):
     close_modal(pg)
     pg.wait_for_timeout(200)
     after = toast_state(pg)
-    vis = _driven_visible(after) and _has_needle(after, "套餐")
+    vis = _driven_visible(after) and any("套餐" in t for t in (after.get("visibleTexts") or []))
     check(
         "x_modal_toast_visible_after_close",
         vis,
@@ -357,14 +364,21 @@ def run_cap(b):
     for _ in range(4):
         click_meal_deal(pg)
         pg.wait_for_timeout(160)
+    queued = toast_state(pg)
+    # MB77鈥欙細寮圭獥寮€鐫€鏃舵枃妗堝彧鎺掗槦锛堟湭璇绘渶澶?3 鏉★級锛涘叧闂悗鍙樉绀烘渶鏂颁竴鏉°€?
+    close_modal(pg)
+    pg.wait_for_timeout(140)
     st = toast_state(pg)
-    expect = [t2, t1, t2]
+    expect = [t2]
     check(
-        "x_cap_three",
-        st["count"] == 3 and st["texts"] == expect,
-        "was=%s count=%d texts=%s expect=%s" % (was, st["count"], st["texts"], expect),
+        "x_cap_latest_only",
+        st["count"] >= 1 and st["texts"][-1] == t2
+        and st.get("visibleCount") == 1 and st.get("visibleTexts") == expect
+        and st.get("displayedTexts") == expect,
+        "was=%s queued=%d dom_count=%d visible=%s displayed=%s texts=%s expect_only=%s"
+        % (was, queued["count"], st["count"], st.get("visibleTexts"), st.get("displayedTexts"), st["texts"], expect),
     )
-    RUNTIME["cap"] = {"was": was, "state": st, "expect": expect}
+    RUNTIME["cap"] = {"was": was, "queued": queued, "state": st, "expect": expect}
     ctx.close()
 
 

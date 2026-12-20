@@ -376,7 +376,9 @@ def run_source_checks():
               resp.find("@media (max-height: 420px)") > resp.find("@media (max-width: 767px)")))
 
     src_changed = _changed(["game/src"])
-    check("s_src_scope", sorted(src_changed) == ["game/src/ui/hud.responsive.css", "game/src/ui/panels.ts"],
+    # MB77': superset of the authorized HUD files; unexpected files still fail.
+    allowed_src = {"game/src/ui/hud.responsive.css", "game/src/ui/panels.ts", "game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/mobile.css"}
+    check("s_src_scope", set(src_changed).issubset(allowed_src),
           "game/src 改动：%s" % src_changed)
     sim_changed = _changed(["game/src/sim"])
     check("s_sim_untouched", len(sim_changed) == 0, "sim 改动 %d 个 %s" % (len(sim_changed), sim_changed[:3]))

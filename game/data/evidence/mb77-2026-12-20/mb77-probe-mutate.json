@@ -1,0 +1,7 @@
+{
+ "mutation": {
+  "kind": "toast",
+  "red": true,
+  "url": "http://localhost:4250/"
+ }
+}

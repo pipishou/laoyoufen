@@ -1,0 +1,3 @@
+FAIL a_topbar_h · 消融红样成立（红，符合预期） · slim topbar maxH=78.1 > 60
+FAIL b_stats_tucked · 消融红样成立（红，符合预期） · slim stats={'today': True, 'regs': True, 'staff': True, 'jump': True}
+FAIL c_openpill_row · 消融红样成立（红，符合预期） · slim pill rect={'x': 0, 'y': 56, 'w': 87.5, 'h': 27.5, 'r': 87.5, 'b': 83.5} otherInRow=[':常客 0 喜好 0/72']

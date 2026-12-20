@@ -345,6 +345,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <button type="button" class="audio" data-audio title="背景音乐与音效">音乐</button>
     <button type="button" class="morebtn" data-more title="本月热潮：营收与参考线、下一个成就">热潮</button>
     <button type="button" class="pill prep" data-openpill title="营业时间 06:00–14:00，开门后才开始走时间">● 开门营业</button>
+    <button type="button" class="databtn" data-hud-data aria-label="打开数据面板" aria-controls="datahud" aria-expanded="false" title="今日数据、设置、音乐与热潮">数据</button>
   </div>
 
   <div id="left" class="panel card">
@@ -432,6 +433,24 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <div class="status">
       <div>存档 <b data-save>已保存</b></div>
       <div>接续码 <b data-code>------</b></div>
+    </div>
+  </div>
+
+  <!-- 批 MB77′（解 P1344）：手机顶栏只留最常看的两行。今日客流 / 常客 / 喜好 / 员工 /
+       热卖槽，以及设置 / 音乐 / 热潮，都收进这张「数据」卡；桌面与平板不显示入口，
+       原按钮仍留在顶栏。卡片自带关闭 ×，Esc 也关，关掉把焦点还给顶栏入口。 -->
+  <div id="datahud" class="card" role="dialog" aria-labelledby="datahudtitle" hidden>
+    <div class="datahd">
+      <span class="datattl" id="datahudtitle">今日店铺数据</span>
+      <button type="button" class="dataclose" data-data-close aria-label="关闭数据面板" title="关闭">×</button>
+    </div>
+    <div class="dataacts" data-data-actions></div>
+    <div class="datarows">
+      <div class="drow"><span class="dk">今日客流</span><span class="dval"><b data-data-today>0</b><span data-data-cap>/0</span></span></div>
+      <div class="drow"><span class="dk">常客</span><span class="dval"><b data-data-regs>0</b></span></div>
+      <div class="drow"><span class="dk">喜好</span><span class="dval"><b data-data-likes>0/0</b></span></div>
+      <div class="drow"><span class="dk">员工</span><span class="dval"><b data-data-staffn>0</b></span></div>
+      <div class="drow"><span class="dk">热卖槽</span><span class="dval"><b data-data-frenzy>0%</b></span></div>
     </div>
   </div>`;
 
@@ -932,6 +951,13 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       if (ev.animationName !== "toastin") return;
       node.setAttribute("data-toast-seen", "");
     });
+    // 批 MB77′（解 P1348）：当前确实能看到飘字时只留一条 —— 后到的把旧的请下场，
+    // 旧节点立刻摘掉（不只是透明压住），计时循环下一帧会清掉它的 liveToasts 记录。
+    // 容器被弹窗藏起来时不走这段：未读最多 3 条、全部知道了与 covered 的口径原样保留。
+    if (toastWrapShown()) {
+      for (const old of liveToasts) old.node.remove();
+      while (toastWrap.firstElementChild) toastWrap.firstElementChild.remove();
+    }
     toastWrap.appendChild(node);
     while (toastWrap.children.length > 3) {
       const oldest = toastWrap.firstElementChild as HTMLElement | null;
@@ -1036,7 +1062,125 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     dishMore: q<HTMLButtonElement>("[data-dish-more]"),
     bottombar: q<HTMLElement>("#bottombar"),
     dockMore: q<HTMLButtonElement>("[data-dock-more]"),
+    dataBtn: q<HTMLButtonElement>("[data-hud-data]"),
+    dataHud: q<HTMLElement>("#datahud"),
+    dataActions: q<HTMLElement>("[data-data-actions]"),
+    dataClose: q<HTMLButtonElement>("[data-data-close]"),
+    dataToday: q("[data-data-today]"),
+    dataCap: q("[data-data-cap]"),
+    dataRegs: q("[data-data-regs]"),
+    dataLikes: q("[data-data-likes]"),
+    dataStaffn: q("[data-data-staffn]"),
+    dataFrenzy: q("[data-data-frenzy]"),
   };
+
+  /**
+   * 批 MB77′（解 P1344）：手机「数据」面板。
+   * 数据卡不是 `.modal`：它只让出顶栏下面的操作区，底栏页签仍可点；点页签先收起卡片，
+   * 再让 main 打开真正的面板，所以两套浮层不会叠在一起。面板内三枚按钮就是原来的
+   * [data-prefs] / [data-audio] / [data-more] 节点（手机搬进来、桌面搬回顶栏），旧监听全保留。
+   */
+  function closeDataHud(restoreFocus = true): void {
+    if (el.dataHud.hidden) return;
+    el.dataHud.hidden = true;
+    el.dataBtn.setAttribute("aria-expanded", "false");
+    el.dataBtn.setAttribute("aria-label", "打开数据面板");
+    // 热潮抽屉开着时只能靠这枚钮收；数据卡先收起就把抽屉一并收干净，免得留下无人管的浮层。
+    document.body.classList.remove("pd-more");
+    el.morebtn.classList.remove("on");
+    el.morebtn.setAttribute("aria-expanded", "false");
+    if (restoreFocus) el.dataBtn.focus();
+  }
+
+  const dataFocusables = (): HTMLElement[] => {
+    const nodes = el.dataHud.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    );
+    return [...nodes].filter((n) => !n.hasAttribute("disabled") && n.getClientRects().length > 0);
+  };
+
+  const openDataHud = (): void => {
+    // 若热潮抽屉正开着，先收起；数据卡打开时不让两层浮窗同时抢屏幕。
+    document.body.classList.remove("pd-more");
+    el.morebtn.classList.remove("on");
+    el.morebtn.setAttribute("aria-expanded", "false");
+    el.dataHud.hidden = false;
+    el.dataBtn.setAttribute("aria-expanded", "true");
+    el.dataBtn.setAttribute("aria-label", "关闭数据面板");
+    el.dataClose.focus();
+  };
+
+  el.dataBtn.addEventListener("click", () => {
+    if (el.dataHud.hidden) openDataHud();
+    else closeDataHud(true);
+  });
+  el.dataClose.addEventListener("click", () => closeDataHud(true));
+  el.dataHud.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      closeDataHud(true);
+      return;
+    }
+    if (ev.key !== "Tab") return;
+    const list = dataFocusables();
+    if (list.length === 0) return;
+    const first = list[0];
+    const last = list[list.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    const inside = active ? el.dataHud.contains(active) : false;
+    if (ev.shiftKey && (!inside || active === first)) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && (!inside || active === last)) {
+      ev.preventDefault();
+      first.focus();
+    }
+  });
+  // Esc 不要求焦点还留在卡里：鼠标点过背景后也应能收起；数据卡没开时完全不碰键盘。
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape" || el.dataHud.hidden || !el.dataHud.isConnected) return;
+    ev.preventDefault();
+    closeDataHud(true);
+  });
+
+  /**
+   * 手机竖屏（≤520 屏幕 px）的顶栏瘦身：设置/音乐/热潮搬进数据卡，未开门的营业按钮
+   * 搬到顶栏外独占一行。只动节点位置，不重建节点；桌面/平板把同一批按钮按原顺序放回。
+   * 用节点位置而不是镜像按钮，原 hook 永远只命中一个元素。
+   */
+  const isPhoneHud = (): boolean => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+    try {
+      return window.matchMedia("(max-width: 520px)").matches;
+    } catch {
+      return false;
+    }
+  };
+  const syncMobileChrome = (): void => {
+    const phone = isPhoneHud();
+    const actions: HTMLButtonElement[] = [el.prefsbtn, el.audio, el.morebtn];
+    if (phone) {
+      for (const btn of actions) {
+        if (btn.parentElement !== el.dataActions) el.dataActions.appendChild(btn);
+      }
+      if (el.openpill.classList.contains("prep")) {
+        if (el.openpill.parentElement !== root) root.insertBefore(el.openpill, el.dataHud);
+      } else if (el.openpill.parentElement !== el.topbar) {
+        el.topbar.insertBefore(el.openpill, el.dataBtn);
+      }
+      return;
+    }
+    if (!el.dataHud.hidden) closeDataHud(false);
+    for (const btn of actions) {
+      if (btn.parentElement === el.topbar) continue;
+      const ref = el.openpill.parentElement === el.topbar ? el.openpill : el.dataBtn;
+      el.topbar.insertBefore(btn, ref);
+    }
+    if (el.openpill.parentElement !== el.topbar) el.topbar.insertBefore(el.openpill, el.dataBtn);
+  };
+  window.addEventListener("resize", syncMobileChrome);
+  syncMobileChrome();
 
   let lastToday = -1;
   let lastCustKey = "";
@@ -1136,7 +1280,10 @@ let lastMarketKey = "";
   tabsEls.forEach((btn) => {
     btn.addEventListener("click", () => {
       const tab = btn.dataset.tab;
-      if (tab) opts.onOpenTab?.(tab);
+      if (tab) {
+        closeDataHud(false);
+        opts.onOpenTab?.(tab);
+      }
     });
   });
   const speedEls = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-speed]"));
@@ -1493,7 +1640,13 @@ let lastMarketKey = "";
   }
 
   const openPrefs = (): void => {
-    prefsReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : el.prefsbtn;
+    const fromDataHud = !el.dataHud.hidden;
+    prefsReturnFocus = fromDataHud
+      ? el.dataBtn
+      : document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : el.prefsbtn;
+    if (fromDataHud) closeDataHud(false);
     // 上次那句「已导出…」不该跟着下一次打开：玩家再进来时它已经过时了（批 MB31′）
     showSaveResult(undefined);
     prefsWrap.hidden = false;
@@ -1740,6 +1893,7 @@ const render = (s: GameState, score: RecipeScore): void => {
     // 要 Chrome ≥105 —— 老安卓上时钟会回来，把顶栏顶出 1079（溢出 55）。改成在这里
     // 打属性，CSS 只认属性，不依赖任何新选择器。
     el.topbar.toggleAttribute("data-live", phase === "open");
+    syncMobileChrome();
 
     // 顶栏「紧」档（批 FB′ 解 P631；批 MB7′ 解 P644 换了触发条件）：
     // 只有**字符数**变了才重量（时钟每秒在跳，但长度不变 ⇒ 不重量），
@@ -1916,6 +2070,12 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.regsJumpN.textContent = String(regsN);
     el.regsJumpLikes.textContent = likesTxt;
     el.staffn.textContent = String(s.staff.roster.length);
+    el.dataToday.textContent = String(s.todayCustomers);
+    el.dataCap.textContent = `/${s.capacity}`;
+    el.dataRegs.textContent = String(regsN);
+    el.dataLikes.textContent = likesTxt;
+    el.dataStaffn.textContent = String(s.staff.roster.length);
+    el.dataFrenzy.textContent = `${Math.round(s.frenzy.gauge)}%`;
     el.rev.textContent = Math.round(s.monthRevenue).toLocaleString("zh-CN");
     el.target.textContent = formatMoney(s.monthTarget);
     el.goalbar.style.width = `${Math.min(100, (s.monthRevenue / Math.max(1, s.monthTarget)) * 100)}%`;

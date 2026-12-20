@@ -4224,3 +4224,16 @@ html[data-stage="portrait"] #right .frenzy .fzacts {
 .toast[data-toast-seen] {
   animation: none;
 }
+
+/* 批 MB77′（解 P1344 / P1348）：桌面与平板不显示手机专用的「数据」入口和面板；
+   旧顶栏按钮、统计与布局一个像素都不动。飘字在新的一条进场时旧的一条已摘除，
+   :not(:last-child) 是隐藏态兜底：即使几条未读留在 DOM 里，容器露出来也只显示最后一条。 */
+#topbar .databtn {
+  display: none;
+}
+#datahud {
+  display: none;
+}
+#toasts .toast:not(:last-child) {
+  display: none;
+}

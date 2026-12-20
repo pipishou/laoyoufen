@@ -79,7 +79,8 @@ DESKTOP_EXPECT = {
 DESKTOP_HARD = ("#topbar", "#openpill", "#bottombar")
 
 ROWS = []
-SEEN_TWO_TOASTS = {"ok": False, "where": ""}
+# MB77′ 新语义：同一时刻最多一条可见 toast。这里记录“见过 toast”与观察到的最大同屏数。
+TOAST_VIEW = {"seen": False, "max": 0, "where": ""}
 PAGE_ERRORS = []
 ALL_RESULTS = {}
 
@@ -322,14 +323,26 @@ def mobile_checks(tag, m):
     check("overlap_" + tag, len(ov) == 0, "红对 %d 白名单命中 %d 例 %s" % (len(ov), m.get("allowedOverlaps", 0), ov[:3]))
     # CTA
     c = m["cta"]
-    cok = c["rect"]["w"] >= 120 and c["rect"]["h"] >= 44 and c["sw"] <= c["cw"] + 1 and c["clientRects"] == 1 and c["hitSelf"] and c["insideViewport"]
-    check("cta_openpill_" + tag, cok, "rect=%s sw/cw=%s/%s rects=%s hitSelf=%s in=%s" % (c["rect"], c["sw"], c["cw"], c["clientRects"], c["hitSelf"], c["insideViewport"]))
+    txt = c.get("text") or ""
+    if tag.endswith("_prep"):
+        # 未开门：独占主行动行（整宽、≥52 高）。
+        cbox = c["rect"]["w"] >= 300 and c["rect"]["h"] >= 52
+        mode = "prep-row"
+    else:
+        # 营业中：回收为顶栏绿胶囊（≥44×44，文案仍交代营业中/余时）。
+        cbox = c["rect"]["w"] >= 44 and c["rect"]["h"] >= 44 and ("营业中" in txt) and ("还剩" in txt)
+        mode = "live-pill"
+    cok = cbox and c["sw"] <= c["cw"] + 1 and c["clientRects"] == 1 and c["hitSelf"] and c["insideViewport"]
+    check("cta_openpill_" + tag, cok, "mode=%s rect=%s sw/cw=%s/%s rects=%s hitSelf=%s in=%s text=%r" % (mode, c["rect"], c["sw"], c["cw"], c["clientRects"], c["hitSelf"], c["insideViewport"], txt))
     # toast
     tok = len(m["toasts"]) > 0 and len(m["toastOverlaps"]) == 0 and len(m["toastOut"]) == 0
     check("toast_free_" + tag, tok, "toasts=%d overlaps=%s out=%s" % (len(m["toasts"]), m["toastOverlaps"][:3], m["toastOut"][:2]))
-    if len(m["toasts"]) >= 2 and not SEEN_TWO_TOASTS["ok"]:
-        SEEN_TWO_TOASTS["ok"] = True
-        SEEN_TWO_TOASTS["where"] = tag
+    n_toast = len(m["toasts"])
+    if n_toast >= 1:
+        TOAST_VIEW["seen"] = True
+    if n_toast > TOAST_VIEW["max"]:
+        TOAST_VIEW["max"] = n_toast
+        TOAST_VIEW["where"] = tag
     # tap floor
     check("tap_floor_" + tag, len(m["smallButtons"]) == 0, "small=%s" % m["smallButtons"][:3])
     check("no_overflow_x_" + tag, m["noOverflowX"], "doc=%s" % (m.get("docScroll"),))
@@ -565,7 +578,7 @@ def main():
         for state in ("prep", "open"):
             check_desktop_same("%dx%d" % (w, h), state, r[state])
             check("no_overflow_x_%dx%d_%s" % (w, h, state), r[state]["noOverflowX"], "doc=%s" % (r[state].get("docScroll"),))
-    check("toast_two_seen", SEEN_TWO_TOASTS["ok"], "where=%s" % SEEN_TWO_TOASTS["where"])
+    check("toast_at_most_one", TOAST_VIEW["seen"] and TOAST_VIEW["max"] <= 1, "max=%d where=%s" % (TOAST_VIEW["max"], TOAST_VIEW["where"]))
     check("h_no_pageerror", len(PAGE_ERRORS) == 0, "errors=%s" % (PAGE_ERRORS[:2],))
     # tree check from first device or failure fallback
     tree_res = ALL_RESULTS.get("360x800", {}).get("tree")
@@ -583,7 +596,8 @@ def main():
             if mg:
                 changed = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", mg + "^1", mg, "--", "game/src"], text=True, encoding="utf-8", errors="replace").splitlines()
                 changed = [x.strip() for x in changed if x.strip()]
-        allowed_src = sorted(["game/src/ui/hud.ts", "game/src/ui/mobile.css"])
+        # MB77′ 按主窗裁定把 HUD 瘦身样式落在 hud.css/mobile.css；仍是 UI 白名单内。
+        allowed_src = sorted(["game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/mobile.css"])
         check("s_only_two_src_files", sorted(changed) == allowed_src, "changed=%s" % changed)
         simdiff = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", "main", "--", "game/src/sim"], text=True, encoding="utf-8", errors="replace").strip()
         check("s_sim_untouched", simdiff == "", simdiff or "0 files")
