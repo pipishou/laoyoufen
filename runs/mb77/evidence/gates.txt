@@ -1,5 +1,5 @@
-[主窗收口 · 2026-12-21] 老友粉店 mb77′（HUD 瘦身）— fork51/52/53 四支合并后 main@3d5fe032
-build id（收口提交前工作树）: 31c18b1a64；最终干净树 build 见 docs/ACCEPTANCE.md 当期行
+[主窗收口 · 2026-12-21] 老友粉店 mb77′（HUD 瘦身）— fork51/52/53 四支合并后 main@b45ff0a4
+build id（收口提交前工作树）: b9caec7aac；最终干净树 build 见 docs/ACCEPTANCE.md 当期行
 tsc --noEmit: rc=0
 vitest: npx vitest run --no-file-parallelism（game/）→ rc=0 · 246 files / 2451 tests passed · 159.42s（日志 runs/.tmp_vit_final.log）
 build: npm run -s build ×2 → 同一 build id（内容派生 sha1(index.html + assets 名:大小)[:10]）

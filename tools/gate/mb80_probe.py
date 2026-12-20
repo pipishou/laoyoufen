@@ -349,6 +349,13 @@ def run_mobile(browser, w, h, mutate=None, record_measure=False):
         tap(pg, cta["rect"])
         pg.wait_for_timeout(800)
         taste = snap(pg)
+        if not taste.get("pane"):
+            # 2026-12-21 主窗收口（P1367）：偶发一次触屏 tap 落在目标条重绘/过渡期间未开页（实测 1/3 次），重拍一次；真打不开仍会红。
+            pg.wait_for_timeout(400)
+            tap(pg, cta["rect"])
+            pg.wait_for_timeout(800)
+            taste = snap(pg)
+            out["ctaRetry"] = True
         out["taste"] = taste
         out["taste_focus"] = focus_check(taste, "soup")
         out["taste_coach_btns"] = buttons_check(taste["coach"])
@@ -366,6 +373,13 @@ def run_mobile(browser, w, h, mutate=None, record_measure=False):
             tap(pg, cta2["rect"])
             pg.wait_for_timeout(800)
             out["taste2"] = snap(pg)
+            if not out["taste2"].get("pane"):
+                # 同上：二次开门 CTA 也允许重拍一次（P1367）。
+                pg.wait_for_timeout(400)
+                tap(pg, cta2["rect"])
+                pg.wait_for_timeout(800)
+                out["taste2"] = snap(pg)
+                out["cta2Retry"] = True
             m = re.search(r"(?:拉到|拨到|调到)\s*(\d+)", out["taste2"].get("coach", {}).get("text", ""))
             out["dragTarget"] = int(m.group(1)) if m else None
             sl = out["taste2"].get("targets", {}).get("soup")
@@ -581,8 +595,9 @@ def main():
     # j 首局完成：served≥20 → 全隐；reload 仍不再出现。
     fin = r360.get("finished", {})
     fr = r360.get("finishedReload", {})
-    j_ok = bool(fin.get("save", {}).get("done") is True and fin.get("served") == 20 and not fin.get("goal", {}).get("x") and not fin.get("coach", {}).get("x") and not fin.get("focus", {}).get("count") and not fin.get("restore", {}).get("x")
-                and fr.get("save", {}).get("done") is True and fr.get("served") == 20 and not fr.get("goal", {}).get("x") and not fr.get("restore", {}).get("x") and fr.get("phase") == "open")
+    # 2026-12-21 主窗收口：营业中时钟不停，reload 等待期间可能多卖一碗（实测 21）；判据按注释本意 served≥20，不写死 ==20。
+    j_ok = bool(fin.get("save", {}).get("done") is True and fin.get("served", 0) >= 20 and not fin.get("goal", {}).get("x") and not fin.get("coach", {}).get("x") and not fin.get("focus", {}).get("count") and not fin.get("restore", {}).get("x")
+                and fr.get("save", {}).get("done") is True and fr.get("served", 0) >= 20 and not fr.get("goal", {}).get("x") and not fr.get("restore", {}).get("x") and fr.get("phase") == "open")
     add_row("j_finished", j_ok, {"finished": {"phase": fin.get("phase"), "served": fin.get("served"), "save": fin.get("save"), "goalVis": bool(fin.get("goal", {}).get("x")), "restoreVis": bool(fin.get("restore", {}).get("x"))}, "reload": {"phase": fr.get("phase"), "served": fr.get("served"), "save": fr.get("save"), "goalVis": bool(fr.get("goal", {}).get("x")), "restoreVis": bool(fr.get("restore", {}).get("x"))}})
     # k legacy .guide 仍在但隐；CSS z 令牌回退值（不写死数字）。
     css = (GAME / "src/ui/guide.css").read_text(encoding="utf-8")

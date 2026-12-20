@@ -8,7 +8,7 @@
 
 ## H（怎么做）
 
-五门：tsc 0 · vitest 246/2451 · build×2 31c18b1a64 · copy ok · 眼门 0 真红 · AI 门 4 ok · 长跑 9/9 · 帧差 30/30 · 四种子逐位不变。
+五门：tsc 0 · vitest 246/2451 · build×2 b9caec7aac · copy ok · 眼门 0 真红 · AI 门 4 ok · 长跑 9/9 · 帧差 30/30 · 四种子逐位不变。
 
 ## C（确认）
 

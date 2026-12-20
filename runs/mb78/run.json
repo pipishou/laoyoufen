@@ -4,8 +4,8 @@
   "object": {
     "name": "老友粉店（广西老友粉模拟器）· 手机端视角重做第二轮 · mb78′ 单操作卡",
     "profile": "P1",
-    "build": "31c18b1a64",
-    "scope": "main@3d5fe032（MB77′–MB80′ 四支合并后）"
+    "build": "b9caec7aac",
+    "scope": "main@b45ff0a4（MB77′–MB80′ 四支合并后）"
   },
   "started_at": "2026-12-21T02:10:00+08:00",
   "fact_sources": [
@@ -375,7 +375,7 @@
         "C2"
       ],
       "expected": "全过",
-      "actual": "tsc 0 · vitest 246 文件 2451 例全过 · build×2 31c18b1a64 · copy ok · sim diff 0 · 四种子 69889/81324/85613/83044 逐位同基线",
+      "actual": "tsc 0 · vitest 246 文件 2451 例全过 · build×2 b9caec7aac · copy ok · sim diff 0 · 四种子 69889/81324/85613/83044 逐位同基线",
       "status": "pass",
       "severity": "S1",
       "attribution": "unknown",
