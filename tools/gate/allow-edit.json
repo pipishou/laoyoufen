@@ -52,6 +52,16 @@
       "why": "HUD 瘦身：≤520px 手机布局；本批授权的 UI 文件"
     },
     {
+      "path": "game/src/ui/guide.ts",
+      "batch": "MB80′",
+      "why": "首局引导 3.0：还差几分/一次只亮一个/三出口；本批授权的 UI 文件"
+    },
+    {
+      "path": "game/src/ui/guide.css",
+      "batch": "MB80′",
+      "why": "首局引导 3.0：目标条达标态/教练/唯一高亮框；本批授权的 UI 文件"
+    },
+    {
       "path": "game/src/sim/events.ts",
       "batch": "MB30′",
       "why": "同上（W1 量尺 / W2 老档 同批并作）"

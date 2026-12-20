@@ -377,7 +377,8 @@ def run_source_checks():
 
     src_changed = _changed(["game/src"])
     # MB77': superset of the authorized HUD files; unexpected files still fail.
-    allowed_src = {"game/src/ui/hud.responsive.css", "game/src/ui/panels.ts", "game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/mobile.css"}
+    # MB80′ 引导 3.0 只在引导两文件内；仍拒绝 sim / 其他业务源被顺手改。
+    allowed_src = {"game/src/ui/hud.responsive.css", "game/src/ui/panels.ts", "game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/mobile.css", "game/src/ui/guide.ts", "game/src/ui/guide.css"}
     check("s_src_scope", set(src_changed).issubset(allowed_src),
           "game/src 改动：%s" % src_changed)
     sim_changed = _changed(["game/src/sim"])

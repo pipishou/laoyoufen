@@ -1,0 +1,25 @@
+MB80′ 消融红样 · focus
+{
+  "mutate": "focus",
+  "red": true,
+  "focus": {
+    "rect": {
+      "x": 2.5,
+      "y": 750.25390625,
+      "w": 49.1015625,
+      "h": 43.994140625,
+      "l": 2.5,
+      "t": 750.25390625,
+      "r": 51.6015625,
+      "b": 794.248046875
+    },
+    "count": 1,
+    "total": 1,
+    "pointerEvents": "auto",
+    "ancestorsToHudNone": true,
+    "parentId": "hud",
+    "hitIsFocus": true,
+    "hitText": "DIV"
+  },
+  "focus_ok_after_mutation": false
+}

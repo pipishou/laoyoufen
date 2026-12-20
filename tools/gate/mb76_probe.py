@@ -78,6 +78,7 @@ SNAP = r"""() => {
     vw: innerWidth, vh: innerHeight, sw: document.documentElement.scrollWidth,
     goal: goal ? {
       on: !goal.hidden, rect: V(goal), text: gText ? gText.innerText : '',
+      state: goal.dataset.guideState || '', gap: goal.dataset.guideGap || '',
       scrollOk: gText ? (gText.scrollWidth <= gText.clientWidth + 1) : false,
       cta: gCta ? {on: !gCta.hidden, rect: V(gCta), text: gCta.innerText} : null,
       hide: gHide ? {rect: V(gHide)} : null,
@@ -219,10 +220,14 @@ def page_overflow(pg):
 
 
 def taste_checks(tag, s):
-    """taste 步的通用三条（a/b/c 的前半段）。"""
+    """MB80′ 首屏三条（a/b/c 的前半段）：数字差距 / 目标条不压控件 / CTA 够大且命中。
+
+    原 2.0 钉的是「68 / 70」旧写法；3.0 改为两行短句「把味道从 68 调到 70+ · 还差 2 分」，
+    并带 data-guide-state=need / data-guide-gap=2。判别力不变：初始 68 分场景必须可见可读、不压。
+    """
     gt = (s.get("goal") or {}).get("text", "")
     g = s.get("goal") or {}
-    ok_a = bool(g.get("on")) and "70" in gt and bool(re.search(r"68\s*/\s*70", gt)) and in_view(g.get("rect"), s["vw"], s["vh"]) and bool(g.get("scrollOk"))
+    ok_a = bool(g.get("on")) and ("70" in gt) and ("68" in gt) and ("还差 2" in gt) and g.get("state") == "need" and g.get("gap") == "2" and in_view(g.get("rect"), s["vw"], s["vh"]) and bool(g.get("scrollOk"))
     bad = [o["s"] for o in s.get("obstacles", []) if ov(g.get("rect"), o["rect"])]
     ok_b = bool(g.get("on")) and not bad
     cta = (g.get("cta") or {})
@@ -288,7 +293,9 @@ def run_flow(b, w=360, h=800):
         ok_e = bool(c2.get("on")) and "达标" in t2 and bool(m) and int(m.group(1)) >= 70 and bool((c2.get("next") or {}).get("on"))
         check("e_drag_to_70", ok_e, "text=%s" % t2[:60])
 
-        # f 点 coach 下一步 → 面板关、回到 HUD topping 步、两枚 chip 带 .guide-target、提示含 浇头 且不压
+        # f 点 coach「回主界面」→ 面板关、回 HUD 达标绿态；3.0 只亮 [data-openpill] 一个，且不压它。
+        #    旧 2.0 钉「两枚 chip 都高亮 + 回 HUD 后仍要求先点浇头」；MB80′ 改为达标后直接指开门，
+        #    两枚浇头保留成可选进度，不再阻断。这里迁移为「唯一高亮=开门营业、教练指明开门、不越步」。
         nxt = (c2.get("next") or {}).get("rect")
         if nxt:
             tap(pg, nxt, True)
@@ -296,26 +303,25 @@ def run_flow(b, w=360, h=800):
         s3 = snap(pg)
         c3 = s3.get("coach") or {}
         g3 = s3.get("goal") or {}
-        top_targets = [t for t in s3.get("targets", []) if t["sel"].startswith("top.") and t.get("rect")]
-        chips_rects = [o["rect"] for o in s3.get("obstacles", []) if o["s"] == "[data-top]" and o["rect"] in [t["rect"] for t in top_targets]] or [t["rect"] for t in top_targets]
-        no_ov3 = bool(c3.get("rect")) and not any(ov(c3.get("rect"), cr) for cr in chips_rects)
-        ok_f = (s3.get("pane") is None) and ("浇头" in g3.get("text", "")) and ("0 / 2" in g3.get("text", "")) and len(top_targets) == 2 \
-            and bool(c3.get("on")) and (("浇头" in c3.get("text", "")) or ("点这两枚" in c3.get("text", ""))) and no_ov3
-        check("f_back_to_hud", ok_f, "goal=%s targets=%s coach=%s" % (g3.get("text", "")[:30], [t["sel"] for t in top_targets], c3.get("text", "")[:30]))
-
-        # g 真点两枚浇头 → 2/2 → open 步、openpill 高亮、文案含 开门、不压 openpill
-        for t in top_targets:
-            tap(pg, t["rect"], True)
-            pg.wait_for_timeout(450)
-        pg.wait_for_timeout(500)
-        s4 = snap(pg)
-        c4 = s4.get("coach") or {}
-        g4 = s4.get("goal") or {}
-        pill = next((o["rect"] for o in s4.get("obstacles", []) if o["s"] == "[data-openpill]"), None)
+        active_targets = [t for t in s3.get("targets", []) if t.get("rect")]
+        pill = next((o["rect"] for o in s3.get("obstacles", []) if o["s"] == "[data-openpill]"), None)
         pill_hl = pg.evaluate("() => !!document.querySelector('[data-openpill].guide-target')")
-        no_ov4 = bool(c4.get("rect")) and pill is not None and not ov(c4.get("rect"), pill)
-        ok_g = ("开门" in g4.get("text", "")) and pill_hl and ("开门" in c4.get("text", "")) and no_ov4
-        check("g_topping_tap", ok_g, "goal=%s hl=%s coach=%s" % (g4.get("text", "")[:30], pill_hl, c4.get("text", "")[:30]))
+        focus_n = pg.evaluate("() => [...document.querySelectorAll('[data-guide-focus]')].filter(e => e.getBoundingClientRect().width > 0).length")
+        no_ov3 = bool(c3.get("rect")) and pill is not None and not ov(c3.get("rect"), pill)
+        ok_f = (s3.get("pane") is None) and g3.get("state") == "ok" and ("达标" in g3.get("text", "")) and ("开门" in g3.get("text", "")) \
+            and bool(c3.get("on")) and ("达标" in c3.get("text", "")) and ("开门" in c3.get("text", "")) \
+            and len(active_targets) == 1 and pill_hl and focus_n == 1 and no_ov3
+        check("f_back_to_hud", ok_f, "goal=%s targets=%s coach=%s focus=%s" % (g3.get("text", "")[:30], [t["sel"] for t in active_targets], c3.get("text", "")[:30], focus_n))
+
+        # g「下一步」只关面板/指路，不把 open / first20 提前记成 passed；目标达标绿，开门营业是唯一高亮。
+        #    旧 g 是「真点两枚浇头→2/2」；MB80′ 把两枚浇头降为可选小步，这里迁移为「回 HUD 后仍停在开门前，不越步」。
+        try:
+            safe = json.loads(s3.get("guideSave") or "{}")
+        except Exception:
+            safe = {}
+        passed_now = safe.get("passed") or []
+        ok_g = pill_hl and ("open" not in passed_now) and ("first20" not in passed_now) and g3.get("state") == "ok" and ("开门" in g3.get("text", ""))
+        check("g_topping_tap", ok_g, "goal=%s hl=%s passed=%s" % (g3.get("text", "")[:30], pill_hl, passed_now))
 
         # h 点 [data-openpill] → 营业；目标条含 20 与 0 / 20；无 CTA 覆盖；不遮 [data-tab]/#tray
         if pill:

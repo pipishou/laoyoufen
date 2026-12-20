@@ -1,0 +1,60 @@
+MB80′ 消融红样 · gap
+{
+  "mutate": "gap",
+  "red": true,
+  "a_gap": [
+    false,
+    {
+      "initial": {
+        "sub": "还差 2 分",
+        "state": "need",
+        "gap": "2",
+        "text": "把味道从 68 调到 70+ 还差 2 分"
+      },
+      "gap1": {
+        "v": 43,
+        "state": "need",
+        "gap": "1",
+        "title": "把味道从 69 调到 70+",
+        "sub": "还差 2 分",
+        "bg": "rgb(255, 248, 230)",
+        "goal_text": "把味道从 69 调到 70+ 还差 2 分",
+        "attrs_only": true
+      },
+      "ok": {
+        "v": 47,
+        "state": "need",
+        "gap": "0",
+        "title": "达标 · 回主界面开门",
+        "sub": "还差 2 分",
+        "bg": "rgb(255, 248, 230)",
+        "goal_text": "达标 · 回主界面开门 还差 2 分"
+      },
+      "restored": {
+        "sub": "还差 2 分",
+        "state": "need"
+      }
+    }
+  ],
+  "found": {
+    "gap1": {
+      "v": 43,
+      "state": "need",
+      "gap": "1",
+      "title": "把味道从 69 调到 70+",
+      "sub": "还差 2 分",
+      "bg": "rgb(255, 248, 230)",
+      "goal_text": "把味道从 69 调到 70+ 还差 2 分",
+      "attrs_only": true
+    },
+    "ok": {
+      "v": 47,
+      "state": "need",
+      "gap": "0",
+      "title": "达标 · 回主界面开门",
+      "sub": "还差 2 分",
+      "bg": "rgb(255, 248, 230)",
+      "goal_text": "达标 · 回主界面开门 还差 2 分"
+    }
+  }
+}

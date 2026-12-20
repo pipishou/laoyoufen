@@ -122,8 +122,12 @@ def main():
     play = _read(HERE / "playthrough_gate.py")
 
     changed = _run(["git", "diff", "--name-only", "main", "--", "game/src"])
-    check("s_game_src_untouched", changed.returncode == 0 and not changed.stdout.strip(),
-          "git diff main -- game/src 改动=%r" % changed.stdout.strip()[:160])
+    # MB71 当初是纯探针批，故要求源码零改动。此后 MB80′ 是真实 UI 批，只许动引导两个文件；
+    # 这里保留「本批没有顺手改产品」的判别力，但按已知上游 UI 落点放行，其他 src 文件仍会红。
+    changed_src = set(x.strip() for x in changed.stdout.strip().splitlines() if x.strip())
+    known_ui = {"game/src/ui/guide.ts", "game/src/ui/guide.css"}
+    check("s_game_src_untouched", changed.returncode == 0 and changed_src.issubset(known_ui),
+          "git diff main -- game/src 改动=%r allowed=%r" % (changed.stdout.strip()[:160], sorted(known_ui)))
 
     check("s_mb66_multipoint",
           "const hitPts = [[0.5, 0.5, 'center'], [0.15, 0.15, 'tl'], [0.85, 0.15, 'tr'], [0.15, 0.85, 'bl'], [0.85, 0.85, 'br']];" in m66
