@@ -1,0 +1,72 @@
+{
+ "pass": 13,
+ "total": 13,
+ "url": "http://localhost:4250/",
+ "rows": [
+  {
+   "name": "a_topbar_h",
+   "ok": true,
+   "detail": "prep/open=['360x800:56/56', '375x667:56/56', '390x844:56/56'] bad=[]"
+  },
+  {
+   "name": "b_stats_tucked",
+   "ok": true,
+   "detail": "mobile prep/open stats flags all false; bad=[]"
+  },
+  {
+   "name": "c_openpill_row",
+   "ok": true,
+   "detail": "360x800:360x52 inTop=False row=[]; 375x667:375x52 inTop=False row=[]; 390x844:390x52 inTop=False row=[]"
+  },
+  {
+   "name": "d_openpill_pill",
+   "ok": true,
+   "detail": "360x800:88.3x44 at224,5.4 top=56 text=● 营业中\\n还剩 118 分; 375x667:88.7x44 at238.4,5.5 top=56 text=● 营业中\\n还剩 118 分; 390x844:89.2x44 at252.8,5.5 top=56 text=● 营业中\\n还剩 118 分"
+  },
+  {
+   "name": "e_data_sheet",
+   "ok": true,
+   "detail": "five rows/source+state binding/buttons/closeX/Esc/tab all; 360x800 vals=0//200/0/72/0%/0 state={'today': '0', 'cap': '/200', 'likes': '0', 'staff': '0', 'frenzy': '0%'} active=BUTTON:×; 375x667 vals=0//200/0/72/0%/0 state={'today': '0', 'cap': '/200', 'likes': '0', 'staff': '0', 'frenzy': '0%'} active=BUTTON:×; 390x844 vals=0//200/0/72/0%/0 state={'today': '0', 'cap': '/200', 'likes': '0', 'staff': '0', 'frenzy': '0%'} active=BUTTON:×"
+  },
+  {
+   "name": "f_toast_one",
+   "ok": true,
+   "detail": "toast_mobile:visible=[1, 1, 1, 1] dom=[2, 1, 1, 1] texts=['套餐开了：饮料少收 ¥1，客人觉得划', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划', '套餐关了']; toast_desktop:visible=[1, 1, 1, 1] dom=[2, 1, 1, 1] texts=['套餐开了：饮料少收 ¥1，客人觉得划', '套餐关了', '套餐开了：饮料少收 ¥1，客人觉得划', '套餐关了']"
+  },
+  {
+   "name": "g_counts",
+   "ok": true,
+   "detail": "before 360x800=63/20 → after 360x800 textEls=46 textNodes=48 clicks=18; 375x667 textEls=46 textNodes=48 clicks=18; 390x844 textEls=46 textNodes=48 clicks=18; bound textEls<=48 clicks<=18 bad=[]"
+  },
+  {
+   "name": "h_no_overlap",
+   "ok": true,
+   "detail": "360x800/prep ov=0 allow=9 noX=True; 360x800/open ov=0 allow=10 noX=True; 375x667/prep ov=0 allow=9 noX=True; 375x667/open ov=0 allow=10 noX=True; 390x844/prep ov=0 allow=9 noX=True; 390x844/open ov=0 allow=10 noX=True"
+  },
+  {
+   "name": "i_desktop_same",
+   "ok": true,
+   "detail": "1440x900:max_rect_diff=0.00 bad=[]; 768x1024:max_rect_diff=0.00 bad=[]"
+  },
+  {
+   "name": "j_focus_aria",
+   "ok": true,
+   "detail": "data btn aria-label/controls/expanded + dialog role/labelledby + visible names + focus inside + close returns to data btn; bad=[]"
+  },
+  {
+   "name": "z_tree_assert",
+   "ok": true,
+   "detail": "期望来源 git · 期望 batch/mb77-hud-slim · 实到 batch/mb77-hud-slim/c20ab4c9 · 本树 HEAD c20ab4c9"
+  },
+  {
+   "name": "s_sim_untouched",
+   "ok": true,
+   "detail": "sim changed=[]"
+  },
+  {
+   "name": "h_no_pageerror",
+   "ok": true,
+   "detail": "page errors=[]"
+  }
+ ]
+}

@@ -1,0 +1,8861 @@
+{
+ "360x800": {
+  "tag": "360x800",
+  "errors": [],
+  "tree": [
+   true,
+   "期望来源 git · 期望 batch/mb77-hud-slim · 实到 batch/mb77-hud-slim/c20ab4c9 · 本树 HEAD c20ab4c9"
+  ],
+  "prep": {
+   "vp": [
+    360,
+    800
+   ],
+   "scale": 0.625,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 56,
+     "r": 360,
+     "b": 56
+    },
+    "sh": 88,
+    "ch": 88,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 0,
+     "y": 56,
+     "w": 360,
+     "h": 52,
+     "r": 360,
+     "b": 108
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": false,
+    "otherInRow": [],
+    "text": "● 开门营业"
+   },
+   "db": {
+    "rect": {
+     "x": 313.5,
+     "y": 5.4,
+     "w": 44,
+     "h": 44,
+     "r": 357.5,
+     "b": 49.4
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n第\n1\n年 "
+   },
+   "counts": {
+    "textEls": 46,
+    "textNodes": 48,
+    "clicks": 18,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日 06:00=日",
+     ":1=1",
+     ":06:00=06:00",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":等客 · 一碗约 6.0 分钟=等客 · 一碗约 6.0 分钟",
+     ":开门后顾客会排到这里=开门后顾客会排到这里",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     ":● 开门营业=● 开门营业",
+     ":引导完成，接下来看你自己=引导完成，接下来看你自己"
+    ],
+    "clickNames": [
+     ":数据",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":● 开门营业"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 9,
+   "clickables": 18,
+   "noOverflowX": true,
+   "docW": 360,
+   "innerW": 360,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0,
+      360,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      743.3,
+      360,
+      56.7
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      286.4,
+      32.7,
+      25.9,
+      16.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      213.9,
+      34.5,
+      70,
+      14.7
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.3,
+      32.1,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.8,
+      4.8,
+      78.8,
+      17.8
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      172.8,
+      6.3,
+      139.5,
+      14.7
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": null,
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "dataPrep": {
+   "vp": [
+    360,
+    800
+   ],
+   "scale": 0.625,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 56,
+     "r": 360,
+     "b": 56
+    },
+    "sh": 88,
+    "ch": 88,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 0,
+     "y": 56,
+     "w": 360,
+     "h": 52,
+     "r": 360,
+     "b": 108
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": false,
+    "otherInRow": [],
+    "text": "● 开门营业"
+   },
+   "db": {
+    "rect": {
+     "x": 313.5,
+     "y": 5.4,
+     "w": 44,
+     "h": 44,
+     "r": 357.5,
+     "b": 49.4
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "关闭数据面板",
+    "expanded": "true",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": false,
+    "visible": true,
+    "rect": {
+     "x": 5,
+     "y": 152,
+     "w": 350,
+     "h": 583.3,
+     "r": 355,
+     "b": 735.3
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流 0/200",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 250.6,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 279.2
+      }
+     },
+     {
+      "text": "常客 0",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 279.2,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 307.7
+      }
+     },
+     {
+      "text": "喜好 0/72",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 307.7,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 336.3
+      }
+     },
+     {
+      "text": "员工 0",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 336.3,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 364.9
+      }
+     },
+     {
+      "text": "热卖槽 0%",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 364.9,
+       "w": 335,
+       "h": 27.9,
+       "r": 347.5,
+       "b": 392.8
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 309.8,
+       "y": 153.2,
+       "w": 44,
+       "h": 44,
+       "r": 353.8,
+       "b": 197.2
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 10,
+       "y": 201,
+       "w": 110.8,
+       "h": 44,
+       "r": 120.8,
+       "b": 245
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 124.6,
+       "y": 201,
+       "w": 110.8,
+       "h": 44,
+       "r": 235.4,
+       "b": 245
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 239.2,
+       "y": 201,
+       "w": 110.8,
+       "h": 44,
+       "r": 350,
+       "b": 245
+      },
+      "vis": true,
+      "hit": true
+     }
+    ],
+    "activeIn": true,
+    "active": "BUTTON:×"
+   },
+   "counts": {
+    "textEls": 62,
+    "textNodes": 64,
+    "clicks": 22,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日 06:00=日",
+     ":1=1",
+     ":06:00=06:00",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":等客 · 一碗约 6.0 分钟=等客 · 一碗约 6.0 分钟",
+     ":开门后顾客会排到这里=开门后顾客会排到这里",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     ":● 开门营业=● 开门营业",
+     "#datahudtitle:今日店铺数据=今日店铺数据",
+     ":×=×",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":热潮=热潮",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":热卖槽=热卖槽",
+     ":0%=0%",
+     ":引导完成，接下来看你自己=引导完成，接下来看你自己"
+    ],
+    "clickNames": [
+     ":数据",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":● 开门营业",
+     ":×",
+     ":设置",
+     ":音乐",
+     ":热潮"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 9,
+   "clickables": 22,
+   "noOverflowX": true,
+   "docW": 360,
+   "innerW": 360,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0,
+      360,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      743.3,
+      360,
+      56.7
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      286.4,
+      32.7,
+      25.9,
+      16.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      213.9,
+      34.5,
+      70,
+      14.7
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.3,
+      32.1,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.8,
+      4.8,
+      78.8,
+      17.8
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      172.8,
+      6.3,
+      139.5,
+      14.7
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": null,
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "escPrep": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "数据",
+   "activeIsData": true,
+   "activeIn": false,
+   "openPanels": 0
+  },
+  "open": {
+   "vp": [
+    360,
+    800
+   ],
+   "scale": 0.625,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 56,
+     "r": 360,
+     "b": 56
+    },
+    "sh": 88,
+    "ch": 88,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 224,
+     "y": 5.4,
+     "w": 88.3,
+     "h": 44,
+     "r": 312.3,
+     "b": 49.4
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":数据"
+    ],
+    "text": "● 营业中\\n还剩 118 分"
+   },
+   "db": {
+    "rect": {
+     "x": 313.5,
+     "y": 5.4,
+     "w": 44,
+     "h": 44,
+     "r": 357.5,
+     "b": 49.4
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n现金\n¥15"
+   },
+   "counts": {
+    "textEls": 45,
+    "textNodes": 45,
+    "clicks": 18,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":● 营业中 还剩 118 分=● 营业中\n还剩 118 分",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":双锅并行·还要1分钟·一碗约1.0分钟=双锅并行·还要1分钟·一碗约1.0分钟",
+     ":吃=吃",
+     ":街坊阿叔=街坊阿叔",
+     ":¥11=¥11",
+     ":天天来，认准这口酸=天天来，认准这口酸",
+     ":街坊=街坊",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":热卖 0%=热卖 0%",
+     ":还差 25=还差 25",
+     ":端碗·没客=端碗·没客",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     ":开门了，客人陆续进店=开门了，客人陆续进店"
+    ],
+    "clickNames": [
+     ":数据",
+     ":招呼 ¥30",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 10,
+   "clickables": 18,
+   "noOverflowX": true,
+   "docW": 360,
+   "innerW": 360,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0,
+      360,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      743.3,
+      360,
+      56.7
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.3,
+      32.1,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.8,
+      4.8,
+      78.8,
+      17.8
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      224,
+      5.4,
+      88.3,
+      44
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "dataOpen": {
+   "vp": [
+    360,
+    800
+   ],
+   "scale": 0.625,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 56,
+     "r": 360,
+     "b": 56
+    },
+    "sh": 88,
+    "ch": 88,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 224,
+     "y": 5.4,
+     "w": 88.3,
+     "h": 44,
+     "r": 312.3,
+     "b": 49.4
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":数据"
+    ],
+    "text": "● 营业中\\n还剩 118 分"
+   },
+   "db": {
+    "rect": {
+     "x": 313.5,
+     "y": 5.4,
+     "w": 44,
+     "h": 44,
+     "r": 357.5,
+     "b": 49.4
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "关闭数据面板",
+    "expanded": "true",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": false,
+    "visible": true,
+    "rect": {
+     "x": 5,
+     "y": 152,
+     "w": 350,
+     "h": 583.3,
+     "r": 355,
+     "b": 735.3
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流 0/200",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 250.6,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 279.2
+      }
+     },
+     {
+      "text": "常客 0",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 279.2,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 307.7
+      }
+     },
+     {
+      "text": "喜好 0/72",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 307.7,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 336.3
+      }
+     },
+     {
+      "text": "员工 0",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 336.3,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 364.9
+      }
+     },
+     {
+      "text": "热卖槽 0%",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 364.9,
+       "w": 335,
+       "h": 27.9,
+       "r": 347.5,
+       "b": 392.8
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 309.8,
+       "y": 153.2,
+       "w": 44,
+       "h": 44,
+       "r": 353.8,
+       "b": 197.2
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 10,
+       "y": 201,
+       "w": 110.8,
+       "h": 44,
+       "r": 120.8,
+       "b": 245
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 124.6,
+       "y": 201,
+       "w": 110.8,
+       "h": 44,
+       "r": 235.4,
+       "b": 245
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 239.2,
+       "y": 201,
+       "w": 110.8,
+       "h": 44,
+       "r": 350,
+       "b": 245
+      },
+      "vis": true,
+      "hit": true
+     }
+    ],
+    "activeIn": true,
+    "active": "BUTTON:×"
+   },
+   "counts": {
+    "textEls": 61,
+    "textNodes": 61,
+    "clicks": 22,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":● 营业中 还剩 118 分=● 营业中\n还剩 118 分",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":双锅并行·还要1分钟·一碗约1.0分钟=双锅并行·还要1分钟·一碗约1.0分钟",
+     ":吃=吃",
+     ":街坊阿叔=街坊阿叔",
+     ":¥11=¥11",
+     ":天天来，认准这口酸=天天来，认准这口酸",
+     ":街坊=街坊",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":热卖 0%=热卖 0%",
+     ":还差 25=还差 25",
+     ":端碗·没客=端碗·没客",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     "#datahudtitle:今日店铺数据=今日店铺数据",
+     ":×=×",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":热潮=热潮",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":热卖槽=热卖槽",
+     ":0%=0%",
+     ":开门了，客人陆续进店=开门了，客人陆续进店"
+    ],
+    "clickNames": [
+     ":数据",
+     ":招呼 ¥30",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":×",
+     ":设置",
+     ":音乐",
+     ":热潮"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 10,
+   "clickables": 22,
+   "noOverflowX": true,
+   "docW": 360,
+   "innerW": 360,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0,
+      360,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      743.3,
+      360,
+      56.7
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.3,
+      32.1,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.8,
+      4.8,
+      78.8,
+      17.8
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      224,
+      5.4,
+      88.3,
+      44
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "dataAfter": {
+   "vp": [
+    360,
+    800
+   ],
+   "scale": 0.625,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 56,
+     "r": 360,
+     "b": 56
+    },
+    "sh": 88,
+    "ch": 88,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 231,
+     "y": 5.4,
+     "w": 81.3,
+     "h": 44,
+     "r": 312.3,
+     "b": 49.4
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":数据"
+    ],
+    "text": "● 营业中\\n还剩 76 分"
+   },
+   "db": {
+    "rect": {
+     "x": 313.5,
+     "y": 5.4,
+     "w": 44,
+     "h": 44,
+     "r": 357.5,
+     "b": 49.4
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "关闭数据面板",
+    "expanded": "true",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": false,
+    "visible": true,
+    "rect": {
+     "x": 5,
+     "y": 152,
+     "w": 350,
+     "h": 583.3,
+     "r": 355,
+     "b": 735.3
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流 15/200",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 250.6,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 279.2
+      }
+     },
+     {
+      "text": "常客 0",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 279.2,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 307.7
+      }
+     },
+     {
+      "text": "喜好 0/72",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 307.7,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 336.3
+      }
+     },
+     {
+      "text": "员工 0",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 336.3,
+       "w": 335,
+       "h": 28.6,
+       "r": 347.5,
+       "b": 364.9
+      }
+     },
+     {
+      "text": "热卖槽 7%",
+      "vis": true,
+      "rect": {
+       "x": 12.5,
+       "y": 364.9,
+       "w": 335,
+       "h": 27.9,
+       "r": 347.5,
+       "b": 392.8
+      }
+     }
+    ],
+    "vals": {
+     "today": "15",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "7%"
+    },
+    "src": {
+     "today": "15",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "15",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "7%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 309.8,
+       "y": 153.2,
+       "w": 44,
+       "h": 44,
+       "r": 353.8,
+       "b": 197.2
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 10,
+       "y": 201,
+       "w": 110.8,
+       "h": 44,
+       "r": 120.8,
+       "b": 245
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 124.6,
+       "y": 201,
+       "w": 110.8,
+       "h": 44,
+       "r": 235.4,
+       "b": 245
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 239.2,
+       "y": 201,
+       "w": 110.8,
+       "h": 44,
+       "r": 350,
+       "b": 245
+      },
+      "vis": true,
+      "hit": true
+     }
+    ],
+    "activeIn": true,
+    "active": "BUTTON:×"
+   },
+   "counts": {
+    "textEls": 65,
+    "textNodes": 65,
+    "clicks": 23,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":现金=现金",
+     ":¥15,064=¥15,064",
+     ":● 营业中 还剩 76 分=● 营业中\n还剩 76 分",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":双锅并行·还要1分钟·一碗约1.0分钟=双锅并行·还要1分钟·一碗约1.0分钟",
+     ":吃=吃",
+     ":阿婆=阿婆",
+     ":¥13=¥13",
+     ":要少辣，汤要鲜=要少辣，汤要鲜",
+     ":识食=识食",
+     ":吃=吃",
+     ":外地出差=外地出差",
+     ":¥15=¥15",
+     ":问有没有不辣的=问有没有不辣的",
+     ":排队=排队",
+     ":3/12=3/12",
+     ":满意=满意",
+     ":66=66",
+     ":热卖 7%=热卖 7%",
+     ":还差 18=还差 18",
+     ":端碗=端碗",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     "#datahudtitle:今日店铺数据=今日店铺数据",
+     ":×=×",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":热潮=热潮",
+     ":今日客流=今日客流",
+     ":15=15",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":热卖槽=热卖槽",
+     ":7%=7%",
+     ":早班环卫看价牌走了（最便宜 ¥9 超预算 ¥=早班环卫看价牌走了（最便宜 ¥9 超预算"
+    ],
+    "clickNames": [
+     ":数据",
+     ":端碗",
+     ":招呼 ¥30",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":×",
+     ":设置",
+     ":音乐",
+     ":热潮"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 11,
+   "clickables": 23,
+   "noOverflowX": true,
+   "docW": 360,
+   "innerW": 360,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0,
+      360,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      743.3,
+      360,
+      56.7
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.3,
+      32.1,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.8,
+      4.8,
+      78.8,
+      17.8
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      231,
+      5.4,
+      81.3,
+      44
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "closedX": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "数据",
+   "activeIsData": true,
+   "activeIn": false,
+   "openPanels": 0
+  },
+  "reopen": {
+   "hidden": false,
+   "expanded": "true",
+   "label": "关闭数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "×",
+   "activeIsData": false,
+   "activeIn": true,
+   "openPanels": 0
+  },
+  "closedEsc": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "数据",
+   "activeIsData": true,
+   "activeIn": false,
+   "openPanels": 0
+  },
+  "afterTab": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "配方",
+   "activeIsData": false,
+   "activeIn": false,
+   "openPanels": 1
+  }
+ },
+ "375x667": {
+  "tag": "375x667",
+  "errors": [],
+  "prep": {
+   "vp": [
+    375,
+    667
+   ],
+   "scale": 0.651,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0.2,
+     "w": 375,
+     "h": 56,
+     "r": 375,
+     "b": 56.2
+    },
+    "sh": 84,
+    "ch": 84,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 0,
+     "y": 56.2,
+     "w": 375,
+     "h": 52,
+     "r": 375,
+     "b": 108.2
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": false,
+    "otherInRow": [],
+    "text": "● 开门营业"
+   },
+   "db": {
+    "rect": {
+     "x": 328.4,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 372.4,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n第\n1\n年 "
+   },
+   "counts": {
+    "textEls": 46,
+    "textNodes": 48,
+    "clicks": 18,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日 06:00=日",
+     ":1=1",
+     ":06:00=06:00",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":等客 · 一碗约 6.0 分钟=等客 · 一碗约 6.0 分钟",
+     ":开门后顾客会排到这里=开门后顾客会排到这里",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     ":● 开门营业=● 开门营业",
+     ":引导完成，接下来看你自己=引导完成，接下来看你自己"
+    ],
+    "clickNames": [
+     ":数据",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":● 开门营业"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 9,
+   "clickables": 18,
+   "noOverflowX": true,
+   "docW": 375,
+   "innerW": 375,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0.2,
+      375,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      616,
+      375,
+      50.8
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      301.2,
+      32.8,
+      25.9,
+      16.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      228.6,
+      34.8,
+      70,
+      14.7
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.5,
+      32.2,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.9,
+      4.9,
+      79.1,
+      17.9
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      187.4,
+      6.5,
+      139.6,
+      14.7
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": null,
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "dataPrep": {
+   "vp": [
+    375,
+    667
+   ],
+   "scale": 0.651,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0.2,
+     "w": 375,
+     "h": 56,
+     "r": 375,
+     "b": 56.2
+    },
+    "sh": 84,
+    "ch": 84,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 0,
+     "y": 56.2,
+     "w": 375,
+     "h": 52,
+     "r": 375,
+     "b": 108.2
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": false,
+    "otherInRow": [],
+    "text": "● 开门营业"
+   },
+   "db": {
+    "rect": {
+     "x": 328.4,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 372.4,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "关闭数据面板",
+    "expanded": "true",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": false,
+    "visible": true,
+    "rect": {
+     "x": 5.2,
+     "y": 152.2,
+     "w": 364.6,
+     "h": 455.9,
+     "r": 369.8,
+     "b": 608
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流 0/200",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 251.2,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 280.2
+      }
+     },
+     {
+      "text": "常客 0",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 280.2,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 309.1
+      }
+     },
+     {
+      "text": "喜好 0/72",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 309.1,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 338.1
+      }
+     },
+     {
+      "text": "员工 0",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 338.1,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 367.1
+      }
+     },
+     {
+      "text": "热卖槽 0%",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 367.1,
+       "w": 348.9,
+       "h": 28.3,
+       "r": 362,
+       "b": 395.4
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 324.5,
+       "y": 153.5,
+       "w": 44,
+       "h": 44,
+       "r": 368.5,
+       "b": 197.5
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 10.4,
+       "y": 201.4,
+       "w": 115.4,
+       "h": 44,
+       "r": 125.9,
+       "b": 245.4
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 129.8,
+       "y": 201.4,
+       "w": 115.5,
+       "h": 44,
+       "r": 245.2,
+       "b": 245.4
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 249.1,
+       "y": 201.4,
+       "w": 115.4,
+       "h": 44,
+       "r": 364.6,
+       "b": 245.4
+      },
+      "vis": true,
+      "hit": true
+     }
+    ],
+    "activeIn": true,
+    "active": "BUTTON:×"
+   },
+   "counts": {
+    "textEls": 62,
+    "textNodes": 64,
+    "clicks": 22,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日 06:00=日",
+     ":1=1",
+     ":06:00=06:00",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":等客 · 一碗约 6.0 分钟=等客 · 一碗约 6.0 分钟",
+     ":开门后顾客会排到这里=开门后顾客会排到这里",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     ":● 开门营业=● 开门营业",
+     "#datahudtitle:今日店铺数据=今日店铺数据",
+     ":×=×",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":热潮=热潮",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":热卖槽=热卖槽",
+     ":0%=0%",
+     ":引导完成，接下来看你自己=引导完成，接下来看你自己"
+    ],
+    "clickNames": [
+     ":数据",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":● 开门营业",
+     ":×",
+     ":设置",
+     ":音乐",
+     ":热潮"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 9,
+   "clickables": 22,
+   "noOverflowX": true,
+   "docW": 375,
+   "innerW": 375,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0.2,
+      375,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      616,
+      375,
+      50.8
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      301.2,
+      32.8,
+      25.9,
+      16.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      228.6,
+      34.8,
+      70,
+      14.7
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.5,
+      32.2,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.9,
+      4.9,
+      79.1,
+      17.9
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      187.4,
+      6.5,
+      139.6,
+      14.7
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": null,
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "escPrep": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "数据",
+   "activeIsData": true,
+   "activeIn": false,
+   "openPanels": 0
+  },
+  "open": {
+   "vp": [
+    375,
+    667
+   ],
+   "scale": 0.651,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0.2,
+     "w": 375,
+     "h": 56,
+     "r": 375,
+     "b": 56.2
+    },
+    "sh": 84,
+    "ch": 84,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 238.4,
+     "y": 5.5,
+     "w": 88.7,
+     "h": 44,
+     "r": 327.1,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":数据"
+    ],
+    "text": "● 营业中\\n还剩 118 分"
+   },
+   "db": {
+    "rect": {
+     "x": 328.4,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 372.4,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n现金\n¥15"
+   },
+   "counts": {
+    "textEls": 45,
+    "textNodes": 45,
+    "clicks": 18,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":● 营业中 还剩 118 分=● 营业中\n还剩 118 分",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":双锅并行·还要1分钟·一碗约1.0分钟=双锅并行·还要1分钟·一碗约1.0分钟",
+     ":吃=吃",
+     ":街坊阿叔=街坊阿叔",
+     ":¥11=¥11",
+     ":天天来，认准这口酸=天天来，认准这口酸",
+     ":街坊=街坊",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":热卖 0%=热卖 0%",
+     ":还差 25=还差 25",
+     ":端碗·没客=端碗·没客",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     ":开门了，客人陆续进店=开门了，客人陆续进店"
+    ],
+    "clickNames": [
+     ":数据",
+     ":招呼 ¥30",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 10,
+   "clickables": 18,
+   "noOverflowX": true,
+   "docW": 375,
+   "innerW": 375,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0.2,
+      375,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      616,
+      375,
+      50.8
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.5,
+      32.2,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.9,
+      4.9,
+      79.1,
+      17.9
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      238.4,
+      5.5,
+      88.7,
+      44
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "dataOpen": {
+   "vp": [
+    375,
+    667
+   ],
+   "scale": 0.651,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0.2,
+     "w": 375,
+     "h": 56,
+     "r": 375,
+     "b": 56.2
+    },
+    "sh": 84,
+    "ch": 84,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 238.4,
+     "y": 5.5,
+     "w": 88.7,
+     "h": 44,
+     "r": 327.1,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":数据"
+    ],
+    "text": "● 营业中\\n还剩 118 分"
+   },
+   "db": {
+    "rect": {
+     "x": 328.4,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 372.4,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "关闭数据面板",
+    "expanded": "true",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": false,
+    "visible": true,
+    "rect": {
+     "x": 5.2,
+     "y": 152.2,
+     "w": 364.6,
+     "h": 455.9,
+     "r": 369.8,
+     "b": 608
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流 0/200",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 251.2,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 280.2
+      }
+     },
+     {
+      "text": "常客 0",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 280.2,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 309.1
+      }
+     },
+     {
+      "text": "喜好 0/72",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 309.1,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 338.1
+      }
+     },
+     {
+      "text": "员工 0",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 338.1,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 367.1
+      }
+     },
+     {
+      "text": "热卖槽 0%",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 367.1,
+       "w": 348.9,
+       "h": 28.3,
+       "r": 362,
+       "b": 395.4
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 324.5,
+       "y": 153.5,
+       "w": 44,
+       "h": 44,
+       "r": 368.5,
+       "b": 197.5
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 10.4,
+       "y": 201.4,
+       "w": 115.4,
+       "h": 44,
+       "r": 125.9,
+       "b": 245.4
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 129.8,
+       "y": 201.4,
+       "w": 115.5,
+       "h": 44,
+       "r": 245.2,
+       "b": 245.4
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 249.1,
+       "y": 201.4,
+       "w": 115.4,
+       "h": 44,
+       "r": 364.6,
+       "b": 245.4
+      },
+      "vis": true,
+      "hit": true
+     }
+    ],
+    "activeIn": true,
+    "active": "BUTTON:×"
+   },
+   "counts": {
+    "textEls": 61,
+    "textNodes": 61,
+    "clicks": 22,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":● 营业中 还剩 118 分=● 营业中\n还剩 118 分",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":双锅并行·还要1分钟·一碗约1.0分钟=双锅并行·还要1分钟·一碗约1.0分钟",
+     ":吃=吃",
+     ":街坊阿叔=街坊阿叔",
+     ":¥11=¥11",
+     ":天天来，认准这口酸=天天来，认准这口酸",
+     ":街坊=街坊",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":热卖 0%=热卖 0%",
+     ":还差 25=还差 25",
+     ":端碗·没客=端碗·没客",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     "#datahudtitle:今日店铺数据=今日店铺数据",
+     ":×=×",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":热潮=热潮",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":热卖槽=热卖槽",
+     ":0%=0%",
+     ":开门了，客人陆续进店=开门了，客人陆续进店"
+    ],
+    "clickNames": [
+     ":数据",
+     ":招呼 ¥30",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":×",
+     ":设置",
+     ":音乐",
+     ":热潮"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 10,
+   "clickables": 22,
+   "noOverflowX": true,
+   "docW": 375,
+   "innerW": 375,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0.2,
+      375,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      616,
+      375,
+      50.8
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.5,
+      32.2,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.9,
+      4.9,
+      79.1,
+      17.9
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      238.4,
+      5.5,
+      88.7,
+      44
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "dataAfter": {
+   "vp": [
+    375,
+    667
+   ],
+   "scale": 0.651,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 0.2,
+     "w": 375,
+     "h": 56,
+     "r": 375,
+     "b": 56.2
+    },
+    "sh": 84,
+    "ch": 84,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 245.4,
+     "y": 5.5,
+     "w": 81.7,
+     "h": 44,
+     "r": 327.1,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":数据"
+    ],
+    "text": "● 营业中\\n还剩 76 分"
+   },
+   "db": {
+    "rect": {
+     "x": 328.4,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 372.4,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "关闭数据面板",
+    "expanded": "true",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": false,
+    "visible": true,
+    "rect": {
+     "x": 5.2,
+     "y": 152.2,
+     "w": 364.6,
+     "h": 455.9,
+     "r": 369.8,
+     "b": 608
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流 15/200",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 251.2,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 280.2
+      }
+     },
+     {
+      "text": "常客 0",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 280.2,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 309.1
+      }
+     },
+     {
+      "text": "喜好 0/72",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 309.1,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 338.1
+      }
+     },
+     {
+      "text": "员工 0",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 338.1,
+       "w": 348.9,
+       "h": 29,
+       "r": 362,
+       "b": 367.1
+      }
+     },
+     {
+      "text": "热卖槽 7%",
+      "vis": true,
+      "rect": {
+       "x": 13,
+       "y": 367.1,
+       "w": 348.9,
+       "h": 28.3,
+       "r": 362,
+       "b": 395.4
+      }
+     }
+    ],
+    "vals": {
+     "today": "15",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "7%"
+    },
+    "src": {
+     "today": "15",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "15",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "7%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 324.5,
+       "y": 153.5,
+       "w": 44,
+       "h": 44,
+       "r": 368.5,
+       "b": 197.5
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 10.4,
+       "y": 201.4,
+       "w": 115.4,
+       "h": 44,
+       "r": 125.9,
+       "b": 245.4
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 129.8,
+       "y": 201.4,
+       "w": 115.5,
+       "h": 44,
+       "r": 245.2,
+       "b": 245.4
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 249.1,
+       "y": 201.4,
+       "w": 115.4,
+       "h": 44,
+       "r": 364.6,
+       "b": 245.4
+      },
+      "vis": true,
+      "hit": true
+     }
+    ],
+    "activeIn": true,
+    "active": "BUTTON:×"
+   },
+   "counts": {
+    "textEls": 65,
+    "textNodes": 65,
+    "clicks": 23,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":现金=现金",
+     ":¥15,064=¥15,064",
+     ":● 营业中 还剩 76 分=● 营业中\n还剩 76 分",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":双锅并行·还要1分钟·一碗约1.0分钟=双锅并行·还要1分钟·一碗约1.0分钟",
+     ":吃=吃",
+     ":阿婆=阿婆",
+     ":¥13=¥13",
+     ":要少辣，汤要鲜=要少辣，汤要鲜",
+     ":识食=识食",
+     ":吃=吃",
+     ":外地出差=外地出差",
+     ":¥15=¥15",
+     ":问有没有不辣的=问有没有不辣的",
+     ":排队=排队",
+     ":3/12=3/12",
+     ":满意=满意",
+     ":66=66",
+     ":热卖 7%=热卖 7%",
+     ":还差 18=还差 18",
+     ":端碗=端碗",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     "#datahudtitle:今日店铺数据=今日店铺数据",
+     ":×=×",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":热潮=热潮",
+     ":今日客流=今日客流",
+     ":15=15",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":热卖槽=热卖槽",
+     ":7%=7%",
+     ":早班环卫看价牌走了（最便宜 ¥9 超预算 ¥=早班环卫看价牌走了（最便宜 ¥9 超预算"
+    ],
+    "clickNames": [
+     ":数据",
+     ":端碗",
+     ":招呼 ¥30",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":×",
+     ":设置",
+     ":音乐",
+     ":热潮"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 11,
+   "clickables": 23,
+   "noOverflowX": true,
+   "docW": 375,
+   "innerW": 375,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      0.2,
+      375,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      616,
+      375,
+      50.8
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.5,
+      32.2,
+      67.7,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      3.9,
+      4.9,
+      79.1,
+      17.9
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      245.4,
+      5.5,
+      81.7,
+      44
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "closedX": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "数据",
+   "activeIsData": true,
+   "activeIn": false,
+   "openPanels": 0
+  },
+  "reopen": {
+   "hidden": false,
+   "expanded": "true",
+   "label": "关闭数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "×",
+   "activeIsData": false,
+   "activeIn": true,
+   "openPanels": 0
+  },
+  "closedEsc": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "数据",
+   "activeIsData": true,
+   "activeIn": false,
+   "openPanels": 0
+  },
+  "afterTab": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "配方",
+   "activeIsData": false,
+   "activeIn": false,
+   "openPanels": 1
+  }
+ },
+ "390x844": {
+  "tag": "390x844",
+  "errors": [],
+  "prep": {
+   "vp": [
+    390,
+    844
+   ],
+   "scale": 0.6771,
+   "topbar": {
+    "rect": {
+     "x": -0.0,
+     "y": 0.2,
+     "w": 390,
+     "h": 56,
+     "r": 390,
+     "b": 56.2
+    },
+    "sh": 81,
+    "ch": 81,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": -0.0,
+     "y": 56.2,
+     "w": 390,
+     "h": 52,
+     "r": 390,
+     "b": 108.2
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": false,
+    "otherInRow": [],
+    "text": "● 开门营业"
+   },
+   "db": {
+    "rect": {
+     "x": 343.3,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 387.3,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n第\n1\n年 "
+   },
+   "counts": {
+    "textEls": 46,
+    "textNodes": 48,
+    "clicks": 18,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日 06:00=日",
+     ":1=1",
+     ":06:00=06:00",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":等客 · 一碗约 6.0 分钟=等客 · 一碗约 6.0 分钟",
+     ":开门后顾客会排到这里=开门后顾客会排到这里",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     ":● 开门营业=● 开门营业",
+     ":引导完成，接下来看你自己=引导完成，接下来看你自己"
+    ],
+    "clickNames": [
+     ":数据",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":● 开门营业"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 9,
+   "clickables": 18,
+   "noOverflowX": true,
+   "docW": 390,
+   "innerW": 390,
+   "desk": {
+    "#topbar": {
+     "r": [
+      -0.0,
+      0.2,
+      390,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      -0.0,
+      783.5,
+      390,
+      60.3
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      316,
+      32.8,
+      26,
+      16.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      243.3,
+      34.1,
+      70,
+      14.7
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.8,
+      32.1,
+      67.8,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      4.1,
+      4.8,
+      79.5,
+      18.1
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      202,
+      6.5,
+      139.9,
+      14.7
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": null,
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "dataPrep": {
+   "vp": [
+    390,
+    844
+   ],
+   "scale": 0.6771,
+   "topbar": {
+    "rect": {
+     "x": -0.0,
+     "y": 0.2,
+     "w": 390,
+     "h": 56,
+     "r": 390,
+     "b": 56.2
+    },
+    "sh": 81,
+    "ch": 81,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": -0.0,
+     "y": 56.2,
+     "w": 390,
+     "h": 52,
+     "r": 390,
+     "b": 108.2
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": false,
+    "otherInRow": [],
+    "text": "● 开门营业"
+   },
+   "db": {
+    "rect": {
+     "x": 343.3,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 387.3,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "关闭数据面板",
+    "expanded": "true",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": false,
+    "visible": true,
+    "rect": {
+     "x": 5.4,
+     "y": 152.2,
+     "w": 379.2,
+     "h": 623.3,
+     "r": 384.6,
+     "b": 775.5
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流 0/200",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 251.7,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 281
+      }
+     },
+     {
+      "text": "常客 0",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 281,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 310.4
+      }
+     },
+     {
+      "text": "喜好 0/72",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 310.4,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 339.7
+      }
+     },
+     {
+      "text": "员工 0",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 339.7,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 369
+      }
+     },
+     {
+      "text": "热卖槽 0%",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 369,
+       "w": 362.9,
+       "h": 28.7,
+       "r": 376.5,
+       "b": 397.7
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 339.2,
+       "y": 153.5,
+       "w": 44,
+       "h": 44,
+       "r": 383.2,
+       "b": 197.5
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 10.8,
+       "y": 201.6,
+       "w": 120.1,
+       "h": 44,
+       "r": 130.9,
+       "b": 245.6
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 135,
+       "y": 201.6,
+       "w": 120.1,
+       "h": 44,
+       "r": 255,
+       "b": 245.6
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 259.1,
+       "y": 201.6,
+       "w": 120.1,
+       "h": 44,
+       "r": 379.2,
+       "b": 245.6
+      },
+      "vis": true,
+      "hit": true
+     }
+    ],
+    "activeIn": true,
+    "active": "BUTTON:×"
+   },
+   "counts": {
+    "textEls": 62,
+    "textNodes": 64,
+    "clicks": 22,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日 06:00=日",
+     ":1=1",
+     ":06:00=06:00",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":等客 · 一碗约 6.0 分钟=等客 · 一碗约 6.0 分钟",
+     ":开门后顾客会排到这里=开门后顾客会排到这里",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     ":● 开门营业=● 开门营业",
+     "#datahudtitle:今日店铺数据=今日店铺数据",
+     ":×=×",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":热潮=热潮",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":热卖槽=热卖槽",
+     ":0%=0%",
+     ":引导完成，接下来看你自己=引导完成，接下来看你自己"
+    ],
+    "clickNames": [
+     ":数据",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":● 开门营业",
+     ":×",
+     ":设置",
+     ":音乐",
+     ":热潮"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 9,
+   "clickables": 22,
+   "noOverflowX": true,
+   "docW": 390,
+   "innerW": 390,
+   "desk": {
+    "#topbar": {
+     "r": [
+      -0.0,
+      0.2,
+      390,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      -0.0,
+      783.5,
+      390,
+      60.3
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      316,
+      32.8,
+      26,
+      16.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      243.3,
+      34.1,
+      70,
+      14.7
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.8,
+      32.1,
+      67.8,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      4.1,
+      4.8,
+      79.5,
+      18.1
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      202,
+      6.5,
+      139.9,
+      14.7
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": null,
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "escPrep": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "数据",
+   "activeIsData": true,
+   "activeIn": false,
+   "openPanels": 0
+  },
+  "open": {
+   "vp": [
+    390,
+    844
+   ],
+   "scale": 0.6771,
+   "topbar": {
+    "rect": {
+     "x": -0.0,
+     "y": 0.2,
+     "w": 390,
+     "h": 56,
+     "r": 390,
+     "b": 56.2
+    },
+    "sh": 81,
+    "ch": 81,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 252.8,
+     "y": 5.5,
+     "w": 89.2,
+     "h": 44,
+     "r": 342,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":数据"
+    ],
+    "text": "● 营业中\\n还剩 118 分"
+   },
+   "db": {
+    "rect": {
+     "x": 343.3,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 387.3,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n现金\n¥15"
+   },
+   "counts": {
+    "textEls": 45,
+    "textNodes": 45,
+    "clicks": 18,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":● 营业中 还剩 118 分=● 营业中\n还剩 118 分",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":双锅并行·还要1分钟·一碗约1.0分钟=双锅并行·还要1分钟·一碗约1.0分钟",
+     ":吃=吃",
+     ":街坊阿叔=街坊阿叔",
+     ":¥11=¥11",
+     ":天天来，认准这口酸=天天来，认准这口酸",
+     ":街坊=街坊",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":热卖 0%=热卖 0%",
+     ":还差 25=还差 25",
+     ":端碗·没客=端碗·没客",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     ":开门了，客人陆续进店=开门了，客人陆续进店"
+    ],
+    "clickNames": [
+     ":数据",
+     ":招呼 ¥30",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 10,
+   "clickables": 18,
+   "noOverflowX": true,
+   "docW": 390,
+   "innerW": 390,
+   "desk": {
+    "#topbar": {
+     "r": [
+      -0.0,
+      0.2,
+      390,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      -0.0,
+      783.5,
+      390,
+      60.3
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.8,
+      32.1,
+      67.8,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      4.1,
+      4.8,
+      79.5,
+      18.1
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      252.8,
+      5.5,
+      89.2,
+      44
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "dataOpen": {
+   "vp": [
+    390,
+    844
+   ],
+   "scale": 0.6771,
+   "topbar": {
+    "rect": {
+     "x": -0.0,
+     "y": 0.2,
+     "w": 390,
+     "h": 56,
+     "r": 390,
+     "b": 56.2
+    },
+    "sh": 81,
+    "ch": 81,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 252.8,
+     "y": 5.5,
+     "w": 89.2,
+     "h": 44,
+     "r": 342,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":数据"
+    ],
+    "text": "● 营业中\\n还剩 118 分"
+   },
+   "db": {
+    "rect": {
+     "x": 343.3,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 387.3,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "关闭数据面板",
+    "expanded": "true",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": false,
+    "visible": true,
+    "rect": {
+     "x": 5.4,
+     "y": 152.2,
+     "w": 379.2,
+     "h": 623.3,
+     "r": 384.6,
+     "b": 775.5
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流 0/200",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 251.7,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 281
+      }
+     },
+     {
+      "text": "常客 0",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 281,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 310.4
+      }
+     },
+     {
+      "text": "喜好 0/72",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 310.4,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 339.7
+      }
+     },
+     {
+      "text": "员工 0",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 339.7,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 369
+      }
+     },
+     {
+      "text": "热卖槽 0%",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 369,
+       "w": 362.9,
+       "h": 28.7,
+       "r": 376.5,
+       "b": 397.7
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 339.2,
+       "y": 153.5,
+       "w": 44,
+       "h": 44,
+       "r": 383.2,
+       "b": 197.5
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 10.8,
+       "y": 201.6,
+       "w": 120.1,
+       "h": 44,
+       "r": 130.9,
+       "b": 245.6
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 135,
+       "y": 201.6,
+       "w": 120.1,
+       "h": 44,
+       "r": 255,
+       "b": 245.6
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 259.1,
+       "y": 201.6,
+       "w": 120.1,
+       "h": 44,
+       "r": 379.2,
+       "b": 245.6
+      },
+      "vis": true,
+      "hit": true
+     }
+    ],
+    "activeIn": true,
+    "active": "BUTTON:×"
+   },
+   "counts": {
+    "textEls": 61,
+    "textNodes": 61,
+    "clicks": 22,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":● 营业中 还剩 118 分=● 营业中\n还剩 118 分",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":双锅并行·还要1分钟·一碗约1.0分钟=双锅并行·还要1分钟·一碗约1.0分钟",
+     ":吃=吃",
+     ":街坊阿叔=街坊阿叔",
+     ":¥11=¥11",
+     ":天天来，认准这口酸=天天来，认准这口酸",
+     ":街坊=街坊",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":热卖 0%=热卖 0%",
+     ":还差 25=还差 25",
+     ":端碗·没客=端碗·没客",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     "#datahudtitle:今日店铺数据=今日店铺数据",
+     ":×=×",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":热潮=热潮",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":热卖槽=热卖槽",
+     ":0%=0%",
+     ":开门了，客人陆续进店=开门了，客人陆续进店"
+    ],
+    "clickNames": [
+     ":数据",
+     ":招呼 ¥30",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":×",
+     ":设置",
+     ":音乐",
+     ":热潮"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 10,
+   "clickables": 22,
+   "noOverflowX": true,
+   "docW": 390,
+   "innerW": 390,
+   "desk": {
+    "#topbar": {
+     "r": [
+      -0.0,
+      0.2,
+      390,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      -0.0,
+      783.5,
+      390,
+      60.3
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.8,
+      32.1,
+      67.8,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      4.1,
+      4.8,
+      79.5,
+      18.1
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      252.8,
+      5.5,
+      89.2,
+      44
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "dataAfter": {
+   "vp": [
+    390,
+    844
+   ],
+   "scale": 0.6771,
+   "topbar": {
+    "rect": {
+     "x": -0.0,
+     "y": 0.2,
+     "w": 390,
+     "h": 56,
+     "r": 390,
+     "b": 56.2
+    },
+    "sh": 81,
+    "ch": 81,
+    "maxH": 56
+   },
+   "stats": {
+    "today": false,
+    "regs": false,
+    "staff": false,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 259.8,
+     "y": 5.5,
+     "w": 82.2,
+     "h": 44,
+     "r": 342,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":数据"
+    ],
+    "text": "● 营业中\\n还剩 76 分"
+   },
+   "db": {
+    "rect": {
+     "x": 343.3,
+     "y": 5.5,
+     "w": 44,
+     "h": 44,
+     "r": 387.3,
+     "b": 49.5
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "关闭数据面板",
+    "expanded": "true",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": false,
+    "visible": true,
+    "rect": {
+     "x": 5.4,
+     "y": 152.2,
+     "w": 379.2,
+     "h": 623.3,
+     "r": 384.6,
+     "b": 775.5
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流 15/200",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 251.7,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 281
+      }
+     },
+     {
+      "text": "常客 0",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 281,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 310.4
+      }
+     },
+     {
+      "text": "喜好 0/72",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 310.4,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 339.7
+      }
+     },
+     {
+      "text": "员工 0",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 339.7,
+       "w": 362.9,
+       "h": 29.3,
+       "r": 376.5,
+       "b": 369
+      }
+     },
+     {
+      "text": "热卖槽 7%",
+      "vis": true,
+      "rect": {
+       "x": 13.5,
+       "y": 369,
+       "w": 362.9,
+       "h": 28.7,
+       "r": 376.5,
+       "b": 397.7
+      }
+     }
+    ],
+    "vals": {
+     "today": "15",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "7%"
+    },
+    "src": {
+     "today": "15",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "15",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "7%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 339.2,
+       "y": 153.5,
+       "w": 44,
+       "h": 44,
+       "r": 383.2,
+       "b": 197.5
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "prefs",
+      "text": "设置",
+      "aria": "",
+      "rect": {
+       "x": 10.8,
+       "y": 201.6,
+       "w": 120.1,
+       "h": 44,
+       "r": 130.9,
+       "b": 245.6
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "audio",
+      "text": "音乐",
+      "aria": "",
+      "rect": {
+       "x": 135,
+       "y": 201.6,
+       "w": 120.1,
+       "h": 44,
+       "r": 255,
+       "b": 245.6
+      },
+      "vis": true,
+      "hit": true
+     },
+     {
+      "tag": "more",
+      "text": "热潮",
+      "aria": "",
+      "rect": {
+       "x": 259.1,
+       "y": 201.6,
+       "w": 120.1,
+       "h": 44,
+       "r": 379.2,
+       "b": 245.6
+      },
+      "vis": true,
+      "hit": true
+     }
+    ],
+    "activeIn": true,
+    "active": "BUTTON:×"
+   },
+   "counts": {
+    "textEls": 65,
+    "textNodes": 65,
+    "clicks": 23,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":现金=现金",
+     ":¥15,064=¥15,064",
+     ":● 营业中 还剩 76 分=● 营业中\n还剩 76 分",
+     ":数据=数据",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":双锅并行·还要1分钟·一碗约1.0分钟=双锅并行·还要1分钟·一碗约1.0分钟",
+     ":吃=吃",
+     ":阿婆=阿婆",
+     ":¥13=¥13",
+     ":要少辣，汤要鲜=要少辣，汤要鲜",
+     ":识食=识食",
+     ":吃=吃",
+     ":外地出差=外地出差",
+     ":¥15=¥15",
+     ":问有没有不辣的=问有没有不辣的",
+     ":排队=排队",
+     ":3/12=3/12",
+     ":满意=满意",
+     ":66=66",
+     ":热卖 7%=热卖 7%",
+     ":还差 18=还差 18",
+     ":端碗=端碗",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤59 粉79 魅30 店66=汤59 粉79 魅30 店66",
+     ":售价9 成本4.8 毛利4.2=售价9 成本4.8 毛利4.2",
+     ":详情=详情",
+     ":浇头 · 点一下加进这碗=浇头 · 点一下加进这碗",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":更多=更多",
+     "#datahudtitle:今日店铺数据=今日店铺数据",
+     ":×=×",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":热潮=热潮",
+     ":今日客流=今日客流",
+     ":15=15",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":热卖槽=热卖槽",
+     ":7%=7%",
+     ":早班环卫看价牌走了（最便宜 ¥9 超预算 ¥=早班环卫看价牌走了（最便宜 ¥9 超预算"
+    ],
+    "clickNames": [
+     ":数据",
+     ":端碗",
+     ":招呼 ¥30",
+     ":详情",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":更多",
+     ":×",
+     ":设置",
+     ":音乐",
+     ":热潮"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 11,
+   "clickables": 23,
+   "noOverflowX": true,
+   "docW": 390,
+   "innerW": 390,
+   "desk": {
+    "#topbar": {
+     "r": [
+      -0.0,
+      0.2,
+      390,
+      56
+     ],
+     "display": "grid"
+    },
+    "#bottombar": {
+     "r": [
+      -0.0,
+      783.5,
+      390,
+      60.3
+     ],
+     "display": "grid"
+    },
+    "#topbar [data-more]": null,
+    "#topbar [data-today]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      34.8,
+      32.1,
+      67.8,
+      18
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      4.1,
+      4.8,
+      79.5,
+      18.1
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      259.8,
+      5.5,
+      82.2,
+      44
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-prefs]": null,
+    "#topbar [data-audio]": null,
+    "#topbar [data-staffn]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "inline"
+    }
+   }
+  },
+  "closedX": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "数据",
+   "activeIsData": true,
+   "activeIn": false,
+   "openPanels": 0
+  },
+  "reopen": {
+   "hidden": false,
+   "expanded": "true",
+   "label": "关闭数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "×",
+   "activeIsData": false,
+   "activeIn": true,
+   "openPanels": 0
+  },
+  "closedEsc": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "数据",
+   "activeIsData": true,
+   "activeIn": false,
+   "openPanels": 0
+  },
+  "afterTab": {
+   "hidden": true,
+   "expanded": "false",
+   "label": "打开数据面板",
+   "activeTag": "BUTTON",
+   "activeText": "配方",
+   "activeIsData": false,
+   "activeIn": false,
+   "openPanels": 1
+  }
+ },
+ "1440x900": {
+  "tag": "1440x900",
+  "prep": {
+   "vp": [
+    1440,
+    900
+   ],
+   "scale": 1.1719,
+   "topbar": {
+    "rect": {
+     "x": 120,
+     "y": -0.0,
+     "w": 1200,
+     "h": 60.9,
+     "r": 1320,
+     "b": 60.9
+    },
+    "sh": 49,
+    "ch": 49,
+    "maxH": 60.9
+   },
+   "stats": {
+    "today": true,
+    "regs": true,
+    "staff": true,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 1212.3,
+     "y": -0.0,
+     "w": 96,
+     "h": 57.4,
+     "r": 1308.3,
+     "b": 57.4
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":设置",
+     ":音乐"
+    ],
+    "text": "● 开门营业"
+   },
+   "db": {
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "visible": false,
+    "hit": false,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n第 1 年 "
+   },
+   "counts": {
+    "textEls": 113,
+    "textNodes": 117,
+    "clicks": 34,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日06:00=日",
+     ":1=1",
+     ":06:00=06:00",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":● 开门营业=● 开门营业",
+     ":本 月 热 潮=本 月 热 潮",
+     ":酸笋=酸笋",
+     ":42%=42%",
+     ":豆豉=豆豉",
+     ":43%=43%",
+     ":猪杂=猪杂",
+     ":43%=43%",
+     ":老友汤=老友汤",
+     ":33%=33%",
+     ":本 月 营 收 · 参 考 线（不 判 定 =本 月 营 收 · 参 考 线（不 判 ",
+     ":¥0 / ¥21,000=¥ /",
+     ":0=0",
+     ":¥21,000=¥21,000",
+     ":下 一 目 标 · 段 0/11=下 一 目 标 · 段 /11",
+     ":0=0",
+     ":口碑 4.0=口碑 4.0",
+     ":3 / 4=3 / 4",
+     ":口碑 4.8=口碑 4.8",
+     ":3 / 5=3 / 5",
+     ":老 友 粉 · 现 炒 现 煮=现 炒 现 煮",
+     ":老 友 粉 ·=老 友 粉 ·",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":等客落座 · 一碗约 6.0 分钟=等客落座 · 一碗约 6.0 分钟",
+     ":候 餐 顾 客=候 餐 顾 客",
+     ":开门后顾客会排到这里=开门后顾客会排到这里",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":座位 4 · 2.0 分/碗=座位 4 · 2.0 分/碗",
+     ":灶位上限 200 碗=灶位上限 200 碗",
+     ":客流 130/日=客流 130/日",
+     ":人情 0=人情 0",
+     ":比赛 5 个月后=比赛 5 个月后",
+     ":热卖槽 0%（有人排队且满意才涨）=热卖槽 0%（有人排队且满意才涨）",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤 59 · 粉 79 · 魅 30 · 门=汤 59 · 粉 79 · 魅 30 ·",
+     ":售价 ¥9 · 成本 ¥4.8 · 毛利 ¥=售价 ¥9 · 成本 ¥4.8 · 毛利",
+     ":味=味",
+     ":第五档=第五档",
+     ":镬=镬",
+     ":第七档=第七档",
+     ":饱=饱",
+     ":第四档=第四档",
+     ":相=相",
+     ":第三档=第三档",
+     ":浇头 · 点一下加进这碗 0/21=浇头 · 点一下加进这碗",
+     ":0/21=0/21",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-top=top.pigchitterling]:猪粉肠=猪粉肠",
+     "[data-top=top.pigflower]:猪花肠=猪花肠",
+     "[data-top=top.pigstomach]:猪肚=猪肚",
+     "[data-top=top.pigliver]:猪肝=猪肝",
+     "[data-top=top.pork]:猪肉片=猪肉片",
+     "[data-top=top.lean]:瘦肉片=瘦肉片",
+     "[data-top=top.mince]:碎肉=碎肉",
+     "[data-top=top.beef]:牛肉片=牛肉片",
+     "[data-top=top.brisket]:牛腩=牛腩",
+     "[data-top=top.friedegg]:煎蛋=煎蛋",
+     "[data-top=top.egg]:生鸡蛋=生鸡蛋",
+     "[data-top=top.quail]:鹌鹑蛋=鹌鹑蛋",
+     "[data-top=top.youtiao]:油条=油条",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":时间=时间",
+     ":×1=×1",
+     ":×4=×4",
+     ":×8=×8",
+     ":×16=×16",
+     ":存档 已保存=存档",
+     ":已保存=已保存",
+     ":接续码 LLR37U=接续码",
+     ":LLR37U=LLR37U",
+     ":引导完成，接下来看你自己=引导完成，接下来看你自己"
+    ],
+    "clickNames": [
+     ":设置",
+     ":音乐",
+     ":● 开门营业",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-top=top.pigchitterling]:猪粉肠",
+     "[data-top=top.pigflower]:猪花肠",
+     "[data-top=top.pigstomach]:猪肚",
+     "[data-top=top.pigliver]:猪肝",
+     "[data-top=top.pork]:猪肉片",
+     "[data-top=top.lean]:瘦肉片",
+     "[data-top=top.mince]:碎肉",
+     "[data-top=top.beef]:牛肉片",
+     "[data-top=top.brisket]:牛腩",
+     "[data-top=top.friedegg]:煎蛋",
+     "[data-top=top.egg]:生鸡蛋",
+     "[data-top=top.quail]:鹌鹑蛋",
+     "[data-top=top.youtiao]:油条",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":×1",
+     ":×4",
+     ":×8",
+     ":×16"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 21,
+   "clickables": 34,
+   "noOverflowX": true,
+   "docW": 1440,
+   "innerW": 1440,
+   "desk": {
+    "#topbar": {
+     "r": [
+      120,
+      -0.0,
+      1200,
+      60.9
+     ],
+     "display": "flex"
+    },
+    "#bottombar": {
+     "r": [
+      120,
+      782.8,
+      1200,
+      117.2
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-more]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-today]": {
+     "r": [
+      775.9,
+      18.7,
+      11.1,
+      19.9
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      792.9,
+      19.3,
+      35.2,
+      18.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      680.5,
+      18.7,
+      33.4,
+      19.9
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      586.7,
+      18.7,
+      87.9,
+      19.9
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      474.8,
+      18.7,
+      77.9,
+      19.9
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      909,
+      7.6,
+      106.1,
+      42.2
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      131.7,
+      8.2,
+      127.7,
+      41
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      271.2,
+      3.9,
+      169.7,
+      49.7
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      1212.3,
+      -0.0,
+      96,
+      57.4
+     ],
+     "display": "block"
+    },
+    "#topbar [data-prefs]": {
+     "r": [
+      1087,
+      -0.0,
+      50.9,
+      57.4
+     ],
+     "display": "block"
+    },
+    "#topbar [data-audio]": {
+     "r": [
+      1149.7,
+      -0.0,
+      50.9,
+      57.4
+     ],
+     "display": "block"
+    },
+    "#topbar [data-staffn]": {
+     "r": [
+      1052.5,
+      18.7,
+      11.1,
+      19.9
+     ],
+     "display": "block"
+    }
+   }
+  },
+  "open": {
+   "vp": [
+    1440,
+    900
+   ],
+   "scale": 1.1719,
+   "topbar": {
+    "rect": {
+     "x": 120,
+     "y": -0.0,
+     "w": 1200,
+     "h": 60.9,
+     "r": 1320,
+     "b": 60.9
+    },
+    "sh": 66,
+    "ch": 49,
+    "maxH": 77.3
+   },
+   "stats": {
+    "today": true,
+    "regs": true,
+    "staff": true,
+    "jump": false
+   },
+   "pill": {
+    "rect": {
+     "x": 1192.6,
+     "y": -19.9,
+     "w": 115.7,
+     "h": 97.3,
+     "r": 1308.3,
+     "b": 77.3
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":设置",
+     ":音乐"
+    ],
+    "text": "● 营业中 · 06:08（还剩 118 分）"
+   },
+   "db": {
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "visible": false,
+    "hit": false,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n第 1 年 "
+   },
+   "counts": {
+    "textEls": 119,
+    "textNodes": 123,
+    "clicks": 34,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日06:08=日",
+     ":1=1",
+     ":06:08=06:08",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":● 营业中 · 06:08（还剩 118 分=● 营业中 · 06:08（还剩 118",
+     ":本 月 热 潮=本 月 热 潮",
+     ":酸笋=酸笋",
+     ":42%=42%",
+     ":豆豉=豆豉",
+     ":43%=43%",
+     ":猪杂=猪杂",
+     ":43%=43%",
+     ":老友汤=老友汤",
+     ":33%=33%",
+     ":本 月 营 收 · 参 考 线（不 判 定 =本 月 营 收 · 参 考 线（不 判 ",
+     ":¥0 / ¥21,000=¥ /",
+     ":0=0",
+     ":¥21,000=¥21,000",
+     ":下 一 目 标 · 段 0/11=下 一 目 标 · 段 /11",
+     ":0=0",
+     ":口碑 4.0=口碑 4.0",
+     ":3 / 4=3 / 4",
+     ":口碑 4.8=口碑 4.8",
+     ":3 / 5=3 / 5",
+     ":老 友 粉 · 现 炒 现 煮=现 炒 现 煮",
+     ":老 友 粉 ·=老 友 粉 ·",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":炒料 + 煮粉 双锅并行 · 还要 1 分钟=炒料 + 煮粉 双锅并行 · 还要 1 ",
+     ":候 餐 顾 客=候 餐 顾 客",
+     ":吃=吃",
+     ":街坊阿叔=街坊阿叔",
+     ":¥11=¥11",
+     ":街坊=街坊",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":座位 4 · 2.0 分/碗=座位 4 · 2.0 分/碗",
+     ":灶位上限 200 碗=灶位上限 200 碗",
+     ":客流 130/日=客流 130/日",
+     ":人情 0=人情 0",
+     ":比赛 5 个月后=比赛 5 个月后",
+     ":热卖槽 0%（有人排队且满意才涨） · 今日=热卖槽 0%（有人排队且满意才涨） · ",
+     ":还差 25=还差 25",
+     ":端碗·没客=端碗·没客",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤 59 · 粉 79 · 魅 30 · 门=汤 59 · 粉 79 · 魅 30 ·",
+     ":售价 ¥9 · 成本 ¥4.8 · 毛利 ¥=售价 ¥9 · 成本 ¥4.8 · 毛利",
+     ":味=味",
+     ":第五档=第五档",
+     ":镬=镬",
+     ":第七档=第七档",
+     ":饱=饱",
+     ":第四档=第四档",
+     ":相=相",
+     ":第三档=第三档",
+     ":浇头 · 点一下加进这碗 0/21=浇头 · 点一下加进这碗",
+     ":0/21=0/21",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-top=top.pigchitterling]:猪粉肠=猪粉肠",
+     "[data-top=top.pigflower]:猪花肠=猪花肠",
+     "[data-top=top.pigstomach]:猪肚=猪肚",
+     "[data-top=top.pigliver]:猪肝=猪肝",
+     "[data-top=top.pork]:猪肉片=猪肉片",
+     "[data-top=top.lean]:瘦肉片=瘦肉片",
+     "[data-top=top.mince]:碎肉=碎肉",
+     "[data-top=top.beef]:牛肉片=牛肉片",
+     "[data-top=top.brisket]:牛腩=牛腩",
+     "[data-top=top.friedegg]:煎蛋=煎蛋",
+     "[data-top=top.egg]:生鸡蛋=生鸡蛋",
+     "[data-top=top.quail]:鹌鹑蛋=鹌鹑蛋",
+     "[data-top=top.youtiao]:油条=油条",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":时间=时间",
+     ":×1=×1",
+     ":×4=×4",
+     ":×8=×8",
+     ":×16=×16",
+     ":存档 已保存=存档",
+     ":已保存=已保存",
+     ":接续码 LLR37U=接续码",
+     ":LLR37U=LLR37U",
+     ":开门了，客人陆续进店=开门了，客人陆续进店"
+    ],
+    "clickNames": [
+     ":设置",
+     ":音乐",
+     ":招呼 ¥30",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-top=top.pigchitterling]:猪粉肠",
+     "[data-top=top.pigflower]:猪花肠",
+     "[data-top=top.pigstomach]:猪肚",
+     "[data-top=top.pigliver]:猪肝",
+     "[data-top=top.pork]:猪肉片",
+     "[data-top=top.lean]:瘦肉片",
+     "[data-top=top.mince]:碎肉",
+     "[data-top=top.beef]:牛肉片",
+     "[data-top=top.brisket]:牛腩",
+     "[data-top=top.friedegg]:煎蛋",
+     "[data-top=top.egg]:生鸡蛋",
+     "[data-top=top.quail]:鹌鹑蛋",
+     "[data-top=top.youtiao]:油条",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":×1",
+     ":×4",
+     ":×8",
+     ":×16"
+    ]
+   },
+   "overlaps": [],
+   "allowed": 22,
+   "clickables": 34,
+   "noOverflowX": true,
+   "docW": 1440,
+   "innerW": 1440,
+   "desk": {
+    "#topbar": {
+     "r": [
+      120,
+      -0.0,
+      1200,
+      60.9
+     ],
+     "display": "flex"
+    },
+    "#bottombar": {
+     "r": [
+      120,
+      782.8,
+      1200,
+      117.2
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-more]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-today]": {
+     "r": [
+      775.9,
+      18.7,
+      11.1,
+      19.9
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      792.9,
+      19.3,
+      35.2,
+      18.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      680.5,
+      18.7,
+      33.4,
+      19.9
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      586.7,
+      18.7,
+      87.9,
+      19.9
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      474.8,
+      18.7,
+      77.9,
+      19.9
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      909,
+      7.6,
+      106.1,
+      42.2
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar .logo": {
+     "r": [
+      131.7,
+      8.2,
+      127.7,
+      41
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      271.2,
+      3.9,
+      169.7,
+      49.7
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      1192.6,
+      -19.9,
+      115.7,
+      97.3
+     ],
+     "display": "block"
+    },
+    "#topbar [data-prefs]": {
+     "r": [
+      1083.6,
+      -0.0,
+      42.8,
+      57.4
+     ],
+     "display": "block"
+    },
+    "#topbar [data-audio]": {
+     "r": [
+      1138.1,
+      -0.0,
+      42.8,
+      57.4
+     ],
+     "display": "block"
+    },
+    "#topbar [data-staffn]": {
+     "r": [
+      1049,
+      18.7,
+      11.1,
+      19.9
+     ],
+     "display": "block"
+    }
+   }
+  }
+ },
+ "768x1024": {
+  "tag": "768x1024",
+  "prep": {
+   "vp": [
+    768,
+    1024
+   ],
+   "scale": 0.75,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 224,
+     "w": 768,
+     "h": 39,
+     "r": 768,
+     "b": 263
+    },
+    "sh": 79,
+    "ch": 49,
+    "maxH": 59.3
+   },
+   "stats": {
+    "today": true,
+    "regs": false,
+    "staff": true,
+    "jump": true
+   },
+   "pill": {
+    "rect": {
+     "x": 696.4,
+     "y": 219.5,
+     "w": 67.1,
+     "h": 45.8,
+     "r": 763.5,
+     "b": 265.3
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":常客 0 喜好 0/72",
+     ":设置",
+     ":音乐"
+    ],
+    "text": "● 开门营业"
+   },
+   "db": {
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "visible": false,
+    "hit": false,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n第 1 年 "
+   },
+   "counts": {
+    "textEls": 113,
+    "textNodes": 117,
+    "clicks": 35,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日06:00=日",
+     ":1=1",
+     ":06:00=06:00",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":● 开门营业=● 开门营业",
+     ":本 月 热 潮=本 月 热 潮",
+     ":酸笋=酸笋",
+     ":42%=42%",
+     ":豆豉=豆豉",
+     ":43%=43%",
+     ":猪杂=猪杂",
+     ":43%=43%",
+     ":老友汤=老友汤",
+     ":33%=33%",
+     ":本 月 营 收 · 参 考 线（不 判 定 =本 月 营 收 · 参 考 线（不 判 ",
+     ":¥0 / ¥21,000=¥ /",
+     ":0=0",
+     ":¥21,000=¥21,000",
+     ":下 一 目 标 · 段 0/11=下 一 目 标 · 段 /11",
+     ":0=0",
+     ":口碑 4.0=口碑 4.0",
+     ":3 / 4=3 / 4",
+     ":口碑 4.8=口碑 4.8",
+     ":3 / 5=3 / 5",
+     ":老 友 粉 · 现 炒 现 煮=现 炒 现 煮",
+     ":老 友 粉 ·=老 友 粉 ·",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":等客落座 · 一碗约 6.0 分钟=等客落座 · 一碗约 6.0 分钟",
+     ":候 餐 顾 客=候 餐 顾 客",
+     ":开门后顾客会排到这里=开门后顾客会排到这里",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":座位 4 · 2.0 分/碗=座位 4 · 2.0 分/碗",
+     ":灶位上限 200 碗=灶位上限 200 碗",
+     ":客流 130/日=客流 130/日",
+     ":人情 0=人情 0",
+     ":比赛 5 个月后=比赛 5 个月后",
+     ":热卖槽 0%（有人排队且满意才涨）=热卖槽 0%（有人排队且满意才涨）",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤 59 · 粉 79 · 魅 30 · 门=汤 59 · 粉 79 · 魅 30 ·",
+     ":售价 ¥9 · 成本 ¥4.8 · 毛利 ¥=售价 ¥9 · 成本 ¥4.8 · 毛利",
+     ":味=味",
+     ":第五档=第五档",
+     ":镬=镬",
+     ":第七档=第七档",
+     ":饱=饱",
+     ":第四档=第四档",
+     ":相=相",
+     ":第三档=第三档",
+     ":浇头 · 点一下加进这碗 0/21=浇头 · 点一下加进这碗",
+     ":0/21=0/21",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-top=top.pigchitterling]:猪粉肠=猪粉肠",
+     "[data-top=top.pigflower]:猪花肠=猪花肠",
+     "[data-top=top.pigstomach]:猪肚=猪肚",
+     "[data-top=top.pigliver]:猪肝=猪肝",
+     "[data-top=top.pork]:猪肉片=猪肉片",
+     "[data-top=top.lean]:瘦肉片=瘦肉片",
+     "[data-top=top.mince]:碎肉=碎肉",
+     "[data-top=top.beef]:牛肉片=牛肉片",
+     "[data-top=top.brisket]:牛腩=牛腩",
+     "[data-top=top.friedegg]:煎蛋=煎蛋",
+     "[data-top=top.egg]:生鸡蛋=生鸡蛋",
+     "[data-top=top.quail]:鹌鹑蛋=鹌鹑蛋",
+     "[data-top=top.youtiao]:油条=油条",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":时间=时间",
+     ":×1=×1",
+     ":×4=×4",
+     ":×8=×8",
+     ":×16=×16",
+     ":存档 已保存=存档",
+     ":已保存=已保存",
+     ":接续码 EACGUY=接续码",
+     ":EACGUY=EACGUY",
+     ":引导完成，接下来看你自己=引导完成，接下来看你自己"
+    ],
+    "clickNames": [
+     ":常客 0 喜好 0/72",
+     ":设置",
+     ":音乐",
+     ":● 开门营业",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-top=top.pigchitterling]:猪粉肠",
+     "[data-top=top.pigflower]:猪花肠",
+     "[data-top=top.pigstomach]:猪肚",
+     "[data-top=top.pigliver]:猪肝",
+     "[data-top=top.pork]:猪肉片",
+     "[data-top=top.lean]:瘦肉片",
+     "[data-top=top.mince]:碎肉",
+     "[data-top=top.beef]:牛肉片",
+     "[data-top=top.brisket]:牛腩",
+     "[data-top=top.friedegg]:煎蛋",
+     "[data-top=top.egg]:生鸡蛋",
+     "[data-top=top.quail]:鹌鹑蛋",
+     "[data-top=top.youtiao]:油条",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":×1",
+     ":×4",
+     ":×8",
+     ":×16"
+    ]
+   },
+   "overlaps": [
+    {
+     "a": ":常客 0 喜好 0/72",
+     "b": ":音乐",
+     "ar": {
+      "x": 656.3,
+      "y": 263,
+      "w": 108.7,
+      "h": 19.9,
+      "r": 765,
+      "b": 282.9
+     },
+     "br": {
+      "x": 657,
+      "y": 219.5,
+      "w": 34.8,
+      "h": 45.8,
+      "r": 691.9,
+      "b": 265.3
+     },
+     "inter": {
+      "w": 34.9,
+      "h": 2.3
+     }
+    },
+    {
+     "a": ":常客 0 喜好 0/72",
+     "b": ":● 开门营业",
+     "ar": {
+      "x": 656.3,
+      "y": 263,
+      "w": 108.7,
+      "h": 19.9,
+      "r": 765,
+      "b": 282.9
+     },
+     "br": {
+      "x": 696.4,
+      "y": 219.5,
+      "w": 67.1,
+      "h": 45.8,
+      "r": 763.5,
+      "b": 265.3
+     },
+     "inter": {
+      "w": 67.1,
+      "h": 2.3
+     }
+    },
+    {
+     "a": ":常客 0 喜好 0/72",
+     "b": "#right:候 餐 顾 客 开门后顾客会排到这里 排队 ",
+     "ar": {
+      "x": 656.3,
+      "y": 263,
+      "w": 108.7,
+      "h": 19.9,
+      "r": 765,
+      "b": 282.9
+     },
+     "br": {
+      "x": 630,
+      "y": 270.5,
+      "w": 132,
+      "h": 485.4,
+      "r": 762,
+      "b": 755.9
+     },
+     "inter": {
+      "w": 105.7,
+      "h": 12.4
+     }
+    }
+   ],
+   "allowed": 21,
+   "clickables": 35,
+   "noOverflowX": true,
+   "docW": 768,
+   "innerW": 768,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      224,
+      768,
+      39
+     ],
+     "display": "flex"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      725,
+      768,
+      75
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-more]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-today]": {
+     "r": [
+      496.5,
+      233.8,
+      8.2,
+      17.3
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      508.5,
+      234.5,
+      28.5,
+      15.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      429.1,
+      233.8,
+      24.5,
+      17.3
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      350.4,
+      233.8,
+      75,
+      17.3
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      271.1,
+      233.8,
+      57.2,
+      17.3
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      656.3,
+      263,
+      108.7,
+      19.9
+     ],
+     "display": "flex"
+    },
+    "#topbar .logo": {
+     "r": [
+      4.5,
+      226.6,
+      100.5,
+      31.5
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      109.5,
+      221.2,
+      139.5,
+      42.4
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      696.4,
+      219.5,
+      67.1,
+      45.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-prefs]": {
+     "r": [
+      617.7,
+      219.5,
+      34.8,
+      45.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-audio]": {
+     "r": [
+      657,
+      219.5,
+      34.8,
+      45.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-staffn]": {
+     "r": [
+      600.5,
+      233.8,
+      8.2,
+      17.3
+     ],
+     "display": "block"
+    }
+   }
+  },
+  "open": {
+   "vp": [
+    768,
+    1024
+   ],
+   "scale": 0.75,
+   "topbar": {
+    "rect": {
+     "x": 0,
+     "y": 224,
+     "w": 768,
+     "h": 39,
+     "r": 768,
+     "b": 263
+    },
+    "sh": 90,
+    "ch": 49,
+    "maxH": 67.5
+   },
+   "stats": {
+    "today": true,
+    "regs": false,
+    "staff": true,
+    "jump": true
+   },
+   "pill": {
+    "rect": {
+     "x": 688.2,
+     "y": 193.6,
+     "w": 75.3,
+     "h": 97.5,
+     "r": 763.5,
+     "b": 291.1
+    },
+    "visible": true,
+    "hit": true,
+    "inTopbar": true,
+    "otherInRow": [
+     ":常客 0 喜好 0/72",
+     ":设置",
+     ":音乐"
+    ],
+    "text": "● 营业中 · 06:08（还剩 118 分）"
+   },
+   "db": {
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "visible": false,
+    "hit": false,
+    "inTopbar": true,
+    "text": "数据",
+    "label": "打开数据面板",
+    "expanded": "false",
+    "controls": "datahud"
+   },
+   "dash": {
+    "hidden": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "r": 0,
+     "b": 0
+    },
+    "role": "dialog",
+    "labelledby": "datahudtitle",
+    "rows": [
+     {
+      "text": "今日客流0/200",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "常客0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "喜好0/72",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "员工0",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     {
+      "text": "热卖槽0%",
+      "vis": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     }
+    ],
+    "vals": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "src": {
+     "today": "0",
+     "cap": "/200",
+     "regs": "0",
+     "likes": "0/72",
+     "staffn": "0"
+    },
+    "state": {
+     "today": "0",
+     "cap": "/200",
+     "likes": "0",
+     "staff": "0",
+     "frenzy": "0%"
+    },
+    "buttons": [
+     {
+      "tag": "close",
+      "text": "×",
+      "aria": "关闭数据面板",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      },
+      "vis": false,
+      "hit": false
+     }
+    ],
+    "activeIn": false,
+    "active": "BODY:阿婆老友粉\n第 1 年 "
+   },
+   "counts": {
+    "textEls": 119,
+    "textNodes": 123,
+    "clicks": 35,
+    "textNames": [
+     ":阿婆老友粉=阿婆老友粉",
+     ":第 1 年 · 1 月=第 年 · 月",
+     ":1=1",
+     ":1=1",
+     ":1 日06:08=日",
+     ":1=1",
+     ":06:08=06:08",
+     ":现金=现金",
+     ":¥15,000=¥15,000",
+     ":评价=评价",
+     ":★★★☆☆=★★★☆☆",
+     ":3.0=3.0",
+     ":今日客流=今日客流",
+     ":0=0",
+     ":/200=/200",
+     ":常客=常客",
+     ":0=0",
+     ":喜好=喜好",
+     ":0/72=0/72",
+     ":员工=员工",
+     ":0=0",
+     ":设置=设置",
+     ":音乐=音乐",
+     ":● 营业中 · 06:08（还剩 118 分=● 营业中 · 06:08（还剩 118",
+     ":本 月 热 潮=本 月 热 潮",
+     ":酸笋=酸笋",
+     ":42%=42%",
+     ":豆豉=豆豉",
+     ":43%=43%",
+     ":猪杂=猪杂",
+     ":43%=43%",
+     ":老友汤=老友汤",
+     ":33%=33%",
+     ":本 月 营 收 · 参 考 线（不 判 定 =本 月 营 收 · 参 考 线（不 判 ",
+     ":¥0 / ¥21,000=¥ /",
+     ":0=0",
+     ":¥21,000=¥21,000",
+     ":下 一 目 标 · 段 0/11=下 一 目 标 · 段 /11",
+     ":0=0",
+     ":口碑 4.0=口碑 4.0",
+     ":3 / 4=3 / 4",
+     ":口碑 4.8=口碑 4.8",
+     ":3 / 5=3 / 5",
+     ":老 友 粉 · 现 炒 现 煮=现 炒 现 煮",
+     ":老 友 粉 ·=老 友 粉 ·",
+     ":炒料=炒料",
+     ":煮粉=煮粉",
+     ":合煮=合煮",
+     ":出餐=出餐",
+     ":炒料 + 煮粉 双锅并行 · 还要 1 分钟=炒料 + 煮粉 双锅并行 · 还要 1 ",
+     ":候 餐 顾 客=候 餐 顾 客",
+     ":吃=吃",
+     ":街坊阿叔=街坊阿叔",
+     ":¥11=¥11",
+     ":街坊=街坊",
+     ":排队=排队",
+     ":0/12=0/12",
+     ":满意=满意",
+     ":--=--",
+     ":座位 4 · 2.0 分/碗=座位 4 · 2.0 分/碗",
+     ":灶位上限 200 碗=灶位上限 200 碗",
+     ":客流 130/日=客流 130/日",
+     ":人情 0=人情 0",
+     ":比赛 5 个月后=比赛 5 个月后",
+     ":热卖槽 0%（有人排队且满意才涨） · 今日=热卖槽 0%（有人排队且满意才涨） · ",
+     ":还差 25=还差 25",
+     ":端碗·没客=端碗·没客",
+     ":招呼 ¥30=招呼 ¥30",
+     ":老友粉 · 味道 68=老友粉 · 味道",
+     ":68=68",
+     ":汤 59 · 粉 79 · 魅 30 · 门=汤 59 · 粉 79 · 魅 30 ·",
+     ":售价 ¥9 · 成本 ¥4.8 · 毛利 ¥=售价 ¥9 · 成本 ¥4.8 · 毛利",
+     ":味=味",
+     ":第五档=第五档",
+     ":镬=镬",
+     ":第七档=第七档",
+     ":饱=饱",
+     ":第四档=第四档",
+     ":相=相",
+     ":第三档=第三档",
+     ":浇头 · 点一下加进这碗 0/21=浇头 · 点一下加进这碗",
+     ":0/21=0/21",
+     "[data-top=top.sourbamboo]:酸笋=酸笋",
+     "[data-top=top.douchi]:豆豉=豆豉",
+     "[data-top=top.chili]:酸辣椒=酸辣椒",
+     "[data-top=top.tomato]:西红柿=西红柿",
+     "[data-top=top.shengcai]:生菜=生菜",
+     "[data-top=top.douya]:豆芽=豆芽",
+     "[data-top=top.scallion]:葱花=葱花",
+     "[data-top=top.offal]:猪杂=猪杂",
+     "[data-top=top.pigchitterling]:猪粉肠=猪粉肠",
+     "[data-top=top.pigflower]:猪花肠=猪花肠",
+     "[data-top=top.pigstomach]:猪肚=猪肚",
+     "[data-top=top.pigliver]:猪肝=猪肝",
+     "[data-top=top.pork]:猪肉片=猪肉片",
+     "[data-top=top.lean]:瘦肉片=瘦肉片",
+     "[data-top=top.mince]:碎肉=碎肉",
+     "[data-top=top.beef]:牛肉片=牛肉片",
+     "[data-top=top.brisket]:牛腩=牛腩",
+     "[data-top=top.friedegg]:煎蛋=煎蛋",
+     "[data-top=top.egg]:生鸡蛋=生鸡蛋",
+     "[data-top=top.quail]:鹌鹑蛋=鹌鹑蛋",
+     "[data-top=top.youtiao]:油条=油条",
+     "[data-tab=recipe]:配方=配方",
+     "[data-tab=staff]:员工=员工",
+     "[data-tab=shop]:店铺=店铺",
+     "[data-tab=contest]:比赛=比赛",
+     "[data-tab=collection]:图鉴=图鉴",
+     "[data-tab=ledger]:账本=账本",
+     ":时间=时间",
+     ":×1=×1",
+     ":×4=×4",
+     ":×8=×8",
+     ":×16=×16",
+     ":存档 已保存=存档",
+     ":已保存=已保存",
+     ":接续码 EACGUY=接续码",
+     ":EACGUY=EACGUY",
+     ":开门了，客人陆续进店=开门了，客人陆续进店"
+    ],
+    "clickNames": [
+     ":常客 0 喜好 0/72",
+     ":设置",
+     ":音乐",
+     ":招呼 ¥30",
+     "[data-top=top.sourbamboo]:酸笋",
+     "[data-top=top.douchi]:豆豉",
+     "[data-top=top.chili]:酸辣椒",
+     "[data-top=top.tomato]:西红柿",
+     "[data-top=top.shengcai]:生菜",
+     "[data-top=top.douya]:豆芽",
+     "[data-top=top.scallion]:葱花",
+     "[data-top=top.offal]:猪杂",
+     "[data-top=top.pigchitterling]:猪粉肠",
+     "[data-top=top.pigflower]:猪花肠",
+     "[data-top=top.pigstomach]:猪肚",
+     "[data-top=top.pigliver]:猪肝",
+     "[data-top=top.pork]:猪肉片",
+     "[data-top=top.lean]:瘦肉片",
+     "[data-top=top.mince]:碎肉",
+     "[data-top=top.beef]:牛肉片",
+     "[data-top=top.brisket]:牛腩",
+     "[data-top=top.friedegg]:煎蛋",
+     "[data-top=top.egg]:生鸡蛋",
+     "[data-top=top.quail]:鹌鹑蛋",
+     "[data-top=top.youtiao]:油条",
+     "[data-tab=recipe]:配方",
+     "[data-tab=staff]:员工",
+     "[data-tab=shop]:店铺",
+     "[data-tab=contest]:比赛",
+     "[data-tab=collection]:图鉴",
+     "[data-tab=ledger]:账本",
+     ":×1",
+     ":×4",
+     ":×8",
+     ":×16"
+    ]
+   },
+   "overlaps": [
+    {
+     "a": ":常客 0 喜好 0/72",
+     "b": ":音乐",
+     "ar": {
+      "x": 656.3,
+      "y": 263,
+      "w": 108.7,
+      "h": 19.9,
+      "r": 765,
+      "b": 282.9
+     },
+     "br": {
+      "x": 652.9,
+      "y": 219.5,
+      "w": 30.8,
+      "h": 45.8,
+      "r": 683.7,
+      "b": 265.3
+     },
+     "inter": {
+      "w": 27.4,
+      "h": 2.3
+     }
+    },
+    {
+     "a": ":常客 0 喜好 0/72",
+     "b": "#right:候 餐 顾 客 吃 街坊阿叔 ¥11 天天来",
+     "ar": {
+      "x": 656.3,
+      "y": 263,
+      "w": 108.7,
+      "h": 19.9,
+      "r": 765,
+      "b": 282.9
+     },
+     "br": {
+      "x": 630,
+      "y": 270.5,
+      "w": 132,
+      "h": 523.5,
+      "r": 762,
+      "b": 794
+     },
+     "inter": {
+      "w": 105.7,
+      "h": 12.4
+     }
+    }
+   ],
+   "allowed": 22,
+   "clickables": 35,
+   "noOverflowX": true,
+   "docW": 768,
+   "innerW": 768,
+   "desk": {
+    "#topbar": {
+     "r": [
+      0,
+      224,
+      768,
+      39
+     ],
+     "display": "flex"
+    },
+    "#bottombar": {
+     "r": [
+      0,
+      725,
+      768,
+      75
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-more]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-today]": {
+     "r": [
+      496.5,
+      233.8,
+      8.2,
+      17.3
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cap]": {
+     "r": [
+      508.5,
+      234.5,
+      28.5,
+      15.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-rep]": {
+     "r": [
+      429.1,
+      233.8,
+      24.5,
+      17.3
+     ],
+     "display": "block"
+    },
+    "#topbar [data-stars]": {
+     "r": [
+      350.4,
+      233.8,
+      75,
+      17.3
+     ],
+     "display": "block"
+    },
+    "#topbar [data-cash]": {
+     "r": [
+      271.1,
+      233.8,
+      57.2,
+      17.3
+     ],
+     "display": "block"
+    },
+    "#topbar [data-regs-stat]": {
+     "r": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none"
+    },
+    "#topbar [data-regs-jump]": {
+     "r": [
+      656.3,
+      263,
+      108.7,
+      19.9
+     ],
+     "display": "flex"
+    },
+    "#topbar .logo": {
+     "r": [
+      4.5,
+      226.6,
+      100.5,
+      31.5
+     ],
+     "display": "block"
+    },
+    "#topbar .date": {
+     "r": [
+      109.5,
+      221.2,
+      139.5,
+      42.4
+     ],
+     "display": "flex"
+    },
+    "#topbar [data-openpill]": {
+     "r": [
+      688.2,
+      193.6,
+      75.3,
+      97.5
+     ],
+     "display": "block"
+    },
+    "#topbar [data-prefs]": {
+     "r": [
+      617.7,
+      219.5,
+      30.8,
+      45.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-audio]": {
+     "r": [
+      652.9,
+      219.5,
+      30.8,
+      45.8
+     ],
+     "display": "block"
+    },
+    "#topbar [data-staffn]": {
+     "r": [
+      600.5,
+      233.8,
+      8.2,
+      17.3
+     ],
+     "display": "block"
+    }
+   }
+  }
+ },
+ "toast_mobile": {
+  "tag": "360x800",
+  "live": [
+   {
+    "count": 2,
+    "visibleCount": 1,
+    "texts": [
+     "引导完成，接下来看你自己",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "visibleTexts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "display": "flex",
+    "modal": false
+   },
+   {
+    "count": 1,
+    "visibleCount": 1,
+    "texts": [
+     "套餐关了"
+    ],
+    "visibleTexts": [
+     "套餐关了"
+    ],
+    "display": "flex",
+    "modal": false
+   },
+   {
+    "count": 1,
+    "visibleCount": 1,
+    "texts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "visibleTexts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "display": "flex",
+    "modal": false
+   },
+   {
+    "count": 1,
+    "visibleCount": 1,
+    "texts": [
+     "套餐关了"
+    ],
+    "visibleTexts": [
+     "套餐关了"
+    ],
+    "display": "flex",
+    "modal": false
+   }
+  ],
+  "click_first": true,
+  "modal": {
+   "count": 2,
+   "visibleCount": 0,
+   "texts": [
+    "引导完成，接下来看你自己",
+    "套餐开了：饮料少收 ¥1，客人觉得划算"
+   ],
+   "visibleTexts": [],
+   "display": "none",
+   "modal": true
+  },
+  "click_more": true
+ },
+ "toast_desktop": {
+  "tag": "1440x900",
+  "live": [
+   {
+    "count": 2,
+    "visibleCount": 1,
+    "texts": [
+     "引导完成，接下来看你自己",
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "visibleTexts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "display": "flex",
+    "modal": false
+   },
+   {
+    "count": 1,
+    "visibleCount": 1,
+    "texts": [
+     "套餐关了"
+    ],
+    "visibleTexts": [
+     "套餐关了"
+    ],
+    "display": "flex",
+    "modal": false
+   },
+   {
+    "count": 1,
+    "visibleCount": 1,
+    "texts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "visibleTexts": [
+     "套餐开了：饮料少收 ¥1，客人觉得划算"
+    ],
+    "display": "flex",
+    "modal": false
+   },
+   {
+    "count": 1,
+    "visibleCount": 1,
+    "texts": [
+     "套餐关了"
+    ],
+    "visibleTexts": [
+     "套餐关了"
+    ],
+    "display": "flex",
+    "modal": false
+   }
+  ],
+  "click_first": true,
+  "modal": {
+   "count": 2,
+   "visibleCount": 0,
+   "texts": [
+    "引导完成，接下来看你自己",
+    "套餐开了：饮料少收 ¥1，客人觉得划算"
+   ],
+   "visibleTexts": [],
+   "display": "none",
+   "modal": true
+  },
+  "click_more": true
+ }
+}

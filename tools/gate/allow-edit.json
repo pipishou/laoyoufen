@@ -42,6 +42,16 @@
       "why": "同上（W1 量尺 / W2 老档 同批并作）"
     },
     {
+      "path": "game/src/ui/hud.ts",
+      "batch": "MB77′",
+      "why": "HUD 瘦身：手机数据面板/主行动行/toast 可见上限；本批授权的 UI 文件"
+    },
+    {
+      "path": "game/src/ui/mobile.css",
+      "batch": "MB77′",
+      "why": "HUD 瘦身：≤520px 手机布局；本批授权的 UI 文件"
+    },
+    {
       "path": "game/src/sim/events.ts",
       "batch": "MB30′",
       "why": "同上（W1 量尺 / W2 老档 同批并作）"

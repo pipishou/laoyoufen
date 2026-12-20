@@ -820,3 +820,386 @@ html[data-stage="portrait"] .guiderestore {
   font-size: var(--t-0);
   line-height: 1;
 }
+
+/* 批 MB77′（解 P1344–P1348）· HUD 瘦身（只在 ≤520 屏幕 px 的手机竖屏生效）
+   画面是主角：顶栏收成 56 屏幕 px 两行（店名·日期 / 现金·★），「数据」44×44 钉在右边；
+   未开门时原 [data-openpill] 挪到顶栏下独占 52 高整行，营业中同一枚节点回到顶栏变绿胶囊。
+   今日客流/常客/喜好/员工/热卖槽 + 设置/音乐/热潮全进 #datahud（同一批原节点，不复制 hook）。
+   本块只管手机；桌面与平板 >520 的旧规则、旧坐标全不命中。 */
+@media (max-width: 520px) {
+  html[data-stage="portrait"] {
+    --pd-top: calc(56px * var(--stage-inv, 1));
+    /* 顶栏让出来的高度交给候餐卡：底栏/浇头/现炒位置不动，右卡吃掉差额，五段仍铺满。 */
+    --pd-right: calc(var(--pd-hud-h) - var(--pd-top) - var(--pd-cook) - var(--pd-tray) - var(--pd-bottom));
+  }
+
+  /* 首屏只留能做事的信息：三张卡不裁字也去掉重复的静态标题；备餐态没有热卖可操作，
+     整条热卖槽（槽值仍在「数据」里）让位。营业中与热卖进行中保持原样。 */
+  html[data-stage="portrait"] #cook .cookttl,
+  html[data-stage="portrait"] #right .ttl,
+  html[data-stage="portrait"] #right[data-live="0"] .frenzy {
+    display: none !important;
+  }
+  /* 浇头盘保留「点一下加进这碗」，数量进度让给 21 枚可点的料；计数节点照旧更新、桌面照常显示。 */
+  html[data-stage="portrait"] #tray .trayttl [data-topcount] {
+    display: none !important;
+  }
+
+  html[data-stage="portrait"] #topbar {
+    display: grid;
+    width: var(--stage-w);
+    height: var(--pd-top);
+    min-height: 0;
+    max-height: none;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "logo date" "cash rating";
+    column-gap: 6px;
+    row-gap: 0;
+    align-items: center;
+    align-content: center;
+    justify-items: stretch;
+    padding: 0 calc(var(--tap-floor) + 6px) 0 6px;
+    overflow: hidden;
+    border-bottom-width: 2px;
+    box-shadow: 0 2px 0 rgba(195, 173, 132, 0.6);
+  }
+
+  /* 营业中（以及打烊/尚未开张的 done 态）：绿胶囊跨两行等高，右边 44 由数据入口占着。
+     营业中只留店名、现金、绿胶囊与「数据」；日期与评星先让位，仍可从数据入口看店况。 */
+  html[data-stage="portrait"] #topbar[data-live],
+  html[data-stage="portrait"] #topbar:has(.pill.live),
+  html[data-stage="portrait"] #topbar:has(.pill.done) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "logo pill" "cash pill";
+  }
+
+  html[data-stage="portrait"] #topbar .logo {
+    grid-area: logo;
+    align-self: center;
+    justify-self: start;
+    min-width: 0;
+    max-width: 190px;
+    padding: 1px 5px 0;
+    border-width: 2px;
+    font-size: var(--t-0);
+    line-height: 1.05;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 2px 2px 0 var(--shadow);
+  }
+
+  html[data-stage="portrait"] #topbar .date {
+    grid-area: date;
+    align-self: center;
+    justify-self: end;
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 4px;
+    min-width: 0;
+    font-size: var(--t-0);
+    line-height: 1.05;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  html[data-stage="portrait"] #topbar[data-live] .date,
+  html[data-stage="portrait"] #topbar:has(.pill.live) .date,
+  html[data-stage="portrait"] #topbar:has(.pill.done) .date {
+    display: none;
+  }
+
+  /* 五项统计里手机首屏只留两枚主指标；今日客流/常客/喜好/员工在 #datahud 里随状态更新。 */
+  html[data-stage="portrait"] #topbar > .stat,
+  html[data-stage="portrait"] #topbar .regsjump,
+  html[data-stage="portrait"] #topbar .spacer {
+    display: none !important;
+  }
+  html[data-stage="portrait"] #topbar > .stat:has([data-cash]),
+  html[data-stage="portrait"] #topbar > .stat:has([data-stars]) {
+    display: flex !important;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: var(--t-0);
+    line-height: 1.05;
+  }
+  html[data-stage="portrait"] #topbar > .stat:has([data-cash]) {
+    grid-area: cash;
+    justify-self: start;
+  }
+  html[data-stage="portrait"] #topbar > .stat:has([data-stars]) {
+    grid-area: rating;
+    justify-self: end;
+  }
+  html[data-stage="portrait"] #topbar[data-live] > .stat:has([data-stars]),
+  html[data-stage="portrait"] #topbar:has(.pill.live) > .stat:has([data-stars]),
+  html[data-stage="portrait"] #topbar:has(.pill.done) > .stat:has([data-stars]) {
+    display: none !important;
+  }
+  html[data-stage="portrait"] #topbar .stat .k,
+  html[data-stage="portrait"] #topbar .stat .stars {
+    font-size: var(--t-0);
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+  html[data-stage="portrait"] #topbar .stat .v {
+    font-size: var(--t-1);
+    line-height: 1.05;
+  }
+  html[data-stage="portrait"] #topbar .stat:has([data-cash]) .v {
+    font-size: var(--t-2);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* 顶栏右侧 44×44「数据」入口：只占右侧 padding 区，不挤第二行数字。 */
+  html[data-stage="portrait"] #topbar .databtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    width: var(--tap-floor);
+    min-width: var(--tap-floor);
+    height: var(--tap-floor);
+    min-height: var(--tap-floor);
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--ink);
+    background: var(--paper2);
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--shadow);
+    font-family: inherit;
+    font-size: var(--t-0);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    z-index: 1;
+  }
+
+  /* 营业中的绿胶囊：在顶栏网格第二列跨两行，44 高居中，文本仍由原 openPillText 给两行。 */
+  html[data-stage="portrait"] #topbar .pill.live,
+  html[data-stage="portrait"] #topbar .pill.done {
+    grid-area: pill;
+    justify-self: end;
+    align-self: center;
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: auto;
+    min-width: var(--tap-floor);
+    height: var(--tap-floor);
+    min-height: var(--tap-floor);
+    margin: 0;
+    padding: 2px 7px;
+    border: 2px solid var(--ink);
+    font-size: var(--t-0);
+    line-height: 1.1;
+    letter-spacing: 0;
+    white-space: pre-line;
+    text-align: center;
+    box-shadow: 2px 2px 0 var(--shadow);
+  }
+
+  /* 未开门的主行动：同一枚 [data-openpill] 由 JS 搬到顶栏外，独占顶栏正下方整行，52 高砖红条。 */
+  html[data-stage="portrait"] #hud > [data-openpill].pill.prep {
+    position: absolute;
+    left: 0;
+    top: var(--pd-top);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--stage-w);
+    height: calc(52px * var(--stage-inv, 1));
+    min-height: calc(52px * var(--stage-inv, 1));
+    margin: 0;
+    padding: 4px 8px;
+    border: 2px solid var(--ink);
+    font-family: inherit;
+    font-size: var(--t-1);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-align: center;
+    box-shadow: 0 3px 0 var(--shadow);
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    z-index: 76;
+  }
+
+  /* 飘字：避开未开门主行动行（56+52 之下留 8），也不落进数据卡。 */
+  html[data-stage="portrait"] #toasts {
+    top: calc(var(--pd-top) + 60px * var(--stage-inv, 1));
+    bottom: auto;
+    left: 50%;
+    width: calc(100% - 24px);
+    transform: translateX(-50%);
+  }
+
+  /* 「数据」面板：顶栏之下、底栏之上，底栏页签保持可点；z 低于热潮抽屉(70)/引导(72)/飘字(80)。 */
+  html[data-stage="portrait"] #datahud:not([hidden]) {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: calc(var(--pd-top) + 96px * var(--stage-inv, 1));
+    bottom: calc(var(--pd-bottom) + 8px * var(--stage-inv, 1));
+    z-index: 69;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0 0 6px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: rgba(255, 248, 230, 0.985);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--shadow);
+    color: var(--ink);
+    font-family: inherit;
+    pointer-events: auto;
+  }
+  html[data-stage="portrait"] #datahud[hidden] {
+    display: none !important;
+  }
+  html[data-stage="portrait"] #datahud .datahd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    min-height: var(--tap-floor);
+    gap: 8px;
+    padding: 0 0 0 10px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  html[data-stage="portrait"] #datahud .datattl {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--t-1);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 1px;
+  }
+  html[data-stage="portrait"] #datahud .dataclose {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: var(--tap-floor);
+    min-width: var(--tap-floor);
+    height: var(--tap-floor);
+    min-height: var(--tap-floor);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-left: 2px solid var(--paper);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: inherit;
+    font-size: var(--t-1);
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  html[data-stage="portrait"] #datahud .dataacts {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 6px;
+    border-bottom: 1px dashed var(--shadow);
+  }
+  html[data-stage="portrait"] #datahud .dataacts button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    box-sizing: border-box;
+    min-width: var(--tap-floor);
+    min-height: var(--tap-floor);
+    height: var(--tap-floor);
+    margin: 0;
+    padding: 4px 6px;
+    border: 2px solid var(--ink);
+    background: var(--paper2);
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--shadow);
+    font-family: inherit;
+    font-size: var(--t-0);
+    line-height: 1.1;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  html[data-stage="portrait"] #datahud .dataacts button.off {
+    color: var(--wood);
+  }
+  html[data-stage="portrait"] #datahud .datarows {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    padding: 2px 10px 4px;
+  }
+  html[data-stage="portrait"] #datahud .drow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--shadow);
+    color: var(--wood);
+    font-size: var(--t-1);
+    line-height: 1.2;
+  }
+  html[data-stage="portrait"] #datahud .drow:last-child {
+    border-bottom: 0;
+  }
+  html[data-stage="portrait"] #datahud .drow .dval {
+    color: var(--ink);
+    text-align: right;
+    white-space: nowrap;
+  }
+  html[data-stage="portrait"] #datahud .drow b {
+    color: var(--ink);
+    font-size: var(--t-2);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* MB77′：未开门的主行动行独占顶栏之下 52px；教学层由 guide.ts 定位在顶栏下方，
+   * 不能改 guide.*，所以用同一块纯展示位移把两件教学浮层让到行动行以下。
+   * 只在手机竖屏、未开门、教学目标条可见时生效；营业中/桌面/平板零位移。 */
+  html[data-stage="portrait"] #hud:has(> [data-openpill].pill.prep) .guide-goal:has(.gg-cta:not([hidden])),
+  html[data-stage="portrait"] #hud:has(> [data-openpill].pill.prep):has(.guide-goal:not([hidden]) .gg-cta:not([hidden])) .guide-coach[data-guide-coach-side="below"]:not([data-guide-in-pane="1"]) {
+    transform: translateY(calc(60px * var(--stage-inv, 1)));
+  }
+
+  /* 打开任一功能面板时，主行动行让位给面板；否则它挂在 #hud 下会压住配方页签。 */
+  html[data-stage="portrait"] #hud:has(.modal:not([hidden])) > [data-openpill].pill.prep {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

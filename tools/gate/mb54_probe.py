@@ -138,12 +138,16 @@ TOAST_STATE_JS = r"""
   const tw = document.querySelector('#toasts');
   const nodes = tw ? Array.from(tw.querySelectorAll('.toast')) : [];
   const cs = tw ? getComputedStyle(tw) : null;
-  const first = nodes[0] || null;
+  // MB77′：容器可见时只显示一条；未读排队仍在 DOM，但不把隐藏节点当作当前可见 toast。
+  const visibleNodes = nodes.filter((n) => (n.checkVisibility ? !!n.checkVisibility() : getComputedStyle(n).display !== 'none'));
+  const first = visibleNodes[0] || null;
   const modal = document.querySelector('.modal:not([hidden])');
   const fcs = first ? getComputedStyle(first) : null;
   return {
     count: nodes.length,
     texts: nodes.map((n) => (n.textContent || '').trim()),
+    visibleCount: visibleNodes.length,
+    visibleTexts: visibleNodes.map((n) => (n.textContent || '').trim()),
     firstCheckVis: first && first.checkVisibility ? !!first.checkVisibility() : null,
     firstOpacity: fcs ? Number(fcs.opacity) : null,
     display: cs ? cs.display : null,
@@ -210,7 +214,7 @@ def _has_needle(st, needle):
 
 
 def _toast_visible(st):
-    return st["count"] > 0 and st["display"] != "none" and st["firstCheckVis"] is True
+    return st["count"] > 0 and st["display"] != "none" and st["firstCheckVis"] is True and st.get("visibleCount", 1) == 1
 
 
 def _marker_visible(u):
@@ -411,7 +415,7 @@ def run_unread_a(b):
     )
     check(
         "g_after_close_resumes_0s",
-        _toast_visible(st_after_close) and _has_needle(st_after_close, "套餐"),
+        _toast_visible(st_after_close) and any("套餐" in t for t in (st_after_close.get("visibleTexts") or [])),
         "display=%s checkVis=%s count=%d texts=%s opacity=%s"
         % (st_after_close["display"], st_after_close["firstCheckVis"], st_after_close["count"],
            st_after_close["texts"], st_after_close["firstOpacity"]),
