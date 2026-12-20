@@ -596,9 +596,12 @@ def main():
             if mg:
                 changed = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", mg + "^1", mg, "--", "game/src"], text=True, encoding="utf-8", errors="replace").splitlines()
                 changed = [x.strip() for x in changed if x.strip()]
-        # MB77′ 按主窗裁定把 HUD 瘦身样式落在 hud.css/mobile.css；仍是 UI 白名单内。
-        allowed_src = sorted(["game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/mobile.css"])
-        check("s_only_two_src_files", sorted(changed) == allowed_src, "changed=%s" % changed)
+        # MB77′ 把 HUD 瘦身样式落在 hud.css/mobile.css；MB80′ 的引导 3.0 只动 guide.ts/guide.css。
+        # 本行是「这批只许改 UI 源」的边界守卫，按两批实际落点扩充，不降为任意路径。
+        allowed_src = sorted(["game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/mobile.css", "game/src/ui/guide.ts", "game/src/ui/guide.css"])
+        # 相对当前 main，已合并进 main 的 MB77 文件不再出现在 diff 里；守卫应是「非空且全部在 UI 白名单」，
+        # 而不是要求每次都恰好等于全部历史允许文件（否则会把已合并的 HUD 批误报成少文件）。
+        check("s_only_two_src_files", bool(changed) and set(changed).issubset(set(allowed_src)), "changed=%s allowed=%s" % (changed, allowed_src))
         simdiff = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", "main", "--", "game/src/sim"], text=True, encoding="utf-8", errors="replace").strip()
         check("s_sim_untouched", simdiff == "", simdiff or "0 files")
     except Exception as e:

@@ -351,3 +351,44 @@ html[data-stage="landscape"] .guide .gfoot {
   z-index:var(--z-guide-inline, 62);
   pointer-events:auto;
 }
+
+/* MB80′：MB77 的旧展示位移由 guide.ts 在挂载时用内联 transform:none 停用；
+   3.0 的目标条/教练/聚焦圈按实时 DOM 量位并避让控件，不等旧 CSS 再推 60px。 */
+
+/* ── 批 MB80′ 引导 3.0：还差几分（主标题 + 红色小副文案）/ 达标绿 / 聚焦圈 / 第三出口 ── */
+.guide-goal .gg-label{display:none}
+.guide-goal .gg-text{display:flex; flex-wrap:wrap; align-items:baseline; gap:0 2px; line-height:1.2}
+.guide-goal .gg-title{font-size:var(--t-1); font-weight:900; letter-spacing:0; white-space:normal}
+.guide-goal .gg-sub{font-size:var(--t-0); font-weight:800; color:var(--red); white-space:nowrap}
+.guide-goal .gg-sep{display:none}
+.guide-goal .gg-skip[hidden][hidden]{display:none}
+.guide-goal[data-guide-state="ok"]{
+  background:#4b5b42;
+  color:var(--paper2);
+  border-color:var(--ink);
+}
+.guide-goal[data-guide-state="ok"] .gg-title,
+.guide-goal[data-guide-state="ok"] .gg-sub,
+.guide-goal[data-guide-state="ok"] .gg-sep{color:var(--paper2); opacity:1}
+.guide-goal[data-guide-state="ok"] .gg-fill{background:var(--paper2)}
+.guide-goal[data-guide-state="ok"] .gg-x{background:var(--paper2); color:var(--ink)}
+
+.guide-focus{
+  position:absolute;
+  left:0; top:0;
+  box-sizing:border-box;
+  z-index:var(--z-guide, 72);
+  border:3px solid var(--red);
+  border-radius:7px;
+  background:transparent;
+  box-shadow:0 0 0 2px var(--paper2), 0 0 0 5px var(--red);
+  pointer-events:none;
+}
+.guide-focus[hidden][hidden]{display:none}
+
+/* MB80′ 手机竖屏：两张浮层（目标条 + 就地教练）都要停在场景区，不盖操作卡。
+   教练的两行话已能一行一句读完，这里只收边框/上下留白，不动按钮 44px 触摸地板。 */
+@media (max-width:520px){
+  .guide-coach:not([data-guide-in-pane="1"]){border-width:2px; padding:3px 8px 4px}
+  .guide-coach:not([data-guide-in-pane="1"]) .gc-foot{margin-top:2px}
+}
