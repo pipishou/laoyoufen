@@ -62,7 +62,9 @@ describe("MB74′ 手机主界面重做 · 源码契约", () => {
     expect(HUD).toContain('<button type="button" class="dishmore" data-dish-more aria-expanded="false" title="展开味道四维与今日行情">详情</button>');
     expect(HUD).toContain('floatCard: q<HTMLElement>("#float")');
     expect(HUD).toContain('dishMore: q<HTMLButtonElement>("[data-dish-more]")');
-    expect(HUD).toContain('const open = el.floatCard.classList.toggle("dish-open");');
+    // 批 MB78′（2026-12-20）：宿主跟着单操作卡走 —— 手机挂在 #cook，桌面/平板仍挂 #float。
+    expect(HUD).toContain('const host = isPhoneHud() ? el.cookCard : el.floatCard;');
+    expect(HUD).toContain('const open = host.classList.toggle("dish-open");');
     expect(HUD).toContain('el.dishMore.setAttribute("aria-expanded", String(open));');
     expect(HUD).toContain('el.dishMore.textContent = open ? "收起" : "详情";');
     expect(HUD).toContain('<div class="tierrow" data-tiers></div>');
@@ -91,7 +93,8 @@ describe("MB74′ 手机主界面重做 · 源码契约", () => {
     expect(HUD).toContain("el.subs.textContent = `汤${score.soup} 粉${score.noodle} 魅${score.charm} 店${score.storeScore}`;");
     expect(HUD).toContain("el.econ.textContent = `售价${score.price} 成本${score.cost.toFixed(1)} 毛利${score.margin.toFixed(1)}`;");
     expect(HUD).toContain("el.cooknow.title = fzPortrait ? cookSentence : \"\";");
-    expect(HUD).toContain("? `等客 · 一碗约 ${bowlSpan.toFixed(1)} 分钟`");
+    // 批 MB78′（2026-12-20）：手机单操作卡预算 ≤44px 一行，短读再收成「等客 · 约X分/碗」；完整句仍由 title 保留。
+    expect(HUD).toContain("? `等客 · 约${bowlSpan.toFixed(1)}分/碗`");
     expect(HUD).not.toContain("data-stage === \"portrait\" ? `等客");
   });
 
@@ -101,7 +104,8 @@ describe("MB74′ 手机主界面重做 · 源码契约", () => {
     expect(TAIL).toContain("overflow-x: auto;\n  overflow-y: hidden;\n  scrollbar-width: none;");
     expect(TAIL).toContain('html[data-stage="portrait"] #tray .chips .chip {');
     expect(TAIL).toContain("flex: 0 0 auto;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 2px;\n  box-sizing: border-box;\n  min-width: var(--tap-floor);\n  min-height: var(--tap-floor);");
-    expect(HUD).toContain('<div class="trayttl">浇头 · 点一下加进这碗 <span data-topcount>0/35</span></div>');
+    // 批 MB78′（2026-12-20）：浇头一行 —— 手机只留「浇头 n/m」；长句进 .trayttl-long（桌面仍见）。
+    expect(HUD).toContain('<div class="trayttl"><span class="trayttl-lead">浇头</span><span class="trayttl-long"> · 点一下加进这碗 </span><span data-topcount>0/35</span></div>');
   });
 
   it("P1327：底栏默认一行六页签+更多；点开后倍速/存续原位出现，aria/文案与面板状态同步", () => {

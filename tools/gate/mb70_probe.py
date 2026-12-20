@@ -308,7 +308,12 @@ def _block_of(src, needle):
 
 def _changed(paths):
     try:
-        d = subprocess.run(["git", "diff", "--name-only", "main", "--"] + paths, cwd=str(ROOT),
+        # 批 MB78′（2026-12-20）：分支起点早于 main 后来合入的 MB79′（它改了 guide.css/guide.ts），
+        # 直接比 main 会把别的批算进本批改动；按 merge-base(main, HEAD) 比才是「本分支的改动」。
+        mb = subprocess.run(["git", "merge-base", "main", "HEAD"], cwd=str(ROOT),
+                            capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
+        base = mb or "main"
+        d = subprocess.run(["git", "diff", "--name-only", base, "--"] + paths, cwd=str(ROOT),
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         out = [x for x in (d.stdout or "").splitlines() if x.strip()]
         if out or "game/src" not in paths:

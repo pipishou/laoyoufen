@@ -332,6 +332,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
          固定两行。原来是一整行自然折行 —— 店名长 + 数值大时折成 3–4 行，被定高的顶栏上下裁掉。
          data-year / data-month / data-day / data-clock 四个钩子与更新逻辑一字未动。 -->
     <div class="date"><span class="d1">第 <b data-year>1</b> 年 · <b data-month>1</b> 月</span><span class="d2"><b data-day>1</b> 日<span class="clock" data-clock>06:00</span></span></div>
+    <!-- 批 MB78′（2026-12-20）：手机竖屏专用的紧凑日期（1 个文本节点，由 render 从上面四个钩子拼来）。
+         桌面/平板不显示（hud.css .pdate{display:none}）；.date 在手机块里隐藏。 -->
+    <span class="pdate" data-pdate></span>
     <div class="stat"><span class="k">现金</span><span class="v" data-cash>¥0</span></div>
     <div class="stat"><span class="k">评价</span><span class="stars" data-stars>☆☆☆☆☆</span><span class="v" data-rep>0.0</span></div>
     <div class="stat"><span class="k">今日客流</span><span class="v" data-today>0</span><span class="k" data-cap>/40</span><span class="bar-mini"><i data-flowbar></i></span></div>
@@ -363,13 +366,20 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   </div>
 
   <div id="cook" class="card">
-    <div class="cookttl"><span class="ct-brand">老 友 粉 · </span>现 炒 现 煮</div>
-    <div class="cookstage">${COOK_STAGES.map((n, i) => `<span data-cook-step="${i}">${n}</span>`).join("")}</div>
+    <div class="cookttl"><span class="ct-brand">老 友 粉 · </span><span class="ct-full">现 炒 现 煮</span><span class="ct-now">现炒现煮</span></div>
+    <!-- 批 MB78′：工序四格两套壳 —— 桌面/平板/横屏是原来的 <span data-cook-lbl>（不是触屏目标，几何与原版一致）；
+         手机竖屏（≤520）才显示可点的 <button class="cstep" data-cook-step>（44px 地板），见 mobile.css MB78′ 块。 -->
+    <div class="cookstage">${COOK_STAGES.map((n, i) => `<span data-cook-lbl="${i}">${n}</span>`).join("")}${COOK_STAGES.map((n, i) => `<button type="button" class="cstep" data-cook-step="${i}" title="这一碗现在走到「${n}」这一步">${n}</button>`).join("")}</div>
     <div class="cookbar"><i data-cookbar></i></div>
     <div class="cooknow" data-cooknow>等客落座</div>
+    <!-- 批 MB78′（2026-12-20）· 单操作卡：手机竖屏把「这一碗」正文、短读与详情键搬进这一格
+         （syncOpCard()）；桌面/平板这一格永远空着（#cook .opdish{display:none}）。 -->
+    <div class="opdish" data-opdish></div>
   </div>
 
   <div id="right" class="panel card">
+    <!-- 批 MB78′（2026-12-20）：手机竖屏候餐卡收成这一行摘要（44px 高的按钮），点开成叠层看全。 -->
+    <button type="button" class="rightsum" data-right-more aria-expanded="false" title="候餐、排队、满意与热卖：点开看详情"><span data-right-sum>候餐 0/12 · 满意 -- · 热卖 0%</span></button>
     <div class="ttl">候 餐 顾 客</div>
     <div class="custlist" data-custlist>
       <div class="empty" data-waiting>开门后顾客会排到这里</div>
@@ -409,7 +419,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <div>
       <!-- 批 P1-2026-12-14（P1-D11）：面板里这张菜单卡叫「味道」，HUD 这边原来叫「口味」，
            同一个数字两个名字。统一用「味道」（四维表的正名）。 -->
-      <div class="t1">老友粉 · 味道 <b data-total>--</b></div>
+      <div class="t1">老友粉 · 味道 <b data-total>--</b><i class="tgrade" data-taste-grade></i></div>
       <div class="t2" data-subs>汤 -- · 粉 -- · 魅 --</div>
       <div class="t2" data-econ>售价 ¥-- · 成本 ¥--</div>
       <div class="tierrow" data-tiers></div>
@@ -419,7 +429,7 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   </div>
 
   <div id="tray" class="card">
-    <div class="trayttl">浇头 · 点一下加进这碗 <span data-topcount>0/35</span></div>
+    <div class="trayttl"><span class="trayttl-lead">浇头</span><span class="trayttl-long"> · 点一下加进这碗 </span><span data-topcount>0/35</span></div>
     <div class="chips">${chips}</div>
   </div>
 
@@ -1047,17 +1057,24 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     trendBars: TREND_ROWS.map((_, i) => q(`[data-trend="${i}"]`)),
     trendPcts: TREND_ROWS.map((_, i) => q(`[data-trendpct="${i}"]`)),
     cookSteps: COOK_STAGES.map((_, i) => q(`[data-cook-step="${i}"]`)),
+    cookLbls: COOK_STAGES.map((_, i) => q(`[data-cook-lbl="${i}"]`)),
     cookbar: q("[data-cookbar]"),
     cooknow: q("[data-cooknow]"),
     audio: q<HTMLButtonElement>("[data-audio]"),
     prefsbtn: q<HTMLButtonElement>("[data-prefs]"),
     morebtn: q<HTMLButtonElement>("[data-more]"),
     clock: q("[data-clock]"),
+    pdate: q("[data-pdate]"),
     shopname: q("[data-shopname]"),
     openpill: q<HTMLButtonElement>("[data-openpill]"),
     topbar: q<HTMLElement>("#topbar"),
     date: q(".date"),
     rightCard: q<HTMLElement>("#right"),
+    rightMore: q<HTMLButtonElement>("[data-right-more]"),
+    rightSum: q("[data-right-sum]"),
+    cookCard: q<HTMLElement>("#cook"),
+    opDish: q<HTMLElement>("[data-opdish]"),
+    tasteGrade: q("[data-taste-grade]"),
     floatCard: q<HTMLElement>("#float"),
     dishMore: q<HTMLButtonElement>("[data-dish-more]"),
     bottombar: q<HTMLElement>("#bottombar"),
@@ -1157,8 +1174,44 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       return false;
     }
   };
+  /**
+   * 批 MB78′（2026-12-20）· 单操作卡的节点搬家：
+   * phone 上把「这一碗」的正文（#float > div）、短读（[data-cooknow]）与详情键搬进 #cook 的
+   * [data-opdish] 槽，让操作卡只有一张、每一行 44px 可点（判据 d/f）；
+   * 非 phone 按原顺序搬回（#float 的正文与详情、.cookbar 之后的 cooknow）—— 桌面/平板的 DOM 与
+   * 视觉一字不动（判据 h）。只在 phone 状态真的翻转时搬一次，每帧调用也不会抖。
+   */
+  const floatBody = el.floatCard.querySelector<HTMLElement>(":scope > div");
+  let opCardPhone: boolean | null = null;
+  const syncOpCard = (phone: boolean): void => {
+    if (opCardPhone === phone) return;
+    opCardPhone = phone;
+    if (el.cookCard.classList.contains("dish-open")) {
+      el.cookCard.classList.remove("dish-open");
+      el.dishMore.setAttribute("aria-expanded", "false");
+      el.dishMore.textContent = "详情";
+    }
+    if (el.rightCard.classList.contains("open")) {
+      el.rightCard.classList.remove("open");
+      el.rightMore.setAttribute("aria-expanded", "false");
+    }
+    if (phone) {
+      if (floatBody) el.opDish.appendChild(floatBody);
+      el.opDish.appendChild(el.cooknow);
+      el.opDish.appendChild(el.dishMore);
+    } else {
+      if (floatBody) el.floatCard.appendChild(floatBody);
+      el.floatCard.appendChild(el.dishMore);
+      // el.cookbar 是 .cookbar 里面的 <i data-cookbar>；cooknow 要插在 .cookbar 这个块之后，
+      // 不是塞进进度条里面（否则桌面 #cook 会少掉「等客落座」那一行）。
+      const cookbarBox = el.cookbar.closest(".cookbar") || el.cookbar;
+      cookbarBox.after(el.cooknow);
+    }
+  };
+
   const syncMobileChrome = (): void => {
     const phone = isPhoneHud();
+    syncOpCard(phone);
     const actions: HTMLButtonElement[] = [el.prefsbtn, el.audio, el.morebtn];
     if (phone) {
       for (const btn of actions) {
@@ -1293,11 +1346,62 @@ let lastMarketKey = "";
       if (Number.isFinite(v) && v > 0) opts.onSpeed?.(v);
     });
   });
-  // 手机竖屏（MB74′）：味道卡默认只留一眼能读的分数；四维九档与行情收进「详情」。
+  // 手机竖屏（MB74′/MB78′）：味道卡默认只留一眼能读的分数；四维九档与行情收进「详情」。
+  // MB78′ 起详情键的宿主跟着「单操作卡」走：phone 上挂在 #cook（#cook.dish-open），其余 #float。
   el.dishMore.addEventListener("click", () => {
-    const open = el.floatCard.classList.toggle("dish-open");
+    const host = isPhoneHud() ? el.cookCard : el.floatCard;
+    const open = host.classList.toggle("dish-open");
     el.dishMore.setAttribute("aria-expanded", String(open));
     el.dishMore.textContent = open ? "收起" : "详情";
+  });
+  // 手机竖屏（MB78′）：候餐卡收成一行摘要；点这行把它展开成叠层（顾客 / 排队 / 满意 / 热卖与三个动作）。
+  el.rightMore.addEventListener("click", () => {
+    const open = el.rightCard.classList.toggle("open");
+    el.rightMore.setAttribute("aria-expanded", String(open));
+  });
+  // 点叠层外面或按 Esc 就收起 —— 叠层盖在场景上，但不能关不掉。
+  const closePhoneOverlays = (): void => {
+    if (!isPhoneHud()) return;
+    if (el.cookCard.classList.contains("dish-open")) {
+      el.cookCard.classList.remove("dish-open");
+      el.dishMore.setAttribute("aria-expanded", "false");
+      el.dishMore.textContent = "详情";
+    }
+    if (el.rightCard.classList.contains("open")) {
+      el.rightCard.classList.remove("open");
+      el.rightMore.setAttribute("aria-expanded", "false");
+    }
+  };
+  document.addEventListener("click", (e) => {
+    if (!isPhoneHud()) return;
+    const t = e.target as Node | null;
+    if (!t) return;
+    if (el.rightCard.classList.contains("open") && !el.rightCard.contains(t)) {
+      el.rightCard.classList.remove("open");
+      el.rightMore.setAttribute("aria-expanded", "false");
+    }
+    if (el.cookCard.classList.contains("dish-open") && !el.cookCard.contains(t)) {
+      el.cookCard.classList.remove("dish-open");
+      el.dishMore.setAttribute("aria-expanded", "false");
+      el.dishMore.textContent = "详情";
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePhoneOverlays();
+  });
+  // 手机竖屏（MB78′）：四个步骤格现在是按钮 —— 点一下用 toast 讲这一步在干什么（只讲解，不改状态）。
+  const STEP_NOTES: Record<string, string> = {
+    "0": "炒料：热锅下料，把酸笋和豆豉的水分煸干",
+    "1": "煮粉：米粉下锅烫散，和炒好的料同时走",
+    "2": "合煮：高汤下锅，把两口的进度并成一锅",
+    "3": "出餐：盛碗、撒葱花酸料，端给排队的客人",
+  };
+  el.cookSteps.forEach((node) => {
+    node.addEventListener("click", () => {
+      const k = node.dataset && node.dataset.cookStep ? node.dataset.cookStep : "";
+      const note = STEP_NOTES[k];
+      if (note) showToast(note, "info");
+    });
   });
   // 手机竖屏（MB74′）：底栏回到单行六页签；倍速/存续退到「更多」，点开再出现。
   const setDockMore = (open: boolean): void => {
@@ -1866,6 +1970,8 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.clock.textContent =
       phase === "prep" ? SHOP_OPEN_LABEL : phase === "closing" ? SHOP_CLOSE_LABEL : clockOf(s.flow.minuteOfDay);
     el.clock.classList.toggle("closed", phase !== "open");
+    // 批 MB78′（2026-12-20）：手机顶栏的紧凑日期 —— 1 个文本节点，桌面不显示。
+    el.pdate.textContent = `第${el.year.textContent}年${el.month.textContent}月${el.day.textContent}日 ${el.clock.textContent}`;
     if (phase === "setup") {
       el.openpill.textContent = "● 还没开张";
       el.openpill.className = "pill done";
@@ -1893,6 +1999,9 @@ const render = (s: GameState, score: RecipeScore): void => {
     // 要 Chrome ≥105 —— 老安卓上时钟会回来，把顶栏顶出 1079（溢出 55）。改成在这里
     // 打属性，CSS 只认属性，不依赖任何新选择器。
     el.topbar.toggleAttribute("data-live", phase === "open");
+    // 批 MB78′（2026-12-20）：场景高度在手机块里按「未开门要不要让营业按钮一行」分两档
+    // （prep 444 / open 496 @360×800），CSS 只认这个属性，不依赖 :has()。
+    document.documentElement.dataset.hudOpen = phase === "open" ? "1" : "0";
     syncMobileChrome();
 
     // 顶栏「紧」档（批 FB′ 解 P631；批 MB7′ 解 P644 换了触发条件）：
@@ -2144,6 +2253,9 @@ const render = (s: GameState, score: RecipeScore): void => {
     // 放在 HUD 上是因为它是**可主动经营的**：想攒满就得留一点排队、又不能把满意度压下去。
     const live = frenzyActive(s);
     const fzLeft = frenzyLeftMinutes(s);
+    // 批 MB78′（2026-12-20）：手机竖屏候餐卡收成一行摘要（点开看详情）。数值与上面三处同源。
+    el.rightSum.textContent =
+      `候餐 ${queueLen}/${queueMaxOf(s)} · 满意 ${sat < 0 ? "--" : sat} · 热卖 ${live ? `中 ${fzLeft} 分` : `${Math.round(s.frenzy.gauge)}%`}`;
     // 营业期一共三个动作（批 MB21′）：开热卖 / 亲自端碗 / 招呼熟客，各自一天一次。
     // 「今日动作 x/3」是给玩家的总账 —— 单个按钮只能说明自己能不能按，
     // 玩家要的是「今天还剩几件事可做」，这句就是答案（P905 判据里那条「看得见剩余次数」）。
@@ -2294,6 +2406,8 @@ const render = (s: GameState, score: RecipeScore): void => {
 
     el.code.textContent = s.connectCode;
     el.total.textContent = String(score.total);
+    el.tasteGrade.textContent = score.grade;
+    el.tasteGrade.title = `这一碗的等级：${score.grade}`;
     el.subs.textContent = `汤 ${score.soup} · 粉 ${score.noodle} · 魅 ${score.charm} · 门店 ${score.storeScore}`;
     el.econ.textContent = `售价 ¥${score.price} · 成本 ¥${score.cost.toFixed(1)} · 毛利 ¥${score.margin.toFixed(1)}`;
     if (fzPortrait) {
@@ -2418,14 +2532,18 @@ const render = (s: GameState, score: RecipeScore): void => {
     const half = progress >= 0.55;
     const done = progress >= 0.95;
     el.cookSteps.forEach((node, i) => {
-      if (!cooking) {
-        node.className = "";
-        return;
+      // 批 MB78′：步骤格是 button.cstep（手机可点），状态类接在 cstep 后面，不许把底类冲掉。
+      let st = "";
+      if (cooking) {
+        // 0 炒料 / 1 煮粉：合煮前都亮着，合煮后算完成
+        if (i <= 1) st = half ? "done" : "on";
+        else if (i === 2) st = done ? "done" : half ? "on" : "";
+        else st = done ? "on" : "";
       }
-      // 0 炒料 / 1 煮粉：合煮前都亮着，合煮后算完成
-      if (i <= 1) node.className = half ? "done" : "on";
-      else if (i === 2) node.className = done ? "done" : half ? "on" : "";
-      else node.className = done ? "on" : "";
+      node.className = st ? `cstep ${st}` : "cstep";
+      // 桌面/平板/横屏显示的是非交互的 span 壳：同一状态接在它身上（老写法 class="on"/"done"）。
+      const lbl = el.cookLbls[i];
+      if (lbl) lbl.className = st;
     });
     el.cookbar.style.width = cooking ? `${Math.round(progress * 100)}%` : "0%";
     const left = Math.max(1, Math.ceil(cool));
@@ -2446,12 +2564,12 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.cooknow.textContent = !fzPortrait
       ? cookSentence
       : !cooking
-        ? `等客 · 一碗约 ${bowlSpan.toFixed(1)} 分钟`
+        ? `等客 · 约${bowlSpan.toFixed(1)}分/碗`
         : done
-          ? `盛装 · ${s.venue.stoves}口灶 · 一碗约 ${bowlSpan.toFixed(1)} 分钟`
+          ? `盛装 · ${s.venue.stoves}口灶`
           : half
-            ? `合煮·还要${left}分钟·一碗约${bowlSpan.toFixed(1)}分钟`
-            : `双锅并行·还要${left}分钟·一碗约${bowlSpan.toFixed(1)}分钟`;
+            ? `合煮 · 还要${left}分`
+            : `双锅 · 还要${left}分`;
 
     const muted = opts.getAudioMuted?.() ?? false;
     el.audio.textContent = muted ? "静音" : "音乐";

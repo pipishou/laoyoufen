@@ -1223,7 +1223,7 @@ html[data-stage="portrait"] #bottombar .status {
      · `#right`（候餐顾客）本来就要滚（`.custlist`），把整块也放开纵向滚动，
        队列/满意两行与热卖槽都不会被切。
    两块都进了 `blocks_no_overlap` 的判据里：滚动不影响外框高度，判据照旧成立。 */
-html[data-stage="portrait"] #cook .cookstage span,
+html[data-stage="portrait"] #cook .cookstage .cstep,
 html[data-stage="portrait"] #cook .cooknow,
 html[data-stage="portrait"] #float .tdim,
 html[data-stage="portrait"] #float .tword,

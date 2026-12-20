@@ -231,7 +231,7 @@ html[data-stage="portrait"] #cook .cookstage {
   padding: 2px 0 1px;
 }
 
-html[data-stage="portrait"] #cook .cookstage span {
+html[data-stage="portrait"] #cook .cookstage .cstep {
   padding: 1px 0 0;
   border-width: 1px;
   font-size: var(--t-0);
@@ -1201,5 +1201,425 @@ html[data-stage="portrait"] .guiderestore {
   html[data-stage="portrait"] #hud:has(.modal:not([hidden])) > [data-openpill].pill.prep {
     visibility: hidden;
     pointer-events: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   批 MB78′（2026-12-20）· 单操作卡（P1349 / P1350 / P1351 / P1352 / P1353）
+   ──────────────────────────────────────────────────────────────────────────
+   一屏只有一张操作卡、三条信息带，高度全让给像素场景（360×800 首屏预算）：
+     顶栏 56 + 操作卡 96 + 候餐条 48 + 浇头条 48 + 底栏 56 = 304 屏幕 px；
+     未开门再扣主行动行 52 → 场景：prep 444 / open 496（判据 a/b/c/d/f）。
+   #cook  ：工序四步改成一排 44px 按钮（点了用 toast 讲这一步）；「这一碗」的正文、
+            短读（[data-cooknow]）与「详情」都搬进来（syncOpCard 搬节点，不复制 hook）。
+   #right ：收成一行摘要按钮（[data-right-more]），点开成叠层看顾客 / 排队 / 满意 / 热卖 / 三个动作。
+   #tray  ：一行 —— 「浇头 n/21」+ 横滑料名，料名仍是 44px 地板；[data-topcount] 重新显示。
+   #game  ：高度改用上面的预算（原先固定 4:3 的 270 屏幕 px），canvas 等比铺满不拉长。
+   只在 ≤520 屏幕 px 的手机竖屏命中：>520 桌面 / 平板 / 横屏的旧规则一律不动（判据 h）。
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 520px) {
+  /* ── 1. 高度预算：舞台坐标 = 屏幕 px × --stage-inv ─────────────────────── */
+  html[data-stage="portrait"] {
+    --pd-top: calc(56px * var(--stage-inv, 1));
+    --pd-pill: calc(52px * var(--stage-inv, 1));
+    --pd-cook: calc(96px * var(--stage-inv, 1));
+    --pd-right: calc(48px * var(--stage-inv, 1));
+    --pd-tray: calc(48px * var(--stage-inv, 1));
+    --pd-bottom: calc(56px * var(--stage-inv, 1));
+    --pd-y-game: var(--pd-top);
+    --pd-canvas-h: calc(var(--stage-h) - var(--pd-top) - var(--pd-cook) - var(--pd-right) - var(--pd-tray) - var(--pd-bottom));
+  }
+  html[data-stage="portrait"][data-hud-open="0"] {
+    --pd-y-game: calc(var(--pd-top) + var(--pd-pill));
+    --pd-canvas-h: calc(var(--stage-h) - var(--pd-top) - var(--pd-pill) - var(--pd-cook) - var(--pd-right) - var(--pd-tray) - var(--pd-bottom));
+  }
+
+  /* 场景：占满预算里剩下的高度。canvas 的 CSS 盒就是 #game 的 100%，
+     位图用 object-fit: cover 等比铺满（底部对齐、左右裁）—— 只放大不拉长。 */
+  html[data-stage="portrait"] #game {
+    top: var(--pd-y-game);
+    height: var(--pd-canvas-h);
+    overflow: hidden;
+  }
+  html[data-stage="portrait"] #game canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  /* ── 2. 顶栏：紧凑日期（1 个文本节点）替代 .date 的 5 个节点 ──────────── */
+  html[data-stage="portrait"] #topbar .date { display: none; }
+  html[data-stage="portrait"] #topbar .pdate {
+    grid-area: date;
+    display: block;
+    align-self: center;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+    font-size: var(--t-0);
+    line-height: 1.05;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html[data-stage="portrait"] #topbar[data-live] .pdate,
+  html[data-stage="portrait"] #topbar:has(.pill.done) .pdate { display: none; }
+  /* 手机上「评价」两个字让位给数字：★ 3.0 自带说法，省下的 1 个文本节点给判据 g 的预算。 */
+  html[data-stage="portrait"] #topbar > .stat:has([data-stars]) > .k { display: none; }
+  /* 批 MB78′（2026-12-20）：「现金」两个字也让位给数字（¥15,000 自带说法）—— 省下的 1 个文本节点
+     让首屏常驻文字节点落在判据 ≤34 以内（360×800 = 34 / open = 31）。 */
+  html[data-stage="portrait"] #topbar > .stat:has([data-cash]) > .k { display: none; }
+
+  /* ── 3. 单操作卡 #cook ─────────────────────────────────────────────────── */
+  html[data-stage="portrait"] #float { display: none !important; }
+  html[data-stage="portrait"] #cook {
+    left: 8px;
+    right: 8px;
+    top: var(--pd-y-cook);
+    width: auto;
+    height: var(--pd-cook);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+    column-gap: 4px;
+    row-gap: 0;
+    padding: 1px 4px 1px;
+    overflow: hidden;
+    border-width: 2px;
+    box-shadow: 2px 2px 0 rgba(195, 173, 132, 0.85);
+    pointer-events: none;
+  }
+  html[data-stage="portrait"] #cook .cookttl {
+    display: flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    height: var(--tap-floor);
+    padding: 0 2px 0 0;
+    border-bottom: 0;
+    background: transparent;
+    color: var(--ink);
+    white-space: nowrap;
+    font-size: var(--t-0);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+  html[data-stage="portrait"] #cook .cookttl .ct-brand,
+  html[data-stage="portrait"] #cook .cookttl .ct-full { display: none; }
+  html[data-stage="portrait"] #cook .cookttl .ct-now { display: inline; }
+  html[data-stage="portrait"] #cook .cookstage {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    gap: 3px;
+    height: var(--tap-floor);
+    padding: 0;
+  }
+  html[data-stage="portrait"] #cook .cookstage .cstep {
+    display: block;
+    pointer-events: auto;
+    flex: 1 1 0;
+    min-width: var(--tap-floor);
+    height: var(--tap-floor);
+    min-height: var(--tap-floor);
+    box-sizing: border-box;
+    padding: 0 1px;
+    border: 2px solid var(--shadow);
+    background: var(--cream);
+    color: var(--sand);
+    font-family: inherit;
+    font-size: var(--t-0);
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  /* 批 MB78′：手机竖屏用四拍按钮，桌面/平板那排非交互 span 壳（data-cook-lbl）在这里藏掉。 */
+  html[data-stage="portrait"] #cook .cookstage > span { display: none; }
+  html[data-stage="portrait"] #cook .cookbar {
+    flex: 1 1 100%;
+    height: calc(2px * var(--stage-inv, 1));
+    margin: 0 2px;
+    border: 0;
+    background: var(--paper2);
+  }
+  html[data-stage="portrait"] #cook .opdish {
+    display: flex;
+    flex: 1 1 100%;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: var(--tap-floor);
+    overflow: hidden;
+  }
+  html[data-stage="portrait"] #cook .opdish > div {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  html[data-stage="portrait"] #cook .opdish .t1 {
+    font-size: var(--t-1);
+    line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html[data-stage="portrait"] #cook .opdish .t1 b { font-size: var(--t-1); }
+  html[data-stage="portrait"] #cook .opdish .tgrade {
+    display: inline-block;
+    margin-left: 3px;
+    padding: 0 3px;
+    border: 1px solid var(--ink);
+    background: var(--bamboo);
+    color: var(--paper);
+    font-style: normal;
+    font-size: var(--t-0);
+    line-height: 1.1;
+    vertical-align: baseline;
+  }
+  html[data-stage="portrait"] #cook .opdish .t2,
+  html[data-stage="portrait"] #cook .opdish .tierrow,
+  html[data-stage="portrait"] #cook .opdish .mktrow { display: none; }
+  html[data-stage="portrait"] #cook .opdish .cooknow {
+    flex: 0 0 auto;
+    max-width: 45%;
+    padding: 0;
+    font-size: var(--t-0);
+    line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html[data-stage="portrait"] #cook .opdish .dishmore {
+    flex: 0 0 auto;
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: var(--tap-floor);
+    min-height: var(--tap-floor);
+    height: var(--tap-floor);
+    margin: 0;
+    padding: 2px;
+    border: 2px solid var(--ink);
+    background: var(--paper2);
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--shadow);
+    font-family: inherit;
+    font-size: var(--t-0);
+    line-height: 1.05;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  /* 单操作卡展开（「详情」）：叠层盖在场景上，从场景顶 52px 一行以下开始，到操作卡底边为止 */
+  html[data-stage="portrait"] #cook.dish-open {
+    top: calc(var(--pd-y-game) + 52px * var(--stage-inv, 1));
+    height: auto;
+    max-height: calc(var(--pd-canvas-h) - 52px * var(--stage-inv, 1) + var(--pd-cook));
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 80;
+    padding: calc(var(--tap-floor) + 3px) 4px 4px;
+    background: rgba(255, 248, 230, 0.99);
+    pointer-events: auto;
+  }
+  html[data-stage="portrait"] #cook.dish-open .cookttl,
+  html[data-stage="portrait"] #cook.dish-open .cookstage,
+  html[data-stage="portrait"] #cook.dish-open .cookbar,
+  html[data-stage="portrait"] #cook.dish-open .cooknow { display: none !important; }
+  html[data-stage="portrait"] #cook.dish-open .opdish { display: block; height: auto; overflow: visible; }
+  html[data-stage="portrait"] #cook.dish-open .opdish > div { overflow: visible; padding-right: 0; }
+  html[data-stage="portrait"] #cook.dish-open .t1 { white-space: normal; }
+  html[data-stage="portrait"] #cook.dish-open .opdish .t2 {
+    display: block;
+    font-size: var(--t-0);
+    line-height: 1.25;
+    white-space: normal;
+  }
+  html[data-stage="portrait"] #cook.dish-open .opdish .tierrow {
+    display: grid;
+    gap: 5px;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--shadow);
+  }
+  html[data-stage="portrait"] #cook.dish-open .opdish .trow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--t-0);
+    line-height: 1.35;
+  }
+  html[data-stage="portrait"] #cook.dish-open .opdish .tdim {
+    width: auto;
+    min-width: 1.3em;
+    flex: 0 0 auto;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  html[data-stage="portrait"] #cook.dish-open .opdish .tcells {
+    flex: 0 0 auto;
+    gap: 2px;
+    align-items: center;
+  }
+  html[data-stage="portrait"] #cook.dish-open .opdish .tcells i {
+    width: 8px;
+    height: 12px;
+    border-width: 1px;
+  }
+  html[data-stage="portrait"] #cook.dish-open .opdish .tword {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.35;
+  }
+  html[data-stage="portrait"] #cook.dish-open .opdish .mktrow {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--shadow);
+    white-space: normal;
+    font-size: var(--t-0);
+    line-height: 1.35;
+  }
+  html[data-stage="portrait"] #cook.dish-open .opdish .mktrow.on { display: block; }
+  html[data-stage="portrait"] #cook.dish-open .opdish .dishmore {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+  }
+  html[data-stage="portrait"] #hud:has(#cook.dish-open) .guiderestore {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* ── 4. 候餐条 #right：一行摘要（按钮）+ 叠层展开 ─────────────────────── */
+  html[data-stage="portrait"] #right {
+    left: 8px;
+    right: 8px;
+    top: var(--pd-y-right);
+    width: auto;
+    height: var(--pd-right);
+    min-height: 0;
+    max-height: var(--pd-right);
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    overflow: hidden;
+    border-width: 2px;
+    box-shadow: 2px 2px 0 rgba(195, 173, 132, 0.85);
+  }
+  html[data-stage="portrait"] #right .rightsum {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--tap-floor);
+    min-height: var(--tap-floor);
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    box-shadow: none;
+    font-family: inherit;
+    font-size: var(--t-0);
+    line-height: 1.05;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  html[data-stage="portrait"] #right:not(.open) > :not(.rightsum) { display: none !important; }
+  html[data-stage="portrait"] #right.open {
+    left: 8px;
+    right: 8px;
+    top: calc(var(--pd-top) + 4px * var(--stage-inv, 1));
+    width: auto;
+    height: calc(var(--stage-h) - var(--pd-top) - var(--pd-bottom) - var(--pd-tray) - 12px * var(--stage-inv, 1));
+    max-height: none;
+    margin: 0;
+    z-index: 82;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    align-content: start;
+    align-items: initial;
+    column-gap: 4px;
+    row-gap: 2px;
+    padding: 4px 6px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: rgba(255, 248, 230, 0.99);
+    pointer-events: auto;
+  }
+  html[data-stage="portrait"] #right.open .rightsum { display: none; }
+  html[data-stage="portrait"] #right.open .ttl { display: block !important; }
+  html[data-stage="portrait"] #right.open[data-live="0"] .frenzy { display: flex !important; }
+  html[data-stage="portrait"] #right.open .custlist { max-height: none; }
+  html[data-stage="portrait"] #right.open .frenzy { flex-wrap: wrap; }
+  html[data-stage="portrait"] #right.open .frenzy .fzbar { display: block; flex: 1 1 60px; min-width: 24px; }
+  html[data-stage="portrait"] #right.open .frenzy .fztxt { flex: 1 1 100%; }
+
+  /* ── 5. 浇头条 #tray：一行「浇头 n/21」+ 横滑料名 ─────────────────────── */
+  html[data-stage="portrait"] #tray {
+    left: 8px;
+    right: 8px;
+    top: var(--pd-y-tray);
+    bottom: auto;
+    width: auto;
+    height: var(--pd-tray);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px;
+    overflow: hidden;
+    border-width: 2px;
+    box-shadow: 2px 2px 0 rgba(195, 173, 132, 0.85);
+  }
+  html[data-stage="portrait"] #tray .trayttl {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: var(--t-0);
+    line-height: 1.05;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: visible;
+  }
+  html[data-stage="portrait"] #tray .trayttl::after { display: none; }
+  html[data-stage="portrait"] #tray .trayttl .trayttl-long { display: none; }
+  html[data-stage="portrait"] #tray .trayttl [data-topcount] { display: inline !important; }
+  html[data-stage="portrait"] #tray .chips {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  html[data-stage="portrait"] #tray .chips .chip {
+    min-width: var(--tap-floor);
+    min-height: var(--tap-floor);
+    height: var(--tap-floor);
+    padding: 2px 5px;
   }
 }

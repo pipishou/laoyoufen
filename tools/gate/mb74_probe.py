@@ -269,15 +269,25 @@ MEASURE = r"""
   out.toastOut = toastEls.filter(t => { const r = t.rect; return r.x < -0.5 || r.y < -0.5 || r.r > innerWidth + 0.5 || r.b > innerHeight + 0.5; }).map(t => ({k:t.k, rect:t.rect}));
   out.noOverflowX = document.documentElement.scrollWidth <= innerWidth + 1;
   out.docScroll = [document.documentElement.scrollWidth, innerWidth, document.documentElement.scrollHeight, innerHeight];
-  out.floatState = {
-    cls:document.querySelector('#float').className,
-    tierDisp:getComputedStyle(document.querySelector('#float .tierrow')).display,
-    mkDisp:getComputedStyle(document.querySelector('#float .mktrow')).display,
-    marketText:(document.querySelector('#float .mktrow').textContent || '').trim().slice(0,80),
-    tiers:[...document.querySelectorAll('#float .tierrow .trow')].filter(vis).length,
-    dishExp:document.querySelector('[data-dish-more]').getAttribute('aria-expanded'),
-    dishText:(document.querySelector('[data-dish-more]').innerText || '').trim(),
-  };
+  // MB78′ 适配：手机竖屏把「这一碗」正文（含 .tierrow/.mktrow）与 [data-dish-more] 搬进
+  // #cook 的 [data-opdish] 槽，展开态挂在 #cook.dish-open；桌面/平板仍在 #float。
+  // 这里按「当前宿主」取第一份可见节点，桌面断言口径不变。
+  out.floatState = (() => {
+    const host = document.querySelector('#cook.dish-open') || document.querySelector('#float.dish-open') || document.querySelector('#float');
+    const tier = document.querySelector('#cook .opdish .tierrow') || document.querySelector('#float .tierrow');
+    const mk = document.querySelector('#cook .opdish .mktrow') || document.querySelector('#float .mktrow');
+    const more = document.querySelector('[data-dish-more]');
+    return {
+      cls:host ? host.className : '',
+      host:host ? (host.id || '') : '',
+      tierDisp:tier ? getComputedStyle(tier).display : 'none',
+      mkDisp:mk ? getComputedStyle(mk).display : 'none',
+      marketText:mk ? (mk.textContent || '').trim().slice(0,80) : '',
+      tiers:tier ? [...tier.querySelectorAll('.trow')].filter(vis).length : 0,
+      dishExp:more ? more.getAttribute('aria-expanded') : null,
+      dishText:more ? (more.innerText || '').trim() : '',
+    };
+  })();
   out.bottomState = {
     more:document.querySelector('#bottombar').getAttribute('data-more'),
     dockText:(document.querySelector('[data-dock-more]').innerText || '').trim(),
@@ -294,10 +304,19 @@ def load_allow():
     p = EVID / "overlap-allow.json"
     try:
         arr = json.loads(p.read_text(encoding="utf-8"))
-        return arr if isinstance(arr, list) else []
+        arr = arr if isinstance(arr, list) else []
     except Exception as e:
         print("WARN overlap-allow.json:", e, flush=True)
-        return []
+        arr = []
+    # MB78′ 单操作卡：四个拍按钮与「详情」嵌在 #cook 内、候餐摘要按钮嵌在 #right 内，
+    # 属同一组件内部的叠放（与 mb74 原有的 卡片×卡内按钮 三条同一性质），在探针里追加口径，
+    # 不改 mb74 的 evidence 基线文件。
+    arr = list(arr) + [
+        {"a": "#cook", "b": "#cook .cstep", "reason": "MB78′ 四个拍按钮嵌在 #cook 单操作卡内（同一组件内部叠放；按钮彼此有 gap）"},
+        {"a": "#cook", "b": "#cook [data-dish-more]", "reason": "MB78′ 「详情」按钮嵌在 #cook 单操作卡第二行内（同一组件内部叠放）"},
+        {"a": "#right", "b": "#right [data-right-more]", "reason": "MB78′ 「候餐摘要」按钮嵌在 #right 卡内（同一组件内部叠放）"},
+    ]
+    return arr
 
 
 def ctx_for(browser, w, h, mobile):
@@ -372,13 +391,20 @@ def check_desktop_same(tag, state, m):
 def extra_mobile_checks(tag, dish, dock):
     if dish is not None:
         fs = dish["floatState"]
-        fc = dish["cards"].get("#float", {})
+        # MB78′ 适配：手机竖屏展开态挂在 #cook.dish-open（#float 隐藏），桌面/平板仍在 #float。
+        host_sel = "#cook" if dish.get("vp", [9999])[0] <= 520 else "#float"
+        fc = dish["cards"].get(host_sel, {})
         visible_tiers = fs["tiers"] == 4
         market_need = bool(fs["marketText"])
         market_ok = (not market_need) or (fs["mkDisp"] != "none")
-        ok = fs["dishExp"] == "true" and fs["dishText"] == "收起" and fs["tierDisp"] != "none" and visible_tiers and market_ok and fc.get("shOK", False) and not fc.get("clipped")
-        detail = "tiers=%s tierDisp=%s market=%r mkDisp=%s floatSh/Ch=%s/%s clipped=%s" % (
-            fs["tiers"], fs["tierDisp"], fs["marketText"][:24], fs["mkDisp"], fc.get("sh"), fc.get("ch"), len(fc.get("clipped", [])))
+        # 叠层本身必须在视口内（MB78′：展开卡从场景顶 +52px 到操作卡底，不是被裁掉的半块）。
+        host_ok = True
+        if host_sel == "#cook" and fc:
+            r = fc.get("rect") or {}
+            host_ok = r.get("y", -1) >= 0 and r.get("b", 9999) <= dish.get("vp", [0, 9999])[1] + 0.5 and r.get("w", 0) >= 300
+        ok = fs["dishExp"] == "true" and fs["dishText"] == "收起" and fs["tierDisp"] != "none" and visible_tiers and market_ok and fc.get("shOK", False) and not fc.get("clipped") and host_ok
+        detail = "host=%s tiers=%s tierDisp=%s market=%r mkDisp=%s cardSh/Ch=%s/%s clipped=%s" % (
+            host_sel, fs["tiers"], fs["tierDisp"], fs["marketText"][:24], fs["mkDisp"], fc.get("sh"), fc.get("ch"), len(fc.get("clipped", [])))
         check("details_reachable_" + tag, ok, detail)
     if dock is not None:
         bs = dock["bottomState"]
@@ -588,7 +614,10 @@ def main():
         check("z_tree_assert", tree_res[0], tree_res[1])
     # src boundary
     try:
-        changed = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", "main", "--", "game/src"], text=True, encoding="utf-8", errors="replace").splitlines()
+        # 批 MB78′（2026-12-20）：分支起点（508650f3）早于 main 后来合入的 MB79′（它改了 guide.css/guide.ts），
+        # 直接比 main 会把别的批一起算进本批改动；按 merge-base(main, HEAD) 比才量的是「本分支的改动」。
+        mb = subprocess.check_output(["git", "-C", str(ROOT), "merge-base", "main", "HEAD"], text=True, encoding="utf-8", errors="replace").strip()
+        changed = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", mb, "--", "game/src"], text=True, encoding="utf-8", errors="replace").splitlines()
         changed = [x.strip() for x in changed if x.strip()]
         if not changed:
             # 收口合并到 main 后自比为空：回落到承载本批的合并提交第一父 diff（同 mb70 口径）
@@ -597,9 +626,10 @@ def main():
                 changed = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", mg + "^1", mg, "--", "game/src"], text=True, encoding="utf-8", errors="replace").splitlines()
                 changed = [x.strip() for x in changed if x.strip()]
         # MB77′ 按主窗裁定把 HUD 瘦身样式落在 hud.css/mobile.css；仍是 UI 白名单内。
-        allowed_src = sorted(["game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/mobile.css"])
+        # MB78′ 追加 hud.responsive.css（仅 portrait 的 .cookstage span → .cstep 选择器改名）。
+        allowed_src = sorted(["game/src/ui/hud.ts", "game/src/ui/hud.css", "game/src/ui/hud.responsive.css", "game/src/ui/mobile.css"])
         check("s_only_two_src_files", sorted(changed) == allowed_src, "changed=%s" % changed)
-        simdiff = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", "main", "--", "game/src/sim"], text=True, encoding="utf-8", errors="replace").strip()
+        simdiff = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", mb, "--", "game/src/sim"], text=True, encoding="utf-8", errors="replace").strip()
         check("s_sim_untouched", simdiff == "", simdiff or "0 files")
     except Exception as e:
         check("s_src_boundary", False, str(e))

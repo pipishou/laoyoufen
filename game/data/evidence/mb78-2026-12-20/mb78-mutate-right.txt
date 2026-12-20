@@ -1,0 +1,1 @@
+mutate=right rightH=111.3 canvasH=444.0 red=['d_right_summary(rightH=111.3 != 48)']

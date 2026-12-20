@@ -50,7 +50,10 @@ describe("P750 · 现炒卡抬头一行放下，不压工序行", () => {
 
   it("抬头里的品牌前缀单独包了一层（不然藏不掉）", () => {
     const ts = readFileSync(join(UI, "hud.ts"), "utf8");
-    expect(ts).toMatch(/<div class="cookttl"><span class="ct-brand">老 友 粉 · <\/span>现 炒 现 煮<\/div>/);
+    // 批 MB78′：手机竖屏把抬头压成「现炒现煮」短版（.ct-now），长版包进 .ct-full 以便收掉
+    expect(ts).toMatch(
+      /<div class="cookttl"><span class="ct-brand">老 友 粉 · <\/span><span class="ct-full">现 炒 现 煮<\/span><span class="ct-now">现炒现煮<\/span><\/div>/
+    );
   });
 
   it("这一碗那块改成从上往下排（基样式 align-items:center 会把首行顶到卡外）", () => {
