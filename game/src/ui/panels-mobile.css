@@ -51,13 +51,15 @@
 
   /* 4) 折叠块：默认收起（招牌 signature 折叠在模板里带 open），一行一个 ≥44 屏幕像素高的折叠头 */
   .pane[data-pane="recipe"] details.rfold,
-  .pane[data-pane="recipe"] details.rmore {
+  .pane[data-pane="recipe"] details.rmore,
+  .pane[data-pane="recipe"] details.rmore2 {
     margin: 6px 0 0;
     border: 2px solid var(--ink);
     background: var(--paper2);
   }
   .pane[data-pane="recipe"] details.rfold > summary,
-  .pane[data-pane="recipe"] details.rmore > summary {
+  .pane[data-pane="recipe"] details.rmore > summary,
+  .pane[data-pane="recipe"] details.rmore2 > summary {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -68,7 +70,8 @@
     list-style: none;
   }
   .pane[data-pane="recipe"] details.rfold > summary::-webkit-details-marker,
-  .pane[data-pane="recipe"] details.rmore > summary::-webkit-details-marker {
+  .pane[data-pane="recipe"] details.rmore > summary::-webkit-details-marker,
+  .pane[data-pane="recipe"] details.rmore2 > summary::-webkit-details-marker {
     display: none;
   }
   .pane[data-pane="recipe"] .rfoldhd > .sechd {
@@ -92,9 +95,55 @@
   .pane[data-pane="recipe"] .rfoldhint::after { content: " ▸"; }
   .pane[data-pane="recipe"] details[open] > summary .rfoldhint::after { content: " ▾"; }
   .pane[data-pane="recipe"] details.rfold > :not(summary),
-  .pane[data-pane="recipe"] details.rmore > :not(summary) {
+  .pane[data-pane="recipe"] details.rmore > :not(summary),
+  .pane[data-pane="recipe"] details.rmore2 > :not(summary) {
     padding: 0 6px 6px;
     box-sizing: border-box;
   }
   .pane[data-pane="recipe"] details.rmore > .rmorebody > .dishnote:empty { display: none; }
+
+  /* 5) 批 MB79′：配方四子页签（调味 / 火候 / 粉型 / 售价）—— 一题一页 */
+  .pane[data-pane="recipe"] .rhead {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 2px 2px 4px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .pane[data-pane="recipe"] .rhead .rheadname { font-size: var(--t-1); }
+  .pane[data-pane="recipe"] .rhead .rheadscore { font-size: var(--t-1); }
+  .pane[data-pane="recipe"] .rhead .rheadgrade { font-size: var(--t-0); color: var(--wood); }
+  .pane[data-pane="recipe"] .rsubs {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 6px;
+  }
+  .pane[data-pane="recipe"] .rsub {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: var(--tap-floor, max(44px, var(--tap-min)));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: var(--t-0);
+    letter-spacing: 1px;
+    border: 2px solid var(--ink);
+    background: var(--paper2);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .pane[data-pane="recipe"] .rsub.on {
+    background: var(--mustard);
+    color: var(--ink);
+  }
+  .pane[data-pane="recipe"] .rsubp[hidden] { display: none; }
+  .pane[data-pane="recipe"] .rneed {
+    padding: 2px 2px;
+    font-size: var(--t-0);
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 700;
+  }
 }

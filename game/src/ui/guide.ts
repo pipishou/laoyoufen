@@ -376,6 +376,11 @@ export function bestSlider(state: GameState): SliderPick | null {
       if (gain > 0 && (!best || gain > best.after - best.before)) best = { group, index, label, value: v, before, after };
     }
   };
+  // 批 MB79′（主窗授权 · 方案 A）：手机版配方拆成四子页后，默认「调味」页只露 soup:0..2
+  // （其余滑杆在折叠里或「粉型」子页）。引导必须指向玩家当下看得见、拖得动的滑杆 ——
+  // 先只在这三根里挑；三根都没增益（例如开局就把它们调到顶了），才退回全量。
+  SOUP_DEFS.slice(0, 3).forEach((d, i) => consider("soup", i, d.label, Number(state.recipe.soup[i] ?? d.min), d.min, d.max));
+  if (best) return best;
   SOUP_DEFS.forEach((d, i) => consider("soup", i, d.label, Number(state.recipe.soup[i] ?? d.min), d.min, d.max));
   NOODLE_DEFS.forEach((d, i) => consider("noodle", i, d.label, Number(state.recipe.noodle[i] ?? d.min), d.min, d.max));
   return best;

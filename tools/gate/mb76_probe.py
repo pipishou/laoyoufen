@@ -182,8 +182,13 @@ def hit_test(pg, rect, sel):
     )
 
 
-def drag_slider(pg, ctx, slider):
-    """CDP 触摸拖：从拇指位置一路拖到滑杆最右端（最大值）。"""
+def drag_slider(pg, ctx, slider, target=None):
+    """CDP 触摸拖：从拇指位置拖到 target（默认 = 滑杆最右端最大值）。
+
+    批 MB79′ 适配：引导落点从「韧性 noodle:3（拉到 100 = 最大值）」变成默认「调味」页的
+    「酸笋发酵 soup:0（拉到 60）」—— 拖到最右端 100 分数反而掉到 63。改成「按教练说的数拖」：
+    从 coach 文案里读 (拉到|拨到|调到) N，换算成滑杆比例（等价于玩家照着教练的话拖到那一格）。
+    """
     r = slider["rect"]
     v = slider["value"]
     lo, hi = slider["min"], slider["max"]
@@ -191,7 +196,12 @@ def drag_slider(pg, ctx, slider):
     pad = 10.0
     x0 = r["l"] + pad + (r["w"] - 2 * pad) * frac
     y0 = r["t"] + r["h"] / 2.0
-    x1 = r["r"] - pad
+    if target is None:
+        x1 = r["r"] - pad
+    else:
+        t = max(lo, min(hi, target))
+        tfrac = 0.0 if hi == lo else (t - lo) / (hi - lo)
+        x1 = r["l"] + pad + (r["w"] - 2 * pad) * tfrac
     cdp = ctx.new_cdp_session(pg)
     cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": y0, "id": 1}]})
     steps = 8
@@ -269,7 +279,8 @@ def run_flow(b, w=360, h=800):
 
         # e CDP 触摸拖滑杆 → 达标
         if sl:
-            drag_slider(pg, ctx, sl)
+            mt = re.search(r"(?:拉到|拨到|调到)\s*(\d+)", txt)
+            drag_slider(pg, ctx, sl, int(mt.group(1)) if mt else None)
         s2 = snap(pg)
         c2 = s2.get("coach") or {}
         t2 = c2.get("text", "")

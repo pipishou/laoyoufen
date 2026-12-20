@@ -155,76 +155,99 @@ function recipeDesktopHtml(): string {
 function recipeMobileHtml(): string {
   return `
         <section class="pane" data-pane="recipe">
-          <button type="button" class="beatopen" data-beat-open>
-            <span class="beatopentt">做这一锅</span>
-            <span class="beatopenhint">煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃</span>
-          </button>
-          <details class="beatfold" data-beatfold>
-            <summary class="beatfoldhd">
-              <span class="beatfoldtt">三拍做粉 · 煸 / 炒 / 汤</span>
-              <span class="beatfoldhint">点开填三段读数</span>
-            </summary>
-            <div data-body="beat"></div>
-          </details>
-          <div class="rgrid">
-            <div class="rcol narrow">
-              <div class="sechd">${icon("star")}实时评分</div>
-              <div class="dishname" data-dishname>老友粉</div>
-              <div class="scorebig"><b data-scorebig>--</b><span data-grade>B</span></div>
-              <div class="rdims" data-rdims></div>
-              <div class="rline" data-rline></div>
-              <details class="rmore" data-scoremore>
-                <summary class="rfoldhd"><span class="rfoldtt">评分细目 · 酸香与成本</span><span class="rfoldhint">点开</span></summary>
-                <div class="rmorebody">
-                  <div class="dishnote" data-dishnote></div>
-                  <div class="subs" data-sub-list></div>
-                  <div class="econ2" data-econ2></div>
-                  <div class="qbox" data-quality></div>
-                  <div class="flavorbox" data-flavors></div>
-                  <div class="pairbox" data-pairs></div>
+          <div class="rhead">
+            <span class="rheadname" data-dishname>老友粉</span><span class="rheaddot">·</span><b class="rheadscore" data-rheadscore>--</b><span class="rheadgrade" data-rheadgrade>B</span>
+          </div>
+          <div class="rsubs" role="tablist" aria-label="配方子页">
+            <button type="button" class="rsub on" role="tab" aria-selected="true" data-recipe-sub="taste">调味</button>
+            <button type="button" class="rsub" role="tab" aria-selected="false" data-recipe-sub="heat">火候</button>
+            <button type="button" class="rsub" role="tab" aria-selected="false" data-recipe-sub="flour">粉型</button>
+            <button type="button" class="rsub" role="tab" aria-selected="false" data-recipe-sub="price">售价</button>
+          </div>
+          <div class="rsubp" data-rsubpane="taste" role="tabpanel">
+            <div class="rgrid">
+              <div class="rcol narrow">
+                <div class="scorebig"><b data-scorebig>--</b><span data-grade>B</span></div>
+                <div class="rneed" data-rneed></div>
+                <div class="rdims" data-rdims></div>
+                <details class="rmore" data-scoremore>
+                  <summary class="rfoldhd"><span class="rfoldtt">评分细目 · 酸香与成本</span><span class="rfoldhint">点开</span></summary>
+                  <div class="rmorebody">
+                    <div class="dishnote" data-dishnote></div>
+                    <div class="subs" data-sub-list></div>
+                    <div class="econ2" data-econ2></div>
+                    <div class="qbox" data-quality></div>
+                    <div class="flavorbox" data-flavors></div>
+                    <div class="pairbox" data-pairs></div>
+                  </div>
+                </details>
+              </div>
+              <div class="rcol">
+                <div class="sechd">${icon("pan")}汤底 · 3 条关键</div>
+                <div class="sliders" data-sliders="soup">${sliderRows("soup", SOUP_DEFS.slice(0, 3))}
+                  <details class="rmore2" data-rfold="rest">
+                    <summary class="rfoldhd"><span class="rfoldtt">其余 ${SOUP_DEFS.length - 3} 参 · 咸鲜辣蒜汤浊</span><span class="rfoldhint">点开</span></summary>
+                    <div class="sliders" data-sliders="souprest">${sliderRows("soup", SOUP_DEFS.slice(3), 3)}</div>
+                  </details>
                 </div>
-              </details>
+                <details class="rfold" data-rfold="menu">
+                  <summary class="rfoldhd"><span class="sechd">${icon("bowl")}菜单 · 今天卖几款<span class="sechint" data-menusum></span></span><span class="rfoldhint">点开</span></summary>
+                  <div class="menucards" data-menu></div>
+                </details>
+                <details class="rfold" data-rfold="bases">
+                  <summary class="rfoldhd"><span class="sechd">${icon("pot")}汤底 · 骨汤打底，再加一味<span class="sechint" data-basesum></span></span><span class="rfoldhint">点开</span></summary>
+                  <div class="lmeta" data-broth></div>
+                  <div class="bases" data-bases></div>
+                  <div class="lmeta" data-basedelta></div>
+                  <div class="lmeta" data-stepheld></div>
+                </details>
+                <details class="rfold" data-rfold="mains">
+                  <summary class="rfoldhd"><span class="sechd">${icon("pan")}主料 · 这碗是什么肉<span class="sechint" data-mainsum></span></span><span class="rfoldhint">点开</span></summary>
+                  <div class="mains" data-mains></div>
+                </details>
+                <details class="rfold" data-rfold="portions">
+                  <summary class="rfoldhd"><span class="sechd">${icon("grade")}份量 · 二两还是三两<span class="sechint" data-portionsum></span></span><span class="rfoldhint">点开</span></summary>
+                  <div class="portions" data-portions></div>
+                </details>
+                <details class="rfold" data-rfold="grades">
+                  <summary class="rfoldhd"><span class="sechd">${icon("bowl")}进货 · 米与骨<span class="sechint" data-gradesum></span></span><span class="rfoldhint">点开</span></summary>
+                  <div class="grades" data-grades></div>
+                </details>
+                <details class="rfold" data-rfold="signature">
+                  <summary class="rfoldhd"><span class="sechd">${icon("star")}招牌 · 门口立一块<span class="sechint" data-sigsum></span></span><span class="rfoldhint">点开</span></summary>
+                  <div class="lmeta" data-sigscope>${SIGNATURE_SCOPE_WORDS}</div>
+                  <div data-signature></div>
+                </details>
+              </div>
             </div>
-            <div class="rcol">
-              <div class="sechd">${icon("pan")}汤底 · 8 参</div>
-              <div class="sliders" data-sliders="soup">${sliderRows("soup", SOUP_DEFS)}</div>
-              <div class="sechd">${icon("coin")}售价 · 客单价</div>
-              <label class="sl"><span class="slk">每碗</span><input type="range" min="6" max="25" step="1" data-price><b data-pricev>12</b></label>
-              <div class="sechd">${icon("pan")}米粉 · 5 参</div>
-              <div class="sliders" data-sliders="noodle">${sliderRows("noodle", NOODLE_DEFS)}</div>
-              <details class="rfold" data-rfold="menu">
-                <summary class="rfoldhd"><span class="sechd">${icon("bowl")}菜单 · 今天卖几款<span class="sechint" data-menusum></span></span><span class="rfoldhint">点开</span></summary>
-                <div class="menucards" data-menu></div>
-              </details>
-              <details class="rfold" data-rfold="bases">
-                <summary class="rfoldhd"><span class="sechd">${icon("pot")}汤底 · 骨汤打底，再加一味<span class="sechint" data-basesum></span></span><span class="rfoldhint">点开</span></summary>
-                <div class="lmeta" data-broth></div>
-                <div class="bases" data-bases></div>
-                <div class="lmeta" data-basedelta></div>
-                <div class="lmeta" data-stepheld></div>
-              </details>
-              <details class="rfold" data-rfold="mains">
-                <summary class="rfoldhd"><span class="sechd">${icon("pan")}主料 · 这碗是什么肉<span class="sechint" data-mainsum></span></span><span class="rfoldhint">点开</span></summary>
-                <div class="mains" data-mains></div>
-              </details>
-              <details class="rfold" data-rfold="portions">
-                <summary class="rfoldhd"><span class="sechd">${icon("grade")}份量 · 二两还是三两<span class="sechint" data-portionsum></span></span><span class="rfoldhint">点开</span></summary>
-                <div class="portions" data-portions></div>
-              </details>
+          </div>
+          <div class="rsubp" data-rsubpane="heat" role="tabpanel" hidden>
+            <button type="button" class="beatopen" data-beat-open>
+              <span class="beatopentt">做这一锅</span>
+              <span class="beatopenhint">煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃</span>
+            </button>
+            <details class="beatfold" data-beatfold open>
+              <summary class="beatfoldhd">
+                <span class="beatfoldtt">三拍做粉 · 煸 / 炒 / 汤</span>
+                <span class="beatfoldhint">点开填三段读数</span>
+              </summary>
+              <div data-body="beat"></div>
+            </details>
+          </div>
+          <div class="rsubp" data-rsubpane="flour" role="tabpanel" hidden>
+            <div class="sechd">${icon("bowl")}粉型 · 卖哪种粉<span class="sechint" data-noodlesum></span></div>
+            <div class="noodles" data-noodles></div>
+            <div class="sliders" data-sliders="noodle">
               <details class="rfold" data-rfold="noodles">
-                <summary class="rfoldhd"><span class="sechd">${icon("bowl")}粉型 · 卖哪种粉<span class="sechint" data-noodlesum></span></span><span class="rfoldhint">点开</span></summary>
-                <div class="noodles" data-noodles></div>
-              </details>
-              <details class="rfold" data-rfold="grades">
-                <summary class="rfoldhd"><span class="sechd">${icon("bowl")}进货 · 米与骨<span class="sechint" data-gradesum></span></span><span class="rfoldhint">点开</span></summary>
-                <div class="grades" data-grades></div>
-              </details>
-              <details class="rfold" data-rfold="signature" open>
-                <summary class="rfoldhd"><span class="sechd">${icon("star")}招牌 · 门口立一块<span class="sechint" data-sigsum></span></span><span class="rfoldhint">收起</span></summary>
-                <div class="lmeta" data-sigscope>${SIGNATURE_SCOPE_WORDS}</div>
-                <div data-signature></div>
+                <summary class="rfoldhd"><span class="sechd">${icon("pan")}米粉 · 5 参</span><span class="rfoldhint">点开</span></summary>
+                ${sliderRows("noodle", NOODLE_DEFS)}
               </details>
             </div>
+          </div>
+          <div class="rsubp" data-rsubpane="price" role="tabpanel" hidden>
+            <div class="sechd">${icon("coin")}售价 · 客单价</div>
+            <label class="sl"><span class="slk">每碗</span><input type="range" min="6" max="25" step="1" data-price><b data-pricev>12</b></label>
+            <div class="rline" data-rline></div>
           </div>
         </section>
   `;
@@ -277,7 +300,17 @@ export function renderRecipe(s: GameState, score: RecipeScore, ctx: RecipeCtx): 
       }
       const rlineEl = wrap.querySelector<HTMLElement>("[data-rline]");
       if (rlineEl) {
-        rlineEl.textContent = `售价 ¥${s.price} · 成本 ¥${score.cost.toFixed(1)} · 毛利 ¥${realMargin.toFixed(1)}`;
+        rlineEl.textContent = `成本 ¥${score.cost.toFixed(1)} · 毛利 ¥${realMargin.toFixed(1)} · 参考价 ¥${suggested}`;
+      }
+      // 批 MB79′：四子页签 —— 顶部摘要（老友粉 · 68 B 来自 state）与「还差 N 分到 70」一行（随分数变）
+      const rheadScoreEl = wrap.querySelector<HTMLElement>("[data-rheadscore]");
+      if (rheadScoreEl) rheadScoreEl.textContent = String(score.total);
+      const rheadGradeEl = wrap.querySelector<HTMLElement>("[data-rheadgrade]");
+      if (rheadGradeEl) rheadGradeEl.textContent = score.grade;
+      const rneedEl = wrap.querySelector<HTMLElement>("[data-rneed]");
+      if (rneedEl) {
+        const need = Math.max(0, 70 - Math.round(score.total));
+        rneedEl.textContent = need > 0 ? `还差 ${need} 分到 70` : "已达标 70 分";
       }
       const gKey = `${s.rice}|${s.bone}`;
       const qualityKey = `${s.quality ?? "plain"}|${Math.floor(s.cash / 1000)}`;

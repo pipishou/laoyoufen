@@ -77,20 +77,23 @@ describe("MB75′ · 配方面板手机模板（recipe.ts）", () => {
     expect(mob.split('class="rgrid"').length - 1).toBe(1);
   });
 
-  it("摘要区含 data-scorebig / data-grade / data-rdims / data-rline / data-scoremore / data-beatfold", () => {
+  it("摘要区含 data-scorebig / data-grade / data-rdims / data-rneed / data-rline / data-scoremore / data-beatfold", () => {
     for (const k of ['data-beat-open', 'data-beatfold', 'data-scorebig', 'data-grade',
-      'data-rdims', 'data-rline', 'data-scoremore', 'data-noodles', 'data-noodlesum', 'data-price', 'data-pricev']) {
+      'data-rdims', 'data-rneed', 'data-rline', 'data-scoremore', 'data-noodles', 'data-noodlesum', 'data-price', 'data-pricev']) {
       expect(mob, k).toContain(k);
     }
   });
 
-  it("七个可展开折叠：menu/bases/mains/portions/noodles/grades 默认收起；signature 默认展开（帧差门老镜头要拍 [data-signature]）", () => {
+  it("七个 rfold 折叠全部默认收起（menu/bases/mains/portions/noodles/grades/signature）+ 其余 5 参 rmore2 + 火候 beatfold 默认展开（MB79′ 一题一页）", () => {
     const names = ["menu", "bases", "mains", "portions", "noodles", "grades", "signature"];
     expect(mob.split('<details class="rfold"').length - 1).toBe(7);
     for (const n of names) expect(mob, n).toContain(`data-rfold="${n}"`);
-    // 只有 signature 许带 open；其余六折与 beatfold、rmore 仍默认收起
-    expect(mob).toMatch(/<details class="rfold" data-rfold="signature" open>/);
-    expect(mob.replace(/<details class="rfold" data-rfold="signature" open>/, ""))
+    for (const s of ["taste", "heat", "flour", "price"]) expect(mob, s).toContain(`data-recipe-sub="${s}"`);
+    expect(mob).toContain('data-rsubpane="taste"');
+    expect(mob).toContain('data-rfold="rest"');
+    // 只有火候页的 beatfold 许带 open；七个 rfold 与 rmore/rmore2 全部默认收起
+    expect(mob).toMatch(/<details class="beatfold" data-beatfold open>/);
+    expect(mob.replace(/<details class="beatfold" data-beatfold open>/, ""))
       .not.toMatch(/<details[^>]*\sopen(\s|>|=)/);
   });
 
@@ -134,7 +137,7 @@ describe("MB75′ · panels-mobile.css 与 index.html 链接", () => {
     expect(PROBE).toContain("dev_guard.serves_source");
     expect(PROBE).toContain("--mutate");
     expect(P.needs_dev_server).toBe(true);
-    expect(P.url).toContain("localhost:4251");
+    expect(P.url).toContain("localhost:4253");
     expect(P.mutate).toBe(null);
   });
 });
@@ -158,9 +161,9 @@ describe("MB75′ · 探针读数（真界面 · dev 4251）", () => {
     }
   });
 
-  it("改前 875 宽两列/高度 4920.8 → 改后四档 pane 1872–1926（招牌展开 · ≤3×vh；收起时 1453–1487）", () => {
+  it("MB75′ 长页 1872–1926 → MB79′ 四子页后默认「调味」页 pane 753.5–784.5（≤3×vh，一题一页）", () => {
     const hs = MOBILES.map(k => P.viewports[k].m.pane.h);
-    expect(hs).toEqual([1890.8, 1871.9, 1891.6, 1926.4]);
+    expect(hs).toEqual([753.5, 763, 768.4, 784.5]);
     for (const k of MOBILES) {
       const v = P.viewports[k];
       expect(v.m.pane.w).toBeGreaterThan(v.m.body.w - 20);
@@ -176,20 +179,22 @@ describe("MB75′ · 探针读数（真界面 · dev 4251）", () => {
     }
   });
 
-  it("首屏可调：四档都量到 ≥2 根可拖滑杆（含 soup:0），评分摘要 68/B/汤粉魅·门店/售价·成本·毛利", () => {
+  it("首屏可调：四档恰好 3 根（soup:0/1/2），评分摘要 68/B/汤粉魅·门店/还差 2 分到 70；成本/毛利/参考价在售价子页", () => {
     for (const k of MOBILES) {
       const fr: string[] = P.viewports[k].m.firstScreenRanges;
-      expect(fr.length, k).toBeGreaterThanOrEqual(2);
-      expect(fr).toContain("soup:0");
+      expect(fr, k).toEqual(["soup:0", "soup:1", "soup:2"]);
       const sb: any = P.viewports[k].m.scorebig;
       const gr: any = P.viewports[k].m.grade;
       const rd: any = P.viewports[k].m.rdims;
+      const rn: any = P.viewports[k].m.rneed;
       const rl: any = P.viewports[k].m.rline;
       expect(sb.text).toBe("68");
       expect(gr.text).toBe("B");
       expect(rd.text).toBe("汤 59 · 粉 79 · 魅 30 · 门店 66");
-      expect(rl.text).toBe("售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2");
-      expect(sb.inBand && gr.inBand && rd.inBand && rl.inBand).toBe(true);
+      expect(rn.text).toBe("还差 2 分到 70");
+      expect(rl.text).toBe("成本 ¥4.8 · 毛利 ¥4.2 · 参考价 ¥10");
+      expect(sb.inBand && gr.inBand && rd.inBand && rn.inBand).toBe(true);
+      expect(rl.inBand).toBe(false); // 售价子页默认隐藏
     }
   });
 
@@ -240,7 +245,7 @@ describe("MB75′ · 探针判别力（消融红样落盘，UTF-8）", () => {
     }
     const red = read(`${EV}/mutate-red-strip.txt`);
     expect(red).toContain("FAIL single_col:360x800");
-    expect(red).toContain("SUM 39/46 pass");
+    expect(red).toContain("SUM 41/46 pass");
   });
 
   it("mutate=tall：四档 pane_height 全红（折叠全开），红样文件写了 FAIL 行", () => {

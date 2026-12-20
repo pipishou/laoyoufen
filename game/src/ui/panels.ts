@@ -380,6 +380,12 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       show(tabBtn.dataset.tab2 as PanelTab);
       return;
     }
+    // 批 MB79′：配方四子页签（调味 / 火候 / 粉型 / 售价）—— 一题一页，只切 hidden 与选中态，不销毁 DOM
+    const subBtn = t.closest<HTMLElement>("[data-recipe-sub]");
+    if (subBtn?.dataset.recipeSub) {
+      showRecipeSub(subBtn.dataset.recipeSub);
+      return;
+    }
     // 配方页顶部那颗「做这一锅」：点它 = 展开三拍那段并滚过去。
     // 不直接给按钮派活，是因为三段读数（煸 / 炒 / 汤）本来就是同一块 DOM，
     // 收着的时候不该占屏（配方页已经有三十七枚浇头 chip）。
@@ -495,6 +501,28 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     if (beatKey === key) return;
     beatKey = key;
     body.innerHTML = beatHtml(s);
+  };
+
+  /**
+   * 批 MB79′：配方子页签切换（只作用于手机版模板的 `[data-recipe-sub]`；桌面版没有这排按钮，调用不到）。
+   * - 切 `aria-selected` 与 `.on` 选中态；切 `[data-rsubpane]` 的 `hidden`；
+   * - 不动滑杆值（DOM 不销毁，隐藏再显示值原样保留）；
+   * - 只改 `.modalbody` 的 scrollTop 回顶（复用 show() 的做法），不用 scrollIntoView。
+   */
+  const showRecipeSub = (sub: string): void => {
+    const subs = wrap.querySelectorAll<HTMLElement>("[data-recipe-sub]");
+    if (subs.length === 0) return;
+    subs.forEach((b) => {
+      const on = b.dataset.recipeSub === sub;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    wrap.querySelectorAll<HTMLElement>("[data-rsubpane]").forEach((p) => {
+      p.hidden = p.dataset.rsubpane !== sub;
+    });
+    const scrollerEl = wrap.querySelector<HTMLElement>(".modalbody");
+    if (scrollerEl) scrollerEl.scrollTop = 0;
+    if (lastState) renderBeatBlock(lastState);
   };
 
   /**

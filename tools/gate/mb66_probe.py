@@ -295,7 +295,12 @@ def run_panel_checks(pg, ctx, key, check):
           "soup:0 %s \u2192 %s\uff08\u987b\u53d8\uff09 %s" % (drag.get("before"), drag.get("after"), drag.get("why", "")))
     out["drag_soup"] = drag
 
-    js_click("[data-beat-open]")
+    # 批 MB79′：手机版配方改成四子页签后，三拍在「火候」子页里且默认展开（手机切页后不需要再点 [data-beat-open]；
+    # 桌面版没有 [data-recipe-sub]，切页 no-op → 才走原来「点 [data-beat-open] 展开」那一步）
+    heat = js_click('[data-recipe-sub="heat"]')
+    pg.wait_for_timeout(300)
+    if not heat:
+        js_click("[data-beat-open]")
     pg.wait_for_timeout(500)
     drag_b = touch_drag(pg, ctx, '[data-beat-input="blanch"]', 0.86)
     check("m66_drag_beat:%s" % key, bool(drag_b.get("ok")),

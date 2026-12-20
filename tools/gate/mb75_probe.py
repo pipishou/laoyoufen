@@ -189,6 +189,12 @@ MEASURE_JS = r"""() => {
     cols, details,
     scorebig: summarize('[data-scorebig]'), grade: summarize('[data-grade]'),
     rdims: summarize('[data-rdims]'), rline: summarize('[data-rline]'),
+    rneed: summarize('[data-rneed]'),
+    subTabs: [...pane.querySelectorAll('[data-recipe-sub]')].map(b => {
+      const r = b.getBoundingClientRect();
+      return {sub: b.dataset.recipeSub, on: b.classList.contains('on'), aria: b.getAttribute('aria-selected'),
+              w: +r.width.toFixed(1), h: +r.height.toFixed(1), hit: hitSelf(b)};
+    }),
     dishnameEl: summarize('[data-dishname]'),
     ranges, firstScreenRanges: ranges.filter(x => x.vis && x.inBand && x.hit && x.h >= 43.5 && x.w >= 44).map(x => x.k),
     taps, overlaps, leafSW: swBad, clipped,
@@ -330,19 +336,21 @@ def judge_mobile(key, m, allow):
     check(f"pane_height:{key}", ph_ok, "pane %.1f ≤ %d（3×%d）" % (pr["h"], 3 * m["vh"], m["vh"]))
 
     # summary_on_first_screen
-    sb, gr, rd, rl = m.get("scorebig"), m.get("grade"), m.get("rdims"), m.get("rline")
+    sb, gr, rd, rl = m.get("scorebig"), m.get("grade"), m.get("rdims"), m.get("rneed")
     s_ok = bool(sb and sb["vis"] and sb["inBand"] and sb["hit"] and sb["text"] and
                 gr and gr["vis"] and gr["inBand"] and gr["hit"] and
-                rd and rd["vis"] and rd["inBand"] and rl and rl["vis"] and rl["inBand"] and
-                ("汤" in (rd["text"] or "")) and ("粉" in (rd["text"] or "")) and ("¥" in (rl["text"] or "")))
+                rd and rd["vis"] and rd["inBand"] and
+                ("汤" in (rd["text"] or "")) and ("粉" in (rd["text"] or "")) and
+                rl and rl["vis"] and rl["inBand"] and (("分到 70" in (rl["text"] or "")) or ("已达标" in (rl["text"] or ""))))
     out["summary_on_first_screen"] = {"ok": s_ok, "scorebig": sb, "grade": gr, "rdims": rd, "rline": rl}
     check(f"summary_on_first_screen:{key}", s_ok,
-          "scorebig=%s grade=%s rdims=%r rline=%r" % ((sb or {}).get("r"), (gr or {}).get("r"),
+          "scorebig=%s grade=%s rdims=%r rneed=%r" % ((sb or {}).get("r"), (gr or {}).get("r"),
                                                       (rd or {}).get("text"), (rl or {}).get("text")))
 
     # controls_on_first_screen
     fr = m.get("firstScreenRanges") or []
-    c_ok = len(fr) >= 2 and "soup:0" in fr
+    # MB79′：默认「调味」页首屏可见可拖滑杆 ≤3 且恰好 3 条（酸笋发酵 soup:0 / 豆豉量 soup:1 / 猪骨浓度 soup:2）
+    c_ok = len(fr) == 3 and "soup:0" in fr
     out["controls_on_first_screen"] = {"ok": c_ok, "firstScreenRanges": fr}
     check(f"controls_on_first_screen:{key}", c_ok, "首屏可拖滑杆 %d 根：%s" % (len(fr), fr))
 
@@ -436,13 +444,19 @@ def viewport_run(browser, w, h, mobile, mutate, allow):
 
             before_pv = pg.evaluate("() => (document.querySelector('[data-pricev]') || {}).textContent || ''")
             before_rl = pg.evaluate("() => (document.querySelector('[data-rline]') || {}).textContent || ''")
+            # MB79′：售价滑杆搬到「售价」子页签（一题一页）—— 先切页再拖
+            pg.evaluate("() => { const b = document.querySelector('[data-recipe-sub=\"price\"]'); if (b) b.click(); }")
+            pg.wait_for_timeout(300)
             dp = touch_drag(pg, ctx, "[data-price]", 0.60)
             after_pv = pg.evaluate("() => (document.querySelector('[data-pricev]') || {}).textContent || ''")
             after_rl = pg.evaluate("() => (document.querySelector('[data-rline]') || {}).textContent || ''")
-            dp_ok = bool(dp.get("ok")) and after_pv != before_pv
+            dp_ok = bool(dp.get("ok")) and after_pv != before_pv and ("成本" in after_rl) and ("参考价" in after_rl)
             out["drag_price"] = {"ok": dp_ok, "drag": dp, "pricevBefore": before_pv, "pricevAfter": after_pv,
                                  "rlineBefore": before_rl, "rlineAfter": after_rl}
             check(f"drag_price:{key}", dp_ok, "值 %s→%s · pricev %s→%s" % (dp.get("before"), dp.get("after"), before_pv, after_pv))
+            # 切回「调味」子页，后面的折叠/三拍都在默认子页或火候子页里
+            pg.evaluate("() => { const b = document.querySelector('[data-recipe-sub=\"taste\"]'); if (b) b.click(); }")
+            pg.wait_for_timeout(250)
 
         # ── expand_works（点开折叠 → 内容可见/可操作；手机档判据） ──
         if mobile:
@@ -470,9 +484,9 @@ def viewport_run(browser, w, h, mobile, mutate, allow):
                       cards: menu ? menu.querySelectorAll('.dcard').length : 0};
             }""")
             exp["menu"] = e2
-            # 3) 三拍折叠：点 [data-beat-open] → beatfold 打开 → 拖 blanch 改值
-            pg.evaluate("() => { const b = document.querySelector('[data-beat-open]'); if (b) b.click(); }")
-            pg.wait_for_timeout(500)
+            # 3) 三拍：先切「火候」子页（MB79′ 一题一页）→ beatfold 默认展开 → 拖 blanch 改值
+            pg.evaluate("() => { const b = document.querySelector('[data-recipe-sub=\"heat\"]'); if (b) b.click(); }")
+            pg.wait_for_timeout(450)
             e3 = pg.evaluate("""() => {
               const f = document.querySelector('.pane[data-pane="recipe"] [data-beatfold]');
               const knob = document.querySelector('[data-beat-input="blanch"]');
@@ -480,6 +494,8 @@ def viewport_run(browser, w, h, mobile, mutate, allow):
             }""")
             db = touch_drag(pg, ctx, '[data-beat-input="blanch"]', 0.86)
             exp["beat"] = {"open": e3["open"], "knob": e3["knob"], "drag": db}
+            pg.evaluate("() => { const b = document.querySelector('[data-recipe-sub=\"taste\"]'); if (b) b.click(); }")
+            pg.wait_for_timeout(250)
             exp_ok = (bool(e1["open"]) and bool(e1["subsVisible"]) and bool(e2["open"]) and e2["cards"] >= 1 and
                       bool(e3["open"]) and bool(e3["knob"]) and bool(db.get("ok")))
             out["expand_works"] = {"ok": exp_ok, **exp}

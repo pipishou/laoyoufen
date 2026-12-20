@@ -383,6 +383,10 @@ def eval_1267(b, shot=False):
         open_tab(pg, "shop")
         click_panel_tab(pg, "recipe")
         pg.wait_for_timeout(250)
+        # 批 MB79′：手机版配方拆成 4 子页签，「售价」滑杆只在 [data-recipe-sub="price"] 子页里
+        if pg.locator('[data-recipe-sub="price"]').count():
+            pg.locator('[data-recipe-sub="price"]').click()
+            pg.wait_for_timeout(200)
         pg.locator("[data-price]").focus()
         pg.wait_for_timeout(300)
         before = pg.evaluate(KB_JS)
