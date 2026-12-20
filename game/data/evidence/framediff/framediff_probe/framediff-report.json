@@ -270,11 +270,11 @@
    "size_mismatch": false,
    "now": [
     349,
-    48
+    47
    ],
    "baseline": [
     349,
-    48
+    47
    ],
    "outside": 0,
    "total": 0,
@@ -326,11 +326,11 @@
    "size_mismatch": false,
    "now": [
     187,
-    45
+    46
    ],
    "baseline": [
     187,
-    45
+    46
    ],
    "outside": 0,
    "total": 0,
@@ -497,7 +497,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34503|39564|1498|171407|667",
+    "sig": "34503|39564|1498|100461|667",
     "selector": "[data-signature]"
    },
    {
@@ -507,7 +507,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34763|4660|1368|99766|667",
+    "sig": "34763|4660|1368|45317|667",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -517,7 +517,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "33461|2669|2019|42107|667",
+    "sig": "33461|2669|2019|29607|667",
     "selector": ".scorebig"
    },
    {
@@ -597,7 +597,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "46050|34798|4875|333765|1024",
+    "sig": "46050|34798|4875|331876|1024",
     "selector": "[data-signature]"
    },
    {
@@ -607,7 +607,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "46050|4699|4875|372163|1024",
+    "sig": "46050|4699|4875|370273|1024",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -617,7 +617,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18600|4425|52575|65064|1024",
+    "sig": "18600|4425|52575|63175|1024",
     "selector": ".scorebig"
    },
    {
@@ -747,12 +747,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-Lw5lxbI3.js",
-  "sha256": "72bf8271bb52f1039cc64c95339f37aebd892696f84b78ea9267823258e84584",
-  "bytes": 602459,
-  "built_at": "2026-12-19T21:25:57",
+  "asset": "assets/index-DNaml4jM.js",
+  "sha256": "8ed6174cfed45a9f919e3dfbf64f1a75e801a3fbb98f1927677d26cbd0fe4b61",
+  "bytes": 613766,
+  "built_at": "2026-12-21T01:20:02",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "aa04b71b",
+  "head": "3d5fe032",
   "derived": true
  },
  "states_redness": {

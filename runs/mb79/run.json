@@ -1,0 +1,398 @@
+{
+  "id": "mb79-2026-12-21-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 手机端视角重做第二轮 · mb79′ 配方四子页",
+    "profile": "P1",
+    "build": "31c18b1a64",
+    "scope": "main@3d5fe032（MB77′–MB80′ 四支合并后）"
+  },
+  "started_at": "2026-12-21T02:10:00+08:00",
+  "fact_sources": [
+    {
+      "kind": "plan",
+      "ref": "runs/mb79/01-计划.md"
+    },
+    {
+      "kind": "design",
+      "ref": "docs/设计/视角设计优化-2026-12-20/design.json"
+    },
+    {
+      "kind": "handoff",
+      "ref": ".junshi/handoff/fork53-mb79.md"
+    },
+    {
+      "kind": "doc",
+      "ref": "docs/批MB79-配方四子页-2026-12-20.md"
+    }
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "本批探针全绿，且至少两档 --mutate 红样证明判据能变红",
+    "tsc / vitest --no-file-parallelism / build×2 / copy_gate 全过，四种子逐位不变",
+    "桌面（>520px）不回归；旧探针回归不退（过期判据与旧债另记缺口）"
+  ],
+  "not_doing": [
+    {
+      "item": "真机（iOS Safari / 微信 X5）走查与读屏",
+      "reason": "本机只有 Chromium 桌面模拟视口；真机需老板在微信里点开截图（P1359）"
+    },
+    {
+      "item": "其它页签（店铺/员工/比赛/图鉴/账本）手机单列",
+      "reason": "方案 A 只做视角四批；其它页签另排"
+    },
+    {
+      "item": "真机横屏 prefsbtn 小目标旧债",
+      "reason": "非本批引入；记 P1365"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 12,
+    "pass": 12,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 6,
+    "S1": 6,
+    "S2": 0,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "手机配方页从 2.78 屏一页到底改成四个子页签：调味（默认，1.12 屏、3 条关键滑杆 + 其余折叠）/ 火候（三拍）/ 粉型（选项列表）/ 售价（滑杆 + 成本毛利）；桌面 recipeDesktopHtml 逐字未动。主窗拍板 A：引导 bestSlider 优先只取默认调味子页露出的 soup:0..2。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "配方页 4 个子页签（调味/火候/粉型/售价）一排可点、选中态可见",
+      "method": "探针 tabs4（三视口）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "4 枚可点；选中态可见",
+      "actual": "PASS tabs4 · 360x800/375x667/390x844 三档：4 枚一排 ['调味','火候','粉型','售价']、高 [44,44,44,44]、命中 [True×4]",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb79/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb79-2026-12-20/mb79-probe.json",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb79-2026-12-20/360x800-taste.png",
+          "replay": "game/data/evidence/mb79-2026-12-20/360x800-taste.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "默认「调味」：scrollHeight ≤ 1.5×clientHeight；首屏可见滑杆 ≤3 条",
+      "method": "探针 default_height / default_sliders",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "≤1.5 屏；≤3",
+      "actual": "PASS default_height · 360×800 1226/1094=1.12；375×667 1192/844=1.41；390×844 1155/1071=1.08（改前 2.78 屏）；default_sliders 3 条 soup:0..2",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb79/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "「调味」内容：综合分/等级/还差几分/四维；其余 5 参折叠可展开",
+      "method": "探针 taste_summary / rest_fold",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "文案随 state 变",
+      "actual": "PASS taste_summary · 大分数 68 · 等级 B · 还差 2 分到 70 · 汤 59 · 粉 79 · 魅 30 · 门店 66；rest_fold 其余 5 参折叠可展开",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb79/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb79-2026-12-20/360x800-taste.png",
+          "replay": "game/data/evidence/mb79-2026-12-20/360x800-taste.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "「火候」三条 .beatrange 可见，CDP 触摸拖 blanch 生效",
+      "method": "探针 heat_three",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "三条可见；值变",
+      "actual": "PASS heat_three · 三拍 heights=[44,44,44] · blanch 75→86（375/390 同）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb79/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb79-2026-12-20/360x800-heat.png",
+          "replay": "game/data/evidence/mb79-2026-12-20/360x800-heat.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "「粉型」：选项列表非滑杆（≥2 项可见可点 ≥44）、当前选中高亮+一句说明；可见 range 0",
+      "method": "探针 flour_list",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "≥2 项；range 0",
+      "actual": "PASS flour_list · 可见 range 0 · 粉卡 6 张（高 ≥44 命中）· 选中后 ['round'] · 说明「切粉（宽扁） · 契合 100%」",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb79/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb79-2026-12-20/360x800-flour.png",
+          "replay": "game/data/evidence/mb79-2026-12-20/360x800-flour.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "「售价」：滑杆 6–25、[data-pricev] 随拖变、成本/毛利/参考价一行；CDP 拖 9→15",
+      "method": "探针 price_drag",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "值变；三数在",
+      "actual": "PASS price_drag · 售价 ¥9→¥15 · 成本 ¥4.8 · 毛利 ¥4.2 · 参考价 ¥10 · 可拖 True",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb79/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb79-2026-12-20/360x800-price.png",
+          "replay": "game/data/evidence/mb79-2026-12-20/360x800-price.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "钩子齐全（28/28 在 DOM）；调味页滑杆 soup:0 拖 40→90 生效",
+      "method": "探针 hooks / drag_soup",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "逐个在；值变",
+      "actual": "PASS hooks · 钩子 28/28 在 DOM；drag_soup soup:0 40→90（三档同）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb79/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "切页：点「火候」→ 调味页不可见/不可命中，点回→恢复且滑杆值保留；顶部「老友粉 · 68 B」与 [data-mclose] ≥44；无横溢无 pageerror",
+      "method": "探针 switch_keeps / head_close / no_overflow",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全过",
+      "actual": "PASS switch_keeps · 选中 ['taste'] · soup:0=90 · price=15 保留；head_close rhead='老友粉·68B' mclose 44×44；no_overflow docSW≤innerW pageerror 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb79/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "桌面 1440×900 / 768×1024 配方页与 main 一致",
+      "method": "探针 desktop_no_subs / desktop_same / src_desktop_untouched",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "高一致",
+      "actual": "PASS desktop_no_subs（subs=0 panes=0）· desktop_same 并排 ✓ rect ±2px 一致 · src_desktop_untouched recipeDesktopHtml 与 main 逐字一致=True",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb79/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb79-2026-12-20/1440x900-desktop.png",
+          "replay": "game/data/evidence/mb79-2026-12-20/1440x900-desktop.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "消融红样：--mutate one / --mutate sliders",
+      "method": "两档消融",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "exit 1 且点名该行",
+      "actual": "one → 6 项红（default_height 3.05 屏等）；sliders → 红样齐；两档 exit 1",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb79/evidence/mutate-red-one.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/ --mutate one"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb79/evidence/mutate-red-sliders.txt",
+          "replay": "python -X utf8 tools/gate/mb79_probe.py --url http://localhost:4253/ --mutate sliders"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "旧探针回归不退（含引导适配：主窗拍板 A）",
+      "method": "扫批 + 主窗亲跑",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全绿",
+      "actual": "见 runs/mb79/evidence/regression.txt：mb76 17/17（bestSlider 优先默认「调味」子页 soup:0..2，68→71）· mb75 46 · mb66 8 · mb73 14 · mb74 88 · mb77 13 · mb78 16 · mb80 16 · mobile 115/117（P1365）· 其余全过 · framediff 30/30",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "回归汇总",
+          "ref": "runs/mb79/evidence/regression.txt",
+          "replay": "runs/mb79/evidence/regression.txt"
+        },
+        {
+          "level": "E2",
+          "kind": "帧差记录",
+          "ref": "runs/mb79/evidence/framediff.txt",
+          "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "门：tsc / vitest / build×2 / copy / sim / 四种子",
+      "method": "五门 + 小门",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0 · vitest 246 文件 2451 例全过 · build×2 31c18b1a64 · copy ok · sim diff 0 · 四种子 69889/81324/85613/83044 逐位同基线",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门读数",
+          "ref": "runs/mb79/evidence/gates.txt",
+          "replay": "runs/mb79/evidence/gates.txt"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 摘要",
+          "ref": "runs/mb79/evidence/vitest.txt",
+          "replay": "npx vitest run --no-file-parallelism"
+        }
+      ]
+    }
+  ]
+}

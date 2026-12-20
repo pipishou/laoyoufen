@@ -1,0 +1,398 @@
+{
+  "id": "mb78-2026-12-21-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 手机端视角重做第二轮 · mb78′ 单操作卡",
+    "profile": "P1",
+    "build": "31c18b1a64",
+    "scope": "main@3d5fe032（MB77′–MB80′ 四支合并后）"
+  },
+  "started_at": "2026-12-21T02:10:00+08:00",
+  "fact_sources": [
+    {
+      "kind": "plan",
+      "ref": "runs/mb78/01-计划.md"
+    },
+    {
+      "kind": "design",
+      "ref": "docs/设计/视角设计优化-2026-12-20/design.json"
+    },
+    {
+      "kind": "handoff",
+      "ref": ".junshi/handoff/fork52-mb78.md"
+    },
+    {
+      "kind": "doc",
+      "ref": "docs/批MB78-单操作卡-2026-12-20.md"
+    }
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "本批探针全绿，且至少两档 --mutate 红样证明判据能变红",
+    "tsc / vitest --no-file-parallelism / build×2 / copy_gate 全过，四种子逐位不变",
+    "桌面（>520px）不回归；旧探针回归不退（过期判据与旧债另记缺口）"
+  ],
+  "not_doing": [
+    {
+      "item": "真机（iOS Safari / 微信 X5）走查与读屏",
+      "reason": "本机只有 Chromium 桌面模拟视口；真机需老板在微信里点开截图（P1359）"
+    },
+    {
+      "item": "其它页签（店铺/员工/比赛/图鉴/账本）手机单列",
+      "reason": "方案 A 只做视角四批；其它页签另排"
+    },
+    {
+      "item": "真机横屏 prefsbtn 小目标旧债",
+      "reason": "非本批引入；记 P1365"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 12,
+    "pass": 12,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 7,
+    "S1": 5,
+    "S2": 0,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "手机竖屏把 #cook 现炒现煮 + #float 菜卡合成一张单操作卡（96px），#right 候餐/热卖收成 48px 摘要行、#tray 浇头收成 48px 一行：360×800 世界占屏 33.8% → prep 55.5% / open 62.0%，可见文字 33、核心可点 9；桌面四卡零位移。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "手机竖屏只有一张操作卡；#cook 与 #float 不同时可见；高 ≤150",
+      "method": "探针 a_single_op_card",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "96/48/48；≤150",
+      "actual": "PASS a_single_op_card · 4 手机档 × prep/open：单卡 96/48/48，opdish 内含等级/详情/短读；bad=[]",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb78/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb78-2026-12-20/mb78-probe.json",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb78-2026-12-20/360x800-prep.png",
+          "replay": "game/data/evidence/mb78-2026-12-20/360x800-prep.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "上行：4 步 [data-cook-step=\"0..3\"] 都可见可点 ≥44×44、同一行",
+      "method": "探针 b_steps_buttons",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "4 枚命中自身",
+      "actual": "PASS b_steps_buttons · 4 手机档：4×button.cstep 44×44 同行命中自身；点 4 次 toast=炒料/煮粉/合煮/出餐、状态不变",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb78/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "下行：菜名 + 味道 68 B + 短读 + [data-dish-more] 详情 ≥44×44 不裁",
+      "method": "探针 a_single_op_card + c_detail_open",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "scrollHeight ≤ clientHeight+2",
+      "actual": "PASS a_single_op_card + c_detail_open · 下行齐；z80 叠层四维/经济/等级/详情/收起齐全",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb78/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb78-2026-12-20/360x800-dish.png",
+          "replay": "game/data/evidence/mb78-2026-12-20/360x800-dish.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "点「详情」→ aria-expanded=true、四维/行情可见；再点收回 → 卡高回 ≤150；点外/Esc 收起",
+      "method": "探针 c_detail_open / c_detail_close / j_focus_aria",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "开/收都成立",
+      "actual": "PASS c_detail_close + j_focus_aria · 4 手机档：叠层内点不关；点外/Esc 收起且 aria/文案复位",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb78/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "#right 收起 ≤52：摘要=源钩子同源文本；点开 z82 叠层；点外/Esc 收",
+      "method": "探针 d_right_summary / d_right_open / d_right_close",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "收起高 ≤52",
+      "actual": "PASS d_right_summary · 4 手机档 × prep/open：#right 48px、摘要=源钩子同源文本、详细节点收起；d_right_open / d_right_close 通过",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb78/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb78-2026-12-20/360x800-right.png",
+          "replay": "game/data/evidence/mb78-2026-12-20/360x800-right.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "#tray ≤52：一行「浇头 n/m」+ 横滑料名（44 地板、可横滑）",
+      "method": "探针 e_tray_one_row",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "一行",
+      "actual": "PASS e_tray_one_row · 4 手机档 × prep/open：48px 一行「浇头 n/m」+ 横滑料名（44 地板、可横滑）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb78/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "联合预算：canvas ≥430（360×800 prep）/ ≥482（open）；文字 ≤34；可点 ≤12",
+      "method": "探针 f_canvas_budget / g_counts",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全达标",
+      "actual": "PASS f_canvas_budget · 360x800 prep=444.0（55.5%）open=496.0（62.0%）；390×844 487.7/539.7；430×932 575.6/627.6；375×667 310.6/362.6（短屏 P1350）。g_counts：360×800 prep 文字 33 / 可点全量 21 · 核心 9（全量口径记 P1349）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb78/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "无横溢、无害重叠 0、toast ≤1、无 pageerror",
+      "method": "探针 h_no_overlap / z_no_pageerror",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "0",
+      "actual": "PASS h_no_overlap bad=[]；PASS z_no_pageerror pageerrors=[]",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb78/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "桌面 768×1024 / 1440×900 四张卡高与可见性一致",
+      "method": "探针 i_desktop_same",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "一致",
+      "actual": "PASS i_desktop_same · 四卡 rect 最大差 0.00px（1440×900 / 768×1024 × prep/open）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb78/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb78-2026-12-20/1440x900-open.png",
+          "replay": "game/data/evidence/mb78-2026-12-20/1440x900-open.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "消融红样：--mutate budget / merge / overlap / right",
+      "method": "四档消融",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "exit 1 且点名该行",
+      "actual": "budget → a_single_op_card + f_canvas_budget 红；merge → a_single_op_card 红；overlap → h_no_overlap 红；right → d_right_summary 红；四档 exit 1",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb78/evidence/mutate-red-budget.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/ --mutate budget"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb78/evidence/mutate-red-merge.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/ --mutate merge"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb78/evidence/mutate-red-overlap.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/ --mutate overlap"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb78/evidence/mutate-red-right.txt",
+          "replay": "python -X utf8 tools/gate/mb78_probe.py --url http://localhost:4251/ --mutate right"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "旧探针回归不退",
+      "method": "扫批 + 适配",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全绿；旧债另记缺口",
+      "actual": "见 runs/mb78/evidence/regression.txt：全过（iphone_flow 30/30、mb31 25/25、mb74 88、mb77 13、mb79 48、mb80 16、mb75 46、mb76 17、mb70 36、mb72 20、mb73 14、mb65 35、mb66 8、mb69 29、mb68 13、mb62 18、mb27b 19、mb40 11、mb52/53/54/55/59 全过、h5 32、mb34b 8、mb50 7、mb51 6、mb28c 14、mb30 21）；mobile 115/117（P1365）；mb_p1 10/11（m_discriminates 旧自证过期 P1366）；framediff 30/30",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "回归汇总",
+          "ref": "runs/mb78/evidence/regression.txt",
+          "replay": "runs/mb78/evidence/regression.txt"
+        },
+        {
+          "level": "E2",
+          "kind": "帧差记录",
+          "ref": "runs/mb78/evidence/framediff.txt",
+          "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "门：tsc / vitest / build×2 / copy / sim / 四种子",
+      "method": "五门 + 小门",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0 · vitest 246 文件 2451 例全过 · build×2 31c18b1a64 · copy ok · sim diff 0 · 四种子 69889/81324/85613/83044 逐位同基线",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门读数",
+          "ref": "runs/mb78/evidence/gates.txt",
+          "replay": "runs/mb78/evidence/gates.txt"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 摘要",
+          "ref": "runs/mb78/evidence/vitest.txt",
+          "replay": "npx vitest run --no-file-parallelism"
+        }
+      ]
+    }
+  ]
+}

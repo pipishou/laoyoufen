@@ -1,0 +1,108 @@
+{
+  "run_id": "mb80-2026-12-21-main",
+  "mode": "T2",
+  "build": "31c18b1a64",
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 7,
+    "S1": 6,
+    "S2": 0,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "首局引导从文字气泡改成「目标条 + 一处高亮」：目标条按真实显示分说「把味道从 68 调到 70+ · 还差 2 分」，达标变绿写「达标 · 回主界面开门」；全屏只有一个不吃事件的透明高亮圈，依次指向配方入口 → 第一条关键滑杆（酸笋发酵）→ 开门营业 → 卖够 20 碗进度；可隐藏（留 restore）、整局跳过、刷新记忆保留。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "数字差距来自 state：68 分时目标条含「68」「70」「还差 2 分」；改 state → 还差 1 / 达标",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-02",
+      "title": "达标态 ≥70 → 目标条变绿含「达标」",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-03",
+      "title": "同一时刻恰好 1 个高亮：[data-guide-focus] 可见数 == 1、rect 差 ≤6px、pointer-events:none、命中目标中心仍是控件",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-04",
+      "title": "目标条、教练不压任何可见可点控件（0 重叠）；教练 ≤40 字；按钮 ≥44×44 命中自身",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-05",
+      "title": "目标条 CTA（≥44 命中）点一下 → 开配方并落在「调味」子页；高亮移到第一条关键滑杆，教练含方向词",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-06",
+      "title": "调味页拖关键滑杆到 ≥70 → 达标；关面板回主界面 → 唯一高亮 = [data-openpill] 且命中",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-07",
+      "title": "点开门 → 营业中目标条「卖够 20 碗」含 n/20（来自 servedToday）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-08",
+      "title": "三出口：hide → 全隐 + restore ≥44 可点 → 点恢复当前步不丢；skip → 永不再出现",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-09",
+      "title": "刷新记忆：reload passed 保留；hide 后 reload 仍隐且 restore 可点；skip 后 reload 不再出现；servedToday ≥20 后不再出现",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-10",
+      "title": "旧卡 #guide hidden；z 令牌 --z-guide/--z-guide-restore 仍在；无横溢；无 pageerror/console error（白名单外 0）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-11",
+      "title": "消融红样：--mutate gap / --mutate focus",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-12",
+      "title": "旧探针回归不退（mb76 17/17 原字面、mb74 88/88 五文件白名单）",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-13",
+      "title": "门：tsc / vitest / build×2 / copy / sim / 四种子",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

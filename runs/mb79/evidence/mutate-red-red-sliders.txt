@@ -1,0 +1,11 @@
+FAIL default_sliders:360x800  · 首屏可见可拖滑杆 8 条：['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5', 'soup:6', 'soup:7']
+FAIL default_height_mut:360x800  · sliders 消融后 sh/ch=1604/1094=1.47 首屏=['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5', 'soup:6', 'soup:7']
+FAIL price_drag:360x800  · 售价 ¥9→¥9（val=9）· 成本 ¥4.8 · 毛利 ¥4.2 · 参考价 ¥10 · 可拖 False
+FAIL default_height:375x667  · modalbody sh/ch = 1556/844 = 1.84（≤1.5）
+FAIL default_sliders:375x667  · 首屏可见可拖滑杆 6 条：['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5']
+FAIL default_height_mut:375x667  · sliders 消融后 sh/ch=1556/844=1.84 首屏=['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5']
+FAIL price_drag:375x667  · 售价 ¥9→¥9（val=9）· 成本 ¥4.8 · 毛利 ¥4.2 · 参考价 ¥10 · 可拖 False
+FAIL default_sliders:390x844  · 首屏可见可拖滑杆 8 条：['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5', 'soup:6', 'soup:7']
+FAIL default_height_mut:390x844  · sliders 消融后 sh/ch=1506/1071=1.41 首屏=['soup:0', 'soup:1', 'soup:2', 'soup:3', 'soup:4', 'soup:5', 'soup:6', 'soup:7']
+FAIL price_drag:390x844  · 售价 ¥9→¥9（val=9）· 成本 ¥4.8 · 毛利 ¥4.2 · 参考价 ¥10 · 可拖 False
+SUM 35/45 pass

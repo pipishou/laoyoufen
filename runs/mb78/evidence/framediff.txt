@@ -1,0 +1,5 @@
+[主窗收口 · 2026-12-21] framediff 收口记录（preview 4250，build 31c18b1a64）
+1) 探针适配（tools/gate/framediff_probe.py +21 行）：MB79 手机配方四子页，镜头选择器一字未改；点击 [data-tab2=pane] 后按镜头目标 closest('[data-rsubpane]') 点 [data-recipe-sub=name]，closest('details') 若未开则 det.open=true。桌面无子页签，路径不变。
+2) 首跑红 8 格（预期态）：shop/375x667 1381px、ledger/375x667 1381px（y547–550 四行接缝 = 旧底栏 125.1 高顶边 AA；新底栏 56.7 不再压到接缝）；recipe/375x667 24084px、recipe/768x1024 25460px（MB79 四子页重排 + MB80 旧卡隐藏）；recipe-price/375x667 尺寸 48→47、recipe-price/768x1024 2606px、recipe-score/375x667 565px、recipe-score/768x1024 尺寸 45→46。
+3) 重存：--only shop,ledger,recipe,recipe-price,recipe-score --save-baseline → 备份 baseline.prev.20261221013104（.gitignore 不入库），重存 5 状态 15 格（7 格 0px 原样）。
+4) 全量复跑：rc=0 · [framediff] 全通过（30 张 = 10 状态 × 3 视口，允许外逐点相同）。

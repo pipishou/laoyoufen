@@ -1,0 +1,108 @@
+{
+  "run_id": "mb77-2026-12-21-main",
+  "mode": "T2",
+  "build": "31c18b1a64",
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 7,
+    "S1": 6,
+    "S2": 0,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "手机主界面从「一屏七件事」收成一条顶栏 + 一枚营业主按钮 + 数据面板：360×800 顶栏 145.7→56、可见文字 63→48、可点 20→18、toast 同时 1 条；旧探针全部通过或按新入口适配。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "顶栏压成一条（360×800 prep/open ≤60px）",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-02",
+      "title": "首屏不再常显 今日客流/常客/喜好/员工/紧凑入口",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-03",
+      "title": "未开门：[data-openpill] 独占一行、高 ≥52、宽 ≥300、命中自身",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-04",
+      "title": "营业中：[data-openpill] 收成顶栏绿胶囊、文案含「营业中」、≥44 命中",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-05",
+      "title": "「数据」入口 44×44：点开面板读到 今日客流/常客/喜好/员工/热卖槽 且值随 state",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-06",
+      "title": "面板里 设置/音乐/热潮 三枚可点（≥44 命中）；× 与 Esc 关闭；焦点回入口",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-07",
+      "title": "同时可见 toast ≤1",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-08",
+      "title": "首屏可见文字节点 / 可点控件下降：63→≤48、20→≤18",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-09",
+      "title": "无害重叠 0（白名单外）+ 无横溢",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-10",
+      "title": "桌面 768×1024 与 1440×900 不回归",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-11",
+      "title": "消融红样：--mutate slim / --mutate toast",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-12",
+      "title": "旧探针回归不退",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-13",
+      "title": "门：tsc / vitest / build×2 / copy / sim / 四种子",
+      "status": "pass",
+      "severity": "S1"
+    }
+  ]
+}

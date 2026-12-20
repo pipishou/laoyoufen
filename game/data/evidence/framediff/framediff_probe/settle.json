@@ -59,7 +59,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "34503|39564|1498|171407|667",
+   "sig": "34503|39564|1498|100461|667",
    "selector": "[data-signature]"
   },
   {
@@ -69,7 +69,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "34763|4660|1368|99766|667",
+   "sig": "34763|4660|1368|45317|667",
    "selector": "label.sl:has(input[data-price])"
   },
   {
@@ -79,7 +79,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "33461|2669|2019|42107|667",
+   "sig": "33461|2669|2019|29607|667",
    "selector": ".scorebig"
   },
   {
@@ -159,7 +159,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "46050|34798|4875|333765|1024",
+   "sig": "46050|34798|4875|331876|1024",
    "selector": "[data-signature]"
   },
   {
@@ -169,7 +169,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "46050|4699|4875|372163|1024",
+   "sig": "46050|4699|4875|370273|1024",
    "selector": "label.sl:has(input[data-price])"
   },
   {
@@ -179,7 +179,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "18600|4425|52575|65064|1024",
+   "sig": "18600|4425|52575|63175|1024",
    "selector": ".scorebig"
   },
   {

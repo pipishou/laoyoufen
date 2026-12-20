@@ -1,0 +1,426 @@
+{
+  "id": "mb77-2026-12-21-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 手机端视角重做第二轮 · mb77′ HUD 瘦身",
+    "profile": "P1",
+    "build": "31c18b1a64",
+    "scope": "main@3d5fe032（MB77′–MB80′ 四支合并后）"
+  },
+  "started_at": "2026-12-21T02:10:00+08:00",
+  "fact_sources": [
+    {
+      "kind": "plan",
+      "ref": "runs/mb77/01-计划.md"
+    },
+    {
+      "kind": "design",
+      "ref": "docs/设计/视角设计优化-2026-12-20/design.json"
+    },
+    {
+      "kind": "handoff",
+      "ref": ".junshi/handoff/fork51-mb77.md"
+    },
+    {
+      "kind": "doc",
+      "ref": "docs/批MB77-HUD瘦身-2026-12-20.md"
+    }
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "本批探针全绿，且至少两档 --mutate 红样证明判据能变红",
+    "tsc / vitest --no-file-parallelism / build×2 / copy_gate 全过，四种子逐位不变",
+    "桌面（>520px）不回归；旧探针回归不退（过期判据与旧债另记缺口）"
+  ],
+  "not_doing": [
+    {
+      "item": "真机（iOS Safari / 微信 X5）走查与读屏",
+      "reason": "本机只有 Chromium 桌面模拟视口；真机需老板在微信里点开截图（P1359）"
+    },
+    {
+      "item": "其它页签（店铺/员工/比赛/图鉴/账本）手机单列",
+      "reason": "方案 A 只做视角四批；其它页签另排"
+    },
+    {
+      "item": "真机横屏 prefsbtn 小目标旧债",
+      "reason": "非本批引入；记 P1365"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 7,
+    "S1": 6,
+    "S2": 0,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "手机主界面从「一屏七件事」收成一条顶栏 + 一枚营业主按钮 + 数据面板：360×800 顶栏 145.7→56、可见文字 63→48、可点 20→18、toast 同时 1 条；旧探针全部通过或按新入口适配。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "顶栏压成一条（360×800 prep/open ≤60px）",
+      "method": "探针 a_topbar_h + 截图",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "prep/open ≤60，375×667、390×844 同样",
+      "actual": "PASS a_topbar_h · 360x800 prep/open=56/56；375x667=56/56；390x844=56/56；bad=[]（改前 145.7 → 56）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb77-2026-12-20/mb77-probe.json",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb77-2026-12-20/360x800-open.png",
+          "replay": "game/data/evidence/mb77-2026-12-20/360x800-open.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "首屏不再常显 今日客流/常客/喜好/员工/紧凑入口",
+      "method": "探针 b_stats_tucked",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "手机档这些统计不可见",
+      "actual": "PASS b_stats_tucked · mobile prep/open stats flags 全 false；bad=[]",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb77-2026-12-20/mb77-probe.json",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "未开门：[data-openpill] 独占一行、高 ≥52、宽 ≥300、命中自身",
+      "method": "探针 c_openpill_row",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "52 高一行；elementFromPoint 命中",
+      "actual": "PASS c_openpill_row · 360x800:360x52 inTop=False row=[]；375×667/390×844 同",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb77-2026-12-20/360x800-prep.png",
+          "replay": "game/data/evidence/mb77-2026-12-20/360x800-prep.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "营业中：[data-openpill] 收成顶栏绿胶囊、文案含「营业中」、≥44 命中",
+      "method": "探针 d_openpill_pill",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "顶栏仍 ≤60；可点",
+      "actual": "PASS d_openpill_pill · 360x800:88.3x44 at224,5.4 top=56 text=● 营业中 还剩 118 分",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb77-2026-12-20/360x800-open.png",
+          "replay": "game/data/evidence/mb77-2026-12-20/360x800-open.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "「数据」入口 44×44：点开面板读到 今日客流/常客/喜好/员工/热卖槽 且值随 state",
+      "method": "探针 e_data_sheet",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "五项值来自 state",
+      "actual": "PASS e_data_sheet · five rows/source+state binding/buttons/closeX/Esc/tab all；360x800 vals=0//200/0/72/0%/0",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb77-2026-12-20/360x800-data.png",
+          "replay": "game/data/evidence/mb77-2026-12-20/360x800-data.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "面板里 设置/音乐/热潮 三枚可点（≥44 命中）；× 与 Esc 关闭；焦点回入口",
+      "method": "探针 e_data_sheet + j_focus_aria",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "三枚可点；Esc 关；close 后 active 回 [data-hud-data]",
+      "actual": "PASS j_focus_aria · data btn aria-label/controls/expanded + dialog role/labelledby + focus inside + close returns to data btn",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "同时可见 toast ≤1",
+      "method": "探针 f_toast_one",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "#toasts 可见子项 == 1；连发后仍 == 1",
+      "actual": "PASS f_toast_one · toast_mobile visible=[1,1,1,1] dom=[2,1,1,1]",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "首屏可见文字节点 / 可点控件下降：63→≤48、20→≤18",
+      "method": "探针 g_counts（口径写进探针与文档）",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全达标",
+      "actual": "PASS g_counts · 360x800 before 63/20 → after textEls=46 textNodes=48 clicks=18（375/390 同）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "量测 JSON",
+          "ref": "game/data/evidence/mb77-2026-12-20/mb77-measure.json",
+          "replay": "game/data/evidence/mb77-2026-12-20/mb77-measure.json"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "无害重叠 0（白名单外）+ 无横溢",
+      "method": "探针 h_no_overlap",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "0；scrollWidth ≤ innerWidth",
+      "actual": "PASS h_no_overlap · 360x800/prep ov=0 allow=9 noX=True；open ov=0 allow=10 noX=True；375/390 同",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "桌面 768×1024 与 1440×900 不回归",
+      "method": "探针 i_desktop_same",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "高与可见性一致",
+      "actual": "PASS i_desktop_same · 1440x900 max_rect_diff=0.00 bad=[]；768x1024 max_rect_diff=0.00 bad=[]",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb77/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb77-2026-12-20/1440x900-open.png",
+          "replay": "game/data/evidence/mb77-2026-12-20/1440x900-open.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "消融红样：--mutate slim / --mutate toast",
+      "method": "两档消融",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "exit 1 且点名该行",
+      "actual": "slim → FAIL a_topbar_h（maxH=78.1>60）/ b_stats_tucked / c_openpill_row；toast → FAIL f_toast_one；exit 1（红，符合预期）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb77/evidence/mutate-red-slim.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/ --mutate slim"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb77/evidence/mutate-red-toast.txt",
+          "replay": "python -X utf8 tools/gate/mb77_probe.py --url http://localhost:4249/ --mutate toast"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "旧探针回归不退",
+      "method": "扫批 38 支 + 帧差",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全绿；过期判据与旧债另记缺口",
+      "actual": "见 runs/mb77/evidence/regression.txt：mb74 88 · mb66 8 · mb65 35 · mb69 29 · mb68 13 · mb70 36 · mb72 20 · mb75 46 · mb76 17 · mb73 14 · iphone_flow 30 · h5 32 · mb31 25 · mb28c 14 · mb30 21 全过；mobile 115/117（横屏既有债 P1365）；framediff 30/30",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "回归汇总",
+          "ref": "runs/mb77/evidence/regression.txt",
+          "replay": "runs/mb77/evidence/regression.txt"
+        },
+        {
+          "level": "E2",
+          "kind": "帧差记录",
+          "ref": "runs/mb77/evidence/framediff.txt",
+          "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "门：tsc / vitest / build×2 / copy / sim / 四种子",
+      "method": "五门 + 小门",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全过；build id 记回",
+      "actual": "tsc 0 · vitest 246 文件 2451 例全过 · build×2 31c18b1a64 · copy ok · sim diff 0 · 四种子 69889/81324/85613/83044 逐位同基线",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门读数",
+          "ref": "runs/mb77/evidence/gates.txt",
+          "replay": "runs/mb77/evidence/gates.txt"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 摘要",
+          "ref": "runs/mb77/evidence/vitest.txt",
+          "replay": "npx vitest run --no-file-parallelism"
+        }
+      ]
+    }
+  ]
+}

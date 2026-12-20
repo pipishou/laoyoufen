@@ -805,6 +805,27 @@ def capture(
                             pass
                         page.wait_for_timeout(300)
                         page.evaluate(f"() => document.querySelector('[data-tab2=\"{pane}\"]')?.click()")
+                        # 批 MB79′（2026-12-20，主窗收口补）：手机配方页改成四个子页签
+                        # `[data-recipe-sub]`（调味/火候/粉型/售价），售价滑条在「售价」子页、
+                        # 招牌 `[data-signature]` 收在折叠 `<details data-rfold="signature">` 里；
+                        # 桌面版没有子页签。按镜头目标所在的子页/折叠切过去再拍——只动「怎么走到这一格」，
+                        # 镜头选择器一个字没改（`recipe` 仍是 `[data-signature]`，`recipe-price` 仍是
+                        # `label.sl:has(input[data-price])`，`recipe-score` 仍是 `.scorebig`）。
+                        page.evaluate(
+                            """(sel) => {
+                              const t = document.querySelector(sel);
+                              if (!t) return;
+                              const sub = t.closest('[data-rsubpane]');
+                              const name = sub && sub.dataset ? sub.dataset.rsubpane : '';
+                              if (name) {
+                                const btn = document.querySelector('[data-recipe-sub="' + name + '"]');
+                                if (btn) btn.click();
+                              }
+                              const det = t.closest('details');
+                              if (det && !det.open) det.open = true;
+                            }""",
+                            st.selector,
+                        )
                         try:
                             page.wait_for_selector(st.selector, timeout=5000)
                         except Exception:  # noqa: BLE001

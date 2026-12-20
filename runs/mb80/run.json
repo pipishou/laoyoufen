@@ -1,0 +1,420 @@
+{
+  "id": "mb80-2026-12-21-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 手机端视角重做第二轮 · mb80′ 引导 3.0",
+    "profile": "P1",
+    "build": "31c18b1a64",
+    "scope": "main@3d5fe032（MB77′–MB80′ 四支合并后）"
+  },
+  "started_at": "2026-12-21T02:10:00+08:00",
+  "fact_sources": [
+    {
+      "kind": "plan",
+      "ref": "runs/mb80/01-计划.md"
+    },
+    {
+      "kind": "design",
+      "ref": "docs/设计/视角设计优化-2026-12-20/design.json"
+    },
+    {
+      "kind": "handoff",
+      "ref": ".junshi/handoff/fork51-mb80.md"
+    },
+    {
+      "kind": "doc",
+      "ref": "docs/批MB80-引导3-2026-12-20.md"
+    }
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "本批探针全绿，且至少两档 --mutate 红样证明判据能变红",
+    "tsc / vitest --no-file-parallelism / build×2 / copy_gate 全过，四种子逐位不变",
+    "桌面（>520px）不回归；旧探针回归不退（过期判据与旧债另记缺口）"
+  ],
+  "not_doing": [
+    {
+      "item": "真机（iOS Safari / 微信 X5）走查与读屏",
+      "reason": "本机只有 Chromium 桌面模拟视口；真机需老板在微信里点开截图（P1359）"
+    },
+    {
+      "item": "其它页签（店铺/员工/比赛/图鉴/账本）手机单列",
+      "reason": "方案 A 只做视角四批；其它页签另排"
+    },
+    {
+      "item": "真机横屏 prefsbtn 小目标旧债",
+      "reason": "非本批引入；记 P1365"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 7,
+    "S1": 6,
+    "S2": 0,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "首局引导从文字气泡改成「目标条 + 一处高亮」：目标条按真实显示分说「把味道从 68 调到 70+ · 还差 2 分」，达标变绿写「达标 · 回主界面开门」；全屏只有一个不吃事件的透明高亮圈，依次指向配方入口 → 第一条关键滑杆（酸笋发酵）→ 开门营业 → 卖够 20 碗进度；可隐藏（留 restore）、整局跳过、刷新记忆保留。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "数字差距来自 state：68 分时目标条含「68」「70」「还差 2 分」；改 state → 还差 1 / 达标",
+      "method": "探针 a_gap_numeric",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "随 state 变",
+      "actual": "PASS a_gap_numeric · 68→还差 2/need/gap2；改显示分 69→还差 1/gap1；70→ok/gap0；恢复 68 回 2",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb80-2026-12-20/mb80-probe.json",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb80-2026-12-20/360x800-hud-need.png",
+          "replay": "game/data/evidence/mb80-2026-12-20/360x800-hud-need.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "达标态 ≥70 → 目标条变绿含「达标」",
+      "method": "探针 b_goal_ok",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "颜色+文字双标",
+      "actual": "PASS b_goal_ok · state=ok bg=rgb(75,91,66) text=达标 · 回主界面开门；真拖后 71 分同样达标",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb80-2026-12-20/360x800-hud-achieved.png",
+          "replay": "game/data/evidence/mb80-2026-12-20/360x800-hud-achieved.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "同一时刻恰好 1 个高亮：[data-guide-focus] 可见数 == 1、rect 差 ≤6px、pointer-events:none、命中目标中心仍是控件",
+      "method": "探针 c_single_focus",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "1 个；不挡命中",
+      "actual": "PASS c_single_focus · prep/调味/达标回HUD 三处可见 focus 数均 1、rect 差 0.00px、pointer-events:none、中心命中 配方/INPUT/●开门营业",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "目标条、教练不压任何可见可点控件（0 重叠）；教练 ≤40 字；按钮 ≥44×44 命中自身",
+      "method": "探针 d_no_overlap",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "0 重叠",
+      "actual": "PASS d_no_overlap · 360×800/375×667/390×844 三档 goal/coach 与可点控件/彼此/toast 重叠全 0，教练 34 字",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "目标条 CTA（≥44 命中）点一下 → 开配方并落在「调味」子页；高亮移到第一条关键滑杆，教练含方向词",
+      "method": "探针 e_cta_to_taste",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "真到调味页并高亮滑杆",
+      "actual": "PASS e_cta_to_taste · CTA 68.8×44 命中，调味选中且 pane 可见，圈移 INPUT[soup:0] 0.00px，coach=还差 2 分到 70 · 把「酸笋发酵」往右拉到 60（68→71）（34 字）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb80-2026-12-20/360x800-recipe-taste.png",
+          "replay": "game/data/evidence/mb80-2026-12-20/360x800-recipe-taste.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "调味页拖关键滑杆到 ≥70 → 达标；关面板回主界面 → 唯一高亮 = [data-openpill] 且命中",
+      "method": "探针 f_drag_to_open",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "真实拖拽；高亮对位",
+      "actual": "PASS f_drag_to_open · 真拖值 60 总分 71；唯一圈切到 openpill 命中；点后 phase=open",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb80-2026-12-20/360x800-recipe-achieved.png",
+          "replay": "game/data/evidence/mb80-2026-12-20/360x800-recipe-achieved.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "点开门 → 营业中目标条「卖够 20 碗」含 n/20（来自 servedToday）",
+      "method": "探针 g_open_progress",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "进度数字来自 state",
+      "actual": "PASS g_open_progress · open 0 碗→0/20 无多余圈；7 碗→7/20 progress",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb80-2026-12-20/360x800-open-progress.png",
+          "replay": "game/data/evidence/mb80-2026-12-20/360x800-open-progress.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "三出口：hide → 全隐 + restore ≥44 可点 → 点恢复当前步不丢；skip → 永不再出现",
+      "method": "探针 h_exits",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "三个出口都通",
+      "actual": "PASS h_exits · hide 全隐、restore 58.9×44 命中安全、点回仍 7/20 未丢步；skip 71.0×44 → done 全隐；next 不越步",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb80-2026-12-20/360x800-hidden-restore.png",
+          "replay": "game/data/evidence/mb80-2026-12-20/360x800-hidden-restore.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "刷新记忆：reload passed 保留；hide 后 reload 仍隐且 restore 可点；skip 后 reload 不再出现；servedToday ≥20 后不再出现",
+      "method": "探针 i_reload_memory / j_finished",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全成立",
+      "actual": "PASS i_reload_memory · reload passed 保留、hide 后仍隐+restore 可见、恢复不丢 passed；j_finished served 20→done 全隐、reload 仍隐",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "旧卡 #guide hidden；z 令牌 --z-guide/--z-guide-restore 仍在；无横溢；无 pageerror/console error（白名单外 0）",
+      "method": "探针 k_legacy_layers / l_clean / z_console_clean",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全过",
+      "actual": "PASS k_legacy_layers（legacyExists=True legacyHidden=True cssZTokens=True）· l_clean overflowX 0 pageerror 0 · z_console_clean console_count 9 whitelisted 9（preview 离线 /laoyou-api/ 404）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针输出",
+          "ref": "runs/mb80/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "消融红样：--mutate gap / --mutate focus",
+      "method": "两档消融",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "exit 1 且点名该行",
+      "actual": "gap → FAIL a_gap（69 仍写差 2、70 仍 need）；focus → FAIL c_single_focus（pointer auto、中心命中 focus 自己）；exit 1",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb80/evidence/mutate-red-gap.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/ --mutate gap"
+        },
+        {
+          "level": "E2",
+          "kind": "消融红样",
+          "ref": "runs/mb80/evidence/mutate-red-focus.txt",
+          "replay": "python -X utf8 tools/gate/mb80_probe.py --url http://localhost:4250/ --mutate focus"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "旧探针回归不退（mb76 17/17 原字面、mb74 88/88 五文件白名单）",
+      "method": "扫批 + 主窗亲跑",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全绿",
+      "actual": "见 runs/mb80/evidence/regression.txt：mb80 16 · mb76 17 · mb73 14 · mb74 88 · mb77 13 · mb78 16 · mb79 48 · mb66 8 · mb65 35 · mb68 13 · mb69 29 · mb70 36 · mb72 20 · mb75 46 · mb71 15 · h5 32 · iphone_flow 30 · 其余全过；mobile 115/117（P1365）；framediff 30/30",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "回归汇总",
+          "ref": "runs/mb80/evidence/regression.txt",
+          "replay": "runs/mb80/evidence/regression.txt"
+        },
+        {
+          "level": "E2",
+          "kind": "帧差记录",
+          "ref": "runs/mb80/evidence/framediff.txt",
+          "replay": "python -X utf8 tools/gate/framediff_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "门：tsc / vitest / build×2 / copy / sim / 四种子",
+      "method": "五门 + 小门",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0 · vitest 246 文件 2451 例全过 · build×2 31c18b1a64 · copy ok · sim diff 0 · 四种子 69889/81324/85613/83044 逐位同 baseline",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "门读数",
+          "ref": "runs/mb80/evidence/gates.txt",
+          "replay": "runs/mb80/evidence/gates.txt"
+        },
+        {
+          "level": "E2",
+          "kind": "vitest 摘要",
+          "ref": "runs/mb80/evidence/vitest.txt",
+          "replay": "npx vitest run --no-file-parallelism"
+        }
+      ]
+    }
+  ]
+}

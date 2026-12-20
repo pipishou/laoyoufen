@@ -1,0 +1,18 @@
+[主窗收口 · 2026-12-21] 老友粉店 mb77′（HUD 瘦身）— fork51/52/53 四支合并后 main@3d5fe032
+build id（收口提交前工作树）: 31c18b1a64；最终干净树 build 见 docs/ACCEPTANCE.md 当期行
+tsc --noEmit: rc=0
+vitest: npx vitest run --no-file-parallelism（game/）→ rc=0 · 246 files / 2451 tests passed · 159.42s（日志 runs/.tmp_vit_final.log）
+build: npm run -s build ×2 → 同一 build id（内容派生 sha1(index.html + assets 名:大小)[:10]）
+copy_gate.py: rc=0 [copy-gate] ok —— 玩家可见文案 0 处别的作品名
+debug_exit_gate.py: rc=0 dist_found / window_exits_known / no_debugger / no_localhost 全 ok
+audit_counts.py: rc=0 对账全过（文档 96 条 / 对账 96 条）
+audit_pixel.py: rc=0 sechd 段数 74 | icon( 调用 70 | data-act 种类 52
+subset-font.py --check: rc=0 源码 2399 / 全量有条形 2386 / 子集 2386 / 缺 0 / OK
+gen:server: rc=0（附带 2 例 vitest 过）
+eye_gate.py shot --slug mb77-mb80-2026-12-20: rc=0 · 5 视口 ok（375x667 474 色 / 667x375 527 / 390x844 467 / 768x1024 1073 / 1440x900 1315）· stamp 218 · 噪声 10 · 白名单 0 · 真红 0
+ai_gate.py: rc=0 · 4×"ok": true（随后 npm run -s build）
+playthrough_gate.py --url http://localhost:4250/ --minutes 5: rc=0 · 9/9（hud_alive/days_reached/phase_playing/fps_min 49.0/fps_avg 59.5/errors_clean/http_only_api/api_budget 8 次 0.2 每天/heap_bounded 0.0）
+framediff_probe.py --url http://localhost:4250/: rc=0 · 30 张 = 10 状态 × 3 视口全通过（收口重存 5 状态，见 framediff.txt）
+四种子 probe:standin: rc=0 · 月均营收 69889 / 81324 / 85613 / 83044 逐位同基线（runs/mb77/evidence/standin.txt）
+sim diff: git diff c20ab4c9 HEAD -- game/src/sim → 0 行（界面批不动经济）
+session_discipline_probe --days 0: R1 0 / R2 0 / R3 0
