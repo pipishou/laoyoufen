@@ -316,6 +316,15 @@ def main():
         boot(pg, args.url)
         coarse, mode = coarse_readout(pg)
         check("p_coarse@393", True, "pointer:coarse=%s · #phone-dock data-mode=%s（对照组）" % (coarse, mode or "?"))
+        # MB78′（2026-12-20）起：手机竖屏把 候餐/热卖/动作按钮 收进「一行摘要 → 叠层」，
+        # 三枚 .fzbtn 默认不挂。先点开摘要入口 [data-right-more]，再量三枚按钮中心点命中——
+        # 判据原样保留（营业期每一枚都要点得到自己），只换打开方式；量完 Esc 收回。
+        try:
+            if not pg.eval_on_selector_all(".fzbtn", "es => es.some(e => e.getBoundingClientRect().width > 0)"):
+                pg.eval_on_selector("[data-right-more]", "e => e && e.click()")
+                pg.wait_for_timeout(450)
+        except Exception as e:
+            print("  [mb_p1] open right overlay:", e)
         hits = hit_test(pg)
         bad = [h for h in hits if not h["own"]]
         pg.screenshot(path=os.path.join(EVID, "%s-393.png" % args.tag))

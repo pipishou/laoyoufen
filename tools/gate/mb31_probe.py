@@ -223,6 +223,17 @@ def boot_prep(pg, url):
 
 
 def open_prefs(pg):
+    # MB77′（2026-12-20）起：手机竖屏把 设置/音乐/热潮 三枚收进「数据」面板（[data-hud-data] → #datahud）。
+    # 本探针在 393×844 竖屏跑，先按新入口打开数据面板，再点原来那颗 [data-prefs]（同一个 DOM 节点、同一个 hook）。
+    btn = pg.query_selector(".prefsbtn")
+    vis = False
+    try:
+        vis = bool(btn and btn.is_visible())
+    except Exception:
+        vis = False
+    if not vis:
+        pg.click("[data-hud-data]")
+        pg.wait_for_timeout(320)
     pg.click(".prefsbtn")
     pg.wait_for_timeout(320)
 

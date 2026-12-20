@@ -206,6 +206,17 @@ def run_device(p, args, dev_id, dev_name, ctx_args, out_dir, ok):
         pg.screenshot(path=shot)
 
         d = pg.evaluate(READ_DOCK)
+        opened_overlay = False
+        if not d["btns"]:
+            # MB78′（2026-12-20）起：手机竖屏把 候餐/热卖/动作按钮 收进「一行摘要 → 叠层」，
+            # 三枚 .fzbtn 默认不挂（旧探针直接找会读到 0 枚）。先点开摘要入口 [data-right-more]，
+            # 再量「三枚都在、都点得到自己、不被底栏压」——判据原样保留，只换打开方式。
+            more = pg.query_selector("[data-right-more]")
+            if more is not None and more.is_visible():
+                more.click()
+                pg.wait_for_timeout(450)
+                opened_overlay = True
+                d = pg.evaluate(READ_DOCK)
         cover = 0.0
         for b in d["btns"]:
             cover += overlap(b["r"], d["dock"])
@@ -220,6 +231,10 @@ def run_device(p, args, dev_id, dev_name, ctx_args, out_dir, ok):
         ok(k("dock_present_readout"), True,
            "%s · #phone-dock %s（P962 之后底栏只在 strip 档出现，竖屏大屏走页签栏）"
            % (dev_name, "不存在" if d["dock"] is None else "存在，高 %s" % round(d["dock"].get("h", 0))))
+        if opened_overlay:
+            # 量完把叠层收回去（Esc 是产品自己的出口），后面的档位流程仍走常显界面。
+            pg.keyboard.press("Escape")
+            pg.wait_for_timeout(320)
 
         vh, vv = d["vh"], d["vv"]
         diff = abs((vh or 0) - (vv or vh or 0))
