@@ -376,6 +376,38 @@ button.pill:active:not([disabled]) {
   color: var(--paper);
 }
 
+/* 批 MB78′（2026-12-20）：手机竖屏的四拍按钮（≤520 才显示，见 mobile.css MB78′ 块）——
+   其余宽度用上面那排 <span data-cook-lbl>：桌面/平板/横屏的工序格不是触屏目标（tap_floor 只量 button 等），
+   外观与改前逐像素一致。 */
+.cookstage .cstep {
+  display: none;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  cursor: default;
+  flex: 1;
+  text-align: center;
+  font-size: var(--t-0);
+  line-height: 1;
+  padding: 3px 0 2px;
+  border: 2px solid var(--shadow);
+  background: var(--cream);
+  color: var(--sand);
+}
+
+.cookstage .cstep.on {
+  border-color: var(--ink);
+  background: var(--mustard);
+  color: var(--ink);
+  animation: cookpulse 0.6s ease-in-out infinite alternate;
+}
+
+.cookstage .cstep.done {
+  border-color: var(--wood);
+  background: var(--bamboo);
+  color: var(--paper);
+}
+
 @keyframes cookpulse {
   from {
     transform: translateY(0);
@@ -697,6 +729,22 @@ button.pill:active:not([disabled]) {
   letter-spacing: 0;
   color: var(--wood);
 }
+
+/* 批 MB78′（2026-12-20）：浇头标题拆成 lead / long 两段（手机把 long 藏掉、只留「浇头 n/21」），
+   桌面两段都显示、不浮动 —— 原样还是「浇头 · 点一下加进这碗 n/35」。 */
+.trayttl span.trayttl-lead,
+.trayttl span.trayttl-long {
+  float: none;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* ---------- 批 MB78′（2026-12-20）· 手机「单操作卡」专用节点：桌面/平板一律不显示（原样） ---------- */
+#cook .opdish { display: none; }
+.cookttl .ct-now { display: none; }
+.tgrade { display: none; }
+#right .rightsum { display: none; }
+.pdate { display: none; }
 
 .chips {
   display: flex;
@@ -3359,6 +3407,7 @@ html:has(.modal:not([hidden])) #toasts{display:none}
 html.prefs-lean .guide-target,
 html.prefs-lean button.pill.prep,
 html.prefs-lean .cookstage span.on,
+html.prefs-lean .cookstage .cstep.on,
 html.prefs-lean .frenzy.live .fzbar i,
 html.prefs-lean .shopmap .sm-cust::after,
 html.prefs-lean .shopmap .sm-staff::after {

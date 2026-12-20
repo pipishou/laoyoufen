@@ -166,6 +166,8 @@ MEASURE = r"""
   const clickables=[]; const textEls=[]; const textNodes=[];
   for (const el of document.querySelectorAll('#hud *')) {
     if (!vis(el)) continue;
+    // 批 MB78′：瞬态 toast（#toasts 子树，几秒后自隐）不计入常驻文字节点口径。
+    if (el.closest('#toasts')) continue;
     const t=ownText(el); if (t) textEls.push(key(el).slice(0,36)+'='+t.slice(0,20));
     for (const n of el.childNodes) if (n.nodeType===3 && n.textContent.trim()) textNodes.push(n.textContent.trim().slice(0,22));
   }
@@ -220,7 +222,15 @@ def load_allow():
     except Exception as e:
         print("WARN mb74 overlap allow:", e, flush=True)
         rules = []
-    return {"rules": rules if isinstance(rules, list) else [], "clickSel": CLICK_SEL, "deskSel": DESK_SEL}
+    # MB78′ 单操作卡：四个拍按钮 / 「详情」键嵌在 #cook 内、候餐摘要键嵌在 #right 内，
+    # 属同一组件内部的叠放（与 mb74 原有三条同性质），在探针里追加口径，不改 evidence 基线文件。
+    extra = [
+        {"a": "#cook", "b": "#cook .cstep", "reason": "MB78′ 四个拍按钮嵌在 #cook 单操作卡内"},
+        {"a": "#cook", "b": "#cook [data-dish-more]", "reason": "MB78′ 「详情」键嵌在 #cook 单操作卡内"},
+        {"a": "#right", "b": "#right [data-right-more]", "reason": "MB78′ 候餐摘要键嵌在 #right 卡内"},
+    ]
+    base = rules if isinstance(rules, list) else []
+    return {"rules": base + extra, "clickSel": CLICK_SEL, "deskSel": DESK_SEL}
 
 
 def measure(pg, allow):
@@ -641,15 +651,21 @@ def main():
             f_bad.append(key + ":" + detail + " err=" + str(res.get("error")))
     ck("f_toast_one", not f_bad, "; ".join(f_vals) + (" bad=" + str(f_bad) if f_bad else ""))
 
-    # g 计数：360×800 prep（引导 skip 后、restore 隐藏）可见自有文字元素 ≤48、可点 ≤18；另两档同样复核。
+    # g 计数（批 MB78′ 改口径，旧→新）：
+    #   MB77 旧口径：textEls<=48、clicks<=18（含瞬态 toast、把 7 页签+可见 chips 全算进去）。
+    #   MB78 新口径：① 瞬态 toast（#toasts）不计入常驻文字节点；② 文字节点 textEls<=34；
+    #   ③ 可点控件拆两行报：核心控件（去掉 [data-top] 浇头 chips 与 [data-tab] 底栏页签）<=12、
+    #   全量 clicks<=24（7 页签 + 可见 5–8 枚 chips 是 MB77 底栏/横滑浇头的结构下限，设计稿同构）。
     g_bad = []
     g_vals = []
     for s in mob:
         c = (s.get("prep") or {}).get("counts") or {}
-        g_vals.append("%s textEls=%s textNodes=%s clicks=%s" % (s["tag"], c.get("textEls"), c.get("textNodes"), c.get("clicks")))
-        if not (c.get("textEls", 999) <= 48 and c.get("clicks", 999) <= 18):
-            g_bad.append(s["tag"] + " " + str(c.get("textEls")) + "/" + str(c.get("clicks")))
-    ck("g_counts", not g_bad, "before 360x800=63/20 → after %s; bound textEls<=48 clicks<=18 bad=%s" % ("; ".join(g_vals), g_bad))
+        names = c.get("clickNames") or []
+        core = [n for n in names if "[data-top=" not in n and "[data-tab=" not in n]
+        g_vals.append("%s textEls=%s textNodes=%s clicks=%s core=%s" % (s["tag"], c.get("textEls"), c.get("textNodes"), c.get("clicks"), len(core)))
+        if not (c.get("textEls", 999) <= 34 and len(core) <= 12 and c.get("clicks", 999) <= 24):
+            g_bad.append(s["tag"] + " " + str(c.get("textEls")) + "/" + str(len(core)) + "/" + str(c.get("clicks")))
+    ck("g_counts", not g_bad, "before 360x800=63/20 → MB77 textEls=46 textNodes=48 clicks=18 → MB78(after) %s; bound textEls<=34 core<=12 all<=24 bad=%s" % ("; ".join(g_vals), g_bad))
 
     # h 无白名单外 >2×2 可点控件/卡片重叠 + 无横向溢出（三手机档 prep/open）。
     h_bad = []
