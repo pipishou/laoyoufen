@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让一碗粉回到画面中央 · 老友粉店 视角与视觉内容设计优化方案</title>
+<meta name="description" content="老友粉店手机端视角与视觉内容设计优化方案：基于 360×800 实测、The Ramen Sensei 官方截图与公开 HCI 研究，给出可机检的分批改造路线。">
+<style>
+/* ── tokens（单源） ─────────────────────────────────────────── */
+:root{
+  --paper:#f4efe5; --paper-2:#ece4d5; --card:#fbf8f1; --white:#fffdf8;
+  --ink:#1f1a14; --ink-2:#5c5448; --ink-3:#8b8172;
+  --line:#d6cbb7; --line-2:#e5ddcd; --dark:#1b1611; --dark-2:#2b241c;
+  --brick:#9a3526; --brick-2:#7c2a1e; --olive:#4b5b42; --gold:#a47a31; --green:#3f6b4a;
+  --serif: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, SimSun, serif;
+  --sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --fs-d1: clamp(46px, 7vw, 92px);
+  --fs-h2: clamp(30px, 3.2vw, 46px);
+  --fs-h3: 21px; --fs-lead: 20px; --fs-b: 16px; --fs-s: 13.5px; --fs-xs: 12px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px; --sp-10:128px;
+  --maxw:1180px; --read:760px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--fs-b);line-height:1.75;letter-spacing:.01em;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:var(--brick);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brick) 35%,transparent)}
+a:hover{border-bottom-color:var(--brick)}
+::selection{background:var(--dark);color:var(--paper)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 44px}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brick);margin:0 0 18px}
+.muted{color:var(--ink-2)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ── cover ─────────────────────────────────────────────────── */
+.cover{padding:0 0 var(--sp-8)}
+.topline{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink-2);padding:22px 0 18px;border-bottom:1px solid var(--ink);text-transform:uppercase}
+.cover-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:var(--sp-8);align-items:center;padding-top:var(--sp-6)}
+.cover-fig{max-width:258px;justify-self:end;width:100%}
+.cover h1{font-family:var(--serif);font-weight:500;font-size:var(--fs-d1);line-height:1.06;letter-spacing:.01em;margin:0 0 var(--sp-5)}
+.cover .lead{font-size:var(--fs-lead);line-height:1.72;max-width:36em;margin:0 0 var(--sp-5);color:var(--ink)}
+.cover .lead b{font-family:var(--mono);font-weight:600;color:var(--brick)}
+.byline{font-size:var(--fs-s);color:var(--ink-2);margin:0;max-width:38em;line-height:1.7}
+.cover-fig{margin:0}
+.shot-frame{background:var(--card);border:1px solid var(--line);padding:10px}
+.shot-frame img{width:100%;height:auto}
+.cover-fig figcaption{font-size:var(--fs-s);color:var(--ink-2);margin-top:10px;line-height:1.6}
+.cover-fig figcaption .fg-no{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--brick);margin-right:8px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:var(--sp-8);padding-top:var(--sp-4);border-top:1px solid var(--line);font-size:var(--fs-s)}
+.toc a{color:var(--ink-2);border-bottom:0}
+.toc a:hover{color:var(--brick)}
+.toc .n{font-family:var(--mono);font-size:11px;color:var(--brick);margin-right:6px}
+
+/* ── sections ──────────────────────────────────────────────── */
+section{padding:var(--sp-9) 0 0}
+.s-head{display:flex;align-items:baseline;gap:18px;margin:0 0 var(--sp-5);padding-top:12px;border-top:2px solid var(--ink)}
+.s-no{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--brick);white-space:nowrap}
+h2{font-family:var(--serif);font-weight:500;font-size:var(--fs-h2);line-height:1.2;margin:0;letter-spacing:.01em}
+h3{font-family:var(--serif);font-weight:600;font-size:var(--fs-h3);margin:var(--sp-7) 0 var(--sp-3);letter-spacing:.01em}
+h3:first-child{margin-top:0}
+.sub{font-family:var(--sans);font-size:13px;color:var(--ink-3);}
+.prose{max-width:var(--read)}
+.prose p{margin:0 0 var(--sp-4)}
+.prose p:last-child{margin-bottom:0}
+.lead-2{font-size:var(--fs-lead);line-height:1.7;max-width:var(--read);margin:0 0 var(--sp-6)}
+.pull{font-family:var(--serif);font-size:clamp(24px,2.6vw,36px);line-height:1.4;margin:var(--sp-7) 0;padding:0 0 0 26px;border-left:3px solid var(--brick);max-width:22em;font-weight:500;letter-spacing:.01em}
+
+/* ── annotated screenshot ──────────────────────────────────── */
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:var(--sp-7);align-items:start}
+.shot-wrap{position:relative;max-width:330px;border:1px solid var(--line);background:var(--card);padding:8px}
+.shot-wrap img{width:100%}
+.pin{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--paper);font:600 12px/24px var(--mono);text-align:center;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--paper);pointer-events:none}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.legend li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:14.5px;line-height:1.6}
+.legend li:first-child{border-top:1px solid var(--line)}
+.legend .lb{font-family:var(--mono);font-size:12px;color:var(--brick);padding-top:2px}
+.legend b{font-weight:600}
+.legend em{font-style:normal;font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.fig-block{margin:var(--sp-7) 0 0}
+.fig-block figcaption{font-size:var(--fs-s);color:var(--ink-2);margin-top:10px;line-height:1.6}
+.fig-block figcaption .fg-no{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--brick);margin-right:8px}
+
+/* ── tables ────────────────────────────────────────────────── */
+.tw{overflow-x:auto;margin:var(--sp-5) 0 0;max-width:100%}
+.prose,.recipe-split>*,.split>*{min-width:0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55}
+caption{text-align:left;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--ink-3);padding-bottom:10px;text-transform:uppercase}
+th{font-weight:600;text-align:left;padding:10px 14px 10px 0;border-bottom:1.5px solid var(--ink);vertical-align:bottom;white-space:nowrap}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:22px}
+tr.sum td{font-weight:600;border-top:1px solid var(--ink)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:1px 7px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.tag.take{border-color:var(--olive);color:var(--olive)}
+.tag.drop{border-color:var(--brick);color:var(--brick)}
+.tag.now{border-color:var(--brick);color:var(--brick)}
+
+/* ── kairosoft gallery ─────────────────────────────────────── */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px;margin-top:var(--sp-6)}
+.gal figure{margin:0}
+.gal .ph{border:1px solid var(--line);background:var(--card);padding:6px}
+.gal img{width:100%;height:auto}
+.gal figcaption{padding-top:10px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.gal .fg-no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--brick);display:block;margin-bottom:4px}
+.gal strong{display:block;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink);line-height:1.35;margin-bottom:3px}
+.gal .wide{grid-column:span 2}
+.gal .wide img{width:100%}
+.take-drop{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-7);margin-top:var(--sp-7)}
+.take-drop h4{font-family:var(--serif);font-size:19px;margin:0 0 var(--sp-3);font-weight:600}
+.take-drop ol{margin:0;padding-left:1.4em}
+.take-drop li{margin-bottom:10px;font-size:14.5px;line-height:1.65}
+.quote-src{font-size:var(--fs-xs);color:var(--ink-3);margin-top:8px}
+
+/* ── metric rows (rules) ───────────────────────────────────── */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);margin-top:var(--sp-6)}
+.rule-col{padding:22px 24px 24px 0}
+.rule-col + .rule-col{border-left:1px solid var(--line);padding-left:24px}
+.rule-col .rn{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--brick)}
+.rule-col strong{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.3;margin:8px 0 10px}
+.rule-col p{font-size:14.5px;line-height:1.7;color:var(--ink-2);margin:0}
+.rule-col p b{color:var(--ink);font-weight:600}
+
+/* ── principles list ───────────────────────────────────────── */
+.plist{list-style:none;margin:var(--sp-5) 0 0;padding:0;max-width:880px}
+.plist li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-2)}
+.plist li:first-child{border-top:1px solid var(--line)}
+.plist .pn{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--brick);padding-top:4px}
+.plist h5{margin:0 0 4px;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.35}
+.plist p{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.7}
+.plist p b{color:var(--ink)}
+
+/* ── phone wireframes ──────────────────────────────────────── */
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:var(--sp-6);align-items:start}
+.layer{display:flex;flex-direction:column;align-items:center}
+.phone{width:100%;max-width:248px;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(31,26,20,.10);color:var(--ink);font-size:10px;line-height:1.25;display:flex;flex-direction:column;overflow:hidden}
+.phone .pb{display:flex;justify-content:space-between;align-items:center;background:var(--paper-2);border-bottom:1px solid var(--ink);padding:6px 8px;font-weight:600;font-size:10px}
+.phone .pb span{font-family:var(--mono);font-weight:500;font-size:8.5px;color:var(--ink-2)}
+.phone .cta{margin:6px 7px 0;background:var(--brick);color:var(--paper);text-align:center;padding:8px 6px;font-weight:600;font-size:11px;letter-spacing:.08em;border:1px solid var(--ink)}
+.phone .cta.open{background:var(--green)}
+.phone .world{position:relative;flex:1;margin:6px 7px;border:1px solid var(--line);background:
+  repeating-linear-gradient(0deg,transparent 0 14px,rgba(31,26,20,.055) 14px 15px),
+  repeating-linear-gradient(90deg,transparent 0 14px,rgba(31,26,20,.055) 14px 15px),
+  #f1e7d2;min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.phone .world .shop{width:66%;aspect-ratio:5/4;min-height:112px;max-height:64%;border:1.5px solid var(--ink);background:var(--card);position:relative}
+.phone .world .shop i{position:absolute;display:block;background:var(--paper-2);border:1px solid var(--ink)}
+.phone .world .shop i.t1{left:12%;top:22%;width:20%;height:12%}
+.phone .world .shop i.t2{left:44%;top:22%;width:20%;height:12%}
+.phone .world .shop i.t3{left:12%;top:54%;width:24%;height:10%}
+.phone .world .shop i.pot{right:10%;top:52%;width:22%;height:16%;background:var(--gold);border:1px solid var(--ink)}
+.phone .world .bub{position:absolute;background:var(--white);border:1px solid var(--ink);font-size:8px;padding:2px 4px;line-height:1.2}
+.phone .world .wlab{position:absolute;left:6px;bottom:5px;font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;color:var(--ink-2);background:rgba(251,248,241,.85);padding:1px 3px}
+.phone .wcard{margin:0 7px 6px;border:1.5px solid var(--ink);background:var(--paper);padding:5px 6px}
+.phone .wcard .wr{display:flex;gap:3px;align-items:center}
+.phone .wcard .st{flex:1;border:1px solid var(--ink);font-size:7.5px;text-align:center;padding:4px 0;background:var(--white)}
+.phone .wcard .st.on{background:var(--gold);font-weight:700}
+.phone .wcard .line2{display:flex;justify-content:space-between;margin-top:4px;font-size:8px;color:var(--ink-2)}
+.phone .wcard .line2 b{color:var(--ink);font-weight:600}
+.phone .wslim{margin:0 7px 6px;border:1px solid var(--line);background:var(--white);padding:3px 5px;font-size:8px;display:flex;justify-content:space-between;gap:4px}
+.phone .wtray{margin:0 7px 6px;display:flex;gap:3px}
+.phone .wtray span{flex:1;border:1px solid var(--ink);background:var(--white);text-align:center;font-size:7.5px;padding:5px 0}
+.phone .wtabs{display:flex;border-top:1px solid var(--ink);background:var(--paper-2)}
+.phone .wtabs span{flex:1;text-align:center;font-size:8px;padding:7px 0 6px;border-right:1px solid var(--line)}
+.phone .wtabs span:last-child{border-right:0}
+.phone .wtabs span.on{background:var(--gold);font-weight:700}
+.phone .sheet{border:1.5px solid var(--ink);background:var(--card);margin:0 7px 6px;padding:6px 7px}
+.phone .sheet .sh1{display:flex;justify-content:space-between;font-size:8.5px;color:var(--ink-2);margin-bottom:4px}
+.phone .sheet .big{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1;margin:2px 0 4px}
+.phone .sheet .big small{font-family:var(--sans);font-weight:500;font-size:8px;color:var(--ink-2);margin-left:3px}
+.phone .bars{display:flex;gap:3px;margin:4px 0}
+.phone .bars i{display:block;height:6px;background:var(--paper-2);border:1px solid var(--ink);flex:1}
+.phone .bars i.f{background:var(--green)}
+.phone .mh{display:flex;justify-content:space-between;align-items:baseline;margin:0 7px 4px;font-size:8px;color:var(--ink-2)}
+.phone .subtab{display:flex;gap:0;margin:0 7px 6px;border:1px solid var(--ink)}
+.phone .subtab span{flex:1;text-align:center;font-size:8px;padding:4px 0;border-right:1px solid var(--ink)}
+.phone .subtab span:last-child{border-right:0}
+.phone .subtab span.on{background:var(--gold);font-weight:700}
+.phone .slider{display:flex;align-items:center;gap:4px;margin:0 7px 5px;font-size:8px}
+.phone .slider b{width:40px;font-weight:500;color:var(--ink-2);font-size:7.5px}
+.phone .slider .tr{flex:1;height:4px;background:var(--paper-2);border:1px solid var(--ink);position:relative}
+.phone .slider .tr i{position:absolute;left:30%;top:-3px;width:8px;height:8px;background:var(--gold);border:1px solid var(--ink)}
+.phone .slider em{font-style:normal;font-family:var(--mono);font-size:8px;width:14px;text-align:right}
+.phone .fold{border-top:1px dashed var(--line);margin:4px 7px 6px;padding-top:4px;font-size:8px;color:var(--ink-2)}
+.layer .lt{margin-top:14px;font-size:14px;line-height:1.6;color:var(--ink-2);max-width:250px}
+.layer .lt strong{display:block;font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:600;margin-bottom:3px}
+.layer .lt code{font-family:var(--mono);font-size:11.5px;color:var(--brick)}
+
+/* ── recipe split ──────────────────────────────────────────── */
+.recipe-split{display:grid;grid-template-columns:.62fr 1.38fr;gap:var(--sp-7);align-items:start;margin-top:var(--sp-6)}
+.recipe-split .shot-wrap{max-width:300px}
+
+/* ── swatches / tokens ─────────────────────────────────────── */
+.swatches{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);margin-top:var(--sp-4);background:var(--card)}
+.sw{flex:1 1 120px;padding:12px 12px 10px;border-right:1px solid var(--line-2)}
+.sw:last-child{border-right:0}
+.sw i{display:block;height:34px;border:1px solid rgba(31,26,20,.25);margin-bottom:8px}
+.sw b{display:block;font-family:var(--mono);font-size:11.5px;font-weight:600}
+.sw span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);text-transform:uppercase}
+
+/* ── options ───────────────────────────────────────────────── */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:var(--sp-6);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.opt{padding:24px 26px 26px 0}
+.opt + .opt{border-left:1px solid var(--line);padding-left:26px}
+.opt .on{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--brick)}
+.opt h4{font-family:var(--serif);font-size:23px;font-weight:600;margin:8px 0 8px;line-height:1.3}
+.opt p{font-size:14.5px;line-height:1.7;color:var(--ink-2);margin:0 0 8px}
+.opt .rec{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;border:1px solid var(--olive);color:var(--olive);padding:2px 8px;margin-bottom:10px}
+.opt .cost{font-size:13px;color:var(--ink-3)}
+
+/* ── sources ───────────────────────────────────────────────── */
+.srcs{list-style:none;margin:var(--sp-4) 0 0;padding:0;max-width:var(--read)}
+.srcs li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:14px;line-height:1.65}
+.srcs li:first-child{border-top:1px solid var(--line)}
+.srcs .sn{font-family:var(--mono);font-size:11.5px;color:var(--brick);padding-top:3px}
+.srcs li>div{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.srcs .st{display:block;font-size:12.5px;color:var(--ink-3)}
+ol.flow{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
+ol.flow li{counter-increment:f;border:1px solid var(--ink);background:var(--card);padding:9px 13px 9px 40px;position:relative;font-size:14px;line-height:1.45;min-width:150px}
+ol.flow li::before{content:counter(f,decimal-leading-zero);position:absolute;left:12px;top:9px;font-family:var(--mono);font-size:12px;color:var(--brick)}
+
+/* ── footer ────────────────────────────────────────────────── */
+footer{margin-top:var(--sp-10);padding:var(--sp-6) 0 var(--sp-8);border-top:2px solid var(--ink);font-size:var(--fs-s);color:var(--ink-2)}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--ink)}
+
+/* ── responsive ────────────────────────────────────────────── */
+@media (max-width:960px){
+  .cover-grid{grid-template-columns:1fr;gap:var(--sp-6)}
+  .cover-fig{justify-self:start;max-width:300px}
+  .split{grid-template-columns:1fr}
+  .recipe-split{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr}
+  .rule-col + .rule-col{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .rule-col{padding-right:0}
+  .layers{grid-template-columns:1fr;gap:44px}
+  .opts{grid-template-columns:1fr}
+  .opt + .opt{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .gal .wide{grid-column:span 1}
+  .take-drop{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 22px}
+  section{padding-top:var(--sp-8)}
+  .gal{grid-template-columns:1fr}
+  .cover-grid{padding-top:var(--sp-6)}
+  .plist li{grid-template-columns:40px 1fr;gap:10px}
+  table{min-width:560px}
+}
+@media print{
+  body{background:#fff}
+  .toc{display:none}
+  section{break-inside:auto}
+  .fig-block,.gal figure,.phone{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ COVER ════════════════ -->
+<header class="cover">
+  <div class="wrap">
+    <div class="topline"><span>老友粉店 · 设计提案 01</span><span>2026-12-20 · v1.0 · 待拍板</span></div>
+    <div class="cover-grid">
+      <div>
+        <p class="kicker">视角设计 · 视觉内容设计 · 手机端</p>
+        <h1>让一碗粉<br>回到画面中央</h1>
+        <p class="lead">今天 360×800 的首屏里，店铺只分到 <b>33.8%</b> 的高度；其余地方同时挤着 63 段文字、20 个可点控件和 3 条提示。这份方案取开罗拉面店「一屏一世界」的取景法，把像素重新分配：画面至少一半，主行动只有一个，其余都在点一下之后。</p>
+        <p class="byline">依据 · 老板 12-19、12-20 两次反馈。素材 · 本地 Kairosoft 合集（60+ 部）与 The Ramen Sensei 本机实机 + Steam 官方 9 图；互联网 / GitHub / DSH 调研 12 源。实测 · Playwright Chromium 360×800 / 390×844 / 1440×900，2026-12-20 09:33，build a671750223。</p>
+      </div>
+      <figure class="cover-fig">
+        <div class="shot-frame"><img src="img/cur-hud-360x800.png" alt="360×800 实测首屏：顶栏、三条 toast、像素场景、现炒现煮与老友粉两张卡、候餐卡、浇头盘、底栏"></div>
+        <figcaption><span class="fg-no">实测 01</span>2026-12-20 的 360×800 首屏（刚完成 MB74′–MB76′）：10 个区块、63 段可见文字、20 个可点控件；店铺画面 270px。</figcaption>
+      </figure>
+    </div>
+    <nav class="toc" aria-label="目录">
+      <a href="#s1"><span class="n">01</span>现在：一屏在讲七件事</a>
+      <a href="#s2"><span class="n">02</span>对照：开罗只在一处用力</a>
+      <a href="#s3"><span class="n">03</span>硬尺：三条可复用的线</a>
+      <a href="#s4"><span class="n">04</span>方案：三层视角与像素账本</a>
+      <a href="#s5"><span class="n">05</span>验收：每条都能机检</a>
+      <a href="#s6"><span class="n">06</span>拍板：三种走法</a>
+      <a href="#s7"><span class="n">07</span>来源与口径</a>
+    </nav>
+  </div>
+</header>
+
+<hr class="rule">
+
+<!-- ════════════════ 01 ════════════════ -->
+<section id="s1">
+  <div class="wrap">
+    <div class="s-head"><span class="s-no">01</span><h2>现在：一屏同时在讲七件事</h2></div>
+    <p class="lead-2">老板 12-20 的原话是「太复杂和臃肿」。这不是感觉，是可以量出来的：把首屏按高度切成六段，店铺是其中第三段、只占 270px；有四个区块在重复描述「现在这一碗」，两块在描述「还没发生的事」。</p>
+
+    <div class="split">
+      <figure class="fig-block" style="margin-top:0">
+        <div class="shot-wrap">
+          <img src="img/cur-hud-360x800.png" alt="360×800 首屏照片，标注了 8 个位置编号">
+          <span class="pin" style="left:24%;top:5.2%">1</span>
+          <span class="pin" style="left:79%;top:10.6%">2</span>
+          <span class="pin" style="left:50%;top:16.8%">3</span>
+          <span class="pin" style="left:18%;top:55.5%">4</span>
+          <span class="pin" style="left:72%;top:54.5%">5</span>
+          <span class="pin" style="left:50%;top:73%">6</span>
+          <span class="pin" style="left:50%;top:86.2%">7</span>
+          <span class="pin" style="left:50%;top:96%">8</span>
+        </div>
+        <figcaption><span class="fg-no">图 1-1</span>标注位置对应右栏；底图是同一次实测的原始截图。</figcaption>
+      </figure>
+      <ol class="legend">
+        <li><span class="lb">01</span><span><b>顶栏 · 106.7px／三行</b> —— 店名、日期、5 组数值、4 个按钮全挤在一起；「开门营业」在这排里只分到 1/4 宽 <em>（121.7×44）</em>。</span></li>
+        <li><span class="lb">02</span><span><b>数值行 · 5 组同权重</b> —— 现金、评价、今日客流、常客·喜好、员工同一字号同一颜色；没有一眼级／查阅级之分。</span></li>
+        <li><span class="lb">03</span><span><b>三条 toast · 叠高 93.8px</b> —— 开张、寒潮、引导完成同时出现，盖住场景上沿。</span></li>
+        <li><span class="lb">04</span><span><b>现炒现煮 · 136.3×92.9</b> —— 4 个步骤按钮挤在 136px 宽里；「等客 · 一碗约 6.0 分钟」折成 3 行。</span></li>
+        <li><span class="lb">05</span><span><b>老友粉卡 · 211.3×92.9</b> —— 味道／汤·粉·魅·店／售价·成本·毛利 三行 <em>10–12px</em> 小字；「详情」是这一屏最不起眼的可点目标。</span></li>
+        <li><span class="lb">06</span><span><b>候餐顾客 · 350×178.5</b> —— 全屏最大的卡。开门前只有一行「开门后顾客会排到这里」，其余是空行。</span></li>
+        <li><span class="lb">07</span><span><b>浇头盘 · 350×95</b> —— 8 枚可选，共 21 种；「左右滑 →」已顶到卡片右缘。</span></li>
+        <li><span class="lb">08</span><span><b>底栏 · 56.7px</b> —— 6 个页签 + 更多（MB74′ 已做 44 地板）。它没问题；问题是它上方那 686px。</span></li>
+      </ol>
+    </div>
+
+    <div class="tw">
+      <table>
+        <caption>表 1-1 · 360×800 首屏垂直账本（实测：getBoundingClientRect，CSS px）</caption>
+        <thead><tr><th>区块</th><th class="n">y 起–止</th><th class="n">高</th><th class="n">占屏</th><th>判读</th></tr></thead>
+        <tbody>
+          <tr><td>顶栏 <span class="tag now">#topbar</span></td><td class="n">0 – 106.7</td><td class="n">106.7</td><td class="n">13.3%</td><td>该是 1 行，现在是 3 行</td></tr>
+          <tr><td>像素场景 <span class="tag">#game canvas</span></td><td class="n">106.7 – 376.7</td><td class="n">270.0</td><td class="n">33.8%</td><td>主角只拿到三分之一</td></tr>
+          <tr><td>操作卡 <span class="tag">#cook + #float</span></td><td class="n">376.7 – 469.7</td><td class="n">93.0</td><td class="n">11.6%</td><td>两张卡并排，各说半句</td></tr>
+          <tr><td>候餐卡 <span class="tag">#right</span></td><td class="n">469.7 – 648.2</td><td class="n">178.5</td><td class="n">22.3%</td><td>最大的卡是一个「等待提示」</td></tr>
+          <tr><td>浇头盘 <span class="tag">#tray</span></td><td class="n">648.2 – 743.2</td><td class="n">95.0</td><td class="n">11.9%</td><td>常驻 95px，只用到 1 行</td></tr>
+          <tr><td>底栏 <span class="tag">#bottombar</span></td><td class="n">743.3 – 800</td><td class="n">56.7</td><td class="n">7.1%</td><td>已达标（44 地板）</td></tr>
+          <tr class="sum"><td>常驻合计</td><td class="n">0 – 800</td><td class="n">800.0</td><td class="n">100%</td><td>另有三条 toast 叠在场景上，占 93.8px</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote class="pull">不是字太小，是同一时刻要说的话太多。</blockquote>
+
+    <div class="prose">
+      <p><b>症状一：画面成了配菜。</b>在《The Ramen Sensei》的默认画面里（见 02 节 06 图），世界占满整屏，界面只剩顶栏一条和四角几枚按钮。我们的默认画面里，世界是一条 270px 高的窗口，上下的界面吃掉 530px。<b>玩家是来「看店」的，但看得最多的是界面。</b></p>
+      <p><b>症状二：每张卡只说半句。</b>现炒现煮在左卡、这一碗的分数在右卡、候餐与热卖在中卡、浇头在底卡。玩家想知道「我现在该做什么」，眼睛得在四张卡和一个场景之间来回跳——这就是「臃肿」的真实来源：不是元素总数，而是<b>为做同一个决定，要跨几个地方读信息</b>。</p>
+      <p><b>症状三：该在需要时才出现的东西，全都在常驻。</b>今日客流、常客、喜好、员工、热卖槽、存档、四档速度……在开张前一刻，没有一项能帮玩家做出下一个动作。它们不是没价值，是<b>放错了时间</b>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ 02 ════════════════ -->
+<section id="s2">
+  <div class="wrap">
+    <div class="s-head"><span class="s-no">02</span><h2>对照：开罗只在一处用力</h2></div>
+    <p class="lead-2">我们看了本地 Kairosoft 合集里的 60+ 部作品目录，把本机 Unity 版《The Ramen Sensei》启动起来实机试跑，并从 Steam 官方商店页取回 9 张 1280×720 官方截图逐张看。结论很集中：<b>开罗的力气几乎全花在一个地方——让「店」本身成为屏幕的主角；界面只在边角做准备。</b></p>
+
+    <div class="gal">
+      <figure>
+        <div class="ph"><img src="img/ramen-ss6.jpg" alt="The Ramen Sensei 官方截图：默认 HUD 只有顶栏、左边一列图标和底部两个角按钮"></div>
+        <figcaption><span class="fg-no">SS 06 · 默认 HUD</span><strong>只有顶栏和四角</strong>顶栏：等级 / 日期·时钟 / 金币 + 3 枚小图标。左侧一列、左下 Map、右下 Menu。其余 80% 全是等距像素店铺与在动的人。</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/ramen-ss4.jpg" alt="The Ramen Sensei 官方截图：繁忙店铺，顾客头顶气泡和飘字"></div>
+        <figcaption><span class="fg-no">SS 04 · 忙店</span><strong>状态在场景里说</strong>「Welcome!」「I'm starving.」、浮字 +10G、+40G、「Sales」水印。没有人去找面板：信息从角色头顶冒出来。</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/ramen-ss1.jpg" alt="The Ramen Sensei 官方截图：营业流水与底栏"></div>
+        <figcaption><span class="fg-no">SS 01 · 营业流水</span><strong>需要时才排一条底栏</strong>Main Shop / Sales 800G / Daily log −270G / 等级。日常不显示这一条；想看账时它才出现。</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/ramen-ss2.jpg" alt="The Ramen Sensei 官方截图：一页只调一道配料的菜单"></div>
+        <figcaption><span class="fg-no">SS 02 · 一道菜一页</span><strong>一题一页</strong>大碗图 + 左表 Difficulty / Price / Flavor / Appeal / Ingr. Cost + 右侧图标网格；左上 Back / OK。只回答「这碗面怎么配」。</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/ramen-ss5.jpg" alt="The Ramen Sensei 官方截图：选择面粉的纵向选项页"></div>
+        <figcaption><span class="fg-no">SS 05 · 选面粉</span><strong>先看，再选项</strong>机器大预览 + 右侧纵排选项（原料、碱水、粗细、制作）；底部四格结果。文字选项都做成整行大按钮。</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/ramen-ss9.jpg" alt="The Ramen Sensei 官方截图：建造菜单的页签和 2×3 大图标网格"></div>
+        <figcaption><span class="fg-no">SS 09 · 建造菜单</span><strong>图标先于文字</strong>木框面板 + Shop / Facil. / Other 三页签 + 2×3 大格 + 底栏一行价格。选择靠「看图」，不靠读字。</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/ramen-ss7.jpg" alt="The Ramen Sensei 官方截图：员工信息卡"></div>
+        <figcaption><span class="fg-no">SS 07 · 员工卡</span><strong>一张纸只答一个人</strong>立绘、薪资、体力条、三项能力 309 / 20 / 20、一句技能说明；底部两个按钮。没有多余的表。</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/ramen-ss8.jpg" alt="The Ramen Sensei 官方截图：选址卡"></div>
+        <figcaption><span class="fg-no">SS 08 · 选址</span><strong>一屏一个决策</strong>缩略图 + Energy / Appetite 两条 + 客群头像 + 底部一行结论。左 Confirm、右 Back。</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/ramen-ss3.jpg" alt="The Ramen Sensei 官方截图：比赛 INFO 叠在场景上的排名表"></div>
+        <figcaption><span class="fg-no">SS 03 · 比赛 INFO</span><strong>要对比时才叠一层</strong>需要看排名时，直接把 4 行表叠在世界上；不需要时回默认 HUD。层是临时的，不是常驻的。</figcaption>
+      </figure>
+    </div>
+
+    <figure class="fig-block">
+      <div class="shot-frame" style="max-width:560px"><img src="img/ramen-local-tutorial.png" alt="本机 Unity 版 The Ramen Sensei 实机画面：教程页被放大，只能看到部分按钮"></div>
+      <figcaption><span class="fg-no">图 2-1</span>本机实机（The Ramen Sensei，Unity IL2CPP）：确认了同样的手势与信息节奏。窗口被固定为 16:9 桌面尺寸，并未提供可用的手机竖屏版式——所以本方案的手机取景以官方截图的结构为参照，像素截图只作素材。</figcaption>
+    </figure>
+
+    <div class="take-drop">
+      <div>
+        <h4>取 · 我们照做的五条</h4>
+        <ol>
+          <li><b>世界优先。</b>默认状态把最大的一块面积留给店铺（SS 06）。</li>
+          <li><b>状态就地。</b>顾客气泡、飘字、场景里的排队，替代面板上的重复文案（SS 04）。</li>
+          <li><b>一题一页。</b>每个面板只回答一个问题；页内再大就分页签（SS 02 / 07 / 08 / 09）。</li>
+          <li><b>手指友好。</b>整行大按钮、纵排选项、底角明确返回（SS 05 / 09）。</li>
+          <li><b>纸感木框。</b>米纸底 + 深色描边 + 一个强调色——与我们既有的纸墨像素风同源，无需换美术。</li>
+        </ol>
+      </div>
+      <div>
+        <h4>不取 · 三件它做得不够好的</h4>
+        <ol>
+          <li><b>不搬美术与素材。</b>只借结构、节奏与层次。</li>
+          <li><b>不学教程短板。</b>GamesRadar 对 The Ramen Sensei 的评价是「pixelated assault on the senses… barebones tutorial does little to clarify」；开罗的长处是画面与循环，新手引导恰恰是我们可以做得更好的地方。<span class="quote-src">—— 见 07 节来源 ⑧；这是他人评价，不代表全部玩家感受。</span></li>
+          <li><b>不把「藏进 tab」当简化。</b>CORDIS 的 SYMPHONY 报告指出：把信息收进页签并不等于降低选择负担，做出当前决定所必需的信息必须仍然可见。<span class="quote-src">—— 来源 ⑥（摘要）。所以我们的「收」只收查阅级，不收决策级。</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ 03 ════════════════ -->
+<section id="s3">
+  <div class="wrap">
+    <div class="s-head"><span class="s-no">03</span><h2>硬尺：三条可复用的线</h2></div>
+    <p class="lead-2">「简洁」不能只靠感觉，否则每改一次都会反弹。我们把公开资料里的做法压成三条可以数的线，每条都能写成探针。</p>
+
+    <div class="rules">
+      <div class="rule-col">
+        <span class="rn">尺一 · 世界占屏</span>
+        <strong>手机 ≥ 45%</strong>
+        <p>Kairosoft 向的开源实现标尺（GitHub <b>kairo-games</b> 技能的 VB-01）：手机端世界占屏 ≥45%，桌面 ≥55%；「HUD 要紧凑、操作靠边」。我们的 360×800 现在是 <b>33.8%</b>，未达标。</p>
+      </div>
+      <div class="rule-col">
+        <span class="rn">尺二 · 常显元素</span>
+        <strong>12–16 个封顶</strong>
+        <p>《From 30 PC HUD Elements to 10 on Mobile》（GitHub 开源书）的做法：把界面元素按 <b>P0–P3</b> 分级，常显的 P0–P1 ≤12–16；可点元素放在拇指够得到的区域（底部两角 + 底部中间），只读信息放顶部。我们首屏可见可点控件 <b>20 个</b>。</p>
+      </div>
+      <div class="rule-col">
+        <span class="rn">尺三 · 一次一件事</span>
+        <strong>提示 ≤ 1 条</strong>
+        <p>渐进披露 / 情境提示（clawverse DESIGN_INTELLIGENCE、flora #318、Let them in 的「间隔式引导」）：一次只教一件事、把提示放到要点的控件旁，而不是开一页弹窗教程。我们同一个时刻曾叠出 <b>3 条</b>提示。</p>
+      </div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <caption>表 3-1 · 把行业尺子翻成本项目的机检目标（360×800）</caption>
+        <thead><tr><th>量</th><th class="n">现在</th><th class="n">目标</th><th>怎么量（可写成探针断言）</th></tr></thead>
+        <tbody>
+          <tr><td>世界占屏 = canvas 高 ÷ 视口高</td><td class="n">33.8%</td><td class="n">≥ 54%</td><td><code>#game canvas</code> 的 rect 高 ÷ <code>innerHeight</code>；360×800 下 ≥430px</td></tr>
+          <tr><td>首屏可见文字节点</td><td class="n">63</td><td class="n">≤ 34</td><td><code>#hud</code> 内可见且在视口内、自有文本非空的元素计数</td></tr>
+          <tr><td>首屏可见可点控件</td><td class="n">20</td><td class="n">≤ 12</td><td>可见 + 视口内 + <code>button/a/input/[data-act]/…</code> 去重计数</td></tr>
+          <tr><td>常驻卡片高度合计（顶栏除外）</td><td class="n">455.0px</td><td class="n">≤ 252px</td><td>#cook #float #right #tray 高度和</td></tr>
+          <tr><td>同时可见 toast</td><td class="n">3（93.8px）</td><td class="n">≤ 1</td><td>统计 <code>#toasts</code> 子项可见数与其覆盖高度</td></tr>
+          <tr><td>可点目标最小边</td><td class="n">44px（已达标）</td><td class="n">≥ 44px</td><td>既有 tap_floor 口径（mb66_probe）</td></tr>
+          <tr><td>配方页默认内容高度 ÷ 可视高</td><td class="n">2.78 屏</td><td class="n">≤ 1.5 屏</td><td><code>.modalbody.scrollHeight / clientHeight</code>（未缩放的 CSS px）</td></tr>
+          <tr><td>首屏主行动数</td><td class="n">1（已达标）</td><td class="n">1</td><td>按状态断言：未开门→开门营业；营业中→无第二个主 CTA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="srcs-note" style="font-size:var(--fs-s);color:var(--ink-3);margin-top:10px">注：「现在」列为 2026-12-20 09:33 本次实测的 360×800 值（DSF=1，Chromium）；430px 目标与 px 按 360×800 换算；其它档位按同一比例验收。</p>
+  </div>
+</section>
+
+<!-- ════════════════ 04 ════════════════ -->
+<section id="s4">
+  <div class="wrap">
+    <div class="s-head"><span class="s-no">04</span><h2>方案：三层视角与一张像素账本</h2></div>
+    <p class="lead-2">一句话：<b>把「一屏同时讲七件事」改成「一屏只看一件事」，其余的点一下才出现。</b>手不改玩法，只改 360×800 下每个像素归谁。</p>
+
+    <h3>4.1　五条原则</h3>
+    <ol class="plist">
+      <li><span class="pn">P—01</span><div><h5>画面是主角</h5><p>竖屏手机的首屏，<b>≥54% 的高度给店铺场景</b>；任何常驻卡不超过 2 行。界面只在边缘，不骑在场景上。</p></div></li>
+      <li><span class="pn">P—02</span><div><h5>一屏一个主行动</h5><p>未开门时，<b>「● 开门营业」独占一整行</b>（高 ≥52px）；营业中它就收成顶栏一枚状态胶囊「营业中 · 余 118 分」。红色只留给它。</p></div></li>
+      <li><span class="pn">P—03</span><div><h5>信息分三级：一眼 / 在场 / 查阅</h5><p><b>一眼级</b>（时间、现金、评价）留在顶栏；<b>在场级</b>（这一碗几分、等几位、这盘浇头）贴着它出现；<b>查阅级</b>（今日客流、常客、喜好、员工、热卖槽）全部收进一个「数据」入口。</p></div></li>
+      <li><span class="pn">P—04</span><div><h5>一题一页</h5><p>点页签打开的面板 = 一张纸只回答一个问题。页内超过 6 个控件，就再分一个子页签（配方的「调味 / 火候 / 粉型 / 售价」）。</p></div></li>
+      <li><span class="pn">P—05</span><div><h5>引导只做三件事</h5><p>告诉玩家离目标还差多少（「68 → 70，还差 2 分」）；同一时刻只高亮唯一要动的那个控件；做完自动推进，随时可退出、可恢复。</p></div></li>
+    </ol>
+
+    <h3>4.2　首屏新账本：从 33.8% 到 53.8%</h3>
+    <div class="tw">
+      <table>
+        <caption>表 4-1 · 360×800 垂直预算（未开门 / 营业中）</caption>
+        <thead><tr><th>区块</th><th class="n">现在</th><th class="n">未开门</th><th class="n">营业中</th><th>做法</th></tr></thead>
+        <tbody>
+          <tr><td>顶栏</td><td class="n">106.7</td><td class="n">56</td><td class="n">56</td><td>三行合两行：① 店名·日期/时间 ② 现金 · ★3.0 ·「数据」小入口（44×44）。取消按钮行。</td></tr>
+          <tr><td>主行动（开门营业）</td><td class="n">含在顶栏</td><td class="n">52</td><td class="n">0</td><td>未开门：独占一行大红按钮。营业中：收成顶栏绿胶囊「● 营业中 · 余 118 分」。</td></tr>
+          <tr><td>像素场景</td><td class="n">270 <span class="muted">(33.8%)</span></td><td class="n">430 <span class="muted">(53.8%)</span></td><td class="n">482 <span class="muted">(60.3%)</span></td><td>不压卡；toast ≤1 条（见下）</td></tr>
+          <tr><td>操作卡（现炒现煮 + 这一碗合一）</td><td class="n">93 <span class="muted">两卡</span></td><td class="n">104</td><td class="n">104</td><td>一张全宽卡：上行「现炒现煮」+ 4 步（每步 ≥44×44）；下行「老友粉 68 B · 等客 6.0 分」+「详情 ›」。</td></tr>
+          <tr><td>候餐 / 热卖状态条</td><td class="n">178.5</td><td class="n">48</td><td class="n">48</td><td>一行等宽：<b>候餐 0/12 · 满意 — · 热卖 0%</b>；点一下展开细节或跳「数据」。排队画在场景里。</td></tr>
+          <tr><td>浇头盘</td><td class="n">95</td><td class="n">48</td><td class="n">48</td><td>单行横滚 chips（≥44 高），保留「0/21」与左右渐隐。</td></tr>
+          <tr><td>底栏</td><td class="n">56.7</td><td class="n">56</td><td class="n">56</td><td>不动（MB74′ 的 6 页签 + 更多）。</td></tr>
+          <tr class="sum"><td>合计 / 场景占屏</td><td class="n">800 · 33.8%</td><td class="n">794 · 53.8%</td><td class="n">794 · 60.3%</td><td>余 6px 作为安全缝；营业中顶栏多一行胶囊吃掉 52 的余量。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3　三层视角：全景 / 聚焦 / 面板</h3>
+    <p class="prose muted" style="max-width:var(--read)">「视角」在画面里的意思是：默认看什么、点什么才换看什么、看完怎么回去。三层各司其职，一层只做一件事。下面三张是框架示意（非实机截图），尺寸按 360×800 等比缩小。</p>
+    <div class="layers">
+      <!-- L1 -->
+      <div class="layer">
+        <div class="phone" role="img" aria-label="L1 全景框架：顶栏一行、开门营业主按钮、占屏过半的店铺场景、一张操作卡、一条状态条、浇头单行、底栏">
+          <div class="pb">南铁老友粉店 <span>第1年·1月1日 06:00</span></div>
+          <div class="cta">● 开门营业</div>
+          <div class="world">
+            <div class="shop"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="pot"></i></div>
+            <div class="bub" style="left:10%;top:16%">还要等多久…</div>
+            <div class="bub" style="right:8%;bottom:22%">+¥11</div>
+            <div class="wlab">店铺场景 430px · 53.8%</div>
+          </div>
+          <div class="wcard">
+            <div class="wr"><span class="st on">炒料</span><span class="st">煮粉</span><span class="st">合煮</span><span class="st">出餐</span></div>
+            <div class="line2"><span><b>老友粉 68 B</b> · 等客 6.0 分</span><span>详情 ›</span></div>
+          </div>
+          <div class="wslim"><span>候餐 0/12</span><span>满意 —</span><span>热卖 0%</span></div>
+          <div class="wtray"><span>酸笋</span><span>豆豉</span><span>酸辣椒</span><span>西红柿</span><span>+17</span></div>
+          <div class="wtabs"><span>配方</span><span>员工</span><span>店铺</span><span>比赛</span><span>图鉴</span><span>账本</span><span>更多</span></div>
+        </div>
+        <p class="lt"><strong>L1 · 全景（默认，约 85% 时间）</strong>只看店。顶栏一行、一个主行动、一张操作卡；其余全在"点一下"之后。<code>canvas ≥ 430px</code></p>
+      </div>
+      <!-- L2 -->
+      <div class="layer">
+        <div class="phone" role="img" aria-label="L2 聚焦框架：场景压暗，下方浮出一张只关于这一碗的卡">
+          <div class="pb">南铁老友粉店 <span>营业中 · 余 118 分</span></div>
+          <div class="world" style="opacity:.55">
+            <div class="shop"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="pot"></i></div>
+            <div class="wlab">点灶台 / 点这一碗 → 聚焦</div>
+          </div>
+          <div class="sheet">
+            <div class="sh1"><span>这一碗 · 聚焦</span><span>点空白处收起</span></div>
+            <div class="big">68 <small>B · 老友粉</small></div>
+            <div class="bars"><i class="f"></i><i class="f"></i><i></i><i class="f"></i></div>
+            <div class="line2" style="display:flex;justify-content:space-between;font-size:8px;color:var(--ink-2)"><span>汤 59</span><span>粉 79</span><span>魅 30</span><span>店 66</span></div>
+            <div class="fold">售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2　　<b style="color:var(--brick)">收下这碗 ›</b></div>
+          </div>
+          <div class="wtabs"><span>配方</span><span>员工</span><span>店铺</span><span>比赛</span><span>图鉴</span><span>账本</span><span>更多</span></div>
+        </div>
+        <p class="lt"><strong>L2 · 聚焦（点场景里的东西才出现）</strong>只回答「这一碗 / 这位客现在怎样」。一张卡、一个主体、一个动作；点空白即收起。<code>同时 1 张卡</code></p>
+      </div>
+      <!-- L3 -->
+      <div class="layer">
+        <div class="phone" role="img" aria-label="L3 面板框架：配方页的四个子页签，调味页首屏只有评分、还差几分、三条关键滑杆">
+          <div class="pb">配方研发 <span>✕ 返回店铺</span></div>
+          <div class="subtab" style="margin-top:6px"><span class="on">调味</span><span>火候</span><span>粉型</span><span>售价</span></div>
+          <div class="sheet">
+            <div class="sh1"><span>老友粉 · 实时评分</span><span>B</span></div>
+            <div class="big">68 <small>还差 2 分到 70</small></div>
+            <div class="bars"><i class="f"></i><i class="f"></i><i></i><i class="f"></i></div>
+          </div>
+          <div class="mh"><span>先调这三条</span><span>其余 5 参 ▾</span></div>
+          <div class="slider"><b>酸笋发酵</b><span class="tr"><i></i></span><em>40</em></div>
+          <div class="slider"><b>豆豉量</b><span class="tr"><i></i></span><em>45</em></div>
+          <div class="slider"><b>猪骨浓度</b><span class="tr"><i></i></span><em>55</em></div>
+          <div class="fold">评分细目 · 酸香与成本 ▾　　（折叠）</div>
+          <div class="wtabs"><span>配方</span><span>员工</span><span>店铺</span><span>比赛</span><span>图鉴</span><span>账本</span><span>更多</span></div>
+        </div>
+        <p class="lt"><strong>L3 · 面板（点页签打开）</strong>一题一页：配方页再分四个子页签，默认「调味」只列三条最相关滑杆，其余折叠。<code>默认 ≤ 1.5 屏</code></p>
+      </div>
+    </div>
+
+    <h3>4.4　配方页：从 2.78 屏到 ≤1.5 屏</h3>
+    <div class="recipe-split">
+      <figure class="fig-block" style="margin-top:0">
+        <div class="shot-wrap"><img src="img/cur-recipe-360x800.png" alt="360×800 配方页实测：顶部评分卡 68 B，下方汤底 8 参滑杆依次排列"></div>
+        <figcaption><span class="fg-no">实测 02</span>360×800 配方页（MB75′ 后）。已无横向长条；剩下的是「纵向太长」：内容 3045 / 可视 1094 = 2.78 屏，17 个滑杆里首屏看到 9 个。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>MB75′ 把「左窄栏长条」修掉了，这一步做对。现在的问题是<b>一页里塞进了四件不同的事</b>：这锅怎么炒（黄色大提示）、粉三拍（三拍做粉）、实时评分、以及 8 个味道参数 + 粉型 + 售价。于是首屏最显眼的是那块<b>黄底提示</b>，而不是玩家要做的决定。</p>
+        <div class="tw" style="margin-top:12px">
+          <table>
+            <caption>表 4-2 · 配方页改成四个子页签（一题一页）</caption>
+            <thead><tr><th>子页签</th><th>回答的问题</th><th>首屏放什么</th><th class="n">滑杆数</th></tr></thead>
+            <tbody>
+              <tr><td><b>调味</b>（默认）</td><td>这碗几分？还差哪？</td><td>大数字 68 B + 「还差 2 分到 70」+ 四维条；三条最相关滑杆（酸笋发酵 / 豆豉量 / 猪骨浓度）；「其余 5 参 ▾」</td><td class="n">3（+5 折叠）</td></tr>
+              <tr><td>火候</td><td>炒、煮、合怎么控</td><td>三拍（炒料 / 煮粉 / 合煮）三条滑杆 + 一行「三拍读数」说明</td><td class="n">3</td></tr>
+              <tr><td>粉型</td><td>用什么粉</td><td>粉型列表（整行选项，非滑杆）+ 当前选中说明</td><td class="n">0</td></tr>
+              <tr><td>售价</td><td>卖多少合适</td><td>售价一条滑杆 + 成本 / 毛利 / 参考价 一行</td><td class="n">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px">那块黄底「做这一锅」的说明：<b>从常驻大块降级为一行 inline 提示</b>（或收进「怎么看」），只在玩家第一次点「火候」时出现一次。顶部始终保留「老友粉 · 68 B」与返回。</p>
+      </div>
+    </div>
+
+    <h3>4.5　引导 3.0：目标锚定，一次只亮一个</h3>
+    <p class="prose muted" style="max-width:var(--read)">MB76′ 已经做出首局引导 2.0（目标条常驻 + 就地提示 + 高亮）。下一步不是加字，而是<b>把「差多少」变成数字、把「该做哪一步」变成一条路</b>：</p>
+    <ol class="flow">
+      <li>目标条：<b>把味道从 68 调到 70+ · 还差 2 分</b>（可点，直达「配方 › 调味」）</li>
+      <li>进「调味」：高亮三条关键滑杆里的第一条，旁注「往右拉一点」</li>
+      <li>分数到 70：目标条变绿「达标 · 回主界面开门」</li>
+      <li>主界面：唯一高亮「● 开门营业」</li>
+      <li>等客 · 端碗 · 卖满 20 碗 → 首局完成，引导退出不再出现</li>
+    </ol>
+    <ul style="margin-top:16px;font-size:14.5px;line-height:1.8;color:var(--ink-2);padding-left:1.3em;max-width:var(--read)">
+      <li><b style="color:var(--ink)">数字化的差距</b>：不写「把味道调高」，写「还差 2 分」；不写「多放点料」，写「往右拉」。玩家一眼知道做到没有。</li>
+      <li><b style="color:var(--ink)">同一时刻 1 个高亮 + 1 条指引</b>（沿用既有 guide 的 z 令牌与位置，不得压住所指的控件）。</li>
+      <li><b style="color:var(--ink)">永远能退出</b>：先关掉 / 不用教了 / 恢复引导 三个出口都在；进度存本地（沿用现有 <code>data-guide-*</code>）。</li>
+      <li><b style="color:var(--ink)">不遮不抢</b>：引导卡出现时不改布局、不移动控件；高亮圈只是描边。</li>
+    </ul>
+
+    <h3>4.6　视觉 token：纸墨、硬边、一个强调色</h3>
+    <div class="swatches">
+      <div class="sw"><i style="background:#f4efe5"></i><b>--paper</b><span>#f4efe5 纸底</span></div>
+      <div class="sw"><i style="background:#fbf8f1"></i><b>--card</b><span>#fbf8f1 卡片</span></div>
+      <div class="sw"><i style="background:#1f1a14"></i><b>--ink</b><span>#1f1a14 墨字</span></div>
+      <div class="sw"><i style="background:#5c5448"></i><b>--ink-2</b><span>#5c5448 次要字</span></div>
+      <div class="sw"><i style="background:#9a3526"></i><b>--brick</b><span>#9a3526 主行动</span></div>
+      <div class="sw"><i style="background:#a47a31"></i><b>--gold</b><span>#a47a31 选中/高亮</span></div>
+      <div class="sw"><i style="background:#4b5b42"></i><b>--olive</b><span>#4b5b42 达标/营业</span></div>
+      <div class="sw"><i style="background:#d6cbb7"></i><b>--line</b><span>#d6cbb7 细线</span></div>
+    </div>
+    <div class="prose" style="margin-top:22px">
+      <p><b>规矩：</b>描边 2px <code>var(--ink)</code>，硬阴影 <code>2px 2px 0 rgba(31,26,20,.18)</code>，不加渐变、不加毛玻璃、不加圆角药丸（≤4px）；全角与数字一律用等宽数字。字阶固定五档：标题 26 / 小节 17 / 正文 15 / 辅助 13 / 微 11（px 为游戏内逻辑像素）。颜色只用于指路：砖红=现在要做，金=已选中，橄榄=已达标。</p>
+    </div>
+
+    <h3>4.7　路线：四个小批，每批都能独立验收</h3>
+    <div class="tw">
+      <table>
+        <caption>表 4-3 · 建议批次（每批不动 sim / 数值；四种子必须逐位不变）</caption>
+        <thead><tr><th>批次</th><th>一句话</th><th>改哪里</th><th>验收（全为机检）</th></tr></thead>
+        <tbody>
+          <tr><td><b>MB77′</b><br><span class="muted">HUD 瘦身</span></td><td>把画面的 270px 还给 430px</td><td>hud.ts / hud.css / hud.responsive.css / mobile.css</td><td>canvas ≥430（≥53.8%）；顶栏 ≤64；可见文字 ≤34；可点 ≤12；toast ≤1；无害重叠 0；旧探针全过；四种子不变</td></tr>
+          <tr><td><b>MB78′</b><br><span class="muted">单操作卡</span></td><td>两张半句的卡并成一张说完</td><td>hud.ts / hud.css（#cook / #float / #right）</td><td>操作卡总高 ≤150；4 步按钮各 ≥44×44；「详情」命中成功；候餐/热卖改为 1 行状态条；帧差仅预期区变</td></tr>
+          <tr><td><b>MB79′</b><br><span class="muted">配方四子页</span></td><td>一页不再同时教炒、煮、配、卖</td><td>panels/recipe.ts / panels.ts / panels-mobile.css</td><td>modalbody ≤1.5 屏；默认只显 3 关键滑杆；四子页签可点；保留 data-param/data-price 钩子；CDP 拖拽改值仍生效</td></tr>
+          <tr><td><b>MB80′</b><br><span class="muted">引导 3.0</span></td><td>「还差 2 分」与唯一高亮</td><td>guide.ts / guide.css</td><td>首局 5 步到 70 分；每步恰好 1 高亮、不压控件；三出口（跳过/关闭/恢复）可用；刷新记忆正常</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:var(--fs-s);color:var(--ink-3);margin-top:12px;max-width:var(--read)">可选的 <b>MB81′「世界在说话」</b>（把天气/事件 toast 改到场景内、在场景里加更多顾客气泡）放在这四批之后评估；它动到 Phaser 场景与帧差基准，风险比上面四批高，不建议第一期一起做。</p>
+  </div>
+</section>
+
+<!-- ════════════════ 05 ════════════════ -->
+<section id="s5">
+  <div class="wrap">
+    <div class="s-head"><span class="s-no">05</span><h2>验收：每条都能机检</h2></div>
+    <p class="lead-2">改完怎么算过？不靠「看起来舒服了」，靠下面这张表——每一项都能在 360×800 上跑出一条数。</p>
+    <div class="tw">
+      <table>
+        <caption>表 5-1 · 第一批（MB77′ + MB78′）做完时的验收读数</caption>
+        <thead><tr><th>指标</th><th class="n">现状</th><th class="n">过线</th><th>探针</th></tr></thead>
+        <tbody>
+          <tr><td>店铺场景高度（占屏）</td><td class="n">270 (33.8%)</td><td class="n">≥ 430 (≥53.8%)</td><td>mb77_probe：canvas rect</td></tr>
+          <tr><td>顶栏高度</td><td class="n">106.7</td><td class="n">≤ 64</td><td>同探针 #topbar rect</td></tr>
+          <tr><td>首屏可见文字节点</td><td class="n">63</td><td class="n">≤ 34</td><td>同探针 COUNT_JS（见 07 口径）</td></tr>
+          <tr><td>首屏可点控件</td><td class="n">20</td><td class="n">≤ 12</td><td>同探针</td></tr>
+          <tr><td>操作卡总高（#cook + #float）</td><td class="n">93（并排，挤压）</td><td class="n">104–140（单卡）</td><td>合并卡无截字（scrollHeight ≤ clientHeight + 2）</td></tr>
+          <tr><td>候餐/热卖常驻高</td><td class="n">178.5</td><td class="n">≤ 48</td><td>状态条 rect</td></tr>
+          <tr><td>同时可见 toast</td><td class="n">3（93.8px）</td><td class="n">≤ 1</td><td>#toasts 可见子项</td></tr>
+          <tr><td>可点目标最小边 / 命中</td><td class="n">44（已达标）</td><td class="n">≥ 44，命中 100%</td><td>mb66_probe 多点命中（5 点）</td></tr>
+          <tr><td>有害重叠</td><td class="n">0</td><td class="n">0</td><td>mb66_probe 白名单外为 0</td></tr>
+          <tr><td>桌面 1440×900 帧差</td><td class="n">基准</td><td class="n">30/30 · 0px 或仅重存预期状态</td><td>framediff_probe</td></tr>
+          <tr><td>四种子</td><td class="n">69 889 / 81 324 / 85 613 / 83 044</td><td class="n">逐位不变</td><td>mb40 指纹 / probe:standin</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:var(--fs-s);color:var(--ink-3);margin-top:12px">口径：Chromium，viewport 360×800，DSF=1；「可见」= display/visibility/opacity 正常 且 rect 与视口相交；文字节点 = #hud 内有非空自有文本的可见元素；可点 = button/a/input/select/summary/[data-tab]/[data-act]/[data-beat-input]/[data-param]/[data-openpill]… 去重。</p>
+  </div>
+</section>
+
+<!-- ════════════════ 06 ════════════════ -->
+<section id="s6">
+  <div class="wrap">
+    <div class="s-head"><span class="s-no">06</span><h2>拍板：三种走法</h2></div>
+    <div class="opts">
+      <div class="opt">
+        <span class="rec">推荐</span>
+        <p class="on">A · 两步走</p>
+        <h4>先瘦身，再收页</h4>
+        <p>第一期 MB77′（HUD 瘦身）+ MB78′（单操作卡），把 33.8% 变成 ≥53.8%；第二期 MB79′（配方四子页）+ MB80′（引导 3.0）。</p>
+        <p class="cost">代价：两期探针 + 帧差重存；收益：最快看到「像开罗那样看店」的差别，且每期可独立回退。</p>
+      </div>
+      <div class="opt">
+        <p class="on">B · 只修面板</p>
+        <h4>只做配方四子页</h4>
+        <p>只做 MB79′，HUD 不动。配方页变短、变聚焦，但回到主界面仍然挤。</p>
+        <p class="cost">代价：最小、最稳；但老板说的「臃肿」主要在主屏，治标不治本。</p>
+      </div>
+      <div class="opt">
+        <p class="on">C · 推倒重来</p>
+        <h4>换视角、重画场景</h4>
+        <p>改等距/斜 45° 场景与整套 HUD，一次性做成「像开罗」。<span class="muted">（本方案不建议）</span></p>
+        <p class="cost">代价：场景渲染、命中、帧差基准、帧率与包体全要重做；数周起步，且与「骨架已完成、只改 UI」的方向相悖。</p>
+      </div>
+    </div>
+    <p class="lead-2" style="margin-top:var(--sp-6)">我的建议是 <b>A</b>：先做第一批（MB77′+MB78′），两周内让老板在手机上重新打开时，第一眼先看到店、第二眼才看到字；配方页与引导随后跟上。若老板只想先看一个最快的改变，那就做 <b>B</b> 的配方四子页。</p>
+  </div>
+</section>
+
+<!-- ════════════════ 07 ════════════════ -->
+<section id="s7">
+  <div class="wrap">
+    <div class="s-head"><span class="s-no">07</span><h2>来源与口径</h2></div>
+    <p class="prose muted" style="max-width:var(--read)">所有外部资料均为公开页面；标「摘要」者只读到搜索摘要、尚未逐字核原文，已在文中注明。图片：The Ramen Sensei 的 9 张（SS 01–09）来自 Steam 商店页公开截图（版权归 KAIROSOFT 所有，仅作研究对照）；本机实机图为我们自己截取；「实测 01/02」与图 1-1 为我们自己测得。</p>
+    <ol class="srcs">
+      <li><span class="sn">①</span><div><a href="https://github.com/freema/ai-skills/blob/main/skills/kairo-games/SKILL.md">freema/ai-skills · skills/kairo-games/SKILL.md</a>（GitHub，镜像页 agentlefs）<span class="st">Kairosoft 式经营游戏的可视标尺：「手机端世界占屏 ≥45%、桌面 ≥55%」「HUD 紧凑、操作靠右」「文本 size 2、触点 ≥44」</span></div></li>
+      <li><span class="sn">②</span><div><a href="https://github.com/eremes81/game-design-ai-practice-en/blob/main/manuscript/part14-mobile-platform/chapter-1-mobile-hud-compression.md">game-design-ai-practice-en · 14.1 From 30 PC HUD Elements to 10 on Mobile</a>（GitHub）<span class="st">P0–P3 分级、常显 ≤12–16；44pt(HIG)/48dp(Material)/4.5:1(WCAG)/8dp；拇指区为底角 + 底中；hud_lint 的规则化检查</span></div></li>
+      <li><span class="sn">③</span><div><a href="https://github.com/genspark-ai/clawverse">genspark-ai/clawverse · DESIGN_INTELLIGENCE.md</a>（GitHub）<span class="st">渐进披露 / 一次只做一件事（检索摘要，未逐条核原文）</span></div></li>
+      <li><span class="sn">④</span><div><a href="https://github.com/jperezdelreal/flora/issues/318">jperezdelreal/flora · issue #318</a>（GitHub）<span class="st">以情境提示（contextual hints）替代弹窗教程（检索摘要）</span></div></li>
+      <li><span class="sn">⑤</span><div><a href="https://www.17173.com/">17173 · Let them in 分析</a>（摘要）<span class="st">半遮罩、间隔式引导、聚焦机制（检索摘要）</span></div></li>
+      <li><span class="sn">⑥</span><div>CORDIS · SYMPHONYD41 报告（摘要）<span class="st">把信息收进 tabs 不等于降低选择负担；做决定所需信息须可见</span></div></li>
+      <li><span class="sn">⑦</span><div><a href="https://dl.acm.org/doi/10.1145/3819836.3819898">ACM · 游戏 UI 设计心理学（DOI 10.1145/3819836.3819898）</a><span class="st">简洁、情感化、一致性；图标清晰（检索摘要，未读全文）</span></div></li>
+      <li><span class="sn">⑧</span><div><a href="https://www.gamesradar.com/games/simulation/the-ramen-sensei-review/">GamesRadar · The Ramen Sensei 评测</a>（摘要）<span class="st">「pixelated assault on the senses… barebones tutorial does little to clarify」——他人评价，仅取以为鉴</span></div></li>
+      <li><span class="sn">⑨</span><div><a href="https://store.steampowered.com/app/1918540/">Steam · The Ramen Sensei</a>（appid 1918540）<span class="st">官方商店页与 9 张公开截图（1280×720）；另用 Steam appdetails API 核对标题/发行日期</span></div></li>
+      <li><span class="sn">⑩</span><div>本机 · Kairosoft 合集（D:\BaiduNetdiskDownload\KAIROSOFT.COLLECTION.GAMES-GoldBerg\…，60+ 部）与 The Ramen Sensei 实机<span class="st">目录核对；启动 KairoGames.exe 观察标题与教程页（Unity 窗口固定，无法直接取手机版式）</span></div></li>
+      <li><span class="sn">⑪</span><div>老友粉店 · docs/研究-游戏UI与人机交互-2026-12-19.md<span class="st">12-19 的前置调研（NN/g、Apple HIG、GDC、DSH 市场等来源与五条决定）</span></div></li>
+      <li><span class="sn">⑫</span><div>老友粉店 · 实测数据（2026-12-20 09:33，build a671750223）<span class="st">Playwright Chromium；360×800 DSF1、390×844、1440×900；数值与截图见本目录 img/ 与文内表格</span></div></li>
+    </ol>
+
+    <h3>附：本方案的边界</h3>
+    <ul class="prose" style="font-size:14.5px;color:var(--ink-2);padding-left:1.3em">
+      <li>实测只在 Chromium 手机 emulate 上做；真机 iOS Safari / 微信 X5 的字体与安全区仍需另验（既有缺口 P1266/P1270）。</li>
+      <li>Steam 官方截图是 PC 横屏 1280×720；把它们当「结构参照」，而不是手机版式的等比例证据。</li>
+      <li>行业数据（如 12–16 常显、≥45% 世界占屏）来自公开技能/书籍的经验值，非对本游戏的因果断言；本方案只借它们做目标线。</li>
+      <li>本方案不承诺收益/留存等结果指标。</li>
+      <li>文中「还差 2 分」等示例是当前 build 的读数（68 / 70），非写死文案。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>老友粉店 · 视角与视觉内容设计优化方案</b><br>2026-12-20 · v1.0 · 待拍板 · 设计提案（不是最终执行稿）</div>
+      <div>依据老板 12-19 / 12-20 的反馈；按聚鲸设计 v0.2.3 的 design.json 口径撰写。<br>配套：<code>design.json</code> · <code>01-方向.md</code> · <code>03-交付.md</code> · <code>04-JHC.md</code></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

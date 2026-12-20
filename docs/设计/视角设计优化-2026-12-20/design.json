@@ -1,0 +1,178 @@
+{
+  "slug": "perspective-design-optimize-2026-12-20",
+  "title": "老友粉店 · 视角与视觉内容设计优化方案（提案 HTML）",
+  "date": "2026-12-20",
+  "mode": "M2",
+  "scene": "网页",
+  "carrier": "html",
+  "carrier_profile": {
+    "viewport": "1440x900（桌面验收）/ 390x844（手机验收）；另测 360x800 游戏实测",
+    "max_width": "1180px"
+  },
+  "audience": "老板（拍板的出品人），以及按方案领批的 W1–W3 开发副窗",
+  "one_sentence": "把首屏 33.8% 的店铺画面放大到 ≥54%、常驻可点控件从 20 降到 ≤12、主行动只留 1 个：用「三层视角 + 一张像素账本」把『太复杂臃肿』改成『一屏一世界』。",
+  "brief": "接下来的内容也是我最想调整的部分之一，视觉内容设计，现在还是太复杂和臃肿了……参考类似的模拟游戏的视角内容设计了，可以去粗取精、取长补短来优化我们的视角设计……最终给我一个全方位、切实可行、达到聚鲸AI工作流要求的视角设计内容优化方案（html），要图文并茂的展示（老板 m19268）",
+  "status": "draft_for_decision",
+  "version": "0.2.3",
+  "style": {
+    "primary": "11",
+    "secondary": ["09"],
+    "source_id": "jujing-design/data/styles.snapshot.json",
+    "source_version": "2 / updated 2026-12-09",
+    "checked_at": "2026-12-20",
+    "route": "场景「网页」→ 主 11（Quiet Luxury 高定极简）+ 辅 09（报纸的编辑层次）",
+    "entry": {
+      "id": "11",
+      "name": "Quiet Luxury 高定极简",
+      "fonts": ["Georgia / Songti SC / Noto Serif SC（衬线标题）", "PingFang SC / Microsoft YaHei UI（正文 sans）", "Cascadia Mono / Consolas（数字与编号）"],
+      "colors": {"paper": "#f4efe5", "card": "#fbf8f1", "ink": "#1f1a14", "ink2": "#5c5448", "brick": "#9a3526", "olive": "#4b5b42", "gold": "#a47a31", "line": "#d6cbb7"},
+      "checked_at": "2026-12-20"
+    }
+  },
+  "tokens": {
+    "fonts": {
+      "display": "Georgia, \"Songti SC\", \"Noto Serif SC\", STSong, SimSun, serif",
+      "body": "\"PingFang SC\", \"Microsoft YaHei UI\", \"Noto Sans SC\", sans-serif",
+      "mono": "\"Cascadia Mono\", Consolas, \"SF Mono\", monospace"
+    },
+    "type_scale": {
+      "display": "clamp(46px, 7vw, 92px) / 1.06",
+      "h2": "clamp(30px, 3.2vw, 46px) / 1.2",
+      "h3": "21px / 1.35",
+      "lead": "20px / 1.72",
+      "body": "16px / 1.75",
+      "small": "13.5px / 1.6",
+      "micro": "12px / 1.5"
+    },
+    "colors": {
+      "paper": "#f4efe5",
+      "card": "#fbf8f1",
+      "ink": "#1f1a14",
+      "ink2": "#5c5448",
+      "brick": "#9a3526",
+      "olive": "#4b5b42",
+      "gold": "#a47a31",
+      "line": "#d6cbb7"
+    },
+    "space": {"1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "24px", "6": "32px", "7": "48px", "8": "64px", "9": "96px", "10": "128px"},
+    "read_width": "760px",
+    "wrap_max": "1180px",
+    "contrast": [
+      {"fg": "ink", "bg": "paper", "min": 7},
+      {"fg": "ink2", "bg": "paper", "min": 4.5},
+      {"fg": "brick", "bg": "paper", "min": 4.5},
+      {"fg": "ink", "bg": "card", "min": 7}
+    ]
+  },
+  "gates": {"G-D0": "pass", "G-D1": "pass", "G-D2": "pass", "G-D3": "pass"},
+  "criteria": [
+    {"id": "D-01", "status": "pass", "level": "E2", "evidence": "02-成稿.html 首屏：眉题「视角设计 · 视觉内容设计 · 手机端」+ H1「让一碗粉回到画面中央」+ 导语一句话给出问题与结论（33.8% → 至少一半）；打开三秒可知是给老板的老友粉店设计提案。截图 game/.tmp_render/desktop-cover.png。"},
+    {"id": "D-02", "status": "pass", "level": "E2", "evidence": "每节只主张一件事：01 讲「臃肿可量」、02 讲「开罗只在世界用力」、03 给三条硬尺、04 给一套方案（含 04.1–4.7 小结论）、05 一张验收表、06 三种走法。无「一屏三结论」页面。"},
+    {"id": "D-03", "status": "na", "evidence": "本件是静态提案 HTML，不是可交互产品界面，无加载/失败/空态页面可画。"},
+    {"id": "D-04", "status": "pass", "level": "E2", "evidence": "正文 16px / 行高 1.75；正文阅读栏 max-width 760px（约 38–40 个汉字/行）；ink on paper 对比度 15.07:1、ink2 on paper 6.5:1（design_gate E20 实测通过）。"},
+    {"id": "D-05", "status": "pass", "level": "E2", "evidence": "所有数字带来源与口径：实测数值来自 2026-12-20 09:33 Playwright（360×800 DSF1 build a671750223，见 game/.tmp_measure/measure.json 与表 1-1）；开罗截图编号 SS 01–09 对应 Steam 官方；行业经验值（45%、12–16）标注为开源技能/书的经验值，不当因果承诺（07 节边界）。"},
+    {"id": "D-06", "status": "pass", "level": "E2", "evidence": "无渐变、无毛玻璃、无 emoji 标题、无三卡并排栅格。版式：衬线大标题 + 细线表格 + 色票条 + 编号小节 + 线框示意（CSS 手绘）。颜色只在 :root 定义一次。"},
+    {"id": "D-07", "status": "pass", "level": "E2", "evidence": "Playwright 实测：desktop 1440×900 → documentElement.scrollWidth 1440 == innerWidth；mobile 390×844 → scrollWidth 390 == innerWidth（修复长路径换行后）；13 张图 naturalWidth>0、0 console error；包含 @media(max-width:960px/600px) 与打印样式。"},
+    {"id": "D-08", "status": "pass", "level": "E2", "evidence": "标题写结论：「现在：一屏同时在讲七件事」「对照：开罗只在一处用力」「硬尺：三条可复用的线」「拍板：三种走法」；动作项动词开头（把像素重新分配 / 把画面还给场景）。无「赋能」「闭环」类空话。"},
+    {"id": "D-09", "status": "pass", "level": "E2", "evidence": "同一角色同一 token：正文 var(--fs-b)/var(--ink)，次要 var(--ink-2)，强调 var(--brick)，小字 var(--fs-s)；见 02-成稿.html 的 :root 与各选择器，无第三套灰色或字号。"},
+    {"id": "D-10", "status": "pass", "level": "E2", "evidence": "语义标签：header/nav/section/h2/h3/figure/figcaption/table/caption/thead/th scope=col/footer；对比度经 gate E20 校验；信息不只靠颜色（颜色 + 文字「主行动」「已达标」等）；锚点导航 a[href]。"},
+    {"id": "D-11", "status": "pass", "level": "E2", "evidence": "单位/来源/时间/口径齐全：表 1-1 标「实测：getBoundingClientRect，CSS px」；表 3-1 标「360×800 DSF1 Chromium」；图 2-1/图注标图片来源与版权；07 节逐条来源 + 边界 4 条。"},
+    {"id": "D-12", "status": "pass", "level": "E2", "evidence": "颜色/字号只在 :root 的 --paper/--ink/--brick/--fs-*/--sp-* 定义一次；正文用 var() 引用；CSS 中散落的 rgba 仅限硬阴影与网格辅助线（装饰性）。"},
+    {"id": "D-13", "status": "na", "evidence": "不是幻灯片；无投影/分页约束。"},
+    {"id": "D-14", "status": "pass", "level": "E2", "evidence": "每个风格/素材可追：风格 11 来自 styles.snapshot.json v2；The Ramen Sensei 9 张为 Steam appid 1918540 官方截图；本机实机图自截；实测图为本次自测；07 节列 12 条来源与链接。"},
+    {"id": "D-15", "status": "pass", "level": "E1", "evidence": "风格快照 updated 2026-12-09，checked_at 2026-12-20（≤30 天）；引用研究文档 2026-12-19（隔日）。"},
+    {"id": "D-16", "status": "pass", "level": "E1", "evidence": "场景「网页」→ CATALOG 主风格 11；design.json style.primary=11、secondary=[09]（∈{10,07,09}，不含主）；与路由一致。"},
+    {"id": "D-17", "status": "pass", "level": "E1", "evidence": "无营销式图注；左右内容边相等（.wrap padding 0 44px）；无真实联系方式；无 shader；素材为公开商店截图并注明版权归 KAIROSOFT 仅作研究对照。"}
+  ],
+  "unknowns": [
+    {"item": "老板在 A（两步走）/ B（只做配方四子页）/ C（推倒重做场景）里选哪一个", "default": "按 A 推进：先 MB77′+MB78′，再 MB79′+MB80′；等老板回话前不派代码批"},
+    {"item": "真机 iOS Safari / 微信 X5 的 viewport 与安全区表现", "default": "以 Chromium 手机模拟实测为准；真机差异记入既有缺口 P1266/P1270，另批验证"},
+    {"item": "「数据」入口最终放顶栏还是并入账本面板", "default": "先按顶栏右侧一枚 44×44 的「数据」入口做（MB77′），不行再改"},
+    {"item": "是否做 MB81′「世界在说话」（场景内 toast/更多气泡）", "default": "不做在本次四批内；放四批之后评估，动到 Phaser 场景与帧差基准，风险更高"}
+  ],
+  "not_doing": [
+    {"item": "改玩法 / 数值 / sim 逻辑", "reason": "老板原话「玩法和功能没问题」；四种子 69 889 / 81 324 / 85 613 / 83 044 必须逐位不变"},
+    {"item": "重画场景或换美术风格（方案 C）", "reason": "成本数周起，要重写场景渲染与全部命中/帧差基准，与「骨架已完成、只改 UI」相悖；列为备选但不建议"},
+    {"item": "本件直接落 MB77′–MB80′ 代码", "reason": "本件是方案与拍板件（jujing-design 的交付物）；代码由拍板后派 W1–W3 按批次分支执行"},
+    {"item": "引入外部框架 / 字体 / 图片 / 动效", "reason": "现有纸墨像素风与 5 门门禁已稳定；只借结构不搬素材"},
+    {"item": "把决策必需信息也藏进页签", "reason": "CORDIS SYMPHONY 摘要：收进 tabs 不等于降低选择负担；只收「查阅级」信息"}
+  ],
+  "exit_conditions": [
+    "docs/设计/视角设计优化-2026-12-20/ 下 design.json、01-方向.md、02-成稿.html、03-交付.md、04-JHC.md 齐备，design_gate.py 报 PASS",
+    "02-成稿.html 在 1440×900 与 390×844 实测无横向溢出、13 张图全部可读、0 console error",
+    "首屏实测基线（世界占屏 33.8%、63 文字节点、20 可点、3 条 toast、配方 2.78 屏）与三张实测图可复算",
+    "给出可分批执行且每批可机检的路线（MB77′–MB80′）与验收表，并写清不做项与边界",
+    "对标来源（Steam 官方 9 图、本机实机、GitHub/论文/媒体摘要）全部列明链接与版权，标注哪些只是摘要"
+  ],
+  "adversary": {
+    "reviewer": "自审（工作流主窗，按 jujing-design D-01…D-17 与聚鲸测试判定对照，挑自己的刺）",
+    "verdict": "pass",
+    "findings": [
+      "初稿封面图 330px 宽 → 高 733px，把导语压到 1440×900 首屏之外；已改为 max-width 258px、align-items:center，复测首屏可见标题 + 导语 + 依据（desktop-cover.png）",
+      "初稿移动端 documentElement.scrollWidth 582 > 390：来源⑩的长路径 D:\\BaiduNetdiskDownload\\… 撑破；已加 .srcs li>div{overflow-wrap:anywhere;word-break:break-word}，复测 sw==vw==390",
+      "初稿 CSS 线框的 .shop 用百分比高度在 flex 中塌成一条线；改 aspect-ratio:5/4 + min-height:112px，三张示意图可读（el-layers.png）",
+      "D-03 / D-13 不适用于静态提案，不硬写 pass，标 na 并给出理由",
+      "行业经验值（45% 世界占屏、12–16 常显）不是本游戏的因果证据：正文与边界已写明只当目标线，不作效果承诺",
+      "「还差 2 分」等示例数字来自当前 build（68/70），已写明非写死文案；6 项实测在 build a671750223 上取得，重构后需重测"
+    ]
+  },
+  "measured": {
+    "when": "2026-12-20T09:33+08:00",
+    "build": "a671750223",
+    "tool": "Playwright Chromium headless, viewport 360x800 DSF1 / 390x844 / 1440x900",
+    "viewport": "360x800",
+    "prep": {
+      "topbar_h": 106.7,
+      "canvas": {"y": 106.7, "h": 270, "share_pct": 33.8},
+      "cook": {"x": 5, "y": 376.7, "w": 136.3, "h": 92.9},
+      "float": {"x": 143.8, "y": 376.7, "w": 211.3, "h": 92.9},
+      "right": {"x": 5, "y": 469.7, "w": 350, "h": 178.5},
+      "tray": {"x": 5, "y": 648.2, "w": 350, "h": 95},
+      "bottombar": {"y": 743.3, "h": 56.7},
+      "toasts": {"y": 111.7, "h": 93.8, "count_visible": 3},
+      "text_nodes_visible": 63,
+      "unique_texts": 58,
+      "clickables_visible": 20,
+      "visible_elements": 99
+    },
+    "recipe_360x800": {"modalbody_scroll_h": 3045, "modalbody_client_h": 1094, "screens": 2.78, "ranges_total": 17, "ranges_visible_first_screen": 9, "modalhd_h": 102.4},
+    "recipe_390x844": {"scroll_h": 2814, "client_h": 1071, "screens": 2.63},
+    "desktop_1440x900": {"canvas": {"w": 1200, "h": 900, "share_pct": 100}, "topbar_h": 60.9}
+  },
+  "targets": {
+    "world_share_min_pct": 54,
+    "canvas_min_px_at_360x800": 430,
+    "visible_text_nodes_max": 34,
+    "clickable_visible_max": 12,
+    "toast_visible_max": 1,
+    "tap_floor_px": 44,
+    "recipe_default_screens_max": 1.5,
+    "batches": [
+      {"id": "MB77'", "name": "HUD 瘦身：把画面的 270px 还给 430px", "owner": "W1/fork51", "scope": "hud.ts / hud.css / hud.responsive.css / mobile.css"},
+      {"id": "MB78'", "name": "单操作卡：两张半句的卡并成一张说完", "owner": "W2/fork52", "scope": "hud.ts / hud.css (#cook #float #right)"},
+      {"id": "MB79'", "name": "配方四子页签：调味 / 火候 / 粉型 / 售价", "owner": "W3/fork53", "scope": "panels/recipe.ts / panels.ts / panels-mobile.css"},
+      {"id": "MB80'", "name": "引导 3.0：目标锚定、还差几分、唯一高亮", "owner": "W1/fork51", "scope": "guide.ts / guide.css"}
+    ]
+  },
+  "sources": [
+    "docs/研究-游戏UI与人机交互-2026-12-19.md",
+    "docs/设计/手机UI重做-2026-12-19/design.json",
+    "https://store.steampowered.com/app/1918540/ (The Ramen Sensei, 9 张官方截图)",
+    "https://github.com/freema/ai-skills/blob/main/skills/kairo-games/SKILL.md",
+    "https://github.com/eremes81/game-design-ai-practice-en/blob/main/manuscript/part14-mobile-platform/chapter-1-mobile-hud-compression.md",
+    "https://github.com/genspark-ai/clawverse (DESIGN_INTELLIGENCE.md)",
+    "https://github.com/jperezdelreal/flora/issues/318",
+    "https://dl.acm.org/doi/10.1145/3819836.3819898",
+    "https://www.gamesradar.com/games/simulation/the-ramen-sensei-review/",
+    "本机 Kairosoft 合集 D:\\BaiduNetdiskDownload\\KAIROSOFT.COLLECTION.GAMES-GoldBerg\\（60+ 部目录核对；TheRamenSensei 实机试跑）"
+  ],
+  "demo_data": false,
+  "demo_note": "",
+  "files": {
+    "direction": "01-方向.md",
+    "draft": "02-成稿.html",
+    "delivery": "03-交付.md",
+    "jhc": "04-JHC.md",
+    "images_dir": "img/"
+  }
+}
