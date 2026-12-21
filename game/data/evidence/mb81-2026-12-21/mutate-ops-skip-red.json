@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "url": "http://127.0.0.1:4249/",
+  "strategy_arg": "skip",
+  "strategies": {
+    "skip": {
+      "strategy": "skip",
+      "runspeed": 900,
+      "days": [],
+      "ok": false,
+      "error": "TimeoutError('Page.wait_for_function: Timeout 7000ms exceeded.')",
+      "pageerrors": []
+    }
+  },
+  "rules": {
+    "default_each_must_lte": 3,
+    "default_each_total_lte": 5,
+    "skip_each_must_eq": 3,
+    "skip_each_total_eq": 3,
+    "three_days": true
+  }
+}

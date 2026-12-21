@@ -1,0 +1,1186 @@
+{
+  "360x800": {
+    "morning": {
+      "act": "morning",
+      "day": "1",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 800,
+        "top": 0,
+        "bottom": 800,
+        "right": 360
+      },
+      "controls": [
+        {
+          "text": "看今天的牌",
+          "act": "flow-to-cards",
+          "w": 295.7,
+          "h": 56,
+          "x": 32.1,
+          "y": 492.7,
+          "disabled": false,
+          "hit": true,
+          "font": 25.6,
+          "primary": true
+        }
+      ],
+      "minFont": 22.4,
+      "clipped": [],
+      "stats": {},
+      "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+      "brief": [
+        "第一天，平常天。",
+        "先选一张今天的牌，再开门迎客。",
+        "客人会照常来，掌勺和看账都交给我。"
+      ],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "morning"
+    },
+    "cards": {
+      "act": "cards",
+      "day": "1",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 800,
+        "top": 0,
+        "bottom": 800,
+        "right": 360
+      },
+      "controls": [
+        {
+          "text": "照常开门 稳当 不改配方，按今天的价牌开门营业。 阿莫看第一天：照常开门最稳，客人照",
+          "act": "flow-pick-card",
+          "w": 295.7,
+          "h": 117.3,
+          "x": 32.1,
+          "y": 213,
+          "disabled": false,
+          "hit": true,
+          "font": 22.4,
+          "primary": false
+        },
+        {
+          "text": "两味浇头都加 赌搭配 给这碗加上酸笋和豆豉，再照常营业。 阿莫看第一天：酸笋和豆豉都",
+          "act": "flow-pick-card",
+          "w": 295.7,
+          "h": 117.3,
+          "x": 32.1,
+          "y": 340.4,
+          "disabled": false,
+          "hit": true,
+          "font": 22.4,
+          "primary": false
+        },
+        {
+          "text": "每碗多要一元 赌客缘 把最便宜的在架那款加一元，再照常营业。 阿莫看第一天：挑一碗最",
+          "act": "flow-pick-card",
+          "w": 295.7,
+          "h": 117.3,
+          "x": 32.1,
+          "y": 467.7,
+          "disabled": false,
+          "hit": true,
+          "font": 22.4,
+          "primary": false
+        },
+        {
+          "text": "回晨报",
+          "act": "flow-back",
+          "w": 73.7,
+          "h": 48,
+          "x": 143.1,
+          "y": 597.1,
+          "disabled": false,
+          "hit": true,
+          "font": 22.4,
+          "primary": false
+        }
+      ],
+      "minFont": 22.4,
+      "clipped": [],
+      "stats": {},
+      "greet": "",
+      "brief": [],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "cards"
+    },
+    "running": {
+      "act": "running",
+      "day": "1",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 800,
+        "top": 0,
+        "bottom": 800,
+        "right": 360
+      },
+      "controls": [
+        {
+          "text": "添一把火（还剩 2 次）",
+          "act": "flow-fire",
+          "w": 205.3,
+          "h": 52,
+          "x": 77.3,
+          "y": 497.9,
+          "disabled": false,
+          "hit": true,
+          "font": 25.6,
+          "primary": false
+        }
+      ],
+      "minFont": 22.4,
+      "clipped": [],
+      "stats": {},
+      "greet": "",
+      "brief": [],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": {
+        "text": "添一把火（还剩 2 次）",
+        "disabled": false,
+        "vis": true
+      },
+      "saved_act": "running"
+    },
+    "evening": {
+      "act": "evening",
+      "day": "1",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 800,
+        "top": 0,
+        "bottom": 800,
+        "right": 360
+      },
+      "controls": [
+        {
+          "text": "收下晚报，等明天",
+          "act": "flow-next-day",
+          "w": 295.7,
+          "h": 56,
+          "x": 32.1,
+          "y": 626.4,
+          "disabled": false,
+          "hit": true,
+          "font": 25.6,
+          "primary": true
+        }
+      ],
+      "minFont": 22.4,
+      "clipped": [],
+      "stats": {
+        "revenue": "670",
+        "served": "57",
+        "cash": "15490",
+        "score": "68"
+      },
+      "greet": "",
+      "brief": [],
+      "headline": "阿莫算完账了：今天卖出五十七碗。",
+      "best": "今天最多人点老友粉，熟客簿添了二十位新面孔。",
+      "hook": "今天有客人嫌价高走了，明天先把这一处补齐。",
+      "fire": null,
+      "saved_act": "evening"
+    },
+    "next": {
+      "act": "morning",
+      "day": "2",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 800,
+        "top": 0,
+        "bottom": 800,
+        "right": 360
+      },
+      "controls": [
+        {
+          "text": "看今天的牌",
+          "act": "flow-to-cards",
+          "w": 295.7,
+          "h": 56,
+          "x": 32.1,
+          "y": 492.7,
+          "disabled": false,
+          "hit": true,
+          "font": 25.6,
+          "primary": true
+        }
+      ],
+      "minFont": 22.4,
+      "clipped": [],
+      "stats": {},
+      "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+      "brief": [
+        "第二天，平常天。",
+        "先选一张今天的牌，再开门迎客。",
+        "客人会照常来，掌勺和看账都交给我。"
+      ],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "morning"
+    }
+  },
+  "375x667": {
+    "morning": {
+      "act": "morning",
+      "day": "1",
+      "rect": {
+        "x": 0,
+        "y": 0.2,
+        "w": 375,
+        "h": 666.6,
+        "top": 0.2,
+        "bottom": 666.8,
+        "right": 375
+      },
+      "controls": [
+        {
+          "text": "看今天的牌",
+          "act": "flow-to-cards",
+          "w": 308.9,
+          "h": 56,
+          "x": 33.1,
+          "y": 425.8,
+          "disabled": false,
+          "hit": true,
+          "font": 24.576,
+          "primary": true
+        }
+      ],
+      "minFont": 21.504,
+      "clipped": [],
+      "stats": {},
+      "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+      "brief": [
+        "第一天，平常天。",
+        "先选一张今天的牌，再开门迎客。",
+        "客人会照常来，掌勺和看账都交给我。"
+      ],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "morning"
+    },
+    "cards": {
+      "act": "cards",
+      "day": "1",
+      "rect": {
+        "x": 0,
+        "y": 0.2,
+        "w": 375,
+        "h": 666.6,
+        "top": 0.2,
+        "bottom": 666.8,
+        "right": 375
+      },
+      "controls": [
+        {
+          "text": "照常开门 稳当 不改配方，按今天的价牌开门营业。 阿莫看第一天：照常开门最稳，客人照",
+          "act": "flow-pick-card",
+          "w": 308.9,
+          "h": 117.1,
+          "x": 33.1,
+          "y": 146.6,
+          "disabled": false,
+          "hit": true,
+          "font": 21.504,
+          "primary": false
+        },
+        {
+          "text": "两味浇头都加 赌搭配 给这碗加上酸笋和豆豉，再照常营业。 阿莫看第一天：酸笋和豆豉都",
+          "act": "flow-pick-card",
+          "w": 308.9,
+          "h": 117.1,
+          "x": 33.1,
+          "y": 273.7,
+          "disabled": false,
+          "hit": true,
+          "font": 21.504,
+          "primary": false
+        },
+        {
+          "text": "每碗多要一元 赌客缘 把最便宜的在架那款加一元，再照常营业。 阿莫看第一天：挑一碗最",
+          "act": "flow-pick-card",
+          "w": 308.9,
+          "h": 117.1,
+          "x": 33.1,
+          "y": 400.9,
+          "disabled": false,
+          "hit": true,
+          "font": 21.504,
+          "primary": false
+        },
+        {
+          "text": "回晨报",
+          "act": "flow-back",
+          "w": 73.9,
+          "h": 48,
+          "x": 150.5,
+          "y": 530,
+          "disabled": false,
+          "hit": true,
+          "font": 21.504,
+          "primary": false
+        }
+      ],
+      "minFont": 21.504,
+      "clipped": [],
+      "stats": {},
+      "greet": "",
+      "brief": [],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "cards"
+    },
+    "running": {
+      "act": "running",
+      "day": "1",
+      "rect": {
+        "x": 0,
+        "y": 0.2,
+        "w": 375,
+        "h": 666.6,
+        "top": 0.2,
+        "bottom": 666.8,
+        "right": 375
+      },
+      "controls": [
+        {
+          "text": "添一把火（还剩 2 次）",
+          "act": "flow-fire",
+          "w": 205.5,
+          "h": 52,
+          "x": 84.8,
+          "y": 431,
+          "disabled": false,
+          "hit": true,
+          "font": 24.576,
+          "primary": false
+        }
+      ],
+      "minFont": 21.504,
+      "clipped": [],
+      "stats": {},
+      "greet": "",
+      "brief": [],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": {
+        "text": "添一把火（还剩 2 次）",
+        "disabled": false,
+        "vis": true
+      },
+      "saved_act": "running"
+    },
+    "evening": {
+      "act": "evening",
+      "day": "1",
+      "rect": {
+        "x": 0,
+        "y": 0.2,
+        "w": 375,
+        "h": 666.6,
+        "top": 0.2,
+        "bottom": 666.8,
+        "right": 375
+      },
+      "controls": [
+        {
+          "text": "收下晚报，等明天",
+          "act": "flow-next-day",
+          "w": 308.9,
+          "h": 56,
+          "x": 33.1,
+          "y": 558.7,
+          "disabled": false,
+          "hit": true,
+          "font": 24.576,
+          "primary": true
+        }
+      ],
+      "minFont": 21.504,
+      "clipped": [],
+      "stats": {
+        "revenue": "583",
+        "served": "47",
+        "cash": "15832",
+        "score": "68"
+      },
+      "greet": "",
+      "brief": [],
+      "headline": "阿莫算完账了：今天卖出四十七碗。",
+      "best": "今天最多人点老友粉，熟客簿添了十六位新面孔。",
+      "hook": "今天有客人嫌价高走了，明天先把这一处补齐。",
+      "fire": null,
+      "saved_act": "evening"
+    },
+    "next": {
+      "act": "morning",
+      "day": "2",
+      "rect": {
+        "x": 0,
+        "y": 0.2,
+        "w": 375,
+        "h": 666.6,
+        "top": 0.2,
+        "bottom": 666.8,
+        "right": 375
+      },
+      "controls": [
+        {
+          "text": "看今天的牌",
+          "act": "flow-to-cards",
+          "w": 308.9,
+          "h": 56,
+          "x": 33.1,
+          "y": 425.8,
+          "disabled": false,
+          "hit": true,
+          "font": 24.576,
+          "primary": true
+        }
+      ],
+      "minFont": 21.504,
+      "clipped": [],
+      "stats": {},
+      "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+      "brief": [
+        "第二天，平常天。",
+        "先选一张今天的牌，再开门迎客。",
+        "客人会照常来，掌勺和看账都交给我。"
+      ],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "morning"
+    }
+  },
+  "390x844": {
+    "morning": {
+      "act": "morning",
+      "day": "1",
+      "rect": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "top": 0.2,
+        "bottom": 843.8,
+        "right": 390
+      },
+      "controls": [
+        {
+          "text": "看今天的牌",
+          "act": "flow-to-cards",
+          "w": 322.1,
+          "h": 56,
+          "x": 34,
+          "y": 514.1,
+          "disabled": false,
+          "hit": true,
+          "font": 23.6304,
+          "primary": true
+        }
+      ],
+      "minFont": 20.6766,
+      "clipped": [],
+      "stats": {},
+      "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+      "brief": [
+        "第一天，平常天。",
+        "先选一张今天的牌，再开门迎客。",
+        "客人会照常来，掌勺和看账都交给我。"
+      ],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "morning"
+    },
+    "cards": {
+      "act": "cards",
+      "day": "1",
+      "rect": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "top": 0.2,
+        "bottom": 843.8,
+        "right": 390
+      },
+      "controls": [
+        {
+          "text": "照常开门 稳当 不改配方，按今天的价牌开门营业。 阿莫看第一天：照常开门最稳，客人照",
+          "act": "flow-pick-card",
+          "w": 322.1,
+          "h": 117.5,
+          "x": 34,
+          "y": 234.5,
+          "disabled": false,
+          "hit": true,
+          "font": 20.6766,
+          "primary": false
+        },
+        {
+          "text": "两味浇头都加 赌搭配 给这碗加上酸笋和豆豉，再照常营业。 阿莫看第一天：酸笋和豆豉都",
+          "act": "flow-pick-card",
+          "w": 322.1,
+          "h": 117.5,
+          "x": 34,
+          "y": 362.1,
+          "disabled": false,
+          "hit": true,
+          "font": 20.6766,
+          "primary": false
+        },
+        {
+          "text": "每碗多要一元 赌客缘 把最便宜的在架那款加一元，再照常营业。 阿莫看第一天：挑一碗最",
+          "act": "flow-pick-card",
+          "w": 322.1,
+          "h": 117.5,
+          "x": 34,
+          "y": 489.6,
+          "disabled": false,
+          "hit": true,
+          "font": 20.6766,
+          "primary": false
+        },
+        {
+          "text": "回晨报",
+          "act": "flow-back",
+          "w": 72.7,
+          "h": 48,
+          "x": 158.6,
+          "y": 619.1,
+          "disabled": false,
+          "hit": true,
+          "font": 20.6766,
+          "primary": false
+        }
+      ],
+      "minFont": 20.6766,
+      "clipped": [],
+      "stats": {},
+      "greet": "",
+      "brief": [],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "cards"
+    },
+    "running": {
+      "act": "running",
+      "day": "1",
+      "rect": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "top": 0.2,
+        "bottom": 843.8,
+        "right": 390
+      },
+      "controls": [
+        {
+          "text": "添一把火（还剩 2 次）",
+          "act": "flow-fire",
+          "w": 205.7,
+          "h": 52,
+          "x": 92.1,
+          "y": 519.8,
+          "disabled": false,
+          "hit": true,
+          "font": 23.6304,
+          "primary": false
+        }
+      ],
+      "minFont": 20.6766,
+      "clipped": [],
+      "stats": {},
+      "greet": "",
+      "brief": [],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": {
+        "text": "添一把火（还剩 2 次）",
+        "disabled": false,
+        "vis": true
+      },
+      "saved_act": "running"
+    },
+    "evening": {
+      "act": "evening",
+      "day": "1",
+      "rect": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "top": 0.2,
+        "bottom": 843.8,
+        "right": 390
+      },
+      "controls": [
+        {
+          "text": "收下晚报，等明天",
+          "act": "flow-next-day",
+          "w": 322.1,
+          "h": 56,
+          "x": 34,
+          "y": 635.2,
+          "disabled": false,
+          "hit": true,
+          "font": 23.6304,
+          "primary": true
+        }
+      ],
+      "minFont": 20.6766,
+      "clipped": [],
+      "stats": {
+        "revenue": "709",
+        "served": "60",
+        "cash": "15890",
+        "score": "68"
+      },
+      "greet": "",
+      "brief": [],
+      "headline": "阿莫算完账了：今天卖出六十碗。",
+      "best": "今天最多人点老友粉，熟客簿添了十八位新面孔。",
+      "hook": "今天有客人嫌价高走了，明天先把这一处补齐。",
+      "fire": null,
+      "saved_act": "evening"
+    },
+    "next": {
+      "act": "morning",
+      "day": "2",
+      "rect": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "top": 0.2,
+        "bottom": 843.8,
+        "right": 390
+      },
+      "controls": [
+        {
+          "text": "看今天的牌",
+          "act": "flow-to-cards",
+          "w": 322.1,
+          "h": 56,
+          "x": 34,
+          "y": 514.1,
+          "disabled": false,
+          "hit": true,
+          "font": 23.6304,
+          "primary": true
+        }
+      ],
+      "minFont": 20.6766,
+      "clipped": [],
+      "stats": {},
+      "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+      "brief": [
+        "第二天，平常天。",
+        "先选一张今天的牌，再开门迎客。",
+        "客人会照常来，掌勺和看账都交给我。"
+      ],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "morning"
+    }
+  },
+  "1440x900": {
+    "morning": {
+      "act": "morning",
+      "day": "1",
+      "rect": {
+        "x": 120,
+        "y": -0.0,
+        "w": 1200,
+        "h": 900,
+        "top": -0.0,
+        "bottom": 900,
+        "right": 1320
+      },
+      "controls": [
+        {
+          "text": "看今天的牌",
+          "act": "flow-to-cards",
+          "w": 440,
+          "h": 56,
+          "x": 500,
+          "y": 537.8,
+          "disabled": false,
+          "hit": true,
+          "font": 15,
+          "primary": true
+        }
+      ],
+      "minFont": 13.5,
+      "clipped": [],
+      "stats": {},
+      "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+      "brief": [
+        "第一天，平常天。",
+        "先选一张今天的牌，再开门迎客。",
+        "客人会照常来，掌勺和看账都交给我。"
+      ],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "morning"
+    },
+    "cards": {
+      "act": "cards",
+      "day": "1",
+      "rect": {
+        "x": 120,
+        "y": -0.0,
+        "w": 1200,
+        "h": 900,
+        "top": -0.0,
+        "bottom": 900,
+        "right": 1320
+      },
+      "controls": [
+        {
+          "text": "照常开门 稳当 不改配方，按今天的价牌开门营业。 阿莫看第一天：照常开门最稳，客人照",
+          "act": "flow-pick-card",
+          "w": 860,
+          "h": 105,
+          "x": 290,
+          "y": 282.3,
+          "disabled": false,
+          "hit": true,
+          "font": 13.5,
+          "primary": false
+        },
+        {
+          "text": "两味浇头都加 赌搭配 给这碗加上酸笋和豆豉，再照常营业。 阿莫看第一天：酸笋和豆豉都",
+          "act": "flow-pick-card",
+          "w": 860,
+          "h": 105,
+          "x": 290,
+          "y": 397.2,
+          "disabled": false,
+          "hit": true,
+          "font": 13.5,
+          "primary": false
+        },
+        {
+          "text": "每碗多要一元 赌客缘 把最便宜的在架那款加一元，再照常营业。 阿莫看第一天：挑一碗最",
+          "act": "flow-pick-card",
+          "w": 860,
+          "h": 105,
+          "x": 290,
+          "y": 512.2,
+          "disabled": false,
+          "hit": true,
+          "font": 13.5,
+          "primary": false
+        },
+        {
+          "text": "回晨报",
+          "act": "flow-back",
+          "w": 77.8,
+          "h": 51.6,
+          "x": 681.1,
+          "y": 629.1,
+          "disabled": false,
+          "hit": true,
+          "font": 13.5,
+          "primary": false
+        }
+      ],
+      "minFont": 13.5,
+      "clipped": [],
+      "stats": {},
+      "greet": "",
+      "brief": [],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "cards"
+    },
+    "running": {
+      "act": "running",
+      "day": "1",
+      "rect": {
+        "x": 120,
+        "y": -0.0,
+        "w": 1200,
+        "h": 900,
+        "top": -0.0,
+        "bottom": 900,
+        "right": 1320
+      },
+      "controls": [
+        {
+          "text": "添一把火（还剩 2 次）",
+          "act": "flow-fire",
+          "w": 226.5,
+          "h": 52,
+          "x": 606.7,
+          "y": 551.1,
+          "disabled": false,
+          "hit": true,
+          "font": 15,
+          "primary": false
+        }
+      ],
+      "minFont": 13.5,
+      "clipped": [],
+      "stats": {},
+      "greet": "",
+      "brief": [],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": {
+        "text": "添一把火（还剩 2 次）",
+        "disabled": false,
+        "vis": true
+      },
+      "saved_act": "running"
+    },
+    "evening": {
+      "act": "evening",
+      "day": "1",
+      "rect": {
+        "x": 120,
+        "y": -0.0,
+        "w": 1200,
+        "h": 900,
+        "top": -0.0,
+        "bottom": 900,
+        "right": 1320
+      },
+      "controls": [
+        {
+          "text": "收下晚报，等明天",
+          "act": "flow-next-day",
+          "w": 440,
+          "h": 56,
+          "x": 500,
+          "y": 630.9,
+          "disabled": false,
+          "hit": true,
+          "font": 15,
+          "primary": true
+        }
+      ],
+      "minFont": 13.5,
+      "clipped": [],
+      "stats": {
+        "revenue": "687",
+        "served": "58",
+        "cash": "15577",
+        "score": "68"
+      },
+      "greet": "",
+      "brief": [],
+      "headline": "阿莫算完账了：今天卖出五十八碗。",
+      "best": "今天最多人点老友粉，熟客簿添了二十位新面孔。",
+      "hook": "今天有客人嫌价高走了，明天先把这一处补齐。",
+      "fire": null,
+      "saved_act": "evening"
+    },
+    "next": {
+      "act": "morning",
+      "day": "2",
+      "rect": {
+        "x": 120,
+        "y": -0.0,
+        "w": 1200,
+        "h": 900,
+        "top": -0.0,
+        "bottom": 900,
+        "right": 1320
+      },
+      "controls": [
+        {
+          "text": "看今天的牌",
+          "act": "flow-to-cards",
+          "w": 440,
+          "h": 56,
+          "x": 500,
+          "y": 537.8,
+          "disabled": false,
+          "hit": true,
+          "font": 15,
+          "primary": true
+        }
+      ],
+      "minFont": 13.5,
+      "clipped": [],
+      "stats": {},
+      "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+      "brief": [
+        "第二天，平常天。",
+        "先选一张今天的牌，再开门迎客。",
+        "客人会照常来，掌勺和看账都交给我。"
+      ],
+      "headline": "",
+      "best": "",
+      "hook": "",
+      "fire": null,
+      "saved_act": "morning"
+    }
+  },
+  "offline_unrefreshed": {
+    "evening": {
+      "root": {
+        "act": "evening",
+        "day": "1",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "top": 0,
+          "bottom": 800,
+          "right": 360
+        },
+        "sw": 576,
+        "cw": 576,
+        "sh": 1280,
+        "ch": 1280
+      },
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "docSW": 360,
+        "bodySW": 468,
+        "kids": []
+      },
+      "active": true,
+      "controls": [
+        {
+          "text": "收下晚报，等明天",
+          "act": "flow-next-day",
+          "w": 295.7,
+          "h": 56,
+          "x": 32.1,
+          "y": 626.4,
+          "disabled": false,
+          "hit": true,
+          "font": 25.6,
+          "primary": true
+        }
+      ],
+      "minFont": 22.4,
+      "clipped": [],
+      "cards": [],
+      "stats": {
+        "revenue": "670",
+        "served": "56",
+        "cash": "15851",
+        "score": "68"
+      },
+      "greet": "",
+      "greetWho": "",
+      "brief": [],
+      "briefVoice": false,
+      "greetVoice": false,
+      "served": "",
+      "hint": false,
+      "fire": null,
+      "progress": null,
+      "headline": "阿莫算完账了：今天卖出五十六碗。",
+      "body": "第一天，进账六百七十元，钱匣比出门时多了八百五十一元，味道分六十八。",
+      "best": "今天最多人点老友粉，熟客簿添了十八位新面孔。",
+      "hook": "今天有客人嫌价高走了，明天先把这一处补齐。",
+      "aiName": true,
+      "old": {
+        "openpill": 0,
+        "topbar": 0,
+        "cook": 0,
+        "right": 0,
+        "tray": 0,
+        "bottombar": 0,
+        "guide": 0,
+        "guiderestore": 0
+      },
+      "flowCount": 1,
+      "saved": {
+        "v": 1,
+        "day": 1,
+        "act": "evening",
+        "planId": "open_regular",
+        "startedAt": null,
+        "report": {
+          "day": 1,
+          "weather": "寒潮",
+          "phase": "prep",
+          "served": 56,
+          "revenue": 670,
+          "cost": 0,
+          "cash": 15850.995999999986,
+          "cashDelta": 851,
+          "score": 68,
+          "topDish": "老友粉",
+          "newRegulars": 18,
+          "lostMain": "今天有客人嫌价高走了",
+          "events": [],
+          "memory": [
+            "第一天卖出五十六碗，进账六百七十元"
+          ],
+          "settledMonth": false,
+          "notices": []
+        },
+        "fireUsed": 0
+      },
+      "state": {
+        "day": 2,
+        "phase": "prep",
+        "cash": 15851,
+        "finished": false,
+        "months": 0
+      }
+    }
+  },
+  "offline_reload": {
+    "evening": {
+      "root": {
+        "act": "evening",
+        "day": "1",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "top": 0,
+          "bottom": 800,
+          "right": 360
+        },
+        "sw": 576,
+        "cw": 576,
+        "sh": 1280,
+        "ch": 1280
+      },
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "docSW": 360,
+        "bodySW": 468,
+        "kids": []
+      },
+      "active": true,
+      "controls": [
+        {
+          "text": "收下晚报，等明天",
+          "act": "flow-next-day",
+          "w": 295.7,
+          "h": 56,
+          "x": 32.1,
+          "y": 626.4,
+          "disabled": false,
+          "hit": true,
+          "font": 25.6,
+          "primary": true
+        }
+      ],
+      "minFont": 22.4,
+      "clipped": [],
+      "cards": [],
+      "stats": {
+        "revenue": "670",
+        "served": "56",
+        "cash": "15851",
+        "score": "68"
+      },
+      "greet": "",
+      "greetWho": "",
+      "brief": [],
+      "briefVoice": false,
+      "greetVoice": false,
+      "served": "",
+      "hint": false,
+      "fire": null,
+      "progress": null,
+      "headline": "阿莫算完账了：今天卖出五十六碗。",
+      "body": "第一天，进账六百七十元，钱匣比出门时多了八百五十一元，味道分六十八。",
+      "best": "今天最多人点老友粉，熟客簿添了十八位新面孔。",
+      "hook": "今天有客人嫌价高走了，明天先把这一处补齐。",
+      "aiName": true,
+      "old": {
+        "openpill": 0,
+        "topbar": 0,
+        "cook": 0,
+        "right": 0,
+        "tray": 0,
+        "bottombar": 0,
+        "guide": 0,
+        "guiderestore": 0
+      },
+      "flowCount": 1,
+      "saved": {
+        "v": 1,
+        "day": 1,
+        "act": "evening",
+        "planId": "open_regular",
+        "startedAt": null,
+        "report": {
+          "day": 1,
+          "weather": "寒潮",
+          "phase": "prep",
+          "served": 56,
+          "revenue": 670,
+          "cost": 0,
+          "cash": 15850.995999999986,
+          "cashDelta": 851,
+          "score": 68,
+          "topDish": "老友粉",
+          "newRegulars": 18,
+          "lostMain": "今天有客人嫌价高走了",
+          "events": [],
+          "memory": [
+            "第一天卖出五十六碗，进账六百七十元"
+          ],
+          "settledMonth": false,
+          "notices": []
+        },
+        "fireUsed": 0
+      },
+      "state": {
+        "day": 2,
+        "phase": "prep",
+        "cash": 15851,
+        "finished": false,
+        "months": 0
+      }
+    }
+  }
+}

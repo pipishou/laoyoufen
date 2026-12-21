@@ -1,0 +1,2 @@
+RED-OK f_auto_evening · 临时把 shell.ts 自动收口阈值 1→10；13.01s 内仍 act=running，expected evening 未到 → 红成立
+RESTORED True bytes=15945

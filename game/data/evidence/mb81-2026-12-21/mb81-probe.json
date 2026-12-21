@@ -1,0 +1,74 @@
+{
+  "desc": "normal",
+  "ok": true,
+  "rows": [
+    {
+      "name": "a_entry_daily",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "b_legacy_classic",
+      "ok": true,
+      "detail": "2/2 ok"
+    },
+    {
+      "name": "c_morning",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "d_cards",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "e_pick_runs",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "f_auto_evening",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "g_evening_copy",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "h_next_day",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "i_offline_resume",
+      "ok": true,
+      "detail": "1/1 ok"
+    },
+    {
+      "name": "j_tap_font_overflow",
+      "ok": true,
+      "detail": "12/12 ok"
+    },
+    {
+      "name": "k_desktop",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "l_console",
+      "ok": true,
+      "detail": "pageerrors=0 console_errors=0 allowed_api404=2"
+    },
+    {
+      "name": "m_tree",
+      "ok": true,
+      "detail": "sim_changed=[] bad_paths=[] changed=43"
+    }
+  ],
+  "pageerrors": [],
+  "console_errors": [],
+  "console_allowed_count": 2
+}
