@@ -17,11 +17,14 @@
   i_classic_mode       `?mode=classic`：旧 HUD 出现 `[data-openpill]`、`[data-flow]` 计数 0；
                         设置里 `[data-hand-amo]` 点回 daily；daily 的 `[data-flow-effort="classic"]` 点回 classic
   j_rename             改名「阿明」后晨报/选牌 why/晚报模板出现阿明不出现阿莫；1 字 / 5 字回落阿莫
-  k_viewports          375×667、390×844 无横溢、无裁字、字 ≥12、默认三件卡可见可点
+  k_viewports          360×800、375×667、390×844 无横溢、无裁字、字 ≥12、默认三件卡可见可点；
+                       375×667 另强制最长合法晨报/晚报文案（route /daily）→ 页脚两枚链接与主 CTA 仍在视口内可点、
+                       正文卡可纵向滚动且不横向溢出（批 MB84′ 合并后曾偶发把页脚顶出视口）
   l_pageerrors         pageerror 0
 
 `--mutate default-classic`：把 `DEFAULT_MODE` 临时改成 classic（route 拦截）→ a_default_daily 应红；
-`--mutate arm`：把 `ARM_FIRE_MAX.C` 临时改成 0 → h_armC 应红。
+`--mutate arm`：把 `ARM_FIRE_MAX.C` 临时改成 0 → h_armC 应红；
+`--mutate layout`：把 daily 壳的「面板限高 + 正文卡可滚动」改回不限高（route 拦截 shell.css）→ 375×667 长文案页脚溢出应红。
 红样写 `game/data/evidence/mb85-2026-12-21/mb85-mutate-<name>.txt`，探针本身返回 0 表示「按预期红了」。
 """
 from __future__ import annotations
@@ -52,6 +55,53 @@ SLOW_RUN = 5000  # 臂测试里点「添一把火」的窗口，留足时间
 CORE = {"flow-to-cards", "flow-pick-card", "flow-next-day"}
 KEY_ACTS = {"flow-to-cards", "flow-pick-card", "flow-next-day", "flow-coach", "flow-fire"}
 
+# 批 MB85′ 收口（2026-12-22）：合法上限内的最长晨报/晚报文案（无数字、无 emoji，字段不超过 NARRATIVE_LIMITS）。
+# 用来钉住「同一视口不同晨报文案都不裁」：375×667 下页脚两枚链接与主 CTA 必须留在视口内可点。
+LONG_MORNING_GREET = "阿莫一早就守到灶边咯，老板，今朝照旧稳稳当当，放心开档，客人马上就来，慢慢煮就好"
+LONG_MORNING_BRIEF = [
+    "今朝天色阴沉，街面人来人往，先把灶火生好，再把酸笋和豆豉摆齐，慢慢来不用急",
+    "今天街上风平浪静，先选一张今天的牌，再开门迎客，掌勺和看账都交给我，老板放心",
+    "客人会照常来，掌勺和看账都交给我，老板只管招呼客人，收钱找零的活也都交给我做",
+]
+LONG_WHY = "阿莫看今天：这一手看准了再落，先把今天走顺，不急着加码，稳着来"
+LONG_EVENING = {
+    "headline": "阿莫算完账了：今天卖得不错，街坊都说味道稳，明天照旧开档迎客",
+    "body": "今天蒸笼热气还没散，进账不少，钱匣比出门时多了不少，味道分也稳当，街坊吃得开心，明天继续把汤底熬好，把这碗粉端稳，早早开档迎客，把灶火烧旺，让熟客一进门就闻到香味，吃得舒坦再来",
+    "best": "今天最多人点老友粉，熟客簿添了好些新面孔，大家吃得开心，都说汤头够味",
+    "hook": "收好今天的账，明天照常把每一碗端稳，酸笋和豆豉都备齐，灶火生旺些，早点开档迎客",
+    "hotlist": ["赶圩日人来人往热闹得很", "老友粉卖得最俏", "味道分稳当", "进账不少", "熟客来了", "汤底够味"],
+}
+
+
+def long_text_handler(route):
+    """Playwright route：把 /daily 回包换成合法上限内的最长文案；其它请求放行。"""
+    try:
+        req = route.request
+        if req.method != "POST":
+            route.continue_()
+            return
+        try:
+            body = json.loads(req.post_data or "{}")
+        except Exception:  # noqa: BLE001
+            body = {}
+        kind = body.get("kind")
+        if kind == "morning":
+            cids = body.get("cardIds") or []
+            text = {"greet": LONG_MORNING_GREET, "brief": LONG_MORNING_BRIEF,
+                    "cardWhy": {c: LONG_WHY for c in cids}}
+        elif kind == "evening":
+            text = dict(LONG_EVENING)
+        else:
+            route.continue_()
+            return
+        route.fulfill(status=200, content_type="application/json",
+                      body=json.dumps({"ok": True, "text": text}, ensure_ascii=False))
+    except Exception:  # noqa: BLE001
+        try:
+            route.continue_()
+        except Exception:  # noqa: BLE001
+            pass
+
 LOG_INIT = (
     "(()=>{ window.__mb85Ops = []; document.addEventListener('pointerdown', (e) => {"
     " const a = e.target && e.target.closest ? e.target.closest('[data-act]') : null;"
@@ -76,7 +126,7 @@ SNAP_JS = r"""
   };
   const ctrls = [...root.querySelectorAll('[data-act]')].filter(vis).map((e) => ({
     act: e.dataset.act, tag: e.tagName, text: T(e).slice(0, 26),
-    w: R(e).w, h: R(e).h, hit: hitOf(e), disabled: !!e.disabled,
+    w: R(e).w, h: R(e).h, y: R(e).y, bottom: +(R(e).y + R(e).h).toFixed(1), hit: hitOf(e), disabled: !!e.disabled,
   }));
   const dd = root.querySelector('[data-flow-defaults]');
   const defaults = dd ? {
@@ -97,6 +147,15 @@ SNAP_JS = r"""
   const clipped = [];
   let minFont = 999;
   const seen = new Set();
+  const scrollAnc = (e) => {
+    let p = e.parentElement;
+    while (p && p !== root) {
+      const cs = getComputedStyle(p);
+      if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 1) return p;
+      p = p.parentElement;
+    }
+    return null;
+  };
   const scan = [...root.querySelectorAll('[data-ai-voice], button, p, li, h1, h2, span, b, em, [data-flow-default], .daily-defaults-title, .daily-who, .daily-stat')].filter(vis);
   for (const e of scan) {
     if (seen.has(e)) continue;
@@ -104,13 +163,29 @@ SNAP_JS = r"""
     const t = T(e);
     const r = e.getBoundingClientRect();
     if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) clipped.push('clip:' + t.slice(0, 14));
-    if (r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 + 2) clipped.push('outside:' + t.slice(0, 14));
+    if (r.left < -1 || r.right > innerWidth + 1) clipped.push('outsideX:' + t.slice(0, 14));
+    // 可滚动正文区（.daily-ai-card）里的元素滚出视口不算裁：它归 scroll 容器管，容器本身由 footer_bad 断言留在视口内。
+    if (!scrollAnc(e) && r.bottom > innerHeight + 1 + 2) clipped.push('outside:' + t.slice(0, 14));
     if (t) minFont = Math.min(minFont, parseFloat(getComputedStyle(e).fontSize));
   }
   const panel = root.querySelector('[data-flow-act]');
+  const moreEl = root.querySelector('.daily-more');
+  const more = moreEl ? (() => {
+    const r = moreEl.getBoundingClientRect();
+    return { visible: vis(moreEl), y: +r.top.toFixed(1), bottom: +r.bottom.toFixed(1), h: +r.height.toFixed(1) };
+  })() : null;
+  const aiEl = root.querySelector('.daily-ai-card');
+  const aiScroll = aiEl ? (() => {
+    const r = aiEl.getBoundingClientRect();
+    return {
+      sh: aiEl.scrollHeight, ch: aiEl.clientHeight, sw: aiEl.scrollWidth, cw: aiEl.clientWidth,
+      oy: getComputedStyle(aiEl).overflowY, y: +r.top.toFixed(1), bottom: +r.bottom.toFixed(1),
+    };
+  })() : null;
   return {
     act: root.dataset.act || '', day: Number(root.dataset.day || 0), arm: root.dataset.arm || '',
     offline: root.getAttribute('data-ai-offline'), local: root.getAttribute('data-ai-local'),
+    innerH: innerHeight, innerW: innerWidth, more, aiScroll,
     greet: T(root.querySelector('[data-ai-voice="morning-greet"]')),
     who: T(root.querySelector('.daily-who')),
     headline: T(root.querySelector('[data-flow-headline]')),
@@ -246,6 +321,37 @@ def ctrl_bad(s: dict, acts: set[str]) -> list[str]:
                 bad.append(f"{c['act']} not hit")
             if c["w"] < 43.95 or c["h"] < 43.95:
                 bad.append(f"{c['act']} {c['w']}x{c['h']}")
+    return bad
+
+
+def footer_bad(s: dict) -> list[str]:
+    """批 MB85′ 收口：矮屏上主 CTA、页脚两枚链接必须在视口内且可点；正文卡可纵向滚，但不许横向溢出。"""
+    bad: list[str] = []
+    ih = s.get("innerH", 0)
+    ai = s.get("aiScroll")
+    if ai and ai.get("sw", 0) > ai.get("cw", 0) + 1:
+        bad.append(f"ai card h-overflow {ai.get('sw')}/{ai.get('cw')}")
+    more = s.get("more")
+    if s.get("act") == "morning":
+        if not more or not more.get("visible"):
+            bad.append("daily-more missing")
+        else:
+            if more.get("bottom", 0) > ih + 1:
+                bad.append(f"more bottom {more.get('bottom')}>{ih}")
+            if more.get("y", 0) < -0.5:
+                bad.append(f"more top {more.get('y')}<0")
+        for c in s.get("ctrls") or []:
+            if c["act"] in ("flow-craft", "flow-effort-classic"):
+                if not c.get("hit"):
+                    bad.append(f"{c['act']} not hit")
+                if c["w"] < 43.95 or c["h"] < 43.95:
+                    bad.append(f"{c['act']} {c['w']}x{c['h']}")
+    for c in s.get("ctrls") or []:
+        if c["act"] in ("flow-to-cards", "flow-next-day") and not c.get("disabled"):
+            top = c.get("y", 0)
+            bottom = c.get("bottom", top + c.get("h", 0))
+            if bottom > ih + 1 or top < 0:
+                bad.append(f"{c['act']} outside viewport y={top} bottom={bottom} ih={ih}")
     return bad
 
 
@@ -657,6 +763,60 @@ def run_arm(browser, base: str, arm: str, C: Checks | None, evid: dict) -> bool:
         ctx.close()
 
 
+def run_viewport_long(browser, base: str, w: int, h: int, evid: dict) -> list[str]:
+    """375×667 强制最长合法晨报/晚报文案（route /daily）：
+    页脚两枚链接与主 CTA 仍在视口内可点、三件卡可见、正文卡可纵向滚（滚到底能滚到头）且不横向溢出。"""
+    bad: list[str] = []
+    ctx, pg = fresh_ctx(browser, w, h)
+    ctx.route("**/daily", long_text_handler)
+    try:
+        enter_setup(pg, url_with(base, runspeed=str(RUN_SPEED)))
+        try:
+            pg.wait_for_function(
+                "()=>{const e=document.querySelector('[data-ai-voice=\"morning-greet\"]'); return !!e && (e.innerText||'').length >= 30}",
+                timeout=6000,
+            )
+        except Exception:  # noqa: BLE001
+            bad.append("long morning text not applied")
+        pg.wait_for_timeout(250)
+        s = snap(pg)
+        bad += [f"long:{x}" for x in layout_bad(s) + footer_bad(s) + ctrl_bad(s, KEY_ACTS)]
+        dd = s.get("defaults") or {}
+        if not dd.get("visible") or len(dd.get("rows", [])) != 3:
+            bad.append("long:defaults card not visible/3 rows")
+        st = pg.evaluate(
+            "()=>{const a=document.querySelector('.daily-ai-card'); if(!a) return null;"
+            " const max=a.scrollHeight-a.clientHeight; a.scrollTop=a.scrollHeight;"
+            " return {max, st:a.scrollTop};}"
+        )
+        if st and st.get("max", 0) > 1 and st.get("st", 0) < 1:
+            bad.append(f"long:ai card cannot scroll max={st.get('max')} st={st.get('st')}")
+        pg.evaluate("()=>{const a=document.querySelector('.daily-ai-card'); if(a) a.scrollTop=0;}")
+        png(pg, f"{w}x{h}-morning-long")
+        tap_sel(pg, "button:has-text('看今天的牌')", "看今天的牌")
+        wait_act(pg, "cards")
+        pg.wait_for_timeout(150)
+        tap_sel(pg, "button.daily-card", "第一张牌")
+        wait_act(pg, "running")
+        wait_act(pg, "evening", timeout=14000)
+        pg.wait_for_timeout(500)
+        se = snap(pg)
+        bad += [f"long-evening:{x}" for x in layout_bad(se) + footer_bad(se) + ctrl_bad(se, {"flow-next-day"})]
+        if se.get("act") != "evening":
+            bad.append(f"long-evening:act={se.get('act')}")
+        png(pg, f"{w}x{h}-evening-long")
+        evid[f"viewport_{w}x{h}_long"] = {
+            "bad": bad, "greet": (s.get("greet") or "")[:60], "aiScroll": s.get("aiScroll"),
+            "more": s.get("more"), "innerH": s.get("innerH"), "scrollTest": st,
+        }
+    except Exception as exc:  # noqa: BLE001
+        traceback.print_exc()
+        bad.append("long scenario crash " + repr(exc))
+    finally:
+        ctx.close()
+    return bad
+
+
 def run_viewport(browser, base: str, w: int, h: int, C: Checks, evid: dict) -> None:
     ctx, pg = fresh_ctx(browser, w, h)
     try:
@@ -673,6 +833,7 @@ def run_viewport(browser, base: str, w: int, h: int, C: Checks, evid: dict) -> N
         if not coach_ok:
             bad.append(f"coach link {links[:1]}")
         bad += ctrl_bad(s, KEY_ACTS)
+        bad += footer_bad(s)
         png(pg, f"{w}x{h}-morning")
         # 选牌幕也查一遍
         tap_sel(pg, "button:has-text('看今天的牌')", "看今天的牌")
@@ -683,6 +844,8 @@ def run_viewport(browser, base: str, w: int, h: int, C: Checks, evid: dict) -> N
         bad += ctrl_bad(sc, {"flow-pick-card"})
         if w == 375:
             png(pg, f"{w}x{h}-cards")
+        if (w, h) == (375, 667):
+            bad += run_viewport_long(browser, base, w, h, evid)
         evid[f"viewport_{w}x{h}"] = {"bad": bad, "minFont": s.get("minFont"), "docSW": s.get("docSW"), "iw": s.get("iw"), "rootSW": s.get("rootSW"), "rootCW": s.get("rootCW")}
         C.add(f"k_viewport_{w}x{h}", not bad, f"bad={bad[:5]} docSW={s.get('docSW')} iw={s.get('iw')} minFont={s.get('minFont')}")
     except Exception as exc:  # noqa: BLE001
@@ -725,8 +888,16 @@ def normal(browser, base: str) -> int:
 
 def mutate(browser, base: str, kind: str) -> int:
     """红样：route 改 dev 模块 → 对应判据必须红。"""
+    layout_reps: list[tuple[str, str]] = []
     if kind == "default-classic":
         pat, old, new = "**/src/flow/mode.ts*", 'export const DEFAULT_MODE = "daily";', 'export const DEFAULT_MODE = "classic";'
+    elif kind == "layout":
+        pat = "**/src/flow/shell.css*"
+        old = new = ""
+        layout_reps = [
+            ("overflow-y: auto;\r\n  overscroll-behavior: contain;", "overflow-y: visible;\r\n  overscroll-behavior: contain;"),
+            ("max-height: 100%;\r\n  min-height: 0;", "max-height: none;\r\n  min-height: 0;"),
+        ]
     else:
         pat, old, new = "**/src/flow/experiment.ts*", "\tC: 3\n", "\tC: 0\n"
 
@@ -734,6 +905,18 @@ def mutate(browser, base: str, kind: str) -> int:
         try:
             resp = route.fetch()
             body = resp.text()
+            if kind == "layout":
+                changed = False
+                for o, n in layout_reps:
+                    if o in body:
+                        body = body.replace(o, n, 1)
+                        changed = True
+                if not changed:
+                    route.fulfill(response=resp)
+                    return
+                # shell.css 在 dev 里是 <link rel=stylesheet> 直接拉的 text/css，不是 JS 模块：保留原响应头
+                route.fulfill(response=resp, body=body)
+                return
             if old not in body:
                 route.fulfill(response=resp)
                 return
@@ -758,6 +941,20 @@ def mutate(browser, base: str, kind: str) -> int:
             has_hud = pg.evaluate("()=>!!document.querySelector('#hud')||!!document.querySelector('.sitecard')")
             red = (not has_daily) and has_hud
             detail = f"default(no params) under DEFAULT_MODE=classic → has_daily={has_daily} has_old_hud_or_site={has_hud}"
+        finally:
+            ctx.close()
+    elif kind == "layout":
+        ctx = browser.new_context(viewport={"width": 375, "height": 667}, is_mobile=True, has_touch=True, device_scale_factor=1, locale="zh-CN")
+        ctx.route(pat, handler)
+        ctx.route("**/daily", long_text_handler)
+        pg = ctx.new_page()
+        try:
+            enter_setup(pg, url_with(base, runspeed=str(RUN_SPEED)))
+            pg.wait_for_timeout(700)
+            s = snap(pg)
+            fb = footer_bad(s)
+            red = bool(fb)
+            detail = f"layout broken (max-height:none + overflow visible) at 375×667 long morning → footer_bad={fb[:4]} more={s.get('more')} ih={s.get('innerH')}"
         finally:
             ctx.close()
     else:
@@ -791,7 +988,7 @@ def mutate(browser, base: str, kind: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=DEFAULT_URL)
-    ap.add_argument("--mutate", choices=["default-classic", "arm"])
+    ap.add_argument("--mutate", choices=["default-classic", "arm", "layout"])
     args = ap.parse_args()
     probe_watchdog.arm("mb85")
     base = args.url.rstrip("/") + "/"
