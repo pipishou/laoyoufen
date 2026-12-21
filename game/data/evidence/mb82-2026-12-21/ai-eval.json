@@ -1,0 +1,488 @@
+{
+  "url": "http://127.0.0.1:4251/",
+  "ok": true,
+  "elapsed_ms": 28555,
+  "rows": [
+    {
+      "name": null,
+      "kind": "remote",
+      "ok": true,
+      "detail": "greetLocal=0 offline=0 reqs=1",
+      "remote_text": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+      "fallback_text": {
+        "greet": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "0",
+      "offline": "0",
+      "greetLocal": "0",
+      "briefLocal": [
+        "0",
+        "0",
+        "0"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": 1,
+      "ms": 1715
+    },
+    {
+      "name": null,
+      "kind": "remote",
+      "ok": true,
+      "detail": "brief=['0', '0', '0'] cardIds=['open_regular', 'two_toppings', 'one_more_yuan'] payloadName=阿莫",
+      "remote_text": {
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "fallback_text": {
+        "greet": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "0",
+      "offline": "0",
+      "greetLocal": "0",
+      "briefLocal": [
+        "0",
+        "0",
+        "0"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": 1,
+      "ms": null
+    },
+    {
+      "name": null,
+      "kind": "guard",
+      "ok": true,
+      "detail": "greet=「阿莫一早就守在灶边了，老板，今天也稳稳当当。」 greetLocal=1 briefLocal=['0', '0', '0'] offline=1",
+      "remote_text": {
+        "greet": "今天卖得正好，43 碗卖光了。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "fallback_text": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "1",
+      "offline": "1",
+      "greetLocal": "1",
+      "briefLocal": [
+        "0",
+        "0",
+        "0"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": 1,
+      "ms": 2236
+    },
+    {
+      "name": null,
+      "kind": "guard",
+      "ok": true,
+      "detail": "greetLocal=1 offline=1 calls={'day': 1, 'morning': 1, 'evening': 0}",
+      "remote_text": "{not-json",
+      "fallback_text": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "1",
+      "offline": "1",
+      "greetLocal": "1",
+      "briefLocal": [
+        "1",
+        "1",
+        "1"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": null,
+      "ms": 2241
+    },
+    {
+      "name": null,
+      "kind": "guard",
+      "ok": true,
+      "detail": "ms=5439 greetLocal=1 offline=1 (server delayed 1600ms, late response must NOT replace local)",
+      "remote_text": "(delayed 1600ms)",
+      "fallback_text": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "1",
+      "offline": "1",
+      "greetLocal": "1",
+      "briefLocal": [
+        "1",
+        "1",
+        "1"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": null,
+      "ms": 5439
+    },
+    {
+      "name": null,
+      "kind": "guard",
+      "ok": true,
+      "detail": "greetLocal=1 offline=1 calls={'day': 1, 'morning': 1, 'evening': 0}",
+      "remote_text": "HTTP 500",
+      "fallback_text": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "1",
+      "offline": "1",
+      "greetLocal": "1",
+      "briefLocal": [
+        "1",
+        "1",
+        "1"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": null,
+      "ms": 2286
+    },
+    {
+      "name": null,
+      "kind": "cache",
+      "ok": true,
+      "detail": "reqs after reload=1 (first=1) cacheCount=1 greetLocal=0",
+      "remote_text": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+      "fallback_text": {
+        "greet": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "0",
+      "offline": "0",
+      "greetLocal": "0",
+      "briefLocal": [
+        "0",
+        "0",
+        "0"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": 1,
+      "ms": 2297
+    },
+    {
+      "name": null,
+      "kind": "quota",
+      "ok": true,
+      "detail": "after reload greetLocal=1 calls={'day': 1, 'morning': 1, 'evening': 0} reqs=2 eveningRemote=True",
+      "remote_text": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+      "fallback_text": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "1",
+      "offline": "1",
+      "greetLocal": "1",
+      "briefLocal": [
+        "1",
+        "1",
+        "1"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": 2,
+      "ms": 3435
+    },
+    {
+      "name": null,
+      "kind": "quota",
+      "ok": true,
+      "detail": "day=2 reqs=3 calls={'day': 2, 'morning': 1, 'evening': 0}",
+      "remote_text": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+      "fallback_text": {
+        "greet": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "晨光刚照到门槛，灶台上的汤先滚起来了。",
+        "brief": [
+          "今天平常天，先把料备齐再开门。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "0",
+      "offline": "1",
+      "greetLocal": "0",
+      "briefLocal": [
+        "0",
+        "0",
+        "0"
+      ],
+      "calls": {
+        "day": 2,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": 3,
+      "ms": null
+    },
+    {
+      "name": null,
+      "kind": "offline",
+      "ok": true,
+      "detail": "greetLocal=1 offline=1 calls={'day': 1, 'morning': 1, 'evening': 0}",
+      "remote_text": null,
+      "fallback_text": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "1",
+      "offline": "1",
+      "greetLocal": "1",
+      "briefLocal": [
+        "1",
+        "1",
+        "1"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": null,
+      "ms": 2232
+    },
+    {
+      "name": "李姐",
+      "kind": "rename",
+      "ok": true,
+      "detail": "name=李姐 who=李姐 · 晨报 rename=店长：李姐 ✎ greet=「李姐一早就守在灶边了，老板，今天也稳稳当当。」",
+      "remote_text": null,
+      "fallback_text": {
+        "greet": "李姐一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "李姐一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "1",
+      "offline": "1",
+      "greetLocal": "1",
+      "briefLocal": [
+        "1",
+        "1",
+        "1"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": null,
+      "ms": 2244
+    },
+    {
+      "name": null,
+      "kind": "rename",
+      "ok": true,
+      "detail": "one=None/阿莫 · 晨报 five=None/阿莫 · 晨报 empty=None/阿莫 · 晨报",
+      "remote_text": null,
+      "fallback_text": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ]
+      },
+      "rendered": {
+        "greet": "阿莫一早就守在灶边了，老板，今天也稳稳当当。",
+        "brief": [
+          "第一天，平常天。",
+          "先选一张今天的牌，再开门迎客。",
+          "客人会照常来，掌勺和看账都交给我。"
+        ],
+        "headline": null
+      },
+      "local": "1",
+      "offline": "1",
+      "greetLocal": "1",
+      "briefLocal": [
+        "1",
+        "1",
+        "1"
+      ],
+      "calls": {
+        "day": 1,
+        "morning": 1,
+        "evening": 0
+      },
+      "requests": null,
+      "ms": null
+    }
+  ]
+}

@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 """广西老友粉模拟器 · 服务端（飞轮的后半截）
 
-三件事，只用标准库：
+四件事，只用标准库：
   1. 收试玩记录   POST /playtest      → /var/lib/laoyoufen/playtest/*.json + index.jsonl
   2. 出 AI 文案   POST /event         → DeepSeek 生成南宁味叙述（服务端持 key，带缓存）
+  2b. 店长阿莫     POST /daily         → 晨报/晚报 JSON；任何异常 200 + local:true 回落本地模板
   3. 给运营看数   GET  /health, GET /playtest, GET /stats（需 x-admin-token）
 
 设计口径（照项目红线）：
@@ -30,6 +31,11 @@ import time
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+try:
+    import daily_text
+except ImportError:  # pragma: no cover - 被当作 server.app 包导入时
+    from . import daily_text  # type: ignore
 
 VERSION = "1.0.0"
 MAX_BODY = 512 * 1024
@@ -59,6 +65,10 @@ class Cfg:
         self.admin_token = ""
         self.allow_origin = ""
         self.offline_only = False
+        self.ai_daily_timeout_ms = 800
+        self.ai_daily_per_ip = 2
+        self.ai_daily_global_cap = 2000
+        self.daily_log_file: pathlib.Path | None = None
 
     @property
     def playtest_dir(self) -> pathlib.Path:
@@ -537,6 +547,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         path = self.path.split("?")[0].rstrip("/") or "/"
         ip = self._ip()
+        if path.endswith("/daily") or path == "/daily":
+            self._handle_daily(ip)
+            return
         if not rate_ok(ip):
             self._send(429, {"ok": False, "error": "too_many_requests"})
             return
@@ -562,6 +575,27 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"ok": False, "error": "not_found"})
 
     # ---------- 业务 ----------
+    def _handle_daily(self, ip: str) -> None:
+        """阿莫 /daily：永不 500；坏 JSON / 超长 / 任何异常都走 200 + local:true 本地模板。"""
+        payload = None
+        try:
+            n = int(self.headers.get("content-length") or 0)
+        except ValueError:
+            n = 0
+        if 0 < n <= MAX_BODY:
+            try:
+                payload = json.loads(self.rfile.read(n).decode("utf-8"))
+            except Exception:
+                payload = None
+        elif n > MAX_BODY:
+            self.close_connection = True
+        safe_payload = payload if isinstance(payload, dict) else {}
+        try:
+            out = daily_text.handle_daily(safe_payload, ip, CFG)
+        except Exception:
+            out = daily_text.fallback_response(safe_payload, ip, CFG)
+        self._send(200, out)
+
     def _handle_playtest(self, payload: dict, ip: str) -> None:
         if not isinstance(payload, dict):
             self._send(400, {"ok": False, "error": "not_object"})
@@ -798,6 +832,18 @@ def main() -> None:
     CFG.admin_token = os.environ.get("LAOYOU_ADMIN_TOKEN", "")
     CFG.allow_origin = os.environ.get("LAOYOU_ALLOW_ORIGIN", "")
     CFG.offline_only = args.offline
+    try:
+        CFG.ai_daily_timeout_ms = max(50, int(os.environ.get("AI_DAILY_TIMEOUT_MS", "800") or 800))
+    except ValueError:
+        CFG.ai_daily_timeout_ms = 800
+    try:
+        CFG.ai_daily_per_ip = max(1, int(os.environ.get("AI_DAILY_PER_IP", "2") or 2))
+    except ValueError:
+        CFG.ai_daily_per_ip = 2
+    try:
+        CFG.ai_daily_global_cap = max(1, int(os.environ.get("AI_DAILY_GLOBAL_CAP", "2000") or 2000))
+    except ValueError:
+        CFG.ai_daily_global_cap = 2000
 
     if args.digest:
         h = Handler.__new__(Handler)  # 只用它的聚合方法，不建 socket

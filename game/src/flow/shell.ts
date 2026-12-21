@@ -3,7 +3,17 @@ import { SAVE_STORAGE_KEY, serialize } from "../sim/save";
 import type { GameState } from "../sim/state";
 import { pickCards, cardById } from "./cards";
 import { runDay } from "./runDay";
-import { DEFAULT_AI_NAME, cardWhyTemplate, eveningTemplate, morningTemplate, type EveningTemplate } from "./template";
+import { aiNameOf, setAiName } from "./template";
+import {
+  createNarrativeStore,
+  localEveningOutcome,
+  localMorningOutcome,
+  narrativeCacheKey,
+  type EveningText,
+  type MorningText,
+  type NarrativeCtx,
+  type NarrativeOutcome,
+} from "./narrative";
 import type { CardDef, CardId, DailyFacts, DailySave, RunDayResult } from "./types";
 
 export const DAILY_SAVE_KEY = "laoyou.daily.v1";
@@ -121,7 +131,15 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   } catch {
     save = blankSave(state.day);
   }
-  const aiName = save.aiName ?? DEFAULT_AI_NAME;
+  let aiName = save.aiName ?? aiNameOf(storage);
+  const store = createNarrativeStore({ storage });
+  let aiOffline = false;
+  let openingRename = false;
+  let morningRes: { key: string; outcome: NarrativeOutcome<MorningText> } | null = null;
+  let eveningRes: { key: string; outcome: NarrativeOutcome<EveningText> } | null = null;
+  let renderedMorningKey = "";
+  let renderedEveningKey = "";
+  const attempted = new Set<string>();
   let preview: RunDayResult | null = null;
   let startedAt = save.startedAt;
   let raf = 0;
@@ -149,9 +167,10 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     return preview?.report ?? null;
   }
 
-  function morningHtml(): string {
-    const facts = factsOrPreview() ?? blankSave(state.day).report;
-    const reportFacts: DailyFacts = facts ?? {
+  function factsNow(): DailyFacts {
+    const facts = factsOrPreview();
+    if (facts) return { ...facts, day: save.day };
+    return {
       day: save.day,
       weather: "平常天",
       phase: state.phase,
@@ -169,14 +188,199 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       settledMonth: false,
       notices: [],
     };
-    const m = morningTemplate({ ...reportFacts, day: save.day }, aiName);
+  }
+
+  function morningCtx(): NarrativeCtx {
+    const facts = factsNow();
+    const cardIds = pickCards(state).map((c) => c.id);
+    return { kind: "morning", day: save.day, facts, cardIds, memory: facts.memory ?? [], name: aiName };
+  }
+
+  function eveningCtx(report: DailyFacts): NarrativeCtx {
+    const facts: DailyFacts = { ...report, day: save.day };
+    return { kind: "evening", day: save.day, facts, cardIds: [], memory: facts.memory ?? [], name: aiName };
+  }
+
+  function resolveMorning(ctx: NarrativeCtx): NarrativeOutcome<MorningText> {
+    const key = narrativeCacheKey(ctx);
+    if (morningRes && morningRes.key === key) return morningRes.outcome;
+    const hit = store.peek(ctx);
+    if (hit) {
+      const o = hit as NarrativeOutcome<MorningText>;
+      morningRes = { key, outcome: o };
+      if (o.local) aiOffline = true;
+      return o;
+    }
+    return localMorningOutcome(ctx.facts, ctx.name ?? aiName, ctx.cardIds, []);
+  }
+
+  function resolveEvening(ctx: NarrativeCtx): NarrativeOutcome<EveningText> {
+    const key = narrativeCacheKey(ctx);
+    if (eveningRes && eveningRes.key === key) return eveningRes.outcome;
+    const hit = store.peek(ctx);
+    if (hit) {
+      const o = hit as NarrativeOutcome<EveningText>;
+      eveningRes = { key, outcome: o };
+      if (o.local) aiOffline = true;
+      return o;
+    }
+    return localEveningOutcome(ctx.facts, ctx.name ?? aiName, []);
+  }
+
+  function ensureMorning(ctx: NarrativeCtx): void {
+    const key = narrativeCacheKey(ctx);
+    if (morningRes && morningRes.key === key) return;
+    if (attempted.has(key)) return;
+    attempted.add(key);
+    const day = ctx.day;
+    const name = ctx.name ?? aiName;
+    void store
+      .morning(ctx)
+      .then((out) => {
+        if (save.day !== day || aiName !== name) return;
+        morningRes = { key, outcome: out };
+        if (out.local) aiOffline = true;
+        if (save.act === "morning" || save.act === "cards") patchMorning(out);
+        applyRootAiAttrs();
+      })
+      .catch(() => {
+        if (save.day !== day || aiName !== name) return;
+        const local = localMorningOutcome(ctx.facts, name, ctx.cardIds, ["offline"]);
+        morningRes = { key, outcome: local };
+        aiOffline = true;
+        if (save.act === "morning" || save.act === "cards") patchMorning(local);
+        applyRootAiAttrs();
+      });
+  }
+
+  function ensureEvening(ctx: NarrativeCtx): void {
+    const key = narrativeCacheKey(ctx);
+    if (eveningRes && eveningRes.key === key) return;
+    if (attempted.has(key)) return;
+    attempted.add(key);
+    const day = ctx.day;
+    const name = ctx.name ?? aiName;
+    void store
+      .evening(ctx)
+      .then((out) => {
+        if (save.day !== day || aiName !== name) return;
+        eveningRes = { key, outcome: out };
+        if (out.local) aiOffline = true;
+        if (save.act === "evening") patchEvening(out);
+        applyRootAiAttrs();
+      })
+      .catch(() => {
+        if (save.day !== day || aiName !== name) return;
+        const local = localEveningOutcome(ctx.facts, name, ["offline"]);
+        eveningRes = { key, outcome: local };
+        aiOffline = true;
+        if (save.act === "evening") patchEvening(local);
+        applyRootAiAttrs();
+      });
+  }
+
+  function fieldLocal(outcome: NarrativeOutcome<unknown>, field: string): boolean {
+    if (outcome.source === "local") return true;
+    const flags = outcome.localFields;
+    if (flags && field in flags) return flags[field] === true;
+    return outcome.local;
+  }
+
+  function slotLocalAttr(outcome: NarrativeOutcome<unknown>, field: string): "0" | "1" {
+    return fieldLocal(outcome, field) ? "1" : "0";
+  }
+
+  function setLocalAttr(el: Element | null, local: boolean): void {
+    if (el instanceof HTMLElement) el.dataset.aiLocal = local ? "1" : "0";
+  }
+
+  function patchMorning(outcome: NarrativeOutcome<MorningText>): void {
+    const t = outcome.text;
+    const greetWrap = shell.querySelector<HTMLElement>('[data-ai-voice="morning-greet"]');
+    if (greetWrap) {
+      const span = greetWrap.querySelector<HTMLElement>("[data-flow-greet]");
+      if (span) span.textContent = t.greet;
+      else greetWrap.textContent = t.greet;
+      setLocalAttr(greetWrap, fieldLocal(outcome, "greet"));
+    }
+    const lis = shell.querySelectorAll<HTMLElement>("li[data-flow-brief]");
+    lis.forEach((li, i) => {
+      if (i >= t.brief.length) return;
+      li.textContent = t.brief[i];
+      setLocalAttr(li, fieldLocal(outcome, `brief.${i}`));
+    });
+    const ul = shell.querySelector<HTMLElement>('[data-ai-voice="morning-brief"]');
+    if (ul) setLocalAttr(ul, t.brief.some((_, i) => fieldLocal(outcome, `brief.${i}`)));
+    shell.querySelectorAll<HTMLElement>("[data-card-id]").forEach((btn) => {
+      const cid = btn.dataset.cardId ?? "";
+      const whyEl = btn.querySelector<HTMLElement>("[data-card-why]");
+      if (!whyEl) return;
+      const why = t.cardWhy[cid];
+      if (typeof why === "string") whyEl.textContent = why;
+      setLocalAttr(whyEl, fieldLocal(outcome, `cardWhy.${cid}`));
+    });
+  }
+
+  function patchEvening(outcome: NarrativeOutcome<EveningText>): void {
+    const t = outcome.text;
+    const h = shell.querySelector<HTMLElement>('[data-ai-voice="evening-headline"]');
+    if (h) {
+      const span = h.querySelector<HTMLElement>("[data-flow-headline]");
+      if (span) span.textContent = t.headline;
+      else h.textContent = t.headline;
+      setLocalAttr(h, fieldLocal(outcome, "headline"));
+    }
+    const body = shell.querySelector<HTMLElement>("[data-flow-body]");
+    if (body) {
+      body.textContent = t.body;
+      setLocalAttr(body, fieldLocal(outcome, "body"));
+    }
+    const best = shell.querySelector<HTMLElement>('[data-ai-voice="evening-best"]');
+    if (best) {
+      best.textContent = t.best;
+      setLocalAttr(best, fieldLocal(outcome, "best"));
+    }
+    const hook = shell.querySelector<HTMLElement>('[data-ai-voice="evening-hook"]');
+    if (hook) {
+      hook.textContent = t.hook;
+      setLocalAttr(hook, fieldLocal(outcome, "hook"));
+    }
+    const ul = shell.querySelector<HTMLElement>("ul.daily-hotlist");
+    if (ul) {
+      ul.innerHTML = t.hotlist.map((x) => `<li>${esc(x)}</li>`).join("");
+      setLocalAttr(ul, fieldLocal(outcome, "hotlist"));
+    }
+  }
+
+  function activeIsLocal(): boolean {
+    if (save.act === "evening") {
+      return eveningRes && eveningRes.key === renderedEveningKey ? eveningRes.outcome.local : true;
+    }
+    return morningRes && morningRes.key === renderedMorningKey ? morningRes.outcome.local : true;
+  }
+
+  function applyRootAiAttrs(): void {
+    shell.dataset.aiOffline = aiOffline ? "1" : "0";
+    shell.dataset.aiLocal = activeIsLocal() ? "1" : "0";
+  }
+
+  function morningHtml(outcome: NarrativeOutcome<MorningText>): string {
+    const m = outcome.text;
+    const briefAnyLocal = m.brief.some((_, i) => fieldLocal(outcome, `brief.${i}`));
     return `<section class="daily-panel daily-morning" data-flow-act="morning">
       <p class="daily-kicker">日循环 · 第 ${save.day} 天</p>
       <div class="daily-ai-card">
-        <p class="daily-who">${esc(aiName)} · 晨报</p>
-        <p class="daily-greet" data-ai-voice="morning-greet" data-ai-local="1"><span data-flow-greet>${esc(m.greet)}</span></p>
-        <ul class="daily-brief" data-ai-voice="morning-brief" data-ai-local="1">
-          ${m.brief.map((line) => `<li data-flow-brief>${esc(line)}</li>`).join("")}
+        <div class="daily-who-row">
+          <p class="daily-who">${esc(aiName)} · 晨报</p>
+          ${
+            openingRename
+              ? `<span class="daily-rename-form"><input class="daily-rename-input" type="text" data-flow-ai-name maxlength="4" value="${esc(aiName)}" aria-label="店长名（二到四字）" autocomplete="off" /><button type="button" class="daily-rename-save" data-flow-ai-name-save>就叫这个</button></span>`
+              : `<button type="button" class="daily-rename" data-flow-rename>店长：${esc(aiName)} ✎</button>`
+          }
+        </div>
+        <p class="daily-greet" data-ai-voice="morning-greet" data-ai-local="${slotLocalAttr(outcome, "greet")}"><span data-flow-greet>${esc(m.greet)}</span></p>
+        <ul class="daily-brief" data-ai-voice="morning-brief" data-ai-local="${briefAnyLocal ? "1" : "0"}">
+          ${m.brief.map((line, i) => `<li data-flow-brief data-ai-local="${slotLocalAttr(outcome, `brief.${i}`)}">${esc(line)}</li>`).join("")}
         </ul>
       </div>
       <div class="daily-actions">
@@ -185,26 +389,8 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     </section>`;
   }
 
-  function cardsHtml(): string {
+  function cardsHtml(outcome: NarrativeOutcome<MorningText>): string {
     const cards: CardDef[] = pickCards(state);
-    const facts = factsOrPreview() ?? {
-      day: save.day,
-      weather: "平常天",
-      phase: state.phase,
-      served: 0,
-      revenue: 0,
-      cost: 0,
-      cash: state.cash,
-      cashDelta: 0,
-      score: 0,
-      topDish: "老友粉",
-      newRegulars: 0,
-      lostMain: "",
-      events: [],
-      memory: [],
-      settledMonth: false,
-      notices: [],
-    };
     return `<section class="daily-panel daily-cards" data-flow-act="cards">
       <header class="daily-head"><p class="daily-kicker">选一张今天的牌</p><h1>老板，今天怎么卖？</h1></header>
       <div class="daily-deck">
@@ -213,7 +399,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
             (card) => `<button type="button" class="daily-card" data-card-id="${esc(card.id)}" data-act="flow-pick-card">
               <span class="daily-card-top"><b data-card-name>${esc(card.name)}</b><em data-card-stake>${esc(card.stake)}</em></span>
               <span class="daily-card-do" data-card-do>${esc(card.do)}</span>
-              <span class="daily-card-why" data-card-why data-ai-voice="card-why" data-ai-local="1">${esc(cardWhyTemplate(card, { ...facts, day: save.day }, aiName))}</span>
+              <span class="daily-card-why" data-card-why data-ai-voice="card-why" data-ai-local="${slotLocalAttr(outcome, `cardWhy.${card.id}`)}">${esc(outcome.text.cardWhy[card.id] ?? "")}</span>
             </button>`,
           )
           .join("")}
@@ -241,23 +427,24 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     </section>`;
   }
 
-  function eveningHtml(report: DailyFacts): string {
-    const t: EveningTemplate = eveningTemplate(report, aiName);
+  function eveningHtml(report: DailyFacts, outcome: NarrativeOutcome<EveningText>): string {
+    const t = outcome.text;
+    const hotLocal = slotLocalAttr(outcome, "hotlist") === "1";
     return `<section class="daily-panel daily-evening" data-flow-act="evening">
       <p class="daily-kicker">日循环 · 晚报</p>
       <div class="daily-ai-card daily-evening-card">
         <p class="daily-who">${esc(aiName)} · 晚报</p>
-        <h1 class="daily-evening-title" data-ai-voice="evening-headline" data-ai-local="1"><span data-flow-headline>${esc(t.headline)}</span></h1>
-        <p class="daily-evening-body" data-flow-body data-ai-local="1">${esc(t.body)}</p>
+        <h1 class="daily-evening-title" data-ai-voice="evening-headline" data-ai-local="${slotLocalAttr(outcome, "headline")}"><span data-flow-headline>${esc(t.headline)}</span></h1>
+        <p class="daily-evening-body" data-flow-body data-ai-local="${slotLocalAttr(outcome, "body")}">${esc(t.body)}</p>
         <div class="daily-stats" aria-label="今日四格账">
           <div class="daily-stat"><span>进账</span><b data-flow-stat="revenue">${Math.round(report.revenue)}</b></div>
           <div class="daily-stat"><span>卖出</span><b data-flow-stat="served">${Math.round(report.served)}</b></div>
           <div class="daily-stat"><span>钱匣</span><b data-flow-stat="cash">${Math.round(report.cash)}</b></div>
           <div class="daily-stat"><span>味道</span><b data-flow-stat="score">${Math.round(report.score)}</b></div>
         </div>
-        <div class="daily-best"><p class="daily-slot-label">今日最佳</p><p data-flow-best data-ai-voice="evening-best" data-ai-local="1">${esc(t.best)}</p></div>
-        <div class="daily-hook"><p class="daily-slot-label">明天这一口</p><p data-flow-hook data-ai-voice="evening-hook" data-ai-local="1">${esc(t.hook)}</p></div>
-        <ul class="daily-hotlist">${t.hotlist.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <div class="daily-best"><p class="daily-slot-label">今日最佳</p><p data-flow-best data-ai-voice="evening-best" data-ai-local="${slotLocalAttr(outcome, "best")}">${esc(t.best)}</p></div>
+        <div class="daily-hook"><p class="daily-slot-label">明天这一口</p><p data-flow-hook data-ai-voice="evening-hook" data-ai-local="${slotLocalAttr(outcome, "hook")}">${esc(t.hook)}</p></div>
+        <ul class="daily-hotlist" data-ai-local="${hotLocal ? "1" : "0"}">${t.hotlist.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
       <div class="daily-actions">
         <button type="button" class="daily-primary" data-flow-cta="next-day" data-act="flow-next-day">收下晚报，等明天</button>
@@ -268,11 +455,28 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   function render(): void {
     shell.dataset.act = save.act;
     shell.dataset.day = String(save.day);
-    if (save.act === "morning") shell.innerHTML = morningHtml();
-    else if (save.act === "cards") shell.innerHTML = cardsHtml();
-    else if (save.act === "running") shell.innerHTML = runningHtml();
-    else if (save.act === "evening" && save.report) shell.innerHTML = eveningHtml(save.report);
-    else shell.innerHTML = morningHtml();
+    if (save.act === "morning" || save.act === "cards") {
+      const ctx = morningCtx();
+      const outcome = resolveMorning(ctx);
+      renderedMorningKey = narrativeCacheKey(ctx);
+      shell.innerHTML = save.act === "morning" ? morningHtml(outcome) : cardsHtml(outcome);
+      ensureMorning(ctx);
+    } else if (save.act === "running") {
+      shell.innerHTML = runningHtml();
+    } else if (save.act === "evening" && save.report) {
+      const ctx = eveningCtx(save.report);
+      const outcome = resolveEvening(ctx);
+      renderedEveningKey = narrativeCacheKey(ctx);
+      shell.innerHTML = eveningHtml(save.report, outcome);
+      ensureEvening(ctx);
+    } else {
+      const ctx = morningCtx();
+      const outcome = resolveMorning(ctx);
+      renderedMorningKey = narrativeCacheKey(ctx);
+      shell.innerHTML = morningHtml(outcome);
+      ensureMorning(ctx);
+    }
+    applyRootAiAttrs();
   }
 
   function paintProgress(progress: number): void {
@@ -374,10 +578,12 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     if (!target || !shell.contains(target)) return;
     const act = target.dataset.act;
     if (act === "flow-to-cards" && save.act === "morning") {
+      openingRename = false;
       save = { ...save, act: "cards" };
       persistDaily();
       render();
     } else if (act === "flow-back" && save.act === "cards") {
+      openingRename = false;
       save = { ...save, act: "morning" };
       persistDaily();
       render();
@@ -386,8 +592,43 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     } else if (act === "flow-fire") {
       addFire();
     } else if (act === "flow-next-day" && save.act === "evening") {
+      openingRename = false;
       save = { ...save, act: "morning", day: save.day + 1, planId: null, startedAt: null, report: null, fireUsed: 0 };
       persistDaily();
+      render();
+    }
+  });
+
+  shell.addEventListener("click", (ev) => {
+    const target =
+      ev.target instanceof Element ? ev.target.closest<HTMLElement>("[data-flow-rename],[data-flow-ai-name-save]") : null;
+    if (!target || !shell.contains(target)) return;
+    if (target.hasAttribute("data-flow-rename")) {
+      if (save.act !== "morning") return;
+      openingRename = true;
+      render();
+      const input = shell.querySelector<HTMLInputElement>("[data-flow-ai-name]");
+      input?.focus();
+      input?.select();
+      return;
+    }
+    const input = shell.querySelector<HTMLInputElement>("[data-flow-ai-name]");
+    const next = setAiName(input?.value ?? "", storage);
+    aiName = next;
+    openingRename = false;
+    save = { ...save, aiName: next };
+    persistDaily();
+    render();
+  });
+
+  shell.addEventListener("keydown", (ev) => {
+    const el = ev.target;
+    if (!(el instanceof HTMLInputElement) || !el.hasAttribute("data-flow-ai-name")) return;
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      shell.querySelector<HTMLElement>("[data-flow-ai-name-save]")?.click();
+    } else if (ev.key === "Escape") {
+      openingRename = false;
       render();
     }
   });
