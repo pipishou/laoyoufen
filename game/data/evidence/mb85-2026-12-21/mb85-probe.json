@@ -1,12 +1,12 @@
 {
   "url": "http://127.0.0.1:4251/",
   "ok": true,
-  "elapsed_ms": 43742,
+  "elapsed_ms": 47255,
   "rows": [
     {
       "name": "a_default_daily",
       "ok": true,
-      "detail": "url=http://127.0.0.1:4251/?runspeed=800 site=True act=morning day=1 arm=C openpill=0"
+      "detail": "url=http://127.0.0.1:4251/?runspeed=800 site=True act=morning day=1 arm=A openpill=0"
     },
     {
       "name": "b_defaults_card",
@@ -26,7 +26,7 @@
     {
       "name": "e_no_overflow_360",
       "ok": true,
-      "detail": "bad=[] minFont=22.4 fire=「添一把火（还剩 3 次）」"
+      "detail": "bad=[] minFont=22.4 fire=「添一把火（这一组今天不添火）」"
     },
     {
       "name": "i_classic_mode",
@@ -96,7 +96,7 @@
     "default_morning": {
       "act": "morning",
       "day": 1,
-      "arm": "C",
+      "arm": "A",
       "ranges": 0,
       "defaults": {
         "visible": true,
@@ -143,6 +143,19 @@
           "text": "跟教练调",
           "w": 81,
           "h": 44,
+          "y": 456.1,
+          "bottom": 500.1,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "act": "flow-dialect",
+          "tag": "SPAN",
+          "text": "方言：普通话",
+          "w": 113.6,
+          "h": 44,
+          "y": 560.6,
+          "bottom": 604.6,
           "hit": true,
           "disabled": false
         },
@@ -152,6 +165,8 @@
           "text": "看今天的牌",
           "w": 295.7,
           "h": 56,
+          "y": 612.5,
+          "bottom": 668.5,
           "hit": true,
           "disabled": false
         },
@@ -161,6 +176,8 @@
           "text": "老手艺（自己调）›",
           "w": 153.6,
           "h": 44,
+          "y": 676.5,
+          "bottom": 720.5,
           "hit": true,
           "disabled": false
         },
@@ -170,6 +187,8 @@
           "text": "自己看店 ›",
           "w": 103.6,
           "h": 44,
+          "y": 676.5,
+          "bottom": 720.5,
           "hit": true,
           "disabled": false
         }
@@ -186,7 +205,7 @@
       "tap": {
         "at": [
           84.5,
-          448.6
+          478.1
         ],
         "hit": {
           "tag": "SPAN",
@@ -227,7 +246,7 @@
       "back": {
         "act": "morning",
         "day": 3,
-        "arm": "C"
+        "arm": "A"
       },
       "bad": []
     },
@@ -243,6 +262,8 @@
         "text": "添一把火（这一组今天不添火）",
         "w": 261,
         "h": 52,
+        "y": 538.9,
+        "bottom": 590.9,
         "hit": true,
         "disabled": true
       },
@@ -261,6 +282,8 @@
         "text": "添一把火（还剩 2 次）",
         "w": 205.3,
         "h": 52,
+        "y": 538.9,
+        "bottom": 590.9,
         "hit": true,
         "disabled": false
       },
@@ -283,6 +306,8 @@
         "text": "添一把火（还剩 3 次）",
         "w": 205.3,
         "h": 52,
+        "y": 538.9,
+        "bottom": 590.9,
         "hit": true,
         "disabled": false
       },
@@ -305,6 +330,30 @@
       "iw": 360,
       "rootSW": 576,
       "rootCW": 576
+    },
+    "viewport_375x667_long": {
+      "bad": [],
+      "greet": "阿莫一早就守到灶边咯，老板，今朝照旧稳稳当当，放心开档，客人马上就来，慢慢煮就好",
+      "aiScroll": {
+        "sh": 643,
+        "ch": 477,
+        "sw": 466,
+        "cw": 466,
+        "oy": "auto",
+        "y": 30.4,
+        "bottom": 345.8
+      },
+      "more": {
+        "visible": true,
+        "y": 616.8,
+        "bottom": 660.8,
+        "h": 44
+      },
+      "innerH": 667,
+      "scrollTest": {
+        "max": 166,
+        "st": 166
+      }
     },
     "viewport_375x667": {
       "bad": [],

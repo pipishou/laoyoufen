@@ -1,0 +1,1 @@
+RED OK layout broken (max-height:none + overflow visible) at 375×667 long morning → footer_bad=['more bottom 749>667', 'flow-craft not hit', 'flow-effort-classic not hit', 'flow-to-cards outside viewport y=643 bottom=699 ih=667'] more={'visible': True, 'y': 705, 'bottom': 749, 'h': 44} ih=667

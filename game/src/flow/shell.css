@@ -5,7 +5,9 @@
   z-index: 1;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
+  /* 批 MB85′ 收口：安全居中交给 .daily-panel 的 margin-block:auto——放得下居中，放不下（如 12 张牌的牌库页、
+     矮屏上的长晨报）从顶部起排，shell 可滚到顶部，不再被 align-items:center 裁掉上半截。 */
+  align-items: flex-start;
   justify-content: center;
   overflow: hidden auto;
   padding: calc(8px * var(--stage-inv, 1)) calc(12px * var(--stage-inv, 1));
@@ -25,6 +27,29 @@
   display: flex;
   flex-direction: column;
   gap: calc(12px * var(--stage-inv, 1));
+  margin-block: auto;
+}
+/* 批 MB85′ 收口（2026-12-22）：375×667 等矮屏上，晨报/晚报无论阿莫文案多长、行情几行，
+   主 CTA 与底部两枚链接都必须留在视口内。
+   做法：面板限高 100%，只有正文卡片可收缩并可纵向滚动；三件卡/方言/主按钮/页脚 flex:none 不收缩。
+   高屏（390×844、1440×900）内容不超限 → 滚动条不出现，版面与原来一致。
+   注意：flex:none 只针对直接子元素；卡片内部可滚动的内容不算「裁字」（探针按可滚动区另判）。 */
+.daily-morning,
+.daily-evening {
+  max-height: 100%;
+  min-height: 0;
+}
+.daily-morning > *,
+.daily-evening > * {
+  flex: none;
+}
+.daily-morning > .daily-ai-card,
+.daily-evening > .daily-ai-card {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .daily-morning {
   /* 晨报同时有行情、默认三件与可选语气入口；短屏用较紧的行间，仍保留 44px 可点区。 */
@@ -787,4 +812,36 @@
   font-size: var(--t-0);
   font-weight: 700;
   cursor: pointer;
+}
+
+/* 批 MB85′ 收口（2026-12-22）：矮屏（375×667 / 360×640）再省一点纵向间距，让最长晨报基本不用滚；
+   只收间距与内边距，不动字号（>=12px）也不动 44px 触控面。390×844 与 1440×900 不触发本段。 */
+@media (max-height: 700px) {
+  .daily-shell {
+    padding-block: calc(6px * var(--stage-inv, 1));
+  }
+  .daily-morning {
+    gap: calc(6px * var(--stage-inv, 1));
+  }
+  .daily-evening {
+    gap: calc(8px * var(--stage-inv, 1));
+  }
+  .daily-morning .daily-ai-card {
+    padding: calc(9px * var(--stage-inv, 1));
+  }
+  .daily-evening .daily-ai-card {
+    padding: calc(9px * var(--stage-inv, 1));
+    gap: calc(6px * var(--stage-inv, 1));
+  }
+  .daily-local-market {
+    margin-bottom: calc(6px * var(--stage-inv, 1));
+    padding: calc(4px * var(--stage-inv, 1)) calc(8px * var(--stage-inv, 1));
+  }
+  .daily-defaults {
+    padding: calc(4px * var(--stage-inv, 1)) calc(8px * var(--stage-inv, 1));
+  }
+  .daily-best,
+  .daily-hook {
+    padding: calc(5px * var(--stage-inv, 1)) calc(8px * var(--stage-inv, 1));
+  }
 }
