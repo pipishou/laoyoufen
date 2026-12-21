@@ -1,7 +1,7 @@
 import { applyImported } from "../sim/save-io";
 import { SAVE_STORAGE_KEY, serialize } from "../sim/save";
 import type { GameState } from "../sim/state";
-import { pickCards, cardById } from "./cards";
+import { CARDS, cardAvailable, cardById, cardLockText, pickCards } from "./cards";
 import { runDay } from "./runDay";
 import { DEFAULT_AI_NAME, cardWhyTemplate, eveningTemplate, morningTemplate, type EveningTemplate } from "./template";
 import type { CardDef, CardId, DailyFacts, DailySave, RunDayResult } from "./types";
@@ -127,6 +127,8 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let raf = 0;
   let fireDead = false;
   let runNotice = "";
+  /** 牌库一览幕：只是选牌幕外加的一层，不改进度（不写 DailyAct） */
+  let deckOpen = false;
 
   function persistDaily(): void {
     try {
@@ -206,7 +208,10 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       notices: [],
     };
     return `<section class="daily-panel daily-cards" data-flow-act="cards">
-      <header class="daily-head"><p class="daily-kicker">选一张今天的牌</p><h1>老板，今天怎么卖？</h1></header>
+      <header class="daily-head">
+        <p class="daily-kicker daily-kicker-row"><span>选一张今天的牌</span><span class="daily-deck-open" role="link" tabindex="0" data-flow-cta="deck" data-act="flow-deck">牌库 ${CARDS.length} 张 ›</span></p>
+        <h1>老板，今天怎么卖？</h1>
+      </header>
       <div class="daily-deck">
         ${cards
           .map(
@@ -219,6 +224,31 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
           .join("")}
       </div>
       <button type="button" class="daily-link" data-flow-cta="back-morning" data-act="flow-back">回晨报</button>
+    </section>`;
+  }
+
+  /** 牌库一览：今天能打几张、每张赌什么；今天打不了的写清为什么 */
+  function deckHtml(): string {
+    const playable = CARDS.filter((c) => cardAvailable(state, c.id)).length;
+    const rows = CARDS.map((card) => {
+      const ok = cardAvailable(state, card.id);
+      const lock = ok ? "" : cardLockText(state, card.id);
+      const tag = card.kind === "steady" ? "稳" : "赌";
+      return `<article class="daily-deck-row${ok ? "" : " is-locked"}" data-deck-card="${esc(card.id)}" data-deck-avail="${ok ? "1" : "0"}" data-deck-kind="${esc(card.kind)}"${ok ? "" : ` data-card-locked="1" aria-disabled="true"`}>
+        <div class="daily-deck-rowtop">
+          <b class="daily-deck-name" data-deck-name>${esc(card.name)}</b>
+          <span class="daily-deck-state" data-deck-state>${ok ? "今天能打" : "今天打不了"}</span>
+        </div>
+        <p class="daily-deck-do" data-deck-do>${esc(card.do)}</p>
+        <p class="daily-deck-stake" data-deck-stake><span class="daily-deck-tag">${tag}</span>${esc(card.stake)}</p>
+        ${ok ? "" : `<p class="daily-deck-lock" data-deck-lock>为什么打不了：${esc(lock)}</p>`}
+      </article>`;
+    }).join("");
+    return `<section class="daily-panel daily-deck-page" data-flow-act="deck">
+      <header class="daily-head"><p class="daily-kicker">牌库 · 共 ${CARDS.length} 张（今天能打 ${playable} 张）</p><h1>十二张牌都在这儿</h1></header>
+      <p class="daily-deck-lead">每张牌都写清做什么、赌什么。灰着的今天打不了，下面写着为什么。</p>
+      <div class="daily-deck-list">${rows}</div>
+      <span role="link" tabindex="0" class="daily-link daily-deck-back" data-flow-cta="deck-back" data-act="flow-deck-back">回选牌</span>
     </section>`;
   }
 
@@ -266,10 +296,11 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   }
 
   function render(): void {
-    shell.dataset.act = save.act;
+    if (save.act !== "cards") deckOpen = false;
+    shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
     if (save.act === "morning") shell.innerHTML = morningHtml();
-    else if (save.act === "cards") shell.innerHTML = cardsHtml();
+    else if (save.act === "cards") shell.innerHTML = deckOpen ? deckHtml() : cardsHtml();
     else if (save.act === "running") shell.innerHTML = runningHtml();
     else if (save.act === "evening" && save.report) shell.innerHTML = eveningHtml(save.report);
     else shell.innerHTML = morningHtml();
@@ -382,7 +413,14 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       persistDaily();
       render();
     } else if (act === "flow-pick-card") {
+      deckOpen = false;
       pickCard(target.dataset.cardId ?? "");
+    } else if (act === "flow-deck" && save.act === "cards") {
+      deckOpen = true;
+      render();
+    } else if (act === "flow-deck-back" && save.act === "cards") {
+      deckOpen = false;
+      render();
     } else if (act === "flow-fire") {
       addFire();
     } else if (act === "flow-next-day" && save.act === "evening") {
@@ -390,6 +428,14 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       persistDaily();
       render();
     }
+  });
+  // 牌库入口是 role="link" 的 span（不占选牌幕那两个按钮的位置），回车/空格也能开
+  shell.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    const target = ev.target instanceof Element ? ev.target.closest<HTMLElement>("[data-act]") : null;
+    if (!target || !shell.contains(target) || target.tagName === "BUTTON") return;
+    ev.preventDefault();
+    target.click();
   });
 
   // 离线续跑：running 且牌还在就直接用同一个 runDay 收口，不播假进度。

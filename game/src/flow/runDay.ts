@@ -3,8 +3,11 @@ import { resolveEvent } from "../sim/events";
 import { frenzyManualCheck, frenzyManualStart, shiftCheck, shiftStart } from "../sim/frenzy";
 import { marketById } from "../sim/market";
 import { dishNameOfItem, scoreOf } from "../sim/dish";
+import { buyInvest } from "../sim/invest";
+import { selectDish, syncEditing } from "../sim/menu";
+import { openSignature } from "../sim/signature";
 import { ackDayReport, openShop, settleMonthOnce, tickMinute, type GameState } from "../sim/state";
-import { applyCard, cardAvailable, cardById } from "./cards";
+import { cardAvailable, cardById, type PlanAction } from "./cards";
 import { cnNumber } from "./template";
 import type { Beat, CardId, DailyFacts, RunDayResult } from "./types";
 
@@ -12,6 +15,40 @@ export class CardUnavailableError extends Error {
   constructor(id: CardId) {
     super(`今天的牌不能打：${id}`);
     this.name = "CardUnavailableError";
+  }
+}
+
+/**
+ * 把牌吐出来的动作逐个落到 sim 既有导出上。
+ * 不改任何数值规则：invest / 滑杆 / 浇头 / 价格 / shift / 招牌 / 热卖 全是 sim 现成的口。
+ * 有一动没落成（sim 拒了）就整张牌按「不能打」报，不吞掉半张牌。
+ */
+function applyActions(state: GameState, actions: PlanAction[], planId: CardId): void {
+  for (const action of actions) {
+    if (action.kind === "invest") {
+      const r = buyInvest(state, action.investId);
+      if (!r.ok) throw new CardUnavailableError(planId);
+    } else if (action.kind === "soup") {
+      state.recipe.soup[action.index] = action.value;
+      syncEditing(state);
+    } else if (action.kind === "topping") {
+      if (!state.recipe.toppings.includes(action.toppingId)) state.recipe.toppings.push(action.toppingId);
+      syncEditing(state);
+    } else if (action.kind === "price") {
+      const r = selectDish(state, action.menuIndex);
+      if (!r.ok) throw new CardUnavailableError(planId);
+      state.price = action.price;
+      syncEditing(state);
+    } else if (action.kind === "shift") {
+      const r = shiftStart(state, action.shift);
+      if (!r.started) throw new CardUnavailableError(planId);
+    } else if (action.kind === "signature") {
+      const r = openSignature(state, action.signatureId);
+      if (!r.ok) throw new CardUnavailableError(planId);
+    } else if (action.kind === "frenzy") {
+      const r = frenzyManualStart(state);
+      if (!r.started) throw new CardUnavailableError(planId);
+    }
   }
 }
 
@@ -83,7 +120,9 @@ export function runDay(
   const before = structuredClone(state);
   const beforeKeys = new Set(Object.keys(before.regulars));
   let work = structuredClone(state);
-  applyCard(work, planId);
+  const actions = plan.effects(work);
+  if (!actions) throw new CardUnavailableError(planId);
+  applyActions(work, actions, planId);
   if (work.phase === "prep") {
     if (!openShop(work)) throw new Error("今天没能开门");
   }

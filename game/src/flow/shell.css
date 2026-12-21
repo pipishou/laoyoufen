@@ -401,3 +401,107 @@
     transition: none;
   }
 }
+
+/* ── 批 MB83′：牌库一览（选牌幕 header 里的小入口 + 12 张牌全表）── */
+.daily-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8px * var(--stage-inv, 1));
+  flex-wrap: wrap;
+}
+.daily-deck-open {
+  flex: none;
+  padding: calc(4px * var(--stage-inv, 1)) calc(9px * var(--stage-inv, 1));
+  border: calc(2px * var(--stage-inv, 1)) dashed var(--ink2, #4a3324);
+  border-radius: calc(6px * var(--stage-inv, 1));
+  background: var(--paper2, #fff8e6);
+  color: var(--ink2, #4a3324);
+  font-size: var(--t-0);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.daily-deck-page .daily-deck-lead {
+  margin: 0;
+  font-size: var(--t-0);
+  line-height: 1.5;
+  color: var(--ink2, #4a3324);
+}
+.daily-deck-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--stage-inv, 1));
+}
+.daily-deck-row {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3px * var(--stage-inv, 1));
+  padding: calc(9px * var(--stage-inv, 1)) calc(11px * var(--stage-inv, 1));
+  border: calc(2px * var(--stage-inv, 1)) solid var(--ink, #3b2b1d);
+  border-radius: calc(8px * var(--stage-inv, 1));
+  background: var(--paper2, #fff8e6);
+  box-shadow: 0 calc(3px * var(--stage-inv, 1)) 0 rgba(138, 90, 59, 0.4);
+}
+.daily-deck-row.is-locked {
+  border-style: dashed;
+  border-color: var(--sand, #c3ad84);
+  background: var(--paper, #fdf6e3);
+  box-shadow: none;
+}
+.daily-deck-rowtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: calc(8px * var(--stage-inv, 1));
+}
+.daily-deck-name {
+  font-size: var(--t-1);
+  font-weight: 900;
+}
+.daily-deck-state {
+  flex: none;
+  padding: calc(2px * var(--stage-inv, 1)) calc(6px * var(--stage-inv, 1));
+  border-radius: calc(4px * var(--stage-inv, 1));
+  background: var(--green, #5fa34f);
+  color: var(--paper2, #fff8e6);
+  font-size: var(--t-0);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.is-locked .daily-deck-state {
+  background: var(--ink2, #4a3324);
+}
+.daily-deck-do,
+.daily-deck-stake,
+.daily-deck-lock {
+  margin: 0;
+  font-size: var(--t-0);
+  line-height: 1.45;
+}
+.daily-deck-stake {
+  display: flex;
+  align-items: baseline;
+  gap: calc(6px * var(--stage-inv, 1));
+  font-weight: 700;
+}
+.daily-deck-tag {
+  flex: none;
+  padding: calc(1px * var(--stage-inv, 1)) calc(6px * var(--stage-inv, 1));
+  border-radius: calc(4px * var(--stage-inv, 1));
+  background: var(--red, #d05b4f);
+  color: var(--paper2, #fff8e6);
+  font-size: var(--t-0);
+  font-weight: 900;
+}
+.is-locked .daily-deck-tag {
+  background: var(--ink2, #4a3324);
+}
+.daily-deck-lock {
+  color: var(--red, #d05b4f);
+  font-weight: 700;
+}
+.daily-deck-back {
+  align-self: center;
+}
