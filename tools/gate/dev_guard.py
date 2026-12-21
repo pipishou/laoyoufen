@@ -11,11 +11,28 @@
 本模块把后者提公共，前者接上。
 """
 import urllib.request
+from urllib.parse import urlsplit, urlunsplit
 
 # 默认探的面板模块与标识符：ledger.ts 由 Vite dev 现编译、`monthSplitHtml` 在文件 5 KB 之后
 DEFAULT_PATH = "/src/ui/panels/ledger.ts"
 DEFAULT_NEEDLE = "monthSplitHtml"
 DEFAULT_LIMIT = 30000
+
+
+def source_urls(url, path=DEFAULT_PATH):
+    """`--url` 可能带 query（如 `/?mode=classic`，批 MB85′ 默认翻到 daily 后旧探针都这么传）。
+
+    拼 `/src/...` 时 query / fragment 必须与 path 分开：
+      - 以前 `url.rstrip("/") + path` → `http://host/?mode=classic/src/ui/...`（路径拼坏，判定永远 False）；
+      - 现在 path 接在 base path 后，query 原样保留（`/?mode=classic` 仍请求 `/?mode=classic` 页面、源码连带 query），fragment 不上送。
+    `localhost` 额外给一个 `[::1]` 候选（Vite 只听 IPv6 时 `127.0.0.1` 连不上）。
+    """
+    p = urlsplit(url)
+    full_path = p.path.rstrip("/") + path
+    netlocs = [p.netloc]
+    if (p.hostname or "") == "localhost":
+        netlocs.append("[::1]" + (":" + str(p.port) if p.port else ""))
+    return [urlunsplit((p.scheme, n, full_path, p.query, "")) for n in netlocs]
 
 
 def serves_source(url, needle=DEFAULT_NEEDLE, path=DEFAULT_PATH, limit=DEFAULT_LIMIT):
@@ -24,14 +41,11 @@ def serves_source(url, needle=DEFAULT_NEEDLE, path=DEFAULT_PATH, limit=DEFAULT_L
     Vite 只监听 IPv6（`::1`），urllib 把 `localhost` 解析成 `127.0.0.1` 会直接连不上 ⇒
     两个写法都试（2026-12-14 踩到：dev 明明是 dev，却被判成 preview）。
     读 30 000 字节而不是 4 000：ledger.ts 约 49 KB，资产串在 5 KB 之后。
+    URL 带 query（`/?mode=classic`）时由 `source_urls` 把 query 与 path 分开，不再拼坏。
     """
-    base = url.rstrip("/")
-    cands = [base]
-    if "//localhost" in base:
-        cands.append(base.replace("//localhost", "//[::1]"))
-    for b in cands:
+    for cand in source_urls(url, path):
         try:
-            with urllib.request.urlopen(b + path, timeout=5) as r:
+            with urllib.request.urlopen(cand, timeout=5) as r:
                 body = r.read(limit).decode("utf-8", "replace")
             if needle in body:
                 return True
