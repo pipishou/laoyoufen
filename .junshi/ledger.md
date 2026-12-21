@@ -3069,3 +3069,10 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 聚鲸测试：`runs/mb77|mb78|mb79|mb80` 四份（13+12+12+13 = **50 IT 全 pass**），`test_gate.py` 四份 PASS。
 - 缺口：本批 P1344–P1363（P1356 framediff 重存关、P1361 合流联验关）+ 主窗 P1364（mb75.test 断言 4253 与默认 4251 不一致）· P1365（横屏 prefsbtn 旧债，mobile 115/117）· P1366（mb_p1 m_discriminates 旧自证过期）；号段更正：MB78 原记 P1354 → P1364（与 MB79 预分配撞号）· P1367（已修）mb80_probe 时序脆性：j_finished served==20 写死改 ≥20；CTA 一次 tap 偶发未开页改未开重拍一次，修后最终构建 16/16。
 - 部署：clean build `b9caec7aac` → md5 `0491b6d4036780503983b20dae803155` · `245` 块 · tar `0.70 MB` · site_gate 29/29 · 线上 16 文件全 SAME。
+
+### 行 267 · 2026-12-21 · 老板拍板方案 A：AI 轻量化五批全做（MB81′–MB85′）
+- 老板 m20885 原话：「使用聚鲸 AI 工作流（ /jujing-agent-workflow /jujing-design /jujing-junshi /jujing-product /jujing-test ）干活。那就按照最新方案A 五批全做执行，做好测试和验收」。
+- 方案 = `docs/设计/AI轻量化-2026-12-21/02-成稿.html`（design_gate PASS）+ `docs/产品/AI轻量化-2026-12-21/`（product_gate PASS）：主线换成「晨报 → 三张牌选一张 → 阿莫自动开档 → 收晚报」，必做 3 下、含可选 ≤5 下；旧手作面板保留在「自己看店」/`?mode=classic`；sim 不改；四种子逐位不变。
+- 五批（三窗轮转，逐批合并收口）：MB81′ 日循环壳（W1/fork51，`batch/mb81-daily-shell`）→ MB82′ 阿莫上线（W2/fork52，`batch/mb82-amo`）→ MB83′ 决策牌库 12 张（W3/fork53，`batch/mb83-cards`）→ MB84′ 爽点节拍 + 本土化（W1/fork51，`batch/mb84-beats`）→ MB85′ 制作简化 + 收口（W2/fork52，`batch/mb85-simplify`）。
+- T1 计划落盘 `runs/mb81..mb85/01-计划.md`；任务书 `.junshi/handoff/fork51-mb81.md`、`fork52-mb82.md`、`fork53-mb83.md`、`fork51-mb84.md`、`fork52-mb85.md`。新缺口号自 P1368 起（MB81 P1368–72 / MB82 P1373–77 / MB83 P1378–82 / MB84 P1383–87 / MB85 P1388–92）。
+- 主窗口径（写进任务书）：MB81′–MB84′ 无参数默认仍走旧主线（旧探针/framediff 不受影响），新壳走 `?mode=daily`；MB85′ 才翻默认并留 `?mode=classic` 回滚，旧探针补 `?mode=classic` 由主窗收口统一做。
