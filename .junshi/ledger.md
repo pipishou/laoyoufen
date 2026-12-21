@@ -3080,7 +3080,8 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 ### 行 268 · 2026-12-22 · MB81′–MB85′ 收口：AI 轻量化五批（日循环壳 / 阿莫 / 决策牌库 / 爽点节拍 / 制作简化 + 默认翻转）
 - 老板 m20885 拍板 AI 轻量化五批全做（设计 `docs/设计/AI轻量化-2026-12-21/02-成稿.html` · 产品 `docs/产品/AI轻量化-2026-12-21/product.json`，两门 PASS）；五批合流：MB81′ `674c46fc` → MB83′ `08729be4` → MB82′ `0e487a1e` → MB85′ `afd618f2` → MB84′ `7423ae57` → MB85′ 收口修正 `3ff4146b`（最终 main）。
 - 五批新探针在最终构建上：mb81 13/13 · mb82 8/8 · ai_text 12/12 · ops 2/2 · mb83 12/12 · mb84 10/10 · mb85 17/17；旧探针扫批 34 支 29 rc=0（红 5 支全为已记账旧债/设施债：mb71 P1393 · mb46/mb23b P1343 · mb34b P1394 · mobile P1365）。
-- 门：tsc 0 · vitest 252 文件 / 2561 例全过 · framediff 30/30 · 眼门 5 视口真红 0 · ai_gate 4 ok · 长跑 9/9 · 四种子 69889/81324/85613/83044 逐位不变 · 小门全 rc0 · build `{{BUILD}}`。
+- 门：tsc 0 · vitest 252 文件 / 2561 例全过 · framediff 30/30 · 眼门 5 视口真红 0 · ai_gate 4 ok · 长跑 9/9 · 四种子 69889/81324/85613/83044 逐位不变 · 小门全 rc0 · build `686c08e118`。
 - 聚鲸测试：runs/mb81|82|83|84|85 五份 run.json 共 68 IT 全 pass，test_gate ×5 PASS。
 - 缺口：本批新开 P1368–P1392（真机未验 · 真实上游未跑 · 老手艺深层未排 · 三臂数据未采等）；主窗新记 P1393（mb71 元自证行陈旧依赖）· P1394（mb34b 旧设施债）。
-- 部署：md5 `{{MD5}}` · {{TAR}} · {{BLOCKS}} 块 · site_gate {{SITE}} · 线上 16 文件全 SAME；批文档 5 份已追加收口读数，ACCEPTANCE 当期行已换。
+- 部署：md5 `a71f438fc6063493f9267a4bfbd2b342` · 0.73 MB · 255 块 · site_gate 29/29 true · 线上 16 文件全 SAME；批文档 5 份已追加收口读数，ACCEPTANCE 当期行已换。
+- 主窗新记 P1395：部署打包漏 `server/daily_text.py`（MB82′ 起 app.py 依赖）→ 首轮部署后 /laoyou-api/health 502；修 deploy-cli.ps1 / remote-install.sh（commit 2626222e）后重部署 rc=0（md5 a71f438f… · 255 块 · service active · health 200）。
