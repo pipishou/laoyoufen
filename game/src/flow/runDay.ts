@@ -83,24 +83,126 @@ function buildMemory(state: GameState): string[] {
   });
 }
 
-function buildBeats(report: DailyFacts): Beat[] {
-  const beats: Beat[] = [];
-  const n = Math.min(5, Math.max(0, report.served));
-  for (let i = 0; i < n; i += 1) {
-    beats.push({
-      atMin: 8 + i * 19,
-      kind: "serve",
-      text: `一碗${report.topDish}端出去了`,
-    });
+/** 一分钟真实采样：由 tickMinute 后的 state 读数，绝不由最终事实倒推时间。 */
+export interface BeatSample {
+  atMin: number;
+  served: number;
+  revenue: number;
+  lost: number;
+  satCount: number;
+  lastSat: number;
+  newRegulars: number;
+  frenzyCount: number;
+}
+
+/** 只把最后一刻前能看满一阵子的节拍交给 running；太靠后的只留在日账，不放飘字。 */
+const LIVE_BEAT_MAX = 102;
+const SERVE_STEPS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200];
+const REVENUE_STEPS = [10, 50, 100, 200, 300, 400, 500, 700, 1000, 1500, 2000, 3000];
+const PRAISE_STEPS = [1, 5, 15, 30, 50, 100];
+const REGULAR_STEPS = [1, 5, 10, 20, 30, 50];
+const KIND_PRIORITY: Record<Beat["kind"], number> = {
+  fire: 11,
+  frenzy: 10,
+  combo: 9,
+  praise: 8,
+  milestone: 7,
+  event: 7,
+  revenue: 6,
+  regular: 5,
+  serve: 4,
+  bills: 3,
+};
+
+/**
+ * 按逐分钟真实发生的事铺爽点：只读采样、不改 state、顺序稳定。
+ * 外层再用四个真实采样时刻补骨架，保证差点少的日子也有≥3个、空档不超60营业分钟。
+ */
+export function buildBeats(
+  report: DailyFacts,
+  samples: BeatSample[] = [],
+  eventMarks: Array<{ atMin: number; title: string }> = [],
+  fireLabels: string[] = [],
+): Beat[] {
+  const all: Beat[] = [
+    { atMin: 1, kind: "serve", text: `${report.topDish}下锅了，灶火正旺。` },
+  ];
+  fireLabels.forEach((label, i) => {
+    all.push({ atMin: 3 + i * 5, kind: "fire", text: label });
+  });
+  let prevServed = 0;
+  let prevRevenue = 0;
+  let prevLost = 0;
+  let prevSatCount = 0;
+  let prevRegulars = 0;
+  let prevFrenzy = 0;
+  let streak = 0;
+  for (const s of samples) {
+    if (s.atMin < 1 || s.atMin > LIVE_BEAT_MAX) continue;
+    const deltaServed = s.served - prevServed;
+    if (s.lost > prevLost) streak = 0;
+    if (deltaServed > 0) {
+      streak += 1;
+      if (prevServed === 0) {
+        all.push({ atMin: s.atMin, kind: "serve", text: `第一碗${report.topDish}端出去了。` });
+      }
+      for (const step of SERVE_STEPS) {
+        if (prevServed < step && s.served >= step) {
+          all.push({ atMin: s.atMin, kind: "milestone", text: `第${cnNumber(step)}碗端出去了。` });
+        }
+      }
+      if (streak === 3) all.push({ atMin: s.atMin, kind: "combo", text: "出餐三连，手都没停过！" });
+      if (streak === 5) all.push({ atMin: s.atMin, kind: "combo", text: "出餐五连，镬气追上来了！" });
+    } else if (deltaServed <= 0) streak = 0;
+    for (const step of REVENUE_STEPS) {
+      if (prevRevenue < step && s.revenue >= step) {
+        all.push({ atMin: s.atMin, kind: "revenue", text: `进账跨过${cnNumber(step)}元，锅气没白费。` });
+      }
+    }
+    if (s.lastSat >= 60) {
+      for (const step of PRAISE_STEPS) {
+        if (prevSatCount < step && s.satCount >= step) {
+          all.push({ atMin: s.atMin, kind: "praise", text: "客人夸今天的味道够劲。" });
+        }
+      }
+    }
+    for (const step of REGULAR_STEPS) {
+      if (prevRegulars < step && s.newRegulars >= step) {
+        all.push({ atMin: s.atMin, kind: "regular", text: "有新面孔记住这家店了。" });
+      }
+    }
+    if (s.frenzyCount > prevFrenzy) {
+      all.push({ atMin: s.atMin, kind: "frenzy", text: `热卖开锅了，${report.topDish}香到巷口！` });
+    }
+    prevServed = Math.max(prevServed, s.served);
+    prevRevenue = Math.max(prevRevenue, s.revenue);
+    prevLost = Math.max(prevLost, s.lost);
+    prevSatCount = Math.max(prevSatCount, s.satCount);
+    prevRegulars = Math.max(prevRegulars, s.newRegulars);
+    prevFrenzy = Math.max(prevFrenzy, s.frenzyCount);
   }
-  if (report.score >= 70) beats.push({ atMin: 42, kind: "praise", text: "客人夸今天的味道够劲" });
-  if (report.newRegulars > 0) beats.push({ atMin: 64, kind: "combo", text: "有张新面孔记住了这家店" });
-  if (report.served >= 10) beats.push({ atMin: 78, kind: "milestone", text: `今天已经卖出${cnNumber(report.served)}碗` });
-  for (const title of report.events.slice(0, 1)) {
-    beats.push({ atMin: 54, kind: "combo", text: `今天遇上一桩事：${title}` });
+  for (const mark of eventMarks) {
+    if (mark.atMin >= 1 && mark.atMin <= LIVE_BEAT_MAX) {
+      all.push({ atMin: mark.atMin, kind: "event", text: `遇上${mark.title}，阿莫按老规矩办妥了。` });
+    }
   }
-  beats.push({ atMin: 116, kind: "bills", text: `收市点账：进账${cnNumber(report.revenue)}元` });
-  return beats.sort((a, b) => a.atMin - b.atMin);
+  // 同分钟只留最想让人看见的一条；同优先级保持生成顺序。
+  const byMinute = new Map<number, { beat: Beat; weight: number }>();
+  for (const beat of all) {
+    const weight = KIND_PRIORITY[beat.kind] ?? 0;
+    const old = byMinute.get(beat.atMin);
+    if (!old || weight > old.weight) byMinute.set(beat.atMin, { beat, weight });
+  }
+  // 四个骨架时刻取自某分钟真实已卖碗数，空格由真实运行态兜底。
+  const skeletonMinutes = [1, 35, 70, 100];
+  for (const at of skeletonMinutes) {
+    if ([...byMinute.keys()].some((m) => Math.abs(m - at) <= 12)) continue;
+    const sample = samples.filter((s) => s.atMin <= at && s.atMin >= 1).slice(-1)[0];
+    const served = sample?.served ?? 0;
+    const text = served > 0 ? `已卖出${cnNumber(served)}碗，灶火正旺。` : "灶上汤滚着，守好这一锅老汤。";
+    byMinute.set(at, { beat: { atMin: at, kind: "serve", text }, weight: KIND_PRIORITY.serve });
+  }
+  return [...byMinute.values()].map((x) => x.beat).sort((a, b) => a.atMin - b.atMin || a.kind.localeCompare(b.kind));
 }
 
 /**
@@ -141,6 +243,10 @@ export function runDay(
 
   let minutes = 0;
   const eventTitles: string[] = [];
+  const eventMarks: Array<{ atMin: number; title: string }> = [];
+  const samples: BeatSample[] = [];
+  const knownRegulars = new Set(beforeKeys);
+  let newRegularCount = 0;
   while (!work.dayReport) {
     if (minutes >= maxMinutes) throw new Error(`runDay 超过 ${maxMinutes} 分钟上限`);
     const pending = work.events.pending;
@@ -149,6 +255,7 @@ export function runDay(
       const result = resolveEvent(work, 0);
       if (result === null) throw new Error(`事件无法自动处理：${pending.id}`);
       eventTitles.push(title);
+      eventMarks.push({ atMin: Math.max(1, minutes), title });
       continue;
     }
     if (!tickMinute(work)) {
@@ -157,6 +264,23 @@ export function runDay(
       throw new Error(`时间没有向前走：phase=${work.phase}`);
     }
     minutes += 1;
+    if (work.dayReport) break;
+    for (const key of Object.keys(work.regulars)) {
+      if (!knownRegulars.has(key)) {
+        knownRegulars.add(key);
+        newRegularCount += 1;
+      }
+    }
+    samples.push({
+      atMin: minutes,
+      served: work.flow.servedToday,
+      revenue: work.flow.revenueToday,
+      lost: work.flow.lostToday,
+      satCount: work.flow.satCountToday,
+      lastSat: work.flow.lastSatisfaction,
+      newRegulars: newRegularCount,
+      frenzyCount: work.frenzy.count,
+    });
   }
 
   const report = work.dayReport;
@@ -193,7 +317,7 @@ export function runDay(
   facts.memory = buildMemory(work);
   facts.phase = work.phase;
   facts.cash = work.cash;
-  return { state: work, beats: buildBeats(facts), report: facts, firesApplied, fireLabels };
+  return { state: work, beats: buildBeats(facts, samples, eventMarks, fireLabels), report: facts, firesApplied, fireLabels };
 }
 
 export interface FireResult {

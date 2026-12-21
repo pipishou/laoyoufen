@@ -6,9 +6,12 @@ import {
   cardWhyTemplate,
   eveningTemplate,
   morningTemplate,
+  type DailyDialect,
+  type TemplateVoice,
   type EveningTemplate,
   type MorningTemplate,
 } from "./template";
+import type { MarketCopy } from "./market";
 import type { DailyFacts } from "./types";
 
 export { DEFAULT_AI_NAME, aiNameOf, setAiName };
@@ -28,6 +31,9 @@ export interface NarrativeCtx {
   cardIds: string[];
   memory: string[];
   name?: string;
+  /** 可选暖层：方言 + 当地街面；不传时与旧口播完全同路。 */
+  dialect?: DailyDialect;
+  market?: MarketCopy;
 }
 
 export interface NarrativeOutcome<T> {
@@ -215,8 +221,13 @@ export function validateDailyText(
   return { ok: reasons.length === 0, reasons, clean };
 }
 
-export function localMorningText(facts: DailyFacts, name: string, cardIds: string[]): MorningText {
-  const base = morningTemplate(facts, name);
+export function localMorningText(
+  facts: DailyFacts,
+  name: string,
+  cardIds: string[],
+  voice?: TemplateVoice,
+): MorningText {
+  const base = morningTemplate(facts, name, voice);
   const cardWhy: Record<string, string> = {};
   for (const id of cardIds) {
     const card = cardById(id);
@@ -225,8 +236,8 @@ export function localMorningText(facts: DailyFacts, name: string, cardIds: strin
   return { greet: base.greet, brief: [...base.brief], cardWhy };
 }
 
-export function localEveningText(facts: DailyFacts, name: string): EveningText {
-  const t = eveningTemplate(facts, name);
+export function localEveningText(facts: DailyFacts, name: string, voice?: TemplateVoice): EveningText {
+  const t = eveningTemplate(facts, name, voice);
   return { headline: t.headline, body: t.body, best: t.best, hook: t.hook, hotlist: [...t.hotlist] };
 }
 
@@ -244,9 +255,10 @@ export function localMorningOutcome(
   name: string,
   cardIds: string[],
   reasons: string[] = [],
+  voice?: TemplateVoice,
 ): NarrativeOutcome<MorningText> {
   return {
-    text: localMorningText(facts, name, cardIds),
+    text: localMorningText(facts, name, cardIds, voice),
     local: true,
     reasons: [...reasons],
     cached: false,
@@ -255,9 +267,14 @@ export function localMorningOutcome(
   };
 }
 
-export function localEveningOutcome(facts: DailyFacts, name: string, reasons: string[] = []): NarrativeOutcome<EveningText> {
+export function localEveningOutcome(
+  facts: DailyFacts,
+  name: string,
+  reasons: string[] = [],
+  voice?: TemplateVoice,
+): NarrativeOutcome<EveningText> {
   return {
-    text: localEveningText(facts, name),
+    text: localEveningText(facts, name, voice),
     local: true,
     reasons: [...reasons],
     cached: false,
@@ -336,7 +353,8 @@ export function fnv1a(s: string): string {
 
 export function narrativeCacheKey(ctx: NarrativeCtx): string {
   const name = ctx.name && ctx.name.trim() ? ctx.name.trim() : DEFAULT_AI_NAME;
-  const blob = JSON.stringify([ctx.facts, ctx.cardIds, name]);
+  const voice = ctx.dialect || ctx.market ? [ctx.dialect ?? "mandarin", ctx.market?.id ?? "", ctx.market?.name ?? "", ctx.market?.line ?? ""] : [];
+  const blob = JSON.stringify(voice.length > 0 ? [ctx.facts, ctx.cardIds, name, ...voice] : [ctx.facts, ctx.cardIds, name]);
   return `${ctx.day}:${ctx.kind}:${fnv1a(blob)}`;
 }
 
@@ -462,14 +480,18 @@ export function createNarrativeStore(opts: NarrativeStoreOptions = {}): Narrativ
     const name = ctx.name && ctx.name.trim() ? ctx.name.trim() : DEFAULT_AI_NAME;
     const facts: DailyFacts = { ...ctx.facts, day: ctx.day };
     const cardIds = kind === "morning" ? ctx.cardIds : [];
+    const voice: TemplateVoice | undefined =
+      ctx.dialect || ctx.market
+        ? { ...(ctx.dialect ? { dialect: ctx.dialect } : {}), ...(ctx.market ? { market: ctx.market } : {}) }
+        : undefined;
 
     const cached = cachePeek(ctx);
     if (cached) return cached as NarrativeOutcome<T>;
 
     const local =
       kind === "morning"
-        ? localMorningOutcome(facts, name, cardIds)
-        : localEveningOutcome(facts, name);
+        ? localMorningOutcome(facts, name, cardIds, [], voice)
+        : localEveningOutcome(facts, name, [], voice);
 
     if (!endpoint || !fetchImpl) {
       return { ...local, reasons: ["offline"] } as NarrativeOutcome<T>;
@@ -486,6 +508,7 @@ export function createNarrativeStore(opts: NarrativeStoreOptions = {}): Narrativ
       memory: Array.isArray(ctx.memory) ? ctx.memory : [],
       cardIds,
       seed: ctx.day * 7919 + (kind === "morning" ? 1 : 2),
+      ...(voice ? { dialect: voice.dialect ?? "mandarin", market: voice.market ?? null } : {}),
     };
 
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -525,8 +548,8 @@ export function createNarrativeStore(opts: NarrativeStoreOptions = {}): Narrativ
 
     const merged =
       kind === "morning"
-        ? mergeMorning(localMorningText(facts, name, cardIds), ver.clean as MorningClean | null)
-        : mergeEvening(localEveningText(facts, name), ver.clean as EveningClean | null);
+        ? mergeMorning(localMorningText(facts, name, cardIds, voice), ver.clean as MorningClean | null)
+        : mergeEvening(localEveningText(facts, name, voice), ver.clean as EveningClean | null);
 
     const localFlag = reasons.length > 0 || !ver.ok || body.local === true;
     const source: NarrativeOutcome<T>["source"] = ver.ok && body.local !== true ? "remote" : "guard";

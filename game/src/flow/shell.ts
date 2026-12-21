@@ -3,7 +3,9 @@ import { SAVE_STORAGE_KEY, serialize } from "../sim/save";
 import type { GameState } from "../sim/state";
 import { CARDS, cardAvailable, cardById, cardLockText, pickCards } from "./cards";
 import { runDay } from "./runDay";
-import { aiNameOf, setAiName } from "./template";
+import { BeatClock } from "./beats";
+import { marketFromFacts, marketToday } from "./market";
+import { aiNameOf, dialectOf, setAiName, setDialect, type DailyDialect, type TemplateVoice } from "./template";
 import {
   createNarrativeStore,
   localEveningOutcome,
@@ -15,11 +17,16 @@ import {
   type NarrativeOutcome,
 } from "./narrative";
 import type { CardDef, CardId, DailyFacts, DailySave, RunDayResult } from "./types";
+import type { Beat } from "./types";
 
 export const DAILY_SAVE_KEY = "laoyou.daily.v1";
 export const RUN_MS = 9000;
 const MIN_RUN_MS = 800;
 const BEAT_MINUTES = 120;
+/** 飘字至少看满 1.2 秒；两条之间留 1.4 秒，末尾太晚的节拍只进日账不抢收市。 */
+export const POP_VISIBLE_MS = 1600;
+export const POP_MIN_VISIBLE_MS = 1200;
+const POP_GAP_MS = 1400;
 
 function blankSave(day: number): DailySave {
   return {
@@ -132,6 +139,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     save = blankSave(state.day);
   }
   let aiName = save.aiName ?? aiNameOf(storage);
+  let dialect: DailyDialect = dialectOf(storage);
   const store = createNarrativeStore({ storage });
   let aiOffline = false;
   let openingRename = false;
@@ -145,6 +153,11 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let raf = 0;
   let fireDead = false;
   let runNotice = "";
+  const beatClock = new BeatClock(RUN_MS);
+  const popTimers: number[] = [];
+  let lastPopAtMs = -Infinity;
+  let popBacklog: Beat[] = [];
+  let popNextKind = 0;
   /** 牌库一览幕：只是选牌幕外加的一层，不改进度（不写 DailyAct） */
   let deckOpen = false;
 
@@ -192,15 +205,27 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     };
   }
 
+  function voiceOf(ctx: NarrativeCtx): TemplateVoice | undefined {
+    return ctx.dialect || ctx.market
+      ? { ...(ctx.dialect ? { dialect: ctx.dialect } : {}), ...(ctx.market ? { market: ctx.market } : {}) }
+      : undefined;
+  }
+
   function morningCtx(): NarrativeCtx {
     const facts = factsNow();
     const cardIds = pickCards(state).map((c) => c.id);
-    return { kind: "morning", day: save.day, facts, cardIds, memory: facts.memory ?? [], name: aiName };
+    const market = marketToday(state);
+    const voice =
+      dialect === "dialect" || market.id !== "ordinary" ? { dialect, market } : {};
+    return { kind: "morning", day: save.day, facts, cardIds, memory: facts.memory ?? [], name: aiName, ...voice };
   }
 
   function eveningCtx(report: DailyFacts): NarrativeCtx {
     const facts: DailyFacts = { ...report, day: save.day };
-    return { kind: "evening", day: save.day, facts, cardIds: [], memory: facts.memory ?? [], name: aiName };
+    const market = marketFromFacts(facts);
+    const voice =
+      dialect === "dialect" || market.id !== "ordinary" ? { dialect, market } : {};
+    return { kind: "evening", day: save.day, facts, cardIds: [], memory: facts.memory ?? [], name: aiName, ...voice };
   }
 
   function resolveMorning(ctx: NarrativeCtx): NarrativeOutcome<MorningText> {
@@ -213,7 +238,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       if (o.local) aiOffline = true;
       return o;
     }
-    return localMorningOutcome(ctx.facts, ctx.name ?? aiName, ctx.cardIds, []);
+    return localMorningOutcome(ctx.facts, ctx.name ?? aiName, ctx.cardIds, [], voiceOf(ctx));
   }
 
   function resolveEvening(ctx: NarrativeCtx): NarrativeOutcome<EveningText> {
@@ -226,7 +251,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       if (o.local) aiOffline = true;
       return o;
     }
-    return localEveningOutcome(ctx.facts, ctx.name ?? aiName, []);
+    return localEveningOutcome(ctx.facts, ctx.name ?? aiName, [], voiceOf(ctx));
   }
 
   function ensureMorning(ctx: NarrativeCtx): void {
@@ -239,15 +264,15 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     void store
       .morning(ctx)
       .then((out) => {
-        if (save.day !== day || aiName !== name) return;
+        if (save.day !== day || aiName !== name || (dialect === "dialect") !== (ctx.dialect === "dialect")) return;
         morningRes = { key, outcome: out };
         if (out.local) aiOffline = true;
         if (save.act === "morning" || save.act === "cards") patchMorning(out);
         applyRootAiAttrs();
       })
       .catch(() => {
-        if (save.day !== day || aiName !== name) return;
-        const local = localMorningOutcome(ctx.facts, name, ctx.cardIds, ["offline"]);
+        if (save.day !== day || aiName !== name || (dialect === "dialect") !== (ctx.dialect === "dialect")) return;
+        const local = localMorningOutcome(ctx.facts, name, ctx.cardIds, ["offline"], voiceOf(ctx));
         morningRes = { key, outcome: local };
         aiOffline = true;
         if (save.act === "morning" || save.act === "cards") patchMorning(local);
@@ -265,15 +290,15 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     void store
       .evening(ctx)
       .then((out) => {
-        if (save.day !== day || aiName !== name) return;
+        if (save.day !== day || aiName !== name || (dialect === "dialect") !== (ctx.dialect === "dialect")) return;
         eveningRes = { key, outcome: out };
         if (out.local) aiOffline = true;
         if (save.act === "evening") patchEvening(out);
         applyRootAiAttrs();
       })
       .catch(() => {
-        if (save.day !== day || aiName !== name) return;
-        const local = localEveningOutcome(ctx.facts, name, ["offline"]);
+        if (save.day !== day || aiName !== name || (dialect === "dialect") !== (ctx.dialect === "dialect")) return;
+        const local = localEveningOutcome(ctx.facts, name, ["offline"], voiceOf(ctx));
         eveningRes = { key, outcome: local };
         aiOffline = true;
         if (save.act === "evening") patchEvening(local);
@@ -369,6 +394,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   function morningHtml(outcome: NarrativeOutcome<MorningText>): string {
     const m = outcome.text;
     const briefAnyLocal = m.brief.some((_, i) => fieldLocal(outcome, `brief.${i}`));
+    const market = marketToday(state);
     return `<section class="daily-panel daily-morning" data-flow-act="morning">
       <p class="daily-kicker">日循环 · 第 ${save.day} 天</p>
       <div class="daily-ai-card">
@@ -380,10 +406,14 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
               : `<button type="button" class="daily-rename" data-flow-rename>店长：${esc(aiName)} ✎</button>`
           }
         </div>
+        <div class="daily-local-market" data-local-market><b>南宁 · ${esc(market.name)}</b><span>${esc(market.line)}</span></div>
         <p class="daily-greet" data-ai-voice="morning-greet" data-ai-local="${slotLocalAttr(outcome, "greet")}"><span data-flow-greet>${esc(m.greet)}</span></p>
         <ul class="daily-brief" data-ai-voice="morning-brief" data-ai-local="${briefAnyLocal ? "1" : "0"}">
           ${m.brief.map((line, i) => `<li data-flow-brief data-ai-local="${slotLocalAttr(outcome, `brief.${i}`)}">${esc(line)}</li>`).join("")}
         </ul>
+      </div>
+      <div class="daily-morning-tools">
+        <span class="daily-dialect" role="switch" tabindex="0" data-flow-dialect data-act="flow-dialect" data-dialect="${dialect}" aria-checked="${dialect === "dialect"}" aria-label="切换阿莫方言，当前${dialect === "dialect" ? "南宁话" : "普通话"}">方言：${dialect === "dialect" ? "南宁话" : "普通话"}</span>
       </div>
       <div class="daily-actions">
         <button type="button" class="daily-primary" data-flow-cta="to-cards" data-act="flow-to-cards">看今天的牌</button>
@@ -448,6 +478,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         <p class="daily-who">${esc(aiName)}在掌勺，不用点也会开完。</p>
         <p class="daily-running-title">今天卖出 <b data-flow-served>${total} 碗</b></p>
         <div class="daily-progress" data-flow-progress role="progressbar" aria-label="今天营业进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <div class="daily-pop-layer" data-flow-pops aria-live="polite" aria-atomic="false"></div>
         <p class="daily-beat" data-flow-beat>炉火正旺，等第一碗出锅。</p>
       </div>
       <div class="daily-actions">
@@ -472,8 +503,8 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
           <div class="daily-stat"><span>钱匣</span><b data-flow-stat="cash">${Math.round(report.cash)}</b></div>
           <div class="daily-stat"><span>味道</span><b data-flow-stat="score">${Math.round(report.score)}</b></div>
         </div>
-        <div class="daily-best"><p class="daily-slot-label">今日最佳</p><p data-flow-best data-ai-voice="evening-best" data-ai-local="${slotLocalAttr(outcome, "best")}">${esc(t.best)}</p></div>
-        <div class="daily-hook"><p class="daily-slot-label">明天这一口</p><p data-flow-hook data-ai-voice="evening-hook" data-ai-local="${slotLocalAttr(outcome, "hook")}">${esc(t.hook)}</p></div>
+        <div class="daily-best"><p class="daily-slot-label">今日之最</p><p data-flow-best data-ai-voice="evening-best" data-ai-local="${slotLocalAttr(outcome, "best")}">${esc(t.best)}</p></div>
+        <div class="daily-hook"><p class="daily-slot-label">明日预告</p><p data-flow-hook data-ai-voice="evening-hook" data-ai-local="${slotLocalAttr(outcome, "hook")}">${esc(t.hook)}</p></div>
         <ul class="daily-hotlist" data-ai-local="${hotLocal ? "1" : "0"}">${t.hotlist.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
       <div class="daily-actions">
@@ -486,6 +517,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     if (save.act !== "cards") deckOpen = false;
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
+    shell.dataset.dialect = dialect;
     if (save.act === "morning" || save.act === "cards") {
       const ctx = morningCtx();
       const outcome = resolveMorning(ctx);
@@ -534,9 +566,42 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     }
   }
 
+  function clearPopTimers(): void {
+    for (const timer of popTimers) window.clearTimeout(timer);
+    popTimers.length = 0;
+  }
+
+  /** 只把真实 runDay 节拍里挑中的一条端上屏幕；离收市不足 1.2 秒或挨得太近的留给静态日账。 */
+  function floatBeat(beat: Beat, now: number, total: number): void {
+    const leftInRun = total - Math.max(0, now - (startedAt ?? now));
+    const remain = Math.min(leftInRun, total * (1 - beat.atMin / BEAT_MINUTES));
+    if (remain < POP_MIN_VISIBLE_MS + 150) return;
+    if (now - lastPopAtMs < POP_GAP_MS) return;
+    const host = shell.querySelector<HTMLElement>("[data-flow-pops]");
+    if (!host) return;
+    host.querySelectorAll<HTMLElement>(".pop-text").forEach((old) => old.remove());
+    const span = document.createElement("span");
+    span.className = beat.kind === "combo" ? "pop-text combo" : "pop-text";
+    span.dataset.beatKind = beat.kind;
+    span.dataset.popKind = beat.kind;
+    span.dataset.popAtMin = String(beat.atMin);
+    if (beat.kind === "praise") span.dataset.beatPraise = "1";
+    span.textContent = beat.text;
+    host.appendChild(span);
+    lastPopAtMs = now;
+    const timer = window.setTimeout(() => {
+      span.remove();
+      const at = popTimers.indexOf(timer);
+      if (at >= 0) popTimers.splice(at, 1);
+    }, POP_VISIBLE_MS);
+    popTimers.push(timer);
+  }
+
   function finishRun(): void {
     window.cancelAnimationFrame(raf);
     raf = 0;
+    clearPopTimers();
+    popBacklog = [];
     if (!preview || save.act !== "running") return;
     applyImported(state, preview.state);
     persistGame();
@@ -546,14 +611,39 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     render();
   }
 
+  const POP_ORDER: Beat["kind"][] = ["praise", "combo", "milestone", "event", "regular", "revenue", "frenzy", "fire", "serve"];
+
+  /**
+   * rAF 很短时多条节拍会挤在同一帧；不按时间先后贪心丢掉后面的夸赞。
+   * 先收进待播篮，到 1.4s 的展示间隔就从轮到的类型里端一条真实节拍；
+   * 仅做展示取舍，不改 preview.beats / report，也不补造文案。
+   */
+  function offerPops(due: Beat[], now: number, total: number): void {
+    popBacklog.push(...due);
+    if (!popBacklog.length || now - lastPopAtMs < POP_GAP_MS) return;
+    let picked: Beat | undefined;
+    for (let n = 0; n < POP_ORDER.length && !picked; n += 1) {
+      const kindAt = (popNextKind + n) % POP_ORDER.length;
+      picked = popBacklog.find((beat) => beat.kind === POP_ORDER[kindAt]);
+      if (picked) popNextKind = (kindAt + 1) % POP_ORDER.length;
+    }
+    popBacklog = [];
+    if (picked) floatBeat(picked, now, total);
+  }
+
   function startRunClock(): void {
     window.cancelAnimationFrame(raf);
     const total = runMsFromQuery(window.location.search);
     const tick = (): void => {
       if (save.act !== "running") return;
       const start = startedAt ?? Date.now();
-      const p = Math.max(0, Math.min(1, (Date.now() - start) / total));
+      const now = Date.now();
+      const p = Math.max(0, Math.min(1, (now - start) / total));
       paintProgress(p);
+      if (preview) {
+        const res = beatClock.tick(now, { beats: preview.beats });
+        offerPops(res.due, now, total);
+      }
       if (p >= 1) {
         finishRun();
         return;
@@ -566,12 +656,18 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   function pickCard(id: CardId): void {
     if (save.act !== "cards" || !cardById(id)) return;
     try {
-      preview = runDay(state, id, { fireUsed: save.fireUsed });
+    preview = runDay(state, id, { fireUsed: save.fireUsed });
     } catch {
       return;
     }
     const now = Date.now();
     startedAt = now;
+    const total = runMsFromQuery(window.location.search);
+    beatClock.reset(now, total);
+    lastPopAtMs = -Infinity;
+    popBacklog = [];
+    popNextKind = 0;
+    clearPopTimers();
     runNotice = "";
     fireDead = false;
     save = { ...save, act: "running", planId: id, startedAt: now, fireUsed: 0, report: null };
@@ -610,7 +706,11 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     const target = ev.target instanceof Element ? ev.target.closest<HTMLElement>("[data-act]") : null;
     if (!target || !shell.contains(target)) return;
     const act = target.dataset.act;
-    if (act === "flow-to-cards" && save.act === "morning") {
+    if (act === "flow-dialect" && save.act === "morning") {
+      dialect = setDialect(dialect === "dialect" ? "mandarin" : "dialect", storage);
+      render();
+      shell.querySelector<HTMLElement>("[data-flow-dialect]")?.focus();
+    } else if (act === "flow-to-cards" && save.act === "morning") {
       openingRename = false;
       save = { ...save, act: "cards" };
       persistDaily();

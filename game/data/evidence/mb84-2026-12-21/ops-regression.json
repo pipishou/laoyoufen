@@ -1,0 +1,162 @@
+{
+  "ok": true,
+  "url": "http://localhost:4250/",
+  "strategy_arg": "both",
+  "strategies": {
+    "default": {
+      "strategy": "default",
+      "runspeed": 900,
+      "days": [
+        {
+          "dayBefore": 1,
+          "dayAfter": 2,
+          "act": "morning",
+          "log": [
+            "flow-to-cards",
+            "flow-pick-card",
+            "flow-fire",
+            "flow-fire",
+            "flow-next-day"
+          ],
+          "must": 3,
+          "total": 5,
+          "fireClicks": 2,
+          "stats": {
+            "revenue": "770",
+            "served": "66",
+            "cash": "16388",
+            "score": "68"
+          },
+          "ok": true
+        },
+        {
+          "dayBefore": 2,
+          "dayAfter": 3,
+          "act": "morning",
+          "log": [
+            "flow-to-cards",
+            "flow-pick-card",
+            "flow-fire",
+            "flow-fire",
+            "flow-next-day"
+          ],
+          "must": 3,
+          "total": 5,
+          "fireClicks": 2,
+          "stats": {
+            "revenue": "828",
+            "served": "73",
+            "cash": "18681",
+            "score": "68"
+          },
+          "ok": true
+        },
+        {
+          "dayBefore": 3,
+          "dayAfter": 4,
+          "act": "morning",
+          "log": [
+            "flow-to-cards",
+            "flow-pick-card",
+            "flow-fire",
+            "flow-fire",
+            "flow-next-day"
+          ],
+          "must": 3,
+          "total": 5,
+          "fireClicks": 2,
+          "stats": {
+            "revenue": "850",
+            "served": "75",
+            "cash": "21943",
+            "score": "68"
+          },
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "pageerrors": [],
+      "start_day": 1,
+      "end_day": 4
+    },
+    "skip": {
+      "strategy": "skip",
+      "runspeed": 900,
+      "days": [
+        {
+          "dayBefore": 1,
+          "dayAfter": 2,
+          "act": "morning",
+          "log": [
+            "flow-to-cards",
+            "flow-pick-card",
+            "flow-next-day"
+          ],
+          "must": 3,
+          "total": 3,
+          "fireClicks": 0,
+          "stats": {
+            "revenue": "655",
+            "served": "55",
+            "cash": "15644",
+            "score": "68"
+          },
+          "ok": true
+        },
+        {
+          "dayBefore": 2,
+          "dayAfter": 3,
+          "act": "morning",
+          "log": [
+            "flow-to-cards",
+            "flow-pick-card",
+            "flow-next-day"
+          ],
+          "must": 3,
+          "total": 3,
+          "fireClicks": 0,
+          "stats": {
+            "revenue": "852",
+            "served": "74",
+            "cash": "17412",
+            "score": "68"
+          },
+          "ok": true
+        },
+        {
+          "dayBefore": 3,
+          "dayAfter": 4,
+          "act": "morning",
+          "log": [
+            "flow-to-cards",
+            "flow-pick-card",
+            "flow-next-day"
+          ],
+          "must": 3,
+          "total": 3,
+          "fireClicks": 0,
+          "stats": {
+            "revenue": "820",
+            "served": "73",
+            "cash": "19527",
+            "score": "68"
+          },
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "pageerrors": [],
+      "start_day": 1,
+      "end_day": 4
+    }
+  },
+  "rules": {
+    "default_each_must_lte": 3,
+    "default_each_total_lte": 5,
+    "skip_each_must_eq": 3,
+    "skip_each_total_eq": 3,
+    "three_days": true
+  }
+}

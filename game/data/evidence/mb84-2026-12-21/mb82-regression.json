@@ -1,0 +1,216 @@
+{
+  "url": "http://localhost:4250/",
+  "ok": true,
+  "elapsed_ms": 10155,
+  "rows": [
+    {
+      "name": "b_offline_flag",
+      "ok": true,
+      "detail": "offline=1 greetLocal=1 greet=「阿莫一早就守在灶边了，老板，今天也稳稳当当。」 bad=[]"
+    },
+    {
+      "name": "c_morning_voice",
+      "ok": true,
+      "detail": "voices=[('morning-greet', '1', 22), ('morning-brief', '1', 42)] briefSlot=1"
+    },
+    {
+      "name": "g_rename_morning",
+      "ok": true,
+      "detail": "name=李姐 who=李姐 · 晨报 greet=「李姐一早就守在灶边了，老板，今天也稳稳当当。」 bad=[]"
+    },
+    {
+      "name": "e_evening_voice",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "f_cta_hit",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "h_ops_3days",
+      "ok": true,
+      "detail": "[{\"dayBefore\": 1, \"dayAfter\": 2, \"log\": [\"flow-to-cards\", \"flow-pick-card\", \"flow-next-day\"], \"must\": 3, \"total\": 3, \"ok\": true}, {\"dayBefore\": 2, \"dayAfter\": 3, \"log\": [\"flow-to-cards\", \"flow-pick-card\", \"flow-next-day\"], \"must\": 3, \"total\": 3, \"ok\": true}, {\"dayBefore\": 3, \"dayAfter\": 4, \"log\": [\"flow-to-cards\", \"flow-pick-card\", \"flow-next-day\"], \"must\": 3, \"total\": 3, \"ok\": true}]"
+    },
+    {
+      "name": "i_overflow",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "j_pageerrors",
+      "ok": true,
+      "detail": "pageerrors=[]"
+    }
+  ],
+  "pageerrors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "days": [
+    {
+      "dayBefore": 1,
+      "dayAfter": 2,
+      "log": [
+        "flow-to-cards",
+        "flow-pick-card",
+        "flow-next-day"
+      ],
+      "must": 3,
+      "total": 3,
+      "ok": true
+    },
+    {
+      "dayBefore": 2,
+      "dayAfter": 3,
+      "log": [
+        "flow-to-cards",
+        "flow-pick-card",
+        "flow-next-day"
+      ],
+      "must": 3,
+      "total": 3,
+      "ok": true
+    },
+    {
+      "dayBefore": 3,
+      "dayAfter": 4,
+      "log": [
+        "flow-to-cards",
+        "flow-pick-card",
+        "flow-next-day"
+      ],
+      "must": 3,
+      "total": 3,
+      "ok": true
+    }
+  ],
+  "snaps": {
+    "day1-morning": {
+      "act": "morning",
+      "day": 1,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": "1",
+      "name": null,
+      "headline": "",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "renamed-morning": {
+      "act": "morning",
+      "day": 1,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": "1",
+      "name": "李姐",
+      "headline": "",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "day1-cards": {
+      "act": "cards",
+      "day": 1,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": null,
+      "name": "李姐",
+      "headline": "",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "day1-evening": {
+      "act": "evening",
+      "day": 1,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": null,
+      "name": "李姐",
+      "headline": "李姐算完账了：今天卖出五十四碗。",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "day1-next-morning": {
+      "act": "morning",
+      "day": 2,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": "1",
+      "name": "李姐",
+      "headline": "",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "day2-cards": {
+      "act": "cards",
+      "day": 2,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": null,
+      "name": "李姐",
+      "headline": "",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "day2-evening": {
+      "act": "evening",
+      "day": 2,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": null,
+      "name": "李姐",
+      "headline": "李姐算完账了：今天卖出七十四碗。",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "day2-next-morning": {
+      "act": "morning",
+      "day": 3,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": "1",
+      "name": "李姐",
+      "headline": "",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "day3-cards": {
+      "act": "cards",
+      "day": 3,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": null,
+      "name": "李姐",
+      "headline": "",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "day3-evening": {
+      "act": "evening",
+      "day": 3,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": null,
+      "name": "李姐",
+      "headline": "李姐算完账了：今天卖出六十八碗。",
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "day3-next-morning": {
+      "act": "morning",
+      "day": 4,
+      "offline": "1",
+      "local": "1",
+      "greetLocal": "1",
+      "name": "李姐",
+      "headline": "",
+      "clipped": [],
+      "minFont": 22.4
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "primary": {
+    "days": [
+      {
+        "day": 1,
+        "pops": {
+          "count": 0,
+          "firstMs": null,
+          "maxGapMs": 0,
+          "durationsMs": [],
+          "allKinds": true,
+          "kinds": [],
+          "combos": 0,
+          "praises": 0,
+          "allPointerNone": true,
+          "texts": []
+        },
+        "fire": {
+          "hit": true,
+          "hitTag": "BUTTON.daily-fire",
+          "disabled": false,
+          "rect": {
+            "x": 77.3,
+            "y": 538.9,
+            "w": 205.3,
+            "h": 52
+          },
+          "buttonPointer": "auto",
+          "layerPointer": "none"
+        },
+        "evening": {
+          "best": "今天最多人点老友粉，熟客簿添了二十三位新面孔。",
+          "hook": "今天有客人嫌价高走了，明天先把这一处补齐。",
+          "headline": "阿莫算完账了：今天卖出六十二碗。",
+          "bestVoice": "evening-best",
+          "hookVoice": "evening-hook",
+          "bestLabel": "今日之最",
+          "hookLabel": "明日预告",
+          "stats": [
+            {
+              "k": "revenue",
+              "text": "719"
+            },
+            {
+              "k": "served",
+              "text": "62"
+            },
+            {
+              "k": "cash",
+              "text": "15672"
+            },
+            {
+              "k": "score",
+              "text": "68"
+            }
+          ]
+        }
+      }
+    ],
+    "screenshots": [],
+    "initialMarket": "南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。"
+  },
+  "rows": [
+    {
+      "name": "b_dialect",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "c_beats",
+      "ok": false,
+      "detail": "red 5/7: day1 visible=0 (>=3) | day1 first=Nonems (<=6000) | day1 maxGap=0ms (<=20000) spans=[] | day1 each visible>=1200ms [] | 1天合计 visible=0 combo=0 praise=0 perDay=[0]"
+    },
+    {
+      "name": "d_evening",
+      "ok": true,
+      "detail": "6/6 ok"
+    },
+    {
+      "name": "e_fire",
+      "ok": true,
+      "detail": "1/1 ok"
+    },
+    {
+      "name": "g_mobile",
+      "ok": true,
+      "detail": "22/22 ok"
+    },
+    {
+      "name": "i_console",
+      "ok": true,
+      "detail": "2/2 ok"
+    }
+  ],
+  "ok": false
+}

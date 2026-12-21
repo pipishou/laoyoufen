@@ -34,7 +34,17 @@ export interface DailyFacts {
 
 export interface Beat {
   atMin: number;
-  kind: "serve" | "praise" | "combo" | "milestone" | "bills";
+  kind:
+    | "serve"
+    | "praise"
+    | "combo"
+    | "milestone"
+    | "bills"
+    | "revenue"
+    | "regular"
+    | "frenzy"
+    | "event"
+    | "fire";
   text: string;
 }
 
