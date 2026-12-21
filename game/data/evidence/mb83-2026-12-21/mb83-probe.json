@@ -1,0 +1,69 @@
+{
+  "desc": "normal",
+  "ok": true,
+  "rows": [
+    {
+      "name": "a_deck",
+      "ok": true,
+      "detail": "53/53 ok"
+    },
+    {
+      "name": "b_cards",
+      "ok": true,
+      "detail": "10/10 ok"
+    },
+    {
+      "name": "c_lines",
+      "ok": true,
+      "detail": "45/45 ok"
+    },
+    {
+      "name": "d_layout",
+      "ok": true,
+      "detail": "20/20 ok"
+    },
+    {
+      "name": "e_hit",
+      "ok": true,
+      "detail": "15/15 ok"
+    },
+    {
+      "name": "f_locked",
+      "ok": true,
+      "detail": "51/51 ok"
+    },
+    {
+      "name": "g_back",
+      "ok": true,
+      "detail": "3/3 ok"
+    },
+    {
+      "name": "h_pick_run",
+      "ok": true,
+      "detail": "3/3 ok"
+    },
+    {
+      "name": "i_small",
+      "ok": true,
+      "detail": "3/3 ok"
+    },
+    {
+      "name": "j_desktop",
+      "ok": true,
+      "detail": "3/3 ok"
+    },
+    {
+      "name": "k_console",
+      "ok": true,
+      "detail": "pageerrors=0 console_errors=0 allowed_api=0"
+    },
+    {
+      "name": "m_tree",
+      "ok": true,
+      "detail": "sim_changed=[] bad_paths=[] changed=25"
+    }
+  ],
+  "pageerrors": [],
+  "console_errors": [],
+  "console_allowed_count": 0
+}
