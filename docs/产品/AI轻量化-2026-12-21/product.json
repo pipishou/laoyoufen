@@ -1,0 +1,364 @@
+{
+  "slug": "ai-lightgame-2026-12-21",
+  "title": "老友粉店 · AI 时代轻量化改版方案（日更版）",
+  "version": "0.1.0",
+  "updated": "2026-12-21",
+  "scene_type": "iteration",
+  "mode": "M3",
+  "owner": "W0 主窗（方案主笔）；执行 W1/W2/W3",
+  "one_sentence": "把「替老板点 30 下」的手作模拟，改成「AI 店长递一页晨报、你从三张牌里拍一张、店自己开完、晚上收一页晚报」的日更轻游戏：数由确定性模拟算，话由 AI 说，牌由人拍。",
+  "gates": {
+    "G-P0": "pass",
+    "G-P1": "pass",
+    "G-P2": "pass",
+    "G-P3": "pass"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "当前手机端一屏常驻可点控件 20–23 个、可见文字 60+ 条、顶栏+仪表+浇头+底栏占掉大半屏；手作环节多（配方 17 个滑杆、每客端碗/招呼、热卖槽）",
+      "source": "主窗 Playwright 实测（MB74–MB76 前）与 MB77′ mb77-measure.json",
+      "locator": "game/data/evidence/mb77-2026-12-20/mb77-measure.json；docs/设计/视角设计优化-2026-12-20/01-方向.md §一",
+      "date": "2026-12-20",
+      "hand": "primary",
+      "quote": "360x800：可见文字节点 63、可点 20（营业中 23）；顶栏 106.7px、底栏 56.7px、场景 270px（33.8%）"
+    },
+    {
+      "id": "E2",
+      "claim": "sim 是确定性、可无人值守的：tickMinute 只在 open 且无弹窗时推进；仓库有 100+ 个 sim 模块与四种子替身基线，界面层完全可以把一整天替玩家跑完",
+      "source": "game/src/sim/state.ts tickMinute；docs/ACCEPTANCE.md 四种子基线",
+      "locator": "game/src/sim/state.ts；runs/mb80/evidence/regression.txt（四种子 69889/81324/85613/83044）",
+      "date": "2026-12-20",
+      "hand": "primary",
+      "quote": "if (state.phase !== \"open\") return false; advanceMinute(state); return true;"
+    },
+    {
+      "id": "E3",
+      "claim": "AI 文案通道已存在且已有护栏：AI 只从已选事件写叙述、不产数值；远程文案出现阿拉伯数字即丢弃；800ms 超时；无代理可离线通关；本地模板确定性不耗 rng",
+      "source": "game/src/ai/director.ts 文件头注释；game/src/ai/lines.ts LINE_BUDGET=360；server/app.py /event",
+      "locator": "game/src/ai/director.ts；game/src/ai/lines.ts；server/app.py",
+      "date": "2026-12-20",
+      "hand": "primary",
+      "quote": "AI 只从已选事件写叙述，不选事件不产数值；远程文案出现阿拉伯数字→丢弃回落本地；800ms 超时"
+    },
+    {
+      "id": "E4",
+      "claim": "放置/轻量/佛系是当下小游戏主流：人生重开模拟器上线 3 天 2 亿访问；咸鱼之王/寻道大千离线挂机回来收菜；动物餐厅无需盯守、离线自动营收；旅行青蛙无强制任务",
+      "source": "36氪竞核《两天做出8万日活的小游戏…》；微信公众号《放置类小游戏怎么做成爆款》；233乐园佛系养成合集；澎湃《人生重开模拟器》报道",
+      "locator": "https://www.36kr.com/p/3809116251315715；https://www.233leyuan.com/a/19229914981；知识库摘要（调研-2026-12-21）",
+      "date": "2026-12-21",
+      "hand": "secondary",
+      "quote": "「三分钟爽一次是底线」「离线收益：你不在时它帮你攒爽点」；《动物餐厅》无需盯守、离线自动营收"
+    },
+    {
+      "id": "E5",
+      "claim": "AI 原生游戏的爆款都让 AI 承担「角色/陪伴/实时生成」而非降本：AI2U 90% 特别好评下载 133 万；逆水寒 AI 门客 4000 万位；哄哄模拟器 24 小时 60 万用户、一天 70 万用户 2000 万次对话，但约一个月热度回落（玩法单一）",
+      "source": "36氪竞核《跟蔡浩宇平分赛道？这支16人团队死磕了3年AI原生游戏》；腾讯新闻/搜狐《哄哄模拟器》；IT之家《逆水寒 AI 智能体生成破 4000 万》",
+      "locator": "https://www.36kr.com/p/3726990937881734；https://news.qq.com/rain/a/20240125A06RNC00；https://m.ithome.com/html/0974964.htm",
+      "date": "2026-12-21",
+      "hand": "secondary",
+      "quote": "AI 原生 = 真正利用 AI 特性驱动玩法；哄哄模拟器：顶部原谅度分值条 + 即时反馈 + 场景化"
+    },
+    {
+      "id": "E6",
+      "claim": "老友粉有真实且独有的在地素材：上世纪 30 年代邻里为患病老翁凑酸笋豆豉辣椒煮粉的传说；2008 年列入自治区级非遗；四味主料与「大火爆炒出镬气」；南宁有回南天、三月三、东博会等时令",
+      "source": "广西壮族自治区人民政府网《广西烟火｜南宁老友粉：人因此味「粉」邕州》；光明网《南宁老友粉》",
+      "locator": "http://www.gxzf.gov.cn/html/mlgxi/gxrw_192475/whzgxgx/gxwhjq/t27491627.shtml；https://m.gmw.cn/gmsogh/202403/22/37218983.html",
+      "date": "2026-12-21",
+      "hand": "secondary",
+      "quote": "老翁染风寒，邻里凑酸笋豆豉辣椒煮粉；酸笋七日发酵、豆豉陈酿三年；吃粉交朋友"
+    },
+    {
+      "id": "E7",
+      "claim": "局外玩家（同行/竞品）已出现「AI 生成事件 + 一次点击自动推进一天」的轻形态：人生重开手账 AI 事件两天 8 万日活；卡片+变量+LLM 叙事引擎以「结构化 diff 经引擎校验后生效」约束 AI",
+      "source": "36氪竞核《两天做出8万日活的小游戏，钱却被大模型赚走了》；GitHub zsc/card_bar_story_engine CLAUDE.md",
+      "locator": "https://www.36kr.com/p/3809116251315715；https://github.com/zsc/card_bar_story_engine/blob/main/CLAUDE.md",
+      "date": "2026-12-21",
+      "hand": "secondary",
+      "quote": "「状态栏+变量卡+LLM 叙事，所有变量变化由结构化 diff 经引擎校验后生效」"
+    }
+  ],
+  "unknowns": [
+    {
+      "gap": "玩家是否觉得「自动开档」少了参与感",
+      "impact": "若过轻，次日留存掉",
+      "default": "先按 ≤5 下做，并给「添一把火」可选爽点 + 牌库深度；试玩后若过轻再加「中途换牌一次」"
+    },
+    {
+      "gap": "AI 文案在真实玩家身上的味道是否对（方言过重/过轻）",
+      "impact": "本地人嫌假、外地人看不懂",
+      "default": "普通话为默认，方言语气做可选开关；评测集 12 条留出人工判读，坏例不倒灌数值"
+    },
+    {
+      "gap": "免费玩家的人均 API 成本与峰值并发",
+      "impact": "爆量时账单失控",
+      "default": "服务端按日封顶 + 每日每人 2 次调用上限；超限静默回落本地模板（玩家无感）"
+    },
+    {
+      "gap": "老玩家对手作面板的留恋",
+      "impact": "口碑风险",
+      "default": "旧面板不删，收进「自己看店」深层入口；新主线默认轻玩"
+    }
+  ],
+  "not_doing": [
+    {
+      "item": "抽卡/抽天赋/任何概率付费",
+      "why": "抽卡以「想要」为留存引擎，与「暖、慢、被记住」的定位冲突；本作不设内购"
+    },
+    {
+      "item": "强迫式每日打卡、断签惩罚、限时逼氪",
+      "why": "轻量的前提是不惩罚离开；不来是自由"
+    },
+    {
+      "item": "让 AI 决定数值、生成事件结果或直接改状态",
+      "why": "数值必须来自确定性模拟（仓库红线）；AI 只叙述与推荐"
+    },
+    {
+      "item": "第二局无限牌/多人联网排名",
+      "why": "本轮先把「每天 3 下、完整闭环」做通，社交比较留待验证"
+    },
+    {
+      "item": "重做整套美术/换引擎",
+      "why": "纸墨像素风已定型，MB74–MB80 已重排手机端；本轮只加新层与新皮"
+    },
+    {
+      "item": "改动四种子经济基线",
+      "why": "只改界面与流程，sim 不改；替身四种子必须逐位不变"
+    }
+  ],
+  "acceptance": [
+    {
+      "item": "每日必做操作 ≤3、含可选 ≤5，且一次可选项都不点也能推进到次日",
+      "check": "tools/gate/ops_probe.py 逐次数 pointerdown：三种策略 × 3 天，写 evidence/ops-probe.json；必做计数 ≤3、总数 ≤5、skip 策略可到 next-day"
+    },
+    {
+      "item": "玩家只做一张牌（拍板），其余由阿友执行",
+      "check": "ops_probe 记录每个 pointerdown 的 data-act；除「选牌/开档/收晚报/添火(optional)」外无必点控件"
+    },
+    {
+      "item": "自动营业不改变确定性：某日某牌的结果与手玩同状态可复现",
+      "check": "vitest：同 seed 同牌 → 同一日结数字（runDay 纯函数）10 次重复一致；sim 目录 git diff 为空"
+    },
+    {
+      "item": "四种子替身逐位不变（69889/81324/85613/83044）",
+      "check": "npm run -s probe:standin 输出月均营收逐位相等，sim_changed=[]"
+    },
+    {
+      "item": "AI 文案：数字错误为零、坏 JSON 自动回落、800ms 超时回落、离线可通关",
+      "check": "tools/gate/ai_text_probe.py：12 条留出评测 + 注入含数字/坏 JSON/超时的假响应，验证丢弃与回落计数；evidence/ai-eval.json"
+    },
+    {
+      "item": "AI 角色每天开口 ≥3 次且不挡操作",
+      "check": "probe：晨报/牌面/晚报三处均渲染 [data-ai-voice]；层级检查不压主按钮；offline 标志为真时三处显示本地模板且内容非空"
+    },
+    {
+      "item": "爽点节奏可测：每次自动营业内 ≥3 个爽点、最大间隔 ≤20s、每日晚报有「今日之最」与「明日预告」",
+      "check": "probe 用 page.clock 或分秒采样记录 .pop-text/.combo 出现时刻，断言计数与间隔"
+    },
+    {
+      "item": "本土化三层可见：地名/人物/语气各至少一处，时令日历按日期命中",
+      "check": "vitest：todayFlavor(month,day) 在回南天/三月三/酷暑/冬至 等日期返回对应事件；probe DOM 断言 [data-local-flavor] 文案含南宁地名"
+    },
+    {
+      "item": "手机 360×800 三档单屏无横溢、触控 ≥44px、字 ≥12px、桌面 1440×900 不回归",
+      "check": "tools/gate/mb81..85_probe.py + mobile_probe 117 例 + framediff 30 格"
+    },
+    {
+      "item": "从素人手机 3 步内走完一天且不看说明",
+      "check": "主窗亲测：清存档 → 打开链接 → 只凭屏上文字点到晚报，操作计数在摊位屏上显示 ≤5；记录 runs/mb85/03-验收.md"
+    },
+    {
+      "item": "可回滚：旧手作路径仍在，一处开关可切回",
+      "check": "vitest：mode=\"手作\" 时 mountHud 显示旧面板；feature flag 默认取 URL ?mode=classic 可回旧主线"
+    }
+  ],
+  "baseline": {
+    "value": "现行主线（手作）：360×800 首局需开门前调配方到 70 分（17 根滑杆里至少动 1 根）、点 2 枚浇头、点开门；营业中每客可端碗/招呼、热卖槽 ≥25% 点开热卖；打烊后点日结",
+    "how": "主窗 Playwright 实测（mb80-measure.json / mb77-measure.json / .tmp_ui_diag.json）；下次可用 tools/gate/ops_probe.py --classic 复测同一口径"
+  },
+  "numbers": {
+    "ops_target": "5",
+    "ops_must": "3",
+    "ai_cost": "¥0.05",
+    "ai_calls": "2",
+    "ai_p95": "800ms",
+    "pop_gap": "20s",
+    "tap_min": "44px",
+    "font_min": "12px",
+    "satisfaction_per_day": "3",
+    "seeds": "69889/81324/85613/83044",
+    "reward_rate": "4%",
+    "praise_rate": "1.3%",
+    "25%": "25%"
+  },
+  "ai_powered": true,
+  "ai": {
+    "role": "AI 店长「阿友」——只做三件事：把 sim 算好的今天讲成人话（晨报/晚报）、给每张决策牌写一句看好或提醒、按最近 7 天记忆写街坊热榜与夸赞",
+    "eval_set": {
+      "size": 12,
+      "source": "四种子 × 关键日（开业/回南天/三月三/月结/低谷日）导出的真实状态快照 6 条 + 人工构造坏输入（空状态/极端亏损/事件弹窗中/断网）6 条；前 6 条开发、后 6 条留出",
+      "held_out": true
+    },
+    "failure_taxonomy": [
+      {
+        "code": "F1",
+        "desc": "文案里的数字/事实与 sim 状态不一致（营业额、客流、分数）",
+        "severity": "S0"
+      },
+      {
+        "code": "F2",
+        "desc": "本地典故、地名、人物、时令用错（如把三月三写成中秋）",
+        "severity": "S0"
+      },
+      {
+        "code": "F3",
+        "desc": "牌面文字描述的動作与实际执行的牌不一致（说去开门实际关店）",
+        "severity": "S1"
+      },
+      {
+        "code": "F4",
+        "desc": "重复、模板腔、超长、带 emoji",
+        "severity": "S2"
+      },
+      {
+        "code": "F5",
+        "desc": "JSON 坏 / 超时 / 空答",
+        "severity": "S2"
+      },
+      {
+        "code": "F6",
+        "desc": "出现竞品名、真实店铺商标、政治/歧视/涉黄内容",
+        "severity": "S0"
+      }
+    ],
+    "autonomy": {
+      "level": "draft",
+      "irreversible_actions": [],
+      "gate_in_code": false
+    },
+    "cost_latency": {
+      "p95_ms": 800,
+      "cost_per_outcome": "≤ ¥0.05 / 人·日（每日 2 次调用，单次输入 ≤1.5k tokens、输出 ≤0.6k tokens，按低价档估算；以自家 server/app.py 计费日志为准）",
+      "basis": "server/app.py 每次调用记 tokens 到 logs/usage.jsonl，月底按实际账单核算"
+    }
+  },
+  "business": {
+    "buyers": [
+      {
+        "role": "老板（出品人）",
+        "pays": "开发工时与 API 费",
+        "signs": "拍板选 A 并把首批范围定在 MB81′–MB85′"
+      },
+      {
+        "role": "未来可能的发行/流量合作方",
+        "pays": "小游戏入口与推广资源",
+        "signs": "本轮不签；上线数据说话"
+      }
+    ],
+    "users": [
+      {
+        "role": "上班族阿明（25–35 岁，南宁或两广在外）",
+        "job": "通勤/午休 2 分钟想被逗笑、想家、想有点掌控感"
+      },
+      {
+        "role": "学生/轻量玩家（15–22 岁）",
+        "job": "刷完短视频后想尝点不一样的，不想学复杂规则"
+      },
+      {
+        "role": "老玩家（已玩过手作版）",
+        "job": "仍想要钻研配方的乐趣，不能被夺走"
+      }
+    ],
+    "process": [
+      {
+        "step": "开门前",
+        "actor": "玩家",
+        "pain": "翻配方 17 根滑杆、7 枚浇头、售价三处来回调；不知道调到几分才够",
+        "workaround": "照抄上次或随便拖到 70 分"
+      },
+      {
+        "step": "营业中",
+        "actor": "玩家盯屏",
+        "pain": "每个客人要端碗/招呼，热卖槽到 25% 要点；事件弹窗停钟要读、要选",
+        "workaround": "开倍速乱点，或干脆漏掉"
+      },
+      {
+        "step": "打烊后",
+        "actor": "玩家",
+        "pain": "日结一屏数字，不知道今天做对了什么、明天该改什么",
+        "workaround": "只看现金"
+      }
+    ],
+    "exceptions": [
+      {
+        "case": "玩家中途离开或手机锁屏",
+        "handling": "回到页面时该日自动跑完并直接落晚报；不扣钱不惩罚"
+      },
+      {
+        "case": "断网/API 超时",
+        "handling": "阿友回落本地模板（内容非空、不带数字），游戏可离线通关；晚间补发不重算数值"
+      },
+      {
+        "case": "极端日（大亏/大赛）/月结/年度结算",
+        "handling": "自动按阿友默认项处理并写入晚报头条；次日晨报给翻盘牌"
+      },
+      {
+        "case": "AI 文案涉敏/含阿拉伯数字/错典故",
+        "handling": "服务端与客户端双层校验，命中即丢弃该句回落本地模板"
+      },
+      {
+        "case": "老玩家想手作",
+        "handling": "「自己看店」入口保留旧全套面板；不改 sim"
+      }
+    ],
+    "value": {
+      "formula": "被记住的回报 − 每日期待的付出：玩家只需一次拍板，就能看见店被认真开完、被街坊记住",
+      "unit": "每日一次完整日夜循环（晨报→拍板→开档→晚报）",
+      "metric": "每日必做操作数 / 次日回访",
+      "current": "手作模式下每日数十次点击；无回访动机",
+      "target": "必做 ≤3 下、总计 ≤5 下；次日回访 ≥40%",
+      "money": "直接收入：本轮免费不设内购；间接价值：AI 文案让「老友粉」成为可传播的南宁名片，为后续小游戏平台分成/文旅合作留口子（暂不计入测算）"
+    },
+    "unit_economics": {
+      "price": "免费（本轮不做内购或广告）",
+      "cost_per_unit": "API ≤ ¥0.05/人·日；开发为内部固定工时（5 批 × 约 1 周·1 窗）",
+      "payback": "不适用；先以留存/传播验证价值，再讨论商业化（不靠抽卡）"
+    },
+    "constraints": {
+      "compliance": "AI 文案不出竞品名/真实店铺商标/政治宗教；不设抽卡与充值；未成年人友好；出处只在 docs，不进玩法文案",
+      "org": "三窗（W1/W2/W3）+ 主窗收口；按批次交付、每批五门",
+      "data": "游戏状态全存本地；送给 AI 的只有当天的数字快照与最近 7 天摘要；不收集个人信息；API 走自家 server/app.py，不直连第三方"
+    },
+    "depth": {
+      "level": "D3",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ]
+    },
+    "readiness": {
+      "data_level": "A",
+      "permitted": true,
+      "change_risk": {
+        "canary": "先在自家预览 4250 与老板手机微信入口测；再部署新构建（旧版静态文件保留在 dist 快照可回退）",
+        "rollback": "git revert 合并提交 → npm run -s build×2 → deploy-cli.ps1 -SkipBuild，约 10 分钟；用户端 feature flag ?mode=classic 立即回旧面板",
+        "last_incident": "MB74′–MB80′ 四批收口未出新事故；已知构建 id 随资产名漂移（已用干净树构建×2 同值校验）"
+      }
+    },
+    "complexity": {
+      "level": "high",
+      "split": "最小端到端单元 = MB81′：晨报/晚报双页 + 三张牌点选 + 自动跑完一天 + 本地模板文案（不接 AI）。玩家能 3 下过完一天即成立，再叠 AI 与本土化"
+    },
+    "measurement": {
+      "who": "主窗亲跑放行；W1/W2/W3 写探针",
+      "how": "tools/gate/ops_probe.py（逐 pointerdown 计数 + 策略矩阵）＋ tools/gate/mb81..85_probe.py ＋ 四种子替身",
+      "pass_line": "默认策略每日必做 ≤3、总计 ≤5；skip 策略不点任何可选也能到 next-day；三档手机无横溢无 pageerror",
+      "owner_if_flat": "W1（主窗督办），两周内未达则退回 B 方案只保留托管"
+    }
+  }
+}

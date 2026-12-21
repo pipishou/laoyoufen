@@ -1,0 +1,176 @@
+{
+  "slug": "ai-lightgame-2026-12-21",
+  "title": "老友粉店 · AI 轻量化方向方案（阿友开档，你来拍板）",
+  "date": "2026-12-21",
+  "mode": "M3",
+  "scene": "网页",
+  "carrier": "html",
+  "carrier_profile": {
+    "viewport": "1440x900（桌面验收）/ 390x844（手机验收）；另测 360x800 游戏实测",
+    "max_width": "1180px"
+  },
+  "audience": "老板（拍板的出品人）；看过 12-20 视角方案、知道「玩法没问题、界面已瘦身」但仍想「更省心、有特色」",
+  "one_sentence": "玩法不动，把「每来一位客人点一次端碗、每盘菜逐根滑杆调味道、每条事件逐句读」换成「阿友开档、三张牌选一、晨报晚报各一页」——AI 只做文案与复盘，数值全由规则定，失败就退回老版本。",
+  "brief": "这个游戏目前AI味太浓、元素太复杂……希望我作为玩家来玩游戏的时候，感觉到舒服，不用做太多复杂的决定，获得正向的舒服的爽感。结合我们「广西南宁老友粉」的传统文化……去对接一些「爽点」……更加有特色更加好玩，本地化的内容可以更丰富一点，也可以结合老友粉；然后玩法也要更轻量化一点，把一些制作的过程简化。（老板 m20417）",
+  "status": "draft_for_decision",
+  "version": "0.2.3",
+  "style": {
+    "primary": "11",
+    "secondary": ["09"],
+    "source_id": "jujing-design/data/styles.snapshot.json",
+    "source_version": "2 / updated 2026-12-09",
+    "checked_at": "2026-12-21",
+    "route": "场景「网页」→ 主 11（Quiet Luxury 高定极简）+ 辅 09（报纸的编辑层次，做晨报/晚报的版面语言）",
+    "entry": {
+      "id": "11",
+      "name": "Quiet Luxury 高定极简",
+      "fonts": ["Georgia / Songti SC / Noto Serif SC（衬线标题）", "PingFang SC / Microsoft YaHei UI（正文 sans）", "Cascadia Mono / Consolas（数字与编号）"],
+      "colors": {"paper": "#f4efe5", "card": "#fbf8f1", "ink": "#1f1a14", "ink2": "#5c5448", "brick": "#9a3526", "olive": "#4b5b42", "gold": "#a47a31", "line": "#d6cbb7"},
+      "checked_at": "2026-12-21"
+    }
+  },
+  "tokens": {
+    "fonts": {
+      "display": "Georgia, \"Songti SC\", \"Noto Serif SC\", STSong, SimSun, serif",
+      "body": "\"PingFang SC\", \"Microsoft YaHei UI\", \"Noto Sans SC\", sans-serif",
+      "mono": "\"Cascadia Mono\", Consolas, \"SF Mono\", monospace"
+    },
+    "type_scale": {
+      "display": "clamp(44px, 6.6vw, 86px) / 1.08",
+      "h2": "clamp(30px, 3.2vw, 46px) / 1.2",
+      "h3": "21px / 1.35",
+      "lead": "20px / 1.72",
+      "body": "16px / 1.75",
+      "small": "13.5px / 1.6",
+      "micro": "12px / 1.5"
+    },
+    "colors": {
+      "paper": "#f4efe5",
+      "card": "#fbf8f1",
+      "ink": "#1f1a14",
+      "ink2": "#5c5448",
+      "brick": "#9a3526",
+      "olive": "#4b5b42",
+      "gold": "#a47a31",
+      "line": "#d6cbb7"
+    },
+    "space": {"1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "24px", "6": "32px", "7": "48px", "8": "64px", "9": "96px", "10": "128px"},
+    "read_width": "760px",
+    "wrap_max": "1180px",
+    "contrast": [
+      {"fg": "ink", "bg": "paper", "min": 7},
+      {"fg": "ink2", "bg": "paper", "min": 4.5},
+      {"fg": "brick", "bg": "paper", "min": 4.5},
+      {"fg": "ink", "bg": "card", "min": 7}
+    ]
+  },
+  "gates": {"G-D0": "pass", "G-D1": "pass", "G-D2": "pass", "G-D3": "pass"},
+  "criteria": [
+    {"id": "D-01", "status": "pass", "level": "E2", "evidence": "02-成稿.html 首屏：眉题「AI 轻量化 · 方向方案 · 2026-12-21」+ H1「把店交给阿友，把牌留给你」+ 导语一句话给出主张（AI 不经营只做事 + 一天五步 + 三张牌）+ 实测图；打开三秒可知是给老板的方向提案。截图 game/.tmp_design_render/desktop-cover.png。"},
+    {"id": "D-02", "status": "pass", "level": "E2", "evidence": "每节只主张一件事：01 现在臃肿在哪（可量）、02 外面怎么做、03 五条主张、04 一天四幕怎么过、05 决策牌表、06 制作怎么简化、07 爽点节拍、08 阿友怎么做、09 本土化、10 路线与验收。无「一屏三结论」页面。"},
+    {"id": "D-03", "status": "na", "evidence": "本件是静态提案 HTML，不是可交互产品界面，无加载/失败/空态页面可画。"},
+    {"id": "D-04", "status": "pass", "level": "E2", "evidence": "正文 16px / 行高 1.75；正文阅读栏 max-width 760px；ink on paper 对比度约 15:1、ink2 on paper 约 6.5:1（design_gate E20 实测通过）。"},
+    {"id": "D-05", "status": "pass", "level": "E2", "evidence": "所有数字带口径：界面实测取自 mb77/mb78-2026-12-20 证据（360×800 DSF1：顶栏 56、营业按钮 52、画面 444/496、文字 33、可点 21、核心 9）；四种子 69889/81324/85613/83044 为 2026-12-20 主窗实跑；AI 成本 ¥0.05/天、800ms、20s 等标注为「估算/目标，不是承诺」。"},
+    {"id": "D-06", "status": "pass", "level": "E2", "evidence": "无渐变、无毛玻璃、无 emoji 标题、无三卡并排模板栅格。版式：衬线大标题 + 细线表格 + 色票条 + 编号小节 + CSS 手绘手机示意。颜色只在 :root 定义一次。"},
+    {"id": "D-07", "status": "pass", "level": "E2", "evidence": "Playwright 实测：desktop 1440×900 scrollWidth 1440 == innerWidth；mobile 390×844 scrollWidth 390 == innerWidth；phone 360×800 scrollWidth 360 == innerWidth；11 张图 naturalWidth>0、0 console error；含 @media(max-width:1100/960/640/420) 与打印样式。"},
+    {"id": "D-08", "status": "pass", "level": "E2", "evidence": "标题写结论：「把店交给阿友，把牌留给你」「四幕：看一页晨报，拍一张牌，看店开完，收一页晚报」「爽点靠等出来，不靠堆出来」；动词开头（拍一张牌 / 交给阿友 / 点「收下」）。无「赋能」「闭环」空话。"},
+    {"id": "D-09", "status": "pass", "level": "E2", "evidence": "同一角色同一 token：正文 var(--fs-b)/var(--ink)，次要 var(--ink-2)，强调 var(--brick)，小字 var(--fs-s)；见 02-成稿.html :root 与各选择器，无第三套灰与字号。"},
+    {"id": "D-10", "status": "pass", "level": "E2", "evidence": "语义标签 header/nav/section/h2/h3/figure/figcaption/table/caption/thead/th scope=col/footer；对比度经 gate E20 校验；信息不只靠颜色（颜色 + 文字「已达标」「阿友推荐」）；锚点导航。"},
+    {"id": "D-11", "status": "pass", "level": "E2", "evidence": "单位/来源/时间/口径齐全：表 1-1 标「实测：getBoundingClientRect，CSS px」；表 5-1 标「文案示例，数值以规则为准」；08 节标估算；来源 14 条 + 边界 5 条。"},
+    {"id": "D-12", "status": "pass", "level": "E2", "evidence": "颜色/字号只在 :root 的 --paper/--ink/--brick/--fs-*/--sp-* 定义一次；正文用 var() 引用；rgba 仅限硬阴影与网格辅助线（装饰性）。"},
+    {"id": "D-13", "status": "na", "evidence": "不是幻灯片；无投影/分页约束。"},
+    {"id": "D-14", "status": "pass", "level": "E2", "evidence": "每个素材可追：开罗 4 图来自 Steam appid 1918540 官方截图；本作 5 张界面图来自 game/data/evidence/mb78/mb79/mb80-2026-12-20（本地实测）；来源与链接列在文末。"},
+    {"id": "D-15", "status": "pass", "level": "E1", "evidence": "风格快照 updated 2026-12-09，checked_at 2026-12-21（≤30 天）；界面证据 2026-12-20（隔日）；四种子 2026-12-20。"},
+    {"id": "D-16", "status": "pass", "level": "E1", "evidence": "场景「网页」→ CATALOG 主风格 11；design.json style.primary=11、secondary=[09]（∈{10,07,09}，不含主）；与路由一致。"},
+    {"id": "D-17", "status": "pass", "level": "E1", "evidence": "无营销式图注；左右边相等（.wrap 居中）；无真实联系方式；无 shader；开罗截图为公开商店截图，注明版权归 KAIROSOFT 仅作研究对照。"}
+  ],
+  "unknowns": [
+    {"item": "老板是否拍板方向 A（阿友开档 + 三张牌 + 晨报晚报，分 MB81′–MB85′ 五批走）", "default": "先只出提案与路线；老板拍板前不派任何代码批；若只拍板其中一两批，按 MB81′→MB82′→… 顺序截取"},
+    {"item": "AI 选型（DeepSeek 文案模型 / 本地模板兜底）与是否允许接入外部模型", "default": "先用服务端代理 + 国内模型 + 本地模板兜底；不可用则整批退回规则模板，不阻塞玩法"},
+    {"item": "「三张牌」的牌池大小与每日牌数（3 张 / 4 张 / 按阶段变）", "default": "3 张（少即是多），周末多 1 张稀有牌；试玩后再调"},
+    {"item": "老手艺（直播/口碑/比赛）是否全部并入「留牌」", "default": "合并为「留牌」一类，只留 3 张手牌；不删除原有系统"}
+  ],
+  "not_doing": [
+    {"item": "改数值 / 经济 / 四种子基线", "reason": "玩法与经济不动：四种子 69889 / 81324 / 85613 / 83044 必须逐位不变"},
+    {"item": "删掉现有模拟系统的任何一条", "reason": "老友粉 21 种浇头、门店升级、员工、口碑、比赛全部保留；只换「怎么操作、怎么被看见」"},
+    {"item": "让 AI 产数字或替玩家做决定", "reason": "AI 只写文案与复盘；所有价格、分数、销量由 sim 规则算；不可逆动作只走人点的牌"},
+    {"item": "本件直接写 MB81′–MB85′ 代码", "reason": "本件是提案与拍板件（jujing-design × jujing-product）；代码由老板拍板后派 W1–W3 按批次分支执行"},
+    {"item": "重画场景、换美术风格或引入外部框架", "reason": "纸墨像素风与 5 门门禁已稳定；只借报纸/开罗的结构，不搬素材"}
+  ],
+  "exit_conditions": [
+    "docs/产品/AI轻量化-2026-12-21/ 与 docs/设计/AI轻量化-2026-12-21/ 下产物齐备；product_gate.py PASS 且 design_gate.py PASS",
+    "02-成稿.html 在 1440×900 / 390×844 / 360×800 实测无横向溢出、11 张图全部可读、0 console error",
+    "给出可分批执行且每批可机检的路线（MB81′–MB85′）、验收表 A1–A12、以及三种拍板选项与推荐",
+    "写清 AI 只做文案/复盘、数值由规则定、失败退回模板；以及不做项、边界与成本估算口径",
+    "对标来源（Steam 官方开罗截图、本作实测图、公开研究）全部列明链接与版权，标注哪些只是摘要"
+  ],
+  "adversary": {
+    "reviewer": "自审（工作流主窗，按 jujing-design D-01…D-17 与聚鲸产品四视角对照，挑自己的刺）",
+    "verdict": "pass",
+    "findings": [
+      "初稿封面与图 1-1 误用了 mb80 分支（无 MB78 单操作卡）的 360 宽截图，底部操作卡发挤；已换成 mb78-2026-12-20 的 720×1600 干净二倍图，captions 改标「MB78′ 单操作卡后」",
+      "初稿把「引导 3.0 已在主界面画圈」当现状；核对 build：MB80′ 只加目标条/教练卡/红圈，配方面板仍是 MB79′ 的四个子页；正文改为「红圈已指到酸笋发酵，但玩家仍要亲手拨杆」",
+      "「爽点靠等出来」段落初稿写成「一刀砍成三屏」，与 05 节三张牌 + 留牌总量不符；已统一为「晨报 1 屏 → 三张牌 1 屏 → 开档片 1 屏 → 晚报 1 屏，一天 ≤5 次手指」",
+      "AI 成本 ¥0.05/天、800ms、20s 是估算/目标值而非实测；08 节与边界已写明「估算，不是承诺」，并把超时 20s 会怎样写进失败分类 F1–F6",
+      "数字示例（31 碗、¥412、3.5 分）直接取自当前 build 口径的合理值并标「示例文案，数值以规则为准」；不做成硬编码承诺",
+      "D-03 / D-13 不适用于静态提案，不硬写 pass，标 na 并给出理由"
+    ]
+  },
+  "measured": {
+    "when": "2026-12-20（MB77′–MB80′ 收口）",
+    "build": "b9caec7aac",
+    "tool": "mb77_probe / mb78_probe / mb79_probe / mb80_probe（Playwright Chromium，360×800 DSF1）",
+    "viewport": "360x800",
+    "hud": {
+      "topbar_h": 56,
+      "openpill_h": 52,
+      "canvas_h_prep": 444.0,
+      "canvas_h_open": 496.0,
+      "canvas_share_prep_pct": 55.5,
+      "canvas_share_open_pct": 62.0,
+      "text_els_prep": 33,
+      "text_els_open": 32,
+      "clickables": 21,
+      "core_clickables": 9,
+      "cook_card_h_prep": 96,
+      "right_card_h": 48,
+      "tray_h": 48
+    },
+    "recipe": {"subtabs": ["调味", "火候", "粉型", "售价"], "taste_sliders": 8, "noodle_sliders": 5, "blanch_stir_boil": 3},
+    "guide": {"goal_steps": 4, "focus_rings": 1, "focus_hits_control": true}
+  },
+  "targets": {
+    "taps_per_day": 5,
+    "must_do_when_opening_day": 3,
+    "offline_hours_before_catchup": 20,
+    "ai_cost_per_day_rmb_estimate": 0.05,
+    "ai_p95_ms_target": 800,
+    "ai_timeout_s": 20,
+    "template_fallback": true,
+    "batches": [
+      {"id": "MB81′", "name": "每日一页：晨报 + 三张牌 + 晚报（与现有模拟并跑）", "owner": "W1/fork51"},
+      {"id": "MB82′", "name": "阿友开档：自动灶台、自动端碗、离线补齐", "owner": "W2/fork52"},
+      {"id": "MB83′", "name": "制作简化三档：省心 / 标准 / 老手艺", "owner": "W3/fork53"},
+      {"id": "MB84′", "name": "节拍与本土化：时令、南宁旧事、七天色，内容 100 条", "owner": "W1/fork51"},
+      {"id": "MB85′", "name": "AI 文案层：/daily 接口 + 六类失败兜底 + 离线模板", "owner": "W2/fork52"}
+    ]
+  },
+  "sources": [
+    "docs/产品/AI轻量化-2026-12-21/（01-洞察 / 02-定形 / 03-方案 / 04-JHC / product.json）",
+    ".junshi/decision-cards/2026-12-21-AI轻量化方向.md",
+    "docs/设计/视角设计优化-2026-12-20/02-成稿.html（12-20 视角方案，已按方案 A 落地为 MB77′–MB80′）",
+    "docs/研究-游戏UI与人机交互-2026-12-19.md",
+    "https://store.steampowered.com/app/1918540/（The Ramen Sensei 官方截图 4 张：ss2/ss4/ss5/ss6）",
+    "game/data/evidence/mb78-2026-12-20/、mb79-2026-12-20/、mb80-2026-12-20/（本作实测截图）",
+    "docs/ACCEPTANCE.md、.junshi/ledger.md（当期验收与账本，缺口 P1324–P1383）"
+  ],
+  "demo_data": true,
+  "demo_note": "第 04 节四张手机示意与第 05 节部分牌面文案为手写示例，用于说明版式与口径；数字（31 碗、¥412、3.5 分）以规则实算为准，标注「示例文案」。",
+  "files": {
+    "direction": "01-方向.md",
+    "draft": "02-成稿.html",
+    "delivery": "03-交付.md",
+    "jhc": "04-JHC.md",
+    "images_dir": "img/"
+  }
+}
