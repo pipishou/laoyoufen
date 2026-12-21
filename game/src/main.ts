@@ -113,7 +113,8 @@ import { startArena } from "./sim/arena";
 import { beatOf, settleBeat } from "./sim/beat";
 import { beatVerdictText, type BeatId } from "./data/beat";
 // 批 MB50′（解 P1163 · P1180）：三拍面板与全部面板改为动态 import（见 ensurePanels）。
-import { mountBadSaveNotice, mountHud } from "./ui/hud";
+import { mountBadSaveNotice, mountHud, type Hud } from "./ui/hud";
+import { mountDailyShell, type DailyShell } from "./flow/shell";
 // 批 MB31′（解 P1034）：存档进出。界面只转发，校验与落库都在这一层
 import {
   applyImported,
@@ -135,6 +136,13 @@ import { installMobileShell } from "./pwa";
 const hudRoot = document.getElementById("hud");
 const gameRoot = document.getElementById("game");
 if (!hudRoot || !gameRoot) throw new Error("页面缺 #hud / #game 容器");
+/** MB81′：只有显式 ?mode=daily 才进入日循环壳；无参 / classic 仍是旧主线。 */
+const DAILY_SHELL = new URLSearchParams(window.location.search).get("mode") === "daily";
+let dailyShell: DailyShell | null = null;
+function enterDailyShell(): void {
+  if (!dailyShell) dailyShell = mountDailyShell(hudRoot!, state);
+  else dailyShell.render();
+}
 
 // 双端骨架：算 --stage-scale 并挂 resize/横竖屏监听。必须在 Phaser 建游戏前跑，
 // 否则首帧会以桌面尺寸渲染一帧再被缩放，手机上有可见的跳一下。
@@ -210,13 +218,16 @@ loadTelemetry();
  * 先挂会被整块抹掉（第一版就是这么消失的）。
  */
 let guide: Guide;
+const dailyHud: Hud = { render() {}, setEventNarrative() {}, showToast() {} };
+const dailyGuide: Guide = { render() {}, notify() {}, dismiss() {}, hide() {}, show() {} };
+const dailyArena: ArenaUi = { render() {}, destroy() {}, isOpen: () => false, strike: () => false, flee() {} };
 
 // 像素化的两件启动活：先把 12 色板同步成 CSS 变量（画布与内联样式要读），
 // 再把 24×24 图标图集插进 body —— hud 会重写 #hud 的 innerHTML，所以图集只能挂在 body 上。
 applyPalette();
 mountIcons();
 
-const hud = mountHud(hudRoot, {
+const hud: Hud = DAILY_SHELL ? dailyHud : mountHud(hudRoot, {
   onToggleTopping,
   onOpenTab: (tab) => {
     playSfx("ui");
@@ -421,7 +432,7 @@ const hud = mountHud(hudRoot, {
   }
 }
 
-guide = mountGuide(hudRoot, () => {
+guide = DAILY_SHELL ? dailyGuide : mountGuide(hudRoot, () => {
   hud.showToast("引导完成，接下来看你自己", "info");
 });
 
@@ -434,7 +445,7 @@ guide = mountGuide(hudRoot, () => {
 // 批 MB50′（解 P1163 · P1180）：选铺面界面是懒加载 chunk（首屏第一个可点按钮就在这个 chunk 里）。
 // 挂载点与回调不变；chunk 到了立刻渲染一次，开张成功后把渲染包（Phaser + 场景）拉起来。
 let setupScreen: SetupScreen | null = null;
-void import("./ui/setup").then(({ mountSetup }) => {
+if (!DAILY_SHELL || state.phase === "setup") void import("./ui/setup").then(({ mountSetup }) => {
   setupScreen = mountSetup(document.body, {
     onOpen: (siteId, shopName) => {
       const r = openForBusiness(state, siteId, shopName);
@@ -444,6 +455,11 @@ void import("./ui/setup").then(({ mountSetup }) => {
       }
       playSfx("upgrade");
       hud.showToast(`${shopName} 开张了，先调好一碗粉的味道`, "like");
+      if (DAILY_SHELL) {
+        score = scoreOf(state);
+        enterDailyShell();
+        return true;
+      }
       score = scoreOf(state);
       bootWorld();
       refresh();
@@ -454,7 +470,7 @@ void import("./ui/setup").then(({ mountSetup }) => {
   setupScreen.render(state);
 });
 
-const arenaUi: ArenaUi = mountArena(document.body, {
+const arenaUi: ArenaUi = DAILY_SHELL ? dailyArena : mountArena(document.body, {
   getState: () => state,
   onDone: () => {
     refresh();
@@ -1432,6 +1448,12 @@ function announce(key: string): void {
 /* ---------------- 主循环 ---------------- */
 
 function refresh(): void {
+  if (DAILY_SHELL) {
+    score = scoreOf(state);
+    dailyShell?.render();
+    setupScreen?.render(state);
+    return;
+  }
   score = scoreOf(state);
   hud.render(state, score);
   panels?.render(state, score);
@@ -1852,6 +1874,9 @@ function speakBowl(id: string): void {
   });
 }
 
+if (DAILY_SHELL) {
+  if (state.phase !== "setup") enterDailyShell();
+}
 refresh();
 recordSample(state, score.total);
 // 埋点兜底落盘：关页/切后台/每分钟都可能来不及走月结
@@ -1971,6 +1996,7 @@ function bootWorld(): void {
 // 批 MB50′（解 P1163 · P1180）：
 // 首屏是「选铺面」（.setup 盖着 #game），此时不需要 Phaser。只有读档进来已经开张
 // （phase !== "setup"）才立刻拉渲染包；否则等玩家第一次点按（选铺面/开张）再拉。
+if (!DAILY_SHELL) {
 if (state.phase !== "setup") {
   bootWorld();
 } else {
@@ -1981,4 +2007,5 @@ if (state.phase !== "setup") {
   };
   window.addEventListener("pointerdown", warmWorld, true);
   window.addEventListener("keydown", warmWorld, true);
+}
 }
