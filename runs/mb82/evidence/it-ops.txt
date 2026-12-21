@@ -1,0 +1,4 @@
+[watchdog] mb81 上表 420s：超时打栈并 exit 97
+PASS ops:default · d1->2 must=3 total=5 fire=2 log=['flow-to-cards', 'flow-pick-card', 'flow-fire', 'flow-fire', 'flow-next-day']; d2->3 must=3 total=5 fire=2 log=['flow-to-cards', 'flow-pick-card', 'flow-fire', 'flow-fire', 'flow-next-day']; d3->4 must=3 total=5 fire=2 log=['flow-to-cards', 'flow-pick-card', 'flow-fire', 'flow-fire', 'flow-next-day']
+PASS ops:skip · d1->2 must=3 total=3 fire=0 log=['flow-to-cards', 'flow-pick-card', 'flow-next-day']; d2->3 must=3 total=3 fire=0 log=['flow-to-cards', 'flow-pick-card', 'flow-next-day']; d3->4 must=3 total=3 fire=0 log=['flow-to-cards', 'flow-pick-card', 'flow-next-day']
+SUMMARY ok=True out=D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb81-2026-12-21\ops-probe.json

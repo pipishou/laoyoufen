@@ -1,0 +1,108 @@
+{
+  "run_id": "mb83-main",
+  "mode": "T2",
+  "build": "686c08e118",
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 8,
+    "S1": 4,
+    "S2": 1,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "12 张决策牌上线：1 稳 + 2 赌出三选、牌库一览可查不可用的置灰；每张牌只调 sim 既有导出、不新造公式；不可用牌不进三选、兜底 open_regular。主窗实跑 mb83_probe 12/12。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "12 张牌 id 唯一、name/do/stake/why 非空；stake 含风险语义",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-02",
+      "title": "每张 effects(state)：可用态返回动作数组、不可用返回 null、调两次一致、不改入参",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-03",
+      "title": "动作只落 sim 既有导出（invest / soup:0 / 浇头 / price / shiftStart pull / openSignature / frenzyManualStart），不新造公式",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-04",
+      "title": "可用性门槛：钱不够/槽满/段位<9/现金<26000/槽<25%/浇头已 2/价格下限 → 不进三选",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-05",
+      "title": "pickCards 确定性：同 state 同结果、三张互异、1 稳 + 2 赌、新玩家前三天含 open_regular、绝不返回不可用牌、兜底 open_regular",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-06",
+      "title": "runDay × 12 张各跑同 seed 可复现（10 次同值）",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-07",
+      "title": "三张牌可点、每张四行非空不裁、stake 可见（含赌性提示）",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-08",
+      "title": "牌库一览：[data-flow-cta=\"deck\"] 打开 12 张，不可用 data-card-locked=\"1\" 置灰点击无效，返回正常",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-09",
+      "title": "选任意一张（含赌牌）→ running → evening 正常；ops 仍必做 3 / 总 ≤5",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-10",
+      "title": "手机三档无横溢、触控 ≥44、字 ≥12、不裁字；pageerror 0",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-11",
+      "title": "消融红样两档：--mutate pick（不可用牌塞进三选）/ --mutate stake（清空 stake）→ 红",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-12",
+      "title": "回归：mb81/mb82/ai_text/ops、mb74–mb80、mobile、framediff、tsc、vitest、copy、sim、四种子",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-13",
+      "title": "新缺口 P1378–P1382 入文档；范围守卫成立",
+      "status": "pass",
+      "severity": "S2"
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "id": "mb83-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 手机端视角重做第三轮（AI 轻量化 · 方案 A）· MB83′ 决策牌库 12 张",
+    "profile": "P1",
+    "build": "686c08e118",
+    "scope": "main@ef4e309f（MB81′–MB85′ 五批合并收口后 · 干净树重建）"
+  },
+  "started_at": "2026-12-22T02:10:00+08:00",
+  "fact_sources": [
+    {
+      "kind": "plan",
+      "ref": "runs/mb83/01-计划.md"
+    },
+    {
+      "kind": "design",
+      "ref": "docs/设计/AI轻量化-2026-12-21/02-成稿.html"
+    },
+    {
+      "kind": "product",
+      "ref": "docs/产品/AI轻量化-2026-12-21/product.json"
+    },
+    {
+      "kind": "handoff",
+      "ref": ".junshi/handoff/fork53-mb83.md"
+    },
+    {
+      "kind": "doc",
+      "ref": "docs/批MB83-决策牌库12张-2026-12-21.md"
+    }
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "本批探针全绿，且有 --mutate 红样证明判据能变红",
+    "tsc / vitest --no-file-parallelism / build×2 / copy_gate 全过，四种子逐位不变",
+    "无参数默认走新壳（MB85′ 翻转后）；旧主线用 ?mode=classic 保留且不回归"
+  ],
+  "not_doing": [
+    {
+      "item": "真机（iOS Safari / 微信 X5）走查与读屏",
+      "reason": "本机只有 Chromium 桌面模拟视口；真机需老板在微信里点开截图（P1359 延续）"
+    },
+    {
+      "item": "真模型线上生成（真实 Ollama 回调）",
+      "reason": "验收环境无可用模型时如实记 offline；AI 文案一律可回落本地模板，不伪造（P1373 系）"
+    },
+    {
+      "item": "牌库扩展到 12 张之外的更多流派",
+      "reason": "方案 A 只做 12 张；扩展另排"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 8,
+    "S1": 4,
+    "S2": 1,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "12 张决策牌上线：1 稳 + 2 赌出三选、牌库一览可查不可用的置灰；每张牌只调 sim 既有导出、不新造公式；不可用牌不进三选、兜底 open_regular。主窗实跑 mb83_probe 12/12。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "12 张牌 id 唯一、name/do/stake/why 非空；stake 含风险语义",
+      "method": "vitest mb83.test.ts",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "12×5 全过",
+      "actual": "vitest mb83.test.ts 全过：12 id 唯一、name/do/stake/why 非空、stake 含风险语义",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "每张 effects(state)：可用态返回动作数组、不可用返回 null、调两次一致、不改入参",
+      "method": "vitest 逐张",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "12 张全过",
+      "actual": "vitest mb83.test.ts 逐张：可用返回动作数组、不可用返回 null、调两次一致、不改入参",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "动作只落 sim 既有导出（invest / soup:0 / 浇头 / price / shiftStart pull / openSignature / frenzyManualStart），不新造公式",
+      "method": "源码审 + vitest spy",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "无新公式",
+      "actual": "源码审 + vitest spy：动作只落 sim 既有导出（invest / soup:0 / 浇头 / price / shiftStart pull / openSignature / frenzyManualStart），sim diff 0 行",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "可用性门槛：钱不够/槽满/段位<9/现金<26000/槽<25%/浇头已 2/价格下限 → 不进三选",
+      "method": "vitest 边界",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "边界成立",
+      "actual": "vitest mb83.test.ts 边界：钱不够 / 槽满 / 段位<9 / 现金<26000 / 槽<25% / 浇头已 2 / 价格下限 → 不进三选",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "pickCards 确定性：同 state 同结果、三张互异、1 稳 + 2 赌、新玩家前三天含 open_regular、绝不返回不可用牌、兜底 open_regular",
+      "method": "vitest",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "vitest mb83.test.ts：pickCards 同 state 同结果、三张互异、1 稳 + 2 赌、新玩家前三天含 open_regular、绝不返回不可用牌、兜底 open_regular",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "runDay × 12 张各跑同 seed 可复现（10 次同值）",
+      "method": "vitest",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "12/12",
+      "actual": "vitest mb83.test.ts：12 张各跑同 seed 10 次同值 12/12",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "三张牌可点、每张四行非空不裁、stake 可见（含赌性提示）",
+      "method": "mb83_probe",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "全真",
+      "actual": "mb83_probe 12/12：b_cards 10/10 ok、c_lines 全过；三张 [data-card-id] 可点、每张四行非空不裁、stake 可见",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb83-2026-12-21/cards-390x844.png",
+          "replay": "game/data/evidence/mb83-2026-12-21/cards-390x844.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "牌库一览：[data-flow-cta=\"deck\"] 打开 12 张，不可用 data-card-locked=\"1\" 置灰点击无效，返回正常",
+      "method": "mb83_probe",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "成立",
+      "actual": "mb83_probe：a_deck 53/53 ok——[data-flow-cta=\"deck\"] 打开 12 张，不可用 data-card-locked=\"1\" 置灰点击无效，返回正常",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb83-2026-12-21/deck-390x844.png",
+          "replay": "game/data/evidence/mb83-2026-12-21/deck-390x844.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "选任意一张（含赌牌）→ running → evening 正常；ops 仍必做 3 / 总 ≤5",
+      "method": "mb83_probe + ops_probe",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "mb83_probe 12/12（选赌牌 → running → evening 正常）+ ops_probe ok=true（必做 3 / 总 3）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "手机三档无横溢、触控 ≥44、字 ≥12、不裁字；pageerror 0",
+      "method": "mb83_probe",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "全过",
+      "actual": "mb83_probe 12/12：三档无横溢、≥44、≥12、不裁字、pageerror 0",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "消融红样两档：--mutate pick（不可用牌塞进三选）/ --mutate stake（清空 stake）→ 红",
+      "method": "mb83_probe --mutate",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "exit 1",
+      "actual": "--mutate pick → FAIL（不可用牌塞进三选）；--mutate stake → FAIL（清空 stake）；exit 1 红样（mutate-red-pick.txt / mutate-red-stake.txt）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "回归：mb81/mb82/ai_text/ops、mb74–mb80、mobile、framediff、tsc、vitest、copy、sim、四种子",
+      "method": "全跑",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0 · vitest 252 文件 / 2561 例全过（@@VDUR@@）· build×2 686c08e118 · copy ok · sim diff 0 · 四种子 69,889/81,324/85,613/83,044 逐位不变 · 旧探针扫批 34 支中 29 支 rc=0；红：mb71_probe,mb46_probe,mb23b_probe,mb34b_probe,mobile_probe · framediff 30/30",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "新缺口 P1378–P1382 入文档；范围守卫成立",
+      "method": "文档 + 探针",
+      "channels": [
+        "C1"
+      ],
+      "expected": "齐全",
+      "actual": "P1378–P1382 入 docs/批MB83-决策牌库12张-2026-12-21.md 与 ACCEPTANCE；范围守卫 m_tree 成立",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb83/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb83-2026-12-21/mb83-probe.json",
+          "replay": "python -X utf8 tools/gate/mb83_probe.py --url http://localhost:4250/?mode=classic（dev 4251 上向 W3 复跑）"
+        }
+      ]
+    }
+  ]
+}

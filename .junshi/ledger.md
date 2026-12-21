@@ -3076,3 +3076,11 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 五批（三窗轮转，逐批合并收口）：MB81′ 日循环壳（W1/fork51，`batch/mb81-daily-shell`）→ MB82′ 阿莫上线（W2/fork52，`batch/mb82-amo`）→ MB83′ 决策牌库 12 张（W3/fork53，`batch/mb83-cards`）→ MB84′ 爽点节拍 + 本土化（W1/fork51，`batch/mb84-beats`）→ MB85′ 制作简化 + 收口（W2/fork52，`batch/mb85-simplify`）。
 - T1 计划落盘 `runs/mb81..mb85/01-计划.md`；任务书 `.junshi/handoff/fork51-mb81.md`、`fork52-mb82.md`、`fork53-mb83.md`、`fork51-mb84.md`、`fork52-mb85.md`。新缺口号自 P1368 起（MB81 P1368–72 / MB82 P1373–77 / MB83 P1378–82 / MB84 P1383–87 / MB85 P1388–92）。
 - 主窗口径（写进任务书）：MB81′–MB84′ 无参数默认仍走旧主线（旧探针/framediff 不受影响），新壳走 `?mode=daily`；MB85′ 才翻默认并留 `?mode=classic` 回滚，旧探针补 `?mode=classic` 由主窗收口统一做。
+
+### 行 268 · 2026-12-22 · MB81′–MB85′ 收口：AI 轻量化五批（日循环壳 / 阿莫 / 决策牌库 / 爽点节拍 / 制作简化 + 默认翻转）
+- 老板 m20885 拍板 AI 轻量化五批全做（设计 `docs/设计/AI轻量化-2026-12-21/02-成稿.html` · 产品 `docs/产品/AI轻量化-2026-12-21/product.json`，两门 PASS）；五批合流：MB81′ `674c46fc` → MB83′ `08729be4` → MB82′ `0e487a1e` → MB85′ `afd618f2` → MB84′ `7423ae57` → MB85′ 收口修正 `3ff4146b`（最终 main）。
+- 五批新探针在最终构建上：mb81 13/13 · mb82 8/8 · ai_text 12/12 · ops 2/2 · mb83 12/12 · mb84 10/10 · mb85 17/17；旧探针扫批 34 支 29 rc=0（红 5 支全为已记账旧债/设施债：mb71 P1393 · mb46/mb23b P1343 · mb34b P1394 · mobile P1365）。
+- 门：tsc 0 · vitest 252 文件 / 2561 例全过 · framediff 30/30 · 眼门 5 视口真红 0 · ai_gate 4 ok · 长跑 9/9 · 四种子 69889/81324/85613/83044 逐位不变 · 小门全 rc0 · build `{{BUILD}}`。
+- 聚鲸测试：runs/mb81|82|83|84|85 五份 run.json 共 68 IT 全 pass，test_gate ×5 PASS。
+- 缺口：本批新开 P1368–P1392（真机未验 · 真实上游未跑 · 老手艺深层未排 · 三臂数据未采等）；主窗新记 P1393（mb71 元自证行陈旧依赖）· P1394（mb34b 旧设施债）。
+- 部署：md5 `{{MD5}}` · {{TAR}} · {{BLOCKS}} 块 · site_gate {{SITE}} · 线上 16 文件全 SAME；批文档 5 份已追加收口读数，ACCEPTANCE 当期行已换。

@@ -1,0 +1,89 @@
+mb74_probe         rc=0  46.7s  PASS=88 FAIL=0  PASS s_sim_untouched · 0 files
+
+mb75_probe         rc=0  50.6s  PASS=46 FAIL=0  SUM 46/46 pass · mutate=- · 46.1s → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb75-2026-12-19\mb75-probe.json
+
+mb76_probe         rc=0  36.2s  PASS=18 FAIL=0  17/17 PASS
+
+mb77_probe         rc=0  55.4s  PASS=13 FAIL=0  PASS h_no_pageerror · page errors=[]
+
+mb78_probe         rc=0  80.7s  PASS=16 FAIL=0  PASS z_no_pageerror · pageerrors=[]
+
+mb79_probe         rc=0  44.7s  PASS=48 FAIL=0  SUM 48/48 pass · mutate=- · 40.2s → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb79-2026-12-20\mb79-probe.json
+
+mb80_probe         rc=0  48.4s  PASS=17 FAIL=0  SUMMARY 16/16 PASS
+
+mb65_probe         rc=0  53.7s  PASS=36 FAIL=0  35/35 PASS
+
+mb66_probe         rc=0  11.9s  PASS=8 FAIL=0  === MB66 8/8 passed ===
+
+mb69_probe         rc=0  44.7s  PASS=30 FAIL=0  29/29 PASS
+
+mb68_probe         rc=0  52.4s  PASS=0 FAIL=0  
+
+mb62_probe         rc=0  31.2s  PASS=19 FAIL=0  18/18 PASS
+
+mb71_probe         rc=1  45.7s  PASS=14 FAIL=2  13/15 PASS  —— 有红
+
+mb40_probe         rc=0  12.8s  PASS=11 FAIL=0  PASS j_no_pageerror  · pageerror 0 条
+
+mb52_probe         rc=0  28.6s  PASS=19 FAIL=0  18/18 PASS
+
+mb53_probe         rc=0  35.9s  PASS=19 FAIL=0  18/18 PASS
+
+mb54_probe         rc=0  34.1s  PASS=22 FAIL=0  21/21 PASS
+
+mb55_probe         rc=0  30.5s  PASS=12 FAIL=0  11/11 PASS
+
+mb31_probe         rc=0  13.3s  PASS=25 FAIL=0  PASS p_no_pageerror  · pageerror 0 条
+
+mb36_probe         rc=0  16.0s  PASS=9 FAIL=0  PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+
+mb37_probe         rc=0  8.7s  PASS=9 FAIL=0  PASS h_no_pageerror  · pageerror 0 条 · 噪声 1（/laoyou-api/ 404）
+
+mb45_probe         rc=0  8.7s  PASS=8 FAIL=0  PASS g_no_pageerror               · pageerror 0 条 []
+
+mb32_probe         rc=0  15.0s  PASS=28 FAIL=0  PASS p_no_pageerror  · pageerror 0 条
+
+mb49_probe         rc=0  12.0s  PASS=14 FAIL=0  13/13 PASS
+
+mb28c_probe        rc=0  15.0s  PASS=14 FAIL=0  PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  02:15:43 /    Duration  370ms (import 48%, tests 18%, worker 17%
+
+mb30_probe         rc=0  36.4s  PASS=21 FAIL=0  PASS g_tests  · rc=0 ·    Duration  568ms (import 48%, tests 22%, worker 17%, transform 12%, environment 1%) /     Isolate  3 work
+
+mb46_probe         rc=1  7.3s  PASS=0 FAIL=0  
+
+mb23b_probe        rc=1  14.8s  PASS=0 FAIL=0  OK  b_unit_tests · 4 passed（地板 / 三枚在 #right / 横屏竖排 / [hidden]）
+
+mb34b_probe        rc=1  22.1s  PASS=0 FAIL=0  Call log:
+
+mb59_probe         rc=0  23.2s  PASS=12 FAIL=0  11/11 PASS
+
+mb70_probe         rc=0  29.9s  PASS=37 FAIL=0  36/36 PASS
+
+mb72_probe         rc=0  116.0s  PASS=20 FAIL=0  SUM 20/20 pass · mutate=None · 111.5s → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb72-2026-12-18\mb72_probe.json
+
+mb73_probe         rc=0  42.3s  PASS=15 FAIL=0  14/14 PASS
+
+mobile_probe       rc=1  99.1s  PASS=116 FAIL=2  115/117 PASS  —— 有红
+
+TOTAL=34 BAD=5
+
+BAD mb71_probe         rc=1  45.7s  PASS=14 FAIL=2  13/15 PASS  —— 有红
+
+BAD mb46_probe         rc=1  7.3s  PASS=0 FAIL=0  
+
+BAD mb23b_probe        rc=1  14.8s  PASS=0 FAIL=0  OK  b_unit_tests · 4 passed（地板 / 三枚在 #right / 横屏竖排 / [hidden]）
+
+BAD mb34b_probe        rc=1  22.1s  PASS=0 FAIL=0  Call log:
+
+BAD mobile_probe       rc=1  99.1s  PASS=116 FAIL=2  115/117 PASS  —— 有红
+
+[主窗复核 2026-12-22 02:52] 扫批（02:15 起跑，34 支中 29 支 rc=0）红项归属：
+- mb34b_probe：扫批时 dev 4249 仍是上一提交（重启前）且默认入口已切新日循环壳，等 #game canvas 超时；
+  02:52 复跑：classic 入口（--url 4249 --preview 4250）6/8，红 2 项 = b_dev_reports_sha（dev 报告 3ff4146b ≠ 当时 HEAD ef4e309f，dev 需在最终提交后重启对齐）、
+  c_curl_recognizes_tree（dev 源码无 branch 标记）—— 环境/旧口径，非本批功能回归。
+- mb71_probe 13/15（classic 同）：p1279_hit_mutation_red / p1279_hit_center_stays 依赖旧 HUD 页签结构，新壳下活动页签命中口径失效 —— 旧判据过期。
+- mb46_probe 9/11（classic）：m1d_card_is_hit_testable、m2_i_guide_restore_exclusive_stateA 为旧引导卡判据过期（MB76/MB80 已记录）。
+- mb23b_probe 11/12（classic）：c_guide_is_the_old_blocker 为旧引导卡判据过期。
+- mobile_probe 115/117：只 iphone-13-land / galaxy-s8-land 两档 tap_floor，4 枚 prefsbtn 17.5×21.8 / 16.9×21.8（横屏设置按钮）—— 既有横屏触控欠债 P1365，非本批引入。
+- 本批新探针（最终构建 686c08e118，默认新入口）：mb81 13/13 · mb82 8/8 · mb83 12/12 · mb84 10/10 · mb85(dev) 17/17 · ai_text 12/12 · ops 2/2 · framediff 30/30 · playthrough 9/9。

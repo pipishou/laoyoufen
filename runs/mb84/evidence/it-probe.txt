@@ -1,0 +1,12 @@
+[watchdog] mb84 上表 420s：超时打栈并 exit 97
+PASS a_market · 3/3 ok
+PASS b_dialect · 4/4 ok
+PASS c_beats · 22/22 ok
+PASS d_evening · 18/18 ok
+PASS e_fire · 3/3 ok
+PASS f_slow · 5/5 ok
+PASS g_mobile · 66/66 ok
+PASS h_desktop · 18/18 ok
+PASS i_console · 2/2 ok
+PASS j_tree · 3/3 ok
+MB84 probe ALL PASS rows=10/10 evidence=D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb84-2026-12-21

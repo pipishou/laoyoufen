@@ -1,0 +1,114 @@
+{
+  "run_id": "mb82-main",
+  "mode": "T2",
+  "build": "686c08e118",
+  "numbers": {
+    "items_total": 14,
+    "pass": 14,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 8,
+    "S1": 5,
+    "S2": 1,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "阿莫上线：晨报/牌面/晚报三处开口出文案，先过护栏（数字/emoji/长度/字段/黑名单）再渲染；远程不可用、超时或返回坏数据时静默回落本地模板且不挡操作；每日 2 次上限、缓存命中、可改名。主窗实跑 ai_text_probe 12/12、mb82 8/8。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "护栏 validateDailyText：阿拉伯数字（半/全角）、emoji、超长、空、缺字段、未知 cardId、黑名单 → 拒绝给 reason；合法通过",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-02",
+      "title": "远程正常 JSON → 三处 [data-ai-voice] 渲染远程文案、data-ai-local=0、data-ai-offline=0",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-03",
+      "title": "远程含数字 / 坏 JSON / 500 / 超时（>800ms）→ 该句回落本地模板、data-ai-local=1、data-ai-offline=1、无 pageerror",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-04",
+      "title": "缓存：同日同 kind 第二次不发请求（laoyou.amo.cache 命中）；facts 变则新键",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-05",
+      "title": "每日每人 2 次上限（晨 1 晚 1），超限/离线静默回落模板，次日重置",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "服务端 /daily 任何异常回 200 {ok:true,local:true,…}，不回 500；真模型不可用如实记 offline，不伪造",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-07",
+      "title": "12 条留出评测（6 开发 + 6 留出）：逐条记路径/原因/输出/判定 → ai-eval.json；合法样例零 F1/F2/F6",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-08",
+      "title": "三处开口（晨报/牌面/晚报）非空且带 [data-ai-voice]；offline 时三处本地模板非空",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-09",
+      "title": "阿莫文案不挡操作：晨报主 CTA 中心命中自身（文案到达前后都可点）；无弹层/无自锁",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-10",
+      "title": "改名：2–4 字生效写 laoyou.ai.name，晨报/晚报/离线模板跟随；1 字/5 字/空回落「阿莫」",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-11",
+      "title": "手机 360×800 三档无横溢、≥44、≥12、不裁字；ops 仍必做 3 / 总 ≤5",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-12",
+      "title": "消融红样两档：--mutate digits 放过数字 / --mutate offline 断网不回退 → exit 1 红",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-13",
+      "title": "回归：mb81、mb74–mb80、mobile、framediff、tsc、vitest、copy、sim、四种子",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-14",
+      "title": "新缺口 P1373–P1377 入文档；范围守卫成立",
+      "status": "pass",
+      "severity": "S2"
+    }
+  ]
+}

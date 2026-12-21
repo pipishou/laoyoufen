@@ -1,0 +1,465 @@
+{
+  "id": "mb84-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 手机端视角重做第三轮（AI 轻量化 · 方案 A）· MB84′ 爽点节拍与本土化",
+    "profile": "P1",
+    "build": "686c08e118",
+    "scope": "main@ef4e309f（MB81′–MB85′ 五批合并收口后 · 干净树重建）"
+  },
+  "started_at": "2026-12-22T02:10:00+08:00",
+  "fact_sources": [
+    {
+      "kind": "plan",
+      "ref": "runs/mb84/01-计划.md"
+    },
+    {
+      "kind": "design",
+      "ref": "docs/设计/AI轻量化-2026-12-21/02-成稿.html"
+    },
+    {
+      "kind": "product",
+      "ref": "docs/产品/AI轻量化-2026-12-21/product.json"
+    },
+    {
+      "kind": "handoff",
+      "ref": ".junshi/handoff/fork51-mb84.md"
+    },
+    {
+      "kind": "doc",
+      "ref": "docs/批MB84-爽点节拍与本土化-2026-12-21.md"
+    }
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "本批探针全绿，且有 --mutate 红样证明判据能变红",
+    "tsc / vitest --no-file-parallelism / build×2 / copy_gate 全过，四种子逐位不变",
+    "无参数默认走新壳（MB85′ 翻转后）；旧主线用 ?mode=classic 保留且不回归"
+  ],
+  "not_doing": [
+    {
+      "item": "真机（iOS Safari / 微信 X5）走查与读屏",
+      "reason": "本机只有 Chromium 桌面模拟视口；真机需老板在微信里点开截图（P1359 延续）"
+    },
+    {
+      "item": "真模型线上生成（真实 Ollama 回调）",
+      "reason": "验收环境无可用模型时如实记 offline；AI 文案一律可回落本地模板，不伪造（P1373 系）"
+    },
+    {
+      "item": "更丰富的方言/声优配音",
+      "reason": "本批只做文案层开关（mandarin / dialect 两版），不动音频"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 7,
+    "S1": 5,
+    "S2": 1,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "阿莫营业时画面会说话：出餐 / 收入 / 夸赞 / 连击 / 里程碑按进度飘字与连击（首日 6 次、首条 0.13s、最大间隔 1.4s，pointer-events:none 不挡操作）；晚报加了「今日之最」「明日预告」；晨报带「南宁 · 行情」标签（五类行情与 sim 逐位一致）与方言开关；文案过 copy_gate。主窗实跑 mb84_probe 10/10。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "beats[] 纯函数确定性、按 atMin 排序、同输入同输出；含出餐/收入/夸赞/连击/里程碑类",
+      "method": "vitest mb84.test.ts",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "vitest mb84.test.ts 全过：beats[] 确定性、按 atMin 排序、同输入同输出；含出餐 / 收入 / 夸赞 / 连击 / 里程碑类",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "beatTick(nowMs, runState) 按进度吐爽点，不集中开头；间隔轴 ≤20s",
+      "method": "vitest + mb84_probe",
+      "channels": [
+        "C3",
+        "C2"
+      ],
+      "expected": "成立",
+      "actual": "vitest mb84.test.ts + mb84_probe：beatTick 按进度吐爽点不集中开头；间隔轴 ≤20s",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "running 幕真实可见 .pop-text/.combo：每次自动营业 ≥3 次；相邻最大间隔 ≤20s；首条 ≤6s；pointer-events:none、不挡 [data-flow-fire]",
+      "method": "mb84_probe 三天采样",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "全过",
+      "actual": "mb84_probe 10/10 ALL PASS：三天采样首日 pops count=6（慢速 11）、首条 0.13s ≤6s、相邻最大间隔 1.4s（慢速 4.5s）≤20s；pointer-events:none、不挡 [data-flow-fire]",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb84-2026-12-21/360x800-running.png",
+          "replay": "game/data/evidence/mb84-2026-12-21/360x800-running.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "晚报 [data-flow-best]「今日之最」与 [data-flow-hook]「明日预告」非空且来自当日 facts",
+      "method": "mb84_probe",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "非空",
+      "actual": "mb84_probe：c_beats 全过——[data-flow-best] 与 [data-flow-hook] 非空且来自当日 facts",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb84-2026-12-21/360x800-evening.png",
+          "replay": "game/data/evidence/mb84-2026-12-21/360x800-evening.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "todayMarket：回南天/赶圩日/高温天/台风外围/寒潮五类各命中一次，修正值与 market.ts 逐位一致；无命中=常规日",
+      "method": "vitest",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "5×2 过",
+      "actual": "vitest mb84.test.ts：五类行情各命中一次，修正值与 market.ts 逐位一致；无命中=常规日",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "晨报 [data-local-market] 含「南宁」+行情名；不同行情日显示不同（≥2 个 state）",
+      "method": "mb84_probe",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "成立",
+      "actual": "mb84_probe：a_market 3/3 ok——[data-local-market] 含「南宁」+ 行情名；不同行情日显示不同（≥2 state）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb84-2026-12-21/360x800-market.png",
+          "replay": "game/data/evidence/mb84-2026-12-21/360x800-market.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "同一天的晨报/递牌/晚报共用同一 marketToday(state)（不各算各的）",
+      "method": "vitest + 探针",
+      "channels": [
+        "C3",
+        "C2"
+      ],
+      "expected": "同 one id",
+      "actual": "vitest + mb84_probe：晨报 / 递牌 / 晚报共用同一 marketToday(state)，同 one id",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "方言开关 laoyou.ai.dialect：默认 mandarin；切 dialect 后 greet 文案不同且非空、刷新保持；两版均无阿拉伯数字/emoji",
+      "method": "mb84_probe + vitest",
+      "channels": [
+        "C2",
+        "C3"
+      ],
+      "expected": "成立",
+      "actual": "mb84_probe：b_dialect 4/4 ok——默认 mandarin；切 dialect 后 greet 不同非空、刷新保持；两版无阿拉伯数字 / emoji",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb84-2026-12-21/360x800-dialect.png",
+          "replay": "game/data/evidence/mb84-2026-12-21/360x800-dialect.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "语气层：模板含南宁地名/街坊称呼与白名单掌故；无竞品名/真实店名",
+      "method": "vitest + copy_gate",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "过",
+      "actual": "vitest mb84.test.ts + copy_gate ok（0 处别的作品名）：模板含南宁地名 / 街坊称呼与白名单掌故，无竞品名 / 真实店名",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "手机三档无横溢、不裁字、触控 ≥44；ops 仍必做 3 / 总 ≤5；pageerror 0",
+      "method": "mb84_probe + ops_probe",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "全过",
+      "actual": "mb84_probe 10/10（手机三档无横溢、不裁字、触控 ≥44、pageerror 0）+ ops_probe ok=true（必做 3 / 总 3）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "消融红样两档：--mutate pops → 次数/间隔红；--mutate market → [data-local-market] 红",
+      "method": "mb84_probe --mutate",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "exit 1",
+      "actual": "--mutate pops → FAIL（次数 / 间隔红，mutate-red-pops.txt）；--mutate market → FAIL（a_market，mutate-red-market.txt）；exit 1",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "回归：mb81/mb82/mb83/ai_text/ops、mb74–mb80、mobile、framediff、tsc、vitest、copy、sim、四种子",
+      "method": "全跑",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0 · vitest 252 文件 / 2561 例全过（@@VDUR@@）· build×2 686c08e118 · copy ok · sim diff 0 · 四种子 69,889/81,324/85,613/83,044 逐位不变 · 旧探针扫批 34 支中 29 支 rc=0；红：mb71_probe,mb46_probe,mb23b_probe,mb34b_probe,mobile_probe · framediff 30/30",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "新缺口 P1383–P1387 入文档；范围守卫成立",
+      "method": "文档 + 探针",
+      "channels": [
+        "C1"
+      ],
+      "expected": "齐全",
+      "actual": "P1383–P1387 入 docs/批MB84-爽点节拍与本土化-2026-12-21.md 与 ACCEPTANCE；范围守卫 m_tree 成立",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb84/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+          "replay": "python -X utf8 tools/gate/mb84_probe.py --url http://localhost:4250/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+RED-OK pick · 临时让 pickCards 硬塞 signature_yajiao；三选 ids=['open_regular', 'signature_yajiao', 'sour_up'] 牌库置灰=['one_less_yuan', 'signature_yajiao', 'lunch_frenzy'] 交集=['signature_yajiao']
+RESTORED True bytes=15635

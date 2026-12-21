@@ -1,0 +1,108 @@
+{
+  "run_id": "mb85-main",
+  "mode": "T2",
+  "build": "686c08e118",
+  "numbers": {
+    "items_total": 13,
+    "pass": 13,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 7,
+    "S1": 5,
+    "S2": 1,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "把「默认」交给了省事的玩法：清档打开就是晨报，只点主 CTA → 一张牌 → 收晚报 → 次日晨报，必做 3 下；新手首日给「开张就三件事」一键教练（68→71）；默认全程不出现滑杆（手作留在「老手艺」和「自己看店 / ?mode=classic」）。主窗实跑 mb85_probe 17/17（连跑两次）、ai_text 12/12、ops、framediff 30/30、眼门真红 0、AI 门 4 ok、长跑 9/9、四种子逐位不变。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "默认翻转：清档后不带参数打开 → [data-flow=\"daily\"] 晨报；?mode=classic → 旧主线 [data-openpill] 在、[data-flow] 无",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-02",
+      "title": "素人 3 步走完一天：360×800 清档无参，只点主 CTA → 一张牌 → 收晚报 → 次日晨报；必做 pointerdown=3、总 ≤5",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-03",
+      "title": "默认三件：新手首日 [data-flow-defaults] 三行（跟教练调/价 ¥10/酸笋+豆豉）可见；[data-flow-coach] 一键后分数 ≥70；价=10；两浇头在",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-04",
+      "title": "默认路径（晨报/选牌/晚报）无 input[type=range] 滑杆；滑杆只在「老手艺」深层 [data-flow-cta=\"craft\"] 打开后出现",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-05",
+      "title": "「自己看店」入口：新壳点 [data-flow-effort=\"classic\"] → 旧主线，同存档不丢；旧主线「交给阿莫」→ 回新壳",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-06",
+      "title": "老手作路径可回滚：?mode=classic 完整旧行为（旧探针带 classic 可跑）",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-07",
+      "title": "三臂 A/B/C：?arm= 可覆盖、laoyou.ai.arm 持久化、同 seed 同组；A 无可选总=3、B 总 ≤5、C 总 ≤6；埋点落 laoyou.ai.experiment",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-08",
+      "title": "改名生效：设「阿明」→ 晨报/晚报/离线模板出现「阿明」不出现「阿莫」；1 字/5 字/空回落「阿莫」",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-09",
+      "title": "手机 360×800/375×667/390×844 无横溢、≥44、≥12、不裁字、pageerror 0；桌面 1440×900 可用",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-10",
+      "title": "消融红样两档：--mutate default-classic（无参落旧壳）→ ①红；--mutate arm（C 当 A 档）→ ⑦红",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-11",
+      "title": "回归（主窗收口，旧探针带 ?mode=classic）",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-12",
+      "title": "门：build×2 同 id；eye_gate 5 视口真红 0；ai_gate 4 ok；长跑 9/9 在最终构建上跑",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-13",
+      "title": "新缺口 P1388–P1392 入文档；runs/mb85/03-验收.md 记主窗素人 3 步实测与真机 not_run",
+      "status": "pass",
+      "severity": "S2"
+    }
+  ]
+}

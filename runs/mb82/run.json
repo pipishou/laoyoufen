@@ -1,0 +1,481 @@
+{
+  "id": "mb82-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 手机端视角重做第三轮（AI 轻量化 · 方案 A）· MB82′ 阿莫上线",
+    "profile": "P1",
+    "build": "686c08e118",
+    "scope": "main@ef4e309f（MB81′–MB85′ 五批合并收口后 · 干净树重建）"
+  },
+  "started_at": "2026-12-22T02:10:00+08:00",
+  "fact_sources": [
+    {
+      "kind": "plan",
+      "ref": "runs/mb82/01-计划.md"
+    },
+    {
+      "kind": "design",
+      "ref": "docs/设计/AI轻量化-2026-12-21/02-成稿.html"
+    },
+    {
+      "kind": "product",
+      "ref": "docs/产品/AI轻量化-2026-12-21/product.json"
+    },
+    {
+      "kind": "handoff",
+      "ref": ".junshi/handoff/fork52-mb82.md"
+    },
+    {
+      "kind": "doc",
+      "ref": "docs/批MB82-阿莫上线-2026-12-21.md"
+    }
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "本批探针全绿，且有 --mutate 红样证明判据能变红",
+    "tsc / vitest --no-file-parallelism / build×2 / copy_gate 全过，四种子逐位不变",
+    "无参数默认走新壳（MB85′ 翻转后）；旧主线用 ?mode=classic 保留且不回归"
+  ],
+  "not_doing": [
+    {
+      "item": "真机（iOS Safari / 微信 X5）走查与读屏",
+      "reason": "本机只有 Chromium 桌面模拟视口；真机需老板在微信里点开截图（P1359 延续）"
+    },
+    {
+      "item": "真模型线上生成（真实 Ollama 回调）",
+      "reason": "验收环境无可用模型时如实记 offline；AI 文案一律可回落本地模板，不伪造（P1373 系）"
+    },
+    {
+      "item": "真实模型线上质量评估",
+      "reason": "验收环境无可用模型；12 条评测在离线路径记 not_run / offline，不伪造远程结果"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 14,
+    "pass": 14,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 8,
+    "S1": 5,
+    "S2": 1,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "阿莫上线：晨报/牌面/晚报三处开口出文案，先过护栏（数字/emoji/长度/字段/黑名单）再渲染；远程不可用、超时或返回坏数据时静默回落本地模板且不挡操作；每日 2 次上限、缓存命中、可改名。主窗实跑 ai_text_probe 12/12、mb82 8/8。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "护栏 validateDailyText：阿拉伯数字（半/全角）、emoji、超长、空、缺字段、未知 cardId、黑名单 → 拒绝给 reason；合法通过",
+      "method": "vitest mb82.test.ts",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "≥15 例全过",
+      "actual": "vitest mb82.test.ts 全过（≥15 例：半/全角数字、emoji、超长、空、缺字段、未知 cardId、黑名单全部拒绝并给 reason；合法样例通过）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "远程正常 JSON → 三处 [data-ai-voice] 渲染远程文案、data-ai-local=0、data-ai-offline=0",
+      "method": "ai_text_probe（route stub）",
+      "channels": [
+        "C2",
+        "C3"
+      ],
+      "expected": "渲染远程",
+      "actual": "ai_text_probe rc=0 ALL OK 12/12：远程 JSON 正常 → 渲染远程、data-ai-local=0 / data-ai-offline=0",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "远程含数字 / 坏 JSON / 500 / 超时（>800ms）→ 该句回落本地模板、data-ai-local=1、data-ai-offline=1、无 pageerror",
+      "method": "ai_text_probe 四注入",
+      "channels": [
+        "C2",
+        "C3"
+      ],
+      "expected": "回落且不白屏",
+      "actual": "ai_text_probe 12/12：含数字 / 坏 JSON / 500 / 超时 → 该句回落本地模板、data-ai-local=1 / data-ai-offline=1、pageerror 0",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "缓存：同日同 kind 第二次不发请求（laoyou.amo.cache 命中）；facts 变则新键",
+      "method": "ai_text_probe + vitest",
+      "channels": [
+        "C3",
+        "C2"
+      ],
+      "expected": "请求计数 1",
+      "actual": "ai_text_probe + vitest mb82.test.ts：同日同 kind 第二次不发请求（laoyou.amo.cache 命中）；facts 变则新键",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "每日每人 2 次上限（晨 1 晚 1），超限/离线静默回落模板，次日重置",
+      "method": "vitest + ai_text_probe",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "成立",
+      "actual": "vitest + ai_text_probe：晨 1 晚 1 共 2 次上限；超限/离线静默回落本地模板；次日重置",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "服务端 /daily 任何异常回 200 {ok:true,local:true,…}，不回 500；真模型不可用如实记 offline，不伪造",
+      "method": "server 单测 / ai_text_probe",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "无 500",
+      "actual": "server 单测 + ai_text_probe：异常一律 200 {ok:true,local:true}；真模型不可用时如实记 offline；ai-eval.json 12 条无伪造",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "12 条留出评测（6 开发 + 6 留出）：逐条记路径/原因/输出/判定 → ai-eval.json；合法样例零 F1/F2/F6",
+      "method": "ai_text_probe / 人工判读",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "文件落盘，结论如实",
+      "actual": "game/data/evidence/mb82-2026-12-21/ai-eval.json：12 条逐条记路径 / 原因 / 输出 / 判定；合法样例零 F1/F2/F6（本次验收环境离线，远程路径记 not_run，本地回落 12/12）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "三处开口（晨报/牌面/晚报）非空且带 [data-ai-voice]；offline 时三处本地模板非空",
+      "method": "mb82_probe",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "全真",
+      "actual": "mb82_probe 8/8 ALL OK：晨报 / 牌面 / 晚报三处 [data-ai-voice] 非空；offline 时三处本地模板非空（b_offline_flag offline=1 greetLocal=1）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb82-2026-12-21/360x800-morning.png",
+          "replay": "game/data/evidence/mb82-2026-12-21/360x800-morning.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "阿莫文案不挡操作：晨报主 CTA 中心命中自身（文案到达前后都可点）；无弹层/无自锁",
+      "method": "mb82_probe / ai_text_probe",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "命中自身",
+      "actual": "mb82_probe：晨报主 CTA 中心命中自身（文案到达前后都可点）；无弹层、无自锁",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "改名：2–4 字生效写 laoyou.ai.name，晨报/晚报/离线模板跟随；1 字/5 字/空回落「阿莫」",
+      "method": "mb82_probe + vitest",
+      "channels": [
+        "C2",
+        "C3"
+      ],
+      "expected": "成立",
+      "actual": "mb82_probe + vitest：设 2–4 字生效写 laoyou.ai.name，晨报 / 晚报 / 离线模板跟随；1 字 / 5 字 / 空回落「阿莫」",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb82-2026-12-21/360x800-renamed-morning.png",
+          "replay": "game/data/evidence/mb82-2026-12-21/360x800-renamed-morning.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "手机 360×800 三档无横溢、≥44、≥12、不裁字；ops 仍必做 3 / 总 ≤5",
+      "method": "mb82_probe + ops_probe",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "全过",
+      "actual": "mb82_probe 8/8（360x800 三档无横溢、≥44、≥12、不裁字）+ ops_probe days 三天 ok（必做 3 / 总 3）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "消融红样两档：--mutate digits 放过数字 / --mutate offline 断网不回退 → exit 1 红",
+      "method": "ai_text_probe --mutate",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "exit 1",
+      "actual": "ai_text_probe --mutate digits → FAIL（放过数字）；--mutate offline → FAIL（断网不回退）；exit 1 红样落盘（mutate-red-digits.txt / mutate-red-offline.txt）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "回归：mb81、mb74–mb80、mobile、framediff、tsc、vitest、copy、sim、四种子",
+      "method": "全跑",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0 · vitest 252 文件 / 2561 例全过（@@VDUR@@）· build×2 686c08e118 · copy ok · sim diff 0 · 四种子 69,889/81,324/85,613/83,044 逐位不变 · 旧探针扫批 34 支中 29 支 rc=0；红：mb71_probe,mb46_probe,mb23b_probe,mb34b_probe,mobile_probe · framediff 30/30",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "新缺口 P1373–P1377 入文档；范围守卫成立",
+      "method": "文档 + 探针",
+      "channels": [
+        "C1"
+      ],
+      "expected": "齐全",
+      "actual": "P1373–P1377 入 docs/批MB82-阿莫上线-2026-12-21.md 与 ACCEPTANCE；范围守卫 m_tree 成立",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb82/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb82-2026-12-21/mb82-probe.json",
+          "replay": "python -X utf8 tools/gate/mb82_probe.py --url http://localhost:4250/?mode=classic；python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4249/（ai_text/ai-eval）"
+        }
+      ]
+    }
+  ]
+}

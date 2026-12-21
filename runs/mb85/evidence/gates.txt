@@ -1,0 +1,32 @@
+# 主窗收口门读数（老友粉店 · MB81′–MB85′ 合流后 · main@ef4e309f）
+# build（干净树重建 ×2 同值）= 686c08e118
+tsc: rc=0（0 行）
+vitest: 252 文件 / 2561 例全过（155.98s）
+build×2: 同 id 686c08e118
+copy_gate: [copy-gate] ok —— 玩家可见文案 0 处别的作品名
+debug_exit_gate: no_localhost         ok
+audit_counts: 对账全过（或文档没写、已标 SKIP）
+audit_pixel:   sechd 段数 74 | icon( 调用 70 ·   data-act 种类 52
+subset-font: 走系统回落的字: ›−∞≈≠≤≥⌄⚠✎✓㎡️﻿🔥 · OK 子集覆盖全部源码字符
+gen:server: rc=0（entry-counts.json 无 diff）
+ai_gate: rc=0（4 个 "ok": true）
+framediff(?mode=classic): [framediff] 全通过（30 张 = 10 状态 × 3 视口，允许外逐点相同）
+playthrough(?mode=classic, 5 分钟): rc=0 · 9/9
+[playthrough] 跑了 5 分钟 · 策略 a · 到第 40 天 · 动作 {'open': 40, 'wait': 2328, 'next-day': 39, 'event': 10}
+[playthrough] fps min 54.0 / avg 60.0（采样 2417 次）
+[playthrough] 堆采样 12 次 · 增长 0.0
+[playthrough] 一句话接口 3 次（0.07 次/天，上限 3.0）
+[playthrough] console error 16 条（其中不在白名单 0 条）· 4xx 16 条（不在接口 0 条）
+  ok    hud_alive
+  ok    days_reached
+  ok    phase_playing
+  ok    fps_min
+  ok    fps_avg
+  ok    errors_clean
+  ok    http_only_api
+  ok    api_budget
+  ok    heap_bounded
+[playthrough] 全通过 · 证据 → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\playthrough
+standin 四种子（npm run -s probe:standin，独立跑，rc=0）: 月均营收 69,889/81,324/85,613/83,044 · 期末现金 128,937/119,205/161,907/110,839（逐位同基线）
+eye_gate shot --slug mb81-mb85-2026-12-22（?mode=classic）: rc=0 · 5 视口 ok · 真红 0 · 白名单 0
+旧探针回归扫批（classic URL，见 regression.txt）: 34 支中 29 支 rc=0；红：mb71_probe,mb46_probe,mb23b_probe,mb34b_probe,mobile_probe

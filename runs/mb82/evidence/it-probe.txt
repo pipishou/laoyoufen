@@ -1,0 +1,18 @@
+[watchdog] mb82 上表 420s：超时打栈并 exit 97
+PASS b_offline_flag · offline=1 greetLocal=1 greet=「阿莫一早就守在灶边了，老板，今天也稳稳当当。」 bad=[]
+PASS c_morning_voice · voices=[('morning-greet', '1', 22), ('morning-brief', '1', 52)] briefSlot=1
+PASS g_rename_morning · name=李姐 who=李姐 · 晨报 greet=「李姐一早就守在灶边了，老板，今天也稳稳当当。」 bad=[]
+PASS e_evening_voice · bad=[]
+PASS f_cta_hit · bad=[]
+PASS h_ops_3days · [{"dayBefore": 1, "dayAfter": 2, "log": ["flow-to-cards", "flow-pick-card", "flow-next-day"], "must": 3, "total": 3, "ok": true}, {"dayBefore": 2, "dayAfter": 3, "log": ["flow-to-cards", "flow-pick-card", "flow-next-day"], "must": 3, "total": 3, "ok": true}, {"dayBefore": 3, "dayAfter": 4, "log": ["flow-to-cards", "flow-pick-card", "flow-next-day"], "must": 3, "total": 3, "ok": true}]
+PASS i_overflow · bad=[]
+PASS j_pageerrors · pageerrors=[]
+PASS b_offline_flag · offline=1 greetLocal=1 greet=「阿莫一早就守在灶边了，老板，今天也稳稳当当。」 bad=[]
+PASS c_morning_voice · voices=[('morning-greet', '1', 22), ('morning-brief', '1', 52)] briefSlot=1
+PASS g_rename_morning · name=李姐 who=李姐 · 晨报 greet=「李姐一早就守在灶边了，老板，今天也稳稳当当。」 bad=[]
+PASS e_evening_voice · bad=[]
+PASS f_cta_hit · bad=[]
+PASS h_ops_3days · [{"dayBefore": 1, "dayAfter": 2, "log": ["flow-to-cards", "flow-pick-card", "flow-next-day"], "must": 3, "total": 3, "ok": true}, {"dayBefore": 2, "dayAfter": 3, "log": ["flow-to-cards", "flow-pick-card", "flow-next-day"], "must": 3, "total": 3, "ok": true}, {"dayBefore": 3, "dayAfter": 4, "log": ["flow-to-cards", "flow-pick-card", "flow-next-day"], "must": 3, "total": 3, "ok": true}]
+PASS i_overflow · bad=[]
+PASS j_pageerrors · pageerrors=[]
+ALL OK 8/8 → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb82-2026-12-21\mb82-probe.json

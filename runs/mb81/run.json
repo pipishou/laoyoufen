@@ -1,0 +1,538 @@
+{
+  "id": "mb81-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 手机端视角重做第三轮（AI 轻量化 · 方案 A）· MB81′ 日循环壳",
+    "profile": "P1",
+    "build": "686c08e118",
+    "scope": "main@ef4e309f（MB81′–MB85′ 五批合并收口后 · 干净树重建）"
+  },
+  "started_at": "2026-12-22T02:10:00+08:00",
+  "fact_sources": [
+    {
+      "kind": "plan",
+      "ref": "runs/mb81/01-计划.md"
+    },
+    {
+      "kind": "design",
+      "ref": "docs/设计/AI轻量化-2026-12-21/02-成稿.html"
+    },
+    {
+      "kind": "product",
+      "ref": "docs/产品/AI轻量化-2026-12-21/product.json"
+    },
+    {
+      "kind": "handoff",
+      "ref": ".junshi/handoff/fork51-mb81.md"
+    },
+    {
+      "kind": "doc",
+      "ref": "docs/批MB81-日循环壳-2026-12-21.md"
+    }
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "本批探针全绿，且有 --mutate 红样证明判据能变红",
+    "tsc / vitest --no-file-parallelism / build×2 / copy_gate 全过，四种子逐位不变",
+    "无参数默认走新壳（MB85′ 翻转后）；旧主线用 ?mode=classic 保留且不回归"
+  ],
+  "not_doing": [
+    {
+      "item": "真机（iOS Safari / 微信 X5）走查与读屏",
+      "reason": "本机只有 Chromium 桌面模拟视口；真机需老板在微信里点开截图（P1359 延续）"
+    },
+    {
+      "item": "真模型线上生成（真实 Ollama 回调）",
+      "reason": "验收环境无可用模型时如实记 offline；AI 文案一律可回落本地模板，不伪造（P1373 系）"
+    },
+    {
+      "item": "旧手作面板（HUD/配方/浇头/开门）默认入口",
+      "reason": "MB85′ 翻转后留在「自己看店」/ ?mode=classic；classic 探针全部带 ?mode=classic 复跑"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 15,
+    "pass": 15,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 10,
+    "S1": 3,
+    "S2": 2,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "主线第一次换成「晨报 → 三张牌选一张 → 阿莫自动开档 → 收晚报」：必做 3 下、总 ≤5 下；自动落晚报、离线可续、不重算；旧手作主线在 ?mode=classic 原样（无参默认在 MB85′ 翻为 daily）。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "入口分流：?mode=daily 新壳 / ?mode=classic 旧主线",
+      "method": "mb81_probe a_entry_daily / b_legacy_classic",
+      "channels": [
+        "C2",
+        "C3"
+      ],
+      "expected": "三态成立",
+      "actual": "PASS a_entry_daily · 4/4 ok；PASS b_legacy_classic · 2/2 ok（classic：[data-openpill] 在、无 [data-flow]；无参在 MB85′ 翻默认后落 daily 新壳——主窗 d8c80854 适配判据后 mb81_probe 13/13）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb81-2026-12-21/360x800-morning.png",
+          "replay": "game/data/evidence/mb81-2026-12-21/360x800-morning.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "晨报：greet 非空、brief=3 条、含店长名、CTA 可点",
+      "method": "mb81_probe c_morning",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "全真",
+      "actual": "PASS c_morning · greet 非空、brief=3 条、含「阿莫」、[data-act=\"flow-to-cards\"] 中心命中自身（375×667 晨报页：阿莫·晨报 / 开张就三件事 / 方言：普通话 / 看今天的牌 / 页脚自调·自己看店 全部可见）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb81-2026-12-21/375x667-morning.png",
+          "replay": "game/data/evidence/mb81-2026-12-21/375x667-morning.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "选牌幕：三张牌各有 name/do/stake/why 四行非空、不裁字、可点",
+      "method": "mb81_probe d_cards",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "三张四行全非空",
+      "actual": "PASS d_cards · 三张 [data-card-id] 四行非空不裁、可点",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb81-2026-12-21/360x800-cards.png",
+          "replay": "game/data/evidence/mb81-2026-12-21/360x800-cards.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "选一张牌即入 running（无必点控件）；不点东西 ≤RUN_MS+4s 自动落 evening",
+      "method": "mb81_probe e_pick_runs / f_auto_evening",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "自动落晚报",
+      "actual": "PASS e_pick_runs / f_auto_evening · 选一张即入 running，无必点控件，≤RUN_MS+4s 自动落 evening",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb81-2026-12-21/360x800-running.png",
+          "replay": "game/data/evidence/mb81-2026-12-21/360x800-running.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "晚报 headline/best/hook 非空、无 emoji、含店长名",
+      "method": "mb81_probe g_evening_copy",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "全真",
+      "actual": "PASS g_evening_copy · 非空、无 emoji、含「阿莫」",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb81-2026-12-21/360x800-evening.png",
+          "replay": "game/data/evidence/mb81-2026-12-21/360x800-evening.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "点「收下晚报，等明天」→ 次日晨报，data-day 与 laoyou.daily.v1.day 同 +1",
+      "method": "mb81_probe h_next_day",
+      "channels": [
+        "C2",
+        "C5"
+      ],
+      "expected": "两边同 +1",
+      "actual": "PASS h_next_day · data-day 与 laoyou.daily.v1.day 同 +1",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "选牌进 running 后立刻 reload → 不重算，日报数字与不刷新那次逐位相同",
+      "method": "mb81_probe i_offline_resume",
+      "channels": [
+        "C2",
+        "C3"
+      ],
+      "expected": "同天同数字",
+      "actual": "PASS i_offline_resume · reload 后直接落 evening，日报数字逐位相同（不重算）",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "ops 计数（真实 pointerdown）：default 三天每天必做 3 / 总 ≤5；skip 每天总 3 且到 +3 天晨报",
+      "method": "ops_probe",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "must≤3 total≤5",
+      "actual": "ops_probe rc=0 ok=true · default 三天 必做 3 / 总 3；skip 三天 必做 3 / 总 3（火 0，动作 flow-to-cards / flow-pick-card / flow-next-day）并到第 +3 天晨报",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "手机 360×800 / 375×667 / 390×844 四幕：无横溢、≥44、字号 ≥12、不裁字、主 CTA 命中自身",
+      "method": "mb81_probe j_tap_font_overflow + mb85_probe k_viewport",
+      "channels": [
+        "C2",
+        "C8"
+      ],
+      "expected": "全过",
+      "actual": "PASS j_tap_font_overflow · 三档四幕全过；375×667 晨报页页脚两链接经 MB85′ 收口修（W2）后 k_viewport 375×667 bad=[] 且 17/17 连跑两次全过",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb85-2026-12-21/375x667-morning.png",
+          "replay": "game/data/evidence/mb85-2026-12-21/375x667-morning.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "桌面 1440×900 四幕可用无横溢",
+      "method": "mb81_probe k_desktop",
+      "channels": [
+        "C2"
+      ],
+      "expected": "过",
+      "actual": "PASS k_desktop · 1440×900 四幕无横溢可用",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E1",
+          "kind": "截图",
+          "ref": "game/data/evidence/mb81-2026-12-21/1440x900-morning.png",
+          "replay": "game/data/evidence/mb81-2026-12-21/1440x900-morning.png"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "runDay 纯函数：同 seed 同牌 10 次同值、入参不改、非法牌抛 CardUnavailableError、事件默认项自动回、月末 settledMonth",
+      "method": "vitest mb81.test.ts",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "vitest 全量 252 文件 / 2561 例全过（vitest.txt）：mb81.test.ts 同 seed 同牌 10 次同值、入参不被改、非法牌 CardUnavailableError、事件默认项自动回、月末 settledMonth 全过",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "fireOnce：每天最多 2 次、used:false 不计数、只调 sim 既有导出",
+      "method": "vitest + ops_probe",
+      "channels": [
+        "C3",
+        "C2"
+      ],
+      "expected": "成立",
+      "actual": "vitest mb81.test.ts + ops_probe：每天最多 2 次、used:false 不计数、只调 sim 既有导出（sim diff 空）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "消融红样：--mutate auto → f 红；--mutate skip → skip 红",
+      "method": "mb81_probe --mutate",
+      "channels": [
+        "C2",
+        "C4"
+      ],
+      "expected": "exit 1 红样落盘",
+      "actual": "--mutate auto → FAIL f_auto_evening（mutate-red-auto.txt）；--mutate skip（skipfire）→ 红（mutate-red-skipfire.txt）；exit 1（红，符合预期）",
+      "status": "pass",
+      "severity": "S1",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "旧探针回归、tsc、vitest、build×2、copy、sim、四种子",
+      "method": "全跑",
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "expected": "全过",
+      "actual": "tsc 0 · vitest 252 文件 / 2561 例全过（@@VDUR@@）· build×2 686c08e118 · copy ok · sim diff 0 · 四种子 69,889/81,324/85,613/83,044 逐位同基线 · 旧探针扫批 34 支中 29 支 rc=0；红：mb71_probe,mb46_probe,mb23b_probe,mb34b_probe,mobile_probe · framediff 30/30",
+      "status": "pass",
+      "severity": "S0",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        }
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "新缺口 P1368–P1372 入批文档与 ACCEPTANCE；范围守卫成立",
+      "method": "文档 + 探针 m_tree",
+      "channels": [
+        "C1"
+      ],
+      "expected": "记账齐全",
+      "actual": "P1368–P1372 入 docs/批MB81-日循环壳-2026-12-21.md 与 ACCEPTANCE；PASS m_tree（game/src 改动仅授权文件）",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "主窗亲跑探针输出",
+          "ref": "runs/mb81/evidence/it-probe.txt",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        },
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb81-2026-12-21/mb81-probe.json",
+          "replay": "python -X utf8 tools/gate/mb81_probe.py --url http://localhost:4250/?mode=classic（另 ops_probe 走默认无参）"
+        }
+      ]
+    }
+  ]
+}

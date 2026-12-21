@@ -1,0 +1,15 @@
+[watchdog] mb83 上表 420s：超时打栈并 exit 97
+PASS a_deck · 53/53 ok
+PASS b_cards · 10/10 ok
+PASS c_lines · 45/45 ok
+PASS d_layout · 20/20 ok
+PASS e_hit · 15/15 ok
+PASS f_locked · 54/54 ok
+PASS g_back · 3/3 ok
+PASS h_pick_run · 3/3 ok
+PASS i_small · 3/3 ok
+PASS j_desktop · 3/3 ok
+PASS k_console · pageerrors=0 console_errors=0 allowed_api=7
+INFO m_tree sim_changed=[] bad=[]
+PASS m_tree · sim_changed=[] bad_paths=[] changed=6
+SUMMARY 12/12 ok=True

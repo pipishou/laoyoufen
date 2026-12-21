@@ -1,0 +1,19 @@
+[watchdog] mb85 上表 420s：超时打栈并 exit 97
+PASS a_default_daily · url=http://localhost:4249/?runspeed=800 site=True act=morning day=1 arm=A openpill=0
+PASS b_defaults_card · ranges=0 rows=[('taste', '味道 68 分 · 还差 2 分'), ('price', '售价 ¥10 · 默认价，先不用改'), ('toppings', '酸笋 + 豆豉，两样都备好了')] coach={'act': 'flow-coach', 'text': '跟教练调', 'w': 81, 'h': 44, 'hit': True, 'disabled': False}
+PASS c_coach · before=68 after=71 taste=「味道 71 分 · 够 70 了」
+PASS d_solo_walk · must=3 total=3 ops=['flow-to-cards', 'flow-pick-card', 'flow-next-day'] day 1→2
+PASS e_no_overflow_360 · bad=[] minFont=22.4 fire=「添一把火（这一组今天不添火）」
+PASS i_classic_mode · classic={'openpill': 1, 'flow': 0, 'prefs': True, 'hud': True} amo={'w': 194.5, 'h': 44, 'hit': True, 'text': '交给阿莫 · 切到轻量主线 ›'} bad=[]
+PASS j_rename · bad=[]
+PASS f_armA · arm=A ls=A fire=「添一把火（这一组今天不添火）」ops=['flow-to-cards', 'flow-pick-card', 'flow-next-day'] total=3
+PASS f_armA_persist · reload no arm → arm=A ls=A
+PASS g_armB · arm=B ls=B fire=「添一把火（还剩 2 次）」fireTaps=2 must=3 total=5 cap=5
+PASS g_armB_persist · reload no arm → arm=B ls=B
+PASS h_armC · arm=C ls=C fire=「添一把火（还剩 3 次）」fireTaps=2 must=3 total=5 cap=6
+PASS h_armC_persist · reload no arm → arm=C ls=C
+PASS k_viewport_360x800 · bad=[] docSW=360 iw=360 minFont=22.4
+PASS k_viewport_375x667 · bad=[] docSW=375 iw=375 minFont=21.504
+PASS k_viewport_390x844 · bad=[] docSW=390 iw=390 minFont=20.6766
+PASS l_pageerrors · pageerrors=[]
+ALL OK 17/17 → D:\项目\REA\REA\重构\老友粉店\game\data\evidence\mb85-2026-12-21\mb85-probe.json

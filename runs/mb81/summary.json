@@ -1,0 +1,120 @@
+{
+  "run_id": "mb81-main",
+  "mode": "T2",
+  "build": "686c08e118",
+  "numbers": {
+    "items_total": 15,
+    "pass": 15,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 10,
+    "S1": 3,
+    "S2": 2,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "主线第一次换成「晨报 → 三张牌选一张 → 阿莫自动开档 → 收晚报」：必做 3 下、总 ≤5 下；自动落晚报、离线可续、不重算；旧手作主线在 ?mode=classic 原样（无参默认在 MB85′ 翻为 daily）。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "入口分流：?mode=daily 新壳 / ?mode=classic 旧主线",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-02",
+      "title": "晨报：greet 非空、brief=3 条、含店长名、CTA 可点",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-03",
+      "title": "选牌幕：三张牌各有 name/do/stake/why 四行非空、不裁字、可点",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-04",
+      "title": "选一张牌即入 running（无必点控件）；不点东西 ≤RUN_MS+4s 自动落 evening",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-05",
+      "title": "晚报 headline/best/hook 非空、无 emoji、含店长名",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-06",
+      "title": "点「收下晚报，等明天」→ 次日晨报，data-day 与 laoyou.daily.v1.day 同 +1",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-07",
+      "title": "选牌进 running 后立刻 reload → 不重算，日报数字与不刷新那次逐位相同",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-08",
+      "title": "ops 计数（真实 pointerdown）：default 三天每天必做 3 / 总 ≤5；skip 每天总 3 且到 +3 天晨报",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-09",
+      "title": "手机 360×800 / 375×667 / 390×844 四幕：无横溢、≥44、字号 ≥12、不裁字、主 CTA 命中自身",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-10",
+      "title": "桌面 1440×900 四幕可用无横溢",
+      "status": "pass",
+      "severity": "S2"
+    },
+    {
+      "id": "IT-11",
+      "title": "runDay 纯函数：同 seed 同牌 10 次同值、入参不改、非法牌抛 CardUnavailableError、事件默认项自动回、月末 settledMonth",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-12",
+      "title": "fireOnce：每天最多 2 次、used:false 不计数、只调 sim 既有导出",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-13",
+      "title": "消融红样：--mutate auto → f 红；--mutate skip → skip 红",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-14",
+      "title": "旧探针回归、tsc、vitest、build×2、copy、sim、四种子",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-15",
+      "title": "新缺口 P1368–P1372 入批文档与 ACCEPTANCE；范围守卫成立",
+      "status": "pass",
+      "severity": "S2"
+    }
+  ]
+}
