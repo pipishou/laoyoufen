@@ -1,0 +1,424 @@
+import { applyImported } from "../sim/save-io";
+import { SAVE_STORAGE_KEY, serialize } from "../sim/save";
+import type { GameState } from "../sim/state";
+import { pickCards, cardById } from "./cards";
+import { runDay } from "./runDay";
+import { DEFAULT_AI_NAME, cardWhyTemplate, eveningTemplate, morningTemplate, type EveningTemplate } from "./template";
+import type { CardDef, CardId, DailyFacts, DailySave, RunDayResult } from "./types";
+
+export const DAILY_SAVE_KEY = "laoyou.daily.v1";
+export const RUN_MS = 9000;
+const MIN_RUN_MS = 800;
+const BEAT_MINUTES = 120;
+
+function blankSave(day: number): DailySave {
+  return {
+    v: 1,
+    day: Math.max(1, Math.round(day)),
+    act: "morning",
+    planId: null,
+    startedAt: null,
+    report: null,
+    fireUsed: 0,
+  };
+}
+
+function looksLikeFacts(v: unknown): v is DailyFacts {
+  if (!v || typeof v !== "object") return false;
+  const f = v as Partial<DailyFacts>;
+  return (
+    typeof f.day === "number" &&
+    typeof f.weather === "string" &&
+    typeof f.served === "number" &&
+    typeof f.revenue === "number" &&
+    typeof f.cash === "number" &&
+    typeof f.score === "number" &&
+    Array.isArray(f.events) &&
+    Array.isArray(f.memory)
+  );
+}
+
+/** 读回来的日循环档必须与游戏本体这一天对得上；坏档只回到今天晨报并重存。 */
+export function normalizeDailySave(raw: unknown, state: GameState): DailySave {
+  if (!raw || typeof raw !== "object") return blankSave(state.day);
+  const r = raw as Partial<DailySave>;
+  if (r.v !== 1 || !Number.isFinite(r.day) || !Number.isInteger(r.day) || (r.day as number) < 1) return blankSave(state.day);
+  const day = r.day as number;
+  const act = r.act;
+  if (act !== "morning" && act !== "cards" && act !== "running" && act !== "evening") return blankSave(state.day);
+  if (act === "morning" || act === "cards" || act === "running") {
+    if (day !== state.day) return blankSave(state.day);
+  }
+  const fireRaw = typeof r.fireUsed === "number" && Number.isFinite(r.fireUsed) ? Math.floor(r.fireUsed) : 0;
+  const fireUsed = Math.max(0, Math.min(2, fireRaw));
+  const name = typeof r.aiName === "string" && r.aiName.trim() ? r.aiName.trim().slice(0, 12) : undefined;
+  if (act === "running") {
+    if (!r.planId || !cardById(r.planId) || typeof r.startedAt !== "number" || !Number.isFinite(r.startedAt)) {
+      return { ...blankSave(state.day), fireUsed, ...(name ? { aiName: name } : {}) };
+    }
+    return {
+      v: 1,
+      day,
+      act,
+      planId: r.planId,
+      startedAt: r.startedAt,
+      report: null,
+      fireUsed,
+      ...(name ? { aiName: name } : {}),
+    };
+  }
+  if (act === "evening") {
+    if (!looksLikeFacts(r.report) || r.report.day !== day) return blankSave(state.day);
+    if (!(state.day === day + 1 || (state.day === 1 && state.finished) || (state.day === 1 && day >= 28))) return blankSave(state.day);
+    return {
+      v: 1,
+      day,
+      act,
+      planId: r.planId && cardById(r.planId) ? r.planId : null,
+      startedAt: null,
+      report: r.report,
+      fireUsed,
+      ...(name ? { aiName: name } : {}),
+    };
+  }
+  return {
+    v: 1,
+    day,
+    act,
+    planId: null,
+    startedAt: null,
+    report: null,
+    fireUsed,
+    ...(name ? { aiName: name } : {}),
+  };
+}
+
+export function runMsFromQuery(search: string): number {
+  const raw = new URLSearchParams(search).get("runspeed");
+  const n = raw === null ? NaN : Number(raw);
+  if (!Number.isFinite(n) || n <= 0) return RUN_MS;
+  return Math.max(MIN_RUN_MS, Math.round(n));
+}
+
+const esc = (s: string): string =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export interface DailyShell {
+  render(): void;
+}
+
+export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell {
+  const shell = document.createElement("div");
+  shell.className = "daily-shell";
+  shell.dataset.flow = "daily";
+  root.appendChild(shell);
+
+  const storage = window.localStorage;
+  let save: DailySave;
+  try {
+    const raw = storage.getItem(DAILY_SAVE_KEY);
+    save = normalizeDailySave(raw ? (JSON.parse(raw) as unknown) : null, state);
+  } catch {
+    save = blankSave(state.day);
+  }
+  const aiName = save.aiName ?? DEFAULT_AI_NAME;
+  let preview: RunDayResult | null = null;
+  let startedAt = save.startedAt;
+  let raf = 0;
+  let fireDead = false;
+  let runNotice = "";
+
+  function persistDaily(): void {
+    try {
+      storage.setItem(DAILY_SAVE_KEY, JSON.stringify(save));
+    } catch {
+      /* 存档写不进去也只留在本次页面，不破坏局面 */
+    }
+  }
+
+  function persistGame(): void {
+    try {
+      storage.setItem(SAVE_STORAGE_KEY, serialize(state));
+    } catch {
+      /* 内存里的玩法仍然可继续 */
+    }
+  }
+
+  function factsOrPreview(): DailyFacts | null {
+    if (save.report) return save.report;
+    return preview?.report ?? null;
+  }
+
+  function morningHtml(): string {
+    const facts = factsOrPreview() ?? blankSave(state.day).report;
+    const reportFacts: DailyFacts = facts ?? {
+      day: save.day,
+      weather: "平常天",
+      phase: state.phase,
+      served: 0,
+      revenue: 0,
+      cost: 0,
+      cash: state.cash,
+      cashDelta: 0,
+      score: 0,
+      topDish: "老友粉",
+      newRegulars: 0,
+      lostMain: "",
+      events: [],
+      memory: [],
+      settledMonth: false,
+      notices: [],
+    };
+    const m = morningTemplate({ ...reportFacts, day: save.day }, aiName);
+    return `<section class="daily-panel daily-morning" data-flow-act="morning">
+      <p class="daily-kicker">日循环 · 第 ${save.day} 天</p>
+      <div class="daily-ai-card">
+        <p class="daily-who">${esc(aiName)} · 晨报</p>
+        <p class="daily-greet" data-ai-voice="morning-greet" data-ai-local="1"><span data-flow-greet>${esc(m.greet)}</span></p>
+        <ul class="daily-brief" data-ai-voice="morning-brief" data-ai-local="1">
+          ${m.brief.map((line) => `<li data-flow-brief>${esc(line)}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="daily-actions">
+        <button type="button" class="daily-primary" data-flow-cta="to-cards" data-act="flow-to-cards">看今天的牌</button>
+      </div>
+    </section>`;
+  }
+
+  function cardsHtml(): string {
+    const cards: CardDef[] = pickCards(state);
+    const facts = factsOrPreview() ?? {
+      day: save.day,
+      weather: "平常天",
+      phase: state.phase,
+      served: 0,
+      revenue: 0,
+      cost: 0,
+      cash: state.cash,
+      cashDelta: 0,
+      score: 0,
+      topDish: "老友粉",
+      newRegulars: 0,
+      lostMain: "",
+      events: [],
+      memory: [],
+      settledMonth: false,
+      notices: [],
+    };
+    return `<section class="daily-panel daily-cards" data-flow-act="cards">
+      <header class="daily-head"><p class="daily-kicker">选一张今天的牌</p><h1>老板，今天怎么卖？</h1></header>
+      <div class="daily-deck">
+        ${cards
+          .map(
+            (card) => `<button type="button" class="daily-card" data-card-id="${esc(card.id)}" data-act="flow-pick-card">
+              <span class="daily-card-top"><b data-card-name>${esc(card.name)}</b><em data-card-stake>${esc(card.stake)}</em></span>
+              <span class="daily-card-do" data-card-do>${esc(card.do)}</span>
+              <span class="daily-card-why" data-card-why data-ai-voice="card-why" data-ai-local="1">${esc(cardWhyTemplate(card, { ...facts, day: save.day }, aiName))}</span>
+            </button>`,
+          )
+          .join("")}
+      </div>
+      <button type="button" class="daily-link" data-flow-cta="back-morning" data-act="flow-back">回晨报</button>
+    </section>`;
+  }
+
+  function runningHtml(): string {
+    const report = preview?.report;
+    const total = report?.served ?? 0;
+    return `<section class="daily-panel daily-running" data-flow-act="running">
+      <p class="daily-kicker">开档营业中</p>
+      <div class="daily-cook">
+        <div class="daily-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="daily-who">${esc(aiName)}在掌勺，不用点也会开完。</p>
+        <p class="daily-running-title">今天卖出 <b data-flow-served>${total} 碗</b></p>
+        <div class="daily-progress" data-flow-progress role="progressbar" aria-label="今天营业进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <p class="daily-beat" data-flow-beat>炉火正旺，等第一碗出锅。</p>
+      </div>
+      <div class="daily-actions">
+        <button type="button" class="daily-fire" data-flow-fire data-act="flow-fire"${save.fireUsed >= 2 || fireDead ? " disabled" : ""}>添一把火（还剩 ${Math.max(0, 2 - save.fireUsed)} 次）</button>
+      </div>
+      ${runNotice ? `<p class="daily-run-note">${esc(runNotice)}</p>` : ""}
+    </section>`;
+  }
+
+  function eveningHtml(report: DailyFacts): string {
+    const t: EveningTemplate = eveningTemplate(report, aiName);
+    return `<section class="daily-panel daily-evening" data-flow-act="evening">
+      <p class="daily-kicker">日循环 · 晚报</p>
+      <div class="daily-ai-card daily-evening-card">
+        <p class="daily-who">${esc(aiName)} · 晚报</p>
+        <h1 class="daily-evening-title" data-ai-voice="evening-headline" data-ai-local="1"><span data-flow-headline>${esc(t.headline)}</span></h1>
+        <p class="daily-evening-body" data-flow-body data-ai-local="1">${esc(t.body)}</p>
+        <div class="daily-stats" aria-label="今日四格账">
+          <div class="daily-stat"><span>进账</span><b data-flow-stat="revenue">${Math.round(report.revenue)}</b></div>
+          <div class="daily-stat"><span>卖出</span><b data-flow-stat="served">${Math.round(report.served)}</b></div>
+          <div class="daily-stat"><span>钱匣</span><b data-flow-stat="cash">${Math.round(report.cash)}</b></div>
+          <div class="daily-stat"><span>味道</span><b data-flow-stat="score">${Math.round(report.score)}</b></div>
+        </div>
+        <div class="daily-best"><p class="daily-slot-label">今日最佳</p><p data-flow-best data-ai-voice="evening-best" data-ai-local="1">${esc(t.best)}</p></div>
+        <div class="daily-hook"><p class="daily-slot-label">明天这一口</p><p data-flow-hook data-ai-voice="evening-hook" data-ai-local="1">${esc(t.hook)}</p></div>
+        <ul class="daily-hotlist">${t.hotlist.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="daily-actions">
+        <button type="button" class="daily-primary" data-flow-cta="next-day" data-act="flow-next-day">收下晚报，等明天</button>
+      </div>
+    </section>`;
+  }
+
+  function render(): void {
+    shell.dataset.act = save.act;
+    shell.dataset.day = String(save.day);
+    if (save.act === "morning") shell.innerHTML = morningHtml();
+    else if (save.act === "cards") shell.innerHTML = cardsHtml();
+    else if (save.act === "running") shell.innerHTML = runningHtml();
+    else if (save.act === "evening" && save.report) shell.innerHTML = eveningHtml(save.report);
+    else shell.innerHTML = morningHtml();
+  }
+
+  function paintProgress(progress: number): void {
+    const p = Math.max(0, Math.min(1, progress));
+    const bar = shell.querySelector<HTMLElement>("[data-flow-progress]");
+    if (bar) {
+      const fill = bar.querySelector<HTMLElement>("i");
+      if (fill) fill.style.width = `${Math.round(p * 100)}%`;
+      bar.setAttribute("aria-valuenow", String(Math.round(p * 100)));
+    }
+    const report = preview?.report;
+    if (report) {
+      const servedEl = shell.querySelector<HTMLElement>("[data-flow-served]");
+      if (servedEl) servedEl.textContent = `${Math.round(report.served * p)} 碗`;
+    }
+    const beatEl = shell.querySelector<HTMLElement>("[data-flow-beat]");
+    if (beatEl && preview) {
+      const atMin = p * BEAT_MINUTES;
+      let current = "炉火正旺，等第一碗出锅。";
+      for (const beat of preview.beats) if (beat.atMin <= atMin) current = beat.text;
+      beatEl.textContent = current;
+    }
+  }
+
+  function finishRun(): void {
+    window.cancelAnimationFrame(raf);
+    raf = 0;
+    if (!preview || save.act !== "running") return;
+    applyImported(state, preview.state);
+    persistGame();
+    save = { ...save, act: "evening", report: preview.report, startedAt: null };
+    persistDaily();
+    preview = null;
+    render();
+  }
+
+  function startRunClock(): void {
+    window.cancelAnimationFrame(raf);
+    const total = runMsFromQuery(window.location.search);
+    const tick = (): void => {
+      if (save.act !== "running") return;
+      const start = startedAt ?? Date.now();
+      const p = Math.max(0, Math.min(1, (Date.now() - start) / total));
+      paintProgress(p);
+      if (p >= 1) {
+        finishRun();
+        return;
+      }
+      raf = window.requestAnimationFrame(tick);
+    };
+    raf = window.requestAnimationFrame(tick);
+  }
+
+  function pickCard(id: CardId): void {
+    if (save.act !== "cards" || !cardById(id)) return;
+    try {
+      preview = runDay(state, id, { fireUsed: save.fireUsed });
+    } catch {
+      return;
+    }
+    const now = Date.now();
+    startedAt = now;
+    runNotice = "";
+    fireDead = false;
+    save = { ...save, act: "running", planId: id, startedAt: now, fireUsed: 0, report: null };
+    persistDaily();
+    render();
+    startRunClock();
+  }
+
+  function addFire(): void {
+    if (save.act !== "running" || !save.planId || save.fireUsed >= 2 || fireDead) return;
+    const planId: CardId = save.planId;
+    const nextUsed = save.fireUsed + 1;
+    let nextPreview: RunDayResult | null = null;
+    try {
+      nextPreview = runDay(state, planId, { fireUsed: nextUsed });
+    } catch {
+      nextPreview = null;
+    }
+    if (!nextPreview || (nextPreview.firesApplied ?? 0) < nextUsed) {
+      fireDead = true;
+      runNotice = "眼下没有能添的那把火";
+      render();
+      paintProgress(Math.max(0, Math.min(1, (Date.now() - (startedAt ?? Date.now())) / runMsFromQuery(window.location.search))));
+      return;
+    }
+    preview = nextPreview;
+    fireDead = false;
+    save = { ...save, fireUsed: nextUsed };
+    runNotice = nextPreview.fireLabels?.[nextPreview.fireLabels.length - 1] ?? "添了一把火";
+    persistDaily();
+    render();
+    paintProgress(Math.max(0, Math.min(1, (Date.now() - (startedAt ?? Date.now())) / runMsFromQuery(window.location.search))));
+  }
+
+  shell.addEventListener("click", (ev) => {
+    const target = ev.target instanceof Element ? ev.target.closest<HTMLElement>("[data-act]") : null;
+    if (!target || !shell.contains(target)) return;
+    const act = target.dataset.act;
+    if (act === "flow-to-cards" && save.act === "morning") {
+      save = { ...save, act: "cards" };
+      persistDaily();
+      render();
+    } else if (act === "flow-back" && save.act === "cards") {
+      save = { ...save, act: "morning" };
+      persistDaily();
+      render();
+    } else if (act === "flow-pick-card") {
+      pickCard(target.dataset.cardId ?? "");
+    } else if (act === "flow-fire") {
+      addFire();
+    } else if (act === "flow-next-day" && save.act === "evening") {
+      save = { ...save, act: "morning", day: save.day + 1, planId: null, startedAt: null, report: null, fireUsed: 0 };
+      persistDaily();
+      render();
+    }
+  });
+
+  // 离线续跑：running 且牌还在就直接用同一个 runDay 收口，不播假进度。
+  if (save.act === "running" && save.planId) {
+    try {
+      preview = runDay(state, save.planId, { fireUsed: save.fireUsed });
+      finishRun();
+    } catch {
+      save = blankSave(state.day);
+    }
+  }
+  persistDaily();
+  persistGame();
+  render();
+
+  return {
+    render: () => {
+      if (save.act === "running" && !preview) {
+        try {
+          if (save.planId) preview = runDay(state, save.planId, { fireUsed: save.fireUsed });
+          finishRun();
+        } catch {
+          save = blankSave(state.day);
+          persistDaily();
+          render();
+        }
+      } else {
+        render();
+      }
+    },
+  };
+}

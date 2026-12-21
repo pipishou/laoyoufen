@@ -1,0 +1,89 @@
+import type { CardDef, DailyFacts } from "./types";
+
+export const DEFAULT_AI_NAME = "阿莫";
+
+const CN_DIGITS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+
+/** 把有限整数念成中文；模板里不能出现阿拉伯数字。 */
+export function cnNumber(n: number): string {
+  const rounded = Math.round(Number.isFinite(n) ? n : 0);
+  if (rounded === 0) return "零";
+  if (rounded < 0) return `负${cnNumber(-rounded)}`;
+  const units = ["", "十", "百", "千"];
+  const groups = ["", "万", "亿"];
+  let left = rounded;
+  let groupAt = 0;
+  let text = "";
+  while (left > 0) {
+    const group = left % 10000;
+    let part = "";
+    let g = group;
+    let zero = false;
+    for (let i = 0; i < 4; i += 1) {
+      const d = g % 10;
+      if (d === 0) {
+        if (part && !part.endsWith("零")) zero = true;
+      } else {
+        if (zero) part = `零${part}`;
+        zero = false;
+        part = `${CN_DIGITS[d]}${units[i]}${part}`;
+      }
+      g = Math.floor(g / 10);
+    }
+    if (part) {
+      if (text && group < 1000) text = `零${text}`;
+      text = `${part}${groups[groupAt]}${text}`;
+    }
+    left = Math.floor(left / 10000);
+    groupAt += 1;
+  }
+  return text.replace(/^一十/, "十");
+}
+
+export interface MorningTemplate {
+  greet: string;
+  brief: string[];
+}
+
+export function morningTemplate(facts: DailyFacts, name: string = DEFAULT_AI_NAME): MorningTemplate {
+  const d = Math.max(1, Math.round(facts.day));
+  return {
+    greet: `${name}一早就守在灶边了，老板，今天也稳稳当当。`,
+    brief: [
+      `第${cnNumber(d)}天，${facts.weather}。`,
+      "先选一张今天的牌，再开门迎客。",
+      "客人会照常来，掌勺和看账都交给我。",
+    ],
+  };
+}
+
+export function cardWhyTemplate(card: CardDef, facts: DailyFacts, name: string = DEFAULT_AI_NAME): string {
+  const day = Math.max(1, Math.round(facts.day));
+  return `${name}看第${cnNumber(day)}天：${card.why}`;
+}
+
+export interface EveningTemplate {
+  headline: string;
+  body: string;
+  best: string;
+  hook: string;
+  hotlist: string[];
+}
+
+export function eveningTemplate(facts: DailyFacts, name: string = DEFAULT_AI_NAME): EveningTemplate {
+  const served = cnNumber(facts.served);
+  const revenue = cnNumber(facts.revenue);
+  const score = cnNumber(facts.score);
+  const delta = facts.cashDelta;
+  const deltaWord = delta >= 0 ? `多了${cnNumber(delta)}元` : `少了${cnNumber(Math.abs(delta))}元`;
+  const regulars = facts.newRegulars > 0 ? `熟客簿添了${cnNumber(facts.newRegulars)}位新面孔` : "熟客还是那几张熟面孔";
+  const hook = facts.lostMain ? `${facts.lostMain}，明天先把这一处补齐。` : "收好今天的账，明天照常把每一碗端稳。";
+  const events = facts.events.length > 0 ? facts.events.slice(0, 2) : [];
+  return {
+    headline: `${name}算完账了：今天卖出${served}碗。`,
+    body: `第${cnNumber(facts.day)}天，进账${revenue}元，钱匣比出门时${deltaWord}，味道分${score}。`,
+    best: `今天最多人点${facts.topDish}，${regulars}。`,
+    hook,
+    hotlist: events.length > 0 ? [...events, `${facts.topDish}卖得最俏`] : [`${facts.topDish}卖得最俏`, `味道分${score}`, `进账${revenue}元`],
+  };
+}
