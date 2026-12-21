@@ -132,7 +132,7 @@
       "check": "tools/gate/ops_probe.py 逐次数 pointerdown：三种策略 × 3 天，写 evidence/ops-probe.json；必做计数 ≤3、总数 ≤5、skip 策略可到 next-day"
     },
     {
-      "item": "玩家只做一张牌（拍板），其余由阿友执行",
+      "item": "玩家只做一张牌（拍板），其余由阿莫执行",
       "check": "ops_probe 记录每个 pointerdown 的 data-act；除「选牌/开档/收晚报/添火(optional)」外无必点控件"
     },
     {
@@ -156,8 +156,8 @@
       "check": "probe 用 page.clock 或分秒采样记录 .pop-text/.combo 出现时刻，断言计数与间隔"
     },
     {
-      "item": "本土化三层可见：地名/人物/语气各至少一处，时令日历按日期命中",
-      "check": "vitest：todayFlavor(month,day) 在回南天/三月三/酷暑/冬至 等日期返回对应事件；probe DOM 断言 [data-local-flavor] 文案含南宁地名"
+      "item": "本土化三层可见；时令是 data/market.ts 真实五类行情（回南天/赶圩日/高温天/台风外围/寒潮）",
+      "check": "vitest：todayMarket(state) 五类命中且修正值与 market.ts 一致；probe DOM 断言 [data-local-market] 文案含南宁地名"
     },
     {
       "item": "手机 360×800 三档单屏无横溢、触控 ≥44px、字 ≥12px、桌面 1440×900 不回归",
@@ -170,6 +170,14 @@
     {
       "item": "可回滚：旧手作路径仍在，一处开关可切回",
       "check": "vitest：mode=\"手作\" 时 mountHud 显示旧面板；feature flag 默认取 URL ?mode=classic 可回旧主线"
+    },
+    {
+      "item": "店长改名生效（A13）",
+      "check": "vitest + probe：设置 2–4 字写 laoyou.ai.name，晨报/牌面/晚报与离线模板跟随；空/超长回落「阿莫」"
+    },
+    {
+      "item": "三臂实验按事先规则晋级（A14）",
+      "check": "表 3-2：A=3 必做无可选 / B=5 默认 / C=6 三件全开；B 比 A 的 D3 回来率、秒选率、改选率、日营收波动；数字由上线后试玩补"
     }
   ],
   "baseline": {
@@ -189,11 +197,26 @@
     "seeds": "69889/81324/85613/83044",
     "reward_rate": "4%",
     "praise_rate": "1.3%",
-    "25%": "25%"
+    "25%": "25%",
+    "ai_name_default": "阿莫",
+    "ai_name_max": "4",
+    "arms": "A=3 / B=5 / C=6",
+    "price_default": "10",
+    "invest_supplier": "50",
+    "invest_master": "120",
+    "invest_night": "300",
+    "invest_live": "180",
+    "shift_pull": "30",
+    "signature_yajiao": "26000",
+    "up_aircon_patience": "10",
+    "up_deco_traffic": "6",
+    "up_signboard": "700",
+    "up_aircon": "1200",
+    "up_deco": "800"
   },
   "ai_powered": true,
   "ai": {
-    "role": "AI 店长「阿友」——只做三件事：把 sim 算好的今天讲成人话（晨报/晚报）、给每张决策牌写一句看好或提醒、按最近 7 天记忆写街坊热榜与夸赞",
+    "role": "AI 店长「阿莫」（默认名，可在设置里改成 2–4 字任意称呼；离线模板跟随）——只做三件事：把 sim 算好的今天讲成人话（晨报/晚报）、给每张决策牌写一句看好或提醒、按最近 7 天记忆写街坊热榜与夸赞",
     "eval_set": {
       "size": 12,
       "source": "四种子 × 关键日（开业/回南天/三月三/月结/低谷日）导出的真实状态快照 6 条 + 人工构造坏输入（空状态/极端亏损/事件弹窗中/断网）6 条；前 6 条开发、后 6 条留出",
@@ -296,11 +319,11 @@
       },
       {
         "case": "断网/API 超时",
-        "handling": "阿友回落本地模板（内容非空、不带数字），游戏可离线通关；晚间补发不重算数值"
+        "handling": "阿莫回落本地模板（内容非空、不带数字），游戏可离线通关；晚间补发不重算数值"
       },
       {
         "case": "极端日（大亏/大赛）/月结/年度结算",
-        "handling": "自动按阿友默认项处理并写入晚报头条；次日晨报给翻盘牌"
+        "handling": "自动按阿莫默认项处理并写入晚报头条；次日晨报给翻盘牌"
       },
       {
         "case": "AI 文案涉敏/含阿拉伯数字/错典故",
@@ -360,5 +383,18 @@
       "pass_line": "默认策略每日必做 ≤3、总计 ≤5；skip 策略不点任何可选也能到 next-day；三档手机无横溢无 pageerror",
       "owner_if_flat": "W1（主窗督办），两周内未达则退回 B 方案只保留托管"
     }
+  },
+  "revision": {
+    "v": "v2",
+    "date": "2026-12-21",
+    "what": [
+      "店长默认名阿莫可改",
+      "次数三把尺 + 三臂实验 A/B/C",
+      "十二张牌逐张对齐 sim 实数",
+      "制作简化改为默认三件",
+      "时令改用 data/market.ts 真实五类",
+      "验收 A1–A14"
+    ],
+    "doc": "docs/设计/AI轻量化-2026-12-21/02-成稿.html"
   }
 }
