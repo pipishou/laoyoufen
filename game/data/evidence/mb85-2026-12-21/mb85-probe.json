@@ -1,0 +1,326 @@
+{
+  "url": "http://127.0.0.1:4251/",
+  "ok": true,
+  "elapsed_ms": 43742,
+  "rows": [
+    {
+      "name": "a_default_daily",
+      "ok": true,
+      "detail": "url=http://127.0.0.1:4251/?runspeed=800 site=True act=morning day=1 arm=C openpill=0"
+    },
+    {
+      "name": "b_defaults_card",
+      "ok": true,
+      "detail": "ranges=0 rows=[('taste', '味道 68 分 · 还差 2 分'), ('price', '售价 ¥10 · 默认价，先不用改'), ('toppings', '酸笋 + 豆豉，两样都备好了')] coach={'act': 'flow-coach', 'text': '跟教练调', 'w': 81, 'h': 44, 'hit': True, 'disabled': False}"
+    },
+    {
+      "name": "c_coach",
+      "ok": true,
+      "detail": "before=68 after=71 taste=「味道 71 分 · 够 70 了」"
+    },
+    {
+      "name": "d_solo_walk",
+      "ok": true,
+      "detail": "must=3 total=3 ops=['flow-to-cards', 'flow-pick-card', 'flow-next-day'] day 1→2"
+    },
+    {
+      "name": "e_no_overflow_360",
+      "ok": true,
+      "detail": "bad=[] minFont=22.4 fire=「添一把火（还剩 3 次）」"
+    },
+    {
+      "name": "i_classic_mode",
+      "ok": true,
+      "detail": "classic={'openpill': 1, 'flow': 0, 'prefs': True, 'hud': True} amo={'w': 194.5, 'h': 44, 'hit': True, 'text': '交给阿莫 · 切到轻量主线 ›'} bad=[]"
+    },
+    {
+      "name": "j_rename",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "f_armA",
+      "ok": true,
+      "detail": "arm=A ls=A fire=「添一把火（这一组今天不添火）」ops=['flow-to-cards', 'flow-pick-card', 'flow-next-day'] total=3"
+    },
+    {
+      "name": "f_armA_persist",
+      "ok": true,
+      "detail": "reload no arm → arm=A ls=A"
+    },
+    {
+      "name": "g_armB",
+      "ok": true,
+      "detail": "arm=B ls=B fire=「添一把火（还剩 2 次）」fireTaps=2 must=3 total=5 cap=5"
+    },
+    {
+      "name": "g_armB_persist",
+      "ok": true,
+      "detail": "reload no arm → arm=B ls=B"
+    },
+    {
+      "name": "h_armC",
+      "ok": true,
+      "detail": "arm=C ls=C fire=「添一把火（还剩 3 次）」fireTaps=2 must=3 total=5 cap=6"
+    },
+    {
+      "name": "h_armC_persist",
+      "ok": true,
+      "detail": "reload no arm → arm=C ls=C"
+    },
+    {
+      "name": "k_viewport_360x800",
+      "ok": true,
+      "detail": "bad=[] docSW=360 iw=360 minFont=22.4"
+    },
+    {
+      "name": "k_viewport_375x667",
+      "ok": true,
+      "detail": "bad=[] docSW=375 iw=375 minFont=21.504"
+    },
+    {
+      "name": "k_viewport_390x844",
+      "ok": true,
+      "detail": "bad=[] docSW=390 iw=390 minFont=20.6766"
+    },
+    {
+      "name": "l_pageerrors",
+      "ok": true,
+      "detail": "pageerrors=[]"
+    }
+  ],
+  "pageerrors": [],
+  "evidence": {
+    "url": "http://127.0.0.1:4251/",
+    "default_url": "http://127.0.0.1:4251/?runspeed=800",
+    "default_morning": {
+      "act": "morning",
+      "day": 1,
+      "arm": "C",
+      "ranges": 0,
+      "defaults": {
+        "visible": true,
+        "score": "68",
+        "text": "开张就三件事\n\n调味道\n味道 68 分 · 还差 2 分\n跟教练调\n定价\n售价 ¥10 · 默认价，先不用改\n浇头\n酸笋 + 豆豉，两样都备好了",
+        "rows": [
+          {
+            "k": "taste",
+            "text": "味道 68 分 · 还差 2 分",
+            "visible": true,
+            "w": 221,
+            "h": 20.3
+          },
+          {
+            "k": "price",
+            "text": "售价 ¥10 · 默认价，先不用改",
+            "visible": true,
+            "w": 235.3,
+            "h": 20.3
+          },
+          {
+            "k": "toppings",
+            "text": "酸笋 + 豆豉，两样都备好了",
+            "visible": true,
+            "w": 235.3,
+            "h": 20.3
+          }
+        ],
+        "links": [
+          {
+            "act": "flow-coach",
+            "text": "跟教练调",
+            "w": 81,
+            "h": 44,
+            "hit": true,
+            "disabled": false
+          }
+        ]
+      },
+      "ctrls": [
+        {
+          "act": "flow-coach",
+          "tag": "SPAN",
+          "text": "跟教练调",
+          "w": 81,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "act": "flow-to-cards",
+          "tag": "BUTTON",
+          "text": "看今天的牌",
+          "w": 295.7,
+          "h": 56,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "act": "flow-craft",
+          "tag": "SPAN",
+          "text": "老手艺（自己调）›",
+          "w": 153.6,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "act": "flow-effort-classic",
+          "tag": "SPAN",
+          "text": "自己看店 ›",
+          "w": 103.6,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "docSW": 360,
+      "iw": 360,
+      "clipped": [],
+      "minFont": 22.4
+    },
+    "coach": {
+      "before": 68,
+      "after": 71,
+      "tasteText": "味道 71 分 · 够 70 了",
+      "tap": {
+        "at": [
+          84.5,
+          448.6
+        ],
+        "hit": {
+          "tag": "SPAN",
+          "cls": "daily-default-link",
+          "act": "flow-coach",
+          "text": "跟教练调"
+        }
+      }
+    },
+    "solo": {
+      "must": 3,
+      "total": 3,
+      "ops": [
+        "flow-to-cards",
+        "flow-pick-card",
+        "flow-next-day"
+      ],
+      "dayBefore": 1,
+      "dayAfter": 2
+    },
+    "layout_360": {
+      "bad": [],
+      "minFont": 22.4
+    },
+    "classic": {
+      "classic": {
+        "openpill": 1,
+        "flow": 0,
+        "prefs": true,
+        "hud": true
+      },
+      "amo": {
+        "w": 194.5,
+        "h": 44,
+        "hit": true,
+        "text": "交给阿莫 · 切到轻量主线 ›"
+      },
+      "back": {
+        "act": "morning",
+        "day": 3,
+        "arm": "C"
+      },
+      "bad": []
+    },
+    "rename": {
+      "bad": [],
+      "nameLS": null
+    },
+    "pageerrors_default": [],
+    "armA": {
+      "fire": {
+        "act": "flow-fire",
+        "tag": "BUTTON",
+        "text": "添一把火（这一组今天不添火）",
+        "w": 261,
+        "h": 52,
+        "hit": true,
+        "disabled": true
+      },
+      "fireTxt": "添一把火（这一组今天不添火）",
+      "ops": [
+        "flow-to-cards",
+        "flow-pick-card",
+        "flow-next-day"
+      ],
+      "total": 3
+    },
+    "armB": {
+      "fire": {
+        "act": "flow-fire",
+        "tag": "BUTTON",
+        "text": "添一把火（还剩 2 次）",
+        "w": 205.3,
+        "h": 52,
+        "hit": true,
+        "disabled": false
+      },
+      "fireTxt": "添一把火（还剩 2 次）",
+      "ops": [
+        "flow-to-cards",
+        "flow-pick-card",
+        "flow-fire",
+        "flow-fire",
+        "flow-next-day"
+      ],
+      "total": 5,
+      "must": 3,
+      "persist": true
+    },
+    "armC": {
+      "fire": {
+        "act": "flow-fire",
+        "tag": "BUTTON",
+        "text": "添一把火（还剩 3 次）",
+        "w": 205.3,
+        "h": 52,
+        "hit": true,
+        "disabled": false
+      },
+      "fireTxt": "添一把火（还剩 3 次）",
+      "ops": [
+        "flow-to-cards",
+        "flow-pick-card",
+        "flow-fire",
+        "flow-fire",
+        "flow-next-day"
+      ],
+      "total": 5,
+      "must": 3,
+      "persist": true
+    },
+    "viewport_360x800": {
+      "bad": [],
+      "minFont": 22.4,
+      "docSW": 360,
+      "iw": 360,
+      "rootSW": 576,
+      "rootCW": 576
+    },
+    "viewport_375x667": {
+      "bad": [],
+      "minFont": 21.504,
+      "docSW": 375,
+      "iw": 375,
+      "rootSW": 576,
+      "rootCW": 576
+    },
+    "viewport_390x844": {
+      "bad": [],
+      "minFont": 20.6766,
+      "docSW": 390,
+      "iw": 390,
+      "rootSW": 576,
+      "rootCW": 576
+    }
+  }
+}

@@ -1,0 +1,1 @@
+RED OK default(no params) under DEFAULT_MODE=classic → has_daily=False has_old_hud_or_site=True

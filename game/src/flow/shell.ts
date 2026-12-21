@@ -6,6 +6,9 @@ import { runDay } from "./runDay";
 import { BeatClock } from "./beats";
 import { marketFromFacts, marketToday } from "./market";
 import { aiNameOf, dialectOf, setAiName, setDialect, type DailyDialect, type TemplateVoice } from "./template";
+import { armFireMax, logExperiment, resolveArm } from "./experiment";
+import { applyNewbieDefaults, coachTune, defaultsCardHtml, isNewbieDay } from "./defaults";
+import { modeHref } from "./mode";
 import {
   createNarrativeStore,
   localEveningOutcome,
@@ -67,7 +70,8 @@ export function normalizeDailySave(raw: unknown, state: GameState): DailySave {
     if (day !== state.day) return blankSave(state.day);
   }
   const fireRaw = typeof r.fireUsed === "number" && Number.isFinite(r.fireUsed) ? Math.floor(r.fireUsed) : 0;
-  const fireUsed = Math.max(0, Math.min(2, fireRaw));
+  // 批 MB85′：C 臂一天可选三次，存档里的旧 2 次仍合法。
+  const fireUsed = Math.max(0, Math.min(3, fireRaw));
   const name = typeof r.aiName === "string" && r.aiName.trim() ? r.aiName.trim().slice(0, 12) : undefined;
   if (act === "running") {
     if (!r.planId || !cardById(r.planId) || typeof r.startedAt !== "number" || !Number.isFinite(r.startedAt)) {
@@ -160,6 +164,13 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let popNextKind = 0;
   /** 牌库一览幕：只是选牌幕外加的一层，不改进度（不写 DailyAct） */
   let deckOpen = false;
+  // 批 MB85′：三臂（A=0 / B=2 / C=3 次可选添火）+ 新手首日默认三件。
+  const arm = resolveArm(storage, window.location.search, state.playerId || "player");
+  const fireMax = armFireMax(arm);
+  shell.dataset.arm = arm;
+  if (isNewbieDay(storage, state, DAILY_SAVE_KEY)) {
+    if (applyNewbieDefaults(state)) persistGame();
+  }
 
   function persistDaily(): void {
     try {
@@ -412,12 +423,17 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
           ${m.brief.map((line, i) => `<li data-flow-brief data-ai-local="${slotLocalAttr(outcome, `brief.${i}`)}">${esc(line)}</li>`).join("")}
         </ul>
       </div>
+      ${defaultsCardHtml(state)}
       <div class="daily-morning-tools">
         <span class="daily-dialect" role="switch" tabindex="0" data-flow-dialect data-act="flow-dialect" data-dialect="${dialect}" aria-checked="${dialect === "dialect"}" aria-label="切换阿莫方言，当前${dialect === "dialect" ? "南宁话" : "普通话"}">方言：${dialect === "dialect" ? "南宁话" : "普通话"}</span>
       </div>
       <div class="daily-actions">
         <button type="button" class="daily-primary" data-flow-cta="to-cards" data-act="flow-to-cards">看今天的牌</button>
       </div>
+      <p class="daily-more">
+        <span class="daily-link daily-more-link" role="link" tabindex="0" data-flow-cta="craft" data-act="flow-craft">老手艺（自己调）›</span>
+        <span class="daily-link daily-more-link" role="link" tabindex="0" data-flow-effort="classic" data-act="flow-effort-classic">自己看店 ›</span>
+      </p>
     </section>`;
   }
 
@@ -482,7 +498,11 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         <p class="daily-beat" data-flow-beat>炉火正旺，等第一碗出锅。</p>
       </div>
       <div class="daily-actions">
-        <button type="button" class="daily-fire" data-flow-fire data-act="flow-fire"${save.fireUsed >= 2 || fireDead ? " disabled" : ""}>添一把火（还剩 ${Math.max(0, 2 - save.fireUsed)} 次）</button>
+        ${
+          fireMax > 0
+            ? `<button type="button" class="daily-fire" data-flow-fire data-act="flow-fire" data-arm="${arm}"${save.fireUsed >= fireMax || fireDead ? " disabled" : ""}>添一把火（还剩 ${Math.max(0, fireMax - save.fireUsed)} 次）</button>`
+            : `<button type="button" class="daily-fire" data-flow-fire data-act="flow-fire" data-arm="${arm}" disabled>添一把火（这一组今天不添火）</button>`
+        }
       </div>
       ${runNotice ? `<p class="daily-run-note">${esc(runNotice)}</p>` : ""}
     </section>`;
@@ -656,7 +676,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   function pickCard(id: CardId): void {
     if (save.act !== "cards" || !cardById(id)) return;
     try {
-    preview = runDay(state, id, { fireUsed: save.fireUsed });
+      preview = runDay(state, id, { fireUsed: save.fireUsed, fireMax });
     } catch {
       return;
     }
@@ -672,17 +692,18 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     fireDead = false;
     save = { ...save, act: "running", planId: id, startedAt: now, fireUsed: 0, report: null };
     persistDaily();
+    logExperiment(storage, arm, "pick", { day: save.day, cardId: id });
     render();
     startRunClock();
   }
 
   function addFire(): void {
-    if (save.act !== "running" || !save.planId || save.fireUsed >= 2 || fireDead) return;
+    if (save.act !== "running" || !save.planId || fireMax <= 0 || save.fireUsed >= fireMax || fireDead) return;
     const planId: CardId = save.planId;
     const nextUsed = save.fireUsed + 1;
     let nextPreview: RunDayResult | null = null;
     try {
-      nextPreview = runDay(state, planId, { fireUsed: nextUsed });
+      nextPreview = runDay(state, planId, { fireUsed: nextUsed, fireMax });
     } catch {
       nextPreview = null;
     }
@@ -736,6 +757,15 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       save = { ...save, act: "morning", day: save.day + 1, planId: null, startedAt: null, report: null, fireUsed: 0 };
       persistDaily();
       render();
+    } else if (act === "flow-coach" && save.act === "morning") {
+      const r = coachTune(state);
+      if (r.changed) persistGame();
+      logExperiment(storage, arm, "coach", { day: save.day, before: r.before, after: r.after });
+      render();
+    } else if (act === "flow-craft") {
+      window.location.href = modeHref("classic", window.location.search, window.location.pathname, "#recipe");
+    } else if (act === "flow-effort-classic") {
+      window.location.href = modeHref("classic", window.location.search, window.location.pathname);
     }
   });
   // 牌库入口是 role="link" 的 span（不占选牌幕那两个按钮的位置），回车/空格也能开
@@ -784,7 +814,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   // 离线续跑：running 且牌还在就直接用同一个 runDay 收口，不播假进度。
   if (save.act === "running" && save.planId) {
     try {
-      preview = runDay(state, save.planId, { fireUsed: save.fireUsed });
+      preview = runDay(state, save.planId, { fireUsed: save.fireUsed, fireMax });
       finishRun();
     } catch {
       save = blankSave(state.day);
@@ -798,7 +828,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     render: () => {
       if (save.act === "running" && !preview) {
         try {
-          if (save.planId) preview = runDay(state, save.planId, { fireUsed: save.fireUsed });
+          if (save.planId) preview = runDay(state, save.planId, { fireUsed: save.fireUsed, fireMax });
           finishRun();
         } catch {
           save = blankSave(state.day);
