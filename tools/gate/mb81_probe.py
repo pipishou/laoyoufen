@@ -257,7 +257,13 @@ def flow_one(browser, base: str, w: int, h: int, mobile: bool) -> tuple[dict, di
         if len(sm.get("brief", [])) != 3 or any(not x for x in sm.get("brief", [])): c_bad.append("brief")
         if not sm.get("greetVoice") or not sm.get("briefVoice"): c_bad.append("local flag")
         cf_ok, cf_bad = controls_ok(sm)
-        if len(sm["controls"]) != 1 or sm["controls"][0].get("act") != "flow-to-cards": cf_bad.append("cta")
+        # MB82′ 起晨报页多一个「店长：阿莫 ✎」改名入口（[data-flow-rename]，无 data-act）；只放行它，其它多出来的控件仍算红
+        ctas = [c for c in sm["controls"] if c.get("act") == "flow-to-cards"]
+        others = [c for c in sm["controls"] if c.get("act") != "flow-to-cards"]
+        stray = [c for c in others if not (c.get("act") is None
+                 and (c.get("text") or "").startswith("店长：") and (c.get("text") or "").endswith("✎"))]
+        if len(ctas) != 1 or len(ctas) + len(others) != len(sm["controls"]) or stray:
+            cf_bad.append("cta")
         if cf_bad: c_bad.extend(cf_bad)
         add("c_morning", not c_bad, label + " " + ",".join(c_bad))
         state0 = sm.get("state") or {}
