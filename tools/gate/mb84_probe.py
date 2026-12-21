@@ -153,7 +153,7 @@ FIRE_JS = r"""
   const b = document.querySelector('[data-flow-fire]'); if (!b) return {missing:true};
   const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
   const layer = document.querySelector('[data-flow-pops]');
-  return {hit:!!hit && (hit === b || b.contains(hit)), hitTag:hit ? hit.tagName + '.' + hit.className : '', disabled:!!b.disabled,
+  return {hit:!!hit && (hit === b || b.contains(hit)), hitTag:hit ? hit.tagName + '.' + hit.className : '', disabled:!!b.disabled, arm:b.dataset.arm || '',
     rect:{x:+r.x.toFixed(1), y:+r.y.toFixed(1), w:+r.width.toFixed(1), h:+r.height.toFixed(1)},
     buttonPointer:getComputedStyle(b).pointerEvents, layerPointer:layer ? getComputedStyle(layer).pointerEvents : ''};
 }
@@ -376,8 +376,11 @@ def run_primary(browser, url: str, days: int, full: bool) -> dict:
             wait_act(pg, "running")
             pg.wait_for_timeout(180)
             fire = pg.evaluate(FIRE_JS)
-            add("e_fire", (not fire.get("missing")) and fire.get("hit") and not fire.get("disabled") and fire.get("buttonPointer") == "auto" and fire.get("layerPointer") == "none",
-                f"day{day} fire hit={fire.get('hit')} at={fire.get('hitTag')} ptr={fire.get('buttonPointer')} layer={fire.get('layerPointer')} rect={fire.get('rect')}")
+            # MB85′ 默认臂 A 的可选添火按钮按实验设计禁用；命中层测试仍有效：浮字不得盖住按钮。
+            fire_hittable = bool(fire.get("hit")) and fire.get("buttonPointer") == "auto" and fire.get("layerPointer") == "none"
+            arm_ok = fire.get("arm") == "A" or not fire.get("disabled")
+            add("e_fire", (not fire.get("missing")) and fire_hittable and arm_ok,
+                f"day{day} fire hit={fire.get('hit')} at={fire.get('hitTag')} ptr={fire.get('buttonPointer')} layer={fire.get('layerPointer')} arm={fire.get('arm')} disabled={fire.get('disabled')} rect={fire.get('rect')}")
             if offset == 0:
                 check_layout("g_mobile", "360x800 running", snap(pg), True)
                 if full:
