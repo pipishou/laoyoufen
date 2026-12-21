@@ -10,6 +10,9 @@
   - 每次换阶段都重建 dist 并重新起 preview，避免拿到上一次的包。
 
 用法： python tools/gate/ai_gate.py
+
+批 MB85′：无参数打开默认落 daily 轻量主线（没有旧 HUD 的 `[data-tab="shop"]`），
+所以本门 goto `/?mode=classic` —— 四个落点都在旧 HUD 上，入口显式钉回旧主线。
 """
 import json
 import os
@@ -27,6 +30,9 @@ GAME = os.path.join("game")
 OUT = os.path.join("game", "data", "evidence", "ai")
 PORT = 4190
 FAKE_PORT = 8791
+# MB85′ 默认翻到 daily 轻量主线后，本门测的四个落点（街坊请求/同行传闻/落场喊话/打烊单口吻）都在旧 HUD：
+# 显式 `?mode=classic` 进旧主线（enter_shop 里 reload 会保留当前 URL 的 query）。
+GATE_QUERY = "?mode=classic"
 LINE_OK = "这条巷子晚上黑，娃娃放学走这儿我不放心。"
 LINE_BAD = "这条街现在有 3 家粉店，我们家最便宜。"
 # 打烊单那句口吻（A 批 P70）：只有 hook_voice 会拿到它
@@ -187,7 +193,7 @@ def run_stage(name: str, line_url: str, expect: str) -> dict:
             browser = pw.chromium.launch(channel="msedge", headless=True)
             page = browser.new_page(viewport={"width": 1440, "height": 900})
             page.on("pageerror", lambda e: errors.append(f"{type(e).__name__}: {e}"))
-            page.goto(f"http://{LOOPBACK}:{PORT}/", wait_until="load")
+            page.goto(f"http://{LOOPBACK}:{PORT}/{GATE_QUERY}", wait_until="load")
             page.wait_for_timeout(1200)
             enter_shop(page)
             panel = read_panel(page)
