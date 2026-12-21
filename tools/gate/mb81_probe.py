@@ -336,13 +336,18 @@ def flow_one(browser, base: str, w: int, h: int, mobile: bool) -> tuple[dict, di
 
 
 def legacy_checks(browser, base: str) -> None:
-    for label, u in (("no-param", url_with(base, mode="", runspeed="")), ("classic", url_with(base, mode="classic", runspeed=""))):
+    # MB85' 起无参默认翻到 daily 新壳：classic 查询串仍须回旧 HUD；无参须落新壳（P1392 口径）
+    for label, u, want in (("no-param", url_with(base, mode="", runspeed=""), "daily"), ("classic", url_with(base, mode="classic", runspeed=""), "classic")):
         ctx, pg = new_page(browser, 360, 800, True)
         try:
             pg.goto(u, wait_until="load", timeout=30000)
-            pg.wait_for_selector("#hud [data-openpill]", timeout=25000)
+            if want == "classic":
+                pg.wait_for_selector("#hud [data-openpill]", timeout=25000)
+            else:
+                enter_daily(pg, u, True)
             info = pg.evaluate("()=>({pill:document.querySelectorAll('#hud [data-openpill]').length, flow:document.querySelectorAll('[data-flow]').length, hud:!!document.querySelector('#topbar')})")
-            add("b_legacy_classic", info["pill"] >= 1 and info["flow"] == 0 and info["hud"], label + " " + json.dumps(info))
+            ok = (info["pill"] >= 1 and info["flow"] == 0 and info["hud"]) if want == "classic" else (info["flow"] >= 1 and info["pill"] == 0 and not info["hud"])
+            add("b_legacy_classic", ok, label + " " + json.dumps(info))
         except Exception as exc:
             add("b_legacy_classic", False, label + " " + repr(exc))
         finally:

@@ -1,0 +1,346 @@
+{
+  "primary": {
+    "days": [
+      {
+        "day": 1,
+        "pops": {
+          "count": 6,
+          "firstMs": 133.3,
+          "maxGapMs": 1400.0,
+          "durationsMs": [
+            1366.7,
+            1366.6,
+            1366.6,
+            1366.6,
+            1366.6,
+            1516.5
+          ],
+          "allKinds": true,
+          "kinds": [
+            "combo",
+            "milestone",
+            "regular",
+            "revenue",
+            "serve"
+          ],
+          "combos": 1,
+          "praises": 0,
+          "allPointerNone": true,
+          "texts": [
+            "老友粉下锅了，灶火正旺。",
+            "进账跨过十元，锅气没白费。",
+            "第十碗端出去了。",
+            "有新面孔记住这家店了。",
+            "进账跨过三百元，锅气没白费。",
+            "出餐三连，手都没停过！"
+          ]
+        },
+        "fire": {
+          "hit": true,
+          "hitTag": "BUTTON.daily-fire",
+          "disabled": false,
+          "arm": "C",
+          "rect": {
+            "x": 77.3,
+            "y": 538.9,
+            "w": 205.3,
+            "h": 52
+          },
+          "buttonPointer": "auto",
+          "layerPointer": "none"
+        },
+        "evening": {
+          "best": "今天最多人点老友粉，熟客簿添了二十一位新面孔。",
+          "hook": "今天有客人嫌价高走了，明天先把这一处补齐。",
+          "headline": "阿莫算完账了：今天卖出六十六碗。",
+          "bestVoice": "evening-best",
+          "hookVoice": "evening-hook",
+          "bestLabel": "今日之最",
+          "hookLabel": "明日预告",
+          "stats": [
+            {
+              "k": "revenue",
+              "text": "830"
+            },
+            {
+              "k": "served",
+              "text": "66"
+            },
+            {
+              "k": "cash",
+              "text": "15748"
+            },
+            {
+              "k": "score",
+              "text": "68"
+            }
+          ]
+        }
+      },
+      {
+        "day": 2,
+        "pops": {
+          "count": 6,
+          "firstMs": 100,
+          "maxGapMs": 1416.7,
+          "durationsMs": [
+            1399.9,
+            1399.9,
+            1383.3,
+            1400.0,
+            1383.4,
+            1516.7
+          ],
+          "allKinds": true,
+          "kinds": [
+            "combo",
+            "event",
+            "milestone",
+            "revenue"
+          ],
+          "combos": 1,
+          "praises": 0,
+          "allPointerNone": true,
+          "texts": [
+            "遇上外地人问路，阿莫按老规矩办妥了。",
+            "进账跨过十元，锅气没白费。",
+            "第十碗端出去了。",
+            "进账跨过二百元，锅气没白费。",
+            "出餐三连，手都没停过！",
+            "第五十碗端出去了。"
+          ]
+        },
+        "fire": {
+          "hit": true,
+          "hitTag": "BUTTON.daily-fire",
+          "disabled": false,
+          "arm": "C",
+          "rect": {
+            "x": 77.3,
+            "y": 538.9,
+            "w": 205.3,
+            "h": 52
+          },
+          "buttonPointer": "auto",
+          "layerPointer": "none"
+        },
+        "evening": {
+          "best": "今天最多人点老友粉，熟客簿添了二位新面孔。",
+          "hook": "今天排队的人多，有几位没等到，明天先把这一处补齐。",
+          "headline": "阿莫算完账了：今天卖出七十一碗。",
+          "bestVoice": "evening-best",
+          "hookVoice": "evening-hook",
+          "bestLabel": "今日之最",
+          "hookLabel": "明日预告",
+          "stats": [
+            {
+              "k": "revenue",
+              "text": "913"
+            },
+            {
+              "k": "served",
+              "text": "71"
+            },
+            {
+              "k": "cash",
+              "text": "17758"
+            },
+            {
+              "k": "score",
+              "text": "68"
+            }
+          ]
+        }
+      },
+      {
+        "day": 3,
+        "pops": {
+          "count": 6,
+          "firstMs": 100,
+          "maxGapMs": 1416.7,
+          "durationsMs": [
+            1383.3,
+            1383.2,
+            1400.0,
+            1383.2,
+            1383.3,
+            1516.6
+          ],
+          "allKinds": true,
+          "kinds": [
+            "event",
+            "milestone",
+            "praise",
+            "revenue"
+          ],
+          "combos": 0,
+          "praises": 2,
+          "allPointerNone": true,
+          "texts": [
+            "遇上酸笋坊阿婆，阿莫按老规矩办妥了。",
+            "进账跨过十元，锅气没白费。",
+            "客人夸今天的味道够劲。",
+            "第二十碗端出去了。",
+            "进账跨过四百元，锅气没白费。",
+            "客人夸今天的味道够劲。"
+          ]
+        },
+        "fire": {
+          "hit": true,
+          "hitTag": "BUTTON.daily-fire",
+          "disabled": false,
+          "arm": "C",
+          "rect": {
+            "x": 77.3,
+            "y": 538.9,
+            "w": 205.3,
+            "h": 52
+          },
+          "buttonPointer": "auto",
+          "layerPointer": "none"
+        },
+        "evening": {
+          "best": "今天最多人点老友粉，熟客还是那几张熟面孔。",
+          "hook": "今天排队的人多，有几位没等到，明天先把这一处补齐。",
+          "headline": "阿莫算完账了：今天卖出七十三碗。",
+          "bestVoice": "evening-best",
+          "hookVoice": "evening-hook",
+          "bestLabel": "今日之最",
+          "hookLabel": "明日预告",
+          "stats": [
+            {
+              "k": "revenue",
+              "text": "886"
+            },
+            {
+              "k": "served",
+              "text": "73"
+            },
+            {
+              "k": "cash",
+              "text": "20365"
+            },
+            {
+              "k": "score",
+              "text": "69"
+            }
+          ]
+        }
+      }
+    ],
+    "screenshots": [
+      "360x800-morning.png",
+      "360x800-dialect.png",
+      "360x800-cards.png",
+      "360x800-running.png",
+      "360x800-evening.png",
+      "360x800-market.png"
+    ],
+    "initialMarket": "南宁 · 赶圩日\n天没亮就有人在巷口排队，赶完圩才想起吃粉。",
+    "markets": [
+      "南宁 · 回南天\n地砖一天到晚不干，进来的人先找纸擦凳子。",
+      "南宁 · 台风外围\n雨横着打，棚子压不住，街上只剩赶路的人。"
+    ]
+  },
+  "slow": {
+    "speedMs": 30000,
+    "day": 1,
+    "pops": {
+      "count": 11,
+      "firstMs": 300,
+      "maxGapMs": 4499.7,
+      "durationsMs": [
+        1516.6,
+        1516.5,
+        1366.7,
+        1366.6,
+        1516.6,
+        1366.6,
+        1516.6,
+        1383.2,
+        1516.7,
+        1516.6,
+        1516.6
+      ],
+      "allKinds": true,
+      "kinds": [
+        "combo",
+        "milestone",
+        "praise",
+        "revenue",
+        "serve"
+      ],
+      "combos": 3,
+      "praises": 2,
+      "allPointerNone": true,
+      "texts": [
+        "老友粉下锅了，灶火正旺。",
+        "客人夸今天的味道够劲。",
+        "客人夸今天的味道够劲。",
+        "出餐三连，手都没停过！",
+        "第十碗端出去了。",
+        "进账跨过二百元，锅气没白费。",
+        "第二十碗端出去了。",
+        "出餐三连，手都没停过！",
+        "出餐五连，镬气追上来了！",
+        "进账跨过四百元，锅气没白费。",
+        "第四十碗端出去了。"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "name": "a_market",
+      "ok": true,
+      "detail": "3/3 ok"
+    },
+    {
+      "name": "b_dialect",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "c_beats",
+      "ok": true,
+      "detail": "22/22 ok"
+    },
+    {
+      "name": "d_evening",
+      "ok": true,
+      "detail": "18/18 ok"
+    },
+    {
+      "name": "e_fire",
+      "ok": true,
+      "detail": "3/3 ok"
+    },
+    {
+      "name": "f_slow",
+      "ok": true,
+      "detail": "5/5 ok"
+    },
+    {
+      "name": "g_mobile",
+      "ok": true,
+      "detail": "66/66 ok"
+    },
+    {
+      "name": "h_desktop",
+      "ok": true,
+      "detail": "18/18 ok"
+    },
+    {
+      "name": "i_console",
+      "ok": true,
+      "detail": "2/2 ok"
+    },
+    {
+      "name": "j_tree",
+      "ok": true,
+      "detail": "3/3 ok"
+    }
+  ],
+  "ok": true,
+  "url": "http://localhost:4250/?mode=daily",
+  "generatedAt": "2026-12-21T17:32:03+00:00"
+}
