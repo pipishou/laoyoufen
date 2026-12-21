@@ -1,6 +1,42 @@
 import type { CardDef, DailyFacts } from "./types";
 
 export const DEFAULT_AI_NAME = "阿莫";
+export const AI_NAME_KEY = "laoyou.ai.name";
+
+/** 店长名存在本地；只认 2–4 个字符，不合格一律回「阿莫」。 */
+export function aiNameOf(storage?: Storage): string {
+  try {
+    const st = storage ?? (typeof localStorage !== "undefined" ? localStorage : null);
+    const raw = st?.getItem(AI_NAME_KEY);
+    if (raw) {
+      const n = raw.trim();
+      if (n.length >= 2 && n.length <= 4 && !/[\u0000-\u001f\u007f]/.test(n)) return n;
+    }
+  } catch {
+    /* 存档不可用就读默认名 */
+  }
+  return DEFAULT_AI_NAME;
+}
+
+/** 设置店长名：合格就存并返回；空白 / 1 字 / 5 字以上回落阿莫并删键。 */
+export function setAiName(name: string, storage?: Storage): string {
+  const st = storage ?? (typeof localStorage !== "undefined" ? localStorage : null);
+  const n = String(name ?? "").trim();
+  if (n.length >= 2 && n.length <= 4 && !/[\u0000-\u001f\u007f]/.test(n)) {
+    try {
+      st?.setItem(AI_NAME_KEY, n);
+    } catch {
+      /* 写不进去也返回新名（仅本次页面生效） */
+    }
+    return n;
+  }
+  try {
+    st?.removeItem(AI_NAME_KEY);
+  } catch {
+    /* ignore */
+  }
+  return DEFAULT_AI_NAME;
+}
 
 const CN_DIGITS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
@@ -45,7 +81,7 @@ export interface MorningTemplate {
   brief: string[];
 }
 
-export function morningTemplate(facts: DailyFacts, name: string = DEFAULT_AI_NAME): MorningTemplate {
+export function morningTemplate(facts: DailyFacts, name: string = aiNameOf()): MorningTemplate {
   const d = Math.max(1, Math.round(facts.day));
   return {
     greet: `${name}一早就守在灶边了，老板，今天也稳稳当当。`,
@@ -57,7 +93,7 @@ export function morningTemplate(facts: DailyFacts, name: string = DEFAULT_AI_NAM
   };
 }
 
-export function cardWhyTemplate(card: CardDef, facts: DailyFacts, name: string = DEFAULT_AI_NAME): string {
+export function cardWhyTemplate(card: CardDef, facts: DailyFacts, name: string = aiNameOf()): string {
   const day = Math.max(1, Math.round(facts.day));
   return `${name}看第${cnNumber(day)}天：${card.why}`;
 }
@@ -70,7 +106,7 @@ export interface EveningTemplate {
   hotlist: string[];
 }
 
-export function eveningTemplate(facts: DailyFacts, name: string = DEFAULT_AI_NAME): EveningTemplate {
+export function eveningTemplate(facts: DailyFacts, name: string = aiNameOf()): EveningTemplate {
   const served = cnNumber(facts.served);
   const revenue = cnNumber(facts.revenue);
   const score = cnNumber(facts.score);
