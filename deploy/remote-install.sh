@@ -43,6 +43,7 @@ log "static -> $WEBROOT ($(find "$WEBROOT" -type f | wc -l) files)"
 
 # 3) 服务端代码
 cp -a "$STAGE/server/app.py" "$APP/app.py"
+cp -a "$STAGE/server/daily_text.py" "$APP/daily_text.py"
 [ -f "$STAGE/server/events.json" ] && cp -a "$STAGE/server/events.json" "$APP/events.json"
 chown -R laoyoufen:laoyoufen "$APP" "$DATA"
 chmod 750 "$DATA"
