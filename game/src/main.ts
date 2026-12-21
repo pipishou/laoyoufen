@@ -115,6 +115,7 @@ import { beatVerdictText, type BeatId } from "./data/beat";
 // 批 MB50′（解 P1163 · P1180）：三拍面板与全部面板改为动态 import（见 ensurePanels）。
 import { mountBadSaveNotice, mountHud, type Hud } from "./ui/hud";
 import { mountDailyShell, type DailyShell } from "./flow/shell";
+import { modeHref, resolveMode } from "./flow/mode";
 // 批 MB31′（解 P1034）：存档进出。界面只转发，校验与落库都在这一层
 import {
   applyImported,
@@ -136,12 +137,38 @@ import { installMobileShell } from "./pwa";
 const hudRoot = document.getElementById("hud");
 const gameRoot = document.getElementById("game");
 if (!hudRoot || !gameRoot) throw new Error("页面缺 #hud / #game 容器");
-/** MB81′：只有显式 ?mode=daily 才进入日循环壳；无参 / classic 仍是旧主线。 */
-const DAILY_SHELL = new URLSearchParams(window.location.search).get("mode") === "daily";
+/**
+ * 批 MB85′：默认就进日循环壳（方案 A 第 5 条，收口简化）。
+ * 无参 / ?mode=daily / 其它 → 日循环壳；只有显式 ?mode=classic 才回旧主线。
+ */
+const DAILY_SHELL = resolveMode(window.location.search) === "daily";
 let dailyShell: DailyShell | null = null;
 function enterDailyShell(): void {
   if (!dailyShell) dailyShell = mountDailyShell(hudRoot!, state);
   else dailyShell.render();
+}
+
+/** 批 MB85′：老主线（?mode=classic）设置面板页脚留一条回头路「交给阿莫」。 */
+function installClassicReturn(): void {
+  const foot = hudRoot!.querySelector<HTMLElement>(".prefmodal .preffoot");
+  if (!foot || foot.querySelector("[data-hand-amo]")) return;
+  const link = document.createElement("span");
+  link.className = "pref-amo";
+  link.setAttribute("role", "link");
+  link.setAttribute("tabindex", "0");
+  link.setAttribute("data-hand-amo", "");
+  link.textContent = "交给阿莫 · 切到轻量主线 ›";
+  const go = (): void => {
+    window.location.href = modeHref("daily", window.location.search, window.location.pathname);
+  };
+  link.addEventListener("click", go);
+  link.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      go();
+    }
+  });
+  foot.appendChild(link);
 }
 
 // 双端骨架：算 --stage-scale 并挂 resize/横竖屏监听。必须在 Phaser 建游戏前跑，
@@ -407,6 +434,7 @@ const hud: Hud = DAILY_SHELL ? dailyHud : mountHud(hudRoot, {
     tickFeedback();
   },
 });
+if (!DAILY_SHELL) installClassicReturn();
 
 /**
  * 批 MB48a′（解 P1038）：坏档首屏提示。
@@ -1876,6 +1904,13 @@ function speakBowl(id: string): void {
 
 if (DAILY_SHELL) {
   if (state.phase !== "setup") enterDailyShell();
+}
+// 批 MB85′：日循环壳「老手艺（自己调）›」带 #recipe 回来时，直接把配方页签打开。
+if (!DAILY_SHELL && window.location.hash === "#recipe" && state.phase !== "setup") {
+  void ensurePanels().then((p) => {
+    p.open("recipe");
+    refresh();
+  });
 }
 refresh();
 recordSample(state, score.total);

@@ -110,7 +110,7 @@ function buildBeats(report: DailyFacts): Beat[] {
 export function runDay(
   state: GameState,
   planId: CardId,
-  opts?: { maxMinutes?: number; fireUsed?: number },
+  opts?: { maxMinutes?: number; fireUsed?: number; fireMax?: number },
 ): RunDayResult {
   const plan = cardById(planId);
   if (!plan || !cardAvailable(state, planId)) throw new CardUnavailableError(planId);
@@ -126,12 +126,15 @@ export function runDay(
   if (work.phase === "prep") {
     if (!openShop(work)) throw new Error("今天没能开门");
   }
-  const wantFire = Math.min(2, Math.max(0, Math.floor(Number.isFinite(opts?.fireUsed) ? opts!.fireUsed! : 0)));
+  // 批 MB85′：可选次数按三臂给（A=0 / B=2 / C=3）；不传 fireMax 时保持旧的 2 次上限。
+  const fireMaxRaw = opts?.fireMax;
+  const fireMax = Number.isFinite(fireMaxRaw) ? Math.max(0, Math.min(3, Math.floor(fireMaxRaw as number))) : 2;
+  const wantFire = Math.min(fireMax, Math.max(0, Math.floor(Number.isFinite(opts?.fireUsed) ? opts!.fireUsed! : 0)));
   let firesApplied = 0;
   const fireLabels: string[] = [];
   let firing = work;
   for (let i = 0; i < wantFire; i += 1) {
-    const fired = fireOnce(firing, firesApplied);
+    const fired = fireOnce(firing, firesApplied, fireMax);
     if (!fired.used) break;
     firing = fired.state;
     firesApplied += 1;
@@ -202,10 +205,12 @@ export interface FireResult {
   label: string;
 }
 
-/** 一天最多两次添火；没有可做的动作时不消耗次数。 */
-export function fireOnce(state: GameState, fireUsed: number): FireResult {
-  if (!Number.isFinite(fireUsed) || fireUsed < 0 || fireUsed >= 2) {
-    return { state, used: false, label: "今天的火已经添够两次" };
+/** 一天可选次数由三臂定（默认 2 次）；没有可做的动作时不消耗次数。 */
+export function fireOnce(state: GameState, fireUsed: number, fireMax = 2): FireResult {
+  const cap = Number.isFinite(fireMax) ? Math.max(0, Math.min(3, Math.floor(fireMax))) : 2;
+  if (!Number.isFinite(fireUsed) || fireUsed < 0 || fireUsed >= cap) {
+    const word = cap >= 3 ? `${cnNumber(cap)}次` : "两次";
+    return { state, used: false, label: `今天的火已经添够${word}` };
   }
   const work = structuredClone(state);
   if (frenzyManualCheck(work).ok) {

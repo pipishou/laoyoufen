@@ -567,3 +567,91 @@
 .daily-deck-back {
   align-self: center;
 }
+
+/* 批 MB85′：晨报「开张就三件事」默认三件卡、次要入口、老主线回头路。
+   触控面积一律 >=44px，字号走全局 --t-0（13.5px 起），不新造小字。 */
+.daily-defaults {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2px * var(--stage-inv, 1));
+  box-sizing: border-box;
+  padding: calc(6px * var(--stage-inv, 1)) calc(10px * var(--stage-inv, 1));
+  border: calc(2px * var(--stage-inv, 1)) solid var(--sand, #c3ad84);
+  border-radius: calc(6px * var(--stage-inv, 1));
+  background: var(--paper2, #fff8e6);
+  font-size: var(--t-0);
+  line-height: 1.45;
+}
+.daily-defaults-title {
+  margin: 0;
+  font-size: var(--t-0);
+  font-weight: 900;
+  color: var(--ink, #3b2b1d);
+}
+.daily-default-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(4px * var(--stage-inv, 1)) calc(8px * var(--stage-inv, 1));
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+}
+.daily-default-k {
+  flex: none;
+  font-weight: 900;
+  color: var(--ink, #3b2b1d);
+}
+.daily-default-v {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ink2, #4a3324);
+}
+.daily-default-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+  min-width: 44px;
+  padding: 0 calc(10px * var(--stage-inv, 1));
+  border: calc(2px * var(--stage-inv, 1)) solid var(--ink, #3b2b1d);
+  border-radius: calc(6px * var(--stage-inv, 1));
+  background: #ffc845;
+  color: var(--ink, #3b2b1d);
+  font-size: var(--t-0);
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.daily-default-link.is-done {
+  border-style: dashed;
+  background: var(--paper, #fdf6e3);
+  color: var(--ink2, #4a3324);
+}
+.daily-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2px * var(--stage-inv, 1)) calc(10px * var(--stage-inv, 1));
+  margin: 0;
+}
+.daily-more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+  font-size: var(--t-0);
+}
+.pref-amo {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+  margin-top: calc(6px * var(--stage-inv, 1));
+  padding: 0 calc(12px * var(--stage-inv, 1));
+  border: calc(2px * var(--stage-inv, 1)) solid var(--ink, #3b2b1d);
+  border-radius: calc(6px * var(--stage-inv, 1));
+  background: var(--cream, #fff8e6);
+  color: var(--ink, #3b2b1d);
+  font-size: var(--t-0);
+  font-weight: 700;
+  cursor: pointer;
+}
