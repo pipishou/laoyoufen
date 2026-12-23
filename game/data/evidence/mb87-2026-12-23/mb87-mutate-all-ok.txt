@@ -1,0 +1,3 @@
+ABLATION all-ok RED-EXPECTED (hand.ts 临时改写，跑完已还原=True)
+FAILED 1/1; red=1
+RED a_three_bubbles | mutant all-ok: arm=C fast m0.. first 1.4s bubbles=['frenzy'] first_t=0.11s —— check 恒真时 m0 就冒热卖/端碗（正样应只有 pull，29s 后才 frenzy）

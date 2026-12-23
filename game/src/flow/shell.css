@@ -969,3 +969,119 @@ html[data-daily-view="live"] #game canvas {
   outline: 3px solid var(--gold, #ffc845);
   outline-offset: 2px;
 }
+
+/* ── 批 MB87′：给手（头顶气泡 / 手边一枚 / 事件纸条 6 秒倒计时） ── */
+.daily-live-overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.daily-live-overlay [data-live-bubble] {
+  position: absolute;
+  top: calc(6px * var(--stage-inv, 1));
+  left: 50%;
+  transform: translateX(-50%);
+  /* MB87′：舞台被 scale() 缩过（手机 360 屏 ≈ 0.625），触控面积按屏幕 px 算 → 44px × --stage-inv */
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+  min-width: 112px;
+  max-width: 86%;
+  padding: 6px 18px;
+  border: 3px solid var(--red, #d05b4f);
+  border-radius: 999px;
+  background: var(--paper, #fff8e6);
+  color: var(--ink, #2b1a10);
+  font-family: inherit;
+  font-size: var(--t-0);
+  font-weight: 800;
+  line-height: 1.2;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(43, 26, 16, 0.35);
+  white-space: nowrap;
+}
+.daily-live-overlay [data-live-bubble]:active,
+.daily-live-bottom [data-live-hand]:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.daily-live-overlay [data-live-bubble]:focus-visible,
+.daily-live-bottom [data-live-hand]:focus-visible,
+.daily-live-overlay [data-live-event] button:focus-visible {
+  outline: 3px solid var(--gold, #ffc845);
+  outline-offset: 2px;
+}
+.daily-live-bottom [data-live-hand] {
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+  min-width: 112px;
+  padding: 6px 14px;
+  border: 3px solid var(--ink, #2b1a10);
+  border-radius: 12px;
+  background: var(--paper, #fff8e6);
+  color: var(--ink, #2b1a10);
+  font-family: inherit;
+  font-size: var(--t-0);
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.daily-live-overlay [data-live-event] {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(320px, 88%);
+  max-height: 96%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 3px solid var(--ink, #2b1a10);
+  border-radius: 16px;
+  background: var(--paper, #fff8e6);
+  color: var(--ink, #2b1a10);
+  font-size: var(--t-0);
+  line-height: 1.35;
+  pointer-events: auto;
+  box-shadow: 0 4px 0 rgba(43, 26, 16, 0.35);
+}
+.daily-live-event-title {
+  font-weight: 800;
+  font-size: var(--t-0);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.daily-live-event-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.daily-live-event-choices button {
+  flex: 1 1 38%;
+  min-height: max(44px, calc(44px * var(--stage-inv, 1)));
+  min-width: 96px;
+  padding: 6px 10px;
+  border: 2px solid var(--ink, #2b1a10);
+  border-radius: 12px;
+  background: var(--paper2, #fff8e6);
+  color: var(--ink, #2b1a10);
+  font-family: inherit;
+  font-size: var(--t-0);
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.daily-live-event-choices button[hidden] {
+  display: none;
+}
+.daily-live-event-count {
+  align-self: flex-end;
+  color: var(--red, #d05b4f);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
