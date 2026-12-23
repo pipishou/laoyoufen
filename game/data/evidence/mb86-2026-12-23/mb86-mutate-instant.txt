@@ -1,0 +1,48 @@
+ABLATION instant RED-EXPECTED controls in browser runtime only; product source untouched
+PASS 11/36; red=25
+RED a_world_visible | std timing/error=TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator("[data-flow-live=\"1\"]") to be visible
+ elapsed=-1s
+RED a_world_visible | std/running canvasVisibleHeight=Nonepx need>=420 nonSolidColors=None rect=None hits=None
+RED a_world_visible | std/evening canvasVisibleHeight=Nonepx need>=240 nonSolidColors=None rect=None hits=None
+RED a_world_visible | std evening saved.act=None
+RED b_shop_seconds | std elapsed=0.00s expected35..52 (snapshot samples=0)
+RED b_shop_seconds | fast elapsed=0.00s expected≈25 within21..32
+RED e_close_early | close→late报=Nones closedAt=Nones error=TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator("[data-flow-live=\"1\"]") to be visible
+
+RED d_zero_intervention | std={} fast={} box={'revenue': '675', 'served': '52', 'cash': '15563', 'score': '68'} sameCard=open_regular boxElapsed=9.14100000000326
+RED c_live_running | std early root.flowLive=None paper=None fire=None served=None
+RED c_live_running | fast early root.flowLive=None paper=None fire=None served=None
+RED c_live_running | early early root.flowLive=None paper=None fire=None served=None
+RED c_live_running | std topbar served0=None thenPositive=None clocks=None samples=0
+RED c_live_running | top={}
+RED f_controls | running controls=[]
+RED g_viewports | 360x800 TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator("[data-flow-live=\"1\"]") to be visible
+ shots=['360x800-morning.png', '360x800-cards.png']
+RED g_viewports | 375x667 TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator("[data-flow-live=\"1\"]") to be visible
+ shots=['375x667-morning.png', '375x667-cards.png']
+RED g_viewports | 390x844 TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator("[data-flow-live=\"1\"]") to be visible
+ shots=['390x844-morning.png', '390x844-cards.png']
+RED g_viewports | 430x932 TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator("[data-flow-live=\"1\"]") to be visible
+ shots=['430x932-morning.png', '430x932-cards.png']
+RED g_viewports | 1440x900 TimeoutError: Page.wait_for_selector: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator("[data-flow-live=\"1\"]") to be visible
+ shots=['1440x900-morning.png', '1440x900-cards.png']
+RED h_acts_hooks | 360x800 morning=True cards3x4=True backMorning=True evening=False market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='' hook=''
+RED h_acts_hooks | 375x667 morning=True cards3x4=True backMorning=True evening=False market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='' hook=''
+RED h_acts_hooks | 390x844 morning=True cards3x4=True backMorning=True evening=False market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='' hook=''
+RED h_acts_hooks | 430x932 morning=True cards3x4=True backMorning=True evening=False market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='' hook=''
+RED h_acts_hooks | 1440x900 morning=True cards3x4=True backMorning=True evening=False market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='' hook=''
+RED h_acts_hooks | 375x667 long morning CTA/link bounds=[('看今天的牌', True, True, {'x': 33.1, 'y': 534.4, 'w': 308.9, 'h': 56, 'right': 341.9, 'bottom': 590.4}), ('老手艺（自己调）›', True, True, {'x': 53.7, 'y': 596.4, 'w': 153.8, 'h': 44, 'right': 207.5, 'bottom': 640.4}), ('自己看店 ›', True, True, {'x': 217.5, 'y': 596.4, 'w': 103.8, 'h': 44, 'right': 321.3, 'bottom': 640.4})]

@@ -845,3 +845,127 @@
     padding: calc(5px * var(--stage-inv, 1)) calc(8px * var(--stage-inv, 1));
   }
 }
+
+/* MB86: same shop behind every act. Default live view removes the paper backdrop. */
+html[data-daily-view="live"] #game {
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+html[data-daily-view="live"] #game canvas {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.daily-shell[data-view="live"] {
+  background: transparent;
+  pointer-events: none;
+}
+.daily-shell[data-view="live"] > .daily-panel {
+  pointer-events: auto;
+  background: rgba(253, 246, 227, 0.86);
+  border-radius: calc(12px * var(--stage-inv, 1));
+  box-shadow: 0 0 calc(28px * var(--stage-inv, 1)) rgba(59, 43, 29, 0.42);
+}
+.daily-shell[data-view="live"][data-act="running"] {
+  padding: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+.daily-live {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  color: var(--ink, #3b2b1d);
+}
+.daily-live-top,
+.daily-live-bottom {
+  flex: none;
+  box-sizing: border-box;
+  min-height: calc(72px * var(--stage-inv, 1));
+  padding: calc(7px * var(--stage-inv, 1)) calc(14px * var(--stage-inv, 1));
+  font-family: "Laoyou Pixel", SimSun, serif;
+  pointer-events: auto;
+}
+.daily-live-top {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(5px * var(--stage-inv, 1));
+  background: var(--paper2, #fff8e6);
+  border-bottom: 3px solid var(--ink, #3b2b1d);
+  box-shadow: 0 3px 0 rgba(59, 43, 29, 0.22);
+}
+.daily-live-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(10px * var(--stage-inv, 1));
+  white-space: nowrap;
+}
+.daily-live-row > * {
+  font-size: var(--t-0);
+  line-height: 1.2;
+}
+.daily-live-row b[data-live-day] {
+  color: var(--red, #d05b4f);
+  font-weight: 900;
+}
+.daily-live-metric b {
+  color: var(--red, #d05b4f);
+  font-size: var(--t-1);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.daily-live-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.daily-live-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(14px * var(--stage-inv, 1));
+  background: var(--paper2, #fff8e6);
+  border-top: 3px solid var(--ink, #3b2b1d);
+  box-shadow: 0 -3px 0 rgba(59, 43, 29, 0.22);
+  pointer-events: auto;
+}
+.daily-live-bottom button {
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: calc(112px * var(--stage-inv, 1));
+  min-height: max(44px, calc(50px * var(--stage-inv, 1)));
+  padding: calc(4px * var(--stage-inv, 1)) calc(14px * var(--stage-inv, 1));
+  border: 3px solid var(--ink, #3b2b1d);
+  border-radius: calc(8px * var(--stage-inv, 1));
+  background: var(--paper, #fdf6e3);
+  color: var(--ink, #3b2b1d);
+  box-shadow: 0 calc(3px * var(--stage-inv, 1)) 0 var(--ink, #3b2b1d);
+  font-family: inherit;
+  font-size: var(--t-0);
+  font-weight: 900;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.daily-live-bottom [data-live-close] {
+  background: var(--red, #d05b4f);
+  color: var(--paper2, #fff8e6);
+}
+.daily-live-bottom button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.daily-live-bottom button:focus-visible {
+  outline: 3px solid var(--gold, #ffc845);
+  outline-offset: 2px;
+}

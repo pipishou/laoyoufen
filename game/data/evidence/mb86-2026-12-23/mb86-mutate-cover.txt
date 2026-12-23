@@ -1,0 +1,8 @@
+ABLATION cover RED-EXPECTED controls in browser runtime only; product source untouched
+PASS 70/76; red=6
+RED a_world_visible | std/running canvasVisibleHeight=656px need>=420 nonSolidColors=2 rect={'x': 0, 'y': 0, 'w': 360, 'h': 800} hits=3690
+RED g_viewports | 360x800/running worldVisibleHeight=656px need>=420 colors=2 stage={'x': 0, 'y': 72, 'w': 360, 'h': 656, 'right': 360, 'bottom': 728}
+RED g_viewports | 375x667/running worldVisibleHeight=520px need>=420 colors=1 stage={'x': 0, 'y': 72.2, 'w': 375, 'h': 522.7, 'right': 375, 'bottom': 594.8}
+RED g_viewports | 390x844/running worldVisibleHeight=696px need>=420 colors=1 stage={'x': -0.0, 'y': 72.2, 'w': 390, 'h': 699.7, 'right': 390, 'bottom': 771.8}
+RED g_viewports | 430x932/running worldVisibleHeight=784px need>=420 colors=1 stage={'x': 0, 'y': 72.2, 'w': 430, 'h': 787.7, 'right': 430, 'bottom': 859.8}
+RED g_viewports | 1440x900/running worldVisibleHeight=760px need>=630 colors=2 stage={'x': 120, 'y': 72, 'w': 1200, 'h': 756, 'right': 1320, 'bottom': 828}
