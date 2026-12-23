@@ -1,6 +1,6 @@
 {
   "slug": "daily-loop2-2026-12-23",
-  "title": "把一天放回店里 · 老友粉店 日循环 2.0 视角优化方案",
+  "title": "把一天过在店里 · 老友粉店 日循环 2.0 修订方案 v2",
   "date": "2026-12-23",
   "mode": "M3",
   "scene": "网页",
@@ -9,9 +9,9 @@
     "viewport": "1440x900（桌面验收）/ 390x844（手机验收）；另测 360x800 / 375x667 / 430x932",
     "max_width": "1180px"
   },
-  "audience": "老板（拍板人）。已试玩 MB81′–MB85′ 上线的 AI 轻量化日循环，认可轻量方向；但认为选牌后的营业段在纸盒进度条里推进是错的——要在店面里推进一天、露出游戏画面、有开罗式顾客互动、人工随时可互动选择",
-  "one_sentence": "日循环的形不动（晨报→选牌→营业→晚报），只把「营业」这一格换回店面：同一个 runDay 算出的一天，按只读录像带在店景里演完（顾客进店/落座/等餐/上菜/嗦粉/结账 + 浮字气泡）；玩家随时可点气泡添火/加料/招呼，每点一次就用同一套 sim 从当分钟重算——不伸手，就是今天默认的一天。",
-  "brief": "老板 2026-12-23 试玩原话：「试玩后最大的问题就是，选择了卡片后进行经营模拟是在一个模拟框里推进，这是错误的，是要在店面里推进一天的模拟，要把游戏画面展示出来，每天类似开罗拉面店的顾客互动之类的内容，人工随时可进行互动进行选择；给我一个优化方案」。上一轮已落地的约束继续有效：一天必做 ≤3 下、总计 ≤5 下（以试玩三臂实验复核）；AI 只写文案不产数字；不改 sim 数值与四种子基线。",
+  "audience": "老板（拍板人）。已试玩默认日循环（MB81′–MB85′ 收口，build 686c08e118）：认可 AI 轻量化方向（每天≤5 下），但试玩后指出「选了牌后经营模拟在一个模拟框里推进，这是错误的，要在店面里推进一天的模拟、把游戏画面展示出来、每天类似开罗拉面店的顾客互动、人工随时可进行互动选择」，随后补充「日循环的四步画面就在老友粉店里进行即可，不用新建场景，这样还能和现场营业关联起来；继续查漏补缺以及参考其他模拟经营游戏的方案，什么形式最适合我们」。",
+  "one_sentence": "不新建第二块店景：让默认日循环也点亮 classic 一直在用的那块 WorldScene——晨报/选牌/晚报改成浮在店面前的纸件，点下选中的牌＝店真的开张，约 40 秒里 120 分钟真的走过 tickMinute，客人自己进门、落座、等、吃、付，阿莫在灶前掌勺；只有 sim 现成的三件事（开热卖 / 亲自端碗 / 招呼熟客）在该出现的那一分钟冒成气泡，点不点随你；一次都不点，这一天与 runDay 逐位相同。",
+  "brief": "老板两段话（2026-12-23 m21913 与 16:30 m22111）把方案从 v1 的「录像带回放 + 新建 shopStage + 只换营业段」推到 v2 的「复用 WorldScene 真开档 + 四步都在店里 + 与现场营业同源」。已上线约束继续有效：每天必做 ≤3 下、总计 ≤5 下；AI 只写话不产数字；不改 sim 数值与四种子（69889 / 81324 / 85613 / 83044）。",
   "status": "draft_for_decision",
   "version": "0.2.3",
   "style": {
@@ -21,8 +21,8 @@
     ],
     "source_id": "jujing-design/data/styles.snapshot.json",
     "source_version": "2 / updated 2026-12-09",
-    "checked_at": "2026-12-21",
-    "route": "场景「网页」→ 主 11（Quiet Luxury 高定极简）+ 辅 09（报纸的编辑层次，做晨报/晚报的版面语言）",
+    "checked_at": "2026-12-23",
+    "route": "场景「网页」→ 主 11（Quiet Luxury 高定极简）+ 辅 09（报纸的编辑层次；暖纸、衬线大标题、细线表格，配手机线框示意）",
     "entry": {
       "id": "11",
       "name": "Quiet Luxury 高定极简",
@@ -41,7 +41,7 @@
         "gold": "#a47a31",
         "line": "#d6cbb7"
       },
-      "checked_at": "2026-12-21"
+      "checked_at": "2026-12-23"
     }
   },
   "tokens": {
@@ -51,13 +51,13 @@
       "mono": "\"Cascadia Mono\", Consolas, \"SF Mono\", monospace"
     },
     "type_scale": {
-      "display": "clamp(44px, 6.6vw, 86px) / 1.08",
-      "h2": "clamp(30px, 3.2vw, 46px) / 1.2",
-      "h3": "21px / 1.35",
-      "lead": "20px / 1.72",
-      "body": "16px / 1.75",
-      "small": "13.5px / 1.6",
-      "micro": "12px / 1.5"
+      "display": "clamp(44px, 6.6vw, 88px) / 1.04",
+      "h2": "clamp(30px, 4vw, 46px) / 1.16",
+      "h3": "22px / 1.35",
+      "lead": "18.5px / 1.78",
+      "body": "16px / 1.78",
+      "small": "13.5px / 1.7",
+      "micro": "11px / 1.7"
     },
     "colors": {
       "paper": "#f4efe5",
@@ -78,10 +78,9 @@
       "6": "32px",
       "7": "48px",
       "8": "64px",
-      "9": "96px",
-      "10": "128px"
+      "9": "96px"
     },
-    "read_width": "760px",
+    "read_width": "820px",
     "wrap_max": "1180px",
     "contrast": [
       {
@@ -117,72 +116,72 @@
       "id": "D-01",
       "status": "pass",
       "level": "E2",
-      "evidence": "02-成稿.html 首屏：眉题「聚鲸设计 × 聚鲸产品 · 方案稿 v1.0 · 2026-12-23 · 老友粉店」+ H1「把一天 / 放回店里」+ 导语「选完牌，不该掉进一个进度条纸盒……你随时能伸一下手」+ 目标画面线框 mock；打开三秒可知是给老板的优化方案。截图 game/.tmp_render_daily2/desktop-1440x900-hero.png。渲染复算：desktop sw=1440 cw=1440 sh=12480。"
+      "evidence": "02-成稿.html 首屏：眉题「老友粉店 · 日循环 2.0 · 修订方案 v2 · 2026-12-23」+ H1「把一天 / 过在店里」+ 导语「晨报、选牌、营业、晚报——四步都在同一间老友粉店里发生……点下那张牌，店就真的开了门」+ 右侧 CSS 新界面线框（顶条 + 店景 + 客人/阿莫 + 气泡 + 底条）。打开三秒可知是把营业放回店面的修订方案。截图 game/.tmp_daily2_render/desktop-cover.png；渲染复算 desktop sw=1440 sh=20707。"
     },
     {
       "id": "D-02",
       "status": "pass",
       "level": "E2",
-      "evidence": "每节只主张一件事：01 现在（九秒纸盒）/ 02 为什么错 / 03 开罗对照 / 04 方案四段 / 05 营业现场三件手边事 / 06 怎么搭（录像带）/ 07 尺子 / 08 走一遍一张牌 / 09 决策地图 / 10 路线 MB86′–MB89′ / 11 验收 A1–A12 / 12 边界 / 13 来源。共 14 个 section（含拍板节），7 张表。"
+      "evidence": "每节只主张一件事：01 一句话（v2 推翻 v1 三处）/ 02 两句话对到代码（四幕画面在哪、添火开局用不出）/ 03 v1 的账与查漏补缺八条 / 04 别家怎么让客人活起来（五款）/ 05 五种形式比选 / 06 四幕都在店里 / 07 营业幕（40 秒、三枚气泡、五条规矩、三臂、事件与收市、界面预算）/ 08 一店两看 / 09 工程（同一口锅两副钟、三新件、连线、落盘兜底、性能）/ 10 尺子 A1–A15 / 11 MB86′–MB89′ / 12 边界、风险与拍板 + 来源节。页面共 13 个 section、18 张表、7 个 figure（含 hero）、6 张图文件（被引用 6 处）、来源 14 条。"
     },
     {
       "id": "D-03",
       "status": "na",
-      "evidence": "本件是静态提案 HTML（无脚本、无交互），不是可交互产品界面，无加载/失败/空态页面可画；目标界面用线框示意并在图注写明「线框稿，尚未实现」。"
+      "evidence": "本件是静态提案 HTML（无脚本、无交互），不是可交互产品界面，无加载/失败/空态页面可画；目标界面用 CSS 线框示意并在图注写明「示意，非实机截图」。"
     },
     {
       "id": "D-04",
       "status": "pass",
       "level": "E2",
-      "evidence": "正文 16px / 行高 1.78；正文与段落 max-width 790px；5 视口渲染实测无横向溢出（1440/390/360/375/430 的 scrollWidth == innerWidth）；ink on paper、ink2 on paper、brick on paper 对比度沿用上一版经 gate 校验的色板。"
+      "evidence": "正文 16px / 行高 1.78；正文段落 max-width 820px；五视口渲染实测无横向溢出（1440/390/360/375/430 的 scrollWidth == innerWidth，溢出元素 0）；ink on paper、ink2 on paper、brick on paper 与 v1 同一经 gate 校验的色板；手机上表格在 .tw 容器内横向滚动、页面本身不横溢。"
     },
     {
       "id": "D-05",
       "status": "pass",
       "level": "E2",
-      "evidence": "数字带口径：现状 9 秒/0% 店景/1 可点 来自 shell.ts（RUN_MS=9000、runningHtml 487–509）与 360×800 截图；sim 常量 DAY_MINUTES=120 / SEATS=4 / QUEUE_MAX=8 / SERVE_MINUTES=6 来自 sim/customer.ts 88–92；35–45 秒、2–5 次、≥60% 屏在 §07 / §12 明写为「目标/手算估计」，并在 design.json#targets 登记。"
+      "evidence": "数字带口径：现状 RUN_MS=9000（shell.ts:26）、店景可见 0%、营业幕唯一可点 1 枚（runDay.ts:236–245 + frenzy.ts 门槛 + state.ts:1126）；sim 常数 DAY_MINUTES=120 / SEATS=4 / QUEUE_MAX=8 / SERVE_MINUTES=6 / FRENZY_MANUAL_MIN=25 / FRENZY_MINUTES=30 / SHIFT_SERVE_MINUTES=30 ×2 / SHIFT_PULL_MINUTES=60 ×1.25 ¥30 / PEAK_MINUTES=[30,90]；「约 40 秒」「约 420px / 52% 屏高」明写为方案目标值并在 targets 登记；Phaser 318 KB gzip 出自 main.ts 注释。"
     },
     {
       "id": "D-06",
       "status": "pass",
       "level": "E2",
-      "evidence": "版式：衬线大标题（clamp 46–90px）+ 单栏正文 + 细线表格 + 编号小节 + 暖纸卡片网格；无毛玻璃、无 emoji 标题、无三卡并排模板栅格。仅线框 mock 地面用 repeating-linear-gradient 画瓷砖格（示意），其余为纯色/细边框。颜色只在 :root 定义一次。"
+      "evidence": "版式：衬线大标题（clamp 44–88px）+ 单栏正文（≤820px）+ 细线表格 + 编号小节 + 暖纸卡片网格；无毛玻璃、无 emoji 标题、无三卡并排营销模板；手机线框与四幕示意用纯 CSS 色块/边框/渐变（装饰性），其余为纯色与细线。颜色只在 :root 定义一次。"
     },
     {
       "id": "D-07",
       "status": "pass",
       "level": "E2",
-      "evidence": "Playwright Chromium 渲染复算（2026-12-23，脚本 game/.tmp_render_daily2.py，结果 game/.tmp_render_daily2/report.json）：1440×900 sw1440 cw1440 sh12480；390×844 sw390 cw390 sh17738；360×800 sw360 cw360 sh18208；375×667 sw375 sh18026；430×932 sw430 sh17053；5 档无溢出元素、7 图全可读、console error 0。"
+      "evidence": "Playwright Chromium 渲染复算（2026-12-23，脚本 game/.tmp_render_daily2.py，结果 game/.tmp_daily2_render/report.json）：1440×900 sw1440 iw1440 sh20707；390×844 sw390 sh35078；360×800 sw360 sh36421；375×667 sw375 sh35656；430×932 sw430 sh33666；五档 img 6/6 ok、溢出 0、console error 0、tables 18、figures 7、secs 13。"
     },
     {
       "id": "D-08",
       "status": "pass",
       "level": "E2",
-      "evidence": "标题写结论、动词开头：「把一天放回店里」「九秒，纸盒里播完一天」「牌定骨架，店面演一天，手随时插进来」「选 A，这周就能把盒子拆了」「店会说话」「界面只在四角」；无「赋能/闭环/抓手」空话。"
+      "evidence": "标题写结论、动词开头：「老板 16:30 补了两句话，方案推倒重来」「两句话，对到代码上」「别家怎么让客人『活』起来」「五种做法比一轮，只有一种四条全占」「点下那张牌，店里开始过一天」「同一间店，两种看法」「同一口锅，两副钟」「不做什么、怕什么、请老板拍哪一板」；无「赋能/闭环/抓手」空话。"
     },
     {
       "id": "D-09",
       "status": "pass",
       "level": "E2",
-      "evidence": "同一角色同一 token：正文 var(--ink)、次要 var(--ink2)、强调 var(--brick)、卡片 var(--card)、纸底 var(--paper)；字号 clamp 阶梯 + 13.5/12px 小字；无第三套灰与字号。"
+      "evidence": "同一角色同一 token：正文 var(--ink)、次要 var(--ink2)、强调 var(--red)、卡片 var(--card)、纸底 var(--paper)；字号阶梯 16 / 14 / 13.5 / 11；CSS 线框 mock 有自己的局部色（米黄店景/红灶台）但只出现在 .mock/.m-* 与 .act-m 内，不渗入正文。"
     },
     {
       "id": "D-10",
       "status": "pass",
       "level": "E2",
-      "evidence": "语义标签：header / nav.toc / section / h1–h4 / figure+figcaption / table+thead+th+tbody / ol.tl / footer；链接为锚点；信息不只靠颜色（状态用文字「加 · +¥1」「照旧」等，颜色仅辅助）；TOC 提供跳转。"
+      "evidence": "语义标签：header.hero / nav.toc（aria-label=目录）/ section（h2 + h3/h4）/ figure+figcaption / table+thead+th+tbody / ol.srcs / footer；hero mock 带 role=img + aria-label；装饰性示意可被读屏忽略；链接为锚点；信息不只靠颜色（表 4-1/5-1 有「是/否」文字 + 颜色）。"
     },
     {
       "id": "D-11",
       "status": "pass",
       "level": "E2",
-      "evidence": "四处口径齐全：§01/§07 标现状实测与来源行号；§05 表 5-1 明确触发/按钮/不按结果；§08 标「示意，文案与金额以真实 tape 为准」；§07 的 35–45 秒标手算估计；§13 每条来源给文件与行号或链接，外部参考只取方法并声明不搬素材。"
+      "evidence": "四处口径齐全：§2 现状逐条给源码行号；§4 竞品逐条给来源（文末 ①–⑩）；§6/§7 目标画面标「CSS 线框稿，非实机」；§7.2 的「按代码推演」标明为推演（非实测）；§7.6 竖屏 420px 的算术写明（可见世界宽 360÷1.125=320=店宽 x96–416）；§10 每条验收给量法；§12 风险给「有多怕 + 对法」。"
     },
     {
       "id": "D-12",
       "status": "pass",
       "level": "E2",
-      "evidence": "颜色与字号只在 :root 的 --paper/--card/--ink/--ink2/--brick/--olive/--gold/--mustard/--line 定义一次，页面用 var() 引用；rgba 仅用于阴影与线框地面格（装饰性）。"
+      "evidence": "页面级颜色、字体、间距只在 :root 定义一次并以 var() 引用；rgba 只用于阴影与线框地面格（装饰性）；状态色（--olive / --red / --gold）来自同一纸墨色板。"
     },
     {
       "id": "D-13",
@@ -193,223 +192,197 @@
       "id": "D-14",
       "status": "pass",
       "level": "E2",
-      "evidence": "素材可追：现状 5 图来自 game/data/evidence/mb81|mb84|mb85-2026-12-21 本地实测截图（360×800，build 686c08e118）；开罗 2 图来自 The Ramen Sensei Steam 商店页官方截图（app 1918540，经 docs/设计/视角设计优化-2026-12-20 研究底稿引用）；mock 为本件 CSS 手绘示意，非截图。"
+      "evidence": "素材可追：6 张实机图来自 game/data/evidence/（mb81-2026-12-21 的 morning/cards/running/evening、mb84-2026-12-21 的 running、mb85-2026-12-21 的 classic，均为 build 686c08e118 的 360×800 截图）；开罗参考图 1 张来自 docs/设计/视角设计优化-2026-12-20/img 研究底稿（The Ramen Sensei 官方公开截图）；其余示意为 CSS 手绘；6 张图与 img 目录一一对应。"
     },
     {
       "id": "D-15",
       "status": "pass",
       "level": "E1",
-      "evidence": "风格快照 updated 2026-12-09，checked_at 2026-12-23（≤30 天）；实测截图 2026-12-21（MB81′–MB85′ 收口，隔两天）；build 686c08e118 为当前线上版本。"
+      "evidence": "风格快照 updated 2026-12-09，checked_at 2026-12-23（≤30 天）；证据截图 2026-12-21（MB81′–MB85′ 收口）；build 686c08e118 为当前线上版本、main 3860d435 与 origin 同步。"
     },
     {
       "id": "D-16",
       "status": "pass",
       "level": "E1",
-      "evidence": "场景「网页」→ 主 11；style.primary=11、secondary=[\"09\"]（∈{10,07,09}，不含主）；与上一版 12-21 方案同一套配色语言，无冲突。"
+      "evidence": "场景「网页」→ 主 11（Quiet Luxury 高定极简）；style.primary=11、secondary=[\"09\"] 不含主色条目；与上一版 12-21 AI 轻量化方案、12-20 视角方案同一套暖纸配色语言。"
     },
     {
       "id": "D-17",
       "status": "pass",
       "level": "E1",
-      "evidence": "无营销式图注；左右边相等（.wrap 居中，max-width 1160 + padding 32）；无真实联系方式；无 shader；开罗截图为公开商店页截图，仅作研究对照，美术与文案不搬用；目标手机 mock 标「线框稿，尚未实现」。"
+      "evidence": "无营销式图注；左右边相等（.wrap max-width 1180 居中 + padding 28/18）；无真实联系方式；无外部脚本/字体请求；开罗截图为公开商店页图仅作研究对照，不搬素材；CSS 线框均标「示意，非实机」。"
     }
   ],
   "unknowns": [
     {
-      "item": "老板是否拍板方案 A（回放式店面：录像带回放 + 气泡伸手重算，分 MB86′–MB89′ 四批走）",
-      "default": "先只出方案与 T1 口径预登记，不写业务代码；拍板 A 后主窗出四份任务书再开工；若只拍板部分，按 MB86′→MB87′→… 顺序截取，先 MB86′ 单独看回放效果"
+      "item": "老板选 A（四批全做）、B（只先做 MB86′ 把店点亮）还是 C（两天做一天可点的真机小样再拍）",
+      "default": "不写业务代码，先出方案和拍板件；推荐 A——店是身子、气泡是手，拆开只做一半；若老板先看一步，按 A 让 MB86′ 先交"
     },
     {
-      "item": "一天营业回放的时长（35–45 秒）与每天可点气泡数（2–5 个）",
-      "default": "按 4 桌 / 6 分钟上餐 / 120 分钟一天手算估计；MB86′ 真机试玩后再拧，runspeed 只改演出不改数字"
+      "item": "40 秒标准档是不是舒服的「看完一天」",
+      "default": "标准 40 秒、慢 60 秒、快 25 秒 + 随时收市；MB89′ 真机试玩（3–5 人 × 2 天）再定标准档"
     },
     {
-      "item": "「加浇头」「招呼」两类互动在 sim 里有没有现成结算口",
-      "default": "MB87′ 开工先核对；没有就加一条最小纯函数（0 干预时与现 runDay 逐字段相等）；若牵动数值基线则拆成独立数值批"
+      "item": "竖屏店景的物理上限：整间店可见约 420px（52% 屏高），达不到 60%；要不要做跟拍镜头把店景做上 ≥60%",
+      "default": "先按整店取景 420px（A10 达标线 420px/50%）；「取景导播」（Phaser 相机在同场景内跟拍门口→桌→灶）列为可选进阶，不进四批硬指标"
     },
     {
-      "item": "手机横屏与真机上的观感（P1365 横屏 prefsbtn 等旧债尚在）",
-      "default": "本轮未真机走查；MB86′ 落地后由老板真机自测；横屏列为后续批"
+      "item": "三臂实际能点出的次数与气泡频率",
+      "default": "A=0 / B=2 / C=3 次每天（sim 每日一次 × 三件 = 实际上限 3）；默认 B；真实频度与回访数据上线后回答"
     },
     {
-      "item": "全日实时化（方案 B）的吸引力与代价",
-      "default": "本方案不做 B；仅给代价清单方向；若首周数据显示玩家频繁暂停或想连等客都管，再另立方案与估算"
+      "item": "上线前未走真机、横屏、真实 AI 上游（P1365 / P1374 等旧债仍在）",
+      "default": "MB89′ 前按 360×800 / 375×667 / 390×844 / 430×932 / 1440×900 机检；真机与横屏列为真机试玩项，不阻四批设计；AI 断网走本地模板仍完整（A13）"
     }
   ],
   "not_doing": [
     {
-      "item": "改数值 / 经济 / 四种子基线",
-      "reason": "本方案不改账：四种子 69889 / 81324 / 85613 / 83044 必须逐位不变；演出与气泡不许造数"
+      "item": "新建第二块店景 / 重画像素美术 / 换风格",
+      "reason": "老板明说「不用新建场景」；classic 的 WorldScene 就是店；美术与五门已稳"
     },
     {
-      "item": "做全日实时化（方案 B）",
-      "reason": "要重立 sim 主循环、存档、长跑与四种子基线；病根是「一天没发生在店里」，先用只读录像带解决，B 列为后手"
+      "item": "做 Diner Dash 式全手动餐厅（引座拖拽、走位、逐客点单、收桌）",
+      "reason": "与 AI 时代轻量化定位（每天≤5 下、休闲放松、爽文节奏）冲突；那是 classic 的乐趣"
+    },
+    {
+      "item": "改 sim 数值 / 经济 / 四种子基线",
+      "reason": "只改呈现与时机；三枚气泡 100% 复用 frenzyManualStart/shiftStart；四种子 69889/81324/85613/83044 逐位不变"
+    },
+    {
+      "item": "在营业幕放回六页签、配方滑杆、员工页、数据面板",
+      "reason": "营业幕只留顶条 + 店景 + 底条（手边 1 枚 / 收市 / 速度）；常驻控件 ≤3"
+    },
+    {
+      "item": "让 AI 产数字或决定客人行为",
+      "reason": "AI 只写话（沿用 lines.ts / narrative.ts 护栏）；数由 tickMinute 与牌算；离线模板完整"
     },
     {
       "item": "本方案直接写业务代码",
-      "reason": "这是给老板拍板的优化方案（jujing-design，附 A/B/C 决策地图）；拍板后由主窗出 MB86′–MB89′ 任务书再派 W1–W3"
+      "reason": "本件是给老板拍板的设计方案；拍板后主窗出 MB86′–MB89′ 任务书再派 W1–W3"
     },
     {
-      "item": "重画美术 / 换风格 / 引入外部框架",
-      "reason": "纸墨像素风与现有像素素材、五门门禁已稳定；只借开罗「世界是主角、演员会说话」的结构，不搬素材"
+      "item": "删掉回退与旧路：?daily=box 纸盒、?mode=classic 亲手看店",
+      "reason": "上线保险与对照基线；classic 零改动、framediff 30/30 0px"
     },
     {
-      "item": "在营业段塞回六页签、滑杆、暂停/拖时间轴",
-      "reason": "与前两轮定下的「界面退后、操作变少」相背；营业段只留三件手边事与顶条，其余回晨报前/晚报后再管"
+      "item": "营业中切回 classic / 半日 state 迁移",
+      "reason": "风险高；要亲手看店就从晨报页脚/设置整天进入 classic，第二天再回来"
     }
   ],
   "exit_conditions": [
-    "docs/设计/日循环2-2026-12-23/ 下 design.json、01-方向.md、02-成稿.html、03-交付.md、04-JHC.md、img/ 齐备；design_gate.py PASS",
-    "02-成稿.html 在 1440×900 / 390×844 / 360×800 / 375×667 / 430×932 实测无横向溢出、7 张图可读、0 console error",
-    "给出可拍板的三条路（A 回放式店面 / 推荐、B 全日实时化、C 只换皮），每条写代价、风险与何时选",
-    "给出可落地路线 MB86′–MB89′ 与 T1 预登记口径 A1–A12，每条判据可机检",
-    "明确边界：不改 sim 数值、不造数、AI 不产数字、classic 旧主线不动、未真机部分如实列出"
+    "docs/设计/日循环2-2026-12-23/ 下 design.json、01-方向.md、02-成稿.html、03-交付.md、04-JHC.md、img/（8 文件）齐备；design_gate.py PASS",
+    "02-成稿.html 在 1440×900 / 390×844 / 360×800 / 375×667 / 430×932 实测无横向溢出、6 张图全可读、7 figure（含 hero）、0 console error",
+    "逐条回答老板三问：① 为什么不是模拟框（店根本没 boot / 纸底盖满）；② 什么形式最适合（五款竞品 + 五种形式 → 复用 WorldScene 真开档）；③ 如何与现场营业关联（同一块 WorldScene、同一 tickMinute、同一 openShop、同一三动作）",
+    "给出可拍板的三条路（A 四批全做 / B 只先 MB86′ / C 两天小样），每条写代价与风险",
+    "给出 MB86′–MB89′ 路线与 A1–A15 可机检验收，并明写零干预等价 A3 与五视口/首屏/fps 指标",
+    "明确边界：不改 sim 数值、不新建场景、不做全手动、AI 不产数字、?daily=box 与 classic 不伤、未真机部分如实列出"
   ],
   "adversary": {
-    "reviewer": "自审（工作流主窗，按 jujing-design D-01…D-17 与聚鲸产品视角挑自己的刺）",
+    "reviewer": "主窗自审（按 jujing-design D-01…D-17、聚鲸军师双镜 K/J 与聚鲸产品「减法」视角挑刺）",
     "verdict": "pass",
     "findings": [
-      "首页线框 mock 初稿「阿莫 · 掌勺中」在圆里折行难看、+¥11 压在桌角；已把圆内文案改为两行「阿莫/掌勺中」并把浮字挪到两张桌之间的空地，5 视口重渲染确认",
-      "「35–45 秒」「每天 2–5 个可点气泡」「店景 ≥60% 屏」是本方案按 sim 实数（4 座、8 队、6 分钟上餐、120 分钟一天）手算的目标/估计，不是实测；§07 与 §12 已明写口径，MB86′ 真机试玩再定",
-      "「加一份浇头」「招呼一声」两类互动要落进 sim 现有规则结算口，未核实是否已有；§05.3 注与 §12 已标明先对接口，没有就在 MB87′ 加最小纯函数或拆数值批，不硬编码假效果",
-      "方案 B（全日实时化）只列了会动的层，没有完整成本估算；§09 与 §12 写清「选 B 前先出代价清单」，不冒充已评估",
-      "D-03 / D-13 对静态提案不适用，标 na 并给理由，不硬写 pass；目标画面是 CSS 线框，不冒充已成稿实机截图",
-      "本页现状读数来自 build 686c08e118 的 360×800 证据与源码行号；只测了 360×800 的 MB81′/MB84′/MB85′ 截图，桌面 1440×900 的现行 running 画面未单独截，§01 的结论（纸盒盖满整屏）由 shell.css 的 absolute inset:0 规则与 360×800 截图共同支持"
+      "v1（0cb3ba16）的「新建 shopStage + 录像带回放 + 只改营业一格 + 添火/加酸笋(+¥1)/招呼」与老板 16:30 两句话正面冲突（不用新建场景、四步都在店里、和现场营业关联）；整份推翻重写为 v2：复用 WorldScene、真开档、四步浮在店上、只做 sim 真有结算口的三件。v1 文件就地改写并在 revision 记「取代 v1」",
+      "旧版「添一把火」在 runDay.ts:236–245 于分钟循环之前预支：开局 frenzy.gauge=0、waiting=0 → 热卖与端碗两枚按不出，只剩招呼。此为按源码推演、非本轮实测；成稿 §2.2 明写「按代码推演」，并把验证列进 MB87′ 探针（A5/A6）",
+      "v1 的「店景 ≥60% 屏高」在 4:3 的 512×384 世界里、360 宽屏上做不到：整间店宽 320 世界像素（x96–416），最大放大 360/320=1.125× → 高 432px（54%），留白取 420px。v2 把目标改为「营业幕店景高 ≥420px（约 52%）」，把 ≥60% 的跟拍镜头列为可选取景进阶并写清算术（§7.6、A10、未知二）",
+      "daily 从未启动 Phaser（main.ts:2034 的 if(!DAILY_SHELL)）：点亮店会拉 318 KB gzip 的渲染包，可能拖慢首屏/增加耗电。v2 沿用空闲加载 + 晨报先出字 + A11 拦截 chunk 延迟 1 秒验晨报仍可读可点 + A12 长跑 fps≥50 / avg≥58；没有实测前不当已验证",
+      "「四步都在店里」意味着晨报/选牌/晚报要从整屏纸改成浮在店景上的纸件，不止换营业格；这会动到 MB85′ 刚修好的矮屏滚动（375×667）。v2 明写纸件留出店上下沿 ≥40% 店身、保留原 data-flow-* 钩子、A10 多视口 + 截图目检，并把 375×667 列为风险项",
+      "事件 pending 停表、onMinute 每分钟整屏 render、店景有 WASD 小人、客人移动不吃倍速、旧 running 刷新直接跑完——这些暗礁 v1 没写全；v2 在 §3.1 表 3-2 列了八条并各有对法（纸条默认 6 秒选 0、现场只改顶条、隐藏小人、MB86′ 目检步速、快照续走）",
+      "竞品证据中「开罗拉面店学生/上班族/店员口味差异」出自 GamesRadar 2022 实玩报道而非官方文档；「动物餐厅点气泡下单」出自两篇第三方评测；「沙威玛传奇操作量」来自小米游戏中心与 NGA 玩家帖；成稿文末列 ①–⑪ 出处，不把二手报道写成官方数据；外部链接仅作研究对照，不搬素材",
+      "本件只出方案与拍板件，不写业务代码、未改 game/ 任何文件；真机、横屏、真实 AI 上游（P1365/P1374 等旧债）未验，已列未知与 §12.3"
     ]
   },
   "measured": {
     "when": "2026-12-23（当前线上 build）",
     "build": "686c08e118",
     "source_tree": "main @ 3860d435（与 origin 同步）",
-    "tool": "源码核对 + 360×800 证据截图目检 + Playwright Chromium 渲染复算",
+    "tool": "源码核对（Read/Grep）+ 360×800 证据截图目检 + Playwright Chromium 渲染复算 + web 检索竞品",
     "running_now": {
       "run_ms": 9000,
-      "daily_shell_position": "absolute inset:0 z-index:1 纸底",
+      "daily_boots_world": false,
+      "daily_shell_position": "absolute inset:0 z-index:1 纸底（盖满整屏）",
       "stage_visible_pct": 0,
-      "panel_renders": "4 行 + 进度条 + 添一把火（fireMax 0/2/3）",
+      "panel_renders": "竖条 ×3 + 一句「阿莫在掌勺，不用点也会开完。」+ 已卖 N 碗 + 进度条 + 一行节拍 + 「添一把火」",
       "clickable_in_running": 1,
-      "beat_line": 1,
-      "beats_kinds": 10
+      "beats_kinds": 10,
+      "fires_available_at_open": 1,
+      "fires_available_reason": "frenzy.gauge=0 < FRENZY_MANUAL_MIN=25；waiting=0；仅 shiftCheck(pull) 现金够 ¥30。按源码推演，未实测"
     },
     "sim": {
       "DAY_MINUTES": 120,
       "SEATS": 4,
       "QUEUE_MAX": 8,
       "SERVE_MINUTES": 6,
-      "customers_field": "state.flow.customers[] (waiting | eating)",
-      "seeds": [
-        69889,
-        81324,
-        85613,
-        83044
-      ],
-      "cash_end": [
-        128937,
-        119205,
-        161907,
-        110839
-      ]
+      "PEAK_MINUTES": [30, 90],
+      "FRENZY_MANUAL_MIN": 25,
+      "FRENZY_MINUTES": 30,
+      "SHIFT_SERVE_MINUTES": 30,
+      "SHIFT_SERVE_BOOST": 2,
+      "SHIFT_PULL_MINUTES": 60,
+      "SHIFT_PULL_BOOST": 1.25,
+      "SHIFT_PULL_COST": 30,
+      "VIEW_W": 512,
+      "VIEW_H": 384,
+      "ROOM_X": [96, 416],
+      "DAY_MINUTES_SRC": "sim/customer.ts DAY_MINUTES",
+      "seeds": [69889, 81324, 85613, 83044],
+      "cash_end": [128937, 119205, 161907, 110839]
     },
     "render_check": {
       "script": "game/.tmp_render_daily2.py",
-      "report": "game/.tmp_render_daily2/report.json",
-      "desktop-1440x900": {
-        "sw": 1440,
-        "sh": 12480,
-        "imgs": 7,
-        "bad_imgs": 0,
-        "overflow": 0,
-        "errors": 0
-      },
-      "mobile-390x844": {
-        "sw": 390,
-        "sh": 17738,
-        "imgs": 7,
-        "bad_imgs": 0,
-        "overflow": 0,
-        "errors": 0
-      },
-      "phone-360x800": {
-        "sw": 360,
-        "sh": 18208,
-        "imgs": 7,
-        "bad_imgs": 0,
-        "overflow": 0,
-        "errors": 0
-      },
-      "phone-375x667": {
-        "sw": 375,
-        "sh": 18026,
-        "imgs": 7,
-        "bad_imgs": 0,
-        "overflow": 0,
-        "errors": 0
-      },
-      "phone-430x932": {
-        "sw": 430,
-        "sh": 17053,
-        "imgs": 7,
-        "bad_imgs": 0,
-        "overflow": 0,
-        "errors": 0
-      }
+      "report": "game/.tmp_daily2_render/report.json",
+      "desktop-1440x900": {"sw": 1440, "sh": 20707, "imgs_ok": "6/6", "figures": 7, "overflow": 0, "errors": 0},
+      "mobile-390x844": {"sw": 390, "sh": 35078, "imgs_ok": "6/6", "overflow": 0, "errors": 0},
+      "phone-360x800": {"sw": 360, "sh": 36421, "imgs_ok": "6/6", "overflow": 0, "errors": 0},
+      "phone-375x667": {"sw": 375, "sh": 35656, "imgs_ok": "6/6", "overflow": 0, "errors": 0},
+      "phone-430x932": {"sw": 430, "sh": 33666, "imgs_ok": "6/6", "overflow": 0, "errors": 0},
+      "tables": 18,
+      "sections": 13,
+      "sources": 14
     }
   },
   "targets": {
-    "stage_share_min_pct": 60,
-    "running_duration_s": [
-      35,
-      45
-    ],
+    "running_duration_s_default": 40,
+    "running_duration_s_options": [25, 40, 60],
     "running_duration_now_s": 9,
-    "controls_always_visible": [
-      2,
-      3
-    ],
+    "running_minutes_sim": 120,
+    "mobile_stage_height_px_min": 420,
+    "mobile_stage_share_pct_min": 50,
+    "desktop_stage_share_pct_min": 70,
     "bubble_clickable_same_time_max": 1,
     "bubble_ttl_s": 8,
-    "interactions_per_day": [
-      2,
-      5
-    ],
-    "text_nodes_max": 34,
+    "event_default_ttl_s": 6,
+    "event_default_choice": 0,
+    "controls_always_visible_max": 3,
+    "interactions_per_day_by_arm": {"A": 0, "B": 2, "C": 3},
     "tabs_during_running": 0,
+    "first_screen_js_growth_kb_gzip_max": 15,
+    "playthrough_fps_min": 50,
+    "playthrough_fps_avg": 58,
     "batches": [
-      {
-        "id": "MB86′",
-        "name": "录像带回放：tape + shopStage + running 换舞台 + 顶条 + ×2/×4/收市",
-        "who": "W1 · fork51"
-      },
-      {
-        "id": "MB87′",
-        "name": "随时伸手：interventions（添火/加料/招呼）+ 气泡按钮 + 超时照旧 + 幂等重算",
-        "who": "W2 · fork52"
-      },
-      {
-        "id": "MB88′",
-        "name": "演员与话术：逐客轨迹 + 本地台词库 + 浮字/热潮演出 + 性能",
-        "who": "W3 · fork53"
-      },
-      {
-        "id": "MB89′",
-        "name": "合流与上线：旧探针归位、framediff 重存、五门、四种子、部署",
-        "who": "主窗 + W1"
-      }
+      {"id": "MB86′", "name": "开灯·同一家店：daily 启动 WorldScene、四幕浮在店上、点牌≈40 秒真开档（live 状态机，无气泡可点）、顶条+收市/速度", "acceptance": "A1 A2 A3 A8 A9 A10 A11 A14"},
+      {"id": "MB87′", "name": "给手·三枚 sim 气泡（开热卖/亲自端碗/招呼熟客）+手边+三臂+事件纸条+收市+刷新恢复+异常兜底", "acceptance": "A4 A5 A6 A7 A8"},
+      {"id": "MB88′", "name": "给话·客人气泡/夸赞/情绪/飘钱、阿莫开口、晚报今日之最、方言开关", "acceptance": "A12 A13"},
+      {"id": "MB89′", "name": "收口·多视口、真机试玩、全量回归、架构与五门、部署上线与线上核对", "acceptance": "A1–A15"}
     ]
   },
   "sources": [
-    "老板 2026-12-23 试玩反馈（m21913，本任务原话）",
-    "game/src/flow/shell.ts（RUN_MS=9000；runningHtml 487–509；startRunClock 654–674；pickCard 676–698；addFire 700+）",
-    "game/src/flow/runDay.ts（212–323 整天同步算完）；game/src/flow/beats.ts（1–70）",
-    "game/src/flow/shell.css（.daily-shell absolute inset:0 纸底）；game/src/flow/mode.ts（DEFAULT_MODE=daily）",
-    "game/src/sim/customer.ts（DAY_MINUTES=120 / SEATS=4 / QUEUE_MAX=8 / SERVE_MINUTES=6）；game/src/sim/state.ts（CustomerFlow 125–173）",
-    "game/data/evidence/mb81-2026-12-21/、mb84-2026-12-21/、mb85-2026-12-21/（360×800 实机截图）",
-    "The Ramen Sensei Steam 商店页 https://store.steampowered.com/app/1918540/（官方截图 ss4 / ss6，经 docs/设计/视角设计优化-2026-12-20 研究底稿引用）",
-    "docs/设计/AI轻量化-2026-12-21/（上一轮方向方案 + design.json 模板）；docs/批MB81-每日轻量化日循环-2026-12-21.md（若文件名以实际为准：docs/批MB81-日循环壳-2026-12-21.md）",
-    "docs/ACCEPTANCE.md（上一批收口：线上 http://8.134.86.249/laoyoufen/ · build 686c08e118 · 16 文件 SAME）"
+    "老板 2026-12-23 试玩反馈 m21913（纸盒推进是错的、要在店面里推进、要游戏画面、开罗式顾客互动、随时人工互动选择）与 16:30 补充 m22111（四步都在老友粉店里、不用新建场景、与现场营业关联、继续查漏补缺、参考更多模拟经营选形式）",
+    "game/src/flow/shell.ts（RUN_MS=9000 第26行；runningHtml 487–509；paintProgress 567–587；startRunClock 654–674；pickCard 676–698；addFire 700–724）",
+    "game/src/flow/shell.css（.daily-shell 2–26；.daily-panel；MB85′ 矮屏修复）；game/src/flow/runDay.ts（212–324 同步整天；236–245 预支 fireOnce；333–353 fireOnce；288–323 日结尾巴）",
+    "game/src/main.ts（DAILY_SHELL 144；refresh 1478–1484；onMinute 1516–1535；bootWorld 2022–2030；if(!DAILY_SHELL) bootWorld 2034–2045）；game/src/flow/mode.ts（DEFAULT_MODE=daily）",
+    "game/src/sim/frenzy.ts（frenzyManualCheck 241–263；frenzyManualStart 274–280；shiftCheck 403–432；shiftStart 445–459；常量 FRENZY_MANUAL_MIN=25 / FRENZY_MINUTES=30 / SHIFT_SERVE 30×2 / SHIFT_PULL 60×1.25 ¥30）；game/src/sim/state.ts（frenzy.gauge 1126；openShop 1496；tickMinute 1544）",
+    "game/src/render/world.ts（VIEW_W/H、ROOM、DOOR、QUEUE、SEAT；clock.push→onMinute 202–203；syncActors 380–400；syncShop；createGameConfig 674–696）；game/src/ui/mobile.css（1230–1244 竖屏 canvas 预算）",
+    "game/data/evidence/mb81-2026-12-21/（360x800-morning/cards/running/evening.png）；mb84-2026-12-21/360x800-running.png；mb85-2026-12-21/360x800-classic.png（build 686c08e118）",
+    "The Ramen Sensei · Steam app 1918540 · https://store.steampowered.com/app/1918540/The_Ramen_Sensei/ ；GamesRadar 2022-09-08 · https://www.gamesradar.com/have-you-tried-ascending-to-noodle-god-in-the-ramen-sensei/ ；百度百科 · https://baike.baidu.com/item/%E5%BC%80%E7%BD%97%E6%8B%89%E9%9D%A2%E5%BA%97/22417981",
+    "Diner Dash · Wikipedia · https://en.wikipedia.org/wiki/Diner_Dash ；Engadget 2010-01-28 · https://www.engadget.com/2010-01-28-iphone-game-review-diner-dash.html",
+    "动物餐厅 · 小米游戏中心 2025-08-11 · https://game.xiaomi.com/viewpoint/1585024444_1754975124853_100 ；豌豆荚 · https://m.wandoujia.com/download/701710/",
+    "沙威玛传奇 · 小米游戏中心 · http://game.xiaomi.com/game/62401185 ；NGA 玩家讨论 · https://ngabbs.com/read.php?tid=41780953",
+    "Good Pizza, Great Pizza Wiki · List of orders · https://good-pizza-great-pizza.fandom.com/wiki/List_of_orders",
+    "新华网 2026-01-21（《超自然行动组》AI 假人）· https://www.news.cn/tech/20260121/56861503e9b34d0cb8f74fbbc29017ea/c.html",
+    "docs/设计/视角设计优化-2026-12-20/（开罗参考图 ramen-ss4 / ss6 来源）；docs/设计/AI轻量化-2026-12-21/（上一轮方向、设计 tokens 模板）；docs/ACCEPTANCE.md（MB81′–MB85′ 收口：build 686c08e118、线上 http://8.134.86.249/laoyoufen/）"
   ],
   "demo_data": true,
-  "demo_note": "§08 时间线（06:00 / 06:04 / 06:06 / 06:40 / 07:10 / 09:20 / 14:00）与气泡台词、金额「+¥11」为示意文案；真实分钟与金额以 tape 与 sim 规则为准。首页手机 mock 为 CSS 线框示意（未实现）。",
+  "demo_note": "成稿中的 hero 手机线框（图 0）、§6 四幕横条（图 6-1）为 CSS 示意稿，不是实机截图；§7.1 时间表按 3 sim 分/秒折算（标准档 40 秒），真实客人到店时刻由 sim 的确定性随机决定，每局不同；气泡台词「这锅气，够味！」「队里有人等」「灶火不旺」等为示意文案，实际话术沿用 lines.ts / narrative.ts；金额 +¥11 为示意。实机图仅 6 张：§2 的 4 张现状、§4 的开罗 ss4 与本作 classic。",
   "files": {
     "direction": "01-方向.md",
     "draft": "02-成稿.html",
@@ -418,10 +391,15 @@
     "images_dir": "img/"
   },
   "revision": {
-    "v": "v1",
+    "v": "v2",
     "date": "2026-12-23",
+    "supersedes": "v1（2026-12-23 16:20 · commit 0cb3ba16）— 录像带回放 + 新建 shopStage + 只改营业一格，已被本版取代",
     "what": [
-      "首版：现状诊断（9 秒纸盒）→ 开罗对照 → 日循环 2.0（店面回放 + 随时伸手 + 重算）→ 工程录像带 → 尺子 → 走一遍 → A/B/C → MB86′–MB89′ → A1–A12"
+      "按老板 16:30 两句话重写：复用 WorldScene 不新建场景；四步都在店里（晨报/选牌/晚报为浮在店前的纸件）；点牌＝真开档、约 40 秒 120 分钟真走 tickMinute；与 classic 同一块店、同一口钟、同一个 openShop",
+      "查漏补缺：发现旧添火在分钟循环前预支导致开局两把火按不出（§2.2）；列出 8 条隐藏暗礁（§3.1 表 3-2）；三条气泡改为只做 sim 现成的 frenzyManualStart / shiftStart(serve) / shiftStart(pull)",
+      "竞品新增 4 款（Diner Dash / 动物餐厅 / 沙威玛传奇 / 可口的披萨）+ 开罗拉面店三条 → 表 4-1；五种形式比选 → 表 5-1 选 D；竖屏店景算术写明（整店约 420px≈52%，≥60% 跟拍列可选进阶）",
+      "验收由 A1–A12 改为 A1–A15（新增零干预等价 A3、气泡真话 A5、五视口 A10、首屏 A11 等）；批次改为 MB86′ 开灯 → MB87′ 给手 → MB88′ 给话 → MB89′ 收口",
+      "文件全部就地更新为 v2：02-成稿.html 重写（13 节 18 表 7 图）、01-方向.md、03-交付.md、04-JHC.md、design.json、决策卡；img/ 增 cur-morning/cur-cards/cur-running/cur-evening 四张 + 保留原 4 张共 8 文件"
     ]
   }
 }

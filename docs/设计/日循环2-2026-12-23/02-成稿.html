@@ -1,516 +1,728 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>把一天放回店里 · 老友粉店 · 日循环 2.0 视角优化方案</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把一天过在店里 · 老友粉店 · 日循环 2.0 修订方案（第二版）</title>
 <style>
 :root{
   --paper:#f4efe5; --card:#fbf8f1; --ink:#1f1a14; --ink2:#5c5448;
-  --brick:#9a3526; --olive:#4b5b42; --gold:#a47a31; --mustard:#d2a04a; --line:#d6cbb7;
-  --serif:Georgia,"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
-  --sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  --mono:"Cascadia Mono",Consolas,"SF Mono",monospace;
+  --red:#9a3526; --olive:#4b5b42; --gold:#a47a31; --line:#d6cbb7;
+  --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --mono:"Cascadia Mono",ui-monospace,Consolas,"Courier New",monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:var(--brick);text-underline-offset:3px}
-::selection{background:var(--mustard);color:var(--ink)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
-
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:36px;align-items:center;padding:70px 0 46px}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--brick)}
-h1{font-family:var(--serif);font-weight:900;font-size:clamp(46px,7.6vw,90px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 22px}
-.lead{font-size:19px;line-height:1.85;margin:0 0 20px;max-width:33em}
-.byline{font-size:13px;line-height:1.7;color:var(--ink2);border-left:2px solid var(--line);padding-left:12px;margin:0;max-width:36em}
-
-/* phone mock */
-.mock{margin:0;width:100%;max-width:300px;justify-self:end;background:#ead9b6;border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:8px 8px 0 rgba(31,26,20,.16)}
-.m-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px 7px;background:var(--card);border-bottom:2px solid var(--ink);font-size:11px;font-weight:700;line-height:1.35}
-.m-top .m-clock{font-family:var(--mono);color:var(--brick);font-weight:600;white-space:nowrap}
-.m-prog{height:5px;background:#e2d5bd;border-bottom:1px solid rgba(31,26,20,.22)}
-.m-prog i{display:block;height:100%;background:var(--brick)}
-.m-stage{position:relative;height:312px;overflow:hidden;background:
-  repeating-linear-gradient(0deg,rgba(90,70,40,.09) 0 1px,transparent 1px 30px),
-  repeating-linear-gradient(90deg,rgba(90,70,40,.09) 0 1px,transparent 1px 30px),#efdfc0}
-.m-table{position:absolute;height:20px;border-radius:4px;background:#c99658;border:2px solid #6b4a26;box-shadow:0 3px 0 #8f6537}
-.tbl1{left:12%;top:31%;width:34%}
-.tbl2{right:9%;top:43%;width:30%}
-.tbl3{left:18%;top:67%;width:30%}
-.m-cust{position:absolute;width:32px;height:32px;border-radius:50%;background:var(--olive);border:2px solid var(--ink);color:#fbf8f1;font-size:9.5px;display:flex;align-items:center;justify-content:center;line-height:1;z-index:2}
-.c1{left:10%;top:17%}.c2{right:11%;top:22%}.c3{left:38%;top:56%}.c4{left:6%;bottom:11%;background:var(--gold)}
-.m-bub{position:absolute;z-index:3;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:5px 8px;font-size:11px;line-height:1.45;font-weight:600;box-shadow:2px 2px 0 rgba(31,26,20,.28);max-width:60%}
-.b1{left:26%;top:6%}
-.b2{right:5%;top:33%;color:var(--ink2);font-weight:500}
-.b3{left:24%;bottom:9%}
-.b1 .opts{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
-.b1 .opts i{font-style:normal;font-size:10px;border:1.5px solid var(--ink);border-radius:3px;padding:1px 6px;background:#f6e2c2;font-family:var(--mono);font-weight:600;white-space:nowrap}
-.b1 .opts i:first-child{background:var(--mustard)}
-.m-wok{position:absolute;right:8%;bottom:21%;width:62px;height:62px;border-radius:50%;background:#e3b765;border:2px solid var(--ink);box-shadow:0 3px 0 #a07c3c;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9.5px;font-weight:700;line-height:1.35;padding:6px;z-index:1}
-.m-float{position:absolute;left:37%;top:47%;font-family:var(--mono);font-size:17px;font-weight:700;color:var(--brick);z-index:4;transform:rotate(-6deg)}
-.m-stall{position:absolute;left:0;right:0;bottom:0;height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;background:rgba(31,26,20,.08);border-top:1px dashed rgba(31,26,20,.35);font-size:10px;color:var(--ink2);z-index:5}
-.m-stall i{width:10px;height:10px;border-radius:50%;background:#7c8a6a;display:block}
-.m-bottom{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:var(--card);border-top:2px solid var(--ink)}
-.m-chip{font-size:10.5px;font-weight:600;border:1.5px solid var(--ink);border-radius:4px;padding:3px 8px;background:var(--paper);line-height:1.5;white-space:nowrap}
-.m-chip.hot{background:var(--mustard)}
-.mock figcaption{padding:8px 11px 10px;font-size:11px;line-height:1.55;color:var(--ink2);background:var(--card);border-top:1px dashed var(--line)}
-
-/* toc */
-.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0}
-.toc a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
-.toc a b{font-family:var(--mono);font-size:11.5px;color:var(--brick);font-weight:600;flex:0 0 22px}
-
-/* sections */
-section{padding:54px 0 6px;border-top:1px solid var(--line)}
-.toc + section{border-top:0}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--brick);margin-bottom:8px}
-h2{font-family:var(--serif);font-weight:800;font-size:clamp(27px,3.9vw,42px);line-height:1.22;letter-spacing:-.01em;margin:0 0 16px}
-h3{font-family:var(--serif);font-size:21px;line-height:1.35;margin:30px 0 8px;font-weight:700}
-p{max-width:790px;margin:0 0 14px}
-ul,ol{max-width:790px}
-li{margin-bottom:5px}
-strong{font-weight:700}
-.callout{border-left:4px solid var(--brick);padding:4px 0 4px 20px;margin:26px 0;font-family:var(--serif);font-size:clamp(20px,2.5vw,27px);line-height:1.5;font-weight:700;max-width:860px}
-.note{font-size:13px;line-height:1.7;color:var(--ink2);max-width:790px}
-code{font-family:var(--mono);font-size:.86em;background:rgba(31,26,20,.07);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere;word-break:break-word}
-pre{background:var(--ink);color:var(--paper);padding:15px 17px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.65;margin:14px 0;max-width:100%}
-pre code{background:none;color:inherit;padding:0;font-size:inherit;overflow-wrap:normal;white-space:pre}
-
-.grid{display:grid;gap:14px;margin:18px 0}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:15px 17px;min-width:0}
-.card h4{margin:0 0 6px;font-family:var(--serif);font-size:17px;line-height:1.4}
-.card p{font-size:13.5px;line-height:1.7;color:var(--ink2);margin:0}
-.card .kpi{font-family:var(--mono);font-size:24px;color:var(--brick);line-height:1.2;display:block;margin-bottom:6px}
-
-.shots{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0 8px;align-items:flex-start}
-.shot{flex:1 1 120px;max-width:176px;min-width:112px;margin:0}
-.shot img{border:1px solid #c9bca6;border-radius:8px;box-shadow:3px 3px 0 rgba(31,26,20,.13);width:100%}
-.shot figcaption{font-size:11.5px;line-height:1.5;color:var(--ink2);margin-top:7px}
-.shot.now figcaption b{color:var(--brick)}
-
-.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 6px}
-.refs figure{margin:0}
-.refs img{border:1px solid #b9ab93;border-radius:6px;width:100%}
-.refs figcaption{font-size:12px;line-height:1.6;color:var(--ink2);margin-top:7px}
-
-.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:6px;background:var(--card);max-width:100%}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px;line-height:1.65}
-table.w520{min-width:520px}
-th{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--brick);text-align:left;padding:9px 12px;border-bottom:1.5px solid var(--ink);font-weight:600;white-space:nowrap;vertical-align:bottom}
-td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
-tr:last-child td{border-bottom:0}
-td.hot{background:rgba(154,53,38,.06)}
-th.hot{color:var(--brick)}
-
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
-.flow .st{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:4px;padding:12px 14px;min-width:0}
-.flow .st em{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink2);margin-bottom:5px}
-.flow .st b{display:block;font-family:var(--serif);font-size:18px;line-height:1.3;margin-bottom:4px}
-.flow .st span{display:block;font-size:13px;line-height:1.65;color:var(--ink2)}
-.flow .st.hot{border-top-color:var(--brick);background:#fbf1e4}
-.flow .st.hot em{color:var(--brick)}
-
-.tl{list-style:none;padding:0;margin:16px 0 10px;border-left:2px solid var(--ink);max-width:830px}
-.tl li{position:relative;padding:0 0 16px 20px;margin:0}
-.tl li::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
-.tl li.hot::before{background:var(--brick);border-color:var(--brick)}
-.tl .t{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--brick)}
-.tl li.hot .t{font-weight:700}
-
-.decide{margin-top:54px;border-top:2px solid var(--ink);padding:36px 0 8px}
-.decide h2{margin-bottom:10px}
-
-footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 60px;font-size:12.5px;line-height:1.8;color:var(--ink2)}
-footer b{color:var(--ink)}
-
-@media (max-width:880px){
-  .hero{grid-template-columns:1fr;padding:44px 0 34px;gap:28px}
-  .mock{justify-self:center}
-  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+a{color:var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* ---------- hero ---------- */
+.hero{padding:72px 0 50px;display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--red);text-transform:uppercase;margin:0}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(44px,6.6vw,88px);line-height:1.04;letter-spacing:-.01em;margin:16px 0 20px}
+.lead{font-size:18.5px;color:#3a3229;max-width:600px;margin:0 0 18px}
+.byline{font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin:22px 0 0;line-height:1.8}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;border:1px solid var(--line);background:var(--card);padding:3px 8px;border-radius:2px;color:#4a3c2b;white-space:nowrap}
+.tag.red{border-color:var(--red);color:var(--red)}
+/* ---------- toc ---------- */
+nav.toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 30px}
+nav.toc a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.7;padding:2px 0}
+nav.toc a:hover{color:var(--red)}
+nav.toc a span{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.06em;min-width:22px}
+/* ---------- sections ---------- */
+section{border-top:1px solid var(--line);padding:54px 0 28px}
+section.first{border-top:0}
+.sec-no{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--red);margin:0}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4vw,46px);line-height:1.16;letter-spacing:-.01em;margin:8px 0 20px;max-width:900px}
+h3{font-family:var(--serif);font-size:22px;line-height:1.35;margin:36px 0 8px}
+h4{font-size:15px;font-weight:700;margin:20px 0 4px}
+p{max-width:820px;margin:10px 0}
+p.sub{color:var(--ink2);font-size:14px}
+.lead-in{font-size:17.5px;color:#3a3229}
+.callout{border-left:3px solid var(--red);padding:6px 0 6px 20px;font-family:var(--serif);font-size:21px;line-height:1.55;margin:26px 0;max-width:820px}
+.callout.olive{border-color:var(--olive)}
+.callout small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink2);margin-bottom:6px}
+blockquote.q{margin:22px 0;padding:2px 0 2px 20px;border-left:3px solid var(--gold);font-family:var(--serif);font-size:19px;line-height:1.6;color:#3a3229;max-width:820px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);padding:16px 18px;border-radius:3px}
+.card h4{margin:0 0 6px;font-size:15px}
+.card p{font-size:14px;line-height:1.72;margin:0;color:#3a3229}
+.card .kn{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.08em}
+.kpi{font-family:var(--mono);font-size:27px;line-height:1.15;color:var(--red);display:block;margin-bottom:2px}
+ul{margin:10px 0;padding-left:1.2em;max-width:820px}
+li{margin:5px 0}
+code{font-family:var(--mono);font-size:.86em;background:rgba(31,26,20,.06);padding:1px 5px;border-radius:2px}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.65;background:#241f19;color:#f0e7d6;padding:16px 18px;border-radius:4px;overflow-x:auto;max-width:860px;margin:16px 0}
+pre b{color:#ffcf7d;font-weight:600}
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.62}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--red);font-weight:600;white-space:nowrap;border-bottom:1px solid #b9ab92}
+th:first-child,td:first-child{padding-left:0}
+td b{font-weight:700}
+.tcap{font-family:var(--mono);font-size:11px;color:var(--ink2);margin:2px 0 20px}
+.yes{color:var(--olive);font-weight:700}
+.no{color:var(--red);font-weight:700}
+/* ---------- figures ---------- */
+figure{margin:16px 0 8px}
+figure img{display:block;max-width:100%;height:auto}
+figcaption{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink2);margin-top:7px}
+.shots{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 10px}
+.shots figure{flex:0 1 170px;max-width:190px;margin:0}
+.shots img{width:100%;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 0 rgba(31,26,20,.10)}
+.shots.wide figure{flex:0 1 380px;max-width:440px}
+.figrow{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.figrow figure{flex:1 1 300px;min-width:260px}
+/* ---------- phone mock ---------- */
+.mock{width:100%;max-width:300px;margin:0 auto;background:#efe2c8;border:2px solid #3b2b1d;border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 rgba(31,26,20,.16);font-family:var(--sans);color:#3b2b1d}
+.mock .m-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;background:rgba(251,248,241,.94);font-size:10.5px;font-weight:700;border-bottom:1.5px solid #3b2b1d}
+.m-top .m-sold b{font-family:var(--mono);color:var(--red);font-size:11.5px}
+.m-top .m-cash{font-family:var(--mono);font-size:10.5px}
+.m-bar{height:4px;background:rgba(59,43,29,.16)}
+.m-bar i{display:block;height:100%;background:var(--red)}
+.m-stage{position:relative;height:300px;overflow:hidden;background:radial-gradient(circle at 18% 10%,rgba(255,206,110,.78),transparent 46%),linear-gradient(180deg,#ecd5a6 0 36%,#c9a068 36% 38%,#eedcb8 38% 100%)}
+.m-stage:before{content:"";position:absolute;left:0;right:0;top:38%;bottom:0;background:repeating-linear-gradient(0deg,rgba(120,84,40,.13) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,rgba(120,84,40,.13) 0 1px,transparent 1px 26px)}
+.m-table{position:absolute;width:54px;height:18px;background:#c08a4e;border:1.5px solid #6b4a26;border-radius:3px;z-index:2}
+.t1{left:34px;top:112px}.t2{right:32px;top:108px}.t3{left:32px;top:196px}.t4{right:34px;top:192px}
+.c{position:absolute;width:16px;height:16px;border-radius:50%;border:1.5px solid #3b2b1d;background:#8a9a6b;display:block}
+.t1 .c{left:8px;top:-17px;background:#b0703a}
+.t2 .c{right:8px;top:-17px;background:#6b8f8a}
+.t3 .c{left:26px;top:-17px;background:#a05a4a}
+.m-stove{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:78px;height:42px;background:#8c3b2a;border:2px solid #3b2b1d;border-radius:8px 8px 4px 4px;z-index:3;text-align:center;color:#fbefd6;padding-top:4px}
+.m-stove span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em}
+.m-stove em{display:block;font-style:normal;font-family:var(--mono);font-size:8.5px;opacity:.85}
+.m-stove:after{content:"";position:absolute;left:50%;top:-14px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff3d6;box-shadow:-9px 2px 0 rgba(255,255,255,.55),9px 1px 0 rgba(255,255,255,.5),0 8px 0 rgba(255,255,255,.32)}
+.m-queue{position:absolute;left:24px;bottom:60px;display:flex;gap:3px;z-index:3}
+.m-queue .c{position:static;width:15px;height:15px;background:#9a6f8f}
+.m-bub{position:absolute;background:#fffdf6;border:1.5px solid #3b2b1d;border-radius:8px;padding:4px 7px;font-size:10px;line-height:1.4;z-index:5;box-shadow:2px 2px 0 rgba(59,43,29,.14);max-width:118px}
+.m-bub:after{content:"";position:absolute;bottom:-6px;width:8px;height:8px;background:#fffdf6;border-right:1.5px solid #3b2b1d;border-bottom:1.5px solid #3b2b1d;transform:rotate(45deg)}
+.m-bub b{color:var(--red)}
+.b-praise{left:22px;top:40px}
+.b-praise:after{left:22px}
+.b-act{right:8px;top:146px;text-align:center;border-color:#9a3526}
+.b-act:after{left:30px}
+.b-act i{display:inline-block;font-style:normal;margin-left:3px;background:#9a3526;color:#fff;border-radius:3px;padding:0 4px;font-size:8.5px}
+.m-float{position:absolute;left:98px;top:148px;font-family:var(--mono);font-weight:700;color:#9b6a1f;font-size:12px;z-index:4}
+.m-float.f2{left:auto;right:74px;top:226px;opacity:.72}
+.m-ctl{display:flex;align-items:center;gap:4px;padding:6px 8px;background:rgba(251,248,241,.94);border-top:1.5px solid #3b2b1d;font-family:var(--mono);font-size:9.5px}
+.m-ctl .sp{flex:1}
+.m-ctl span.o{padding:2px 6px;border:1px solid #3b2b1d;border-radius:4px}
+.m-ctl span.on{background:#3b2b1d;color:#fbf8f1}
+.m-ctl .close{background:#9a3526;color:#fbf8f1;border-color:#9a3526}
+/* ---------- four acts strip ---------- */
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 10px 12px}
+.act h4{margin:9px 0 4px;font-size:13.5px}
+.act p{font-size:12px;line-height:1.62;color:var(--ink2);margin:0;max-width:none}
+.act-m{height:152px;border-radius:8px;border:1.5px solid #3b2b1d;overflow:hidden;position:relative;background:#eedcb8}
+.act-scene{position:absolute;left:0;right:0;top:0;height:44%;background:radial-gradient(circle at 20% 15%,rgba(255,206,110,.8),transparent 50%),linear-gradient(180deg,#ead3a4,#d8bd8a)}
+.act-scene:after{content:"";position:absolute;left:12px;bottom:7px;width:26px;height:10px;background:#c08a4e;border:1px solid #6b4a26;border-radius:2px;box-shadow:42px 3px 0 -1px #c08a4e,84px -4px 0 -1px #c08a4e}
+.act-sheet{position:absolute;left:8%;right:8%;bottom:0;height:64%;background:#fffaf0;border:1.5px solid #3b2b1d;border-radius:6px 6px 0 0;padding:6px 8px;font-size:9px;line-height:1.5}
+.act-sheet b{display:block;font-family:var(--serif);font-size:11px;margin-bottom:3px}
+.act-sheet i{display:block;height:3px;background:rgba(59,43,29,.16);border-radius:2px;margin:4px 0}
+.act-sheet i.w60{width:60%}
+.act-sheet i.w40{width:40%}
+.act-sheet .m-cta{display:inline-block;margin-top:3px;background:#9a3526;color:#fff;border-radius:3px;padding:1px 6px;font-size:8px}
+.act-m.dawn .act-scene{background:radial-gradient(circle at 16% 20%,rgba(255,196,110,.85),transparent 52%),linear-gradient(180deg,#efd7a3,#dcbc82)}
+.act-m.night{background:#2a2520}
+.act-m.night .act-scene{height:38%;background:radial-gradient(circle at 75% 22%,rgba(255,214,130,.35),transparent 46%),linear-gradient(180deg,#3a2f27,#241f1a)}
+.act-m.night .act-sheet{background:#f6ecd6}
+/* cards mock */
+.act-m.tabletop{background:radial-gradient(circle at 21% 12%,rgba(255,206,110,.8),transparent 46%),linear-gradient(180deg,#ecd5a6 0 42%,#c9a068 42% 45%,#eedcb8 45% 100%)}
+.acards{position:absolute;left:9px;right:9px;bottom:10px;display:flex;gap:5px;align-items:flex-end;z-index:2}
+.acard{flex:1;height:72px;background:#fffaf0;border:1.5px solid #3b2b1d;border-radius:5px;padding:4px 4px;font-size:7.5px;line-height:1.35;box-shadow:2px 2px 0 rgba(59,43,29,.15)}
+.acard:nth-child(2){height:82px}
+.acard b{display:block;font-size:9px;color:var(--red);font-family:var(--serif);margin-bottom:2px}
+.acard span{display:block}
+.amtip{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:8.5px;color:#3b2b1d;font-weight:700;letter-spacing:.04em}
+/* live mock small for running act */
+.act-m.live{background:radial-gradient(circle at 20% 12%,rgba(255,206,110,.8),transparent 48%),linear-gradient(180deg,#ecd5a6 0 34%,#c9a068 34% 37%,#eedcb8 37% 100%)}
+.act-m.live .lq{position:absolute;left:12px;top:58%;width:34px;height:9px;background:#c08a4e;border:1px solid #6b4a26;border-radius:2px}
+.act-m.live .ls{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:38px;height:20px;background:#8c3b2a;border:1.5px solid #3b2b1d;border-radius:4px}
+.act-m.live .lb{position:absolute;left:8px;top:8px;background:#fffdf6;border:1.2px solid #3b2b1d;border-radius:6px;padding:1px 4px;font-size:7.5px;line-height:1.4}
+.act-m.live .lb.r{left:auto;right:6px;top:74px;border-color:#9a3526}
+.act-m.live .lf{position:absolute;left:52px;top:75px;font-size:8px;font-family:var(--mono);font-weight:700;color:#9b6a1f}
+.act-m.live .strip{position:absolute;left:0;right:0;top:0;height:15px;background:rgba(251,248,241,.94);border-bottom:1px solid #3b2b1d;font-size:7px;line-height:15px;padding:0 5px;display:flex;justify-content:space-between}
+/* ---------- misc ---------- */
+.note{font-size:13.5px;color:var(--ink2);max-width:820px}
+.decision{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.decision .card.rec{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.decision .card .badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:1px 6px;border:1px solid var(--line);border-radius:2px;margin-bottom:6px;color:var(--ink2)}
+.decision .card.rec .badge{background:var(--red);border-color:var(--red);color:#fff}
+ol.srcs{font-size:13.5px;line-height:1.7;color:#3a3229;padding-left:1.4em;max-width:900px}
+ol.srcs li{margin:4px 0}
+ol.srcs a{word-break:break-all}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 60px;font-family:var(--mono);font-size:11px;color:var(--ink2);line-height:1.8}
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:48px}
+  .hero .hero-fig{max-width:320px}
+  nav.toc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3,.decision{grid-template-columns:1fr}
+  .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .wrap{padding:0 16px}
+  .wrap{padding:0 18px}
   body{font-size:15.5px}
-  .hero{padding:34px 0 26px}
-  .lead{font-size:17px}
-  .toc{grid-template-columns:1fr;gap:0}
-  .g2,.g3,.g4{grid-template-columns:1fr}
-  .refs{grid-template-columns:1fr}
-  .shot{max-width:148px}
-  section{padding:42px 0 4px}
-  h3{font-size:19px}
+  nav.toc{grid-template-columns:1fr;gap:2px}
+  .shots figure{flex:1 1 42%;max-width:none}
+  .shots.wide figure{flex:1 1 100%}
+  .callout{font-size:19px}
+  table{font-size:13px}
+  th,td{padding:8px 7px}
+  .acts{grid-template-columns:1fr}
 }
 @media print{
-  body{background:#fff}
-  .toc{display:none}
-  section{break-inside:avoid-page}
+  nav.toc{display:none}
+  .hero{padding-top:20px}
+  pre{white-space:pre-wrap}
 }
 </style>
 </head>
 <body>
-<main class="wrap">
 
-<header class="hero">
+<header class="hero wrap">
   <div>
-    <div class="eyebrow">聚鲸设计 × 聚鲸产品 · 方案稿 v1.0 · 2026-12-23 · 老友粉店</div>
-    <h1>把一天<br>放回店里</h1>
-    <p class="lead">选完牌，不该掉进一个进度条纸盒。<br>该回到店面：阿莫掌勺，客人进门、点单、嗦粉、结账、走人。<br>你随时能伸一下手；不伸手，也能把这一天看完。</p>
-    <p class="byline">依据：老板 12-23 试玩反馈「经营模拟在一个模拟框里推进，这是错误的」 · 实测对象：360×800、默认「阿莫掌勺」日常线、build 686c08e118 · 读数与源码行号见 <a href="#s13">§13</a></p>
-  </div>
-  <figure class="mock" aria-label="目标画面示意：营业回到店面的手机界面线框">
-    <div class="m-top"><span>第 1 天</span><span class="m-clock">06:40 · 已卖 3 碗</span></div>
-    <div class="m-prog"><i style="width:33%"></i></div>
-    <div class="m-stage">
-      <div class="m-table tbl1"></div>
-      <div class="m-table tbl2"></div>
-      <div class="m-table tbl3"></div>
-      <div class="m-cust c1">客1</div>
-      <div class="m-cust c2">客2</div>
-      <div class="m-cust c3">客3</div>
-      <div class="m-cust c4">客4</div>
-      <div class="m-bub b1"><b>多放酸笋！</b><span class="opts"><i>加 · +¥1</i><i>照旧</i></span></div>
-      <div class="m-bub b2">嗦粉中…</div>
-      <div class="m-bub b3">来一碗老友粉！</div>
-      <div class="m-wok">阿莫<br>掌勺中</div>
-      <div class="m-float">+¥11</div>
-      <div class="m-stall"><i></i><i></i><i></i><span>门口 · 排队 1</span></div>
+    <p class="eyebrow">老友粉店 · 日循环 2.0 · 修订方案 v2 · 2026-12-23</p>
+    <h1>把一天<br>过在店里</h1>
+    <p class="lead">晨报、选牌、营业、晚报——四步都在同一间老友粉店里发生。点下那张牌，店就真的开了门：时间自己走，客人自己进门、落座、嗦粉、付钱，阿莫在灶前掌勺。你想起手，就点一下店里冒出来的气泡；不想点，就看着店把这一天过完。</p>
+    <div class="tags">
+      <span class="tag red">第二版 · 取代 v1</span>
+      <span class="tag">不建新场景</span>
+      <span class="tag">复用 WorldScene</span>
+      <span class="tag">点牌 = 真开档</span>
+      <span class="tag">只做 sim 真有的三件动作</span>
+      <span class="tag">不碰数值</span>
     </div>
-    <div class="m-bottom"><span class="m-chip hot">添一把火 · 剩 2</span><span class="m-chip">×2</span><span class="m-chip">收市 ›</span></div>
-    <figcaption><b>目标画面示意 · 线框稿，尚未实现。</b>店景是主角（目标 ≥60% 屏高）；常驻控件 ≤3；客人头上的气泡就是按钮，过期自动「照旧」。</figcaption>
+    <p class="byline">拍板件 · 聚鲸设计 v0.2.3（design_gate PASS）· design.json 为唯一判定源<br>方案稿，不含业务代码 · 事实行号取 main@3860d435 · build 686c08e118</p>
+  </div>
+  <figure class="hero-fig" style="margin:0">
+    <div class="mock" role="img" aria-label="新界面示意：营业幕的店景、顾客气泡与顶条">
+      <div class="m-top"><span>第 1 天 · 巳时</span><span class="m-sold">已卖 <b>3</b> 碗</span><span class="m-cash">¥15,036</span></div>
+      <div class="m-bar"><i style="width:36%"></i></div>
+      <div class="m-stage">
+        <div class="m-table t1"><i class="c"></i></div>
+        <div class="m-table t2"><i class="c"></i></div>
+        <div class="m-table t3"><i class="c"></i></div>
+        <div class="m-table t4"></div>
+        <div class="m-stove"><span>阿莫</span><em>掌勺中</em></div>
+        <div class="m-queue"><i class="c"></i><i class="c"></i></div>
+        <div class="m-bub b-praise">“这锅气，够味！”</div>
+        <div class="m-bub b-act">队里有人等 · <b>去端一下？</b><i>点我</i></div>
+        <div class="m-float">+¥11</div>
+        <div class="m-float f2">+¥11</div>
+      </div>
+      <div class="m-ctl"><span class="o close">收市</span><span class="sp"></span><span class="o">慢</span><span class="o on">标准</span><span class="o">快</span></div>
+    </div>
+    <figcaption>图 0 · 新界面示意（CSS 线框，非实机截图）：营业幕就是店本身——客人在店里吃、阿莫在灶前忙，你看得见，也随时能伸手点一下气泡</figcaption>
   </figure>
 </header>
 
-<nav class="toc" aria-label="目录">
-  <a href="#s01"><b>01</b>现在：九秒，纸盒里播完一天</a>
-  <a href="#s02"><b>02</b>为什么是错的：经营变成了看条</a>
-  <a href="#s03"><b>03</b>对照：开罗的一天长在哪</a>
-  <a href="#s04"><b>04</b>方案：日循环 2.0 · 四段只换一格</a>
-  <a href="#s05"><b>05</b>营业现场：演员与三件手边事</a>
-  <a href="#s06"><b>06</b>怎么搭：一条录像带，零个新数字</a>
-  <a href="#s07"><b>07</b>尺子：目标读数与口径</a>
-  <a href="#s08"><b>08</b>走一遍：一张牌的一天</a>
-  <a href="#s09"><b>09</b>决策地图：A / B / C</a>
-  <a href="#s10"><b>10</b>路线：MB86′–MB89′ 四批</a>
-  <a href="#s11"><b>11</b>验收：T1 预登记十二条</a>
-  <a href="#s12"><b>12</b>边界与还没定的</a>
-  <a href="#s13"><b>13</b>来源与证据</a>
+<nav class="toc wrap" aria-label="目录">
+  <a href="#s1"><span>01</span>一句话：v2 改了什么</a>
+  <a href="#s2"><span>02</span>两句话，对到代码上</a>
+  <a href="#s3"><span>03</span>v1 的账：留什么、改什么</a>
+  <a href="#s4"><span>04</span>别家怎么让客人活起来</a>
+  <a href="#s5"><span>05</span>形式定夺：现场营业</a>
+  <a href="#s6"><span>06</span>四幕都在店里</a>
+  <a href="#s7"><span>07</span>营业幕：四十分钟怎么过</a>
+  <a href="#s8"><span>08</span>一店两看：和现场营业的关系</a>
+  <a href="#s9"><span>09</span>工程：同一口锅，两副钟</a>
+  <a href="#s10"><span>10</span>尺子：A1–A15</a>
+  <a href="#s11"><span>11</span>四批：MB86′–MB89′</a>
+  <a href="#s12"><span>12</span>边界、风险与拍板</a>
 </nav>
 
-<section id="s01">
-  <div class="kicker">01 — 现在</div>
-  <h2>九秒，纸盒里播完一天</h2>
-  <p>默认的「阿莫掌勺」日常线（MB81′ 起）把一天拆成四格：晨报 → 选牌 → 营业 → 晚报。前两格与最后一格都干净利落。问题出在第三格。</p>
+<main class="wrap">
+
+<!-- ================= 01 ================= -->
+<section id="s1" class="first">
+  <p class="sec-no">01 · 一句话</p>
+  <h2>老板 16:30 补了两句话，方案推倒重来</h2>
+  <blockquote class="q">「日循环的四步的画面我认为就在老友粉店里进行即可，不用新建场景，这样还能和现场营业关联起来；继续查漏补缺以及参考其他模拟经营游戏的方案，什么形式最适合我们。」</blockquote>
+  <p>上一版（v1，16:20 交的）把病看准了：营业那 9 秒纸盒该换。但骨架走偏了三处——它<strong>新建了一个舞台</strong>、<strong>只换了营业这一格</strong>（另外三步仍是整屏纸卡）、还把一天<strong>预先算完再播录像</strong>。这一版（v2）顺着老板的两句话重做，三处都推翻：</p>
+  <div class="grid3">
+    <div class="card"><span class="kn">不新建场景</span><h4>复用店里那口锅</h4><p>不造 <code>shopStage</code>、不造录像带。用仓库里早就在、且天天在 classic 模式里跑的那块店景 <code>WorldScene</code>（<code>render/world.ts</code>）。</p></div>
+    <div class="card"><span class="kn">四步都在店里</span><h4>三张纸件浮在店面上</h4><p>晨报、选牌、晚报不再整屏纸面盖死店景：改成「开档前的今日单」「摊在柜台的三张牌」「打烊后的账本」；营业幕就是店本身。</p></div>
+    <div class="card"><span class="kn">和现场营业关联</span><h4>点牌 = 开门营业</h4><p>与 <code>?mode=classic</code> 按的是同一个 <code>openShop</code>、走的是同一个 <code>tickMinute</code>、画的是同一个店。不再是「算好一天演给你看」，而是「这一天正在店里发生」。</p></div>
+  </div>
+  <div class="callout"><small>一句话是什么</small>把营业从一张进度条纸盒，改成「店真的开张 40 秒」：客人在店里走、坐、吃，阿莫掌勺；三件只有 sim 才有的动作（开热卖 / 亲自端碗 / 招呼熟客），到点自己冒出来，点不点随你。</div>
+  <p class="note">v1 里保留下来仍然成立的部分：零干预等价（不点 = 老算法同一天）、不动 sim 数值、四种子逐位不变、三臂上限（A=0 / B=2 / C=3 次可选）、AI 不产数字。</p>
+</section>
+
+<!-- ================= 02 ================= -->
+<section id="s2">
+  <p class="sec-no">02 · 现状</p>
+  <h2>两句话，对到代码上</h2>
+  <p class="lead-in">先摆事实：当前线上 build 686c08e118、main@3860d435。为什么默认日循环看不见店？不是画得不好——是店根本没开。</p>
+
+  <h3>2.1 现在四步的画面在哪</h3>
+  <div class="tw"><table>
+    <thead><tr><th>一步</th><th>现在画在哪</th><th>店景看得见吗</th><th>代码事实</th></tr></thead>
+    <tbody>
+      <tr><td><b>晨报</b></td><td>整屏纸面板：纸底 + 面板居中，盖死整屏</td><td class="no">看不见</td><td><code>flow/shell.css</code> 2–26：<code>.daily-shell{position:absolute;inset:0;z-index:1;background:纸底…}</code></td></tr>
+      <tr><td><b>选牌</b></td><td>同一张整屏纸</td><td class="no">看不见</td><td><code>shell.ts:536–565</code> 三态都写进 <code>shell.innerHTML</code></td></tr>
+      <tr><td><b>营业</b></td><td>纸盒：三根竖条 + 进度条 + 一行节拍 + 「添一把火」</td><td class="no">看不见</td><td><code>shell.ts:26</code> <code>RUN_MS=9000</code>（真 9 秒）；<code>runningHtml()</code> 487–509</td></tr>
+      <tr><td><b>晚报</b></td><td>整屏纸面板</td><td class="no">看不见</td><td>同晨报；<code>eveningHtml()</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">关键不在营业那一格：<code>main.ts:2034</code> 的 <code>if (!DAILY_SHELL) { … bootWorld() }</code> 把整个店景启动括走了；daily 下的 <code>hud</code>、<code>guide</code>、<code>arena</code> 都是不画字的空壳（<code>main.ts:248–250</code>）；Phaser 那 318 KB 的渲染包在默认模式里<strong>从来不会被拉起来</strong>。所以「四步在店里」不是改改样式，是要把店开起来。</p>
   <div class="shots">
-    <figure class="shot"><img src="img/cur-morning.png" alt="晨报截图"><figcaption>① 晨报：昨天的账与今天的天气</figcaption></figure>
-    <figure class="shot"><img src="img/cur-cards.png" alt="选牌截图"><figcaption>② 选牌：三张牌，选一张</figcaption></figure>
-    <figure class="shot now"><img src="img/cur-running-mb84.png" alt="营业中截图：整屏纸面板"><figcaption><b>③ 营业中：整屏纸面板</b>（带一条气泡）</figcaption></figure>
-    <figure class="shot"><img src="img/cur-evening.png" alt="晚报截图"><figcaption>④ 晚报：四个数字收口</figcaption></figure>
+    <figure><img src="img/cur-morning.png" alt="现状 1：晨报整屏纸面板""><figcaption>图 2-1 · 现在 ①晨报：整屏纸</figcaption></figure>
+    <figure><img src="img/cur-cards.png" alt="现状 2：三张牌整屏纸面板""><figcaption>图 2-2 · 现在 ②选牌：同纸</figcaption></figure>
+    <figure><img src="img/cur-running-mb84.png" alt="现状 3：营业纸盒，竖条、进度条、添一把火""><figcaption>图 2-3 · 现在 ③营业：纸盒 9 秒</figcaption></figure>
+    <figure><img src="img/cur-evening.png" alt="现状 4：晚报整屏纸面板""><figcaption>图 2-4 · 现在 ④晚报：同纸</figcaption></figure>
   </div>
-  <p>点牌那一瞬间，<code>pickCard()</code> 先同步调 <code>runDay(state, id, {fireUsed, fireMax})</code>，把整天从 06:00 一路算到 14:00 打烊，得出晚报要用的 <code>report</code> 与一串 <code>beats</code>。接着 <code>startRunClock()</code> 起一个 <code>requestAnimationFrame</code>，在 9000 毫秒（<code>RUN_MS</code>）里把这些<strong>已经算完</strong>的节拍按时间轴播出来——这就是「营业中」的全部。</p>
-  <div class="grid g3">
-    <div class="card"><h4>看不见的生意</h4><p>面板只渲染 4 样：一行「阿莫在掌勺，不用点也会开完。」、一行「今天卖出 N 碗」、一条进度条、一条当前节拍（外加「添一把火」）。这一屏 99% 是空纸底。</p></div>
-    <div class="card"><h4>插不上手</h4><p>唯一可点的按钮是「添一把火（还剩 N 次）」。想给这位客人多加一勺酸笋、想招呼一下等急了的人——没有入口；纸盒上也放不下第二件像样的东西。</p></div>
-    <div class="card"><h4>客人没有脸</h4><p><code>runDay</code> 只留下每分钟的汇总采样。4 张桌、8 人队、每位客人的等餐与嗦粉（<code>sim</code> 里全都有），在营业这一段完全看不见。</p></div>
-  </div>
-  <div class="callout">模拟在框里跑，店在外面凉。</div>
+  <p class="tcap">↑ 现网实测截图（build 686c08e118，360×800；录自 game/data/evidence/mb81|mb84|mb85-2026-12-21）。四屏没有一屏露出店。</p>
+
+  <h3>2.2 「添一把火」在开局几乎用不出来</h3>
+  <p>查漏补缺第一条，是查代码查出来的硬事实。<code>runDay.ts:236–245</code>：<code>fireOnce</code> 在分钟循环<strong>之前</strong>、在还处于 prep 的 state 上连调。而开局 state：<code>frenzy.gauge = 0</code>（<code>state.ts:1126</code>）、<code>waiting = 0</code>（门还没开，没客）。三把火的门槛却各不相同：</p>
+  <div class="tw"><table>
+    <thead><tr><th>动作</th><th>sim 门槛（源码）</th><th>开局 06:00 时</th><th>用得出吗</th></tr></thead>
+    <tbody>
+      <tr><td>开热卖</td><td><code>frenzyManualCheck</code>：热卖槽 ≥ <code>FRENZY_MANUAL_MIN</code>（25）；今日没手动开过、不在冷却、无事件无日结</td><td>槽 = 0</td><td class="no">不行（short）</td></tr>
+      <tr><td>亲自端碗</td><td><code>shiftCheck(state,"serve")</code>：<code>waiting ≥ 1</code></td><td>waiting = 0</td><td class="no">不行（empty）</td></tr>
+      <tr><td>招呼熟客</td><td><code>shiftCheck(state,"pull")</code>：现金 ≥ <code>SHIFT_PULL_COST</code>（¥30）</td><td>¥15,000</td><td class="yes">可以（先花 ¥30）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 出处：<code>sim/frenzy.ts:241–263, 403–432</code>；<code>flow/runDay.ts:333–353</code>；<code>sim/state.ts:1126</code>。按代码推演：现在「添一把火（还剩 2 次）」的第一下只可能是招呼熟客，第二下会撞上「眼下没有能添的那把火」（<code>shell.ts:710–715</code>）。</p>
+  <div class="callout olive"><small>所以 v2 才要把动作挪到「当下」</small>「随时伸手」不是模型问题，是时机错了：三把火里有两把只在营业当中才存在。&nbsp;旧箱子里每日最多只可能用出 1 次，A=0 / B=2 / C=3 的剂量差被压扁了——v2 的现场气泡，才让三臂第一次是真剂量。</div>
 </section>
 
-<section id="s02">
-  <div class="kicker">02 — 为什么是错的</div>
-  <h2>不是快慢问题：这一格把经营变成了看条</h2>
-  <p>一天的营业应当是「我在看一家店」，而不是「我在等一个框」。纸盒同时丢掉了三样东西：</p>
-  <div class="grid g3">
-    <div class="card"><h4>信任</h4><p>没有过程，只有结果。今天为什么只卖 12 碗？为什么客人走了？画面没说，玩家只能猜。</p></div>
-    <div class="card"><h4>参与</h4><p>一天里最像老板的时刻——客人开口、队伍变长、灶头变慢——全被跳过；唯一能做的「添火」还是盲点。</p></div>
-    <div class="card"><h4>期待</h4><p>选牌与经营脱节：选了哪张牌、今天变了什么，画面上没有对应的事发生，只能等晚报读数字。</p></div>
-  </div>
-  <p>而这三样，正好就是老板说的「开罗拉面店那种顾客互动」。</p>
+<!-- ================= 03 ================= -->
+<section id="s3">
+  <p class="sec-no">03 · 上一版</p>
+  <h2>v1 的账：哪些留，哪些改</h2>
+  <p>v1（16:20，commit <code>0cb3ba16</code>）留下三样好东西：<strong>把病看准了</strong>（纸盒不对）、<strong>零干预等价</strong>（不伸手的一天就是原来的一天）、<strong>三臂上限</strong>（可选动作按 0/2/3 分臂）。但它把方法押在了「新建舞台 + 录像带 + 只换营业」上，这三样在老板 16:30 的两句话后全部作废。</p>
+  <div class="tw"><table>
+    <thead><tr><th>项</th><th>v1（作废/保留）</th><th>v2（本版）</th><th>为什么改</th></tr></thead>
+    <tbody>
+      <tr><td>场景</td><td>新建 <code>shopStage</code> 店景舞台</td><td>复用既有 <code>WorldScene</code></td><td>老板：不用新建场景；两套店景会越长越不像</td></tr>
+      <tr><td>四步</td><td>只换营业段；另三步整屏纸卡</td><td>四步全在店里（三张纸件浮在店面上）</td><td>老板：四步的画面就在老友粉店里</td></tr>
+      <tr><td>营业怎么推进</td><td><code>runDay</code> 先算完 + 只读 tape 回放（9→40 秒）</td><td><strong>真开档</strong>：现场逐分钟推进真实 state</td><td>「推进一天的模拟」「和现场营业关联」；回放不是过一天</td></tr>
+      <tr><td>能伸的手</td><td>添火 / 多放酸笋(+¥1) / 招呼</td><td>只做 sim 现成的三件：开热卖 / 亲自端碗 / 招呼熟客</td><td>「多放酸笋」没有结算口（v1 自己标注待核）；见 2.2</td></tr>
+      <tr><td>何时能伸</td><td>回放中随时；添火仍走 <code>fireUsed</code> 重调 <code>runDay</code></td><td>此刻：对应 <code>check().ok</code> 的那一分钟才冒泡；点了立即生效</td><td>旧的「随时」是错觉；预应用使两把火开局用不出</td></tr>
+      <tr><td>点了之后</td><td>重算整天 + 从当分钟重播，还要处理「重放幂等」</td><td>不重算：动作直接落在 live state，下一分钟照常走</td><td>少一类状态机、少一类 bug</td></tr>
+      <tr><td>时间</td><td>固定 9 秒；目标 35–45 秒</td><td>默认约 40 秒（SimClock 约 3×）；可切慢/标准/快；随时收市</td><td>用同一口 <code>SimClock</code></td></tr>
+      <tr><td>存档</td><td>日末整包 <code>applyImported</code></td><td>分钟级落盘，刷新回来接着过</td><td>真推进后的必修课</td></tr>
+      <tr><td>回退</td><td><code>?daily=box</code></td><td>保留同样的纸盒回退</td><td>上线保险不丢</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 3-1 · v1 → v2 逐项对照（左列「v2（本版）」为准）</p>
+
+  <h3>3.1 查漏补缺：v1 没写到、代码里却真实存在的八件小事</h3>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>缺口</th><th>证据</th><th>v2 怎么补</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>daily 根本不启店景</td><td><code>main.ts:2034</code> <code>if (!DAILY_SHELL)</code> 包住 <code>bootWorld()</code></td><td>默认也 boot；setup 屏后闲时拉包不变</td></tr>
+      <tr><td>2</td><td>竖屏 canvas 高度是「经典 HUD 五块」的预算算出来的</td><td><code>mobile.css:1230–1244</code> <code>--pd-canvas-h: stage-h − top − pill − cook − right − tray − bottom</code></td><td>每日线另给一套 <code>#game</code> 高度/定位（营业满舞台；其余幕店底+纸件浮）</td></tr>
+      <tr><td>3</td><td><code>onMinute</code> 每分钟会 <code>dailyShell.render()</code> 整屏重写 innerHTML</td><td><code>main.ts:1479–1482</code>；<code>shell.ts:536–565</code></td><td>现场只改顶条 2 个数字；<code>render()</code> 只在换幕调</td></tr>
+      <tr><td>4</td><td>事件 pending 时停表，live 循环会卡住</td><td><code>main.ts:1516–1523</code>；<code>tickMinute</code> 在 pending 时不走；<code>runDay.ts:256–263</code> 旧法自动选第一项</td><td>纸条：你选 <code>resolveEvent(state,i)</code>；不点 6 秒 → 默认 i=0（与 runDay 同）</td></tr>
+      <tr><td>5</td><td>店景里还有玩家小人 WASD</td><td><code>world.ts:139, 505–517</code></td><td>每日线默认隐藏玩家小人；不做走位</td></tr>
+      <tr><td>6</td><td>客人/员工的移动按真实时间（58 px/s），不吃倍速</td><td><code>world.ts</code> <code>syncActors/moveStaff</code>；同 classic 的已知现象</td><td>MB86′ 录屏目检 3× 观感；必要时步速乘钟速（只动显示）</td></tr>
+      <tr><td>7</td><td>daily 从没载过 Phaser（318 KB gzip）</td><td><code>main.ts:2015–2029</code> 注释；<code>bootWorld</code> 惰性</td><td>仍惰性 boot + <code>playthrough</code> fps 门；首屏时间不变坏</td></tr>
+      <tr><td>8</td><td>旧 running 刷新直接跑完整天（不演出）</td><td><code>normalizeDailySave / mountDailyShell</code> 里 <code>finishRun</code>；会话恢复走 <code>runDay</code></td><td>v2 存 live state，刷新回来自动接着走到晚报，账不重不漏</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 3-2 · 查漏补缺（行号均 main@3860d435）</p>
 </section>
 
-<section id="s03">
-  <div class="kicker">03 — 对照</div>
-  <h2>开罗的一天：界面退到四角，店留在中央</h2>
-  <div class="refs">
-    <figure><img src="img/ref-ramen-ss4.jpg" alt="The Ramen Sensei 繁忙店截图"><figcaption>开罗《The Ramen Sensei》繁忙店（Steam 商店页官方截图）：顾客气泡 <em>Welcome!</em> / <em>I'm starving.</em>，成交浮字 +10G / +40G，底角只有 Map / Menu。</figcaption></figure>
-    <figure><img src="img/ref-ramen-ss6.jpg" alt="The Ramen Sensei 干净 HUD 截图"><figcaption>同作干净 HUD：顶栏只有名次、日期与时钟、钱与三枚小图标；左下 Map、右下 Menu；其余整屏都是等距像素店景。</figcaption></figure>
+<!-- ================= 04 ================= -->
+<section id="s4">
+  <p class="sec-no">04 · 外面怎么做</p>
+  <h2>别家怎么让客人「活」起来</h2>
+  <p class="lead-in">老板说「参考其他模拟经营」。摊开五款还在线、各有代表性的店：看它们营业时玩家在干什么、客人靠什么显得活，再挑我们能借的。</p>
+  <div class="tw"><table>
+    <thead><tr><th>游戏</th><th>营业时玩家在做什么</th><th>客人靠什么「活」</th><th>我们借什么</th><th>我们学不起/不该学</th></tr></thead>
+    <tbody>
+      <tr><td><b>开罗拉面店</b><br><span class="note">The Ramen Sensei</span></td><td>开店前定汤头、面、浇头与摆店；营业中看顾客进店、头顶冒气泡；看数字、名声与比赛。官方简介：「fashioning the ultimate bowl from a vast assortment of noodles, soup, and toppings… bring hungry customers in by the crowd!」<sup>①②③</sup></td><td>像素小人走进店、坐下、冒气泡；学生预算紧、上班族中午来、店员爱健康面——同一碗面对不同客有不同结果<sup>②</sup></td><td>顾客气泡＝「一句话需求」；「卖什么」和「卖得怎样」在同一条时间线上；看完一天才有比赛/名声</td><td>每碗现配、食材顺序研究；一天拉长到几十分钟的经营周期</td></tr>
+      <tr><td><b>Diner Dash</b><br><span class="note">（餐厅类时间管理）</span></td><td>引座、记单、上菜、收银、收桌，全手动；客人等不了就走<sup>④⑤</sup></td><td>看得见的耐心：久等会不耐烦、满意会多给小费，表情和小动作全是反馈</td><td>「等待」是能看见的情绪；客人的状态直接写在脸上（我们做成气泡）</td><td>全手动高压力——和「每天≤5 下、休闲放松」正面冲突</td></tr>
+      <tr><td><b>动物餐厅</b><br><span class="note">（爆款放置）</span></td><td>点顾客头顶的食物气泡下单；后厨自动做、自动端；离线也赚<sup>⑥⑦</sup></td><td>点单气泡、高星才点、臭鼬偷鱼干、小兔吃光食材这些「有性格的事件」<sup>⑥</sup></td><td>「点一下气泡」是全网验证过最轻的互动；自动跑底 + 偶尔伸手</td><td>纯点击揽客的疲劳；纯挂机不决策（我们保留每天一张牌）</td></tr>
+      <tr><td><b>沙威玛传奇</b><br><span class="note">（2024 爆红）</span></td><td>亲手切肉、加配菜、卷饼、包装、出餐，每份订单手动完成；做错客人不满甚至走人；小偷顺金币<sup>⑧⑨</sup></td><td>顾客在柜台前排队催单的「忙」；做错加料的即时脸色（要酸黄瓜的别放酱）</td><td>「看得见的忙」本身就是娱乐——阿莫在灶前动起来、队伍在长、火在旺</td><td>全流程手作与手速考验（玩家评「不够休闲，需要操作量和专注度」<sup>⑨</sup>）</td></tr>
+      <tr><td><b>可口的披萨</b><br><span class="note">Good Pizza, Great Pizza</span></td><td>听顾客说完再动手做饼；一个顾客就是一单</td><td>顾客用自然语言甚至谜语点单：「Gimme that cheese with pesto, please!」「I'd like a cheese pizza with half no sauce.」<sup>⑩</sup></td><td>每个客人都能「说一句话」——这句话由人/AI 写，落点只是口味与喜好，不碰数值（我们已有 lines 台词池）</td><td>把点单做成阅读理解题（AI 只出话，不出价、不出数）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 4-1 · 五款模拟经营/放置的营业演出对照（上标见文末来源；开罗拉面店另见本仓截图 ref-ramen-ss4 / ss6）</p>
+
+  <div class="figrow">
+    <figure><img src="img/ref-ramen-ss4.jpg" alt="开罗拉面店截图：繁忙的店内，顾客头顶气泡 Welcome! 与 I'm starving.，飘着 +10G / +40G""><figcaption>图 4-1 · 开罗拉面店：顾客头顶冒话，钱从客人身上飘出来（本仓资料 ref-ramen-ss4）</figcaption></figure>
+    <figure><img src="img/cur-classic-shop.png" alt="本作 classic 模式真实店景：像素店铺、桌椅、顾客，下方有配方与浇头栏""><figcaption>图 4-2 · 我们早就有店：classic 模式里的 <code>WorldScene</code>（MB85 证据，360×800）。缺的只是让它默认亮起来</figcaption></figure>
   </div>
-  <div class="grid g2">
-    <div class="card"><h4>取 ① 店会说话</h4><p>客人用气泡点单，上菜用浮字结账。不用看面板，玩家扫一眼就知道生意好不好。</p></div>
-    <div class="card"><h4>取 ② 界面只在四角</h4><p>顶栏一条（时间、钱），角落几个入口；中间整块留给店。</p></div>
-    <div class="card"><h4>取 ③ 忙而不乱</h4><p>顶栏永远看得到第几天、几点、口袋里多少钱；再忙也有数。</p></div>
-    <div class="card"><h4>取 ④ 眼睛到哪，手就到哪</h4><p>看见客人等太久就顺手点一下，不用打开面板再找选项。</p></div>
+
+  <h3>四条能直接用的结论</h3>
+  <div class="grid2">
+    <div class="card"><span class="kn">结论一 · 活＝三件小事</span><h4>进店有动作，头上有话，等久了有情绪</h4><p>五款无一例外。客人「活」不等于更复杂的 AI，而是<strong>把已有的状态画出来、说出来</strong>：进门→找座→等→吃→付钱→离开。我们的 <code>state.flow.customers</code> 里 <code>status</code> 本来就有 waiting / eating，缺的只是让它在店里发生。</p></div>
+    <div class="card"><span class="kn">结论二 · 最轻的手是点气泡</span><h4>动物餐厅：一次点击就是一个互动</h4><p>点一下气泡＝下单，不用拖、不用选人、不用手速。Diner Dash 的拖拽和沙威玛的多步骤是另一条赛道（高投入、高压力）。在「AI 时代轻量化、休闲放松」的定位下，<strong>只借点气泡</strong>。</p></div>
+    <div class="card"><span class="kn">结论三 · 先看店，再动手</span><h4>开罗：营业和「卖什么」在同一条时间线上</h4><p>客人是对你早上定的东西作出反应。所以我们四步都要在店里：晨报是开档前看一眼店，选牌是在柜台前摊开三张牌，营业是店真的开张，晚报是在打烊的店里算账——<strong>牌与结果之间隔着一间店，而不是一个进度条</strong>。</p></div>
+    <div class="card"><span class="kn">结论四 · 话可以 AI，数不能 AI</span><h4>可口的披萨：客人的一句话决定一切</h4><p>顾客会说话这件事，是记忆点；但价格、口味分、满意度，必须仍由 sim 算。《AI 轻量化》里已立下的铁律不变：<strong>数由确定性模拟算，话由 AI 写</strong>；今天 <code>lines.ts</code> 已有顾客台词池（guest_voice / guest_talk / praise 等 29 种），日循环需要给它们一个出现的时机。</p></div>
   </div>
-  <p class="note">不取的三条：半边屏塞满图标与数值表；让玩家盯着动画空等；客人只是没有反应的背景。外部参考只取方法，不搬其美术与文案。</p>
+  <p class="note">顺带一句 AI 游戏：2026 年报道里《超自然行动组》的 AI 假人、逆水寒的智能 NPC，AI 都用在「让角色开口、活起来」，而不是替玩家做数值决定<sup>⑪</sup>。本作 Ai 店长阿莫的台词 <code>flow/narrative.ts</code> 已在，营业幕里它也该有话说——这就是「AI+本土化」在日循环里的落点。</p>
 </section>
 
-<section id="s04">
-  <div class="kicker">04 — 方案</div>
-  <h2>日循环 2.0：牌定骨架，店面演一天，手随时插进来</h2>
-  <p>日循环的形不动：晨报 → 选牌 → 营业 → 晚报。只把第三格「营业」整个换回店面。</p>
-  <div class="flow">
-    <div class="st"><em>STEP 1 · 牌</em><b>牌定骨架</b><span>哪张牌、今天往哪走，照旧在晨报后选。</span></div>
-    <div class="st hot"><em>STEP 2 · 演</em><b>店面演一天</b><span>同一个 <code>runDay</code> 算出的一天，按分钟在店里演：进店、落座、上菜、嗦粉、浮字、打烊。</span></div>
-    <div class="st hot"><em>STEP 3 · 手</em><b>随时插一手</b><span>看到气泡就点：加料、招呼、添火。点了当场用同一套 sim 重算今天，从这一分钟接着演。</span></div>
-    <div class="st"><em>STEP 4 · 收</em><b>晚报收口</b><span>四个数字、今日最佳、明日预告照旧；多一行「今天你伸的手」。</span></div>
-  </div>
-  <div class="tw">
-    <table>
-      <thead><tr><th>阶段</th><th>现在（MB81′–MB85′）</th><th class="hot">日循环 2.0</th><th>时长（×1）</th></tr></thead>
-      <tbody>
-        <tr><td><b>晨报</b></td><td>纸面晨报，一枚「看牌」</td><td>不变</td><td>读一张卡</td></tr>
-        <tr><td><b>选牌</b></td><td>三张牌，选一张（可回晨报）</td><td>不变</td><td>一次选择</td></tr>
-        <tr><td><b>营业</b></td><td>纸盒：一条进度 + 最多 3 条节拍；仅「添火」可点；9 秒播完</td><td class="hot"><b>店面现场</b>：店景是屏幕主体；阿莫与客人是演员；气泡即按钮；常驻只有「添火 / 变速 / 收市」</td><td>35–45 秒（×2 / ×4 / 收市）</td></tr>
-        <tr><td><b>晚报</b></td><td>四数字 + 今日最佳 + 明日预告</td><td>不变，加一行「今天你伸的手」</td><td>读一张卡</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout">玩家看的是同一天、同一套账；只是它终于发生在店里。</div>
+<!-- ================= 05 ================= -->
+<section id="s5">
+  <p class="sec-no">05 · 形式</p>
+  <h2>五种做法比一轮，只有一种四条全占</h2>
+  <p>老板给的硬条件：① 四步都在老友粉店里；② 不新建场景；③ 和现场营业（classic）关联；④ 随时能伸手互动。拿这四条卡五种候选：</p>
+  <div class="tw"><table>
+    <thead><tr><th>候选形式</th><th>四步都在店里</th><th>不新建场景</th><th>和现场营业关联</th><th>随时伸手</th><th>代价 / 结论</th></tr></thead>
+    <tbody>
+      <tr><td><b>A 纸盒加插画</b><br><span class="note">旧盒换个图</span></td><td class="no">否</td><td class="yes">是</td><td class="no">否</td><td class="no">仍是假火</td><td>最便宜，但老板的病没治</td></tr>
+      <tr><td><b>B 预渲染动画/录屏</b><br><span class="note">把 classic 录一段播</span></td><td class="yes">部分是</td><td class="no">另造一套</td><td class="no">录像与状态脱钩</td><td class="no">只能叠按钮</td><td>假、会过期、每个状态录一版</td></tr>
+      <tr><td><b>C 新建日循环舞台</b><br><span class="note">v1 的 shopStage</span></td><td class="yes">是</td><td class="no">第二间店</td><td class="no">两份店景两份债</td><td class="yes">是</td><td>老板明说「不用新建场景」</td></tr>
+      <tr><td><b>D 复用 WorldScene 真开档</b><br><span class="note">同一间店、真钟、真 tick</span></td><td class="yes">是</td><td class="yes">同一块店景</td><td class="yes">同一个 openShop / tickMinute</td><td class="yes">气泡直接调 sim</td><td class="rec"><b>推荐</b>：唯一的成本是工程（见 §9）</td></tr>
+      <tr><td><b>E 全手动餐厅</b><br><span class="note">Diner Dash 式</span></td><td class="yes">是</td><td class="yes">是</td><td class="yes">就是 classic 本身</td><td class="yes">是</td><td class="no">与「每天 ≤5 下、轻松」冲突；那是 classic 的活</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 5-1 · 形式比选</p>
+  <div class="callout"><small>结论</small>选 D：不造第二间店，把已经在跑的那间店，在日循环里点亮；客人是它本来就有的客人，钟是它本来就有的钟，我们只做三件新事：<b>开灯、给手、给话</b>。</div>
+  <p>所谓「给手」是把 sim 里现成的三个动作（开热卖 / 亲自端碗 / 招呼熟客）从「早上拍脑袋预支」挪到「营业中当下伸手」；所谓「给话」是让顾客与阿莫在正确的分钟说该说的话。</p>
 </section>
 
-<section id="s05">
-  <div class="kicker">05 — 营业现场</div>
-  <h2>一天站在你面前：三种人，三件手边事</h2>
+<!-- ================= 06 ================= -->
+<section id="s6">
+  <p class="sec-no">06 · 四幕</p>
+  <h2>四幕都在店里：三张纸件，一间店</h2>
+  <p class="lead-in">四步不变（晨报 → 选牌 → 营业 → 晚报），变的只是它们画在哪：全都在店景上。晨报/选牌/晚报是<strong>浮在店面前的纸</strong>，不盖死店；营业幕是<strong>店本身</strong>。</p>
+  <div class="acts">
+    <div class="act">
+      <div class="act-m dawn"><div class="act-scene"></div><div class="act-sheet"><b>今日单 · 第 1 天</b>平常天 · 无雨<br><i></i><i class="w60"></i><i class="w40"></i><span class="m-cta">看今天的牌 →</span></div></div>
+      <h4>① 晨报 · 开档前</h4><p>店门半掩、晨光。一张「今日单」从卷帘门下递出来：今天什么日子、昨天留下的一句话、三张牌只露背。<b>你点：看牌。</b></p>
+    </div>
+    <div class="act">
+      <div class="act-m tabletop"><div class="act-scene"></div><div class="amtip">今日三张牌 · 挑一张</div><div class="acards"><div class="acard"><b>稳</b><span>照常开门</span><span>0 下</span></div><div class="acard"><b>稳妥</b><span>把酸笋加到够味</span><span>调一口汤</span></div><div class="acard"><b>赌</b><span>醒神重口</span><span>贵 ¥1</span></div></div></div>
+      <h4>② 选牌 · 柜台上</h4><p>三张牌摊在柜台，店还在后头。牌即按钮：点牌＝把牌交给灶台，店随即开张。<b>你点：一张牌。</b></p>
+    </div>
+    <div class="act">
+      <div class="act-m live"><div class="strip"><span>第 1 天 · 辰时</span><span>已卖 3 碗</span></div><div class="lq"></div><div class="lb">“这锅气，够味！”</div><div class="lb r">队里有人等 · 去端？</div><div class="lf">+¥11</div><div class="ls"></div></div>
+      <h4>③ 营业 · 店开张</h4><p>卷帘拉起、灶火亮，客人自己进门落座。你看着；气泡冒出来时想点就点。<b>你点：气泡（可不点）。</b></p>
+    </div>
+    <div class="act">
+      <div class="act-m night"><div class="act-scene"></div><div class="act-sheet"><b>今日账本</b>卖出 21 碗 · 营收 ¥231<br><i></i><i class="w60"></i>今日之最：酸笋鸭脚粉<br><span class="m-cta">翻到明天 →</span></div></div>
+      <h4>④ 晚报 · 打烊后</h4><p>灯暗下来，客人走空，账本从柜台抽上来：四个数、今日之最、明日预告。<b>你点：翻到明天。</b></p>
+    </div>
+  </div>
+  <p class="tcap">↑ 图 6-1 · 四幕画面示意（CSS 线框稿）。每格都有店：前两格店在纸后，第三格整屏是店，第四格店在灯下。</p>
 
-  <h3>5.1 舞台：店景是屏幕的主体</h3>
-  <p>进入营业，<code>daily-shell</code> 的整屏纸底不再遮住舞台：店景占满屏宽，自顶条以下都是它（360×800 目标 ≥60% 屏高）。纸墨像素风、桌椅、灶台、门口沿用旧主线已有的一套素材与画法（见下方旧主线店景）。</p>
-  <figure style="margin:14px 0;max-width:230px">
-    <img src="img/cur-classic-shop.png" alt="旧主线店景截图：像素店、桌凳、灶台、客人" style="border:1px solid #c9bca6;border-radius:8px;width:100%">
-    <figcaption class="note" style="margin-top:6px">旧主线的店景（<code>?mode=classic</code>）：桌椅、灶台、客人都在。日常线的营业段要接过这套画面，不再用纸盒挡在它前面。</figcaption>
-  </figure>
+  <div class="tw"><table>
+    <thead><tr><th>幕</th><th>店景里发生什么</th><th>纸件 / 界面</th><th>玩家做什么</th><th>数字从哪来</th></tr></thead>
+    <tbody>
+      <tr><td><b>晨报</b></td><td>店未开（<code>phase:"prep"</code>）：门帘、晨光、空桌、阿莫在擦灶</td><td>一张「今日单」浮在店门位置：第 N 天 · 天气与今日一句 · 一枚主按钮「看今天的牌」</td><td>读（可不读）→ 点 1 下</td><td>晨报文案沿用 <code>flow/template.ts</code> + <code>narrative.ts</code>；数值来自 state，不新增</td></tr>
+      <tr><td><b>选牌</b></td><td>同上，店在纸后微动（阿莫影子/蒸汽）</td><td>三张牌摊在柜台上（不遮全屏）；每张牌四行：名 · 做什么 · 代价 · 预期；可用/置灰</td><td>点 1 张牌（或回晨报）</td><td><code>flow/cards.ts</code> 12 张牌与 <code>cardAvailable</code>，一字不改</td></tr>
+      <tr><td><b>营业</b></td><td><b>店开张</b>：卷帘开、客人进门、就座、等待、吃；阿莫/员工在灶前；钱飘出来</td><td>顶条 3 组字 + 进度线；底部「手边 ≤1 枚」+「收市」+「速度」；客人头顶/灶边气泡（≤1 枚可点）；事件纸条（偶发）</td><td>看着；气泡出现可点（0–3 次，看臂与心情）</td><td>每一个数字都由 <code>tickMinute(state)</code> 逐分钟写出，不预演、不预测</td></tr>
+      <tr><td><b>晚报</b></td><td>打烊：灯暗、客人散尽、椅子归位；店仍可见</td><td>账本纸件：「今日卖出 / 营收 / 流失 / 现金」四数 + 今日之最 + 明日预告 + 一枚主按钮</td><td>点 1 下翻到明天</td><td>与现在相同的 <code>DailyFacts</code>；文案沿用现有模板</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 6-1 · 四幕的画法</p>
+  <p class="note">纸件覆盖度：晨报 / 晚报的纸件占屏宽 <code>min(88%, 560px)</code>、高度按内容自适应并留出店景上沿与下沿（至少露出 40% 店身）；选牌的牌面只占屏幕中下部；营业幕 0 纸件、整屏店景。所有纸件仍带原来的动作钩子（<code>data-flow-*</code>），不新造流程。</p>
+</section>
+
+<!-- ================= 07 ================= -->
+<section id="s7">
+  <p class="sec-no">07 · 营业幕</p>
+  <h2>点下那张牌，店里开始过一天</h2>
+  <p class="lead-in">这是整个方案的心脏。现在点牌后是：纸盒、进度条、9 秒、一行字。改成：<strong>店真的开张，钟以 3 倍速走 120 分钟（约 40 秒）</strong>，每分钟调用的还是那个 <code>tickMinute</code>。</p>
+
+  <h3>7.1 钟：9 秒纸盒 → 约 40 秒的真营业</h3>
+  <div class="grid3">
+    <div class="card"><span class="kpi">120 → 40s</span><span class="kn">标准档</span><p>一天 120 个 sim 分钟（<code>DAY_MINUTES=120</code>）现在被压成 9 秒纸动画；v2 标准档约 40 秒（≈3 sim 分/秒），慢档 60 秒、快档 25 秒，随时「收市」。</p></div>
+    <div class="card"><span class="kpi">1 : 1</span><span class="kn">同一口钟</span><p>不写新时钟：<code>WorldScene.update</code> 已经在 <code>clock.push(delta, getSpeed)</code> 里按倍速吐「过了几分钟」，再逐个调 <code>onMinute()</code>。日循环只是把 <code>getSpeed</code> 换成 3（<code>world.ts:202–203</code> 原样不动）。</p></div>
+    <div class="card"><span class="kpi">0 干预</span><span class="kn">等价承诺</span><p>整天一次气泡都不点 → 结果必须与今天凌晨的 <code>runDay(state, 牌)</code> <b>逐位相同</b>。这是 A3，是整个改造的定海神针。</p></div>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th>sim 分钟</th><th>标准档真秒</th><th>店里发生什么（都是 sim 里真有的）</th><th>玩家可做</th></tr></thead>
+    <tbody>
+      <tr><td>0（开档）</td><td>0 s</td><td>牌的效果先落地（<code>plan.effects(work)</code>，如调口味、改价、挂招牌、添设备…），若 <code>prep</code> 则 <code>openShop</code>：卷帘起、灶火燃</td><td>看</td></tr>
+      <tr><td>0–30</td><td>0–10 s</td><td>头几波客人从门口进来（<code>spawn</code>），找座（<code>SEATS=4</code>）、点单、等餐；阿莫掌勺出碗（<code>SERVE_MINUTES=6</code>）</td><td>看；气泡可能冒</td></tr>
+      <tr><td>30–90</td><td>10–30 s</td><td><b>高峰</b>（<code>PEAK_MINUTES=[30,90]</code>）：来客变多，队伍排在门口（<code>QUEUE_MAX=8</code>），等久了的客人有情绪；满意客人留下好评</td><td>点气泡（见 7.2）</td></tr>
+      <tr><td>90–120</td><td>30–40 s</td><td>尾段：最后一波；打烊、收账；<code>dayReport</code> 生成</td><td>或提前点「收市」</td></tr>
+      <tr><td>任意分钟</td><td>—</td><td>若 <code>state.events.pending</code>：钟停（<code>tickMinute</code> 本就不走），街坊纸条弹出</td><td>选一项（默认 6 秒自动选 0）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 7-1 · 标准档 40 秒里的一天的节奏（时间按 3 sim 分/秒折算；真实客人到店时刻由 sim 的确定性随机决定，每局不同）</p>
+
+  <h3>7.2 手：三枚从 sim 里长出来的气泡</h3>
+  <p>「随时可进行互动选择」不能凭空造三个按钮。仓库里刚好有三个只在营业当中才有意义、且 sim 已经写好结算的动作——它们就是 classic 模式里每天各限一次的那三件事：</p>
+  <div class="tw"><table>
+    <thead><tr><th>气泡（客人/灶边说的话）</th><th>什么分钟冒（sim 判据，原样调用）</th><th>点了立刻发生（sim 函数）</th><th>换来什么（sim 常量）</th></tr></thead>
+    <tbody>
+      <tr><td><b>「灶火不旺，加把柴？」</b><br><span class="note">开热卖</span></td><td><code>frenzyManualCheck(state).ok</code>：热卖槽 ≥ <code>FRENZY_MANUAL_MIN=25</code>（每分钟 +5、每卖一碗 +2，开档约 5 分钟就够），今日未手动开过、不在冷却、无事件/日结</td><td><code>frenzyManualStart(state)</code>：<code>startFrenzy</code>，并记下今日已手动（<code>f.manualDay</code>）</td><td>当日热卖 30 分钟（<code>FRENZY_MINUTES=30</code>）：来客 <b>×2</b>、菜池 ×1.3、出碗 ×1.25、客人预算 ×1.15（<code>frenzy.ts</code> 常量）</td></tr>
+      <tr><td><b>「队里有人等，搭把手？」</b><br><span class="note">亲自端碗</span></td><td><code>shiftCheck(state,"serve").ok</code>：门前真有人等——<code>waiting ≥ 1</code>（<code>state.flow.customers</code> 里 <code>status==="waiting"</code>）</td><td><code>shiftStart(state,"serve")</code>：不花钱，记 <code>f.serveDay</code> 与 <code>f.serveUntil</code></td><td>出碗并行更快：<b>×2</b>，持续 30 分钟（<code>SHIFT_SERVE_MINUTES=30</code>，<code>SHIFT_SERVE_BOOST=2</code>）</td></tr>
+      <tr><td><b>「熟客路过，招呼一声？」</b><br><span class="note">招呼熟客</span></td><td><code>shiftCheck(state,"pull").ok</code>：现金够 ¥30、今日还没用过</td><td><code>shiftStart(state,"pull")</code>：先扣 <b>¥30</b>（<code>state.cash -= SHIFT_PULL_COST</code>），记 <code>f.pullDay/pullUntil</code></td><td>来客 <b>×1.25</b>，持续 60 分钟（<code>SHIFT_PULL_MINUTES=60</code>）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 7-2 · 三枚气泡一一对应 sim/frenzy.ts 里现成的 <code>frenzyManualCheck→frenzyManualStart</code>、<code>shiftCheck→shiftStart</code>。一不改数值，二不新造效果，三每个动作本来每天就只能用一次。</p>
+  <div class="callout olive"><small>为什么说这才叫「随时」</small>现在这三件被 <code>runDay</code> 在开档前一次性「预支」：时刻 0 的 <code>frenzy.gauge=0</code>、<code>waiting=0</code>，前两枚按不出来（见 §2.2）。挪到营业中当下伸手，它们才第一次有出场机会——而且<strong>用不用、什么时候用，全是玩家当下的判断</strong>：看见队排长了再端碗，看见客人多时再开热卖。</div>
+
+  <h3>7.3 气泡的五条规矩：只冒真话，只冒一个</h3>
   <ul>
-    <li><strong>顶条只留 4 项：</strong>第 N 天 · 时钟（06:00 走到 14:00）· 已卖 N 碗 / 今日目标 · 钱匣；一眼级，不展开。</li>
-    <li><strong>营业这一格不出现：</strong>六页签底栏、配方与滑杆、员工 / 店铺 / 比赛 / 图鉴 / 账本。要动这些，先「收市」回晨报前（或在晚报后再改）。</li>
-    <li><strong>右下角只留时间控制：</strong>「×1 / ×2 / ×4」与「收市 ›」。想快点看结局就 ×4 或收市；收市直接跳到晚报，数字不变。</li>
+    <li><b>真话</b>：气泡只在对应 <code>check().ok === true</code> 的那一分钟出现；判据是 sim 的，不是界面编的。</li>
+    <li><b>一个</b>：同一时刻最多 1 枚可点气泡。同时有多个 ok，按固定序（开热卖 → 端碗 → 招呼）取第一个，其余排队。</li>
+    <li><b>八秒</b>：气泡在头顶停留约 8 秒（标准档），没人点就缩回底部「手边」一枚小钮（等条件一消失——比如队散了——它也消失）。不催、不弹窗、不暂停。</li>
+    <li><b>零代价</b>：不点没有任何惩罚、不扣分、不影响牌与奖励；点了就按 sim 结算（花了 ¥30 就是花了）。</li>
+    <li><b>次数跟臂</b>：沿用三臂上限 A=0 / B=2 / C=3 次每天（<code>laoyou.ai.arm</code>）；到上限后不再冒，点了也不生效（与 sim 每日一次叠加后，实际上限 ≤3）。</li>
   </ul>
 
-  <h3>5.2 演员：每一位客人都在 sim 里</h3>
-  <p>店景里演的每个动作，背后都是确定性 sim 已经发生的事：每位客人有自己的状态——进店 → 落座或排队 → 等餐 → 上菜 → 嗦粉 → 结账离店；每碗的热气、出餐、金额与满意度都来自同一份 <code>state</code>。演出只负责把它画出来。</p>
-  <div class="grid g4">
-    <div class="card"><h4>进店</h4><p>门口气泡「来一碗老友粉！」，自己找位或站进队尾。</p></div>
-    <div class="card"><h4>等餐</h4><p>桌上冒候餐小条；灶台出锅时一团热气。</p></div>
-    <div class="card"><h4>嗦粉</h4><p>碗一点点空；偶尔抬头一句「够镬气！」</p></div>
-    <div class="card"><h4>结账</h4><p>浮字「+¥11」；熟客多一句「明天还来」。</p></div>
-  </div>
-  <p class="note">台词从本地模板库按人设 / 天气 / 今日选牌取（例：熟客多一句「今天还是这碗」，下雨天多一句「落雨都要来」），不调 AI 生成——AI 仍只写每日一次的晨报 / 晚报，守住「每日 3 次一句话接口」的预算。</p>
+  <h3>7.4 三臂从此是真剂量</h3>
+  <div class="tw"><table>
+    <thead><tr><th>臂</th><th>每天可点气泡上限</th><th>一天的体感</th><th>在测什么</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b>（对照）</td><td>0（气泡不可点，只显示客人话）</td><td>纯看店＋选牌</td><td>「看店」本身值多少</td></tr>
+      <tr><td><b>B</b>（默认）</td><td>2</td><td>最多伸两次手</td><td>轻量互动是否提高回访/满意</td></tr>
+      <tr><td><b>C</b>（放开）</td><td>3（三件全开）</td><td>三件都能点</td><td>是不是越能点越好，还是反而累</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 7-3 · 三臂（<code>flow/experiment.ts</code> 已有，臂按首访日期+seed 哈希定死并持久化）。旧版只有「招呼」能真按出来，三臂差被压成 1 次以内；v2 里三件都能在营业中用出，A/B/C 才出现真实剂量差。</p>
 
-  <h3>5.3 三件手边事：气泡本身就是按钮</h3>
-  <p>营业中玩家能做的只有三件，而且全部长了脚——自己出现在该出现的人头上，不用去翻面板。「随时可互动」指的就是它们：你不点，日子照过；你想管，伸手就有。</p>
-  <div class="tw">
-    <table>
-      <thead><tr><th>手边事</th><th>什么时候冒出来（触发）</th><th>画面上是什么</th><th>按下去会发生什么</th><th>不按呢</th></tr></thead>
-      <tbody>
-        <tr><td><b>添一把火</b></td><td>灶火弱 / 等餐变长（沿用现有 fire 条件与每臂上限 0 / 2 / 3 次）</td><td>灶台边气泡「火不够旺 · 添一把」</td><td>按现有 <code>fireOnce</code> 规则给今天多添一份火；当日重算</td><td>8 秒后自动消失（照旧）</td></tr>
-        <tr><td><b>加一份浇头</b></td><td>某位正在等餐 / 点单的客人</td><td>客人气泡「阿叔：今天想多加点酸笋」＋两个小按钮「加 · +¥1」「照旧」</td><td>这一碗多一份酸笋：按 sim 规则改味道与成本；当日重算</td><td>8 秒到，自动「照旧」</td></tr>
-        <tr><td><b>招呼一声</b></td><td>排队 ≥2 人，或有人久等</td><td>队尾气泡「等太久了…」＋「招呼一声」「稍等」</td><td>按 sim 的招呼 / 流失规则安抚这位客人；当日重算</td><td>8 秒到，阿莫替你答「稍等哈」</td></tr>
-      </tbody>
-    </table>
+  <h3>7.5 事件纸条与收市</h3>
+  <div class="grid2">
+    <div class="card"><span class="kn">街坊来找</span><h4>pending 事件：钟停，纸条滑进来</h4><p><code>tickMinute</code> 遇 <code>state.events.pending</code> 本就不走（<code>state.ts:1544</code>）。v2 在营业幕把它画成一张从店门缝塞进来的纸条，选项就是 sim 的原有选项；点哪个就 <code>resolveEvent(state, i)</code>；<b>6 秒不点</b>自动选 0——与 <code>runDay</code> 里 <code>resolveEvent(work,0)</code> 完全一致，保证零干预等价。事件不丢、不重放、不改变文案。</p></div>
+    <div class="card"><span class="kn">收市 / 刷新</span><h4>随时收市、刷新接着过</h4><p>「收市」＝余下分钟静默快进（每步仍调 <code>tickMinute</code>），结果与让它自然走完一致；营业中刷新：每分钟落一次 <code>laoyou.daily.live.v1</code>（state + 样本 + 分钟），回来从那一分钟接着走；若快照损坏 → 回落到整日 <code>runDay</code>，绝不停在半路。任何异常都被包住，当天一定有晚报。</p></div>
   </div>
-  <p class="note">实现前先对接口：sim 已有 <code>fireOnce</code>；「加浇头」要确认 sim 有没有对单碗加料的结算口（没有就在 MB87′ 先接一条最小纯函数，0 干预的基线不变）；「招呼」若 sim 暂无对应规则，就记缺口后置，不硬编码假效果。</p>
 
-  <h3>5.4 不伸手，也是完整的一天</h3>
-  <p>三种气泡都会过期，过期就走「照旧 / 阿莫代答」——也就是零干预的默认一天。所以玩家可以选择全程只看（结果与现在的 <code>runDay</code> 逐位一致），也可以伸两三次手，看这一天被自己拨向另一边。看与玩是同一场回放，手只是把结局拨动一点。</p>
+  <h3>7.6 营业幕只留三样东西</h3>
+  <div class="tw"><table>
+    <thead><tr><th>位置</th><th>元素</th><th>内容</th><th>尺寸 / 约束</th></tr></thead>
+    <tbody>
+      <tr><td>顶条（浮在店上）</td><td>三组字 + 一条细进度线</td><td>「第 1 天 · 辰时」｜「已卖 <b>n</b> 碗」｜现金；细线随 120 分钟走</td><td>高 44 px；半透明纸底；不遮店门与招牌</td></tr>
+      <tr><td>店景本体</td><td><code>WorldScene</code> canvas</td><td>客人、桌子、阿莫、灶、钱飘字、顾客气泡</td><td>竖屏 360×800：店景高 ≥ 420 px（约 52% 屏高，已能装下整间店）；桌面 16:10 横向 ≥ 70vh</td></tr>
+      <tr><td>底部条</td><td>手边 1 枚 + 收市 + 速度</td><td>「手边：招呼熟客 ¥30」｜「收市」｜「慢 · 标准 · 快」</td><td>高 48 px；按钮 ≥ 44×44；无页签、无底栏七格、无滑杆、无「数据」</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 7-4 · 营业幕的界面预算：常驻可点控件 ≤3；店景是主角。</p>
+  <p class="note">竖屏取景这件事得说实话：<code>WorldScene</code> 是 512×384 的 4:3 世界（<code>world.ts:VIEW_W=512, VIEW_H=384</code>），整间店占世界 x 96–416、宽 320。360 宽的屏若按宽适配只有 270 px 高（就是 classic 现在的样子）；把高提到 420 px，比例 1.125×，可见世界宽 320，正好装下整间店，只裁掉店外的两段留白。想再高（≥60%）就得裁进店里或做跟拍镜头——列为可选进阶（见 §12 未知二），不进四批硬指标。</p>
 </section>
 
-<section id="s06">
-  <div class="kicker">06 — 怎么搭</div>
-  <h2>一条录像带，三只插头，零个新数字</h2>
-  <h3>6.1 数据流</h3>
-<pre><code>选牌
- └─ runDay(state, planId, { fireUsed, fireMax })      ← 原封不动
-      └─ 整天算完：report · beats · samples
-           └─ tapeOf(run, state)   ← 新增：只读录成 DayTape
-                └─ 店面回放：按分钟读帧，不改 state
-                     │ 玩家点了一个气泡
-                     ▼
-        runDay(state, planId, { …, interventions: [...] })
-                     └─ 新 report · 新 tape → 同一分钟接着演
-                          └─ 收市 / 播完 → 晚报（用最后一份 report）</code></pre>
+<!-- ================= 08 ================= -->
+<section id="s8">
+  <p class="sec-no">08 · 一店两看</p>
+  <h2>同一间店，两种看法：自己看店 / 交给阿莫</h2>
+  <p class="lead-in">老板要「和现场营业关联起来」。最强的关联不是长得像，而是<strong>根本就是同一间店</strong>：同一块 <code>WorldScene</code>、同一个 <code>state</code>、同一个 <code>tickMinute</code>、同一个 <code>openShop</code>。classic 是「你亲手看店」，daily 是「你定牌，阿莫看店，你偶尔搭把手」。</p>
+  <div class="tw"><table>
+    <thead><tr><th>维度</th><th>自己看店（<code>?mode=classic</code>）</th><th>交给阿莫（默认 daily）</th></tr></thead>
+    <tbody>
+      <tr><td>谁开门</td><td>你点「开门营业」</td><td>点牌后自动开档</td></tr>
+      <tr><td>时间</td><td>真时钟；×1/×4/×8/×16 倍速；等客时也在走</td><td>SimClock 约 3 倍速，40 秒走完 120 分钟；可慢/标准/快</td></tr>
+      <tr><td>你做什么</td><td>配方 8+7 个滑杆、浇头、员工、店铺、比赛、账本……全天候忙</td><td>一天最多 5 下：读晨报、拍一张牌、营业中 0–3 次伸手、翻明天</td></tr>
+      <tr><td>店景</td><td colspan="2"><b>同一块 WorldScene</b>（同样的像素店、桌椅、阿莫、客人、飘钱）；营业幕里客人位置/等待/吃由同一个 <code>state.flow</code> 驱动</td></tr>
+      <tr><td>三个动作</td><td>端碗/招呼/热卖在底栏手动点（每天各一次）</td><td>同样三个动作，以气泡出现在头顶/灶边（同样每天各一次）</td></tr>
+      <tr><td>数字</td><td colspan="2">同一套 <code>sim</code>；日循环不新增也不改动任何经济数值</td></tr>
+      <tr><td>怎么换</td><td>设置里「交给阿莫」→ daily（已有）；clic 侧的配方等仍只属 classic</td><td>首访默认 daily；晨报页脚/设置里「自己看店」→ classic（已有）。<b>营业中不提供切换</b>（避免半日 state 迁移），要亲手看就整天 classic</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 8-1 · 一店两看</p>
+  <div class="callout"><small>关系一句话</small>classic 是「老板亲力亲为」，daily 是「老板拍板、AI 店长阿莫操持」——两套外层壳、里子是同一间老友粉店。<b>店景共用不是省事，是让两种玩法可信地发生在同一个地方。</b></div>
+</section>
 
-  <h3>6.2 四点改动</h3>
-  <div class="tw">
-    <table>
-      <thead><tr><th>件</th><th>新 / 改</th><th>做什么</th><th>边界</th></tr></thead>
-      <tbody>
-        <tr><td><code>flow/tape.ts</code></td><td>新</td><td><code>tapeOf()</code>：在 <code>runDay</code> 的分钟循环里每分钟读一次客人 / 队列 / 灶台，录成 <code>MinuteFrame[]</code>，并复用 <code>beats</code> 当 marks</td><td>只读；不写 work、不调 rng</td></tr>
-        <tr><td><code>ui/shopStage.ts</code></td><td>新</td><td>把帧画成店面：落座、出餐、嗦粉、浮字；只用已有像素素材</td><td>只吃 tape；不读 sim 单例、不写 state</td></tr>
-        <tr><td><code>flow/intervene.ts</code></td><td>新</td><td><code>Intervention</code>、<code>applyIntervention</code>、<code>defaultFor</code></td><td>纯函数；单测锁幂等</td></tr>
-        <tr><td><code>flow/shell.ts</code> running 分支</td><td>改</td><td>不再整屏 <code>runningHtml</code>：挂 shopStage + 顶条 + 时间控制 + 一个「有人伸手」的提示</td><td>旧 <code>runningHtml</code> 留作 <code>?daily=box</code> 回退</td></tr>
-      </tbody>
-    </table>
-  </div>
+<!-- ================= 09 ================= -->
+<section id="s9">
+  <p class="sec-no">09 · 工程</p>
+  <h2>同一口锅，两副钟：怎么接才不把店拆了</h2>
+  <p class="lead-in">风险不在画，在「live 走一天的 state」与「<code>runDay</code> 一次算一天」漂移。v2 的原则：<strong>能共用的只留一份</strong>，<code>runDay</code> 保留为对照组与回退。</p>
 
-  <h3>6.3 接口（草案，命名以开工时为准）</h3>
-<pre><code>type Intervention =
-  | { atMin: number; kind: "topping"; who: number; arg: "extra" | "skip" }
-  | { atMin: number; kind: "greet";   who: number; arg: "greet" | "wait" }
-  | { atMin: number; kind: "fire" };
+  <h3>9.1 钟与灶：全部沿用现成件</h3>
+  <div class="tw"><table>
+    <thead><tr><th>环节</th><th>现成件（一行不改/只加参数）</th><th>v2 怎么用</th></tr></thead>
+    <tbody>
+      <tr><td>画店</td><td><code>render/world.ts</code> 的 <code>WorldScene</code>（704 行；<code>syncActors</code> 已按 <code>state.flow.customers</code> 的 <code>waiting/eating</code> 排座位、排队伍）</td><td>daily 也 <code>new Phaser.Game(world.createGameConfig(...))</code> 挂到 <code>#game</code>；加两个只读参数：挂在哪个容器、<code>getSpeed</code> 走 day 的倍速</td></tr>
+      <tr><td>走钟</td><td><code>WorldScene.update → this.clock.push(delta, this.getSpeed()) → onMinute()</code>（<code>world.ts:202–203</code>）</td><td>daily 的 <code>getSpeed</code> 返回「3 倍（或 0 暂停）」，<code>onMinute</code> 接到 live 控制器；分钟数由同一个 <code>clock</code> 吐</td></tr>
+      <tr><td>过一分钟</td><td><code>tickMinute(state)</code>（<code>sim/state.ts:1544</code>）：会自己处理事件停表、日结、落场、收摊</td><td>每分钟调一次；不绕过、不复制逻辑</td></tr>
+      <tr><td>开档</td><td><code>openShop(state)</code>（<code>sim/state.ts:1496</code>）</td><td>牌效果落地后若 prep 就调，与 classic 的「开门营业」同一个函数</td></tr>
+      <tr><td>三个动作</td><td><code>frenzyManualCheck/Start</code>、<code>shiftCheck/Start</code>（<code>sim/frenzy.ts</code>）</td><td>气泡点击直接调；不新增动作、不改系数</td></tr>
+      <tr><td>日结尾巴</td><td><code>runDay</code> 288–323：<code>buildFacts</code> → <code>ackDayReport</code> → <code>settleMonthOnce</code> → <code>buildMemory</code> → <code>buildBeats</code> → 返回</td><td>抽成一个共用函数 <code>finalizeDay(work, samples, eventMarks, fireLabels, before)</code>，<code>runDay</code> 与 live 都调它；<b>这是唯一允许 <code>runDay.ts</code> 动的改动</b></td></tr>
+      <tr><td>事件</td><td><code>state.events.pending</code> 让 <code>tickMinute</code> 停；<code>resolveEvent(state,i)</code></td><td>纸条点选调 <code>resolveEvent(state,i)</code>；超时 i=0（同 runDay）</td></tr>
+      <tr><td>换天 / 月结</td><td><code>settleMonthOnce</code>（已在 runDay 尾）</td><td>live 结束后由共用尾巴调；晚报数字 = <code>DailyFacts</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 9-1 · 复用清单（行号为 main@3860d435）</p>
 
-runDay(state, planId, opts?: {
-  maxMinutes?: number; fireUsed?: number; fireMax?: number;
-  interventions?: Intervention[];        // 不传 = 现行为，逐字段相等
-}): RunDayResult;
+  <h3>9.2 新长出来的只有三件</h3>
+  <div class="tw"><table>
+    <thead><tr><th>新件</th><th>是什么</th><th>关键接口（示意）</th><th>怎么测</th></tr></thead>
+    <tbody>
+      <tr><td><code>flow/live.ts</code><br><span class="note">~250 行，纯函数可单测</span></td><td>一天的「直播会话」状态机：从晨报 state + 牌 id 出发，按分钟推进；不碰 DOM、不碰 Phaser</td><td><code>beginLive(state, cardId, opts) → LiveSession</code>；<code>stepMinute(s) → MinuteOutcome</code>（本分钟 newBeats / 是否 pending / 是否日结 / 可用动作）；<code>tap(s, action) → {ok, label}</code>；<code>chooseEvent(s,i)</code>；<code>closeEarly(s)</code>（余下分钟静默走完）；<code>snapshot(s)</code></td><td>vitest：同种子不点气泡 = <code>runDay</code> 逐位；每分钟调用序列与是否被 <code>tickMinute</code> 接受；臂上限；刷新恢复；异常回落</td></tr>
+      <tr><td><code>flow/liveView.ts</code><br><span class="note">~200 行，DOM 覆层</span></td><td>顶条 / 气泡（DOM，不画进 canvas）/ 手边 / 事件纸条 / 收市；把 <code>WorldScene</code> 给的客人状态与 <code>state.flow</code> 对上号（同序）</td><td><code>mountLiveView(root, session, {onTap})</code>；<code>syncTick(outcome)</code>；<code>syncBubbles()</code>；角色位置由 canvas 画，气泡只是锚在屏幕百分比上的 DOM</td><td>探针：`[data-live-bubble]` 可点、≥44px、同刻 ≤1；点击后 state 变化；不遮顶条</td></tr>
+      <tr><td><code>flow/cockpit.css</code>（或并入 shell.css）</td><td>daily 的 <code>#game</code> 高度/取景、顶条/底条/气泡位置、四幕纸件改为「浮层」</td><td><code>html[data-flow-live]</code> 标记下生效；classic 的 <code>--pd-canvas-h</code> 不受影响</td><td>framediff（classic 30/30 0px）+ 新探针多视口截图</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 9-2 · 新增三件与它们的最小接口（接口名是方案示意，落码时可改）</p>
 
-interface MinuteFrame {
-  atMin: number; clock: string;          // "06:40"
-  served: number; revenue: number;
-  guests: { id: number; seat: number | null;
-            phase: "enter" | "sit" | "wait" | "eat" | "pay" | "leave";
-            dish?: string; waitMin?: number }[];
+  <h3>9.3 关键连线（为什么这样接不会漂）</h3>
+  <pre><code>// 现在的 runDay（同步一次算完）
+runDay(state, cardId, opts) {
+  const work = clone(state);
+  plan.effects(work); applyActions();
+  if (prep) openShop(work);
+  for (fire…) fireOnce(work…);        // ← 预支，导致前两把火开不出（§2.2）
+  while (!work.dayReport) { tickMinute(work) | resolveEvent(work, 0); samples.push(...) }
+  return finalizeDay(work, samples, …); // 288–323：facts → ack → settleMonth → memory → beats
 }
-interface DayTape { v: 1; day: number; frames: MinuteFrame[]; marks: Beat[] }
-defaultFor(kind: Intervention["kind"]): Intervention   // 过期自动填</code></pre>
 
-  <h3>6.4 舞台怎么画：先做半天 spike 再定</h3>
-  <p>两条路都能只读 tape：① 让旧主线的 Phaser 店景以「观看态」挂进日常线（输入全关，只按帧摆人）；② 在 daily 壳里用同一批像素素材搭一个轻量 DOM / canvas 舞台。MB86′ 第一天两条各做半天对比，选便宜且不碰 classic 的那条；方案不押注。</p>
+// v2 的 live（由 WorldScene 的同一口钟每分钟调）
+beginLive(state, cardId) {
+  s = { work: clone(state), cardId, minute: 0, samples: [], arm, used: 0 }
+  plan.effects(s.work); if (prep) openShop(s.work)      // 与 runDay 前半完全相同，只是不预支 fireOnce
+  return s
+}
+stepMinute(s) {
+  if (pending) return { pending: true }                 // 钟停，纸条接管；选完 resolveEvent(work,i) 再继续
+  if (!tickMinute(s.work)) return { ended: true, … }
+  s.minute++; s.samples.push(sampleOf(s.work))          // 和 runDay 的 sample 同构
+  if (s.work.dayReport) return { ended: true, report: finalizeDay(s.work, s.samples, …) } // 同一个共用尾巴
+  return { beats: newBeats(s), actions: availActions(s) }
+}
+tap(s, action) {   // 只允许 availActions 里 check().ok 的动作，且 used &lt; arm 上限
+  label = switch(action){ "frenzy": frenzyManualStart(s.work), "serve": shiftStart(s.work,"serve"), "pull": shiftStart(s.work,"pull") }
+  s.used++; logExperiment(…, "live_tap", {day, action, label}); return { ok: true, label }
+}
 
-  <h3>6.5 点了「加料」之后，已经播过的部分怎么办</h3>
-  <p>不倒带。营业是「已算好的一天」的回放：插入点在当前分钟 <code>t</code>，把它记进列表，整日重算得到新 tape，然后<strong>从 t 继续播</strong>。若重算让前 t 分钟的帧与旧 tape 不同，视为 bug（A3 单测会抓）。玩家看到的是：从这一刻起金额和后续结局变了；晚报读到新的总数。</p>
+// 零干预等价：tap 一次都不调 ⇒ s.work 与 s.samples 应与 runDay(state, cardId, {fireUsed:0}) 逐项深等
+// （runDay 的 fireUsed 循环在 fireUsed=0 时恰好不执行；两条路径只剩「同一函数被调用的次数与顺序」）</code></pre>
+  <p class="note">上面是方案级伪码，不是已落地的代码。要点：<code>runDay</code> 的 <code>fireUsed</code> 机制在 v2 默认路径里<b>不再用于营业</b>（保留给 <code>?daily=box</code> 与旧测试）；live 的动作由玩家在正确的分钟触发，这正是 §2.2 要修的东西。</p>
 
-  <h3>6.6 不造数红线</h3>
-  <p>演出模块不许直接改任何金额 / 满意度 / 客流：所有展示值来自 tape 与 report，新抉择必须经过 sim 的规则函数。门禁加一条源码扫描——<code>ui/shopStage.ts</code> 与 <code>flow/tape.ts</code> 里出现对 state 的写入或 <code>Math.random</code> 即红。</p>
-</section>
-
-<section id="s07">
-  <div class="kicker">07 — 尺子</div>
-  <h2>这一轮先拿哪几把尺子量</h2>
-  <p>沿用上一轮「世界是主角、界面退后」的同一套尺；新增的数只量「营业这一格变成了什么样」。</p>
-  <div class="tw">
-    <table>
-      <thead><tr><th>指标</th><th>现在（实测）</th><th class="hot">2.0 目标</th><th>怎么量</th></tr></thead>
-      <tbody>
-        <tr><td><b>营业时店景可见</b></td><td class="hot">0%（360×800 被纸盒盖满）</td><td>≥60% 屏高、满宽（≈ 354+ / 800 px）</td><td>元素盒 + 截图目检</td></tr>
-        <tr><td><b>营业时同屏常驻可点</b></td><td>1 个（添火）；气泡 0</td><td>2–3 个常驻 + 同刻 ≤1 个气泡；全部 ≥44×44 px</td><td>探针 DOM</td></tr>
-        <tr><td><b>一天营业演出时长（×1）</b></td><td>9 秒</td><td>35–45 秒；×2 / ×4 / 收市可跳</td><td>计时</td></tr>
-        <tr><td><b>一天可伸手</b></td><td>1 种（添火）</td><td>2–5 次；两类以上</td><td>tape / 日志</td></tr>
-        <tr><td><b>一屏可见文字节点</b></td><td>纸盒里约 8 个</td><td>≤34（沿用上轮上限）</td><td>DOM</td></tr>
-        <tr><td><b>营业中的六页签 / 滑杆</b></td><td>0</td><td>仍然 0</td><td>DOM</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">「35–45 秒」怎么来的：sim 里一位客人 6 分钟上餐（<code>SERVE_MINUTES=6</code>），一天 120 分钟（<code>DAY_MINUTES=120</code>）。要看清「进店—上菜—嗦粉—结账」至少完整看 3 位客人；按 1 秒 ≈ 3 分钟演，一天约 40 秒。数字可调，MB86′ 真机试玩再拧。</p>
-</section>
-
-<section id="s08">
-  <div class="kicker">08 — 走一遍</div>
-  <h2>一张牌的一天，在店里长这样</h2>
-  <p>示意：分钟来自 sim 的 120 分钟时钟；文案与金额以真实 tape 为准。</p>
-  <ol class="tl">
-    <li><span class="t">06:00 · 开门</span>第 1 位客人进店，气泡「来一碗老友粉！」落在门口，自己走到左数第一桌。</li>
-    <li><span class="t">06:04</span>阿莫出餐，灶台冒一团热气，浮字「老友粉下锅了」。</li>
-    <li><span class="t">06:06</span>上餐。客人嗦粉 6 分钟，桌上的碗一点点空；浮字「+¥11」。</li>
-    <li class="hot"><span class="t">06:40 · 伸手 ①</span>右侧桌的客人举手：「今天想多加点酸笋」。气泡下挂着两个小按钮「加 · +¥1」「照旧」。你点了「加」——同一分钟金额再浮一个 +¥1，气泡换成「多一份酸笋，够味！」。从这一分钟起重算，之后的满意与结局随之改变。</li>
-    <li><span class="t">07:10 · 伸手 ②</span>门口排到第 2 位，队尾气泡「等太久了…」。你点「招呼一声」，气泡换成「马上就好哈」，客人回头站好。</li>
-    <li><span class="t">09:20 · 伸手 ③</span>灶台边冒气泡「火不够旺」。你点「添一把火」（今天剩 2 次里的第 1 次），按 <code>fireOnce</code> 规则多一份火力，后面的等候少了一截。</li>
-    <li><span class="t">14:00 · 打烊</span>最后一位客人结账离店，灯一暗 → 晚报：「今天卖出 X 碗 · 营收 ¥Y · 评分 Z」，多一行「今天你伸的手：2 次 · 阿莫代答 1 次」。</li>
-  </ol>
-  <p class="note">若全程不点：每个气泡 8 秒后自己变灰消失，走「照旧 / 阿莫代答」，这一天的结果等于现在这版 <code>runDay</code> 的结果。</p>
-</section>
-
-<section id="s09">
-  <div class="kicker">09 — 决策地图</div>
-  <h2>三条路，我推荐 A</h2>
-  <div class="tw">
-    <table>
-      <thead><tr><th>维度</th><th class="hot">A 回放式店面（推荐）</th><th>B 全日实时化</th><th>C 只换皮</th></tr></thead>
-      <tbody>
-        <tr><td><b>怎么做</b></td><td class="hot"><code>runDay</code> 照旧整算，新增只读 tape + 店景回放；三类气泡写回 <code>interventions</code> 重算</td><td>废掉一次整算，sim 逐分钟真跑；营业中可暂停、拖时钟、边跑边下指令</td><td>纸盒上叠一张店景图或浮动数字</td></tr>
-        <tr><td><b>玩家得到</b></td><td class="hot">看得到店里的一天，随时能伸手</td><td>最像「活着」，想停就停</td><td>好看一点，仍不能玩</td></tr>
-        <tr><td><b>改动面</b></td><td class="hot">新增 3 个文件 + <code>shell.ts</code> running 分支；sim 不动</td><td>sim 主循环、存档、长跑与四种子基线全部重立</td><td>最小</td></tr>
-        <tr><td><b>风险</b></td><td class="hot">中：演出与数字可能不同步 → 用 tape 单测、幂等测试、无操作等价锁死</td><td>高：数值回归、存档兼容、探针大改</td><td>低（但没治好病）</td></tr>
-        <tr><td><b>什么时候选</b></td><td class="hot">现在</td><td>若首周发现玩家频繁暂停、想连等客都能管，再上</td><td>否</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout">推荐 A 的理由：病根是「一天没发生在店里」，不是「算得不够实时」。只读录像带把 sim 已经算完的确定性一天从盒子里放回店面——代价最小、可逆、不碰账本、这周就能开工。</div>
-</section>
-
-<section id="s10">
-  <div class="kicker">10 — 路线</div>
-  <h2>四批落地：每一批都能单独给玩家看</h2>
-  <div class="tw">
-    <table>
-      <thead><tr><th>批 · 谁</th><th>做什么</th><th>玩家看到什么</th><th>验收（探针）</th><th>明确不做</th></tr></thead>
-      <tbody>
-        <tr><td><b>MB86′</b> 录像带回放<br><span class="note">W1 · fork51</span></td><td><code>tape.ts</code> + <code>shopStage</code> + running 段换舞台 + 顶条 + ×2 / ×4 / 收市 + <code>?daily=box</code> 回退</td><td>选牌后不再纸盒：回到店景看完一天（35–45 s）</td><td>新 <code>mb86_probe</code> + framediff 新态 + 旧批回归 + 四种子不变</td><td>不加新选项、不动 sim</td></tr>
-        <tr><td><b>MB87′</b> 随时伸手<br><span class="note">W2 · fork52</span></td><td><code>interventions</code>（添火 / 加料 / 招呼）+ 气泡按钮 + 过期照旧 + 幂等重算 + 晚报「今日伸手」</td><td>客人气泡能点，点完当场变；不点照旧</td><td><code>mb87_probe</code> + 幂等 / 无操作等价单测 + 消融（关掉气泡→红）</td><td>不做暂停 / 拖时钟，不扩到 4 种以上</td></tr>
-        <tr><td><b>MB88′</b> 演员与话术<br><span class="note">W3 · fork53</span></td><td>逐客轨迹（进店 / 落座 / 等 / 嗦粉 / 结账）+ 本地台词库 + 浮字 / 热潮演出 + 性能</td><td>店里每个人都有脸有声，像开罗那样自己演</td><td><code>mb88_probe</code> + fps ≥55 + 5 分钟长跑 + 眼门</td><td>不重画美术，不引外部库</td></tr>
-        <tr><td><b>MB89′</b> 合流与上线<br><span class="note">主窗 + W1</span></td><td>旧探针归位、framediff 重存、五门、四种子、部署</td><td>线上可玩</td><td>五门 + 全回归 + site_gate 29/29 + 线上 16 文件 SAME</td><td>—</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">每批收口照旧走聚鲸五门与 <code>runs/…/test_gate</code>。MB86′ 一落地就能回答老板的问题；MB87′ 之后才叫「随时可互动」。窗位与批号为主窗建议，拍板后按实际调度为准。</p>
-</section>
-
-<section id="s11">
-  <div class="kicker">11 — 验收</div>
-  <h2>先把尺子立好（T1 预登记口径）</h2>
-  <div class="tw">
-    <table>
-      <thead><tr><th>#</th><th>判据（怎么算过）</th><th>怎么量</th><th>哪批</th></tr></thead>
-      <tbody>
-        <tr><td><b>A1</b></td><td>营业时店景可见：舞台盒 ≥ 视口 0.60 高、≥ 0.95 宽；截图目检确认是店不是纸</td><td>探针 + 截图目检</td><td>MB86′</td></tr>
-        <tr><td><b>A2</b></td><td>不伸手结果不变：同种子同牌 0 干预 → report 与现 <code>runDay</code> 逐字段相等；四种子 69889 / 81324 / 85613 / 83044 逐位不变</td><td>单测 + 替身</td><td>MB86′–89′</td></tr>
-        <tr><td><b>A3</b></td><td>幂等：同 (state, planId, interventions) 跑两次，tape 与 report 全等；重算后 t 之前的帧与旧 tape 相等</td><td>单测</td><td>MB87′</td></tr>
-        <tr><td><b>A4</b></td><td>触控：气泡按钮与常驻控件命中盒 ≥44×44 px；同刻可点气泡 ≤1</td><td>探针</td><td>MB86′–87′</td></tr>
-        <tr><td><b>A5</b></td><td>过期照旧：不点任何气泡 → 走 <code>defaultFor</code>；约 8 秒消失；晚报与零干预一致</td><td>探针 + 单测</td><td>MB87′</td></tr>
-        <tr><td><b>A6</b></td><td>真改账：点「加料」后 report 与直接 <code>runDay(带同一 interventions)</code> 全等；改动来自 sim 而非页面加数</td><td>单测</td><td>MB87′</td></tr>
-        <tr><td><b>A7</b></td><td>旧主线不动：<code>?mode=classic</code>、旧手机探针（mobile 117/117 等）全部原样</td><td>旧批回归</td><td>MB86′–89′</td></tr>
-        <tr><td><b>A8</b></td><td>四视口干净：360×800 / 375×667 / 390×844 / 430×932 无横溢、无裁字、无重叠；1440×900 不回归</td><td>探针 + framediff</td><td>MB86′</td></tr>
-        <tr><td><b>A9</b></td><td>性能与稳定：回放 fps ≥55；5 分钟长跑堆不涨；pageerror 0</td><td>长跑门</td><td>MB86′ / 88′</td></tr>
-        <tr><td><b>A10</b></td><td>无障碍：气泡可聚焦；结果变化用 aria-live 报一次；prefers-reduced-motion 下关动效</td><td>探针</td><td>MB87′</td></tr>
-        <tr><td><b>A11</b></td><td>可离开：「收市」或 ×4 直达晚报，数字与看完相同</td><td>探针</td><td>MB86′</td></tr>
-        <tr><td><b>A12</b></td><td>演出不造数：<code>shopStage</code> / <code>tape</code> 无对 sim state 的写、无 <code>Math.random</code></td><td>源码门</td><td>MB86′</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">这里只是 T1 口径预登记。正式 T1（<code>runs/mb86/01-计划.md</code> 等）在老板拍板后由领活窗写；S0 / S1 用例双通道、证据 ≥E2。</p>
-</section>
-
-<section id="s12">
-  <div class="kicker">12 — 边界</div>
-  <h2>还没定的、和明确不做的</h2>
+  <h3>9.4 落盘、恢复与兜底</h3>
   <ul>
-    <li><strong>本页是方案，不是已上线的版本。</strong>现在的可玩地址仍是现状：选牌后仍进纸盒版营业。</li>
-    <li><strong>时长 35–45 秒、每天 2–5 次可点气泡</strong>是按 4 桌 / 6 分钟上餐 / 120 分钟一天手算的估计；MB86′ 真机试玩后再拧，<code>?runspeed=</code> 仍只影响演出、不影响数字。</li>
-    <li><strong>「加浇头」「招呼」要落进 sim 现有规则。</strong>实现前先查有没有对应结算口；没有就在 MB87′ 加一条最小纯函数；若牵动数值就拆成独立数值批，不混进 UI 批。</li>
-    <li><strong>全日实时化（B）的吸引力</strong>只有试玩能回答，这一轮不做。</li>
-    <li><strong>横屏与真机未验：</strong>上一轮已有「手机横屏未重做」（P1365）等未验项，本方案同样没有真机走查。</li>
-    <li><strong>明确不做：</strong>不改 <code>game/src/sim/**</code> 核心；不做暂停 / 拖时间轴；不重画美术；不把六页签或滑杆搬进营业；不删已上线的晨报 / 选牌 / 晚报 / 三张牌。</li>
+    <li><b>存档</b>：新增 <code>laoyou.daily.live.v1</code>：<code>{day, cardId, minute, used, arm, samples, state}</code>；每 sim 分钟写一次（约 0.33 秒一次太重 → 每 5 sim 分钟 + 暂停/切后台/点气泡/收市时写）；写失败不影响进行（内存态继续）。</li>
+    <li><b>刷新</b>：读回快照，直接从保存的那一分钟继续走（不重播、不重算以前）；走完当天 → 与现在一样进晚报、存档。</li>
+    <li><b>兜底</b>：live 内任何一步抛错或 <code>tickMinute</code> 连续 3 次没向前走 → 捕获 → 用当日晨报态的 <code>runDay</code> 重算整天 → 直接进晚报并记一行遥测。用户永远看得到晚报。</li>
+    <li><b>切后台</b>：<code>visibilitychange</code> 时把钟停掉（已有的 hidden 处理能拿到；在 <code>getSpeed</code> 返回 0），回来接着走，不会回来一看已经打烊。</li>
+    <li><b>回退开关</b>：<code>?daily=box</code> → 整套旧纸盒（<code>runDay</code> + <code>fireUsed</code> 原样）；<code>?mode=classic</code> 不受任何影响。</li>
   </ul>
+
+  <h3>9.5 性能与包体</h3>
+  <div class="grid3">
+    <div class="card"><span class="kn">包体</span><p>Phaser 那 318 KB gzip 的渲染包在 classic 里本来就是「首屏后空闲再 import」；daily 沿用同一条路：晨报先出字，店随后（≤300 ms）亮起。新增日循环代码（live + view）预计 ≤ 15 KB gzip。</p></div>
+    <div class="card"><span class="kn">帧率</span><p>营业幕只有一个 Phaser 场景 + 十几个精灵（classic 长跑已有 54–60 fps 基线）。顶条只改 3 个文本节点，不再每 9 秒整屏重写 innerHTML。</p></div>
+    <div class="card"><span class="kn">内存</span><p>一个 <code>Phaser.Game</code> 从「setup 后」活到「关页」；不反复 create/destroy；每日切换只是同一 scene 重画。</p></div>
+  </div>
 </section>
 
-<section id="s13">
-  <div class="kicker">13 — 来源与证据</div>
-  <h2>每一句话的出处</h2>
-  <ol class="note">
-    <li>老板 2026-12-23 试玩反馈（本任务原话）：「选择了卡片后进行经营模拟是在一个模拟框里推进，这是错误的，是要在店面里推进一天的模拟，要把游戏画面展示出来……人工随时可进行互动进行选择」。</li>
-    <li><code>game/src/flow/shell.ts</code>：<code>RUN_MS = 9000</code>（26）；<code>runningHtml()</code>（487–509）；<code>startRunClock()</code>（654–674）；<code>pickCard()</code>（676–698）；<code>addFire()</code>（700 起）。</li>
-    <li><code>game/src/flow/runDay.ts</code>（212–323）：整天同步算完再返回 <code>{state, beats, report}</code>。</li>
-    <li><code>game/src/flow/beats.ts</code>（1–70）：<code>BeatClock</code> 只做 9 秒展示轴；<code>BEAT_MINUTES=120</code>。</li>
-    <li><code>game/src/sim/customer.ts</code>（88–92、848）：<code>SEATS=4</code>、<code>QUEUE_MAX=8</code>、<code>SERVE_MINUTES=6</code>、<code>DAY_MINUTES=120</code>；<code>game/src/sim/state.ts</code>（125–173）：<code>CustomerFlow</code>（<code>customers[]</code> 带 <code>waiting | eating</code>）。</li>
-    <li>现状截图（360×800，build 686c08e118）：<code>game/data/evidence/mb81-2026-12-21/360x800-{morning,cards,running,evening}.png</code>；<code>mb84-2026-12-21/360x800-running.png</code>；<code>mb85-2026-12-21/360x800-classic.png</code>。本页所用副本在 <code>img/</code>。</li>
-    <li><a href="https://store.steampowered.com/app/1918540/">The Ramen Sensei — Steam 商店页</a>（app 1918540）官方截图：繁忙店与干净 HUD；研究底稿 <code>docs/设计/视角设计优化-2026-12-20/02-成稿.html</code>。</li>
-    <li>上一轮「少即是多」的尺子（世界占屏、常显 12–16、44 px 触控）：<code>docs/设计/视角设计优化-2026-12-20/</code>；日常线机制：<code>docs/批MB81-每日轻量化日循环-2026-12-21.md</code>。</li>
+<!-- ================= 10 ================= -->
+<section id="s10">
+  <p class="sec-no">10 · 验收</p>
+  <h2>尺子：A1–A15，每条都能机检</h2>
+  <p>这批是「方案 → 拍板 → 才实施」。下表是拍板后四批共同要对齐的总验收（编号接 v1 的 A1–A12 之后，全部重写）。每条都写清怎么量。</p>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>判据</th><th>怎么量（机检）</th></tr></thead>
+    <tbody>
+      <tr><td><b>A1</b></td><td>四幕都在店里：daily 除 setup 外，晨报/选牌/营业/晚报均可见同一 <code>WorldScene</code></td><td>探针：四幕各截一张，检查 <code>#game canvas</code> 在视口内且未被纸件完全遮住（可见店景面积 ≥ 视口 12%）；营业幕店景高 ≥420px@360×800</td></tr>
+      <tr><td><b>A2</b></td><td>点牌＝真的开档</td><td>点牌后 ≤300 ms 内 <code>state.phase==="open"</code> 且钟在走；默认路径无 <code>.daily-progress</code> 纸盒（仅 <code>?daily=box</code> 有）</td></tr>
+      <tr><td><b>A3</b></td><td><b>零干预等价</b>：整天不点任何气泡，结果与 <code>runDay(同晨报state, 同牌, fireUsed:0)</code> 逐位相同</td><td>vitest 固定种子 4 组：<code>served/revenue/lost/score/cashDelta</code> 全等；探针跑 3 天同臂 A，对比 JS 端 <code>runDay</code> 现场重算</td></tr>
+      <tr><td><b>A4</b></td><td>只调 sim 现成动作，不改经济</td><td><code>git diff --stat main -- game/src/sim</code> 为空（或只允许只读导出补丁，逐行审批）；四种子 <b>69889 / 81324 / 85613 / 83044</b> 逐位不变</td></tr>
+      <tr><td><b>A5</b></td><td>气泡只冒真话、只冒一个</td><td>单测：每个可点气泡当刻 <code>check().ok===true</code>；同时可点 ≤1；点击后当分钟 <code>shiftUsedToday/frenzy.manualDay</code> 已置</td></tr>
+      <tr><td><b>A6</b></td><td>三臂是真剂量</td><td>探针分别以 <code>?arm=A|B|C</code> 玩一天：可点次数上限 0/2/3；B/C 能真的点到「开热卖」「亲自端碗」；事件写 <code>laoyou.ai.experiment</code></td></tr>
+      <tr><td><b>A7</b></td><td>pending 事件：钟停、可选、默认不丢</td><td>探针构造 pending：出现纸条、时钟停；点第 2 项 → <code>resolveEvent(i=1)</code>；放置 6 秒 → i=0，结果与 runDay 一致</td></tr>
+      <tr><td><b>A8</b></td><td>刷新 / 收市 / 异常都能走到晚报</td><td>营业中 reload → 从同一分钟继续；点「收市」→晚报数字与不点收市自然走完相同；注入异常 → 回落 <code>runDay</code> 仍有晚报；无重复计碗（served 单调）</td></tr>
+      <tr><td><b>A9</b></td><td>营业幕界面预算：常驻可点控件 ≤3；无页签/滑杆/数据</td><td>探针数可见 <code>button</code>：≤3；无 <code>[data-tab]</code>、<code>input[type=range]</code>、<code>[data-hud-data]</code>；按钮命中区 ≥44×44</td></tr>
+      <tr><td><b>A10</b></td><td>多视口好读好看：360×800 / 375×667 / 390×844 / 430×932 / 1440×900</td><td>探针：无横溢（docSW==iw）、气泡不压顶条/底条（rect 不交）、客人/桌/阿莫都在取景内（按世界坐标抽 5 个锚点）；截图目检</td></tr>
+      <tr><td><b>A11</b></td><td>首屏不被 Phaser 拖慢</td><td>探针拦截 phaser chunk 延迟 1 s：晨报仍立即可读可点；日报首屏 JS 增量 ≤15 KB gzip（不含 Phaser）；新包体清单进交付</td></tr>
+      <tr><td><b>A12</b></td><td>长跑性能</td><td><code>playthrough_gate</code> 走新路线 5 分钟：fps min ≥50、avg ≥58；无 &gt;250 ms 长任务；console error 白名单外 0；连跑 10 天无报错</td></tr>
+      <tr><td><b>A13</b></td><td>文案与 AI 边界</td><td><code>copy_gate</code> 过（无别的作品名）；气泡/纸条/账本不出现「机制名」；断网/无 AI → 本地模板完整；AI 只改措辞、不出现阿拉伯数字（沿 <code>isCleanLine</code>）</td></tr>
+      <tr><td><b>A14</b></td><td>不伤旧路</td><td><code>?daily=box</code> 与现网纸盒逐屏一致；<code>?mode=classic</code> framediff 30/30 0 px；旧探针只允许既有旧债 P1393 / P1394 / P1343 / P1365</td></tr>
+      <tr><td><b>A15</b></td><td>每批可复现</td><td>新探针 <code>mb86..mb89_probe</code> 全 true + 消融红样；<code>runs/mb86..89</code> 过 <code>test_gate</code>；批文档写清读数与缺口</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 10-1 · 总验收 A1–A15</p>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="s11">
+  <p class="sec-no">11 · 四批</p>
+  <h2>怎么分步做：MB86′ → MB89′</h2>
+  <p>按「每一步都能单独上线、都能回退」来切。每批照老规矩：代码 + 单测、探针与消融、批文档、ACCEPTANCE、账本、commit/push/build/deploy、runs 过 test_gate。</p>
+  <div class="tw"><table>
+    <thead><tr><th>批</th><th>做什么（一句话）</th><th>关键交付</th><th>验收</th><th>回退</th></tr></thead>
+    <tbody>
+      <tr><td><b>MB86′</b><br><span class="note">开灯 · 同一家店</span></td><td>daily 默认也启动 <code>WorldScene</code>；四幕改成浮在店景上的纸件；点牌后由 <b>live 控制器</b>按约 40 秒真实走完 120 分钟（客人自己进门/就座/吃、阿莫掌勺）；顶条 + 底部「收市 / 速度」；<b>先没有可点气泡</b>（臂全部只读）</td><td><code>flow/live.ts</code>（状态机 + 与 <code>runDay</code> 共用 <code>finalizeDay</code>）、<code>flow/liveView.ts</code>（顶条/底条/气泡挂点）、<code>cockpit.css</code>；<code>main.ts</code> 开机与钟接线；<code>mb86.test.ts</code>；<code>mb86_probe</code>（A1/A2/A3/A9/A10/A14）</td><td>A1 A2 A3 A8(刷新) A9 A10 A11 A14</td><td>默认不变；<code>?daily=box</code> 旧盒</td></tr>
+      <tr><td><b>MB87′</b><br><span class="note">给手 · 三枚气泡</span></td><td>把三枚来自 sim 的气泡接上：开热卖 / 亲自端碗 / 招呼熟客；「手边」小钮；三臂上限生效；事件纸条；收市；刷新恢复；异常兜底</td><td><code>flow/live.ts</code> 的 <code>tap/availActions/chooseEvent</code>；<code>liveView</code> 气泡 DOM 与可点区；<code>mb87.test.ts</code>；<code>mb87_probe</code>（A4–A8、消融：把 <code>check</code> 短路 → 红）</td><td>A4 A5 A6 A7 A8 A12(部分)</td><td>臂 A（气泡只读）即上一批</td></tr>
+      <tr><td><b>MB88′</b><br><span class="note">给话 · 客人活起来</span></td><td>顾客头顶话、夸赞、队伍焦躁、钱飘字；阿莫在关键分钟说一句话（沿用 <code>narrative</code> / <code>lines</code> 的既有台词池与字号令牌）；晚报「今日之最」；方言开关在营业幕生效</td><td><code>flow/liveBeats.ts</code>（从分钟结果映射可说的事件 → 本地模板/AI 文本）、<code>flow/liveView</code> 气泡样式；<code>mb88.test.ts</code>；<code>mb88_probe</code>（A12、A13、消融：断 AI 仍完整）</td><td>A12 A13（以及 A10 复检）</td><td>同 MB87′ 的气泡文案回退本地模板</td></tr>
+      <tr><td><b>MB89′</b><br><span class="note">收口 · 多视口与上线</span></td><td>四档手机 + 桌面收口；短屏 375×667 不裁；真机试玩（老板侧）；四种子与全量回归；<code>?daily=box</code> / classic 全验；上线部署与线上逐文件核对</td><td>打磨提交；<code>mb89_probe</code>（全 A + 消融）；<code>runs/mb86..89</code>；文档、ACCEPTANCE、ledger；部署与回填</td><td>A1–A15 全过（真机项写剩余）</td><td>线上保留 <code>?daily=box</code> 与 <code>?mode=classic</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="tcap">↑ 表 11-1 · 四批切分。MB86′ 是地基（店亮起来），MB87′ 是手（互动），MB88′ 是脸（情绪与话），MB89′ 是收口。</p>
+  <div class="callout olive"><small>为什么先做 MB86′ 再做手</small>先把「店真的在过一天」做实并证明零干预等价（A3），再加手；否则手一多，就分不清是店在演还是按钮在演。反过来，只做 MB86′ 也能单独上线给老板看——那就是选项 B。</div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section id="s12">
+  <p class="sec-no">12 · 边界</p>
+  <h2>不做什么、怕什么、请老板拍哪一板</h2>
+
+  <h3>12.1 不做什么</h3>
+  <div class="tw"><table>
+    <thead><tr><th>不做</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td>不新建第二块店景、不重画像素美术</td><td>老板：不用新建场景；classic 的 <code>WorldScene</code> 就是店</td></tr>
+      <tr><td>不做全手动餐厅（引座/拖拽/走位/点单/收桌）</td><td>与《AI 轻量化》的「每天≤5 下、休闲放松、爽文节奏」冲突；那是 classic 的乐趣，不是 daily 的</td></tr>
+      <tr><td>不改任何 sim 数值、不动四种子基线</td><td>四种子 69889 / 81324 / 85613 / 83044 是纪律；只改呈现与时机</td></tr>
+      <tr><td>不在营业幕露出配方滑杆、员工页、账本页签</td><td>营业幕只留三样东西（§7.6）；深层操作留给 classic 或晚报后的明天</td></tr>
+      <tr><td>不让 AI 产任何数字、不让 AI 决定客人行为</td><td>铁律；顾客与阿莫的话只换措辞，动作/数值由 sim 与牌决定</td></tr>
+      <tr><td>不做排行榜 / 联机 / 抽卡 / 每日任务</td><td>延续已定边界</td></tr>
+      <tr><td>不做「把 classic 当回放录下来」</td><td>录像会过期、不能点；v2 要的是真 state 在走</td></tr>
+      <tr><td>营业中不提供切回 classic</td><td>半日 state 迁移风险高；要亲手看就从晨报/设置整天切</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>12.2 风险与对法</h3>
+  <div class="tw"><table>
+    <thead><tr><th>风险</th><th>有多怕</th><th>对法</th></tr></thead>
+    <tbody>
+      <tr><td>live 与 runDay 漂移（两套算法数字不同）</td><td>高</td><td>只留一份日结尾巴 <code>finalizeDay</code>；A3 逐位等价；<code>runDay</code> 保留为对照组；每日随机只在 sim 内、不在 UI 层</td></tr>
+      <tr><td>玩家看不到气泡 / 点不到（手机小、转瞬即逝）</td><td>中</td><td>气泡 ≥44px 命中区 + 「手边」小钮常驻（直到条件消失）；气泡停留 8 秒；高频无惩罚</td></tr>
+      <tr><td>40 秒太长/太短</td><td>中</td><td>三档速度（25/40/60 秒）与收市；真实时长留真机试玩数据再定标准档</td></tr>
+      <tr><td>竖屏店景不够大（4:3 世界的物理上限）</td><td>中</td><td>整间店取景约 420 px（52% 屏高）；≥60% 的跟拍镜头列为可选进阶，不达标不阻塞</td></tr>
+      <tr><td>Phaser 首屏变慢 / 掉帧</td><td>中</td><td>沿用空闲加载；晨报先出字；A11 拦截测首屏；A12 长跑</td></tr>
+      <tr><td>旧探针 / 帧差被打红</td><td>低–中</td><td>classic 路径零改动；<code>?daily=box</code> 完整保留；旧债 P1393/P1394/P1343/P1365 只登记不趁机修</td></tr>
+      <tr><td>测试/工程量大</td><td>中</td><td>拆四批、每批独立可上线可回退；live 状态机纯函数好测</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>12.3 还不知道、怎么知道</h3>
+  <ul>
+    <li><b>未知一：40 秒是不是舒服的「看完一天」？</b>先由 A11/A12 计时与帧率兜底，再用老板侧真机试玩（3–5 人 × 2 天，记：是否看完、是否点收市、是否嫌慢/太快）定标准档；默认先 40 秒。</li>
+    <li><b>未知二：竖屏能否做「取景导播」把店景放大到 ≥60%？</b>可选进阶（camera 跟拍门口队伍→餐桌→灶台）；不进四批验收，MB89′ 后再评估。</li>
+    <li><b>未知三：气泡出现频率与三臂差</b>：需上线后真数据；本版只保证「真话、一个、≤3 次」，频率交给三臂实验回答。</li>
+  </ul>
+
+  <h3>12.4 请老板拍板</h3>
+  <div class="decision">
+    <div class="card rec"><span class="badge">A · 推荐</span><h4>照 v2 四批全做（MB86′–MB89′）</h4><p>店真的开张、三枚 sim 气泡、客人说话、收口上线。拿到的是「每天 40 秒逛自己的店，手边随时能搭把手」。</p><p style="margin-top:6px"><b>代价：</b>四批工程；<b>风险：</b>live 状态机（已用 A3 等价钉死）。</p></div>
+    <div class="card"><span class="badge">B</span><h4>只做 MB86′：先把店点亮</h4><p>先上线「四幕在店里 + 真开档」，不加可点气泡；老板先看一天，再决定要不要伸手。</p><p style="margin-top:6px"><b>代价：</b>一次改观但不完整；<b>好处：</b>最快看到真东西、二臂数据之后再定。</p></div>
+    <div class="card"><span class="badge">C</span><h4>先做每天 1 人的真机小样</h4><p>两天内做一个只够玩一天、不过门禁的小样给老板点一点，再决定是否排四批。</p><p style="margin-top:6px"><b>代价：</b>要返工一部分；<b>好处：</b>手感先于工程。</p></div>
+  </div>
+  <div class="callout"><small>我的建议</small>选 <b>A</b>。老板的「店在过一天」和「随时可互动」是同一件事的两半：店是身子，气泡是手。只做身子（B）看到的是哑店，只做手（C）看到的是纸盒上多几个按钮。四批里每一批都能单独上线——如果只想先看一步，选 A 并让 MB86′ 先交。</div>
+</section>
+
+<section id="sources">
+  <p class="sec-no">来源与边界</p>
+  <h2>来源</h2>
+  <ol class="srcs">
+    <li>① The Ramen Sensei（开罗拉面店）· Steam 商店页（官方简介：面条/汤/浇头搭配、招揽顾客、参赛）· <a href="https://store.steampowered.com/app/1918540/The_Ramen_Sensei/">store.steampowered.com/app/1918540</a></li>
+    <li>② A. D. · GamesRadar+（2022-09-08）《Have you tried ascending to noodle god in The Ramen Sensei?》（学生预算、上班族午市、店员健康面之不同口味）· <a href="https://www.gamesradar.com/have-you-tried-ascending-to-noodle-god-in-the-ramen-sensei/">gamesradar.com</a></li>
+    <li>③ 百度百科《开罗拉面店》（像素模拟经营、汤底配料、发传单、布局、NPC 关系、比赛）· <a href="https://baike.baidu.com/item/%E5%BC%80%E7%BD%97%E6%8B%89%E9%9D%A2%E5%BA%97/22417981">baike.baidu.com</a></li>
+    <li>④ Wikipedia《Diner Dash》（引座、记单、上菜、收银、收桌、顾客耐心）· <a href="https://en.wikipedia.org/wiki/Diner_Dash">en.wikipedia.org/wiki/Diner_Dash</a></li>
+    <li>⑤ Engadget（2010-01-28）《iPhone Game Review: Diner Dash》· <a href="https://www.engadget.com/2010-01-28-iphone-game-review-diner-dash.html">engadget.com</a></li>
+    <li>⑥ 小米游戏中心（2025-08-11）《动物餐厅》评测（点顾客头顶食物气泡下单、后厨自动烹饪；离线放置；臭鼬偷鱼干/小兔吃食材）· <a href="https://game.xiaomi.com/viewpoint/1585024444_1754975124853_100">game.xiaomi.com/viewpoint/1585024444_1754975124853_100</a></li>
+    <li>⑦ 豌豆荚《动物餐厅》简介（点气泡下单、自动端上桌、吃后留小鱼干、点击收集）· <a href="https://m.wandoujia.com/download/701710/">m.wandoujia.com/download/701710</a></li>
+    <li>⑧ 小米游戏中心（2025-03-23）《沙威玛传奇》游戏页（每份订单手动完成、多放/不要配料触发不满、小偷事件）· <a href="http://game.xiaomi.com/game/62401185">game.xiaomi.com/game/62401185</a></li>
+    <li>⑨ NGA 玩家讨论（2024-09-24）「不够休闲，需要一定操作量和专注度」「左手刮肉右手切土豆，很爽」· <a href="https://ngabbs.com/read.php?tid=41780953">ngabbs.com/read.php?tid=41780953</a></li>
+    <li>⑩ Good Pizza, Great Pizza Wiki · List of orders（顾客原话示例）· <a href="https://good-pizza-great-pizza.fandom.com/wiki/List_of_orders">good-pizza-great-pizza.fandom.com</a></li>
+    <li>⑪ 新华网（2026-01-21）《超自然行动组》AI 假人对局超 2500 万（AI 用于对手/角色）；腾讯新闻（2026-02-11）网易 2025 Q4 报道（逆水寒智能 NPC、燕云十六声万级 AI NPC）· <a href="https://www.news.cn/tech/20260121/56861503e9b34d0cb8f74fbbc29017ea/c.html">news.cn</a></li>
+    <li>⑫ 本仓源码（main@3860d435，build 686c08e118）：<code>game/src/flow/shell.ts</code>（RUN_MS=9000 第26行；runningHtml 487–509；pickCard 676–698；addFire 700–724）；<code>flow/shell.css</code>（.daily-shell 2–26）；<code>flow/runDay.ts</code>（212–323 同步整天；236–245 预支 fireOnce；333–353 fireOnce）；<code>sim/frenzy.ts</code>（frenzyManualCheck 241–263；shiftCheck 403–432；常量）；<code>sim/state.ts</code>（tickMinute 1544；openShop 1496；frenzy.gauge 1126）；<code>main.ts</code>（DAILY_SHELL 144；refresh 1478–1484；onMinute 1516–1535；bootWorld 2022–2030；daily 从不 boot 2034–2045）；<code>render/world.ts</code>（VIEW 512×384；clock.push→onMinute 202–203；syncActors 380–400；createGameConfig 674–696）；<code>game/src/ui/mobile.css</code>（1230–1244 竖屏 canvas 预算）</li>
+    <li>⑬ 现网证据截图：<code>game/data/evidence/mb81-2026-12-21/</code>（morning/cards/running/evening）、<code>mb84-2026-12-21/360x800-running.png</code>、<code>mb85-2026-12-21/360x800-classic.png</code>；开罗拉面店参考图 <code>docs/设计/视角设计优化-2026-12-20/img/ramen-ss4.jpg / ramen-ss6.jpg</code></li>
+    <li>⑭ 上一版（v1，已被本版取代）：<code>docs/设计/日循环2-2026-12-23/</code> 提交 <code>0cb3ba16</code>（保留三样：看准病、零干预等价、三臂上限）</li>
   </ol>
-</section>
-
-<section class="decide" id="decide">
-  <div class="kicker">拍板</div>
-  <h2>一句话：选 A，这周就能把盒子拆了</h2>
-  <p>同意方案 A（回放式店面）：回一句「A」。主窗即出 MB86′–MB89′ 四份任务书并开工。若认为「不实时就没有意义」，选 B——我会先给一份 B 的代价清单（sim 主循环、存档、长跑、四种子基线要重立哪些）再动手。C 不推荐。</p>
+  <p class="note" style="margin-top:14px">边界：本方案是设计交付，不含业务代码；所有「行号/常量」来自 main@3860d435 的源码阅读，未在本轮改动任何 <code>game/</code> 文件；示意图（图 0、图 6-1 及各手机框）为 CSS 线框，不是实机截图；实机画面仅图 2-1～2-4、图 4-1、图 4-2 六张。文中「40 秒」「约 52%」为方案目标值，需在 MB86′ 探针中实测校准。</p>
 </section>
 
 <footer>
-  <b>老友粉店 · 日循环 2.0 视角优化方案</b> · 2026-12-23 · 单文件 HTML，无外部依赖、无脚本 · 本页是方案稿，画面中的目标界面为线框示意。<br>
-  现状可玩：<a href="http://8.134.86.249/laoyoufen/">http://8.134.86.249/laoyoufen/</a>（线上不含本方案） · 判定源与交付记录见同目录 <code>design.json</code>、<code>03-交付.md</code>、<code>04-JHC.md</code>。
+  <div>老友粉店 · 日循环 2.0 修订方案 v2 · 2026-12-23 · design.json 为唯一判定源 · 聚鲸设计 v0.2.3</div>
+  <div>基于 main@3860d435 / build 686c08e118 · 视觉：暖纸 editorial · 风格条目 11（主）+ 09（副）</div>
 </footer>
 
 </main>
