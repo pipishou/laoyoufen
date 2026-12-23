@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "metric": "length(gzip.compress(main-js-bytes, compresslevel=9, mtime=0))",
+  "beforeGzip": 244107,
+  "tree": "17399daa",
+  "measureFile": "index-BNLn3wKT.js",
+  "source": "Pre-MB86 main build measured from fork51 game/dist/assets/index-BNLn3wKT.js during the MB86' probe run on 2026-12-23. dist is untracked and rebuilt with content-hashed filenames, so the measured byte count is pinned here; this is a reference baseline, not a live probe reading."
+}

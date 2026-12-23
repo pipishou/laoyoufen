@@ -29,10 +29,42 @@ DEFAULT_URL = "http://localhost:4250/"
 START = "17399daa"
 SLUG = "mb86-2026-12-23"
 EVID = GAME / "data" / "evidence" / SLUG
+BUNDLE_BASELINE = HERE / "mb86_bundle_baseline.json"
+# 主包只量压缩后大小；基线独立钉盘，避免依赖某次 build 留在 dist 的文件名。
+BUNDLE_BASELINE_FLOOR = -1024
+BUNDLE_BASELINE_CEILING = 15360
+# 只豁免不参与运行的并行窗口文档/计划/运行记录；主窗合并后的收口件才是例外。
+# 产品代码、测试、样式、素材仍必须逐项匹配本批白名单。
+SHARED_DOC_PREFIXES = (
+    r"^\.junshi/handoff/",
+    r"^runs/",
+)
+CLOSURE_FILES = (
+    r"^\.junshi/ledger\.md$",
+    r"^docs/ACCEPTANCE\.md$",
+)
 PAGE_ERRORS = []
 CONSOLE_ERRORS = []
 CONSOLE_ALLOWED = []
 MUTATE = ""
+
+
+def allowed_tree_change(path: str, batch_patterns: tuple[str, ...]) -> bool:
+    """允许本批白名单、并行窗口只写记录，以及主窗的合入收口件。"""
+    return any(re.search(p, path) for p in (*batch_patterns, *SHARED_DOC_PREFIXES, *CLOSURE_FILES))
+
+
+def bundle_delta_ok(bundle: dict) -> bool:
+    delta = bundle.get("delta")
+    return isinstance(delta, int) and not isinstance(delta, bool) and BUNDLE_BASELINE_FLOOR <= delta <= BUNDLE_BASELINE_CEILING
+
+
+def load_bundle_baseline(path: Path = BUNDLE_BASELINE) -> dict:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    before = raw.get("beforeGzip")
+    if not isinstance(before, int) or isinstance(before, bool) or before <= 0:
+        raise ValueError("beforeGzip must be a positive integer")
+    return raw
 
 
 def qurl(base: str, **updates: str) -> str:
@@ -567,20 +599,29 @@ def main() -> int:
             f"first text={fp.get('morningMs')}ms held={fp.get('heldMs')}ms blocked={fp.get('blocked')} morning={fp.get('morningText','')[:24]!r} cardsWhileBlocked={fp.get('cardsWhileBlocked')} err={fp.get('error','none')}/{fp.get('releasedError','')}")
         add(results, "j_first_paint", fp.get("releasedOk") and fp.get("liveCanvas", {}).get("visibleHeight", 0) >= 420 and fp.get("liveCanvas", {}).get("colors", 0) >= 4,
             f"after release canvas={fp.get('liveCanvas')} releasedOk={fp.get('releasedOk')} err={fp.get('releasedError','none')}")
-        # 改包增量：本批 dist vs 合并前主线 dist（gzip level9 同口径）。
+        # 改包增量：本批 dist vs 钉盘的合并前主线口径（gzip level9 同口径）。
         bundle = {}
         try:
-            nowjs = next((GAME / "dist" / "assets").glob("index-*.js"))
-            oldjs = Path(r"D:\项目\REA\REA\重构\老友粉店\game\dist\assets\index-BNLn3wKT.js")
+            candidates = list((GAME / "dist" / "assets").glob("index-*.js"))
+            if len(candidates) != 1:
+                raise ValueError(f"expected one main index-*.js, got {[p.name for p in candidates]}")
+            nowjs = candidates[0]
+            baseline = load_bundle_baseline()
             import gzip
-            if oldjs.exists():
-                bundle = {"beforeGzip": len(gzip.compress(oldjs.read_bytes(), compresslevel=9, mtime=0)), "afterGzip": len(gzip.compress(nowjs.read_bytes(), compresslevel=9, mtime=0)), "file": nowjs.name}
-                bundle["delta"] = bundle["afterGzip"] - bundle["beforeGzip"]
+            bundle = {
+                "beforeGzip": baseline["beforeGzip"],
+                "afterGzip": len(gzip.compress(nowjs.read_bytes(), compresslevel=9, mtime=0)),
+                "file": nowjs.name,
+                "baselineFile": baseline.get("measureFile", ""),
+                "baselineCommit": baseline.get("tree", ""),
+                "baselineSource": baseline.get("source", ""),
+            }
+            bundle["delta"] = bundle["afterGzip"] - bundle["beforeGzip"]
         except Exception as ex:
             bundle["error"] = str(ex)
         data["bundle"] = bundle
-        add(results, "j_first_paint", bool(bundle.get("delta") is not None and -1024 <= bundle.get("delta", 99999) <= 15360),
-            f"initial main JS gzip before→after={bundle.get('beforeGzip')}→{bundle.get('afterGzip')} delta={bundle.get('delta')}B (limit≤15KB) file={bundle.get('file')} err={bundle.get('error','')}")
+        add(results, "j_first_paint", bundle_delta_ok(bundle),
+            f"initial main JS gzip pinned baseline→after={bundle.get('beforeGzip')}→{bundle.get('afterGzip')} delta={bundle.get('delta')}B (limits {BUNDLE_BASELINE_FLOOR}..{BUNDLE_BASELINE_CEILING}B) file={bundle.get('file')} baselineFile={bundle.get('baselineFile','')} baselineCommit={bundle.get('baselineCommit','')} err={bundle.get('error','')}")
         # k 页面真异常/真 console.error。
         add(results, "k_console", not PAGE_ERRORS and not CONSOLE_ERRORS, f"page_errors={PAGE_ERRORS} console_errors={CONSOLE_ERRORS} allowed_local_api_noise={len(CONSOLE_ALLOWED)}")
         browser.close()
@@ -591,10 +632,11 @@ def main() -> int:
         r"^game/src/flow/(runDay|shell)\.(ts|css)$", r"^game/src/flow/liveDay\.ts$",
         r"^game/src/main\.ts$", r"^game/src/render/world\.ts$", r"^game/index\.html$",
         r"^game/tools/mb86\.test\.ts$", r"^tools/gate/mb86_probe\.py$",
+        r"^tools/gate/mb86_bundle_baseline\.json$",
         r"^game/data/evidence/mb86-2026-12-23/", r"^docs/批MB86-开灯-2026-12-23\.md$",
         r"^game/src/ui/fonts/fusion-pixel-12px-proportional-sc\.",
     ]
-    bad = [x for x in changed if not any(re.search(p, x) for p in allowed)]
+    bad = [x for x in changed if not allowed_tree_change(x, tuple(allowed))]
     simdiff = git("diff", START, "--", "game/src/sim")
     data.update({"changed": changed, "bad_paths": bad, "sim_diff_empty": simdiff == "", "results": results})
     add(results, "z_tree_assert", not bad and simdiff == "", f"start={START} changed={len(changed)} bad={bad} simDiffEmpty={simdiff == ''}")
