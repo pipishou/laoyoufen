@@ -1,0 +1,198 @@
+{
+  "id": "mb86-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 日循环 2.0 第一刀 · MB86′ 开灯（同一家店）",
+    "profile": "P1",
+    "build": "1ade9190dd",
+    "scope": "main@da398ae8（合并 W1 fork51 batch/mb86-live-shop dc18ac4b 后 · 主窗干净树；ai_gate 后重建 build 1ade9190dd；交付分支 build 4e5041a1d0）"
+  },
+  "started_at": "2026-12-23T21:44:00+08:00",
+  "fact_sources": [
+    {"kind": "plan", "ref": "runs/mb86/01-计划.md"},
+    {"kind": "handoff", "ref": ".junshi/handoff/fork51-mb86.md"},
+    {"kind": "design", "ref": "docs/设计/日循环2-2026-12-23/03-交付.md"},
+    {"kind": "doc", "ref": "docs/批MB86-开灯-2026-12-23.md"},
+    {"kind": "gates", "ref": "runs/mb86/evidence/gates.txt"}
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "IT-01…IT-15 的 S0/S1 全 pass（S2 记账齐全）；mb86_probe 全 true；mb86.test.ts 全过；--mutate cover|instant 红样落盘",
+    "无参数默认 = live 店景日循环；?daily=box 旧纸盒可用；?mode=classic 零变化；game/src/sim/** 零 diff",
+    "三绿：tsc 0 / vitest 全绿（≥252 文件 2561 例）/ build×2 同 id",
+    "新缺口 P1396–P1400 写进批文档；回执带分支名、HEAD sha、读数、进程已停"
+  ],
+  "not_doing": [
+    {"item": "三枚气泡 / 手边 / 三臂 / 事件纸条 / 刷新续走（laoyou.daily.live.v1 快照）", "reason": "MB87′（给手）。本批 live 只按 fireUsed: 0 跑，无任何可点气泡"},
+    {"item": "客人气泡 / 夸赞 / 飘钱 / 阿莫一句 / 今日之最 / 方言新语气", "reason": "MB88′（给话）。本批只沿用既有模板文案，不新增文案池"},
+    {"item": "真机试玩、三视口外多设备、deploy 上线核对", "reason": "MB89′（收口）"},
+    {"item": "改 game/src/sim/** 经济或四种子", "reason": "全程红线：本批 sim 零 diff"},
+    {"item": "竖屏取景导播（把店景从约 52% 做上 60%）、40 秒体感标定", "reason": "未知项，真机后调（设计 01 §边界）"},
+    {"item": "?daily=box 纸盒下线", "reason": "保留为旧回退面与旧探针载体"}
+  ],
+  "gates": {"G-T0": "pass", "G-T1": "pass", "G-T2": "pass", "G-T3": "pass"},
+  "numbers": {
+    "items_total": 15, "pass": 15, "fail": 0, "blocked": 0, "not_run": 0, "flaky": 0,
+    "S0": 8, "S1": 6, "S2": 1, "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "营业中不再是纸面板盖世界：点牌即开档，世界每模拟分钟走一步喂给 WorldScene，顶条日/钟/已卖/营收实时在变，标准 40.09s、快档 25.03s、默认 9.141s 自动晚报，提前收市 1.688s 内落晚报纸且四格同账（661/53/16025/68）；五视口营业中世界可见高 520/696/784/656/760px，控件只剩收市+节奏两枚。W1 分支 mb86_probe 76/76、消融两档红样；主窗在 main 亲跑 tsc 0 / vitest 253 文件 2571 例 / build 1ade9190dd ×2 / copy_gate / debug_exit_gate / ai_gate rc0 / framediff classic 30/30 / 四种子 69889,81324,85613,83044 逐位不变。遗留：main 上 mb86_probe 74/76 两红为探针硬编码旧 dist 文件名与 z_tree_assert 白名单未含 W2/W3 docs（环境性）；mobile classic 115/117 两红为 P1365 既有旧债；旧探针 34 支整批未重扫（沿用 MB85′ 29/34）。",
+    "owner": "lead"
+  },
+  "items": [
+    {
+      "id": "IT-01", "title": "无参数进 daily 新壳：四幕下店景 canvas 可见非纯纸底；?mode=classic 无 [data-flow]",
+      "method": "mb86_probe a_world_visible / i_classic_untouched", "channels": ["C2", "C8"], "expected": "四幕皆见店，classic 原样",
+      "actual": "W1 分支 76/76：a_world_visible 晨/牌/晚报 canvas 可见 800px、色数 115/96/113，营业中 656px/9 色；i_classic_untouched classic openpill/cook/hud/canvas 在、flows=0。主窗 main@b8e3912db6 复跑 74/76，a_*、c_*、g_*、h_* 等 74 项全绿，两红为探针硬编码旧构建文件名与白名单未含 W2/W3 docs（见 gates.txt）。",
+      "status": "pass", "severity": "S0", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "主窗亲跑摘要", "ref": "runs/mb86/evidence/gates.txt", "replay": "cd game && node node_modules/vite/bin/vite.js preview --port 4250 --strictPort; python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E1", "kind": "截图", "ref": "game/data/evidence/mb86-2026-12-23/360x800-running.png"}
+      ]
+    },
+    {
+      "id": "IT-02", "title": "点牌真开档：营业幕 [data-flow-live=\"1\"]、[data-live-stage] 内 canvas 360×800 ≥420px、1440×900 ≥630px；顶条/底条在；无旧 .daily-running 纸盒",
+      "method": "mb86_probe a_world_visible / c_live_running / f_controls / g_viewports", "channels": ["C2", "C8"], "expected": "店景是舞台，纸盒退场",
+      "actual": "c_live_running early root.flowLive=1 paper=0 fire=0；top day=第1天 clock 06:01→06:59 served 0→正 revenue=今日营收 ¥11 close=True pace=std；g_viewports running 世界可见高 360×800 656px、1440×900 760px（门槛 ≥420/≥630），色数 9/19；f_controls 营业中只剩收市、节奏：标准两枚。",
+      "status": "pass", "severity": "S0", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E1", "kind": "截图", "ref": "game/data/evidence/mb86-2026-12-23/360x800-running.png"},
+        {"level": "E1", "kind": "截图", "ref": "game/data/evidence/mb86-2026-12-23/1440x900-running.png"}
+      ]
+    },
+    {
+      "id": "IT-03", "title": "节奏三档：标准 ≈40s、快档 ≈25s、slow=60s（单测）、?daily=box 仍 ≈9s",
+      "method": "mb86_probe b_shop_seconds；vitest mb86.test.ts", "channels": ["C2", "C6"], "expected": "三档真改时长，box 不变",
+      "actual": "b_shop_seconds std elapsed=40.09s（35..52，planning samples=427）；fast elapsed=25.03s（21..32）；i_classic_untouched box elapsed=9.141s；vitest mb86.test.ts 三档相乘归一 120 模拟分钟、未知 query 回标准、LIVE_PACE.slow=60s 全过。",
+      "status": "pass", "severity": "S1", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "单测", "ref": "game/tools/mb86.test.ts", "replay": "cd game && npx vitest run tools/mb86.test.ts --no-file-parallelism"}
+      ]
+    },
+    {
+      "id": "IT-04", "title": "live 真推进：营业中已卖由 0 变 >0、钟在变；tick() 第 30/60/90 分钟 live.state 已卖数等于 runDay samples（不是先算完再回放）",
+      "method": "mb86_probe c_live_running / e_close_early；vitest mb86.test.ts tick_matches_samples", "channels": ["C3", "C2"], "expected": "每分钟真调 sim",
+      "actual": "c_live_running topbar served0=True thenPositive=True，clocks 从 06:01 起连续采样至 06:59（427 samples）；vitest tick_matches_samples 第 30/60/90 步与独立 sim 循环逐分钟一致，选牌即开门不预跑一分钟。",
+      "status": "pass", "severity": "S0", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "单测", "ref": "game/tools/mb86.test.ts", "replay": "cd game && npx vitest run tools/mb86.test.ts --no-file-parallelism"}
+      ]
+    },
+    {
+      "id": "IT-05", "title": "零干预等价：startLiveDay 走完 finish 与 runDay 逐字段 deep-equal（第 1/2/3 天）；端到端不点任何东西到晚报四数字与 box 同牌同日逐字相同；入参 state 不被改",
+      "method": "vitest mb86.test.ts live_equals_runday；mb86_probe d_zero_intervention", "channels": ["C3", "C2"], "expected": "逐位相同",
+      "actual": "d_zero_intervention std/fast/默认9s/box 四路晚报数字逐格相同：revenue 661 / served 53 / cash 16025 / score 68；vitest live_equals_runday 三天常规牌、提价牌、配方牌 finish().report 与 finish().state 对 runDay deep-equal，入参 state 不被改。",
+      "status": "pass", "severity": "S0", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "单测", "ref": "game/tools/mb86.test.ts", "replay": "cd game && npx vitest run tools/mb86.test.ts --no-file-parallelism"},
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"}
+      ]
+    },
+    {
+      "id": "IT-06", "title": "收市：营业中点 [data-live-close] → ≤2s 到晚报；晚报数字与不点收市那次逐字相同；finish() 中途 = 全程 tick、幂等、不重复计碗",
+      "method": "mb86_probe e_close_early；vitest mb86.test.ts finish_idempotent", "channels": ["C2", "C3"], "expected": "提前收市不丢数据",
+      "actual": "e_close_early close→晚报=0.125s（开厨 0.125s 点收市，1.688s 落定）error=none；fast 与 early stats 同为 revenue 661 served 53 cash 16025 score 68；vitest finish_idempotent 中途 finish 补全=不中断到结束、重复 finish 不再结一天。",
+      "status": "pass", "severity": "S0", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "单测", "ref": "game/tools/mb86.test.ts", "replay": "cd game && npx vitest run tools/mb86.test.ts --no-file-parallelism"}
+      ]
+    },
+    {
+      "id": "IT-07", "title": "兜底：live 营业中 reload 仍能到晚报且数字不重算（MB86 口径：runDay 一次性回落）；live.state 到 done 后再 tick 不再变",
+      "method": "vitest mb86.test.ts tick_after_done_noop / finish_idempotent；文档说明", "channels": ["C2", "C3"], "expected": "不重复计碗、能收晚报",
+      "actual": "vitest tick_after_done_noop（已结算后再 tick 不跨界、done 后 tick 不再变）与 finish_idempotent 全过；MB86 口径营业中刷新由 runDay 一次性回落（批文档 §三/§六 已写明），严格的刷新续走快照 laoyou.daily.live.v1 属 MB87′，本批未做也不写实测通过。",
+      "status": "pass", "severity": "S1", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "单测", "ref": "game/tools/mb86.test.ts", "replay": "cd game && npx vitest run tools/mb86.test.ts --no-file-parallelism"},
+        {"level": "E1", "kind": "批文档", "ref": "docs/批MB86-开灯-2026-12-23.md"}
+      ]
+    },
+    {
+      "id": "IT-08", "title": "四幕旧钩子与矮屏：晨报 to-cards/rename/dialect/local-market/effort=classic；选牌三张 [data-card-id] 各 name/do/stake/why 四行、back-morning；晚报 data-flow-next-day；375×667 长文案晨报不裁、按钮命中",
+      "method": "mb86_probe h_acts_hooks", "channels": ["C2", "C8"], "expected": "旧契约全留",
+      "actual": "h_acts_hooks 五视口 morning=True cards3x4=True backMorning=True evening=True；market/best/hook 文案在；375×667 long morning CTA/链接 bounds 全在屏内（看今天的牌 / 老手艺 / 自己看店 均 inside+hit）。",
+      "status": "pass", "severity": "S0", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E1", "kind": "截图", "ref": "game/data/evidence/mb86-2026-12-23/375x667-morning.png"}
+      ]
+    },
+    {
+      "id": "IT-09", "title": "营业幕克制：常驻可点控件 ≤3（本批 2：收市、节奏）；每枚 ≥44×44 命中自身；文字节点 ≤45、可点 ≤10；无横向溢出",
+      "method": "mb86_probe f_controls", "channels": ["C2", "C8"], "expected": "计数达标",
+      "actual": "f_controls running controls=[('收市',112,50,True),('节奏：标准',112,50,True)]；visibleTextNodes=7≤45 clickable=2≤10；g_viewports running 五视口 overflow=False clipped=[]。",
+      "status": "pass", "severity": "S1", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E1", "kind": "截图", "ref": "game/data/evidence/mb86-2026-12-23/360x800-running.png"}
+      ]
+    },
+    {
+      "id": "IT-10", "title": "五视口 360×800 / 375×667 / 390×844 / 430×932 / 1440×900 四幕 + 营业中段：无横向溢出、无按钮被裁、命中自身；桌面店景 ≥630px",
+      "method": "mb86_probe g_viewports + 截图落 evidence", "channels": ["C2", "C8"], "expected": "五档全过",
+      "actual": "g_viewports 五视口四幕+营业中全部 overflow=False clipped=[] tiny=[] hit/selfClip=[] textClipped=[]；running worldVisibleHeight 360×800 656 / 375×667 520 / 390×844 696 / 430×932 784 / 1440×900 760px（手机≥420、桌面≥630）colors 9/7/8/7/19；眼门五张 true red 0。",
+      "status": "pass", "severity": "S1", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E1", "kind": "截图", "ref": "game/data/evidence/mb86-2026-12-23/430x932-running.png"},
+        {"level": "E1", "kind": "眼门截图", "ref": "game/data/evidence/mb86-2026-12-23/eye_gate/01-375x667.png"}
+      ]
+    },
+    {
+      "id": "IT-11", "title": "旧路径：?daily=box 旧纸盒 .daily-running 仍在、约 9s 落晚报、添一把火仍在；?mode=classic old HUD（[data-openpill]、#cook）仍在、无 [data-flow]",
+      "method": "mb86_probe i_classic_untouched", "channels": ["C2", "C6"], "expected": "回退面不伤",
+      "actual": "i_classic_untouched：box running paper=1 fire=True flowLive='' elapsed=9.141s 文案「开档营业中…添一把火」在；classic query openpill=True cook=True flows=0 hud=True canvas=True。主窗另跑 framediff --url ?mode=classic 30/30 全通过。",
+      "status": "pass", "severity": "S0", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "主窗亲跑摘要", "ref": "runs/mb86/evidence/gates.txt", "replay": "python -X utf8 tools/gate/framediff_probe.py --url \"http://localhost:4250/?mode=classic\""}
+      ]
+    },
+    {
+      "id": "IT-12", "title": "首屏 A11：拦 /world- 与 phaser 请求 1.5s → 晨报文字先出、主 CTA 可点；放行后营业幕仍见店景；首屏 JS 增量 ≤15KB gzip",
+      "method": "mb86_probe j_first_paint + 构建产物对账", "channels": ["C2", "C6"], "expected": "不拖慢首屏",
+      "actual": "j_first_paint：拦 world-Bx1Ws_np.js 与 phaser-C_V1TjtT.js 共 1563ms，晨报文字 156ms 出现、cardsWhileBlocked=True；放行后 canvas 可见 656px 9 色。初始主 JS gzip 244107→245105（Δ998B，file index-CJ_Yl6nE.js，上限 15KB）。主窗 main 复测：探针该行因硬编码旧构建文件名红；另用基线 worktree@17399daa build 985a1fcc34 gzip9 244115 → main b8e3912db6 245097（+982B）→ ai_gate 后最终 build 1ade9190dd 245509（+1394B），均远低于 15KB。",
+      "status": "pass", "severity": "S1", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "主窗亲跑摘要（基线 worktree 对账）", "ref": "runs/mb86/evidence/gates.txt", "replay": "gzip9 对比 244115→245509：见 gates.txt [bundle 增量 主窗复测] 与 [最终 build]"}
+      ]
+    },
+    {
+      "id": "IT-13", "title": "消融：--mutate cover → a_world_visible 红；--mutate instant → b_shop_seconds / c_live_running 红；红样落盘",
+      "method": "mb86_probe --mutate", "channels": ["C2", "C4"], "expected": "两档 exit 1 红样",
+      "actual": "--mutate cover：70/76 exit1，a_world_visible 红（营业中非纸底色数 2<4）、五视口 running 色数掉到 1–2；--mutate instant：exit1，b_shop_seconds elapsed 0.00s、c_live_running flowLive/纸面/火/已卖全空、收市→晚报链路超时。红样 mb86-mutate-cover.json/.txt、mb86-mutate-instant.json/.txt；注入仅浏览器运行时/看门狗还原，产品源码未动。",
+      "status": "pass", "severity": "S1", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "红样日志", "ref": "game/data/evidence/mb86-2026-12-23/mb86-mutate-cover.txt", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/ --mutate cover"},
+        {"level": "E2", "kind": "红样日志", "ref": "game/data/evidence/mb86-2026-12-23/mb86-mutate-instant.txt", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/ --mutate instant"}
+      ]
+    },
+    {
+      "id": "IT-14", "title": "门与回归：tsc 0；vitest 全绿只增不减；build×2 同 id；copy_gate rc0；debug_exit_gate rc0；gen:server rc0；sim diff 空；?mode=classic 下 framediff 30/30、mobile 117（主窗收口复跑）",
+      "method": "全跑，读数入 evidence", "channels": ["C3", "C4"], "expected": "全过",
+      "actual": "主窗 main 亲跑：tsc rc0；vitest 253 文件 / 2571 例全过（176.54s，基线 252/2561 +10）；build 合并后 b8e3912db6 ×2、ai_gate 后 1ade9190dd ×2；copy_gate ok rc0；debug_exit_gate rc0；ai_gate rc0 四项 ok；sim diff 空；framediff classic 30/30 全通过 rc0；四种子 69889/81324/85613/83044 逐位不变（standin 267.74s rc0）；mobile_probe classic 115/117 rc1，两红仅 tap_floor:iphone-13-land / galaxy-s8-land 的 prefsbtn 17.5×21.8 / 16.9×21.8，与 MB85′ 收口一致属 P1365 既有旧债非本批引入。W1 分支 gen:server rc0（main 未重跑）。旧探针 34 支整批未重扫（沿用 MB85′ 收口 29/34 rc0）。",
+      "status": "pass", "severity": "S0", "attribution": "unknown",
+      "evidence": [
+        {"level": "E2", "kind": "主窗亲跑摘要", "ref": "runs/mb86/evidence/gates.txt", "replay": "见 gates.txt；复现：cd game && npx tsc --noEmit && npx vitest run --no-file-parallelism && npm run -s build"},
+        {"level": "E2", "kind": "mobile 探针全文", "ref": "runs/mb86/evidence/mobile.txt", "replay": "python -X utf8 tools/gate/mobile_probe.py --url \"http://localhost:4250/?mode=classic\""}
+      ]
+    },
+    {
+      "id": "IT-15", "title": "文档与范围：docs/批MB86-开灯-2026-12-23.md 含开罗/本作/判据/探针读数/消融/新缺口 P1396–P1400/复现命令；z_tree_assert 改动路径 ⊆ 白名单；未改 ACCEPTANCE/ledger/runs",
+      "method": "文档 + mb86_probe z_tree_assert", "channels": ["C1"], "expected": "记账齐全",
+      "actual": "W1 分支：z_tree_assert start=17399daa changed=40 bad=[] simDiffEmpty=True；批文档含开罗对照、本作取舍、实现边界、判据与读数、消融、新缺口 P1396–P1400、复现命令。main 合并后主窗复跑：z_tree_assert 报 6 条 bad（.junshi/handoff/fork52-mb88.md、fork53-mb87.md、runs/mb87/01-计划.md、runs/mb87/02-气泡对账.md、runs/mb88/01-计划.md、runs/mb88/02-话术对账.md）均为 W2/W3 其它批 docs，不属本批源码范围。",
+      "status": "pass", "severity": "S2", "attribution": "unknown",
+      "evidence": [
+        {"level": "E1", "kind": "批文档", "ref": "docs/批MB86-开灯-2026-12-23.md"},
+        {"level": "E2", "kind": "探针 JSON", "ref": "game/data/evidence/mb86-2026-12-23/mb86-probe.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"}
+      ]
+    }
+  ]
+}

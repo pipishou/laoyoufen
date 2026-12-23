@@ -1,0 +1,30 @@
+MB86′ 主窗收口读数（2026-12-23，main = da398ae8 合并 dc18ac4b fork51 batch/mb86-live-shop）
+说明：本文件是主窗（新对话 W0）在 main 干净树上亲自跑的原始结果摘要；W1 分支上的 76/76 证据在 game/data/evidence/mb86-2026-12-23/。
+
+[tsc] npx tsc --noEmit -> rc 0
+[vitest] npx vitest run --no-file-parallelism -> 253 files passed, 2571 tests passed（176.54s）
+[build] 合并后首建 ×2 同 id b8e3912db6（index-OdW56yBS.js / index-Df9IUr1i.css）
+[copy_gate] python -X utf8 tools/gate/copy_gate.py -> ok rc 0
+[debug_exit_gate] python -X utf8 tools/gate/debug_exit_gate.py -> rc 0（window_exits_known / no_debugger / no_localhost ok）
+[mb86_probe on main @b8e3912db6] 74/76 exit 1；两红均为合并后环境差异，不是功能回归：
+  RED j_first_paint | initial main JS gzip before→after=None→None delta=NoneB file=None err=（探针硬编码 W1 分支旧 dist 文件名 game\dist\assets\index-BNLn3wKT.js，main 重建后该文件不存在）
+  RED z_tree_assert | start=17399daa changed=47 bad=['.junshi/handoff/fork52-mb88.md','.junshi/handoff/fork53-mb87.md','runs/mb87/01-计划.md','runs/mb87/02-气泡对账.md','runs/mb88/01-计划.md','runs/mb88/02-话术对账.md'] simDiffEmpty=True（白名单未含 W2/W3 的其它批 docs）
+  （跑完已 git checkout -- game/data/evidence/mb86-2026-12-23 复原 W1 的 76/76 证据）
+[bundle 增量 主窗复测] 基线 worktree@17399daa build 985a1fcc34 index-DzDPsCk3.js gzip9=244115 → main b8e3912db6 gzip9=245097 Δ=+982B（上限 15KB）
+[framediff] python -X utf8 tools/gate/framediff_probe.py --url "http://localhost:4250/?mode=classic" -> 全通过（30 张 = 10 状态 × 3 视口，允许外逐点相同 0px）rc 0
+  （不带 ?mode=classic 时默认已是 daily 新壳，面板页退化成整页 768x1024，27/30 尺寸不符——这是预期，因为 MB85′ 已翻默认；跑完已复原 tracked framediff 报告）
+[四种子替身] npm run -s probe:standin -> rc 0，267.74s，竞争=False；game/data/standin-latest.json commit=da398ae8：
+  seed1 avgRevenue 69889 avgWages 4757 bowlsPerDay 120.2 lostRatePct 73 cash 128937
+  seed2 avgRevenue 81324 avgWages 5589 bowlsPerDay 147.9 lostRatePct 66 cash 119205
+  seed3 avgRevenue 85613 avgWages 5589 bowlsPerDay 152.4 lostRatePct 65 cash 161907
+  seed4 avgRevenue 83044 avgWages 5584 bowlsPerDay 147.0 lostRatePct 66 cash 110839
+  → 69889 / 81324 / 85613 / 83044 逐位与基线一致（跑完已复原 tracked standin 文件）
+[ai_gate] python -X utf8 tools/gate/ai_gate.py -> rc 0（四项在线落点正常；刷新 tracked ai 证据 3 张 png，已复原）
+[最终 build] ai_gate 后 npm run -s build ×2 同 id 1ade9190dd（9 assets，index-Ni9GeB9D.js 667989B，gzip(Optimal)=245509B；对基线 244115 → Δ=+1394B）
+  preview 4250 现服务 index-Ni9GeB9D.js（HTTP 200）
+[mobile_probe classic] python -X utf8 tools/gate/mobile_probe.py --url "http://localhost:4250/?mode=classic" -> 115/117 PASS —— 有红，rc 1（全文 runs/mb86/evidence/mobile.txt）
+  FAIL tap_floor:iphone-13-land · 可见可点 48 枚 · 不达标 4 · 例 prefsbtn 17.5×21.8「设置」
+  FAIL tap_floor:galaxy-s8-land · 可见可点 43 枚 · 不达标 4 · 例 prefsbtn 16.9×21.8「设置」
+  → 与 MB85′ 收口读数一致，均为 P1365 既有旧债（hud.responsive.css 横屏规则），非本批引入
+[sim diff] git diff 17399daa..da398ae8 -- game/src/sim 为空（W1 探针 simDiffEmpty=True；main 亦未改 sim）
+[范围] 未跑：旧探针 34 支整批扫批（沿用 MB85′ 收口 29/34 rc=0；本轮只定向复跑 framediff、mobile、四种子、ai_gate）；gen:server 未在 main 重跑（W1 分支 rc0）；build×2 在 ai_gate 后为 1ade9190dd。

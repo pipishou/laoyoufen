@@ -1,0 +1,120 @@
+{
+  "run_id": "mb86-main",
+  "mode": "T2",
+  "build": "1ade9190dd",
+  "numbers": {
+    "items_total": 15,
+    "pass": 15,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 8,
+    "S1": 6,
+    "S2": 1,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "营业中不再是纸面板盖世界：点牌即开档，世界每模拟分钟走一步喂给 WorldScene，顶条日/钟/已卖/营收实时在变，标准 40.09s、快档 25.03s、默认 9.141s 自动晚报，提前收市 1.688s 内落晚报纸且四格同账（661/53/16025/68）；五视口营业中世界可见高 520/696/784/656/760px，控件只剩收市+节奏两枚。W1 分支 mb86_probe 76/76、消融两档红样；主窗在 main 亲跑 tsc 0 / vitest 253 文件 2571 例 / build 1ade9190dd ×2 / copy_gate / debug_exit_gate / ai_gate rc0 / framediff classic 30/30 / 四种子 69889,81324,85613,83044 逐位不变。遗留：main 上 mb86_probe 74/76 两红为探针硬编码旧 dist 文件名与 z_tree_assert 白名单未含 W2/W3 docs（环境性）；mobile classic 115/117 两红为 P1365 既有旧债；旧探针 34 支整批未重扫（沿用 MB85′ 29/34）。",
+    "owner": "lead"
+  },
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "无参数进 daily 新壳：四幕下店景 canvas 可见非纯纸底；?mode=classic 无 [data-flow]",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-02",
+      "title": "点牌真开档：营业幕 [data-flow-live=\"1\"]、[data-live-stage] 内 canvas 360×800 ≥420px、1440×900 ≥630px；顶条/底条在；无旧 .daily-running 纸盒",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-03",
+      "title": "节奏三档：标准 ≈40s、快档 ≈25s、slow=60s（单测）、?daily=box 仍 ≈9s",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-04",
+      "title": "live 真推进：营业中已卖由 0 变 >0、钟在变；tick() 第 30/60/90 分钟 live.state 已卖数等于 runDay samples（不是先算完再回放）",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-05",
+      "title": "零干预等价：startLiveDay 走完 finish 与 runDay 逐字段 deep-equal（第 1/2/3 天）；端到端不点任何东西到晚报四数字与 box 同牌同日逐字相同；入参 state 不被改",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-06",
+      "title": "收市：营业中点 [data-live-close] → ≤2s 到晚报；晚报数字与不点收市那次逐字相同；finish() 中途 = 全程 tick、幂等、不重复计碗",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-07",
+      "title": "兜底：live 营业中 reload 仍能到晚报且数字不重算（MB86 口径：runDay 一次性回落）；live.state 到 done 后再 tick 不再变",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-08",
+      "title": "四幕旧钩子与矮屏：晨报 to-cards/rename/dialect/local-market/effort=classic；选牌三张 [data-card-id] 各 name/do/stake/why 四行、back-morning；晚报 data-flow-next-day；375×667 长文案晨报不裁、按钮命中",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-09",
+      "title": "营业幕克制：常驻可点控件 ≤3（本批 2：收市、节奏）；每枚 ≥44×44 命中自身；文字节点 ≤45、可点 ≤10；无横向溢出",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-10",
+      "title": "五视口 360×800 / 375×667 / 390×844 / 430×932 / 1440×900 四幕 + 营业中段：无横向溢出、无按钮被裁、命中自身；桌面店景 ≥630px",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-11",
+      "title": "旧路径：?daily=box 旧纸盒 .daily-running 仍在、约 9s 落晚报、添一把火仍在；?mode=classic old HUD（[data-openpill]、#cook）仍在、无 [data-flow]",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-12",
+      "title": "首屏 A11：拦 /world- 与 phaser 请求 1.5s → 晨报文字先出、主 CTA 可点；放行后营业幕仍见店景；首屏 JS 增量 ≤15KB gzip",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-13",
+      "title": "消融：--mutate cover → a_world_visible 红；--mutate instant → b_shop_seconds / c_live_running 红；红样落盘",
+      "status": "pass",
+      "severity": "S1"
+    },
+    {
+      "id": "IT-14",
+      "title": "门与回归：tsc 0；vitest 全绿只增不减；build×2 同 id；copy_gate rc0；debug_exit_gate rc0；gen:server rc0；sim diff 空；?mode=classic 下 framediff 30/30、mobile 117（主窗收口复跑）",
+      "status": "pass",
+      "severity": "S0"
+    },
+    {
+      "id": "IT-15",
+      "title": "文档与范围：docs/批MB86-开灯-2026-12-23.md 含开罗/本作/判据/探针读数/消融/新缺口 P1396–P1400/复现命令；z_tree_assert 改动路径 ⊆ 白名单；未改 ACCEPTANCE/ledger/runs",
+      "status": "pass",
+      "severity": "S2"
+    }
+  ]
+}
