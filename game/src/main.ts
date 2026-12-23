@@ -486,6 +486,7 @@ if (!DAILY_SHELL || state.phase === "setup") void import("./ui/setup").then(({ m
       if (DAILY_SHELL) {
         score = scoreOf(state);
         enterDailyShell();
+        window.setTimeout(() => bootWorld(), 0);
         return true;
       }
       score = scoreOf(state);
@@ -1514,6 +1515,10 @@ function scheduleSave(): void {
 }
 
 function onMinute(): void {
+  if (DAILY_SHELL) {
+    dailyShell?.onWorldMinute();
+    return;
+  }
   // 事件弹窗期间停表：玩家读文案时不该有顾客流失，也不该偷偷推进营业
   const pending = state.events.pending;
   if (pending && EVENTS_BY_ID.has(pending.id)) return;
@@ -2025,13 +2030,32 @@ function bootWorld(): void {
   worldBooted = true;
   void Promise.all([import("phaser"), import("./render/world")]).then(([phaserMod, world]) => {
     const Phaser = phaserMod.default;
-    new Phaser.Game(world.createGameConfig(onMinute, () => speed, () => state));
+    new Phaser.Game(
+      world.createGameConfig(
+        onMinute,
+        () => dailyShell?.liveSpeed() ?? speed,
+        () => dailyShell?.liveState() ?? state,
+        DAILY_SHELL,
+      ),
+    );
   });
 }
 // 批 MB50′（解 P1163 · P1180）：
 // 首屏是「选铺面」（.setup 盖着 #game），此时不需要 Phaser。只有读档进来已经开张
 // （phase !== "setup"）才立刻拉渲染包；否则等玩家第一次点按（选铺面/开张）再拉。
-if (!DAILY_SHELL) {
+if (DAILY_SHELL) {
+  if (state.phase !== "setup") {
+    window.setTimeout(() => bootWorld(), 0);
+  } else {
+    const warmDailyWorld = (): void => {
+      window.removeEventListener("pointerdown", warmDailyWorld, true);
+      window.removeEventListener("keydown", warmDailyWorld, true);
+      bootWorld();
+    };
+    window.addEventListener("pointerdown", warmDailyWorld, true);
+    window.addEventListener("keydown", warmDailyWorld, true);
+  }
+} else {
 if (state.phase !== "setup") {
   bootWorld();
 } else {

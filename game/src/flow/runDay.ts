@@ -209,11 +209,20 @@ export function buildBeats(
  * 自动把一天从 prep 推到日结，再确认日结回到次日 prep。
  * 不改传入的 state；牌只在副本上生效。事件停表时选第一项继续，记录其真实标题。
  */
-export function runDay(
+export interface DayEngine {
+  readonly state: GameState;
+  readonly minutes: number;
+  readonly done: boolean;
+  tick(): boolean;
+  finish(): RunDayResult;
+}
+
+/** runDay 与 liveDay 共用的唯一分钟推进/收尾实现。调用方只拿到副本。 */
+export function createDayEngine(
   state: GameState,
   planId: CardId,
   opts?: { maxMinutes?: number; fireUsed?: number; fireMax?: number },
-): RunDayResult {
+): DayEngine {
   const plan = cardById(planId);
   if (!plan || !cardAvailable(state, planId)) throw new CardUnavailableError(planId);
   const maxMinutes = opts?.maxMinutes ?? 24 * 60;
@@ -245,29 +254,41 @@ export function runDay(
   work = firing;
 
   let minutes = 0;
+  let done = false;
+  let result: RunDayResult | null = null;
   const eventTitles: string[] = [];
   const eventMarks: Array<{ atMin: number; title: string }> = [];
   const samples: BeatSample[] = [];
   const knownRegulars = new Set(beforeKeys);
   let newRegularCount = 0;
-  while (!work.dayReport) {
+  const tick = (): boolean => {
+    if (done || work.dayReport) {
+      done = true;
+      return false;
+    }
     if (minutes >= maxMinutes) throw new Error(`runDay 超过 ${maxMinutes} 分钟上限`);
     const pending = work.events.pending;
     if (pending) {
       const title = EVENTS_BY_ID.get(pending.id)?.title ?? pending.id;
-      const result = resolveEvent(work, 0);
-      if (result === null) throw new Error(`事件无法自动处理：${pending.id}`);
+      const resolved = resolveEvent(work, 0);
+      if (resolved === null) throw new Error(`事件无法自动处理：${pending.id}`);
       eventTitles.push(title);
       eventMarks.push({ atMin: Math.max(1, minutes), title });
-      continue;
+      return !done;
     }
     if (!tickMinute(work)) {
-      if (work.dayReport) break;
-      if (work.events.pending) continue;
+      if (work.dayReport) {
+        done = true;
+        return false;
+      }
+      if (work.events.pending) return true;
       throw new Error(`时间没有向前走：phase=${work.phase}`);
     }
     minutes += 1;
-    if (work.dayReport) break;
+    if (work.dayReport) {
+      done = true;
+      return false;
+    }
     for (const key of Object.keys(work.regulars)) {
       if (!knownRegulars.has(key)) {
         knownRegulars.add(key);
@@ -284,13 +305,16 @@ export function runDay(
       newRegulars: newRegularCount,
       frenzyCount: work.frenzy.count,
     });
-  }
+    return true;
+  };
 
-  const report = work.dayReport;
-  if (!report) throw new Error("没有日结单");
-  let newRegulars = 0;
-  for (const key of Object.keys(work.regulars)) if (!beforeKeys.has(key)) newRegulars += 1;
-  const facts: DailyFacts = {
+  const buildResult = (): RunDayResult => {
+    if (result) return result;
+    const report = work.dayReport;
+    if (!report) throw new Error("没有日结单");
+    let newRegulars = 0;
+    for (const key of Object.keys(work.regulars)) if (!beforeKeys.has(key)) newRegulars += 1;
+    const facts: DailyFacts = {
     day: before.day,
     weather: report.marketId ? marketById(report.marketId)?.name ?? "平常天" : "平常天",
     phase: work.phase,
@@ -307,20 +331,43 @@ export function runDay(
     memory: [],
     settledMonth: false,
     notices: [],
+    };
+
+    if (!ackDayReport(work)) throw new Error("日结单没有收掉");
+    const crossedMonth = before.month !== work.month || (!before.finished && work.finished);
+    const lateSettle = crossedMonth ? settleMonthOnce(work) : null;
+    facts.settledMonth = crossedMonth || lateSettle !== null;
+    if (lateSettle) facts.notices.push(`补记月结：净额${cnNumber(lateSettle.net)}元`);
+    if (facts.settledMonth && typeof report.settleNet === "number") {
+      facts.notices.push(`月结落库：净额${cnNumber(report.settleNet)}元`);
+    }
+    facts.memory = buildMemory(work);
+    facts.phase = work.phase;
+    facts.cash = work.cash;
+    result = { state: work, beats: buildBeats(facts, samples, eventMarks, fireLabels), report: facts, firesApplied, fireLabels };
+    return result;
   };
 
-  if (!ackDayReport(work)) throw new Error("日结单没有收掉");
-  const crossedMonth = before.month !== work.month || (!before.finished && work.finished);
-  const lateSettle = crossedMonth ? settleMonthOnce(work) : null;
-  facts.settledMonth = crossedMonth || lateSettle !== null;
-  if (lateSettle) facts.notices.push(`补记月结：净额${cnNumber(lateSettle.net)}元`);
-  if (facts.settledMonth && typeof report.settleNet === "number") {
-    facts.notices.push(`月结落库：净额${cnNumber(report.settleNet)}元`);
-  }
-  facts.memory = buildMemory(work);
-  facts.phase = work.phase;
-  facts.cash = work.cash;
-  return { state: work, beats: buildBeats(facts, samples, eventMarks, fireLabels), report: facts, firesApplied, fireLabels };
+  return {
+    get state() { return work; },
+    get minutes() { return minutes; },
+    get done() { return done; },
+    tick,
+    finish: () => {
+      while (!done) tick();
+      return buildResult();
+    },
+  };
+}
+
+export function runDay(
+  state: GameState,
+  planId: CardId,
+  opts?: { maxMinutes?: number; fireUsed?: number; fireMax?: number },
+): RunDayResult {
+  const engine = createDayEngine(state, planId, opts);
+  while (!engine.done) engine.tick();
+  return engine.finish();
 }
 
 export interface FireResult {

@@ -11,6 +11,8 @@ export interface WorldSceneData {
   getSpeed?: () => number;
   /** 取当前局面：场景只读，不改状态。缺省时退化成空场景 */
   getState?: () => GameState | null;
+  /** 日循环 live：整间店是主角，隐藏可走动的店主并停掉键控移动。 */
+  daily?: boolean;
 }
 
 const WALK_SPEED = 72;
@@ -95,6 +97,7 @@ export class WorldScene extends Phaser.Scene {
   private onMinute: () => void = () => {};
   private getSpeed: () => number = () => 1;
   private getState: () => GameState | null = () => null;
+  private daily = false;
   private readonly clock = new SimClock();
   /** 批 MB60′（P1224 · P1227）：自有墙钟上一帧的时刻（ms）；0 = 尚无基准（首帧 / 可见性刚切回）。 */
   private lastWall = 0;
@@ -120,6 +123,7 @@ export class WorldScene extends Phaser.Scene {
     this.onMinute = data.onMinute;
     this.getSpeed = data.getSpeed ?? (() => 1);
     this.getState = data.getState ?? (() => null);
+    this.daily = data.daily === true;
   }
 
   create(): void {
@@ -136,7 +140,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.ground = this.add.graphics().setDepth(2);
 
-    this.player = this.add.sprite(352, 248, "player-f0").setOrigin(0.5, 1).setDepth(248);
+    this.player = this.add.sprite(352, 248, "player-f0").setOrigin(0.5, 1).setDepth(248).setVisible(!this.daily);
 
     this.ambient = this.add
       .rectangle(VIEW_W / 2, VIEW_H / 2, VIEW_W, VIEW_H, 0xffffff, 0)
@@ -172,7 +176,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
-    this.movePlayer(delta);
+    if (!this.daily) this.movePlayer(delta);
 
     const st = this.getState();
     if (st) {
@@ -675,6 +679,7 @@ export function createGameConfig(
   onMinute: () => void,
   getSpeed?: () => number,
   getState?: () => GameState | null,
+  daily = false,
 ): Phaser.Types.Core.GameConfig {
   return {
     type: Phaser.AUTO,
@@ -697,7 +702,7 @@ export function createGameConfig(
     scene: [],
     callbacks: {
       postBoot: (game) => {
-        game.scene.add("world", WorldScene, true, { onMinute, getSpeed, getState });
+        game.scene.add("world", WorldScene, true, { onMinute, getSpeed, getState, daily });
       },
     },
   };

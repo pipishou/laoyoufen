@@ -3,6 +3,7 @@ import { SAVE_STORAGE_KEY, serialize } from "../sim/save";
 import type { GameState } from "../sim/state";
 import { CARDS, cardAvailable, cardById, cardLockText, pickCards } from "./cards";
 import { runDay } from "./runDay";
+import { LIVE_MINUTES, LIVE_PACE, paceFromQuery, startLiveDay, type LiveDay, type LivePaceId } from "./liveDay";
 import { BeatClock } from "./beats";
 import { marketFromFacts, marketToday } from "./market";
 import { aiNameOf, dialectOf, setAiName, setDialect, type DailyDialect, type TemplateVoice } from "./template";
@@ -126,12 +127,21 @@ const esc = (s: string): string =>
 
 export interface DailyShell {
   render(): void;
+  /** WorldScene 的每分钟入口：仅 live running 时推进真 sim 并只改顶条数字。 */
+  onWorldMinute(): boolean;
+  /** WorldScene 取景用：live running 时读控制器副本，其余回退 main 的 state。 */
+  liveState(): GameState | null;
+  /** live running 时返回当前节奏倍速，其余回退 classic 倍速。 */
+  liveSpeed(): number | null;
 }
 
 export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell {
+  const BOX_MODE = new URLSearchParams(window.location.search).get("daily") === "box";
   const shell = document.createElement("div");
   shell.className = "daily-shell";
   shell.dataset.flow = "daily";
+  shell.dataset.view = BOX_MODE ? "box" : "live";
+  document.documentElement.dataset.dailyView = shell.dataset.view;
   root.appendChild(shell);
 
   const storage = window.localStorage;
@@ -164,6 +174,20 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let popNextKind = 0;
   /** 牌库一览幕：只是选牌幕外加的一层，不改进度（不写 DailyAct） */
   let deckOpen = false;
+  // 批 MB86′：live 控制器的分钟只由 WorldScene 喂；box 保留旧 9 秒纸盒。
+  let live: LiveDay | null = null;
+  const paceQuery = new URLSearchParams(window.location.search).get("livepace");
+  let livePace: LivePaceId =
+    paceQuery === "slow" || paceQuery === "std" || paceQuery === "fast"
+      ? paceQuery
+      : (() => {
+          try {
+            const p = storage.getItem("laoyou.daily.pace");
+            return p === "slow" || p === "std" || p === "fast" ? p : paceFromQuery(window.location.search);
+          } catch {
+            return paceFromQuery(window.location.search);
+          }
+        })();
   // 批 MB85′：三臂（A=0 / B=2 / C=3 次可选添火）+ 新手首日默认三件。
   const arm = resolveArm(storage, window.location.search, state.playerId || "player");
   const fireMax = armFireMax(arm);
@@ -533,11 +557,80 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     </section>`;
   }
 
+  const PACE_VISIBLE: Record<LivePaceId, string> = { slow: "慢", std: "标准", fast: "快" };
+
+  function liveClock(minute: number): string {
+    const m = Math.max(0, Math.min(LIVE_MINUTES, Math.floor(minute)));
+    return `${String(6 + Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  }
+
+  /** live 营业幕只有透明取景槽、顶条和底条；店景 canvas 始终在下面。 */
+  function liveHtml(): string {
+    return `<section class="daily-live" data-flow-act="running" aria-label="营业中">
+      <header class="daily-live-top" data-live-top>
+        <div class="daily-live-row">
+          <b data-live-day>第 ${save.day} 天</b>
+          <span data-live-clock>${liveClock(0)}</span>
+        </div>
+        <div class="daily-live-row">
+          <span class="daily-live-metric">已卖 <b data-live-served>0</b> 碗</span>
+          <span class="daily-live-metric" data-live-revenue>今日营收 ¥0</span>
+        </div>
+      </header>
+      <div class="daily-live-stage" data-live-stage aria-hidden="true"></div>
+      <footer class="daily-live-bottom" data-live-bottom>
+        <button type="button" data-live-close data-act="flow-live-close">收市</button>
+        <button type="button" data-live-pace data-act="flow-live-pace" data-pace="${livePace}" aria-label="切换营业节奏">节奏：${PACE_VISIBLE[livePace]}</button>
+      </footer>
+    </section>`;
+  }
+
+  function paintLive(): void {
+    if (!live || BOX_MODE || save.act !== "running") return;
+    const st = live.state;
+    const served = shell.querySelector<HTMLElement>("[data-live-served]");
+    const revenue = shell.querySelector<HTMLElement>("[data-live-revenue]");
+    const clock = shell.querySelector<HTMLElement>("[data-live-clock]");
+    if (served) served.textContent = String(st.flow.servedToday);
+    if (revenue) revenue.textContent = `今日营收 ¥${st.flow.revenueToday}`;
+    if (clock) clock.textContent = liveClock(st.flow.minuteOfDay);
+  }
+
+  function finishLiveRun(): void {
+    if (!live) return;
+    let result: RunDayResult;
+    try {
+      result = live.finish();
+    } catch {
+      return;
+    }
+    live = null;
+    applyImported(state, result.state);
+    persistGame();
+    save = { ...save, act: "evening", report: result.report, startedAt: null };
+    persistDaily();
+    preview = null;
+    render();
+  }
+
+  function onWorldMinute(): boolean {
+    if (BOX_MODE || !live || save.act !== "running" || live.done) return false;
+    const advance = live.tick();
+    if (!advance) {
+      finishLiveRun();
+      return true;
+    }
+    paintLive();
+    return true;
+  }
+
   function render(): void {
     if (save.act !== "cards") deckOpen = false;
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
     shell.dataset.dialect = dialect;
+    if (save.act === "running" && !BOX_MODE) shell.dataset.flowLive = "1";
+    else delete shell.dataset.flowLive;
     if (save.act === "morning" || save.act === "cards") {
       const ctx = morningCtx();
       const outcome = resolveMorning(ctx);
@@ -547,7 +640,12 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         : deckOpen ? deckHtml() : cardsHtml(outcome);
       ensureMorning(ctx);
     } else if (save.act === "running") {
-      shell.innerHTML = runningHtml();
+      if (BOX_MODE) {
+        shell.innerHTML = runningHtml();
+      } else {
+        shell.innerHTML = liveHtml();
+        paintLive();
+      }
     } else if (save.act === "evening" && save.report) {
       const ctx = eveningCtx(save.report);
       const outcome = resolveEvening(ctx);
@@ -675,10 +773,20 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
 
   function pickCard(id: CardId): void {
     if (save.act !== "cards" || !cardById(id)) return;
-    try {
-      preview = runDay(state, id, { fireUsed: save.fireUsed, fireMax });
-    } catch {
-      return;
+    if (BOX_MODE) {
+      try {
+        preview = runDay(state, id, { fireUsed: save.fireUsed, fireMax });
+      } catch {
+        return;
+      }
+      live = null;
+    } else {
+      try {
+        live = startLiveDay(state, id, { fireUsed: 0 });
+      } catch {
+        return;
+      }
+      preview = null;
     }
     const now = Date.now();
     startedAt = now;
@@ -694,7 +802,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     persistDaily();
     logExperiment(storage, arm, "pick", { day: save.day, cardId: id });
     render();
-    startRunClock();
+    if (BOX_MODE) startRunClock();
   }
 
   function addFire(): void {
@@ -752,6 +860,21 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       render();
     } else if (act === "flow-fire") {
       addFire();
+    } else if (act === "flow-live-close" && save.act === "running" && live) {
+      finishLiveRun();
+    } else if (act === "flow-live-pace" && save.act === "running" && live) {
+      const order: LivePaceId[] = ["slow", "std", "fast"];
+      livePace = order[(order.indexOf(livePace) + 1) % order.length];
+      try {
+        storage.setItem("laoyou.daily.pace", livePace);
+      } catch {
+        /* 只影响下次默认，当前局仍照常变速 */
+      }
+      const button = shell.querySelector<HTMLElement>("[data-live-pace]");
+      if (button) {
+        button.dataset.pace = livePace;
+        button.textContent = `节奏：${PACE_VISIBLE[livePace]}`;
+      }
     } else if (act === "flow-next-day" && save.act === "evening") {
       openingRename = false;
       save = { ...save, act: "morning", day: save.day + 1, planId: null, startedAt: null, report: null, fireUsed: 0 };
@@ -826,7 +949,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
 
   return {
     render: () => {
-      if (save.act === "running" && !preview) {
+      if (save.act === "running" && !preview && !live) {
         try {
           if (save.planId) preview = runDay(state, save.planId, { fireUsed: save.fireUsed, fireMax });
           finishRun();
@@ -839,5 +962,8 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         render();
       }
     },
+    onWorldMinute,
+    liveState: () => (save.act === "running" && live && !live.done ? live.state : null),
+    liveSpeed: () => (save.act === "running" && live && !live.done ? LIVE_PACE[livePace].speed : null),
   };
 }
