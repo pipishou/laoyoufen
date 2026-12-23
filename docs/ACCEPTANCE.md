@@ -3076,7 +3076,7 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 | 类型 / 测试 | `npx tsc --noEmit` rc=0；`npx vitest run --no-file-parallelism` **253 文件 / 2571 例全过**（253 = 252+mb86.test.ts；2571 = 2561+10，176.54s） |
 | 构建 | `npm run -s build` ×2 同 id `b8e3912db6`；`ai_gate` 后重建两次同 id **`1ade9190dd`（最终）**；index-Ni9GeB9D.js raw 667,989 B，gzip9 245,509 B |
 | 小门 | copy_gate rc=0 · debug_exit_gate rc=0 · ai_gate rc=0 · framediff classic **30/30** |
-| mb86 探针 | W1 分支 **76/76**；main 合并后 **74/76**（两红为环境性：`j_first_paint` 硬编码 W1 分支旧 dist 文件名 `index-BNLn3wKT.js`；`z_tree_assert` 白名单未含 W2/W3 新建 6 份未跟踪文档）→ P1401/P1402 |
+| mb86 探针 | W1 分支 **76/76**；main 合并后 **74/76**（两红为环境性：`j_first_paint` 硬编码 W1 分支旧 dist 文件名 `index-BNLn3wKT.js`；`z_tree_assert` 白名单未含 W2/W3 新建 6 份未跟踪文档）→ P1401/P1402；设施修复 `3d7fa7db`（合入 `f7596e8a`）后 main 复跑 **76/76 ALL PASS**（pinned baseline 244107→245092 Δ985B · bad=[] · 日志 `runs/mb86/evidence/probe-after-hygiene.txt`） |
 | mobile 探针 | classic 8 设备 **115/117**（两红 `tap_floor:iphone-13-land` / `galaxy-s8-land` 的 `.prefsbtn` 17.5×21.8 / 16.9×21.8 = 旧债 P1365） |
 | 四种子替身 | main 整轮：月均营收 **69,889 / 81,324 / 85,613 / 83,044** 逐位不变；期末现金 128,937 / 119,205 / 161,907 / 110,839；`git diff main -- game/src/sim` 空 |
 | 未重扫 | 旧探针 34 支整批沿用 MB85′ 29/34（红 5 支为 P1393/P1343×2/P1394/P1365）；`gen:server` 在 main 上未重跑；真机留 MB89′；未重存 framediff 基准 |
@@ -3090,7 +3090,7 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 ### 一百零六·四 缺口账
 
 - 本批新开 **P1396–P1400**（W1 文档 §六）：三档无可听可触节奏层 · 后台 rAF 节流下「全程店景可见」是直播非补帧 · 世界背景光段仅轻量采样 · 首屏轻量只在单次 CDP 条件量得 · 早收市补算同账未验阅读满足感。
-- 主窗新记 **P1401** mb86_probe `j_first_paint` 硬编码 dist 文件名（main 构建即红，与 P1393 同类）· **P1402** mb86_probe `z_tree_assert` 白名单未含并行窗口未跟踪文档（与 P1394 同类）。
+- 主窗新记 **P1401** mb86_probe `j_first_paint` 硬编码 dist 文件名（main 构建即红，与 P1393 同类）· **P1402** mb86_probe `z_tree_assert` 白名单未含并行窗口未跟踪文档（与 P1394 同类）。**两条均已修**：W1 `batch/mb86b-probe-hygiene` `3d7fa7db` → main 合并 `f7596e8a`——改包基线钉进 `tools/gate/mb86_bundle_baseline.json`（beforeGzip 244107B · 来源 `17399daa` 时的 `index-BNLn3wKT.js`，判据 −1024…+15360B 不变），白名单只豁免 `runs/`、`.junshi/handoff/` 与收口件（`.junshi/ledger.md`、`docs/ACCEPTANCE.md`），产品代码/测试/其它工具探针仍逐一拒绝（边界自测：8 允许 / 4 拒绝，15360/−1024 通过、15361/−1025 拒绝）。
 - 仍未验：真机 iOS / 微信 X5 / 真机触屏读屏（P1266/P1270/P1359/P1368/P1373/P1388）· 真实上游 DeepSeek（P1374）· 真机竖屏取景导播（店景上 60%）、40 秒体感标定留真机后调。
 - 下一批：MB87′ 给手（W3 进行中）→ MB88′ 给话（W2 阶段 1 已交 `bd33df08`，等 main 含 MB87′ 后接阶段 2）。
 
