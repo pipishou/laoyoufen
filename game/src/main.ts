@@ -204,6 +204,18 @@ function loadOrCreate(): GameState {
   if (boot.notice) bootBadSave = boot.notice;
   if (boot.state) return boot.state;
   // 存档种子取时间戳：同一次开局内所有随机都走 state.rng
+  // 批 MB87′：仅供测试/探针的新档种子（`?seed=N`）；正常新档仍取时间戳，已有档不受影响。
+  try {
+    const seedRaw = new URLSearchParams(window.location.search).get("seed");
+    if (seedRaw && /^\d+$/.test(seedRaw)) {
+      const seed = Number(seedRaw) >>> 0;
+      // 批 MB87′：行情（停水/赶圩…）与街坊报按 `state.playerId` 哈希，探针要逐次同数
+      // 就得连 playerId 一起钉死；只影响带 ?seed 的新建测试档，正常新档仍随机。
+      if (seed > 0) return createInitialState(`mb87-seed-${seed}`, seed);
+    }
+  } catch {
+    /* 解析不了就按老口径走时间戳 */
+  }
   return createInitialState(newPlayerId(), Date.now() & 0x7fffffff);
 }
 
