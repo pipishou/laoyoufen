@@ -36,6 +36,26 @@ CONSOLE_ERRORS: list[str] = []
 CONSOLE_EXPECTED: list[str] = []
 MUTATE = ""
 
+# 并行窗口只写文档/计划/运行记录（照 tools/gate/mb86_probe.py 同一口径）。
+# 产品代码（game/src/** 等）不在此列，仍只认本批 allowed 白名单。
+SHARED_DOC_PREFIXES = (
+    r"^\.junshi/handoff/",
+    r"^runs/",
+)
+CLOSURE_FILES = (
+    r"^\.junshi/ledger\.md$",
+    r"^docs/ACCEPTANCE\.md$",
+    # 并行窗口 MB86′ 的收口文档与设施文件（探针 + 只读基线 json），非产品席位。
+    r"^docs/批MB86[^/]*\.md$",
+    r"^tools/gate/mb86",
+)
+
+
+def allowed_tree_change(path: str, batch_patterns: tuple[str, ...]) -> bool:
+    """允许本批白名单、并行窗口只写记录，以及主窗的合入收口件。"""
+    return any(re.search(p, path) for p in (*batch_patterns, *SHARED_DOC_PREFIXES, *CLOSURE_FILES))
+
+
 MUT_ALL_OK = (
     '    frenzy: frenzyManualCheck(state).ok,\n    serve: shiftCheck(state, "serve").ok,\n    pull: shiftCheck(state, "pull").ok,',
     "    frenzy: true,\n    serve: true,\n    pull: true,",
@@ -857,7 +877,7 @@ def main() -> int:
         r"^game/tools/mb87\.test\.ts$", r"^tools/gate/mb87_probe\.py$",
         r"^game/data/evidence/mb87-2026-12-23/", r"^docs/批MB87[^/]*\.md$", r"^runs/mb87/",
     ]
-    bad = [x for x in changed if not any(re.search(p, x) for p in allowed)]
+    bad = [x for x in changed if not allowed_tree_change(x, tuple(allowed))]
     simdiff = git("diff", START, "--", "game/src/sim")
     add("z_tree_assert", not bad and simdiff == "", f"start={START} changed={len(changed)} bad={bad} simDiffEmpty={simdiff == ''} files={changed}")
     data.update({"changed": changed, "bad_paths": bad, "sim_diff_empty": simdiff == "", "results": results})

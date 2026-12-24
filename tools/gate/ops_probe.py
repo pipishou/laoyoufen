@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """批 MB81′ · 日循环三天操作计数（真实 pointerdown）。
 
+MB86′ 后默认 daily 是 live，本旧盒回归探针自行钉住 `?mode=daily&daily=box`。
 策略 default：晨报看牌 -> 选牌 -> running 内可点就添火（至多2）-> 等晚报 -> 收晚报；
 策略 skip：全程不碰火；两者各走三天。真实鼠标/触摸坐标派发，document 捕获阶段
 只记 e.target.closest('[data-act]')?.dataset.act。default 每天必做<=3、总<=5；
@@ -62,7 +63,7 @@ def wait_act(pg, act: str, timeout: int = 7000) -> None:
 
 
 def enter(pg, base: str, speed: int) -> None:
-    pg.goto(url_with(base, mode="daily", runspeed=str(speed)), wait_until="load", timeout=30000)
+    pg.goto(url_with(base, mode="daily", runspeed=str(speed), daily="box"), wait_until="load", timeout=30000)
     pg.wait_for_selector(".sitecard", timeout=25000)
     js_click(pg, '[data-site="alley"]')
     pg.wait_for_timeout(220)

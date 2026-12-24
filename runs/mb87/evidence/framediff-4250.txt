@@ -1,0 +1,38 @@
+[framediff] 包：dist/assets/index-7RCnIt7E.js · 676255 B · sha c23a57253cf8 · built 2026-12-23T22:50:29 · HEAD d17a995e（现算，不是构建时写的）
+[framediff] 目标：http://localhost:4250/
+[framediff] 建树：期望分支 batch/mb87c-gates · 来源 git · 本树 HEAD d17a995e
+[framediff] 浏览器 bundled-chromium · 状态 ['setup', 'shop', 'closing', 'closing-wait', 'closing-queue', 'recipe', 'recipe-price', 'recipe-score', 'ledger', 'closing-retail'] × 视口 3 → D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork53\game\data\evidence\framediff\framediff_probe\shots
+[framediff] 夹具：名字种子 已钉 (1765000000000) · 静定 已过 · 不稳的格子 0
+[framediff] PIN 逐格对上（30 行 = 状态 × 视口，setup 那格 skipped）
+  ok   setup/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   setup/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   setup/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  FAIL shop/375x667.png: 尺寸变了 (349, 20533) → (375, 667)
+  FAIL shop/768x1024.png: 尺寸变了 (672, 17451) → (768, 1024)
+  FAIL shop/1440x900.png: 尺寸变了 (1048, 21551) → (1440, 900)
+  FAIL closing/375x667.png: 尺寸变了 (275, 541) → (375, 667)
+  FAIL closing/768x1024.png: 尺寸变了 (316, 516) → (768, 1024)
+  FAIL closing/1440x900.png: 尺寸变了 (494, 618) → (1440, 900)
+  FAIL closing-wait/375x667.png: 尺寸变了 (275, 657) → (375, 667)
+  FAIL closing-wait/768x1024.png: 尺寸变了 (316, 564) → (768, 1024)
+  FAIL closing-wait/1440x900.png: 尺寸变了 (494, 754) → (1440, 900)
+  FAIL closing-queue/375x667.png: 尺寸变了 (275, 635) → (375, 667)
+  FAIL closing-queue/768x1024.png: 尺寸变了 (316, 564) → (768, 1024)
+  FAIL closing-queue/1440x900.png: 尺寸变了 (494, 698) → (1440, 900)
+  FAIL recipe/375x667.png: 尺寸变了 (347, 396) → (375, 667)
+  FAIL recipe/768x1024.png: 尺寸变了 (462, 349) → (768, 1024)
+  FAIL recipe/1440x900.png: 尺寸变了 (720, 419) → (1440, 900)
+  FAIL recipe-price/375x667.png: 尺寸变了 (349, 47) → (375, 667)
+  FAIL recipe-price/768x1024.png: 尺寸变了 (462, 48) → (768, 1024)
+  FAIL recipe-price/1440x900.png: 尺寸变了 (720, 57) → (1440, 900)
+  FAIL recipe-score/375x667.png: 尺寸变了 (335, 27) → (375, 667)
+  FAIL recipe-score/768x1024.png: 尺寸变了 (187, 46) → (768, 1024)
+  FAIL recipe-score/1440x900.png: 尺寸变了 (292, 56) → (1440, 900)
+  FAIL ledger/375x667.png: 尺寸变了 (349, 750) → (375, 667)
+  FAIL ledger/768x1024.png: 尺寸变了 (672, 565) → (768, 1024)
+  FAIL ledger/1440x900.png: 尺寸变了 (1048, 707) → (1440, 900)
+  FAIL closing-retail/375x667.png: 尺寸变了 (275, 553) → (375, 667)
+  FAIL closing-retail/768x1024.png: 尺寸变了 (316, 530) → (768, 1024)
+  FAIL closing-retail/1440x900.png: 尺寸变了 (494, 642) → (1440, 900)
+[framediff] 不通过：shop/375x667.png, shop/768x1024.png, shop/1440x900.png, closing/375x667.png, closing/768x1024.png, closing/1440x900.png, closing-wait/375x667.png, closing-wait/768x1024.png, closing-wait/1440x900.png, closing-queue/375x667.png, closing-queue/768x1024.png, closing-queue/1440x900.png, recipe/375x667.png, recipe/768x1024.png, recipe/1440x900.png, recipe-price/375x667.png, recipe-price/768x1024.png, recipe-price/1440x900.png, recipe-score/375x667.png, recipe-score/768x1024.png, recipe-score/1440x900.png, ledger/375x667.png, ledger/768x1024.png, ledger/1440x900.png, closing-retail/375x667.png, closing-retail/768x1024.png, closing-retail/1440x900.png —— 要么把变化圈进 --allow，要么确认后重存基准
+rc=1

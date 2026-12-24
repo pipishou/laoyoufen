@@ -1,5 +1,5 @@
 {
-  "url": "http://localhost:4253/",
+  "url": "http://localhost:4250/",
   "start": "da398ae8",
   "seed": "164",
   "a_slow": {
@@ -7,8 +7,8 @@
     "cid": "open_regular",
     "first_bubble": {
       "pull": 0.09,
-      "serve": 17.48,
-      "frenzy": 31.55
+      "serve": 17.38,
+      "frenzy": 31.42
     },
     "clock_at_first": {
       "pull": "06:00",
@@ -16,7 +16,7 @@
       "frenzy": "07:03"
     },
     "first_slot": {
-      "t": 8.17,
+      "t": 8.19,
       "kind": "pull",
       "text": "手边：招呼一声",
       "touch": true,
@@ -96,13 +96,13 @@
         "bubble_gone": true
       },
       "serve": {
-        "t": 7.14,
+        "t": 7.09,
         "used": 2,
         "cash_before": 14970,
         "cash_after": 14994.999999999996,
         "bubble_gone": true
       },
-      "cap_t": 7.41
+      "cap_t": 7.39
     },
     "snapshot_after_cap": {
       "fireUsed": 2,
@@ -126,7 +126,7 @@
     "error": null,
     "cid": "open_regular",
     "slot": {
-      "t": 8.17,
+      "t": 8.16,
       "kind": "pull",
       "text": "手边：招呼一声",
       "rect": {
@@ -147,7 +147,7 @@
       ],
       "fireUsed_snap": 1
     },
-    "close_ms": 109,
+    "close_ms": 125,
     "stats": {
       "revenue": "711",
       "served": "56",
@@ -189,7 +189,7 @@
       ]
     },
     "resume": {
-      "resume_ms": 625,
+      "resume_ms": 282,
       "act": "running",
       "flowLive": "1",
       "clock": "06:10",
@@ -216,7 +216,7 @@
       ]
     },
     "bad": {
-      "to_evening_ms": 203,
+      "to_evening_ms": 125,
       "act": "evening",
       "flowLive": "",
       "liveKey_after": false,
@@ -272,29 +272,29 @@
           "6"
         ],
         [
-          1.05,
+          1.06,
           "5"
         ],
         [
-          2.06,
+          2.0,
           "4"
         ],
         [
-          2.98,
+          3.08,
           "3"
         ],
         [
-          4.09,
+          4.05,
           "2"
         ],
         [
-          5.06,
+          5.02,
           "1"
         ]
       ],
-      "gone_s": 6.03,
-      "clock_after": "06:02",
-      "clock_after2": "06:05",
+      "gone_s": 6.08,
+      "clock_after": "06:01",
+      "clock_after2": "06:04",
       "bubble_after": "pull",
       "pending_state_after": null,
       "frozen_samples": [
@@ -305,7 +305,7 @@
           15633.939999999979
         ],
         [
-          0.11,
+          0.12,
           "06:01",
           "0",
           15633.939999999979
@@ -803,9 +803,10 @@
     }
   },
   "changed": [
-    "game/src/flow/shell.css",
-    "game/src/flow/shell.ts",
-    "game/src/main.ts",
+    ".junshi/ledger.md",
+    "docs/ACCEPTANCE.md",
+    "docs/批MB86-开灯-2026-12-23.md",
+    "docs/批MB87-给手-2026-12-23.md",
     "game/data/evidence/mb87-2026-12-23/a-bubble-frenzy.png",
     "game/data/evidence/mb87-2026-12-23/a-bubble-pull.png",
     "game/data/evidence/mb87-2026-12-23/a-bubble-serve.png",
@@ -832,8 +833,40 @@
     "game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.txt",
     "game/data/evidence/mb87-2026-12-23/mb87-probe.json",
     "game/src/flow/hand.ts",
+    "game/src/flow/shell.css",
+    "game/src/flow/shell.ts",
+    "game/src/main.ts",
     "game/tools/mb87.test.ts",
-    "tools/gate/mb87_probe.py"
+    "runs/mb86/03-验收.md",
+    "runs/mb86/04-JHC.md",
+    "runs/mb86/evidence/deploy.txt",
+    "runs/mb86/evidence/gates.txt",
+    "runs/mb86/evidence/mobile.txt",
+    "runs/mb86/evidence/online_sha.txt",
+    "runs/mb86/evidence/probe-after-hygiene.txt",
+    "runs/mb86/evidence/site_gate.txt",
+    "runs/mb86/evidence/test-gate.txt",
+    "runs/mb86/run.json",
+    "runs/mb86/summary.json",
+    "runs/mb87/evidence/mb87-probe-main-after-hygiene.json",
+    "runs/mb87/evidence/probe-main-after-hygiene.txt",
+    "tools/gate/mb86_bundle_baseline.json",
+    "tools/gate/mb86_probe.py",
+    "tools/gate/mb87_probe.py",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/01-375x667.png",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/02-667x375.png",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/03-390x844.png",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/04-768x1024.png",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/05-1440x900.png",
+    "game/data/evidence/mb87-2026-12-23/run.json",
+    "game/data/evidence/mb87-2026-12-23/stamp.txt",
+    "runs/mb87/evidence/eye-gate.txt",
+    "runs/mb87/evidence/framediff-4250-classic.txt",
+    "runs/mb87/evidence/framediff-4250.txt",
+    "runs/mb87/evidence/mb86-probe-on-main.txt",
+    "runs/mb87/evidence/mobile-4250-classic.txt",
+    "runs/mb87/evidence/mobile-4250.txt",
+    "runs/mb87/evidence/probe-after-eye.txt"
   ],
   "bad_paths": [],
   "sim_diff_empty": true,
@@ -841,17 +874,17 @@
     {
       "name": "a_three_bubbles",
       "ok": true,
-      "msg": "first_bubble(s)={'pull': 0.09, 'serve': 17.48, 'frenzy': 31.55} clocks={'pull': '06:00', 'serve': '06:35', 'frenzy': '07:03'} seen=['pull', 'serve', 'frenzy'] err=None"
+      "msg": "first_bubble(s)={'pull': 0.09, 'serve': 17.38, 'frenzy': 31.42} clocks={'pull': '06:00', 'serve': '06:35', 'frenzy': '07:03'} seen=['pull', 'serve', 'frenzy'] err=None"
     },
     {
       "name": "b_frenzy_at_gauge",
       "ok": true,
-      "msg": "frenzy_first=31.55s clock=07:03 (gauge>=25 at m60; no frenzy before 29s) err=None"
+      "msg": "frenzy_first=31.42s clock=07:03 (gauge>=25 at m60; no frenzy before 29s) err=None"
     },
     {
       "name": "d_hand_slot",
       "ok": true,
-      "msg": "slot_first={'t': 8.17, 'kind': 'pull', 'text': '手边：招呼一声', 'touch': True, 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}} (8s 后收回，底栏一枚，>=44px 且命中自身)"
+      "msg": "slot_first={'t': 8.19, 'kind': 'pull', 'text': '手边：招呼一声', 'touch': True, 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}} (8s 后收回，底栏一枚，>=44px 且命中自身)"
     },
     {
       "name": "j_zero_intervention",
@@ -881,7 +914,7 @@
     {
       "name": "c_click_applies",
       "ok": true,
-      "msg": "pull={'t': 0.09, 'used': 1, 'cash_before': 15000, 'cash_after': 14970, 'bubble_gone': True} serve={'t': 7.14, 'used': 2, 'cash_before': 14970, 'cash_after': 14994.999999999996, 'bubble_gone': True} (pull 现金恰 −30、used 1；serve used 2、不扣钱；点完气泡消失)"
+      "msg": "pull={'t': 0.09, 'used': 1, 'cash_before': 15000, 'cash_after': 14970, 'bubble_gone': True} serve={'t': 7.09, 'used': 2, 'cash_before': 14970, 'cash_after': 14994.999999999996, 'bubble_gone': True} (pull 现金恰 −30、used 1；serve used 2、不扣钱；点完气泡消失)"
     },
     {
       "name": "e_cap_arms",
@@ -891,27 +924,27 @@
     {
       "name": "d_hand_slot",
       "ok": true,
-      "msg": "slot={'t': 8.17, 'kind': 'pull', 'text': '手边：招呼一声', 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}, 'touch': True, 'hit': True, 'used_before': 0, 'used_after': 1, 'cash_before': 15000, 'cash_after': 15006.399999999994, 'slot_gone': True, 'spent': ['pull'], 'fireUsed_snap': 1} (气泡 8s 后进手边，点手边：used 0→1、现金 −30、手边撤)"
+      "msg": "slot={'t': 8.16, 'kind': 'pull', 'text': '手边：招呼一声', 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}, 'touch': True, 'hit': True, 'used_before': 0, 'used_after': 1, 'cash_before': 15000, 'cash_after': 15006.399999999994, 'slot_gone': True, 'spent': ['pull'], 'fireUsed_snap': 1} (气泡 8s 后进手边，点手边：used 0→1、现金 −30、手边撤)"
     },
     {
       "name": "g_close_early",
       "ok": true,
-      "msg": "close_after_slot_click=109ms stats={'revenue': '711', 'served': '56', 'cash': '15606', 'score': '68'} liveKeyAfter=False err=None"
+      "msg": "close_after_slot_click=125ms stats={'revenue': '711', 'served': '56', 'cash': '15606', 'score': '68'} liveKeyAfter=False err=None"
     },
     {
       "name": "h_reload_resume",
       "ok": true,
-      "msg": "pre clock=06:10 used=1 snap.fireUsed=1 snap.spent=['pull'] keys_ok=True → after reload resume_ms=625 clock=06:10→06:13 used=1 bubbles_after=[]"
+      "msg": "pre clock=06:10 used=1 snap.fireUsed=1 snap.spent=['pull'] keys_ok=True → after reload resume_ms=282 clock=06:10→06:13 used=1 bubbles_after=[]"
     },
     {
       "name": "h_reload_resume",
       "ok": true,
-      "msg": "bad_snapshot → {'to_evening_ms': 203, 'act': 'evening', 'flowLive': '', 'liveKey_after': False, 'stats': {'revenue': '724', 'served': '57', 'cash': '15712', 'score': '68'}, 'pageerrors_added': []} (不白屏、runDay 回落晚报、live 键已删；p0=[])"
+      "msg": "bad_snapshot → {'to_evening_ms': 125, 'act': 'evening', 'flowLive': '', 'liveKey_after': False, 'stats': {'revenue': '724', 'served': '57', 'cash': '15712', 'score': '68'}, 'pageerrors_added': []} (不白屏、runDay 回落晚报、live 键已删；p0=[])"
     },
     {
       "name": "f_event_paper",
       "ok": true,
-      "msg": "AUTO seed164 title='老客送豆豉'(expect regular_gift) choices=[('收下', True), ('回赠一碗', True)] bubble_during=False counts=[(0.05, '6'), (1.05, '5'), (2.06, '4'), (2.98, '3'), (4.09, '2'), (5.06, '1')] gone_after=6.03s clock_frozen=['06:01'] clock_after=06:02→06:05 pending_after=None bubble_after=pull err=None"
+      "msg": "AUTO seed164 title='老客送豆豉'(expect regular_gift) choices=[('收下', True), ('回赠一碗', True)] bubble_during=False counts=[(0.05, '6'), (1.06, '5'), (2.0, '4'), (3.08, '3'), (4.05, '2'), (5.02, '1')] gone_after=6.08s clock_frozen=['06:01'] clock_after=06:01→06:04 pending_after=None bubble_after=pull err=None"
     },
     {
       "name": "f_event_paper",
@@ -946,12 +979,12 @@
     {
       "name": "k_console",
       "ok": true,
-      "msg": "page_errors=[] console_errors=[] expected_daily_404=23"
+      "msg": "page_errors=[] console_errors=[] expected_daily_404=0"
     },
     {
       "name": "z_tree_assert",
       "ok": true,
-      "msg": "start=da398ae8 changed=31 bad=[] simDiffEmpty=True files=['game/src/flow/shell.css', 'game/src/flow/shell.ts', 'game/src/main.ts', 'game/data/evidence/mb87-2026-12-23/a-bubble-frenzy.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-pull.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-serve.png', 'game/data/evidence/mb87-2026-12-23/a-evening.png', 'game/data/evidence/mb87-2026-12-23/d-hand-slot-pull.png', 'game/data/evidence/mb87-2026-12-23/d-slot-after-click.png', 'game/data/evidence/mb87-2026-12-23/d-slot-before-click.png', 'game/data/evidence/mb87-2026-12-23/e-armA-no-bubble.png', 'game/data/evidence/mb87-2026-12-23/e-armB-after-serve.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto-gone.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-manual.png', 'game/data/evidence/mb87-2026-12-23/g-close-early-evening.png', 'game/data/evidence/mb87-2026-12-23/h-bad-snapshot-fallback-evening.png', 'game/data/evidence/mb87-2026-12-23/h-before-reload.png', 'game/data/evidence/mb87-2026-12-23/i-layout-1440x900.png', 'game/data/evidence/mb87-2026-12-23/i-layout-360x800.png', 'game/data/evidence/mb87-2026-12-23/i-layout-375x667.png', 'game/data/evidence/mb87-2026-12-23/i-layout-390x844.png', 'game/data/evidence/mb87-2026-12-23/i-layout-430x932.png', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.txt', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.txt', 'game/data/evidence/mb87-2026-12-23/mb87-probe.json', 'game/src/flow/hand.ts', 'game/tools/mb87.test.ts', 'tools/gate/mb87_probe.py']"
+      "msg": "start=da398ae8 changed=64 bad=[] simDiffEmpty=True files=['.junshi/ledger.md', 'docs/ACCEPTANCE.md', 'docs/批MB86-开灯-2026-12-23.md', 'docs/批MB87-给手-2026-12-23.md', 'game/data/evidence/mb87-2026-12-23/a-bubble-frenzy.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-pull.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-serve.png', 'game/data/evidence/mb87-2026-12-23/a-evening.png', 'game/data/evidence/mb87-2026-12-23/d-hand-slot-pull.png', 'game/data/evidence/mb87-2026-12-23/d-slot-after-click.png', 'game/data/evidence/mb87-2026-12-23/d-slot-before-click.png', 'game/data/evidence/mb87-2026-12-23/e-armA-no-bubble.png', 'game/data/evidence/mb87-2026-12-23/e-armB-after-serve.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto-gone.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-manual.png', 'game/data/evidence/mb87-2026-12-23/g-close-early-evening.png', 'game/data/evidence/mb87-2026-12-23/h-bad-snapshot-fallback-evening.png', 'game/data/evidence/mb87-2026-12-23/h-before-reload.png', 'game/data/evidence/mb87-2026-12-23/i-layout-1440x900.png', 'game/data/evidence/mb87-2026-12-23/i-layout-360x800.png', 'game/data/evidence/mb87-2026-12-23/i-layout-375x667.png', 'game/data/evidence/mb87-2026-12-23/i-layout-390x844.png', 'game/data/evidence/mb87-2026-12-23/i-layout-430x932.png', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.txt', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.txt', 'game/data/evidence/mb87-2026-12-23/mb87-probe.json', 'game/src/flow/hand.ts', 'game/src/flow/shell.css', 'game/src/flow/shell.ts', 'game/src/main.ts', 'game/tools/mb87.test.ts', 'runs/mb86/03-验收.md', 'runs/mb86/04-JHC.md', 'runs/mb86/evidence/deploy.txt', 'runs/mb86/evidence/gates.txt', 'runs/mb86/evidence/mobile.txt', 'runs/mb86/evidence/online_sha.txt', 'runs/mb86/evidence/probe-after-hygiene.txt', 'runs/mb86/evidence/site_gate.txt', 'runs/mb86/evidence/test-gate.txt', 'runs/mb86/run.json', 'runs/mb86/summary.json', 'runs/mb87/evidence/mb87-probe-main-after-hygiene.json', 'runs/mb87/evidence/probe-main-after-hygiene.txt', 'tools/gate/mb86_bundle_baseline.json', 'tools/gate/mb86_probe.py', 'tools/gate/mb87_probe.py', 'game/data/evidence/mb87-2026-12-23/eye_gate/01-375x667.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/02-667x375.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/03-390x844.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/04-768x1024.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/05-1440x900.png', 'game/data/evidence/mb87-2026-12-23/run.json', 'game/data/evidence/mb87-2026-12-23/stamp.txt', 'runs/mb87/evidence/eye-gate.txt', 'runs/mb87/evidence/framediff-4250-classic.txt', 'runs/mb87/evidence/framediff-4250.txt', 'runs/mb87/evidence/mb86-probe-on-main.txt', 'runs/mb87/evidence/mobile-4250-classic.txt', 'runs/mb87/evidence/mobile-4250.txt', 'runs/mb87/evidence/probe-after-eye.txt']"
     }
   ],
   "passed": 23,
