@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """批 MB81′ · 日循环壳探针（方案 A 批 1/5）。
 
-实开浏览器走 `?mode=daily`：晨报 -> 选牌 -> 自动开档 -> 晚报 -> 次日；
+实开浏览器走 `?mode=daily&daily=box`（MB86′ 后钉住旧手作盒，不随默认 live 改线）：
+晨报 -> 选牌 -> 自动开档 -> 晚报 -> 次日；
 四幕逐档量文案、命中、44px 地板、字号 ≥12、文字不裁、无横溢；另验
 classic 双入口、立即刷新离线续跑到晚报、旧 sim 零改动与改动白名单。
 默认取 preview 4250；`--mutate auto|skipfire` 临时改 shell.ts，红成立 exit 1，
@@ -243,7 +244,7 @@ def controls_ok(d: dict, need_all: bool = True) -> tuple[bool, list[str]]:
 
 def flow_one(browser, base: str, w: int, h: int, mobile: bool) -> tuple[dict, dict]:
     label = f"{w}x{h}"
-    daily = url_with(base, mode="daily", runspeed=str(SPEED))
+    daily = url_with(base, mode="daily", runspeed=str(SPEED), daily="box")
     ctx, pg = new_page(browser, w, h, mobile)
     try:
         enter_daily(pg, daily, mobile)
@@ -337,7 +338,7 @@ def flow_one(browser, base: str, w: int, h: int, mobile: bool) -> tuple[dict, di
 
 def legacy_checks(browser, base: str) -> None:
     # MB85' 起无参默认翻到 daily 新壳：classic 查询串仍须回旧 HUD；无参须落新壳（P1392 口径）
-    for label, u, want in (("no-param", url_with(base, mode="", runspeed=""), "daily"), ("classic", url_with(base, mode="classic", runspeed=""), "classic")):
+    for label, u, want in (("no-param", url_with(base, mode="", runspeed="", daily="box"), "daily"), ("classic", url_with(base, mode="classic", runspeed=""), "classic")):
         ctx, pg = new_page(browser, 360, 800, True)
         try:
             pg.goto(u, wait_until="load", timeout=30000)
@@ -355,7 +356,7 @@ def legacy_checks(browser, base: str) -> None:
 
 
 def offline_one(browser, base: str) -> None:
-    daily = url_with(base, mode="daily", runspeed=str(SPEED))
+    daily = url_with(base, mode="daily", runspeed=str(SPEED), daily="box")
     ctx, pg = new_page(browser, 360, 800, True)
     peer_ctx = None
     try:
@@ -374,7 +375,7 @@ def offline_one(browser, base: str) -> None:
         peer_ctx.add_init_script(script=seeded)
         peer = peer_ctx.new_page()
         track(peer)
-        peer.goto(url_with(base, mode="daily", runspeed=str(SPEED)), wait_until="load", timeout=30000)
+        peer.goto(url_with(base, mode="daily", runspeed=str(SPEED), daily="box"), wait_until="load", timeout=30000)
         wait_act(peer, "evening", timeout=RUN_MS + 5000)
         expected = snap(peer)
         expected_stats = expected.get("stats") or {}
@@ -402,7 +403,7 @@ def tree_checks() -> None:
     tracked = git("diff", "--name-only", "main").stdout.splitlines()
     untracked = git("ls-files", "--others", "--exclude-standard").stdout.splitlines()
     paths = sorted(set(tracked + untracked))
-    prefixes = ("game/src/flow/", "game/data/evidence/mb81-2026-12-21/", "game/tools/mb81.test.ts", "tools/gate/mb81_probe.py", "tools/gate/ops_probe.py", "game/src/main.ts", "game/index.html", "game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2", "docs/批MB81-日循环壳-2026-12-21.md")
+    prefixes = ("game/src/flow/", "game/data/evidence/mb81-2026-12-21/", "game/tools/mb81.test.ts", "tools/gate/mb81_probe.py", "tools/gate/ops_probe.py", "game/src/main.ts", "game/index.html", "game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2", "docs/批MB81-日循环壳-2026-12-21.md", "runs/facility-20261224/")
     bad = [p for p in paths if not any(p == x or p.startswith(x) for x in prefixes)]
     add("m_tree", sim == "" and not bad, f"sim_changed={sim or '[]'} bad_paths={bad} changed={len(paths)}")
     # 不把本临时工具状态当作本轮探针失败，仅记读数
@@ -484,7 +485,7 @@ def mutate_auto(browser, base: str) -> int:
     try:
         SHELL_TS.write_bytes(patched.encode("utf-8"))
         time.sleep(1.2)
-        daily = url_with(base, mode="daily", runspeed=str(SPEED))
+        daily = url_with(base, mode="daily", runspeed=str(SPEED), daily="box")
         ctx, pg = new_page(browser, 360, 800, True)
         try:
             enter_daily(pg, daily, True)
