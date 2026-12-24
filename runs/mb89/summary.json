@@ -4,10 +4,10 @@
     "build":  "22acfe7af9",
     "numbers":  {
                     "items_total":  19,
-                    "pass":  16,
+                    "pass":  17,
                     "fail":  1,
                     "blocked":  0,
-                    "not_run":  2,
+                    "not_run":  1,
                     "flaky":  0,
                     "S0":  12,
                     "S1":  7,
@@ -16,7 +16,7 @@
                 },
     "release":  {
                     "verdict":  "conditional",
-                    "reason":  "候选机器面 16/19 pass：三绿与生产构建 22acfe7af9 ×2、vitest 255 文件 2596 例全过、帧差30/30零像素、四种子逐位 69889/81324/85613/83044、daily 真跑213.55s五天一局60fps、43支扫批36绿/7条均归已入账旧债；未通过项是 IT-14 未部署、IT-15 无三真人记录、IT-19 最终候选消融未完（MB87 no-arm 仅超时假红、MB86/MB84 仅保留旧批证据）。机器验证可作为候选交接，不等于已上线或真人验收。",
+                    "reason":  "19 项中 17 pass / 1 fail / 1 not_run：候选机器面（三绿、构建 22acfe7af9 ×2、vitest 255 文件 2596 例、帧差30/30、四种子逐位不变、daily 213.55s 五天一局60fps、43支扫批36绿/7旧债）已复核；W0 已部署上线并完成 IT-14（deploy rc0、site_gate 29/29 rc0、线上16文件SHA全SAME、真实Chromium干净档案线上开档running、无页面/控制台错误）。仍未收敛：IT-15 三名不同真人各两天原始记录未收（not_run，S0）；IT-19 最终候选全量消融工具稳健性未完成（fail，S1，MB87 no-arm 仅超时假红、MB86/MB84 仅旧批证据）。release 按规则保持 conditional：已上线可玩，不等于真人体验验收完成。",
                     "owner":  "W0 cs_29t7hTEEvb"
                 }
 }

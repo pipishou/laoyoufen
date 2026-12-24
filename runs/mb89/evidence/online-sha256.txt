@@ -1,0 +1,22 @@
+﻿
+path                                                    http   bytes online_sha256                                                    local_sha256                                                     verdict
+----                                                    ----   ----- -------------                                                    ------------                                                     -------
+assets/beat-BcpsiOj7.js                                 200     3283 6571f1d242c8ff673dc6b3943519b7b3f42dd567b3e480ff0995ed682f1abd6d 6571f1d242c8ff673dc6b3943519b7b3f42dd567b3e480ff0995ed682f1abd6d SAME   
+assets/fusion-pixel-12px-proportional-sc-0Y_udKxT.woff2 200    68624 3a0e7f193ac3a634cb5b507dfdb2c1437ebbc591354c0d8819937db8619f40b4 3a0e7f193ac3a634cb5b507dfdb2c1437ebbc591354c0d8819937db8619f40b4 SAME   
+assets/index-BXa8XaNS.css                               200   162894 10c42e83ae90da32db4ec918473166be787da11f01d74dc9a2bb069bbc6a1bc5 10c42e83ae90da32db4ec918473166be787da11f01d74dc9a2bb069bbc6a1bc5 SAME   
+assets/index-CodxmwzC.js                                200   686744 2881613a063549725d16eeee7aad74a39f48bcb3278062b11d623ee2d42e06a1 2881613a063549725d16eeee7aad74a39f48bcb3278062b11d623ee2d42e06a1 SAME   
+assets/ledger-8y9z1fed.js                               200     8666 60b322c3331118a45f99bd7b6ed5ef09361ba7f929a1a44d87d9050a4633a0ed 60b322c3331118a45f99bd7b6ed5ef09361ba7f929a1a44d87d9050a4633a0ed SAME   
+assets/panels-C1AEjw1k.js                               200    99735 ed87f3cab81e0e79fd331b4fb4b17b98038c5020e275ed9b4aac2b9865e891b6 ed87f3cab81e0e79fd331b4fb4b17b98038c5020e275ed9b4aac2b9865e891b6 SAME   
+assets/phaser-C8OyYl_7.js                               200  1194434 e09607052bbde57c17256f6ec1913a267776e3c376c7a91e06817041195dbff2 e09607052bbde57c17256f6ec1913a267776e3c376c7a91e06817041195dbff2 SAME   
+assets/setup-B715_7I9.js                                200     3874 9dccd81a264c16a026908cfa407dbd687ed9f4165408ffe407a8bc962b99e9a1 9dccd81a264c16a026908cfa407dbd687ed9f4165408ffe407a8bc962b99e9a1 SAME   
+assets/world-EQigkMsz.js                                200    11812 2c744528ee91ddac39486128446073935d5dc637252ad1110be43c8678d382f2 2c744528ee91ddac39486128446073935d5dc637252ad1110be43c8678d382f2 SAME   
+icons/favicon-32.png                                    200      233 f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03 f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03 SAME   
+icons/icon-192.png                                      200      672 41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104 41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104 SAME   
+icons/icon-512.png                                      200     2041 a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449 a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449 SAME   
+icons/icon-512-maskable.png                             200     2037 c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b SAME   
+index.html                                              200     2443 3c79f842426e8fbc4f1746d9fa7b0a8eda62e8a8e3b89f618db6aefd22af0590 3c79f842426e8fbc4f1746d9fa7b0a8eda62e8a8e3b89f618db6aefd22af0590 SAME   
+manifest.json                                           200     1033 2ee9d99387ccd791233edf7cc2882b8828b353d9f4e25726ad8bb332069a1548 2ee9d99387ccd791233edf7cc2882b8828b353d9f4e25726ad8bb332069a1548 SAME   
+sw.js                                                   200     4477 36e2d6b950878048b2e700b7f906d19655021c4f9f444910fefa81270a5b7772 36e2d6b950878048b2e700b7f906d19655021c4f9f444910fefa81270a5b7772 SAME   
+
+
+

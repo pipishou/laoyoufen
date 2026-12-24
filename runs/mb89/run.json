@@ -5,7 +5,7 @@
     "name": "老友粉店（广西老友粉模拟器）· 日循环 2.0 收口 · MB89′",
     "profile": "P1",
     "build": "22acfe7af9",
-    "scope": "fork51 batch/mb89-closeout；main@18f3aa7f 合入为 7541e8fbb72310b3d6336a9c9ec35b9fcb559b1d；只验候选，不改产品。线上发布、三真人试玩未发生，conditional。"
+    "scope": "fork51 batch/mb89-closeout；main@18f3aa7f 合入为 7541e8fbb72310b3d6336a9c9ec35b9fcb559b1d，W0 收口提交 c2031082 已 fast-forward 进 main 并部署上线；只验候选，不改产品。线上机器核对已由 W0 完成，三真人试玩仍未发生，release conditional。"
   },
   "started_at": "2026-12-24T15:02:00+08:00",
   "fact_sources": [
@@ -20,7 +20,7 @@
   "schema": 2,
   "exit_conditions": [
     "最终 main 候选上 tsc、全量 vitest、build 同 id、copy/debug/gen、帧差、四种子、daily 长跑与 43 支扫批逐项取真实读数并归属",
-    "未部署线上、未取得三名不同真人各两天原始记录时，IT-14/IT-15 保持 not_run，release 只能 conditional",
+    "W0 已部署并完成线上机器核对，IT-14 可转 pass；未取得三名不同真人各两天原始记录时 IT-15 保持 not_run，IT-19 未收敛保持 fail，release 只能 conditional",
     "旧债不算新红也不算 pass；未完整完成的最终候选消融 IT-19 保持 fail，不拿旧批证据冒充候选通过",
     "W1 不改 ACCEPTANCE/ledger、不 push、不 deploy；上线与真人补证由 W0 收口"
   ],
@@ -31,10 +31,10 @@
     {"item": "给旧债洗白或宣称新玩法", "reason": "旧白名单/旧布局债单列；MB86–88 的产品与缺口由原批文档负责"}
   ],
   "gates": {"G-T0": "pass", "G-T1": "pass", "G-T2": "pass", "G-T3": "pass"},
-  "numbers": {"items_total": 19, "pass": 16, "fail": 1, "blocked": 0, "not_run": 2, "flaky": 0, "S0": 12, "S1": 7, "S2": 0, "S3": 0},
+  "numbers": {"items_total": 19, "pass": 17, "fail": 1, "blocked": 0, "not_run": 1, "flaky": 0, "S0": 12, "S1": 7, "S2": 0, "S3": 0},
   "release": {
     "verdict": "conditional",
-    "reason": "候选机器面 16/19 pass：三绿与生产构建 22acfe7af9 ×2、vitest 255 文件 2596 例全过、帧差30/30零像素、四种子逐位 69889/81324/85613/83044、daily 真跑213.55s五天一局60fps、43支扫批36绿/7条均归已入账旧债；未通过项是 IT-14 未部署、IT-15 无三真人记录、IT-19 最终候选消融未完（MB87 no-arm 仅超时假红、MB86/MB84 仅保留旧批证据）。机器验证可作为候选交接，不等于已上线或真人验收。",
+    "reason": "19 项中 17 pass / 1 fail / 1 not_run：候选机器面（三绿、构建 22acfe7af9 ×2、vitest 255 文件 2596 例、帧差30/30、四种子逐位不变、daily 213.55s 五天一局60fps、43支扫批36绿/7旧债）已复核；W0 已部署上线并完成 IT-14（deploy rc0、site_gate 29/29 rc0、线上16文件SHA全SAME、真实Chromium干净档案线上开档running、无页面/控制台错误）。仍未收敛：IT-15 三名不同真人各两天原始记录未收（not_run，S0）；IT-19 最终候选全量消融工具稳健性未完成（fail，S1，MB87 no-arm 仅超时假红、MB86/MB84 仅旧批证据）。release 按规则保持 conditional：已上线可玩，不等于真人体验验收完成。",
     "owner": "W0 cs_29t7hTEEvb"
   },
   "items": [
@@ -118,8 +118,12 @@
       ]
     },
     {
-      "id": "IT-14", "title": "机器发布：deploy、site_gate29/29、线上16文件SHA全SAME", "method": "部署后由W0或本窗按核对清单执行；本地哈希清单供复算", "channels": ["C5", "C1"], "expected": "发布成功、health200、site_gate29/29、16文件SHA全SAME", "actual": "未部署。仅生成本地16文件哈希清单，供 W0 发布后对照；未把本地hash冒充线上SAME", "status": "not_run", "severity": "S0", "attribution": "unknown", "block_reason": "W0单独执行部署；候选分支未合入/上线，禁止W1 deploy/push", "evidence": [
-        {"level": "E2", "kind": "local_hash_list", "ref": "runs/mb89/evidence/online-sha256-local.txt", "replay": "Get-Content runs/mb89/evidence/online-sha256-local.txt"},
+      "id": "IT-14", "title": "机器发布：deploy、site_gate29/29、线上16文件SHA全SAME", "method": "W0 在 fork51 候选树 deploy-cli -SkipBuild 部署并线上取证：deploy 日志、服务器只读复跑 site_gate、16 文件 SHA 对比、真实 Chromium 玩家路径", "channels": ["C5", "C1"], "expected": "发布成功、health200、site_gate29/29、16文件SHA全SAME", "actual": "W0 2026-12-24 18:52 收口部署：deploy rc0，tar md5 da9516bac87f7cc55243688c6d28dd47（0.74 MB，258 块），static 16 files，service active，nginx reloaded，health 200 ok=true。同一 SHA256 的 site_gate.py 在服务器上只读打公网 --host 8.134.86.249：29/29 true rc0（本机出口带 sslip.io SNI 的 TLS 被中间设备 reset，本地两次 21/29 红全为 HTTPS 连接重置，原文保留；服务器自测与第三方 web_fetch 直连均 200，未改任何服务器配置或门）。线上 16 文件 HTTP 200 且 SHA256 与本地 dist 16/16 SAME、DIFF=0。真实 Chromium 148.0.7778.96 干净档案 1440×900 打开线上页走完选铺→命名→开张营业→看今天的牌→照常开门→营业中：act=running，已卖2碗，今日营收¥20，canvas=1，pageerrors=[]、console_errors_non_api=[]、bad_responses_non_api=[]、expected_api_noise=0。", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "W0 亲跑 deploy-cli rc0、线上 16/16 SHA 对账、服务器只读 site_gate 29/29 rc0 与真实 Chromium 线上开档 JSON/截图，全部证据已入库", "evidence": [
+        {"level": "E2", "kind": "deploy_log", "ref": "runs/mb89/evidence/deploy.txt", "replay": "Get-Content runs/mb89/evidence/deploy.txt"},
+        {"level": "E2", "kind": "site_gate_log", "ref": "runs/mb89/evidence/online-site-gate-server.txt", "replay": "/usr/local/bin/python3 /tmp/site_gate.py --host 8.134.86.249 -v"},
+        {"level": "E2", "kind": "sha256_table", "ref": "runs/mb89/evidence/online-sha256.txt", "replay": "Get-Content runs/mb89/evidence/online-sha256.txt"},
+        {"level": "E2", "kind": "browser_json", "ref": "runs/mb89/evidence/online-browser.json", "replay": "python -X utf8 runs/mb89/online_browser_check.py"},
+        {"level": "E1", "kind": "screenshot", "ref": "runs/mb89/evidence/online-04-live.png", "replay": "read_image runs/mb89/evidence/online-04-live.png"},
         {"level": "E2", "kind": "checklist", "ref": "runs/mb89/03-线上核对清单填空.md", "replay": "Get-Content runs/mb89/03-线上核对清单填空.md"}
       ]
     },
@@ -155,7 +159,7 @@
     }
   ],
   "assessment": {
-    "conclusion": "候选机器面可交 W0，conditional 而非全面收口；IT14上线、IT15真人未测，IT19最终候选消融工具缺口未收敛。",
-    "not_accepted_as_pass": ["线上与真人未发生", "旧债/白名单红不等于行为失败", "最终候选消融未全跑不等于旧批没有判别力"]
+    "conclusion": "W0 复核后：候选机器面 17/19 pass、IT-14 已上线核对通过（deploy、site_gate 29/29、16/16 SAME、真实 Chromium 线上开档）；IT-15 三真人试玩未测、IT-19 最终候选消融工具缺口未收敛，release 仍 conditional，不等于全面收口。",
+    "not_accepted_as_pass": ["三真人各两天原始记录未收，探针/AI 不代填", "旧债/白名单红不等于行为失败", "最终候选消融未全跑不等于旧批没有判别力"]
   }
 }

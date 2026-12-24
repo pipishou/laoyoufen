@@ -1,0 +1,87 @@
+{
+  "url": "http://8.134.86.249/laoyoufen/",
+  "started_at": "2026-12-24T18:55:51",
+  "finished_at": "2026-12-24T18:56:00",
+  "browser": "Chromium 148.0.7778.96",
+  "viewport": "1440x900",
+  "profile": "fresh context (no storage injection, no debug exits)",
+  "steps": [
+    {
+      "label": "页面打开",
+      "url": "http://8.134.86.249/laoyoufen/",
+      "title": "老友粉店",
+      "at": "2026-12-24T18:55:53"
+    },
+    {
+      "label": "选一处铺面（第一张可见铺面卡）",
+      "selector": ".sitecard",
+      "text": "街边摊 | 转让费 不用 | 中山路口摆两张矮桌，清早赶工的和送完孩子的顺路买一碗；雨天不开张。 | 2 座 | 1 口灶 | 月租约 ¥1,500 | 一天最多约 33 碗 | 起步档",
+      "clicked_xy": [
+        480.0,
+        389.0
+      ],
+      "at": "2026-12-24T18:55:53"
+    },
+    {
+      "label": "选一个可见配置项",
+      "selector": "[data-chips] .chip",
+      "text": "邕江粉铺",
+      "clicked_xy": [
+        404.0,
+        576.9
+      ],
+      "at": "2026-12-24T18:55:54"
+    },
+    {
+      "label": "点开门",
+      "selector": "[data-open]",
+      "text": "开张营业",
+      "clicked_xy": [
+        1017.0,
+        641.9
+      ],
+      "at": "2026-12-24T18:55:54"
+    },
+    {
+      "label": "晨报底部继续按钮",
+      "selector": "[data-flow-cta=\"to-cards\"]",
+      "text": "看今天的牌",
+      "clicked_xy": [
+        720.0,
+        685.7
+      ],
+      "at": "2026-12-24T18:55:55"
+    },
+    {
+      "label": "选第一张今日牌",
+      "selector": "button.daily-card[data-card-id]",
+      "text": "照常开门 | 不赌什么，只图稳当 | 不改配方，按今天的价牌开门营业。 | 阿莫看第一天：照常开门最稳，不多赚也不亏，先把今天走顺。",
+      "clicked_xy": [
+        720.0,
+        350.0
+      ],
+      "at": "2026-12-24T18:55:55"
+    }
+  ],
+  "open_button_text": "开张营业",
+  "morning_text": "日循环 · 第 1 天\n\n阿莫 · 晨报\n\n店长：阿莫 ✎\n南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。\n\n阿莫一早就守在灶边了，老板，今天也稳稳当当。\n\n第一天，平常天。\n先选一张今天的牌，再开门迎客。\n客人会照常来，掌勺和看账都交给我。\n\n开张就三件事\n\n调味道\n味道 68 分 · 还差 2 分\n跟教练调\n定价\n售价 ¥10 · 默认价，先不用改\n浇头\n酸笋 + 豆豉，两样都备好了\n方言：普通话\n看今天的牌\n\n老手艺（自己调）›\n自己看店 ›",
+  "cta_text": "看今天的牌",
+  "card_text": "照常开门 | 不赌什么，只图稳当 | 不改配方，按今天的价牌开门营业。 | 阿莫看第一天：照常开门最稳，不多赚也不亏，先把今天走顺。",
+  "live": {
+    "act": "running",
+    "flowLive": "1",
+    "rootText": "第 1 天 06:13 已卖 2 碗 今日营收 ¥20 招呼一声 这一碗，吃得踏实。 汤底够味，再来一口。 一碗一碗，都算数。 收市 节奏：标准",
+    "liveNodes": 3,
+    "canvas": 1
+  },
+  "screenshots": [
+    "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork51\\runs\\mb89\\evidence\\online-01-start.png",
+    "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork51\\runs\\mb89\\evidence\\online-02-morning.png",
+    "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork51\\runs\\mb89\\evidence\\online-03-cards.png",
+    "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork51\\runs\\mb89\\evidence\\online-04-live.png"
+  ],
+  "pageerrors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "expected_api_noise": []
+}

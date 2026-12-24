@@ -1,0 +1,38 @@
+# W0 site_gate on server (public IP path) 2026-12-24 UTC+8
+# script sha256 local/tools/gate/site_gate.py: b1a6434234abcaf5b3acf900c4d72a5a3e83ae10d70885b1660206c82552f500
+# command: /usr/local/bin/python3 /tmp/site_gate.py --host 8.134.86.249 -v
+b1a6434234abcaf5b3acf900c4d72a5a3e83ae10d70885b1660206c82552f500  /tmp/site_gate.py
+Python 3.11.12
+  true   home                                                         200 · 是目录页
+  true   game_html                                                    200 · 标题对
+  true   api_health                                                   200 · ok=True playtests=97
+  true   course_08                                                    200 · 128017 B
+  true   ai_course                                                    200
+  true   beta_preview                                                 200
+  true   beta_http_redirect                                           301 · -> https://8.134.86.249/x7k2beta/
+  true   beta_https                                                   200
+  true   game_asset fusion-pixel-12px-proportional-sc-0Y_udKxT.woff2  200 · 68624 B · font/woff2 · public, max-age=31536000, immutable
+  true   game_asset index-CodxmwzC.js                                 200 · 686744 B · application/javascript · public, max-age=31536000, immutable
+  true   game_asset index-BXa8XaNS.css                                200 · 162894 B · text/css · public, max-age=31536000, immutable
+  true   manifest                                                     200 · application/json · 1033 B · 缺字段无 · 192+512=True · maskable=True
+  true   manifest_icon_pixels                                         声明与实际逐张一致 · icons/favicon-32.png 32x32 / icons/icon-192.png 192x192 / icons/icon-512.png 512x512 / icons/icon-512-maskable.png 512x512
+  true   manifest_scope                                               start_url -> /laoyoufen/ · scope -> /laoyoufen/
+  true   manifest_display                                             display=standalone
+  true   manifest_id                                                  id=/laoyoufen/
+  true   manifest_orientation                                         orientation=any
+  true   icon icon-192.png                                            200 · 672 B · image/png
+  true   icon icon-512.png                                            200 · 2041 B · image/png
+  true   icon icon-512-maskable.png                                   200 · 2037 B · image/png
+  true   icon favicon-32.png                                          200 · 233 B · image/png
+  true   https_home                                                   301 → https://8-134-86-249.sslip.io/x7k2beta/
+  true   https_game                                                   200 · asset=assets/index-CodxmwzC.js
+  true   https_api                                                    200 · ok=True playtests=97
+  true   https_manifest                                               200 · application/json · 1033 B · 缺字段无
+  true   https_assets_long_cache                                      200 · 686744 B · public, max-age=31536000, immutable
+  true   https_cert_valid                                             200 · 证书被系统信任（未加 -k 也拿到 200）
+  true   https_beta_still_ok                                          200
+  true   https_sw                                                     200 · application/javascript · 4477 B · no-cache
+
+29 / 29 true
+SITE_GATE_EXIT=0
+
