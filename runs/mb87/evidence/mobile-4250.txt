@@ -1,0 +1,122 @@
+[watchdog] mobile 上表 420s：超时打栈并 exit 97
+URL http://localhost:4250/ mutate=None evid=mobile-2026-12-18
+FAIL z_tree_assert  · 期望来源 git · 期望 batch/mb87c-gates · 实到 main/1912d0eb · 本树 HEAD d17a995e
+PASS m66_overlap:iphone-se3:recipe  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:iphone-se3:recipe  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:iphone-se3:recipe  · 无活动页签或无 .mtabs（scope=hud）
+FAIL m66_drag_soup:iphone-se3  · soup:0 None → None（须变） 找不到元素 [data-param="soup:0"]
+FAIL m66_drag_beat:iphone-se3  · beat blanch None → None（须变） 找不到元素 [data-beat-input="blanch"]
+PASS m66_overlap:iphone-se3:staff  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:iphone-se3:staff  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:iphone-se3:staff  · 无活动页签或无 .mtabs（scope=hud）
+PASS overflow:iphone-se3  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-se3  · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-se3  · 可见可点 31 枚 · 不达标 0
+PASS input_font:iphone-se3  · 文本输入框 1 个 · 最小字号 16 · 不达标 0
+FAIL playable:iphone-se3  · phase=prep · 店铺面板开=False · 打烊单可见=False
+PASS pageerror:iphone-se3  · pageerror 0 条 []
+PASS m66_overlap:iphone-13:recipe  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:iphone-13:recipe  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:iphone-13:recipe  · 无活动页签或无 .mtabs（scope=hud）
+FAIL m66_drag_soup:iphone-13  · soup:0 None → None（须变） 找不到元素 [data-param="soup:0"]
+FAIL m66_drag_beat:iphone-13  · beat blanch None → None（须变） 找不到元素 [data-beat-input="blanch"]
+PASS m66_overlap:iphone-13:staff  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:iphone-13:staff  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:iphone-13:staff  · 无活动页签或无 .mtabs（scope=hud）
+PASS overflow:iphone-13  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-13  · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-13  · 可见可点 31 枚 · 不达标 0
+PASS input_font:iphone-13  · 文本输入框 1 个 · 最小字号 16 · 不达标 0
+FAIL playable:iphone-13  · phase=prep · 店铺面板开=False · 打烊单可见=False
+PASS pageerror:iphone-13  · pageerror 0 条 []
+PASS rotate:iphone-13  · →844x390 stage=landscape 溢出=0 stage 520x390 @(162,0) 视口 844x390
+PASS rotate_back:iphone-13  · →390x844 stage=portrait 溢出=0 stage 390x843.7 @(-0.0,0.2) 视口 390x844
+PASS addressbar:iphone-13  · 高 844→764 · stage=portrait 溢出=0 stage 390x763.8 @(-0.0,0.1) 视口 390x764
+PASS m66_overlap:iphone-13-safari:recipe  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:iphone-13-safari:recipe  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:iphone-13-safari:recipe  · 无活动页签或无 .mtabs（scope=hud）
+FAIL m66_drag_soup:iphone-13-safari  · soup:0 None → None（须变） 找不到元素 [data-param="soup:0"]
+FAIL m66_drag_beat:iphone-13-safari  · beat blanch None → None（须变） 找不到元素 [data-beat-input="blanch"]
+PASS m66_overlap:iphone-13-safari:staff  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:iphone-13-safari:staff  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:iphone-13-safari:staff  · 无活动页签或无 .mtabs（scope=hud）
+PASS overflow:iphone-13-safari  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-13-safari  · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-13-safari  · 可见可点 31 枚 · 不达标 0
+PASS input_font:iphone-13-safari  · 文本输入框 1 个 · 最小字号 16 · 不达标 0
+FAIL playable:iphone-13-safari  · phase=prep · 店铺面板开=False · 打烊单可见=False
+PASS pageerror:iphone-13-safari  · pageerror 0 条 []
+PASS m66_overlap:pixel-7:recipe  · 可见盒 7 枚 · 重叠 0 条
+FAIL m66_hit:pixel-7:recipe  · 控件 7 枚 · 不达标 4 · 跳过 0（屏外/裁剪 0 · 禁用 0）：div.daily-shell«日循环 · 第 1 天 »@(61.8,137.3)[tl]→canvas · div.daily-shell«日循环 · 第 1 天 »@(350.2,137.3)[tr]→canvas · div.daily-shell«日循环 · 第 1 天 »@(61.8,777.8)[bl]→canvas · div.daily-shell«日循环 · 第 1 天 »@(350.2,777.8)[br]→canvas
+FAIL m66_tab:pixel-7:recipe  · 无活动页签或无 .mtabs（scope=hud）
+FAIL m66_drag_soup:pixel-7  · soup:0 None → None（须变） 找不到元素 [data-param="soup:0"]
+FAIL m66_drag_beat:pixel-7  · beat blanch None → None（须变） 找不到元素 [data-beat-input="blanch"]
+PASS m66_overlap:pixel-7:staff  · 可见盒 7 枚 · 重叠 0 条
+FAIL m66_hit:pixel-7:staff  · 控件 7 枚 · 不达标 4 · 跳过 0（屏外/裁剪 0 · 禁用 0）：div.daily-shell«日循环 · 第 1 天 »@(61.8,137.3)[tl]→canvas · div.daily-shell«日循环 · 第 1 天 »@(350.2,137.3)[tr]→canvas · div.daily-shell«日循环 · 第 1 天 »@(61.8,777.8)[bl]→canvas · div.daily-shell«日循环 · 第 1 天 »@(350.2,777.8)[br]→canvas
+FAIL m66_tab:pixel-7:staff  · 无活动页签或无 .mtabs（scope=hud）
+PASS overflow:pixel-7  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:pixel-7  · 各屏 #stage 占位在视口内
+PASS tap_floor:pixel-7  · 可见可点 31 枚 · 不达标 0
+PASS input_font:pixel-7  · 文本输入框 1 个 · 最小字号 16 · 不达标 0
+FAIL playable:pixel-7  · phase=prep · 店铺面板开=False · 打烊单可见=False
+PASS pageerror:pixel-7  · pageerror 0 条 []
+PASS m66_overlap:galaxy-s8:recipe  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:galaxy-s8:recipe  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:galaxy-s8:recipe  · 无活动页签或无 .mtabs（scope=hud）
+FAIL m66_drag_soup:galaxy-s8  · soup:0 None → None（须变） 找不到元素 [data-param="soup:0"]
+FAIL m66_drag_beat:galaxy-s8  · beat blanch None → None（须变） 找不到元素 [data-beat-input="blanch"]
+PASS m66_overlap:galaxy-s8:staff  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:galaxy-s8:staff  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:galaxy-s8:staff  · 无活动页签或无 .mtabs（scope=hud）
+PASS overflow:galaxy-s8  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:galaxy-s8  · 各屏 #stage 占位在视口内
+PASS tap_floor:galaxy-s8  · 可见可点 31 枚 · 不达标 0
+PASS input_font:galaxy-s8  · 文本输入框 1 个 · 最小字号 16 · 不达标 0
+FAIL playable:galaxy-s8  · phase=prep · 店铺面板开=False · 打烊单可见=False
+PASS pageerror:galaxy-s8  · pageerror 0 条 []
+PASS m66_overlap:ipad-mini:recipe  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:ipad-mini:recipe  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:ipad-mini:recipe  · 无活动页签或无 .mtabs（scope=hud）
+FAIL m66_drag_soup:ipad-mini  · soup:0 None → None（须变） 找不到元素 [data-param="soup:0"]
+FAIL m66_drag_beat:ipad-mini  · beat blanch None → None（须变） 找不到元素 [data-beat-input="blanch"]
+PASS m66_overlap:ipad-mini:staff  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:ipad-mini:staff  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:ipad-mini:staff  · 无活动页签或无 .mtabs（scope=hud）
+PASS overflow:ipad-mini  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:ipad-mini  · 各屏 #stage 占位在视口内
+PASS tap_floor:ipad-mini  · 可见可点 31 枚 · 不达标 0
+PASS input_font:ipad-mini  · 文本输入框 1 个 · 最小字号 16 · 不达标 0
+FAIL playable:ipad-mini  · phase=prep · 店铺面板开=False · 打烊单可见=False
+PASS pageerror:ipad-mini  · pageerror 0 条 []
+PASS m66_overlap:iphone-13-land:recipe  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:iphone-13-land:recipe  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:iphone-13-land:recipe  · 无活动页签或无 .mtabs（scope=hud）
+FAIL m66_drag_soup:iphone-13-land  · soup:0 None → None（须变） 找不到元素 [data-param="soup:0"]
+FAIL m66_drag_beat:iphone-13-land  · beat blanch None → None（须变） 找不到元素 [data-beat-input="blanch"]
+PASS m66_overlap:iphone-13-land:staff  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:iphone-13-land:staff  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:iphone-13-land:staff  · 无活动页签或无 .mtabs（scope=hud）
+PASS overflow:iphone-13-land  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-13-land  · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-13-land  · 可见可点 30 枚 · 不达标 0
+PASS input_font:iphone-13-land  · 文本输入框 1 个 · 最小字号 16 · 不达标 0
+FAIL playable:iphone-13-land  · phase=prep · 店铺面板开=False · 打烊单可见=False
+PASS pageerror:iphone-13-land  · pageerror 0 条 []
+PASS m66_overlap:galaxy-s8-land:recipe  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:galaxy-s8-land:recipe  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:galaxy-s8-land:recipe  · 无活动页签或无 .mtabs（scope=hud）
+FAIL m66_drag_soup:galaxy-s8-land  · soup:0 None → None（须变） 找不到元素 [data-param="soup:0"]
+FAIL m66_drag_beat:galaxy-s8-land  · beat blanch None → None（须变） 找不到元素 [data-beat-input="blanch"]
+PASS m66_overlap:galaxy-s8-land:staff  · 可见盒 7 枚 · 重叠 0 条
+PASS m66_hit:galaxy-s8-land:staff  · 控件 7 枚 · 不达标 0 · 跳过 0（屏外/裁剪 0 · 禁用 0）
+FAIL m66_tab:galaxy-s8-land:staff  · 无活动页签或无 .mtabs（scope=hud）
+PASS overflow:galaxy-s8-land  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:galaxy-s8-land  · 各屏 #stage 占位在视口内
+PASS tap_floor:galaxy-s8-land  · 可见可点 25 枚 · 不达标 0
+PASS input_font:galaxy-s8-land  · 文本输入框 1 个 · 最小字号 16 · 不达标 0
+FAIL playable:galaxy-s8-land  · phase=prep · 店铺面板开=False · 打烊单可见=False
+PASS pageerror:galaxy-s8-land  · pageerror 0 条 []
+PASS g_source  · arena 100vh:True 100dvh兜底:True · mobile.css text-size-adjust:True 输入框16:True · preload 先于样式:True 引用 mobile.css:True
+
+74/117 PASS  —— 有红
+rc=1

@@ -1,0 +1,122 @@
+[watchdog] mobile 上表 420s：超时打栈并 exit 97
+URL http://localhost:4250/?mode=classic mutate=None evid=mobile-2026-12-18
+FAIL z_tree_assert  · 期望来源 git · 期望 batch/mb87c-gates · 实到 main/1912d0eb · 本树 HEAD d17a995e
+PASS m66_overlap:iphone-se3:recipe  · 可见盒 23 枚 · 重叠 0 条
+PASS m66_hit:iphone-se3:recipe  · 控件 14 枚 · 不达标 0 · 跳过 1（屏外/裁剪 1 · 禁用 0）
+PASS m66_tab:iphone-se3:recipe  · 活动页签 button.on«配方» rect ×61.6×44 @(15,61.1) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 301×18.2 fs 21.504px · 条 sl=0 sw=690 cw=538
+PASS m66_drag_soup:iphone-se3  · soup:0 40 → 90（须变） 
+PASS m66_drag_beat:iphone-se3  · beat blanch 75 → 86（须变） 
+PASS m66_overlap:iphone-se3:staff  · 可见盒 13 枚 · 重叠 0 条
+PASS m66_hit:iphone-se3:staff  · 控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）
+PASS m66_tab:iphone-se3:staff  · 活动页签 button.on«员工» rect ×61.6×44 @(79.2,84.6) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 301×18.2 fs 21.504px · 条 sl=0 sw=690 cw=538
+PASS overflow:iphone-se3  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-se3  · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-se3  · 可见可点 108 枚 · 不达标 0
+PASS input_font:iphone-se3  · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:iphone-se3  · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:iphone-se3  · pageerror 0 条 []
+PASS m66_overlap:iphone-13:recipe  · 可见盒 26 枚 · 重叠 0 条
+PASS m66_hit:iphone-13:recipe  · 控件 14 枚 · 不达标 0 · 跳过 1（屏外/裁剪 1 · 禁用 0）
+PASS m66_tab:iphone-13:recipe  · 活动页签 button.on«配方» rect ×61.6×44 @(15.6,61.8) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538
+PASS m66_drag_soup:iphone-13  · soup:0 40 → 90（须变） 
+PASS m66_drag_beat:iphone-13  · beat blanch 75 → 86（须变） 
+PASS m66_overlap:iphone-13:staff  · 可见盒 13 枚 · 重叠 0 条
+PASS m66_hit:iphone-13:staff  · 控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）
+PASS m66_tab:iphone-13:staff  · 活动页签 button.on«员工» rect ×61.6×44 @(79.9,169.5) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538
+PASS overflow:iphone-13  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-13  · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-13  · 可见可点 108 枚 · 不达标 0
+PASS input_font:iphone-13  · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:iphone-13  · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:iphone-13  · pageerror 0 条 []
+PASS rotate:iphone-13  · →844x390 stage=landscape 溢出=0 stage 446.7x335 @(198.7,-0.0) 视口 844x390
+PASS rotate_back:iphone-13  · →390x844 stage=portrait 溢出=0 stage 390x843.7 @(-0.0,0.2) 视口 390x844
+PASS addressbar:iphone-13  · 高 844→764 · stage=portrait 溢出=0 stage 390x763.8 @(-0.0,0.1) 视口 390x764
+PASS m66_overlap:iphone-13-safari:recipe  · 可见盒 23 枚 · 重叠 0 条
+PASS m66_hit:iphone-13-safari:recipe  · 控件 14 枚 · 不达标 0 · 跳过 1（屏外/裁剪 1 · 禁用 0）
+PASS m66_tab:iphone-13-safari:recipe  · 活动页签 button.on«配方» rect ×61.6×44 @(15.6,61.8) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538
+PASS m66_drag_soup:iphone-13-safari  · soup:0 40 → 90（须变） 
+PASS m66_drag_beat:iphone-13-safari  · beat blanch 75 → 86（须变） 
+PASS m66_overlap:iphone-13-safari:staff  · 可见盒 13 枚 · 重叠 0 条
+PASS m66_hit:iphone-13-safari:staff  · 控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）
+PASS m66_tab:iphone-13-safari:staff  · 活动页签 button.on«员工» rect ×61.6×44 @(79.9,79.5) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 314.9×18.3 fs 20.6766px · 条 sl=0 sw=665 cw=538
+PASS overflow:iphone-13-safari  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-13-safari  · 各屏 #stage 占位在视口内
+PASS tap_floor:iphone-13-safari  · 可见可点 108 枚 · 不达标 0
+PASS input_font:iphone-13-safari  · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:iphone-13-safari  · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:iphone-13-safari  · pageerror 0 条 []
+PASS m66_overlap:pixel-7:recipe  · 可见盒 27 枚 · 重叠 0 条
+PASS m66_hit:pixel-7:recipe  · 控件 14 枚 · 不达标 0 · 跳过 1（屏外/裁剪 1 · 禁用 0）
+PASS m66_tab:pixel-7:recipe  · 活动页签 button.on«配方» rect ×61.6×44 @(16.4,65.2) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 335.1×18.6 fs 19.5734px · 条 sl=0 sw=631 cw=538
+PASS m66_drag_soup:pixel-7  · soup:0 40 → 90（须变） 
+PASS m66_drag_beat:pixel-7  · beat blanch 75 → 86（须变） 
+PASS m66_overlap:pixel-7:staff  · 可见盒 13 枚 · 重叠 0 条
+PASS m66_hit:pixel-7:staff  · 控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）
+PASS m66_tab:pixel-7:staff  · 活动页签 button.on«员工» rect ×61.6×44 @(80.9,201.2) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 335.1×18.6 fs 19.5734px · 条 sl=0 sw=631 cw=538
+PASS overflow:pixel-7  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:pixel-7  · 各屏 #stage 占位在视口内
+PASS tap_floor:pixel-7  · 可见可点 109 枚 · 不达标 0
+PASS input_font:pixel-7  · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:pixel-7  · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:pixel-7  · pageerror 0 条 []
+PASS m66_overlap:galaxy-s8:recipe  · 可见盒 25 枚 · 重叠 0 条
+PASS m66_hit:galaxy-s8:recipe  · 控件 14 枚 · 不达标 0 · 跳过 1（屏外/裁剪 1 · 禁用 0）
+PASS m66_tab:galaxy-s8:recipe  · 活动页签 button.on«配方» rect ×61.6×44 @(14.4,60.2) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 287.3×18.8 fs 22.4px · 条 sl=0 sw=718 cw=538
+PASS m66_drag_soup:galaxy-s8  · soup:0 40 → 90（须变） 
+PASS m66_drag_beat:galaxy-s8  · beat blanch 75 → 86（须变） 
+PASS m66_overlap:galaxy-s8:staff  · 可见盒 13 枚 · 重叠 0 条
+PASS m66_hit:galaxy-s8:staff  · 控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 1 · 禁用 3）
+PASS m66_tab:galaxy-s8:staff  · 活动页签 button.on«员工» rect ×61.6×44 @(78.5,122.1) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 287.3×18.8 fs 22.4px · 条 sl=0 sw=718 cw=538
+PASS overflow:galaxy-s8  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:galaxy-s8  · 各屏 #stage 占位在视口内
+PASS tap_floor:galaxy-s8  · 可见可点 104 枚 · 不达标 0
+PASS input_font:galaxy-s8  · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:galaxy-s8  · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:galaxy-s8  · pageerror 0 条 []
+PASS m66_overlap:ipad-mini:recipe  · 可见盒 23 枚 · 重叠 0 条
+PASS m66_hit:ipad-mini:recipe  · 控件 11 枚 · 不达标 0 · 跳过 54（屏外/裁剪 47 · 禁用 7）
+PASS m66_tab:ipad-mini:recipe  · 活动页签 button.on«配方» rect ×61.6×44 @(221.6,125.5) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 165.4×36 fs 17.9995px · 条 sl=0 sw=603 cw=603
+PASS m66_drag_soup:ipad-mini  · soup:0 40 → 90（须变） 
+PASS m66_drag_beat:ipad-mini  · beat blanch 75 → 86（须变） 
+PASS m66_overlap:ipad-mini:staff  · 可见盒 14 枚 · 重叠 0 条
+PASS m66_hit:ipad-mini:staff  · 控件 8 枚 · 不达标 0 · 跳过 3（屏外/裁剪 0 · 禁用 3）
+PASS m66_tab:ipad-mini:staff  · 活动页签 button.on«员工» rect ×61.6×44 @(286.2,135) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 165.4×18 fs 17.9995px · 条 sl=0 sw=603 cw=603
+PASS overflow:ipad-mini  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:ipad-mini  · 各屏 #stage 占位在视口内
+PASS tap_floor:ipad-mini  · 可见可点 140 枚 · 不达标 0
+PASS input_font:ipad-mini  · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:ipad-mini  · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:ipad-mini  · pageerror 0 条 []
+PASS m66_overlap:iphone-13-land:recipe  · 可见盒 17 枚 · 重叠 0 条
+PASS m66_hit:iphone-13-land:recipe  · 控件 11 枚 · 不达标 0 · 跳过 54（屏外/裁剪 53 · 禁用 1）
+PASS m66_tab:iphone-13-land:recipe  · 活动页签 button.on«配方» rect ×61.6×44 @(227.9,55.3) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 344.2×18.3 fs 30.9487px · 条 sl=0 sw=1017 cw=898
+PASS m66_drag_soup:iphone-13-land  · soup:0 40 → 89（须变） 
+PASS m66_drag_beat:iphone-13-land  · beat blanch 75 → 85（须变） 
+PASS m66_overlap:iphone-13-land:staff  · 可见盒 12 枚 · 重叠 0 条
+PASS m66_hit:iphone-13-land:staff  · 控件 8 枚 · 不达标 0 · 跳过 3（屏外/裁剪 2 · 禁用 1）
+PASS m66_tab:iphone-13-land:staff  · 活动页签 button.on«员工» rect ×61.6×44 @(291.2,55.3) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 344.2×18.3 fs 30.9487px · 条 sl=0 sw=1017 cw=898
+PASS overflow:iphone-13-land  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:iphone-13-land  · 各屏 #stage 占位在视口内
+FAIL tap_floor:iphone-13-land  · 可见可点 48 枚 · 不达标 4 · 例 {'id': '2', 'cls': 'prefsbtn', 'act': '', 'w': 17.5, 'h': 21.8, 'text': '设置'}
+PASS input_font:iphone-13-land  · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:iphone-13-land  · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:iphone-13-land  · pageerror 0 条 []
+PASS m66_overlap:galaxy-s8-land:recipe  · 可见盒 15 枚 · 重叠 0 条
+PASS m66_hit:galaxy-s8-land:recipe  · 控件 9 枚 · 不达标 0 · 跳过 56（屏外/裁剪 55 · 禁用 1）
+PASS m66_tab:galaxy-s8-land:recipe  · 活动页签 button.on«配方» rect ×61.6×44 @(193.3,54.3) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 309.4×17.9 fs 33.993px · 条 sl=0 sw=1114 cw=898
+PASS m66_drag_soup:galaxy-s8-land  · soup:0 40 → 89（须变） 
+PASS m66_drag_beat:galaxy-s8-land  · beat blanch 75 → 85（须变） 
+PASS m66_overlap:galaxy-s8-land:staff  · 可见盒 11 枚 · 重叠 0 条
+PASS m66_hit:galaxy-s8-land:staff  · 控件 7 枚 · 不达标 0 · 跳过 4（屏外/裁剪 3 · 禁用 1）
+PASS m66_tab:galaxy-s8-land:staff  · 活动页签 button.on«员工» rect ×61.6×44 @(256.5,54.3) · 视口内=True · 裁剪后 61.6×44 · 命中=self · 标题 309.4×17.9 fs 33.993px · 条 sl=0 sw=1114 cw=898
+PASS overflow:galaxy-s8-land  · 各屏 scrollWidth-innerWidth={'setup': 0, 'hud': 0, 'shop': 0, 'dayreport': 0}（须 ≤1）
+PASS stage_fits:galaxy-s8-land  · 各屏 #stage 占位在视口内
+FAIL tap_floor:galaxy-s8-land  · 可见可点 43 枚 · 不达标 4 · 例 {'id': '2', 'cls': 'prefsbtn', 'act': '', 'w': 16.9, 'h': 21.8, 'text': '设置'}
+PASS input_font:galaxy-s8-land  · 文本输入框 2 个 · 最小字号 16 · 不达标 0
+PASS playable:galaxy-s8-land  · phase=open · 店铺面板开=True · 打烊单可见=True
+PASS pageerror:galaxy-s8-land  · pageerror 0 条 []
+PASS g_source  · arena 100vh:True 100dvh兜底:True · mobile.css text-size-adjust:True 输入框16:True · preload 先于样式:True 引用 mobile.css:True
+
+114/117 PASS  —— 有红
+rc=1
