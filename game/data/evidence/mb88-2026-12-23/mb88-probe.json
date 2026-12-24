@@ -1,0 +1,1744 @@
+{
+  "url": "http://localhost:4255/?arm=B",
+  "start": "0809ed6b",
+  "seed": "164",
+  "dev_guard": "serves /src/flow/runTalk.ts contains runTalkAt",
+  "primary": {
+    "elapsed": 25.28,
+    "polls": 459,
+    "shots": [
+      "mb88-a-first-talk.png",
+      "mb88-b-three-talks.png",
+      "mb88-c-money-amo.png"
+    ],
+    "first_ms": 123.1,
+    "counts": {
+      "talks": 24,
+      "moneys": 41,
+      "amos": 3
+    },
+    "kinds": {
+      "eat": 13,
+      "praise": 3,
+      "wait": 8
+    },
+    "talk_lifetime": {
+      "ended": 24,
+      "complete": 24,
+      "median_all": 2861.5,
+      "median_complete": 2861.5,
+      "min_complete": 1889.8,
+      "max_complete": 2918.8,
+      "min_all": 1889.8,
+      "max_all": 2918.8
+    },
+    "money_lifetime": {
+      "ended": 41,
+      "complete": 0,
+      "median_all": 834.0,
+      "median_complete": null,
+      "min_complete": null,
+      "max_complete": null,
+      "min_all": 414.8,
+      "max_all": 1251.8
+    },
+    "amo_lifetime": {
+      "ended": 3,
+      "complete": 3,
+      "median_all": 3019.9,
+      "median_complete": 3019.9,
+      "min_complete": 1881.7,
+      "max_complete": 3089.9,
+      "min_all": 1881.7,
+      "max_all": 3089.9
+    },
+    "money_truth": {
+      "count": 41,
+      "sum": 554,
+      "distinct": [
+        10,
+        11,
+        13,
+        15,
+        20,
+        23,
+        24,
+        26,
+        33
+      ],
+      "all11": false,
+      "bad_fmt": [],
+      "deltas_match": true,
+      "snap_count": 118,
+      "last_snap_rev": 554,
+      "sum_matches_snap": true,
+      "report_rev": 689,
+      "closing_delta": 135,
+      "closing_ok": true,
+      "deltas": [
+        10,
+        10,
+        13,
+        10,
+        10,
+        10,
+        20,
+        10,
+        33,
+        10,
+        26,
+        10,
+        26,
+        10,
+        20,
+        11,
+        11,
+        24,
+        10,
+        10,
+        10,
+        15,
+        10,
+        13,
+        10,
+        10,
+        11,
+        10,
+        20,
+        11,
+        10,
+        10,
+        11,
+        15,
+        11,
+        10,
+        10,
+        10,
+        10,
+        20,
+        23
+      ],
+      "snap_minutes": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "first_minute": 0,
+      "last_minute": 119
+    },
+    "evening": {
+      "act": "evening",
+      "saveAct": "evening",
+      "day": "1",
+      "report": {
+        "revenue": 689,
+        "served": 52,
+        "topDish": "老友粉",
+        "newRegulars": 19,
+        "day": 1,
+        "score": 68,
+        "cash": 15633.939999999979,
+        "cashDelta": 634
+      },
+      "stats": {
+        "revenue": "689",
+        "served": "52",
+        "cash": "15634",
+        "score": "68"
+      },
+      "best": "今日之最：老友粉最多人点，熟客簿添了十九位新面孔。",
+      "bestVoice": null,
+      "liveNodes": 0,
+      "flowLive": null,
+      "liveKey": false
+    },
+    "acc": {
+      "peaks": {
+        "talk": 3,
+        "money": 2,
+        "amo": 1
+      },
+      "seen_counts": {
+        "talk": 24,
+        "money": 41,
+        "amo": 3
+      },
+      "seen": {
+        "talk": [
+          "1",
+          "13",
+          "14",
+          "2",
+          "21",
+          "23",
+          "24",
+          "28",
+          "29",
+          "32",
+          "33",
+          "34",
+          "37",
+          "42",
+          "44",
+          "46",
+          "47",
+          "5",
+          "51",
+          "6",
+          "7",
+          "praise:1",
+          "praise:33",
+          "praise:6"
+        ],
+        "money": [
+          "1",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "2",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "3",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "4",
+          "40",
+          "41",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "amo": [
+          "1798099789507",
+          "1798099791389",
+          "1798099798886"
+        ]
+      },
+      "kinds_seen": [
+        "eat",
+        "praise",
+        "wait"
+      ],
+      "viol": [],
+      "min_gap": {
+        "talk": 8.0,
+        "money": 120.94,
+        "amo": 2.51
+      },
+      "max_doc_overflow": 0,
+      "layers_seen": {
+        "talk": {
+          "pe": "none",
+          "aria": "true",
+          "sw": 576,
+          "cw": 576
+        },
+        "money": {
+          "pe": "none",
+          "aria": "true",
+          "sw": 576,
+          "cw": 576
+        },
+        "amo": {
+          "pe": "none",
+          "aria": "true",
+          "sw": 576,
+          "cw": 576
+        }
+      },
+      "hand": {
+        "arm": [
+          "B"
+        ],
+        "max": [
+          "2"
+        ],
+        "used": [
+          "0"
+        ]
+      },
+      "bubble_seen": true,
+      "canvas_at_first": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "disp": "block",
+          "vis": "visible",
+          "op": 1
+        }
+      ]
+    },
+    "clicktest": {
+      "clicked": {
+        "uid": "1",
+        "kind": "eat",
+        "text": "加了酸笋，越吃越开胃。",
+        "at": [
+          180.0,
+          705.4
+        ],
+        "hitTag": "CANVAS"
+      },
+      "before": {
+        "clock": "06:06",
+        "live": {
+          "minute": 6,
+          "rev": 0,
+          "fireUsed": 0
+        },
+        "handUsed": "0",
+        "act": "running"
+      },
+      "after": {
+        "clock": "06:08",
+        "live": {
+          "minute": 8,
+          "rev": 0,
+          "fireUsed": 0
+        },
+        "handUsed": "0",
+        "act": "running"
+      },
+      "moved": true,
+      "handUsedSame": true,
+      "stillRunning": true
+    },
+    "talk_texts": [
+      "加了酸笋，越吃越开胃。",
+      "这口汤，真鲜。",
+      "热汤下肚，浑身舒坦。",
+      "筷子停不下来了。",
+      "加了酸笋，越吃越开胃。",
+      "这一口，值了！",
+      "这一碗，吃得踏实。",
+      "给我多加点酸笋呗。",
+      "刚坐下，先歇一口气。",
+      "我排在这，慢慢来。",
+      "我排在这，慢慢来。",
+      "老板，我的粉好了没？",
+      "闻起好香，我再等等。",
+      "边吃边点头，就是这个味。",
+      "这一碗，吃得踏实。",
+      "嗦粉中，先不聊了。",
+      "快见底了，舍不得剩汤。",
+      "明天还来你家这摊。",
+      "热乎乎的，正好吃。",
+      "老板，我的粉好了没？",
+      "门口风大，里头好香。",
+      "边吃边点头，就是这个味。",
+      "这一碗，吃得踏实。",
+      "先吃为敬，香得很。"
+    ],
+    "money_records": [
+      {
+        "t": 4358.9000000059605,
+        "endT": 5583.5,
+        "seq": "1",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 4972.600000008941,
+        "endT": 6181,
+        "seq": "2",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 5807.70000000298,
+        "endT": 6855.9000000059605,
+        "seq": "3",
+        "amount": "13",
+        "text": "+¥13"
+      },
+      {
+        "t": 6440.20000000298,
+        "endT": 7273,
+        "seq": "4",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 6855.9000000059605,
+        "endT": 8094.29999999702,
+        "seq": "5",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 7273,
+        "endT": 8523,
+        "seq": "6",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 9774.70000000298,
+        "endT": 10806.40000000596,
+        "seq": "7",
+        "amount": "20",
+        "text": "+¥20"
+      },
+      {
+        "t": 10188.29999999702,
+        "endT": 11440.10000000894,
+        "seq": "8",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 10806.40000000596,
+        "endT": 12054,
+        "seq": "9",
+        "amount": "33",
+        "text": "+¥33"
+      },
+      {
+        "t": 11440.10000000894,
+        "endT": 12273.70000000298,
+        "seq": "10",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 12056.79999999702,
+        "endT": 13107,
+        "seq": "11",
+        "amount": "26",
+        "text": "+¥26"
+      },
+      {
+        "t": 12273.70000000298,
+        "endT": 13496.20000000298,
+        "seq": "12",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 13107,
+        "endT": 13940.60000000894,
+        "seq": "13",
+        "amount": "26",
+        "text": "+¥26"
+      },
+      {
+        "t": 13522.29999999702,
+        "endT": 14340.79999999702,
+        "seq": "14",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 13940.60000000894,
+        "endT": 14774.29999999702,
+        "seq": "15",
+        "amount": "20",
+        "text": "+¥20"
+      },
+      {
+        "t": 14340.79999999702,
+        "endT": 15188.60000000894,
+        "seq": "16",
+        "amount": "11",
+        "text": "+¥11"
+      },
+      {
+        "t": 14774.29999999702,
+        "endT": 15388.90000000596,
+        "seq": "17",
+        "amount": "11",
+        "text": "+¥11"
+      },
+      {
+        "t": 15188.60000000894,
+        "endT": 16021.90000000596,
+        "seq": "18",
+        "amount": "24",
+        "text": "+¥24"
+      },
+      {
+        "t": 15388.90000000596,
+        "endT": 16222,
+        "seq": "19",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 16021.90000000596,
+        "endT": 16439.29999999702,
+        "seq": "20",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 16222,
+        "endT": 16855.5,
+        "seq": "21",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 16439.29999999702,
+        "endT": 17273.29999999702,
+        "seq": "22",
+        "amount": "15",
+        "text": "+¥15"
+      },
+      {
+        "t": 16855.5,
+        "endT": 17473,
+        "seq": "23",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 17273.29999999702,
+        "endT": 18522.29999999702,
+        "seq": "24",
+        "amount": "13",
+        "text": "+¥13"
+      },
+      {
+        "t": 17473,
+        "endT": 18721.40000000596,
+        "seq": "25",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 19555,
+        "endT": 20805.20000000298,
+        "seq": "26",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 20605.40000000596,
+        "endT": 21855.10000000894,
+        "seq": "27",
+        "amount": "11",
+        "text": "+¥11"
+      },
+      {
+        "t": 20805.20000000298,
+        "endT": 22018.40000000596,
+        "seq": "28",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 21855.10000000894,
+        "endT": 22889.5,
+        "seq": "29",
+        "amount": "20",
+        "text": "+¥20"
+      },
+      {
+        "t": 22272.10000000894,
+        "endT": 23105.60000000894,
+        "seq": "30",
+        "amount": "11",
+        "text": "+¥11"
+      },
+      {
+        "t": 22889.5,
+        "endT": 23521.70000000298,
+        "seq": "31",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 23105.60000000894,
+        "endT": 23722.29999999702,
+        "seq": "32",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 23521.70000000298,
+        "endT": 24140.20000000298,
+        "seq": "33",
+        "amount": "11",
+        "text": "+¥11"
+      },
+      {
+        "t": 23722.29999999702,
+        "endT": 24355.10000000894,
+        "seq": "34",
+        "amount": "15",
+        "text": "+¥15"
+      },
+      {
+        "t": 24140.20000000298,
+        "endT": 24555,
+        "seq": "35",
+        "amount": "11",
+        "text": "+¥11"
+      },
+      {
+        "t": 24355.10000000894,
+        "endT": 24971.70000000298,
+        "seq": "36",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 24555,
+        "endT": 25188.70000000298,
+        "seq": "37",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 24971.70000000298,
+        "endT": 25605.5,
+        "seq": "38",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 25188.70000000298,
+        "endT": 26221.70000000298,
+        "seq": "39",
+        "amount": "10",
+        "text": "+¥10"
+      },
+      {
+        "t": 25605.5,
+        "endT": 26826.60000000894,
+        "seq": "40",
+        "amount": "20",
+        "text": "+¥20"
+      },
+      {
+        "t": 26221.70000000298,
+        "endT": 27277.79999999702,
+        "seq": "41",
+        "amount": "23",
+        "text": "+¥23"
+      }
+    ],
+    "amo_texts": [
+      "手上要快，心要定。",
+      "这锅汤，不能亏待。",
+      "来一个，招呼一个。"
+    ],
+    "snaps": {
+      "0": 0,
+      "1": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "8": 0,
+      "9": 0,
+      "10": 10,
+      "11": 10,
+      "12": 10,
+      "13": 20,
+      "14": 20,
+      "15": 20,
+      "16": 20,
+      "17": 33,
+      "18": 33,
+      "19": 33,
+      "20": 43,
+      "21": 43,
+      "22": 53,
+      "23": 53,
+      "24": 63,
+      "25": 63,
+      "26": 63,
+      "27": 63,
+      "28": 63,
+      "29": 63,
+      "30": 63,
+      "31": 63,
+      "32": 63,
+      "33": 63,
+      "34": 63,
+      "35": 63,
+      "36": 83,
+      "37": 83,
+      "38": 93,
+      "39": 93,
+      "40": 93,
+      "41": 126,
+      "42": 126,
+      "43": 126,
+      "44": 136,
+      "45": 136,
+      "46": 136,
+      "47": 162,
+      "48": 172,
+      "49": 172,
+      "50": 172,
+      "51": 172,
+      "52": 198,
+      "53": 198,
+      "54": 208,
+      "55": 208,
+      "56": 228,
+      "57": 228,
+      "58": 239,
+      "59": 239,
+      "60": 250,
+      "61": 250,
+      "62": 274,
+      "63": 284,
+      "64": 284,
+      "65": 284,
+      "66": 294,
+      "67": 304,
+      "68": 319,
+      "69": 319,
+      "70": 329,
+      "71": 329,
+      "72": 342,
+      "73": 352,
+      "74": 352,
+      "75": 352,
+      "76": 352,
+      "77": 352,
+      "78": 352,
+      "79": 352,
+      "80": 352,
+      "81": 352,
+      "82": 352,
+      "83": 362,
+      "84": 362,
+      "85": 362,
+      "86": 362,
+      "87": 362,
+      "88": 373,
+      "89": 383,
+      "90": 383,
+      "91": 383,
+      "92": 383,
+      "93": 383,
+      "94": 403,
+      "95": 403,
+      "96": 414,
+      "97": 414,
+      "98": 414,
+      "99": 424,
+      "100": 434,
+      "101": 434,
+      "102": 445,
+      "103": 460,
+      "104": 460,
+      "105": 471,
+      "106": 481,
+      "107": 491,
+      "108": 491,
+      "109": 501,
+      "110": 511,
+      "111": 511,
+      "112": 531,
+      "113": 531,
+      "114": 531,
+      "115": 554,
+      "116": 554,
+      "117": 554,
+      "118": 554,
+      "119": 554
+    },
+    "kinds_seen_acc": [
+      "eat",
+      "praise",
+      "wait"
+    ],
+    "page_errors": [],
+    "console_errors": [],
+    "console_expected": 2
+  },
+  "dialect": {
+    "counts": {
+      "talks": 24,
+      "moneys": 41,
+      "amos": 3
+    },
+    "S1": [
+      "先吃为敬，香得很。",
+      "刚坐下，先歇一口气。",
+      "加了酸笋，越吃越开胃。",
+      "嗦粉中，先不聊了。",
+      "快见底了，舍不得剩汤。",
+      "我排在这，慢慢来。",
+      "手上要快，心要定。",
+      "明天还来你家这摊。",
+      "来一个，招呼一个。",
+      "热乎乎的，正好吃。",
+      "热汤下肚，浑身舒坦。",
+      "筷子停不下来了。",
+      "给我多加点酸笋呗。",
+      "老板，我的粉好了没？",
+      "边吃边点头，就是这个味。",
+      "这一口，值了！",
+      "这一碗，吃得踏实。",
+      "这口汤，真鲜。",
+      "这锅汤，不能亏待。",
+      "门口风大，里头好香。",
+      "闻起好香，我再等等。"
+    ],
+    "S2": [
+      "一路食一路点头。",
+      "先食为敬，好鬼香。",
+      "加咗酸笋，开胃晒。",
+      "听日重来帮衬你。",
+      "呢一啖，值晒！",
+      "呢碗，食得舒服。",
+      "呢锅汤，唔可以亏待。",
+      "唔使理我，你忙你嘅。",
+      "唔急，我坐低等下。",
+      "啖汤，真系鲜。",
+      "嗦紧粉，唔得闲讲。",
+      "嚟一个，招呼一个。",
+      "多啲酸笋，多谢晒。",
+      "就快见底，汤都饮埋。",
+      "慢慢嚟，我唔赶时间。",
+      "手脚要快，心要定。",
+      "汤底够味，饮多啖。",
+      "热汤落肚，好舒服。",
+      "热辣辣，正到晕。",
+      "睇你煮粉，都好过瘾。",
+      "筷子停唔低咯。",
+      "老板，我碗粉得咗未？"
+    ],
+    "overlap": [],
+    "not_in_pool": [],
+    "s1_not_in_mandarin": [],
+    "reached": true,
+    "evening": {
+      "act": "evening",
+      "saveAct": "evening",
+      "day": "1",
+      "report": {
+        "revenue": 689,
+        "served": 52,
+        "topDish": "老友粉",
+        "newRegulars": 19,
+        "day": 1,
+        "score": 68,
+        "cash": 15633.939999999979,
+        "cashDelta": 634
+      },
+      "stats": {
+        "revenue": "689",
+        "served": "52",
+        "cash": "15634",
+        "score": "68"
+      },
+      "best": "今日之最：最多人点嘅系老友粉，熟客簿添了十九位新面孔。",
+      "bestVoice": null,
+      "liveNodes": 0,
+      "flowLive": null,
+      "liveKey": false
+    },
+    "elapsed": 25.64,
+    "pair_overlap": 0,
+    "s2_new": [
+      "一路食一路点头。",
+      "先食为敬，好鬼香。",
+      "加咗酸笋，开胃晒。",
+      "听日重来帮衬你。",
+      "呢一啖，值晒！",
+      "呢碗，食得舒服。",
+      "呢锅汤，唔可以亏待。",
+      "唔使理我，你忙你嘅。",
+      "唔急，我坐低等下。",
+      "啖汤，真系鲜。",
+      "嗦紧粉，唔得闲讲。",
+      "嚟一个，招呼一个。",
+      "多啲酸笋，多谢晒。",
+      "就快见底，汤都饮埋。",
+      "慢慢嚟，我唔赶时间。",
+      "手脚要快，心要定。",
+      "汤底够味，饮多啖。",
+      "热汤落肚，好舒服。",
+      "热辣辣，正到晕。",
+      "睇你煮粉，都好过瘾。",
+      "筷子停唔低咯。",
+      "老板，我碗粉得咗未？"
+    ]
+  },
+  "offline": {
+    "counts": {
+      "talks": 24,
+      "moneys": 41,
+      "amos": 3
+    },
+    "reached": true,
+    "requests_during": [],
+    "fetches": [
+      {
+        "t": 1547.5,
+        "url": "/daily",
+        "act": "morning"
+      },
+      {
+        "t": 27399.29999999702,
+        "url": "/daily",
+        "act": "evening"
+      }
+    ],
+    "day": {
+      "runningEnd": 27400.5
+    },
+    "requests_total": [
+      "http://localhost:4255/daily",
+      "http://localhost:4255/daily"
+    ],
+    "aiOfflineSeen": true,
+    "new_page_errors": [],
+    "new_console_errors": [],
+    "viol": [],
+    "evening": {
+      "act": "evening",
+      "saveAct": "evening",
+      "day": "1",
+      "report": {
+        "revenue": 689,
+        "served": 52,
+        "topDish": "老友粉",
+        "newRegulars": 19,
+        "day": 1,
+        "score": 68,
+        "cash": 15633.939999999979,
+        "cashDelta": 634
+      },
+      "stats": {
+        "revenue": "689",
+        "served": "52",
+        "cash": "15634",
+        "score": "68"
+      },
+      "best": "今日之最：老友粉最多人点，熟客簿添了十九位新面孔。",
+      "bestVoice": null,
+      "liveNodes": 0,
+      "flowLive": null,
+      "liveKey": false
+    },
+    "elapsed": 25.7,
+    "first_ms": 129.2
+  },
+  "layouts": {
+    "360x800": {
+      "ok": true,
+      "ready": true,
+      "peaks": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1
+      },
+      "seen_counts": {
+        "talk": 3,
+        "money": 1,
+        "amo": 2
+      },
+      "viol": [],
+      "min_gap": {
+        "talk": 8.0,
+        "money": 120.94,
+        "amo": 2.51
+      },
+      "max_doc_overflow": 0,
+      "shots": [
+        "h-360x800.png"
+      ],
+      "layout_state": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1,
+        "clock": "06:10",
+        "rects": {
+          "talk": [
+            {
+              "x": 87.41,
+              "y": 690.77,
+              "w": 185.18,
+              "h": 29.24,
+              "right": 272.59,
+              "bottom": 720.01
+            },
+            {
+              "x": 116.04,
+              "y": 652.77,
+              "w": 127.93,
+              "h": 29.24,
+              "right": 243.96,
+              "bottom": 682.01
+            },
+            {
+              "x": 94.57,
+              "y": 614.78,
+              "w": 170.86,
+              "h": 29.24,
+              "right": 265.43,
+              "bottom": 644.01
+            }
+          ],
+          "money": [
+            {
+              "x": 294.23,
+              "y": 585.49,
+              "w": 49.05,
+              "h": 21.58,
+              "right": 343.28,
+              "bottom": 607.06
+            }
+          ],
+          "amo": [
+            {
+              "x": 101.72,
+              "y": 124.49,
+              "w": 156.55,
+              "h": 29.24,
+              "right": 258.28,
+              "bottom": 153.73
+            }
+          ],
+          "top": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 71.99,
+            "right": 360,
+            "bottom": 71.99
+          },
+          "bottom": {
+            "x": 0,
+            "y": 728.01,
+            "w": 360,
+            "h": 71.99,
+            "right": 360,
+            "bottom": 800
+          },
+          "bubble": {
+            "x": 138.87,
+            "y": 77.99,
+            "w": 82.26,
+            "h": 43.99,
+            "right": 221.13,
+            "bottom": 121.98
+          }
+        }
+      },
+      "elapsed": 2.64,
+      "new_page_errors": [],
+      "new_console_errors": [],
+      "kinds": [
+        "eat",
+        "praise"
+      ]
+    },
+    "375x667": {
+      "ok": true,
+      "ready": true,
+      "peaks": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1
+      },
+      "seen_counts": {
+        "talk": 3,
+        "money": 1,
+        "amo": 2
+      },
+      "viol": [],
+      "min_gap": {
+        "talk": 8.0,
+        "money": 121.99,
+        "amo": 2.96
+      },
+      "max_doc_overflow": 0,
+      "shots": [
+        "h-375x667.png"
+      ],
+      "layout_state": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1,
+        "clock": "06:10",
+        "rects": {
+          "talk": [
+            {
+              "x": 94.78,
+              "y": 557.43,
+              "w": 185.43,
+              "h": 29.4,
+              "right": 280.22,
+              "bottom": 586.83
+            },
+            {
+              "x": 123.43,
+              "y": 519.44,
+              "w": 128.15,
+              "h": 29.4,
+              "right": 251.57,
+              "bottom": 548.84
+            },
+            {
+              "x": 101.94,
+              "y": 481.44,
+              "w": 171.11,
+              "h": 29.4,
+              "right": 273.06,
+              "bottom": 510.84
+            }
+          ],
+          "money": [
+            {
+              "x": 308.14,
+              "y": 450.34,
+              "w": 51.15,
+              "h": 22.5,
+              "right": 359.3,
+              "bottom": 472.84
+            }
+          ],
+          "amo": [
+            {
+              "x": 109.11,
+              "y": 125.45,
+              "w": 156.79,
+              "h": 29.4,
+              "right": 265.89,
+              "bottom": 154.85
+            }
+          ],
+          "top": {
+            "x": 0.01,
+            "y": 0.19,
+            "w": 374.98,
+            "h": 71.99,
+            "right": 374.99,
+            "bottom": 72.17
+          },
+          "bottom": {
+            "x": 0.01,
+            "y": 594.83,
+            "w": 374.98,
+            "h": 71.99,
+            "right": 374.99,
+            "bottom": 666.81
+          },
+          "bubble": {
+            "x": 145.84,
+            "y": 78.17,
+            "w": 83.33,
+            "h": 43.99,
+            "right": 229.16,
+            "bottom": 122.16
+          }
+        }
+      },
+      "elapsed": 2.75,
+      "new_page_errors": [],
+      "new_console_errors": [],
+      "kinds": [
+        "eat",
+        "praise"
+      ]
+    },
+    "390x844": {
+      "ok": true,
+      "ready": true,
+      "peaks": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1
+      },
+      "seen_counts": {
+        "talk": 3,
+        "money": 1,
+        "amo": 2
+      },
+      "viol": [],
+      "min_gap": {
+        "talk": 8.0,
+        "money": 121.8,
+        "amo": 3.42
+      },
+      "max_doc_overflow": 0,
+      "shots": [
+        "h-390x844.png"
+      ],
+      "layout_state": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1,
+        "clock": "06:10",
+        "rects": {
+          "talk": [
+            {
+              "x": 102.81,
+              "y": 735.65,
+              "w": 184.38,
+              "h": 28.19,
+              "right": 287.19,
+              "bottom": 763.84
+            },
+            {
+              "x": 131.47,
+              "y": 697.65,
+              "w": 127.05,
+              "h": 28.19,
+              "right": 258.53,
+              "bottom": 725.85
+            },
+            {
+              "x": 109.98,
+              "y": 659.65,
+              "w": 170.05,
+              "h": 28.19,
+              "right": 280.02,
+              "bottom": 687.85
+            }
+          ],
+          "money": [
+            {
+              "x": 323.1,
+              "y": 627.54,
+              "w": 51.21,
+              "h": 22.5,
+              "right": 374.31,
+              "bottom": 650.04
+            }
+          ],
+          "amo": [
+            {
+              "x": 117.14,
+              "y": 125.57,
+              "w": 155.71,
+              "h": 28.19,
+              "right": 272.86,
+              "bottom": 153.77
+            }
+          ],
+          "top": {
+            "x": -0.0,
+            "y": 0.17,
+            "w": 390.01,
+            "h": 71.99,
+            "right": 390,
+            "bottom": 72.16
+          },
+          "bottom": {
+            "x": -0.0,
+            "y": 771.84,
+            "w": 390.01,
+            "h": 71.99,
+            "right": 390,
+            "bottom": 843.83
+          },
+          "bubble": {
+            "x": 152.79,
+            "y": 78.16,
+            "w": 84.43,
+            "h": 43.99,
+            "right": 237.21,
+            "bottom": 122.15
+          }
+        }
+      },
+      "elapsed": 2.61,
+      "new_page_errors": [],
+      "new_console_errors": [],
+      "kinds": [
+        "eat",
+        "praise"
+      ]
+    },
+    "430x932": {
+      "ok": true,
+      "ready": true,
+      "peaks": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1
+      },
+      "seen_counts": {
+        "talk": 3,
+        "money": 1,
+        "amo": 2
+      },
+      "viol": [],
+      "min_gap": {
+        "talk": 7.99,
+        "money": 119.73,
+        "amo": 2.98
+      },
+      "max_doc_overflow": 0,
+      "shots": [
+        "h-430x932.png"
+      ],
+      "layout_state": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1,
+        "clock": "06:10",
+        "rects": {
+          "talk": [
+            {
+              "x": 122.48,
+              "y": 823.38,
+              "w": 185.04,
+              "h": 28.46,
+              "right": 307.52,
+              "bottom": 851.84
+            },
+            {
+              "x": 151.22,
+              "y": 785.37,
+              "w": 127.56,
+              "h": 28.46,
+              "right": 278.78,
+              "bottom": 813.83
+            },
+            {
+              "x": 129.67,
+              "y": 747.37,
+              "w": 170.67,
+              "h": 28.46,
+              "right": 300.33,
+              "bottom": 775.83
+            }
+          ],
+          "money": [
+            {
+              "x": 363.99,
+              "y": 718.51,
+              "w": 49.27,
+              "h": 21.59,
+              "right": 413.26,
+              "bottom": 740.11
+            }
+          ],
+          "amo": [
+            {
+              "x": 136.85,
+              "y": 125.15,
+              "w": 156.3,
+              "h": 28.46,
+              "right": 293.15,
+              "bottom": 153.61
+            }
+          ],
+          "top": {
+            "x": 0.01,
+            "y": 0.18,
+            "w": 429.98,
+            "h": 71.99,
+            "right": 429.99,
+            "bottom": 72.17
+          },
+          "bottom": {
+            "x": 0.01,
+            "y": 859.83,
+            "w": 429.98,
+            "h": 71.99,
+            "right": 429.99,
+            "bottom": 931.82
+          },
+          "bubble": {
+            "x": 171.33,
+            "y": 78.17,
+            "w": 87.34,
+            "h": 44,
+            "right": 258.67,
+            "bottom": 122.17
+          }
+        }
+      },
+      "elapsed": 2.58,
+      "new_page_errors": [],
+      "new_console_errors": [],
+      "kinds": [
+        "eat",
+        "praise"
+      ]
+    },
+    "1440x900": {
+      "ok": true,
+      "ready": true,
+      "peaks": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1
+      },
+      "seen_counts": {
+        "talk": 3,
+        "money": 1,
+        "amo": 2
+      },
+      "viol": [],
+      "min_gap": {
+        "talk": 7.99,
+        "money": 115.57,
+        "amo": 4.69
+      },
+      "max_doc_overflow": 0,
+      "shots": [
+        "h-1440x900.png"
+      ],
+      "layout_state": {
+        "talk": 3,
+        "money": 1,
+        "amo": 1,
+        "clock": "06:10",
+        "rects": {
+          "talk": [
+            {
+              "x": 616.6,
+              "y": 789.92,
+              "w": 206.8,
+              "h": 30.1,
+              "right": 823.4,
+              "bottom": 820.03
+            },
+            {
+              "x": 649.41,
+              "y": 751.91,
+              "w": 141.18,
+              "h": 30.1,
+              "right": 790.59,
+              "bottom": 782.01
+            },
+            {
+              "x": 624.8,
+              "y": 713.92,
+              "w": 190.4,
+              "h": 30.1,
+              "right": 815.2,
+              "bottom": 744.02
+            }
+          ],
+          "money": [
+            {
+              "x": 1244.72,
+              "y": 689.07,
+              "w": 58.07,
+              "h": 23.37,
+              "right": 1302.8,
+              "bottom": 712.43
+            }
+          ],
+          "amo": [
+            {
+              "x": 633,
+              "y": 134.23,
+              "w": 173.99,
+              "h": 30.1,
+              "right": 807,
+              "bottom": 164.33
+            }
+          ],
+          "top": {
+            "x": 119.99,
+            "y": -0.01,
+            "w": 1200.03,
+            "h": 72,
+            "right": 1320.01,
+            "bottom": 71.99
+          },
+          "bottom": {
+            "x": 119.99,
+            "y": 828.01,
+            "w": 1200.03,
+            "h": 72,
+            "right": 1320.01,
+            "bottom": 900.01
+          },
+          "bubble": {
+            "x": 654.37,
+            "y": 77.98,
+            "w": 131.25,
+            "h": 51.56,
+            "right": 785.63,
+            "bottom": 129.54
+          }
+        }
+      },
+      "elapsed": 2.34,
+      "new_page_errors": [],
+      "new_console_errors": [],
+      "kinds": [
+        "eat",
+        "praise"
+      ]
+    }
+  },
+  "hooks_box_classic": {
+    "box": {
+      "cid": "open_regular",
+      "reached_evening": true,
+      "counts": {
+        "talks": 0,
+        "moneys": 0,
+        "amos": 0
+      },
+      "act": "evening",
+      "liveNodeCount": 0,
+      "flowLive": null,
+      "elapsed": 9.38
+    },
+    "classic": {
+      "flows": 0,
+      "openpill": 1,
+      "cook": true,
+      "liveLayer": 0
+    },
+    "hooks": {
+      "arm": [
+        "B"
+      ],
+      "max": [
+        "2"
+      ],
+      "used": [
+        "0"
+      ]
+    },
+    "bubble_seen": true
+  },
+  "z_tree_assert": {
+    "changed": [
+      "game/data/evidence/mb88-2026-12-23/h-1440x900.png",
+      "game/data/evidence/mb88-2026-12-23/h-360x800.png",
+      "game/data/evidence/mb88-2026-12-23/h-375x667.png",
+      "game/data/evidence/mb88-2026-12-23/h-390x844.png",
+      "game/data/evidence/mb88-2026-12-23/h-430x932.png",
+      "game/data/evidence/mb88-2026-12-23/mb87-regression.json",
+      "game/data/evidence/mb88-2026-12-23/mb88-a-first-talk.png",
+      "game/data/evidence/mb88-2026-12-23/mb88-b-three-talks.png",
+      "game/data/evidence/mb88-2026-12-23/mb88-c-money-amo.png",
+      "game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.json",
+      "game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.txt",
+      "game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.json",
+      "game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.txt",
+      "game/data/evidence/mb88-2026-12-23/mb88-probe.json",
+      "game/data/evidence/mb88-2026-12-23/ops-probe.json",
+      "game/src/data/run-talk.ts",
+      "game/src/flow/runTalk.ts",
+      "game/src/flow/shell.css",
+      "game/src/flow/shell.ts",
+      "game/src/flow/template.ts",
+      "game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2",
+      "game/tools/mb84.test.ts",
+      "game/tools/mb88.test.ts",
+      "tools/gate/mb88_probe.py"
+    ],
+    "bad": [],
+    "tmp": [],
+    "sim_diff_empty": true,
+    "other_diff_empty": true
+  },
+  "passed": 12,
+  "total": 12,
+  "red": 0,
+  "results": [
+    {
+      "name": "a_first_talk",
+      "ok": true,
+      "msg": "firstAppearMs=123.1 (<=8000) canvasOk=True canvases=[{'x': 0, 'y': 0, 'w': 360, 'h': 800, 'disp': 'block', 'vis': 'visible', 'op': 1}] firstShot=['mb88-a-first-talk.png']"
+    },
+    {
+      "name": "b_guest_bubbles",
+      "ok": true,
+      "msg": "kinds={'eat': 13, 'praise': 3, 'wait': 8} peakTalk=3 lifetime={'ended': 24, 'complete': 24, 'median_all': 2861.5, 'median_complete': 2861.5, 'min_complete': 1889.8, 'max_complete': 2918.8, 'min_all': 1889.8, 'max_all': 2918.8} viol=0 samples=['加了酸笋，越吃越开胃。', '这口汤，真鲜。', '热汤下肚，浑身舒坦。']"
+    },
+    {
+      "name": "c_money_truth",
+      "ok": true,
+      "msg": "records=41 sum=554 distinct=[10, 11, 13, 15, 20, 23, 24, 26] lastSnap=554 reportRev=689 closing=135 deltasMatch=True sumMatch=True badFmt=0 stat='689' statMatch=True lifetime={'ended': 41, 'complete': 0, 'median_all': 834.0, 'median_complete': None, 'min_complete': None, 'max_complete': None, 'min_all': 414.8, 'max_all': 1251.8} geomViol=0"
+    },
+    {
+      "name": "d_amo_lines",
+      "ok": true,
+      "msg": "count=3 peakAmo=1 inPool=True lifetime={'ended': 3, 'complete': 3, 'median_all': 3019.9, 'median_complete': 3019.9, 'min_complete': 1881.7, 'max_complete': 3089.9, 'min_all': 1881.7, 'max_all': 3089.9} geomViol=0 texts=['手上要快，心要定。', '这锅汤，不能亏待。', '来一个，招呼一个。']"
+    },
+    {
+      "name": "e_evening_best",
+      "ok": true,
+      "msg": "best='今日之最：老友粉最多人点，熟客簿添了十九位新面孔。' topDish='老友粉' voice=None reached=True stats={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'}"
+    },
+    {
+      "name": "i_no_click",
+      "ok": true,
+      "msg": "click={'uid': '1', 'kind': 'eat', 'text': '加了酸笋，越吃越开胃。', 'at': [180.0, 705.4], 'hitTag': 'CANVAS'} before={'clock': '06:06', 'live': {'minute': 6, 'rev': 0, 'fireUsed': 0}, 'handUsed': '0', 'act': 'running'} after={'clock': '06:08', 'live': {'minute': 8, 'rev': 0, 'fireUsed': 0}, 'handUsed': '0', 'act': 'running'} moved=True handUsedSame=True stillRunning=True"
+    },
+    {
+      "name": "f_dialect",
+      "ok": true,
+      "msg": "S1=21 S2=22 overlap=0 diff=22 notInDialectPool=[] S1notInMandarin=[] reached=True counts={'talks': 24, 'moneys': 41, 'amos': 3} sample2=['一路食一路点头。', '先食为敬，好鬼香。', '加咗酸笋，开胃晒。', '听日重来帮衬你。']"
+    },
+    {
+      "name": "g_offline",
+      "ok": true,
+      "msg": "counts={'talks': 24, 'moneys': 41, 'amos': 3} reached=True requestsDuringRunning=0 fetchTotal=2 aiOfflineSeen=True newPageErrors=[] newConsoleErrors=[] accViol=0 fetches=[{\"t\": 1547.5, \"url\": \"/daily\", \"act\": \"morning\"}, {\"t\": 27399.29999999702, \"url\": \"/daily\", \"act\": \"evening\"}]"
+    },
+    {
+      "name": "h_layouts",
+      "ok": true,
+      "msg": "360x800 ok=True ready=True peaks={'talk': 3, 'money': 1, 'amo': 1} seen={'talk': 3, 'money': 1, 'amo': 2} minGap={'talk': 8.0, 'money': 120.94, 'amo': 2.51} viol=[] | 375x667 ok=True ready=True peaks={'talk': 3, 'money': 1, 'amo': 1} seen={'talk': 3, 'money': 1, 'amo': 2} minGap={'talk': 8.0, 'money': 121.99, 'amo': 2.96} viol=[] | 390x844 ok=True ready=True peaks={'talk': 3, 'money': 1, 'amo': 1} seen={'talk': 3, 'money': 1, 'amo': 2} minGap={'talk': 8.0, 'money': 121.8, 'amo': 3.42} viol=[] | 430x932 ok=True ready=True peaks={'talk': 3, 'money': 1, 'amo': 1} seen={'talk': 3, 'money': 1, 'amo': 2} minGap={'talk': 7.99, 'money': 119.73, 'amo': 2.98} viol=[] | 1440x900 ok=True ready=True peaks={'talk': 3, 'money': 1, 'amo': 1} seen={'talk': 3, 'money': 1, 'amo': 2} minGap={'talk': 7.99, 'money': 115.57, 'amo': 4.69} viol=[]"
+    },
+    {
+      "name": "j_hooks_box_classic",
+      "ok": true,
+      "msg": "box={'cid': 'open_regular', 'reached_evening': True, 'counts': {'talks': 0, 'moneys': 0, 'amos': 0}, 'act': 'evening', 'liveNodeCount': 0, 'flowLive': None, 'elapsed': 9.38} boxOk=True classic={'flows': 0, 'openpill': 1, 'cook': True, 'liveLayer': 0} classicOk=True hooks(arm/max/bubble)=True"
+    },
+    {
+      "name": "k_console",
+      "ok": true,
+      "msg": "page_errors=[] console_errors=[] expected_daily=13"
+    },
+    {
+      "name": "z_tree_assert",
+      "ok": true,
+      "msg": "start=0809ed6b changed=24 bad=[] simDiffEmpty=True otherDiffEmpty=True tmp=[] files=['game/data/evidence/mb88-2026-12-23/h-1440x900.png', 'game/data/evidence/mb88-2026-12-23/h-360x800.png', 'game/data/evidence/mb88-2026-12-23/h-375x667.png', 'game/data/evidence/mb88-2026-12-23/h-390x844.png', 'game/data/evidence/mb88-2026-12-23/h-430x932.png', 'game/data/evidence/mb88-2026-12-23/mb87-regression.json', 'game/data/evidence/mb88-2026-12-23/mb88-a-first-talk.png', 'game/data/evidence/mb88-2026-12-23/mb88-b-three-talks.png', 'game/data/evidence/mb88-2026-12-23/mb88-c-money-amo.png', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.txt', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.txt', 'game/data/evidence/mb88-2026-12-23/mb88-probe.json', 'game/data/evidence/mb88-2026-12-23/ops-probe.json', 'game/src/data/run-talk.ts', 'game/src/flow/runTalk.ts', 'game/src/flow/shell.css', 'game/src/flow/shell.ts', 'game/src/flow/template.ts', 'game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2', 'game/tools/mb84.test.ts', 'game/tools/mb88.test.ts', 'tools/gate/mb88_probe.py']"
+    }
+  ]
+}

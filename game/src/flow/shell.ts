@@ -22,10 +22,11 @@ import {
 } from "./hand";
 import { BeatClock } from "./beats";
 import { marketFromFacts, marketToday } from "./market";
-import { aiNameOf, dialectOf, setAiName, setDialect, type DailyDialect, type TemplateVoice } from "./template";
+import { aiNameOf, dialectOf, eveningBestLine, setAiName, setDialect, type DailyDialect, type TemplateVoice } from "./template";
 import { armFireMax, logExperiment, resolveArm } from "./experiment";
 import { applyNewbieDefaults, coachTune, defaultsCardHtml, isNewbieDay } from "./defaults";
 import { modeHref } from "./mode";
+import { runTalkAt, formatMoney, BUSY_WAITING, type GuestBubble, type RunTalkPrev } from "./runTalk";
 import {
   createNarrativeStore,
   localEveningOutcome,
@@ -42,6 +43,12 @@ import type { Beat } from "./types";
 export const DAILY_SAVE_KEY = "laoyou.daily.v1";
 /** 批 MB87′：营业中（live）快照键；收市/进晚报即删。 */
 export const LIVE_SAVE_KEY = "laoyou.daily.live.v1";
+/** 批 MB88′ 给话：三层装饰的墙钟存活（毫秒）；只为观看节奏服务，不参与 sim。 */
+export const TALK_BUBBLE_MS = 2800;
+export const TALK_MONEY_MS = 1200;
+export const TALK_AMO_MS = 3000;
+export const TALK_MAX_GUESTS = 3;
+export const TALK_MAX_MONEYS = 2;
 export const RUN_MS = 9000;
 const MIN_RUN_MS = 800;
 
@@ -219,6 +226,13 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let liveFrom: string | null = null;
   let liveLog: LiveLogEntry[] = [];
   let handTimer = 0;
+  // 批 MB88′：给话 —— 三层纯装饰（客人气泡 / 飘钱 / 阿莫），只读 live.state 的真快照，不改 sim。
+  let talkGuests: Array<{ uid: string; kind: GuestBubble["kind"]; text: string; bornAt: number }> = [];
+  let talkMoneys: Array<{ amount: number; bornAt: number; seq: number }> = [];
+  let talkAmo: { text: string; bornAt: number } | null = null;
+  let talkPrev: RunTalkPrev | null = null;
+  let talkLastMinute = 0;
+  let talkMoneySeq = 0;
   const paceQuery = new URLSearchParams(window.location.search).get("livepace");
   let livePace: LivePaceId =
     paceQuery === "slow" || paceQuery === "std" || paceQuery === "fast"
@@ -590,7 +604,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
           <div class="daily-stat"><span>钱匣</span><b data-flow-stat="cash">${Math.round(report.cash)}</b></div>
           <div class="daily-stat"><span>味道</span><b data-flow-stat="score">${Math.round(report.score)}</b></div>
         </div>
-        <div class="daily-best"><p class="daily-slot-label">今日之最</p><p data-flow-best data-ai-voice="evening-best" data-ai-local="${slotLocalAttr(outcome, "best")}">${esc(t.best)}</p></div>
+        <div class="daily-best"><p class="daily-slot-label">今日之最</p><p data-flow-best data-ai-voice="evening-best" data-ai-local="${slotLocalAttr(outcome, "best")}">${esc(eveningBestLine(t.best, report, aiName, dialect === "dialect" ? { dialect } : undefined))}</p></div>
         <div class="daily-hook"><p class="daily-slot-label">明日预告</p><p data-flow-hook data-ai-voice="evening-hook" data-ai-local="${slotLocalAttr(outcome, "hook")}">${esc(t.hook)}</p></div>
         <ul class="daily-hotlist" data-ai-local="${hotLocal ? "1" : "0"}">${t.hotlist.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
@@ -622,6 +636,9 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       </header>
       <div class="daily-live-stage" data-live-stage>
         <div class="daily-live-overlay" data-live-overlay></div>
+        <div class="daily-live-talk" data-live-talk-layer aria-hidden="true"></div>
+        <div class="daily-live-money" data-live-money-layer aria-hidden="true"></div>
+        <div class="daily-live-amo" data-live-amo-layer aria-hidden="true"></div>
       </div>
       <footer class="daily-live-bottom" data-live-bottom data-hand-arm="${arm}" data-hand-used="${hand.fireUsed}" data-hand-max="${fireMax}">
         <button type="button" data-live-close data-act="flow-live-close">收市</button>
@@ -726,6 +743,141 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     const count = paper.querySelector<HTMLElement>("[data-live-event-count]");
     const secs = String(paperSecondsLeft(hand, now));
     if (count && count.textContent !== secs) count.textContent = secs;
+  }
+
+  /** 批 MB88′ 给话：清空三层与分钟读数（新开一局 / 收市 / 恢复重放前）。不动 MB87 的手边、气泡、纸条。 */
+  function resetTalk(): void {
+    talkGuests = [];
+    talkMoneys = [];
+    talkAmo = null;
+    talkPrev = null;
+    talkLastMinute = 0;
+    for (const sel of ["[data-live-talk-layer]", "[data-live-money-layer]", "[data-live-amo-layer]"]) {
+      const layer = shell.querySelector<HTMLElement>(sel);
+      if (layer) {
+        layer.textContent = "";
+        delete layer.dataset.sig;
+      }
+    }
+  }
+
+  /** 批 MB88′：把三层里还活着的节点同步到 DOM；按 uid / seq 增量增删，已有节点不重建、不打断入场动画。 */
+  function paintTalk(now: number): void {
+    if (BOX_MODE || save.act !== "running") return;
+    const gLayer = shell.querySelector<HTMLElement>("[data-live-talk-layer]");
+    const mLayer = shell.querySelector<HTMLElement>("[data-live-money-layer]");
+    const aLayer = shell.querySelector<HTMLElement>("[data-live-amo-layer]");
+    talkGuests = talkGuests.filter((g) => now - g.bornAt < TALK_BUBBLE_MS);
+    talkMoneys = talkMoneys.filter((m) => now - m.bornAt < TALK_MONEY_MS);
+    if (talkAmo && now - talkAmo.bornAt >= TALK_AMO_MS) talkAmo = null;
+    if (gLayer) {
+      // 同一 uid 至多一枚；过期只摘对应节点，仍活着的保持原节点（动画不重播）。
+      const alive = new Map<string, GuestBubble>();
+      for (const g of talkGuests) alive.set(g.uid, g);
+      for (const el of Array.from(gLayer.children) as HTMLElement[]) {
+        if (!alive.has(el.dataset.talkUid ?? "")) el.remove();
+      }
+      for (const g of alive.values()) {
+        if (Array.from(gLayer.children).some((el) => (el as HTMLElement).dataset.talkUid === g.uid)) continue;
+        const span = document.createElement("span");
+        span.dataset.liveTalk = "";
+        span.dataset.talkKind = g.kind;
+        span.dataset.talkUid = g.uid;
+        span.textContent = g.text;
+        gLayer.appendChild(span);
+      }
+    }
+    if (mLayer) {
+      const seqs = new Set(talkMoneys.map((m) => String(m.seq)));
+      for (const el of Array.from(mLayer.children) as HTMLElement[]) {
+        if (!seqs.has(el.dataset.talkSeq ?? "")) el.remove();
+      }
+      for (const m of talkMoneys) {
+        if (Array.from(mLayer.children).some((el) => (el as HTMLElement).dataset.talkSeq === String(m.seq))) continue;
+        const span = document.createElement("span");
+        span.dataset.liveMoney = "";
+        span.dataset.amount = String(m.amount);
+        span.dataset.talkSeq = String(m.seq);
+        span.textContent = formatMoney(m.amount);
+        mLayer.appendChild(span);
+      }
+    }
+    if (aLayer) {
+      const born = talkAmo ? String(talkAmo.bornAt) : "";
+      const cur = aLayer.firstElementChild as HTMLElement | null;
+      if (!talkAmo) {
+        if (cur) aLayer.textContent = "";
+      } else if (!cur || cur.dataset.talkSeq !== born) {
+        // 新的一句阿莫：换新节点让入场动画重播（同刻仍只有 1 枚）。
+        aLayer.textContent = "";
+        const span = document.createElement("span");
+        span.dataset.liveAmo = "";
+        span.dataset.talkSeq = born;
+        span.textContent = talkAmo.text;
+        aLayer.appendChild(span);
+      }
+    }
+  }
+
+  /**
+   * 批 MB88′：live 每次真推进一分钟后读一次真实快照，产出这一分钟该有的话与真钱增量。
+   * 只做展示取舍：气泡/飘钱/阿莫都不写回 sim；同刻客人 ≤3、飘钱 ≤2、阿莫 ≤1。
+   */
+  function speakAtMinute(now: number): void {
+    if (BOX_MODE || !live || save.act !== "running") return;
+    const st = live.state;
+    const minute = live.minutes;
+    if (minute <= talkLastMinute) return;
+    const out = runTalkAt(st, dialect, talkPrev, minute);
+    talkLastMinute = minute;
+    for (const g of out.guests) {
+      if (talkGuests.some((x) => x.uid === g.uid)) continue;
+      if (talkGuests.length >= TALK_MAX_GUESTS) break;
+      talkGuests.push({ uid: g.uid, kind: g.kind, text: g.text, bornAt: now });
+    }
+    if (out.money > 0) {
+      talkMoneySeq += 1;
+      talkMoneys.push({ amount: out.money, bornAt: now, seq: talkMoneySeq });
+      while (talkMoneys.length > TALK_MAX_MONEYS) talkMoneys.shift();
+    }
+    if (out.amo) talkAmo = { text: out.amo, bornAt: now };
+    const flow = st.flow;
+    const waitingNow = Array.isArray(flow.customers)
+      ? flow.customers.filter((c) => c && c.status === "waiting").length
+      : 0;
+    talkPrev = {
+      satCount: Number.isFinite(flow.satCountToday) ? flow.satCountToday : 0,
+      lastSat: Number.isFinite(flow.lastSatisfaction) ? flow.lastSatisfaction : -1,
+      revenue: Number.isFinite(flow.revenueToday) ? Math.round(flow.revenueToday) : 0,
+      praised: (talkPrev?.praised ?? false) || out.guests.some((g) => g.kind === "praise"),
+      waiting: waitingNow,
+      amoCount: (talkPrev?.amoCount ?? 0) + (out.amo ? 1 : 0),
+      busy: (talkPrev?.busy ?? false) || out.amoTrigger === "busy",
+    };
+  }
+
+  /** 刷新恢复时用恢复出来的快照重取读数：money 首分钟不飘、praise 不重播、amo 不乱补。 */
+  function resumeTalk(now: number): void {
+    if (BOX_MODE || !live || save.act !== "running") return;
+    const flow = live.state.flow;
+    talkGuests = [];
+    talkMoneys = [];
+    talkAmo = null;
+    talkLastMinute = live.minutes;
+    const waitingNow = Array.isArray(flow.customers)
+      ? flow.customers.filter((c) => c && c.status === "waiting").length
+      : 0;
+    talkPrev = {
+      satCount: Number.isFinite(flow.satCountToday) ? flow.satCountToday : 0,
+      lastSat: Number.isFinite(flow.lastSatisfaction) ? flow.lastSatisfaction : -1,
+      revenue: Number.isFinite(flow.revenueToday) ? Math.round(flow.revenueToday) : 0,
+      praised: Number.isFinite(flow.satCountToday) && flow.satCountToday > 0,
+      waiting: waitingNow,
+      // 恢复不重播开锅句；当天已说过的不补说，最多只剩首次夸或忙/收市之一，不会连发。
+      amoCount: 1,
+      busy: waitingNow >= BUSY_WAITING,
+    };
+    paintTalk(now);
   }
 
   /** 把 live 当刻的 state 刷回主 state 与 laoyou.save.v4（点击后 / 事件结算后 / 收市时）。 */
@@ -842,6 +994,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         : [];
       const slot = snap.slot === "frenzy" || snap.slot === "serve" || snap.slot === "pull" ? snap.slot : null;
       live = eng;
+      resumeTalk(Date.now());
       liveFrom = snap.from;
       liveLog = logs.slice(0, li);
       if (paceOk) livePace = snap.pace as LivePaceId;
@@ -885,6 +1038,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       persistLive();
     }
     paintHand(now);
+    paintTalk(Date.now());
   }
 
   function liveHandClick(kind: HandKind): void {
@@ -925,6 +1079,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     live = null;
     stopHandTimer();
     clearLive();
+    resetTalk();
     hand = createHandRuntime(state.day, 0);
     liveLog = [];
     liveFrom = null;
@@ -950,10 +1105,12 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       finishLiveRun();
       return true;
     }
-    paintLive();
     const now = Date.now();
+    paintLive();
+    speakAtMinute(now);
     hand = handStep(hand, live.state, now, fireMax);
     paintHand(now);
+    paintTalk(now);
     persistLive();
     return true;
   }
@@ -980,6 +1137,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         shell.innerHTML = liveHtml();
         paintLive();
         paintHand(Date.now());
+        paintTalk(Date.now());
       }
     } else if (save.act === "evening" && save.report) {
       const ctx = eveningCtx(save.report);
@@ -1127,6 +1285,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       preview = null;
       hand = createHandRuntime(live.state.day, 0);
       liveLog = [];
+      resetTalk();
     }
     const now = Date.now();
     startedAt = now;
@@ -1320,6 +1479,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     hand = handStep(hand, bootedLive.state, now, fireMax);
     persistLive();
     paintHand(now);
+    paintTalk(now);
     ensureHandTimer();
   }
 
