@@ -1,0 +1,5 @@
+mutate=truth expect c_money_truth RED
+truthOk=False msg=records=41 sum=451 distinct=[11] lastSnap=554 reportRev=689 closing=238 deltasMatch=False sumMatch=False badFmt=0
+money sample=[{"t": 4289, "endT": 5527.0999999940395, "seq": "1", "amount": "11", "text": "+¥11"}, {"t": 4919.29999999702, "endT": 6127.29999999702, "seq": "2", "amount": "11", "text": "+¥11"}, {"t": 5751.899999991059, "endT": 6785.5, "seq": "3", "amount": "11", "text": "+¥11"}, {"t": 6368.5999999940395, "endT": 7202.0999999940395, "seq": "4", "amount": "11", "text": "+¥11"}]
+evening={"act": "evening", "saveAct": "evening", "day": "1", "report": {"revenue": 689, "served": 52, "topDish": "老友粉", "newRegulars": 19, "day": 1, "score": 68, "cash": 15633.939999999979, "cashDelta": 634}, "stats": {"revenue": "689", "served": "52", "cash": "15634", "score": "68"}, "best": "今日之最：老友粉最多人点，熟客簿添了十九位新面孔。", "bestVoice": null, "liveNodes": 0, "flowLive": null, "liveKey": false}
+RESULT RED(as expected) mutate=truth

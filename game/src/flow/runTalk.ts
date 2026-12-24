@@ -56,6 +56,9 @@ export interface MinuteTalk {
   amo: string | null;
   /** 这一分钟新结算的真钱（元，非负整数）；逐分钟相加（首分钟相对 0）= 当天报告营收。 */
   money: number;
+  /** 这一分钟阿莫为什么开口（open / first-praise / busy / close）；没开口为 null。
+   *  只给壳层记账（防同一天重复触发「忙」），不参与展示。 */
+  amoTrigger: AmoTrigger | null;
 }
 
 /**
@@ -66,6 +69,8 @@ export interface MinuteTalk {
  *   首分钟 prev 传 null 时按 0 算（所以逐分钟 money 之和 == 当天 report.revenue）。
  * - praised：今天此前是否已经出过 praise 气泡（壳层自记）。缺省 false。
  * - waiting：上一分钟的排队人数（壳层自记）。缺省不触发「忙起来」那句。
+ * - amoCount：今天此前已经出过几句阿莫（壳层自记）；一天至多 3 句。缺省按 0。
+ * - busy：今天此前是否已经因「排队变长」让阿莫开过口（壳层自记）；缺省 false。
  */
 export interface RunTalkPrev {
   satCount: number;
@@ -73,6 +78,8 @@ export interface RunTalkPrev {
   revenue?: number;
   praised?: boolean;
   waiting?: number;
+  amoCount?: number;
+  busy?: boolean;
 }
 
 export const PRAISE_MIN_SAT = 60;
@@ -81,9 +88,17 @@ export const RUN_TALK_OPEN_MINUTE = 1;
 export const RUN_TALK_DAY_MINUTES = 120;
 export const RUN_TALK_CLOSE_MINUTE = 119;
 export const GUEST_MAX_PER_MINUTE = 3;
+/** 阿莫营业中一天最多说几句（开锅 / 首次夸 / 排队变长或快收市）。 */
+export const AMO_MAX_PER_DAY = 3;
 export const GUEST_KIND_ORDER: readonly GuestTalkKind[] = ["wait", "urge", "eat", "praise"];
 
 export type AmoTrigger = "open" | "first-praise" | "busy" | "close";
+
+/** 飘钱文本：只由真钱增量拼（非负整数元），永远不带写死的示例金额。 */
+export function formatMoney(amount: number): string {
+  const n = Number.isFinite(amount) ? Math.max(0, Math.round(amount)) : 0;
+  return `+¥${n}`;
+}
 
 /** FNV-1a 32 位；只用来做确定性排序/挑句，不参与经济。 */
 function fnv1a(text: string): number {
@@ -270,19 +285,26 @@ export function runTalkAt(
   const prevPraised = prev?.praised === true;
   const prevWaiting =
     typeof prev?.waiting === "number" && Number.isFinite(prev.waiting) ? prev.waiting : undefined;
+  const amoCount =
+    typeof prev?.amoCount === "number" && Number.isFinite(prev.amoCount)
+      ? Math.max(0, Math.floor(prev.amoCount))
+      : 0;
+  const prevBusy = prev?.busy === true;
 
   let trigger: AmoTrigger | null = null;
-  if (mins === RUN_TALK_OPEN_MINUTE) trigger = "open";
-  else if (praiseNow && !prevPraised) trigger = "first-praise";
-  else if (waitingCount >= BUSY_WAITING && prevWaiting !== undefined && prevWaiting < BUSY_WAITING) {
-    trigger = "busy";
-  } else if (mins === RUN_TALK_CLOSE_MINUTE && !prevPraised) trigger = "close";
+  if (amoCount < AMO_MAX_PER_DAY) {
+    if (mins === RUN_TALK_OPEN_MINUTE) trigger = "open";
+    else if (praiseNow && !prevPraised) trigger = "first-praise";
+    else if (waitingCount >= BUSY_WAITING && prevWaiting !== undefined && prevWaiting < BUSY_WAITING && !prevBusy) {
+      trigger = "busy";
+    } else if (mins === RUN_TALK_CLOSE_MINUTE && !prevPraised) trigger = "close";
+  }
 
   const amoPool = pools.amo ?? [];
   const amo =
     trigger && amoPool.length > 0
-      ? amoPool[fnv1a(`${base}:${mins}:amo:${trigger}`) % amoPool.length] ?? null
+      ? amoPool[(fnv1a(`${base}:amo`) + amoCount) % amoPool.length] ?? null
       : null;
 
-  return { guests, amo, money };
+  return { guests, amo, money, amoTrigger: amo ? trigger : null };
 }

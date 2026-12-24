@@ -29,7 +29,8 @@ import {
   type GuestTalkKind,
   type RunTalkPrev,
 } from "../src/flow/runTalk";
-import type { GameState, QueueCustomer } from "../src/sim/state";
+import { createInitialState, type GameState, type QueueCustomer } from "../src/sim/state";
+import { startLiveDay } from "../src/flow/liveDay";
 
 const BASE = { playerId: "w2-mb88", month: 3, day: 5 };
 
@@ -473,5 +474,80 @@ describe("MB88′ 阶段 1 · runTalkAt 纯函数", () => {
       const out = runTalkAt(st({ customers: [cust(1, { patience: 0, waited: w })] }), "mandarin", QUIET_PREV, w + 2);
       expect(out.guests).toEqual([]);
     }
+  });
+
+  it("15 引擎逐分钟对账：live.tick 全程 runTalkAt 的 money 之和 == 收市前最后一分钟 revenueToday；收市 tick 的真增量单列", () => {
+    let base = createInitialState("mb88-engine-money", 164);
+    base.phase = "prep";
+    let total = 0;
+    let expected = 0;
+    const kindsSeen = new Set<string>();
+    const amoPerDay: number[] = [];
+    const closingDelta: number[] = [];
+    for (let d = 0; d < 3; d += 1) {
+      const live = startLiveDay(base, "open_regular", { fireUsed: 0 });
+      let prev: RunTalkPrev | null = null;
+      let praised = false;
+      let lastMinute = 0;
+      let dayMoney = 0;
+      let dayAmo = 0;
+      let lastLiveRevenue = 0;
+      let guard = 0;
+      while (!live.done) {
+        const ok = live.tick();
+        guard += 1;
+        if (guard > 260) throw new Error("live tick did not settle");
+        // 收市那一 tick（ok=false）照 shell 口径不再说话：endDay 已把 revenueToday 清零，
+        // 该分钟真增量只在 report.revenue 里，用 closingDelta 单列对账。
+        if (live.done) break;
+        const minute = live.minutes;
+        if (minute !== lastMinute) {
+          const flow = live.state.flow;
+          const waiting = flow.customers.filter((c) => c && c.status === "waiting").length;
+          const out = runTalkAt(live.state, "mandarin", prev, minute);
+          dayMoney += out.money;
+          expect(Number.isInteger(out.money)).toBe(true);
+          for (const g of out.guests) kindsSeen.add(g.kind);
+          if (out.amo) dayAmo += 1;
+          praised = praised || out.guests.some((g) => g.kind === "praise");
+          const revNow = Math.round(flow.revenueToday ?? 0);
+          prev = {
+            satCount: flow.satCountToday ?? 0,
+            lastSat: flow.lastSatisfaction ?? -1,
+            revenue: revNow,
+            praised,
+            waiting,
+            amoCount: (prev?.amoCount ?? 0) + (out.amo ? 1 : 0),
+            busy: (prev?.busy ?? false),
+          };
+          lastMinute = minute;
+          lastLiveRevenue = revNow;
+        }
+        expect(ok).toBe(true);
+      }
+      const res = live.finish();
+      // ① 所有飘出去的真钱逐分钟相加 == 收市前最后一分钟的真实 revenueToday（不是常量、不漏不重）
+      expect(dayMoney, `day${d + 1} 飘钱之和`).toBe(lastLiveRevenue);
+      // ② 收市那一 tick 的增量 = 报告营收 − 已飘之和（≥0；为 0 表示最后一口在关门前已记过）
+      const delta = res.report.revenue - dayMoney;
+      expect(delta).toBeGreaterThanOrEqual(0);
+      expect(dayMoney + delta, `day${d + 1} 对账`).toBe(res.report.revenue);
+      // ③ 收市后的 state.flow.revenueToday 已被 endDay 清零：纯函数对收市态绝不算出负钱/虚钱
+      expect(runTalkAt(live.state, "mandarin", prev, lastMinute + 1).money).toBe(0);
+      expect(dayAmo, `day${d + 1} 阿莫句数`).toBeGreaterThanOrEqual(2);
+      expect(dayAmo).toBeLessThanOrEqual(3);
+      amoPerDay.push(dayAmo);
+      closingDelta.push(delta);
+      total += dayMoney + delta;
+      expected += res.report.revenue;
+      base = res.state;
+      base.phase = "prep";
+    }
+    expect(total).toBe(expected);
+    expect(total).toBeGreaterThan(0);
+    expect(amoPerDay.length).toBe(3);
+    expect(closingDelta.every((x) => Number.isInteger(x))).toBe(true);
+    expect(kindsSeen.has("wait")).toBe(true);
+    expect(kindsSeen.has("eat")).toBe(true);
   });
 });
