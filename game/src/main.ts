@@ -204,6 +204,18 @@ function loadOrCreate(): GameState {
   if (boot.notice) bootBadSave = boot.notice;
   if (boot.state) return boot.state;
   // 存档种子取时间戳：同一次开局内所有随机都走 state.rng
+  // 批 MB87′：仅供测试/探针的新档种子（`?seed=N`）；正常新档仍取时间戳，已有档不受影响。
+  try {
+    const seedRaw = new URLSearchParams(window.location.search).get("seed");
+    if (seedRaw && /^\d+$/.test(seedRaw)) {
+      const seed = Number(seedRaw) >>> 0;
+      // 批 MB87′：行情（停水/赶圩…）与街坊报按 `state.playerId` 哈希，探针要逐次同数
+      // 就得连 playerId 一起钉死；只影响带 ?seed 的新建测试档，正常新档仍随机。
+      if (seed > 0) return createInitialState(`mb87-seed-${seed}`, seed);
+    }
+  } catch {
+    /* 解析不了就按老口径走时间戳 */
+  }
   return createInitialState(newPlayerId(), Date.now() & 0x7fffffff);
 }
 
@@ -486,6 +498,7 @@ if (!DAILY_SHELL || state.phase === "setup") void import("./ui/setup").then(({ m
       if (DAILY_SHELL) {
         score = scoreOf(state);
         enterDailyShell();
+        window.setTimeout(() => bootWorld(), 0);
         return true;
       }
       score = scoreOf(state);
@@ -1514,6 +1527,10 @@ function scheduleSave(): void {
 }
 
 function onMinute(): void {
+  if (DAILY_SHELL) {
+    dailyShell?.onWorldMinute();
+    return;
+  }
   // 事件弹窗期间停表：玩家读文案时不该有顾客流失，也不该偷偷推进营业
   const pending = state.events.pending;
   if (pending && EVENTS_BY_ID.has(pending.id)) return;
@@ -2025,13 +2042,32 @@ function bootWorld(): void {
   worldBooted = true;
   void Promise.all([import("phaser"), import("./render/world")]).then(([phaserMod, world]) => {
     const Phaser = phaserMod.default;
-    new Phaser.Game(world.createGameConfig(onMinute, () => speed, () => state));
+    new Phaser.Game(
+      world.createGameConfig(
+        onMinute,
+        () => dailyShell?.liveSpeed() ?? speed,
+        () => dailyShell?.liveState() ?? state,
+        DAILY_SHELL,
+      ),
+    );
   });
 }
 // 批 MB50′（解 P1163 · P1180）：
 // 首屏是「选铺面」（.setup 盖着 #game），此时不需要 Phaser。只有读档进来已经开张
 // （phase !== "setup"）才立刻拉渲染包；否则等玩家第一次点按（选铺面/开张）再拉。
-if (!DAILY_SHELL) {
+if (DAILY_SHELL) {
+  if (state.phase !== "setup") {
+    window.setTimeout(() => bootWorld(), 0);
+  } else {
+    const warmDailyWorld = (): void => {
+      window.removeEventListener("pointerdown", warmDailyWorld, true);
+      window.removeEventListener("keydown", warmDailyWorld, true);
+      bootWorld();
+    };
+    window.addEventListener("pointerdown", warmDailyWorld, true);
+    window.addEventListener("keydown", warmDailyWorld, true);
+  }
+} else {
 if (state.phase !== "setup") {
   bootWorld();
 } else {

@@ -3085,3 +3085,11 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 缺口：本批新开 P1368–P1392（真机未验 · 真实上游未跑 · 老手艺深层未排 · 三臂数据未采等）；主窗新记 P1393（mb71 元自证行陈旧依赖）· P1394（mb34b 旧设施债）。
 - 部署：md5 `a71f438fc6063493f9267a4bfbd2b342` · 0.73 MB · 255 块 · site_gate 29/29 true · 线上 16 文件全 SAME；批文档 5 份已追加收口读数，ACCEPTANCE 当期行已换。
 - 主窗新记 P1395：部署打包漏 `server/daily_text.py`（MB82′ 起 app.py 依赖）→ 首轮部署后 /laoyou-api/health 502；修 deploy-cli.ps1 / remote-install.sh（commit 2626222e）后重部署 rc=0（md5 a71f438f… · 255 块 · service active · health 200）。
+
+### 行 269 · 2026-12-23 · MB86′ 收口：开灯（日循环 2.0 第一刀）
+- 旧主窗归档前合并 W1/fork51 `batch/mb86-live-shop` `dc18ac4b` → main `da398ae8`；新主窗（cs_29t7hTEEvb）接住后核对并收口：tsc 0 · vitest **253 文件 / 2571 例全过** · build ×2 `b8e3912db6` → ai_gate 后最终 **`1ade9190dd`** · copy/debug_exit/ai_gate rc0 · framediff classic 30/30 · 四种子 **69889/81324/85613/83044** 逐位不变（期末现金 128937/119205/161907/110839）· sim diff 空。
+- 探针：mb86 W1 分支 **76/76**；main 合并后 **74/76**（两红环境性 → 新记 **P1401** `j_first_paint` 硬编码旧 dist 文件名 `index-BNLn3wKT.js` / **P1402** `z_tree_assert` 白名单未含并行窗未跟踪文档）；mobile classic **115/117**（两红 `iphone-13-land` / `galaxy-s8-land` `.prefsbtn` = 旧债 P1365）；旧探针 34 支整批沿用 MB85′ 29/34（本批未重扫）。
+- 聚鲸测试：`runs/mb86/run.json` + `summary.json`（T2 · P1 · **15 IT 全 pass**：S0 8 · S1 6 · S2 1）· `03-验收.md` · `04-JHC.md`；`test_gate.py runs\mb86` → PASS（期间 E32 到期未复盘为 skill 自身记忆账本第 5 行「四技能协作评估」，按先例复盘 hit 并备份 `sessions.jsonl.bak-20261223`）。
+- 文档：`docs/批MB86-开灯-2026-12-23.md` 追加 §八 主窗收口读数；`docs/ACCEPTANCE.md` 顶部换当期行 → 批MB86，文末新增 §五·一百零六（合并 / 主窗读数 / 聚鲸判定 / 缺口 P1396–P1402 / 部署）。
+- 部署：`deploy-cli.ps1 -SkipBuild` rc=0 → tar 0.73 MB · md5 **`e80e47c82dc6bf457db8afc6fc3ba874`** · **256 块** · service active · nginx reloaded；`site_gate.py` **29/29 true**；线上 16 文件 SHA256 与 dist **全 SAME（ALL_SAME=True）**，线上主包 `assets/index-Ni9GeB9D.js`；外网 `/laoyou-api/health` 200；日志 `runs/mb86/evidence/deploy.txt` · `site_gate.txt` · `online_sha.txt`。
+- 下一批：MB87′ 给手（W3/fork53 进行中）→ MB88′ 给话（W2/fork52 阶段 1 已交，等 main 含 MB87′ 后阶段 2）→ MB89′ 收口（真机 / 全量回归 / 上线核对）。

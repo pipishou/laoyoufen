@@ -1,0 +1,960 @@
+{
+  "url": "http://localhost:4253/",
+  "start": "da398ae8",
+  "seed": "164",
+  "a_slow": {
+    "error": null,
+    "cid": "open_regular",
+    "first_bubble": {
+      "pull": 0.09,
+      "serve": 17.48,
+      "frenzy": 31.55
+    },
+    "clock_at_first": {
+      "pull": "06:00",
+      "serve": "06:35",
+      "frenzy": "07:03"
+    },
+    "first_slot": {
+      "t": 8.17,
+      "kind": "pull",
+      "text": "手边：招呼一声",
+      "touch": true,
+      "rect": {
+        "x": 14,
+        "y": 742.9,
+        "w": 80,
+        "h": 44
+      }
+    },
+    "stats": {
+      "revenue": "689",
+      "served": "52",
+      "cash": "15634",
+      "score": "68"
+    },
+    "arm_attr": "C",
+    "max_attr": 3,
+    "end_used": -1,
+    "liveKey_after": false,
+    "pace_switched": true,
+    "seen_bubble_kinds": [
+      "pull",
+      "serve",
+      "frenzy"
+    ]
+  },
+  "box": {
+    "cid": "open_regular",
+    "stats": {
+      "revenue": "689",
+      "served": "52",
+      "cash": "15634",
+      "score": "68"
+    },
+    "view": "box",
+    "bubbles": 0,
+    "hands": 0,
+    "error": null,
+    "flowLive": ""
+  },
+  "_same_card": "open_regular",
+  "classic": {
+    "flows": 0,
+    "hud": true,
+    "cook": true,
+    "error": null
+  },
+  "g_armA": {
+    "error": null,
+    "cid": "open_regular",
+    "bubbles_during_1_5s": [],
+    "max_attr": 0,
+    "close_ms": 125,
+    "stats": {
+      "revenue": "689",
+      "served": "52",
+      "cash": "15634",
+      "score": "68"
+    },
+    "liveKey_after": false,
+    "daily_act": "evening"
+  },
+  "e_armB": {
+    "error": null,
+    "cid": "open_regular",
+    "kinds_seen": [
+      "pull",
+      "serve"
+    ],
+    "clicks": {
+      "pull": {
+        "t": 0.09,
+        "used": 1,
+        "cash_before": 15000,
+        "cash_after": 14970,
+        "bubble_gone": true
+      },
+      "serve": {
+        "t": 7.14,
+        "used": 2,
+        "cash_before": 14970,
+        "cash_after": 14994.999999999996,
+        "bubble_gone": true
+      },
+      "cap_t": 7.41
+    },
+    "snapshot_after_cap": {
+      "fireUsed": 2,
+      "spent": [
+        "pull",
+        "serve"
+      ],
+      "slot": null,
+      "minute": 35
+    },
+    "bubble_after_cap": null,
+    "stats": {
+      "revenue": "724",
+      "served": "57",
+      "cash": "15712",
+      "score": "68"
+    },
+    "first_cash": 15000
+  },
+  "d_slot_click": {
+    "error": null,
+    "cid": "open_regular",
+    "slot": {
+      "t": 8.17,
+      "kind": "pull",
+      "text": "手边：招呼一声",
+      "rect": {
+        "x": 14,
+        "y": 742.9,
+        "w": 80,
+        "h": 44
+      },
+      "touch": true,
+      "hit": true,
+      "used_before": 0,
+      "used_after": 1,
+      "cash_before": 15000,
+      "cash_after": 15006.399999999994,
+      "slot_gone": true,
+      "spent": [
+        "pull"
+      ],
+      "fireUsed_snap": 1
+    },
+    "close_ms": 109,
+    "stats": {
+      "revenue": "711",
+      "served": "56",
+      "cash": "15606",
+      "score": "68"
+    },
+    "liveKey_after": false
+  },
+  "h_reload": {
+    "error": null,
+    "pre": {
+      "act": "running",
+      "flowLive": "1",
+      "clock": "06:10",
+      "used": 1,
+      "cash": 14970,
+      "served": "1",
+      "snapshot_keys": [
+        "day",
+        "fireUsed",
+        "from",
+        "log",
+        "minute",
+        "month",
+        "pace",
+        "pendingSince",
+        "planId",
+        "served",
+        "slot",
+        "spent",
+        "startedAt",
+        "state",
+        "v"
+      ],
+      "snap_minute": 10,
+      "snap_fireUsed": 1,
+      "snap_spent": [
+        "pull"
+      ]
+    },
+    "resume": {
+      "resume_ms": 625,
+      "act": "running",
+      "flowLive": "1",
+      "clock": "06:10",
+      "used": 1,
+      "cash": 14973.8,
+      "clock2": "06:13",
+      "bubbles_after_refresh": [],
+      "snapshot_keys": [
+        "day",
+        "fireUsed",
+        "from",
+        "log",
+        "minute",
+        "month",
+        "pace",
+        "pendingSince",
+        "planId",
+        "served",
+        "slot",
+        "spent",
+        "startedAt",
+        "state",
+        "v"
+      ]
+    },
+    "bad": {
+      "to_evening_ms": 203,
+      "act": "evening",
+      "flowLive": "",
+      "liveKey_after": false,
+      "stats": {
+        "revenue": "724",
+        "served": "57",
+        "cash": "15712",
+        "score": "68"
+      },
+      "pageerrors_added": []
+    }
+  },
+  "f_paper": {
+    "auto": {
+      "error": null,
+      "paper_start": {
+        "title": "老客送豆豉",
+        "count": "6",
+        "choices": [
+          {
+            "idx": "0",
+            "text": "收下",
+            "vis": true,
+            "rect": {
+              "x": 90.6,
+              "y": 340.7,
+              "w": 86.9,
+              "h": 44
+            }
+          },
+          {
+            "idx": "1",
+            "text": "回赠一碗",
+            "vis": true,
+            "rect": {
+              "x": 182.5,
+              "y": 340.7,
+              "w": 86.9,
+              "h": 44
+            }
+          }
+        ],
+        "bubble_during_paper": false,
+        "slot_during_paper": false,
+        "clock": "06:01",
+        "served": "0",
+        "cash": 15633.939999999979
+      },
+      "cid2": "open_regular",
+      "counts": [
+        [
+          0.05,
+          "6"
+        ],
+        [
+          1.05,
+          "5"
+        ],
+        [
+          2.06,
+          "4"
+        ],
+        [
+          2.98,
+          "3"
+        ],
+        [
+          4.09,
+          "2"
+        ],
+        [
+          5.06,
+          "1"
+        ]
+      ],
+      "gone_s": 6.03,
+      "clock_after": "06:02",
+      "clock_after2": "06:05",
+      "bubble_after": "pull",
+      "pending_state_after": null,
+      "frozen_samples": [
+        [
+          0.05,
+          "06:01",
+          "0",
+          15633.939999999979
+        ],
+        [
+          0.11,
+          "06:01",
+          "0",
+          15633.939999999979
+        ],
+        [
+          0.19,
+          "06:01",
+          "0",
+          15633.939999999979
+        ]
+      ],
+      "title_expected": "regular_gift"
+    },
+    "manual": {
+      "error": null,
+      "cid2": "open_regular",
+      "start": {
+        "title": "垃圾清运费",
+        "count": "6",
+        "choices": [
+          {
+            "idx": "0",
+            "text": "照交",
+            "vis": true,
+            "rect": {
+              "x": 90.6,
+              "y": 340.7,
+              "w": 86.9,
+              "h": 44
+            }
+          },
+          {
+            "idx": "1",
+            "text": "自己拉",
+            "vis": true,
+            "rect": {
+              "x": 182.5,
+              "y": 340.7,
+              "w": 86.9,
+              "h": 44
+            }
+          }
+        ],
+        "bubble_during_paper": false,
+        "clock": "06:01",
+        "served": "0"
+      },
+      "title_expected": "wedding_order",
+      "gone_ms_after_click": 125,
+      "paper_after_click": false,
+      "pending_state_after": null,
+      "clock_after": "06:05"
+    }
+  },
+  "layouts": {
+    "360x800": {
+      "error": null,
+      "inner": {
+        "w": 360,
+        "h": 800
+      },
+      "overflowX": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 800,
+        "right": 360,
+        "bottom": 800
+      },
+      "stage": {
+        "x": 0,
+        "y": 72,
+        "w": 360,
+        "h": 656,
+        "right": 360,
+        "bottom": 728
+      },
+      "top": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 72,
+        "right": 360,
+        "bottom": 72
+      },
+      "bottom": {
+        "x": 0,
+        "y": 728,
+        "w": 360,
+        "h": 72,
+        "right": 360,
+        "bottom": 800
+      },
+      "bubble": {
+        "x": 138.9,
+        "y": 78,
+        "w": 82.3,
+        "h": 44,
+        "right": 221.1,
+        "bottom": 122,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 82.3,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 7,
+      "slotText": null,
+      "canvas": {
+        "w": 360,
+        "h": 800
+      },
+      "canvasVisible": true
+    },
+    "375x667": {
+      "error": null,
+      "inner": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": false,
+      "root": {
+        "x": 0,
+        "y": 0.2,
+        "w": 375,
+        "h": 666.6,
+        "right": 375,
+        "bottom": 666.8
+      },
+      "stage": {
+        "x": 0,
+        "y": 72.2,
+        "w": 375,
+        "h": 522.7,
+        "right": 375,
+        "bottom": 594.8
+      },
+      "top": {
+        "x": 0,
+        "y": 0.2,
+        "w": 375,
+        "h": 72,
+        "right": 375,
+        "bottom": 72.2
+      },
+      "bottom": {
+        "x": 0,
+        "y": 594.8,
+        "w": 375,
+        "h": 72,
+        "right": 375,
+        "bottom": 666.8
+      },
+      "bubble": {
+        "x": 145.8,
+        "y": 78.2,
+        "w": 83.3,
+        "h": 44,
+        "right": 229.2,
+        "bottom": 122.2,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 83.3,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 7,
+      "slotText": null,
+      "canvas": {
+        "w": 375,
+        "h": 666.6
+      },
+      "canvasVisible": true
+    },
+    "390x844": {
+      "error": null,
+      "inner": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": false,
+      "root": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "right": 390,
+        "bottom": 843.8
+      },
+      "stage": {
+        "x": -0.0,
+        "y": 72.2,
+        "w": 390,
+        "h": 699.7,
+        "right": 390,
+        "bottom": 771.8
+      },
+      "top": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 72,
+        "right": 390,
+        "bottom": 72.2
+      },
+      "bottom": {
+        "x": -0.0,
+        "y": 771.8,
+        "w": 390,
+        "h": 72,
+        "right": 390,
+        "bottom": 843.8
+      },
+      "bubble": {
+        "x": 152.8,
+        "y": 78.2,
+        "w": 84.4,
+        "h": 44,
+        "right": 237.2,
+        "bottom": 122.2,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 84.4,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 7,
+      "slotText": null,
+      "canvas": {
+        "w": 390,
+        "h": 843.7
+      },
+      "canvasVisible": true
+    },
+    "430x932": {
+      "error": null,
+      "inner": {
+        "w": 430,
+        "h": 932
+      },
+      "overflowX": false,
+      "root": {
+        "x": 0,
+        "y": 0.2,
+        "w": 430,
+        "h": 931.6,
+        "right": 430,
+        "bottom": 931.8
+      },
+      "stage": {
+        "x": 0,
+        "y": 72.2,
+        "w": 430,
+        "h": 787.7,
+        "right": 430,
+        "bottom": 859.8
+      },
+      "top": {
+        "x": 0,
+        "y": 0.2,
+        "w": 430,
+        "h": 72,
+        "right": 430,
+        "bottom": 72.2
+      },
+      "bottom": {
+        "x": 0,
+        "y": 859.8,
+        "w": 430,
+        "h": 72,
+        "right": 430,
+        "bottom": 931.8
+      },
+      "bubble": {
+        "x": 171.3,
+        "y": 78.2,
+        "w": 87.3,
+        "h": 44,
+        "right": 258.7,
+        "bottom": 122.2,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 87.3,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 7,
+      "slotText": null,
+      "canvas": {
+        "w": 430,
+        "h": 931.6
+      },
+      "canvasVisible": true
+    },
+    "1440x900": {
+      "error": null,
+      "inner": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflowX": false,
+      "root": {
+        "x": 120,
+        "y": -0.0,
+        "w": 1200,
+        "h": 900,
+        "right": 1320,
+        "bottom": 900
+      },
+      "stage": {
+        "x": 120,
+        "y": 72,
+        "w": 1200,
+        "h": 756,
+        "right": 1320,
+        "bottom": 828
+      },
+      "top": {
+        "x": 120,
+        "y": -0.0,
+        "w": 1200,
+        "h": 72,
+        "right": 1320,
+        "bottom": 72
+      },
+      "bottom": {
+        "x": 120,
+        "y": 828,
+        "w": 1200,
+        "h": 72,
+        "right": 1320,
+        "bottom": 900
+      },
+      "bubble": {
+        "x": 654.4,
+        "y": 78,
+        "w": 131.3,
+        "h": 51.6,
+        "right": 785.6,
+        "bottom": 129.5,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 131.3,
+          "h": 51.6,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 51.6,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 51.6,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 7,
+      "slotText": null,
+      "canvas": {
+        "w": 1200,
+        "h": 900
+      },
+      "canvasVisible": true
+    }
+  },
+  "changed": [
+    "game/src/flow/shell.css",
+    "game/src/flow/shell.ts",
+    "game/src/main.ts",
+    "game/data/evidence/mb87-2026-12-23/a-bubble-frenzy.png",
+    "game/data/evidence/mb87-2026-12-23/a-bubble-pull.png",
+    "game/data/evidence/mb87-2026-12-23/a-bubble-serve.png",
+    "game/data/evidence/mb87-2026-12-23/a-evening.png",
+    "game/data/evidence/mb87-2026-12-23/d-hand-slot-pull.png",
+    "game/data/evidence/mb87-2026-12-23/d-slot-after-click.png",
+    "game/data/evidence/mb87-2026-12-23/d-slot-before-click.png",
+    "game/data/evidence/mb87-2026-12-23/e-armA-no-bubble.png",
+    "game/data/evidence/mb87-2026-12-23/e-armB-after-serve.png",
+    "game/data/evidence/mb87-2026-12-23/f-event-paper-auto-gone.png",
+    "game/data/evidence/mb87-2026-12-23/f-event-paper-auto.png",
+    "game/data/evidence/mb87-2026-12-23/f-event-paper-manual.png",
+    "game/data/evidence/mb87-2026-12-23/g-close-early-evening.png",
+    "game/data/evidence/mb87-2026-12-23/h-bad-snapshot-fallback-evening.png",
+    "game/data/evidence/mb87-2026-12-23/h-before-reload.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-1440x900.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-360x800.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-375x667.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-390x844.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-430x932.png",
+    "game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.json",
+    "game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.txt",
+    "game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.json",
+    "game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.txt",
+    "game/data/evidence/mb87-2026-12-23/mb87-probe.json",
+    "game/src/flow/hand.ts",
+    "game/tools/mb87.test.ts",
+    "tools/gate/mb87_probe.py"
+  ],
+  "bad_paths": [],
+  "sim_diff_empty": true,
+  "results": [
+    {
+      "name": "a_three_bubbles",
+      "ok": true,
+      "msg": "first_bubble(s)={'pull': 0.09, 'serve': 17.48, 'frenzy': 31.55} clocks={'pull': '06:00', 'serve': '06:35', 'frenzy': '07:03'} seen=['pull', 'serve', 'frenzy'] err=None"
+    },
+    {
+      "name": "b_frenzy_at_gauge",
+      "ok": true,
+      "msg": "frenzy_first=31.55s clock=07:03 (gauge>=25 at m60; no frenzy before 29s) err=None"
+    },
+    {
+      "name": "d_hand_slot",
+      "ok": true,
+      "msg": "slot_first={'t': 8.17, 'kind': 'pull', 'text': '手边：招呼一声', 'touch': True, 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}} (8s 后收回，底栏一枚，>=44px 且命中自身)"
+    },
+    {
+      "name": "j_zero_intervention",
+      "ok": true,
+      "msg": "live_slow_zeroclick={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} box={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} cid live=open_regular box=open_regular err=None"
+    },
+    {
+      "name": "k_box_classic",
+      "ok": true,
+      "msg": "box view=box bubbles=0 hands=0 flowLive='' err=None"
+    },
+    {
+      "name": "k_box_classic",
+      "ok": true,
+      "msg": "classic={'flows': 0, 'hud': True, 'cook': True, 'error': None}"
+    },
+    {
+      "name": "e_cap_arms",
+      "ok": true,
+      "msg": "arm=A max=0 bubbles_in_1.5s=[] liveKeyAfter=False err=None"
+    },
+    {
+      "name": "g_close_early",
+      "ok": true,
+      "msg": "close_ms=125<=2000 early_report={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} box={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} same=True err=None"
+    },
+    {
+      "name": "c_click_applies",
+      "ok": true,
+      "msg": "pull={'t': 0.09, 'used': 1, 'cash_before': 15000, 'cash_after': 14970, 'bubble_gone': True} serve={'t': 7.14, 'used': 2, 'cash_before': 14970, 'cash_after': 14994.999999999996, 'bubble_gone': True} (pull 现金恰 −30、used 1；serve used 2、不扣钱；点完气泡消失)"
+    },
+    {
+      "name": "e_cap_arms",
+      "ok": true,
+      "msg": "arm=B kinds_seen=['pull', 'serve'] after_cap_bubble=None snap={'fireUsed': 2, 'spent': ['pull', 'serve'], 'slot': None, 'minute': 35} (m60 热卖 ok 但上限 2 已满 → 不冒)"
+    },
+    {
+      "name": "d_hand_slot",
+      "ok": true,
+      "msg": "slot={'t': 8.17, 'kind': 'pull', 'text': '手边：招呼一声', 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}, 'touch': True, 'hit': True, 'used_before': 0, 'used_after': 1, 'cash_before': 15000, 'cash_after': 15006.399999999994, 'slot_gone': True, 'spent': ['pull'], 'fireUsed_snap': 1} (气泡 8s 后进手边，点手边：used 0→1、现金 −30、手边撤)"
+    },
+    {
+      "name": "g_close_early",
+      "ok": true,
+      "msg": "close_after_slot_click=109ms stats={'revenue': '711', 'served': '56', 'cash': '15606', 'score': '68'} liveKeyAfter=False err=None"
+    },
+    {
+      "name": "h_reload_resume",
+      "ok": true,
+      "msg": "pre clock=06:10 used=1 snap.fireUsed=1 snap.spent=['pull'] keys_ok=True → after reload resume_ms=625 clock=06:10→06:13 used=1 bubbles_after=[]"
+    },
+    {
+      "name": "h_reload_resume",
+      "ok": true,
+      "msg": "bad_snapshot → {'to_evening_ms': 203, 'act': 'evening', 'flowLive': '', 'liveKey_after': False, 'stats': {'revenue': '724', 'served': '57', 'cash': '15712', 'score': '68'}, 'pageerrors_added': []} (不白屏、runDay 回落晚报、live 键已删；p0=[])"
+    },
+    {
+      "name": "f_event_paper",
+      "ok": true,
+      "msg": "AUTO seed164 title='老客送豆豉'(expect regular_gift) choices=[('收下', True), ('回赠一碗', True)] bubble_during=False counts=[(0.05, '6'), (1.05, '5'), (2.06, '4'), (2.98, '3'), (4.09, '2'), (5.06, '1')] gone_after=6.03s clock_frozen=['06:01'] clock_after=06:02→06:05 pending_after=None bubble_after=pull err=None"
+    },
+    {
+      "name": "f_event_paper",
+      "ok": true,
+      "msg": "MANUAL seed2 title='垃圾清运费'(expect wedding_order) choices=[('照交', True), ('自己拉', True)] bubble_during=False gone_after_click_ms=125 pending_after=None err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "360x800 overflowX=False bubble={'x': 138.9, 'y': 78, 'w': 82.3, 'h': 44, 'right': 221.1, 'bottom': 122, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 82.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=7<=45 canvas={'w': 360, 'h': 800} err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "375x667 overflowX=False bubble={'x': 145.8, 'y': 78.2, 'w': 83.3, 'h': 44, 'right': 229.2, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 83.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=7<=45 canvas={'w': 375, 'h': 666.6} err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "390x844 overflowX=False bubble={'x': 152.8, 'y': 78.2, 'w': 84.4, 'h': 44, 'right': 237.2, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 84.4, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=7<=45 canvas={'w': 390, 'h': 843.7} err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "430x932 overflowX=False bubble={'x': 171.3, 'y': 78.2, 'w': 87.3, 'h': 44, 'right': 258.7, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 87.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=7<=45 canvas={'w': 430, 'h': 931.6} err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "1440x900 overflowX=False bubble={'x': 654.4, 'y': 78, 'w': 131.3, 'h': 51.6, 'right': 785.6, 'bottom': 129.5, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 131.3, 51.6, True), ('close', '', 112, 51.6, True), ('pace', '', 112, 51.6, True)] resident=2<=3 texts=7<=45 canvas={'w': 1200, 'h': 900} err=None"
+    },
+    {
+      "name": "k_console",
+      "ok": true,
+      "msg": "page_errors=[] console_errors=[] expected_daily_404=23"
+    },
+    {
+      "name": "z_tree_assert",
+      "ok": true,
+      "msg": "start=da398ae8 changed=31 bad=[] simDiffEmpty=True files=['game/src/flow/shell.css', 'game/src/flow/shell.ts', 'game/src/main.ts', 'game/data/evidence/mb87-2026-12-23/a-bubble-frenzy.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-pull.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-serve.png', 'game/data/evidence/mb87-2026-12-23/a-evening.png', 'game/data/evidence/mb87-2026-12-23/d-hand-slot-pull.png', 'game/data/evidence/mb87-2026-12-23/d-slot-after-click.png', 'game/data/evidence/mb87-2026-12-23/d-slot-before-click.png', 'game/data/evidence/mb87-2026-12-23/e-armA-no-bubble.png', 'game/data/evidence/mb87-2026-12-23/e-armB-after-serve.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto-gone.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-manual.png', 'game/data/evidence/mb87-2026-12-23/g-close-early-evening.png', 'game/data/evidence/mb87-2026-12-23/h-bad-snapshot-fallback-evening.png', 'game/data/evidence/mb87-2026-12-23/h-before-reload.png', 'game/data/evidence/mb87-2026-12-23/i-layout-1440x900.png', 'game/data/evidence/mb87-2026-12-23/i-layout-360x800.png', 'game/data/evidence/mb87-2026-12-23/i-layout-375x667.png', 'game/data/evidence/mb87-2026-12-23/i-layout-390x844.png', 'game/data/evidence/mb87-2026-12-23/i-layout-430x932.png', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.txt', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.txt', 'game/data/evidence/mb87-2026-12-23/mb87-probe.json', 'game/src/flow/hand.ts', 'game/tools/mb87.test.ts', 'tools/gate/mb87_probe.py']"
+    }
+  ],
+  "passed": 23,
+  "total": 23,
+  "red": 0
+}

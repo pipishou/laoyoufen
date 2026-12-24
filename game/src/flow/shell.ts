@@ -1,8 +1,25 @@
 import { applyImported } from "../sim/save-io";
-import { SAVE_STORAGE_KEY, serialize } from "../sim/save";
+import { resolveEvent } from "../sim/events";
+import { SAVE_STORAGE_KEY, deserialize, serialize } from "../sim/save";
 import type { GameState } from "../sim/state";
 import { CARDS, cardAvailable, cardById, cardLockText, pickCards } from "./cards";
 import { runDay } from "./runDay";
+import { LIVE_MINUTES, LIVE_PACE, paceFromQuery, startLiveDay, type LiveDay, type LivePaceId } from "./liveDay";
+import {
+  EVENT_PAPER_MS,
+  HAND_LABEL,
+  createHandRuntime,
+  eventPaper,
+  handClick,
+  handResolve,
+  handStep,
+  paperSecondsLeft,
+  restoreHandRuntime,
+  useHand,
+  type HandKind,
+  type HandRuntime,
+  type LiveLogEntry,
+} from "./hand";
 import { BeatClock } from "./beats";
 import { marketFromFacts, marketToday } from "./market";
 import { aiNameOf, dialectOf, setAiName, setDialect, type DailyDialect, type TemplateVoice } from "./template";
@@ -23,8 +40,29 @@ import type { CardDef, CardId, DailyFacts, DailySave, RunDayResult } from "./typ
 import type { Beat } from "./types";
 
 export const DAILY_SAVE_KEY = "laoyou.daily.v1";
+/** 批 MB87′：营业中（live）快照键；收市/进晚报即删。 */
+export const LIVE_SAVE_KEY = "laoyou.daily.live.v1";
 export const RUN_MS = 9000;
 const MIN_RUN_MS = 800;
+
+/** 批 MB87′：营业中快照（`laoyou.daily.live.v1`）。`state` 是当刻营业态；`from+log` 用于确定性重放出同一分钟。 */
+export interface LiveSnapshot {
+  v: 1;
+  day: number;
+  month: number;
+  planId: CardId;
+  fireUsed: number;
+  pace: LivePaceId;
+  startedAt: number;
+  minute: number;
+  served: number;
+  pendingSince: number | null;
+  state: string;
+  from: string;
+  log: LiveLogEntry[];
+  spent: HandKind[];
+  slot: HandKind | null;
+}
 const BEAT_MINUTES = 120;
 /** 飘字至少看满 1.2 秒；两条之间留 1.4 秒，末尾太晚的节拍只进日账不抢收市。 */
 export const POP_VISIBLE_MS = 1600;
@@ -126,12 +164,21 @@ const esc = (s: string): string =>
 
 export interface DailyShell {
   render(): void;
+  /** WorldScene 的每分钟入口：仅 live running 时推进真 sim 并只改顶条数字。 */
+  onWorldMinute(): boolean;
+  /** WorldScene 取景用：live running 时读控制器副本，其余回退 main 的 state。 */
+  liveState(): GameState | null;
+  /** live running 时返回当前节奏倍速，其余回退 classic 倍速。 */
+  liveSpeed(): number | null;
 }
 
 export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell {
+  const BOX_MODE = new URLSearchParams(window.location.search).get("daily") === "box";
   const shell = document.createElement("div");
   shell.className = "daily-shell";
   shell.dataset.flow = "daily";
+  shell.dataset.view = BOX_MODE ? "box" : "live";
+  document.documentElement.dataset.dailyView = shell.dataset.view;
   root.appendChild(shell);
 
   const storage = window.localStorage;
@@ -164,6 +211,26 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let popNextKind = 0;
   /** 牌库一览幕：只是选牌幕外加的一层，不改进度（不写 DailyAct） */
   let deckOpen = false;
+  // 批 MB86′：live 控制器的分钟只由 WorldScene 喂；box 保留旧 9 秒纸盒。
+  let live: LiveDay | null = null;
+  // 批 MB87′：给手 —— 头顶气泡 8 秒→手边 1 枚；事件纸条 6 秒自动选 0；快照刷新续走。
+  let hand: HandRuntime = createHandRuntime(state.day, 0);
+  /** 开局前（牌效果未套用、未开门）的 state 序列化；刷新恢复靠它重放出同一分钟。 */
+  let liveFrom: string | null = null;
+  let liveLog: LiveLogEntry[] = [];
+  let handTimer = 0;
+  const paceQuery = new URLSearchParams(window.location.search).get("livepace");
+  let livePace: LivePaceId =
+    paceQuery === "slow" || paceQuery === "std" || paceQuery === "fast"
+      ? paceQuery
+      : (() => {
+          try {
+            const p = storage.getItem("laoyou.daily.pace");
+            return p === "slow" || p === "std" || p === "fast" ? p : paceFromQuery(window.location.search);
+          } catch {
+            return paceFromQuery(window.location.search);
+          }
+        })();
   // 批 MB85′：三臂（A=0 / B=2 / C=3 次可选添火）+ 新手首日默认三件。
   const arm = resolveArm(storage, window.location.search, state.playerId || "player");
   const fireMax = armFireMax(arm);
@@ -533,11 +600,371 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     </section>`;
   }
 
+  const PACE_VISIBLE: Record<LivePaceId, string> = { slow: "慢", std: "标准", fast: "快" };
+
+  function liveClock(minute: number): string {
+    const m = Math.max(0, Math.min(LIVE_MINUTES, Math.floor(minute)));
+    return `${String(6 + Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  }
+
+  /** live 营业幕只有透明取景槽、顶条和底条；店景 canvas 始终在下面。 */
+  function liveHtml(): string {
+    return `<section class="daily-live" data-flow-act="running" aria-label="营业中">
+      <header class="daily-live-top" data-live-top>
+        <div class="daily-live-row">
+          <b data-live-day>第 ${save.day} 天</b>
+          <span data-live-clock>${liveClock(0)}</span>
+        </div>
+        <div class="daily-live-row">
+          <span class="daily-live-metric">已卖 <b data-live-served>0</b> 碗</span>
+          <span class="daily-live-metric" data-live-revenue>今日营收 ¥0</span>
+        </div>
+      </header>
+      <div class="daily-live-stage" data-live-stage>
+        <div class="daily-live-overlay" data-live-overlay></div>
+      </div>
+      <footer class="daily-live-bottom" data-live-bottom data-hand-arm="${arm}" data-hand-used="${hand.fireUsed}" data-hand-max="${fireMax}">
+        <button type="button" data-live-close data-act="flow-live-close">收市</button>
+        <button type="button" data-live-pace data-act="flow-live-pace" data-pace="${livePace}" aria-label="切换营业节奏">节奏：${PACE_VISIBLE[livePace]}</button>
+      </footer>
+    </section>`;
+  }
+
+  function paintLive(): void {
+    if (!live || BOX_MODE || save.act !== "running") return;
+    const st = live.state;
+    const served = shell.querySelector<HTMLElement>("[data-live-served]");
+    const revenue = shell.querySelector<HTMLElement>("[data-live-revenue]");
+    const clock = shell.querySelector<HTMLElement>("[data-live-clock]");
+    if (served) served.textContent = String(st.flow.servedToday);
+    if (revenue) revenue.textContent = `今日营收 ¥${st.flow.revenueToday}`;
+    if (clock) clock.textContent = liveClock(st.flow.minuteOfDay);
+  }
+
+  /** 批 MB87′：手边（底栏 1 枚）、头顶气泡（舞台 1 枚）、事件纸条（6 秒倒计时）——只动自己建的节点。 */
+  function paintHand(now: number): void {
+    if (BOX_MODE || !live || save.act !== "running") return;
+    const bottom = shell.querySelector<HTMLElement>("[data-live-bottom]");
+    const overlay = shell.querySelector<HTMLElement>("[data-live-overlay]");
+    if (!bottom || !overlay) return;
+    bottom.dataset.handArm = arm;
+    bottom.dataset.handUsed = String(hand.fireUsed);
+    bottom.dataset.handMax = String(fireMax);
+    const pending = live.state.events.pending;
+    // 手边：底栏按钮，有才出现
+    let slotBtn = bottom.querySelector<HTMLButtonElement>("[data-live-hand]");
+    const wantSlot = !pending && hand.slot ? hand.slot : null;
+    if (!wantSlot) {
+      slotBtn?.remove();
+    } else {
+      if (!slotBtn) {
+        slotBtn = document.createElement("button");
+        slotBtn.type = "button";
+        slotBtn.dataset.liveHand = "";
+        slotBtn.dataset.act = "flow-live-hand";
+        bottom.insertBefore(slotBtn, bottom.firstChild);
+      }
+      if (slotBtn.dataset.handKind !== wantSlot) {
+        slotBtn.dataset.handKind = wantSlot;
+        slotBtn.textContent = `手边：${HAND_LABEL[wantSlot]}`;
+        slotBtn.setAttribute("aria-label", `手边：${HAND_LABEL[wantSlot]}（可选）`);
+      }
+    }
+    // 头顶气泡：舞台浮层，最多 1 枚
+    let bubble = overlay.querySelector<HTMLButtonElement>("[data-live-bubble]");
+    const wantBubble = !pending && hand.bubble ? hand.bubble.kind : null;
+    if (!wantBubble) {
+      bubble?.remove();
+    } else {
+      if (!bubble) {
+        bubble = document.createElement("button");
+        bubble.type = "button";
+        bubble.dataset.liveBubble = "";
+        bubble.dataset.act = "flow-live-hand";
+        overlay.appendChild(bubble);
+      }
+      if (bubble.dataset.handKind !== wantBubble) {
+        bubble.dataset.handKind = wantBubble;
+        bubble.textContent = HAND_LABEL[wantBubble];
+        bubble.setAttribute("aria-label", `${HAND_LABEL[wantBubble]}（可选）`);
+      }
+    }
+    // 事件纸条：真标题 + 两枚选项 + 倒计时
+    const info = pending ? eventPaper(live.state) : null;
+    let paper = overlay.querySelector<HTMLElement>("[data-live-event]");
+    if (!info) {
+      paper?.remove();
+      return;
+    }
+    if (!paper) {
+      bubble?.remove();
+      paper = document.createElement("div");
+      paper.dataset.liveEvent = "";
+      paper.setAttribute("role", "dialog");
+      paper.setAttribute("aria-label", "今日一件事");
+      const title = document.createElement("div");
+      title.className = "daily-live-event-title";
+      title.dataset.liveEventTitle = "";
+      title.textContent = info.title;
+      const choices = document.createElement("div");
+      choices.className = "daily-live-event-choices";
+      for (let i = 0; i < 2; i += 1) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.liveEventChoice = String(i);
+        b.dataset.act = "flow-live-event";
+        b.textContent = info.choices[i];
+        if (!info.choices[i]) b.hidden = true;
+        choices.appendChild(b);
+      }
+      const count = document.createElement("div");
+      count.className = "daily-live-event-count";
+      count.dataset.liveEventCount = "";
+      paper.append(title, choices, count);
+      overlay.appendChild(paper);
+    }
+    const count = paper.querySelector<HTMLElement>("[data-live-event-count]");
+    const secs = String(paperSecondsLeft(hand, now));
+    if (count && count.textContent !== secs) count.textContent = secs;
+  }
+
+  /** 把 live 当刻的 state 刷回主 state 与 laoyou.save.v4（点击后 / 事件结算后 / 收市时）。 */
+  function flushLive(): void {
+    if (BOX_MODE || !live) return;
+    applyImported(state, live.state);
+    persistGame();
+  }
+
+  function persistLive(): void {
+    if (BOX_MODE || !live || save.act !== "running" || !save.planId) return;
+    try {
+      const snap: LiveSnapshot = {
+        v: 1,
+        day: live.state.day,
+        month: live.state.month,
+        planId: save.planId,
+        fireUsed: hand.fireUsed,
+        pace: livePace,
+        startedAt: startedAt ?? Date.now(),
+        minute: live.minutes,
+        served: live.state.flow.servedToday,
+        pendingSince: hand.pendingSince,
+        state: serialize(live.state),
+        from: liveFrom ?? serialize(state),
+        log: liveLog.slice(),
+        spent: hand.spent.slice(),
+        slot: hand.slot,
+      };
+      storage.setItem(LIVE_SAVE_KEY, JSON.stringify(snap));
+    } catch {
+      /* 快照写不进去只影响刷新续走，不打断营业 */
+    }
+  }
+
+  function clearLive(): void {
+    try {
+      storage.removeItem(LIVE_SAVE_KEY);
+    } catch {
+      /* 无存储时无键可删 */
+    }
+  }
+
+  /** 批 MB87′：从 `laoyou.daily.live.v1` 续走营业。坏快照 → 删键返 false（调用方按旧口径 runDay 收口，不白屏）。 */
+  function restoreLive(): boolean {
+    if (BOX_MODE || save.act !== "running" || !save.planId) return false;
+    let raw: string | null = null;
+    try {
+      raw = storage.getItem(LIVE_SAVE_KEY);
+    } catch {
+      raw = null;
+    }
+    if (!raw) return false;
+    try {
+      const snap = JSON.parse(raw) as Partial<LiveSnapshot> | null;
+      if (
+        !snap || snap.v !== 1 || typeof snap.planId !== "string" || snap.planId !== save.planId ||
+        snap.day !== state.day || snap.month !== state.month ||
+        typeof snap.from !== "string" || typeof snap.state !== "string" ||
+        typeof snap.minute !== "number" || !Number.isFinite(snap.minute) ||
+        snap.minute < 0 || snap.minute > LIVE_MINUTES ||
+        typeof snap.startedAt !== "number" || !Number.isFinite(snap.startedAt) ||
+        !Array.isArray(snap.log) || !cardById(snap.planId)
+      ) {
+        clearLive();
+        return false;
+      }
+      const from = deserialize(snap.from);
+      const mid = deserialize(snap.state);
+      if (!from || !mid) {
+        clearLive();
+        return false;
+      }
+      const eng = startLiveDay(from, snap.planId, { fireUsed: 0 });
+      const logs = (snap.log as LiveLogEntry[]).filter(
+        (e) =>
+          e && typeof e.at === "number" && Number.isFinite(e.at) && e.at >= 0 && e.at <= LIVE_MINUTES &&
+          ((e.t === "hand" && (e.kind === "frenzy" || e.kind === "serve" || e.kind === "pull")) ||
+            (e.t === "evt" && (e.idx === 0 || e.idx === 1))),
+      );
+      let li = 0;
+      const applyAt = (minute: number): void => {
+        while (li < logs.length && logs[li].at <= minute) {
+          const e = logs[li];
+          li += 1;
+          if (e.t === "hand" && e.kind) useHand(eng.state, e.kind);
+          else if (e.t === "evt") resolveEvent(eng.state, e.idx === 1 ? 1 : 0);
+        }
+      };
+      const target = Math.floor(snap.minute);
+      applyAt(0);
+      while (eng.minutes < target && !eng.done) {
+        if (eng.state.events.pending) {
+          // 纸条开着时 live 不 tick：只有日志里记着这枚事件的选项才放行
+          if (li < logs.length && logs[li].t === "evt" && logs[li].at <= eng.minutes) {
+            applyAt(eng.minutes);
+            continue;
+          }
+          break;
+        }
+        if (!eng.tick()) break;
+        applyAt(eng.minutes);
+      }
+      // 重放必须逐字回到快照那一刻；对不上说明快照与日志不配套（坏快照）→ 回落旧口径
+      if (eng.minutes !== target || serialize(eng.state) !== serialize(mid)) {
+        clearLive();
+        return false;
+      }
+      const paceOk = snap.pace === "slow" || snap.pace === "std" || snap.pace === "fast";
+      const usedRaw = typeof snap.fireUsed === "number" && Number.isFinite(snap.fireUsed) ? Math.floor(snap.fireUsed) : 0;
+      const used = Math.max(0, Math.min(fireMax, usedRaw));
+      const spent = Array.isArray(snap.spent)
+        ? (snap.spent as HandKind[]).filter((k) => k === "frenzy" || k === "serve" || k === "pull")
+        : [];
+      const slot = snap.slot === "frenzy" || snap.slot === "serve" || snap.slot === "pull" ? snap.slot : null;
+      live = eng;
+      liveFrom = snap.from;
+      liveLog = logs.slice(0, li);
+      if (paceOk) livePace = snap.pace as LivePaceId;
+      startedAt = snap.startedAt;
+      hand = restoreHandRuntime(state.day, used, spent, slot);
+      hand.pendingSince = null;
+      save = { ...save, fireUsed: used, startedAt: snap.startedAt };
+      applyImported(state, eng.state);
+      persistGame();
+      persistLive();
+      return true;
+    } catch {
+      clearLive();
+      return false;
+    }
+  }
+
+  function ensureHandTimer(): void {
+    if (handTimer) return;
+    handTimer = window.setInterval(() => handHeartbeat(), 120);
+  }
+
+  function stopHandTimer(): void {
+    if (!handTimer) return;
+    window.clearInterval(handTimer);
+    handTimer = 0;
+  }
+
+  function handHeartbeat(): void {
+    if (BOX_MODE || !live || save.act !== "running" || live.done) return;
+    let now = Date.now();
+    hand = handStep(hand, live.state, now, fireMax);
+    if (live.state.events.pending && hand.pendingSince != null && now - hand.pendingSince >= EVENT_PAPER_MS) {
+      const at = live.minutes;
+      const out = handResolve(hand, live.state, 0);
+      hand = out.rt;
+      if (out.resolved) liveLog.push({ at, t: "evt", idx: 0 });
+      flushLive();
+      now = Date.now();
+      hand = handStep(hand, live.state, now, fireMax);
+      persistLive();
+    }
+    paintHand(now);
+  }
+
+  function liveHandClick(kind: HandKind): void {
+    if (BOX_MODE || !live || save.act !== "running" || live.done) return;
+    const res = handClick(hand, live.state, kind, fireMax);
+    hand = res.rt;
+    if (res.ok) liveLog.push({ at: live.minutes, t: "hand", kind });
+    flushLive();
+    const now = Date.now();
+    hand = handStep(hand, live.state, now, fireMax);
+    persistLive();
+    paintLive();
+    paintHand(now);
+  }
+
+  function liveEventClick(idx: 0 | 1): void {
+    if (BOX_MODE || !live || save.act !== "running" || live.done || !live.state.events.pending) return;
+    const at = live.minutes;
+    const out = handResolve(hand, live.state, idx);
+    hand = out.rt;
+    if (out.resolved) liveLog.push({ at, t: "evt", idx });
+    flushLive();
+    const now = Date.now();
+    hand = handStep(hand, live.state, now, fireMax);
+    persistLive();
+    paintLive();
+    paintHand(now);
+  }
+
+  function finishLiveRun(): void {
+    if (!live) return;
+    let result: RunDayResult;
+    try {
+      result = live.finish();
+    } catch {
+      return;
+    }
+    live = null;
+    stopHandTimer();
+    clearLive();
+    hand = createHandRuntime(state.day, 0);
+    liveLog = [];
+    liveFrom = null;
+    applyImported(state, result.state);
+    persistGame();
+    save = { ...save, act: "evening", report: result.report, startedAt: null };
+    persistDaily();
+    preview = null;
+    render();
+  }
+
+  function onWorldMinute(): boolean {
+    if (BOX_MODE || !live || save.act !== "running" || live.done) return false;
+    // 批 MB87′：事件 pending → 纸条期间不推进 sim 分钟（tick 会按 runDay 口径自动选 0，这里要等 6 秒或玩家点）
+    if (live.state.events.pending) {
+      const held = Date.now();
+      hand = handStep(hand, live.state, held, fireMax);
+      paintHand(held);
+      return true;
+    }
+    const advance = live.tick();
+    if (!advance) {
+      finishLiveRun();
+      return true;
+    }
+    paintLive();
+    const now = Date.now();
+    hand = handStep(hand, live.state, now, fireMax);
+    paintHand(now);
+    persistLive();
+    return true;
+  }
+
   function render(): void {
     if (save.act !== "cards") deckOpen = false;
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
     shell.dataset.dialect = dialect;
+    if (save.act === "running" && !BOX_MODE) shell.dataset.flowLive = "1";
+    else delete shell.dataset.flowLive;
     if (save.act === "morning" || save.act === "cards") {
       const ctx = morningCtx();
       const outcome = resolveMorning(ctx);
@@ -547,7 +974,13 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         : deckOpen ? deckHtml() : cardsHtml(outcome);
       ensureMorning(ctx);
     } else if (save.act === "running") {
-      shell.innerHTML = runningHtml();
+      if (BOX_MODE) {
+        shell.innerHTML = runningHtml();
+      } else {
+        shell.innerHTML = liveHtml();
+        paintLive();
+        paintHand(Date.now());
+      }
     } else if (save.act === "evening" && save.report) {
       const ctx = eveningCtx(save.report);
       const outcome = resolveEvening(ctx);
@@ -675,10 +1108,25 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
 
   function pickCard(id: CardId): void {
     if (save.act !== "cards" || !cardById(id)) return;
-    try {
-      preview = runDay(state, id, { fireUsed: save.fireUsed, fireMax });
-    } catch {
-      return;
+    if (BOX_MODE) {
+      try {
+        preview = runDay(state, id, { fireUsed: save.fireUsed, fireMax });
+      } catch {
+        return;
+      }
+      live = null;
+    } else {
+      try {
+        liveFrom = serialize(state);
+        live = startLiveDay(state, id, { fireUsed: 0, fireMax });
+      } catch {
+        live = null;
+        liveFrom = null;
+        return;
+      }
+      preview = null;
+      hand = createHandRuntime(live.state.day, 0);
+      liveLog = [];
     }
     const now = Date.now();
     startedAt = now;
@@ -694,7 +1142,15 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     persistDaily();
     logExperiment(storage, arm, "pick", { day: save.day, cardId: id });
     render();
-    startRunClock();
+    if (BOX_MODE) {
+      startRunClock();
+    } else if (live) {
+      const t0 = Date.now();
+      hand = handStep(hand, live.state, t0, fireMax);
+      persistLive();
+      paintHand(t0);
+      ensureHandTimer();
+    }
   }
 
   function addFire(): void {
@@ -752,6 +1208,26 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       render();
     } else if (act === "flow-fire") {
       addFire();
+    } else if (act === "flow-live-close" && save.act === "running" && live) {
+      finishLiveRun();
+    } else if (act === "flow-live-pace" && save.act === "running" && live) {
+      const order: LivePaceId[] = ["slow", "std", "fast"];
+      livePace = order[(order.indexOf(livePace) + 1) % order.length];
+      try {
+        storage.setItem("laoyou.daily.pace", livePace);
+      } catch {
+        /* 只影响下次默认，当前局仍照常变速 */
+      }
+      const button = shell.querySelector<HTMLElement>("[data-live-pace]");
+      if (button) {
+        button.dataset.pace = livePace;
+        button.textContent = `节奏：${PACE_VISIBLE[livePace]}`;
+      }
+    } else if (act === "flow-live-hand" && save.act === "running" && live) {
+      const kind = target.dataset.handKind;
+      if (kind === "frenzy" || kind === "serve" || kind === "pull") liveHandClick(kind);
+    } else if (act === "flow-live-event" && save.act === "running" && live) {
+      liveEventClick(target.dataset.liveEventChoice === "1" ? 1 : 0);
     } else if (act === "flow-next-day" && save.act === "evening") {
       openingRename = false;
       save = { ...save, act: "morning", day: save.day + 1, planId: null, startedAt: null, report: null, fireUsed: 0 };
@@ -811,8 +1287,23 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     }
   });
 
-  // 离线续跑：running 且牌还在就直接用同一个 runDay 收口，不播假进度。
-  if (save.act === "running" && save.planId) {
+  // 批 MB87′：营业中刷新 → 优先从 laoyou.daily.live.v1 续走（确定性重放到同一分钟）；坏快照/缺快照回落旧口径。
+  const persistOnHide = (): void => {
+    if (save.act === "running" && live && !BOX_MODE) persistLive();
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") persistOnHide();
+    else if (live && !BOX_MODE) handHeartbeat();
+  });
+  window.addEventListener("pagehide", persistOnHide);
+  window.addEventListener("beforeunload", persistOnHide);
+
+  let liveRestored = false;
+  if (save.act === "running" && save.planId && !BOX_MODE) {
+    liveRestored = restoreLive();
+  }
+  // 离线续跑（纸盒 / live 快照缺或坏）：running 且牌还在就直接用同一个 runDay 收口，不播假进度。
+  if (save.act === "running" && save.planId && !liveRestored) {
     try {
       preview = runDay(state, save.planId, { fireUsed: save.fireUsed, fireMax });
       finishRun();
@@ -823,10 +1314,18 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   persistDaily();
   persistGame();
   render();
+  const bootedLive = live as LiveDay | null;
+  if (bootedLive && !BOX_MODE) {
+    const now = Date.now();
+    hand = handStep(hand, bootedLive.state, now, fireMax);
+    persistLive();
+    paintHand(now);
+    ensureHandTimer();
+  }
 
   return {
     render: () => {
-      if (save.act === "running" && !preview) {
+      if (save.act === "running" && !preview && !live) {
         try {
           if (save.planId) preview = runDay(state, save.planId, { fireUsed: save.fireUsed, fireMax });
           finishRun();
@@ -839,5 +1338,8 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         render();
       }
     },
+    onWorldMinute,
+    liveState: () => (save.act === "running" && live && !live.done ? live.state : null),
+    liveSpeed: () => (save.act === "running" && live && !live.done ? LIVE_PACE[livePace].speed : null),
   };
 }

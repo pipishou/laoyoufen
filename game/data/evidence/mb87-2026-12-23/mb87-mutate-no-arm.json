@@ -1,0 +1,14 @@
+{
+  "mutate": "no-arm",
+  "node": {
+    "arm": "A",
+    "kinds_first_1_3s": [
+      "pull"
+    ],
+    "first_bubble_t": 0.11
+  },
+  "red": true,
+  "restored": true,
+  "check": "e_cap_arms",
+  "why": "mutant no-arm: arm=A (fireMax=0) fast first 1.4s bubbles=['pull'] first_t=0.11s —— 忽略上限时 A 臂仍冒气泡（正样 1.4s 内应为空）"
+}
