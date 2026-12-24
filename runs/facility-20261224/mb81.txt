@@ -1,3 +1,5 @@
+# P1411 regression recheck on main d52fd9ca
+# Note: tools/gate/mb86_probe.py was temporarily restored to main for this sibling m_tree measurement; product/preview unchanged.
 [watchdog] mb81 上表 420s：超时打栈并 exit 97
 DEVICE 360x800 done
 DEVICE 375x667 done
@@ -16,5 +18,7 @@ PASS j_tap_font_overflow · 12/12 ok
 PASS k_desktop · 4/4 ok
 PASS l_console · pageerrors=0 console_errors=0 allowed_api404=17
 INFO m_tree sim_changed=[] bad=[]
-PASS m_tree · sim_changed=[] bad_paths=[] changed=23
+PASS m_tree · sim_changed=[] bad_paths=[] changed=21
 SUMMARY 13/13 ok=True
+
+# Scope note: with P1411's mb86_probe.py edit present pre-merge, sibling mb81 m_tree would list only tools/gate/mb86_probe.py as outside MB86-era allowlist; see mb81_with_p1411_change.txt.

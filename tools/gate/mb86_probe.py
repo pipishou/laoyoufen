@@ -43,6 +43,26 @@ CLOSURE_FILES = (
     r"^\.junshi/ledger\.md$",
     r"^docs/ACCEPTANCE\.md$",
 )
+# P1411：z 的 diff 从 MB86′ 起点 17399daa 起算，所以后续已合批次的合法产物也会出现在 changed。
+# 以下只登记后续批次自己的产品/测试面；不放开 game/src/** 或整个 flow/，新实现模块仍须逐项审。
+LATER_BATCH_PRODUCT_SURFACES = (
+    # MB87′ 新增的给手实现；后续新增的 talk/amo 等实现文件不在本豁免内（见 P1412）。
+    r"^game/src/flow/hand\.ts$",
+    # 后续各批新增的单元测试只位于 game/tools/mbNN.test.ts；不放行产品源码或任意 game/tools 文件。
+    r"^game/tools/mb\d+\.test\.ts$",
+)
+# 只豁免后续批次自己的探针、落盘证据与批次文档；不能借此改服务器、旧 UI 或别的非批次源码。
+LATER_BATCH_TOOL_ARTIFACTS = (
+    # 后续批次新增的 tools/gate 探针（含 MB87′）；只匹配目录根部 mbNN_probe.py，不放行其它工具。
+    r"^tools/gate/mb\d+_probe\.py$",
+    # P1410 接管的 MB81′ 盒模式探针与旧 ops 探针；它们不是新实现，只作回归守卫。
+    r"^tools/gate/mb81_probe\.py$",
+    r"^tools/gate/ops_probe\.py$",
+    # 后续各批只在自己的日期证据目录落截图/JSON；不覆盖 MB86′ 以外的源码或任意 game/data。
+    r"^game/data/evidence/mb\d+-[\d-]+/",
+    # 后续批次的中文批次文档只在 docs 根目录，排除路径分隔符，不放行其它文档或代码。
+    r"^docs/批MB\d+[^/]*\.md$",
+)
 PAGE_ERRORS = []
 CONSOLE_ERRORS = []
 CONSOLE_ALLOWED = []
@@ -635,6 +655,7 @@ def main() -> int:
         r"^tools/gate/mb86_bundle_baseline\.json$",
         r"^game/data/evidence/mb86-2026-12-23/", r"^docs/批MB86-开灯-2026-12-23\.md$",
         r"^game/src/ui/fonts/fusion-pixel-12px-proportional-sc\.",
+        *LATER_BATCH_PRODUCT_SURFACES, *LATER_BATCH_TOOL_ARTIFACTS,
     ]
     bad = [x for x in changed if not allowed_tree_change(x, tuple(allowed))]
     simdiff = git("diff", START, "--", "game/src/sim")
