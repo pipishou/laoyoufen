@@ -1,0 +1,45 @@
+# MB89′ A段 · 全量扫批清单（43 支 = 现行 9 + 旧口径 34）
+# name	script	target	base_url	mode	owner	expected	timeout_s	note
+mb81	tools/gate/mb81_probe.py	preview4250	http://localhost:4250/	daily+box(internal)	current:MB81	pass	600	base only; script pins mode=daily&daily=box for daily and checks classic separately
+mb82	tools/gate/mb82_probe.py	preview4250	http://localhost:4250/?daily=box	daily+box	current:MB82	pass	600	script adds mode=daily&runspeed; base carries daily=box through url_with
+mb83	tools/gate/mb83_probe.py	preview4250	http://localhost:4250/?daily=box&z=/	daily+box	current:MB83	pass	600	P1410 URL口径：尾端 z=/ 承载 url_with 自动补的斜杠，保住 daily=box 与 runspeed
+mb84	tools/gate/mb84_probe.py	preview4250	http://localhost:4250/?daily=box&z=/	daily+box	current:MB84	pass	600	P1410 URL口径：尾端 z=/ 承载 url_with 自动补的斜杠，保住 daily=box 与 runspeed
+mb85	tools/gate/mb85_probe.py	dev4249	http://localhost:4249/?daily=box&z=/	daily(box)+classic	closeout	pass	720	needs Vite dev for mode.ts interception; P1410 URL口径：MB85 是盒时代纸面臂探针，固定 daily=box；z=/ 承载尾斜杠，classic 仍由脚本显式打开
+mb86	tools/gate/mb86_probe.py	preview4250	http://localhost:4250/	daily-live+box+classic(internal)	current:MB86	pass	720	base only; script explicitly builds live/default, box and classic URLs
+mb87	tools/gate/mb87_probe.py	preview4250	http://localhost:4250/	daily-live+box(internal)	current:MB87	P1412类	840	W0 2026-12-24确认：22/23 行为全PASS + 唯一红 z_tree_assert 属P1412旧树守卫债（START硬钉da398ae8，把P1410/P1411合法卫生改动的mb81/ops两探针当批外）；不改断言、不新开号
+ops	tools/gate/ops_probe.py	preview4250	http://localhost:4250/	daily+box(internal)	current:MB81	pass	600	base only; script pins mode=daily&daily=box; default+skip strategies
+ai_text	tools/gate/ai_text_probe.py	dev4249	http://localhost:4266/	daily(box)+local guard via box_gateway(302)->4249	legacy-facility	pass	600	needs Vite dev to read /src/flow/narrative.ts; remote fetch mocked, no live upstream；P1410同型口径：guard_dev 不能带 query，用本地只读302跳板 box_gateway（根加 daily=box，源码原样）保持旧探针零改动
+mb74	tools/gate/mb74_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic HUD
+mb75	tools/gate/mb75_probe.py	dev4249	http://localhost:4249/?mode=classic	classic+vite source	legacy	pass	420	needs_dev_server：Vite 源码守卫只认 dev；固定经 mode=classic 测旧盒
+mb76	tools/gate/mb76_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic guide
+mb77	tools/gate/mb77_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic guide
+mb78	tools/gate/mb78_probe.py	dev4249	http://localhost:4249/?mode=classic	classic+vite source	legacy	pass	420	needs_dev_server：Vite 源码守卫只认 dev；固定经 mode=classic 测旧盒
+mb79	tools/gate/mb79_probe.py	dev4249	http://localhost:4249/?mode=classic	classic+vite source	legacy	pass	420	needs_dev_server：Vite 源码守卫只认 dev；固定经 mode=classic 测旧配方四子页
+mb80	tools/gate/mb80_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic guide
+mb65	tools/gate/mb65_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb66	tools/gate/mb66_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb69	tools/gate/mb69_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb68	tools/gate/mb68_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic day report
+mb62	tools/gate/mb62_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb40	tools/gate/mb40_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb52	tools/gate/mb52_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb53	tools/gate/mb53_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb54	tools/gate/mb54_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb55	tools/gate/mb55_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb31	tools/gate/mb31_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb36	tools/gate/mb36_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb37	tools/gate/mb37_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb45	tools/gate/mb45_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb32	tools/gate/mb32_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb49	tools/gate/mb49_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb28c	tools/gate/mb28c_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb30	tools/gate/mb30_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb59	tools/gate/mb59_probe.py	dev4249	http://localhost:4249/?mode=classic	classic+vite source	legacy	pass	420	has is_dev/needs_dev_server check：Vite 源码守卫只认 dev；固定经 mode=classic
+mb70	tools/gate/mb70_probe.py	dev4249	http://localhost:4249/?mode=classic	classic+vite source	legacy	pass	420	needs_dev_server：Vite 源码守卫只认 dev；固定经 mode=classic 测旧横屏面板
+mb72	tools/gate/mb72_probe.py	dev4249	http://localhost:4249/?mode=classic	classic+vite source	legacy	pass	420	needs_dev_server：Vite 源码守卫只认 dev；固定经 mode=classic
+mb73	tools/gate/mb73_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy	pass	420	classic
+mb71	tools/gate/mb71_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy-debt	P1393	420	known red: nested mb66 mutate default URL lacks mode; P1393
+mb46	tools/gate/mb46_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy-debt	P1343	420	known red: old nine-step guide-card criteria; P1343
+mb23b	tools/gate/mb23b_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy-debt	P1343	420	known red: old nine-step guide-card criteria; P1343
+mb34b	tools/gate/mb34b_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy-debt	P1394	420	known legacy facility debt: boot/canvas timing + source URL under query; P1394
+mobile	tools/gate/mobile_probe.py	preview4250	http://localhost:4250/?mode=classic	classic	legacy-debt	P1365	540	known red: iphone-13-land / galaxy-s8-land small .prefsbtn; P1365

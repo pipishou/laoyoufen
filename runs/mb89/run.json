@@ -1,0 +1,55 @@
+{
+  "id": "mb89-main",
+  "mode": "T2",
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· 日循环 2.0 收口 · MB89′",
+    "profile": "P1",
+    "build": null,
+    "scope": "A 段骨架：fork51 batch/mb89-closeout，基线 main@0809ed6b；待 MB88′ 合入 main 后由 W0 确认最终候选重跑并定稿"
+  },
+  "started_at": "2026-12-24T15:02:00+08:00",
+  "fact_sources": [
+    {"kind": "plan", "ref": "runs/mb89/01-计划.md"},
+    {"kind": "task", "ref": "W0 派活 cs_29t7hTEEvb（2026-12-24 开工与 A 段任务书）"},
+    {"kind": "sweep", "ref": "runs/mb89/evidence/sweep-summary.tsv"},
+    {"kind": "record_template", "ref": "runs/mb89/02-真机试玩记录模板.md"},
+    {"kind": "online_checklist", "ref": "runs/mb89/03-线上核对清单.md"}
+  ],
+  "schema": 2,
+  "exit_conditions": [
+    "A 段仅做扫批、模板、线上核对清单和本骨架；B 段待 W0 通知 MB88′ 已合入 main 后执行，本骨架不得当作收口判定",
+    "最终 main 候选上重跑全量扫批并逐条归属；旧债不是 pass，也不是新红",
+    "最终收口需三绿、帧差、四种子、长跑、线上 site_gate 与 16 文件 SHA、真人三人×两天记录全部可追溯，才允许定稿",
+    "W1 不改 ACCEPTANCE/ledger、不 push、不 deploy"
+  ],
+  "not_doing": [
+    {"item": "B 段最终判定与收口文档定稿", "reason": "W0 指示先完成 A 段并待命，等 MB88′ 合入 main"},
+    {"item": "代填真人试玩结论", "reason": "三人×两天只能由真人体验，模板保持空白；AI/探针不能冒充"},
+    {"item": "线上部署、改服务器或把本地自比当线上通过", "reason": "发布是 W0 单写口；线上清单待部署后按原文回填"},
+    {"item": "改产品代码、阈值或旧断言来消红", "reason": "MB89 是收口验收；仅 W0 明确授权的 mb82 盒口径探针修正随交付上报"}
+  ],
+  "gates": {"G-T0": "not_run", "G-T1": "not_run", "G-T2": "not_run", "G-T3": "not_run"},
+  "numbers": {"items_total": 19, "pass": 0, "fail": 0, "blocked": 0, "not_run": 19, "flaky": 0, "S0": 0, "S1": 0, "S2": 0, "S3": 0},
+  "release": {"verdict": "pending", "reason": "A 段骨架未定稿；B 段最终候选未到", "owner": "lead"},
+  "items": [
+    {"id": "IT-01", "title": "最终 main 无参默认 daily：live 店景可见、纸盒退场、classic 保留", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-02", "title": "标准档点牌到晚报时长与营业中实见累计", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
+    {"id": "IT-03", "title": "live 营业逐分钟与 runDay 最终账逐字段对拍", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-04", "title": "三种手边动作只在真实可用分钟出现并走既有 sim", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-05", "title": "手边点击生效、每日上限及与 sim 导出逐字段一致", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-06", "title": "气泡约八秒收为手边、零点击同账、不重叠", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-07", "title": "事件纸条暂停与自动选择、提前收市同账、刷新续走", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-08", "title": "ops：必做流、总可点上限、skip 全程零手动作", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
+    {"id": "IT-09", "title": "五视口四幕与营业中共存布局、字号和触达", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
+    {"id": "IT-10", "title": "延迟 world 分包时晨报先可读、主 CTA 可点", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
+    {"id": "IT-11", "title": "playthrough 长跑帧率与错误门槛", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
+    {"id": "IT-12", "title": "阻断 AI 接口时全流程离线回退且无未捕获异常", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-13", "title": "最终 main 门：tsc、全量 vitest、build×2、framediff、四种子、sim 零 diff", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-14", "title": "机器发布：deploy、site_gate29/29、线上 16 文件 SHA 全 SAME", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-15", "title": "真人真机：三名不同真人各两天并归档原始记录", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-16", "title": "MB87′/MB88′ 共存时各层互拆、不遮关键控件", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-17", "title": "MB88′ 机器事实：本地语气、触发、真收入飘字、峰值、分层", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
+    {"id": "IT-18", "title": "MB88′ 晚报真值、方言切换与刷新保持、两版护栏", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
+    {"id": "IT-19", "title": "最终候选消融仍能红、正常证据分区、源码恢复", "status": "not_run", "severity": "S1", "actual": null, "evidence": []}
+  ]
+}

@@ -1,0 +1,449 @@
+# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb36
+# when=2026-12-24T16:41:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb36_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=19.70 key=PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+# attribution=绿（现行/卫生口径）
+=
+[watchdog] mb36 上表 420s：超时打栈并 exit 97
+PASS c_taste_clamp  · 四个出口逐条：①门店分=passed / ②容忍价=passed / ③来访系数=passed / ⑤菜单聚合=passed
+PASS d_total_still_108  · ④「夹的是出口不是总分」=passed（total 仍 108）
+PASS e_seeds_unchanged  · 四种子 [69889, 81324, 85613, 83044] vs 基线 [69889, 81324, 85613, 83044]（读自 game\data\standin-latest.json · commit e70f0bef）
+SKIP z_tree_assert  · 取不到期望分支（LAOYOU_EXPECT_BRANCH 未设、cwd 非 git 仓库）⇒ 放行但不算判过
+PASS f_tree_assert  · SKIP 无期望分支（env/ git 都没有）· 本树 HEAD 0809ed6b
+PASS i_colors_unchanged  · 12 个界面变量对 1b151e97 逐值比对，变了 0 个
+PASS a_press_shift  · 可点 prep 按下 transform=matrix(1, 0, 0, 1, 0, 1)（位移 1.0 px）· 纯展示 live 按下 transform=none（位移 None px）· 两张按下截图不同 ✓
+PASS b_icon48  · 1024×768 客窗：rect 48.0×48.0 · computed 48px/48px · 舞台缩放 1.000 · rect÷缩放 48.0
+PASS h_no_pageerror  · pageerror 0 条
+PASS g_discriminative  · 拆夹子后 ①=failed ③=failed（应为红）；还原后全绿=True
+
+9 项 · 9 过 · 0 红
+mb36_probe 9/9
+
+# end rc=0 elapsed_s=19.70

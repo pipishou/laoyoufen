@@ -1,0 +1,439 @@
+# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ops
+# when=2026-12-24T16:17:55+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=daily+box(internal) owner=current:MB81 expected=pass
+# command: python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/
+# timeout_s=600 rc=0 elapsed_s=12.00 key=SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+# attribution=绿（现行/卫生口径）
+=
+[watchdog] mb81 上表 420s：超时打栈并 exit 97
+PASS ops:default · d1->2 must=3 total=3 fire=0 log=['flow-to-cards', 'flow-pick-card', 'flow-next-day']; d2->3 must=3 total=3 fire=0 log=['flow-to-cards', 'flow-pick-card', 'flow-next-day']; d3->4 must=3 total=3 fire=0 log=['flow-to-cards', 'flow-pick-card', 'flow-next-day']
+PASS ops:skip · d1->2 must=3 total=3 fire=0 log=['flow-to-cards', 'flow-pick-card', 'flow-next-day']; d2->3 must=3 total=3 fire=0 log=['flow-to-cards', 'flow-pick-card', 'flow-next-day']; d3->4 must=3 total=3 fire=0 log=['flow-to-cards', 'flow-pick-card', 'flow-next-day']
+SUMMARY ok=True out=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb81-2026-12-21\ops-probe.json
+
+# end rc=0 elapsed_s=12.00

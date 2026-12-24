@@ -1,0 +1,469 @@
+# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · mb30
+# when=2026-12-24T16:44:05+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# URL口径=classic owner=legacy expected=pass
+# command: python -X utf8 tools/gate/mb30_probe.py --url http://localhost:4250/?mode=classic
+# timeout_s=420 rc=0 elapsed_s=38.28 key=tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+# attribution=绿（现行/卫生口径）
+=
+[watchdog] mb30 上表 420s：超时打栈并 exit 97
+PASS s_narrow_block  · 窄横屏档在 hud.responsive.css：1 处；块内选择器 .daybox / .dayhd / .dttl / .daybody
+PASS s_no_touch_base  · hud.css 的 400 块仍是 1 处；新档没碰按钮（44 px 地板不许缩）
+PASS s_resp_owns_scaling  · 新档只收字距与密度、不重定字号（字号地板 --t-0 / --t-2 在 :root 上，谁都不许就地改）
+PASS j_econ  · queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35 未动
+PASS i_scope  · 代码面改动 0 条（无路径；另有文档/账本 0 条由本窗写）
+  [chromium] 480x320 按钮 y=196..240（视口 320）· 放得下=True · 命中=True · 正文高=107 · 标题行数 1→1 · 卡片宽=300
+  [chromium] 568x320 按钮 y=196..240（视口 320）· 放得下=True · 命中=True · 正文高=107 · 标题行数 1→1 · 卡片宽=300
+  [chromium] 812x375 按钮 y=248..292（视口 375）· 放得下=True · 命中=True · 正文高=152 · 标题行数 1→1 · 卡片宽=352
+  [chromium] 720x405 按钮 y=277..321（视口 405）· 放得下=True · 命中=True · 正文高=177 · 标题行数 1→1 · 卡片宽=380
+  [chromium] 812x450 按钮 y=319..363（视口 450）· 放得下=True · 命中=True · 正文高=215 · 标题行数 1→1 · 卡片宽=422
+PASS a_a_body_floor_narrow  · Chromium 窄横 401–480 档正文保底 ≥96：720x405=177 / 812x450=215
+PASS a_b_btn_fits_all  · Chromium 四姿态都放得下：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True
+PASS a_c_btn_hittable  · Chromium 四姿态按钮都点得到自己：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True｜判据·7 容器期望 .daybody：480x320=.daybody / 568x320=.daybody / 812x375=.daybody / 720x405=.daybody / 812x450=.daybody · 文档可滚 480x320=False / 568x320=False / 812x375=False / 720x405=False / 812x450=False · scrollTop 480x320=16 / 568x320=48 / 812x375=64 / 720x405=80 / 812x450=96 · 判前真滚过 480x320=True / 568x320=True / 812x375=False / 720x405=True / 812x450=False
+PASS a_d_min44  · Chromium 按钮高（屏幕 px，地板 44）：480x320=44 / 568x320=44 / 812x375=44 / 720x405=44 / 812x450=44
+PASS a_e_long_title_single  · Chromium 长标题（34 字）行数：480x320=1 / 568x320=1 / 812x375=1 / 720x405=1 / 812x450=1
+PASS a_f_short_no_regress  · Chromium 矮横两档正文高没变矮：480x320=107≥60 / 568x320=107≥100 / 812x375=152≥96
+PASS a_g_grid_alive  · Chromium 标题行与内容格都还在：grid 高 480x320=99 / 568x320=99 / 812x375=104 / 720x405=104 / 812x450=107
+PASS h_discriminative  · 停掉 1 条窄横档 ⇒ 正文 152（须比还原大 15 以上：窄档还在压间距）· 还原 177（须≥96）；停掉 2 条单行档 ⇒ 标题 1 行（须 1 行，单行不再靠窄档兜）· 原样 1 行
+  [webkit] 480x320 按钮 y=137..181（视口 320）· 放得下=True · 命中=True · 正文高=107 · 标题行数 1→1 · 卡片宽=300
+  [webkit] 568x320 按钮 y=137..181（视口 320）· 放得下=True · 命中=True · 正文高=107 · 标题行数 1→1 · 卡片宽=300
+  [webkit] 812x375 按钮 y=171..215（视口 375）· 放得下=True · 命中=True · 正文高=152 · 标题行数 1→1 · 卡片宽=352
+  [webkit] 720x405 按钮 y=193..237（视口 405）· 放得下=True · 命中=True · 正文高=177 · 标题行数 1→1 · 卡片宽=380
+  [webkit] 812x450 按钮 y=230..274（视口 450）· 放得下=True · 命中=True · 正文高=216 · 标题行数 1→1 · 卡片宽=422
+PASS b_a_body_floor_narrow  · WebKit 窄横 401–480 档正文保底 ≥96：720x405=177 / 812x450=216
+PASS b_b_btn_fits_all  · WebKit 四姿态都放得下：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True
+PASS b_c_btn_hittable  · WebKit 四姿态按钮都点得到自己：480x320=True / 568x320=True / 812x375=True / 720x405=True / 812x450=True｜判据·7 容器期望 .daybody：480x320=.daybody / 568x320=.daybody / 812x375=.daybody / 720x405=.daybody / 812x450=.daybody · 文档可滚 480x320=False / 568x320=False / 812x375=False / 720x405=False / 812x450=False · scrollTop 480x320=0 / 568x320=0 / 812x375=0 / 720x405=0 / 812x450=0 · 判前真滚过 480x320=False / 568x320=False / 812x375=False / 720x405=False / 812x450=False
+PASS b_d_min44  · WebKit 按钮高（屏幕 px，地板 44）：480x320=44 / 568x320=44 / 812x375=44 / 720x405=44 / 812x450=44
+PASS b_e_long_title_single  · WebKit 长标题（34 字）行数：480x320=1 / 568x320=1 / 812x375=1 / 720x405=1 / 812x450=1
+PASS b_f_short_no_regress  · WebKit 矮横两档正文高没变矮：480x320=107≥60 / 568x320=107≥100 / 812x375=152≥96
+PASS b_g_grid_alive  · WebKit 标题行与内容格都还在：grid 高 480x320=99 / 568x320=99 / 812x375=104 / 720x405=104 / 812x450=107
+PASS g_tests  · rc=0 ·    Duration  623ms (transform 37%, import 36%, tests 15%, worker 12%, environment 1%) /     Isolate  3 workers spawned · ~154ms startup each (spawn + environment, per file) /              at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+
+21 项 · 21 过 · 0 红
+
+# end rc=0 elapsed_s=38.28

@@ -1,0 +1,449 @@
+# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=# MB89′ sweep · ai_text
+# when=2026-12-24T16:23:11+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=dev4249
+# URL口径=daily(box)+local guard via box_gateway(302)->4249 owner=legacy-facility expected=pass
+# command: python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/
+# timeout_s=600 rc=0 elapsed_s=35.00 key=12/12
+# attribution=绿（现行/卫生口径）
+=
+[watchdog] mb82 上表 420s：超时打栈并 exit 97
+PASS remote_greet_ok · greetLocal=0 offline=0 reqs=1
+PASS remote_brief_ok · brief=['0', '0', '0'] cardIds=['open_regular', 'sour_up', 'supplier_basket'] payloadName=阿莫
+PASS guard_digit · greet=「阿莫一早就守在灶边了，老板，今天也稳稳当当。」 greetLocal=1 briefLocal=['0', '0', '0'] offline=1
+PASS guard_bad_json · greetLocal=1 offline=1 calls={'day': 1, 'morning': 1, 'evening': 0}
+PASS guard_timeout · ms=5769 greetLocal=1 offline=1 (server delayed 1600ms, late response must NOT replace local)
+PASS guard_http_500 · greetLocal=1 offline=1 calls={'day': 1, 'morning': 1, 'evening': 0}
+PASS cache_hit · reqs after reload=1 (first=1) cacheCount=1 greetLocal=0
+PASS quota_slot_same_day · after reload greetLocal=1 calls={'day': 1, 'morning': 1, 'evening': 0} reqs=2 eveningRemote=True
+PASS quota_next_day_reset · day=2 reqs=3 calls={'day': 2, 'morning': 1, 'evening': 0}
+PASS offline_abort · greetLocal=1 offline=1 calls={'day': 1, 'morning': 1, 'evening': 0}
+PASS rename_2to4_ok · name=李姐 who=李姐 · 晨报 rename=店长：李姐 ✎ greet=「李姐一早就守在灶边了，老板，今天也稳稳当当。」
+PASS rename_invalid_fallback · one=None/阿莫 · 晨报 five=None/阿莫 · 晨报 empty=None/阿莫 · 晨报
+ALL OK 12/12 → C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\game\data\evidence\mb82-2026-12-21\ai-eval.json
+
+# end rc=0 elapsed_s=35.00

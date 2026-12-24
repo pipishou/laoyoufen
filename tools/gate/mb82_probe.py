@@ -75,7 +75,7 @@ def wait_act(pg, act: str, timeout: int = 9000) -> None:
 
 
 def enter_daily(pg, base: str) -> None:
-    pg.goto(url_with(base, mode="daily", runspeed=str(RUN_SPEED)), wait_until="load", timeout=30000)
+    pg.goto(url_with(base, mode="daily", daily="box", runspeed=str(RUN_SPEED)), wait_until="load", timeout=30000)
     pg.wait_for_function(
         "()=>!!document.querySelector('.sitecard')||!!document.querySelector('[data-flow=\"daily\"]')", timeout=25000
     )
