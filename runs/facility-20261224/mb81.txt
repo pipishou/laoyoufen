@@ -1,0 +1,20 @@
+[watchdog] mb81 上表 420s：超时打栈并 exit 97
+DEVICE 360x800 done
+DEVICE 375x667 done
+DEVICE 390x844 done
+DEVICE 1440x900 done
+PASS a_entry_daily · 4/4 ok
+PASS b_legacy_classic · 2/2 ok
+PASS c_morning · 4/4 ok
+PASS d_cards · 4/4 ok
+PASS e_pick_runs · 4/4 ok
+PASS f_auto_evening · 4/4 ok
+PASS g_evening_copy · 4/4 ok
+PASS h_next_day · 4/4 ok
+PASS i_offline_resume · 1/1 ok
+PASS j_tap_font_overflow · 12/12 ok
+PASS k_desktop · 4/4 ok
+PASS l_console · pageerrors=0 console_errors=0 allowed_api404=17
+INFO m_tree sim_changed=[] bad=[]
+PASS m_tree · sim_changed=[] bad_paths=[] changed=23
+SUMMARY 13/13 ok=True
