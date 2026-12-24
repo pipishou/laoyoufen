@@ -1,445 +1,445 @@
 # MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb53
-# when=2026-12-24T16:37:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:42:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb53_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=36.50 key=18/18
+# timeout_s=420 rc=0 elapsed_s=34.34 key=18/18
 # attribution=绿（现行/卫生口径）
 =
 [watchdog] mb53 上表 420s：超时打栈并 exit 97
 URL http://localhost:4250/?mode=classic mutate=None
 SKIP z_tree_assert  · 取不到期望分支（LAOYOU_EXPECT_BRANCH 未设、cwd 非 git 仓库）⇒ 放行但不算判过
-PASS z_tree_assert  · SKIP 无期望分支（env/ git 都没有）· 本树 HEAD 0809ed6b
-PASS x_modal_trigger  · clicked=True texts=['气价上调：灌气的三轮车来了，说这个月涨了，往后还得涨。', '套餐开了：饮料少收 ¥1，客人觉得划算'] display=none modal=modal
+PASS z_tree_assert  · SKIP 无期望分支（env/ git 都没有）· 本树 HEAD 18f3aa7f
+PASS x_modal_trigger  · clicked=True texts=['邕江粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算'] display=none modal=modal
 PASS x_modal_toast_hidden_under_modal  · display=none checkVis=None
-PASS x_modal_toast_paused_3s8  · 隐藏 3.8s 后 count=2 texts=['气价上调：灌气的三轮车来了，说这个月涨了，往后还得涨。', '套餐开了：饮料少收 ¥1，客人觉得划算'] checkVis=None
-PASS x_modal_toast_visible_after_close  · 关弹窗 0.2s 后 count=2 display=flex checkVis=True texts=['气价上调：灌气的三轮车来了，说这个月涨了，往后还得涨。', '套餐开了：饮料少收 ¥1，客人觉得划算']
-PASS x_modal_toast_still_there_1s5  · 关弹窗 1.5s 后 count=2 texts=['气价上调：灌气的三轮车来了，说这个月涨了，往后还得涨。', '套餐开了：饮料少收 ¥1，客人觉得划算']
+PASS x_modal_toast_paused_3s8  · 隐藏 3.8s 后 count=2 texts=['邕江粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算'] checkVis=None
+PASS x_modal_toast_visible_after_close  · 关弹窗 0.2s 后 count=2 display=flex checkVis=True texts=['邕江粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算']
+PASS x_modal_toast_still_there_1s5  · 关弹窗 1.5s 后 count=2 texts=['邕江粉铺 开张了，先调好一碗粉的味道', '套餐开了：饮料少收 ¥1，客人觉得划算']
 PASS x_modal_toast_gone_by_3s8  · 关弹窗 3.7s 后 count=0 texts=[]
 PASS x_premodal_trigger  · clicked=True texts=['引导完成，接下来看你自己'] display=flex checkVis=True
 PASS x_premodal_hidden_under_modal  · display=none checkVis=None modal=modal
@@ -455,4 +455,4 @@ PASS h_no_pageerror  · pageerror 0 条 []
 
 18/18 PASS  
 
-# end rc=0 elapsed_s=36.50
+# end rc=0 elapsed_s=34.34

@@ -1,0 +1,22 @@
+{
+    "run_id":  "mb89-main",
+    "mode":  "T2",
+    "build":  "22acfe7af9",
+    "numbers":  {
+                    "items_total":  19,
+                    "pass":  16,
+                    "fail":  1,
+                    "blocked":  0,
+                    "not_run":  2,
+                    "flaky":  0,
+                    "S0":  12,
+                    "S1":  7,
+                    "S2":  0,
+                    "S3":  0
+                },
+    "release":  {
+                    "verdict":  "conditional",
+                    "reason":  "候选机器面 16/19 pass：三绿与生产构建 22acfe7af9 ×2、vitest 255 文件 2596 例全过、帧差30/30零像素、四种子逐位 69889/81324/85613/83044、daily 真跑213.55s五天一局60fps、43支扫批36绿/7条均归已入账旧债；未通过项是 IT-14 未部署、IT-15 无三真人记录、IT-19 最终候选消融未完（MB87 no-arm 仅超时假红、MB86/MB84 仅保留旧批证据）。机器验证可作为候选交接，不等于已上线或真人验收。",
+                    "owner":  "W0 cs_29t7hTEEvb"
+                }
+}

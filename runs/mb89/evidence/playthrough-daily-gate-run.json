@@ -1,0 +1,70 @@
+{
+ "url": "http://localhost:4250/?mode=daily",
+ "minutes": 3.0,
+ "strategy": "a",
+ "gate_ports": [
+  4245,
+  4246,
+  4247,
+  4248
+ ],
+ "preflight_issues": [],
+ "busy_waived": [],
+ "checks": {
+  "hud_alive": false,
+  "days_reached": false,
+  "phase_playing": true,
+  "fps_min": true,
+  "fps_avg": true,
+  "errors_clean": true,
+  "http_only_api": true,
+  "api_budget": true,
+  "heap_bounded": true
+ },
+ "browser": "bundled-chromium",
+ "failed": [
+  "hud_alive",
+  "days_reached"
+ ],
+ "days": 1,
+ "fps": {
+  "min": 56.0,
+  "avg": 60.0,
+  "n": 1564
+ },
+ "heap": {
+  "samples": [
+   17100000,
+   17100000,
+   17100000,
+   17100000,
+   17100000,
+   17100000,
+   17100000,
+   17100000,
+   17100000,
+   17100000,
+   17100000,
+   17100000
+  ],
+  "growth": 0.0
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "bad_errors": [],
+ "http_4xx": [
+  "404 http://localhost:4250/laoyou-api/daily"
+ ],
+ "off_api": [],
+ "actions": {
+  "wait": 1564
+ },
+ "line_calls": 0,
+ "line_per_day": 0.0,
+ "hud": {
+  "cash": "",
+  "date": "",
+  "canvas": true
+ }
+}

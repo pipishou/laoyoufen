@@ -1,0 +1,104 @@
+{
+  "url": "http://localhost:4250/?mode=daily",
+  "target_s": 185.0,
+  "started": "2026-12-24T18:07:47+0800",
+  "elapsed_s": 213.55,
+  "completed_days": 5,
+  "days": [
+    {
+      "day": "1",
+      "stat": {
+        "revenue": "596",
+        "served": "45",
+        "cash": "15310",
+        "score": "68"
+      },
+      "flowLive": "",
+      "next": true,
+      "heap": 18200000,
+      "cycle_s": 40.28,
+      "elapsed_s": 40.02
+    },
+    {
+      "day": "2",
+      "stat": {
+        "revenue": "792",
+        "served": "64",
+        "cash": "17047",
+        "score": "68"
+      },
+      "flowLive": "",
+      "next": true,
+      "heap": 18200000,
+      "cycle_s": 46.14,
+      "elapsed_s": 86.44
+    },
+    {
+      "day": "3",
+      "stat": {
+        "revenue": "883",
+        "served": "73",
+        "cash": "19591",
+        "score": "69"
+      },
+      "flowLive": "",
+      "next": true,
+      "heap": 18200000,
+      "cycle_s": 46.25,
+      "elapsed_s": 132.72
+    },
+    {
+      "day": "4",
+      "stat": {
+        "revenue": "854",
+        "served": "70",
+        "cash": "21185",
+        "score": "69"
+      },
+      "flowLive": "",
+      "next": true,
+      "heap": 18200000,
+      "cycle_s": 40.22,
+      "elapsed_s": 173.0
+    },
+    {
+      "day": "5",
+      "stat": {
+        "revenue": "791",
+        "served": "64",
+        "cash": "23813",
+        "score": "69"
+      },
+      "flowLive": "",
+      "next": true,
+      "heap": 18200000,
+      "cycle_s": 40.22,
+      "elapsed_s": 213.28
+    }
+  ],
+  "raf": {
+    "frames": 12813,
+    "secs": 213.556299999997,
+    "bins": 212,
+    "fps_min": 60,
+    "fps_avg": 60.00471698113208,
+    "worst_gap_ms": 16.800000000017462,
+    "worst_gap_sec": 132
+  },
+  "page_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "final_act": "evening",
+  "ok": true,
+  "finished": "2026-12-24T18:11:22+0800"
+}

@@ -1,438 +1,438 @@
 # MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =# MB89′ sweep · mb71
-# when=2026-12-24T16:48:38+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:03+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1393
 # command: python -X utf8 tools/gate/mb71_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=25.58 key=12/15; FAIL行=3
+# timeout_s=420 rc=1 elapsed_s=19.11 key=13/15; FAIL行=2
 # attribution=旧债P1393—已入账，不计新红
 =
 [watchdog] mb71 上表 420s：超时打栈并 exit 97
-FAIL s_game_src_untouched  · git diff main -- game/src 改动='game/src/data/run-talk.ts\ngame/src/flow/runTalk.ts\ngame/src/flow/shell.css\ngame/src/flow/shell.ts\ngame/src/flow/template.ts\ngame/src/ui/fonts/fusion-pixel-12px-' allowed=['game/src/ui/guide.css', 'game/src/ui/guide.ts']
+PASS s_game_src_untouched  · git diff main -- game/src 改动='' allowed=['game/src/ui/guide.css', 'game/src/ui/guide.ts']
 PASS s_mb66_multipoint  · 多点=True · def _inj_hit=True · mutate hit=True
 PASS s_mobile_defaults  · default slug / URL 4250 / 旧 --mutate 三档不变
 PASS s_mb59_evid  · default 新目录 + --evid + _evid_dir
@@ -445,9 +445,9 @@ FAIL p1279_hit_mutation_red  · 只盖一角后命中不达标 0 枚：
 FAIL p1279_hit_center_stays  · 只盖一角后活动页签中心仍 hitSelf=None got=None
 PASS p1300_decode_runtime  · rc=0 out="[playthrough] 进程输出 stdout 为空（按空表继续）\nONE=''\nTWO='����'\nTYPES=str,str"
 PASS p1301_port_commands  · rc=4 out="  清残留 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*remote-debugging-pipe*' -or $_.CommandLine -like '*remote-debugging-port*' } | ForEach-Object { Stop-Process -Id $_.ProcessId }\n[playthrough] 确实要现在就跑，加 --allow-busy"
-PASS p1301_allow_busy  · rc=0 out='rough]   · 开跑前自检：端口被占 port=4246 pid=16084 name=python（不是 --url 那个端口）\n[playthrough] 只做自检（--preflight-only）：端口表 4245-4248 · 问题 1 条\n[playthrough] 放行（--allow-busy）1 条：开跑前自检：端口被占 port=4246 pid=16084 name=python（不是 --url 那个端口）'
+PASS p1301_allow_busy  · rc=0 out='through]   · 开跑前自检：端口被占 port=4246 pid=8376 name=python（不是 --url 那个端口）\n[playthrough] 只做自检（--preflight-only）：端口表 4245-4248 · 问题 1 条\n[playthrough] 放行（--allow-busy）1 条：开跑前自检：端口被占 port=4246 pid=8376 name=python（不是 --url 那个端口）'
 PASS s_mb71_test_present  · mb71.test.ts 例数=7
 
-12/15 PASS  —— 有红
+13/15 PASS  —— 有红
 
-# end rc=1 elapsed_s=25.58
+# end rc=1 elapsed_s=19.11

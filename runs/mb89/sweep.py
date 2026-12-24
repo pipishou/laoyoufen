@@ -173,7 +173,8 @@ def main() -> int:
     repo_here = HERE.parents[1]
     # preview 4250 由仓库根 main 工作树提供（dist 是 gitignore 产物）；隔离树只取同一份
     # 已构建页面用于需要读取 dist 做体积/哈希对照的探针。不复制进提交、不重建页面。
-    preview_repo = repo_here.parents[2]
+    # B 段合并后在本树重建：优先用本树新 dist 供隔离树对照，避免拿根树旧产物。
+    preview_repo = repo_here if (repo_here / "game" / "dist").is_dir() else repo_here.parents[2]
     probe_root = Path(args.probe_root).resolve() if args.probe_root else repo_here
     if probe_root == repo_here and not args.probe_root:
         raise SystemExit("拒绝在带 MB89 运行记录的当前树直接测 m_tree；请给 --probe-root 干净同commit worktree")

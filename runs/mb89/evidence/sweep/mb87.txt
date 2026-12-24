@@ -1,461 +1,461 @@
 # MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =# MB89′ sweep · mb87
-# when=2026-12-24T16:15:42+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:29:31+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=daily-live+box(internal) owner=current:MB87 expected=P1412类
 # command: python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/
-# timeout_s=840 rc=1 elapsed_s=131.50 key=22/23; 1/23; FAIL行=1
+# timeout_s=840 rc=1 elapsed_s=129.62 key=22/23; 1/23; FAIL行=1
 # attribution=旧债P1412类—已入账，不计新红
 =
 [watchdog] mb87 上表 420s：超时打栈并 exit 97
 FAILED 1/23
-PASS a_three_bubbles | first_bubble(s)={'pull': 0.14, 'serve': 17.38, 'frenzy': 31.34} clocks={'pull': '06:00', 'serve': '06:35', 'frenzy': '07:03'} seen=['pull', 'serve', 'frenzy'] err=None
-PASS b_frenzy_at_gauge | frenzy_first=31.34s clock=07:03 (gauge>=25 at m60; no frenzy before 29s) err=None
-PASS d_hand_slot | slot_first={'t': 8.22, 'kind': 'pull', 'text': '手边：招呼一声', 'touch': True, 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}} (8s 后收回，底栏一枚，>=44px 且命中自身)
+PASS a_three_bubbles | first_bubble(s)={'pull': 0.12, 'serve': 17.34, 'frenzy': 31.41} clocks={'pull': '06:00', 'serve': '06:35', 'frenzy': '07:03'} seen=['pull', 'serve', 'frenzy'] err=None
+PASS b_frenzy_at_gauge | frenzy_first=31.41s clock=07:03 (gauge>=25 at m60; no frenzy before 29s) err=None
+PASS d_hand_slot | slot_first={'t': 8.16, 'kind': 'pull', 'text': '手边：招呼一声', 'touch': True, 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}} (8s 后收回，底栏一枚，>=44px 且命中自身)
 PASS j_zero_intervention | live_slow_zeroclick={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} box={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} cid live=open_regular box=open_regular err=None
 PASS k_box_classic | box view=box bubbles=0 hands=0 flowLive='' err=None
 PASS k_box_classic | classic={'flows': 0, 'hud': True, 'cook': True, 'error': None}
 PASS e_cap_arms | arm=A max=0 bubbles_in_1.5s=[] liveKeyAfter=False err=None
-PASS g_close_early | close_ms=188<=2000 early_report={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} box={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} same=True err=None
-PASS c_click_applies | pull={'t': 0.2, 'used': 1, 'cash_before': 15000, 'cash_after': 14970, 'bubble_gone': True} serve={'t': 7.12, 'used': 2, 'cash_before': 14970, 'cash_after': 14994.999999999996, 'bubble_gone': True} (pull 现金恰 −30、used 1；serve used 2、不扣钱；点完气泡消失)
+PASS g_close_early | close_ms=203<=2000 early_report={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} box={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} same=True err=None
+PASS c_click_applies | pull={'t': 0.17, 'used': 1, 'cash_before': 15000, 'cash_after': 14970, 'bubble_gone': True} serve={'t': 7.12, 'used': 2, 'cash_before': 14970, 'cash_after': 14994.999999999996, 'bubble_gone': True} (pull 现金恰 −30、used 1；serve used 2、不扣钱；点完气泡消失)
 PASS e_cap_arms | arm=B kinds_seen=['pull', 'serve'] after_cap_bubble=None snap={'fireUsed': 2, 'spent': ['pull', 'serve'], 'slot': None, 'minute': 35} (m60 热卖 ok 但上限 2 已满 → 不冒)
-PASS d_hand_slot | slot={'t': 8.17, 'kind': 'pull', 'text': '手边：招呼一声', 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}, 'touch': True, 'hit': True, 'used_before': 0, 'used_after': 1, 'cash_before': 15000, 'cash_after': 15006.399999999994, 'slot_gone': True, 'spent': ['pull'], 'fireUsed_snap': 1} (气泡 8s 后进手边，点手边：used 0→1、现金 −30、手边撤)
-PASS g_close_early | close_after_slot_click=188ms stats={'revenue': '711', 'served': '56', 'cash': '15606', 'score': '68'} liveKeyAfter=False err=None
-PASS h_reload_resume | pre clock=06:10 used=1 snap.fireUsed=1 snap.spent=['pull'] keys_ok=True → after reload resume_ms=515 clock=06:11→06:13 used=1 bubbles_after=[]
-PASS h_reload_resume | bad_snapshot → {'to_evening_ms': 204, 'act': 'evening', 'flowLive': '', 'liveKey_after': False, 'stats': {'revenue': '724', 'served': '57', 'cash': '15712', 'score': '68'}, 'pageerrors_added': []} (不白屏、runDay 回落晚报、live 键已删；p0=[])
-PASS f_event_paper | AUTO seed164 title='老客送豆豉'(expect regular_gift) choices=[('收下', True), ('回赠一碗', True)] bubble_during=False counts=[(0.06, '6'), (1.02, '5'), (2.02, '4'), (2.95, '3'), (4.09, '2'), (5.02, '1'), (6.0, '0')] gone_after=6.12s clock_frozen=['06:01'] clock_after=06:01→06:05 pending_after=None bubble_after=pull err=None
+PASS d_hand_slot | slot={'t': 8.19, 'kind': 'pull', 'text': '手边：招呼一声', 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}, 'touch': True, 'hit': True, 'used_before': 0, 'used_after': 1, 'cash_before': 15000, 'cash_after': 15006.399999999994, 'slot_gone': True, 'spent': ['pull'], 'fireUsed_snap': 1} (气泡 8s 后进手边，点手边：used 0→1、现金 −30、手边撤)
+PASS g_close_early | close_after_slot_click=234ms stats={'revenue': '711', 'served': '56', 'cash': '15606', 'score': '68'} liveKeyAfter=False err=None
+PASS h_reload_resume | pre clock=06:10 used=1 snap.fireUsed=1 snap.spent=['pull'] keys_ok=True → after reload resume_ms=453 clock=06:11→06:13 used=1 bubbles_after=[]
+PASS h_reload_resume | bad_snapshot → {'to_evening_ms': 172, 'act': 'evening', 'flowLive': '', 'liveKey_after': False, 'stats': {'revenue': '724', 'served': '57', 'cash': '15712', 'score': '68'}, 'pageerrors_added': []} (不白屏、runDay 回落晚报、live 键已删；p0=[])
+PASS f_event_paper | AUTO seed164 title='老客送豆豉'(expect regular_gift) choices=[('收下', True), ('回赠一碗', True)] bubble_during=False counts=[(0.05, '6'), (1.06, '5'), (2.02, '4'), (3.08, '3'), (4.09, '2'), (4.98, '1'), (6.02, '0')] gone_after=6.08s clock_frozen=['06:01'] clock_after=06:01→06:04 pending_after=None bubble_after=pull err=None
 PASS f_event_paper | MANUAL seed2 title='垃圾清运费'(expect wedding_order) choices=[('照交', True), ('自己拉', True)] bubble_during=False gone_after_click_ms=140 pending_after=None err=None
-PASS i_layout | 360x800 overflowX=False bubble={'x': 138.9, 'y': 78, 'w': 82.3, 'h': 44, 'right': 221.1, 'bottom': 122, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 82.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=7<=45 canvas={'w': 360, 'h': 800} err=None
-PASS i_layout | 375x667 overflowX=False bubble={'x': 145.8, 'y': 78.2, 'w': 83.3, 'h': 44, 'right': 229.2, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 83.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=7<=45 canvas={'w': 375, 'h': 666.6} err=None
-PASS i_layout | 390x844 overflowX=False bubble={'x': 152.8, 'y': 78.2, 'w': 84.4, 'h': 44, 'right': 237.2, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 84.4, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=7<=45 canvas={'w': 390, 'h': 843.7} err=None
-PASS i_layout | 430x932 overflowX=False bubble={'x': 171.3, 'y': 78.2, 'w': 87.3, 'h': 44, 'right': 258.7, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 87.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=7<=45 canvas={'w': 430, 'h': 931.6} err=None
-PASS i_layout | 1440x900 overflowX=False bubble={'x': 654.4, 'y': 78, 'w': 131.3, 'h': 51.6, 'right': 785.6, 'bottom': 129.5, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 131.3, 51.6, True), ('close', '', 112, 51.6, True), ('pace', '', 112, 51.6, True)] resident=2<=3 texts=7<=45 canvas={'w': 1200, 'h': 900} err=None
+PASS i_layout | 360x800 overflowX=False bubble={'x': 138.9, 'y': 78, 'w': 82.3, 'h': 44, 'right': 221.1, 'bottom': 122, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 82.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=8<=45 canvas={'w': 360, 'h': 800} err=None
+PASS i_layout | 375x667 overflowX=False bubble={'x': 145.8, 'y': 78.2, 'w': 83.3, 'h': 44, 'right': 229.2, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 83.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=8<=45 canvas={'w': 375, 'h': 666.6} err=None
+PASS i_layout | 390x844 overflowX=False bubble={'x': 152.8, 'y': 78.2, 'w': 84.4, 'h': 44, 'right': 237.2, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 84.4, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=8<=45 canvas={'w': 390, 'h': 843.7} err=None
+PASS i_layout | 430x932 overflowX=False bubble={'x': 171.3, 'y': 78.2, 'w': 87.3, 'h': 44, 'right': 258.7, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 87.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=8<=45 canvas={'w': 430, 'h': 931.6} err=None
+PASS i_layout | 1440x900 overflowX=False bubble={'x': 654.4, 'y': 78, 'w': 131.3, 'h': 51.6, 'right': 785.6, 'bottom': 129.5, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 131.3, 51.6, True), ('close', '', 112, 51.6, True), ('pace', '', 112, 51.6, True)] resident=2<=3 texts=8<=45 canvas={'w': 1200, 'h': 900} err=None
 PASS k_console | page_errors=[] console_errors=[] expected_daily_404=0
-FAIL z_tree_assert | start=da398ae8 changed=84 bad=['tools/gate/mb81_probe.py', 'tools/gate/ops_probe.py'] simDiffEmpty=True files=['.junshi/ledger.md', 'docs/ACCEPTANCE.md', 'docs/批MB86-开灯-2026-12-23.md', 'docs/批MB87-给手-2026-12-23.md', 'game/data/evidence/mb87-2026-12-23/a-bubble-frenzy.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-pull.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-serve.png', 'game/data/evidence/mb87-2026-12-23/a-evening.png', 'game/data/evidence/mb87-2026-12-23/d-hand-slot-pull.png', 'game/data/evidence/mb87-2026-12-23/d-slot-after-click.png', 'game/data/evidence/mb87-2026-12-23/d-slot-before-click.png', 'game/data/evidence/mb87-2026-12-23/e-armA-no-bubble.png', 'game/data/evidence/mb87-2026-12-23/e-armB-after-serve.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/01-375x667.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/02-667x375.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/03-390x844.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/04-768x1024.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/05-1440x900.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto-gone.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-manual.png', 'game/data/evidence/mb87-2026-12-23/g-close-early-evening.png', 'game/data/evidence/mb87-2026-12-23/h-bad-snapshot-fallback-evening.png', 'game/data/evidence/mb87-2026-12-23/h-before-reload.png', 'game/data/evidence/mb87-2026-12-23/i-layout-1440x900.png', 'game/data/evidence/mb87-2026-12-23/i-layout-360x800.png', 'game/data/evidence/mb87-2026-12-23/i-layout-375x667.png', 'game/data/evidence/mb87-2026-12-23/i-layout-390x844.png', 'game/data/evidence/mb87-2026-12-23/i-layout-430x932.png', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.txt', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.txt', 'game/data/evidence/mb87-2026-12-23/mb87-probe.json', 'game/data/evidence/mb87-2026-12-23/run.json', 'game/data/evidence/mb87-2026-12-23/stamp.txt', 'game/src/flow/hand.ts', 'game/src/flow/shell.css', 'game/src/flow/shell.ts', 'game/src/main.ts', 'game/tools/mb87.test.ts', 'runs/facility-20261224/01-说明.md', 'runs/facility-20261224/mb81.txt', 'runs/facility-20261224/mb81_with_p1411_change.txt', 'runs/facility-20261224/mb86-main-after-p1411-W0.txt', 'runs/facility-20261224/mb86.txt', 'runs/facility-20261224/mb86_probe_hygiene.txt', 'runs/facility-20261224/ops.txt', 'runs/mb86/03-验收.md', 'runs/mb86/04-JHC.md', 'runs/mb86/evidence/deploy.txt', 'runs/mb86/evidence/gates.txt', 'runs/mb86/evidence/mobile.txt', 'runs/mb86/evidence/online_sha.txt', 'runs/mb86/evidence/probe-after-hygiene.txt', 'runs/mb86/evidence/site_gate.txt', 'runs/mb86/evidence/test-gate.txt', 'runs/mb86/run.json', 'runs/mb86/summary.json', 'runs/mb87/evidence/ai-gate.txt', 'runs/mb87/evidence/build-after-ai.txt', 'runs/mb87/evidence/copy-gate.txt', 'runs/mb87/evidence/deploy-W0.txt', 'runs/mb87/evidence/eye-gate.txt', 'runs/mb87/evidence/framediff-4250-classic.txt', 'runs/mb87/evidence/framediff-4250.txt', 'runs/mb87/evidence/framediff-main-classic-W0.txt', 'runs/mb87/evidence/mb86-probe-on-main.txt', 'runs/mb87/evidence/mb87-probe-main-after-hygiene.json', 'runs/mb87/evidence/mobile-4250-classic.txt', 'runs/mb87/evidence/mobile-4250.txt', 'runs/mb87/evidence/mobile-main-classic-W0.txt', 'runs/mb87/evidence/online-sha-W0.txt', 'runs/mb87/evidence/probe-after-eye.txt', 'runs/mb87/evidence/probe-main-after-hygiene.txt', 'runs/mb87/evidence/probe-main-after-merge.txt', 'runs/mb87/evidence/probe-main-final.txt', 'runs/mb87/evidence/site-gate-W0.txt', 'runs/mb87/evidence/standin.txt', 'tools/gate/mb81_probe.py', 'tools/gate/mb86_bundle_baseline.json', 'tools/gate/mb86_probe.py', 'tools/gate/mb87_probe.py', 'tools/gate/ops_probe.py']
+FAIL z_tree_assert | start=da398ae8 changed=107 bad=['docs/批MB88-给话-2026-12-23.md', 'game/data/evidence/mb88-2026-12-23/h-1440x900.png', 'game/data/evidence/mb88-2026-12-23/h-360x800.png', 'game/data/evidence/mb88-2026-12-23/h-375x667.png', 'game/data/evidence/mb88-2026-12-23/h-390x844.png', 'game/data/evidence/mb88-2026-12-23/h-430x932.png', 'game/data/evidence/mb88-2026-12-23/mb87-regression.json', 'game/data/evidence/mb88-2026-12-23/mb88-a-first-talk.png', 'game/data/evidence/mb88-2026-12-23/mb88-b-three-talks.png', 'game/data/evidence/mb88-2026-12-23/mb88-c-money-amo.png', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.txt', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.txt', 'game/data/evidence/mb88-2026-12-23/mb88-probe.json', 'game/data/evidence/mb88-2026-12-23/ops-probe.json', 'game/src/data/run-talk.ts', 'game/src/flow/runTalk.ts', 'game/src/flow/template.ts', 'game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2', 'game/tools/mb84.test.ts', 'game/tools/mb88.test.ts', 'tools/gate/mb81_probe.py', 'tools/gate/mb88_probe.py', 'tools/gate/ops_probe.py'] simDiffEmpty=True files=['.junshi/ledger.md', 'docs/ACCEPTANCE.md', 'docs/批MB86-开灯-2026-12-23.md', 'docs/批MB87-给手-2026-12-23.md', 'docs/批MB88-给话-2026-12-23.md', 'game/data/evidence/mb87-2026-12-23/a-bubble-frenzy.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-pull.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-serve.png', 'game/data/evidence/mb87-2026-12-23/a-evening.png', 'game/data/evidence/mb87-2026-12-23/d-hand-slot-pull.png', 'game/data/evidence/mb87-2026-12-23/d-slot-after-click.png', 'game/data/evidence/mb87-2026-12-23/d-slot-before-click.png', 'game/data/evidence/mb87-2026-12-23/e-armA-no-bubble.png', 'game/data/evidence/mb87-2026-12-23/e-armB-after-serve.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/01-375x667.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/02-667x375.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/03-390x844.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/04-768x1024.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/05-1440x900.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto-gone.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-manual.png', 'game/data/evidence/mb87-2026-12-23/g-close-early-evening.png', 'game/data/evidence/mb87-2026-12-23/h-bad-snapshot-fallback-evening.png', 'game/data/evidence/mb87-2026-12-23/h-before-reload.png', 'game/data/evidence/mb87-2026-12-23/i-layout-1440x900.png', 'game/data/evidence/mb87-2026-12-23/i-layout-360x800.png', 'game/data/evidence/mb87-2026-12-23/i-layout-375x667.png', 'game/data/evidence/mb87-2026-12-23/i-layout-390x844.png', 'game/data/evidence/mb87-2026-12-23/i-layout-430x932.png', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.txt', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.txt', 'game/data/evidence/mb87-2026-12-23/mb87-probe.json', 'game/data/evidence/mb87-2026-12-23/run.json', 'game/data/evidence/mb87-2026-12-23/stamp.txt', 'game/data/evidence/mb88-2026-12-23/h-1440x900.png', 'game/data/evidence/mb88-2026-12-23/h-360x800.png', 'game/data/evidence/mb88-2026-12-23/h-375x667.png', 'game/data/evidence/mb88-2026-12-23/h-390x844.png', 'game/data/evidence/mb88-2026-12-23/h-430x932.png', 'game/data/evidence/mb88-2026-12-23/mb87-regression.json', 'game/data/evidence/mb88-2026-12-23/mb88-a-first-talk.png', 'game/data/evidence/mb88-2026-12-23/mb88-b-three-talks.png', 'game/data/evidence/mb88-2026-12-23/mb88-c-money-amo.png', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.txt', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.txt', 'game/data/evidence/mb88-2026-12-23/mb88-probe.json', 'game/data/evidence/mb88-2026-12-23/ops-probe.json', 'game/src/data/run-talk.ts', 'game/src/flow/hand.ts', 'game/src/flow/runTalk.ts', 'game/src/flow/shell.css', 'game/src/flow/shell.ts', 'game/src/flow/template.ts', 'game/src/main.ts', 'game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2', 'game/tools/mb84.test.ts', 'game/tools/mb87.test.ts', 'game/tools/mb88.test.ts', 'runs/facility-20261224/01-说明.md', 'runs/facility-20261224/mb81.txt', 'runs/facility-20261224/mb81_with_p1411_change.txt', 'runs/facility-20261224/mb86-main-after-p1411-W0.txt', 'runs/facility-20261224/mb86.txt', 'runs/facility-20261224/mb86_probe_hygiene.txt', 'runs/facility-20261224/ops.txt', 'runs/mb86/03-验收.md', 'runs/mb86/04-JHC.md', 'runs/mb86/evidence/deploy.txt', 'runs/mb86/evidence/gates.txt', 'runs/mb86/evidence/mobile.txt', 'runs/mb86/evidence/online_sha.txt', 'runs/mb86/evidence/probe-after-hygiene.txt', 'runs/mb86/evidence/site_gate.txt', 'runs/mb86/evidence/test-gate.txt', 'runs/mb86/run.json', 'runs/mb86/summary.json', 'runs/mb87/evidence/ai-gate.txt', 'runs/mb87/evidence/build-after-ai.txt', 'runs/mb87/evidence/copy-gate.txt', 'runs/mb87/evidence/deploy-W0.txt', 'runs/mb87/evidence/eye-gate.txt', 'runs/mb87/evidence/framediff-4250-classic.txt', 'runs/mb87/evidence/framediff-4250.txt', 'runs/mb87/evidence/framediff-main-classic-W0.txt', 'runs/mb87/evidence/mb86-probe-on-main.txt', 'runs/mb87/evidence/mb87-probe-main-after-hygiene.json', 'runs/mb87/evidence/mobile-4250-classic.txt', 'runs/mb87/evidence/mobile-4250.txt', 'runs/mb87/evidence/mobile-main-classic-W0.txt', 'runs/mb87/evidence/online-sha-W0.txt', 'runs/mb87/evidence/probe-after-eye.txt', 'runs/mb87/evidence/probe-main-after-hygiene.txt', 'runs/mb87/evidence/probe-main-after-merge.txt', 'runs/mb87/evidence/probe-main-final.txt', 'runs/mb87/evidence/site-gate-W0.txt', 'runs/mb87/evidence/standin.txt', 'tools/gate/mb81_probe.py', 'tools/gate/mb86_bundle_baseline.json', 'tools/gate/mb86_probe.py', 'tools/gate/mb87_probe.py', 'tools/gate/mb88_probe.py', 'tools/gate/ops_probe.py']
 RESULT passed=22 total=23 mutate=none start=da398ae8
 
-# end rc=1 elapsed_s=131.50
+# end rc=1 elapsed_s=129.62

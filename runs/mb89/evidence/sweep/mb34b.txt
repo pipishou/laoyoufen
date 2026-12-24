@@ -1,441 +1,441 @@
 # MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =# MB89′ sweep · mb34b
-# when=2026-12-24T16:49:29+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:50:46+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy-debt expected=P1394
 # command: python -X utf8 tools/gate/mb34b_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=1 elapsed_s=4.95 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+# timeout_s=420 rc=1 elapsed_s=4.56 key=PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 # attribution=旧债P1394—已入账，不计新红
 =
 [watchdog] mb34b 上表 420s：超时打栈并 exit 97
-本树 HEAD=0809ed6b · 期望 branch=batch/mb34b-buildtree
-FAIL a_dev_reports_branch  · branch='main' sha='682a2a27' dirty=False builtAt='2026-12-24T16:25:58+08:00'
-FAIL b_dev_reports_sha  · dev.sha='682a2a27' · 本树 HEAD='0809ed6b'
-PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 main/682a2a27 · 本树 HEAD 0809ed6b
+本树 HEAD=18f3aa7f · 期望 branch=batch/mb34b-buildtree
+FAIL a_dev_reports_branch  · branch='batch/mb89-closeout' sha='7541e8fb' dirty=False builtAt='2026-12-24T16:53:32+08:00'
+FAIL b_dev_reports_sha  · dev.sha='7541e8fb' · 本树 HEAD='18f3aa7f'
+PASS d_wrong_branch_red  · 故意写错期望 ⇒ ok=False · 期望 batch/not-this-one · 实到 batch/mb89-closeout/7541e8fb · 本树 HEAD 18f3aa7f
 Traceback (most recent call last):
   File "C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250\tools\gate\mb34b_probe.py", line 210, in <module>
     sys.exit(main())
@@ -460,4 +460,4 @@ Call log:
   - navigating to "http://localhost:4246/", waiting until "load"
 
 
-# end rc=1 elapsed_s=4.95
+# end rc=1 elapsed_s=4.56

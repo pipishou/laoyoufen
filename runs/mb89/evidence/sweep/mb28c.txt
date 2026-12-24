@@ -1,434 +1,434 @@
 # MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb28c
-# when=2026-12-24T16:43:45+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:28+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb28c_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=18.39 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+# timeout_s=420 rc=0 elapsed_s=15.47 key=PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 # attribution=绿（现行/卫生口径）
 =
 [watchdog] mb28c 上表 420s：超时打栈并 exit 97
@@ -438,7 +438,7 @@ PASS s_no_regress_rules  · daymore 1 处；底脚 padding 与换行规则原样
 PASS j_econ  · queueMax 12 / patienceScale 1.5 / MARKET_CHANCE 0.34 / MARKET_CAP 0.35 未动
 PASS i_scope  · 代码面改动 0 条（总改动 0 条，无路径）
 SKIP z_tree_assert  · 取不到期望分支（LAOYOU_EXPECT_BRANCH 未设、cwd 非 git 仓库）⇒ 放行但不算判过
-PASS z_tree_assert  · SKIP 无期望分支（env/ git 都没有）· 本树 HEAD 0809ed6b
+PASS z_tree_assert  · SKIP 无期望分支（env/ git 都没有）· 本树 HEAD 18f3aa7f
 PASS a_short_btn_fits  · 568x320 正文高=107 · 按钮高=44 · btnFitsBody=True
 PASS b_first_screen_all  · 四档 btnFitsBody：1280x720=True / 375x667=True / 568x320=True / 320x568=True
 PASS c_no_regress  · 正文高没变矮：1280x720 431≥431 · 375x667 410≥386 · 320x568 324≥300
@@ -446,8 +446,8 @@ PASS d_btn_hit  · 四档按钮可点且在正文里：1280x720=True / 375x667=T
 PASS e_min44  · 四档按钮高：1280x720=44 / 375x667=44 / 568x320=44 / 320x568=44
 PASS f_hint_over  · 四档末条提示没压正文：1280x720=无 / 375x667=无 / 568x320=无 / 320x568=无
 PASS h_discriminative  · 注掉矮屏块 ⇒ 正文高=64（须比还原大 30 以上：矮屏块还在压间距）；还原 ⇒ 正文高=107 / btnFitsBody=True（须 True）
-PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  16:44:02 /    Duration  544ms (transform 42%, import 34%, tests 12%, worker 11%, environment 1%)
+PASS g_tests  · rc=0 ·       Tests  20 passed (20) /    Start at  17:45:43 /    Duration  502ms (import 47%, tests 20%, worker 16%, transform 15%, environment 1%)
 
 14 项 · 14 过 · 0 红
 
-# end rc=0 elapsed_s=18.39
+# end rc=0 elapsed_s=15.47

@@ -1,434 +1,434 @@
 # MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =# MB89′ sweep · mb32
-# when=2026-12-24T16:43:16+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=0809ed6b target=preview4250
+# when=2026-12-24T17:45:00+08:00 probe_root=C:\Users\Mo\AppData\Local\Temp\mb89_clean_4250 head=18f3aa7f target=preview4250
 # URL口径=classic owner=legacy expected=pass
 # command: python -X utf8 tools/gate/mb32_probe.py --url http://localhost:4250/?mode=classic
-# timeout_s=420 rc=0 elapsed_s=14.78 key=PASS p_no_pageerror  · pageerror 0 条
+# timeout_s=420 rc=0 elapsed_s=14.91 key=PASS p_no_pageerror  · pageerror 0 条
 # attribution=绿（现行/卫生口径）
 =
 [watchdog] mb32 上表 420s：超时打栈并 exit 97
@@ -444,14 +444,14 @@ PASS c_ui_uses_return  · C25 让界面自己拼金额（`-(rep.rent)`）⇒ 本
 PASS e_old_save_no_money  · resumeSettle 里「标记 < 0 ⇒ 直接 return null」排在 closeMonth 之前（老档一分钱不动）
 PASS p_boot  · 进店后停在 prep（时钟不动，方便摆日子）
 SKIP z_tree_assert  · 取不到期望分支（LAOYOU_EXPECT_BRANCH 未设、cwd 非 git 仓库）⇒ 放行但不算判过
-PASS z_tree_assert  · SKIP 无期望分支（env/ git 都没有）· 本树 HEAD 0809ed6b
+PASS z_tree_assert  · SKIP 无期望分支（env/ git 都没有）· 本树 HEAD 18f3aa7f
 PASS p_day30_settles  · 第 30 天打烊 → 月 1 / 日 1 / 标记 30 / 月账 1 条
 PASS p_cash_delta_exact  · 净额 -460000 分 · 月报各项和 -460000 分（回礼 0 − 房租 460000 − 分店 0 − 维护 0 + 年奖 0）· 栈归因 0 分（生产包压名失效）· 其余写入 11950 分（上限 20000）· 总差 -448050 分；成就 0→0
 PASS p_dom_same_cash  · 顶栏「¥1,520」/ 打烊单「¥1,520」（B01 同型：读屏的人只该看到一个数）
 PASS p_status_sentence  · 打烊单状态句「本月账已结（−¥4,600）」· data-settle-cents=-460000 / 回报 -460000 分（屏上应念出 −¥4,600）
 PASS p_thrice_once  · 连按三次：现金 151950 → 151950 分、月账 1 条、标记 30（多按不许再结）
 PASS p_day15_no_settle  · 第 14 天打烊 → 第 15 天 / 月 0 / 标记 0 / 月账 0 条 / 日结净额 None
-PASS p_midmonth_no_settle_write  · 月中打烊的现金写入里没有一笔来自 closeMonth（月结 0 分、零售/袋装 11950 分、日结净额 None）
+PASS p_midmonth_no_settle_write  · 月中打烊的现金写入里没有一笔来自 closeMonth（月结 0 分、零售/袋装 0 分、日结净额 None）
 PASS p_status_open_day  · 第 15 天打烊单状态句「还没到结账日」/ state=open
 PASS p_year_boundary  · 第 12 月边界 → 年账 1 条（奖金 0）、月账 1 条（第 11 月）、标记 360
 PASS p_final_month  · 第 36 月边界 → finished=True、标记 1080、月账 1 条
@@ -465,4 +465,4 @@ PASS p_no_pageerror  · pageerror 0 条
 28 项 · 28 过 · 0 红
 mb32_probe 28/28
 
-# end rc=0 elapsed_s=14.78
+# end rc=0 elapsed_s=14.91

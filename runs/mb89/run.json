@@ -4,52 +4,158 @@
   "object": {
     "name": "老友粉店（广西老友粉模拟器）· 日循环 2.0 收口 · MB89′",
     "profile": "P1",
-    "build": null,
-    "scope": "A 段骨架：fork51 batch/mb89-closeout，基线 main@0809ed6b；待 MB88′ 合入 main 后由 W0 确认最终候选重跑并定稿"
+    "build": "22acfe7af9",
+    "scope": "fork51 batch/mb89-closeout；main@18f3aa7f 合入为 7541e8fbb72310b3d6336a9c9ec35b9fcb559b1d；只验候选，不改产品。线上发布、三真人试玩未发生，conditional。"
   },
   "started_at": "2026-12-24T15:02:00+08:00",
   "fact_sources": [
     {"kind": "plan", "ref": "runs/mb89/01-计划.md"},
-    {"kind": "task", "ref": "W0 派活 cs_29t7hTEEvb（2026-12-24 开工与 A 段任务书）"},
+    {"kind": "task", "ref": "W0 cs_29t7hTEEvb 派活与授权记录"},
     {"kind": "sweep", "ref": "runs/mb89/evidence/sweep-summary.tsv"},
     {"kind": "record_template", "ref": "runs/mb89/02-真机试玩记录模板.md"},
-    {"kind": "online_checklist", "ref": "runs/mb89/03-线上核对清单.md"}
+    {"kind": "online_checklist", "ref": "runs/mb89/03-线上核对清单.md"},
+    {"kind": "online_fill", "ref": "runs/mb89/03-线上核对清单填空.md"},
+    {"kind": "doc", "ref": "docs/批MB89-收口-2026-12-24.md"}
   ],
   "schema": 2,
   "exit_conditions": [
-    "A 段仅做扫批、模板、线上核对清单和本骨架；B 段待 W0 通知 MB88′ 已合入 main 后执行，本骨架不得当作收口判定",
-    "最终 main 候选上重跑全量扫批并逐条归属；旧债不是 pass，也不是新红",
-    "最终收口需三绿、帧差、四种子、长跑、线上 site_gate 与 16 文件 SHA、真人三人×两天记录全部可追溯，才允许定稿",
-    "W1 不改 ACCEPTANCE/ledger、不 push、不 deploy"
+    "最终 main 候选上 tsc、全量 vitest、build 同 id、copy/debug/gen、帧差、四种子、daily 长跑与 43 支扫批逐项取真实读数并归属",
+    "未部署线上、未取得三名不同真人各两天原始记录时，IT-14/IT-15 保持 not_run，release 只能 conditional",
+    "旧债不算新红也不算 pass；未完整完成的最终候选消融 IT-19 保持 fail，不拿旧批证据冒充候选通过",
+    "W1 不改 ACCEPTANCE/ledger、不 push、不 deploy；上线与真人补证由 W0 收口"
   ],
   "not_doing": [
-    {"item": "B 段最终判定与收口文档定稿", "reason": "W0 指示先完成 A 段并待命，等 MB88′ 合入 main"},
-    {"item": "代填真人试玩结论", "reason": "三人×两天只能由真人体验，模板保持空白；AI/探针不能冒充"},
-    {"item": "线上部署、改服务器或把本地自比当线上通过", "reason": "发布是 W0 单写口；线上清单待部署后按原文回填"},
-    {"item": "改产品代码、阈值或旧断言来消红", "reason": "MB89 是收口验收；仅 W0 明确授权的 mb82 盒口径探针修正随交付上报"}
+    {"item": "代填真人试玩结论", "reason": "H-01/H-02/H-03 只能由三名不同真人各试两天并留原始记录；模板保持空白"},
+    {"item": "部署线上或把本地自比当线上通过", "reason": "发布是 W0 单写口；site_gate 与线上 16 文件 SHA 待 W0 部署后回填"},
+    {"item": "改产品、sim、阈值或旧断言消红", "reason": "本批只做收口；唯一 tracked 代码差异是 W0 授权的 mb82 旧探针盒 URL 口径一行"},
+    {"item": "给旧债洗白或宣称新玩法", "reason": "旧白名单/旧布局债单列；MB86–88 的产品与缺口由原批文档负责"}
   ],
-  "gates": {"G-T0": "not_run", "G-T1": "not_run", "G-T2": "not_run", "G-T3": "not_run"},
-  "numbers": {"items_total": 19, "pass": 0, "fail": 0, "blocked": 0, "not_run": 19, "flaky": 0, "S0": 0, "S1": 0, "S2": 0, "S3": 0},
-  "release": {"verdict": "pending", "reason": "A 段骨架未定稿；B 段最终候选未到", "owner": "lead"},
+  "gates": {"G-T0": "pass", "G-T1": "pass", "G-T2": "pass", "G-T3": "pass"},
+  "numbers": {"items_total": 19, "pass": 16, "fail": 1, "blocked": 0, "not_run": 2, "flaky": 0, "S0": 12, "S1": 7, "S2": 0, "S3": 0},
+  "release": {
+    "verdict": "conditional",
+    "reason": "候选机器面 16/19 pass：三绿与生产构建 22acfe7af9 ×2、vitest 255 文件 2596 例全过、帧差30/30零像素、四种子逐位 69889/81324/85613/83044、daily 真跑213.55s五天一局60fps、43支扫批36绿/7条均归已入账旧债；未通过项是 IT-14 未部署、IT-15 无三真人记录、IT-19 最终候选消融未完（MB87 no-arm 仅超时假红、MB86/MB84 仅保留旧批证据）。机器验证可作为候选交接，不等于已上线或真人验收。",
+    "owner": "W0 cs_29t7hTEEvb"
+  },
   "items": [
-    {"id": "IT-01", "title": "最终 main 无参默认 daily：live 店景可见、纸盒退场、classic 保留", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-02", "title": "标准档点牌到晚报时长与营业中实见累计", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
-    {"id": "IT-03", "title": "live 营业逐分钟与 runDay 最终账逐字段对拍", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-04", "title": "三种手边动作只在真实可用分钟出现并走既有 sim", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-05", "title": "手边点击生效、每日上限及与 sim 导出逐字段一致", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-06", "title": "气泡约八秒收为手边、零点击同账、不重叠", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-07", "title": "事件纸条暂停与自动选择、提前收市同账、刷新续走", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-08", "title": "ops：必做流、总可点上限、skip 全程零手动作", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
-    {"id": "IT-09", "title": "五视口四幕与营业中共存布局、字号和触达", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
-    {"id": "IT-10", "title": "延迟 world 分包时晨报先可读、主 CTA 可点", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
-    {"id": "IT-11", "title": "playthrough 长跑帧率与错误门槛", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
-    {"id": "IT-12", "title": "阻断 AI 接口时全流程离线回退且无未捕获异常", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-13", "title": "最终 main 门：tsc、全量 vitest、build×2、framediff、四种子、sim 零 diff", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-14", "title": "机器发布：deploy、site_gate29/29、线上 16 文件 SHA 全 SAME", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-15", "title": "真人真机：三名不同真人各两天并归档原始记录", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-16", "title": "MB87′/MB88′ 共存时各层互拆、不遮关键控件", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-17", "title": "MB88′ 机器事实：本地语气、触发、真收入飘字、峰值、分层", "status": "not_run", "severity": "S0", "actual": null, "evidence": []},
-    {"id": "IT-18", "title": "MB88′ 晚报真值、方言切换与刷新保持、两版护栏", "status": "not_run", "severity": "S1", "actual": null, "evidence": []},
-    {"id": "IT-19", "title": "最终候选消融仍能红、正常证据分区、源码恢复", "status": "not_run", "severity": "S1", "actual": null, "evidence": []}
-  ]
+    {
+      "id": "IT-01", "title": "无参默认 daily：live 店景可见、纸盒退场、classic 保留", "method": "最终 main 上 mb86_probe 与 mb82/mb84/mb85 回归", "channels": ["C2", "C4"], "expected": "默认 daily 的 running 内 canvas 真实可见；旧纸盒退场；classic HUD 与旧路径保留", "actual": "MB86 75/76 行为全过：running canvas 656px 可见、92/116 等非纸底色，std elapsed 40.16s；box 9.14s、classic HUD=True、flows=0；唯一红是旧 z_tree_assert P1412 类。MB84 10/10、MB81 13/13、MB88 classic/box 行为通过", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "MB86 行为组与 MB81/MB84 回归日志在同一最终候选上复现", "evidence": [
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb86.txt", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb84.txt", "replay": "python -X utf8 tools/gate/mb84_probe.py --url 'http://localhost:4250/?daily=box&z=/&runspeed=900'"}
+      ]
+    },
+    {
+      "id": "IT-02", "title": "标准档点牌到晚报时长与营业中营业累计", "method": "最终 main 的 mb86 b_shop_seconds、a_world_visible", "channels": ["C2", "C6"], "expected": "标准档约40秒，快档约25秒，营业中真采样，四格落晚报", "actual": "std elapsed=40.16s、快档=25.03s；424个采样覆盖06:01..07:59；最终四格717/55/15584/68", "status": "pass", "severity": "S1", "attribution": "impl", "attribution_evidence": "最终候选生产构建 mb86_probe 的计时与采样读数", "evidence": [
+        {"level": "E2", "kind": "timing_log", "ref": "runs/mb89/evidence/sweep/mb86.txt", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E1", "kind": "screenshot", "ref": "runs/mb89/evidence/daily-soak-running-day1.png"}
+      ]
+    },
+    {
+      "id": "IT-03", "title": "live 逐分钟与 runDay 终态和报告逐字段一致", "method": "mb86.test.ts + 最终 main 全量 vitest", "channels": ["C0", "C3"], "expected": "同初态同牌 fireUsed:0 的 report/state 逐字段相等，不改入参", "actual": "最终候选 vitest 255 文件/2596 例全过；mb86.test.ts 的 live_equals_runday 三天及加牌对拍通过；daily soak 五天全程可走，与独立确定性口径的最终构建不变", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "mb86.test.ts 与最终全量测试日志", "evidence": [
+        {"level": "E2", "kind": "test_log", "ref": "runs/mb89/evidence/vitest-merged.log", "replay": "npx vitest run --no-file-parallelism"},
+        {"level": "E2", "kind": "source_test", "ref": "game/tools/mb86.test.ts", "replay": "npx vitest run tools/mb86.test.ts --no-file-parallelism"}
+      ]
+    },
+    {
+      "id": "IT-04", "title": "三种手边动作只在真实可用分钟出现并走既有 sim", "method": "mb87.test.ts 与最终 main 的 mb87_probe 行为组", "channels": ["C2", "C3", "C4"], "expected": "热卖按 gauge/check 真实分钟，端碗只在有可卖碗且有事件，招呼受现金限制；不造效果", "actual": "MB87 最终候选 22/23 行为全过；唯一红 z_tree_assert 是旧白名单列合法 MB88/设施文件，simDiffEmpty=True", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "最终候选 MB87 行为组与全量单测、sim diff 空", "evidence": [
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb87.txt", "replay": "python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "test_log", "ref": "runs/mb89/evidence/vitest-merged.log", "replay": "npx vitest run tools/mb87.test.ts --no-file-parallelism"}
+      ]
+    },
+    {
+      "id": "IT-05", "title": "手边点击生效、每日上限与同分钟 sim 导出逐字段一致", "method": "mb87.test.ts useHand/daily-once/arm 与最终候选探针", "channels": ["C2", "C3"], "expected": "热卖、端碗、招呼点后立即生效；拒点不耗次数；fireUsed 只随成功点击增加", "actual": "MB87 行为 22/23 全部 pass；vitest 全量包含 mb87.test.ts；此条不是 z_tree 白名单失败项", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "MB87 行为组与 mb87.test.ts", "evidence": [
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb87.txt", "replay": "python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "test_log", "ref": "runs/mb89/evidence/vitest-merged.log", "replay": "npx vitest run tools/mb87.test.ts --no-file-parallelism"}
+      ]
+    },
+    {
+      "id": "IT-06", "title": "气泡约八秒收为手边、零点击同账、不重叠", "method": "最终候选 MB87 探针与至少一轮零干预验证", "channels": ["C2", "C6"], "expected": "气泡收为至多一枚手边，点击生效；不点无罚且终账同 runDay", "actual": "MB87 最终候选 22/23 行为全过；唯一红是 z_tree_assert。MB86 d_zero_intervention 在最终候选上 std/fast/box 四格同为717/55/15584/68；MB87 行为组检查手边、过期和零点击", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "最终候选 MB87 行为全过与 MB86 零干预同账", "evidence": [
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb87.txt", "replay": "python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb86.txt", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"}
+      ]
+    },
+    {
+      "id": "IT-07", "title": "事件纸条暂停/自动选择、提前收市同账、刷新续走", "method": "最终 main MB87 行为组、MB86 提前收市、mb87.test.ts", "channels": ["C2", "C3"], "expected": "事件暂停不丢分钟，自动选恢复；提前收市同账；刷新保持同局并按真值完成", "actual": "MB87 最终候选行为 22/23 全过；MB86 e_close_early 在0.156s落晚报，fast/early 四格同为717/55/15584/68；全量 vitest 过", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "最终候选 MB87/MB86 行为组与 vitest", "evidence": [
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb87.txt", "replay": "python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb86.txt", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"}
+      ]
+    },
+    {
+      "id": "IT-08", "title": "ops：必做流、总可点上限、skip 全程零手动作", "method": "最终 main ops_probe default 与 skip 两支", "channels": ["C2", "C3"], "expected": "默认三天必做 CTA 与总上限合格；skip 零手动作仍可走完", "actual": "ops rc0：default 三天必做3、总5、火2；skip 三天必做3、总3、火0，日志含 flow-to-cards/pick/next-day", "status": "pass", "severity": "S1", "attribution": "impl", "attribution_evidence": "最终候选隔离树 ops 双策略 rc0", "evidence": [
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/ops.txt", "replay": "python -X utf8 tools/gate/ops_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep-summary.tsv", "replay": "python -X utf8 runs/mb89/sweep.py --probe-root <clean-tree> --expected-head 18f3aa7f"}
+      ]
+    },
+    {
+      "id": "IT-09", "title": "五视口四幕与营业中共存布局、字号、触达", "method": "最终 main MB86 g_viewports/f_controls 与 MB88 h_layouts", "channels": ["C2", "C6"], "expected": "五视口无横向溢出、无裁字，营业控件≥44且命中自身，文字/可点数克制", "actual": "MB86 各视口晨/牌/营业/晚报 overflow=False、clipped=[]、tiny=[]、textClipped=[]；running 世界高 520/696/784/656/760px，13文字/3可点；MB88 h_layouts=True；最终 eye_gate 五图全 ok", "status": "pass", "severity": "S1", "attribution": "impl", "attribution_evidence": "最终候选 MB86 五视口读数、MB88 行为组与眼门", "evidence": [
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb86.txt", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "probe_json", "ref": "runs/mb89/evidence/mb88-probe-final.json", "replay": "python -X utf8 runs/mb89/daily_soak.py --url 'http://localhost:4250/?mode=daily' --target 185"}
+      ]
+    },
+    {
+      "id": "IT-10", "title": "延迟 world 分包时晨报先可读、主 CTA 可点", "method": "最终 main MB86 j_first_paint 与 MB86b 包体比较", "channels": ["C2", "C6"], "expected": "重分包被扣时晨报文字/CTA先可用，放行后店景可见；初始JS gzip 增量≤15KB", "actual": "first text=125.0ms，held=1562ms，cardsWhileBlocked=True，放行后 canvas 656px/3634 hits；固定基线 244107→251562，增量7455B在 -1024..15360B", "status": "pass", "severity": "S1", "attribution": "impl", "attribution_evidence": "最终候选 MB86 首画与 gzip 对账输出", "evidence": [
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb86.txt", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "bundle_record", "ref": "game/.tmp_mb86b_result.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://localhost:4250/"}
+      ]
+    },
+    {
+      "id": "IT-11", "title": "playthrough 长跑帧率、天数与错误门槛", "method": "standin 全停后的 classic playthrough 5min + daily_soak 真跑3min以上", "channels": ["C2", "C6"], "expected": "classic ≥5min过既有门；daily ≥3min真跑帧率稳定、无pageerror/真console红", "actual": "classic 跑300s到第40天，fps min52.0/avg59.9、堆增长0、越界0，9项全绿；daily soak 213.55s、五天一局、12813帧、fps min60/avg60.0047、heap恒定18.2MB、page_errors=[]、允许同源daily404噪声；通用playthrough以classic HUD选择器判daily失败(hud_alive/days_reached)保留原日志，不冒充门过", "status": "pass", "severity": "S1", "attribution": "impl", "attribution_evidence": "独立daily soak与classic标准门都实际在该候选运行", "evidence": [
+        {"level": "E2", "kind": "soak_json", "ref": "runs/mb89/evidence/daily-soak-final.json", "replay": "python -X utf8 runs/mb89/daily_soak.py --url 'http://localhost:4250/?mode=daily' --target 185"},
+        {"level": "E2", "kind": "playthrough_log", "ref": "runs/mb89/evidence/playthrough-classic-final.log", "replay": "python -X utf8 tools/gate/playthrough_gate.py --url 'http://localhost:4250/?mode=classic' --minutes 5"}
+      ]
+    },
+    {
+      "id": "IT-12", "title": "阻断 AI 接口时全流程离线回退且无未捕获异常", "method": "最终 main MB88 g_offline 与 ai_text 远程兜底/守卫测试", "channels": ["C2", "C3", "C4"], "expected": "云端失败仍本地语气/晚报完成，不卡等；强恶意/超长/emoji不泄漏，无pageerror", "actual": "MB88 行为11/12通过(g_offline/相关行为均True；唯一红旧z_tree)；ai_text 12/12绿，覆盖远程失败回本地、位置、数字/emoji/超长守卫；全量测试过", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "最终候选 MB88 JSON、ai_text 日志、全量vitest", "evidence": [
+        {"level": "E2", "kind": "probe_json", "ref": "runs/mb89/evidence/mb88-probe-final.json", "replay": "python -X utf8 tools/gate/mb88_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/ai_text.txt", "replay": "python -X utf8 tools/gate/ai_text_probe.py --url http://localhost:4266/"}
+      ]
+    },
+    {
+      "id": "IT-13", "title": "最终 main 硬门：类型、全量测试、build、帧差、四种子、sim零diff", "method": "最终合并树及隔离树逐门实跑", "channels": ["C0", "C2", "C3", "C4"], "expected": "tsc=0；vitest全绿且不降；build×2同id；帧差30/30零像素；四种子逐位不变；sim零diff", "actual": "tsc exit0；vitest 255文件2596例全过(198.80s)；最终构建22acfe7af9×2及AI还原后重建同id；framediff classic30/30全0px不重存；四种子营收69889/81324/85613/83044、现金128937/119205/161907/110839、三档均变动0；simDiffEmpty=True；copy_gate 0竞品；debug_exit与gen:server rc0", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "最终合并候选实跑日志与构建输出", "evidence": [
+        {"level": "E2", "kind": "test_log", "ref": "runs/mb89/evidence/vitest-merged.log", "replay": "npx vitest run --no-file-parallelism"},
+        {"level": "E2", "kind": "gate_log", "ref": "runs/mb89/evidence/standin-final.log", "replay": "npm run -s probe:standin"},
+        {"level": "E2", "kind": "gate_log", "ref": "runs/mb89/evidence/framediff-classic-final.log", "replay": "python -X utf8 tools/gate/framediff_probe.py --url 'http://localhost:4250/?mode=classic'"}
+      ]
+    },
+    {
+      "id": "IT-14", "title": "机器发布：deploy、site_gate29/29、线上16文件SHA全SAME", "method": "部署后由W0或本窗按核对清单执行；本地哈希清单供复算", "channels": ["C5", "C1"], "expected": "发布成功、health200、site_gate29/29、16文件SHA全SAME", "actual": "未部署。仅生成本地16文件哈希清单，供 W0 发布后对照；未把本地hash冒充线上SAME", "status": "not_run", "severity": "S0", "attribution": "unknown", "block_reason": "W0单独执行部署；候选分支未合入/上线，禁止W1 deploy/push", "evidence": [
+        {"level": "E2", "kind": "local_hash_list", "ref": "runs/mb89/evidence/online-sha256-local.txt", "replay": "Get-Content runs/mb89/evidence/online-sha256-local.txt"},
+        {"level": "E2", "kind": "checklist", "ref": "runs/mb89/03-线上核对清单填空.md", "replay": "Get-Content runs/mb89/03-线上核对清单填空.md"}
+      ]
+    },
+    {
+      "id": "IT-15", "title": "真人真机：三名不同真人各两天并归档原始记录", "method": "H-01/H-02/H-03真实玩家试玩与原始记录；模板与缺失状态可复核", "channels": ["C7", "C1"], "expected": "三名不同真人各完整两天，记录设备/系统/浏览器/网络/时间与可读性、可发现性反馈", "actual": "未开始。模板保持空白，未以AI或探针代填任何真人条目", "status": "not_run", "severity": "S0", "attribution": "unknown", "block_reason": "真人测试未执行，无三份设备与原始反馈记录", "evidence": [
+        {"level": "E2", "kind": "blank_template", "ref": "runs/mb89/02-真机试玩记录模板.md", "replay": "Get-ChildItem runs/mb89 -Filter '02-*'; Get-Content runs/mb89/02-真机试玩记录模板.md"}
+      ]
+    },
+    {
+      "id": "IT-16", "title": "MB87′/MB88′ 营业层共存互拆、不遮关键控件", "method": "同一最终 main 候选上 MB87 与 MB88 探针行为、MT0838布局共检", "channels": ["C2", "C4"], "expected": "客人气泡、飘钱、阿莫、爽点、手边、纸条共存时分层且不遮关键点击", "actual": "最终候选 MB87 行为22/23全过；MB88行为11/12全过(h_layouts/相关守卫True)；MB84三连/夸赞真拍仍10/10；两红均仅各自z_tree白名单旧债", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "最终候选三探针行为结果与残留红独特归属", "evidence": [
+        {"level": "E2", "kind": "probe_log", "ref": "runs/mb89/evidence/sweep/mb87.txt", "replay": "python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "probe_json", "ref": "runs/mb89/evidence/mb88-probe-final.json", "replay": "python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/"}
+      ]
+    },
+    {
+      "id": "IT-17", "title": "MB88′ 给话机器事实：本地语气、真收入飘字、峰值、分层", "method": "最终 main MB88 行为组及 vitest", "channels": ["C2", "C3"], "expected": "本地池稳定、阿莫≥2句、客人触发真实；飘钱为 revenueToday分钟差分且总合相等；不挤占爽点层", "actual": "最终 mb88_probe 11/12，除 z_tree 白名单外行为全过；真收入飘字差分检查、气泡上限、分层、本地输出和全量测试均绿；没有把 z_tree 旧债当行为失败或当绿", "status": "pass", "severity": "S0", "attribution": "impl", "attribution_evidence": "MB88 最终 JSON 行为项与最终全量测试", "evidence": [
+        {"level": "E2", "kind": "probe_json", "ref": "runs/mb89/evidence/mb88-probe-final.json", "replay": "python -X utf8 tools/gate/mb88_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "test_log", "ref": "runs/mb89/evidence/vitest-merged.log", "replay": "npx vitest run tools/mb88.test.ts --no-file-parallelism"}
+      ]
+    },
+    {
+      "id": "IT-18", "title": "MB88′ 晚报真值、方言切换与刷新保持、两版护栏", "method": "最终 main MB88 e_evening_best/f_dialect 等行为与单测", "channels": ["C2", "C3"], "expected": "今日之最/明日预告来自当次真值、非空且带AI槽；方言可切、刷新保持并恢复；输出护栏通过", "actual": "MB88 最终行为组11/12过，晚报/方言/box classic/console均True；最终全量 vitest过；M86 h_acts_hooks also verifies AI slots and labels", "status": "pass", "severity": "S1", "attribution": "impl", "attribution_evidence": "最终候选 MB88 JSON 与全量单测", "evidence": [
+        {"level": "E2", "kind": "probe_json", "ref": "runs/mb89/evidence/mb88-probe-final.json", "replay": "python -X utf8 tools/gate/mb88_probe.py --url http://localhost:4250/"},
+        {"level": "E2", "kind": "test_log", "ref": "runs/mb89/evidence/vitest-merged.log", "replay": "npx vitest run tools/mb88.test.ts --no-file-parallelism"}
+      ]
+    },
+    {
+      "id": "IT-19", "title": "最终候选消融仍能红、正常证据分区、源码恢复", "method": "最终候选重跑 MB87 all-ok/no-arm、MB88 offline/truth、保留 MB86/MB84 消融", "channels": ["C2", "C4"], "expected": "每类消融在最终候选正常绿基线上注入，目标断言真红且非零退出；原字节还原；旧批证据不冒充候选已跑", "actual": "未全过：MB87 all-ok 正常红样有效；MB87 no-arm 多次只得到 enter_daily 冷启动超时invalid，非断言红；MB88 truth 有效红，offline 由 patient等待包装取得有效红但非完全原脚本；MB86/MB84只有旧批证据，未在最终候选重验。标 S1 工具/证据缺口，不宣称全消融通过", "status": "fail", "severity": "S1", "attribution": "test", "attribution_evidence": "最后有效读数为 MB87 no-arm 的 Page.wait_for_function: Timeout 15000ms exceeded，multiple attempts与诊断日志均保留；其余有效红/旧批保留边界见 docs/批MB89-收口-2026-12-24.md", "evidence": [
+        {"level": "E2", "kind": "ablation_log", "ref": "runs/mb89/evidence/mb87-mutate-all-ok.log", "replay": "python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/ --mutate all-ok"},
+        {"level": "E2", "kind": "ablation_log", "ref": "runs/mb89/evidence/mb87-mutate-no-arm-attempt3-hmr.log", "replay": "python -X utf8 tools/gate/mb87_probe.py --url http://localhost:4250/ --mutate no-arm"},
+        {"level": "E2", "kind": "ablation_log", "ref": "runs/mb89/evidence/mb88-mutate-truth.log", "replay": "python -X utf8 tools/gate/mb88_probe.py --url http://localhost:4250/ --mutate truth"}
+      ]
+    }
+  ],
+  "assessment": {
+    "conclusion": "候选机器面可交 W0，conditional 而非全面收口；IT14上线、IT15真人未测，IT19最终候选消融工具缺口未收敛。",
+    "not_accepted_as_pass": ["线上与真人未发生", "旧债/白名单红不等于行为失败", "最终候选消融未全跑不等于旧批没有判别力"]
+  }
 }
