@@ -5,7 +5,9 @@
 > **这一份是唯一的「现在算什么算过关」入口。** 以后每跑一次整体验收，只改这一份里的日期、数字与文档链接，不再新开一份 `三维度整体验收-*.md`（解 P415：验收文档越攒越多，谁也说不清哪份是当期）。
 
 ## 一、当期是哪一份
-- **当期最后一批（2026-12-24 15:15）**：[批MB87-给手-2026-12-23.md](批MB87-给手-2026-12-23.md)（**日循环 2.0 四批第二刀 MB87′ 给手**：营业幕里真能搭把手——①`game/src/flow/hand.ts` 从 sim 只读状态推出三气泡（热卖 frenzy > 上菜 serve > 端粉 pull，`handChecks(state)`）、手边 8s 计时条先到先得、点手即执行对应动作并计入当日 `fastUsed`；②`flow/shell.ts` live 叠层：气泡 `[data-live-bubble]`、手边 `[data-live-hand]`（min-height max(44px, 44px×stage-inv)，五视口气泡 44 高）、事件纸条 `[data-live-event]` 6.03s 自动收 / 可「收下」、`handHeartbeat` 120ms 步进、快照 `laoyou.daily.live.v1` 坏档回退晚报不 pageerror；③`main.ts` 仅 `?seed=N` 新档钉 `playerId=mb87-seed-<N>`（行情天气随 playerId 哈希）。**23 项探针全过 · 两档消融全红**（W3 分支 f9066435；main 合并 1912d0eb）；门：tsc 0 · vitest **254 文件 / 2581 例全过** · build×2 main `38eb8f795d`（主包 `index-B2BIiNxM.js` 676,241 B）· mb87 23/23 · mb86 76/76 · framediff classic 30/30 0px · mobile classic 115/117（两红 = 旧债 P1365）· 眼门 5 视口真红 0 · ai_gate 4 ok · 四种子 **69889/81324/85613/83044** 逐位不变（期末现金 128937/119205/161907/110839）· 部署 md5 `0466af8f00359ac52e056d073c55fd97` · 256 块 · site_gate 29/29 · 线上 16/16 SAME。新缺口 P1403–P1413）。
+- **当期最后一批（2026-12-24 19:05）**：[批MB89-收口-2026-12-24.md](批MB89-收口-2026-12-24.md)（**日循环 2.0 收口 MB89′**：fork51 合并候选 `7541e8fb` → W0 收口 `ef7deb1a` 入 main；聚鲸测试 T2 `runs/mb89/run.json` **17 pass / 1 fail / 1 not_run（conditional）**，S0 12 · S1 7。机器面：tsc 0 · vitest **255 文件 / 2596 例全过** · build **`22acfe7af9` ×2**（主包 `index-CodxmwzC.js` 686,744 B）· framediff classic 30/30 零像素 · 四种子逐位不变（营收 69889/81324/85613/83044，期末现金 128937/119205/161907/110839）· daily 213.55s 五天一局 60fps · 43 支扫批 36 rc0 + 7 rc1 全归旧债（P1412 类 z_tree、P1393、P1343、P1394、P1365）· 消融有效红 MB87 all-ok / MB88 truth / MB88 offline，IT-19 最终候选全量消融工具稳健性仍 fail。线上：deploy rc0（tar md5 `da9516bac87f7cc55243688c6d28dd47` 0.74MB 258 块）· site_gate **29/29 rc0**（服务器只读复跑同 sha256）· 线上 16 文件 SHA **16/16 SAME** · 真实 Chromium 148 干净档案线上选铺→命名→开张→看牌→照常开门→**running 已卖 2 碗 今日营收 ¥20**、页面/控制台/响应无红（IT-14 pass）。**仍未收**：IT-15 三名不同真人各两天原始记录（not_run，S0）；IT-19 工具债（fail，S1）。新缺口 **P1420** 消融工具稳健性、**P1421** 通用 playthrough 对 daily 新壳；P1413 由 MB89 run.json 覆盖收敛。真人齐前不称全面验收。详见 §五·一百零九）
+- **上一批（2026-12-24 17:20）**：[批MB88-给话-2026-12-23.md](批MB88-给话-2026-12-23.md)（**日循环 2.0 第三刀 MB88′ 给话**：营业幕本地客人气泡（吃/夸/等，24 枚池 120 句）、+¥N 真值飘字、阿莫一句（早/中/晚共 33 句）、晚报「今日之最」、方言普/南切换、离线 `data-ai-offline=1` 护栏；不改 sim/远程 AI。W2/fork52 `batch/mb88-voice` `bd33df08`→`03206af8`→`682a2a27` 入 main；W1 补证 `46ba8747` → main `18f3aa7f`。mb88 探针 **12/12**（首话 123.1ms、钱 41 枚 sum 554=lastSnap、晚报 689=554+135、五视口无溢出、离线 0 新请求；classic/box 无 live 节点）；消融 offline→g_offline 红、truth→c_money_truth 红；vitest 255 文件 2596 例全过 · build `616c48767e` ×2；新缺口 **P1414–P1419**（营业中不可切方言 / 夸为 flow 级 / 催 fast+slow 整局 0 仅构造态红 / 气泡非逐客头顶 / 连击语流未做 / 远程话术未接）。详见 §五·一百零八）
+- **上一批（2026-12-24 15:15）**：[批MB87-给手-2026-12-23.md](批MB87-给手-2026-12-23.md)（**日循环 2.0 四批第二刀 MB87′ 给手**：营业幕里真能搭把手——①`game/src/flow/hand.ts` 从 sim 只读状态推出三气泡（热卖 frenzy > 上菜 serve > 端粉 pull，`handChecks(state)`）、手边 8s 计时条先到先得、点手即执行对应动作并计入当日 `fastUsed`；②`flow/shell.ts` live 叠层：气泡 `[data-live-bubble]`、手边 `[data-live-hand]`（min-height max(44px, 44px×stage-inv)，五视口气泡 44 高）、事件纸条 `[data-live-event]` 6.03s 自动收 / 可「收下」、`handHeartbeat` 120ms 步进、快照 `laoyou.daily.live.v1` 坏档回退晚报不 pageerror；③`main.ts` 仅 `?seed=N` 新档钉 `playerId=mb87-seed-<N>`（行情天气随 playerId 哈希）。**23 项探针全过 · 两档消融全红**（W3 分支 f9066435；main 合并 1912d0eb）；门：tsc 0 · vitest **254 文件 / 2581 例全过** · build×2 main `38eb8f795d`（主包 `index-B2BIiNxM.js` 676,241 B）· mb87 23/23 · mb86 76/76 · framediff classic 30/30 0px · mobile classic 115/117（两红 = 旧债 P1365）· 眼门 5 视口真红 0 · ai_gate 4 ok · 四种子 **69889/81324/85613/83044** 逐位不变（期末现金 128937/119205/161907/110839）· 部署 md5 `0466af8f00359ac52e056d073c55fd97` · 256 块 · site_gate 29/29 · 线上 16/16 SAME。新缺口 P1403–P1413）。
 - **上一批（2026-12-23 22:15）**：[批MB86-开灯-2026-12-23.md](批MB86-开灯-2026-12-23.md)（**日循环 2.0 四批第一刀 MB86′ 开灯**（设计 `docs/设计/日循环2-2026-12-23/03-交付.md` §六）：①点牌即开档，`?pause`/`?pace=slow|std|fast` 三档 60/40/25 秒走完 120 模拟分钟；②营业中纸面板让位，世界按模拟分钟步进、顶条读数实时在变、阿莫不再整张盖住；③早收市补算同账、腊月三十自动打烊兜底、刷新续走快照。**15 IT 全 pass**（S0 8 · S1 6 · S2 1）；门：tsc 0 · vitest **253 文件 / 2571 例全过** · framediff 30/30 · mb86 探针分支 76/76（main 74/76 两条环境性红）· mobile 115/117（旧债 P1365）· 四种子 **69,889 / 81,324 / 85,613 / 83,044** 逐位不变 · sim 零 diff · build `1ade9190dd` · 部署 md5 `e80e47c82dc6bf457db8afc6fc3ba874`（0.73 MB · 256 块 · service active · site_gate 29/29 true · 线上 16 文件全 SAME）。新缺口 P1396–P1402。**）
 - **上一批（2026-12-22 03:00）**：[批MB81-日循环壳-2026-12-21.md](批MB81-日循环壳-2026-12-21.md) + [批MB82-阿莫上线-2026-12-21.md](批MB82-阿莫上线-2026-12-21.md) + [批MB83-决策牌库12张-2026-12-21.md](批MB83-决策牌库12张-2026-12-21.md) + [批MB84-爽点节拍与本土化-2026-12-21.md](批MB84-爽点节拍与本土化-2026-12-21.md) + [批MB85-制作简化与收口-2026-12-21.md](批MB85-制作简化与收口-2026-12-21.md)（**老板 m20885 拍板「AI 轻量化」五批 MB81′–MB85′ 全做**：①MB81′ 日循环壳（晨报→三选一→营业→晚报）；②MB82′ 阿莫上线（晨报/牌面/晚报三处开口，数字/emoji/长度护栏 + 离线回落本地模板，每天 2 次）；③MB83′ 决策牌库 12 张（1 稳 + 2 赌出三选，只调 sim 既有导出）；④MB84′ 爽点节拍与本土化（出餐/收入/夸赞/连击/里程碑飘字、今日之最、五类时令行情、南宁话开关）；⑤MB85′ 制作简化与收口（默认翻到 daily 三件必做，classic 留 `?mode=classic`；矮屏长文案晨报正文卡可滚、页脚与主 CTA 固定）。**68 IT 全 pass**；门：vitest **252 文件 / 2561 例全过（155.98s）** · framediff 30/30 · 眼门 5 视口真红 0 · 长跑 9/9 · build `686c08e118` · 部署 md5 `a71f438fc6063493f9267a4bfbd2b342`（0.73 MB · 255 块）· site_gate 29/29 true。设计 `docs/设计/AI轻量化-2026-12-21/02-成稿.html` · 产品 `docs/产品/AI轻量化-2026-12-21/product.json` 两门 PASS。**）
 - **上一批（2026-12-21 02:40）**：[批MB77-HUD瘦身-2026-12-20.md](批MB77-HUD瘦身-2026-12-20.md) + [批MB78-单操作卡-2026-12-20.md](批MB78-单操作卡-2026-12-20.md) + [批MB79-配方四子页-2026-12-20.md](批MB79-配方四子页-2026-12-20.md) + [批MB80-引导3-2026-12-20.md](批MB80-引导3-2026-12-20.md)（**老板 m19601 拍板方案 A 两步走实施「视角设计优化」→ 手机端视角重做第二轮四批**：①MB77′ HUD 瘦身：顶栏 145.7→56、未开门整行开门主按钮 / 营业中收顶栏绿胶囊、数据面板收 今日客流/常客/喜好/员工/热卖槽（含设置/音乐/热潮）、toast 同时 ≤1、可见文字 63→48、可点 20→18；mb77_probe 13/13；②MB78′ 单操作卡：#cook+#float 合成一张 96px 卡（4 步 44×44 + 菜名/味道/短读/44 详情）、#right 48px 摘要行（点开叠层）、#tray 48px 一行，360×800 场景 270→prep 444.0（55.5%）/open 496.0（62.0%），文字 33、核心可点 9，桌面四卡 0.00px；mb78_probe 16/16；③MB79′ 配方四子页（调味/火候/粉型/售价）：默认调味 1226/1094=1.12 屏、3 条关键滑杆 + 其余折叠、火候三拍 44 地板、粉型 6 张选项卡、售价拖 9→15；桌面 recipeDesktopHtml 逐字未动；mb79_probe 48/48；④MB80′ 引导 3.0：目标条按真实显示分「还差 N 分」、达标变绿指回开门、全屏唯一透明高亮圈（配方入口 → 酸笋发酵 → 开门 → 卖够 20 碗）、可隐藏留 restore / 跳过 / 刷新记忆；mb80_probe 16/16。设计 `docs/设计/视角设计优化-2026-12-20/design.json`（design_gate PASS）。四支共 **50 IT 全 pass**；门：vitest **246 文件 / 2451 例全过** · framediff 30/30 · 眼门 5 视口真红 0 · 长跑 9/9 · build `b9caec7aac` · 部署 md5 `0491b6d4036780503983b20dae803155`。**）
@@ -3136,3 +3138,76 @@ fork51 `batch/mb45-offbook-sim` 的 `b68c265d` 被我 `git merge --no-ff` 成 **
 - `tools/gate/site_gate.py` **29/29 true rc=0**；线上 16 文件 SHA256 与 `game/dist` **全 SAME（ALL_SAME=True）**；线上主包 **`assets/index-B2BIiNxM.js`** 676,241 B；外网 `/laoyou-api/health` 200（`ok:true` · events 93 · playtests 97 · ai true）。
 - 日志：`runs/mb87/evidence/deploy-W0.txt` · `site-gate-W0.txt` · `online-sha-W0.txt`。
 - 下一批：MB88′ 给话（W2/fork52 阶段 2 进行中，新缺口 P1414 起）→ MB89′ 收口。
+
+## 五·一百零八、MB88′ 收口：给话（日循环 2.0 第三刀，2026-12-24）
+
+### 一百零八·一 合并在哪
+
+- W2/fork52 `batch/mb88-voice`：`bd33df08`（阶段 1 本地话池 120 句 + `run-talk.ts`/`runTalk.ts` + `mb88.test.ts`）→ `03206af8`（阶段 2 相对前点 6 files +411/−14）→ `682a2a27`（合入 main，main@`682a2a27`）。
+- W1/fork51 `batch/mb88b-closeout` 补证 `46ba8747`（MB88 probe 证据/文档/P1416 补证/run.json 建议），W0 合入 main → `18f3aa7f`。MB89′ 分支由 `18f3aa7f` 合并测试口径。
+
+### 一百零八·二 做了什么
+
+- 营业中本地客人气泡：吃/夸/等/催四类，24 枚池 120 句（`game/src/data/run-talk.ts`、`game/src/flow/runTalk.ts`）；`flow/shell.ts` 加 `paintTalk`/`speakAtMinute`/`resumeTalk`/`resetTalk`/`eveningBestLine`；`shell.css` +120 行气泡槽位；`template.ts` +23 行晚报「今日之最」；字体子集重建。
+- +¥N 真值飘字：只读 sim 成交增量；阿莫一句 33 句（早/中/晚）；方言普/南切换（晨报可点，live 读取）；离线护栏 `data-ai-offline=1` 不产生新远程请求。未动 sim/talk.ts、远程 AI、server、liveDay/runDay/main.ts 与旧 HUD。
+
+### 一百零八·三 读数与门
+
+- `tools/gate/mb88_probe.py`（910 行）**12/12 PASS，rc0**：首话 123.1ms；客人气泡 eat 13 / praise 3 / wait 8，peak 3，24 枚中位 2861.5ms；金钱飘字 41 枚多重集合=快照增量（`deltasMatch`，sum 554=lastSnap），晚报 689=554+收市补算 135；阿莫 3 句；晚报今日之最「老友粉最多人点，熟客簿添了十九位新面孔。」topDish 老友粉 / rev 689 / served 52 / cash 15634 / score 68；方言普 21 / 南 22 交集 0；离线 talks 24 / moneys 41 / amos 3、`data-ai-offline=1`、running 新请求 0；五视口无溢出；`i_no_click` 穿透 CANVAS 不做动作；box/classic 无 live 节点；`z_tree` start `0809ed6b` changed 24 全 allowed。
+- 消融：offline→`g_offline` 红（talks 0，有效）；truth→`c_money_truth` 红（sum 451 distinct[11] lastSnap 554 closing 238，有效）；MB88 单元 15 例 + MB84 17 例；全量 **255 文件 / 2596 例全过**；build ×2 `616c48767e`，9 assets；copy_gate 0 竞品、字体子集、debug_exit、gen:server、ai_gate 均过；ops PASS；MB87 回归 22/23 唯一旧 z_tree 白名单红；framediff/eye/ai/playthrough/standin 留 MB89′ 主窗统一收口（MB88 的 eye_gate 5 图在 MB89′ 补证正常）。
+- P1416 补证：slow 种子 164 armB 采样 1025 次 / 60.67s 到晚报 / snapMinutes 120 / page/console errors [] / 气泡 44 枚（eat 19 / praise 10 / wait 15 / urge 0）/ 飘字 41 / 阿莫 3；结论：催仍为 0，仅构造态红，不靠改阈值凑数。
+
+### 一百零八·四 新缺口 P1414–P1419
+
+- **P1414** 营业中不能切方言（方言只在晨报可点一次并被 live 读取）——营业幕常驻可点预算已满，留后批。
+- **P1415** 「夸」只按 flow 级满意度增量，不逐客归属——不改 sim 满意度模型。
+- **P1416** 「催」整数近似 fast 整局 0，W0 补采 slow 整局仍 0（见上）——不伪造文案、不改阈值。
+- **P1417** 气泡是底部槽位+种类配色，非逐客头顶跟随——需读 canvas 角色位或渲染联动，超出本地装饰最小改动。
+- **P1418** 连击语流/更多情绪层未做——设计无硬契约，先守 ≤3 气泡、≤2 飘字、同刻 1 阿莫。
+- **P1419** 营业中远程话术未接（老板拍板本批选项 A：离线完整，远程配额/延迟/回落另批）。
+
+### 一百零八·五 部署与后续
+
+- MB88′ 未单独部署；随 MB89′ 最终候选 `22acfe7af9` 于 2026-12-24 18:52 上线（见 §一百零九·五）。
+- 文档：`docs/批MB88-给话-2026-12-23.md`（含 W1 补证与 P1416 补证段落）；证据 `runs/mb88/evidence/`（mb88-probe.json、probe-run6.log、截图、mutate/ops/regression/final-gates、vitest-full.log）；补证 `runs/mb88b/`。
+
+## 五·一百零九、MB89′ 收口：日循环 2.0 条件放行（2026-12-24）
+
+### 一百零九·一 合并链与范围
+
+- W1/fork51 `batch/mb89-closeout`：merge `7541e8fb`（fork51 接受 main@`18f3aa7f`）→ `c2031082`（W1 交付：判定源/验收/JHC/证据/文档/扫批；相对 main 产品源码、sim、服务端零改，仅 `tools/gate/mb82_probe.py` 一行 W0 授权盒 URL 口径）→ `ef7deb1a`（W0 线上核对证据、判定源更新与 §十 收口）→ main fast-forward 同一 SHA。其后仅是 W0 的 ACCEPTANCE/ledger 收口提交。
+- 本批不新增产品：把 MB81′–MB88′ 合在最终候选上做整机验收（T2），判哪些机器事实可采信、哪些留给真人与上线。
+
+### 一百零九·二 最终候选机器读数（W0 复核采信）
+
+- 最终源：tsc exit0；vitest **255 文件 / 2596 例全过**；生产 build **`22acfe7af9` ×2**（AI 还原后再建仍同 id，9 assets，主包 `assets/index-CodxmwzC.js` 686,744 B / CSS `index-BXa8XaNS.css` 162,894 B）。
+- 门：framediff classic **30/30** 零像素（不重存基准）；四种子（先跑 standin 271.26s）月均营收 **69889 / 81324 / 85613 / 83044**、日均碗数 120.2 / 147.9 / 152.4 / 147.0、总流失率 73% / 66% / 65% / 66%、期末现金 **128937 / 119205 / 161907 / 110839** 逐位不变（相对 MB88′ 候选）；copy_gate 0 竞品；debug_exit rc0；gen:server rc0；ai_gate rc0；MB88 eye_gate 5 图正常；sim 空 diff。
+- 性能：先替身出完四行后再长跑（不并发）——classic playthrough 5min 到第 40 天，9 项全绿、fps min 52 / avg 59.9、越界 0；daily soak 213.55s 五天一局，12813 帧、min 60 / avg 60.0047、pageerrors=[]、仅允许 API 404 噪声。通用 `playthrough_gate --mode daily` 仍用 classic 旧 HUD 假设两红，原日志保留，不盖章为 daily 通过（记 P1421）。
+- 五视口/眼门：MB86 五视口无 overflow/clipped/tiny/textClipped，running 世界高 520/696/784/656/760px；MB88 `h_layouts=True`；MB87 23/23（W3 分支与 main 亲跑）、MB88 12/12、MB86 76/76（候选分支，早期 main 74/76 环境红已随 W1 P1411 修复）。
+
+### 一百零九·三 43 支扫批
+
+- `runs/mb89/sweep.py` 在 clean `main@18f3aa7f` 隔离树逐支跑 43 支：**36 支 rc0 + 7 支 rc1**（`runs/mb89/evidence/sweep-summary.tsv`、`evidence/sweep/<name>.txt`）。
+- 7 红全归既有债：MB86 `z_tree_assert`（start=17399daa，bad 为后续批合法新增 `run-talk.ts`/`runTalk.ts`/`template.ts`，simDiffEmpty=True，行为 75/76 全过）、MB87 `z_tree_assert`（start=da398ae8，把后续合法 MB88 文件与本批隔离树 runs 视为越界，simDiffEmpty=True，行为 22/23）、mb71 13/15（P1393）、mb46/mb23b（P1343）、mb34b（P1394）、mobile classic 115/117（P1365 旧布局债）。W0 授权记 P1412 类旧白名单设施假红，不改旧断言、不冒充 pass。
+- 其余现行八支与旧 29 支全 rc0：MB81 13/13、MB82 8/8、MB83 12/12、MB84 10/10、MB85 17/17、ops default/skip PASS、ai_text 12/12；mb82 原盒 URL 尾斜杠吞 `daily=box` 已按 W0 授权仅改探针调用行，保留修前失败与修后实测。产品/阈值/旧断言未为造绿而改。
+
+### 一百零九·四 T2 判定源（`runs/mb89/run.json`，聚鲸测试 test）
+
+- 19 项：**17 pass / 1 fail / 0 blocked / 1 not_run**，S0 12、S1 7、S2 0、S3 0；`release.verdict = conditional`，owner W0。`python -X utf8 C:\Users\Mo\.dsh\skills\jujing-test\scripts\test_gate.py runs/mb89` → **PASS rc0**（run.json 与 summary.json 一致、证据与放行复算通过，`runs/mb89/evidence/test-gate-final.log`）。
+- IT-01…13、16…18 pass：MB86 行为/时序/世界、MB87 气泡/手/事件、MB88 话/钱/晚报/方言/离线护栏、ops、五视口、首屏/性能与 final 回归。
+- IT-14 pass（W0 回填，见下）；IT-15 not_run：三名不同真人各两天原始记录未收，模板 `runs/mb89/02-真机试玩记录模板.md` 保持空白，不以探针/AI/自动走查代填；IT-19 fail（S1，归测试工具）：最终候选全量消融未完成——MB87 all-ok 与 MB88 truth 有效红、MB88 offline 经补等待包装有效红，MB87 no-arm 多次只在 enter_daily 等 `[data-open]` 超时属设施假红，MB86/MB84 只有历史消融证据，不冒充最终候选重跑。
+- 派生：`runs/mb89/summary.json`、`runs/mb89/03-验收.md`、`runs/mb89/04-JHC.md`、`runs/mb89/03-线上核对清单填空.md`、`docs/批MB89-收口-2026-12-24.md` §十。
+
+### 一百零九·五 线上发布与核对（IT-14 pass）
+
+- 部署：W0 `deploy/deploy-cli.ps1 -SkipBuild` rc0（2026-12-24 18:52）→ tar **0.74 MB** · md5 **`da9516bac87f7cc55243688c6d28dd47`** · **258 块** · static 16 files · service active · nginx reloaded · health 200 ok=true；线上主包 `assets/index-CodxmwzC.js` 与本地 dist `22acfe7af9` 一致（`runs/mb89/evidence/deploy.txt`）。
+- `site_gate.py`（sha256 `b1a6434234abcaf5b3acf900c4d72a5a3e83ae10d70885b1660206c82552f500`）原样只读上传服务器以 `/usr/local/bin/python3 /tmp/site_gate.py --host 8.134.86.249 -v` 运行：**29/29 true，rc0**（HTTP/HTTPS 主站与跳转、API、manifest、长缓存、证书系统信任未 -k、beta、SW、字体子集全过），原文 `runs/mb89/evidence/online-site-gate-server.txt`。说明：本机出口带 `sslip.io` SNI 的 TLS 被中间设备 reset（本地两次 21/29，8 红全为 HTTPS 连接重置，原文 `online-site-gate-retry.txt`），服务器自测与第三方 web_fetch 直连正常；未改门断言、未改服务器配置。临时 `/tmp/site_gate.py`、`/tmp/sg.b64` 为只读脚本/base64。
+- 线上 16 文件 HTTP 200 且 SHA256 与本地 dist **16/16 SAME（DIFF=0）**：`runs/mb89/evidence/online-sha256.txt`。
+- 真实 Chromium 148.0.7778.96 干净档案（fresh context、无注入、1440×900）18:55:51–18:56:00 打开 `http://8.134.86.249/laoyoufen/` → 点街边摊档 → 命名「邕江粉铺」→「开张营业」→「看今天的牌」→ 照常开门卡「照常开门」→ 营业中：`live={act:"running", flowLive:"1", liveNodes:3, canvas:1}`，画面「第 1 天 06:13 已卖 2 碗 今日营收 ¥20 … 收市 节奏：标准」；`pageerrors=[]`、非 API console error=[]、非 API bad responses=[]、expected API noise=[]（`runs/mb89/online_browser_check.py`、`evidence/online-browser.json`、`online-01-start.png`…`online-04-live.png`）。
+- 判读：线上可玩、机器发布核对通过；这是自动化真实浏览器走查，**不是**三人真人试玩。
+
+### 一百零九·六 缺口与下一步
+
+- 新入户：**P1420** 最终候选消融工具稳健性（原探针一键正常运行并给有效红、源码字节还原、不放宽断言；本批已记 IT-19 fail，属测试工具债不是产品故障）；**P1421** 通用 `playthrough_gate` 原生支持 daily 新壳（目前 classic 原门 + 独立 daily soak 双证帧率与五天一局）。**P1413**（MB87 未留 run.json）由 MB89 run.json IT-04…07 在最终候选覆盖收敛；P1412 旧白名单债仍在；P1414–P1419 为 MB88 后批缺口原样保留；P1365/P1393/P1394/P1343 旧债原样保留。
+- release 仍 **conditional**：S0 IT-15 需三名不同真人各两天原始记录（按 `runs/mb89/02-真机试玩记录模板.md` 归档）；S1 IT-19 工具债未收敛。未收真人记录前不称日循环 2.0 全面验收完成。
+- 下一步建议：① 先请老板本人/三名真人试玩两天收原始记录；② 另开工具批做 P1420/P1421 与旧探针白名单卫生；③ 玩家可见缺口 P1414（营业中切方言）、P1416（催的阈值/表现）、P1417（逐客头顶气泡）、P1418（连击）、P1419（远程话术）按老板优先级挑。
