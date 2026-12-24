@@ -1,0 +1,4 @@
+mutate=offline expect g_offline RED
+counts={'talks': 0, 'moneys': 0, 'amos': 0} reached=True elapsed=25.78 requests=121
+evening={"act": "evening", "saveAct": "evening", "day": "1", "report": {"revenue": 689, "served": 52, "topDish": "老友粉", "newRegulars": 19, "day": 1, "score": 68, "cash": 15633.939999999979, "cashDelta": 634}, "stats": {"revenue": "689", "served": "52", "cash": "15634", "score": "68"}, "best": "今日之最：老友粉最多人点，熟客簿添了十九位新面孔。", "bestVoice": null, "liveNodes": 0, "flowLive": null, "liveKey": false}
+RESULT RED(as expected) mutate=offline

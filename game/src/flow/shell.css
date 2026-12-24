@@ -1085,3 +1085,123 @@ html[data-daily-view="live"] #game canvas {
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
+/* 批 MB88′ 给话：营业幕三层装饰（客人气泡 / 飘钱 / 阿莫）。只做展示：pointer-events:none、
+   aria-hidden、不接点击；位置避开 MB87 的 [data-live-bubble]（顶）、[data-live-event] 纸条（中上）
+   与 [data-live-hand]（底条），并在舞台内不溢出。 */
+.daily-live-stage {
+  position: relative;
+}
+.daily-live-talk,
+.daily-live-money,
+.daily-live-amo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.daily-live-stage [data-live-talk] {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  max-width: 86%;
+  padding: calc(4px * var(--stage-inv, 1)) calc(12px * var(--stage-inv, 1));
+  border: calc(2px * var(--stage-inv, 1)) solid var(--ink, #3b2b1d);
+  border-radius: calc(12px * var(--stage-inv, 1)) calc(12px * var(--stage-inv, 1)) calc(12px * var(--stage-inv, 1)) calc(3px * var(--stage-inv, 1));
+  background: var(--paper, #fff8e6);
+  color: var(--ink, #3b2b1d);
+  box-shadow: calc(2px * var(--stage-inv, 1)) calc(3px * var(--stage-inv, 1)) 0 rgba(43, 26, 16, 0.28);
+  font-family: "Laoyou Pixel", SimSun, serif;
+  font-size: var(--t-0);
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  animation: daily-talk-in 0.18s ease-out both;
+}
+.daily-live-stage [data-live-talk]:nth-child(1) {
+  bottom: calc(8px * var(--stage-inv, 1));
+}
+.daily-live-stage [data-live-talk]:nth-child(2) {
+  bottom: calc(46px * var(--stage-inv, 1));
+}
+.daily-live-stage [data-live-talk]:nth-child(3) {
+  bottom: calc(84px * var(--stage-inv, 1));
+}
+.daily-live-stage [data-live-talk][data-talk-kind="urge"] {
+  border-color: var(--red, #d05b4f);
+  color: #8a2f24;
+}
+.daily-live-stage [data-live-talk][data-talk-kind="praise"] {
+  background: #ffe9a8;
+}
+.daily-live-stage [data-live-talk][data-talk-kind="eat"] {
+  background: #fff3d1;
+}
+.daily-live-stage [data-live-money] {
+  position: absolute;
+  right: calc(14px * var(--stage-inv, 1));
+  padding: calc(2px * var(--stage-inv, 1)) calc(10px * var(--stage-inv, 1));
+  border-radius: 999px;
+  background: rgba(255, 248, 230, 0.92);
+  color: var(--red, #d05b4f);
+  font-family: "Laoyou Pixel", SimSun, serif;
+  font-size: var(--t-1);
+  font-weight: 900;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: daily-money-rise 1.2s ease-out both;
+}
+.daily-live-stage [data-live-money]:nth-child(1) {
+  bottom: calc(126px * var(--stage-inv, 1));
+}
+.daily-live-stage [data-live-money]:nth-child(2) {
+  bottom: calc(158px * var(--stage-inv, 1));
+}
+.daily-live-stage [data-live-amo] {
+  position: absolute;
+  /* MB88' 收口：阿莫气泡让位头顶气泡（144 × 900 下气泡随字号长高）：写成与气泡同届的几何关系，再加 8px 间距（含 -4px 入场上浮） */
+  top: calc(6px * var(--stage-inv, 1) + max(44px, calc(44px * var(--stage-inv, 1))) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  max-width: 88%;
+  padding: calc(4px * var(--stage-inv, 1)) calc(12px * var(--stage-inv, 1));
+  border: calc(2px * var(--stage-inv, 1)) solid var(--ink, #3b2b1d);
+  border-radius: calc(10px * var(--stage-inv, 1));
+  background: rgba(255, 248, 230, 0.94);
+  color: var(--ink, #3b2b1d);
+  font-family: "Laoyou Pixel", SimSun, serif;
+  font-size: var(--t-0);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  animation: daily-amo-in 0.2s ease-out both;
+}
+@keyframes daily-talk-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes daily-money-rise {
+  0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+  16% { opacity: 1; transform: translateY(0) scale(1.04); }
+  70% { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-16px) scale(0.98); }
+}
+@keyframes daily-amo-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily-live-stage [data-live-talk],
+  .daily-live-stage [data-live-amo] {
+    animation: none;
+  }
+  .daily-live-stage [data-live-money] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -172,6 +172,25 @@ export interface EveningTemplate {
   hotlist: string[];
 }
 
+/** 批 MB88′：晚报「今日之最」句的固定抬头；[data-flow-best] 必须含这四个字。 */
+export const EVENING_BEST_PREFIX = "今日之最";
+
+/**
+ * 批 MB88′：晚报「今日之最」只认 DailyFacts 真事。
+ * 本地模板句以「今日之最：」开头并点名 `facts.topDish`；远程/服务器回的话若没带这四个字
+ * 或没点名今天卖得最多的那道，就整句回落本地模板（不让 AI 改写这一格）。
+ */
+export function eveningBestLine(
+  shown: string | undefined,
+  facts: DailyFacts,
+  name: string = aiNameOf(),
+  voice?: TemplateVoice,
+): string {
+  const s = typeof shown === "string" ? shown.trim() : "";
+  if (s && s.includes(EVENING_BEST_PREFIX) && s.includes(facts.topDish)) return s;
+  return eveningTemplate(facts, name, voice).best;
+}
+
 export function eveningTemplate(
   facts: DailyFacts,
   name: string = aiNameOf(),
@@ -190,7 +209,7 @@ export function eveningTemplate(
     return {
       headline: `${name}算好账咯：今日卖出${served}碗。`,
       body: `第${cnNumber(facts.day)}天，南宁${market.name}；进账${revenue}元，钱匣比出门时${deltaWord}，味道分${score}。`,
-      best: `今日最多人点${facts.topDish}，${dialectRegulars}。`,
+      best: `${EVENING_BEST_PREFIX}：最多人点嘅系${facts.topDish}，${dialectRegulars}。`,
       hook: facts.lostMain ? "今天没守住的那处，听朝先补返。" : "收好今日嘅账，听朝照旧逐碗端稳。",
       hotlist:
         facts.events.length > 0
@@ -203,7 +222,7 @@ export function eveningTemplate(
   return {
     headline: `${name}算完账了：今天卖出${served}碗。`,
     body: `第${cnNumber(facts.day)}天，进账${revenue}元，钱匣比出门时${deltaWord}，味道分${score}。`,
-    best: `今天最多人点${facts.topDish}，${regulars}。`,
+    best: `${EVENING_BEST_PREFIX}：${facts.topDish}最多人点，${regulars}。`,
     hook,
     hotlist: events.length > 0 ? [...events, `${facts.topDish}卖得最俏`] : [`${facts.topDish}卖得最俏`, `味道分${score}`, `进账${revenue}元`],
   };
