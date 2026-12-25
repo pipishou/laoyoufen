@@ -1,0 +1,313 @@
+﻿
+ RUN  v5.1.0 D:/项目/REA/REA/重构/老友粉店/game
+
+ ✓ src/sim/ledger-recon.test.ts (4 tests) 47342ms
+   ✓ 账要能对上（36 个月 × 4 种子 · 逐分） (4)
+     ✓ 种子 1 13017ms
+     ✓ 种子 2 11213ms
+     ✓ 种子 3 11936ms
+     ✓ 种子 4 11174ms
+ ✓ src/sim/determinism.test.ts (4 tests) 28648ms
+   ✓ 确定性 (4)
+     ✓ 1000 局：同种子跑两遍摘要完全一致 18598ms
+     ✓ 1000 局：不同种子不应塌缩成同一结局 9115ms
+     ✓ 中途存档再续跑，与一口气跑完结果一致 932ms
+ ✓ src/sim/events.test.ts (14 tests) 8002ms
+   ✓ 事件脚本 (9)
+     ✓ 同种子的第一个事件完全一致（确定性） 978ms
+     ✓ 每周最多一件：抽取日的事件间隔不少于 7 天（剧本那几幕另算） 6711ms
+ ✓ src/sim/day-cash-sync.test.ts (4 tests) 2943ms
+   ✓ 日结单现金 = 顶栏现金（批 MB4′，解 B01） (4)
+     ✓ 头 65 天每一天都分毫不差 1124ms
+     ✓ 这 65 天里真的走过零售通道 —— 否则「对齐」是空话（它才是普通日 +119 的来源） 942ms
+     ✓ 月底那一天（day 30，closeMonth 扣房租与工资之后）也必须相等 —— 那天的差是负数 862ms
+ ✓ tools/mb51.test.ts (6 tests) 2030ms
+   ✓ MB51′ · 钱包地板已拆 (5)
+     ✓ 五档价签表：9 / 10 / 11 / 12 / 15 都有值，且涨价有代价 1940ms
+ ✓ src/sim/customer.test.ts (13 tests) 1546ms
+   ✓ 顾客循环 (12)
+     ✓ 一天内确实有人进店并被接待 408ms
+     ✓ 同种子同结果，不同种子不同结局 825ms
+ ✓ src/sim/az-unlocks.test.ts (7 tests) 1518ms
+   ✓ 批 AZ′ · 四条预告接进模拟 (7)
+     ✓ ② takeaway：第 9 段之后同一配平卖得更多、队满流失更少，座位一个没加（P-AZ-2） 1509ms
+ ✓ tools/mb18b.test.ts (8 tests) 1147ms
+ ✓ tools/mb17.test.ts (10 tests) 1121ms
+ ✓ tools/mb83.test.ts (22 tests) 743ms
+   ✓ MB83′ 逐张可打 / 边界 / 递牌 (9)
+     ✓ 12 张牌逐张 runDay 同 seed 跑得动，第二次 report 全等、原局面不动 368ms
+ ✓ tools/font-coverage.test.ts (4 tests) 759ms
+   ✓ 像素字体子集覆盖（MB48b′） (4)
+     ✓ 子集 cmap 覆盖源码里出现的全部字形（fontTools 对账） 405ms
+     ✓ 判别力消融：往字符集里塞子集没有的「龘」，判据必须红 350ms
+ ✓ src/sim/takeaway-rush.test.ts (2 tests) 637ms
+   ✓ 行情日的端走加宽（GA′） (2)
+     ✓ 2 座档：解锁之后端走真的发生，churn 掉下去、产量抬起来 366ms
+ ✓ src/sim/wait-dominant.test.ts (3 tests) 558ms
+ ✓ tools/mb30c.test.ts (7 tests) 554ms
+ ✓ tools/mb81.test.ts (13 tests) 510ms
+ ✓ tools/mb15.test.ts (10 tests) 458ms
+ ✓ tools/mb86.test.ts (10 tests) 422ms
+ ✓ src/sim/day-record-gift.test.ts (3 tests) 389ms
+   ✓ 日结单带着当天那笔回礼（P653） (3)
+     ✓ 没有回礼的日子不留字段（老存档与平常日走同一条路） 304ms
+ ✓ src/sim/talk-gift.test.ts (5 tests) 351ms
+   ✓ 回礼那句（P653） (5)
+     ✓ 一百八十五句全部可达 —— 没有一句是死代码 307ms
+ ✓ tools/crew-literal.test.ts (15 tests) 332ms
+ ✓ tools/mb84.test.ts (17 tests) 313ms
+ ✓ tools/mb16.test.ts (7 tests) 285ms
+ ✓ tools/mb87.test.ts (10 tests) 265ms
+ ✓ tools/mb85.test.ts (20 tests) 233ms
+ ✓ tools/mb48b.test.ts (4 tests) 250ms
+ ✓ tools/mb88.test.ts (15 tests) 260ms
+ ✓ src/sim/setup.test.ts (18 tests) 276ms
+ ✓ src/sim/rng.test.ts (8 tests) 193ms
+ ✓ src/sim/settle-once.test.ts (18 tests) 164ms
+ ✓ src/sim/market.test.ts (23 tests) 162ms
+ ✓ src/sim/dayflow.test.ts (10 tests) 162ms
+ ✓ src/sim/day-record-market.test.ts (4 tests) 152ms
+ ✓ src/sim/serve-bank.test.ts (3 tests) 152ms
+ ✓ src/sim/broth-thick.test.ts (4 tests) 130ms
+ ✓ tools/mb82.test.ts (34 tests) 81ms
+ ✓ src/sim/appetite.test.ts (7 tests) 78ms
+ ✓ tools/mb66.test.ts (11 tests) 78ms
+ ✓ tools/demand-literal.test.ts (6 tests) 71ms
+ ✓ src/sim/crew.test.ts (23 tests) 67ms
+ ✓ src/sim/hook.test.ts (30 tests) 64ms
+ ✓ src/sim/hook-demand.test.ts (6 tests) 42ms
+ ✓ src/sim/stove-gate-matrix.test.ts (3 tests) 49ms
+ ✓ src/ui/panels/perk.test.ts (10 tests) 47ms
+ ✓ tools/mb55.test.ts (7 tests) 46ms
+ ✓ src/sim/telemetry.test.ts (11 tests) 46ms
+ ✓ src/sim/menu.test.ts (18 tests) 59ms
+ ✓ src/sim/align.test.ts (6 tests) 60ms
+ ✓ src/sim/events-grace.test.ts (8 tests) 47ms
+ ✓ src/sim/style.test.ts (13 tests) 40ms
+ ✓ src/sim/today.test.ts (13 tests) 66ms
+ ✓ src/sim/systems.test.ts (26 tests) 39ms
+ ✓ src/sim/loss-split.test.ts (8 tests) 66ms
+ ✓ src/sim/hook-seat.test.ts (5 tests) 50ms
+ ✓ src/ai/lines.test.ts (21 tests) 46ms
+ ✓ src/sim/talk.test.ts (15 tests) 65ms
+ ✓ src/ui/dayNote.test.ts (46 tests) 50ms
+ ✓ src/ui/panels/ledger.test.ts (21 tests) 40ms
+ ✓ src/sim/rivals.test.ts (17 tests) 38ms
+ ✓ src/sim/gear.test.ts (16 tests) 37ms
+ ✓ src/sim/capacity-model.test.ts (8 tests) 37ms
+ ✓ src/sim/market-pair.test.ts (7 tests) 40ms
+ ✓ src/sim/kitchen-never-binds.test.ts (5 tests) 42ms
+ ✓ src/sim/signature.test.ts (12 tests) 36ms
+ ✓ src/sim/calendar.test.ts (4 tests) 37ms
+ ✓ tools/mb30b.test.ts (13 tests) 38ms
+ ✓ src/sim/save-tamper.test.ts (5 tests) 34ms
+ ✓ src/sim/streets.test.ts (16 tests) 36ms
+ ✓ src/sim/skill.test.ts (16 tests) 33ms
+ ✓ src/sim/bowl.test.ts (15 tests) 31ms
+ ✓ tools/mb40.test.ts (12 tests) 33ms
+ ✓ tools/mb15b.test.ts (13 tests) 26ms
+ ✓ tools/mb23c.test.ts (3 tests) 19ms
+ ✓ src/sim/custom.test.ts (7 tests) 32ms
+ ✓ tools/mb52.test.ts (18 tests) 31ms
+ ✓ src/sim/tourneys.test.ts (20 tests) 33ms
+ ✓ src/sim/bottleneck.test.ts (7 tests) 28ms
+ ✓ tools/mb25d.test.ts (6 tests) 26ms
+ ✓ tools/mb45.test.ts (9 tests) 29ms
+ ✓ src/sim/master.test.ts (13 tests) 31ms
+ ✓ src/sim/district.test.ts (8 tests) 26ms
+ ✓ tools/mb42.test.ts (8 tests) 28ms
+ ✓ tools/mb21d.test.ts (18 tests) 30ms
+ ✓ tools/mb38.test.ts (8 tests) 26ms
+ ✓ tools/mb26d.test.ts (11 tests) 27ms
+ ✓ tools/mb27b.test.ts (8 tests) 27ms
+ ✓ src/sim/advice.test.ts (12 tests) 25ms
+ ✓ src/sim/playtest.test.ts (7 tests) 24ms
+ ✓ src/flow/shell.test.ts (4 tests) 25ms
+ ✓ src/sim/slots.test.ts (18 tests) 23ms
+ ✓ tools/mb28b.test.ts (7 tests) 27ms
+ ✓ tools/mb21c.test.ts (26 tests) 26ms
+ ✓ src/sim/specialty.test.ts (9 tests) 25ms
+ ✓ src/sim/trophies.test.ts (21 tests) 24ms
+ ✓ src/sim/pack.test.ts (11 tests) 27ms
+ ✓ tools/mb21.test.ts (11 tests) 27ms
+ ✓ tools/mb24c.test.ts (4 tests) 26ms
+ ✓ tools/mb79.test.ts (20 tests) 30ms
+ ✓ src/sim/arena.test.ts (19 tests) 24ms
+ ✓ tools/mb35c.test.ts (12 tests) 23ms
+ ✓ tools/mb91.test.ts (25 tests) 23ms
+ ✓ tools/mb24d.test.ts (4 tests) 25ms
+ ✓ tools/mb20c.test.ts (11 tests) 25ms
+ ✓ tools/mb20.test.ts (15 tests) 25ms
+ ✓ tools/mb75.test.ts (16 tests) 28ms
+ ✓ tools/mb80.test.ts (19 tests) 26ms
+ ✓ tools/mb13b.test.ts (6 tests) 24ms
+ ✓ tools/mb26b.test.ts (11 tests) 27ms
+ ✓ src/sim/sides.test.ts (10 tests) 22ms
+ ✓ tools/mb12.test.ts (10 tests) 23ms
+ ✓ src/sim/flavor.test.ts (18 tests) 22ms
+ ✓ src/sim/market-season.test.ts (8 tests) 23ms
+ ✓ src/sim/favor.test.ts (13 tests) 18ms
+ ✓ src/sim/noodles.test.ts (16 tests) 18ms
+ ✓ src/sim/save-io.test.ts (11 tests) 19ms
+ ✓ tools/mb76.test.ts (16 tests) 18ms
+ ✓ tools/mb35.test.ts (17 tests) 16ms
+ ✓ src/sim/tier.test.ts (15 tests) 16ms
+ ✓ src/sim/grades.test.ts (7 tests) 13ms
+ ✓ src/sim/pairing.test.ts (12 tests) 17ms
+ ✓ src/sim/equipment.test.ts (15 tests) 18ms
+ ✓ src/sim/price-war.test.ts (10 tests) 15ms
+ ✓ src/sim/score-cap.test.ts (5 tests) 16ms
+ ✓ src/sim/mains.test.ts (10 tests) 14ms
+ ✓ tools/mb24b.test.ts (10 tests) 13ms
+ ✓ src/sim/expansion-payback.test.ts (2 tests) 18ms
+ ✓ src/sim/hints-q.test.ts (10 tests) 19ms
+ ✓ tools/mb12b.test.ts (4 tests) 14ms
+ ✓ src/sim/soupbase.test.ts (13 tests) 26ms
+ ✓ tools/mb35b.test.ts (17 tests) 21ms
+ ✓ src/sim/topping-xp.test.ts (13 tests) 19ms
+ ✓ tools/mb25b.test.ts (7 tests) 21ms
+ ✓ src/sim/perk.test.ts (9 tests) 15ms
+ ✓ src/data/events-more.test.ts (5 tests) 19ms
+ ✓ src/sim/notebook.test.ts (13 tests) 16ms
+ ✓ tools/mb49.test.ts (17 tests) 17ms
+ ✓ src/sim/invest-lean.test.ts (7 tests) 21ms
+ ✓ src/sim/retail.test.ts (11 tests) 14ms
+ ✓ tools/mb48a.test.ts (10 tests) 16ms
+ ✓ src/sim/branches.test.ts (12 tests) 19ms
+ ✓ src/sim/dish.test.ts (14 tests) 15ms
+ ✓ src/sim/quality.test.ts (13 tests) 16ms
+ ✓ src/sim/rally.test.ts (15 tests) 17ms
+ ✓ src/sim/staff-grow.test.ts (12 tests) 19ms
+ ✓ tools/mb26c.test.ts (17 tests) 14ms
+ ✓ src/sim/store-area.test.ts (7 tests) 14ms
+ ✓ src/sim/invest.test.ts (10 tests) 15ms
+ ✓ src/sim/combo.test.ts (12 tests) 14ms
+ ✓ src/sim/save.test.ts (8 tests) 13ms
+ ✓ src/sim/goods.test.ts (13 tests) 12ms
+ ✓ src/sim/script-days.test.ts (15 tests) 18ms
+ ✓ src/data/score-table.test.ts (7 tests) 12ms
+ ✓ tools/mb59.test.ts (10 tests) 12ms
+ ✓ src/sim/wallet-shield-cap.test.ts (5 tests) 11ms
+ ✓ src/sim/expansion-free.test.ts (15 tests) 10ms
+ ✓ tools/mb50.test.ts (6 tests) 12ms
+ ✓ src/sim/invest-hedge.test.ts (6 tests) 12ms
+ ✓ tools/mb21b.test.ts (13 tests) 13ms
+ ✓ tools/mb14b.test.ts (6 tests) 13ms
+ ✓ tools/mb72.test.ts (21 tests) 13ms
+ ✓ src/sim/score-dims.test.ts (8 tests) 12ms
+ ✓ tools/mb68.test.ts (11 tests) 11ms
+ ✓ src/sim/frenzy.test.ts (11 tests) 11ms
+ ✓ src/sim/news.test.ts (12 tests) 11ms
+ ✓ src/ai/lines-cooldown.test.ts (5 tests) 11ms
+ ✓ src/sim/map.test.ts (9 tests) 10ms
+ ✓ src/sim/invest-slots.test.ts (8 tests) 11ms
+ ✓ src/sim/pack-sku.test.ts (10 tests) 11ms
+ ✓ tools/mb11.test.ts (9 tests) 12ms
+ ✓ src/sim/shopmap.test.ts (9 tests) 10ms
+ ✓ src/sim/score.test.ts (7 tests) 11ms
+ ✓ src/data/nanning.test.ts (14 tests) 11ms
+ ✓ src/sim/local.test.ts (14 tests) 10ms
+ ✓ tools/mb58.test.ts (21 tests) 10ms
+ ✓ src/sim/invest-swap.test.ts (9 tests) 10ms
+ ✓ src/ui/prefs.test.ts (16 tests) 11ms
+stdout | tools/mb28_old.test.ts > 批 MB28′：同一套断言跑两遍 > 旧实现：同一套断言逐条判红（mustChange）或逐字相同（老口径）
+旧实现读数：
+RED  "明天 npc_chen 来" ⇒ "明天 npc_chen 来"
+RED  "夜市开档（fu_night_crowd）" ⇒ "夜市开档（fu_night_crowd）"
+RED  "谈谈 fu_night_crowd 的事" ⇒ "谈谈 fu_night_crowd 的事"
+RED  "明天 npc_chen 来找你聊两句" ⇒ "明天 npc_chen 来找你聊两句"
+same "npc_chen" ⇒ "隔壁陈姨"
+same "fu_night_crowd" ⇒ "一位熟客"
+same "夜市开档" ⇒ "夜市开档"
+same "VIP 来了" ⇒ "VIP 来了"
+
+ ✓ tools/mb28_old.test.ts (13 tests) 10ms
+ ✓ src/data/ingredients.test.ts (7 tests) 11ms
+ ✓ src/sim/events-season.test.ts (4 tests) 15ms
+ ✓ tools/mb25c.test.ts (15 tests) 10ms
+ ✓ src/sim/perk-chain.test.ts (6 tests) 9ms
+ ✓ src/data/places.test.ts (5 tests) 9ms
+ ✓ tools/mb28.test.ts (4 tests) 9ms
+ ✓ tools/mb27.test.ts (11 tests) 7ms
+ ✓ src/sim/unlocks.test.ts (6 tests) 9ms
+ ✓ src/sim/save-closing-invariant.test.ts (3 tests) 8ms
+ ✓ src/data/market-copy.test.ts (8 tests) 8ms
+ ✓ src/sim/soup-step.test.ts (7 tests) 8ms
+ ✓ tools/mb62.test.ts (13 tests) 8ms
+ ✓ src/sim/guest-tier.test.ts (10 tests) 9ms
+ ✓ tools/mb35c2.test.ts (10 tests) 8ms
+ ✓ src/ui/viewport.test.ts (23 tests) 8ms
+ ✓ tools/mb18.test.ts (4 tests) 10ms
+ ✓ src/sim/grade.test.ts (6 tests) 8ms
+ ✓ tools/mb78.test.ts (11 tests) 8ms
+ ✓ tools/gap-a11y.test.ts (8 tests) 8ms
+ ✓ tools/mb30.test.ts (15 tests) 7ms
+ ✓ tools/mb53.test.ts (19 tests) 7ms
+ ✓ tools/mb57.test.ts (14 tests) 8ms
+ ✓ tools/mb54.test.ts (14 tests) 7ms
+ ✓ src/sim/calibration.test.ts (7 tests) 7ms
+ ✓ src/sim/money.test.ts (7 tests) 7ms
+ ✓ src/sim/dish-alias.test.ts (6 tests) 8ms
+ ✓ tools/mb11b.test.ts (5 tests) 8ms
+ ✓ src/sim/invest-gain.test.ts (4 tests) 7ms
+ ✓ src/data/people.test.ts (9 tests) 6ms
+ ✓ tools/hud-fold.test.ts (5 tests) 7ms
+ ✓ tools/mb77.test.ts (10 tests) 7ms
+ ✓ tools/mb56.test.ts (13 tests) 7ms
+ ✓ src/data/manual.test.ts (4 tests) 6ms
+ ✓ tools/mb74.test.ts (10 tests) 7ms
+ ✓ src/data/balance.test.ts (10 tests) 7ms
+ ✓ src/sim/serve.test.ts (5 tests) 7ms
+ ✓ tools/mb70.test.ts (10 tests) 6ms
+ ✓ tools/mb46.test.ts (5 tests) 6ms
+ ✓ src/sim/thick-context.test.ts (5 tests) 6ms
+ ✓ src/sim/manual-read.test.ts (5 tests) 6ms
+ ✓ tools/mobile-fold.test.ts (3 tests) 7ms
+ ✓ tools/mb13.test.ts (6 tests) 5ms
+ ✓ tools/mb20b.test.ts (8 tests) 6ms
+ ✓ tools/mb67.test.ts (12 tests) 6ms
+ ✓ tools/mb60.test.ts (12 tests) 6ms
+ ✓ tools/mb25.test.ts (9 tests) 6ms
+ ✓ tools/mb14.test.ts (11 tests) 6ms
+ ✓ tools/mb10.test.ts (7 tests) 7ms
+ ✓ src/sim/house-bowl.test.ts (5 tests) 6ms
+ ✓ tools/mb28c.test.ts (12 tests) 6ms
+ ✓ tools/mb23b.test.ts (4 tests) 6ms
+ ✓ tools/mb23.test.ts (7 tests) 6ms
+ ✓ tools/mb8.test.ts (6 tests) 6ms
+ ✓ tools/mb24.test.ts (10 tests) 11ms
+ ✓ tools/mb39.test.ts (5 tests) 8ms
+ ✓ tools/mb73.test.ts (7 tests) 8ms
+ ✓ src/data/months.test.ts (5 tests) 6ms
+ ✓ src/ui/pillText.test.ts (8 tests) 6ms
+ ✓ tools/mb7b.test.ts (5 tests) 6ms
+ ✓ tools/mb65.test.ts (7 tests) 6ms
+ ✓ tools/mb9.test.ts (8 tests) 6ms
+ ✓ tools/entry-counts.test.ts (2 tests) 7ms
+ ✓ src/ui/phoneDock.test.ts (10 tests) 6ms
+ ✓ tools/tap-target.test.ts (4 tests) 7ms
+ ✓ tools/mb71.test.ts (6 tests) 7ms
+ ✓ tools/mb10b.test.ts (5 tests) 8ms
+ ✓ tools/mb9b.test.ts (4 tests) 6ms
+ ✓ src/sim/rpn.test.ts (8 tests) 6ms
+ ✓ tools/mb17b.test.ts (4 tests) 7ms
+ ✓ src/data/sites.test.ts (3 tests) 5ms
+ ✓ tools/mb69.test.ts (6 tests) 5ms
+ ✓ src/sim/clock.test.ts (6 tests) 6ms
+ ✓ tools/mb27c.test.ts (8 tests) 6ms
+ ✓ tools/mb7.test.ts (6 tests) 6ms
+ ✓ tools/tap-and-hints.test.ts (2 tests) 5ms
+ ✓ tools/server-events.test.ts (1 test) 7ms
+ ✓ src/ui/hud.test.ts (3 tests) 6ms
+ ✓ tools/mb64.test.ts (5 tests) 5ms
+ ✓ tools/mb16b.test.ts (5 tests) 5ms
+ ✓ src/pwa.test.ts (5 tests) 4ms
+
+ Test Files  256 passed (256)
+      Tests  2621 passed (2621)
+   Start at  21:29:58
+   Duration  173.22s (tests 82%, import 15%, transform 1%, worker 1%)
+
+    Isolate  256 workers spawned · ~159ms startup each (spawn + environment, per file)
+             at least ~40.62s faster with isolate: false — reuses workers across files instead of one per file
+
