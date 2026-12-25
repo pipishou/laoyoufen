@@ -27,6 +27,7 @@ import { armFireMax, logExperiment, resolveArm } from "./experiment";
 import { applyNewbieDefaults, coachTune, defaultsCardHtml, isNewbieDay } from "./defaults";
 import { modeHref } from "./mode";
 import { runTalkAt, formatMoney, BUSY_WAITING, type GuestBubble, type RunTalkPrev } from "./runTalk";
+import { createLiveFx, diffLiveView, liveViewOf, type LiveFxHandle, type LiveView } from "../render/liveFx";
 import {
   createNarrativeStore,
   localEveningOutcome,
@@ -233,6 +234,9 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let talkPrev: RunTalkPrev | null = null;
   let talkLastMinute = 0;
   let talkMoneySeq = 0;
+  // 批 MB91′：看得见的锅气 —— 只做落碗亮点/路径与进账金色小点（纯表现层，只读 live.state）。
+  let liveFx: LiveFxHandle | null = null;
+  let liveFxPrev: LiveView | null = null;
   const paceQuery = new URLSearchParams(window.location.search).get("livepace");
   let livePace: LivePaceId =
     paceQuery === "slow" || paceQuery === "std" || paceQuery === "fast"
@@ -635,6 +639,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         </div>
       </header>
       <div class="daily-live-stage" data-live-stage>
+        <canvas class="daily-live-fx" data-live-fx aria-hidden="true"></canvas>
         <div class="daily-live-overlay" data-live-overlay></div>
         <div class="daily-live-talk" data-live-talk-layer aria-hidden="true"></div>
         <div class="daily-live-money" data-live-money-layer aria-hidden="true"></div>
@@ -758,6 +763,54 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         layer.textContent = "";
         delete layer.dataset.sig;
       }
+    }
+  }
+
+  /** MB91′：释放上一幕的 FX 句柄（render 重建 DOM / 收市 / 切幕前调用）。 */
+  function disposeLiveFx(): void {
+    if (liveFx) {
+      try {
+        liveFx.dispose();
+      } catch {
+        /* 纯表现层：绝不影响营业 */
+      }
+    }
+    liveFx = null;
+    liveFxPrev = null;
+  }
+
+  /** MB91′：营业幕挂载 FX；无 Canvas2D/异常时 createLiveFx 自己退回 noop。 */
+  function mountLiveFx(): void {
+    disposeLiveFx();
+    if (BOX_MODE || save.act !== "running" || !live) return;
+    const canvas = shell.querySelector<HTMLCanvasElement>("canvas[data-live-fx]");
+    if (!canvas) return;
+    const stage = shell.querySelector<HTMLElement>("[data-live-stage]");
+    const rect = stage ? stage.getBoundingClientRect() : null;
+    try {
+      liveFx = createLiveFx(canvas, {
+        width: rect && rect.width > 0 ? rect.width : 360,
+        height: rect && rect.height > 0 ? rect.height : 480,
+      });
+      liveFxPrev = liveViewOf(live.state);
+    } catch {
+      liveFx = null;
+      liveFxPrev = null;
+    }
+  }
+
+  /** MB91′：每次真实推进分钟后做视图差分；只把真增量交给粒子层。 */
+  function applyLiveFx(now: number): void {
+    if (!live || !liveFx) return;
+    const next = liveViewOf(live.state);
+    const prev = liveFxPrev ?? next;
+    const events = diffLiveView(prev, next);
+    liveFxPrev = next;
+    if (events.length === 0) return;
+    try {
+      liveFx.apply(events, now);
+    } catch {
+      /* 纯表现层：绝不影响营业 */
     }
   }
 
@@ -1077,6 +1130,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       return;
     }
     live = null;
+    disposeLiveFx();
     stopHandTimer();
     clearLive();
     resetTalk();
@@ -1111,11 +1165,13 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     hand = handStep(hand, live.state, now, fireMax);
     paintHand(now);
     paintTalk(now);
+    applyLiveFx(now);
     persistLive();
     return true;
   }
 
   function render(): void {
+    disposeLiveFx();
     if (save.act !== "cards") deckOpen = false;
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
@@ -1138,6 +1194,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         paintLive();
         paintHand(Date.now());
         paintTalk(Date.now());
+        mountLiveFx();
       }
     } else if (save.act === "evening" && save.report) {
       const ctx = eveningCtx(save.report);

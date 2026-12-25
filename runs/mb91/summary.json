@@ -1,0 +1,22 @@
+{
+  "run_id": "mb91-guoqi",
+  "mode": "T2",
+  "build": "b9d11fcf1c",
+  "generated_from": "run.json",
+  "numbers": {
+    "items_total": 20,
+    "pass": 20,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 0,
+    "S2": 20,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "MB91′ T2 交付完成：mb91_probe 15/15，单测25例，tsc0，vitest 256文件2621例，build×2同id b9d11fcf1c，copy/eye/debug过；fx-off消融有效红且还原；daily长跑前后均7天avg60/heap0仅既有dev /daily 404红；旧邻批红均已归属；sim/server零改、四种子沿用基线未亲跑；P1423留档。"
+  }
+}

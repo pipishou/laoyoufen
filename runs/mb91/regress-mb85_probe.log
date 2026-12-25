@@ -1,0 +1,105 @@
+[watchdog] mb85 上表 420s：超时打栈并 exit 97
+PASS a_default_daily · url=http://localhost:4258/?runspeed=800 site=True act=morning day=1 arm=C openpill=0
+PASS b_defaults_card · ranges=0 rows=[('taste', '味道 68 分 · 还差 2 分'), ('price', '售价 ¥10 · 默认价，先不用改'), ('toppings', '酸笋 + 豆豉，两样都备好了')] coach={'act': 'flow-coach', 'text': '跟教练调', 'w': 81, 'h': 44, 'hit': True, 'disabled': False}
+PASS c_coach · before=68 after=71 taste=「味道 71 分 · 够 70 了」
+Traceback (most recent call last):
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 493, in run_default
+    walk = walk_one_day(pg, RUN_SPEED, fire_taps=0)
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 404, in walk_one_day
+    wait_act(pg, "evening", timeout=max(9000, run_speed + 4000))
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 241, in wait_act
+    pg.wait_for_function(
+  File "D:\tools\anaconda\lib\site-packages\playwright\sync_api\_generated.py", line 12436, in wait_for_function
+    self._sync(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_page.py", line 1136, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_frame.py", line 910, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 9000ms exceeded.
+FAIL run_default_crashed · TimeoutError('Page.wait_for_function: Timeout 9000ms exceeded.')
+Traceback (most recent call last):
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 736, in run_arm
+    wait_act(pg, "evening", timeout=SLOW_RUN + 6000)
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 241, in wait_act
+    pg.wait_for_function(
+  File "D:\tools\anaconda\lib\site-packages\playwright\sync_api\_generated.py", line 12436, in wait_for_function
+    self._sync(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_page.py", line 1136, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_frame.py", line 910, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 11000ms exceeded.
+FAIL armA_crashed · TimeoutError('Page.wait_for_function: Timeout 11000ms exceeded.')
+Traceback (most recent call last):
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 708, in run_arm
+    wait_act(pg, "evening", timeout=SLOW_RUN + 6000)
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 241, in wait_act
+    pg.wait_for_function(
+  File "D:\tools\anaconda\lib\site-packages\playwright\sync_api\_generated.py", line 12436, in wait_for_function
+    self._sync(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_page.py", line 1136, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_frame.py", line 910, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 11000ms exceeded.
+FAIL armB_crashed · TimeoutError('Page.wait_for_function: Timeout 11000ms exceeded.')
+Traceback (most recent call last):
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 708, in run_arm
+    wait_act(pg, "evening", timeout=SLOW_RUN + 6000)
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 241, in wait_act
+    pg.wait_for_function(
+  File "D:\tools\anaconda\lib\site-packages\playwright\sync_api\_generated.py", line 12436, in wait_for_function
+    self._sync(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_page.py", line 1136, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_frame.py", line 910, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 11000ms exceeded.
+FAIL armC_crashed · TimeoutError('Page.wait_for_function: Timeout 11000ms exceeded.')
+PASS k_viewport_360x800 · bad=[] docSW=360 iw=360 minFont=22.4
+Traceback (most recent call last):
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 801, in run_viewport_long
+    wait_act(pg, "evening", timeout=14000)
+  File "D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\tools\gate\mb85_probe.py", line 241, in wait_act
+    pg.wait_for_function(
+  File "D:\tools\anaconda\lib\site-packages\playwright\sync_api\_generated.py", line 12436, in wait_for_function
+    self._sync(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_page.py", line 1136, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_frame.py", line 910, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+  File "D:\tools\anaconda\lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 14000ms exceeded.
+FAIL k_viewport_375x667 · bad=["long scenario crash TimeoutError('Page.wait_for_function: Timeout 14000ms exceeded.')"] docSW=375 iw=375 minFont=21.504
+PASS k_viewport_390x844 · bad=[] docSW=390 iw=390 minFont=20.6766
+PASS l_pageerrors · pageerrors=[]
+SOME RED 6/11 → D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\game\data\evidence\mb85-2026-12-21\mb85-probe.json

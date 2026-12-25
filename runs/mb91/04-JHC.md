@@ -1,0 +1,39 @@
+# JHC · MB91′ 看得见的锅气（fork52 / batch/mb91-guoqi）
+
+- **id**: mb91-guoqi-t3
+- **from**: W2 fork52（老友粉店，起点 main `7e4155f2`）
+- **to**: W0 主任务窗 `cs_29t7hTEEvb`（回执走原生 `session_reply`）
+- **goal**: 在不改模拟/经济/文案的前提下，让营业幕看得见出碗与进账：只读真实分钟增量驱动短命粒子层（落碗亮点/轨迹 + 收钱金色小点），缺真实烹饪档就显式不假造热度。
+- **user**: 老友粉店玩家（营业时看得见每碗每笔钱的即时反馈，又不被遮挡/卡顿/闪烁；少动效或低端设备也照常能玩完整局）。
+- **acceptance**:
+  - `diffLiveView(prev,next)` 纯函数空/异常/缺字段/回退→空，固定顺序与确定性 seq；`liveViewOf` 只读真实字段且不产 `heatTier`。
+  - `createLiveFx` 池≤80，真界面落碗像素耦合 41/41、进账金色耦合 41/41；reduce/hidden/无Canvas2D 各有真读数；五视口不遮挡；短测 fps60 长任务0；fx-off 消融目标红而营业仍绿。
+  - tsc0，串行全量 256 文件/2621 例，build×2 同 id `b9d11fcf1c`，copy/eye/debug 门过；长跑前后同 7 天 avg60 heap0 仅既有 dev 接口红。
+  - 只交允许文件，sim/server 零改，四种子沿用基线并注明未亲跑；P1423 入档；不 push/deploy，不写共享账本。
+- **scope**: `game/src/render/liveFx.ts`（新）、`game/src/flow/shell.ts`、`game/src/flow/shell.css`、`game/tools/mb91.test.ts`（新）、`tools/gate/mb91_probe.py`（新）、`docs/批MB91-锅气-2026-12-25.md`（新）、`runs/mb91/**`、`game/data/evidence/mb91-2026-12-25/**`；分支 `batch/mb91-guoqi` 提交不 push。
+- **not_doing**:
+  - 不改 `game/src/sim/**`、server、数值、经济、AI 预算、既有文案与句池；不补/改依赖、素材、字体或持久化 schema。
+  - 不假造烹饪热度或蒸汽/火舌（无真实来源）；不把静态 world 蒸汽当状态；真实热度留 P1423。
+  - 不写 ACCEPTANCE/ledger、不 push/deploy、不宣称上线或最终验收；不把自动长跑当真人试玩。
+  - 不改旧探针断言/阈值漂绿；旧 z_tree/旧等待口径照实归属。
+- **basis**:
+  - 任务书：W0 `m18326`（T1）、T1 放行 G-T1 后的 T2 指令；计划 `runs/mb91/01-计划.md`；方案 `docs/产品/锅气与阿莫-2026-12-25/03-方案.md`、`02-定形.md`、`04-JHC.md`。
+  - 真实字段：`game/src/sim/types.ts` `CustomerFlow`/`GameState`、`flow/liveDay.ts`、`flow/shell.ts`（营业幕）——能拿到 minute/served/revenue/queue/settled，拿不到 heatTier。
+  - 读数：`runs/mb91/run.json`（20/20）与 `summary.json`；日志 `runs/mb91/{tsc,vitest,build,copy_gate,debug-exit,probe,probe-rerun,probe-mutate,eye-gate,perf-after,regress-*}.log`；证据 `game/data/evidence/mb91-2026-12-25/**`。
+- **assumptions**:
+  - 真实浏览器采样看到的是 Canvas2D 合成层，不写入业务状态；`LiveView` 的 minute 来自 `flow.minuteOfDay`，同分钟多次 tick 可能无变化，差分空就不发事件。
+  - `heatTier` 接口只供未来真实字段接入，单测构造值不进入生产；`queueDelta` 当前仅差分/契约，不绘制（留给 MB92 以后）。
+  - 「没有烹饪热度字段」只保留两类可视，是 G-T1 同意的红线收窄结果，不是漏做；P1423 是需求缺口不是缺陷。
+  - 自动长跑只证脚本路径、帧率、堆与错误边界；真人体验未含。
+- **open_questions**:
+  - 真实烹饪热度/起热进度后续由哪个批次、什么只读字段来源提供（P1423），需 W0 排期与产品口径；本批不碰 sim。
+  - MB85 旧探针的固定等待口径是否在后续测试卫生批修，需 W0/W1 归属；本批不改旧探针不记绿。
+  - 仅主窗决定是否合并 `batch/mb91-guoqi` 与是否后续上线；四种子未亲跑但 sim/server 0 diff，W0 可自行复跑复核。
+- **artifacts**:
+  - `game/src/render/liveFx.ts`：`diffLiveView`、`liveViewOf`、`createLiveFx`（固定 80 池、DPR、rAF、reduce/hidden/disabled fail-closed、dispose、stats）。
+  - `game/src/flow/shell.ts` / `shell.css`：营业舞台 `<canvas data-live-fx>`、挂载/差分接线/释放与层叠 CSS、reduce 隐藏。
+  - `game/tools/mb91.test.ts`：25 例纯函数/生命周期/异常/确定性。
+  - `tools/gate/mb91_probe.py`：真 Playwright P-01..P-11 + 五视口 + `--mutate fx-off` 契约消融；watchdog+dev_guard。
+  - `docs/批MB91-锅气-2026-12-25.md`、`runs/mb91/{01-计划.md,run.json,summary.json,03-验收.md,04-JHC.md}`、日志、`evidence/perf-{baseline,after}.json`、`game/data/evidence/mb91-2026-12-25/**`。
+- **gate**: G-T0 pass；G-T1 pass；G-T2 pass；G-T3 pass。test_gate 实际输出见 `runs/mb91/test-gate.log` / `test-gate.rc`。release pass（仅纯表现层 20/20，P1423 属后续缺口）。
+- **next**: W0 复核分支 `batch/mb91-guoqi` 并决定合入/上线；后续若拍板 P1423，由 sim 先提供只读真实热度字段再接蒸汽/火舌；玩家侧无需操作，本批是营业画面即时反馈，不改变经营数值。

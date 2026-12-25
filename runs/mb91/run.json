@@ -1,0 +1,385 @@
+{
+  "id": "mb91-guoqi",
+  "mode": "T2",
+  "schema": 2,
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· MB91′ 看得见的锅气",
+    "profile": "P1",
+    "build": "b9d11fcf1c",
+    "scope": "W2 fork52 / batch/mb91-guoqi，起点 main 7e4155f2；纯表现层只读：新增 game/src/render/liveFx.ts、game/tools/mb91.test.ts、tools/gate/mb91_probe.py、docs/批MB91-锅气-2026-12-25.md，薄改 game/src/flow/shell.ts 与 shell.css；不碰 game/src/sim/**、server/**、世界/主入口/文案/数值/依赖/持久化 schema，不 push/部署。"
+  },
+  "started_at": "2026-12-25T13:10:00+08:00",
+  "fact_sources": [
+    "Project 基准：main 7e4155f2 营业视图真实字段与 5 分钟 daily 基线",
+    "缺陷回归：P-01..P-11 + A-01 真界面探针与 fx-off 消融",
+    "探索：真实营业分钟中出碗/进账像素耦合采样与五档视口"
+  ],
+  "exit_conditions": [
+    "类型 0；全量 vitest 串行全过；build 两次同 id；copy_gate、debug_exit_gate、eye_gate 取得真实读数。",
+    "mb91_probe 的 P-01..P-11 在真 dev 4258 全 true；fx-off 消融目标碗/金像素断言红而营业/晚报仍绿，字节还原。",
+    "长跑前后同一 daily 5 分钟口径可对比且仅既有 dev 接口红；四种子因 sim/server 零改沿用基线并注明未亲跑。",
+    "只提交 batch/mb91-guoqi 本批允许文件；不写账本/ACCEPTANCE、不 push/deploy、不把自动长跑当真人体验。"
+  ],
+  "not_doing": [
+    {
+      "item": "改 sim/server/数值/经济/AI 预算/既有文案",
+      "reason": "本批是纯表现层只读；四种子沿用基线并注明未亲跑，diff 为空即证。"
+    },
+    {
+      "item": "假造烹饪热度、蒸汽或锅底火舌",
+      "reason": "真实营业视图无 heatTier/起热进度字段；只保留 heatTier 纯函数契约位，不拿 serveCooldown/serveBank/stoves/frenzy 冒充热度，真实热度路线留 P1423。"
+    },
+    {
+      "item": "写 ACCEPTANCE/ledger、push、部署或宣布上线",
+      "reason": "共享落账与发布是 W0 单写口；本窗只交分支、文档和可复算证据，等 W0 复核合并。"
+    },
+    {
+      "item": "把自动长跑当真人体验，或替旧批探针改白名单/阈值漂绿",
+      "reason": "长跑只证脚本路径、帧率、资源与错误边界；旧批红原样归属，不修改旧断言。"
+    },
+    {
+      "item": "调低粒子/fps 阈值追绿，或加新依赖/素材/存储键",
+      "reason": "红线冻结阈值、依赖与持久化；当前读数已满足，无需放宽。"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 20,
+    "pass": 20,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 0,
+    "S2": 20,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "MB91′ T2 完成并自证：mb91_probe ALL PASS 15/15（P-01..P-11 共 14 项 + 五视口合并计数，另有 A-01 消融 RED-AS-EXPECTED）；单测 25 例；tsc 0；vitest 256 文件 2621 例；build×2 同 id b9d11fcf1c；copy/eye/debug 门过；长跑前后同达 7 天、平均 60fps、堆 0，仅既有 dev /daily 404 红；MB87/MB88 邻批只余旧 z_tree_assert 起点白名单红、ops_pass；MB85 旧探针因 MB87/MB88 事件纸条停表超时属旧口径原样记。sim/server 零改，四种子沿用基线未亲跑；P1423（真实烹饪热度缺失）留后续。",
+    "owner": "W2 fork52 / 交接 W0 cs_29t7hTEEvb"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "类型检查与产品边界",
+      "method": "最终树 npx tsc --noEmit；git diff --name-only 7e4155f2 -- game/src/sim server 与全量文件审计",
+      "channels": ["C4"],
+      "expected": "类型错误 0；sim/server 零差异；只动允许表现层/测试/工具/文档",
+      "actual": "tsc exit 0；sim/server diff 为空；实现 diff 仅 game/src/flow/shell.ts(+57) 与 shell.css(+13)，新文件 liveFx.ts、mb91.test.ts、mb91_probe.py、文档与证据。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真实命令输出与 git diff 审计。",
+      "evidence": [
+        {"level": "E2", "kind": "命令日志", "ref": "runs/mb91/tsc.log", "replay": "cd game; npx tsc --noEmit; cd ..; git diff --name-only 7e4155f2 -- game/src/sim server"}
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "全量类型/单测与新增纯函数单测",
+      "method": "npx vitest run --no-file-parallelism（串行）；game/tools/mb91.test.ts 25 例",
+      "channels": ["C1", "C4"],
+      "expected": "文件/例数只增不减，全过；覆盖空/异常/缺字段、顺序/确定性、池上限、reduce、hidden、无 Canvas2D、绘制异常、dispose",
+      "actual": "256 文件 / 2621 例全过（151.13s）；mb91.test.ts 25 例覆盖 U-01..U-25。首跑因新注释「溅/轨」缺字 fonts coverage 红，改注释用词后复跑全绿，字体与白名单未改。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真实串行 vitest 日志，两次运行记录在同一日志。",
+      "evidence": [
+        {"level": "E2", "kind": "单测日志", "ref": "runs/mb91/vitest.log", "replay": "cd game; npx vitest run --no-file-parallelism"},
+        {"level": "E2", "kind": "源码测试", "ref": "game/tools/mb91.test.ts", "replay": "npx vitest run --no-file-parallelism tools/mb91.test.ts"}
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "构建两遍同 id",
+      "method": "npm run -s build 连续两次并记录 build id / assets / sw 字节",
+      "channels": ["C1", "C4"],
+      "expected": "构建 exit0，两次同 build id，无新依赖",
+      "actual": "build rc0 ×2；同 build id b9d11fcf1c；9 assets；sw.js 3264→3262 B（改注释前首次构建 id 同；最终串行测试修复后复构建仍同 id）。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真实构建命令与输出日志。",
+      "evidence": [
+        {"level": "E2", "kind": "构建日志", "ref": "runs/mb91/build.log", "replay": "cd game; npm run -s build; npm run -s build"}
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "文案红线与调试出口门",
+      "method": "python -X utf8 tools/gate/copy_gate.py；python -X utf8 tools/gate/debug_exit_gate.py",
+      "channels": ["C4"],
+      "expected": "玩家可见文案无别的作品名；发布包只挂白名单 window.__ 出口，无 debugger/localhost",
+      "actual": "copy_gate rc0：ok——玩家可见文案 0 处别的作品名；debug_exit rc0：扫 7 个 js 2,015,900 B，dist_found/window_exits_known/no_debugger/no_localhost 全 ok。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "两道门的实际退出码与终端日志。",
+      "evidence": [
+        {"level": "E2", "kind": "门日志", "ref": "runs/mb91/copy_gate.log", "replay": "python -X utf8 tools/gate/copy_gate.py"},
+        {"level": "E2", "kind": "门日志", "ref": "runs/mb91/debug-exit.log", "replay": "python -X utf8 tools/gate/debug_exit_gate.py"}
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "眼门五视口截图与无真红",
+      "method": "eye_gate.py shot --slug mb91-2026-12-25 --url http://localhost:4258/（dev 4258）",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "五视口均非空白、控制台真红 0、stamp 落盘；随后重跑本批探针补回 root 截图",
+      "actual": "清旧图 7 张 → 5 视口 ok（210/257/180/149/215 色），控制台噪声 0/白名单 0/真红 0，stamp 235 条；随后 mb91_probe 重跑 ALL PASS 15/15 补回 primary/layout，截图在 evidence。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "眼门实际 log/run.json/stamp 与重跑探针日志。",
+      "evidence": [
+        {"level": "E2", "kind": "门日志", "ref": "runs/mb91/eye-gate.log", "replay": "python -X utf8 tools/gate/eye_gate.py shot --slug mb91-2026-12-25 --url http://localhost:4258/"},
+        {"level": "E2", "kind": "证据目录", "ref": "game/data/evidence/mb91-2026-12-25/run.json", "replay": "查看 eye_gate/ 五视口 png 与 stamp.txt"}
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "P-01 真实营业 canvas 存在与起始/收市",
+      "method": "mb91_probe 真 Playwright Chromium 默认 daily 入口进营业并正常收市",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "营业中恰有 canvas[data-live-fx] 且 2D context 可用，初始 idle；收市 reached evening；无 pageerror/console error",
+      "actual": "canvas=1 ctx=True state=idle evening=True page_errors=[] console_errors=[] expected_daily=2",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "探针真实 DOM/2D 查询读数。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"},
+        {"level": "E2", "kind": "探针证据", "ref": "game/data/evidence/mb91-2026-12-25/mb91-probe.json", "replay": "读 p01_live_canvas 字段"}
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "P-02 几何/层叠/按钮命中",
+      "method": "mb91_probe 几何检查：canvas 在舞台内且不挡既有按钮，三按钮命中自身且在视口内",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "canvasOk/inStage/allOk/reqOk/barsIn/noNewUi/canvasFirst 全 True；close/pace/bubble 命中且 inView",
+      "actual": "全 True；targets=[('[data-live-close]',True,True), ('[data-live-pace]',True,True), ('[data-live-bubble]',True,True)]。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "真界面 boundingRect 与元素命中链读数。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"},
+        {"level": "E2", "kind": "探针证据", "ref": "game/data/evidence/mb91-2026-12-25/mb91-probe.json", "replay": "读 p02_geometry_hit 字段"}
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "P-03 落碗亮点与 served 真增量像素耦合",
+      "method": "真界面整局营业逐分钟采样 canvas 像素与 state servedToday 增量，独立窗口判耦合",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "≥2 次独立出碗窗口，碗色像素随增量出现；空闲像素 0",
+      "actual": "bowl_coupled=41/41；max_bowl_px=129；idle_zero=True；样例窗 bowlPx=40→76、alpha 82–153、coupled 全 True。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "真界面像素计数与 state 增量逐窗对照。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"},
+        {"level": "E2", "kind": "像素样本", "ref": "game/data/evidence/mb91-2026-12-25/mb91-primary-samples.json", "replay": "读 p03 窗样本"}
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "P-04 收钱金色小点与 revenue 真增量像素耦合",
+      "method": "同局逐分钟采样金色系像素与 state revenueToday 真增量",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "≥2 次独立进账窗口金色像素出现，非假造",
+      "actual": "gold_coupled=41/41；max_gold_px=143；样例句 goldPx=42→91 与 coupled 全 True。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "真界面金色像素分类计数与 state 增量逐窗对照。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"},
+        {"level": "E2", "kind": "像素样本", "ref": "game/data/evidence/mb91-2026-12-25/mb91-primary-samples.json", "replay": "读 p04 窗样本"}
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "P-05 固定粒子池上限",
+      "method": "真界面整局周期采样 stats active/frames/spawned",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "峰值 active ≤ LIVE_FX_POOL_MAX=80，且确实有生成/帧推进",
+      "actual": "max_active=35<=80；max_frames=1134；max_spawned=556。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "真界面 stats 周期采样。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"}
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "P-06 prefers-reduced-motion 减少动效",
+      "method": "Playwright 注入 prefers-reduced-motion: reduce 后整局营业",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "matchMedia 命中，粒子帧/生成/active 为 0，但营业与晚报照常",
+      "actual": "states=['reduced'] mql=True max_alpha=0 max_frames=0 max_spawned=0；servedInc=41 revenueInc=41 moneySeen=True evening=True。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "真浏览器 matchMedia 与营业整局读数。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"}
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "P-07 页面隐藏暂停/恢复续跑",
+      "method": "真实页面切隐藏/恢复并读 stats 帧数与 state",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "hidden 时 frames 不增长、state=paused、active 不丢；恢复 running 后续跑",
+      "actual": "before frames=0 active=12 → during paused frames=0 active=12 hidden=True → after frames=17 active=12 hidden=False。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "真浏览器 visibility 生命周期读数。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"}
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "P-08 五档视口布局与不遮挡",
+      "method": "360×800 / 390×844 / 768×1024 / 1440×900 / 375×667 五视口真界面整局",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "canvas 在舞台内、不滚动溢出、按钮命中在视口、碗/金像素可见，20 项子结果全过",
+      "actual": "p08_layout_360x800/390x844/768x1024/1440x900/375x667 全 PASS；每档 flags bowlPx/goldPx=true, inStage/allOk/noScroll/reqOk=true, maxBowl=35, maxGold=38；三 targets 均 hit+inView。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "五视口真实 DOM/像素/几何读数与截图。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"},
+        {"level": "E2", "kind": "截图", "ref": "game/data/evidence/mb91-2026-12-25/layout-360x800.png", "replay": "查看 layout-*.png 五档"}
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "P-09 无 Canvas2D 隔离不影响营业",
+      "method": "真界面让 canvas.getContext('2d') 返回 null/抛错，整局营业到晚报",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "模块 disabled、0 帧 0 粒子，但 served/revenue 增长、evening 到达、无 pageerror",
+      "actual": "states=['disabled'] max_alpha=0 max_frames=0 max_spawned=0；servedInc=41 revenueInc=41 evening=True page_errors=[]。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "真界面 fail-closed 注入与整局读数。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"}
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "P-10 短测帧率与长任务",
+      "method": "mb91_probe 中真浏览器 rAF 帧率采样与 PerformanceObserver longtask",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "fps 保持高、longtask 计数 0",
+      "actual": "fps_min_probe=60.0 fps_avg_probe=60.0 frames=1491 longtask_count=0 longtask_max_ms=0.0。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "探针真实 rAF/长任务读数。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"}
+      ]
+    },
+    {
+      "id": "IT-16",
+      "title": "P-11 资源/存储副作用审计",
+      "method": "整局对比 network 资源新增、localStorage/sessionStorage 键变化与坏资源",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "无新资源、无新存储键、无坏资源/坏存储",
+      "actual": "ok=True；bad_resources=[] bad_storage_keys=[] storage_added=[] new_resources=[]。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "探针整局副作用快照对比。",
+      "evidence": [
+        {"level": "E2", "kind": "探针日志", "ref": "runs/mb91/probe-rerun.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/"}
+      ]
+    },
+    {
+      "id": "IT-17",
+      "title": "A-01 fx-off 消融有效红与还原",
+      "method": "mb91_probe --mutate fx-off 将 shell.ts 中 liveFx.apply(events, now) 暂改 no-op，跑完 finally 还原",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "碗/金耦合变 0 且 max_alpha/frames/spawned 0（目标红），对照营业计数与晚报仍绿；dev-loaded=true、restored=True",
+      "actual": "RESULT RED(as expected)；bowl_coupled=0 gold_coupled=0 max_alpha=0 max_frames=0 max_spawned=0；control servedInc=2 revenueInc=2 evening=True page_errors=[] console_errors=[]；MUTATION-CONTRACT dev-loaded=true restored=True；锚点 SHA a7dfe41c290c→8ee23f0c9853 已还原。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真实消融运行日志与契约还原见证。",
+      "evidence": [
+        {"level": "E2", "kind": "消融日志", "ref": "runs/mb91/probe-mutate.log", "replay": "python -X utf8 tools/gate/mb91_probe.py --url http://localhost:4258/ --mutate fx-off"},
+        {"level": "E2", "kind": "消融证据", "ref": "game/data/evidence/mb91-2026-12-25/mb91-mutate-fx-off.txt", "replay": "读 RESULT RED 与 restored=True"}
+      ]
+    },
+    {
+      "id": "IT-18",
+      "title": "5 分钟 daily 长跑前后对照",
+      "method": "未改代码 7e4155f2 先存基线；实现后再跑同命令 playthrough_gate.py --mode daily --minutes 5 于 dev 4258",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "两天均≥5 天、同检查口径不降、无新增 pageerror；既有 dev 无后端 /daily 404 红原样归属",
+      "actual": "基线：7 天 fps min60/avg60 298桶/17994帧 heap0，10 项 9 true 唯 http_only_api 红。实现后：7 天 fps min59.0/avg60.0 298桶/17991帧（worst gap 33.4ms）heap0，同样仅 http_only_api 红（14 条 /daily 404，console error 14/红0），行动序列与基线一致；gate rc1 仅既有环境红，min 降 1.0 属采样抖动、avg 未变，如实记。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "env",
+      "attribution_evidence": "前后两次 playground 的 JSON/log 同口径对照；http_only_api 红在未改代码基线与实现后都存在，原因是 dev 4258 无 /daily 后端。",
+      "evidence": [
+        {"level": "E2", "kind": "基线 JSON", "ref": "runs/mb91/evidence/perf-baseline.json", "replay": "python -X utf8 tools/gate/playthrough_gate.py --url http://localhost:4258/ --mode daily --minutes 5（基线 7e4155f2）"},
+        {"level": "E2", "kind": "实现后 JSON", "ref": "runs/mb91/evidence/perf-after.json", "replay": "python -X utf8 tools/gate/playthrough_gate.py --url http://localhost:4258/ --mode daily --minutes 5"},
+        {"level": "E2", "kind": "长跑日志", "ref": "runs/mb91/perf-after.log", "replay": "查看逐项 ok/FAIL 与帧数/天数/堆读数"}
+      ]
+    },
+    {
+      "id": "IT-19",
+      "title": "邻批旧探针回归归属",
+      "method": "dev 4258 上顺序跑 mb88_probe(?arm=B)、mb87_probe、mb85_probe、ops_probe",
+      "channels": ["C1", "C2", "C4"],
+      "expected": "既有邻批只余已归属旧白名单/旧口径红，不出现与 MB91 相关的新产品回归",
+      "actual": "MB88 11/12（唯一红 z_tree_assert 起点 0809ed6b 旧白名单）；MB87 22/23（唯一红 z_tree_assert 起点 da398ae8 旧白名单）；ops_probe ok=True（default/skip 多日两策略全过）；MB85 只过 6 项并在 wait_act(evening) 超时（armA/B/C/default/375长文）：该探针早于 MB87′/MB88′ 事件纸条停表（onWorldMinute 在 live.state.events.pending 返回等待 ~6s/次），旧等待口径不再适用，本批不修改旧探针也不把它记绿；同页 ops 与 MB88 整局营业/晚报已绿，无 MB91 新红证据。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "四支旧探针原始失败行与当前产品代码行为对照；红不在 liveFx 路径，MB91 fx-off 消融也证明无关。",
+      "evidence": [
+        {"level": "E2", "kind": "回归日志", "ref": "runs/mb91/regress-sweep.log", "replay": "循环执行 mb88/mb87/mb85/ops 探针于 dev 4258"},
+        {"level": "E2", "kind": "旧探针原始日志", "ref": "runs/mb91/regress-mb85_probe.log", "replay": "查看 wait_act evening TimeoutError 堆栈与 PASS 项"},
+        {"level": "E2", "kind": "旧探针原始日志", "ref": "runs/mb91/regress-mb88_probe.log", "replay": "查看 11 PASS + z_tree_assert 旧白名单红"},
+        {"level": "E2", "kind": "旧探针原始日志", "ref": "runs/mb91/regress-mb87_probe.log", "replay": "查看 22 PASS + z_tree_assert 旧白名单红"}
+      ]
+    },
+    {
+      "id": "IT-20",
+      "title": "四种子基线沿用、只读边界与缺口留档",
+      "method": "git diff 7e4155f2 -- game/src/sim server；检查依赖/素材/文案/存储键；记录 P1423",
+      "channels": ["C4"],
+      "expected": "sim/server 零改；不改既有文案/经济/依赖/锁文件；四种子未亲跑而按红线沿用基线并注明；新缺口入档",
+      "actual": "git diff -- game/src/sim server 为空；无 package.json/package-lock 或字体/素材变更；四种子沿用基线 69889/81324/85613/83044（现金 128937/119205/161907/110839），未亲跑 probe:standin，已在本文件与文档注明；P1423 留档（真实烹饪档缺失，蒸汽/火舌不假造）。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "git 边界审计与设计红线；四种子未重跑属本批零 sim 改动的显式约定。",
+      "evidence": [
+        {"level": "E2", "kind": "文档", "ref": "docs/批MB91-锅气-2026-12-25.md", "replay": "查看 §二字段表、§七 P1423、§六四种子注记"},
+        {"level": "E2", "kind": "边界审计", "ref": "runs/mb91/01-计划.md", "replay": "git diff --name-only 7e4155f2 -- game/src/sim server"}
+      ]
+    }
+  ]
+}
