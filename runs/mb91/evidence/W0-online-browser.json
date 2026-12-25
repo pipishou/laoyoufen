@@ -1,0 +1,30 @@
+{
+  "url": "http://8.134.86.249/laoyoufen/",
+  "started_at": "2026-12-25T21:56:27",
+  "finished_at": "2026-12-25T21:56:36",
+  "browser": "Chromium 148.0.7778.96",
+  "viewport": "390x844 mobile touch, fresh context",
+  "live": {
+    "act": "running",
+    "flowLive": "1",
+    "fxCanvas": true,
+    "fxAttrs": {
+      "class": "daily-live-fx",
+      "data-live-fx": "",
+      "aria-hidden": "true",
+      "width": "390",
+      "height": "700",
+      "data-fx-state": "running",
+      "data-fx-active": "6",
+      "data-fx-frames": "35",
+      "data-fx-spawned": "12"
+    },
+    "canvasCount": 2,
+    "head": "第 1 天 06:13 已卖 1 碗 今日营收 ¥10 招呼一声 粉滑汤浓，对味。 这一碗，吃得踏实。 看这火候，稳得住。 +¥10 这锅汤，不能亏待。 收市 节奏：标准"
+  },
+  "screenshot": "D:\\项目\\REA\\REA\\重构\\老友粉店\\runs\\mb91\\evidence\\W0-online-live.png",
+  "pageerrors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "expected_api_noise_count": 0
+}

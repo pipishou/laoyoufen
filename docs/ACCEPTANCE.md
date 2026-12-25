@@ -3266,3 +3266,9 @@ MB90′ 是老板 2026-12-25 拍板「体验升级按推荐方案放行」后的
 - **真人检查点**：按老板“按推荐放行”的决定，MB91′ 上线后请**三名不同真人**各试玩，只问：“今天营业的时候，你看到了什么？感到了什么？”记录原话；若无人说出与本批落碗/进账亮点相关的瞬间，按计划**停 MB92′–MB94′**（不再堆声音/记忆/海报）。此检查点不等于 MB89′ 仍欠的“三名真人各两天原始记录”。
 - **仍 conditional**：MB89′ S0 IT-15 三人各两天原始记录未收，`runs/mb89/02-真机试玩记录模板.md` 仍空；旧债 P1412、P1413、P1365、P1393、P1394、P1343 原样保留。
 - **新缺口 P1423**：营业视图无真实烹饪档/起热进度（`heatTier` 无来源），蒸汽起热/火舌/汤面滚烫不可驱动；判据=sim 只读暴露确定性烹饪档/起热进度且不改经济语义 → `liveViewOf` 产出真实 `heatTier` → 补蒸汽火舌像素耦合与消融；现在不做因本批 sim 零改、不假造。下一批是否做由真人体感检查点与大目标（玩法/经济没被证明值得留）决定，**不自动续做 MB92′–94′**。
+
+### 一百一十一·五 上线与线上核对（2026-12-25 21:53–21:56）
+
+- W0 `deploy/deploy-cli.ps1 -SkipBuild` rc0：tar 0.74 MB · md5 **`591175ea39738913301101441013c831`** · 259 块 · static 16 files · service active · nginx reloaded；自检 8 项 ok，线上产物 `assets/index-CoddvDLt.js` 与本地 dist 一致（收口提交 `9c7f8fe` 后在 main 重建的 dist，build id `ae53907237`；build id 随 HEAD 变）。
+- `runs/mb91/evidence/W0-online-sha256.txt`：线上 16 文件 SHA256 与本地 dist **16/16 SAME**；`W0-online-browser.json`（Chromium 148、390×844 移动触屏干净档案，真实点击选铺→选配置→开门→晨报→选牌→营业）：`live.act="running"`，新 FX canvas 存在（`data-live-fx`、`data-fx-state="running"`、`data-fx-active="6"`、`data-fx-frames="35"`、`data-fx-spawned="12"`），正文“已卖 1 碗 今日营收 ¥10”，`pageerrors=[]`、非法 console/response 0。自动化机器走查，不是三名真人试玩。
+- 真人检查点仍未过（待老板安排 3 名不同真人各问两句并留原话）；MB89′ 仍 conditional 17/19。
