@@ -1,0 +1,800 @@
+{
+  "mutate": "fx-off",
+  "url": "http://localhost:4258/",
+  "start": "7e4155f2",
+  "red_assertions": true,
+  "control_green": true,
+  "valid_red": true,
+  "analysis": {
+    "bowl_windows": [
+      {
+        "t": 3818.8,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 4435.5,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 5268.8,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 5902,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 6318.8,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 6735.4,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 9235.3,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 9651.9,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 10268.6,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 10901.9,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 11518.5,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 11735.2,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 12568.5,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 12985.2,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 13401.8,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 13818.4,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 14235.1,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 14651.7,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 14851.7,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 15485,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 15685,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 15901.7,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 16318.3,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 16735,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 16934.9,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 19018.3,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 20068.2,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 20268.2,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 21318.1,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 21734.8,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 22351.4,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 22568.1,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 22984.8,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 23184.7,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 23601.4,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 23818,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 24018,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 24434.7,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 24651.3,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 25067.9,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 25684.6,
+        "kind": "bowl",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      }
+    ],
+    "gold_windows": [
+      {
+        "t": 3818.8,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 4435.5,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 5268.8,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 5902,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 6318.8,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 6735.4,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 9235.3,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 9651.9,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 10268.6,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 10901.9,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 11518.5,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 11735.2,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 12568.5,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 12985.2,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 13401.8,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 13818.4,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 14235.1,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 14651.7,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 14851.7,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 15485,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 15685,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 15901.7,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 16318.3,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 16735,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 16934.9,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 19018.3,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 20068.2,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 20268.2,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 21318.1,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 21734.8,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 22351.4,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 22568.1,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 22984.8,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 23184.7,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 23601.4,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 23818,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 24018,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 24434.7,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 24651.3,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 25067.9,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      },
+      {
+        "t": 25684.6,
+        "kind": "cash",
+        "bowlPx": 0,
+        "goldPx": 0,
+        "alpha": 0,
+        "hashes": 0,
+        "coupled": false
+      }
+    ],
+    "bowl_coupled": 0,
+    "gold_coupled": 0,
+    "max_active": 0,
+    "max_alpha": 0,
+    "max_gold": 0,
+    "max_bowl_px": 0,
+    "max_frames": 0,
+    "max_spawned": 0,
+    "pixel_samples": 747,
+    "max_served": 51,
+    "max_revenue": 554,
+    "served_increases": 41,
+    "revenue_increases": 41,
+    "idle_zero_after_burst": false,
+    "fps_avg_probe": 60.0,
+    "fps_min_probe": 60.0,
+    "sample_frames": 1493,
+    "longtask_count": 0,
+    "longtask_max_ms": 0.0
+  },
+  "progress_after_events": {
+    "n": 157,
+    "servedInc": 2,
+    "revenueInc": 2,
+    "maxActive": 0,
+    "maxAlpha": 0,
+    "maxGold": 0,
+    "maxBowl": 0,
+    "frames": 0,
+    "state": "idle",
+    "canvas": true,
+    "ended": false,
+    "moneySeen": true
+  },
+  "evening_ok": true,
+  "page_errors": [],
+  "console_errors": [],
+  "error": null,
+  "mutation_contract": {
+    "file": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52\\game\\src\\flow\\shell.ts",
+    "before_sha256": "a7dfe41c290c46cb1f68aea1c4ba29db8a387420127f6715091430b610176d7c",
+    "mutated_sha256": "8ee23f0c9853b2484c674f4e40cb5cd1de1cc4a97170b4cddca6cc432a33efe7",
+    "baseline_transform_sha256": "d958cea3a867d69a082cb4cf26d15fd81d60ab9bff99da035417f10de54494e9",
+    "mutated_transform_sha256": "2c39ab8e1e80f53481128517ca3d23112dbb3382bcb278b6fab6cfc73cca539e",
+    "dev_loaded": true,
+    "restored": true,
+    "restored_sha256": "a7dfe41c290c46cb1f68aea1c4ba29db8a387420127f6715091430b610176d7c"
+  },
+  "restored": true
+}

@@ -1,0 +1,4 @@
+mutate=fx-off expect P-03/P-04 RED while served/revenue/evening still GREEN
+bowl_coupled=0 gold_coupled=0 max_alpha=0 max_frames=0 max_spawned=0
+control: servedInc=2 revenueInc=2 evening=True page_errors=[] console_errors=[]
+RESULT RED(as expected) mutate=fx-off restored=True

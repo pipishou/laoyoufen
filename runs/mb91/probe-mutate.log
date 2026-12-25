@@ -1,0 +1,6 @@
+[watchdog] mb91 上表 420s：超时打栈并 exit 97
+MUTATION-CONTRACT shell.ts sha a7dfe41c290c->8ee23f0c9853 transform d958cea3a867->2c39ab8e1e80 dev-loaded=true restored=True sha=a7dfe41c290c
+mutate=fx-off expect P-03/P-04 RED while served/revenue/evening still GREEN
+bowl_coupled=0 gold_coupled=0 max_alpha=0 max_frames=0 max_spawned=0
+control: servedInc=2 revenueInc=2 evening=True page_errors=[] console_errors=[]
+RESULT RED(as expected) mutate=fx-off restored=True
