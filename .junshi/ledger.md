@@ -3129,3 +3129,12 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 决议：批准方案 A 分桌推荐，**先做 MB90′ 地基（W1/fork51）+ MB91′ 视觉锅气（W2/fork52）最小闭环**；MB91′ 后设真人检查点（老板安排 3 名目标玩家各两天，至少 2 人说出具体舒服瞬间、2 人次日愿主动再开、1 人自愿存/转晚报）；吐点通过自动走 MB92′ 声音（W1）→ MB93′ 阿莫记忆（W3）→ MB94′ 海报（W2）。任何一批真人说更吵/更晕/更烦即停；数值逐位不变，不改 sim/远程 AI 调用预算。
 - 方案件：`docs/产品/锅气与阿莫-2026-12-25/`（product.json 判定源、01-洞察、02-定形、03-方案、04-JHC）；决策卡 `.junshi/decision-cards/2026-12-25-体验升级.md`。聚鲸产品门禁自检：方案包本身无报错；退出 1 仅来自技能全局旧学习账 4 条 E32 到期未复盘（未篡改）。
 - 当前动作：仅派 MB90′ 任务书给 W1；W2/W3 待命。真人基线（3 人×两天原始记录）尚未收，MB89′ 线上 release 仍 **conditional（17/19）**，不称全面验收完成。
+
+### 行 274 · 2026-12-25 · MB90′ 收口：地基批（P1420/P1421/P1422 闭环，产品零改）
+
+- 合并链：W1/fork51 `batch/mb90-foundation`（main `c8f8b617` 起）提交 `18f1ccae` → W0 审 87 文件（docs/批MB90、runs/mb90、tools/gate 的 mb84/mb87/mb88 消融适配 + 新增 `mutation_contract.py`、`mb90_touch_probe.py`、`playthrough_gate.py --mode daily`、2 个 Python 单测）→ `--no-ff` 合入 main `aeafe3f6`。`game/src`、`sim`、`server`、数值、文案、视觉零改动。
+- P1420 消融工具稳健性闭环：`mutation_contract.py` 统一四支真实 dev 模块契约、字节锚点、加载等待、finally 还原 SHA；8 次注入全有效红并还原（MB84 pops/market、MB86 cover/instant、MB87 all-ok/no-arm、MB88 offline/truth），MB87 no-arm 19.84s 断言红非超时。正常基线保留旧白名单/统计红：MB84 9/10、MB86 74/76、MB87 22/23、MB88 11/12。证据 `runs/mb90/evidence/p1420/`、`evidence/mutations/`、`p1420-campaign-clean.log`（rc2 为旧基线红汇总）。
+- P1421 通用长跑门原生支持 daily：`playthrough_gate.py --mode daily` 5 分钟跑到第 7 天 rc0，fps min60/avg60、298 桶/17986 帧、堆增长 0、10 checks 全 true；classic 回归 5 分钟 39 天原 9 checks 全 true；错 URL 负样真红；报告分存 `daily-run.json`/`run.json`。P1422 真触屏探针 7/7（Pixel 8 模拟 Chromium148，牌幕/手边火/事件纸条双发均只结算一次，页/控制台 0 错误），未发现需改产品输入，未加 DOM 防抖。
+- 判定源：`runs/mb90/run.json` 19 项全 pass；`jujing-test/scripts/test_gate.py runs/mb90` → PASS rc0。W0 合并后亲跑：tsc rc0；vitest **255 文件 / 2596 例全过**（178.30s）——W1 日志写 256/2597 含运行时未入库临时测试 `tools/.tmp_mb90_find.test.ts` 1 例，已在文档更正，真实与 MB89′ 基线持平；Python 单测 6+5=11 例全过；build ×2 rc0 同 id `6bd1d6e1f3`、9 assets（`index-G1DmuSDh.js` 686.72 kB、CSS 162.89 kB）；copy_gate rc0、debug_exit rc0。W0 日志 `runs/mb90/evidence/W0-verify.txt`、`W0-build1/2.log`。
+- 文档：`docs/批MB90-地基-2026-12-25.md` 加 W0 收口与更正；`docs/ACCEPTANCE.md` 顶部当期换 MB90′、旧当期降上一批、末尾新增 §五·一百一十。
+- 还剩：MB89′ S0 IT-15 三名不同真人各两天原始记录仍未收，release 仍 **conditional（17/19）**；四种子逐位不变由 sim/数值零改推定，本批未重跑；旧探针白名单/口径债 P1412、P1413、P1365、P1393、P1394、P1343 原样。下一步按老板放行方案派 W2/fork52 做 MB91′ 视觉锅气最小刀，之后设真人检查点。
