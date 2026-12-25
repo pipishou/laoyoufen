@@ -1,0 +1,16 @@
+[playthrough] 自检端口表 4245-4248（4 个）
+[playthrough:daily] 跑了 0.15 分钟 · 到第 0 天（门槛 5）· 动作 {'site_alley': 1, 'style_first': 1, 'open_shop': 1}
+[playthrough:daily] fps min 0.0 / avg 0.0（桶 0 · 帧 0）
+[playthrough:daily] 堆采样 0 次 · 增长 未量到
+[playthrough:daily] console error 1 条（红 0）· 4xx 1 条（接口外 0）· action_error=TimeoutError: Page.wait_for_function: Timeout 15000ms exceeded.
+  FAIL  hud_alive
+  FAIL  days_reached
+  FAIL  phase_playing
+  FAIL  fps_min
+  FAIL  fps_avg
+  ok    errors_clean
+  ok    http_only_api
+  ok    api_budget
+  —     heap_bounded
+  FAIL  daily_cycles
+[playthrough:daily] 不通过：hud_alive, days_reached, phase_playing, fps_min, fps_avg, daily_cycles · 证据 → D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork51\game\data\evidence\playthrough\daily-run.json

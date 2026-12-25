@@ -1,0 +1,22 @@
+{
+  "run_id": "mb90-foundation",
+  "mode": "T2",
+  "build": "beec5e298a",
+  "generated_from": "run.json",
+  "numbers": {
+    "items_total": 19,
+    "pass": 19,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 0,
+    "S2": 19,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "测试地基三件闭环，19/19 pass。产品和数值零改；真实读数、限制与提交边界见 run.json、03-验收.md、04-JHC.md。"
+  }
+}

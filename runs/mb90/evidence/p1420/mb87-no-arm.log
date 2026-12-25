@@ -1,0 +1,9 @@
+[2026-12-25T11:58:29+08:00] D:\tools\anaconda\python.exe -X utf8 tools/gate/mb87_probe.py --url http://127.0.0.1:4249/ --mutate no-arm
+rc=1 elapsed=19.84s expected=1
+[watchdog] mb87 上表 420s：超时打栈并 exit 97
+MUTATION-CONTRACT hand.ts sha d2134550fa49->7370e2ea51f8 transform ca9910d6f0ec->3c7e45aa61b2 dev-loaded=true restored=True sha=d2134550fa49
+ABLATION no-arm RED-EXPECTED (hand.ts 临时改写，跑完已还原=True)
+FAILED 1/1; red=1
+RED e_cap_arms | mutant no-arm: arm=A (fireMax=0) fast first 1.4s bubbles=['pull'] first_t=0.12s —— 忽略上限时 A 臂仍冒气泡（正样 1.4s 内应为空）
+RESULT passed=0 total=1 mutate=no-arm
+

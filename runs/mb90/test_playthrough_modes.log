@@ -1,0 +1,16 @@
+python : test_classic_is_default_and_preflight_does_not_launch_browser (__main__.PlaythroughModesTest) ... ok
+所在位置 行:1 字符: 129
++ ... ew($false); python -X utf8 tools/gate/test_playthrough_modes.py -v *> ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_classic_is...desTest) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_existing_pure_url_and_port_parsers (__main__.PlaythroughModesTest) ... ok
+test_help_lists_both_modes_and_threshold (__main__.PlaythroughModesTest) ... ok
+test_invalid_mode_fails_cleanly (__main__.PlaythroughModesTest) ... ok
+test_missing_mode_value_fails_cleanly (__main__.PlaythroughModesTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.303s
+
+OK

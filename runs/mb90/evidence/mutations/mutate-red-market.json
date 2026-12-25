@@ -1,0 +1,132 @@
+{
+  "primary": {
+    "days": [
+      {
+        "day": 1,
+        "pops": {
+          "count": 6,
+          "firstMs": 133.2,
+          "maxGapMs": 1416.5,
+          "durationsMs": [
+            1366.7,
+            1383.2,
+            1366.7,
+            1366.6,
+            1366.5,
+            1516.6
+          ],
+          "allKinds": true,
+          "kinds": [
+            "combo",
+            "milestone",
+            "praise",
+            "revenue",
+            "serve"
+          ],
+          "combos": 1,
+          "praises": 2,
+          "allPointerNone": true,
+          "texts": [
+            "老友粉下锅了，灶火正旺。",
+            "客人夸今天的味道够劲。",
+            "进账跨过十元，锅气没白费。",
+            "客人夸今天的味道够劲。",
+            "第二十碗端出去了。",
+            "出餐三连，手都没停过！"
+          ]
+        },
+        "fire": {
+          "hit": true,
+          "hitTag": "BUTTON.daily-fire",
+          "disabled": false,
+          "rect": {
+            "x": 77.3,
+            "y": 538.9,
+            "w": 205.3,
+            "h": 52
+          },
+          "buttonPointer": "auto",
+          "layerPointer": "none"
+        },
+        "evening": {
+          "best": "今天最多人点老友粉，熟客簿添了二十位新面孔。",
+          "hook": "今天有客人嫌价高走了，明天先把这一处补齐。",
+          "headline": "阿莫算完账了：今天卖出五十六碗。",
+          "bestVoice": "evening-best",
+          "hookVoice": "evening-hook",
+          "bestLabel": "今日之最",
+          "hookLabel": "明日预告",
+          "stats": [
+            {
+              "k": "revenue",
+              "text": "674"
+            },
+            {
+              "k": "served",
+              "text": "56"
+            },
+            {
+              "k": "cash",
+              "text": "15655"
+            },
+            {
+              "k": "score",
+              "text": "68"
+            }
+          ]
+        }
+      }
+    ],
+    "screenshots": [
+      "360x800-morning.png",
+      "360x800-dialect.png",
+      "360x800-cards.png",
+      "360x800-running.png",
+      "360x800-evening.png",
+      "360x800-market.png"
+    ],
+    "initialMarket": "南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。",
+    "markets": [
+      "南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。",
+      "南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。"
+    ]
+  },
+  "rows": [
+    {
+      "name": "a_market",
+      "ok": false,
+      "detail": "red 3/3: 回南天 DOM='南宁 · 平常天\\n今天街上风平浪静，照常开门迎街坊。' state={'pid': 'mb84-probe-1', 'month': 1, 'day': 7} | 台风外围 DOM='南宁 · 平常天\\n今天街上风平浪静，照常开门迎街坊。' state={'pid': 'mb84-probe-1', 'month': 7, 'day': 12} | 两日文案不同 ['南宁 · 平常天\\n今天街上风平浪静，照常开门迎街坊。', '南宁 · 平常天\\n今天街上风平浪静，照常开门迎街坊。']"
+    },
+    {
+      "name": "b_dialect",
+      "ok": true,
+      "detail": "4/4 ok"
+    },
+    {
+      "name": "c_beats",
+      "ok": true,
+      "detail": "8/8 ok"
+    },
+    {
+      "name": "d_evening",
+      "ok": true,
+      "detail": "6/6 ok"
+    },
+    {
+      "name": "e_fire",
+      "ok": true,
+      "detail": "1/1 ok"
+    },
+    {
+      "name": "g_mobile",
+      "ok": true,
+      "detail": "22/22 ok"
+    },
+    {
+      "name": "i_console",
+      "ok": true,
+      "detail": "2/2 ok"
+    }
+  ],
+  "ok": false
+}

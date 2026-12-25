@@ -1,0 +1,15 @@
+[2026-12-25T11:50:25+08:00] D:\tools\anaconda\python.exe -X utf8 tools/gate/mb84_probe.py --url http://127.0.0.1:4249/?daily=box&z=/ --mutate market
+rc=1 elapsed=30.42s expected=1
+[watchdog] mb84 上表 420s：超时打栈并 exit 97
+MUTATE market: market.ts; dev transform changed and loaded
+FAIL a_market · red 3/3: 回南天 DOM='南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。' state={'pid': 'mb84-probe-1', 'month': 1, 'day': 7} | 台风外围 DOM='南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。' state={'pid': 'mb84-probe-1', 'month': 7, 'day': 12} | 两日文案不同 ['南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。', '南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。']
+PASS b_dialect · 4/4 ok
+PASS c_beats · 8/8 ok
+PASS d_evening · 6/6 ok
+PASS e_fire · 1/1 ok
+PASS g_mobile · 22/22 ok
+PASS i_console · 2/2 ok
+RED-OK mutate market
+MUTATION-CONTRACT market.ts sha 3c6ec5103636->97bc685f0812 transform 76eca25f1cb9->c586f3151699 dev-loaded=true restored=True sha=3c6ec5103636
+RESTORED True bytes=2034 sha=3c6ec5103636
+

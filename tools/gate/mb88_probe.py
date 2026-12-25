@@ -25,6 +25,7 @@ GAME = ROOT / "game"
 sys.path.insert(0, str(HERE))
 import probe_watchdog  # noqa: E402
 import dev_guard  # noqa: E402
+from mutation_contract import SourceMutation  # noqa: E402
 
 DEFAULT_URL = "http://localhost:4255/?arm=B"
 START = "0809ed6b"
@@ -803,50 +804,48 @@ def restore_file(path: Path, orig: str):
 def run_mutate(browser, base: str) -> int:
     outp_json = EVID / ("mb88-mutate-%s.json" % MUTATE)
     outp_txt = EVID / ("mb88-mutate-%s.txt" % MUTATE)
-    orig = None
+    mutation = None
     lines: list[str] = []
     verdict = False
     try:
         if MUTATE == "offline":
-            orig = patch_file(SHELL_TS, [], add_line=(MUT_OFF_ANCHOR, MUT_OFF_INSERT))
+            replacements = [(MUT_OFF_ANCHOR, MUT_OFF_ANCHOR + "\n" + MUT_OFF_INSERT)]
         else:
-            orig = patch_file(SHELL_TS, [MUT_TRUTH_OLD])
-        time.sleep(4.0)  # 让 Vite 的 HMR 重载先落定，避免新开页撞上导航
-        if MUTATE == "offline":
-            p = run_live_day(browser, base, offline=True, max_secs=34.0)
-            counts = log_counts(p)
-            red = counts["talks"] == 0 and counts["moneys"] == 0 and counts["amos"] == 0
-            verdict = red
-            lines.append("mutate=offline expect g_offline RED")
-            lines.append("counts=%s reached=%s elapsed=%s requests=%d" % (counts, p.get("reached"), p.get("elapsed"), len(p.get("reqs", []))))
-            lines.append("evening=%s" % json.dumps(p.get("evening"), ensure_ascii=False))
-            summary = {"mutate": "offline", "red": red, "counts": counts, "reached": p.get("reached"), "elapsed": p.get("elapsed"), "requests": [r["url"] for r in p.get("reqs", [])], "evening": p.get("evening")}
-        else:
-            try:
+            replacements = [MUT_TRUTH_OLD]
+        mutation = SourceMutation(base, SHELL_TS, replacements)
+        with mutation:
+            # 不等固定秒数：contract 已等到 dev 真正返回新模块。
+            if MUTATE == "offline":
+                p = run_live_day(browser, base, offline=True, max_secs=34.0)
+                counts = log_counts(p)
+                red = counts["talks"] == 0 and counts["moneys"] == 0 and counts["amos"] == 0
+                verdict = red
+                lines.append("mutate=offline expect g_offline RED")
+                lines.append("counts=%s reached=%s elapsed=%s requests=%d" % (counts, p.get("reached"), p.get("elapsed"), len(p.get("reqs", []))))
+                lines.append("evening=%s" % json.dumps(p.get("evening"), ensure_ascii=False))
+                summary = {"mutate": "offline", "red": red, "counts": counts, "reached": p.get("reached"), "elapsed": p.get("elapsed"), "requests": [r["url"] for r in p.get("reqs", [])], "evening": p.get("evening")}
+            else:
                 p = run_live_day(browser, base, max_secs=42.0)
-            except Exception:
-                time.sleep(2.5)
-                p = run_live_day(browser, base, max_secs=42.0)
-            log = p["log"]
-            eve = p.get("evening") or {}
-            ok, msg, info = money_truth_check(log, p.get("snaps") or {}, eve.get("report"))
-            moneys = sorted((log.get("moneys") or {}).values(), key=lambda r: r["t"])
-            red = (not ok) and any(str(m.get("amount")) == "11" for m in moneys)
-            verdict = red
-            lines.append("mutate=truth expect c_money_truth RED")
-            lines.append("truthOk=%s msg=%s" % (ok, msg))
-            lines.append("money sample=%s" % json.dumps(moneys[:4], ensure_ascii=False))
-            lines.append("evening=%s" % json.dumps(eve, ensure_ascii=False))
-            summary = {"mutate": "truth", "red": red, "truth_ok_under_mutate": ok, "info": info, "moneys": moneys[:8], "evening": eve, "counts": log_counts(p)}
+                log = p["log"]
+                eve = p.get("evening") or {}
+                ok, msg, info = money_truth_check(log, p.get("snaps") or {}, eve.get("report"))
+                moneys = sorted((log.get("moneys") or {}).values(), key=lambda r: r["t"])
+                red = (not ok) and any(str(m.get("amount")) == "11" for m in moneys)
+                verdict = red
+                lines.append("mutate=truth expect c_money_truth RED")
+                lines.append("truthOk=%s msg=%s" % (ok, msg))
+                lines.append("money sample=%s" % json.dumps(moneys[:4], ensure_ascii=False))
+                lines.append("evening=%s" % json.dumps(eve, ensure_ascii=False))
+                summary = {"mutate": "truth", "red": red, "truth_ok_under_mutate": ok, "info": info, "moneys": moneys[:8], "evening": eve, "counts": log_counts(p)}
+        summary["mutation_contract"] = mutation.witness()
     except Exception as exc:  # noqa: BLE001
         lines.append("MUTATE ERROR: %r" % (exc,))
         summary = {"mutate": MUTATE, "red": False, "error": repr(exc)}
         verdict = False
     finally:
-        if orig is not None:
+        if mutation is not None and mutation.original and not mutation.restored:
             try:
-                restore_file(SHELL_TS, orig)
-                time.sleep(1.5)
+                mutation.restore()
             except Exception as exc:  # noqa: BLE001
                 lines.append("RESTORE ERROR: %r" % (exc,))
     lines.append("RESULT %s mutate=%s" % ("RED(as expected)" if verdict else "NOT RED / ERROR", MUTATE))

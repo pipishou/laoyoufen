@@ -24,6 +24,7 @@ ROOT = HERE.parents[1]
 GAME = ROOT / "game"
 sys.path.insert(0, str(HERE))
 import probe_watchdog  # noqa: E402
+from mutation_contract import SourceMutation  # noqa: E402
 
 DEFAULT_URL = "http://localhost:4253/"
 START = "da398ae8"
@@ -792,21 +793,17 @@ def quick_early(browser, base: str, arm: str, secs: float = 1.3):
 
 
 def run_mutate(browser, base: str) -> int:
-    orig = HAND_TS.read_text(encoding="utf-8")
     old, new = MUT_ALL_OK if MUTATE == "all-ok" else MUT_NO_ARM
-    if old not in orig:
-        print("mutation anchor not found in hand.ts:", MUTATE, flush=True)
-        return 3
-    mut = orig.replace(old, new, 1)
     EVID.mkdir(parents=True, exist_ok=True)
+    mutation = SourceMutation(base, HAND_TS, [(old, new)])
     try:
-        HAND_TS.write_text(mut, encoding="utf-8")
-        time.sleep(0.9)  # 等 vite dev 重编译
-        arm = "C" if MUTATE == "all-ok" else "A"
-        rec = quick_early(browser, base, arm=arm, secs=1.4)
+        with mutation:
+            arm = "C" if MUTATE == "all-ok" else "A"
+            rec = quick_early(browser, base, arm=arm, secs=1.4)
     finally:
-        HAND_TS.write_text(orig, encoding="utf-8")
-    restored = HAND_TS.read_text(encoding="utf-8") == orig
+        if not mutation.restored and mutation.original:
+            mutation.restore()
+    restored = mutation.restored
     if MUTATE == "all-ok":
         red = "frenzy" in rec["kinds_first_1_3s"] or "serve" in rec["kinds_first_1_3s"]
         name = "a_three_bubbles"
@@ -815,7 +812,8 @@ def run_mutate(browser, base: str) -> int:
         red = len(rec["kinds_first_1_3s"]) > 0
         name = "e_cap_arms"
         why = f"mutant no-arm: arm=A (fireMax=0) fast first 1.4s bubbles={rec['kinds_first_1_3s']} first_t={rec['first_bubble_t']}s —— 忽略上限时 A 臂仍冒气泡（正样 1.4s 内应为空）"
-    out = {"mutate": MUTATE, "node": rec, "red": red, "restored": restored, "check": name, "why": why}
+    out = {"mutate": MUTATE, "node": rec, "red": red, "restored": restored, "check": name, "why": why,
+           "mutation_contract": mutation.witness()}
     (EVID / f"mb87-mutate-{MUTATE}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [f"ABLATION {MUTATE} RED-EXPECTED (hand.ts 临时改写，跑完已还原={restored})",
              f"FAILED 1/1; red={1 if red else 0}",

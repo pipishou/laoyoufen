@@ -1,0 +1,39 @@
+# JHC · MB90′ 地基批（fork51 / batch/mb90-foundation）
+
+- **id**: mb90-foundation-t3
+- **from**: W1 fork51（老友粉店，基线 main `c8f8b617`）
+- **to**: W0 主任务窗 `cs_29t7hTEEvb`
+- **goal**: 把消融工具变稳健、长跑门适配默认 daily 壳、验证真实触屏双事件；不给产品伪装修复。
+- **user**: 老友粉店玩家（只关心开档、选牌、手边火、事件纸条不被重复消费；本批只改内部测试设施，不改变他的界面或数值）。
+- **acceptance**:
+  - IT-01…IT-19 全部有真读数：类型0、串行单测256文件2597例、工具Python单测11例。
+  - P1420：四支正常基线逐支记录；八次故障注入均为目标断言红、契约见证 dev 加载且原字节 SHA 还原；无设施超时冒充有效红。
+  - P1421：`--mode daily` 5分钟真门到7天、fps60/60、10 checks true；classic默认回归9 checks true/39天；错URL负样非零。
+  - P1422：真实触屏390×844，牌幕/手边/事件均只结算一次（7/7），无产品输入改动。
+  - 两次构建同id `beec5e298a`，copy_gate 和 debug_exit_gate 过；sim/server零差异；test_gate PASS。
+- **scope**: `tools/gate/{mutation_contract.py,test_mutation_contract.py,test_playthrough_modes.py,mb90_touch_probe.py,mutation_contract.py,playthrough_gate.py,mb84_probe.py,mb87_probe.py,mb88_probe.py}`、`runs/mb90/**`、`docs/批MB90-地基-2026-12-25.md`；分支提交不 push。
+- **not_doing**:
+  - 不改产品/输入代码/sim/数值/文案/视觉；未复现P1422产品bug就不虚报修复。
+  - 不修改旧探针断言、门阈值或旧账来漂绿；旧范围/旧仪表红如实归因。
+  - 不写 ACCEPTANCE/ledger、不部署、不 push、不代填三名真人两天体验。
+- **basis**:
+  - 现场工具和源码：playthrough gate 原只支持经典HUD；MB87/MB88消融旧实现在候选上出现加载/等待时序不稳。
+  - 最终读数：`runs/mb90/run.json`；人读证据 `runs/mb90/03-验收.md`；原始日志 `runs/mb90/{tsc,vitest,build-2,copy_gate,debug_exit_gate}.log`、`runs/mb90/evidence/**`。
+  - `python -X utf8 ...test_gate.py runs/mb90` 的落盘输出 `runs/mb90/test-gate.log`。若与判定源冲突以 run.json 与门为准。
+- **assumptions**:
+  - 自动长跑量的是脚本可走、帧率、资源与错误边界，不等于真人感受；真人记录另收。
+  - P1422用Chromium148模拟Android14/Pixel8 UA、390×844 DSF3与触屏，不等同所有手机厂商浏览器。
+  - 正常基线里旧 `z_tree_assert`/旧文件白名单和 MB86 dev旧首屏统计口径不是本批回归失败，原样保留归属，不外推为产品bug。
+- **open_questions**:
+  - 仅主窗决定是否合并/上线；建议 W0 复核后合并 `batch/mb90-foundation`，再安排后续产品批。
+  - 触屏结论是当前输入接线；未来若重写接线，重跑 `mb90_touch_probe.py`，不要以本批结果代替未来回归。
+- **artifacts**:
+  - `tools/gate/mutation_contract.py`：公共消融运行契约（字节锚点校验、Vite dev加载等待、finally还原/SHA）。
+  - `tools/gate/mb84_probe.py` / `mb87_probe.py` / `mb88_probe.py`：消融分支接入契约；`mb86_probe.py`原已有可复算预扣，未改。
+  - `tools/gate/playthrough_gate.py`：daily模式真实DOM/墙钟；classic输出隔离；报告带模式/门槛/路径。
+  - `tools/gate/mb90_touch_probe.py`：真实移动端双事件验收。
+  - `tools/gate/test_mutation_contract.py`、`test_playthrough_modes.py`：11例离线检查。
+  - `runs/mb90/01-计划.md`、`run.json`、`summary.json`、`03-验收.md`、`04-JHC.md`；`docs/批MB90-地基-2026-12-25.md`。
+  - 原始运行结果 `runs/mb90/*.log`、`runs/mb90/evidence/**`（含八次消融 witness 原件、daily/classic JSON+截图、P1422 JSON+截图）。
+- **gate**: G-T0 pass；G-T1 pass；G-T2 pass；G-T3 pass。release `pass`（仅测试地基19/19，无未收敛 S0/S1）。test_gate 实际退出码与输出见 `runs/mb90/test-gate.log`、`runs/mb90/test-gate.rc`。
+- **next**: W0 审阅、落账（MB90′）、合并并决定是否推送部署；玩家侧无需做操作，下批按原路线走 MB91/92/93/94，不把本批当新玩法。

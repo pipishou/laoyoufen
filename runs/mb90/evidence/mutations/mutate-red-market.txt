@@ -1,0 +1,11 @@
+MB84 mutation market
+expected RED got RED
+expected_group=a_market failed=['a_market']
+url=http://localhost:4249/
+a_market False red 3/3: 回南天 DOM='南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。' state={'pid': 'mb84-probe-1', 'month': 1, 'day': 7} | 台风外围 DOM='南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。' state={'pid': 'mb84-probe-1', 'month': 7, 'day': 12} | 两日文案不同 ['南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。', '南宁 · 平常天\n今天街上风平浪静，照常开门迎街坊。']
+b_dialect True 4/4 ok
+c_beats True 8/8 ok
+d_evening True 6/6 ok
+e_fire True 1/1 ok
+g_mobile True 22/22 ok
+i_console True 2/2 ok

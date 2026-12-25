@@ -1,0 +1,9 @@
+[2026-12-25T12:00:46+08:00] D:\tools\anaconda\python.exe -X utf8 tools/gate/mb88_probe.py --url http://127.0.0.1:4249/?arm=B --mutate offline
+rc=1 elapsed=44.0s expected=1
+[watchdog] mb88 上表 420s：超时打栈并 exit 97
+MUTATION-CONTRACT shell.ts sha cc93bb1bd7d8->da5b14c2e62a transform 689ab97f00d3->87d2ee7e196f dev-loaded=true restored=True sha=cc93bb1bd7d8
+mutate=offline expect g_offline RED
+counts={'talks': 0, 'moneys': 0, 'amos': 0} reached=True elapsed=25.3 requests=121
+evening={"act": "evening", "saveAct": "evening", "day": "1", "report": {"revenue": 689, "served": 52, "topDish": "老友粉", "newRegulars": 19, "day": 1, "score": 68, "cash": 15633.939999999979, "cashDelta": 634}, "stats": {"revenue": "689", "served": "52", "cash": "15634", "score": "68"}, "best": "今日之最：老友粉最多人点，熟客簿添了十九位新面孔。", "bestVoice": null, "liveNodes": 0, "flowLive": null, "liveKey": false}
+RESULT RED(as expected) mutate=offline
+

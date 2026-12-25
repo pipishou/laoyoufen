@@ -1,0 +1,3 @@
+ABLATION no-arm RED-EXPECTED (hand.ts 临时改写，跑完已还原=True)
+FAILED 1/1; red=1
+RED e_cap_arms | mutant no-arm: arm=A (fireMax=0) fast first 1.4s bubbles=['pull'] first_t=0.11s —— 忽略上限时 A 臂仍冒气泡（正样 1.4s 内应为空）
