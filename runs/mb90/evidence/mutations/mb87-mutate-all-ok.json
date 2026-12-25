@@ -1,0 +1,14 @@
+{
+  "mutate": "all-ok",
+  "node": {
+    "arm": "C",
+    "kinds_first_1_3s": [
+      "frenzy"
+    ],
+    "first_bubble_t": 0.11
+  },
+  "red": true,
+  "restored": true,
+  "check": "a_three_bubbles",
+  "why": "mutant all-ok: arm=C fast m0.. first 1.4s bubbles=['frenzy'] first_t=0.11s —— check 恒真时 m0 就冒热卖/端碗（正样应只有 pull，29s 后才 frenzy）"
+}

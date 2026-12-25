@@ -1,0 +1,298 @@
+{
+  "generatedAt": "2026-12-25T03:48:00+00:00",
+  "url": "http://127.0.0.1:4249/",
+  "browser": "148.0.7778.96",
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "dsf": 3,
+    "is_mobile": true,
+    "has_touch": true,
+    "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+  },
+  "rows": [
+    {
+      "name": "cards_real_double_tap_50ms",
+      "ok": true,
+      "picked": "open_regular",
+      "candidate_ids": [
+        "open_regular",
+        "sour_up",
+        "supplier_basket"
+      ],
+      "gap_ms": 203.0,
+      "snap": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 1,
+        "startedAt": 1798170464654,
+        "fireUsed": 0,
+        "minute": 0,
+        "pace": "slow",
+        "log": [],
+        "spent": [],
+        "slot": null,
+        "bottomUsed": "0",
+        "bottomMax": "3",
+        "bubble": "pull",
+        "paper": false,
+        "view": "live"
+      }
+    },
+    {
+      "name": "cards_composite_double_same_task",
+      "ok": true,
+      "sent": {
+        "sent": 2,
+        "connected": false
+      },
+      "expected": "open_regular",
+      "candidates": [
+        "open_regular",
+        "sour_up",
+        "supplier_basket"
+      ],
+      "snap": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 1,
+        "startedAt": 1798170466471,
+        "fireUsed": 0,
+        "minute": 0,
+        "pace": "slow",
+        "log": [],
+        "spent": [],
+        "slot": null,
+        "bottomUsed": "0",
+        "bottomMax": "3",
+        "bubble": "pull",
+        "paper": false,
+        "view": "live"
+      }
+    },
+    {
+      "name": "cards_two_cards_composite_same_task",
+      "ok": true,
+      "sent": [
+        "open_regular",
+        "sour_up"
+      ],
+      "expected": "open_regular",
+      "candidates": [
+        "open_regular",
+        "sour_up",
+        "supplier_basket"
+      ],
+      "snap": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 1,
+        "startedAt": 1798170467525,
+        "fireUsed": 0,
+        "minute": 0,
+        "pace": "slow",
+        "log": [],
+        "spent": [],
+        "slot": null,
+        "bottomUsed": "0",
+        "bottomMax": "3",
+        "bubble": "pull",
+        "paper": false,
+        "view": "live"
+      }
+    },
+    {
+      "name": "hand_composite_double_same_task",
+      "ok": true,
+      "kind": "pull",
+      "sent": {
+        "sent": 2,
+        "connected": false
+      },
+      "hand_log_delta": 1,
+      "fire_delta": 1,
+      "before": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 1,
+        "startedAt": 1798170468513,
+        "fireUsed": 0,
+        "minute": 0,
+        "pace": "slow",
+        "log": [],
+        "spent": [],
+        "slot": null,
+        "bottomUsed": "0",
+        "bottomMax": "3",
+        "bubble": "pull",
+        "paper": false,
+        "view": "live"
+      },
+      "after": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 1,
+        "startedAt": 1798170468513,
+        "fireUsed": 1,
+        "minute": 0,
+        "pace": "slow",
+        "log": [
+          {
+            "at": 0,
+            "t": "hand",
+            "kind": "pull"
+          }
+        ],
+        "spent": [
+          "pull"
+        ],
+        "slot": null,
+        "bottomUsed": "1",
+        "bottomMax": "3",
+        "bubble": null,
+        "paper": false,
+        "view": "live"
+      }
+    },
+    {
+      "name": "hand_real_double_tap_50ms",
+      "ok": true,
+      "hand_log_delta": 1,
+      "fire_delta": 1,
+      "before": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 1,
+        "startedAt": 1798170469562,
+        "fireUsed": 0,
+        "minute": 0,
+        "pace": "slow",
+        "log": [],
+        "spent": [],
+        "slot": null,
+        "bottomUsed": "0",
+        "bottomMax": "3",
+        "bubble": "pull",
+        "paper": false,
+        "view": "live"
+      },
+      "after": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 1,
+        "startedAt": 1798170469562,
+        "fireUsed": 1,
+        "minute": 0,
+        "pace": "slow",
+        "log": [
+          {
+            "at": 0,
+            "t": "hand",
+            "kind": "pull"
+          }
+        ],
+        "spent": [
+          "pull"
+        ],
+        "slot": null,
+        "bottomUsed": "1",
+        "bottomMax": "3",
+        "bubble": null,
+        "paper": false,
+        "view": "live"
+      },
+      "next_bubble": null
+    },
+    {
+      "name": "event_composite_double_same_task",
+      "ok": true,
+      "day": 2,
+      "title": "猪肉又涨了",
+      "sent": {
+        "sent": 2,
+        "connected": false
+      },
+      "before": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 2,
+        "startedAt": 1798170471247,
+        "fireUsed": 0,
+        "minute": 1,
+        "pace": "slow",
+        "log": [],
+        "spent": [],
+        "slot": null,
+        "bottomUsed": "0",
+        "bottomMax": "3",
+        "bubble": null,
+        "paper": true,
+        "view": "live"
+      },
+      "after": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 2,
+        "startedAt": 1798170471247,
+        "fireUsed": 0,
+        "minute": 1,
+        "pace": "slow",
+        "log": [
+          {
+            "at": 1,
+            "t": "evt",
+            "idx": 1
+          }
+        ],
+        "spent": [],
+        "slot": null,
+        "bottomUsed": "0",
+        "bottomMax": "3",
+        "bubble": "pull",
+        "paper": false,
+        "view": "live"
+      },
+      "late": {
+        "act": "running",
+        "planId": "open_regular",
+        "day": 2,
+        "startedAt": 1798170471247,
+        "fireUsed": 0,
+        "minute": 14,
+        "pace": "slow",
+        "log": [
+          {
+            "at": 1,
+            "t": "evt",
+            "idx": 1
+          }
+        ],
+        "spent": [],
+        "slot": null,
+        "bottomUsed": "0",
+        "bottomMax": "3",
+        "bubble": "pull",
+        "paper": false,
+        "view": "live"
+      }
+    },
+    {
+      "name": "no_page_or_console_errors",
+      "ok": true,
+      "errors": [],
+      "resource_noise": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,8 @@
+TOUCH-PROBE ALL PASS 7/7
+PASS cards_real_double_tap_50ms
+PASS cards_composite_double_same_task
+PASS cards_two_cards_composite_same_task
+PASS hand_composite_double_same_task
+PASS hand_real_double_tap_50ms
+PASS event_composite_double_same_task
+PASS no_page_or_console_errors

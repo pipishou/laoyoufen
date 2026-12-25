@@ -30,6 +30,7 @@ SHELL_TS = GAME / "src" / "flow" / "shell.ts"
 MARKET_TS = GAME / "src" / "flow" / "market.ts"
 sys.path.insert(0, str(HERE))
 import probe_watchdog  # noqa: E402
+from mutation_contract import SourceMutation  # noqa: E402
 
 DEFAULT_URL = "http://localhost:4250/"
 RUN_MS = 9000
@@ -544,32 +545,26 @@ def mutate_main(args) -> int:
         path, old, new, target = MARKET_TS, "const m = simTodayMarket(state);", "const m = simTodayMarket(state); if (m) return { ...ORDINARY_MARKET };", "mutate-red-market.txt"
     else:
         raise SystemExit("unknown mutate: " + mode)
-    original = path.read_bytes()
-    text = original.decode("utf-8")
-    if text.count(old) != 1:
-        raise SystemExit(f"mutation anchor count={text.count(old)} in {path}")
-    print(f"MUTATE {mode}: {path.name} anchor once; running against dev hot reload", flush=True)
+    mutation = SourceMutation(args.url, path, [(old, new)])
     try:
-        path.write_bytes(text.replace(old, new).encode("utf-8"))
-        time.sleep(5)
-        ok, data = run_probe(args.url, full=False, quick_mutation=mode)
+        with mutation:
+            print(f"MUTATE {mode}: {path.name}; dev transform changed and loaded", flush=True)
+            ok, data = run_probe(args.url, full=False, quick_mutation=mode)
+            expected = "c_beats" if mode == "pops" else "a_market"
+            rows = [r for r in data["rows"] if r["name"] not in ("i_console",)]
+            failed = [r["name"] for r in rows if not r["ok"]]
+            main_rows = [r for r in rows if "ok" in r["detail"] and not r["detail"].startswith("red 0/0")]
+            expected_red = any(r["name"] == expected and not r["ok"] and r["detail"].startswith("red") for r in rows)
+            no_exception = not any("probe exception" in r["detail"] for r in data["rows"])
+            red = (not ok) and expected_red and no_exception and all(r["ok"] for r in main_rows if r["name"] != expected)
+            lines = [f"MB84 mutation {mode}", f"expected RED got {'RED' if red else 'INVALID'}", f"expected_group={expected} failed={failed}", f"url={args.url}"] + [f"{r['name']} {r['ok']} {r['detail']}" for r in data["rows"]]
+            print(("RED-OK mutate " if red else "MUTATION-NOT-RED ") + mode, flush=True)
+        data["mutation_contract"] = mutation.witness()
         (EVID / (target.replace(".txt", ".json"))).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-        expected = "c_beats" if mode == "pops" else "a_market"
-        rows = [r for r in data["rows"] if r["name"] not in ("i_console",)]
-        failed = [r["name"] for r in rows if not r["ok"]]
-        main_rows = [r for r in rows if "ok" in r["detail"] and not r["detail"].startswith("red 0/0")]
-        expected_red = any(r["name"] == expected and not r["ok"] and r["detail"].startswith("red") for r in rows)
-        no_exception = not any("probe exception" in r["detail"] for r in data["rows"])
-        red = (not ok) and expected_red and no_exception and all(r["ok"] for r in main_rows if r["name"] != expected)
-        lines = [f"MB84 mutation {mode}", f"expected RED got {'RED' if red else 'INVALID'}", f"expected_group={expected} failed={failed}", f"url={args.url}"] + [f"{r['name']} {r['ok']} {r['detail']}" for r in data["rows"]]
         (EVID / target).write_text("\n".join(lines) + "\n", encoding="utf-8")
-        print(("RED-OK mutate " if red else "MUTATION-NOT-RED ") + mode, flush=True)
         return 1 if red else 2
     finally:
-        path.write_bytes(original)
-        time.sleep(0.8)
-        restored = path.read_bytes() == original
-        print(f"RESTORED {restored} bytes={len(original)}", flush=True)
+        print(f"RESTORED {mutation.restored} bytes={len(mutation.original)} sha={mutation.before_sha[:12]}", flush=True)
 
 
 def main() -> int:

@@ -1,0 +1,9 @@
+[2026-12-25T11:58:09+08:00] D:\tools\anaconda\python.exe -X utf8 tools/gate/mb87_probe.py --url http://127.0.0.1:4249/ --mutate all-ok
+rc=1 elapsed=20.05s expected=1
+[watchdog] mb87 上表 420s：超时打栈并 exit 97
+MUTATION-CONTRACT hand.ts sha d2134550fa49->ab3d0247dccb transform 0218b5ffbccf->4c807ee35930 dev-loaded=true restored=True sha=d2134550fa49
+ABLATION all-ok RED-EXPECTED (hand.ts 临时改写，跑完已还原=True)
+FAILED 1/1; red=1
+RED a_three_bubbles | mutant all-ok: arm=C fast m0.. first 1.4s bubbles=['frenzy'] first_t=0.14s —— check 恒真时 m0 就冒热卖/端碗（正样应只有 pull，29s 后才 frenzy）
+RESULT passed=0 total=1 mutate=all-ok
+

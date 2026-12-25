@@ -463,11 +463,194 @@ def port_conflict_commands(issues: list[str]) -> list[str]:
     return out
 
 
+def run_daily(pw, args, issues, busy_waived: list[str], gate_ports: tuple[int, ...]) -> int:
+    """MB90′ / P1421：日循环新壳的真 DOM 长跑，沿用 classic 的九项尺子。
+
+    这里不读 __autoplay、不改 runspeed、不注游戏状态。只点玩家看得见的四个真按钮，
+    从 DOM 读日号/晚报；rAF 自己计秒，首尾不完整的两个桶不计。缺省 5 天是下限，
+    到了仍继续跑到 --minutes，和 classic 一样看后段堆与帧率。
+    """
+    from playwright.sync_api import sync_playwright  # noqa: F401 - 与 classic 同源
+    errors: list[str] = []
+    bad_http: list[str] = []
+    actions: dict[str, int] = {}
+    heaps: list[int] = []
+    day_rows: list[dict] = []
+    action_error: str | None = None
+    browser_name = ""
+    browser = None
+    landed = False
+    started = time.time()
+    budget = args.minutes * 60
+    mid_done = False
+
+    def count(label: str) -> None:
+        actions[label] = actions.get(label, 0) + 1
+
+    report = {
+        "mode": "daily", "url": args.url, "minutes": args.minutes, "min_days": args.min_days,
+        "report_path": str(EVIDENCE / "daily-run.json"),
+        "gate_ports": list(gate_ports), "preflight_issues": list(issues),
+        "busy_waived": list(busy_waived), "checks": {}, "actions": actions,
+        "days_completed": 0, "day_rows": day_rows,
+    }
+    try:
+        browser, browser_name = launch(pw)
+        report["browser"] = browser_name
+        ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+        page = ctx.new_page()
+        page.on("console", lambda m: errors.append(m.text[:300]) if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"[:300]))
+        page.on("response", lambda r: bad_http.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+        # 真用户开局：选址 → 挑风格 → 开门；之后每个日循环动作都用真 click。
+        page.goto(args.url, wait_until="load", timeout=30000)
+        page.wait_for_selector(".sitecard", timeout=25000)
+        page.locator('.sitecard[data-site="alley"]').first.click(timeout=5000)
+        count("site_alley")
+        page.wait_for_selector("[data-chips] .chip", timeout=8000)
+        page.locator("[data-chips] .chip").first.click(timeout=5000)
+        count("style_first")
+        page.wait_for_function("()=>{const b=document.querySelector('[data-open]');return !!b&&!b.disabled}", timeout=15000)
+        page.locator("[data-open]").first.click(timeout=5000)
+        count("open_shop")
+        page.wait_for_function("()=>document.querySelector('[data-flow=\"daily\"]')?.dataset.act==='morning'", timeout=15000)
+        landed = True
+        page.screenshot(path=str(EVIDENCE / "daily-01-start.png"))
+        page.evaluate("""() => {
+          const s = window.__mb90DailyRaf = {start: performance.now(), last: 0, frames: 0, bins: [], worst: 0};
+          function tick(t) {
+            if (s.last) {
+              const sec = Math.floor((t - s.start) / 1000);
+              s.bins[sec] = (s.bins[sec] || 0) + 1;
+              s.frames += 1;
+              s.worst = Math.max(s.worst, t - s.last);
+            }
+            s.last = t;
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }""")
+        started = time.time()
+        deadline = started + budget
+        next_heap = started
+        while time.time() < deadline:
+            now = time.time()
+            if now >= next_heap:
+                h = heap_now(page)
+                if h > 0:
+                    heaps.append(h)
+                next_heap = now + max(15.0, budget / 12.0)
+            if not mid_done and now - started >= budget / 2:
+                page.screenshot(path=str(EVIDENCE / "daily-02-mid.png"))
+                mid_done = True
+            st = page.evaluate("""() => {
+              const r=document.querySelector('[data-flow="daily"]');
+              const act=r?.dataset.act || '';
+              const stat={}; for(const k of ['revenue','served','cash','score']) stat[k]=(document.querySelector('[data-flow-stat="'+k+'"]')?.textContent || '').trim();
+              return {act, day:r?.dataset.day || '', flowLive:r?.dataset.flowLive || '', stat,
+                      canvas:!!document.querySelector('#game canvas')};
+            }""")
+            act = st.get("act")
+            try:
+                if act == "morning":
+                    page.locator('[data-flow-cta="to-cards"]').first.click(timeout=1500)
+                    count("to_cards")
+                elif act == "cards":
+                    page.locator("button[data-card-id]").first.click(timeout=1500)
+                    count("pick_card")
+                elif act == "evening":
+                    day = int(st.get("day") or 0)
+                    known = {int(row.get("day") or 0) for row in day_rows}
+                    if day > 0 and day not in known:
+                        stat = st.get("stat") or {}
+                        day_rows.append({"day": day, "stats": stat,
+                                         "complete": all(str(stat.get(k, "")).strip() for k in ("revenue", "served", "cash", "score"))})
+                        count("day_closed")
+                    if time.time() >= deadline - 0.8:
+                        break
+                    page.locator('[data-flow-cta="next-day"]').first.click(timeout=1500)
+                    count("next_day")
+                elif act not in ("running",):
+                    action_error = f"unknown daily act: {act!r}"
+                    break
+            except Exception as exc:  # noqa: BLE001 - 写进报告，不伪装正常红
+                action_error = f"{type(exc).__name__}: {exc}"[:500]
+                break
+            page.wait_for_timeout(100)
+        page.screenshot(path=str(EVIDENCE / "daily-03-end.png"))
+        landed = True
+        raf = page.evaluate("""() => {
+          const s=window.__mb90DailyRaf, b=(s?.bins || []).slice(1,-1);
+          return {frames:s?.frames || 0, seconds:s ? (performance.now()-s.start)/1000 : 0, worst_gap_ms:s?.worst || 0,
+                  fps_min:b.length ? Math.min(...b) : 0,
+                  fps_avg:b.length ? b.reduce((a,x)=>a+x,0)/b.length : 0, bins:b.length};
+        }""")
+    except Exception as exc:  # noqa: BLE001 - 开档/浏览器故障也出可读报告
+        action_error = action_error or f"{type(exc).__name__}: {exc}"[:500]
+        raf = {"frames": 0, "seconds": 0, "worst_gap_ms": 0, "fps_min": 0, "fps_avg": 0, "bins": 0}
+    finally:
+        if browser is not None and not args.keep_open:
+            try:
+                browser.close()
+            except Exception:  # noqa: BLE001
+                pass
+
+    fps_min = round(float(raf.get("fps_min", 0)), 1)
+    fps_avg = round(float(raf.get("fps_avg", 0)), 1)
+    completed = len(day_rows)
+    bad_errors = [e for e in errors if not any(a in e for a in ERROR_ALLOW)]
+    off_api = [r for r in bad_http if "/laoyou-api/" not in r]
+    line_calls = [r for r in bad_http if "/laoyou-api/line" in r]
+    per_day = round(len(line_calls) / max(1, completed), 2)
+    heap_growth = None
+    if len(heaps) >= 4:
+        head = sorted(heaps[:3])[0]
+        tail = sorted(heaps[-3:])[0]
+        if head > 0:
+            heap_growth = round((tail - head) / head, 3)
+    checks = {
+        "hud_alive": landed and bool(raf.get("frames", 0) > 0),
+        "days_reached": completed >= args.min_days,
+        "phase_playing": action_error is None,
+        "fps_min": fps_min >= args.min_fps,
+        "fps_avg": fps_avg >= args.min_fps_avg,
+        "errors_clean": len(bad_errors) == 0,
+        "http_only_api": len(off_api) == 0,
+        "api_budget": per_day <= args.max_api_per_day,
+        "heap_bounded": None if heap_growth is None else heap_growth <= args.heap_growth,
+        "daily_cycles": completed >= 1 and all(row.get("complete") for row in day_rows),
+    }
+    failed = [k for k, v in checks.items() if v is False]
+    report.update({
+        "checks": checks, "failed": failed, "days": completed,
+        "fps": {"min": fps_min, "avg": fps_avg, "n": int(raf.get("bins", 0)), "frames": int(raf.get("frames", 0)),
+                "seconds": round(float(raf.get("seconds", 0)), 2), "worst_gap_ms": round(float(raf.get("worst_gap_ms", 0)), 2)},
+        "heap": {"samples": heaps, "growth": heap_growth}, "errors": errors[:20], "bad_errors": bad_errors[:20],
+        "http_4xx": bad_http[:20], "off_api": off_api[:20], "line_calls": len(line_calls), "line_per_day": per_day,
+        "action_error": action_error,
+    })
+    (EVIDENCE / "daily-run.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[playthrough:daily] 跑了 {args.minutes:g} 分钟 · 到第 {completed} 天（门槛 {args.min_days}）· 动作 {actions}")
+    print(f"[playthrough:daily] fps min {fps_min} / avg {fps_avg}（桶 {report['fps']['n']} · 帧 {report['fps']['frames']}）")
+    print(f"[playthrough:daily] 堆采样 {len(heaps)} 次 · 增长 {heap_growth if heap_growth is not None else '未量到'}")
+    print(f"[playthrough:daily] console error {len(errors)} 条（红 {len(bad_errors)}）· 4xx {len(bad_http)} 条（接口外 {len(off_api)}）· action_error={action_error}")
+    for k, v in checks.items():
+        print(f"  {'—' if v is None else ('ok' if v else 'FAIL'):5} {k}")
+    if failed:
+        print(f"[playthrough:daily] 不通过：{', '.join(failed)} · 证据 → {EVIDENCE / 'daily-run.json'}")
+        return 1
+    print(f"[playthrough:daily] 全通过 · 证据 → {EVIDENCE / 'daily-run.json'}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=pw_url())
     ap.add_argument("--minutes", type=float, default=5.0)
-    ap.add_argument("--min-days", type=int, default=20)
+    ap.add_argument("--mode", choices=("classic", "daily"), default="classic",
+                    help="classic = 原 HUD 自动动作；daily = 真 DOM 走日循环新壳（默认门槛 5 天）")
+    ap.add_argument("--min-days", type=int, default=None,
+                    help="到期游戏日；缺省 classic 20、daily 5，显式值不被 mode 改写")
     ap.add_argument("--min-fps", type=float, default=30.0)
     ap.add_argument("--min-fps-avg", type=float, default=45.0)
     ap.add_argument("--max-api-per-day", type=float, default=3.0, help="一天最多打几次一句话接口（P429 的判据）")
@@ -488,6 +671,8 @@ def main() -> int:
     )
     ap.add_argument("--preflight-only", action="store_true", help="只跑开跑前自检就退出（探针不必等满 5 分钟）")
     args = ap.parse_args()
+    if args.min_days is None:
+        args.min_days = 5 if args.mode == "daily" else 20
 
     try:
         gate_ports = parse_ports(args.gate_ports)
@@ -549,14 +734,20 @@ def main() -> int:
     # 批 BT′ / P439：两条策略的截图与 run.json 分开留，否则后跑的那条会把前一条的证据盖掉。
     tag = "" if args.strategy == "a" else "b-"
     run_name = "run.json" if args.strategy == "a" else f"run-{args.strategy}.json"
-    for old in EVIDENCE.glob(f"{tag}*.png"):
-        old.unlink()
+    # MB90′：只清 classic 策略自己的三张；旧 glob("*.png") 会误删 daily 的第一/中/尾图。
+    for suffix in ("01-start.png", "02-mid.png", "03-end.png"):
+        old = EVIDENCE / f"{tag}{suffix}"
+        if old.exists():
+            old.unlink()
 
     from playwright.sync_api import sync_playwright
 
     errors: list[str] = []
     bad_http: list[str] = []
     report = {
+        "mode": "classic",
+        "min_days": args.min_days,
+        "report_path": str(EVIDENCE / run_name),
         "url": args.url,
         "minutes": args.minutes,
         "strategy": args.strategy,
@@ -568,6 +759,8 @@ def main() -> int:
     }
 
     with sync_playwright() as pw:
+        if args.mode == "daily":
+            return run_daily(pw, args, issues, busy_waived, gate_ports)
         browser, name = launch(pw)
         report["browser"] = name
         ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)

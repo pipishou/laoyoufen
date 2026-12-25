@@ -1,0 +1,82 @@
+[2026-12-25T11:52:48+08:00] D:\tools\anaconda\python.exe -X utf8 tools/gate/mb86_probe.py --url http://127.0.0.1:4249/ --mutate cover --out D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork51\runs\mb90\evidence\p1420\mb86-cover-rerun.json
+rc=1 elapsed=113.62s expected=1
+[watchdog] mb86 上表 420s：超时打栈并 exit 97
+PASS a_world_visible | std timing/error=none elapsed=39.89s
+PASS a_world_visible | std/morning canvasVisibleHeight=800px need>=240 nonSolidColors=44 rect={'x': 0, 'y': 0, 'w': 360, 'h': 800} hits=1503
+PASS a_world_visible | std/cards canvasVisibleHeight=800px need>=240 nonSolidColors=53 rect={'x': 0, 'y': 0, 'w': 360, 'h': 800} hits=2096
+RED  a_world_visible | std/running canvasVisibleHeight=656px need>=420 nonSolidColors=2 rect={'x': 0, 'y': 0, 'w': 360, 'h': 800} hits=3690
+PASS a_world_visible | std/evening canvasVisibleHeight=800px need>=240 nonSolidColors=52 rect={'x': 0, 'y': 0, 'w': 360, 'h': 800} hits=1873
+PASS a_world_visible | std evening saved.act=evening
+PASS b_shop_seconds | std elapsed=39.89s expected35..52 (snapshot samples=422)
+PASS b_shop_seconds | fast elapsed=25.05s expected≈25 within21..32
+PASS e_close_early | close→late报=0.15599999999903957s closedAt=2.360000000000582s error=none
+PASS e_close_early | fast stats={'revenue': '627', 'served': '48', 'cash': '15381', 'score': '68'} early stats={'revenue': '627', 'served': '48', 'cash': '15381', 'score': '68'}
+PASS d_zero_intervention | std={'revenue': '627', 'served': '48', 'cash': '15381', 'score': '68'} fast={'revenue': '627', 'served': '48', 'cash': '15381', 'score': '68'} box={'revenue': '627', 'served': '48', 'cash': '15381', 'score': '68'} sameCard=open_regular boxElapsed=9.17200000000048
+PASS i_classic_untouched | box elapsed=9.17200000000048 running={'paper': 1, 'fire': True, 'flowLive': '', 'running': '开档营业中\n\n阿莫在掌勺，不用点也会开完。\n\n今天卖出 0 碗\n\n炉火正旺，等第一碗出锅。\n\n添一把火（还剩 3 次）'} error=none
+PASS c_live_running | std early root.flowLive=1 paper=0 fire=0 served=0
+PASS c_live_running | fast early root.flowLive=1 paper=0 fire=0 served=0
+PASS c_live_running | early early root.flowLive=1 paper=0 fire=0 served=0
+PASS c_live_running | std topbar served0=True thenPositive=True clocks=['06:01', '06:02', '06:03', '06:04', '06:05', '06:06', '06:07', '06:08', '06:09', '06:10', '06:11', '06:12', '06:13', '06:14', '06:15', '06:16', '06:17', '06:18', '06:19', '06:20', '06:21', '06:22', '06:23', '06:24', '06:25', '06:26', '06:27', '06:28', '06:29', '06:30', '06:31', '06:32', '06:33', '06:34', '06:35', '06:36', '06:37', '06:38', '06:39', '06:40', '06:41', '06:42', '06:43', '06:44', '06:45', '06:46', '06:47', '06:48', '06:49', '06:50', '06:51', '06:52', '06:53', '06:54', '06:55', '06:56', '06:57', '06:58', '06:59', '07:00', '07:01', '07:02', '07:03', '07:04', '07:05', '07:06', '07:07', '07:08', '07:09', '07:10', '07:11', '07:12', '07:13', '07:14', '07:15', '07:16', '07:17', '07:18', '07:19', '07:20', '07:21', '07:22', '07:23', '07:24', '07:25', '07:26', '07:27', '07:28', '07:29', '07:30', '07:31', '07:32', '07:33', '07:34', '07:35', '07:36', '07:37', '07:38', '07:39', '07:40', '07:41', '07:42', '07:43', '07:44', '07:45', '07:46', '07:47', '07:48', '07:49', '07:50', '07:51', '07:52', '07:53', '07:54', '07:55', '07:56', '07:57', '07:58', '07:59'] samples=422
+PASS c_live_running | top={'day': '第 1 天', 'clock': '06:11', 'served': '1', 'revenue': '今日营收 ¥10', 'close': True, 'pace': 'std', 'paper': 0, 'fire': 0, 'stage': {'x': 0, 'y': 72, 'w': 360, 'h': 656, 'right': 360, 'bottom': 728}, 'top': {'x': 0, 'y': 0, 'w': 360, 'h': 72, 'right': 360, 'bottom': 72}, 'bottom': {'x': 0, 'y': 728, 'w': 360, 'h': 72, 'right': 360, 'bottom': 800}}
+PASS f_controls | running controls=[('收市', 112, 50, True), ('节奏：标准', 112, 50, True)]
+PASS f_controls | running visibleTextNodes=7<=45 clickable=2<=10
+PASS g_viewports | 360x800/morning overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=360/360
+PASS g_viewports | 360x800/morning textClipped=[] minFont=22.4 texts=21 controls=6
+PASS g_viewports | 360x800/cards overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=360/360
+PASS g_viewports | 360x800/cards textClipped=[] minFont=22.4 texts=16 controls=5
+PASS g_viewports | 360x800/running overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=360/360
+PASS g_viewports | 360x800/running textClipped=[] minFont=22.4 texts=7 controls=2
+PASS g_viewports | 360x800/evening overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=360/360
+PASS g_viewports | 360x800/evening textClipped=[] minFont=22.4 texts=20 controls=1
+RED  g_viewports | 360x800/running worldVisibleHeight=656px need>=420 colors=2 stage={'x': 0, 'y': 72, 'w': 360, 'h': 656, 'right': 360, 'bottom': 728}
+PASS g_viewports | 375x667/morning overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=375/375
+PASS g_viewports | 375x667/morning textClipped=[] minFont=21.5 texts=21 controls=6
+PASS g_viewports | 375x667/cards overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=375/375
+PASS g_viewports | 375x667/cards textClipped=[] minFont=21.5 texts=16 controls=5
+PASS g_viewports | 375x667/running overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=375/375
+PASS g_viewports | 375x667/running textClipped=[] minFont=21.5 texts=7 controls=2
+PASS g_viewports | 375x667/evening overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=375/375
+PASS g_viewports | 375x667/evening textClipped=[] minFont=21.5 texts=20 controls=1
+RED  g_viewports | 375x667/running worldVisibleHeight=520px need>=420 colors=1 stage={'x': 0, 'y': 72.2, 'w': 375, 'h': 522.7, 'right': 375, 'bottom': 594.8}
+PASS g_viewports | 390x844/morning overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=390/390
+PASS g_viewports | 390x844/morning textClipped=[] minFont=20.68 texts=21 controls=6
+PASS g_viewports | 390x844/cards overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=390/390
+PASS g_viewports | 390x844/cards textClipped=[] minFont=20.68 texts=16 controls=5
+PASS g_viewports | 390x844/running overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=390/390
+PASS g_viewports | 390x844/running textClipped=[] minFont=20.68 texts=7 controls=2
+PASS g_viewports | 390x844/evening overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=390/390
+PASS g_viewports | 390x844/evening textClipped=[] minFont=20.68 texts=20 controls=1
+RED  g_viewports | 390x844/running worldVisibleHeight=696px need>=420 colors=1 stage={'x': -0.0, 'y': 72.2, 'w': 390, 'h': 699.7, 'right': 390, 'bottom': 771.8}
+PASS g_viewports | 430x932/morning overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=430/430
+PASS g_viewports | 430x932/morning textClipped=[] minFont=18.75 texts=21 controls=6
+PASS g_viewports | 430x932/cards overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=430/430
+PASS g_viewports | 430x932/cards textClipped=[] minFont=18.75 texts=16 controls=5
+PASS g_viewports | 430x932/running overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=430/430
+PASS g_viewports | 430x932/running textClipped=[] minFont=18.75 texts=7 controls=2
+PASS g_viewports | 430x932/evening overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=576/576 docSW=430/430
+PASS g_viewports | 430x932/evening textClipped=[] minFont=18.75 texts=20 controls=1
+RED  g_viewports | 430x932/running worldVisibleHeight=784px need>=420 colors=1 stage={'x': 0, 'y': 72.2, 'w': 430, 'h': 787.7, 'right': 430, 'bottom': 859.8}
+PASS g_viewports | 1440x900/morning overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=1024/1024 docSW=1440/1440
+PASS g_viewports | 1440x900/morning textClipped=[] minFont=13.5 texts=21 controls=6
+PASS g_viewports | 1440x900/cards overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=1024/1024 docSW=1440/1440
+PASS g_viewports | 1440x900/cards textClipped=[] minFont=13.5 texts=16 controls=5
+PASS g_viewports | 1440x900/running overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=1024/1024 docSW=1440/1440
+PASS g_viewports | 1440x900/running textClipped=[] minFont=13.5 texts=7 controls=2
+PASS g_viewports | 1440x900/evening overflow=False clipped=[] tiny=[] hit/selfClip=[] rootSW=1024/1024 docSW=1440/1440
+PASS g_viewports | 1440x900/evening textClipped=[] minFont=13.5 texts=20 controls=1
+RED  g_viewports | 1440x900/running worldVisibleHeight=760px need>=630 colors=2 stage={'x': 120, 'y': 72, 'w': 1200, 'h': 756, 'right': 1320, 'bottom': 828}
+PASS h_acts_hooks | 360x800 morning=True cards3x4=True backMorning=True evening=True market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='今日之最：老友粉最多人点，熟客簿添了十九位新面孔' hook='今天有客人嫌价高走了，明天先把这一处补齐。'
+PASS h_acts_hooks | 375x667 morning=True cards3x4=True backMorning=True evening=True market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='今日之最：老友粉最多人点，熟客簿添了十九位新面孔' hook='今天有客人嫌价高走了，明天先把这一处补齐。'
+PASS h_acts_hooks | 390x844 morning=True cards3x4=True backMorning=True evening=True market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='今日之最：老友粉最多人点，熟客簿添了十九位新面孔' hook='今天有客人嫌价高走了，明天先把这一处补齐。'
+PASS h_acts_hooks | 430x932 morning=True cards3x4=True backMorning=True evening=True market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='今日之最：老友粉最多人点，熟客簿添了十九位新面孔' hook='今天有客人嫌价高走了，明天先把这一处补齐。'
+PASS h_acts_hooks | 1440x900 morning=True cards3x4=True backMorning=True evening=True market='南宁 · 平常天今天街上风平浪静，照常开门迎街坊。' best='今日之最：老友粉最多人点，熟客簿添了十九位新面孔' hook='今天有客人嫌价高走了，明天先把这一处补齐。'
+PASS h_acts_hooks | 375x667 long morning CTA/link bounds=[('看今天的牌', True, True, {'x': 33.1, 'y': 534.4, 'w': 308.9, 'h': 56, 'right': 341.9, 'bottom': 590.4}), ('老手艺（自己调）›', True, True, {'x': 53.7, 'y': 596.4, 'w': 153.8, 'h': 44, 'right': 207.5, 'bottom': 640.4}), ('自己看店 ›', True, True, {'x': 217.5, 'y': 596.4, 'w': 103.8, 'h': 44, 'right': 321.3, 'bottom': 640.4})]
+PASS i_classic_untouched | classic query={'openpill': True, 'cook': True, 'flows': 0, 'hud': True, 'canvas': True}
+RED  j_first_paint | first text=844.0ms held=1562.0ms blocked=[] morning='阿莫一早就守在灶边了，老板，今天也稳稳当当。' cardsWhileBlocked=True err=none/
+PASS j_first_paint | after release canvas={'missing': False, 'rect': {'x': 0, 'y': 0, 'w': 360, 'h': 800}, 'display': 'block', 'visibility': 'visible', 'opacity': 1, 'hits': 3634, 'visibleHeight': 656, 'colors': 85, 'samples': [(59, 43, 29), (60, 44, 30), (63, 47, 33), (70, 54, 40), (71, 55, 41), (72, 56, 42), (74, 54, 38), (75, 59, 43)]} releasedOk=True err=none
+PASS j_first_paint | initial main JS gzip pinned baseline→after=244107→251562 delta=7455B (limits -1024..15360B) file=index-CodxmwzC.js baselineFile=index-BNLn3wKT.js baselineCommit=17399daa err=
+PASS k_console | page_errors=[] console_errors=[] allowed_local_api_noise=10
+RED  z_tree_assert | start=17399daa changed=274 bad=['.junshi/decision-cards/2026-12-25-体验升级.md', 'docs/产品/锅气与阿莫-2026-12-25/01-洞察.md', 'docs/产品/锅气与阿莫-2026-12-25/02-定形.md', 'docs/产品/锅气与阿莫-2026-12-25/03-方案.md', 'docs/产品/锅气与阿莫-2026-12-25/04-JHC.md', 'docs/产品/锅气与阿莫-2026-12-25/product.json', 'game/src/data/run-talk.ts', 'game/src/flow/runTalk.ts', 'game/src/flow/template.ts', 'tools/gate/playthrough_gate.py', 'tools/gate/mb90_touch_probe.py', 'tools/gate/mutation_contract.py', 'tools/gate/test_mutation_contract.py'] simDiffEmpty=True
+FAILED 8/76
+RESULT passed=68 total=76 mutate=cover
+

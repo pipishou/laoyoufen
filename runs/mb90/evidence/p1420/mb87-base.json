@@ -1,0 +1,1249 @@
+{
+  "url": "http://127.0.0.1:4249/",
+  "start": "da398ae8",
+  "seed": "164",
+  "a_slow": {
+    "error": null,
+    "cid": "open_regular",
+    "first_bubble": {
+      "pull": 0.11,
+      "serve": 17.53,
+      "frenzy": 31.52
+    },
+    "clock_at_first": {
+      "pull": "06:00",
+      "serve": "06:35",
+      "frenzy": "07:03"
+    },
+    "first_slot": {
+      "t": 8.19,
+      "kind": "pull",
+      "text": "手边：招呼一声",
+      "touch": true,
+      "rect": {
+        "x": 14,
+        "y": 742.9,
+        "w": 80,
+        "h": 44
+      }
+    },
+    "stats": {
+      "revenue": "689",
+      "served": "52",
+      "cash": "15634",
+      "score": "68"
+    },
+    "arm_attr": "C",
+    "max_attr": 3,
+    "end_used": -1,
+    "liveKey_after": false,
+    "pace_switched": true,
+    "seen_bubble_kinds": [
+      "pull",
+      "serve",
+      "frenzy"
+    ]
+  },
+  "box": {
+    "cid": "open_regular",
+    "stats": {
+      "revenue": "689",
+      "served": "52",
+      "cash": "15634",
+      "score": "68"
+    },
+    "view": "box",
+    "bubbles": 0,
+    "hands": 0,
+    "error": null,
+    "flowLive": ""
+  },
+  "_same_card": "open_regular",
+  "classic": {
+    "flows": 0,
+    "hud": true,
+    "cook": true,
+    "error": null
+  },
+  "g_armA": {
+    "error": null,
+    "cid": "open_regular",
+    "bubbles_during_1_5s": [],
+    "max_attr": 0,
+    "close_ms": 219,
+    "stats": {
+      "revenue": "689",
+      "served": "52",
+      "cash": "15634",
+      "score": "68"
+    },
+    "liveKey_after": false,
+    "daily_act": "evening"
+  },
+  "e_armB": {
+    "error": null,
+    "cid": "open_regular",
+    "kinds_seen": [
+      "pull",
+      "serve"
+    ],
+    "clicks": {
+      "pull": {
+        "t": 0.45,
+        "used": 1,
+        "cash_before": 15000,
+        "cash_after": 14970,
+        "bubble_gone": true
+      },
+      "serve": {
+        "t": 7.52,
+        "used": 2,
+        "cash_before": 14970,
+        "cash_after": 14994.999999999996,
+        "bubble_gone": true
+      },
+      "cap_t": 7.83
+    },
+    "snapshot_after_cap": {
+      "fireUsed": 2,
+      "spent": [
+        "pull",
+        "serve"
+      ],
+      "slot": null,
+      "minute": 35
+    },
+    "bubble_after_cap": null,
+    "stats": {
+      "revenue": "724",
+      "served": "57",
+      "cash": "15712",
+      "score": "68"
+    },
+    "first_cash": 15000
+  },
+  "d_slot_click": {
+    "error": null,
+    "cid": "open_regular",
+    "slot": {
+      "t": 8.52,
+      "kind": "pull",
+      "text": "手边：招呼一声",
+      "rect": {
+        "x": 14,
+        "y": 742.9,
+        "w": 80,
+        "h": 44
+      },
+      "touch": true,
+      "hit": true,
+      "used_before": 0,
+      "used_after": 1,
+      "cash_before": 15000,
+      "cash_after": 15006.399999999994,
+      "slot_gone": true,
+      "spent": [
+        "pull"
+      ],
+      "fireUsed_snap": 1
+    },
+    "close_ms": 156,
+    "stats": {
+      "revenue": "711",
+      "served": "56",
+      "cash": "15606",
+      "score": "68"
+    },
+    "liveKey_after": false
+  },
+  "h_reload": {
+    "error": null,
+    "pre": {
+      "act": "running",
+      "flowLive": "1",
+      "clock": "06:10",
+      "used": 1,
+      "cash": 14970,
+      "served": "1",
+      "snapshot_keys": [
+        "day",
+        "fireUsed",
+        "from",
+        "log",
+        "minute",
+        "month",
+        "pace",
+        "pendingSince",
+        "planId",
+        "served",
+        "slot",
+        "spent",
+        "startedAt",
+        "state",
+        "v"
+      ],
+      "snap_minute": 10,
+      "snap_fireUsed": 1,
+      "snap_spent": [
+        "pull"
+      ]
+    },
+    "resume": {
+      "resume_ms": 766,
+      "act": "running",
+      "flowLive": "1",
+      "clock": "06:10",
+      "used": 1,
+      "cash": 14973.8,
+      "clock2": "06:13",
+      "bubbles_after_refresh": [],
+      "snapshot_keys": [
+        "day",
+        "fireUsed",
+        "from",
+        "log",
+        "minute",
+        "month",
+        "pace",
+        "pendingSince",
+        "planId",
+        "served",
+        "slot",
+        "spent",
+        "startedAt",
+        "state",
+        "v"
+      ]
+    },
+    "bad": {
+      "to_evening_ms": 250,
+      "act": "evening",
+      "flowLive": "",
+      "liveKey_after": false,
+      "stats": {
+        "revenue": "724",
+        "served": "57",
+        "cash": "15712",
+        "score": "68"
+      },
+      "pageerrors_added": []
+    }
+  },
+  "f_paper": {
+    "auto": {
+      "error": null,
+      "paper_start": {
+        "title": "老客送豆豉",
+        "count": "6",
+        "choices": [
+          {
+            "idx": "0",
+            "text": "收下",
+            "vis": true,
+            "rect": {
+              "x": 90.6,
+              "y": 340.7,
+              "w": 86.9,
+              "h": 44
+            }
+          },
+          {
+            "idx": "1",
+            "text": "回赠一碗",
+            "vis": true,
+            "rect": {
+              "x": 182.5,
+              "y": 340.7,
+              "w": 86.9,
+              "h": 44
+            }
+          }
+        ],
+        "bubble_during_paper": false,
+        "slot_during_paper": false,
+        "clock": "06:01",
+        "served": "0",
+        "cash": 15633.939999999979
+      },
+      "cid2": "open_regular",
+      "counts": [
+        [
+          0.06,
+          "6"
+        ],
+        [
+          1.09,
+          "5"
+        ],
+        [
+          2.11,
+          "4"
+        ],
+        [
+          3.11,
+          "3"
+        ],
+        [
+          4.08,
+          "2"
+        ],
+        [
+          5.16,
+          "1"
+        ]
+      ],
+      "gone_s": 6.06,
+      "clock_after": "06:01",
+      "clock_after2": "06:04",
+      "bubble_after": "pull",
+      "pending_state_after": null,
+      "frozen_samples": [
+        [
+          0.06,
+          "06:01",
+          "0",
+          15633.939999999979
+        ],
+        [
+          0.12,
+          "06:01",
+          "0",
+          15633.939999999979
+        ],
+        [
+          0.2,
+          "06:01",
+          "0",
+          15633.939999999979
+        ]
+      ],
+      "title_expected": "regular_gift"
+    },
+    "manual": {
+      "error": null,
+      "cid2": "open_regular",
+      "start": {
+        "title": "垃圾清运费",
+        "count": "6",
+        "choices": [
+          {
+            "idx": "0",
+            "text": "照交",
+            "vis": true,
+            "rect": {
+              "x": 90.6,
+              "y": 340.7,
+              "w": 86.9,
+              "h": 44
+            }
+          },
+          {
+            "idx": "1",
+            "text": "自己拉",
+            "vis": true,
+            "rect": {
+              "x": 182.5,
+              "y": 340.7,
+              "w": 86.9,
+              "h": 44
+            }
+          }
+        ],
+        "bubble_during_paper": false,
+        "clock": "06:01",
+        "served": "0"
+      },
+      "title_expected": "wedding_order",
+      "gone_ms_after_click": 140,
+      "paper_after_click": false,
+      "pending_state_after": null,
+      "clock_after": "06:04"
+    }
+  },
+  "layouts": {
+    "360x800": {
+      "error": null,
+      "inner": {
+        "w": 360,
+        "h": 800
+      },
+      "overflowX": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 800,
+        "right": 360,
+        "bottom": 800
+      },
+      "stage": {
+        "x": 0,
+        "y": 72,
+        "w": 360,
+        "h": 656,
+        "right": 360,
+        "bottom": 728
+      },
+      "top": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 72,
+        "right": 360,
+        "bottom": 72
+      },
+      "bottom": {
+        "x": 0,
+        "y": 728,
+        "w": 360,
+        "h": 72,
+        "right": 360,
+        "bottom": 800
+      },
+      "bubble": {
+        "x": 138.9,
+        "y": 78,
+        "w": 82.3,
+        "h": 44,
+        "right": 221.1,
+        "bottom": 122,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 82.3,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 8,
+      "slotText": null,
+      "canvas": {
+        "w": 360,
+        "h": 800
+      },
+      "canvasVisible": true
+    },
+    "375x667": {
+      "error": null,
+      "inner": {
+        "w": 375,
+        "h": 667
+      },
+      "overflowX": false,
+      "root": {
+        "x": 0,
+        "y": 0.2,
+        "w": 375,
+        "h": 666.6,
+        "right": 375,
+        "bottom": 666.8
+      },
+      "stage": {
+        "x": 0,
+        "y": 72.2,
+        "w": 375,
+        "h": 522.7,
+        "right": 375,
+        "bottom": 594.8
+      },
+      "top": {
+        "x": 0,
+        "y": 0.2,
+        "w": 375,
+        "h": 72,
+        "right": 375,
+        "bottom": 72.2
+      },
+      "bottom": {
+        "x": 0,
+        "y": 594.8,
+        "w": 375,
+        "h": 72,
+        "right": 375,
+        "bottom": 666.8
+      },
+      "bubble": {
+        "x": 145.8,
+        "y": 78.2,
+        "w": 83.3,
+        "h": 44,
+        "right": 229.2,
+        "bottom": 122.2,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 83.3,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 8,
+      "slotText": null,
+      "canvas": {
+        "w": 375,
+        "h": 666.6
+      },
+      "canvasVisible": true
+    },
+    "390x844": {
+      "error": null,
+      "inner": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": false,
+      "root": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "right": 390,
+        "bottom": 843.8
+      },
+      "stage": {
+        "x": -0.0,
+        "y": 72.2,
+        "w": 390,
+        "h": 699.7,
+        "right": 390,
+        "bottom": 771.8
+      },
+      "top": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 72,
+        "right": 390,
+        "bottom": 72.2
+      },
+      "bottom": {
+        "x": -0.0,
+        "y": 771.8,
+        "w": 390,
+        "h": 72,
+        "right": 390,
+        "bottom": 843.8
+      },
+      "bubble": {
+        "x": 152.8,
+        "y": 78.2,
+        "w": 84.4,
+        "h": 44,
+        "right": 237.2,
+        "bottom": 122.2,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 84.4,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 8,
+      "slotText": null,
+      "canvas": {
+        "w": 390,
+        "h": 843.7
+      },
+      "canvasVisible": true
+    },
+    "430x932": {
+      "error": null,
+      "inner": {
+        "w": 430,
+        "h": 932
+      },
+      "overflowX": false,
+      "root": {
+        "x": 0,
+        "y": 0.2,
+        "w": 430,
+        "h": 931.6,
+        "right": 430,
+        "bottom": 931.8
+      },
+      "stage": {
+        "x": 0,
+        "y": 72.2,
+        "w": 430,
+        "h": 787.7,
+        "right": 430,
+        "bottom": 859.8
+      },
+      "top": {
+        "x": 0,
+        "y": 0.2,
+        "w": 430,
+        "h": 72,
+        "right": 430,
+        "bottom": 72.2
+      },
+      "bottom": {
+        "x": 0,
+        "y": 859.8,
+        "w": 430,
+        "h": 72,
+        "right": 430,
+        "bottom": 931.8
+      },
+      "bubble": {
+        "x": 171.3,
+        "y": 78.2,
+        "w": 87.3,
+        "h": 44,
+        "right": 258.7,
+        "bottom": 122.2,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 87.3,
+          "h": 44,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 50,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 8,
+      "slotText": null,
+      "canvas": {
+        "w": 430,
+        "h": 931.6
+      },
+      "canvasVisible": true
+    },
+    "1440x900": {
+      "error": null,
+      "inner": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflowX": false,
+      "root": {
+        "x": 120,
+        "y": -0.0,
+        "w": 1200,
+        "h": 900,
+        "right": 1320,
+        "bottom": 900
+      },
+      "stage": {
+        "x": 120,
+        "y": 72,
+        "w": 1200,
+        "h": 756,
+        "right": 1320,
+        "bottom": 828
+      },
+      "top": {
+        "x": 120,
+        "y": -0.0,
+        "w": 1200,
+        "h": 72,
+        "right": 1320,
+        "bottom": 72
+      },
+      "bottom": {
+        "x": 120,
+        "y": 828,
+        "w": 1200,
+        "h": 72,
+        "right": 1320,
+        "bottom": 900
+      },
+      "bubble": {
+        "x": 654.4,
+        "y": 78,
+        "w": 131.3,
+        "h": 51.6,
+        "right": 785.6,
+        "bottom": 129.5,
+        "inStage": true,
+        "overlapTop": false,
+        "overlapBottom": false,
+        "overViewport": false
+      },
+      "buttons": [
+        {
+          "kind": "pull",
+          "live": "bubble",
+          "text": "招呼一声",
+          "w": 131.3,
+          "h": 51.6,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "close",
+          "text": "收市",
+          "w": 112,
+          "h": 51.6,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "kind": "",
+          "live": "pace",
+          "text": "节奏：快",
+          "w": 112,
+          "h": 51.6,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "texts": 8,
+      "slotText": null,
+      "canvas": {
+        "w": 1200,
+        "h": 900
+      },
+      "canvasVisible": true
+    }
+  },
+  "changed": [
+    ".junshi/decision-cards/2026-12-25-体验升级.md",
+    ".junshi/ledger.md",
+    "docs/ACCEPTANCE.md",
+    "docs/产品/锅气与阿莫-2026-12-25/01-洞察.md",
+    "docs/产品/锅气与阿莫-2026-12-25/02-定形.md",
+    "docs/产品/锅气与阿莫-2026-12-25/03-方案.md",
+    "docs/产品/锅气与阿莫-2026-12-25/04-JHC.md",
+    "docs/产品/锅气与阿莫-2026-12-25/product.json",
+    "docs/批MB86-开灯-2026-12-23.md",
+    "docs/批MB87-给手-2026-12-23.md",
+    "docs/批MB88-给话-2026-12-23.md",
+    "docs/批MB89-收口-2026-12-24.md",
+    "game/data/evidence/mb84-2026-12-21/360x800-dialect.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-evening.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-market.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-morning.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-running-slow.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-running.png",
+    "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+    "game/data/evidence/mb84-2026-12-21/mutate-red-market.json",
+    "game/data/evidence/mb84-2026-12-21/mutate-red-market.txt",
+    "game/data/evidence/mb84-2026-12-21/mutate-red-pops.json",
+    "game/data/evidence/mb84-2026-12-21/mutate-red-pops.txt",
+    "game/data/evidence/mb86-2026-12-23/1440x900-cards.png",
+    "game/data/evidence/mb86-2026-12-23/1440x900-evening.png",
+    "game/data/evidence/mb86-2026-12-23/1440x900-morning.png",
+    "game/data/evidence/mb86-2026-12-23/1440x900-running.png",
+    "game/data/evidence/mb86-2026-12-23/360x800-evening.png",
+    "game/data/evidence/mb86-2026-12-23/360x800-running.png",
+    "game/data/evidence/mb86-2026-12-23/375x667-evening.png",
+    "game/data/evidence/mb86-2026-12-23/375x667-morning.png",
+    "game/data/evidence/mb86-2026-12-23/375x667-running.png",
+    "game/data/evidence/mb86-2026-12-23/390x844-evening.png",
+    "game/data/evidence/mb86-2026-12-23/390x844-morning.png",
+    "game/data/evidence/mb86-2026-12-23/390x844-running.png",
+    "game/data/evidence/mb86-2026-12-23/430x932-evening.png",
+    "game/data/evidence/mb86-2026-12-23/430x932-morning.png",
+    "game/data/evidence/mb86-2026-12-23/430x932-running.png",
+    "game/data/evidence/mb86-2026-12-23/mb86-mutate-cover.json",
+    "game/data/evidence/mb86-2026-12-23/mb86-mutate-cover.txt",
+    "game/data/evidence/mb86-2026-12-23/mb86-mutate-instant.json",
+    "game/data/evidence/mb86-2026-12-23/mb86-mutate-instant.txt",
+    "game/data/evidence/mb87-2026-12-23/a-bubble-frenzy.png",
+    "game/data/evidence/mb87-2026-12-23/a-bubble-pull.png",
+    "game/data/evidence/mb87-2026-12-23/a-bubble-serve.png",
+    "game/data/evidence/mb87-2026-12-23/a-evening.png",
+    "game/data/evidence/mb87-2026-12-23/d-hand-slot-pull.png",
+    "game/data/evidence/mb87-2026-12-23/d-slot-after-click.png",
+    "game/data/evidence/mb87-2026-12-23/d-slot-before-click.png",
+    "game/data/evidence/mb87-2026-12-23/e-armA-no-bubble.png",
+    "game/data/evidence/mb87-2026-12-23/e-armB-after-serve.png",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/01-375x667.png",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/02-667x375.png",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/03-390x844.png",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/04-768x1024.png",
+    "game/data/evidence/mb87-2026-12-23/eye_gate/05-1440x900.png",
+    "game/data/evidence/mb87-2026-12-23/f-event-paper-auto-gone.png",
+    "game/data/evidence/mb87-2026-12-23/f-event-paper-auto.png",
+    "game/data/evidence/mb87-2026-12-23/f-event-paper-manual.png",
+    "game/data/evidence/mb87-2026-12-23/g-close-early-evening.png",
+    "game/data/evidence/mb87-2026-12-23/h-bad-snapshot-fallback-evening.png",
+    "game/data/evidence/mb87-2026-12-23/h-before-reload.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-1440x900.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-360x800.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-375x667.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-390x844.png",
+    "game/data/evidence/mb87-2026-12-23/i-layout-430x932.png",
+    "game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.json",
+    "game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.txt",
+    "game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.json",
+    "game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.txt",
+    "game/data/evidence/mb87-2026-12-23/mb87-probe.json",
+    "game/data/evidence/mb87-2026-12-23/run.json",
+    "game/data/evidence/mb87-2026-12-23/stamp.txt",
+    "game/data/evidence/mb88-2026-12-23/h-1440x900.png",
+    "game/data/evidence/mb88-2026-12-23/h-360x800.png",
+    "game/data/evidence/mb88-2026-12-23/h-375x667.png",
+    "game/data/evidence/mb88-2026-12-23/h-390x844.png",
+    "game/data/evidence/mb88-2026-12-23/h-430x932.png",
+    "game/data/evidence/mb88-2026-12-23/mb87-regression.json",
+    "game/data/evidence/mb88-2026-12-23/mb88-a-first-talk.png",
+    "game/data/evidence/mb88-2026-12-23/mb88-b-three-talks.png",
+    "game/data/evidence/mb88-2026-12-23/mb88-c-money-amo.png",
+    "game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.json",
+    "game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.txt",
+    "game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.json",
+    "game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.txt",
+    "game/data/evidence/mb88-2026-12-23/mb88-probe.json",
+    "game/data/evidence/mb88-2026-12-23/ops-probe.json",
+    "game/src/data/run-talk.ts",
+    "game/src/flow/hand.ts",
+    "game/src/flow/runTalk.ts",
+    "game/src/flow/shell.css",
+    "game/src/flow/shell.ts",
+    "game/src/flow/template.ts",
+    "game/src/main.ts",
+    "game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2",
+    "game/tools/mb84.test.ts",
+    "game/tools/mb87.test.ts",
+    "game/tools/mb88.test.ts",
+    "runs/facility-20261224/01-说明.md",
+    "runs/facility-20261224/mb81.txt",
+    "runs/facility-20261224/mb81_with_p1411_change.txt",
+    "runs/facility-20261224/mb86-main-after-p1411-W0.txt",
+    "runs/facility-20261224/mb86.txt",
+    "runs/facility-20261224/mb86_probe_hygiene.txt",
+    "runs/facility-20261224/ops.txt",
+    "runs/mb86/03-验收.md",
+    "runs/mb86/04-JHC.md",
+    "runs/mb86/evidence/deploy.txt",
+    "runs/mb86/evidence/gates.txt",
+    "runs/mb86/evidence/mobile.txt",
+    "runs/mb86/evidence/online_sha.txt",
+    "runs/mb86/evidence/probe-after-hygiene.txt",
+    "runs/mb86/evidence/site_gate.txt",
+    "runs/mb86/evidence/test-gate.txt",
+    "runs/mb86/run.json",
+    "runs/mb86/summary.json",
+    "runs/mb87/evidence/ai-gate.txt",
+    "runs/mb87/evidence/build-after-ai.txt",
+    "runs/mb87/evidence/copy-gate.txt",
+    "runs/mb87/evidence/deploy-W0.txt",
+    "runs/mb87/evidence/eye-gate.txt",
+    "runs/mb87/evidence/framediff-4250-classic.txt",
+    "runs/mb87/evidence/framediff-4250.txt",
+    "runs/mb87/evidence/framediff-main-classic-W0.txt",
+    "runs/mb87/evidence/mb86-probe-on-main.txt",
+    "runs/mb87/evidence/mb87-probe-main-after-hygiene.json",
+    "runs/mb87/evidence/mobile-4250-classic.txt",
+    "runs/mb87/evidence/mobile-4250.txt",
+    "runs/mb87/evidence/mobile-main-classic-W0.txt",
+    "runs/mb87/evidence/online-sha-W0.txt",
+    "runs/mb87/evidence/probe-after-eye.txt",
+    "runs/mb87/evidence/probe-main-after-hygiene.txt",
+    "runs/mb87/evidence/probe-main-after-merge.txt",
+    "runs/mb87/evidence/probe-main-final.txt",
+    "runs/mb87/evidence/site-gate-W0.txt",
+    "runs/mb87/evidence/standin.txt",
+    "runs/mb89/01-计划.md",
+    "runs/mb89/02-真机试玩记录模板.md",
+    "runs/mb89/03-线上核对清单.md",
+    "runs/mb89/03-线上核对清单填空.md",
+    "runs/mb89/03-验收.md",
+    "runs/mb89/04-JHC.md",
+    "runs/mb89/box_gateway.py",
+    "runs/mb89/daily_soak.py",
+    "runs/mb89/evidence/daily-soak-final.json",
+    "runs/mb89/evidence/daily-soak-running-day1.png",
+    "runs/mb89/evidence/deploy.txt",
+    "runs/mb89/evidence/mb88-eye-final/01-375x667.png",
+    "runs/mb89/evidence/mb88-eye-final/02-667x375.png",
+    "runs/mb89/evidence/mb88-eye-final/03-390x844.png",
+    "runs/mb89/evidence/mb88-eye-final/04-768x1024.png",
+    "runs/mb89/evidence/mb88-eye-final/05-1440x900.png",
+    "runs/mb89/evidence/mb88-eye-final/stamp.txt",
+    "runs/mb89/evidence/mb88-mutate-offline.json",
+    "runs/mb89/evidence/mb88-probe-final.json",
+    "runs/mb89/evidence/online-01-start.png",
+    "runs/mb89/evidence/online-02-morning.png",
+    "runs/mb89/evidence/online-03-cards.png",
+    "runs/mb89/evidence/online-04-live.png",
+    "runs/mb89/evidence/online-browser.json",
+    "runs/mb89/evidence/online-index.html",
+    "runs/mb89/evidence/online-sha256-local.txt",
+    "runs/mb89/evidence/online-sha256.txt",
+    "runs/mb89/evidence/online-site-gate-retry.txt",
+    "runs/mb89/evidence/online-site-gate-server.txt",
+    "runs/mb89/evidence/online-site-gate.txt",
+    "runs/mb89/evidence/playthrough-daily-gate-run.json",
+    "runs/mb89/evidence/sweep-summary.tsv",
+    "runs/mb89/evidence/sweep-口径注记.md",
+    "runs/mb89/evidence/sweep/ai_text.txt",
+    "runs/mb89/evidence/sweep/mb23b.txt",
+    "runs/mb89/evidence/sweep/mb28c.txt",
+    "runs/mb89/evidence/sweep/mb30.txt",
+    "runs/mb89/evidence/sweep/mb31.txt",
+    "runs/mb89/evidence/sweep/mb32.txt",
+    "runs/mb89/evidence/sweep/mb34b.txt",
+    "runs/mb89/evidence/sweep/mb36.txt",
+    "runs/mb89/evidence/sweep/mb37.txt",
+    "runs/mb89/evidence/sweep/mb40.txt",
+    "runs/mb89/evidence/sweep/mb45.txt",
+    "runs/mb89/evidence/sweep/mb46.txt",
+    "runs/mb89/evidence/sweep/mb49.txt",
+    "runs/mb89/evidence/sweep/mb52.txt",
+    "runs/mb89/evidence/sweep/mb53.txt",
+    "runs/mb89/evidence/sweep/mb54.txt",
+    "runs/mb89/evidence/sweep/mb55.txt",
+    "runs/mb89/evidence/sweep/mb59.txt",
+    "runs/mb89/evidence/sweep/mb62.txt",
+    "runs/mb89/evidence/sweep/mb65.txt",
+    "runs/mb89/evidence/sweep/mb66.txt",
+    "runs/mb89/evidence/sweep/mb68.txt",
+    "runs/mb89/evidence/sweep/mb69.txt",
+    "runs/mb89/evidence/sweep/mb70.txt",
+    "runs/mb89/evidence/sweep/mb71.txt",
+    "runs/mb89/evidence/sweep/mb72.txt",
+    "runs/mb89/evidence/sweep/mb73.txt",
+    "runs/mb89/evidence/sweep/mb74.txt",
+    "runs/mb89/evidence/sweep/mb75.txt",
+    "runs/mb89/evidence/sweep/mb76.txt",
+    "runs/mb89/evidence/sweep/mb77.txt",
+    "runs/mb89/evidence/sweep/mb78.txt",
+    "runs/mb89/evidence/sweep/mb79.txt",
+    "runs/mb89/evidence/sweep/mb80.txt",
+    "runs/mb89/evidence/sweep/mb81.txt",
+    "runs/mb89/evidence/sweep/mb82.txt",
+    "runs/mb89/evidence/sweep/mb83.txt",
+    "runs/mb89/evidence/sweep/mb84.txt",
+    "runs/mb89/evidence/sweep/mb85.txt",
+    "runs/mb89/evidence/sweep/mb86.txt",
+    "runs/mb89/evidence/sweep/mb87.txt",
+    "runs/mb89/evidence/sweep/mobile.txt",
+    "runs/mb89/evidence/sweep/ops.txt",
+    "runs/mb89/online_browser_check.py",
+    "runs/mb89/run.json",
+    "runs/mb89/summary.json",
+    "runs/mb89/sweep-manifest.tsv",
+    "runs/mb89/sweep.py",
+    "tools/gate/mb81_probe.py",
+    "tools/gate/mb82_probe.py",
+    "tools/gate/mb84_probe.py",
+    "tools/gate/mb86_bundle_baseline.json",
+    "tools/gate/mb86_probe.py",
+    "tools/gate/mb87_probe.py",
+    "tools/gate/mb88_probe.py",
+    "tools/gate/ops_probe.py",
+    "tools/gate/playthrough_gate.py",
+    "runs/mb90/01-计划.md",
+    "runs/mb90/_task_recall.md",
+    "runs/mb90/classic-cleanup-recheck.rc",
+    "runs/mb90/evidence/p1420/campaign-rows.json",
+    "runs/mb90/evidence/p1420/mb86-base.json",
+    "runs/mb90/evidence/p1420/mb87-base.json",
+    "runs/mb90/evidence/p1420/mb88-base.json",
+    "runs/mb90/evidence/p1422.rc",
+    "runs/mb90/evidence/p1422/cards-double-50ms-running.png",
+    "runs/mb90/evidence/p1422/event-after-double-burst.png",
+    "runs/mb90/evidence/p1422/event-paper-before.png",
+    "runs/mb90/evidence/p1422/hand-after-double-burst.png",
+    "runs/mb90/evidence/p1422/mb90-touch-probe.json",
+    "runs/mb90/evidence/playthrough-classic/01-start.png",
+    "runs/mb90/evidence/playthrough-classic/02-mid.png",
+    "runs/mb90/evidence/playthrough-classic/03-end.png",
+    "runs/mb90/evidence/playthrough-classic/run.json",
+    "runs/mb90/evidence/playthrough-daily/daily-run.json",
+    "runs/mb90/p1420-campaign.rc",
+    "runs/mb90/p1420_campaign.py",
+    "tools/gate/mb90_touch_probe.py",
+    "tools/gate/mutation_contract.py",
+    "tools/gate/test_mutation_contract.py"
+  ],
+  "bad_paths": [
+    ".junshi/decision-cards/2026-12-25-体验升级.md",
+    "docs/产品/锅气与阿莫-2026-12-25/01-洞察.md",
+    "docs/产品/锅气与阿莫-2026-12-25/02-定形.md",
+    "docs/产品/锅气与阿莫-2026-12-25/03-方案.md",
+    "docs/产品/锅气与阿莫-2026-12-25/04-JHC.md",
+    "docs/产品/锅气与阿莫-2026-12-25/product.json",
+    "docs/批MB88-给话-2026-12-23.md",
+    "docs/批MB89-收口-2026-12-24.md",
+    "game/data/evidence/mb84-2026-12-21/360x800-dialect.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-evening.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-market.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-morning.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-running-slow.png",
+    "game/data/evidence/mb84-2026-12-21/360x800-running.png",
+    "game/data/evidence/mb84-2026-12-21/mb84-probe.json",
+    "game/data/evidence/mb84-2026-12-21/mutate-red-market.json",
+    "game/data/evidence/mb84-2026-12-21/mutate-red-market.txt",
+    "game/data/evidence/mb84-2026-12-21/mutate-red-pops.json",
+    "game/data/evidence/mb84-2026-12-21/mutate-red-pops.txt",
+    "game/data/evidence/mb86-2026-12-23/1440x900-cards.png",
+    "game/data/evidence/mb86-2026-12-23/1440x900-evening.png",
+    "game/data/evidence/mb86-2026-12-23/1440x900-morning.png",
+    "game/data/evidence/mb86-2026-12-23/1440x900-running.png",
+    "game/data/evidence/mb86-2026-12-23/360x800-evening.png",
+    "game/data/evidence/mb86-2026-12-23/360x800-running.png",
+    "game/data/evidence/mb86-2026-12-23/375x667-evening.png",
+    "game/data/evidence/mb86-2026-12-23/375x667-morning.png",
+    "game/data/evidence/mb86-2026-12-23/375x667-running.png",
+    "game/data/evidence/mb86-2026-12-23/390x844-evening.png",
+    "game/data/evidence/mb86-2026-12-23/390x844-morning.png",
+    "game/data/evidence/mb86-2026-12-23/390x844-running.png",
+    "game/data/evidence/mb86-2026-12-23/430x932-evening.png",
+    "game/data/evidence/mb86-2026-12-23/430x932-morning.png",
+    "game/data/evidence/mb86-2026-12-23/430x932-running.png",
+    "game/data/evidence/mb86-2026-12-23/mb86-mutate-cover.json",
+    "game/data/evidence/mb86-2026-12-23/mb86-mutate-cover.txt",
+    "game/data/evidence/mb86-2026-12-23/mb86-mutate-instant.json",
+    "game/data/evidence/mb86-2026-12-23/mb86-mutate-instant.txt",
+    "game/data/evidence/mb88-2026-12-23/h-1440x900.png",
+    "game/data/evidence/mb88-2026-12-23/h-360x800.png",
+    "game/data/evidence/mb88-2026-12-23/h-375x667.png",
+    "game/data/evidence/mb88-2026-12-23/h-390x844.png",
+    "game/data/evidence/mb88-2026-12-23/h-430x932.png",
+    "game/data/evidence/mb88-2026-12-23/mb87-regression.json",
+    "game/data/evidence/mb88-2026-12-23/mb88-a-first-talk.png",
+    "game/data/evidence/mb88-2026-12-23/mb88-b-three-talks.png",
+    "game/data/evidence/mb88-2026-12-23/mb88-c-money-amo.png",
+    "game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.json",
+    "game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.txt",
+    "game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.json",
+    "game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.txt",
+    "game/data/evidence/mb88-2026-12-23/mb88-probe.json",
+    "game/data/evidence/mb88-2026-12-23/ops-probe.json",
+    "game/src/data/run-talk.ts",
+    "game/src/flow/runTalk.ts",
+    "game/src/flow/template.ts",
+    "game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2",
+    "game/tools/mb84.test.ts",
+    "game/tools/mb88.test.ts",
+    "tools/gate/mb81_probe.py",
+    "tools/gate/mb82_probe.py",
+    "tools/gate/mb84_probe.py",
+    "tools/gate/mb88_probe.py",
+    "tools/gate/ops_probe.py",
+    "tools/gate/playthrough_gate.py",
+    "tools/gate/mb90_touch_probe.py",
+    "tools/gate/mutation_contract.py",
+    "tools/gate/test_mutation_contract.py"
+  ],
+  "sim_diff_empty": true,
+  "results": [
+    {
+      "name": "a_three_bubbles",
+      "ok": true,
+      "msg": "first_bubble(s)={'pull': 0.11, 'serve': 17.53, 'frenzy': 31.52} clocks={'pull': '06:00', 'serve': '06:35', 'frenzy': '07:03'} seen=['pull', 'serve', 'frenzy'] err=None"
+    },
+    {
+      "name": "b_frenzy_at_gauge",
+      "ok": true,
+      "msg": "frenzy_first=31.52s clock=07:03 (gauge>=25 at m60; no frenzy before 29s) err=None"
+    },
+    {
+      "name": "d_hand_slot",
+      "ok": true,
+      "msg": "slot_first={'t': 8.19, 'kind': 'pull', 'text': '手边：招呼一声', 'touch': True, 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}} (8s 后收回，底栏一枚，>=44px 且命中自身)"
+    },
+    {
+      "name": "j_zero_intervention",
+      "ok": true,
+      "msg": "live_slow_zeroclick={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} box={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} cid live=open_regular box=open_regular err=None"
+    },
+    {
+      "name": "k_box_classic",
+      "ok": true,
+      "msg": "box view=box bubbles=0 hands=0 flowLive='' err=None"
+    },
+    {
+      "name": "k_box_classic",
+      "ok": true,
+      "msg": "classic={'flows': 0, 'hud': True, 'cook': True, 'error': None}"
+    },
+    {
+      "name": "e_cap_arms",
+      "ok": true,
+      "msg": "arm=A max=0 bubbles_in_1.5s=[] liveKeyAfter=False err=None"
+    },
+    {
+      "name": "g_close_early",
+      "ok": true,
+      "msg": "close_ms=219<=2000 early_report={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} box={'revenue': '689', 'served': '52', 'cash': '15634', 'score': '68'} same=True err=None"
+    },
+    {
+      "name": "c_click_applies",
+      "ok": true,
+      "msg": "pull={'t': 0.45, 'used': 1, 'cash_before': 15000, 'cash_after': 14970, 'bubble_gone': True} serve={'t': 7.52, 'used': 2, 'cash_before': 14970, 'cash_after': 14994.999999999996, 'bubble_gone': True} (pull 现金恰 −30、used 1；serve used 2、不扣钱；点完气泡消失)"
+    },
+    {
+      "name": "e_cap_arms",
+      "ok": true,
+      "msg": "arm=B kinds_seen=['pull', 'serve'] after_cap_bubble=None snap={'fireUsed': 2, 'spent': ['pull', 'serve'], 'slot': None, 'minute': 35} (m60 热卖 ok 但上限 2 已满 → 不冒)"
+    },
+    {
+      "name": "d_hand_slot",
+      "ok": true,
+      "msg": "slot={'t': 8.52, 'kind': 'pull', 'text': '手边：招呼一声', 'rect': {'x': 14, 'y': 742.9, 'w': 80, 'h': 44}, 'touch': True, 'hit': True, 'used_before': 0, 'used_after': 1, 'cash_before': 15000, 'cash_after': 15006.399999999994, 'slot_gone': True, 'spent': ['pull'], 'fireUsed_snap': 1} (气泡 8s 后进手边，点手边：used 0→1、现金 −30、手边撤)"
+    },
+    {
+      "name": "g_close_early",
+      "ok": true,
+      "msg": "close_after_slot_click=156ms stats={'revenue': '711', 'served': '56', 'cash': '15606', 'score': '68'} liveKeyAfter=False err=None"
+    },
+    {
+      "name": "h_reload_resume",
+      "ok": true,
+      "msg": "pre clock=06:10 used=1 snap.fireUsed=1 snap.spent=['pull'] keys_ok=True → after reload resume_ms=766 clock=06:10→06:13 used=1 bubbles_after=[]"
+    },
+    {
+      "name": "h_reload_resume",
+      "ok": true,
+      "msg": "bad_snapshot → {'to_evening_ms': 250, 'act': 'evening', 'flowLive': '', 'liveKey_after': False, 'stats': {'revenue': '724', 'served': '57', 'cash': '15712', 'score': '68'}, 'pageerrors_added': []} (不白屏、runDay 回落晚报、live 键已删；p0=[])"
+    },
+    {
+      "name": "f_event_paper",
+      "ok": true,
+      "msg": "AUTO seed164 title='老客送豆豉'(expect regular_gift) choices=[('收下', True), ('回赠一碗', True)] bubble_during=False counts=[(0.06, '6'), (1.09, '5'), (2.11, '4'), (3.11, '3'), (4.08, '2'), (5.16, '1')] gone_after=6.06s clock_frozen=['06:01'] clock_after=06:01→06:04 pending_after=None bubble_after=pull err=None"
+    },
+    {
+      "name": "f_event_paper",
+      "ok": true,
+      "msg": "MANUAL seed2 title='垃圾清运费'(expect wedding_order) choices=[('照交', True), ('自己拉', True)] bubble_during=False gone_after_click_ms=140 pending_after=None err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "360x800 overflowX=False bubble={'x': 138.9, 'y': 78, 'w': 82.3, 'h': 44, 'right': 221.1, 'bottom': 122, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 82.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=8<=45 canvas={'w': 360, 'h': 800} err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "375x667 overflowX=False bubble={'x': 145.8, 'y': 78.2, 'w': 83.3, 'h': 44, 'right': 229.2, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 83.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=8<=45 canvas={'w': 375, 'h': 666.6} err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "390x844 overflowX=False bubble={'x': 152.8, 'y': 78.2, 'w': 84.4, 'h': 44, 'right': 237.2, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 84.4, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=8<=45 canvas={'w': 390, 'h': 843.7} err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "430x932 overflowX=False bubble={'x': 171.3, 'y': 78.2, 'w': 87.3, 'h': 44, 'right': 258.7, 'bottom': 122.2, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 87.3, 44, True), ('close', '', 112, 50, True), ('pace', '', 112, 50, True)] resident=2<=3 texts=8<=45 canvas={'w': 430, 'h': 931.6} err=None"
+    },
+    {
+      "name": "i_layout",
+      "ok": true,
+      "msg": "1440x900 overflowX=False bubble={'x': 654.4, 'y': 78, 'w': 131.3, 'h': 51.6, 'right': 785.6, 'bottom': 129.5, 'inStage': True, 'overlapTop': False, 'overlapBottom': False, 'overViewport': False} buttons=[('bubble', 'pull', 131.3, 51.6, True), ('close', '', 112, 51.6, True), ('pace', '', 112, 51.6, True)] resident=2<=3 texts=8<=45 canvas={'w': 1200, 'h': 900} err=None"
+    },
+    {
+      "name": "k_console",
+      "ok": true,
+      "msg": "page_errors=[] console_errors=[] expected_daily_404=23"
+    },
+    {
+      "name": "z_tree_assert",
+      "ok": false,
+      "msg": "start=da398ae8 changed=251 bad=['.junshi/decision-cards/2026-12-25-体验升级.md', 'docs/产品/锅气与阿莫-2026-12-25/01-洞察.md', 'docs/产品/锅气与阿莫-2026-12-25/02-定形.md', 'docs/产品/锅气与阿莫-2026-12-25/03-方案.md', 'docs/产品/锅气与阿莫-2026-12-25/04-JHC.md', 'docs/产品/锅气与阿莫-2026-12-25/product.json', 'docs/批MB88-给话-2026-12-23.md', 'docs/批MB89-收口-2026-12-24.md', 'game/data/evidence/mb84-2026-12-21/360x800-dialect.png', 'game/data/evidence/mb84-2026-12-21/360x800-evening.png', 'game/data/evidence/mb84-2026-12-21/360x800-market.png', 'game/data/evidence/mb84-2026-12-21/360x800-morning.png', 'game/data/evidence/mb84-2026-12-21/360x800-running-slow.png', 'game/data/evidence/mb84-2026-12-21/360x800-running.png', 'game/data/evidence/mb84-2026-12-21/mb84-probe.json', 'game/data/evidence/mb84-2026-12-21/mutate-red-market.json', 'game/data/evidence/mb84-2026-12-21/mutate-red-market.txt', 'game/data/evidence/mb84-2026-12-21/mutate-red-pops.json', 'game/data/evidence/mb84-2026-12-21/mutate-red-pops.txt', 'game/data/evidence/mb86-2026-12-23/1440x900-cards.png', 'game/data/evidence/mb86-2026-12-23/1440x900-evening.png', 'game/data/evidence/mb86-2026-12-23/1440x900-morning.png', 'game/data/evidence/mb86-2026-12-23/1440x900-running.png', 'game/data/evidence/mb86-2026-12-23/360x800-evening.png', 'game/data/evidence/mb86-2026-12-23/360x800-running.png', 'game/data/evidence/mb86-2026-12-23/375x667-evening.png', 'game/data/evidence/mb86-2026-12-23/375x667-morning.png', 'game/data/evidence/mb86-2026-12-23/375x667-running.png', 'game/data/evidence/mb86-2026-12-23/390x844-evening.png', 'game/data/evidence/mb86-2026-12-23/390x844-morning.png', 'game/data/evidence/mb86-2026-12-23/390x844-running.png', 'game/data/evidence/mb86-2026-12-23/430x932-evening.png', 'game/data/evidence/mb86-2026-12-23/430x932-morning.png', 'game/data/evidence/mb86-2026-12-23/430x932-running.png', 'game/data/evidence/mb86-2026-12-23/mb86-mutate-cover.json', 'game/data/evidence/mb86-2026-12-23/mb86-mutate-cover.txt', 'game/data/evidence/mb86-2026-12-23/mb86-mutate-instant.json', 'game/data/evidence/mb86-2026-12-23/mb86-mutate-instant.txt', 'game/data/evidence/mb88-2026-12-23/h-1440x900.png', 'game/data/evidence/mb88-2026-12-23/h-360x800.png', 'game/data/evidence/mb88-2026-12-23/h-375x667.png', 'game/data/evidence/mb88-2026-12-23/h-390x844.png', 'game/data/evidence/mb88-2026-12-23/h-430x932.png', 'game/data/evidence/mb88-2026-12-23/mb87-regression.json', 'game/data/evidence/mb88-2026-12-23/mb88-a-first-talk.png', 'game/data/evidence/mb88-2026-12-23/mb88-b-three-talks.png', 'game/data/evidence/mb88-2026-12-23/mb88-c-money-amo.png', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.txt', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.txt', 'game/data/evidence/mb88-2026-12-23/mb88-probe.json', 'game/data/evidence/mb88-2026-12-23/ops-probe.json', 'game/src/data/run-talk.ts', 'game/src/flow/runTalk.ts', 'game/src/flow/template.ts', 'game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2', 'game/tools/mb84.test.ts', 'game/tools/mb88.test.ts', 'tools/gate/mb81_probe.py', 'tools/gate/mb82_probe.py', 'tools/gate/mb84_probe.py', 'tools/gate/mb88_probe.py', 'tools/gate/ops_probe.py', 'tools/gate/playthrough_gate.py', 'tools/gate/mb90_touch_probe.py', 'tools/gate/mutation_contract.py', 'tools/gate/test_mutation_contract.py'] simDiffEmpty=True files=['.junshi/decision-cards/2026-12-25-体验升级.md', '.junshi/ledger.md', 'docs/ACCEPTANCE.md', 'docs/产品/锅气与阿莫-2026-12-25/01-洞察.md', 'docs/产品/锅气与阿莫-2026-12-25/02-定形.md', 'docs/产品/锅气与阿莫-2026-12-25/03-方案.md', 'docs/产品/锅气与阿莫-2026-12-25/04-JHC.md', 'docs/产品/锅气与阿莫-2026-12-25/product.json', 'docs/批MB86-开灯-2026-12-23.md', 'docs/批MB87-给手-2026-12-23.md', 'docs/批MB88-给话-2026-12-23.md', 'docs/批MB89-收口-2026-12-24.md', 'game/data/evidence/mb84-2026-12-21/360x800-dialect.png', 'game/data/evidence/mb84-2026-12-21/360x800-evening.png', 'game/data/evidence/mb84-2026-12-21/360x800-market.png', 'game/data/evidence/mb84-2026-12-21/360x800-morning.png', 'game/data/evidence/mb84-2026-12-21/360x800-running-slow.png', 'game/data/evidence/mb84-2026-12-21/360x800-running.png', 'game/data/evidence/mb84-2026-12-21/mb84-probe.json', 'game/data/evidence/mb84-2026-12-21/mutate-red-market.json', 'game/data/evidence/mb84-2026-12-21/mutate-red-market.txt', 'game/data/evidence/mb84-2026-12-21/mutate-red-pops.json', 'game/data/evidence/mb84-2026-12-21/mutate-red-pops.txt', 'game/data/evidence/mb86-2026-12-23/1440x900-cards.png', 'game/data/evidence/mb86-2026-12-23/1440x900-evening.png', 'game/data/evidence/mb86-2026-12-23/1440x900-morning.png', 'game/data/evidence/mb86-2026-12-23/1440x900-running.png', 'game/data/evidence/mb86-2026-12-23/360x800-evening.png', 'game/data/evidence/mb86-2026-12-23/360x800-running.png', 'game/data/evidence/mb86-2026-12-23/375x667-evening.png', 'game/data/evidence/mb86-2026-12-23/375x667-morning.png', 'game/data/evidence/mb86-2026-12-23/375x667-running.png', 'game/data/evidence/mb86-2026-12-23/390x844-evening.png', 'game/data/evidence/mb86-2026-12-23/390x844-morning.png', 'game/data/evidence/mb86-2026-12-23/390x844-running.png', 'game/data/evidence/mb86-2026-12-23/430x932-evening.png', 'game/data/evidence/mb86-2026-12-23/430x932-morning.png', 'game/data/evidence/mb86-2026-12-23/430x932-running.png', 'game/data/evidence/mb86-2026-12-23/mb86-mutate-cover.json', 'game/data/evidence/mb86-2026-12-23/mb86-mutate-cover.txt', 'game/data/evidence/mb86-2026-12-23/mb86-mutate-instant.json', 'game/data/evidence/mb86-2026-12-23/mb86-mutate-instant.txt', 'game/data/evidence/mb87-2026-12-23/a-bubble-frenzy.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-pull.png', 'game/data/evidence/mb87-2026-12-23/a-bubble-serve.png', 'game/data/evidence/mb87-2026-12-23/a-evening.png', 'game/data/evidence/mb87-2026-12-23/d-hand-slot-pull.png', 'game/data/evidence/mb87-2026-12-23/d-slot-after-click.png', 'game/data/evidence/mb87-2026-12-23/d-slot-before-click.png', 'game/data/evidence/mb87-2026-12-23/e-armA-no-bubble.png', 'game/data/evidence/mb87-2026-12-23/e-armB-after-serve.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/01-375x667.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/02-667x375.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/03-390x844.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/04-768x1024.png', 'game/data/evidence/mb87-2026-12-23/eye_gate/05-1440x900.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto-gone.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-auto.png', 'game/data/evidence/mb87-2026-12-23/f-event-paper-manual.png', 'game/data/evidence/mb87-2026-12-23/g-close-early-evening.png', 'game/data/evidence/mb87-2026-12-23/h-bad-snapshot-fallback-evening.png', 'game/data/evidence/mb87-2026-12-23/h-before-reload.png', 'game/data/evidence/mb87-2026-12-23/i-layout-1440x900.png', 'game/data/evidence/mb87-2026-12-23/i-layout-360x800.png', 'game/data/evidence/mb87-2026-12-23/i-layout-375x667.png', 'game/data/evidence/mb87-2026-12-23/i-layout-390x844.png', 'game/data/evidence/mb87-2026-12-23/i-layout-430x932.png', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-all-ok.txt', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.json', 'game/data/evidence/mb87-2026-12-23/mb87-mutate-no-arm.txt', 'game/data/evidence/mb87-2026-12-23/mb87-probe.json', 'game/data/evidence/mb87-2026-12-23/run.json', 'game/data/evidence/mb87-2026-12-23/stamp.txt', 'game/data/evidence/mb88-2026-12-23/h-1440x900.png', 'game/data/evidence/mb88-2026-12-23/h-360x800.png', 'game/data/evidence/mb88-2026-12-23/h-375x667.png', 'game/data/evidence/mb88-2026-12-23/h-390x844.png', 'game/data/evidence/mb88-2026-12-23/h-430x932.png', 'game/data/evidence/mb88-2026-12-23/mb87-regression.json', 'game/data/evidence/mb88-2026-12-23/mb88-a-first-talk.png', 'game/data/evidence/mb88-2026-12-23/mb88-b-three-talks.png', 'game/data/evidence/mb88-2026-12-23/mb88-c-money-amo.png', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-offline.txt', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.json', 'game/data/evidence/mb88-2026-12-23/mb88-mutate-truth.txt', 'game/data/evidence/mb88-2026-12-23/mb88-probe.json', 'game/data/evidence/mb88-2026-12-23/ops-probe.json', 'game/src/data/run-talk.ts', 'game/src/flow/hand.ts', 'game/src/flow/runTalk.ts', 'game/src/flow/shell.css', 'game/src/flow/shell.ts', 'game/src/flow/template.ts', 'game/src/main.ts', 'game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2', 'game/tools/mb84.test.ts', 'game/tools/mb87.test.ts', 'game/tools/mb88.test.ts', 'runs/facility-20261224/01-说明.md', 'runs/facility-20261224/mb81.txt', 'runs/facility-20261224/mb81_with_p1411_change.txt', 'runs/facility-20261224/mb86-main-after-p1411-W0.txt', 'runs/facility-20261224/mb86.txt', 'runs/facility-20261224/mb86_probe_hygiene.txt', 'runs/facility-20261224/ops.txt', 'runs/mb86/03-验收.md', 'runs/mb86/04-JHC.md', 'runs/mb86/evidence/deploy.txt', 'runs/mb86/evidence/gates.txt', 'runs/mb86/evidence/mobile.txt', 'runs/mb86/evidence/online_sha.txt', 'runs/mb86/evidence/probe-after-hygiene.txt', 'runs/mb86/evidence/site_gate.txt', 'runs/mb86/evidence/test-gate.txt', 'runs/mb86/run.json', 'runs/mb86/summary.json', 'runs/mb87/evidence/ai-gate.txt', 'runs/mb87/evidence/build-after-ai.txt', 'runs/mb87/evidence/copy-gate.txt', 'runs/mb87/evidence/deploy-W0.txt', 'runs/mb87/evidence/eye-gate.txt', 'runs/mb87/evidence/framediff-4250-classic.txt', 'runs/mb87/evidence/framediff-4250.txt', 'runs/mb87/evidence/framediff-main-classic-W0.txt', 'runs/mb87/evidence/mb86-probe-on-main.txt', 'runs/mb87/evidence/mb87-probe-main-after-hygiene.json', 'runs/mb87/evidence/mobile-4250-classic.txt', 'runs/mb87/evidence/mobile-4250.txt', 'runs/mb87/evidence/mobile-main-classic-W0.txt', 'runs/mb87/evidence/online-sha-W0.txt', 'runs/mb87/evidence/probe-after-eye.txt', 'runs/mb87/evidence/probe-main-after-hygiene.txt', 'runs/mb87/evidence/probe-main-after-merge.txt', 'runs/mb87/evidence/probe-main-final.txt', 'runs/mb87/evidence/site-gate-W0.txt', 'runs/mb87/evidence/standin.txt', 'runs/mb89/01-计划.md', 'runs/mb89/02-真机试玩记录模板.md', 'runs/mb89/03-线上核对清单.md', 'runs/mb89/03-线上核对清单填空.md', 'runs/mb89/03-验收.md', 'runs/mb89/04-JHC.md', 'runs/mb89/box_gateway.py', 'runs/mb89/daily_soak.py', 'runs/mb89/evidence/daily-soak-final.json', 'runs/mb89/evidence/daily-soak-running-day1.png', 'runs/mb89/evidence/deploy.txt', 'runs/mb89/evidence/mb88-eye-final/01-375x667.png', 'runs/mb89/evidence/mb88-eye-final/02-667x375.png', 'runs/mb89/evidence/mb88-eye-final/03-390x844.png', 'runs/mb89/evidence/mb88-eye-final/04-768x1024.png', 'runs/mb89/evidence/mb88-eye-final/05-1440x900.png', 'runs/mb89/evidence/mb88-eye-final/stamp.txt', 'runs/mb89/evidence/mb88-mutate-offline.json', 'runs/mb89/evidence/mb88-probe-final.json', 'runs/mb89/evidence/online-01-start.png', 'runs/mb89/evidence/online-02-morning.png', 'runs/mb89/evidence/online-03-cards.png', 'runs/mb89/evidence/online-04-live.png', 'runs/mb89/evidence/online-browser.json', 'runs/mb89/evidence/online-index.html', 'runs/mb89/evidence/online-sha256-local.txt', 'runs/mb89/evidence/online-sha256.txt', 'runs/mb89/evidence/online-site-gate-retry.txt', 'runs/mb89/evidence/online-site-gate-server.txt', 'runs/mb89/evidence/online-site-gate.txt', 'runs/mb89/evidence/playthrough-daily-gate-run.json', 'runs/mb89/evidence/sweep-summary.tsv', 'runs/mb89/evidence/sweep-口径注记.md', 'runs/mb89/evidence/sweep/ai_text.txt', 'runs/mb89/evidence/sweep/mb23b.txt', 'runs/mb89/evidence/sweep/mb28c.txt', 'runs/mb89/evidence/sweep/mb30.txt', 'runs/mb89/evidence/sweep/mb31.txt', 'runs/mb89/evidence/sweep/mb32.txt', 'runs/mb89/evidence/sweep/mb34b.txt', 'runs/mb89/evidence/sweep/mb36.txt', 'runs/mb89/evidence/sweep/mb37.txt', 'runs/mb89/evidence/sweep/mb40.txt', 'runs/mb89/evidence/sweep/mb45.txt', 'runs/mb89/evidence/sweep/mb46.txt', 'runs/mb89/evidence/sweep/mb49.txt', 'runs/mb89/evidence/sweep/mb52.txt', 'runs/mb89/evidence/sweep/mb53.txt', 'runs/mb89/evidence/sweep/mb54.txt', 'runs/mb89/evidence/sweep/mb55.txt', 'runs/mb89/evidence/sweep/mb59.txt', 'runs/mb89/evidence/sweep/mb62.txt', 'runs/mb89/evidence/sweep/mb65.txt', 'runs/mb89/evidence/sweep/mb66.txt', 'runs/mb89/evidence/sweep/mb68.txt', 'runs/mb89/evidence/sweep/mb69.txt', 'runs/mb89/evidence/sweep/mb70.txt', 'runs/mb89/evidence/sweep/mb71.txt', 'runs/mb89/evidence/sweep/mb72.txt', 'runs/mb89/evidence/sweep/mb73.txt', 'runs/mb89/evidence/sweep/mb74.txt', 'runs/mb89/evidence/sweep/mb75.txt', 'runs/mb89/evidence/sweep/mb76.txt', 'runs/mb89/evidence/sweep/mb77.txt', 'runs/mb89/evidence/sweep/mb78.txt', 'runs/mb89/evidence/sweep/mb79.txt', 'runs/mb89/evidence/sweep/mb80.txt', 'runs/mb89/evidence/sweep/mb81.txt', 'runs/mb89/evidence/sweep/mb82.txt', 'runs/mb89/evidence/sweep/mb83.txt', 'runs/mb89/evidence/sweep/mb84.txt', 'runs/mb89/evidence/sweep/mb85.txt', 'runs/mb89/evidence/sweep/mb86.txt', 'runs/mb89/evidence/sweep/mb87.txt', 'runs/mb89/evidence/sweep/mobile.txt', 'runs/mb89/evidence/sweep/ops.txt', 'runs/mb89/online_browser_check.py', 'runs/mb89/run.json', 'runs/mb89/summary.json', 'runs/mb89/sweep-manifest.tsv', 'runs/mb89/sweep.py', 'tools/gate/mb81_probe.py', 'tools/gate/mb82_probe.py', 'tools/gate/mb84_probe.py', 'tools/gate/mb86_bundle_baseline.json', 'tools/gate/mb86_probe.py', 'tools/gate/mb87_probe.py', 'tools/gate/mb88_probe.py', 'tools/gate/ops_probe.py', 'tools/gate/playthrough_gate.py', 'runs/mb90/01-计划.md', 'runs/mb90/_task_recall.md', 'runs/mb90/classic-cleanup-recheck.rc', 'runs/mb90/evidence/p1420/campaign-rows.json', 'runs/mb90/evidence/p1420/mb86-base.json', 'runs/mb90/evidence/p1420/mb87-base.json', 'runs/mb90/evidence/p1420/mb88-base.json', 'runs/mb90/evidence/p1422.rc', 'runs/mb90/evidence/p1422/cards-double-50ms-running.png', 'runs/mb90/evidence/p1422/event-after-double-burst.png', 'runs/mb90/evidence/p1422/event-paper-before.png', 'runs/mb90/evidence/p1422/hand-after-double-burst.png', 'runs/mb90/evidence/p1422/mb90-touch-probe.json', 'runs/mb90/evidence/playthrough-classic/01-start.png', 'runs/mb90/evidence/playthrough-classic/02-mid.png', 'runs/mb90/evidence/playthrough-classic/03-end.png', 'runs/mb90/evidence/playthrough-classic/run.json', 'runs/mb90/evidence/playthrough-daily/daily-run.json', 'runs/mb90/p1420-campaign.rc', 'runs/mb90/p1420_campaign.py', 'tools/gate/mb90_touch_probe.py', 'tools/gate/mutation_contract.py', 'tools/gate/test_mutation_contract.py']"
+    }
+  ],
+  "passed": 22,
+  "total": 23,
+  "red": 1
+}

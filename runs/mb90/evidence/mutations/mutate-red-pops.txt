@@ -1,0 +1,10 @@
+MB84 mutation pops
+expected RED got RED
+expected_group=c_beats failed=['c_beats']
+url=http://localhost:4249/
+b_dialect True 4/4 ok
+c_beats False red 5/7: day1 visible=0 (>=3) | day1 first=Nonems (<=6000) | day1 maxGap=0ms (<=20000) spans=[] | day1 each visible>=1200ms [] | 1天合计 visible=0 combo=0 praise=0 perDay=[0]
+d_evening True 6/6 ok
+e_fire True 1/1 ok
+g_mobile True 22/22 ok
+i_console True 2/2 ok

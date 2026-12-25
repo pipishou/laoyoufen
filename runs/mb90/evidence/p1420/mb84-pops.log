@@ -1,0 +1,14 @@
+[2026-12-25T11:49:56+08:00] D:\tools\anaconda\python.exe -X utf8 tools/gate/mb84_probe.py --url http://127.0.0.1:4249/?daily=box&z=/ --mutate pops
+rc=1 elapsed=29.8s expected=1
+[watchdog] mb84 上表 420s：超时打栈并 exit 97
+MUTATE pops: shell.ts; dev transform changed and loaded
+PASS b_dialect · 4/4 ok
+FAIL c_beats · red 5/7: day1 visible=0 (>=3) | day1 first=Nonems (<=6000) | day1 maxGap=0ms (<=20000) spans=[] | day1 each visible>=1200ms [] | 1天合计 visible=0 combo=0 praise=0 perDay=[0]
+PASS d_evening · 6/6 ok
+PASS e_fire · 1/1 ok
+PASS g_mobile · 22/22 ok
+PASS i_console · 2/2 ok
+RED-OK mutate pops
+MUTATION-CONTRACT shell.ts sha cc93bb1bd7d8->ea336dfa4764 transform 26da834f91f1->e7b5d0945607 dev-loaded=true restored=True sha=cc93bb1bd7d8
+RESTORED True bytes=64096 sha=cc93bb1bd7d8
+

@@ -1,0 +1,179 @@
+{
+  "id": "mb90-foundation",
+  "mode": "T2",
+  "schema": 2,
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· MB90′ 测试地基批 P1420/P1421/P1422",
+    "profile": "P1",
+    "build": "beec5e298a",
+    "scope": "W1 fork51 / batch/mb90-foundation，起点 main c8f8b617；只验/加固测试工具与二维码/手机双事件现状，不改产品、sim、server、文案、视觉、ACCEPTANCE 或 ledger，不 push/部署。"
+  },
+  "started_at": "2026-12-25T10:55:00+08:00",
+  "fact_sources": ["Project 基准", "缺陷回归", "探索：最终候选消融与真实移动端事件"],
+  "exit_conditions": [
+    "P1420 八次消融逐支有操作、事实见证、目标断言红和字节 SHA 还原，设施超时不冒充有效红；无法稳定复现则保留 fail/blocked 并回报，不改产品阈值追绿。",
+    "P1421 daily 正样至少到五日且全部检查 true；classic 回归仍到二十日且原九项 true；daily 错口径负样非零；否则保留真实读数。",
+    "P1422 在真实移动触屏上下文跑四类双事件；有真产品 bug 才报产品并交主窗处理，本批不在探针里造防抖假绿。",
+    "全量类型/单测与构建两遍取得真实读数，最终由 test_gate 复算；不 push、不部署、不写共享账本或真人结论。"
+  ],
+  "not_doing": [
+    {"item": "改产品逻辑、sim、数值、文案或视觉", "reason": "本批只修测试地基；P1422 必须真 bug 才动输入接线，实际现状未复现重复结算。"},
+    {"item": "把旧批红项改成 pass 或放宽阈值", "reason": "旧探针的历史树白名单和 dev 旧首屏观测口径原样留作归属，不借地基批漂绿。"},
+    {"item": "替 W0 写账本、验收主文件、push 或部署", "reason": "共享落账与发布是 W0 单写口，本窗只交分支和可复算证据。"},
+    {"item": "把自动长跑说成真人试玩", "reason": "同一门只能验证脚本路径与性能；三人各两天真实体验仍需原始记录。"},
+    {"item": "后续视觉、音频、记忆、晚报或经济改动", "reason": "属于后续批次，不并入 MB90′ 地基。"}
+  ],
+  "gates": {"G-T0": "pass", "G-T1": "pass", "G-T2": "pass", "G-T3": "pass"},
+  "numbers": {
+    "items_total": 19, "pass": 19, "fail": 0, "blocked": 0, "not_run": 0, "flaky": 0,
+    "S0": 0, "S1": 0, "S2": 19, "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "19/19 项取得最终实测：tsc 0、串行 vitest 256 文件 2597 例全过；Python 工具单测 6+5 全过；daily 标准长跑 5 分钟第 7 天 fps60/60 堆0 十项 true，classic 回归 39 天 fps min41 avg58.3 九项 true，daily 错 URL 负样非零；P1420 十二次执行中的八个故意操作全部为目标断言红并还原原字节，11 个正常基线只留已归属历史范围/口径红；真实移动 Chromium 的牌、手、事件双发 7/7 只结算一次；构建两次同一 id beec5e298a，copy/debug 门通过；sim/server 零改。仅测试地基闭环，不代表已上线或真人验收。",
+    "owner": "W1 fork51 / 交接 W0 cs_29t7hTEEvb"
+  },
+  "items": [
+    {
+      "id": "IT-01", "title": "类型检查与数值/服务源码边界", "method": "最终树 npx tsc --noEmit；git diff c8f8b617 限定 game/src/sim 与 server", "channels": ["C4"],
+      "expected": "类型错误 0；所禁产品数值/服务目录无差异", "actual": "exit 0；git diff --name-only c8f8b617 -- game/src/sim server 输出为空。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "真实命令与日志，五门实际类型检查通过",
+      "evidence": [{"level": "E2", "kind": "命令日志", "ref": "runs/mb90/tsc.log", "replay": "cd game; npx tsc --noEmit; cd ..; git diff --name-only c8f8b617 -- game/src/sim server"}]
+    },
+    {
+      "id": "IT-02", "title": "新消融契约与 daily 门纯函数/CLI 单测", "method": "两个 Python unittest 脚本，离线运行", "channels": ["C4"],
+      "expected": "锚点、字节、MIME/URL、默认 classic、非法/缺参 CLI 均有可判结果，全过", "actual": "P1420 契约 6/6：LF/CRLF roundtrip、缺/重锚点/空改拒绝、module_url；P1421 CLI 5/5：help列出两种模式、非法/缺参 rc2 且无 traceback、无 mode 的 preflight 走 default classic、端口/URL 纯解析。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "工具纯函数实际运行全过，失败的初次测试期望已按现状语义纠正",
+      "evidence": [
+        {"level": "E2", "kind": "单测日志", "ref": "runs/mb90/evidence/p1420/unittest-mutation-contract.log", "replay": "python -X utf8 tools/gate/test_mutation_contract.py"},
+        {"level": "E2", "kind": "单测日志", "ref": "runs/mb90/test_playthrough_modes.log", "replay": "python -X utf8 tools/gate/test_playthrough_modes.py"}
+      ]
+    },
+    {
+      "id": "IT-03", "title": "daily 门用真 DOM/真点击/墙钟，不注状态或加速", "method": "审阅 gate daily 分支与最终报告/截图字段", "channels": ["C1", "C4"],
+      "expected": "按真实晨报→选牌→营业→晚报→次日交互，不伪造运行状态", "actual": "run_daily 使用 Playwright locator/role 点击，查看真实 [data-flow] 页面并循环至真实结算；标准调用没有 runspeed/seed/state 注入。报告动作含 site_alley1 style_first1 open_shop1 to_cards7 pick_card7 day_closed7 next_day6（末次日报），记录 17986 个 rAF 帧。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "工具代码与最终 daily JSON、日志动作计数一致",
+      "evidence": [
+        {"level": "E2", "kind": "真浏览器报告", "ref": "runs/mb90/evidence/playthrough-daily/daily-run.json", "replay": "python -X utf8 tools/gate/playthrough_gate.py --mode daily --minutes 5 --url http://localhost:4250/"},
+        {"level": "E1", "kind": "首中尾截图", "ref": "runs/mb90/evidence/playthrough-daily/daily-01-start.png"}
+      ]
+    },
+    {
+      "id": "IT-04", "title": "daily 标准五分钟正样 reached≥5 且全 true", "method": "最终构建预览，不传 runspeed，真实标准档长跑", "channels": ["C1", "C2"],
+      "expected": "exit0，至少5天，fps/堆/错误/同源404/接口预算/每日循环全部检查 true", "actual": "exit0；5分钟到第7天；fps min60 avg60，298桶/17986帧；堆采样12次增长0；console error14全为非红噪声、坏0；4xx14接口外0；10项检查全 true。daily-run.json 有独立报告路径与首/中/尾 PNG。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "最终构建后的标准档报告与日志一致；早先报告缺字段问题仅影响元数据，已修并整跑复验",
+      "evidence": [
+        {"level": "E2", "kind": "真浏览器报告", "ref": "runs/mb90/evidence/playthrough-daily/daily-run.json", "replay": "python -X utf8 tools/gate/playthrough_gate.py --mode daily --minutes 5 --url http://localhost:4250/"},
+        {"level": "E1", "kind": "标准档日志和截图", "ref": "runs/mb90/evidence/playthrough-daily/run.log"}
+      ]
+    },
+    {
+      "id": "IT-05", "title": "classic 默认回归正样，不放宽阈值", "method": "同一门不传 mode，classic URL，标准五分钟", "channels": ["C1", "C2"],
+      "expected": "exit0，≥20天，原九项 true，fps门槛30/45、接口3/天不变，产物独立", "actual": "exit0；39天；fps min41 avg58.3，2321采样；堆增长0；一句话接口8次=0.21/天；console 21条均白名单、坏0；原 hud/days/phase/fps-min/fps-avg/errors/http/api/heap 九项 true。报告写 run.json，不碰 daily-run.json。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "默认 classic 实际运行，工具阈值未改",
+      "evidence": [
+        {"level": "E2", "kind": "真浏览器报告", "ref": "runs/mb90/evidence/playthrough-classic/run.json", "replay": "python -X utf8 tools/gate/playthrough_gate.py --minutes 5 --url 'http://localhost:4250/?mode=classic'"},
+        {"level": "E1", "kind": "classic日志及截图", "ref": "runs/mb90/evidence/playthrough-classic/run.log"}
+      ]
+    },
+    {
+      "id": "IT-06", "title": "daily 负样证明门非恒绿", "method": "把只有 classic HUD 的 URL 故意交 daily 分支短测", "channels": ["C1"],
+      "expected": "非零退出且失败项可读，不伪报完成", "actual": "rc非零；0天；action_error=TimeoutError等15s；hud_alive/days_reached/phase_playing/fps_min/fps_avg/daily_cycles 红；heap_bounded未量到，errors_clean/http_only_api/api_budget绿但总分不过。日志保留真实失败原因。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "负样输入故意是经典 URL，结果正是 daily 预期拒绝，不是产品缺口",
+      "evidence": [{"level": "E2", "kind": "负样日志", "ref": "runs/mb90/daily-neg.log", "replay": "python -X utf8 tools/gate/playthrough_gate.py --mode daily --minutes 1 --url 'http://localhost:4250/?mode=classic'"}]
+    },
+    {
+      "id": "IT-07", "title": "两个模式产物隔离与报告元数据", "method": "复核 classic/daily 两份独立 JSON 与截图文件", "channels": ["C1", "C4"],
+      "expected": "classic/daily 分文件，mode/min_days/report_path 正确，无 pageerror", "actual": "classic/run.json mode=classic min_days20 report_path 指向 run.json，另三张 classic PNG；daily/daily-run.json mode=daily min_days5 report_path 指向 daily-run.json，另三张 daily PNG。最终 daily 的 report_path 字段已由工具补齐，复跑后仍在且未删 classic 文件。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "两份 JSON 字段与各自文件名一一对应；曾只缺报告字段，由工具补并复跑覆盖最后证据",
+      "evidence": [
+        {"level": "E2", "kind": "报告元数据", "ref": "runs/mb90/evidence/playthrough-daily/daily-run.json", "replay": "python -X utf8 tools/gate/playthrough_gate.py --mode daily --minutes 5 --url http://localhost:4250/"},
+        {"level": "E2", "kind": "classic报告", "ref": "runs/mb90/evidence/playthrough-classic/run.json", "replay": "python -X utf8 tools/gate/playthrough_gate.py --minutes 5 --url 'http://localhost:4250/?mode=classic'"}
+      ]
+    },
+    {
+      "id": "IT-08", "title": "P1420 四支旧探针不带消融的真实基线", "method": "最终 dev 逐支运行 mb84/86/87/88 原生命令，记录 passed/total 与红归因", "channels": ["C1", "C2"],
+      "expected": "取真实基线；旧范围/口径红先归属，不硬造绿", "actual": "MB84 9/10仅 j_tree 旧批文件白名单；MB86 74/76，z_tree_assert 硬编码17399daa与旧untracked范围红，j_first_paint 为 dev 旧延迟计数口径 (文本 early 875ms held1547, blocked=[], cardsWhileBlocked=True)；MB87 22/23仅 z_tree_assert；MB88 11/12仅 z_tree_assert。行为检查均按各自旧批真实口径。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "正常源码不传 --mutate 的真实基线；红项由旧批白名单或旧dev观测口径导致，本批不改产品断言也不追认旧账",
+      "evidence": [
+        {"level": "E2", "kind": "MB84基线", "ref": "runs/mb90/evidence/p1420/mb84-base.log", "replay": "python -X utf8 tools/gate/mb84_probe.py --url 'http://127.0.0.1:4249/?daily=box&z=/'"},
+        {"level": "E2", "kind": "MB86基线", "ref": "runs/mb90/evidence/p1420/mb86-base.json", "replay": "python -X utf8 tools/gate/mb86_probe.py --url http://127.0.0.1:4249/"},
+        {"level": "E2", "kind": "MB87基线", "ref": "runs/mb90/evidence/p1420/mb87-base.log", "replay": "python -X utf8 tools/gate/mb87_probe.py --url http://127.0.0.1:4249/"},
+        {"level": "E2", "kind": "MB88基线", "ref": "runs/mb90/evidence/p1420/mb88-base.log", "replay": "python -X utf8 tools/gate/mb88_probe.py --url 'http://127.0.0.1:4249/?arm=B'"}
+      ]
+    },
+    {
+      "id": "IT-09", "title": "P1420 MB84 pops/market 两种有效红与还原", "method": "最终 dev 上 MutationContract 监测字节与转换模块，真探针各跑一次", "channels": ["C1", "C2", "C4"],
+      "expected": "破坏真实加载；对应 a_market 或 c_beats 断言红；finally 原字节 SHA 还原", "actual": "pops 29.8s rc1：RED-OK c_beats visible=0、first/日不成立，无超时；market 30.42s rc1：RED-OK a_market 两真行情日都返回平常天文案。两笔 witnessed restored=True，campaign结束 shell/market 源 SHA回到合同基线。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "故意操作后目标断言红并字节还原；配对见证与原始日志一致",
+      "evidence": [
+        {"level": "E2", "kind": "消融原始日志", "ref": "runs/mb90/evidence/p1420/mb84-pops.log", "replay": "uvicorn不参与；按 runs/mb90/p1420_campaign.py 的 mb84-pops 项起 dev 后运行 mb84_probe"},
+        {"level": "E2", "kind": "pops见证", "ref": "runs/mb90/evidence/mutations/mutate-red-pops.txt", "replay": "python -X utf8 tools/gate/test_mutation_contract.py; runs/mb90/p1420_campaign.py"},
+        {"level": "E2", "kind": "market见证", "ref": "runs/mb90/evidence/mutations/mutate-red-market.txt", "replay": "runs/mb90/p1420_campaign.py（--only campaign，保留独立日志）"}
+      ]
+    },
+    {
+      "id": "IT-10", "title": "P1420 MB86 cover/instant 两种有效红与还原", "method": "最终 dev 真探针，分别破坏整屏覆盖与即时化操作", "channels": ["C1", "C2", "C4"],
+      "expected": "目标断言红而非探针启动异常；字节/转换模块见证还原", "actual": "cover 113.62s rc1：正常命中转红，a_world_visible/g_viewports 失败，canvas 可见高度/颜色约束不成立；instant 75.8s rc1：a_world_visible 等目标组 TimeoutError/None，标准档 elapsed=0；两笔均 MutationContract restored=True。其它已有旧白名单/基线口径红保留标明，未冒充目标红。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "目标断言在故意改坏后失败，见证日志包含模块变换前后 SHA 和恢复 True；不是启动/等待失败",
+      "evidence": [
+        {"level": "E2", "kind": "cover原始日志", "ref": "runs/mb90/evidence/p1420/mb86-cover.log", "replay": "runs/mb90/p1420_campaign.py 的 mb86-cover 项；dev需加载最终源"},
+        {"level": "E2", "kind": "cover见证", "ref": "runs/mb90/evidence/mutations/mb86-mutate-cover.txt", "replay": "runs/mb90/p1420_campaign.py"},
+        {"level": "E2", "kind": "instant原始日志", "ref": "runs/mb90/evidence/p1420/mb86-instant.log", "replay": "runs/mb90/p1420_campaign.py 的 mb86-instant 项"},
+        {"level": "E2", "kind": "instant见证", "ref": "runs/mb90/evidence/mutations/mb86-mutate-instant.txt", "replay": "runs/mb90/p1420_campaign.py"}
+      ]
+    },
+    {
+      "id": "IT-11", "title": "P1420 MB87 all-ok/no-arm 冷启也能拿有效红", "method": "最终 dev 真探针，分别破坏全臂可用与无臂负样", "channels": ["C1", "C2", "C4"],
+      "expected": "不再以 enter_daily 超时冒充红；目标断言红且还原", "actual": "all-ok rc1 20.05s：0/1，a_three_bubbles真红，mutant所有臂仍只 first1.4s/frenzy、首拍0.14s，无设施超时；no-arm rc1 19.84s：0/1，e_cap_arms真红，armA fireMax0 而首拍0.12s/pull出现，无超时。两笔 restored=True、源SHA恢复。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "修正后的启动契约让冷启真修改可加载，两支都有预期断言级红和字节还原证据",
+      "evidence": [
+        {"level": "E2", "kind": "all-ok原始日志", "ref": "runs/mb90/evidence/p1420/mb87-all-ok.log", "replay": "runs/mb90/p1420_campaign.py 的 mb87-all-ok 项"},
+        {"level": "E2", "kind": "all-ok见证", "ref": "runs/mb90/evidence/mutations/mb87-mutate-all-ok.txt", "replay": "runs/mb90/p1420_campaign.py"},
+        {"level": "E2", "kind": "no-arm原始日志", "ref": "runs/mb90/evidence/p1420/mb87-no-arm.log", "replay": "runs/mb90/p1420_campaign.py 的 mb87-no-arm 项"},
+        {"level": "E2", "kind": "no-arm见证", "ref": "runs/mb90/evidence/mutations/mb87-mutate-no-arm.txt", "replay": "runs/mb90/p1420_campaign.py"}
+      ]
+    },
+    {
+      "id": "IT-12", "title": "P1420 MB88 offline/truth 有效红不靠手补等待", "method": "最终 dev 真探针，离线观察与账本真相操作分别破坏", "channels": ["C1", "C2", "C4"],
+      "expected": "g_offline / c_money_truth 各自真红，offline 不靠人工等待修正；见证还原", "actual": "offline rc1 44s：g_offline RED，请求仍发生、AI离线未成立；truth rc1 43.88s：c_money_truth RED，records41 sum451 与报告收入689/今日结算不一致。两笔均 restored=True，恢复SHA等于操作前。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "真探针目标断言红，offline旧版补等待 hack 已移除并由 mutation contract 等待真实加载替代",
+      "evidence": [
+        {"level": "E2", "kind": "offline原始日志", "ref": "runs/mb90/evidence/p1420/mb88-offline.log", "replay": "runs/mb90/p1420_campaign.py 的 mb88-offline 项"},
+        {"level": "E2", "kind": "offline见证", "ref": "runs/mb90/evidence/mutations/mb88-mutate-offline.txt", "replay": "runs/mb90/p1420_campaign.py"},
+        {"level": "E2", "kind": "truth原始日志", "ref": "runs/mb90/evidence/p1420/mb88-truth.log", "replay": "runs/mb90/p1420_campaign.py 的 mb88-truth 项"},
+        {"level": "E2", "kind": "truth见证", "ref": "runs/mb90/evidence/mutations/mb88-mutate-truth.txt", "replay": "runs/mb90/p1420_campaign.py"}
+      ]
+    },
+    {
+      "id": "IT-13", "title": "P1422 牌幕真实双发只选一张", "method": "390×844 DSF3 is_mobile has_touch 真 Chromium，真实 tap/pointer+touch/合成 click、50ms连点、两不同牌同拍", "channels": ["C1"],
+      "expected": "只进入一张牌对应 running，一个 planId，不双扣火/不双推进", "actual": "7/7中前三条全过：cards_real_double_tap_50ms gap203ms → picked=open_regular、minute0、fireUsed0、log[]；cards composite双发 sent2 connectedfalse 只 open_regular；不同牌同拍 sent[open_regular,sour_up] 仍只 open_regular。", "status": "pass", "severity": "S2", "attribution": "product", "attribution_evidence": "真实移动浏览器事件探针7/7全过，当前产品输入接线已保护该路径",
+      "evidence": [{"level": "E2", "kind": "真机触屏探针JSON+截图", "ref": "runs/mb90/evidence/p1422/mb90-touch-probe.json", "replay": "python -X utf8 tools/gate/mb90_touch_probe.py --url http://127.0.0.1:4249/"}]
+    },
+    {
+      "id": "IT-14", "title": "P1422 手边火双发只扣一次且不越上限", "method": "真实移动触屏 tap50ms 与 DOM复合双事件打 hand/pull", "channels": ["C1"],
+      "expected": "hand日志只加1、fireUsed只加1、minute不跳、不超过上限", "actual": "hand_composite与hand_real均日志增量1/火增量1、fireUsed0→1、bottomUsed1/max3、minute仍0、spent仅一个pull、log仅一条hand pull；无第二条或越上限。", "status": "pass", "severity": "S2", "attribution": "product", "attribution_evidence": "同类真实移动事件在既有状态不变式下7/7通过",
+      "evidence": [{"level": "E2", "kind": "真机触屏探针JSON+截图", "ref": "runs/mb90/evidence/p1422/mb90-touch-probe.json", "replay": "python -X utf8 tools/gate/mb90_touch_probe.py --url http://127.0.0.1:4249/"}]
+    },
+    {
+      "id": "IT-15", "title": "P1422 事件纸条双发只 resolve 一次", "method": "次日真实事件「猪肉又涨了」纸面，连续双事件同拍再读四分钟后", "channels": ["C1"],
+      "expected": "paper清除、pending不重复、日志只一条evt且分钟不双跳", "actual": "event_composite day2 before paper=true，after paper=false log仅一条{at1,t:evt,idx1}, bubble恢复pull；later minute14 log仍仅这一条evt，没有重复推进或重复结算。", "status": "pass", "severity": "S2", "attribution": "product", "attribution_evidence": "真触屏事件和延时重读均通过，唯一未解决事件被清除",
+      "evidence": [{"level": "E2", "kind": "真机触屏探针JSON+截图", "ref": "runs/mb90/evidence/p1422/mb90-touch-probe.json", "replay": "python -X utf8 tools/gate/mb90_touch_probe.py --url http://127.0.0.1:4249/"}]
+    },
+    {
+      "id": "IT-16", "title": "P1422 现状边界结论与回归守护", "method": "复核探针7/7、页面错误及产品diff", "channels": ["C1", "C4"],
+      "expected": "若现状已绿则记已通过而非虚报修复；不修改产品或隐藏错误", "actual": "7/7真移动事件全过，pageerrors=[]，仅8条无关资源404噪声、console errors=0；未改任何游戏输入/产品代码，也未用Dom防抖或延迟修饰；结论是现有双事件守卫已覆盖，超出本批为假想bug造修复的范围。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "产品域 git diff 为空；探针只是验收现状，不把通过冒充修复",
+      "evidence": [{"level": "E2", "kind": "触屏探针结果与产品范围", "ref": "runs/mb90/evidence/p1422/mb90-touch-probe.json", "replay": "python -X utf8 tools/gate/mb90_touch_probe.py --url http://127.0.0.1:4249/"}]
+    },
+    {
+      "id": "IT-17", "title": "全量串行单元测试基线", "method": "game 下 npx vitest run --no-file-parallelism", "channels": ["C4"],
+      "expected": "exit0，零红，用例数≥2596", "actual": "exit0；256 Test Files passed；2597 Tests passed；耗时178.93s。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "最终树完整串行运行日志",
+      "evidence": [{"level": "E2", "kind": "完整单测日志", "ref": "runs/mb90/vitest.log", "replay": "cd game; npx vitest run --no-file-parallelism"}]
+    },
+    {
+      "id": "IT-18", "title": "生产构建两次同 id 与文案/调试出口两门", "method": "npm run -s build 两次；copy_gate.py；debug_exit_gate.py", "channels": ["C4"],
+      "expected": "两次exit0同一build id；文案0红线；发布包无调试后门或localhost", "actual": "build两次均exit0，id beec5e298a、9 assets、sw.js3264→3262B；copy_gate rc0、可见文案0处别的作品名；debug_exit rc0、扫7个JS共2008550B、只暴露__laoyou、dist_found/window_exits_known/no_debugger/no_localhost全ok。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "最终构建日志和两门实际输出",
+      "evidence": [
+        {"level": "E2", "kind": "构建日志", "ref": "runs/mb90/build-2.log", "replay": "cd game; npm run -s build"},
+        {"level": "E2", "kind": "文案红线", "ref": "runs/mb90/copy_gate.log", "replay": "python -X utf8 tools/gate/copy_gate.py"},
+        {"level": "E2", "kind": "调试出口门", "ref": "runs/mb90/debug_exit_gate.log", "replay": "python -X utf8 tools/gate/debug_exit_gate.py"}
+      ]
+    },
+    {
+      "id": "IT-19", "title": "范围、证据与收口件", "method": "核对 git差异、runs/mb90材料、docs/批MB90-地基-2026-12-25.md与测试判定源", "channels": ["C4"],
+      "expected": "仅本批授权工具/测试/证据/文档；无账本、ACCEPTANCE、旧证据或临时；提交分支不 push", "actual": "产品域与sim/server无修改；变更仅四个门/探针、三个新工具测试/触屏探针、runs/mb90证据与批文档；共用 ledger/ACCEPTANCE 未动；临时召回、pycache与污染中间日志已清；交付提交留在 batch/mb90-foundation 不push。", "status": "pass", "severity": "S2", "attribution": "test", "attribution_evidence": "工作树范围核对与本批自足文档/证据；提交 sha 由跨窗回执另报，避免自引用",
+      "evidence": [
+        {"level": "E2", "kind": "批技术文档", "ref": "docs/批MB90-地基-2026-12-25.md", "replay": "Get-Content -Encoding utf8 'docs/批MB90-地基-2026-12-25.md'"},
+        {"level": "E2", "kind": "判定源", "ref": "runs/mb90/run.json", "replay": "python -X utf8 C:\\Users\\Mo\\.dsh\\skills\\jujing-test\\scripts\\test_gate.py runs/mb90"}
+      ]
+    }
+  ]
+}
