@@ -3149,3 +3149,19 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 真人检查点：老板已拍板“按推荐放行”——上线后问**三名不同真人**“今天营业时你看到了/感到了什么”，记录原话；无人说出与本批落碗/进账亮点相关的瞬间即**停 MB92′–94′**。此检查点不替代 MB89′ 仍欠的三人各两天原始记录（`runs/mb89/02-真机试玩记录模板.md` 仍空，MB89′ release 仍 conditional 17/19）。
 - 上线部署与线上核对（W0，2026-12-25 21:53–21:56）：`deploy/deploy-cli.ps1 -SkipBuild` rc0，tar 0.74 MB、md5 `591175ea39738913301101441013c831`、259 块、static 16 files、service active、nginx reloaded；自检 8 项 ok（线上产物 `assets/index-CoddvDLt.js` 与本地 dist 一致；收口提交 `9c7f8fe` 后重建 build id `ae53907237`）。`runs/mb91/evidence/W0-online-sha256.txt` 线上 16 文件与本地 dist **16/16 SAME**。移动 390×844 干净 Chromium 沿真人路径（选铺→选配置→开门→晨报→选牌→营业）线上核对：`live.act="running"`，新 FX canvas `data-live-fx` 挂载，`data-fx-state="running" data-fx-active="6" data-fx-frames="35" data-fx-spawned="12"`，正文“已卖 1 碗 今日营收 ¥10”，pageerrors/非法 console/response 全空（`runs/mb91/evidence/W0-online-browser.json`、`W0-online-live.png`、`W0_online_check.py`）。机器走查，不等于真人试玩。
 - 还剩：真人检查点（待老板安排 3 名不同真人，各问“今天营业时你看到了/感到了什么”并收原话；无人提到落碗/进账亮点则停 MB92′–94′）；P1423 另立灯；旧债 P1412、P1413、P1365、P1393、P1394、P1343 原样。
+
+### 行 276 · 2026-12-26 · MB93′ 收口：阿莫记得你（本机可控记忆机检 42/42，判定源返修后 pass）
+
+- 来源与合并：W3/fork53 `batch/mb93-memory`（起点 `4e226935`）交付 `df88f0fc`，W0 `--no-ff` 入 main `1d1569a3`。产品：新 `game/src/memory/amoMemory.ts`（659 行，localStorage `laoyou.amo.memory.v1`），薄改 `flow/shell.ts`/`shell.css` 与 `main.ts` 导出/导入/新档清理；不改 sim、远程 AI 调用、server、数值/主存档 schema。晚报四类白名单事实（连续营业/招牌菜/牌类习惯/显式方言），可看可单条忘可全清，清失败明说不丢数据；导出可选 memory 块，旧包/坏块清/拒有护栏。
+- W3 证据：`mb93_probe` **42/42**，`no-extract` 13 红、`no-clear` 5 红，还原后 42/42；20 单测；W3 全量 257 文件 / 2641 例；eye_gate 五视口真红 0；四种子营收 69,889 / 81,324 / 85,613 / 83,044、现金 128,937 / 119,205 / 161,907 / 110,839 逐位同。
+- W0 收口发现 `runs/mb93/run.json` 首版过不了 `test_gate`（通道名、numbers 分级、verdict、缺 03-验收）；W3 仅修 `runs/mb93/{run.json,summary.json}` 并补 `03-验收.md` → `eeaf7667`，无产品改动；W0 合 main `9475ebf1` 后亲跑 test_gate PASS（19 pass；S1 2 / S2 16 / S3 1；release pass）。W0 合并后亲跑 tsc rc0、全量 vitest **258 文件 / 2660 例全过**、build×2 同 id `bd4f9dd12d`、copy_gate/debug_exit rc0（`runs/W0-mb92-mb93-closeout/`；与 MB92 合并后的总数）。
+- 文档：`docs/批MB93-阿莫记忆-2026-12-25.md` 加 §九 W0 收口；`docs/ACCEPTANCE.md` 头部加当期指针、末尾新增 §五·一百一十二。
+- 还剩：MB93-G1 出牌页看不到所学、G2 不跨设备、G3 模板 id 未验签（已安全降级）、G4 无最后更新时间、G5 无真人五天复验；旧债 MB89′ S0 IT-15 三名真人各两天记录仍欠，不称全面验收完成。
+
+### 行 277 · 2026-12-26 · MB92′ 收口：听得见的锅气（W1 六场景全绿 + 四种子不变，已合 main）
+
+- 来源与合并：W1/fork51 `batch/mb92-sound` 起点 `4e226935`，WIP `054de23e`，最终 `f08925e1`（相对 WIP 只补文档/证据、删临时脚本、调 probe witness 读取点；产品代码同）；W0 核对并亲跑 focused 19/19 后 `--no-ff` 入 main `4bd8af50`。仅表现层：新 `game/src/audio/liveAudio.ts` 538 行、`audio/engine.ts` +32/-1 订阅通知、`flow/shell.ts` +138/-9 薄接线；sizzle/bowl/coin 三类真实增量低增益短音，同帧合并/限频/并发上限，静音/SFX/切页/无 WebAudio 都降级不挡营业；不改 sim/server/schema/文案/数值。
+- 读数：W1 `mb92_probe` 六场景 normal/muted-before-start/sfx-off/bgm-off/visibility-hidden/no-webaudio 全 PASS；正常入账 `played=[1,39,29]`、`account=[52,39,667]` 对晚报 served52/revenue667，限频省声不丢账；cold 未列绿并诚实交代旧 sfx 建 ctx。两真 dev 消融 sound-off → normal 五项红、no-mute → muted 两项红，均 restored=true 回原 SHA。19 单测；W1 全量 257/2640；build×2 `18934256e6`；四种子营收 69,889 / 81,324 / 85,613 / 83,044 等逐位同；`test_gate runs/mb92` PASS（18 pass，IT-13 not_run，conditional）。
+- W0 合并后亲跑（`runs/W0-mb92-mb93-closeout/`）：tsc rc0；全量 **258 文件 / 2660 例全过**（168.4s）；build×2 同 id **`bd4f9dd12d`**、9 assets（`index-DBXIlJJx.js` 714.40 kB / gzip 267.82 kB、`index-ZdwurPEd.css` 166.43 kB / gzip 27.93 kB）；copy_gate rc0、debug_exit rc0（7 JS，只挂 `window.__laoyou`）；main 复核 test_gate mb92 PASS。
+- 文档：`docs/批MB92-锅气声音-2026-12-25.md` 加 §九 W0 收口；`docs/ACCEPTANCE.md` 当期换 MB92、末尾新增 §五·一百一十三。
+- 缺口：MB92-G1 daily 可见独立音频偏好入口未做；G2 真起热温度仍 P1423；G3 无真人听感/分贝/三天试玩；IT-13 not_run；MB89′ IT-15 真人两天记录仍欠。

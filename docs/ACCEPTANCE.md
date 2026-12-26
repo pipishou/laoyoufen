@@ -5,7 +5,9 @@
 > **这一份是唯一的「现在算什么算过关」入口。** 以后每跑一次整体验收，只改这一份里的日期、数字与文档链接，不再新开一份 `三维度整体验收-*.md`（解 P415：验收文档越攒越多，谁也说不清哪份是当期）。
 
 ## 一、当期是哪一份
-- **当期最后一批（2026-12-25 21:40）**：[批MB91-锅气-2026-12-25.md](批MB91-锅气-2026-12-25.md)（**MB91′ 视觉锅气第一刀**：W2/fork52 `batch/mb91-guoqi` `19843efd` → W0 `--no-ff` 合入 main `a8738107`；只改表现层，新增 `render/liveFx.ts` 固定池 80 粒子，营业时**落碗亮点/轨迹 + 收钱金色小点**两类真值耦合反馈；`heatTier` 无真实来源只留纯函数契约、不画假蒸汽/火舌 → **P1423**。W0 亲跑 tsc0、vitest **256 文件 / 2621 例**、build×2 **`76c85bf33f`**、copy_gate/debug_exit 0、`test_gate runs/mb91` PASS（20/20 全 pass，S2 20，release pass）、四种子 **69889 / 81324 / 85613 / 83044 逐位不变**。真人检查点：上线后问三名玩家“你看到了/感到了什么”，无人提到落碗/进账瞬间即停 MB92′–94′。MB89′ 仍 conditional 17/19（S0 IT-15 三人各两天原始记录未收）、MB90′ 地基已闭环。）
+- **当期最后一批（2026-12-26 11:20）**：[批MB92-锅气声音-2026-12-25.md](批MB92-锅气声音-2026-12-25.md)（**MB92′ 听得见的锅气（营业现场声音）**：W1/fork51 `batch/mb92-sound` `f08925e1`（断点保全 `054de23e`，起点 `4e226935`）→ W0 `--no-ff` 合入 main **`4bd8af50`**；仅表现层，新 `audio/liveAudio.ts` 538 行做 sizzle/bowl/coin 三类低增益真实增量短音与限频并发硬上限，`engine.ts` 只加订阅通知，`flow/shell.ts` 薄接线并停止/隐藏/恢复不补放，无 WebAudio 仍营业；`game/src/sim/**`、`server/**`、schema 零改。W1 最终 `mb92_probe` 六场景 normal / muted-before-start / sfx-off / bgm-off / visibility-hidden / no-webaudio 全 PASS；真 dev 消融：撤声音接线 normal 5 红、去 muted 门 muted 2 红且还原 SHA；19 单测；四种子 **69889 / 81324 / 85613 / 83044**（现金 128937 / 119205 / 161907 / 110839）与基线逐位同；W0 合并后亲跑 `tsc` 0、全量 **258 文件 / 2660 例全过**、build×2 同 id **`bd4f9dd12d`**、copy_gate/debug_exit rc0。T2 `runs/mb92` **18 pass / 1 not_run（IT-13 多视口可见入口，conditional）**，W0 复核 `test_gate.py runs/mb92` PASS。**未做/边界**：MB92-G1 玩家可见独立音频偏好入口、G2 真起热温度 P1423、G3 真人听感/分贝/三天试玩；旧债 MB89′ S0 IT-15 三人各两天原始记录未收，仍 conditional。）
+- **上一批（2026-12-26 10:40）**：[批MB93-阿莫记忆-2026-12-25.md](批MB93-阿莫记忆-2026-12-25.md)（**MB93′ 阿莫记得你（本机可控记忆）**：W3/fork53 `batch/mb93-memory` `df88f0fc` → W0 `--no-ff` 合入 main `1d1569a3`；新增纯模块 `memory/amoMemory.ts`，晚报本地记忆句（四类白名单：连续营业/招牌菜/出牌习惯/显式方言），面板可逐条忘/全清，清空失败明说不丢数据，存档导出附可选 `memory` 块、旧包/坏块有护栏，不进入 sim/GameState/远程 AI。`mb93_probe` **42/42 PASS**，两消融（no-extract 13 红、no-clear 5 红）均还原；20 单测、W3 全量 vitest 257/2641、eye_gate 五视口真红 0、四种子逐位同。W0 收口发现首版判定源 schema 不合规，W3 仅修判定源与补 `03-验收.md` → `eeaf7667` → W0 合入 `9475ebf1`，main 亲跑 `test_gate.py runs/mb93` PASS（19 pass：S1 2 / S2 16 / S3 1，release pass）。新缺口 MB93-G1…G5（营业中看不到学到什么 / 不跨设备 / 模板 id 未验签但安全降级 / 无相对时间 / 无真人五天复验）留档。）
+- **上一批（2026-12-25 21:40）**：[批MB91-锅气-2026-12-25.md](批MB91-锅气-2026-12-25.md)（**MB91′ 视觉锅气第一刀**：W2/fork52 `batch/mb91-guoqi` `19843efd` → W0 `--no-ff` 合入 main `a8738107`；只改表现层，新增 `render/liveFx.ts` 固定池 80 粒子，营业时**落碗亮点/轨迹 + 收钱金色小点**两类真值耦合反馈；`heatTier` 无真实来源只留纯函数契约、不画假蒸汽/火舌 → **P1423**。W0 亲跑 tsc0、vitest **256 文件 / 2621 例**、build×2 **`76c85bf33f`**、copy_gate/debug_exit 0、`test_gate runs/mb91` PASS（20/20 全 pass，S2 20，release pass）、四种子 **69889 / 81324 / 85613 / 83044 逐位不变**。真人检查点：上线后问三名玩家“你看到了/感到了什么”，无人提到落碗/进账瞬间即停 MB92′–94′。MB89′ 仍 conditional 17/19（S0 IT-15 三人各两天原始记录未收）、MB90′ 地基已闭环。）
 - **上一批（2026-12-25 12:45）**：[批MB90-地基-2026-12-25.md](批MB90-地基-2026-12-25.md)（**MB90′ 地基批**：W1/fork51 `batch/mb90-foundation` `18f1ccae` → W0 `--no-ff` 合入 main `aeafe3f6`；只修测试地基，产品/sim/server/数值/文案/视觉零改动。P1420 消融工具稳健性闭环：`mutation_contract.py` 统一四支探针真实 dev 模块契约 + 字节锚点 + 还原校验，8 次注入全为断言级有效红（MB84 pops/market、MB86 cover/instant、MB87 all-ok/no-arm、MB88 offline/truth）；P1421 `playthrough_gate.py --mode daily` 原生支持日循环壳：5 分钟跑到第 7 天（≥5）、fps min60/avg60、298 桶/17986 帧、堆增长 0、10 checks 全 true，classic 回归 5 分钟 39 天原 9 checks 全 true，daily 错 URL 负样真红；P1422 真实移动端 Chromium 双事件探针 7/7（牌幕/手边火/事件纸条均只结算一次，未发现需修产品输入的 bug）。判定源 `runs/mb90/run.json` **19/19 pass**，`jujing-test/scripts/test_gate.py runs/mb90` → PASS rc0。W0 复跑：tsc 0 · vitest **255 文件 / 2596 例全过**（更正 W1 日志含未入库临时测试的 256/2597）· build **`6bd1d6e1f3` ×2**（主包 `index-G1DmuSDh.js` 686.72 kB）· copy_gate 0 · debug_exit rc0；新增 Python 单测 11 例全过。旧探针正常基线仍带既有白名单/统计口径红（MB84 9/10、MB86 74/76、MB87 22/23、MB88 11/12），未改旧断言造绿。MB89′ 的 S0 IT-15 三名真人各两天原始记录仍未收，release 仍 **conditional（17/19）**；四种子逐位不变由产品/sim 零改推定，本批未重跑。详见 §五·一百一十）
 - **上一批（2026-12-24 19:05）**：[批MB89-收口-2026-12-24.md](批MB89-收口-2026-12-24.md)（**日循环 2.0 收口 MB89′**：fork51 合并候选 `7541e8fb` → W0 收口 `ef7deb1a` 入 main；聚鲸测试 T2 `runs/mb89/run.json` **17 pass / 1 fail / 1 not_run（conditional）**，S0 12 · S1 7。机器面：tsc 0 · vitest **255 文件 / 2596 例全过** · build **`22acfe7af9` ×2**（主包 `index-CodxmwzC.js` 686,744 B）· framediff classic 30/30 零像素 · 四种子逐位不变（营收 69889/81324/85613/83044，期末现金 128937/119205/161907/110839）· daily 213.55s 五天一局 60fps · 43 支扫批 36 rc0 + 7 rc1 全归旧债（P1412 类 z_tree、P1393、P1343、P1394、P1365）· 消融有效红 MB87 all-ok / MB88 truth / MB88 offline，IT-19 最终候选全量消融工具稳健性仍 fail。线上：deploy rc0（tar md5 `da9516bac87f7cc55243688c6d28dd47` 0.74MB 258 块）· site_gate **29/29 rc0**（服务器只读复跑同 sha256）· 线上 16 文件 SHA **16/16 SAME** · 真实 Chromium 148 干净档案线上选铺→命名→开张→看牌→照常开门→**running 已卖 2 碗 今日营收 ¥20**、页面/控制台/响应无红（IT-14 pass）。**仍未收**：IT-15 三名不同真人各两天原始记录（not_run，S0）；IT-19 工具债（fail，S1，由 MB90′ 闭环）。新缺口 **P1420** 消融工具稳健性、**P1421** 通用 playthrough 对 daily 新壳（均由 MB90′ 闭环）；P1413 由 MB89 run.json 覆盖收敛。真人齐前不称全面验收。详见 §五·一百零九）
 - **上一批（2026-12-24 17:20）**：[批MB88-给话-2026-12-23.md](批MB88-给话-2026-12-23.md)（**日循环 2.0 第三刀 MB88′ 给话**：营业幕本地客人气泡（吃/夸/等，24 枚池 120 句）、+¥N 真值飘字、阿莫一句（早/中/晚共 33 句）、晚报「今日之最」、方言普/南切换、离线 `data-ai-offline=1` 护栏；不改 sim/远程 AI。W2/fork52 `batch/mb88-voice` `bd33df08`→`03206af8`→`682a2a27` 入 main；W1 补证 `46ba8747` → main `18f3aa7f`。mb88 探针 **12/12**（首话 123.1ms、钱 41 枚 sum 554=lastSnap、晚报 689=554+135、五视口无溢出、离线 0 新请求；classic/box 无 live 节点）；消融 offline→g_offline 红、truth→c_money_truth 红；vitest 255 文件 2596 例全过 · build `616c48767e` ×2；新缺口 **P1414–P1419**（营业中不可切方言 / 夸为 flow 级 / 催 fast+slow 整局 0 仅构造态红 / 气泡非逐客头顶 / 连击语流未做 / 远程话术未接）。详见 §五·一百零八）
@@ -3272,3 +3274,40 @@ MB90′ 是老板 2026-12-25 拍板「体验升级按推荐方案放行」后的
 - W0 `deploy/deploy-cli.ps1 -SkipBuild` rc0：tar 0.74 MB · md5 **`591175ea39738913301101441013c831`** · 259 块 · static 16 files · service active · nginx reloaded；自检 8 项 ok，线上产物 `assets/index-CoddvDLt.js` 与本地 dist 一致（收口提交 `9c7f8fe` 后在 main 重建的 dist，build id `ae53907237`；build id 随 HEAD 变）。
 - `runs/mb91/evidence/W0-online-sha256.txt`：线上 16 文件 SHA256 与本地 dist **16/16 SAME**；`W0-online-browser.json`（Chromium 148、390×844 移动触屏干净档案，真实点击选铺→选配置→开门→晨报→选牌→营业）：`live.act="running"`，新 FX canvas 存在（`data-live-fx`、`data-fx-state="running"`、`data-fx-active="6"`、`data-fx-frames="35"`、`data-fx-spawned="12"`），正文“已卖 1 碗 今日营收 ¥10”，`pageerrors=[]`、非法 console/response 0。自动化机器走查，不是三名真人试玩。
 - 真人检查点仍未过（待老板安排 3 名不同真人各问两句并留原话）；MB89′ 仍 conditional 17/19。
+
+## 五·一百一十二、MB93′ 收口：阿莫记得你（本机可控记忆，2026-12-26）
+
+### 一百一十二·一 合并与范围
+
+- W3/fork53 `batch/mb93-memory`（起点 `4e226935`）交付 `df88f0fc`：新增 `game/src/memory/amoMemory.ts`（659 行，纯模块）与 `game/tools/mb93.test.ts`（20 例），薄改 `flow/shell.ts`/`shell.css`、`main.ts` 存档导入导出与 `tools/gate/mb93_probe.py`；`game/src/sim/**`、`game/src/ai/**`、远程 AI 调用、server、数值与主存档版本零改。W0 `--no-ff` 合入 main `1d1569a3`。
+- 收口时 W0 复核 `runs/mb93/run.json` 的 `test_gate` 发现首版不合格（E05 非法通道名、E14 numbers 分级数与实际项不符、E09 verdict 非法、E15 缺 `03-验收.md`）；W3 仅在 fork53 修判定源/摘要并补验收件 → `eeaf7667`，W0 核对其无产品改动后合入 main `9475ebf1`，亲跑 `test_gate.py runs/mb93` PASS（19 pass；S1 2 / S2 16 / S3 1；release pass）。这说明“探针绿”与“判定源可复算”是两道账，缺后者不签收。
+
+### 一百一十二·二 做了什么与实测
+
+- 阿莫只在晚报用本地审核模板提四类事实（连续营业/同招牌菜/近七天牌类/显式选南宁话），来源是确定性历史；记忆独立存 `laoyou.amo.memory.v1`，不进 `GameState`、不进 AI 请求、不跨设备；面板可看、逐条忘、全清，清不掉显示失败原因且数据不丢。导出包附可选 memory 块，旧包/无块清本机，坏块拒导且不动主状态。
+- W3 证据：`mb93_probe` **42/42 PASS**（手机 390×844 真走天亮/出牌/营业/晚报至第 8 天，desktop/Escape/触控/清空失败/离线 `route.abort` 记忆仍显示且三天共 6 次 AI 调用不增/新档坏档旧包坏块）；两消融 `no-extract` 13 RED、`no-clear` 5 RED，还原源码后 42/42；`mb93.test.ts` 20/20；W3 全量 vitest **257 文件 / 2641 例**；build id `9863d7dece`；eye_gate 五视口真红 0；四种子营收 **69,889 / 81,324 / 85,613 / 83,044**、现金 128,937 / 119,205 / 161,907 / 110,839 逐位不变，sim 零 diff。
+- W0 合并后亲跑：`tsc --noEmit` rc0；`vitest run --no-file-parallelism` **258 文件 / 2660 例全过**（与 MB92 并行并入后总数；168.4s）；build×2 同 id **`bd4f9dd12d`**、9 assets；copy_gate rc0、debug_exit rc0。日志在 `runs/W0-mb92-mb93-closeout/`。W0 未重跑 eye_gate 与四种子；它们仍是 W3 分支实测读数，未冒充 W0 亲跑。
+
+### 一百一十二·三 缺口与边界
+
+- **MB93-G1** 出牌页/浇头面板看不到“学到了什么”；**G2** 不跨设备；**G3** 模板 id 未验签（坏模板已安全不显示）；**G4** 面板无“最后更新”时间；**G5** 无真人连玩五天的自然感复验。均写入批文档 §六，保持未做。
+- MB89′ S0 IT-15 三名真人各两天原始记录仍未收，release 仍 conditional；本批不改变该结论。
+
+## 五·一百一十三、MB92′ 收口：听得见的锅气（营业现场声音，2026-12-26）
+
+### 一百一十三·一 合并与范围
+
+- W1/fork51 `batch/mb92-sound`（起点 `4e226935`，WIP `054de23e`）最终 `f08925e1`，W0 核对 `final` 相对 WIP 仅补文档/证据、删临时 diag 脚本与 probe witness 读取时机（不改产品源码），另亲跑 focused 19/19 后 `--no-ff` 合入 main `4bd8af50`。
+- 只改表现层：`game/src/audio/liveAudio.ts` 538 行、`audio/engine.ts` +32/-1 仅加订阅通知、`flow/shell.ts` +138/-9 薄接线与只读 dataset；新增 `game/tools/mb92_live_audio.test.ts` 19 例与 `tools/gate/mb92_probe.py`。`sim/**`、`server/**`、schema、HTML/CSS/文案与旧门判据不改。
+
+### 一百一十三·二 实测与门
+
+- W1 最终 preview 六场景全 PASS：normal / muted-before-start / sfx-off / bgm-off / visibility-hidden / no-webaudio；手势前零 ctx/osc/buf，真实入账后 `played=[1,39,29]`、`account=[52,39,667]` 与晚报 served 52/revenue 667 对齐；限频省声不丢账；无 WebAudio 仍营业不白屏。`cold` 未列绿，诊断发现旧 sfx 自动建 ctx，故不冒充独立通过。
+- 两真 dev 消融：`sound-off` 撤回接 → normal 五检查红（`running_three_kinds,evening_accounts_match_report,throttled_under_burst,bounded_peaks,evening_stopped`）；`no-mute` 去静音门 → muted 两检查红（`zero_live_schedule_while_muted,zero_live_nodes_through_day`）；两次 witness loaded/restored=true 且源码回原 SHA。日志 `runs/mb92/evidence/mutate-*.json`、`runs/mb92/probe-mutate-*.log`。
+- W1 最终门：tsc rc0；全量 **257 文件 / 2640 例**；build×2 同 id `18934256e6`；copy_gate/debug_exit rc0；四种子单跑 36 个月 **营收 69,889 / 81,324 / 85,613 / 83,044、日均碗 120.2 / 147.9 / 152.4 / 147.0、流失 73/66/65/66%、期末现金 128,937 / 119,205 / 161,907 / 110,839**，与基线逐位一致；`test_gate.py runs/mb92` PASS（18 pass / IT-13 not_run，release conditional）。
+- W0 合并后亲跑（`runs/W0-mb92-mb93-closeout/`）：tsc rc0；全量 **258 文件 / 2660 例全过**（168.4s）；build×2 同 build id **`bd4f9dd12d`**、9 assets（`index-DBXIlJJx.js` 714.40 kB / gzip 267.82 kB，CSS `index-ZdwurPEd.css` 166.43 kB / gzip 27.93 kB）；copy_gate rc0、debug_exit rc0；`test_gate runs/mb92` 在 main 复核 PASS。W0 未把 W1 六场景以“W0 亲跑”混写，也未重跑四种子于合并后。
+
+### 一百一十三·三 缺口与上线
+
+- **MB92-G1** daily 无玩家可见独立静音/音频偏好入口（本批只无界面地尊重已有持久总静音与 SFX 设置；后续若加入口应加载 game-ui-ux 并截图）；**MB92-G2** 真起热温度反馈 P1423 仍未做；**MB92-G3** 无真人听感、分贝、三真人两天试玩。IT-13 多视口可见入口未跑（not_run）；MB89′ IT-15 真人记录仍欠。
+- 上线与线上核对：待 W0 部署后回填（见 `runs/W0-mb92-mb93-closeout/` 部署/线上日志）。
