@@ -133,6 +133,14 @@ import type { Panels, PanelTab } from "./ui/panels";
 import type { PanelActions } from "./ui/panels/types";
 import { initViewport } from "./ui/viewport";
 import { installMobileShell } from "./pwa";
+// 批 MB93′：阿莫记得你 —— 存档导出可选带「记忆」附加块；新档/重置清记忆
+import {
+  attachMemoryBlock,
+  clearMemoryOnNewGame,
+  clearMemoryStorage,
+  readMemoryBlockFromExport,
+  saveMemoryDoc,
+} from "./memory/amoMemory";
 
 const hudRoot = document.getElementById("hud");
 const gameRoot = document.getElementById("game");
@@ -203,6 +211,8 @@ function loadOrCreate(): GameState {
   const boot = readBootSave(raw, localStorage);
   if (boot.notice) bootBadSave = boot.notice;
   if (boot.state) return boot.state;
+  // 批 MB93′：新档（没档 / 坏档重开）不念旧人 —— 同步清空本机记忆
+  clearMemoryOnNewGame(localStorage);
   // 存档种子取时间戳：同一次开局内所有随机都走 state.rng
   // 批 MB87′：仅供测试/探针的新档种子（`?seed=N`）；正常新档仍取时间戳，已有档不受影响。
   try {
@@ -362,7 +372,8 @@ const hud: Hud = DAILY_SHELL ? dailyHud : mountHud(hudRoot, {
   onSaveExport: () => {
     const name = exportFileName(state.day, new Date());
     try {
-      downloadTextFile(name, buildExportedText(state));
+      // 批 MB93′：信封附可选的 memory 附加块（format/sum/payload 原样不动，旧读取方照旧）
+      downloadTextFile(name, attachMemoryBlock(buildExportedText(state), localStorage));
     } catch {
       return { ok: false, message: "这份存档没导出来（浏览器没给下载），再点一次试试。" };
     }
@@ -370,11 +381,19 @@ const hud: Hud = DAILY_SHELL ? dailyHud : mountHud(hudRoot, {
     return { ok: true, message: `已导出：${name}。收好它，换设备或清了浏览器数据都能靠它回来。`, name };
   },
   onSaveImport: (text: string) => {
+    // 批 MB93′：先只读检查可选的记忆附加块；块坏了整份不收，局面一字不动
+    const memBlock = readMemoryBlockFromExport(text);
+    if (memBlock.present && !memBlock.ok) {
+      return { ok: false, message: "这份存档里的「阿莫记得的小事」块读不了；这次没有导入，你现在的局面没动。" };
+    }
     // ① 先只读地校验（不碰 localStorage、不碰 state）
     const r = checkImportText(text);
     if (!r.ok) return { ok: false, message: r.message };
     // ② 校验通过才动局面：就地灌回同一个对象（引用不变，HUD/场景/__laoyou 都还指着同一份）
     applyImported(state, r.state);
+    // 批 MB93′：带记忆块 → 一起恢复；旧包（无该键）→ 空记忆（不补猜）
+    if (memBlock.present && memBlock.doc) saveMemoryDoc(localStorage, memBlock.doc);
+    else if (!memBlock.present) clearMemoryStorage(localStorage);
     // ③ 再落盘。顺序「校验 → 灌回 → 落盘」不能倒：任何一步失败都不该留下半个局面
     try {
       localStorage.setItem(SAVE_STORAGE_KEY, serialize(state));
@@ -1004,6 +1023,8 @@ const panelActions: PanelActions = {
     if (!window.confirm("新开一局？现在的存档会被清掉，从选铺位重新开始。")) return;
     localStorage.removeItem(SAVE_STORAGE_KEY);
     localStorage.removeItem("laoyou.guide.v2");
+    // 批 MB93′：新开一局不能还念旧人
+    clearMemoryOnNewGame(localStorage);
     location.reload();
   },
   buyGear(id) {
