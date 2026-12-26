@@ -3,6 +3,20 @@
   "mode": "T2",
   "build": "9863d7dece",
   "generated_from": "run.json",
-  "numbers": {"items_total": 19, "pass": 19, "fail": 0, "blocked": 0, "not_run": 0, "flaky": 0, "S0": 0, "S1": 0, "S2": 0, "S3": 0},
-  "release": {"verdict": "pass_with_notes", "reason": "机检全绿（tsc 0 / vitest 257 文件 2641 例全过 / mb93.test.ts 20/20 / mb93_probe 42/42 / 两处消融 13 RED 与 5 RED 还原后回绿 / 四种子逐位不变）；剩 MB93-G1..G5 体验线缺口与真人复验，交 W0 合并后总门"}
+  "numbers": {
+    "items_total": 19,
+    "pass": 19,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 2,
+    "S2": 16,
+    "S3": 1
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "机检全绿（tsc 0 / vitest 全量绿 / 单测 20/20 / mb93_probe 42/42 / 两处消融真红→还原回绿 / 四种子逐位不变）；剩 MB93-G1..G5 体验线缺口与真人复验，交 W0 合并后总门"
+  }
 }
