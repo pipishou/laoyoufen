@@ -1,0 +1,23 @@
+{
+  "run_id": "mb92-sound-t3",
+  "mode": "T3",
+  "build": "18934256e6",
+  "generated_from": "run.json",
+  "numbers": {
+    "items_total": 19,
+    "pass": 18,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 1,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 0,
+    "S2": 19,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "conditional",
+    "owner": "W0 主任务窗 cs_29t7hTEEvb（审阅合并/上线）",
+    "reason": "18/19项最终实测 pass；IT-13多视口/可见入口 not_run（本批零界面改动，已有持久静音/SFX边界验证，新增daily可见入口G1留给后续界面批）。六场景真机全绿、两消融有效红并还原、tsc/257文件2640例串行/build两次同18934256e6/copy/debug/四种子均过。条件放行仅指W1提交候选待W0验收合并，不代表已上线或真人听感认可。"
+  }
+}

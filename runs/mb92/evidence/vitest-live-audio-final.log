@@ -1,0 +1,10 @@
+
+ RUN  v5.1.0 D:/项目/REA/REA/重构/老友粉店/.agents/worktrees/fork51/game
+
+ ✓ tools/mb92_live_audio.test.ts (19 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  23:16:17
+   Duration  265ms (transform 65%, tests 15%, import 15%, worker 5%)
+

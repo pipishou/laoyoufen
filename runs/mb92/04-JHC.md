@@ -1,0 +1,35 @@
+# JHC · MB92′ 锅气声音（fork51 / batch/mb92-sound）
+
+- **id**: mb92-sound-t3
+- **from**: W1 fork51，分支 `batch/mb92-sound`，起点 main `4e226935`，交 W0 `cs_29t7hTEEvb`
+- **to**: 玩家与 W0：玩家打开营业后听到轻而短的真实反馈；W0 只接收经验证、可合并、不冒充已上线的候选。
+- **goal**: 给默认 daily 营业现场加听得见的锅气──起锅/端碗/进账三类真实事件的声音，同时守住静音、切页、低增益、降级和经营数值不变。
+- **user**: 老友粉店玩家。本批只在营业现场加表现层反馈；不改菜单、出餐逻辑、收入与布局。
+- **acceptance**:
+  - 真机六场景 6/6 PASS：normal/muted-before-start/sfx-off/bgm-off/visibility-hidden/no-webaudio；rc0。
+  - 两个反证 rc1 且是目标断言红：sound-off 的 normal 五坏项；no-mute 的 normal 绿而 muted 两坏项；契约见证 dev-loaded=true、restored=true 原 SHA。
+  - tsc rc0；全量串行 vitest 257 files/2640 tests 全过（新19单测）；build×2 同 id；copy/debug rc0；四种子逐位等于基线。
+  - `test_gate.py runs/mb92` PASS；run.json 19项、18 pass/1 not_run，诚实边界见下。
+- **scope**: 仅 fork51 的 `audio/liveAudio.ts`、`audio/engine.ts`、`flow/shell.ts`、新单测、`tools/gate/mb92_probe.py`、`runs/mb92/**`、`docs/批MB92-锅气声音-2026-12-25.md`；WIP 保全提交 `054de23e`，正式收口提交另见 W1 回执。
+- **not_doing**:
+  - 不改 `game/src/sim/**`/经济/菜谱/流量/存档、不改 HTML/CSS、不改旧音频 BGM/经典页 `playSfx`；不伪造 `heatTier`。
+  - 不把 `cold` 试验冒充通过：主绿只由 normal.before 证明手势前零 ctx/节点及六项表；纯单测保布局外的异常/门控。
+  - 不声称真实音箱听感、分贝、三真人试玩，也不声称已上线/已 push。
+  - 不动 main、`docs/ACCEPTANCE.md`、`.junshi/ledger.md`，不部署。
+- **basis**:
+  - 源码/代码约定：`runs/mb92/01-计划.md` 先写判据；最终实现见 `game/src/audio/liveAudio.ts`、`liveAudio.ts` 薄接线 `flow/shell.ts` 与 `tools/gate/mb92_probe.py`。
+  - 读数源：`runs/mb92/evidence/audio-audit-final.json`、`probe-final.log`、`mutate-sound-off.json`/`mutate-no-mute.json`、`vitest-final.log`、`build-restored-1/2.log`、`standin-final.log`。
+  - 人读汇总 `runs/mb92/03-验收.md`、`docs/批MB92-锅气声音-2026-12-25.md`。判定源以 `run.json`/门为准。
+- **assumptions**:
+  - 真机为 headless Chromium 390×844 移动仿真；实际 iPhone/Android 厂商浏览器听感需人工体验确认。
+  - `throttled=[0,0,10]` 只表示密集进账时省略/合并了声音，账仍累计；测试断言的是表现层账与节点公式，不是经济结算算法本身更改。
+  - G1 静音入口边界：真实测试以已有 `laoyou.audio.v1`/偏好持久状态及真日循环证明门控；未新增或验证 daily 内可见独立音频按钮。
+- **open_questions**:
+  - 是否合并/上线、是否给 daily 另开可见静音入口、是否进入玩家实听评估，由 W0/老板后续决定。
+  - P1423 真实起热进度/温度反馈本批不造，仍留产品缺口；未来若改 `liveFx`/状态源须重跑消融与探针。
+- **artifacts**:
+  - `game/src/audio/liveAudio.ts`（新控制器）、`game/src/audio/engine.ts`（只加订阅通知）、`game/src/flow/shell.ts`（薄接线/尾账/审计 dataset）。
+  - `game/tools/mb92_live_audio.test.ts` 19例；`tools/gate/mb92_probe.py` 六正样/两消融形态。
+  - `runs/mb92/{01-计划.md,run.json,summary.json,03-验收.md,04-JHC.md}`、`runs/mb92/evidence/**`、`docs/批MB92-锅气声音-2026-12-25.md`。
+- **gate**: G-T0 pass；G-T1 pass；G-T2 pass；G-T3 pass。工程/证据门：tsc、257文件2640例串行、build×2同 `18934256e6`、copy/debug、四种子、六场景、两消融、test_gate。IT-13 多视口/UI边界 `not_run`（零界面改动，已登记 G1），因此 release 为条件放行由 W0 验收后续上线/界面，不是拿未跑项冒绿。
+- **next**: W0 复核最终提交后合并；玩家无需改变玩法。建议后续若要做可摸到的静音入口，另开界面小批并加载 `game-ui-ux`，不要在 MB92 合并时偷偷改布局。

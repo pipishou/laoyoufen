@@ -1,0 +1,644 @@
+{
+  "id": "mb92-sound-t3",
+  "mode": "T3",
+  "schema": 2,
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· MB92′ 听得见的锅气",
+    "profile": "P1",
+    "build": "18934256e6",
+    "branch": "batch/mb92-sound",
+    "base": "4e226935",
+    "scope": "W1 fork51 只做daily营业现场音频表现层、现有偏好门控与降级；不碰sim/经济/布局/共享账本/发布。"
+  },
+  "started_at": "2026-12-25T21:30:00+08:00",
+  "build": "18934256e6",
+  "fact_sources": [
+    "Project基准：MB89四种子",
+    "缺陷回归：尾账真机delta",
+    "探索：真实AudioNode审计与两个有效消融"
+  ],
+  "exit_conditions": [
+    "六项真机全PASS且两消融为目标红/原字节恢复；任一真红不冒绿。",
+    "类型/全量串行/build×2/四种子/拷贝调试门真实读数；未跑项not_run。",
+    "只在fork51提交，W0单写ACC/ledger/审核合并，不push/部署。"
+  ],
+  "not_doing": [
+    {
+      "item": "改sim/经济/菜谱/流量/存档/布局/CSS",
+      "reason": "本批只补表现层声音，对账不改账"
+    },
+    {
+      "item": "伪称独立cold场景绿或真人听感/上线",
+      "reason": "旧sfx解锁兜底使其无效；只证node调度/逻辑/边界，实听待后续"
+    },
+    {
+      "item": "制造daily可见静音按钮或移动既有HUD按钮",
+      "reason": "本批零界面；遵守已有持久总静音/SFX设置，入口归后续界面批G1"
+    },
+    {
+      "item": "写共享账本/ACCEPTANCE/push/部署",
+      "reason": "W0单写口，W1只交分支可复算证据"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 19,
+    "pass": 18,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 1,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 0,
+    "S2": 19,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "conditional",
+    "owner": "W0 主任务窗 cs_29t7hTEEvb（审阅合并/上线）",
+    "reason": "18/19项最终实测 pass；IT-13多视口/可见入口 not_run（本批零界面改动，已有持久静音/SFX边界验证，新增daily可见入口G1留给后续界面批）。六场景真机全绿、两消融有效红并还原、tsc/257文件2640例串行/build两次同18934256e6/copy/debug/四种子均过。条件放行仅指W1提交候选待W0验收合并，不代表已上线或真人听感认可。"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "createLiveAudio 纯状态/计数/门控单测",
+      "method": "离线 Vitest 串行；假 sink/时钟",
+      "channels": [
+        "C4"
+      ],
+      "expected": "19例全过，纯逻辑可复算",
+      "actual": "tools/mb92_live_audio.test.ts 19/19；全量257文件2640例全过",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-final.log",
+          "replay": "cd game; npx vitest run --no-file-parallelism; npx vitest run tools/mb92_live_audio.test.ts"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-live-audio-final.log",
+          "replay": "cd game; npx vitest run --no-file-parallelism; npx vitest run tools/mb92_live_audio.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "静音/SFX 开关/解锁/不补放单测",
+      "method": "纯单测+真机预置设置场景",
+      "channels": [
+        "C4",
+        "C1",
+        "C2"
+      ],
+      "expected": "muted/SFX关零触发、stop/disconnect、解除不补历史；BGM-only不误伤",
+      "actual": "19例覆盖门控与不补放；真机 muted-before-start、sfx-off、bgm-off PASS；真机为预置持久设置而非点击新按钮",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-live-audio-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/vitest-live-audio-final.log；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "hidden/visible/dispose 生命周期单测",
+      "method": "假宿主时钟单测+真 browser visibility-hidden",
+      "channels": [
+        "C4",
+        "C1",
+        "C2"
+      ],
+      "expected": "hidden停/不存队列/账不回退；visible只影响后续新触发；dispose幂等",
+      "actual": "真机 hidden active=[0,0]、played冻结[1,1,1]、账不回退；visible后新事件才调度；纯单测含dispose幂等",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-live-audio-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/vitest-live-audio-final.log；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "频率/同帧合并/并发/包络单测",
+      "method": "假时钟19例+真浏览器节点start/AudioParam观察",
+      "channels": [
+        "C4",
+        "C1",
+        "C2"
+      ],
+      "expected": "单位守恒、限频不丢账、低增益短包络、并发有界",
+      "actual": "normal三声均响；throttled=[0,0,10]，账仍累计；peaks=2,4,0.0660，active平峰有界；纯单测19例全过",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/vitest-final.log；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "无 WebAudio/异常/reject 降级单测",
+      "method": "纯单测异常注入+真浏览器移除API",
+      "channels": [
+        "C4",
+        "C1",
+        "C2"
+      ],
+      "expected": "所有异常catch，公开方法不抛，游戏继续无未捕获错",
+      "actual": "单测覆盖ctor throw、节点异常、resume reject等；真机 no-webaudio 空API仍营业，0节点0 pageerror",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-live-audio-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/vitest-live-audio-final.log；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "接线前真浏览器基线",
+      "method": "真 preview 对旧实现跑真实日循环，记录既有BGM/SFX节点",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "接线前audioCtl=null而既有BGM/SFX照常增长，确认不重复叠响的基线",
+      "actual": "baseline-audio.json：bgm_on_sfx_on at_running ctx2 osc11 noise3→4s后 osc49 noise25；bgm_off仍旧SFX节点，audioCtl=null",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/baseline-audio.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/baseline-audio.json；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/baseline-audio.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/baseline-audio.log；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "首次手势前零启动真机",
+      "method": "normal场景在进入页任何点击前读Proxy计数/SNAP",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "before contexts=0,totalOsc=0,totalBuf=0,played0；无提前live创建或resume",
+      "actual": "audio-audit-final.json normal.before contexts=0,totalOsc=0,totalBuf=0,played=[0,0,0],active=[0,0],resumes=0。独立cold未列绿：旧sfx兜底/强行阻断干扰，不冒充；异常边界由纯单测覆盖",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-live-audio-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/vitest-live-audio-final.log；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "真营业三类反馈与真实结算对账",
+      "method": "preview4260 移动视口真点开档选牌，观察AudioNode start+state/dataset/晚报",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "进入running边沿sizzle一次；bowl/coin来自真实差分；账与晚报对齐",
+      "actual": "normal PASS：mid played=[1,1,1]三声均响、账[2,1,25]；end played=[1,39,29]、account=[52,39,667]；liveOsc97=b+2c、liveBuf40=s+b；served52/revenue667；pageerrors空",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/probe-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/probe-final.log；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-evening-final.png",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-evening-final.png；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "静音/SFX开关/BGM-only真机",
+      "method": "preview4260真日循环，预置已有持久audio/prefs设置",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "总静音或SFX关live零调度零节点而账照走；只关BGM不减live；解除不补放由纯单测覆盖",
+      "actual": "muted-before-start PASS：live调度[0,0,0]、live节点0、active0，账[52,39,667]仍入；sfx-off PASS 仍账[2,1,25]且BGM节点继续；bgm-off PASS：live三声[1,1,1]、节点osc3/buf2。未点击daily新按钮，边界G1",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-live-audio-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/vitest-live-audio-final.log；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "切走标签页/回来真机",
+      "method": "preview真实日循环下发hidden，冻结期间读账/调度，恢复后等新真实事件",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "hidden立即停并零新增调度、账不回退；visible只对新事件发声、不补隐藏段",
+      "actual": "visibility-hidden PASS：hidden active=[0,0]，frozen played=[1,1,1]与start同；账[2,1,25]不变；恢复后新事件到played=[1,4,4]、account=[6,4,66]，liveOsc3→12、buf2→5",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "突发限频/并发/包络真机",
+      "method": "preview真营业大量结算；观察maxConcurrent/Peaks/throttle与账守恒",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "真正省声/限频但账不丢，active/峰值有界",
+      "actual": "normal：played最终[1,39,29]、account[52,39,667]；throttled=[0,0,10]；peaks=2,4,0.0660、active mid[2,4]、晚报[0,0]；no pageerror",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "无WebAudio/构造异常真机降级",
+      "method": "preview移除AudioContext/webkit真日循环",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "不 crash/不影响营业，live零节点且无未捕获红",
+      "actual": "no-webaudio PASS：contexts=0,totalOsc=0,totalBuf=0,played=[0,0,0],state idle；gameplay_continues、无pageerror。构造抛错/reject由纯单测覆盖",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "impl",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/audio-audit-final.json",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/audio-audit-final.json；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-live-audio-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/vitest-live-audio-final.log；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "多视口/既有可见静音按钮边界（零界面改动，未执行整项）",
+      "method": "核对改文件范围/真实顾客入口；本批没有新HTML/CSS，不制造或声称每日可见按钮",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "若daily未呈现专门音频开关则如实登记边界，不伪称玩家可操作",
+      "actual": "本批零HTML/CSS改动；真机六场景验证已有持久静音/SFX偏好生效，未覆盖多视口截图、未验证/新增daily可见独立静音按钮；边界G1写入run/03-验收/JHC并留给后续界面批。",
+      "status": "not_run",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "边界记录",
+          "ref": "runs/mb92/03-验收.md",
+          "replay": "git diff --name-only 4e226935..HEAD -- game/src/flow/shell.css game/src/ui；见docs/批MB92-锅气声音-2026-12-25.md诚实边界"
+        },
+        {
+          "level": "E2",
+          "kind": "边界记录",
+          "ref": "runs/mb92/04-JHC.md",
+          "replay": "git diff --name-only 4e226935..HEAD -- game/src/flow/shell.css game/src/ui；见docs/批MB92-锅气声音-2026-12-25.md诚实边界"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "消融 --mutate sound-off",
+      "method": "dev4249真实页面；SourceMutation撤shell结算接线，候选runner判定rc1和具体坏项；退出自动原字节恢复",
+      "channels": [
+        "C1",
+        "C2",
+        "C4"
+      ],
+      "expected": "目标断言红且非设施超时；契约dev-loaded/restored同原SHA；恢复重建/门全绿",
+      "actual": "rc1 RED-EXPECTED；normal FAIL running_three_kinds/evening_accounts_match_report/throttled_under_burst/bounded_peaks/evening_stopped；shell e7dfb067…→fcf63016… dev-loaded=true restored=true SHA同原；恢复后tsc/vitest/build×2/六场景绿",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "tools/gate/mb92_probe.py",
+          "replay": "python -X utf8 tools/gate/mb92_probe.py --url http://127.0.0.1:4249/ --mutate sound-off"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/mutate-sound-off.json",
+          "replay": "python -X utf8 tools/gate/mb92_probe.py --url http://127.0.0.1:4249/ --mutate sound-off"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/probe-mutate-sound-off.log",
+          "replay": "python -X utf8 tools/gate/mb92_probe.py --url http://127.0.0.1:4249/ --mutate sound-off"
+        }
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "消融 --mutate no-mute",
+      "method": "dev4249；SourceMutation撤liveAudio静音门槛；真实跑normal+muted两支",
+      "channels": [
+        "C1",
+        "C2",
+        "C4"
+      ],
+      "expected": "normal仍绿、muted目标断言红；契约dev-loaded/restored同原SHA；恢复后全门全绿",
+      "actual": "rc1 RED-EXPECTED；normal PASS，muted-before-start FAIL zero_live_schedule_while_muted/zero_live_nodes_through_day；liveAudio f72e0f25…→f2cc79b2… dev-loaded=true restored=true SHA同原；恢复后六场景绿",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "tools/gate/mb92_probe.py",
+          "replay": "python -X utf8 tools/gate/mb92_probe.py --url http://127.0.0.1:4249/ --mutate no-mute"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/mutate-no-mute.json",
+          "replay": "python -X utf8 tools/gate/mb92_probe.py --url http://127.0.0.1:4249/ --mutate no-mute"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/probe-mutate-no-mute.log",
+          "replay": "python -X utf8 tools/gate/mb92_probe.py --url http://127.0.0.1:4249/ --mutate no-mute"
+        }
+      ]
+    },
+    {
+      "id": "IT-16",
+      "title": "类型/串行全量单测/build×2",
+      "method": "最终恢复后 tsc；npx vitest run --no-file-parallelism；npm run build两次核输出",
+      "channels": [
+        "C4"
+      ],
+      "expected": "tsc 0；全量全绿且测试数≥2621；两次同build id",
+      "actual": "tsc rc0；257 files/2640 tests全过157.83s，新19例；两次build rc0同id 18934256e6、9 assets、index-BpVDLRp1.js，预览实际服务该index",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/tsc-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/tsc-final.log；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/vitest-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/vitest-final.log；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/build-restored-1.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/build-restored-1.log；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/build-restored-2.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/build-restored-2.log；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-17",
+      "title": "copy/debug/范围守恒",
+      "method": "copy_gate、debug_exit_gate、git diff起点限sim/server",
+      "channels": [
+        "C4"
+      ],
+      "expected": "copy rc0；debug rc0；sim/server零差；旧断言/阈值未改",
+      "actual": "copy rc0玩家可见0竞品；debug rc0已知exports/no debugger/no localhost；git diff 4e226935 -- game/src/sim server为空；产品是表现层3文件+单测+探针，未改sim/旧门",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/copy-gate-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/copy-gate-final.log；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/debug-exit-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/debug-exit-final.log；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-18",
+      "title": "四种子经济逐位不变",
+      "method": "npm run -s probe:standin 无并发；读standin-latest vs MB89基线",
+      "channels": [
+        "C4"
+      ],
+      "expected": "四种子逐位=69889/81324/85613/83044等基线；表现批不动经济",
+      "actual": "rc0单跑250.87s，竞争False；avgRevenue 69889/81324/85613/83044；bowls 120.2/147.9/152.4/147.0；流失73/66/65/66；cash128937/119205/161907/110839，逐位同基线；tracked旧证据已恢复",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/evidence/standin-final.log",
+          "replay": "从 fork51 根查看 runs/mb92/evidence/standin-final.log；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    },
+    {
+      "id": "IT-19",
+      "title": "证据/文档/提交边界",
+      "method": "写run/summary/03验收/04JHC/docs；test_gate；分支commit不push",
+      "channels": [
+        "C4"
+      ],
+      "expected": "19项诚实状态、货真价实证据ref与replay；提交仅fork51，不碰ACC/ledger，不push/部署",
+      "actual": "最终docs/批MB92与runs/mb92交付齐全；test_gate以本文件实跑；正式提交后回执见W1，WIP保全054de23e先存代码证据；未push未部署。IT13 not_run保留不冒充",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "最终实测读数/源码/见证；非推测",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/01-计划.md",
+          "replay": "从 fork51 根查看 runs/mb92/01-计划.md；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/03-验收.md",
+          "replay": "从 fork51 根查看 runs/mb92/03-验收.md；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "runs/mb92/04-JHC.md",
+          "replay": "从 fork51 根查看 runs/mb92/04-JHC.md；复现命令见 04-JHC.md / 本批文档"
+        },
+        {
+          "level": "E2",
+          "kind": "实测日志/证据",
+          "ref": "docs/批MB92-锅气声音-2026-12-25.md",
+          "replay": "从 fork51 根查看 docs/批MB92-锅气声音-2026-12-25.md；复现命令见 04-JHC.md / 本批文档"
+        }
+      ]
+    }
+  ]
+}

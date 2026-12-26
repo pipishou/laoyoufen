@@ -41,6 +41,8 @@ import { applyNewbieDefaults, coachTune, defaultsCardHtml, isNewbieDay } from ".
 import { modeHref } from "./mode";
 import { runTalkAt, formatMoney, BUSY_WAITING, type GuestBubble, type RunTalkPrev } from "./runTalk";
 import { createLiveFx, diffLiveView, liveViewOf, type LiveFxHandle, type LiveView } from "../render/liveFx";
+import { audioContext, isMuted, isSfxOn, masterGain, subscribeAudio } from "../audio/engine";
+import { createLiveAudio, type LiveAudioHandle } from "../audio/liveAudio";
 import {
   createNarrativeStore,
   localEveningOutcome,
@@ -257,6 +259,11 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   // 批 MB91′：看得见的锅气 —— 只做落碗亮点/路径与进账金色小点（纯表现层，只读 live.state）。
   let liveFx: LiveFxHandle | null = null;
   let liveFxPrev: LiveView | null = null;
+  // 批 MB92′：现场声只挂真实营业增量。控制器跨日复用，但每个营业日有独立的热起边沿与差分基线。
+  let liveAudio: LiveAudioHandle | null = null;
+  let liveAudioLive: LiveDay | null = null;
+  let liveAudioPrev: LiveView | null = null;
+  let liveAudioHeatHandled = false;
   const paceQuery = new URLSearchParams(window.location.search).get("livepace");
   let livePace: LivePaceId =
     paceQuery === "slow" || paceQuery === "std" || paceQuery === "fast"
@@ -821,18 +828,118 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     }
   }
 
+  /** MB92′：把现场音频控制器的只读读数挂在既有 daily 根节点上，探针不需要新增 window 出口。 */
+  function publishAudioState(): void {
+    const s = liveAudio?.stats();
+    if (!s) {
+      shell.dataset.audioState = "idle";
+      shell.dataset.audioPlayed = "0,0,0";
+      shell.dataset.audioAccount = "0,0,0";
+      shell.dataset.audioActive = "0,0";
+      shell.dataset.audioPeaks = "0,0,0.0000";
+      shell.dataset.audioThrottled = "0,0,0";
+      return;
+    }
+    shell.dataset.audioState = s.state;
+    shell.dataset.audioPlayed = `${s.played.sizzle},${s.played.bowl},${s.played.coin}`;
+    shell.dataset.audioAccount = `${s.bowls},${s.coinEvents},${Math.round(s.coinAmount * 100) / 100}`;
+    shell.dataset.audioActive = `${s.activeVoices},${s.activeSources}`;
+    shell.dataset.audioPeaks = `${s.peakVoices},${s.peakSources},${s.peakLocalGain.toFixed(4)}`;
+    shell.dataset.audioThrottled = `${s.throttled.sizzle},${s.throttled.bowl},${s.throttled.coin}`;
+  }
+
+  /**
+   * MB92′：只有已解锁总线的真实输出可用时才挂现场声。
+   * 此函数由 audio/engine 的解锁、静音、SFX 开关事件重入；它自己不创建/恢复 WebAudio 上下文。
+   */
+  function reconcileLiveAudio(): void {
+    const eligible = !BOX_MODE && save.act === "running" && !!live && !live.done;
+    if (!eligible || !live) {
+      if (liveAudio) liveAudio.suspend();
+      liveAudioLive = null;
+      liveAudioPrev = null;
+      liveAudioHeatHandled = false;
+      publishAudioState();
+      return;
+    }
+    const ctx = audioContext();
+    const out = masterGain();
+    if (!ctx || !out) {
+      publishAudioState();
+      return;
+    }
+    if (!liveAudio) {
+      try {
+        liveAudio = createLiveAudio(ctx, {
+          output: out,
+          isActive: () => !BOX_MODE && save.act === "running" && !!live && !live.done,
+          onChange: publishAudioState,
+        });
+      } catch {
+        liveAudio = null;
+      }
+    }
+    if (!liveAudio) {
+      publishAudioState();
+      return;
+    }
+    liveAudio.setMuted(isMuted() || !isSfxOn());
+    if (document.visibilityState === "hidden") liveAudio.suspend();
+    else liveAudio.resume();
+    if (liveAudioLive !== live) {
+      liveAudioLive = live;
+      liveAudioPrev = liveViewOf(live.state);
+      liveAudioHeatHandled = false;
+    }
+    if (!liveAudioHeatHandled) {
+      // 边沿只消费一次：若此刻正好静音/隐藏，也标记已处理，解除后绝不补放。
+      liveAudioHeatHandled = true;
+      liveAudio.trigger("sizzle");
+    }
+    publishAudioState();
+  }
+
+  /** 收市/切幕/离开营业时停本批的声源；控制器的只读累计保留到页面末，便于跨日核对无重响。 */
+  function stopLiveAudioRun(): void {
+    if (liveAudio) liveAudio.suspend();
+    liveAudioLive = null;
+    liveAudioPrev = null;
+    liveAudioHeatHandled = false;
+    publishAudioState();
+  }
+
   /** MB91′：每次真实推进分钟后做视图差分；只把真增量交给粒子层。 */
   function applyLiveFx(now: number): void {
-    if (!live || !liveFx) return;
+    if (!live) return;
     const next = liveViewOf(live.state);
-    const prev = liveFxPrev ?? next;
-    const events = diffLiveView(prev, next);
-    liveFxPrev = next;
-    if (events.length === 0) return;
-    try {
-      liveFx.apply(events, now);
-    } catch {
-      /* 纯表现层：绝不影响营业 */
+    if (liveFx) {
+      const prev = liveFxPrev ?? next;
+      const events = diffLiveView(prev, next);
+      liveFxPrev = next;
+      if (events.length > 0) {
+        try {
+          liveFx.apply(events, now);
+        } catch {
+          /* 纯表现层：绝不影响营业 */
+        }
+      }
+    }
+    if (liveAudio) {
+      const prev = liveAudioPrev ?? next;
+      const events = diffLiveView(prev, next);
+      liveAudioPrev = next;
+      let audioEvents = 0;
+      for (const event of events) {
+        // 只认三种真实事件。heatTier / queueDelta / settled 不进声音，绝不把热度换成倒计时或假进度。
+        if (event.kind === "bowlServed" && event.count > 0) {
+          audioEvents += 1;
+          liveAudio.trigger("bowl", { count: event.count, eventId: event.seq });
+        } else if (event.kind === "cashIn" && event.amount > 0) {
+          audioEvents += 1;
+          liveAudio.trigger("coin", { amount: event.amount, eventId: event.seq });
+        }
+      }
+      if (audioEvents > 0) publishAudioState();
     }
   }
 
@@ -1151,6 +1258,25 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     } catch {
       return;
     }
+    // MB92′ 收官对账：日结那一步可能把时钟翻回清晨，普通分钟差分因时钟回退会跳过。
+    // 此时 liveAudioPrev 仍是最后一个营业分钟；按晚报里真实的出碗/营收补最后一笔。
+    // 数值只来自引擎日结，不制造也不改动任何经济量；若差分已入账，则为零不再触发。
+    if (liveAudio && liveAudioPrev) {
+      let tailEvents = 0;
+      const bowlTail = Math.max(0, Math.floor(result.report.served - liveAudioPrev.served));
+      const cashTail = Math.round((result.report.revenue - liveAudioPrev.revenue) * 100) / 100;
+      // 负数是收官专用标记；按营业日区分，避免跨日复用同一 eventId 被去重。
+      const dayTag = -(1000000 + result.report.day * 2);
+      if (bowlTail > 0) {
+        liveAudio.trigger("bowl", { count: bowlTail, eventId: dayTag });
+        tailEvents += 1;
+      }
+      if (cashTail > 0.000001) {
+        liveAudio.trigger("coin", { amount: cashTail, eventId: dayTag - 1 });
+        tailEvents += 1;
+      }
+      if (tailEvents > 0) publishAudioState();
+    }
     live = null;
     disposeLiveFx();
     stopHandTimer();
@@ -1358,6 +1484,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
 
   function render(): void {
     disposeLiveFx();
+    if (BOX_MODE || save.act !== "running" || !live || live.done) stopLiveAudioRun();
     if (save.act !== "cards") deckOpen = false;
     if (save.act !== "evening" || !save.report) amoLine = null;
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
@@ -1382,6 +1509,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         paintHand(Date.now());
         paintTalk(Date.now());
         mountLiveFx();
+        reconcileLiveAudio();
       }
     } else if (save.act === "evening" && save.report) {
       syncEveningMemory(save.report);
@@ -1703,6 +1831,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   });
   window.addEventListener("pagehide", persistOnHide);
   window.addEventListener("beforeunload", persistOnHide);
+  subscribeAudio(() => reconcileLiveAudio());
 
   let liveRestored = false;
   if (save.act === "running" && save.planId && !BOX_MODE) {

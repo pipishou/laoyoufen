@@ -1,0 +1,8 @@
+[watchdog] mb92 上表 420s：超时打栈并 exit 97
+CHECK normal PASS
+CHECK muted-before-start PASS
+CHECK sfx-off PASS
+CHECK bgm-off PASS
+CHECK visibility-hidden PASS
+CHECK no-webaudio PASS
+RESULT PASS

@@ -1,0 +1,223 @@
+{
+  "ok": false,
+  "url": "http://127.0.0.1:4249/",
+  "rows": [
+    {
+      "name": "normal",
+      "checks": {
+        "before_no_context_no_sources": true,
+        "running_three_kinds": true,
+        "evening_accounts_match_report": true,
+        "real_osc_counts_match": true,
+        "real_buf_counts_match": true,
+        "throttled_under_burst": true,
+        "bounded_peaks": true,
+        "coexists_with_bgm": true,
+        "evening_stopped": true,
+        "no_pageerrors": true
+      },
+      "before": {
+        "act": null,
+        "state": null,
+        "played": [
+          0,
+          0,
+          0
+        ],
+        "account": [
+          0,
+          0,
+          0
+        ],
+        "active": [
+          0,
+          0,
+          0
+        ],
+        "peaks": "",
+        "throttled": [
+          0,
+          0,
+          0
+        ],
+        "contexts": 0,
+        "resumes": 0,
+        "totalOsc": 0,
+        "totalBuf": 0,
+        "liveOsc": 0,
+        "liveBuf": 0,
+        "served": 0,
+        "revenue": 0,
+        "statServed": 0,
+        "statRevenue": 0
+      },
+      "mid": {
+        "act": "running",
+        "state": "unlocked",
+        "played": [
+          1,
+          1,
+          1
+        ],
+        "account": [
+          2,
+          1,
+          25
+        ],
+        "active": [
+          2,
+          4
+        ],
+        "peaks": "2,4,0.0660",
+        "throttled": [
+          0,
+          0,
+          0
+        ],
+        "contexts": 2,
+        "resumes": 0,
+        "totalOsc": 26,
+        "totalBuf": 13,
+        "liveOsc": 3,
+        "liveBuf": 2,
+        "served": 2,
+        "revenue": 25,
+        "statServed": 0,
+        "statRevenue": 0
+      },
+      "end": {
+        "act": "evening",
+        "state": "suspended",
+        "played": [
+          1,
+          39,
+          29
+        ],
+        "account": [
+          52,
+          39,
+          667
+        ],
+        "active": [
+          0,
+          0
+        ],
+        "peaks": "2,4,0.0660",
+        "throttled": [
+          0,
+          0,
+          10
+        ],
+        "contexts": 2,
+        "resumes": 0,
+        "totalOsc": 344,
+        "totalBuf": 173,
+        "liveOsc": 97,
+        "liveBuf": 40,
+        "served": 0,
+        "revenue": 0,
+        "statServed": 52,
+        "statRevenue": 667
+      },
+      "errors": [],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "name": "muted-before-start",
+      "checks": {
+        "muted_state": true,
+        "zero_live_schedule_while_muted": false,
+        "received_still_accounted": true,
+        "zero_live_nodes_through_day": false,
+        "no_pageerrors": true
+      },
+      "mid": {
+        "act": "running",
+        "state": "muted",
+        "played": [
+          1,
+          1,
+          1
+        ],
+        "account": [
+          2,
+          1,
+          25
+        ],
+        "active": [
+          2,
+          4
+        ],
+        "peaks": "2,4,0.0660",
+        "throttled": [
+          0,
+          0,
+          0
+        ],
+        "contexts": 2,
+        "resumes": 0,
+        "totalOsc": 31,
+        "totalBuf": 15,
+        "liveOsc": 3,
+        "liveBuf": 2,
+        "served": 2,
+        "revenue": 25,
+        "statServed": 0,
+        "statRevenue": 0
+      },
+      "end": {
+        "act": "evening",
+        "state": "muted",
+        "played": [
+          1,
+          39,
+          29
+        ],
+        "account": [
+          52,
+          39,
+          667
+        ],
+        "active": [
+          0,
+          0
+        ],
+        "peaks": "2,4,0.0660",
+        "throttled": [
+          0,
+          0,
+          10
+        ],
+        "contexts": 2,
+        "resumes": 0,
+        "totalOsc": 344,
+        "totalBuf": 173,
+        "liveOsc": 97,
+        "liveBuf": 40,
+        "served": 0,
+        "revenue": 0,
+        "statServed": 52,
+        "statRevenue": 667
+      },
+      "errors": [],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ],
+  "mutate": "no-mute",
+  "witness": {
+    "file": "game\\src\\audio\\liveAudio.ts",
+    "before_sha256": "f72e0f252ea749d27d6e1a643b935482951f34189837174c2963ea50462b6afd",
+    "mutated_sha256": "f2cc79b2512f82f1936b569fd8645bd4269a8c0241c51300e813900f63f9bcb5",
+    "baseline_transform_sha256": "25b5bacab5ff170db0fffbe81b7854c17baa428797fd1c8b82d9bbf6c592cd20",
+    "mutated_transform_sha256": "363c46114fab4c48a6b979bc5663f3091098ee9f450132df9cac08ec4d44becb",
+    "dev_loaded": true,
+    "restored": true,
+    "restored_sha256": "f72e0f252ea749d27d6e1a643b935482951f34189837174c2963ea50462b6afd"
+  }
+}

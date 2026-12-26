@@ -1,0 +1,5 @@
+[watchdog] mb92 上表 420s：超时打栈并 exit 97
+MUTATION-CONTRACT shell.ts sha e7dfb06768e3->fcf630165f1a transform e5856740c5fd->11dbd4cd0647 dev-loaded=true restored=True sha=e7dfb06768e3
+CHECK normal FAIL running_three_kinds,evening_accounts_match_report,throttled_under_burst,bounded_peaks,evening_stopped
+RED-EXPECTED mutate=sound-off
+RESULT RED mutate=sound-off restored=True
