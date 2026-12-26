@@ -24,6 +24,19 @@ import { BeatClock } from "./beats";
 import { marketFromFacts, marketToday } from "./market";
 import { aiNameOf, dialectOf, eveningBestLine, setAiName, setDialect, type DailyDialect, type TemplateVoice } from "./template";
 import { armFireMax, logExperiment, resolveArm } from "./experiment";
+import {
+  clearMemoryStorage,
+  emptyMemoryDoc,
+  forgetMemoryFact,
+  lineForDay,
+  loadMemoryDoc,
+  memoryPanelItems,
+  prefsFromStorage,
+  saveMemoryDoc,
+  updateMemoryDoc,
+  type AmoMemoryDoc,
+  type MemoryLine,
+} from "../memory/amoMemory";
 import { applyNewbieDefaults, coachTune, defaultsCardHtml, isNewbieDay } from "./defaults";
 import { modeHref } from "./mode";
 import { runTalkAt, formatMoney, BUSY_WAITING, type GuestBubble, type RunTalkPrev } from "./runTalk";
@@ -219,6 +232,13 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let popNextKind = 0;
   /** 牌库一览幕：只是选牌幕外加的一层，不改进度（不写 DailyAct） */
   let deckOpen = false;
+  // 批 MB93′：阿莫记得你 —— 本机记忆（独立键 laoyou.amo.memory.v1），纯逻辑在 ../memory/amoMemory
+  let amoDoc: AmoMemoryDoc = loadMemoryDoc(storage);
+  let amoLine: MemoryLine | null = null;
+  let amoPanelEl: HTMLElement | null = null;
+  let amoPanelOpener: HTMLElement | null = null;
+  let amoConfirmAll = false;
+  let amoMsg = "";
   // 批 MB86′：live 控制器的分钟只由 WorldScene 喂；box 保留旧 9 秒纸盒。
   let live: LiveDay | null = null;
   // 批 MB87′：给手 —— 头顶气泡 8 秒→手边 1 枚；事件纸条 6 秒自动选 0；快照刷新续走。
@@ -511,6 +531,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       ${defaultsCardHtml(state)}
       <div class="daily-morning-tools">
         <span class="daily-dialect" role="switch" tabindex="0" data-flow-dialect data-act="flow-dialect" data-dialect="${dialect}" aria-checked="${dialect === "dialect"}" aria-label="切换阿莫方言，当前${dialect === "dialect" ? "南宁话" : "普通话"}">方言：${dialect === "dialect" ? "南宁话" : "普通话"}</span>
+        <span class="daily-amo-open" role="link" tabindex="0" data-amo-open data-act="flow-memory">阿莫记得的小事 ›</span>
       </div>
       <div class="daily-actions">
         <button type="button" class="daily-primary" data-flow-cta="to-cards" data-act="flow-to-cards">看今天的牌</button>
@@ -612,6 +633,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         <div class="daily-hook"><p class="daily-slot-label">明日预告</p><p data-flow-hook data-ai-voice="evening-hook" data-ai-local="${slotLocalAttr(outcome, "hook")}">${esc(t.hook)}</p></div>
         <ul class="daily-hotlist" data-ai-local="${hotLocal ? "1" : "0"}">${t.hotlist.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
+      ${amoLine ? `<p class="daily-amo-remember" data-amo-remember data-amo-fact="${esc(amoLine.factId)}" data-amo-template="${esc(amoLine.templateId)}" data-amo-mention="${esc(amoLine.mentionKey)}"><span class="daily-amo-tag">阿莫记得</span><span data-amo-line-text>${esc(amoLine.text)}</span></p>` : ""}
       <div class="daily-actions">
         <button type="button" class="daily-primary" data-flow-cta="next-day" data-act="flow-next-day">收下晚报，等明天</button>
       </div>
@@ -1170,9 +1192,174 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     return true;
   }
 
+  // ── 批 MB93′ · 阿莫记得你 ───────────────────────────────────────────────
+  /** 一天收口（晚报）时把当天真实历史记进本机记忆，再幂等选一句；独立于远程 AI，不被 patchEvening 触碰 */
+  function syncEveningMemory(report: DailyFacts): void {
+    const day = save.day;
+    const card = save.planId ? cardById(save.planId) : undefined;
+    const kind = card && (card.kind === "steady" || card.kind === "gamble") ? card.kind : undefined;
+    const log = {
+      day,
+      ...(kind ? { cardKind: kind } : {}),
+      ...(report.topDish ? { topDish: report.topDish } : {}),
+      operated: report.served > 0,
+    };
+    const prefs = prefsFromStorage(storage);
+    const updated = updateMemoryDoc(amoDoc, log, prefs, day);
+    const picked = lineForDay(updated, day, day);
+    amoDoc = picked.doc;
+    amoLine = picked.line;
+    saveMemoryDoc(storage, amoDoc);
+  }
+
+  function amoPanelInner(): string {
+    const items = memoryPanelItems(amoDoc);
+    const rows = items.length
+      ? `<ul class="amo-memo-list">${items
+          .map(
+            (it) =>
+              `<li class="amo-memo-item" data-amo-item="${esc(it.factId)}">` +
+              `<span class="amo-memo-text" data-amo-text>${esc(it.label)}</span>` +
+              `<button type="button" class="amo-memo-forget" data-amo-forget="${esc(it.factId)}" aria-label="忘掉这条：${esc(it.label)}">忘掉</button></li>`,
+          )
+          .join("")}</ul>`
+      : `<p class="amo-memo-empty" data-amo-empty>阿莫还没记下什么。</p>`;
+    const foot = amoConfirmAll
+      ? `<div class="amo-memo-confirm" data-amo-confirm><p class="amo-memo-confirm-text">全清掉？清掉后阿莫就不记得这些小事了。</p>` +
+        `<span class="amo-memo-confirm-btns"><button type="button" class="amo-memo-btn amo-memo-danger" data-amo-clear-confirm>确定清除</button>` +
+        `<button type="button" class="amo-memo-btn" data-amo-cancel>再想想</button></span></div>`
+      : `<button type="button" class="amo-memo-btn amo-memo-danger" data-amo-clear-all${items.length ? "" : " disabled"}>清除记忆</button>`;
+    return (
+      `<section class="amo-memo" role="dialog" aria-modal="true" aria-labelledby="amo-memo-title" tabindex="-1">` +
+      `<header class="amo-memo-head"><h2 class="amo-memo-title" id="amo-memo-title">阿莫记得的小事</h2>` +
+      `<button type="button" class="amo-memo-close" data-amo-close aria-label="关闭">关</button></header>` +
+      `<p class="amo-memo-note">这些只记在这台设备，可随时清除。</p>` +
+      rows +
+      `<div class="amo-memo-foot">${foot}</div>` +
+      `<p class="amo-memo-msg" role="status" data-amo-msg${amoMsg ? "" : " hidden"}>${esc(amoMsg)}</p>` +
+      `</section>`
+    );
+  }
+
+  function amoPanelFocus(sel = ""): void {
+    if (!amoPanelEl) return;
+    const el =
+      (sel ? amoPanelEl.querySelector<HTMLElement>(sel) : null) ??
+      amoPanelEl.querySelector<HTMLElement>("[data-amo-close]");
+    if (el) el.focus();
+  }
+
+  function amoPanelRepaint(sel = "[data-amo-close]"): void {
+    if (!amoPanelEl) return;
+    amoPanelEl.innerHTML = amoPanelInner();
+    amoPanelFocus(sel);
+  }
+
+  function closeMemoryPanel(restoreFocus = true): void {
+    if (amoPanelEl) {
+      amoPanelEl.remove();
+      amoPanelEl = null;
+    }
+    amoConfirmAll = false;
+    if (restoreFocus) {
+      const opener = amoPanelOpener;
+      if (opener && opener.isConnected) opener.focus();
+      else shell.querySelector<HTMLElement>("[data-amo-open]")?.focus();
+    }
+    amoPanelOpener = null;
+  }
+
+  function openMemoryPanel(opener: HTMLElement): void {
+    closeMemoryPanel(false);
+    amoPanelOpener = opener;
+    amoConfirmAll = false;
+    amoMsg = "";
+    amoDoc = loadMemoryDoc(storage);
+    const backdrop = document.createElement("div");
+    backdrop.className = "amo-memo-backdrop";
+    backdrop.dataset.amoPanel = "1";
+    backdrop.innerHTML = amoPanelInner();
+    document.body.appendChild(backdrop);
+    amoPanelEl = backdrop;
+    backdrop.addEventListener("click", (ev) => {
+      const t = ev.target instanceof Element ? ev.target : null;
+      if (!t) return;
+      if (t === backdrop || t.closest("[data-amo-close]")) {
+        closeMemoryPanel();
+        return;
+      }
+      const forget = t.closest<HTMLElement>("[data-amo-forget]");
+      if (forget) {
+        const id = forget.dataset.amoForget ?? "";
+        const res = forgetMemoryFact(storage, id);
+        amoDoc = res.doc;
+        if (res.ok) {
+          amoMsg = "";
+          amoConfirmAll = false;
+          amoPanelRepaint();
+        } else {
+          amoMsg = "没清掉（浏览器没让改），条目还在，再点一次试试。";
+          amoPanelRepaint("[data-amo-forget]");
+        }
+        return;
+      }
+      if (t.closest("[data-amo-clear-all]")) {
+        if (!memoryPanelItems(amoDoc).length) return;
+        amoConfirmAll = true;
+        amoMsg = "";
+        amoPanelRepaint("[data-amo-clear-confirm]");
+        return;
+      }
+      if (t.closest("[data-amo-cancel]")) {
+        amoConfirmAll = false;
+        amoMsg = "";
+        amoPanelRepaint("[data-amo-clear-all]");
+        return;
+      }
+      if (t.closest("[data-amo-clear-confirm]")) {
+        if (clearMemoryStorage(storage)) {
+          amoDoc = emptyMemoryDoc();
+          amoLine = null;
+          amoConfirmAll = false;
+          amoMsg = "";
+          amoPanelRepaint();
+        } else {
+          amoConfirmAll = false;
+          amoMsg = "没清掉（浏览器没让改），阿莫还记得这些，稍后再点一次试试。";
+          amoPanelRepaint("[data-amo-clear-all]");
+        }
+      }
+    });
+    backdrop.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        closeMemoryPanel();
+        return;
+      }
+      if (ev.key === "Tab") {
+        const els = [...backdrop.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex="0"]')].filter(
+          (e) => e.getClientRects().length > 0,
+        );
+        if (!els.length) return;
+        const first = els[0];
+        const last = els[els.length - 1];
+        const active = document.activeElement;
+        if (ev.shiftKey && active === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && active === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    amoPanelFocus("[data-amo-close]");
+  }
+
   function render(): void {
     disposeLiveFx();
     if (save.act !== "cards") deckOpen = false;
+    if (save.act !== "evening" || !save.report) amoLine = null;
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
     shell.dataset.dialect = dialect;
@@ -1197,6 +1384,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         mountLiveFx();
       }
     } else if (save.act === "evening" && save.report) {
+      syncEveningMemory(save.report);
       const ctx = eveningCtx(save.report);
       const outcome = resolveEvening(ctx);
       renderedEveningKey = narrativeCacheKey(ctx);
@@ -1403,6 +1591,8 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       dialect = setDialect(dialect === "dialect" ? "mandarin" : "dialect", storage);
       render();
       shell.querySelector<HTMLElement>("[data-flow-dialect]")?.focus();
+    } else if (act === "flow-memory" && save.act === "morning") {
+      openMemoryPanel(target);
     } else if (act === "flow-to-cards" && save.act === "morning") {
       openingRename = false;
       save = { ...save, act: "cards" };
