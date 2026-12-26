@@ -1,0 +1,178 @@
+{
+ "mode": "daily",
+ "url": "http://localhost:4259/",
+ "minutes": 5.0,
+ "min_days": 5,
+ "report_path": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52\\game\\data\\evidence\\playthrough\\daily-run.json",
+ "gate_ports": [
+  4245,
+  4246,
+  4247,
+  4248
+ ],
+ "preflight_issues": [],
+ "busy_waived": [],
+ "checks": {
+  "hud_alive": true,
+  "days_reached": true,
+  "phase_playing": true,
+  "fps_min": true,
+  "fps_avg": true,
+  "errors_clean": true,
+  "http_only_api": false,
+  "api_budget": true,
+  "heap_bounded": true,
+  "daily_cycles": true
+ },
+ "actions": {
+  "site_alley": 1,
+  "style_first": 1,
+  "open_shop": 1,
+  "to_cards": 7,
+  "pick_card": 7,
+  "day_closed": 6,
+  "next_day": 6
+ },
+ "days_completed": 0,
+ "day_rows": [
+  {
+   "day": 1,
+   "stats": {
+    "revenue": "651",
+    "served": "49",
+    "cash": "15556",
+    "score": "68"
+   },
+   "complete": true
+  },
+  {
+   "day": 2,
+   "stats": {
+    "revenue": "869",
+    "served": "71",
+    "cash": "17300",
+    "score": "68"
+   },
+   "complete": true
+  },
+  {
+   "day": 3,
+   "stats": {
+    "revenue": "878",
+    "served": "72",
+    "cash": "21244",
+    "score": "69"
+   },
+   "complete": true
+  },
+  {
+   "day": 4,
+   "stats": {
+    "revenue": "883",
+    "served": "72",
+    "cash": "23132",
+    "score": "69"
+   },
+   "complete": true
+  },
+  {
+   "day": 5,
+   "stats": {
+    "revenue": "908",
+    "served": "73",
+    "cash": "24136",
+    "score": "69"
+   },
+   "complete": true
+  },
+  {
+   "day": 6,
+   "stats": {
+    "revenue": "909",
+    "served": "74",
+    "cash": "25536",
+    "score": "69"
+   },
+   "complete": true
+  }
+ ],
+ "browser": "bundled-chromium",
+ "failed": [
+  "http_only_api"
+ ],
+ "days": 6,
+ "fps": {
+  "min": 59.0,
+  "avg": 60.0,
+  "n": 299,
+  "frames": 18010,
+  "seconds": 300.18,
+  "worst_gap_ms": 33.4
+ },
+ "heap": {
+  "samples": [
+   60300000,
+   60300000,
+   60300000,
+   60300000,
+   60300000,
+   60300000,
+   60300000,
+   60300000,
+   60300000,
+   60300000,
+   60300000,
+   60300000
+  ],
+  "growth": 0.0
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "bad_errors": [],
+ "http_4xx": [
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily"
+ ],
+ "off_api": [
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily",
+  "404 http://localhost:4259/daily"
+ ],
+ "line_calls": 0,
+ "line_per_day": 0.0,
+ "action_error": null
+}

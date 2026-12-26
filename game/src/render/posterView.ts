@@ -15,6 +15,11 @@ export interface PosterOverlayHandle {
   forceClose(): void;
 }
 
+export interface PosterOpenOptions {
+  /** 浮层清理完成（Esc/按钮/返回/外部强制关闭）时回调一次，供壳层释放句柄、允许再次打开。 */
+  onClosed?: () => void;
+}
+
 export interface PosterOpenResult {
   opened: boolean;
   handle: PosterOverlayHandle | null;
@@ -74,7 +79,7 @@ function drawErrorMessage(err: unknown): string {
   return "这张小报暂时画不出来，晚报还在，关掉不影响营业。";
 }
 
-export async function openPosterView(model: PosterModel, opener: HTMLElement | null): Promise<PosterOpenResult> {
+export async function openPosterView(model: PosterModel, opener: HTMLElement | null, options: PosterOpenOptions = {}): Promise<PosterOpenResult> {
   if (typeof document === "undefined" || !document.body) return { opened: false, handle: null };
   if (activeForceClose) {
     try {
@@ -275,6 +280,11 @@ export async function openPosterView(model: PosterModel, opener: HTMLElement | n
       } catch {
         /* ignore */
       }
+    }
+    try {
+      options.onClosed?.();
+    } catch {
+      /* 关闭回调失败不影响清理完成 */
     }
   };
 

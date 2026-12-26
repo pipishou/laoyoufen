@@ -1251,7 +1251,9 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     posterOpening = true;
     setPosterNote("");
     import("../render/posterView")
-      .then((mod) => mod.openPosterView(model, opener))
+      .then((mod) => mod.openPosterView(model, opener, { onClosed: () => {
+        posterHandle = null;
+      } }))
       .then(({ opened, handle }) => {
         posterOpening = false;
         if (!opened || !handle) {

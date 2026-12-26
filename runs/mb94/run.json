@@ -1,0 +1,653 @@
+{
+  "id": "mb94-poster",
+  "mode": "T2",
+  "schema": 2,
+  "object": {
+    "name": "老友粉店（广西老友粉模拟器）· MB94′ 晚报小报",
+    "profile": "P1",
+    "build": "e555a397b8",
+    "scope": "W2 fork52 / batch/mb94-poster，起点 main 4e226935，G-T1 后 rebase fbe8c82e/7cd7c678；纯表现层只读：新增 game/src/render/poster{Model,Layout,Canvas,Export,View}.ts、game/tools/mb94.test.ts、tools/gate/mb94_probe.py、docs/批MB94-晚报小报-2026-12-25.md，薄改 game/src/flow/shell.{ts,css} 与字体子集；不碰 sim/server/数值/AI/依赖/存储 schema，不 push/部署。"
+  },
+  "started_at": "2026-12-25T22:52:00+08:00",
+  "fact_sources": [
+    "T1 计划 runs/mb94/01-计划.md（56 条口径，G-T1 通过）与 W0 Q1–Q6 拍板",
+    "真实晚报/日报代码：shell.ts、runDay.ts、state.days[].menuSold、MB93′ memory/amoMemory.ts（lineForDay）与制作时 main 7cd7c678",
+    "真界面探针 game/data/evidence/mb94-2026-12-26/mb94-probe.json（25/25）与三档消融 JSON",
+    "五门/长跑日志 runs/mb94*（tsc/vitest/build/copy/debug/eye/longrun）与字体 --check"
+  ],
+  "exit_conditions": [
+    "T1 计划通过 G-T1 并 rebase 到含 MB93′ 的 main 后才编码；只提交 batch/mb94-poster 本批文件，不 push/不写账本/ACCEPTANCE。",
+    "类型 0、全量单测串行全过、build×2 同 id、copy/debug/eye 门与字体覆盖有真实读数。",
+    "mb94_probe 正常 25/25 全绿；三档消融按预期转红且源码 sha 还原；离线/无 Canvas/字体失败/减少动效都有真读数。",
+    "长跑 daily 5 分钟达 ≥5 天且 fps_min≥30、heap 有界、4xx 仅既有 dev /daily 404；sim/server 零改、四种子沿用 W0 基线并注明未亲跑。"
+  ],
+  "not_doing": [
+    {
+      "item": "改 sim/server/数值/经济/AI 预算/既有文案",
+      "reason": "本批是纯表现层只读，不新增经营数字，不改既有晚报主流程与文案。"
+    },
+    {
+      "item": "支持暗色/多主题或假造头牌销量",
+      "reason": "全仓只有 paper 一套调色板；头牌数只取当日真实 menuSold 最大项，缺则隐藏入口（MB94-G1/G3）。"
+    },
+    {
+      "item": "新增网络请求/匿名计数/远程 AI 造句",
+      "reason": "W0 Q4/Q5 拍板零新增远端、零计数结构改动；阿莫句只消费 MB93′ 本地固定句出口（G2/G4）。"
+    },
+    {
+      "item": "写 ACCEPTANCE/ledger、push、部署或宣布上线",
+      "reason": "共享落账与发布是 W0 单写口；本窗只交分支、文档和可复算证据，等 W0 复核。"
+    },
+    {
+      "item": "真机分享面板/iOS 长按/跨引擎像素级一致性承诺",
+      "reason": "无头只验逻辑与注入桩，平台交互留人工烟测（G5/G6）；不新增平台适配代码。"
+    },
+    {
+      "item": "改旧探针断言/阈值漂绿",
+      "reason": "旧移动探针按 classic 口径；默认 daily 入口旧红原样归属，不修改旧断言。"
+    }
+  ],
+  "gates": {
+    "G-T0": "pass",
+    "G-T1": "pass",
+    "G-T2": "pass",
+    "G-T3": "pass"
+  },
+  "numbers": {
+    "items_total": 25,
+    "pass": 25,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 0,
+    "S2": 25,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "MB94′ T2 交付自证：mb94_probe 25/25 全绿（含真像素/真数据耦合/三级降级/离线/故障隔离/reduced-motion/五视口），三档消融目标红且还原；单测 22 例新增、全量 258 文件 2663 例全过；tsc 0；build×2 同 id e555a397b8，首屏 gzip 287771 vs main 288704；copy/debug/eye/字体门过；daily 长跑 5 分钟到第6天 fps_min59.0 avg60.0 heap0 仅既有 dev /daily 404 红；sim/server 零改、四种子沿用 W0 基线；缺口 MB94-G1..G6 留档，不写账本/不 push，待 W0 复核。",
+    "owner": "W2 fork52 / 交接 W0 cs_29t7hTEEvb"
+  },
+  "items": [
+    {
+      "id": "IT-01",
+      "title": "T1 计划与边界",
+      "method": "G-T1 通过；分支 batch/mb94-poster，起点 main 4e226935，G-T1 后 rebase 到 fbe8c82e/7cd7c678；git diff 审计只动允许表现层/测试/探针/文档/字体/runs/evidence，sim/server/package 零改。",
+      "channels": [
+        "C4"
+      ],
+      "expected": "G-T1 通过；分支 batch/mb94-poster，起点 main 4e226935，G-T1 后 rebase 到 fbe8c82e/7cd7c678；git diff 审计只动允许表现层/测试/探针/文档/字体/runs/evidence，sim/server/package 零改。",
+      "actual": "runs/mb94/01-计划.md；git diff fbe8c82e --stat 显示 8 个实现文件 + 新测试/探针/文档；sim/server diff 空。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "git 审计",
+          "ref": "runs/mb94/01-计划.md",
+          "replay": "git log --oneline -8; git diff --stat fbe8c82e"
+        }
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "类型门",
+      "method": "npx tsc --noEmit exit 0。",
+      "channels": [
+        "C4"
+      ],
+      "expected": "npx tsc --noEmit exit 0。",
+      "actual": "runs/mb94/tsc.log rc=0，无输出错误。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "命令日志",
+          "ref": "runs/mb94/tsc.log",
+          "replay": "cd game && npx tsc --noEmit"
+        }
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "全量单测",
+      "method": "vitest 串行：258 文件 / 2663 例全过；新增 game/tools/mb94.test.ts 22 例（U-01..U-22）。",
+      "channels": [
+        "C4"
+      ],
+      "expected": "vitest 串行：258 文件 / 2663 例全过；新增 game/tools/mb94.test.ts 22 例（U-01..U-22）。",
+      "actual": "runs/mb94/mb94-vitest-final.log：258 files / 2663 tests passed（148.38s）；新测试 22 例。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "命令日志",
+          "ref": "runs/mb94/mb94-vitest-final.log",
+          "replay": "cd game && npx vitest run --no-file-parallelism"
+        }
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "构建与字节预算",
+      "method": "build 两次同 id；首屏 gzip 不超 main；海报为独立 async chunk。",
+      "channels": [
+        "C4"
+      ],
+      "expected": "build 两次同 id；首屏 gzip 不超 main；海报为独立 async chunk。",
+      "actual": "build id e555a397b8 ×2，10 assets，sw.js 3264→3262 B；posterView-*.js 17693 B gzip 7139；首屏 index gzip 259643 + CSS 28128 = 287771 B vs main 288704 B（-933 B）。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "构建日志",
+          "ref": "runs/mb94/mb94-build1.log",
+          "replay": "cat runs/mb94/mb94-build1.log runs/mb94/mb94-build2.log"
+        }
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "文案/调试/字体门",
+      "method": "copy_gate 0 红；debug_exit 仅白名单；字体缺字 0、子集 ≤150KB。",
+      "channels": [
+        "C4"
+      ],
+      "expected": "copy_gate 0 红；debug_exit 仅白名单；字体缺字 0、子集 ≤150KB。",
+      "actual": "copy_gate rc0 0 处别的作品名；debug_exit rc0，8 js 2050012 B 仅 __laoyou；字体 68768 B，源码 2436 字/子集 2421/缺 0。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "命令日志",
+          "ref": "runs/mb94/mb94-eye-gate.log",
+          "replay": "python -X utf8 tools/gate/copy_gate.py; python -X utf8 tools/gate/debug_exit_gate.py; python -X utf8 game/scripts/subset-font.py --check"
+        }
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "眼门五视口",
+      "method": "eye_gate shot --slug mb94-2026-12-26 --url http://localhost:4259/ 成功，真红 0；随后重跑本批探针补图。",
+      "channels": [
+        "C4"
+      ],
+      "expected": "eye_gate shot --slug mb94-2026-12-26 --url http://localhost:4259/ 成功，真红 0；随后重跑本批探针补图。",
+      "actual": "runs/mb94-eye-gate.log rc0；5 视口 210/257/180/149/214 色；stamp 241、噪声 0、真红 0。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "命令日志",
+          "ref": "runs/mb94/mb94-eye-gate.log",
+          "replay": "python -X utf8 tools/gate/eye_gate.py shot --slug mb94-2026-12-26 --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-07",
+      "title": "P-01 入口门与真实阿莫句",
+      "method": "day1/day2 无入口；day3/day4 有「把今天印成晚报」；主按钮原样；day3/day4 amo 来自 MB93′ 本地记忆出口。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "day1/day2 无入口；day3/day4 有「把今天印成晚报」；主按钮原样；day3/day4 amo 来自 MB93′ 本地记忆出口。",
+      "actual": "d1.poster=None d2.poster=None d3/d4.poster=把今天印成晚报；main='收下晚报，等明天'；day3/4 amo 各异；errors=[]。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-08",
+      "title": "P-02 点击才懒加载",
+      "method": "打开浮层前无海报请求；点击后才请求同源海报模块。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "打开浮层前无海报请求；点击后才请求同源海报模块。",
+      "actual": "perf_before=[]；new_requests 仅 4 个同源模块 poster{View,Canvas,Export,Layout}.ts。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-09",
+      "title": "P-03/04 1080×1440 真像素",
+      "method": "canvas 1080×1440、dialog 语义、三控件 ≥44；非背景/墨色/量化色达标，PNG 签名尺寸正确。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "canvas 1080×1440、dialog 语义、三控件 ≥44；非背景/墨色/量化色达标，PNG 签名尺寸正确。",
+      "actual": "canvas=1080×1440 aria-modal=true；alpha 1555200、nonBg 0.2585、quants 111、dark 0.0555、hash 417603754；PNG 110858 B 1080×1440 sig true。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "P-05/18 真数据耦合与重开稳定",
+      "method": "两日真实结算出不同海报；同数据重开像素 hash 相同。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "两日真实结算出不同海报；同数据重开像素 hash 相同。",
+      "actual": "day3 rev892/served72/cash21289/score69 hash417603754；day4 858/71/22822/69 hash1467965216；day3 reopen 同 hash。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "P-06 缺真实数据隐藏入口",
+      "method": "删当日记录/矛盾后入口消失，不出半张图，主按钮可进下一天。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "删当日记录/矛盾后入口消失，不出半张图，主按钮可进下一天。",
+      "actual": "drop_menu_sold：poster=None main='收下晚报，等明天' next_morning=True errors=[]。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "P-07 初始焦点/焦点圈闭",
+      "method": "打开后焦点在 dialog 内且可见 outline；Tab 不逃出背景。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "打开后焦点在 dialog 内且可见 outline；Tab 不逃出背景。",
+      "actual": "init tag=H2 text=晚报小报 inside true outline=3px solid; insideTabs=True visited 全在 dialog。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-13",
+      "title": "P-08 Esc/按钮/返回关闭",
+      "method": "三种关闭均移除浮层/inert/锁，焦点回触发按钮，不残留 poster 标记。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "三种关闭均移除浮层/inert/锁，焦点回触发按钮，不残留 poster 标记。",
+      "actual": "esc/back/close 三路 root=False；active 回 daily-link daily-poster-open；stageInert=false html/body 滚动锁解除。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-14",
+      "title": "P-09/P-17b 触控与五视口布局",
+      "method": "390×844 真实 touch 入口/底部关闭可用命中≥44；五视口无溢出/无横滚/不重叠。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "390×844 真实 touch 入口/底部关闭可用命中≥44；五视口无溢出/无横滚/不重叠。",
+      "actual": "entry poster≈48 main≈56 不重叠；三控制均44且 bottom reach；360×640/375×667/390×844/430×932/1440×900 全 pass，overflowX 全 False。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-15",
+      "title": "P-10 下载 PNG 与 URL 回收",
+      "method": "二级下载得正确 PNG 文件名/尺寸；每次 createObjectURL 恰好 revoke 一次。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "二级下载得正确 PNG 文件名/尺寸；每次 createObjectURL 恰好 revoke 一次。",
+      "actual": "suggested 老友晚报-第3天.png，PNG 110858 B 1080×1440 sig true；URL created1/revoked1/live{}；导出后新增请求 0。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-16",
+      "title": "P-11 系统分享优先",
+      "method": "canShare 真时只走 nav.share，拿到 1 个 image/png File；不下载不建 URL。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "canShare 真时只走 nav.share，拿到 1 个 image/png File；不下载不建 URL。",
+      "actual": "share calls 1 type image/png name 老友晚报-第3天.png；export=shared downloads none urls created0/revoked0 req0。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-17",
+      "title": "P-12/P-13 取消、异常回退与长按",
+      "method": "取消→cancelled 中性且不下载不报错；异常→回退下载同 PNG；share+URL 均不可用→longpress 提示不崩。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "取消→cancelled 中性且不下载不报错；异常→回退下载同 PNG；share+URL 均不可用→longpress 提示不崩。",
+      "actual": "cancel export=cancelled present=true err=None urls0；typeerror→downloaded 110858 B URLs1/1 req0；longpress tip 可见 previewHidden=True rootAfter=False err=None。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-18",
+      "title": "P-14 零新增网络",
+      "method": "打开只新增同源海报懒模块；导出/分享/离线阶段零新增请求；无 API/外域/外链资源。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "打开只新增同源海报懒模块；导出/分享/离线阶段零新增请求；无 API/外域/外链资源。",
+      "actual": "poster_open_new 仅 4 个同源 poster 模块；forbidden_open=[]；export_new 0/0/0；boot informational 10 条仅同源既有。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-19",
+      "title": "P-15 离线与冷 chunk",
+      "method": "已缓存 chunk 离线重开同 hash 请求 0；冷离线未缓存 chunk 给安全 note、不崩、主按钮可进下一天。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "已缓存 chunk 离线重开同 hash 请求 0；冷离线未缓存 chunk 给安全 note、不崩、主按钮可进下一天。",
+      "actual": "offline hash 417603754 same=True req=0；cold note='小报没铺开，晚报还在；过会儿再试一次。' dialog=False next_morning=True errors=[]。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-20",
+      "title": "P-16 Canvas2D/字体故障隔离",
+      "method": "无 Canvas2D 隐藏入口 0 dialog；字体失败给安全错误提示、保存禁用、可关闭，主流程不受影响。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "无 Canvas2D 隐藏入口 0 dialog；字体失败给安全错误提示、保存禁用、可关闭，主流程不受影响。",
+      "actual": "no2d poster=None main可进下一日 dialogs0 errors=[]；font_fail state=error canvas=error status=安全提示 saveDisabled=True rootAfter=False main enabled errors=[]。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-21",
+      "title": "P-17a reduced-motion",
+      "method": "reduce 下浮层无动画/过渡，仍可出静态海报与关闭。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "reduce 下浮层无动画/过渡，仍可出静态海报与关闭。",
+      "actual": "mql=True anim rows 全 animationName none/dur 0/transition 0；静态画 hash 417603754 与正常一致；closed true。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "探针 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-probe.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/"
+        }
+      ]
+    },
+    {
+      "id": "IT-22",
+      "title": "A-01..A-03 消融有效且还原",
+      "method": "placeholder/share-fail/no-revoke 三档各自让目标断言转红，对照仍绿，源码 sha 还原。",
+      "channels": [
+        "C1",
+        "C2"
+      ],
+      "expected": "placeholder/share-fail/no-revoke 三档各自让目标断言转红，对照仍绿，源码 sha 还原。",
+      "actual": "placeholder day3=day4 hash 3459873706；share-fail posterExport=error downloads=[]；no-revoke created1/revoked0；对照均 ready/下载正常；源码还原。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "消融 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-mutate-placeholder.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/ --mutate placeholder"
+        },
+        {
+          "level": "E2",
+          "kind": "消融 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-mutate-share-fail.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/ --mutate share-fail"
+        },
+        {
+          "level": "E2",
+          "kind": "消融 JSON",
+          "ref": "game/data/evidence/mb94-2026-12-26/mb94-mutate-no-revoke.json",
+          "replay": "python -X utf8 tools/gate/mb94_probe.py --url http://localhost:4259/ --mutate no-revoke"
+        }
+      ]
+    },
+    {
+      "id": "IT-23",
+      "title": "G-10 长跑 daily 5 分钟",
+      "method": "到 ≥5 游戏日；fps_min ≥30 且不劣于基线；heap 有界；4xx 仅既有 dev /daily 404。",
+      "channels": [
+        "C4"
+      ],
+      "expected": "到 ≥5 游戏日；fps_min ≥30 且不劣于基线；heap 有界；4xx 仅既有 dev /daily 404。",
+      "actual": "daily 模式 5 分钟到第 6 天；299 桶/18010 帧；fps_min 59.0 avg 60.0 worst gap 33.4ms；heap 12 采样增长 0.0；actions 7/7/6/6；http_only_api 红为既有 dev 404（13 条全 /daily），其余 9 项 ok；busy_waived=[]。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "长跑门",
+          "ref": "game/data/evidence/mb94-2026-12-26/longrun/daily-run.json",
+          "replay": "python -X utf8 tools/gate/playthrough_gate.py --url http://localhost:4259/ --mode daily --minutes 5 --allow-busy"
+        }
+      ]
+    },
+    {
+      "id": "IT-24",
+      "title": "G-08/G-06/G-09 旧探针口径记录",
+      "method": "既有探针按各自入口口径记录；默认 daily 入口命中旧 classic 口径红不冒充回归，也不改旧探针；帧差 classic 30/30。",
+      "channels": [
+        "C4"
+      ],
+      "expected": "既有探针按各自入口口径记录；默认 daily 入口命中旧 classic 口径红不冒充回归，也不改旧探针；帧差 classic 30/30。",
+      "actual": "mobile_probe 默认根（daily UI）77/117：40 红均为 m66/recipe、旧 HUD、打烊单等 classic 必备元素；classic 入口 115/117，仅剩旧基线已知两条 `tap_floor:iphone-13-land`、`tap_floor:galaxy-s8-land`（横屏 `.prefsbtn` 设置 17.5×21.8 / 16.9×21.8），不新增红；framediff `?mode=classic` 30/30 全通过（10 状态×3 视口，允许外逐点相同）。ai_gate 本批未改 AI/预算、沿用 main 既有口径，未假绿。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "命令日志",
+          "ref": "runs/mb94/mobile-probe-classic.log",
+          "replay": "python -X utf8 tools/gate/mobile_probe.py --url 'http://localhost:4259/?mode=classic'"
+        }
+      ]
+    },
+    {
+      "id": "IT-25",
+      "title": "边界与四种子沿用基线",
+      "method": "sim/server/package 零改；四种子由 W0 基线沿用并注明未亲跑。",
+      "channels": [
+        "C4"
+      ],
+      "expected": "sim/server/package 零改；四种子由 W0 基线沿用并注明未亲跑。",
+      "actual": "git diff fbe8c82e -- game/src/sim server package.json package-lock.json 为空；基线 69889/81324/85613/83044，日均 120.2/147.9/152.4/147.0，流失 73/66/65/66%，现金 128937/119205/161907/110839。",
+      "status": "pass",
+      "severity": "S2",
+      "attribution": "test",
+      "attribution_evidence": "真界面探针/单测/构建或命令日志的实际输出（见对应 evidence.ref）。",
+      "evidence": [
+        {
+          "level": "E2",
+          "kind": "git 审计",
+          "ref": "runs/mb94/run.json",
+          "replay": "git diff --name-only fbe8c82e -- game/src/sim server package.json package-lock.json"
+        }
+      ]
+    }
+  ]
+}

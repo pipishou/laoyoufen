@@ -80,6 +80,20 @@ export function layoutPoster(model: PosterModel, measure: PosterMeasure): Poster
       }
     }
     if (cur !== "") lines.push(cur);
+    // 避头尾：别让最后一行只剩孤零零的句号/引号；从前一行挪一个字下来陪它（仍须放得下）。
+    const tailPunct = /^[。，、；：！？）」』】…]+$/;
+    if (lines.length >= 2 && tailPunct.test(lines[lines.length - 1])) {
+      const prev = [...lines[lines.length - 2]];
+      const last = [...lines[lines.length - 1]];
+      if (prev.length > 1) {
+        const moved = prev.pop() as string;
+        const candidate = moved + last.join("");
+        if (safeMeasure(candidate, fontPx) <= maxWidth) {
+          lines[lines.length - 2] = prev.join("");
+          lines[lines.length - 1] = candidate;
+        }
+      }
+    }
     if (lines.length === 0 || lines.length > maxLines) return null;
     if (lines.some((l) => safeMeasure(l, fontPx) > maxWidth + 0.01)) return null;
     return lines;
@@ -133,7 +147,7 @@ export function layoutPoster(model: PosterModel, measure: PosterMeasure): Poster
   const masthead = push("masthead", mastheadText, [mastheadText], mastheadFont, mastheadLine, mastheadY, POSTER_COLORS.brick, "center");
 
   // 店名（模型已校验 2–12 码点；放不下就逐级缩到 72 再试，仍不行抛错）。
-  const shopFit = fitSingle(model.shopName, 54, 72 > 54 ? 72 : 30, innerW);
+  const shopFit = fitSingle(model.shopName, 54, 30, innerW);
   const shopSize = shopFit?.fontPx ?? 30;
   const shopLine = Math.round(shopSize * 1.18);
   const shopName = push("shopName", model.shopName, [model.shopName], shopSize, shopLine, masthead.y + masthead.h + 24, POSTER_COLORS.ink, "center");

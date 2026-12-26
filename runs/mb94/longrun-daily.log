@@ -1,0 +1,23 @@
+[playthrough] 自检端口表 4245-4248（4 个）
+[playthrough] 有 1 个占 CPU 的邻居在跑，等 5 秒再看：D:\tools\node\node.exe D:\tools\deepseek-harness\resources\app\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\ru
+[playthrough] 有 1 个占 CPU 的邻居在跑，等 5 秒再看：D:\tools\node\node.exe D:\tools\deepseek-harness\resources\app\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\ru
+[playthrough] 有 1 个占 CPU 的邻居在跑，等 5 秒再看：D:\tools\node\node.exe D:\tools\deepseek-harness\resources\app\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\ru
+[playthrough] 有 1 个占 CPU 的邻居在跑，等 5 秒再看：D:\tools\node\node.exe D:\tools\deepseek-harness\resources\app\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\ru
+[playthrough] 有 1 个占 CPU 的邻居在跑，等 5 秒再看：D:\tools\node\node.exe D:\tools\deepseek-harness\resources\app\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\ru
+[playthrough] 有 1 个占 CPU 的邻居在跑，等 5 秒再看：D:\tools\node\node.exe D:\tools\deepseek-harness\resources\app\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\ru
+[playthrough:daily] 跑了 5 分钟 · 到第 6 天（门槛 5）· 动作 {'site_alley': 1, 'style_first': 1, 'open_shop': 1, 'to_cards': 7, 'pick_card': 7, 'day_closed': 6, 'next_day': 6}
+[playthrough:daily] fps min 59.0 / avg 60.0（桶 299 · 帧 18010）
+[playthrough:daily] 堆采样 12 次 · 增长 0.0
+[playthrough:daily] console error 13 条（红 0）· 4xx 13 条（接口外 13）· action_error=None
+  ok    hud_alive
+  ok    days_reached
+  ok    phase_playing
+  ok    fps_min
+  ok    fps_avg
+  ok    errors_clean
+  FAIL  http_only_api
+  ok    api_budget
+  ok    heap_bounded
+  ok    daily_cycles
+[playthrough:daily] 不通过：http_only_api · 证据 → D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\game\data\evidence\playthrough\daily-run.json
+EXIT=1

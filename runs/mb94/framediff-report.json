@@ -1,0 +1,811 @@
+{
+ "url": "http://localhost:4259/?mode=classic",
+ "allow": [],
+ "states": [
+  "setup",
+  "shop",
+  "closing",
+  "closing-wait",
+  "closing-queue",
+  "recipe",
+  "recipe-price",
+  "recipe-score",
+  "ledger",
+  "closing-retail"
+ ],
+ "shots": {
+  "setup/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    313,
+    287
+   ],
+   "baseline": [
+    313,
+    287
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "setup/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    686,
+    218
+   ],
+   "baseline": [
+    686,
+    218
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "setup/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    710,
+    218
+   ],
+   "baseline": [
+    710,
+    218
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "shop/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    349,
+    20533
+   ],
+   "baseline": [
+    349,
+    20533
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "shop/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    672,
+    17451
+   ],
+   "baseline": [
+    672,
+    17451
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "shop/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    1048,
+    21551
+   ],
+   "baseline": [
+    1048,
+    21551
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    275,
+    541
+   ],
+   "baseline": [
+    275,
+    541
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    316,
+    516
+   ],
+   "baseline": [
+    316,
+    516
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    494,
+    618
+   ],
+   "baseline": [
+    494,
+    618
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-wait/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    275,
+    657
+   ],
+   "baseline": [
+    275,
+    657
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-wait/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    316,
+    564
+   ],
+   "baseline": [
+    316,
+    564
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-wait/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    494,
+    754
+   ],
+   "baseline": [
+    494,
+    754
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-queue/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    275,
+    635
+   ],
+   "baseline": [
+    275,
+    635
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-queue/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    316,
+    564
+   ],
+   "baseline": [
+    316,
+    564
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-queue/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    494,
+    698
+   ],
+   "baseline": [
+    494,
+    698
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    347,
+    396
+   ],
+   "baseline": [
+    347,
+    396
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    462,
+    349
+   ],
+   "baseline": [
+    462,
+    349
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    720,
+    419
+   ],
+   "baseline": [
+    720,
+    419
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-price/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    349,
+    47
+   ],
+   "baseline": [
+    349,
+    47
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-price/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    462,
+    48
+   ],
+   "baseline": [
+    462,
+    48
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-price/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    720,
+    57
+   ],
+   "baseline": [
+    720,
+    57
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-score/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    335,
+    27
+   ],
+   "baseline": [
+    335,
+    27
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-score/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    187,
+    46
+   ],
+   "baseline": [
+    187,
+    46
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "recipe-score/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    292,
+    56
+   ],
+   "baseline": [
+    292,
+    56
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "ledger/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    349,
+    750
+   ],
+   "baseline": [
+    349,
+    750
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "ledger/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    672,
+    565
+   ],
+   "baseline": [
+    672,
+    565
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "ledger/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    1048,
+    707
+   ],
+   "baseline": [
+    1048,
+    707
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-retail/375x667.png": {
+   "size_mismatch": false,
+   "now": [
+    275,
+    553
+   ],
+   "baseline": [
+    275,
+    553
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-retail/768x1024.png": {
+   "size_mismatch": false,
+   "now": [
+    316,
+    530
+   ],
+   "baseline": [
+    316,
+    530
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  },
+  "closing-retail/1440x900.png": {
+   "size_mismatch": false,
+   "now": [
+    494,
+    642
+   ],
+   "baseline": [
+    494,
+    642
+   ],
+   "outside": 0,
+   "total": 0,
+   "bbox": null
+  }
+ },
+ "cheatsheet": "eye_gate 数颜色，这一份逐状态比像素",
+ "settle": {
+  "seed_pin": 1765000000000,
+  "use_settle": true,
+  "rows": [
+   {
+    "state": "setup",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "31300|28613|3100|11788|667",
+    "selector": ".sitegrid"
+   },
+   {
+    "state": "shop",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "34763|2053198|1368|11552|667",
+    "selector": ".pane[data-pane='shop']"
+   },
+   {
+    "state": "closing",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "27342|54048|5079|6325|667",
+    "selector": ".daybox"
+   },
+   {
+    "state": "closing-wait",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "27342|65621|5079|540|667",
+    "selector": ".daybox"
+   },
+   {
+    "state": "closing-queue",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "27342|63485|5079|1608|667",
+    "selector": ".daybox"
+   },
+   {
+    "state": "recipe",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "34503|39564|1498|100461|667",
+    "selector": "[data-signature]"
+   },
+   {
+    "state": "recipe-price",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "34763|4660|1368|45317|667",
+    "selector": "label.sl:has(input[data-price])"
+   },
+   {
+    "state": "recipe-score",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "33461|2669|2019|29607|667",
+    "selector": ".scorebig"
+   },
+   {
+    "state": "ledger",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "34763|74930|1368|12072|667",
+    "selector": ".pane[data-pane='ledger']"
+   },
+   {
+    "state": "closing-retail",
+    "viewport": "375x667",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "27342|55220|5079|5739|667",
+    "selector": ".daybox"
+   },
+   {
+    "state": "setup",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "68600|21778|4100|34208|1024",
+    "selector": ".sitegrid"
+   },
+   {
+    "state": "shop",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "67050|1744969|4875|29349|1024",
+    "selector": ".pane[data-pane='shop']"
+   },
+   {
+    "state": "closing",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "31500|51539|22650|25430|1024",
+    "selector": ".daybox"
+   },
+   {
+    "state": "closing-wait",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "31500|56400|22650|23000|1024",
+    "selector": ".daybox"
+   },
+   {
+    "state": "closing-queue",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "31500|56400|22650|23000|1024",
+    "selector": ".daybox"
+   },
+   {
+    "state": "recipe",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "46050|34798|4875|331876|1024",
+    "selector": "[data-signature]"
+   },
+   {
+    "state": "recipe-price",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "46050|4699|4875|370273|1024",
+    "selector": "label.sl:has(input[data-price])"
+   },
+   {
+    "state": "recipe-score",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "18600|4425|52575|63175|1024",
+    "selector": ".scorebig"
+   },
+   {
+    "state": "ledger",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "67050|56400|4875|29949|1024",
+    "selector": ".pane[data-pane='ledger']"
+   },
+   {
+    "state": "closing-retail",
+    "viewport": "768x1024",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "31500|52814|22650|24793|1024",
+    "selector": ".daybox"
+   },
+   {
+    "state": "setup",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "71000|21778|36500|28008|900",
+    "selector": ".sitegrid"
+   },
+   {
+    "state": "shop",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "104768|2155093|19616|9140|900",
+    "selector": ".pane[data-pane='shop']"
+   },
+   {
+    "state": "closing",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "49220|61691|47390|14153|900",
+    "selector": ".daybox"
+   },
+   {
+    "state": "closing-wait",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "49220|75390|47390|7305|900",
+    "selector": ".daybox"
+   },
+   {
+    "state": "closing-queue",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "49220|69695|47390|10152|900",
+    "selector": ".daybox"
+   },
+   {
+    "state": "recipe",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "71955|41837|19616|360681|900",
+    "selector": "[data-signature]"
+   },
+   {
+    "state": "recipe-price",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "71955|5625|19616|407791|900",
+    "selector": "label.sl:has(input[data-price])"
+   },
+   {
+    "state": "recipe-score",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "29063|5508|94149|49252|900",
+    "selector": ".scorebig"
+   },
+   {
+    "state": "ledger",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "104768|70548|19616|13066|900",
+    "selector": ".pane[data-pane='ledger']"
+   },
+   {
+    "state": "closing-retail",
+    "viewport": "1440x900",
+    "ran": true,
+    "fonts": true,
+    "stable": true,
+    "rounds": 2,
+    "sig": "49220|64035|47390|12981|900",
+    "selector": ".daybox"
+   }
+  ],
+  "unstable": []
+ },
+ "allow_unstable": 0,
+ "failed": [],
+ "build": {
+  "missing": false,
+  "asset": "assets/index-Cuyt89z5.js",
+  "sha256": "f11a80d58443590ed85087159f73b036625018961a8dc75a59bbc49ed6bbdbb0",
+  "bytes": 710513,
+  "built_at": "2026-12-26T11:54:34",
+  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52",
+  "head": "31af0eac",
+  "derived": true
+ },
+ "states_redness": {
+  "setup": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "shop": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-wait": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-queue": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe-price": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "recipe-score": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "ledger": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  },
+  "closing-retail": {
+   "viewports": 3,
+   "fully_red": 0,
+   "red": 0
+  }
+ },
+ "stale": []
+}

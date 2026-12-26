@@ -1,0 +1,6 @@
+[gate] FAIL E32 sessions.jsonl:1 到期未复盘（due 2026-12-22，outcome=None）
+[gate] FAIL E32 sessions.jsonl:2 到期未复盘（due 2026-12-22，outcome=None）
+[gate] FAIL E32 sessions.jsonl:3 到期未复盘（due 2026-12-22，outcome=None）
+[gate] FAIL E32 sessions.jsonl:4 到期未复盘（due 2026-12-22，outcome=None）
+[gate] FAIL E32 sessions.jsonl:5 到期未复盘（due 2026-12-23，outcome=None）
+EXIT=1

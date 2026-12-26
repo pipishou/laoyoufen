@@ -1,0 +1,38 @@
+[framediff] 包：dist/assets/index-Cuyt89z5.js · 710513 B · sha f11a80d58443 · built 2026-12-26T11:54:34 · HEAD 31af0eac（现算，不是构建时写的）
+[framediff] 目标：http://localhost:4259/?mode=classic
+[framediff] 建树：期望分支 batch/mb94-poster · 来源 git · 本树 HEAD 31af0eac
+[framediff] 浏览器 bundled-chromium · 状态 ['setup', 'shop', 'closing', 'closing-wait', 'closing-queue', 'recipe', 'recipe-price', 'recipe-score', 'ledger', 'closing-retail'] × 视口 3 → D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\game\data\evidence\framediff\framediff_probe\shots
+[framediff] 夹具：名字种子 已钉 (1765000000000) · 静定 已过 · 不稳的格子 0
+[framediff] PIN 逐格对上（30 行 = 状态 × 视口，setup 那格 skipped）
+  ok   setup/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   setup/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   setup/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   shop/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   shop/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   shop/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-wait/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-wait/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-wait/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-queue/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-queue/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-queue/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-price/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-price/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-price/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-score/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-score/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   recipe-score/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   ledger/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   ledger/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   ledger/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-retail/375x667.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-retail/768x1024.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+  ok   closing-retail/1440x900.png: 允许外变化 0 px · 总变化 0 px · 边界 None
+[framediff] 全通过（30 张 = 10 状态 × 3 视口，允许外逐点相同）
+EXIT=0

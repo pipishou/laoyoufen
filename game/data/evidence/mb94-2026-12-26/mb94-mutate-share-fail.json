@@ -1,0 +1,181 @@
+{
+  "mutate": "share-fail",
+  "url": "http://localhost:4259/",
+  "red_assertions": true,
+  "control_green": true,
+  "valid_red": true,
+  "result": {
+    "error": null,
+    "mode": "typeerror",
+    "overlay_ready": true,
+    "req_before_save": 378,
+    "after": {
+      "present": true,
+      "state": "ready",
+      "posterExport": "error",
+      "posterShare": "",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 236.03125,
+        "w": 370,
+        "h": 371.9375,
+        "right": 380,
+        "bottom": 607.96875
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 311.03125,
+        "w": 167.453125,
+        "h": 221.9375,
+        "right": 191.453125,
+        "bottom": 532.96875
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7545,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 248.03125,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 292.03125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 551.96875,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 595.96875
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 551.96875,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 595.96875
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 540.96875,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 603.96875
+      },
+      "statusText": "这张小报暂时存不下来，晚报还在；再点一次试试。",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "存到手机",
+        "inside": true,
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "share": {
+      "canCalls": 1,
+      "calls": [
+        {
+          "count": 1,
+          "type": "image/png",
+          "name": "老友晚报-第3天.png",
+          "title": "老友晚报 · 第3天",
+          "text": "老友饮食店 · 第3天"
+        }
+      ],
+      "mode": "typeerror"
+    },
+    "urls": {
+      "created": 0,
+      "revoked": 0,
+      "live": {},
+      "urls": []
+    },
+    "req_after_save": 0,
+    "download_events": [],
+    "page_errors": [],
+    "console_errors": [],
+    "urls_after_close": {
+      "created": 0,
+      "revoked": 0,
+      "live": {},
+      "urls": []
+    }
+  },
+  "restored": true,
+  "mutation_contract": {
+    "file": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52\\game\\src\\render\\posterExport.ts",
+    "before_sha256": "d7cd8ccaccdb8cb9bc1bf4c470c5fcf7b29a3deac9704dd642a0d210ec89c555",
+    "mutated_sha256": "6518891b3803b1a358b3b1f0a36816c72095c384f45d3877c09c206653b32fb2",
+    "baseline_transform_sha256": "62b774bb4673926c65d6aa57bbbfe52ea2ba6bcc80cb5a964a5fa8614b4c1664",
+    "mutated_transform_sha256": "f0dc153586e3d16b476df1772ee0eb5ef8b6496eca95e32cdcf6a0b76a0aff5c",
+    "dev_loaded": true,
+    "restored": true,
+    "restored_sha256": "d7cd8ccaccdb8cb9bc1bf4c470c5fcf7b29a3deac9704dd642a0d210ec89c555"
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "mutate": "no-revoke",
+  "url": "http://localhost:4259/",
+  "red_assertions": true,
+  "control_green": true,
+  "valid_red": true,
+  "created": 1,
+  "revoked": 0,
+  "result": {
+    "error": null,
+    "downloads": [],
+    "overlay_ready": {
+      "present": true,
+      "state": "ready",
+      "posterExport": "",
+      "posterShare": "",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 119.671875,
+        "w": 370,
+        "h": 604.65625,
+        "right": 380,
+        "bottom": 724.328125
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 194.671875,
+        "w": 342,
+        "h": 454.65625,
+        "right": 366,
+        "bottom": 649.328125
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7522,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 131.671875,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 175.671875
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 668.328125,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 712.328125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 668.328125,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 712.328125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 657.328125,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 720.328125
+      },
+      "statusText": "",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "H2",
+        "text": "晚报小报",
+        "inside": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "req_before_save": 375,
+    "suggested": "老友晚报-第3天.png",
+    "png": {
+      "ok": true,
+      "bytes": 111339,
+      "sig": true,
+      "w": 1080,
+      "h": 1440,
+      "path": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52\\game\\data\\evidence\\mb94-2026-12-26\\mb94-poster-download.png"
+    },
+    "after": {
+      "present": true,
+      "state": "ready",
+      "posterExport": "downloaded",
+      "posterShare": "downloaded",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 215.5,
+        "w": 370,
+        "h": 413,
+        "right": 380,
+        "bottom": 628.5
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 290.5,
+        "w": 198.25,
+        "h": 263,
+        "right": 222.25,
+        "bottom": 553.5
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7538,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 227.5,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 271.5
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 572.5,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 616.5
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 572.5,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 616.5
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 561.5,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 624.5
+      },
+      "statusText": "已开始下载，去相册或下载里找找。",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "存到手机",
+        "inside": true,
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "urls": {
+      "created": 1,
+      "revoked": 0,
+      "live": {
+        "blob:http://localhost:4259/9e7f2982-afe5-44a2-aeb5-bacc7e9ea985": 1
+      },
+      "urls": [
+        "blob:http://localhost:4259/9e7f2982-afe5-44a2-aeb5-bacc7e9ea985"
+      ]
+    },
+    "url_err": null,
+    "req_after_save": 0,
+    "download_events": [
+      {
+        "suggested": "老友晚报-第3天.png"
+      }
+    ],
+    "page_errors": [],
+    "console_errors": [],
+    "urls_after_close": {
+      "created": 1,
+      "revoked": 0,
+      "live": {
+        "blob:http://localhost:4259/9e7f2982-afe5-44a2-aeb5-bacc7e9ea985": 1
+      },
+      "urls": [
+        "blob:http://localhost:4259/9e7f2982-afe5-44a2-aeb5-bacc7e9ea985"
+      ]
+    },
+    "overlay_after_close_present": false
+  },
+  "restored": true,
+  "mutation_contract": {
+    "file": "D:\\项目\\REA\\REA\\重构\\老友粉店\\.agents\\worktrees\\fork52\\game\\src\\render\\posterExport.ts",
+    "before_sha256": "d7cd8ccaccdb8cb9bc1bf4c470c5fcf7b29a3deac9704dd642a0d210ec89c555",
+    "mutated_sha256": "65d9c55858f67e11c6d6cb6126b13619784193c9d2ea40083cf0be62ea4f4ae6",
+    "baseline_transform_sha256": "5adec0e1046f5d2e39eae3b158e1d627c271c25461687b7e97f29778c9bf2537",
+    "mutated_transform_sha256": "c29f954ad2fd806053441cc5a2177271e66066780664e48f70e8172ffb88785f",
+    "dev_loaded": true,
+    "restored": true,
+    "restored_sha256": "d7cd8ccaccdb8cb9bc1bf4c470c5fcf7b29a3deac9704dd642a0d210ec89c555"
+  }
+}

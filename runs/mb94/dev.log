@@ -1,0 +1,23 @@
+11:07:23 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.3.6  ready in 372 ms
+
+  ➜  Local:   http://localhost:4259/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+11:07:25 [vite] (client) [optimizer] scanning dependencies...
+file watcher error: EBUSY: resource busy or locked, watch 'D:\项目\REA\REA\重构\老友粉店\.agents\worktrees\fork52\game\..tmp_mb94_smoke.py.5728.47844883-e4a0-4f11-ad2d-88dfad9eca1e.tmpdir\.tmp_mb94_smoke.py.tmp'
+11:16:50 [vite] (client) page reload src/render/posterLayout.ts
+11:34:45 [vite] (client) page reload src/render/posterView.ts
+11:34:45 [vite] (client) page reload src/flow/shell.ts
+11:43:09 [vite] (client) page reload src/render/posterModel.ts
+11:43:11 [vite] (client) page reload src/render/posterModel.ts
+11:43:38 [vite] (client) page reload src/render/posterExport.ts
+11:43:49 [vite] (client) page reload src/render/posterExport.ts
+11:44:21 [vite] (client) page reload src/render/posterExport.ts
+11:44:25 [vite] (client) page reload src/render/posterExport.ts
+11:45:07 [vite] (client) page reload src/render/posterExport.ts
+11:45:11 [vite] (client) page reload src/render/posterExport.ts
+11:47:22 [vite] (client) page reload src/render/posterExport.ts
+11:47:25 [vite] (client) page reload src/render/posterExport.ts
+11:51:03 [vite] (client) hmr update /src/ui/pixel.css?direct
