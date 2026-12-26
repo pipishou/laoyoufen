@@ -1,0 +1,140 @@
+{
+  "ok": false,
+  "url": "http://127.0.0.1:4249/",
+  "rows": [
+    {
+      "name": "normal",
+      "checks": {
+        "before_no_context_no_sources": true,
+        "running_three_kinds": false,
+        "evening_accounts_match_report": false,
+        "real_osc_counts_match": true,
+        "real_buf_counts_match": true,
+        "throttled_under_burst": false,
+        "bounded_peaks": false,
+        "coexists_with_bgm": true,
+        "evening_stopped": false,
+        "no_pageerrors": true
+      },
+      "before": {
+        "act": null,
+        "state": null,
+        "played": [
+          0,
+          0,
+          0
+        ],
+        "account": [
+          0,
+          0,
+          0
+        ],
+        "active": [
+          0,
+          0,
+          0
+        ],
+        "peaks": "",
+        "throttled": [
+          0,
+          0,
+          0
+        ],
+        "contexts": 0,
+        "resumes": 0,
+        "totalOsc": 0,
+        "totalBuf": 0,
+        "liveOsc": 0,
+        "liveBuf": 0,
+        "served": 0,
+        "revenue": 0,
+        "statServed": 0,
+        "statRevenue": 0
+      },
+      "mid": {
+        "act": "running",
+        "state": "idle",
+        "played": [
+          0,
+          0,
+          0
+        ],
+        "account": [
+          0,
+          0,
+          0
+        ],
+        "active": [
+          0,
+          0
+        ],
+        "peaks": "0,0,0.0000",
+        "throttled": [
+          0,
+          0,
+          0
+        ],
+        "contexts": 2,
+        "resumes": 0,
+        "totalOsc": 95,
+        "totalBuf": 49,
+        "liveOsc": 0,
+        "liveBuf": 0,
+        "served": 13,
+        "revenue": 139,
+        "statServed": 0,
+        "statRevenue": 0
+      },
+      "end": {
+        "act": "evening",
+        "state": "idle",
+        "played": [
+          0,
+          0,
+          0
+        ],
+        "account": [
+          0,
+          0,
+          0
+        ],
+        "active": [
+          0,
+          0
+        ],
+        "peaks": "0,0,0.0000",
+        "throttled": [
+          0,
+          0,
+          0
+        ],
+        "contexts": 2,
+        "resumes": 0,
+        "totalOsc": 251,
+        "totalBuf": 134,
+        "liveOsc": 0,
+        "liveBuf": 0,
+        "served": 0,
+        "revenue": 0,
+        "statServed": 52,
+        "statRevenue": 667
+      },
+      "errors": [],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ],
+  "mutate": "sound-off",
+  "witness": {
+    "file": "game\\src\\flow\\shell.ts",
+    "before_sha256": "e7dfb06768e387039966d432f8aa8bf39b35cbd4ce1105d1481f030fe1559364",
+    "mutated_sha256": "fcf630165f1a944c02202b376b78ed422154d181eac9db79552895543eb70900",
+    "baseline_transform_sha256": "e5856740c5fd06e6edc2ddf94bf1f0da93cc3f36f8e9d6ee59e6370f59796f7f",
+    "mutated_transform_sha256": "11dbd4cd064796389c2226ff7e60a85a750f14a10f6dced9985ba0a564ffbcb8",
+    "dev_loaded": true,
+    "restored": true,
+    "restored_sha256": "e7dfb06768e387039966d432f8aa8bf39b35cbd4ce1105d1481f030fe1559364"
+  }
+}

@@ -289,12 +289,14 @@ def main():
             old = "    if (!available || disposed || muted || suspended || !ctx || !bus) {"
             new = "    if (!available || disposed || suspended || !ctx || !bus) {"
         try:
+            mut = None
             with SourceMutation(args.url, Path(target), [(old, new)]) as mut:
                 # sound-off 只需证明正常营业从有声变无声；no-mute 需正常仍绿、静音场景转红。
                 chosen = ["normal"] if args.mutate == "sound-off" else ["normal", "muted"]
                 data = run_all(args.url, chosen)
                 data["mutate"] = args.mutate
-                data["witness"] = mut.witness()
+            # witness() 在退出 with（finally 还原并核对 SHA）之后取，restored 才是真值。
+            data["witness"] = mut.witness()
         except Exception as e:
             print("MUTATION_INVALID", repr(e), flush=True)
             traceback.print_exc()
