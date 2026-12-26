@@ -1,0 +1,43 @@
+# JHC · MB94′ 晚报小报（fork52 / batch/mb94-poster）
+
+- **id**: mb94-poster-t3
+- **from**: W2 fork52（老友粉店；起点 main `4e226935`，G-T1 后 rebase `fbe8c82e`/含 MB93′ 的 `7cd7c678`）
+- **to**: W0 主任务窗 `cs_29t7hTEEvb`（原生 `session_reply`；共享账本/ACCEPTANCE/发布为 W0 单写口）
+- **goal**: 把玩家真实打完一天的晚报用纯 Canvas 1080×1440 画成可保存/分享的像素小报，不改经营数值，不出半张假图，不阻主流程，零新增远端。
+- **user**: 老友粉店玩家（想把今天这碗粉/这天的店印成一张小报存手机或发给朋友；小屏、离线、少动效、旧设备也照常能玩完当天）。
+- **acceptance**:
+  - `buildPosterModel(input)` 纯函数只读真实结算与 MB93′ `lineForDay` 记忆句；缺字段/主题非 `paper`/头牌销量缺失矛盾 → 结构化失败并隐藏入口，绝不拿 `served` 冒充。
+  - 真界面 `mb94_probe.py` 25/25 全 true：懒加载、1080×1440 真像素、两日数据耦合、焦点圈闭/Esc/返回/触控、三级降级、零新增网络、离线/无 Canvas/字体失败隔离、reduced-motion、五视口布局。
+  - 三档消融 `placeholder/share-fail/no-revoke` 目标红且源码 sha 还原；单测 22 例新增，全量 258 文件 2663 例过；tsc0；build×2 同 id `e555a397b8`；copy/debug/eye/字体门过。
+  - daily 长跑 5 分钟到第 6 天 fps_min 59.0/avg 60.0、heap 0，仅既有 dev `/daily` 404 红；sim/server 零改，四种子沿用 W0 基线并注明未亲跑。
+  - 只提交本批允许文件；不写 ACCEPTANCE/ledger、不 push/deploy、不写最终完成宣告。
+- **scope**: `game/src/render/poster{Model,Layout,Canvas,Export,View}.ts`（新）、`game/src/flow/shell.{ts,css}`（薄改）、`game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2`（子集 +144B）、`game/tools/mb94.test.ts`（新）、`tools/gate/mb94_probe.py`（新）、`docs/批MB94-晚报小报-2026-12-25.md`（新）、`runs/mb94/**`、`game/data/evidence/mb94-2026-12-26/**`；分支 `batch/mb94-poster` 提交不 push。
+- **not_doing**:
+  - 不改 `game/src/sim/**`、`server/**`、数值/经济/AI 预算/既有文案与主按钮行为、依赖/存储 schema。
+  - 不做暗色/多主题（G1）、不做匿名计数（G2）、不编头牌销量（G3）、不预缓存冷离线 chunk（G4）、不做真机分享/长按烟测（G5）、不承诺跨引擎像素级一致（G6）。
+  - 不写共享账本/ACCEPTANCE、不 push/部署/merge、不改旧探针断言或阈值漂绿、不宣布上线。
+- **basis**:
+  - T1 计划 `runs/mb94/01-计划.md`（56 条口径，G-T1 通过）；W0 拍板 Q1–Q6；交接 `docs/产品/锅气与阿莫-2026-12-25/03-方案.md` MB94′ 行、`02-定形.md`、`04-JHC.md`；`docs/批MB91-锅气-2026-12-25.md` 与 P1423（不假造热度）。
+  - 判定源 `runs/mb94/run.json`（25/25）、派生 `summary.json`、`03-验收.md`；探针 JSON `game/data/evidence/mb94-2026-12-26/mb94-probe.json`；日志 `runs/mb94/{tsc.log,mb94-vitest-final.log,mb94-build1.log,mb94-build2.log,mb94-eye-gate.log,mb94-debug-exit.log,longrun-daily.log,mobile-probe-classic.log}`。
+- **assumptions**:
+  - 头牌销量是 `state.days[]` 当日 `menuSold` 最大项（MB93 后每日结算记录真实存在）；旧档不匹配时入口隐藏是安全降级，不是缺陷。
+  - MB93′ 的 `lineForDay` 返回的是本地固定句/公开回退；本批只读其 `text`，远程 AI 成败不影响海报，若当日无句则隐藏入口。
+  - 同一浏览器引擎内 Canvas 字形/像素稳定可复算；跨引擎抗锯齿差异属于 G6 边界。
+  - 无头注入桩覆盖系统分享/取消/异常/长按降级逻辑；真实系统面板与 iOS 长按需真机人工烟测（G5）。
+  - 自动长跑只证脚本路径、帧率、堆与错误边界，不等同真人体验。
+- **open_questions**:
+  - W0 是否安排 sim/`DailyFacts` 正式头牌销量字段（G3）与离线预缓存（G4）由后续批次另行拍板。
+  - 真机分享面板/长按/Android 返回手势由谁在何批次补真人烟测（G5）。
+  - 既有移动探针默认根（daily）与 classic 口径分歧是否另开测试卫生批统一；本批不改旧探针。
+  - 四种子由 W0 基线沿用（本窗未亲跑）；W0 可自行复跑确认逐位一致。
+- **artifacts**:
+  - `game/src/render/posterModel.ts`：`buildPosterModel`、`posterDateLabel`、`supportsPosterCanvas`、`POSTER_THEME="paper"`。
+  - `posterLayout.ts`：1080×1440、56 边距、12 块自适应折行/缩字号。
+  - `posterCanvas.ts`：`drawPoster` 纯 Canvas 像素纸/碗/排版；`posterSeed` 确定性。
+  - `posterExport.ts`：`toPngBlob`、`sharePoster` 三级降级与 URL 待回收表。
+  - `posterView.ts`：懒加载浮层、焦点圈闭、Esc/返回/触控、inert/滚动锁、故障安全提示。
+  - `game/src/flow/shell.ts`/`shell.css`：模型门、次要按钮、`openPoster` token、note；字体子集 68768 B。
+  - `game/tools/mb94.test.ts`（22 例）、`tools/gate/mb94_probe.py`（25 checks + `--mutate placeholder|share-fail|no-revoke`）。
+  - 文档 `docs/批MB94-晚报小报-2026-12-25.md`；`runs/mb94/{01-计划.md,run.json,summary.json,03-验收.md,04-JHC.md,_gen_run.py}`；证据 `game/data/evidence/mb94-2026-12-26/**`。
+- **gate**: G-T0 pass；G-T1 pass（W0 复核 56 条口径）；G-T2 pass（25/25 真界面 + 22 单测 + 三档消融 + 五门/长跑实测）；G-T3 pass（`runs/mb94/run.json` 25/25）。test_gate 实跑 run 级校验 0 错，exit=1 仅因外部聚鲸记忆账本 `jujing-test/data/sessions.jsonl:1..5` 既有 E32 到期未复盘（非本仓、不改外部账本；日志 `runs/mb94/test-gate.log`）。release pass。
+- **next**: W0 复核 `batch/mb94-poster` 的收尾提交并决定合并/部署/落账；缺口 MB94-G1..G6 由 W0 编号入账；玩家侧无需操作，小报是晚报的可选附加，不点不影响原主流程。

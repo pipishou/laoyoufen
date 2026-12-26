@@ -1,0 +1,4 @@
+mutate=placeholder expect P-05 coupling RED (day3 hash == day4 hash) while entry/ready GREEN
+hash_day3=3459873706 hash_day4=3459873706 equal=True
+control: ready3=True ready4=True errors=[]/[]
+RESULT RED(as expected) mutate=placeholder restored=True

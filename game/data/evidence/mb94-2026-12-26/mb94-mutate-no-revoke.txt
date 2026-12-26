@@ -1,0 +1,4 @@
+mutate=no-revoke expect URL revoke RED while download still succeeds GREEN
+createObjectURL=1 revokeObjectURL=0 url_err=None
+control: export=downloaded suggested=老友晚报-第3天.png error=None page_errors=[]
+RESULT RED(as expected) mutate=no-revoke restored=True

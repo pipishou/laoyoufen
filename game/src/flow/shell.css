@@ -1416,3 +1416,186 @@ html[data-daily-view="live"] #game canvas {
   outline: 3px solid var(--ink, #3b2b1d);
   outline-offset: 2px;
 }
+
+/* ── 批 MB94′ · 晚报小报（次要入口 + 全屏浮层 + 纯 Canvas 1080×1440） ───────────── */
+.daily-actions {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.daily-poster-open {
+  font-size: var(--t-0);
+  background: transparent;
+  color: var(--ink2, #4a3324);
+  border-style: dashed;
+  text-decoration: underline;
+}
+.daily-poster-open:focus-visible {
+  outline: 3px solid var(--ink, #3b2b1d);
+  outline-offset: 2px;
+}
+.daily-poster-note {
+  margin: 0;
+  max-width: min(100%, calc(440px * var(--stage-inv, 1)));
+  font-size: 14px;
+  line-height: 1.45;
+  color: #9b2c1f;
+  text-align: center;
+}
+.daily-poster-note[hidden] {
+  display: none;
+}
+
+html.poster-open,
+html.poster-open body {
+  overflow: hidden !important;
+}
+.poster-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: rgba(36, 24, 15, 0.82);
+  color: #3b2b1d;
+  font-family: "Laoyou Pixel", SimSun, serif;
+  pointer-events: auto;
+}
+.poster-dialog {
+  width: min(100%, calc((100vh - 180px) * 0.75));
+  max-width: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fdf6e3;
+  border: 4px solid #3b2b1d;
+  border-radius: 12px;
+  box-shadow: 0 8px 0 rgba(59, 43, 29, 0.55);
+  outline: none;
+}
+.poster-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 3px solid #3b2b1d;
+  background: #fff8e6;
+}
+.poster-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 900;
+  color: #3b2b1d;
+  border-radius: 4px;
+  outline: none;
+}
+.poster-title:focus,
+.poster-title:focus-visible {
+  outline: 3px solid #d05b4f;
+  outline-offset: 3px;
+}
+.poster-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 8px 10px;
+  background: #f4e7c8;
+  box-sizing: border-box;
+}
+.poster-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+.poster-canvas,
+.poster-preview {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  border: 2px solid #3b2b1d;
+  border-radius: 4px;
+  background: #fdf6e3;
+}
+.poster-preview[hidden],
+.poster-longpress[hidden] {
+  display: none;
+}
+.poster-status {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #3b2b1d;
+  text-align: center;
+}
+.poster-status:empty {
+  display: none;
+}
+.poster-longpress {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #9b2c1f;
+  text-align: center;
+}
+.poster-foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+  border-top: 3px solid #3b2b1d;
+  background: #fff8e6;
+}
+.poster-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 18px;
+  box-sizing: border-box;
+  border: 3px solid #3b2b1d;
+  border-radius: 10px;
+  background: #fdf6e3;
+  color: #3b2b1d;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.poster-save {
+  background: #d05b4f;
+  color: #fff8e6;
+}
+.poster-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.poster-btn:focus-visible {
+  outline: 3px solid #3b2b1d;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #fff8e6;
+}
+.poster-close-top {
+  min-height: 44px;
+  min-width: 44px;
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "mb94-poster",
+  "mode": "T2",
+  "build": "e555a397b8",
+  "generated_from": "run.json",
+  "numbers": {
+    "items_total": 25,
+    "pass": 25,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "flaky": 0,
+    "S0": 0,
+    "S1": 0,
+    "S2": 25,
+    "S3": 0
+  },
+  "release": {
+    "verdict": "pass",
+    "reason": "MB94′ T2 交付自证：mb94_probe 25/25 全绿（含真像素/真数据耦合/三级降级/离线/故障隔离/reduced-motion/五视口），三档消融目标红且还原；单测 22 例新增、全量 258 文件 2663 例全过；tsc 0；build×2 同 id e555a397b8，首屏 gzip 287771 vs main 288704；copy/debug/eye/字体门过；daily 长跑 5 分钟到第6天 fps_min59.0 avg60.0 heap0 仅既有 dev /daily 404 红；sim/server 零改、四种子沿用 W0 基线；缺口 MB94-G1..G6 留档，不写账本/不 push，待 W0 复核。"
+  }
+}

@@ -1,0 +1,4 @@
+mutate=share-fail expect fallback-download RED while overlay ready GREEN
+posterExport='error' downloads=[] error=None
+control: overlay_ready=True page_errors=[]
+RESULT RED(as expected) mutate=share-fail restored=True

@@ -1,0 +1,19 @@
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 222 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                   2.44 kB │ gzip:   1.51 kB
+dist/assets/fusion-pixel-12px-proportional-sc-2satFKpi.woff2     68.76 kB
+dist/assets/index-BgLjdjTI.css                                  169.47 kB │ gzip:  28.42 kB
+dist/assets/beat-D2QX7RQE.js                                      3.28 kB │ gzip:   1.63 kB
+dist/assets/setup-BoNyu-Vn.js                                     3.87 kB │ gzip:   1.80 kB
+dist/assets/ledger-ZmuQUu62.js                                    8.66 kB │ gzip:   3.71 kB
+dist/assets/world-B6-c4i4x.js                                    11.80 kB │ gzip:   4.39 kB
+dist/assets/posterView-BYLFWOuy.js                               17.69 kB │ gzip:   7.23 kB
+dist/assets/panels-DLIlkTFP.js                                   99.74 kB │ gzip:  32.24 kB
+dist/assets/index-Cuyt89z5.js                                   710.51 kB │ gzip: 266.06 kB
+dist/assets/phaser-ClNJK9gb.js                                1,194.43 kB │ gzip: 318.49 kB
+
+✓ built in 725ms
+[stamp-sw] build id = e555a397b8 · 10 个 assets · sw.js 3264 → 3262 B
