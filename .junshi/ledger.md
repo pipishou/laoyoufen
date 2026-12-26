@@ -3167,3 +3167,12 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - 文档：`docs/批MB92-锅气声音-2026-12-25.md` 加 §九 W0 收口；`docs/ACCEPTANCE.md` 当期换 MB92、末尾新增 §五·一百一十三。
 - 缺口：MB92-G1 daily 可见独立音频偏好入口未做；G2 真起热温度仍 P1423；G3 无真人听感/分贝/三天试玩；IT-13 not_run；MB89′ IT-15 真人两天记录仍欠。
 - 上线：`deploy-cli.ps1 -SkipBuild` exit 0（262 块；远端静态 16 文件/nginx rc0/API active）；[5/5] 全 ok，线上 `assets/index-DBXIlJJx.js` 与本地 dist 一致。W0 独立验证首页 200（2443 B）、资源 200（714405 B）、health `ok=true ai=true events=93`；`runs/W0-mb92-mb93-closeout/deploy.log`。
+
+### 行 278 · 2026-12-26 · MB94′ 收口：晚报小报（纯 Canvas 真数据 + 三级保存分享；已合 main 并上线）
+
+- 来源与合并：W2/fork52 `batch/mb94-poster` 起点 `4e226935`，WIP `31af0eac`，最终 `5c1158f1`；W0 解 `flow/shell.ts` 两处纯叠加冲突（保留 MB92 的 `stopLiveAudioRun` 与 MB94 的 `closePosterHandle`），focused 3 文件 61 例过，`--no-ff` 入 main `86a2565d`。新增 `render/poster{Model,Layout,Canvas,Export,View}.ts`、`tools/mb94.test.ts`、`tools/gate/mb94_probe.py`、字体子集、runs/证据；`sim/**`、`server/**`、schema、package/lock 零改。
+- 产品薄片：真实晚报次要按钮「把今天印成晚报」；点击后才同源懒加载独立 chunk；纸质单主题 `paper`，1080×1440 Canvas，只用真实店名/营收/头牌及 `menuSold` 碗数/阿莫有出处句/游戏日；缺失或矛盾隐藏入口，不造数不调 AI。focus trap/归还、Esc/关闭/返回/触控可关、五视口与 reduced-motion；分享优先、取消中性、异常回退下载、再不支持显示长按提示；缺数据/无 2D/字体失败/冷离线 chunk 安全降级不挡主流程，URL 关闭/离开回收。
+- W2 门：22 单测；全量 258 文件 2663 例；build×2 `e555a397b8`；mb94_probe 25/25，三消融 placeholder/share-fail/no-revoke 红且源码还原；字体 68,768 B、缺字 0；长跑 5 分钟到第 6 天 fps 59/60；帧差 classic 30/30；移动探针 classic 115/117（余 2 条既有横屏缺口不改绿）；未重跑 ai_gate。
+- W0 合并后亲跑（`runs/W0-mb94-closeout/`）：tsc rc0；全量 **259 文件 / 2682 例全过**（148.04s）；build×2 同 id `c132734bc8`，10 assets（首屏 JS 717,706 B/gzip 269.03 KB、CSS 169,479 B/gzip 28.42 KB、字体 68,768 B、`posterView-DfpkMMsj.js` 17,693 B）；copy_gate rc0、debug_exit rc0；mb94_probe 25/25。`test_gate runs/mb94` 的局域 E32 来自测试技能外部到期账本（5 条，非本批失败），W0 在仓库外合法占位隔离账本复算 main runs PASS；外账未改，两状态均披露。
+- 上线与线上核对：`deploy-cli.ps1 -SkipBuild` exit 0（tar 0.76 MB、md5 `42a1a7ca9f532619ffba33bc8861aca8`、264 块；17 静态文件、service active、nginx reloaded；`index-B4qUuC9Q.js` 同 dist）。W0 `W0_online_check.py` rc0/ok：dist 与线上 17/17 文件 sha256 同；Chromium 390×844 实际点 3 天，day1/2 无入口、day3 入口出现；点击仅新增同源 `posterView-DfpkMMsj.js`；浮层 paper/1080×1440；保存得 `老友晚报-第3天.png` 109,445 B、有效 PNG、与 canvas 同字节、保存请求 0；Esc 焦点归还；页面/非 API 错误 0，API 6 次均无非 2xx。证据 `runs/W0-mb94-closeout/`。
+- 文档与缺口：`docs/批MB94-晚报小报-2026-12-25.md` 更新最终提交/§九 W0 收口；`docs/ACCEPTANCE.md` 头部插入 MB94 当期、MB92 降上一批，文末追加 §五·一百一十四。新缺口 **P1424–P1430**（仅 paper / 计数不做 / 碗数依赖旧档 menuSold / 冷离线无图 / 真机分享未烟测 / 跨引擎确定性 / W2 与 W0 跨进程像素 hash 417603754 vs 690201417 差异，同进程重开稳定）。MB89′ IT-15 三名真人各两天原话仍欠，release 仍 conditional；四种子因零改数值沿用基线，不称本批亲跑。

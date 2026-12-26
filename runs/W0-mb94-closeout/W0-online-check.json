@@ -1,0 +1,258 @@
+{
+  "url": "http://8.134.86.249/laoyoufen/?mode=daily&daily=live&arm=C&seed=164&livepace=fast",
+  "started_at": "2026-12-26T12:54:20",
+  "deployed": {
+    "checked": 17,
+    "same": 17,
+    "rows": [
+      {
+        "path": "assets/beat-BlxvOElN.js",
+        "status": 200,
+        "bytes": 3283,
+        "same": true,
+        "local_sha256": "771194c196d9c7bdbc2b183c353722ef45839eb195f5cd950839966d2a633e5a",
+        "online_sha256": "771194c196d9c7bdbc2b183c353722ef45839eb195f5cd950839966d2a633e5a"
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-2satFKpi.woff2",
+        "status": 200,
+        "bytes": 68768,
+        "same": true,
+        "local_sha256": "86454fc43f8ba6b33e174a56ab18c68e8d7b5edfb310e596440b4adbdb32c409",
+        "online_sha256": "86454fc43f8ba6b33e174a56ab18c68e8d7b5edfb310e596440b4adbdb32c409"
+      },
+      {
+        "path": "assets/index-B4qUuC9Q.js",
+        "status": 200,
+        "bytes": 717706,
+        "same": true,
+        "local_sha256": "fe877f2081a300f07d08f65b2d7137c95a679e632bf120e642c5e8d11e4c8cde",
+        "online_sha256": "fe877f2081a300f07d08f65b2d7137c95a679e632bf120e642c5e8d11e4c8cde"
+      },
+      {
+        "path": "assets/index-BgLjdjTI.css",
+        "status": 200,
+        "bytes": 169479,
+        "same": true,
+        "local_sha256": "aa66202d90b5cdf4a104cfe8c0b7b672cff236fe306446c59a8553294e2554c8",
+        "online_sha256": "aa66202d90b5cdf4a104cfe8c0b7b672cff236fe306446c59a8553294e2554c8"
+      },
+      {
+        "path": "assets/ledger-B-hcJWAB.js",
+        "status": 200,
+        "bytes": 8666,
+        "same": true,
+        "local_sha256": "385625730faef14ddda1b379714563614fa5060957a5af53f60d1a6ea6fe8a82",
+        "online_sha256": "385625730faef14ddda1b379714563614fa5060957a5af53f60d1a6ea6fe8a82"
+      },
+      {
+        "path": "assets/panels-boC-vMAl.js",
+        "status": 200,
+        "bytes": 99747,
+        "same": true,
+        "local_sha256": "ee4a70721d3f8624db37f4835f6b900ea2683a907b2b627db11e4c0968541977",
+        "online_sha256": "ee4a70721d3f8624db37f4835f6b900ea2683a907b2b627db11e4c0968541977"
+      },
+      {
+        "path": "assets/phaser-Duvhg3NB.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true,
+        "local_sha256": "9068e5690ffb75b19ffe7f4985984f1ed98629770707dc752aa8a4beeabb829d",
+        "online_sha256": "9068e5690ffb75b19ffe7f4985984f1ed98629770707dc752aa8a4beeabb829d"
+      },
+      {
+        "path": "assets/posterView-DfpkMMsj.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true,
+        "local_sha256": "e79aafa1650fa1d18ee420ab61007ac3e7460f348bc72d9e98d47ca734a60cab",
+        "online_sha256": "e79aafa1650fa1d18ee420ab61007ac3e7460f348bc72d9e98d47ca734a60cab"
+      },
+      {
+        "path": "assets/setup-BRJYr4mG.js",
+        "status": 200,
+        "bytes": 3874,
+        "same": true,
+        "local_sha256": "2b7f4539333a69df0dc4f95fac606e176338f2040c30ff9b4d61c18fd5c9c47a",
+        "online_sha256": "2b7f4539333a69df0dc4f95fac606e176338f2040c30ff9b4d61c18fd5c9c47a"
+      },
+      {
+        "path": "assets/world-awUP1kD8.js",
+        "status": 200,
+        "bytes": 11802,
+        "same": true,
+        "local_sha256": "b74b67da64f751d8910a37d64613c12e7280c27bbf6c38f9b41c3f107d1d7f40",
+        "online_sha256": "b74b67da64f751d8910a37d64613c12e7280c27bbf6c38f9b41c3f107d1d7f40"
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true,
+        "local_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03",
+        "online_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03"
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true,
+        "local_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104",
+        "online_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104"
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true,
+        "local_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b",
+        "online_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b"
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true,
+        "local_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449",
+        "online_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449"
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 2443,
+        "same": true,
+        "local_sha256": "3499756bdbef67a73cf3ebfa0863812544a501b60752f07ac9990fef0934b118",
+        "online_sha256": "3499756bdbef67a73cf3ebfa0863812544a501b60752f07ac9990fef0934b118"
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true,
+        "local_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5",
+        "online_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5"
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true,
+        "local_sha256": "c8482a717f33f4dfe05b14635d6dbf305ae72673b8708952154a65e841fd29f7",
+        "online_sha256": "c8482a717f33f4dfe05b14635d6dbf305ae72673b8708952154a65e841fd29f7"
+      }
+    ],
+    "index_names_deployed_js": true
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "days": [
+    {
+      "reached_day": 1,
+      "act": "evening",
+      "day": "1",
+      "poster": false,
+      "main": "收下晚报，等明天",
+      "text": "日循环 · 晚报 阿莫 · 晚报 阿莫算完账了：今天卖出三十三碗。 第一天，进账四百六十四元，钱匣比出门时多了二百五十五元，味道分六十八。 进账 464 卖出 33 钱匣 30255 味道 68 今日之最 今天最多人点老友粉，熟客簿添了十四位新面孔。 明日预告 今天有客人嫌价高走了，明天先把这一处补齐。 老友粉卖得最俏 味道分六十八 收下晚报，等明天"
+    },
+    {
+      "reached_day": 2,
+      "act": "evening",
+      "day": "2",
+      "poster": false,
+      "main": "收下晚报，等明天",
+      "text": "日循环 · 晚报 阿莫 · 晚报 阿莫算完账了：今天卖出三十六碗。 第二天，进账五百零七元，钱匣比出门时多了六百零一元，味道分六十八。 进账 507 卖出 36 钱匣 30856 味道 68 今日之最 今天最多人点老友粉，熟客簿添了五位新面孔。 明日预告 今天排队的人多，有几位没等到，明天先把这一处补齐。 老友粉卖得最俏 味道分六十八 收下晚报，等明天"
+    },
+    {
+      "reached_day": 3,
+      "act": "evening",
+      "day": "3",
+      "poster": true,
+      "main": "收下晚报，等明天",
+      "text": "日循环 · 晚报 阿莫 · 晚报 阿莫算完账了：今天卖出三十三碗。 第三天，进账四百六十八元，钱匣比出门时多了一千二百二十元，味道分六十八。 进账 468 卖出 33 钱匣 32076 味道 68 今日之最 今天最多人点老友粉，熟客簿添了三位新面孔。 明日预告 今天排队的人多，有几位没等到，明天先把这一处补齐。 老友粉卖得最俏 味道分六十八 阿莫记得你已经连着 3 天开门营业，阿莫替你记着这份勤快。 收下晚报，等明天 把今天印成晚报"
+    }
+  ],
+  "requests_after_click": [
+    "http://8.134.86.249/laoyoufen/assets/posterView-DfpkMMsj.js"
+  ],
+  "overlay": {
+    "theme": "paper",
+    "canvasState": "ready",
+    "w": 1080,
+    "h": 1440,
+    "save": true,
+    "top": true,
+    "bottom": true,
+    "buttons": [
+      {
+        "cls": "poster-btn poster-close-top",
+        "text": "关闭",
+        "disabled": false,
+        "rect": {
+          "x": 290,
+          "y": 131.671875,
+          "w": 74,
+          "h": 44
+        }
+      },
+      {
+        "cls": "poster-btn poster-save",
+        "text": "存到手机",
+        "disabled": false,
+        "rect": {
+          "x": 101,
+          "y": 668.328125,
+          "w": 106,
+          "h": 44
+        }
+      },
+      {
+        "cls": "poster-btn poster-close-bottom",
+        "text": "关闭",
+        "disabled": false,
+        "rect": {
+          "x": 215,
+          "y": 668.328125,
+          "w": 74,
+          "h": 44
+        }
+      }
+    ],
+    "text": "日循环 · 晚报 阿莫 · 晚报 阿莫算完账了：今天卖出三十三碗。 第三天，进账四百六十八元，钱匣比出门时多了一千二百二十元，味道分六十八。 进账 468 卖出 33 钱匣 32076 味道 68 今日之最 今天最多人点老友粉，熟客簿添了三位新面孔。 明日预告 今天排队的人多，有几位没等到，明天先把这一处补齐。 老友粉卖得最俏 味道分六十八 阿莫记得你已经连着 3 天开门营业，阿莫替你记着这份勤快。 收下晚报，等明天 把今天印成晚报 晚报小报 关闭 存到手机 关闭",
+    "htmlOpen": true,
+    "stageInert": true
+  },
+  "canvas_png": {
+    "bytes": 109445,
+    "signature_ok": true,
+    "width": 1080,
+    "height": 1440,
+    "sha256": "225f363682e7bf4da98f55c312ebbbfee8ba2e9b45fe80e967bb143f8dbbfbb4"
+  },
+  "download": {
+    "suggested": "老友晚报-第3天.png",
+    "bytes": 109445,
+    "signature_ok": true,
+    "width": 1080,
+    "height": 1440,
+    "sha256": "225f363682e7bf4da98f55c312ebbbfee8ba2e9b45fe80e967bb143f8dbbfbb4"
+  },
+  "requests_during_save": [],
+  "canvas_equals_download": true,
+  "after_save": {
+    "export": "downloaded",
+    "share": "downloaded",
+    "status": "已开始下载，去相册或下载里找找。"
+  },
+  "after_esc": {
+    "closed": true,
+    "focusPoster": true,
+    "act": "evening"
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 6,
+  "api_non_2xx": [],
+  "ok": true,
+  "finished_at": "2026-12-26T12:56:01"
+}

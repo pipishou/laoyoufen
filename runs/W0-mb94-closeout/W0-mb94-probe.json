@@ -1,0 +1,3853 @@
+{
+  "url": "http://localhost:4259/",
+  "seed": "164",
+  "slug": "mb94-2026-12-26",
+  "started": "2026-12-26 12:35:10",
+  "primary": {
+    "error": null,
+    "days": {
+      "1": {
+        "elapsed": 25.8,
+        "evening": {
+          "act": "evening",
+          "dayAttr": "1",
+          "posterBtn": null,
+          "mainBtn": {
+            "text": "收下晚报，等明天",
+            "rect": {
+              "x": 33.955989837646484,
+              "y": 635.2335815429688,
+              "w": 322.0880126953125,
+              "h": 55.998291015625
+            },
+            "disabled": false
+          },
+          "stats": {
+            "revenue": "689",
+            "served": "52",
+            "cash": "15634",
+            "score": "68"
+          },
+          "best": "今日之最：老友粉最多人点，熟客簿添了十九位新面孔。",
+          "amo": "",
+          "note": null,
+          "state": {
+            "shopName": "望州老友粉",
+            "day": 2,
+            "month": 0,
+            "lastDays": [
+              {
+                "day": 1,
+                "month": 0,
+                "served": 52,
+                "revenue": 689,
+                "menuSold": {
+                  "1": 52
+                }
+              }
+            ]
+          },
+          "perfPoster": []
+        }
+      },
+      "2": {
+        "elapsed": 31.8,
+        "evening": {
+          "act": "evening",
+          "dayAttr": "2",
+          "posterBtn": null,
+          "mainBtn": {
+            "text": "收下晚报，等明天",
+            "rect": {
+              "x": 33.955989837646484,
+              "y": 635.2335815429688,
+              "w": 322.0880126953125,
+              "h": 55.998291015625
+            },
+            "disabled": false
+          },
+          "stats": {
+            "revenue": "850",
+            "served": "67",
+            "cash": "18275",
+            "score": "68"
+          },
+          "best": "今日之最：老友粉最多人点，熟客簿添了三位新面孔。",
+          "amo": "",
+          "note": null,
+          "state": {
+            "shopName": "望州老友粉",
+            "day": 3,
+            "month": 0,
+            "lastDays": [
+              {
+                "day": 1,
+                "month": 0,
+                "served": 52,
+                "revenue": 689,
+                "menuSold": {
+                  "1": 52
+                }
+              },
+              {
+                "day": 2,
+                "month": 0,
+                "served": 67,
+                "revenue": 850,
+                "menuSold": {
+                  "1": 67
+                }
+              }
+            ]
+          },
+          "perfPoster": []
+        }
+      },
+      "3": {
+        "elapsed": 31.8,
+        "evening": {
+          "act": "evening",
+          "dayAttr": "3",
+          "posterBtn": {
+            "text": "把今天印成晚报",
+            "rect": {
+              "x": 130.65432739257812,
+              "y": 708.984619140625,
+              "w": 128.68075561523438,
+              "h": 48
+            },
+            "size": 48
+          },
+          "mainBtn": {
+            "text": "收下晚报，等明天",
+            "rect": {
+              "x": 33.955989837646484,
+              "y": 647.5695190429688,
+              "w": 322.0880126953125,
+              "h": 55.998291015625
+            },
+            "disabled": false
+          },
+          "stats": {
+            "revenue": "892",
+            "served": "72",
+            "cash": "21289",
+            "score": "69"
+          },
+          "best": "今日之最：老友粉最多人点，熟客簿添了一位新面孔。",
+          "amo": "你已经连着 3 天开门营业，阿莫替你记着这份勤快。",
+          "note": {
+            "hidden": true,
+            "text": ""
+          },
+          "state": {
+            "shopName": "望州老友粉",
+            "day": 4,
+            "month": 0,
+            "lastDays": [
+              {
+                "day": 1,
+                "month": 0,
+                "served": 52,
+                "revenue": 689,
+                "menuSold": {
+                  "1": 52
+                }
+              },
+              {
+                "day": 2,
+                "month": 0,
+                "served": 67,
+                "revenue": 850,
+                "menuSold": {
+                  "1": 67
+                }
+              },
+              {
+                "day": 3,
+                "month": 0,
+                "served": 72,
+                "revenue": 892,
+                "menuSold": {
+                  "1": 72
+                }
+              }
+            ]
+          },
+          "perfPoster": []
+        },
+        "open1": {
+          "present": true,
+          "state": "ready",
+          "posterExport": "",
+          "posterShare": "",
+          "theme": "paper",
+          "role": "dialog",
+          "ariaModal": "true",
+          "labelledby": "poster-dialog-title",
+          "titleText": "晚报小报",
+          "labelText": "晚报小报",
+          "rootRect": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "dialogRect": {
+            "x": 10,
+            "y": 119.671875,
+            "w": 370,
+            "h": 604.65625,
+            "right": 380,
+            "bottom": 724.328125
+          },
+          "canvasRect": {
+            "x": 24,
+            "y": 194.671875,
+            "w": 342,
+            "h": 454.65625,
+            "right": 366,
+            "bottom": 649.328125
+          },
+          "canvasW": 1080,
+          "canvasH": 1440,
+          "canvasState": "ready",
+          "canvasAspect": 0.7522,
+          "canvasInView": true,
+          "controls": [
+            {
+              "name": "top",
+              "rect": {
+                "x": 290,
+                "y": 131.671875,
+                "w": 74,
+                "h": 44,
+                "right": 364,
+                "bottom": 175.671875
+              },
+              "inView": true,
+              "hit": true,
+              "minDim": 44,
+              "disabled": false,
+              "text": "关闭"
+            },
+            {
+              "name": "save",
+              "rect": {
+                "x": 101,
+                "y": 668.328125,
+                "w": 106,
+                "h": 44,
+                "right": 207,
+                "bottom": 712.328125
+              },
+              "inView": true,
+              "hit": true,
+              "minDim": 44,
+              "disabled": false,
+              "text": "存到手机"
+            },
+            {
+              "name": "bottom",
+              "rect": {
+                "x": 215,
+                "y": 668.328125,
+                "w": 74,
+                "h": 44,
+                "right": 289,
+                "bottom": 712.328125
+              },
+              "inView": true,
+              "hit": true,
+              "minDim": 44,
+              "disabled": false,
+              "text": "关闭"
+            }
+          ],
+          "footRect": {
+            "x": 14,
+            "y": 657.328125,
+            "w": 362,
+            "h": 63,
+            "right": 376,
+            "bottom": 720.328125
+          },
+          "statusText": "",
+          "longTipHidden": true,
+          "longTipText": "",
+          "previewHidden": true,
+          "previewSrc": "",
+          "viewport": [
+            390,
+            844
+          ],
+          "docScroll": [
+            390,
+            844
+          ],
+          "bodyScrollW": 483,
+          "overflowX": false,
+          "stageInert": true,
+          "stageAriaHidden": "true",
+          "htmlPosterOpen": true,
+          "bodyPosterOpen": true,
+          "htmlOverflow": "hidden",
+          "focus": {
+            "tag": "H2",
+            "text": "晚报小报",
+            "inside": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none"
+          },
+          "dialogs": 1
+        },
+        "stats1": {
+          "missing": false,
+          "w": 1080,
+          "h": 1440,
+          "total": 1555200,
+          "alpha": 1555200,
+          "nonBgRatio": 0.2591,
+          "distinctQuants": 110,
+          "darkRatio": 0.0559,
+          "hash": 690201417,
+          "topColors": [
+            {
+              "q": 4094,
+              "ratio": 0.7409
+            },
+            {
+              "q": 4076,
+              "ratio": 0.0905
+            },
+            {
+              "q": 3412,
+              "ratio": 0.0481
+            },
+            {
+              "q": 801,
+              "ratio": 0.0463
+            },
+            {
+              "q": 3240,
+              "ratio": 0.0197
+            },
+            {
+              "q": 2131,
+              "ratio": 0.0097
+            },
+            {
+              "q": 4036,
+              "ratio": 0.0068
+            },
+            {
+              "q": 1074,
+              "ratio": 0.0063
+            }
+          ],
+          "canvasAttr": "ready",
+          "state": "ready",
+          "ctxOk": true
+        },
+        "canvas_png": {
+          "ok": true,
+          "path": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb94-2026-12-26\\mb94-poster-day3.png",
+          "bytes": 111121
+        },
+        "req_after_open": [
+          "http://localhost:4259/src/render/posterView.ts",
+          "http://localhost:4259/src/render/posterCanvas.ts",
+          "http://localhost:4259/src/render/posterExport.ts",
+          "http://localhost:4259/src/render/posterLayout.ts"
+        ],
+        "tab_cycle": [
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-close-top",
+            "text": "关闭",
+            "inside": true,
+            "outline": "solid 3px",
+            "shadow": "rgb(255, 248, 230) 0px 0px 0px 5px",
+            "isSave": false,
+            "isClose": true
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-save",
+            "text": "存到手机",
+            "inside": true,
+            "outline": "solid 3px",
+            "shadow": "rgb(255, 248, 230) 0px 0px 0px 5px",
+            "isSave": true,
+            "isClose": false
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-close-bottom",
+            "text": "关闭",
+            "inside": true,
+            "outline": "solid 3px",
+            "shadow": "rgb(255, 248, 230) 0px 0px 0px 5px",
+            "isSave": false,
+            "isClose": true
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-close-top",
+            "text": "关闭",
+            "inside": true,
+            "outline": "solid 3px",
+            "shadow": "rgb(255, 248, 230) 0px 0px 0px 5px",
+            "isSave": false,
+            "isClose": true
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-save",
+            "text": "存到手机",
+            "inside": true,
+            "outline": "solid 3px",
+            "shadow": "rgb(255, 248, 230) 0px 0px 0px 5px",
+            "isSave": true,
+            "isClose": false
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-close-bottom",
+            "text": "关闭",
+            "inside": true,
+            "outline": "solid 3px",
+            "shadow": "rgb(255, 248, 230) 0px 0px 0px 5px",
+            "isSave": false,
+            "isClose": true
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-close-top",
+            "text": "关闭",
+            "inside": true,
+            "outline": "solid 3px",
+            "shadow": "rgb(255, 248, 230) 0px 0px 0px 5px",
+            "isSave": false,
+            "isClose": true
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-save",
+            "text": "存到手机",
+            "inside": true,
+            "outline": "solid 3px",
+            "shadow": "rgb(255, 248, 230) 0px 0px 0px 5px",
+            "isSave": true,
+            "isClose": false
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-close-bottom",
+            "text": "关闭",
+            "inside": true,
+            "outline": "solid 3px",
+            "shadow": "rgb(255, 248, 230) 0px 0px 0px 5px",
+            "isSave": false,
+            "isClose": true
+          }
+        ],
+        "shift_tab": [
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-save",
+            "inside": true
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-close-top",
+            "inside": true
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "poster-btn poster-close-bottom",
+            "inside": true
+          }
+        ],
+        "after_esc": {
+          "root": false,
+          "activeCls": "daily-link daily-poster-open",
+          "activeIsPoster": true,
+          "stageInert": false,
+          "htmlOpen": false,
+          "bodyOpen": false
+        },
+        "after_back": {
+          "root": false,
+          "activeCls": "daily-link daily-poster-open",
+          "activeIsPoster": true,
+          "act": "evening"
+        },
+        "stats_reopen": {
+          "missing": false,
+          "w": 1080,
+          "h": 1440,
+          "total": 1555200,
+          "alpha": 1555200,
+          "nonBgRatio": 0.2591,
+          "distinctQuants": 110,
+          "darkRatio": 0.0559,
+          "hash": 690201417,
+          "topColors": [
+            {
+              "q": 4094,
+              "ratio": 0.7409
+            },
+            {
+              "q": 4076,
+              "ratio": 0.0905
+            },
+            {
+              "q": 3412,
+              "ratio": 0.0481
+            },
+            {
+              "q": 801,
+              "ratio": 0.0463
+            },
+            {
+              "q": 3240,
+              "ratio": 0.0197
+            },
+            {
+              "q": 2131,
+              "ratio": 0.0097
+            },
+            {
+              "q": 4036,
+              "ratio": 0.0068
+            },
+            {
+              "q": 1074,
+              "ratio": 0.0063
+            }
+          ],
+          "canvasAttr": "ready",
+          "state": "ready",
+          "ctxOk": true
+        },
+        "req_reopen": [],
+        "after_bottom_close": {
+          "root": false,
+          "activeCls": "daily-link daily-poster-open"
+        },
+        "stats_offline_cached": {
+          "missing": false,
+          "w": 1080,
+          "h": 1440,
+          "total": 1555200,
+          "alpha": 1555200,
+          "nonBgRatio": 0.2591,
+          "distinctQuants": 110,
+          "darkRatio": 0.0559,
+          "hash": 690201417,
+          "topColors": [
+            {
+              "q": 4094,
+              "ratio": 0.7409
+            },
+            {
+              "q": 4076,
+              "ratio": 0.0905
+            },
+            {
+              "q": 3412,
+              "ratio": 0.0481
+            },
+            {
+              "q": 801,
+              "ratio": 0.0463
+            },
+            {
+              "q": 3240,
+              "ratio": 0.0197
+            },
+            {
+              "q": 2131,
+              "ratio": 0.0097
+            },
+            {
+              "q": 4036,
+              "ratio": 0.0068
+            },
+            {
+              "q": 1074,
+              "ratio": 0.0063
+            }
+          ],
+          "canvasAttr": "ready",
+          "state": "ready",
+          "ctxOk": true
+        },
+        "req_offline_cached": []
+      },
+      "4": {
+        "elapsed": 25.7,
+        "evening": {
+          "act": "evening",
+          "dayAttr": "4",
+          "posterBtn": {
+            "text": "把今天印成晚报",
+            "rect": {
+              "x": 130.65432739257812,
+              "y": 507.984619140625,
+              "w": 128.68075561523438,
+              "h": 48
+            },
+            "size": 48
+          },
+          "mainBtn": {
+            "text": "收下晚报，等明天",
+            "rect": {
+              "x": 33.955989837646484,
+              "y": 446.56951904296875,
+              "w": 322.0880126953125,
+              "h": 55.998291015625
+            },
+            "disabled": false
+          },
+          "stats": {
+            "revenue": "858",
+            "served": "71",
+            "cash": "22822",
+            "score": "69"
+          },
+          "best": "今日之最：老友粉最多人点，熟客簿添了一位新面孔。",
+          "amo": "「老友粉」连着 4 天都是卖得最好的那碗，阿莫记着呢。",
+          "note": {
+            "hidden": true,
+            "text": ""
+          },
+          "state": {
+            "shopName": "望州老友粉",
+            "day": 5,
+            "month": 0,
+            "lastDays": [
+              {
+                "day": 2,
+                "month": 0,
+                "served": 67,
+                "revenue": 850,
+                "menuSold": {
+                  "1": 67
+                }
+              },
+              {
+                "day": 3,
+                "month": 0,
+                "served": 72,
+                "revenue": 892,
+                "menuSold": {
+                  "1": 72
+                }
+              },
+              {
+                "day": 4,
+                "month": 0,
+                "served": 71,
+                "revenue": 858,
+                "menuSold": {
+                  "1": 71
+                }
+              }
+            ]
+          },
+          "perfPoster": [
+            "http://localhost:4259/src/render/posterView.ts",
+            "http://localhost:4259/src/render/posterCanvas.ts",
+            "http://localhost:4259/src/render/posterExport.ts",
+            "http://localhost:4259/src/render/posterLayout.ts"
+          ]
+        },
+        "open4": {
+          "present": true,
+          "state": "ready",
+          "posterExport": "",
+          "posterShare": "",
+          "theme": "paper",
+          "role": "dialog",
+          "ariaModal": "true",
+          "labelledby": "poster-dialog-title",
+          "titleText": "晚报小报",
+          "labelText": "晚报小报",
+          "rootRect": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "dialogRect": {
+            "x": 10,
+            "y": 119.671875,
+            "w": 370,
+            "h": 604.65625,
+            "right": 380,
+            "bottom": 724.328125
+          },
+          "canvasRect": {
+            "x": 24,
+            "y": 194.671875,
+            "w": 342,
+            "h": 454.65625,
+            "right": 366,
+            "bottom": 649.328125
+          },
+          "canvasW": 1080,
+          "canvasH": 1440,
+          "canvasState": "ready",
+          "canvasAspect": 0.7522,
+          "canvasInView": true,
+          "controls": [
+            {
+              "name": "top",
+              "rect": {
+                "x": 290,
+                "y": 131.671875,
+                "w": 74,
+                "h": 44,
+                "right": 364,
+                "bottom": 175.671875
+              },
+              "inView": true,
+              "hit": true,
+              "minDim": 44,
+              "disabled": false,
+              "text": "关闭"
+            },
+            {
+              "name": "save",
+              "rect": {
+                "x": 101,
+                "y": 668.328125,
+                "w": 106,
+                "h": 44,
+                "right": 207,
+                "bottom": 712.328125
+              },
+              "inView": true,
+              "hit": true,
+              "minDim": 44,
+              "disabled": false,
+              "text": "存到手机"
+            },
+            {
+              "name": "bottom",
+              "rect": {
+                "x": 215,
+                "y": 668.328125,
+                "w": 74,
+                "h": 44,
+                "right": 289,
+                "bottom": 712.328125
+              },
+              "inView": true,
+              "hit": true,
+              "minDim": 44,
+              "disabled": false,
+              "text": "关闭"
+            }
+          ],
+          "footRect": {
+            "x": 14,
+            "y": 657.328125,
+            "w": 362,
+            "h": 63,
+            "right": 376,
+            "bottom": 720.328125
+          },
+          "statusText": "",
+          "longTipHidden": true,
+          "longTipText": "",
+          "previewHidden": true,
+          "previewSrc": "",
+          "viewport": [
+            390,
+            844
+          ],
+          "docScroll": [
+            390,
+            844
+          ],
+          "bodyScrollW": 483,
+          "overflowX": false,
+          "stageInert": true,
+          "stageAriaHidden": "true",
+          "htmlPosterOpen": true,
+          "bodyPosterOpen": true,
+          "htmlOverflow": "hidden",
+          "focus": {
+            "tag": "H2",
+            "text": "晚报小报",
+            "inside": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none"
+          },
+          "dialogs": 1
+        },
+        "stats4": {
+          "missing": false,
+          "w": 1080,
+          "h": 1440,
+          "total": 1555200,
+          "alpha": 1555200,
+          "nonBgRatio": 0.261,
+          "distinctQuants": 111,
+          "darkRatio": 0.0571,
+          "hash": 578268267,
+          "topColors": [
+            {
+              "q": 4094,
+              "ratio": 0.739
+            },
+            {
+              "q": 4076,
+              "ratio": 0.0905
+            },
+            {
+              "q": 3412,
+              "ratio": 0.0481
+            },
+            {
+              "q": 801,
+              "ratio": 0.0474
+            },
+            {
+              "q": 3240,
+              "ratio": 0.0197
+            },
+            {
+              "q": 2131,
+              "ratio": 0.0097
+            },
+            {
+              "q": 4036,
+              "ratio": 0.007
+            },
+            {
+              "q": 1074,
+              "ratio": 0.0063
+            }
+          ],
+          "canvasAttr": "ready",
+          "state": "ready",
+          "ctxOk": true
+        },
+        "canvas_png": {
+          "ok": true,
+          "path": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb94-2026-12-26\\mb94-poster-day4.png",
+          "bytes": 109740
+        }
+      }
+    },
+    "snapshots": {
+      "day3": {
+        "laoyou.daily.v1": "{\"v\":1,\"day\":3,\"act\":\"evening\",\"planId\":\"open_regular\",\"startedAt\":null,\"report\":{\"day\":3,\"weather\":\"平常天\",\"phase\":\"prep\",\"served\":72,\"revenue\":892,\"cost\":0,\"cash\":21289.339999999986,\"cashDelta\":3014,\"score\":69,\"topDish\":\"老友粉\",\"newRegulars\":1,\"lostMain\":\"今天排队的人多，有几位没等到\",\"events\":[],\"memory\":[\"第一天卖出五十二碗，进账六百八十九元\",\"第二天卖出六十七碗，进账八百五十元\",\"第三天卖出七十二碗，进账八百九十二元\"],\"settledMonth\":false,\"notices\":[]},\"fireUsed\":0}",
+        "laoyou.amo.memory.v1": "{\"v\":1,\"schema\":\"amo-memory-v1\",\"history\":[{\"day\":1,\"cardKind\":\"steady\",\"topDish\":\"老友粉\",\"operated\":true},{\"day\":2,\"cardKind\":\"steady\",\"topDish\":\"老友粉\",\"operated\":true},{\"day\":3,\"cardKind\":\"steady\",\"topDish\":\"老友粉\",\"operated\":true}],\"facts\":[{\"id\":\"open-streak\",\"kind\":\"open-streak\",\"params\":{\"streak\":3},\"evidenceCount\":3,\"firstDay\":1,\"lastDay\":3,\"lastMentionedDay\":3},{\"id\":\"play-habit:steady\",\"kind\":\"play-habit\",\"params\":{\"kind\":\"steady\",\"label\":\"稳牌\",\"count\":3},\"evidenceCount\":3,\"firstDay\":1,\"lastDay\":3,\"lastMentionedDay\":0},{\"id\":\"signature-dish:老友粉\",\"kind\":\"signature-dish\",\"params\":{\"dish\":\"老友粉\",\"streak\":3},\"evidenceCount\":3,\"firstDay\":1,\"lastDay\":3,\"lastMentionedDay\":0}],\"lastShownDay\":3,\"lastShownFactId\":\"open-streak\",\"lastShownTemplateId\":\"open-streak-a\",\"forgotten\":[]}",
+        "laoyou.save.v4": "{\"saveVersion\":38,\"playerId\":\"mb87-seed-164\",\"connectCode\":\"9XGJ87\",\"rng\":{\"s\":957288707},\"month\":0,\"day\":4,\"cash\":21289.339999999986,\"reputation\":3.961339062500006,\"capacity\":200,\"todayCustomers\":0,\"totalCustomers\":191,\"monthRevenue\":2071,\"monthServed\":191,\"monthLost\":181,\"monthWages\":0,\"monthSatSum\":11283.654166666665,\"monthSatCount\":191,\"monthTarget\":21000,\"tally\":{\"bowls\":191,\"bestDayRevenue\":772,\"packSold\":0,\"retailSold\":54,\"maxQueue\":12,\"districts\":[\"xingning\"],\"sideRevenue\":161,\"comboHits\":33,\"branchBowls\":0,\"arenaRuns\":0,\"arenaWins\":0,\"recipesSold\":0},\"sides\":{\"active\":[\"suansun\",\"douchi\",\"lazhi\"],\"sold\":{\"lazhi\":59,\"suansun\":33,\"douchi\":18},\"mealDeal\":false,\"drinkTemp\":\"ice\"},\"gradeLevel\":0,\"price\":10,\"recipe\":{\"soup\":[40,45,55,50,50,45,40,55],\"noodle\":[50,40,55,50,35,1,0],\"toppings\":[\"top.sourbamboo\",\"top.douchi\"]},\"menu\":[{\"id\":1,\"recipe\":{\"soup\":[40,45,55,50,50,45,40,55],\"noodle\":[50,40,55,50,35,1,0],\"toppings\":[\"top.sourbamboo\",\"top.douchi\"]},\"noodle\":\"flat\",\"main\":\"pork\",\"portion\":2,\"price\":10,\"on\":true,\"sold\":191}],\"editing\":0,\"trend\":{\"sourBamboo\":43,\"douchi\":70,\"porkOffal\":32,\"broth\":44},\"flow\":{\"nextId\":225,\"minuteOfDay\":0,\"customers\":[],\"serveCooldown\":0,\"servedToday\":0,\"takeawayToday\":0,\"thickToday\":0,\"lostToday\":0,\"revenueToday\":0,\"lastSatisfaction\":56,\"lastLikeFound\":\"老友常客好这口粉型：切粉\",\"lastGift\":\"大学生回礼：+240 元；的士司机回礼：+240 元；老友常客回礼：+160 元；情侣回礼：+160 元\",\"lastLostReason\":\"避雨路人看价牌走了（最便宜 ¥10 超预算 ¥8）\",\"lostQueue\":0,\"lostPrice\":0,\"lostWait\":0,\"lastFrenzy\":null,\"lastStreet\":null,\"lastSides\":\"酸辣开胃！加辣椒 + 加酸笋（+¥3）\",\"lastFlavor\":null,\"lastTier\":null,\"sideToastAt\":313,\"satSumToday\":0,\"satCountToday\":0,\"goodBowls\":0,\"lastFavor\":\"情侣把碗吃干净了（+1 点人情）\",\"favorToday\":0,\"actToday\":\"a_suan\",\"serveBank\":202.86000000000018,\"serveInterval\":0.97,\"noodleTried\":[\"flat\"],\"notes\":[\"n_thick\",\"n_soak\",\"s_sour\",\"s_douchi\",\"p_seat\"],\"lastNote\":\"p_seat\",\"giftTodayYuan\":0,\"menuSoldSeen\":{\"1\":191}},\"staff\":{\"roster\":[],\"candidates\":[{\"uid\":\"st.huang-3-0\",\"templateId\":\"st.huang\",\"name\":\"黄师傅\",\"role\":\"cook\",\"skill\":5,\"wage\":220,\"fatigue\":0,\"resting\":false},{\"uid\":\"st.afen-3-1\",\"templateId\":\"st.afen\",\"name\":\"阿芬\",\"role\":\"server\",\"skill\":5,\"wage\":220,\"fatigue\":0,\"resting\":false},{\"uid\":\"st.azhen-3-2\",\"templateId\":\"st.azhen\",\"name\":\"阿珍\",\"role\":\"prep\",\"skill\":2,\"wage\":130,\"fatigue\":0,\"resting\":false}],\"candidateDay\":3,\"lastEvent\":\"\"},\"venue\":{\"seats\":4,\"stoves\":1,\"upgrades\":{},\"expansion\":0,\"fixtures\":{}},\"regulars\":{\"college\":{\"visits\":11,\"satSum\":542.5,\"likeHits\":11,\"giftCount\":4,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"neighbor\":{\"visits\":18,\"satSum\":1162.15,\"likeHits\":18,\"giftCount\":4,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"couple\":{\"visits\":9,\"satSum\":699.3,\"likeHits\":9,\"giftCount\":3,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"nightowl\":{\"visits\":11,\"satSum\":592.9499999999999,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"office\":{\"visits\":19,\"satSum\":1060.2,\"likeHits\":19,\"giftCount\":4,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"taxi\":{\"visits\":11,\"satSum\":600.5,\"likeHits\":11,\"giftCount\":4,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"vendor\":{\"visits\":6,\"satSum\":335.6,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"ktv\":{\"visits\":9,\"satSum\":525.3000000000001,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"tripper\":{\"visits\":10,\"satSum\":778.0000000000001,\"likeHits\":10,\"giftCount\":3,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"regular\":{\"visits\":9,\"satSum\":596.85,\"likeHits\":9,\"giftCount\":3,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"tourist\":{\"visits\":19,\"satSum\":1337.75,\"likeHits\":19,\"giftCount\":4,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"fitness\":{\"visits\":3,\"satSum\":147.25,\"likeHits\":3,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"student\":{\"visits\":5,\"satSum\":219.55555555555554,\"likeHits\":5,\"giftCount\":1,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"boss\":{\"visits\":5,\"satSum\":388,\"likeHits\":5,\"giftCount\":1,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"parent\":{\"visits\":9,\"satSum\":364.20000000000005,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"teacher\":{\"visits\":3,\"satSum\":189.25,\"likeHits\":3,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"auntie\":{\"visits\":9,\"satSum\":491.30000000000007,\"likeHits\":9,\"giftCount\":3,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"blogger\":{\"visits\":5,\"satSum\":318.45,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"sanitation\":{\"visits\":3,\"satSum\":170.13333333333333,\"likeHits\":3,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"worker\":{\"visits\":8,\"satSum\":300.6,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"streamer\":{\"visits\":5,\"satSum\":289.35,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"grandma\":{\"visits\":2,\"satSum\":59.587500000000006,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"shelter\":{\"visits\":2,\"satSum\":114.87777777777777,\"likeHits\":2,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"}},\"collection\":{\"toppings\":[\"top.sourbamboo\",\"top.douchi\"],\"customers\":[\"college\",\"neighbor\",\"couple\",\"nightowl\",\"office\",\"taxi\",\"vendor\",\"ktv\",\"tripper\",\"regular\",\"tourist\",\"fitness\",\"student\",\"boss\",\"parent\",\"teacher\",\"auntie\",\"blogger\",\"sanitation\",\"worker\",\"streamer\",\"grandma\",\"shelter\"],\"grades\":[\"B\"],\"provinces\":[],\"likes\":[\"teacher:thick\",\"tourist:thick\",\"auntie:thick\",\"regular:thick\",\"neighbor:thick\",\"college:thick\",\"taxi:thick\",\"neighbor:shape\",\"student:thick\",\"blogger:thick\",\"auntie:shape\",\"worker:thick\",\"auntie:soup\",\"worker:shape\",\"tourist:shape\",\"college:shape\",\"office:thick\",\"office:shape\",\"neighbor:soup\",\"tripper:thick\",\"parent:thick\",\"grandma:thick\",\"tourist:soup\",\"shelter:thick\",\"nightowl:thick\",\"parent:shape\",\"college:soup\",\"taxi:shape\",\"teacher:shape\",\"grandma:shape\",\"office:soup\",\"nightowl:shape\",\"parent:soup\",\"fitness:thick\",\"couple:thick\",\"worker:soup\",\"streamer:thick\",\"shelter:shape\",\"taxi:soup\",\"couple:shape\",\"streamer:shape\",\"couple:soup\",\"regular:shape\"],\"flavors\":[]},\"months\":[],\"years\":[],\"contest\":{\"results\":[],\"lastMonth\":-1,\"lastRound\":-1,\"wins\":0},\"frenzy\":{\"gauge\":4,\"until\":-1,\"restUntil\":-1,\"count\":0,\"manualDay\":-1},\"events\":{\"pending\":null,\"lastFired\":{\"regular_gift\":1,\"bamboo_press\":2},\"seen\":[\"regular_gift\",\"bamboo_press\"],\"log\":[{\"day\":2,\"title\":\"酸笋坊阿婆\",\"result\":\"整坛酸笋倒进缸里，明天整条巷都知道你家酸得正。\"},{\"day\":1,\"title\":\"老客送豆豉\",\"result\":\"豆豉下锅，整间店都是那股发酵的香。\"}],\"rolledDay\":2,\"queue\":[{\"day\":5,\"id\":\"fu_bamboo_visit\",\"note\":\"三天后\"}],\"count\":2,\"lastKind\":\"plain\",\"lastKindDay\":2},\"pendingReport\":null,\"finished\":false,\"phase\":\"prep\",\"site\":\"alley\",\"shopName\":\"望州老友粉\",\"noodle\":\"flat\",\"main\":\"pork\",\"portion\":2,\"district\":\"xingning\",\"districtSince\":0,\"branches\":[],\"rivals\":[{\"id\":\"laogan\",\"district\":\"xingning\",\"fame\":12,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"老甘家还是那口老汤，六点就有人蹲门口。\"},{\"id\":\"sanjie\",\"district\":\"xingning\",\"fame\":10,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"三姐的摊子只摆到九点，卖完就收。\"},{\"id\":\"nanhu\",\"district\":\"qingxiu\",\"fame\":30,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"南湖粉城上了二楼，包厢都坐满了。\"},{\"id\":\"fengling\",\"district\":\"qingxiu\",\"fame\":20,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"凤岭那家夜宵档，两点还有人在排队。\"},{\"id\":\"tinghong\",\"district\":\"jiangnan\",\"fame\":20,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"亭洪那家开了二十几年，墙上全是老照片。\"},{\"id\":\"mindahoumen\",\"district\":\"xixiangtang\",\"fame\":12,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"民大后门那家，学生一放假就冷清。\"},{\"id\":\"xiangsi\",\"district\":\"xixiangtang\",\"fame\":18,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"相思湖食堂冬天上砂锅，队伍排到路口。\"},{\"id\":\"wuxiang\",\"district\":\"liangqing\",\"fame\":16,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"五象路口那家中午全是写字楼的。\"},{\"id\":\"shishan\",\"district\":\"xixiangtang\",\"fame\":11,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"石埠路口那家六点开锅，学生赶早自习顺路。\"},{\"id\":\"anji\",\"district\":\"xixiangtang\",\"fame\":9,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"安吉客运站那家，赶车的人端着碗站着吃。\"},{\"id\":\"pumiao\",\"district\":\"yongning\",\"fame\":8,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"蒲庙老街那家还自己榨粉，酸味冲。\"},{\"id\":\"wuming_city\",\"district\":\"wuming\",\"fame\":15,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"武鸣城厢那家把柠檬鸭剁进粉里，外地人吃不惯。\"},{\"id\":\"longan_town\",\"district\":\"longan\",\"fame\":9,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"隆安县城那家中午过后就没什么人。\"},{\"id\":\"henglou\",\"district\":\"hengzhou\",\"fame\":14,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"横州那家拿茉莉花窨的茶配粉，闻着倒怪好。\"},{\"id\":\"mashan_street\",\"district\":\"mashan\",\"fame\":7,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"马山巷口那家卤水下了八角，香得远。\"},{\"id\":\"binyang_market\",\"district\":\"binyang\",\"fame\":13,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"宾阳市场那家酸粉是祖上传的坛子。\"}],\"takenOver\":[],\"streets\":[],\"streetSeen\":[],\"gear\":[],\"pack\":false,\"custom\":{},\"signature\":[],\"quality\":\"plain\",\"ingredientXp\":{\"top.sourbamboo\":191,\"top.douchi\":191},\"script\":{\"seen\":[\"a_open\",\"a_wait\",\"a_suan\"]},\"manual\":{\"read\":[]},\"investments\":{},\"goods\":{},\"skills\":{},\"perks\":{},\"menuAlias\":{},\"retail\":{\"channel\":\"door\",\"prices\":{\"dry_noodle\":9,\"dry_round\":10,\"sour_pack\":4,\"douchi_jar\":12,\"soup_base\":10,\"ready_bowl\":18,\"gift_box\":45,\"shop_batch\":168},\"sold\":{\"dry_noodle\":9,\"dry_round\":9,\"sour_pack\":15,\"douchi_jar\":6,\"soup_base\":6,\"ready_bowl\":3,\"gift_box\":3,\"shop_batch\":3}},\"news\":[{\"id\":\"n_plain1\",\"month\":0,\"day\":1,\"text\":\"天要转凉了，街上喝汤的人多起来。\",\"kind\":\"plain\",\"kairo\":\"news：日常\",\"effect\":{\"topic\":\"天转凉\",\"tag\":\"行情\",\"line\":\"demand\",\"pct\":0.08}},{\"id\":\"n_plain1\",\"month\":0,\"day\":2,\"text\":\"天要转凉了，街上喝汤的人多起来。\",\"kind\":\"plain\",\"kairo\":\"news：日常\",\"effect\":{\"topic\":\"天转凉\",\"tag\":\"行情\",\"line\":\"demand\",\"pct\":0.08}},{\"id\":\"n_plain3\",\"month\":0,\"day\":3,\"text\":\"修车摊的老陈说，这条街今年比去年热闹。\",\"kind\":\"plain\",\"kairo\":\"news：日常\",\"effect\":{\"topic\":\"街上热闹\",\"tag\":\"行情\",\"line\":\"demand\",\"pct\":0.06,\"attract\":0.03}}],\"newsEffect\":{\"day\":3,\"newsId\":\"n_plain3\",\"topic\":\"街上热闹\",\"tag\":\"行情\",\"line\":\"demand\",\"pct\":0.06,\"attract\":0.03},\"styles\":[],\"style\":null,\"bowls\":[],\"bowl\":\"steel\",\"rice\":\"late\",\"bone\":\"spine\",\"favor\":107,\"favorTotal\":107,\"treatDay\":-1,\"arena\":null,\"arenaDay\":-1,\"arenaRuns\":0,\"trophies\":[\"first_bowl\",\"laoyou_combo\",\"hundred_guests\",\"queue_ten\",\"rep_four\",\"favor_hundred\"],\"pendingTrophies\":[\"first_bowl\",\"laoyou_combo\",\"hundred_guests\",\"queue_ten\",\"rep_four\",\"favor_hundred\"],\"tourneys\":{},\"tourneyDay\":-1,\"tourneyRound\":-1,\"equipment\":{},\"dayReport\":null,\"days\":[{\"month\":0,\"day\":1,\"revenue\":689,\"served\":52,\"lost\":19,\"lostQueue\":0,\"lostPrice\":19,\"lostWait\":0,\"takeaway\":0,\"giftYuan\":280,\"giftWho\":\"office\",\"giftLine\":\"同事话你碗粉好食，我拎咗啲公司发嘅茶叶过嚟，你试下。\",\"avgSat\":67,\"price\":10,\"taste\":68,\"cash\":15634,\"retailSold\":18,\"retailNet\":119.5,\"menuSold\":{\"1\":52},\"act\":\"a_open\"},{\"month\":0,\"day\":2,\"revenue\":850,\"served\":67,\"lost\":72,\"lostQueue\":39,\"lostPrice\":33,\"lostWait\":0,\"takeaway\":0,\"giftYuan\":2220,\"giftWho\":\"taxi\",\"giftLine\":\"唔使多谢，你碗粉我食咗三年，呢啲系应该嘅。\",\"avgSat\":59,\"price\":10,\"taste\":68,\"cash\":18275,\"retailSold\":18,\"retailNet\":119.5,\"menuSold\":{\"1\":67},\"act\":\"a_wait\"},{\"month\":0,\"day\":3,\"revenue\":892,\"served\":72,\"lost\":90,\"lostQueue\":68,\"lostPrice\":22,\"lostWait\":0,\"takeaway\":0,\"giftYuan\":1700,\"giftWho\":\"couple\",\"giftLine\":\"我哋下个礼拜结婚，呢盒喜糖你收住，以后我哋两个都嚟帮衬。\",\"avgSat\":54,\"price\":10,\"taste\":69,\"cash\":21289,\"retailSold\":18,\"retailNet\":119.5,\"menuSold\":{\"1\":72},\"act\":\"a_suan\"}],\"settledThroughDay\":0,\"settleNotice\":null}",
+        "laoyou.ai.calls": "{\"day\":3,\"morning\":1,\"evening\":1}",
+        "laoyou.telemetry.v2": "{\"version\":2,\"days\":[],\"today\":{\"month\":0,\"day\":1,\"minutes\":1,\"bowls\":0,\"lost\":0,\"revenue\":0,\"priceSum\":9,\"priceCount\":1,\"tasteSum\":68,\"tasteCount\":1,\"seats\":4,\"peakWaiting\":0,\"lostQueue\":0,\"lostPrice\":0,\"lostWait\":0},\"samples\":[{\"t\":-3600,\"month\":0,\"day\":1,\"minute\":0,\"bowls\":0,\"lost\":0,\"revenue\":0,\"price\":9,\"taste\":68,\"cash\":30000,\"waiting\":0,\"seats\":4,\"lostQueue\":0,\"lostPrice\":0,\"lostWait\":0,\"lostReason\":null}]}",
+        "laoyou.audio.v1": "{\"muted\":false,\"volume\":0.55}",
+        "laoyou.ai.arm": "C",
+        "laoyou.ai.experiment": "[{\"t\":1798259713045,\"arm\":\"C\",\"event\":\"pick\",\"day\":1,\"cardId\":\"open_regular\"},{\"t\":1798259739344,\"arm\":\"C\",\"event\":\"pick\",\"day\":2,\"cardId\":\"open_regular\"},{\"t\":1798259771493,\"arm\":\"C\",\"event\":\"pick\",\"day\":3,\"cardId\":\"open_regular\"}]"
+      },
+      "day4": {
+        "laoyou.daily.v1": "{\"v\":1,\"day\":4,\"act\":\"evening\",\"planId\":\"open_regular\",\"startedAt\":null,\"report\":{\"day\":4,\"weather\":\"平常天\",\"phase\":\"prep\",\"served\":71,\"revenue\":858,\"cost\":0,\"cash\":22822.280000000006,\"cashDelta\":1533,\"score\":69,\"topDish\":\"老友粉\",\"newRegulars\":1,\"lostMain\":\"今天排队的人多，有几位没等到\",\"events\":[],\"memory\":[\"第一天卖出五十二碗，进账六百八十九元\",\"第二天卖出六十七碗，进账八百五十元\",\"第三天卖出七十二碗，进账八百九十二元\",\"第四天卖出七十一碗，进账八百五十八元\"],\"settledMonth\":false,\"notices\":[]},\"fireUsed\":0}",
+        "laoyou.amo.memory.v1": "{\"v\":1,\"schema\":\"amo-memory-v1\",\"history\":[{\"day\":1,\"cardKind\":\"steady\",\"topDish\":\"老友粉\",\"operated\":true},{\"day\":2,\"cardKind\":\"steady\",\"topDish\":\"老友粉\",\"operated\":true},{\"day\":3,\"cardKind\":\"steady\",\"topDish\":\"老友粉\",\"operated\":true},{\"day\":4,\"cardKind\":\"steady\",\"topDish\":\"老友粉\",\"operated\":true}],\"facts\":[{\"id\":\"open-streak\",\"kind\":\"open-streak\",\"params\":{\"streak\":4},\"evidenceCount\":4,\"firstDay\":1,\"lastDay\":4,\"lastMentionedDay\":3},{\"id\":\"play-habit:steady\",\"kind\":\"play-habit\",\"params\":{\"kind\":\"steady\",\"label\":\"稳牌\",\"count\":4},\"evidenceCount\":4,\"firstDay\":1,\"lastDay\":4,\"lastMentionedDay\":0},{\"id\":\"signature-dish:老友粉\",\"kind\":\"signature-dish\",\"params\":{\"dish\":\"老友粉\",\"streak\":4},\"evidenceCount\":4,\"firstDay\":1,\"lastDay\":4,\"lastMentionedDay\":4}],\"lastShownDay\":4,\"lastShownFactId\":\"signature-dish:老友粉\",\"lastShownTemplateId\":\"signature-dish-a\",\"forgotten\":[]}",
+        "laoyou.save.v4": "{\"saveVersion\":38,\"playerId\":\"mb87-seed-164\",\"connectCode\":\"9XGJ87\",\"rng\":{\"s\":3690692872},\"month\":0,\"day\":5,\"cash\":22822.280000000006,\"reputation\":4.225160937500012,\"capacity\":200,\"todayCustomers\":0,\"totalCustomers\":262,\"monthRevenue\":2809,\"monthServed\":262,\"monthLost\":290,\"monthWages\":0,\"monthSatSum\":15323.912499999957,\"monthSatCount\":262,\"monthTarget\":21000,\"tally\":{\"bowls\":262,\"bestDayRevenue\":772,\"packSold\":0,\"retailSold\":72,\"maxQueue\":12,\"districts\":[\"xingning\"],\"sideRevenue\":189,\"comboHits\":39,\"branchBowls\":0,\"arenaRuns\":0,\"arenaWins\":0,\"recipesSold\":0},\"sides\":{\"active\":[\"suansun\",\"douchi\",\"lazhi\"],\"sold\":{\"lazhi\":71,\"suansun\":39,\"douchi\":20},\"mealDeal\":false,\"drinkTemp\":\"ice\"},\"gradeLevel\":0,\"price\":10,\"recipe\":{\"soup\":[40,45,55,50,50,45,40,55],\"noodle\":[50,40,55,50,35,1,0],\"toppings\":[\"top.sourbamboo\",\"top.douchi\"]},\"menu\":[{\"id\":1,\"recipe\":{\"soup\":[40,45,55,50,50,45,40,55],\"noodle\":[50,40,55,50,35,1,0],\"toppings\":[\"top.sourbamboo\",\"top.douchi\"]},\"noodle\":\"flat\",\"main\":\"pork\",\"portion\":2,\"price\":10,\"on\":true,\"sold\":262}],\"editing\":0,\"trend\":{\"sourBamboo\":43,\"douchi\":70,\"porkOffal\":32,\"broth\":44},\"flow\":{\"nextId\":312,\"minuteOfDay\":0,\"customers\":[],\"serveCooldown\":0,\"servedToday\":0,\"takeawayToday\":0,\"thickToday\":0,\"lostToday\":0,\"revenueToday\":0,\"lastSatisfaction\":66,\"lastLikeFound\":\"避雨路人好这口汤种：咸鲜\",\"lastGift\":\"情侣回礼：+240 元；早班环卫回礼：+60 元；老友常客回礼：+240 元；骑楼阿姨回礼：+240 元；学生仔回礼：+100 元\",\"lastLostReason\":\"学生仔看价牌走了（最便宜 ¥10 超预算 ¥8）\",\"lostQueue\":0,\"lostPrice\":0,\"lostWait\":0,\"lastFrenzy\":null,\"lastStreet\":null,\"lastSides\":\"酸辣开胃！加辣椒 + 加酸笋（+¥3）\",\"lastFlavor\":null,\"lastTier\":null,\"sideToastAt\":410,\"satSumToday\":0,\"satCountToday\":0,\"goodBowls\":0,\"lastFavor\":\"情侣把碗吃干净了（+1 点人情）\",\"favorToday\":0,\"actToday\":\"\",\"serveBank\":258.84000000000015,\"serveInterval\":0.97,\"noodleTried\":[\"flat\"],\"notes\":[\"n_thick\",\"n_soak\",\"s_sour\",\"s_douchi\",\"p_seat\"],\"lastNote\":\"p_seat\",\"giftTodayYuan\":0,\"menuSoldSeen\":{\"1\":262}},\"staff\":{\"roster\":[],\"candidates\":[{\"uid\":\"st.sanjie-4-0\",\"templateId\":\"st.sanjie\",\"name\":\"三姐\",\"role\":\"prep\",\"skill\":5,\"wage\":220,\"fatigue\":0,\"resting\":false},{\"uid\":\"st.aqiang-4-1\",\"templateId\":\"st.aqiang\",\"name\":\"阿强\",\"role\":\"cook\",\"skill\":3,\"wage\":150,\"fatigue\":0,\"resting\":false},{\"uid\":\"st.xiaolu-4-2\",\"templateId\":\"st.xiaolu\",\"name\":\"小陆\",\"role\":\"server\",\"skill\":2,\"wage\":130,\"fatigue\":0,\"resting\":false}],\"candidateDay\":4,\"lastEvent\":\"\"},\"venue\":{\"seats\":4,\"stoves\":1,\"upgrades\":{},\"expansion\":0,\"fixtures\":{}},\"regulars\":{\"college\":{\"visits\":17,\"satSum\":846.7999999999997,\"likeHits\":17,\"giftCount\":4,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"neighbor\":{\"visits\":23,\"satSum\":1492.3999999999999,\"likeHits\":23,\"giftCount\":4,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"couple\":{\"visits\":12,\"satSum\":933.4499999999998,\"likeHits\":12,\"giftCount\":4,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"nightowl\":{\"visits\":13,\"satSum\":687.0499999999998,\"likeHits\":0,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"office\":{\"visits\":27,\"satSum\":1474.5999999999997,\"likeHits\":27,\"giftCount\":4,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"taxi\":{\"visits\":20,\"satSum\":1126.9499999999996,\"likeHits\":20,\"giftCount\":4,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"vendor\":{\"visits\":7,\"satSum\":393.65000000000003,\"likeHits\":0,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"ktv\":{\"visits\":12,\"satSum\":685.4499999999999,\"likeHits\":0,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"tripper\":{\"visits\":14,\"satSum\":1082.2,\"likeHits\":14,\"giftCount\":4,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"regular\":{\"visits\":11,\"satSum\":730.9499999999999,\"likeHits\":11,\"giftCount\":4,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"tourist\":{\"visits\":25,\"satSum\":1744.0499999999997,\"likeHits\":25,\"giftCount\":4,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"fitness\":{\"visits\":4,\"satSum\":189.3,\"likeHits\":4,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"student\":{\"visits\":7,\"satSum\":302.4333333333333,\"likeHits\":7,\"giftCount\":2,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"boss\":{\"visits\":6,\"satSum\":474.05,\"likeHits\":6,\"giftCount\":1,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"parent\":{\"visits\":14,\"satSum\":570.45,\"likeHits\":0,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"teacher\":{\"visits\":4,\"satSum\":255.3,\"likeHits\":4,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"auntie\":{\"visits\":12,\"satSum\":637.4499999999999,\"likeHits\":12,\"giftCount\":4,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"blogger\":{\"visits\":5,\"satSum\":318.45,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"sanitation\":{\"visits\":6,\"satSum\":326.44999999999993,\"likeHits\":6,\"giftCount\":1,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"worker\":{\"visits\":10,\"satSum\":368.70000000000005,\"likeHits\":0,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"streamer\":{\"visits\":5,\"satSum\":289.35,\"likeHits\":0,\"giftCount\":0,\"lastDay\":2,\"favTopping\":\"top.sourbamboo\"},\"grandma\":{\"visits\":4,\"satSum\":167.9375,\"likeHits\":0,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"shelter\":{\"visits\":3,\"satSum\":172.31666666666666,\"likeHits\":3,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"},\"rider\":{\"visits\":1,\"satSum\":54.175,\"likeHits\":0,\"giftCount\":0,\"lastDay\":3,\"favTopping\":\"top.sourbamboo\"}},\"collection\":{\"toppings\":[\"top.sourbamboo\",\"top.douchi\"],\"customers\":[\"college\",\"neighbor\",\"couple\",\"nightowl\",\"office\",\"taxi\",\"vendor\",\"ktv\",\"tripper\",\"regular\",\"tourist\",\"fitness\",\"student\",\"boss\",\"parent\",\"teacher\",\"auntie\",\"blogger\",\"sanitation\",\"worker\",\"streamer\",\"grandma\",\"shelter\",\"rider\"],\"grades\":[\"B\"],\"provinces\":[],\"likes\":[\"teacher:thick\",\"tourist:thick\",\"auntie:thick\",\"regular:thick\",\"neighbor:thick\",\"college:thick\",\"taxi:thick\",\"neighbor:shape\",\"student:thick\",\"blogger:thick\",\"auntie:shape\",\"worker:thick\",\"auntie:soup\",\"worker:shape\",\"tourist:shape\",\"college:shape\",\"office:thick\",\"office:shape\",\"neighbor:soup\",\"tripper:thick\",\"parent:thick\",\"grandma:thick\",\"tourist:soup\",\"shelter:thick\",\"nightowl:thick\",\"parent:shape\",\"college:soup\",\"taxi:shape\",\"teacher:shape\",\"grandma:shape\",\"office:soup\",\"nightowl:shape\",\"parent:soup\",\"fitness:thick\",\"couple:thick\",\"worker:soup\",\"streamer:thick\",\"shelter:shape\",\"taxi:soup\",\"couple:shape\",\"streamer:shape\",\"couple:soup\",\"regular:shape\",\"grandma:soup\",\"sanitation:thick\",\"regular:soup\",\"ktv:thick\",\"nightowl:soup\",\"teacher:soup\",\"blogger:shape\",\"student:shape\",\"shelter:soup\"],\"flavors\":[]},\"months\":[],\"years\":[],\"contest\":{\"results\":[],\"lastMonth\":-1,\"lastRound\":-1,\"wins\":0},\"frenzy\":{\"gauge\":1,\"until\":-1,\"restUntil\":-1,\"count\":0,\"manualDay\":-1},\"events\":{\"pending\":null,\"lastFired\":{\"regular_gift\":1,\"bamboo_press\":2},\"seen\":[\"regular_gift\",\"bamboo_press\"],\"log\":[{\"day\":2,\"title\":\"酸笋坊阿婆\",\"result\":\"整坛酸笋倒进缸里，明天整条巷都知道你家酸得正。\"},{\"day\":1,\"title\":\"老客送豆豉\",\"result\":\"豆豉下锅，整间店都是那股发酵的香。\"}],\"rolledDay\":2,\"queue\":[{\"day\":5,\"id\":\"fu_bamboo_visit\",\"note\":\"三天后\"}],\"count\":2,\"lastKind\":\"plain\",\"lastKindDay\":2},\"pendingReport\":null,\"finished\":false,\"phase\":\"prep\",\"site\":\"alley\",\"shopName\":\"望州老友粉\",\"noodle\":\"flat\",\"main\":\"pork\",\"portion\":2,\"district\":\"xingning\",\"districtSince\":0,\"branches\":[],\"rivals\":[{\"id\":\"laogan\",\"district\":\"xingning\",\"fame\":12,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"老甘家还是那口老汤，六点就有人蹲门口。\"},{\"id\":\"sanjie\",\"district\":\"xingning\",\"fame\":10,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"三姐的摊子只摆到九点，卖完就收。\"},{\"id\":\"nanhu\",\"district\":\"qingxiu\",\"fame\":30,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"南湖粉城上了二楼，包厢都坐满了。\"},{\"id\":\"fengling\",\"district\":\"qingxiu\",\"fame\":20,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"凤岭那家夜宵档，两点还有人在排队。\"},{\"id\":\"tinghong\",\"district\":\"jiangnan\",\"fame\":20,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"亭洪那家开了二十几年，墙上全是老照片。\"},{\"id\":\"mindahoumen\",\"district\":\"xixiangtang\",\"fame\":12,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"民大后门那家，学生一放假就冷清。\"},{\"id\":\"xiangsi\",\"district\":\"xixiangtang\",\"fame\":18,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"相思湖食堂冬天上砂锅，队伍排到路口。\"},{\"id\":\"wuxiang\",\"district\":\"liangqing\",\"fame\":16,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"五象路口那家中午全是写字楼的。\"},{\"id\":\"shishan\",\"district\":\"xixiangtang\",\"fame\":11,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"石埠路口那家六点开锅，学生赶早自习顺路。\"},{\"id\":\"anji\",\"district\":\"xixiangtang\",\"fame\":9,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"安吉客运站那家，赶车的人端着碗站着吃。\"},{\"id\":\"pumiao\",\"district\":\"yongning\",\"fame\":8,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"蒲庙老街那家还自己榨粉，酸味冲。\"},{\"id\":\"wuming_city\",\"district\":\"wuming\",\"fame\":15,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"武鸣城厢那家把柠檬鸭剁进粉里，外地人吃不惯。\"},{\"id\":\"longan_town\",\"district\":\"longan\",\"fame\":9,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"隆安县城那家中午过后就没什么人。\"},{\"id\":\"henglou\",\"district\":\"hengzhou\",\"fame\":14,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"横州那家拿茉莉花窨的茶配粉，闻着倒怪好。\"},{\"id\":\"mashan_street\",\"district\":\"mashan\",\"fame\":7,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"马山巷口那家卤水下了八角，香得远。\"},{\"id\":\"binyang_market\",\"district\":\"binyang\",\"fame\":13,\"wins\":0,\"closed\":false,\"pacified\":false,\"lastLine\":\"宾阳市场那家酸粉是祖上传的坛子。\"}],\"takenOver\":[],\"streets\":[],\"streetSeen\":[],\"gear\":[],\"pack\":false,\"custom\":{},\"signature\":[],\"quality\":\"plain\",\"ingredientXp\":{\"top.sourbamboo\":262,\"top.douchi\":262},\"script\":{\"seen\":[\"a_open\",\"a_wait\",\"a_suan\"]},\"manual\":{\"read\":[]},\"investments\":{},\"goods\":{},\"skills\":{},\"perks\":{},\"menuAlias\":{},\"retail\":{\"channel\":\"door\",\"prices\":{\"dry_noodle\":9,\"dry_round\":10,\"sour_pack\":4,\"douchi_jar\":12,\"soup_base\":10,\"ready_bowl\":18,\"gift_box\":45,\"shop_batch\":168},\"sold\":{\"dry_noodle\":12,\"dry_round\":12,\"sour_pack\":20,\"douchi_jar\":8,\"soup_base\":8,\"ready_bowl\":4,\"gift_box\":4,\"shop_batch\":4}},\"news\":[{\"id\":\"n_plain1\",\"month\":0,\"day\":1,\"text\":\"天要转凉了，街上喝汤的人多起来。\",\"kind\":\"plain\",\"kairo\":\"news：日常\",\"effect\":{\"topic\":\"天转凉\",\"tag\":\"行情\",\"line\":\"demand\",\"pct\":0.08}},{\"id\":\"n_plain1\",\"month\":0,\"day\":2,\"text\":\"天要转凉了，街上喝汤的人多起来。\",\"kind\":\"plain\",\"kairo\":\"news：日常\",\"effect\":{\"topic\":\"天转凉\",\"tag\":\"行情\",\"line\":\"demand\",\"pct\":0.08}},{\"id\":\"n_plain3\",\"month\":0,\"day\":3,\"text\":\"修车摊的老陈说，这条街今年比去年热闹。\",\"kind\":\"plain\",\"kairo\":\"news：日常\",\"effect\":{\"topic\":\"街上热闹\",\"tag\":\"行情\",\"line\":\"demand\",\"pct\":0.06,\"attract\":0.03}},{\"id\":\"n_plain1\",\"month\":0,\"day\":4,\"text\":\"天要转凉了，街上喝汤的人多起来。\",\"kind\":\"plain\",\"kairo\":\"news：日常\",\"effect\":{\"topic\":\"天转凉\",\"tag\":\"行情\",\"line\":\"demand\",\"pct\":0.08}}],\"newsEffect\":{\"day\":4,\"newsId\":\"n_plain1\",\"topic\":\"天转凉\",\"tag\":\"行情\",\"line\":\"demand\",\"pct\":0.08},\"styles\":[],\"style\":null,\"bowls\":[],\"bowl\":\"steel\",\"rice\":\"late\",\"bone\":\"spine\",\"favor\":122,\"favorTotal\":122,\"treatDay\":-1,\"arena\":null,\"arenaDay\":-1,\"arenaRuns\":0,\"trophies\":[\"first_bowl\",\"laoyou_combo\",\"hundred_guests\",\"queue_ten\",\"rep_four\",\"favor_hundred\"],\"pendingTrophies\":[\"first_bowl\",\"laoyou_combo\",\"hundred_guests\",\"queue_ten\",\"rep_four\",\"favor_hundred\"],\"tourneys\":{},\"tourneyDay\":-1,\"tourneyRound\":-1,\"equipment\":{},\"dayReport\":null,\"days\":[{\"month\":0,\"day\":1,\"revenue\":689,\"served\":52,\"lost\":19,\"lostQueue\":0,\"lostPrice\":19,\"lostWait\":0,\"takeaway\":0,\"giftYuan\":280,\"giftWho\":\"office\",\"giftLine\":\"同事话你碗粉好食，我拎咗啲公司发嘅茶叶过嚟，你试下。\",\"avgSat\":67,\"price\":10,\"taste\":68,\"cash\":15634,\"retailSold\":18,\"retailNet\":119.5,\"menuSold\":{\"1\":52},\"act\":\"a_open\"},{\"month\":0,\"day\":2,\"revenue\":850,\"served\":67,\"lost\":72,\"lostQueue\":39,\"lostPrice\":33,\"lostWait\":0,\"takeaway\":0,\"giftYuan\":2220,\"giftWho\":\"taxi\",\"giftLine\":\"唔使多谢，你碗粉我食咗三年，呢啲系应该嘅。\",\"avgSat\":59,\"price\":10,\"taste\":68,\"cash\":18275,\"retailSold\":18,\"retailNet\":119.5,\"menuSold\":{\"1\":67},\"act\":\"a_wait\"},{\"month\":0,\"day\":3,\"revenue\":892,\"served\":72,\"lost\":90,\"lostQueue\":68,\"lostPrice\":22,\"lostWait\":0,\"takeaway\":0,\"giftYuan\":1700,\"giftWho\":\"couple\",\"giftLine\":\"我哋下个礼拜结婚，呢盒喜糖你收住，以后我哋两个都嚟帮衬。\",\"avgSat\":54,\"price\":10,\"taste\":69,\"cash\":21289,\"retailSold\":18,\"retailNet\":119.5,\"menuSold\":{\"1\":72},\"act\":\"a_suan\"},{\"month\":0,\"day\":4,\"revenue\":858,\"served\":71,\"lost\":109,\"lostQueue\":70,\"lostPrice\":39,\"lostWait\":0,\"takeaway\":0,\"giftYuan\":1120,\"giftWho\":\"student\",\"giftLine\":\"我阿妈话你人实在，叫我带啲嘢过嚟。你收住先，唔好推。\",\"avgSat\":57,\"price\":10,\"taste\":69,\"cash\":22822,\"retailSold\":18,\"retailNet\":119.5,\"menuSold\":{\"1\":71}}],\"settledThroughDay\":0,\"settleNotice\":null}",
+        "laoyou.ai.calls": "{\"day\":4,\"morning\":1,\"evening\":1}",
+        "laoyou.telemetry.v2": "{\"version\":2,\"days\":[],\"today\":{\"month\":0,\"day\":1,\"minutes\":1,\"bowls\":0,\"lost\":0,\"revenue\":0,\"priceSum\":9,\"priceCount\":1,\"tasteSum\":68,\"tasteCount\":1,\"seats\":4,\"peakWaiting\":0,\"lostQueue\":0,\"lostPrice\":0,\"lostWait\":0},\"samples\":[{\"t\":-3600,\"month\":0,\"day\":1,\"minute\":0,\"bowls\":0,\"lost\":0,\"revenue\":0,\"price\":9,\"taste\":68,\"cash\":30000,\"waiting\":0,\"seats\":4,\"lostQueue\":0,\"lostPrice\":0,\"lostWait\":0,\"lostReason\":null}]}",
+        "laoyou.audio.v1": "{\"muted\":false,\"volume\":0.55}",
+        "laoyou.ai.arm": "C",
+        "laoyou.ai.experiment": "[{\"t\":1798259713045,\"arm\":\"C\",\"event\":\"pick\",\"day\":1,\"cardId\":\"open_regular\"},{\"t\":1798259739344,\"arm\":\"C\",\"event\":\"pick\",\"day\":2,\"cardId\":\"open_regular\"},{\"t\":1798259771493,\"arm\":\"C\",\"event\":\"pick\",\"day\":3,\"cardId\":\"open_regular\"},{\"t\":1798259808141,\"arm\":\"C\",\"event\":\"pick\",\"day\":4,\"cardId\":\"open_regular\"}]"
+      }
+    },
+    "entry_geom": {
+      "poster": {
+        "x": 130.65432739257812,
+        "y": 507.984619140625,
+        "w": 128.68075561523438,
+        "h": 48,
+        "right": 259.3350830078125,
+        "bottom": 555.984619140625
+      },
+      "main": {
+        "x": 33.955989837646484,
+        "y": 446.56951904296875,
+        "w": 322.0880126953125,
+        "h": 55.998291015625,
+        "right": 356.044002532959,
+        "bottom": 502.56781005859375
+      },
+      "posterSize": 48,
+      "mainSize": 55.998291015625,
+      "overlap": false,
+      "hitPoster": true,
+      "hitMain": true,
+      "posterInView": true,
+      "mainInView": true,
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "posterText": "把今天印成晚报",
+      "mainText": "收下晚报，等明天"
+    },
+    "perf_before_click": [],
+    "req_before_first_open": 208,
+    "all_requests_count": 214,
+    "forbidden_requests": [
+      "http://localhost:4259/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2",
+      "http://localhost:4259/daily",
+      "http://localhost:4259/daily",
+      "http://localhost:4259/daily",
+      "http://localhost:4259/daily",
+      "http://localhost:4259/daily",
+      "http://localhost:4259/daily",
+      "http://localhost:4259/daily",
+      "http://localhost:4259/daily"
+    ],
+    "page_errors": [],
+    "console_errors": [],
+    "console_expected": 8
+  },
+  "stats_day3": {
+    "missing": false,
+    "w": 1080,
+    "h": 1440,
+    "total": 1555200,
+    "alpha": 1555200,
+    "nonBgRatio": 0.2591,
+    "distinctQuants": 110,
+    "darkRatio": 0.0559,
+    "hash": 690201417,
+    "topColors": [
+      {
+        "q": 4094,
+        "ratio": 0.7409
+      },
+      {
+        "q": 4076,
+        "ratio": 0.0905
+      },
+      {
+        "q": 3412,
+        "ratio": 0.0481
+      },
+      {
+        "q": 801,
+        "ratio": 0.0463
+      },
+      {
+        "q": 3240,
+        "ratio": 0.0197
+      },
+      {
+        "q": 2131,
+        "ratio": 0.0097
+      },
+      {
+        "q": 4036,
+        "ratio": 0.0068
+      },
+      {
+        "q": 1074,
+        "ratio": 0.0063
+      }
+    ],
+    "canvasAttr": "ready",
+    "state": "ready",
+    "ctxOk": true
+  },
+  "stats_day4": {
+    "missing": false,
+    "w": 1080,
+    "h": 1440,
+    "total": 1555200,
+    "alpha": 1555200,
+    "nonBgRatio": 0.261,
+    "distinctQuants": 111,
+    "darkRatio": 0.0571,
+    "hash": 578268267,
+    "topColors": [
+      {
+        "q": 4094,
+        "ratio": 0.739
+      },
+      {
+        "q": 4076,
+        "ratio": 0.0905
+      },
+      {
+        "q": 3412,
+        "ratio": 0.0481
+      },
+      {
+        "q": 801,
+        "ratio": 0.0474
+      },
+      {
+        "q": 3240,
+        "ratio": 0.0197
+      },
+      {
+        "q": 2131,
+        "ratio": 0.0097
+      },
+      {
+        "q": 4036,
+        "ratio": 0.007
+      },
+      {
+        "q": 1074,
+        "ratio": 0.0063
+      }
+    ],
+    "canvasAttr": "ready",
+    "state": "ready",
+    "ctxOk": true
+  },
+  "evening_day3": {
+    "act": "evening",
+    "dayAttr": "3",
+    "posterBtn": {
+      "text": "把今天印成晚报",
+      "rect": {
+        "x": 130.65432739257812,
+        "y": 708.984619140625,
+        "w": 128.68075561523438,
+        "h": 48
+      },
+      "size": 48
+    },
+    "mainBtn": {
+      "text": "收下晚报，等明天",
+      "rect": {
+        "x": 33.955989837646484,
+        "y": 647.5695190429688,
+        "w": 322.0880126953125,
+        "h": 55.998291015625
+      },
+      "disabled": false
+    },
+    "stats": {
+      "revenue": "892",
+      "served": "72",
+      "cash": "21289",
+      "score": "69"
+    },
+    "best": "今日之最：老友粉最多人点，熟客簿添了一位新面孔。",
+    "amo": "你已经连着 3 天开门营业，阿莫替你记着这份勤快。",
+    "note": {
+      "hidden": true,
+      "text": ""
+    },
+    "state": {
+      "shopName": "望州老友粉",
+      "day": 4,
+      "month": 0,
+      "lastDays": [
+        {
+          "day": 1,
+          "month": 0,
+          "served": 52,
+          "revenue": 689,
+          "menuSold": {
+            "1": 52
+          }
+        },
+        {
+          "day": 2,
+          "month": 0,
+          "served": 67,
+          "revenue": 850,
+          "menuSold": {
+            "1": 67
+          }
+        },
+        {
+          "day": 3,
+          "month": 0,
+          "served": 72,
+          "revenue": 892,
+          "menuSold": {
+            "1": 72
+          }
+        }
+      ]
+    },
+    "perfPoster": []
+  },
+  "evening_day4": {
+    "act": "evening",
+    "dayAttr": "4",
+    "posterBtn": {
+      "text": "把今天印成晚报",
+      "rect": {
+        "x": 130.65432739257812,
+        "y": 507.984619140625,
+        "w": 128.68075561523438,
+        "h": 48
+      },
+      "size": 48
+    },
+    "mainBtn": {
+      "text": "收下晚报，等明天",
+      "rect": {
+        "x": 33.955989837646484,
+        "y": 446.56951904296875,
+        "w": 322.0880126953125,
+        "h": 55.998291015625
+      },
+      "disabled": false
+    },
+    "stats": {
+      "revenue": "858",
+      "served": "71",
+      "cash": "22822",
+      "score": "69"
+    },
+    "best": "今日之最：老友粉最多人点，熟客簿添了一位新面孔。",
+    "amo": "「老友粉」连着 4 天都是卖得最好的那碗，阿莫记着呢。",
+    "note": {
+      "hidden": true,
+      "text": ""
+    },
+    "state": {
+      "shopName": "望州老友粉",
+      "day": 5,
+      "month": 0,
+      "lastDays": [
+        {
+          "day": 2,
+          "month": 0,
+          "served": 67,
+          "revenue": 850,
+          "menuSold": {
+            "1": 67
+          }
+        },
+        {
+          "day": 3,
+          "month": 0,
+          "served": 72,
+          "revenue": 892,
+          "menuSold": {
+            "1": 72
+          }
+        },
+        {
+          "day": 4,
+          "month": 0,
+          "served": 71,
+          "revenue": 858,
+          "menuSold": {
+            "1": 71
+          }
+        }
+      ]
+    },
+    "perfPoster": [
+      "http://localhost:4259/src/render/posterView.ts",
+      "http://localhost:4259/src/render/posterCanvas.ts",
+      "http://localhost:4259/src/render/posterExport.ts",
+      "http://localhost:4259/src/render/posterLayout.ts"
+    ]
+  },
+  "drop_menu_sold": {
+    "error": null,
+    "evening": {
+      "act": "evening",
+      "dayAttr": "3",
+      "posterBtn": null,
+      "mainBtn": {
+        "text": "收下晚报，等明天",
+        "rect": {
+          "x": 33.955989837646484,
+          "y": 674.2726440429688,
+          "w": 322.0880126953125,
+          "h": 55.998291015625
+        },
+        "disabled": false
+      },
+      "stats": {
+        "revenue": "892",
+        "served": "72",
+        "cash": "21289",
+        "score": "69"
+      },
+      "best": "今日之最：老友粉最多人点，熟客簿添了一位新面孔。",
+      "amo": "你已经连着 3 天开门营业，阿莫替你记着这份勤快。",
+      "note": null,
+      "state": {
+        "shopName": "望州老友粉",
+        "day": 4,
+        "month": 0,
+        "lastDays": [
+          {
+            "day": 1,
+            "month": 0,
+            "served": 52,
+            "revenue": 689,
+            "menuSold": {
+              "1": 52
+            }
+          },
+          {
+            "day": 2,
+            "month": 0,
+            "served": 67,
+            "revenue": 850,
+            "menuSold": {
+              "1": 67
+            }
+          },
+          {
+            "day": 3,
+            "month": 0,
+            "served": 72,
+            "revenue": 892,
+            "menuSold": null
+          }
+        ]
+      },
+      "perfPoster": []
+    },
+    "main_click": true,
+    "next_morning": true,
+    "page_errors": [],
+    "console_errors": []
+  },
+  "download": {
+    "error": null,
+    "downloads": [],
+    "overlay_ready": {
+      "present": true,
+      "state": "ready",
+      "posterExport": "",
+      "posterShare": "",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 119.671875,
+        "w": 370,
+        "h": 604.65625,
+        "right": 380,
+        "bottom": 724.328125
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 194.671875,
+        "w": 342,
+        "h": 454.65625,
+        "right": 366,
+        "bottom": 649.328125
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7522,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 131.671875,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 175.671875
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 668.328125,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 712.328125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 668.328125,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 712.328125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 657.328125,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 720.328125
+      },
+      "statusText": "",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "H2",
+        "text": "晚报小报",
+        "inside": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "req_before_save": 205,
+    "suggested": "老友晚报-第3天.png",
+    "png": {
+      "ok": true,
+      "bytes": 111121,
+      "sig": true,
+      "w": 1080,
+      "h": 1440,
+      "path": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb94-2026-12-26\\mb94-poster-download.png"
+    },
+    "after": {
+      "present": true,
+      "state": "ready",
+      "posterExport": "downloaded",
+      "posterShare": "downloaded",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 215.5,
+        "w": 370,
+        "h": 413,
+        "right": 380,
+        "bottom": 628.5
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 290.5,
+        "w": 198.25,
+        "h": 263,
+        "right": 222.25,
+        "bottom": 553.5
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7538,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 227.5,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 271.5
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 572.5,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 616.5
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 572.5,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 616.5
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 561.5,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 624.5
+      },
+      "statusText": "已开始下载，去相册或下载里找找。",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "存到手机",
+        "inside": true,
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "urls": {
+      "created": 1,
+      "revoked": 1,
+      "live": {},
+      "urls": [
+        "blob:http://localhost:4259/008e5d2f-f317-43a0-ad5e-500a82a49e8c"
+      ]
+    },
+    "url_err": null,
+    "req_after_save": 0,
+    "download_events": [
+      {
+        "suggested": "老友晚报-第3天.png"
+      }
+    ],
+    "page_errors": [],
+    "console_errors": [],
+    "urls_after_close": {
+      "created": 1,
+      "revoked": 1,
+      "live": {},
+      "urls": [
+        "blob:http://localhost:4259/008e5d2f-f317-43a0-ad5e-500a82a49e8c"
+      ]
+    },
+    "overlay_after_close_present": false
+  },
+  "share_resolve": {
+    "error": null,
+    "mode": "resolve",
+    "overlay_ready": true,
+    "req_before_save": 205,
+    "after": {
+      "present": true,
+      "state": "ready",
+      "posterExport": "shared",
+      "posterShare": "shared",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 168.421875,
+        "w": 370,
+        "h": 507.15625,
+        "right": 380,
+        "bottom": 675.578125
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 243.421875,
+        "w": 268.875,
+        "h": 357.15625,
+        "right": 292.875,
+        "bottom": 600.578125
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7528,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 180.421875,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 224.421875
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 619.578125,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 663.578125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 619.578125,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 663.578125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 608.578125,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 671.578125
+      },
+      "statusText": "已打开分享。",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "存到手机",
+        "inside": true,
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "share": {
+      "canCalls": 1,
+      "calls": [
+        {
+          "count": 1,
+          "type": "image/png",
+          "name": "老友晚报-第3天.png",
+          "title": "老友晚报 · 第3天",
+          "text": "望州老友粉 · 第3天"
+        }
+      ],
+      "mode": "resolve"
+    },
+    "urls": {
+      "created": 0,
+      "revoked": 0,
+      "live": {},
+      "urls": []
+    },
+    "req_after_save": 0,
+    "download_events": [],
+    "page_errors": [],
+    "console_errors": [],
+    "urls_after_close": {
+      "created": 0,
+      "revoked": 0,
+      "live": {},
+      "urls": []
+    }
+  },
+  "share_cancel": {
+    "error": null,
+    "mode": "cancel",
+    "overlay_ready": true,
+    "req_before_save": 205,
+    "after": {
+      "present": true,
+      "state": "ready",
+      "posterExport": "cancelled",
+      "posterShare": "cancelled",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 204.203125,
+        "w": 370,
+        "h": 435.59375,
+        "right": 380,
+        "bottom": 639.796875
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 279.203125,
+        "w": 215.203125,
+        "h": 285.59375,
+        "right": 239.203125,
+        "bottom": 564.796875
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7535,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 216.203125,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 260.203125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 583.796875,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 627.796875
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 583.796875,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 627.796875
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 572.796875,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 635.796875
+      },
+      "statusText": "已取消分享，小报还在这儿。",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "存到手机",
+        "inside": true,
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "share": {
+      "canCalls": 1,
+      "calls": [
+        {
+          "count": 1,
+          "type": "image/png",
+          "name": "老友晚报-第3天.png",
+          "title": "老友晚报 · 第3天",
+          "text": "望州老友粉 · 第3天"
+        }
+      ],
+      "mode": "cancel"
+    },
+    "urls": {
+      "created": 0,
+      "revoked": 0,
+      "live": {},
+      "urls": []
+    },
+    "req_after_save": 0,
+    "download_events": [],
+    "page_errors": [],
+    "console_errors": [],
+    "urls_after_close": {
+      "created": 0,
+      "revoked": 0,
+      "live": {},
+      "urls": []
+    }
+  },
+  "share_typeerror_fallback": {
+    "error": null,
+    "mode": "typeerror",
+    "overlay_ready": true,
+    "req_before_save": 205,
+    "suggested": "老友晚报-第3天.png",
+    "png": {
+      "ok": true,
+      "bytes": 111121,
+      "sig": true,
+      "w": 1080,
+      "h": 1440,
+      "path": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb94-2026-12-26\\mb94-poster-share-fallback.png"
+    },
+    "after": {
+      "present": true,
+      "state": "ready",
+      "posterExport": "downloaded",
+      "posterShare": "downloaded",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 215.5,
+        "w": 370,
+        "h": 413,
+        "right": 380,
+        "bottom": 628.5
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 290.5,
+        "w": 198.25,
+        "h": 263,
+        "right": 222.25,
+        "bottom": 553.5
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7538,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 227.5,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 271.5
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 572.5,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 616.5
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 572.5,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 616.5
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 561.5,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 624.5
+      },
+      "statusText": "已开始下载，去相册或下载里找找。",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "存到手机",
+        "inside": true,
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "share": {
+      "canCalls": 1,
+      "calls": [
+        {
+          "count": 1,
+          "type": "image/png",
+          "name": "老友晚报-第3天.png",
+          "title": "老友晚报 · 第3天",
+          "text": "望州老友粉 · 第3天"
+        }
+      ],
+      "mode": "typeerror"
+    },
+    "urls": {
+      "created": 1,
+      "revoked": 1,
+      "live": {},
+      "urls": [
+        "blob:http://localhost:4259/4c3e1615-d891-4dd1-b546-502c406fb319"
+      ]
+    },
+    "req_after_save": 0,
+    "download_events": [
+      {
+        "suggested": "老友晚报-第3天.png"
+      }
+    ],
+    "page_errors": [],
+    "console_errors": [],
+    "urls_after_close": {
+      "created": 1,
+      "revoked": 1,
+      "live": {},
+      "urls": [
+        "blob:http://localhost:4259/4c3e1615-d891-4dd1-b546-502c406fb319"
+      ]
+    }
+  },
+  "longpress": {
+    "error": null,
+    "req_before_save": 205,
+    "after": {
+      "present": true,
+      "state": "longpress",
+      "posterExport": "longpress",
+      "posterShare": "longpress",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 254.609375,
+        "w": 370,
+        "h": 334.765625,
+        "right": 380,
+        "bottom": 589.375
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 329.609375,
+        "w": 139.578125,
+        "h": 184.765625,
+        "right": 163.578125,
+        "bottom": 514.375
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7554,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 266.609375,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 310.609375
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 533.375,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 577.375
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 533.375,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 577.375
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 522.375,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 585.375
+      },
+      "statusText": "准备长按保存。",
+      "longTipHidden": false,
+      "longTipText": "这个浏览器不能直接存图，长按或截屏留下这一张小报。",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "存到手机",
+        "inside": true,
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "req_after_save": 0,
+    "root_after_close": false,
+    "page_errors": [],
+    "console_errors": []
+  },
+  "app_boot_requests_informational": [
+    "http://localhost:4259/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2",
+    "http://localhost:4259/daily",
+    "http://localhost:4259/daily",
+    "http://localhost:4259/daily",
+    "http://localhost:4259/daily",
+    "http://localhost:4259/daily",
+    "http://localhost:4259/daily",
+    "http://localhost:4259/daily",
+    "http://localhost:4259/daily"
+  ],
+  "cold_chunk": {
+    "error": null,
+    "posterBtn": true,
+    "note": {
+      "hidden": false,
+      "text": "小报没铺开，晚报还在；过会儿再试一次。"
+    },
+    "dialog": false,
+    "mainText": "收下晚报，等明天",
+    "next_morning": true,
+    "page_errors": [],
+    "console_errors": [],
+    "console_expected": 2
+  },
+  "no2d": {
+    "error": null,
+    "evening": {
+      "act": "evening",
+      "dayAttr": "3",
+      "posterBtn": null,
+      "mainBtn": {
+        "text": "收下晚报，等明天",
+        "rect": {
+          "x": 33.955989837646484,
+          "y": 674.2726440429688,
+          "w": 322.0880126953125,
+          "h": 55.998291015625
+        },
+        "disabled": false
+      },
+      "stats": {
+        "revenue": "892",
+        "served": "72",
+        "cash": "21289",
+        "score": "69"
+      },
+      "best": "今日之最：老友粉最多人点，熟客簿添了一位新面孔。",
+      "amo": "你已经连着 3 天开门营业，阿莫替你记着这份勤快。",
+      "note": null,
+      "state": {
+        "shopName": "望州老友粉",
+        "day": 4,
+        "month": 0,
+        "lastDays": [
+          {
+            "day": 1,
+            "month": 0,
+            "served": 52,
+            "revenue": 689,
+            "menuSold": {
+              "1": 52
+            }
+          },
+          {
+            "day": 2,
+            "month": 0,
+            "served": 67,
+            "revenue": 850,
+            "menuSold": {
+              "1": 67
+            }
+          },
+          {
+            "day": 3,
+            "month": 0,
+            "served": 72,
+            "revenue": 892,
+            "menuSold": {
+              "1": 72
+            }
+          }
+        ]
+      },
+      "perfPoster": []
+    },
+    "main_click": true,
+    "next_morning": true,
+    "dialogs": 0,
+    "page_errors": [],
+    "console_errors": []
+  },
+  "font_fail": {
+    "error": null,
+    "overlay": {
+      "present": true,
+      "state": "error",
+      "posterExport": "",
+      "posterShare": "",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 238.453125,
+        "w": 370,
+        "h": 367.078125,
+        "right": 380,
+        "bottom": 605.53125
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 313.453125,
+        "w": 163.8125,
+        "h": 217.078125,
+        "right": 187.8125,
+        "bottom": 530.53125
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "error",
+      "canvasAspect": 0.7546,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 250.453125,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 294.453125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 549.53125,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 593.53125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": true,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 549.53125,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 593.53125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 538.53125,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 601.53125
+      },
+      "statusText": "这张小报暂时画不出来，晚报还在，关掉不影响营业。",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "H2",
+        "text": "晚报小报",
+        "inside": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "font_err": null,
+    "mainBtnAfter": {
+      "disabled": false,
+      "text": "收下晚报，等明天"
+    },
+    "rootAfter": false,
+    "page_errors": [],
+    "console_errors": []
+  },
+  "reduced": {
+    "error": null,
+    "mql": true,
+    "overlay": {
+      "present": true,
+      "state": "ready",
+      "posterExport": "",
+      "posterShare": "",
+      "theme": "paper",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledby": "poster-dialog-title",
+      "titleText": "晚报小报",
+      "labelText": "晚报小报",
+      "rootRect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "right": 390,
+        "bottom": 844
+      },
+      "dialogRect": {
+        "x": 10,
+        "y": 119.671875,
+        "w": 370,
+        "h": 604.65625,
+        "right": 380,
+        "bottom": 724.328125
+      },
+      "canvasRect": {
+        "x": 24,
+        "y": 194.671875,
+        "w": 342,
+        "h": 454.65625,
+        "right": 366,
+        "bottom": 649.328125
+      },
+      "canvasW": 1080,
+      "canvasH": 1440,
+      "canvasState": "ready",
+      "canvasAspect": 0.7522,
+      "canvasInView": true,
+      "controls": [
+        {
+          "name": "top",
+          "rect": {
+            "x": 290,
+            "y": 131.671875,
+            "w": 74,
+            "h": 44,
+            "right": 364,
+            "bottom": 175.671875
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        },
+        {
+          "name": "save",
+          "rect": {
+            "x": 101,
+            "y": 668.328125,
+            "w": 106,
+            "h": 44,
+            "right": 207,
+            "bottom": 712.328125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "存到手机"
+        },
+        {
+          "name": "bottom",
+          "rect": {
+            "x": 215,
+            "y": 668.328125,
+            "w": 74,
+            "h": 44,
+            "right": 289,
+            "bottom": 712.328125
+          },
+          "inView": true,
+          "hit": true,
+          "minDim": 44,
+          "disabled": false,
+          "text": "关闭"
+        }
+      ],
+      "footRect": {
+        "x": 14,
+        "y": 657.328125,
+        "w": 362,
+        "h": 63,
+        "right": 376,
+        "bottom": 720.328125
+      },
+      "statusText": "",
+      "longTipHidden": true,
+      "longTipText": "",
+      "previewHidden": true,
+      "previewSrc": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "docScroll": [
+        390,
+        844
+      ],
+      "bodyScrollW": 483,
+      "overflowX": false,
+      "stageInert": true,
+      "stageAriaHidden": "true",
+      "htmlPosterOpen": true,
+      "bodyPosterOpen": true,
+      "htmlOverflow": "hidden",
+      "focus": {
+        "tag": "H2",
+        "text": "晚报小报",
+        "inside": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      "dialogs": 1
+    },
+    "anim": {
+      "match": true,
+      "rows": [
+        {
+          "cls": "poster-backdrop",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "animDur": 0,
+          "transDur": 0
+        },
+        {
+          "cls": "poster-dialog",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "animDur": 0,
+          "transDur": 0
+        },
+        {
+          "cls": "poster-title",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "animDur": 0,
+          "transDur": 0
+        },
+        {
+          "cls": "poster-btn poster-close-top",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "animDur": 0,
+          "transDur": 0
+        },
+        {
+          "cls": "poster-btn poster-save",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "animDur": 0,
+          "transDur": 0
+        },
+        {
+          "cls": "poster-btn poster-close-bottom",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "animDur": 0,
+          "transDur": 0
+        }
+      ]
+    },
+    "stats": {
+      "missing": false,
+      "w": 1080,
+      "h": 1440,
+      "total": 1555200,
+      "alpha": 1555200,
+      "nonBgRatio": 0.2591,
+      "distinctQuants": 110,
+      "darkRatio": 0.0559,
+      "hash": 690201417,
+      "topColors": [
+        {
+          "q": 4094,
+          "ratio": 0.7409
+        },
+        {
+          "q": 4076,
+          "ratio": 0.0905
+        },
+        {
+          "q": 3412,
+          "ratio": 0.0481
+        },
+        {
+          "q": 801,
+          "ratio": 0.0463
+        },
+        {
+          "q": 3240,
+          "ratio": 0.0197
+        },
+        {
+          "q": 2131,
+          "ratio": 0.0097
+        },
+        {
+          "q": 4036,
+          "ratio": 0.0068
+        },
+        {
+          "q": 1074,
+          "ratio": 0.0063
+        }
+      ],
+      "canvasAttr": "ready",
+      "state": "ready",
+      "ctxOk": true
+    },
+    "closed": true,
+    "page_errors": [],
+    "console_errors": []
+  },
+  "layouts": [
+    {
+      "w": 360,
+      "h": 640,
+      "mobile": true,
+      "error": null,
+      "entry": {
+        "poster": {
+          "x": 115.1171875,
+          "y": 394.005859375,
+          "w": 129.74609375,
+          "h": 47.998046875,
+          "right": 244.86328125,
+          "bottom": 442.00390625
+        },
+        "main": {
+          "x": 32.1484375,
+          "y": 333.009765625,
+          "w": 295.693359375,
+          "h": 55.99609375,
+          "right": 327.841796875,
+          "bottom": 389.005859375
+        },
+        "posterSize": 47.998046875,
+        "mainSize": 55.99609375,
+        "overlap": false,
+        "hitPoster": true,
+        "hitMain": true,
+        "posterInView": true,
+        "mainInView": true,
+        "vw": 360,
+        "vh": 640,
+        "scrollW": 360,
+        "scrollH": 640,
+        "posterText": "把今天印成晚报",
+        "mainText": "收下晚报，等明天"
+      },
+      "overlay": {
+        "present": true,
+        "state": "ready",
+        "posterExport": "",
+        "posterShare": "",
+        "theme": "paper",
+        "role": "dialog",
+        "ariaModal": "true",
+        "labelledby": "poster-dialog-title",
+        "titleText": "晚报小报",
+        "labelText": "晚报小报",
+        "rootRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 640,
+          "right": 360,
+          "bottom": 640
+        },
+        "dialogRect": {
+          "x": 10,
+          "y": 37.671875,
+          "w": 340,
+          "h": 564.65625,
+          "right": 350,
+          "bottom": 602.328125
+        },
+        "canvasRect": {
+          "x": 24,
+          "y": 112.671875,
+          "w": 312,
+          "h": 414.65625,
+          "right": 336,
+          "bottom": 527.328125
+        },
+        "canvasW": 1080,
+        "canvasH": 1440,
+        "canvasState": "ready",
+        "canvasAspect": 0.7524,
+        "canvasInView": true,
+        "controls": [
+          {
+            "name": "top",
+            "rect": {
+              "x": 260,
+              "y": 49.671875,
+              "w": 74,
+              "h": 44,
+              "right": 334,
+              "bottom": 93.671875
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          },
+          {
+            "name": "save",
+            "rect": {
+              "x": 86,
+              "y": 546.328125,
+              "w": 106,
+              "h": 44,
+              "right": 192,
+              "bottom": 590.328125
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "存到手机"
+          },
+          {
+            "name": "bottom",
+            "rect": {
+              "x": 200,
+              "y": 546.328125,
+              "w": 74,
+              "h": 44,
+              "right": 274,
+              "bottom": 590.328125
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          }
+        ],
+        "footRect": {
+          "x": 14,
+          "y": 535.328125,
+          "w": 332,
+          "h": 63,
+          "right": 346,
+          "bottom": 598.328125
+        },
+        "statusText": "",
+        "longTipHidden": true,
+        "longTipText": "",
+        "previewHidden": true,
+        "previewSrc": "",
+        "viewport": [
+          360,
+          640
+        ],
+        "docScroll": [
+          360,
+          640
+        ],
+        "bodyScrollW": 468,
+        "overflowX": false,
+        "stageInert": true,
+        "stageAriaHidden": "true",
+        "htmlPosterOpen": true,
+        "bodyPosterOpen": true,
+        "htmlOverflow": "hidden",
+        "focus": {
+          "tag": "H2",
+          "text": "晚报小报",
+          "inside": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none"
+        },
+        "dialogs": 1
+      },
+      "stats": {
+        "missing": false,
+        "w": 1080,
+        "h": 1440,
+        "total": 1555200,
+        "alpha": 1555200,
+        "nonBgRatio": 0.2591,
+        "distinctQuants": 110,
+        "darkRatio": 0.0559,
+        "hash": 690201417,
+        "topColors": [
+          {
+            "q": 4094,
+            "ratio": 0.7409
+          },
+          {
+            "q": 4076,
+            "ratio": 0.0905
+          },
+          {
+            "q": 3412,
+            "ratio": 0.0481
+          },
+          {
+            "q": 801,
+            "ratio": 0.0463
+          },
+          {
+            "q": 3240,
+            "ratio": 0.0197
+          },
+          {
+            "q": 2131,
+            "ratio": 0.0097
+          },
+          {
+            "q": 4036,
+            "ratio": 0.0068
+          },
+          {
+            "q": 1074,
+            "ratio": 0.0063
+          }
+        ],
+        "canvasAttr": "ready",
+        "state": "ready",
+        "ctxOk": true
+      },
+      "shot": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb94-2026-12-26\\mb94-layout-360x640.png",
+      "closed_by_touch": true,
+      "page_errors": [],
+      "console_errors": []
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "mobile": true,
+      "error": null,
+      "entry": {
+        "poster": {
+          "x": 122.55257415771484,
+          "y": 431.97857666015625,
+          "w": 129.87451171875,
+          "h": 47.99090576171875,
+          "right": 252.42708587646484,
+          "bottom": 479.969482421875
+        },
+        "main": {
+          "x": 33.06041717529297,
+          "y": 370.7744140625,
+          "w": 308.8689880371094,
+          "h": 55.99615478515625,
+          "right": 341.92940521240234,
+          "bottom": 426.77056884765625
+        },
+        "posterSize": 47.99090576171875,
+        "mainSize": 55.99615478515625,
+        "overlap": false,
+        "hitPoster": true,
+        "hitMain": true,
+        "posterInView": true,
+        "mainInView": true,
+        "vw": 375,
+        "vh": 667,
+        "scrollW": 375,
+        "scrollH": 667,
+        "posterText": "把今天印成晚报",
+        "mainText": "收下晚报，等明天"
+      },
+      "overlay": {
+        "present": true,
+        "state": "ready",
+        "posterExport": "",
+        "posterShare": "",
+        "theme": "paper",
+        "role": "dialog",
+        "ariaModal": "true",
+        "labelledby": "poster-dialog-title",
+        "titleText": "晚报小报",
+        "labelText": "晚报小报",
+        "rootRect": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 667,
+          "right": 375,
+          "bottom": 667
+        },
+        "dialogRect": {
+          "x": 10,
+          "y": 41.171875,
+          "w": 355,
+          "h": 584.65625,
+          "right": 365,
+          "bottom": 625.828125
+        },
+        "canvasRect": {
+          "x": 24,
+          "y": 116.171875,
+          "w": 327,
+          "h": 434.65625,
+          "right": 351,
+          "bottom": 550.828125
+        },
+        "canvasW": 1080,
+        "canvasH": 1440,
+        "canvasState": "ready",
+        "canvasAspect": 0.7523,
+        "canvasInView": true,
+        "controls": [
+          {
+            "name": "top",
+            "rect": {
+              "x": 275,
+              "y": 53.171875,
+              "w": 74,
+              "h": 44,
+              "right": 349,
+              "bottom": 97.171875
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          },
+          {
+            "name": "save",
+            "rect": {
+              "x": 93.5,
+              "y": 569.828125,
+              "w": 106,
+              "h": 44,
+              "right": 199.5,
+              "bottom": 613.828125
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "存到手机"
+          },
+          {
+            "name": "bottom",
+            "rect": {
+              "x": 207.5,
+              "y": 569.828125,
+              "w": 74,
+              "h": 44,
+              "right": 281.5,
+              "bottom": 613.828125
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          }
+        ],
+        "footRect": {
+          "x": 14,
+          "y": 558.828125,
+          "w": 347,
+          "h": 63,
+          "right": 361,
+          "bottom": 621.828125
+        },
+        "statusText": "",
+        "longTipHidden": true,
+        "longTipText": "",
+        "previewHidden": true,
+        "previewSrc": "",
+        "viewport": [
+          375,
+          667
+        ],
+        "docScroll": [
+          375,
+          667
+        ],
+        "bodyScrollW": 476,
+        "overflowX": false,
+        "stageInert": true,
+        "stageAriaHidden": "true",
+        "htmlPosterOpen": true,
+        "bodyPosterOpen": true,
+        "htmlOverflow": "hidden",
+        "focus": {
+          "tag": "H2",
+          "text": "晚报小报",
+          "inside": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none"
+        },
+        "dialogs": 1
+      },
+      "stats": {
+        "missing": false,
+        "w": 1080,
+        "h": 1440,
+        "total": 1555200,
+        "alpha": 1555200,
+        "nonBgRatio": 0.2591,
+        "distinctQuants": 110,
+        "darkRatio": 0.0559,
+        "hash": 690201417,
+        "topColors": [
+          {
+            "q": 4094,
+            "ratio": 0.7409
+          },
+          {
+            "q": 4076,
+            "ratio": 0.0905
+          },
+          {
+            "q": 3412,
+            "ratio": 0.0481
+          },
+          {
+            "q": 801,
+            "ratio": 0.0463
+          },
+          {
+            "q": 3240,
+            "ratio": 0.0197
+          },
+          {
+            "q": 2131,
+            "ratio": 0.0097
+          },
+          {
+            "q": 4036,
+            "ratio": 0.0068
+          },
+          {
+            "q": 1074,
+            "ratio": 0.0063
+          }
+        ],
+        "canvasAttr": "ready",
+        "state": "ready",
+        "ctxOk": true
+      },
+      "shot": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb94-2026-12-26\\mb94-layout-375x667.png",
+      "closed_by_touch": true,
+      "page_errors": [],
+      "console_errors": []
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "mobile": true,
+      "error": null,
+      "entry": {
+        "poster": {
+          "x": 130.65432739257812,
+          "y": 507.984619140625,
+          "w": 128.68075561523438,
+          "h": 48,
+          "right": 259.3350830078125,
+          "bottom": 555.984619140625
+        },
+        "main": {
+          "x": 33.955989837646484,
+          "y": 446.56951904296875,
+          "w": 322.0880126953125,
+          "h": 55.998291015625,
+          "right": 356.044002532959,
+          "bottom": 502.56781005859375
+        },
+        "posterSize": 48,
+        "mainSize": 55.998291015625,
+        "overlap": false,
+        "hitPoster": true,
+        "hitMain": true,
+        "posterInView": true,
+        "mainInView": true,
+        "vw": 390,
+        "vh": 844,
+        "scrollW": 390,
+        "scrollH": 844,
+        "posterText": "把今天印成晚报",
+        "mainText": "收下晚报，等明天"
+      },
+      "overlay": {
+        "present": true,
+        "state": "ready",
+        "posterExport": "",
+        "posterShare": "",
+        "theme": "paper",
+        "role": "dialog",
+        "ariaModal": "true",
+        "labelledby": "poster-dialog-title",
+        "titleText": "晚报小报",
+        "labelText": "晚报小报",
+        "rootRect": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "right": 390,
+          "bottom": 844
+        },
+        "dialogRect": {
+          "x": 10,
+          "y": 119.671875,
+          "w": 370,
+          "h": 604.65625,
+          "right": 380,
+          "bottom": 724.328125
+        },
+        "canvasRect": {
+          "x": 24,
+          "y": 194.671875,
+          "w": 342,
+          "h": 454.65625,
+          "right": 366,
+          "bottom": 649.328125
+        },
+        "canvasW": 1080,
+        "canvasH": 1440,
+        "canvasState": "ready",
+        "canvasAspect": 0.7522,
+        "canvasInView": true,
+        "controls": [
+          {
+            "name": "top",
+            "rect": {
+              "x": 290,
+              "y": 131.671875,
+              "w": 74,
+              "h": 44,
+              "right": 364,
+              "bottom": 175.671875
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          },
+          {
+            "name": "save",
+            "rect": {
+              "x": 101,
+              "y": 668.328125,
+              "w": 106,
+              "h": 44,
+              "right": 207,
+              "bottom": 712.328125
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "存到手机"
+          },
+          {
+            "name": "bottom",
+            "rect": {
+              "x": 215,
+              "y": 668.328125,
+              "w": 74,
+              "h": 44,
+              "right": 289,
+              "bottom": 712.328125
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          }
+        ],
+        "footRect": {
+          "x": 14,
+          "y": 657.328125,
+          "w": 362,
+          "h": 63,
+          "right": 376,
+          "bottom": 720.328125
+        },
+        "statusText": "",
+        "longTipHidden": true,
+        "longTipText": "",
+        "previewHidden": true,
+        "previewSrc": "",
+        "viewport": [
+          390,
+          844
+        ],
+        "docScroll": [
+          390,
+          844
+        ],
+        "bodyScrollW": 483,
+        "overflowX": false,
+        "stageInert": true,
+        "stageAriaHidden": "true",
+        "htmlPosterOpen": true,
+        "bodyPosterOpen": true,
+        "htmlOverflow": "hidden",
+        "focus": {
+          "tag": "H2",
+          "text": "晚报小报",
+          "inside": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none"
+        },
+        "dialogs": 1
+      },
+      "stats": {
+        "missing": false,
+        "w": 1080,
+        "h": 1440,
+        "total": 1555200,
+        "alpha": 1555200,
+        "nonBgRatio": 0.2591,
+        "distinctQuants": 110,
+        "darkRatio": 0.0559,
+        "hash": 690201417,
+        "topColors": [
+          {
+            "q": 4094,
+            "ratio": 0.7409
+          },
+          {
+            "q": 4076,
+            "ratio": 0.0905
+          },
+          {
+            "q": 3412,
+            "ratio": 0.0481
+          },
+          {
+            "q": 801,
+            "ratio": 0.0463
+          },
+          {
+            "q": 3240,
+            "ratio": 0.0197
+          },
+          {
+            "q": 2131,
+            "ratio": 0.0097
+          },
+          {
+            "q": 4036,
+            "ratio": 0.0068
+          },
+          {
+            "q": 1074,
+            "ratio": 0.0063
+          }
+        ],
+        "canvasAttr": "ready",
+        "state": "ready",
+        "ctxOk": true
+      },
+      "shot": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb94-2026-12-26\\mb94-layout-390x844.png",
+      "closed_by_touch": true,
+      "page_errors": [],
+      "console_errors": []
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "mobile": true,
+      "error": null,
+      "entry": {
+        "poster": {
+          "x": 150.5093994140625,
+          "y": 596.685546875,
+          "w": 128.9578857421875,
+          "h": 47.9859619140625,
+          "right": 279.46728515625,
+          "bottom": 644.6715087890625
+        },
+        "main": {
+          "x": 36.353214263916016,
+          "y": 534.72607421875,
+          "w": 357.28192138671875,
+          "h": 55.9874267578125,
+          "right": 393.63513565063477,
+          "bottom": 590.7135009765625
+        },
+        "posterSize": 47.9859619140625,
+        "mainSize": 55.9874267578125,
+        "overlap": false,
+        "hitPoster": true,
+        "hitMain": true,
+        "posterInView": true,
+        "mainInView": true,
+        "vw": 430,
+        "vh": 932,
+        "scrollW": 430,
+        "scrollH": 932,
+        "posterText": "把今天印成晚报",
+        "mainText": "收下晚报，等明天"
+      },
+      "overlay": {
+        "present": true,
+        "state": "ready",
+        "posterExport": "",
+        "posterShare": "",
+        "theme": "paper",
+        "role": "dialog",
+        "ariaModal": "true",
+        "labelledby": "poster-dialog-title",
+        "titleText": "晚报小报",
+        "labelText": "晚报小报",
+        "rootRect": {
+          "x": 0,
+          "y": 0,
+          "w": 430,
+          "h": 932,
+          "right": 430,
+          "bottom": 932
+        },
+        "dialogRect": {
+          "x": 10,
+          "y": 137,
+          "w": 410,
+          "h": 658,
+          "right": 420,
+          "bottom": 795
+        },
+        "canvasRect": {
+          "x": 24,
+          "y": 212,
+          "w": 382,
+          "h": 508,
+          "right": 406,
+          "bottom": 720
+        },
+        "canvasW": 1080,
+        "canvasH": 1440,
+        "canvasState": "ready",
+        "canvasAspect": 0.752,
+        "canvasInView": true,
+        "controls": [
+          {
+            "name": "top",
+            "rect": {
+              "x": 330,
+              "y": 149,
+              "w": 74,
+              "h": 44,
+              "right": 404,
+              "bottom": 193
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          },
+          {
+            "name": "save",
+            "rect": {
+              "x": 121,
+              "y": 739,
+              "w": 106,
+              "h": 44,
+              "right": 227,
+              "bottom": 783
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "存到手机"
+          },
+          {
+            "name": "bottom",
+            "rect": {
+              "x": 235,
+              "y": 739,
+              "w": 74,
+              "h": 44,
+              "right": 309,
+              "bottom": 783
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          }
+        ],
+        "footRect": {
+          "x": 14,
+          "y": 728,
+          "w": 402,
+          "h": 63,
+          "right": 416,
+          "bottom": 791
+        },
+        "statusText": "",
+        "longTipHidden": true,
+        "longTipText": "",
+        "previewHidden": true,
+        "previewSrc": "",
+        "viewport": [
+          430,
+          932
+        ],
+        "docScroll": [
+          430,
+          932
+        ],
+        "bodyScrollW": 503,
+        "overflowX": false,
+        "stageInert": true,
+        "stageAriaHidden": "true",
+        "htmlPosterOpen": true,
+        "bodyPosterOpen": true,
+        "htmlOverflow": "hidden",
+        "focus": {
+          "tag": "H2",
+          "text": "晚报小报",
+          "inside": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none"
+        },
+        "dialogs": 1
+      },
+      "stats": {
+        "missing": false,
+        "w": 1080,
+        "h": 1440,
+        "total": 1555200,
+        "alpha": 1555200,
+        "nonBgRatio": 0.2591,
+        "distinctQuants": 110,
+        "darkRatio": 0.0559,
+        "hash": 690201417,
+        "topColors": [
+          {
+            "q": 4094,
+            "ratio": 0.7409
+          },
+          {
+            "q": 4076,
+            "ratio": 0.0905
+          },
+          {
+            "q": 3412,
+            "ratio": 0.0481
+          },
+          {
+            "q": 801,
+            "ratio": 0.0463
+          },
+          {
+            "q": 3240,
+            "ratio": 0.0197
+          },
+          {
+            "q": 2131,
+            "ratio": 0.0097
+          },
+          {
+            "q": 4036,
+            "ratio": 0.0068
+          },
+          {
+            "q": 1074,
+            "ratio": 0.0063
+          }
+        ],
+        "canvasAttr": "ready",
+        "state": "ready",
+        "ctxOk": true
+      },
+      "shot": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb94-2026-12-26\\mb94-layout-430x932.png",
+      "closed_by_touch": true,
+      "page_errors": [],
+      "console_errors": []
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "mobile": false,
+      "error": null,
+      "entry": {
+        "poster": {
+          "x": 649.4479370117188,
+          "y": 695.2567138671875,
+          "w": 141.0675048828125,
+          "h": 51.5635986328125,
+          "right": 790.5154418945312,
+          "bottom": 746.8203125
+        },
+        "main": {
+          "x": 499.99407958984375,
+          "y": 629.8865966796875,
+          "w": 439.9752197265625,
+          "h": 55.994873046875,
+          "right": 939.9692993164062,
+          "bottom": 685.8814697265625
+        },
+        "posterSize": 51.5635986328125,
+        "mainSize": 55.994873046875,
+        "overlap": false,
+        "hitPoster": true,
+        "hitMain": true,
+        "posterInView": true,
+        "mainInView": true,
+        "vw": 1440,
+        "vh": 900,
+        "scrollW": 1440,
+        "scrollH": 900,
+        "posterText": "把今天印成晚报",
+        "mainText": "收下晚报，等明天"
+      },
+      "overlay": {
+        "present": true,
+        "state": "ready",
+        "posterExport": "",
+        "posterShare": "",
+        "theme": "paper",
+        "role": "dialog",
+        "ariaModal": "true",
+        "labelledby": "poster-dialog-title",
+        "titleText": "晚报小报",
+        "labelText": "晚报小报",
+        "rootRect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "right": 1440,
+          "bottom": 900
+        },
+        "dialogRect": {
+          "x": 450,
+          "y": 34.328125,
+          "w": 540,
+          "h": 831.328125,
+          "right": 990,
+          "bottom": 865.65625
+        },
+        "canvasRect": {
+          "x": 464,
+          "y": 109.328125,
+          "w": 512,
+          "h": 681.328125,
+          "right": 976,
+          "bottom": 790.65625
+        },
+        "canvasW": 1080,
+        "canvasH": 1440,
+        "canvasState": "ready",
+        "canvasAspect": 0.7515,
+        "canvasInView": true,
+        "controls": [
+          {
+            "name": "top",
+            "rect": {
+              "x": 900,
+              "y": 46.328125,
+              "w": 74,
+              "h": 44,
+              "right": 974,
+              "bottom": 90.328125
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          },
+          {
+            "name": "save",
+            "rect": {
+              "x": 626,
+              "y": 809.65625,
+              "w": 106,
+              "h": 44,
+              "right": 732,
+              "bottom": 853.65625
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "存到手机"
+          },
+          {
+            "name": "bottom",
+            "rect": {
+              "x": 740,
+              "y": 809.65625,
+              "w": 74,
+              "h": 44,
+              "right": 814,
+              "bottom": 853.65625
+            },
+            "inView": true,
+            "hit": true,
+            "minDim": 44,
+            "disabled": false,
+            "text": "关闭"
+          }
+        ],
+        "footRect": {
+          "x": 454,
+          "y": 798.65625,
+          "w": 532,
+          "h": 63,
+          "right": 986,
+          "bottom": 861.65625
+        },
+        "statusText": "",
+        "longTipHidden": true,
+        "longTipText": "",
+        "previewHidden": true,
+        "previewSrc": "",
+        "viewport": [
+          1440,
+          900
+        ],
+        "docScroll": [
+          1440,
+          900
+        ],
+        "bodyScrollW": 1440,
+        "overflowX": false,
+        "stageInert": true,
+        "stageAriaHidden": "true",
+        "htmlPosterOpen": true,
+        "bodyPosterOpen": true,
+        "htmlOverflow": "hidden",
+        "focus": {
+          "tag": "H2",
+          "text": "晚报小报",
+          "inside": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "boxShadow": "none"
+        },
+        "dialogs": 1
+      },
+      "stats": {
+        "missing": false,
+        "w": 1080,
+        "h": 1440,
+        "total": 1555200,
+        "alpha": 1555200,
+        "nonBgRatio": 0.2591,
+        "distinctQuants": 110,
+        "darkRatio": 0.0559,
+        "hash": 690201417,
+        "topColors": [
+          {
+            "q": 4094,
+            "ratio": 0.7409
+          },
+          {
+            "q": 4076,
+            "ratio": 0.0905
+          },
+          {
+            "q": 3412,
+            "ratio": 0.0481
+          },
+          {
+            "q": 801,
+            "ratio": 0.0463
+          },
+          {
+            "q": 3240,
+            "ratio": 0.0197
+          },
+          {
+            "q": 2131,
+            "ratio": 0.0097
+          },
+          {
+            "q": 4036,
+            "ratio": 0.0068
+          },
+          {
+            "q": 1074,
+            "ratio": 0.0063
+          }
+        ],
+        "canvasAttr": "ready",
+        "state": "ready",
+        "ctxOk": true
+      },
+      "shot": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\mb94-2026-12-26\\mb94-layout-1440x900.png",
+      "closed_by_esc": true,
+      "page_errors": [],
+      "console_errors": []
+    }
+  ],
+  "passed": 25,
+  "total": 25,
+  "red": 0,
+  "results": [
+    {
+      "name": "p01_entry_gate_days",
+      "ok": true,
+      "msg": "d1.poster=None d2.poster=None d3.poster=把今天印成晚报 d4.poster=把今天印成晚报 main='收下晚报，等明天' amo='你已经连着 3 天开门营业，阿莫替你记着这份勤快。' page_errors=[] console_errors=[] err=None"
+    },
+    {
+      "name": "p02_lazy_open_only",
+      "ok": true,
+      "msg": "perf_before=[] new_requests=['/src/render/posterView.ts', '/src/render/posterCanvas.ts', '/src/render/posterExport.ts', '/src/render/posterLayout.ts']"
+    },
+    {
+      "name": "p03_overlay_canvas_1080x1440",
+      "ok": true,
+      "msg": "role=dialog ariaModal=true label='晚报小报' theme=paper canvas=1080x1440 state=ready controls=[('top', None, 44, True), ('save', None, 44, True), ('bottom', None, 44, True)]"
+    },
+    {
+      "name": "p04_real_pixels_ink",
+      "ok": true,
+      "msg": "alpha=1555200 nonBg=0.2591 darkRatio=0.0559 quants=110 hash=690201417 png={'ok': True, 'path': 'D:\\\\项目\\\\REA\\\\REA\\\\重构\\\\老友粉店\\\\game\\\\data\\\\evidence\\\\mb94-2026-12-26\\\\mb94-poster-day3.png', 'bytes': 111121}"
+    },
+    {
+      "name": "p05_real_data_coupling_two_days",
+      "ok": true,
+      "msg": "day3 hash=690201417 stats={'revenue': '892', 'served': '72', 'cash': '21289', 'score': '69'} ; day4 hash=578268267 stats={'revenue': '858', 'served': '71', 'cash': '22822', 'score': '69'}"
+    },
+    {
+      "name": "p06_missing_data_hides_entry",
+      "ok": true,
+      "msg": "poster=None main='收下晚报，等明天' next_morning=True error=None page_errors=[]"
+    },
+    {
+      "name": "p07_focus_trap_and_ring",
+      "ok": true,
+      "msg": "init={'tag': 'H2', 'text': '晚报小报', 'inside': True, 'outlineStyle': 'solid', 'outlineWidth': '3px', 'boxShadow': 'none'} insideTabs=True visited=[('BUTTON', 'poster-btn poster-close-bottom'), ('BUTTON', 'poster-btn poster-close-top'), ('BUTTON', 'poster-btn poster-save')] ring=True inert=True htmlOpen=True"
+    },
+    {
+      "name": "p08_esc_button_back_close_restore",
+      "ok": true,
+      "msg": "esc={'root': False, 'activeCls': 'daily-link daily-poster-open', 'activeIsPoster': True, 'stageInert': False, 'htmlOpen': False, 'bodyOpen': False} back={'root': False, 'activeCls': 'daily-link daily-poster-open', 'activeIsPoster': True, 'act': 'evening'} bottom={'root': False, 'activeCls': 'daily-link daily-poster-open'}"
+    },
+    {
+      "name": "p09_touch_entry_bottom_reach",
+      "ok": true,
+      "msg": "entry poster=48 main=55.998291015625 overlap=False hit=True/True bottomCtl=(44, True) foot={'x': 14, 'y': 657.328125, 'w': 362, 'h': 63, 'right': 376, 'bottom': 720.328125}"
+    },
+    {
+      "name": "p10_download_png_and_url_revoke",
+      "ok": true,
+      "msg": "suggested='老友晚报-第3天.png' png={'ok': True, 'bytes': 111121, 'sig': True, 'w': 1080, 'h': 1440, 'path': 'D:\\\\项目\\\\REA\\\\REA\\\\重构\\\\老友粉店\\\\game\\\\data\\\\evidence\\\\mb94-2026-12-26\\\\mb94-poster-download.png'} urls={'created': 1, 'revoked': 1, 'live': {}, 'urls': ['blob:http://localhost:4259/008e5d2f-f317-43a0-ad5e-500a82a49e8c']} urls_after_close={'created': 1, 'revoked': 1, 'live': {}, 'urls': ['blob:http://localhost:4259/008e5d2f-f317-43a0-ad5e-500a82a49e8c']} req_after_save=0 export=downloaded err=None"
+    },
+    {
+      "name": "p11_system_share_first",
+      "ok": true,
+      "msg": "share={'canCalls': 1, 'calls': [{'count': 1, 'type': 'image/png', 'name': '老友晚报-第3天.png', 'title': '老友晚报 · 第3天', 'text': '望州老友粉 · 第3天'}], 'mode': 'resolve'} export=shared downloads=None req=0 err=None"
+    },
+    {
+      "name": "p12a_cancel_not_error",
+      "ok": true,
+      "msg": "export=cancelled present=True status='已取消分享，小报还在这儿。' downloads=None urls={'created': 0, 'revoked': 0, 'live': {}, 'urls': []} err=None"
+    },
+    {
+      "name": "p12b_share_exception_fallback_download",
+      "ok": true,
+      "msg": "export=downloaded suggested='老友晚报-第3天.png' png={'ok': True, 'bytes': 111121, 'sig': True, 'w': 1080, 'h': 1440, 'path': 'D:\\\\项目\\\\REA\\\\REA\\\\重构\\\\老友粉店\\\\game\\\\data\\\\evidence\\\\mb94-2026-12-26\\\\mb94-poster-share-fallback.png'} urls={'created': 1, 'revoked': 1, 'live': {}, 'urls': ['blob:http://localhost:4259/4c3e1615-d891-4dd1-b546-502c406fb319']} err=None"
+    },
+    {
+      "name": "p13_longpress_third_level",
+      "ok": true,
+      "msg": "state=longpress export=longpress tip='这个浏览器不能直接存图，长按或截屏留下这一张小报。' tipHidden=False previewHidden=True canvas=ready rootAfter=False err=None"
+    },
+    {
+      "name": "p14_zero_new_network",
+      "ok": true,
+      "msg": "poster_open_new=['/src/render/posterView.ts', '/src/render/posterCanvas.ts', '/src/render/posterExport.ts', '/src/render/posterLayout.ts'] forbidden_open=[] export_new(dl/share/fb)=0/0/0 reopen_new=0 offline_new=0 app_boot_informational=9"
+    },
+    {
+      "name": "p15_offline_cached_and_cold_chunk_safe",
+      "ok": true,
+      "msg": "offline_hash=690201417 same=True req=0 ; cold note='小报没铺开，晚报还在；过会儿再试一次。' dialog=False next_morning=True errors=[]/[] err=None"
+    },
+    {
+      "name": "p16a_canvas2d_unavailable_isolated",
+      "ok": true,
+      "msg": "poster=None main='收下晚报，等明天' next_morning=True dialogs=0 errors=[]/[] err=None"
+    },
+    {
+      "name": "p16b_font_failure_safe_error",
+      "ok": true,
+      "msg": "state=error canvas=error status='这张小报暂时画不出来，晚报还在，关掉不影响营业。' saveDisabled=[True] rootAfter=False mainAfter={'disabled': False, 'text': '收下晚报，等明天'} errors=[]/[] err=None"
+    },
+    {
+      "name": "p17a_reduced_motion_no_animation",
+      "ok": true,
+      "msg": "mql=True rows=[('poster-backdrop', 0, 0, 'none'), ('poster-dialog', 0, 0, 'none'), ('poster-title', 0, 0, 'none'), ('poster-btn poster-close-top', 0, 0, 'none'), ('poster-btn poster-save', 0, 0, 'none'), ('poster-btn poster-close-bottom', 0, 0, 'none')] err=None"
+    },
+    {
+      "name": "p17b_layout_360x640",
+      "ok": true,
+      "msg": "entry=47.998046875/55.99609375 overlap=False canvasRect={'x': 24, 'y': 112.671875, 'w': 312, 'h': 414.65625, 'right': 336, 'bottom': 527.328125} aspect=0.7524 overflowX=False controls=[('top', 44, True, True), ('save', 44, True, True), ('bottom', 44, True, True)] foot={'x': 14, 'y': 535.328125, 'w': 332, 'h': 63, 'right': 346, 'bottom': 598.328125} err=None"
+    },
+    {
+      "name": "p17b_layout_375x667",
+      "ok": true,
+      "msg": "entry=47.99090576171875/55.99615478515625 overlap=False canvasRect={'x': 24, 'y': 116.171875, 'w': 327, 'h': 434.65625, 'right': 351, 'bottom': 550.828125} aspect=0.7523 overflowX=False controls=[('top', 44, True, True), ('save', 44, True, True), ('bottom', 44, True, True)] foot={'x': 14, 'y': 558.828125, 'w': 347, 'h': 63, 'right': 361, 'bottom': 621.828125} err=None"
+    },
+    {
+      "name": "p17b_layout_390x844",
+      "ok": true,
+      "msg": "entry=48/55.998291015625 overlap=False canvasRect={'x': 24, 'y': 194.671875, 'w': 342, 'h': 454.65625, 'right': 366, 'bottom': 649.328125} aspect=0.7522 overflowX=False controls=[('top', 44, True, True), ('save', 44, True, True), ('bottom', 44, True, True)] foot={'x': 14, 'y': 657.328125, 'w': 362, 'h': 63, 'right': 376, 'bottom': 720.328125} err=None"
+    },
+    {
+      "name": "p17b_layout_430x932",
+      "ok": true,
+      "msg": "entry=47.9859619140625/55.9874267578125 overlap=False canvasRect={'x': 24, 'y': 212, 'w': 382, 'h': 508, 'right': 406, 'bottom': 720} aspect=0.752 overflowX=False controls=[('top', 44, True, True), ('save', 44, True, True), ('bottom', 44, True, True)] foot={'x': 14, 'y': 728, 'w': 402, 'h': 63, 'right': 416, 'bottom': 791} err=None"
+    },
+    {
+      "name": "p17b_layout_1440x900",
+      "ok": true,
+      "msg": "entry=51.5635986328125/55.994873046875 overlap=False canvasRect={'x': 464, 'y': 109.328125, 'w': 512, 'h': 681.328125, 'right': 976, 'bottom': 790.65625} aspect=0.7515 overflowX=False controls=[('top', 44, True, True), ('save', 44, True, True), ('bottom', 44, True, True)] foot={'x': 454, 'y': 798.65625, 'w': 532, 'h': 63, 'right': 986, 'bottom': 861.65625} err=None"
+    },
+    {
+      "name": "p18_reopen_deterministic_and_new_data_differs",
+      "ok": true,
+      "msg": "day3=690201417 reopen=690201417 day4=578268267"
+    }
+  ]
+}
