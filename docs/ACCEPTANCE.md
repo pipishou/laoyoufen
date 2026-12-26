@@ -3310,4 +3310,4 @@ MB90′ 是老板 2026-12-25 拍板「体验升级按推荐方案放行」后的
 ### 一百一十三·三 缺口与上线
 
 - **MB92-G1** daily 无玩家可见独立静音/音频偏好入口（本批只无界面地尊重已有持久总静音与 SFX 设置；后续若加入口应加载 game-ui-ux 并截图）；**MB92-G2** 真起热温度反馈 P1423 仍未做；**MB92-G3** 无真人听感、分贝、三真人两天试玩。IT-13 多视口可见入口未跑（not_run）；MB89′ IT-15 真人记录仍欠。
-- 上线与线上核对：待 W0 部署后回填（见 `runs/W0-mb92-mb93-closeout/` 部署/线上日志）。
+- 上线与线上核对：W0 `deploy-cli.ps1 -SkipBuild` exit 0（包 md5 `26dbf81fa79f0cd42a79b89bea151215`、262 块）；远端静态 16 文件、API active、nginx rc0；部署脚本 [5/5] 全 ok 且线上 `assets/index-DBXIlJJx.js` 与本地 dist 一致。W0 另测外网：首页 200（2443 B，命中 `index-DBXIlJJx.js`）、资源 200（714405 B）、`/laoyou-api/health` `ok=true ai=true events=93 ts=2026-12-26T11:34:09+0800`。日志在 `runs/W0-mb92-mb93-closeout/deploy.log`。

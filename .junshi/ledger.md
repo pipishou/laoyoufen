@@ -3157,6 +3157,7 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - W0 收口发现 `runs/mb93/run.json` 首版过不了 `test_gate`（通道名、numbers 分级、verdict、缺 03-验收）；W3 仅修 `runs/mb93/{run.json,summary.json}` 并补 `03-验收.md` → `eeaf7667`，无产品改动；W0 合 main `9475ebf1` 后亲跑 test_gate PASS（19 pass；S1 2 / S2 16 / S3 1；release pass）。W0 合并后亲跑 tsc rc0、全量 vitest **258 文件 / 2660 例全过**、build×2 同 id `bd4f9dd12d`、copy_gate/debug_exit rc0（`runs/W0-mb92-mb93-closeout/`；与 MB92 合并后的总数）。
 - 文档：`docs/批MB93-阿莫记忆-2026-12-25.md` 加 §九 W0 收口；`docs/ACCEPTANCE.md` 头部加当期指针、末尾新增 §五·一百一十二。
 - 还剩：MB93-G1 出牌页看不到所学、G2 不跨设备、G3 模板 id 未验签（已安全降级）、G4 无最后更新时间、G5 无真人五天复验；旧债 MB89′ S0 IT-15 三名真人各两天记录仍欠，不称全面验收完成。
+- 上线：随 MB92 同包 `deploy-cli.ps1 -SkipBuild` exit 0（md5 `26dbf81fa79f0cd42a79b89bea151215`）；外网 `home 200 / asset 200 / health ok=true ai=true events=93`，线上构建 `index-DBXIlJJx.js` 与本地一致。
 
 ### 行 277 · 2026-12-26 · MB92′ 收口：听得见的锅气（W1 六场景全绿 + 四种子不变，已合 main）
 
@@ -3165,3 +3166,4 @@ ead_src_keys() 改指 game/src/sim/offbook.ts（解 P1137），读不到就打�
 - W0 合并后亲跑（`runs/W0-mb92-mb93-closeout/`）：tsc rc0；全量 **258 文件 / 2660 例全过**（168.4s）；build×2 同 id **`bd4f9dd12d`**、9 assets（`index-DBXIlJJx.js` 714.40 kB / gzip 267.82 kB、`index-ZdwurPEd.css` 166.43 kB / gzip 27.93 kB）；copy_gate rc0、debug_exit rc0（7 JS，只挂 `window.__laoyou`）；main 复核 test_gate mb92 PASS。
 - 文档：`docs/批MB92-锅气声音-2026-12-25.md` 加 §九 W0 收口；`docs/ACCEPTANCE.md` 当期换 MB92、末尾新增 §五·一百一十三。
 - 缺口：MB92-G1 daily 可见独立音频偏好入口未做；G2 真起热温度仍 P1423；G3 无真人听感/分贝/三天试玩；IT-13 not_run；MB89′ IT-15 真人两天记录仍欠。
+- 上线：`deploy-cli.ps1 -SkipBuild` exit 0（262 块；远端静态 16 文件/nginx rc0/API active）；[5/5] 全 ok，线上 `assets/index-DBXIlJJx.js` 与本地 dist 一致。W0 独立验证首页 200（2443 B）、资源 200（714405 B）、health `ok=true ai=true events=93`；`runs/W0-mb92-mb93-closeout/deploy.log`。
