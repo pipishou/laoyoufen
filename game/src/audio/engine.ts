@@ -46,6 +46,25 @@ function applyGain(): void {
   master.gain.setTargetAtTime(target, ctx.currentTime, 0.02);
 }
 
+type AudioChangeListener = () => void;
+const listeners = new Set<AudioChangeListener>();
+
+/** 批 MB92′：只通知“已解锁 / 静音 / 音效开关”变化；订阅者绝不影响既有音频流程。 */
+export function subscribeAudio(listener: AudioChangeListener): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function notifyAudioChange(): void {
+  for (const listener of Array.from(listeners)) {
+    try {
+      listener();
+    } catch {
+      /* 纯观察者异常不能反向打断 BGM/SFX */
+    }
+  }
+}
+
 export function unlockAudio(): void {
   if (typeof window === "undefined") return;
   if (!ctx) {
@@ -64,8 +83,17 @@ export function unlockAudio(): void {
       return;
     }
   }
-  if (ctx.state === "suspended") void ctx.resume();
+  if (ctx.state === "suspended") {
+    try {
+      void Promise.resolve(ctx.resume()).catch(() => {
+        /* 浏览器暂时拒绝恢复：保留已建节点，营业继续；不在失败后无条件再试 */
+      });
+    } catch {
+      /* 部分旧 WebView 的 resume 同步抛错，按同样降级处理 */
+    }
+  }
   applyGain();
+  notifyAudioChange();
 }
 
 export function audioContext(): AudioContext | null {
@@ -84,6 +112,7 @@ export function setMuted(muted: boolean): void {
   settings = { ...settings, muted };
   persist();
   applyGain();
+  notifyAudioChange();
 }
 
 export function toggleMuted(): boolean {
@@ -123,8 +152,10 @@ export function isSfxOn(): boolean {
 
 export function setBgmOn(on: boolean): void {
   bgmOn = on;
+  notifyAudioChange();
 }
 
 export function setSfxOn(on: boolean): void {
   sfxOn = on;
+  notifyAudioChange();
 }
