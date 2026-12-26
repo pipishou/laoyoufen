@@ -41,6 +41,8 @@ import { applyNewbieDefaults, coachTune, defaultsCardHtml, isNewbieDay } from ".
 import { modeHref } from "./mode";
 import { runTalkAt, formatMoney, BUSY_WAITING, type GuestBubble, type RunTalkPrev } from "./runTalk";
 import { createLiveFx, diffLiveView, liveViewOf, type LiveFxHandle, type LiveView } from "../render/liveFx";
+import { POSTER_THEME, buildPosterModel, supportsPosterCanvas, type PosterModel } from "../render/posterModel";
+import type { PosterOverlayHandle } from "../render/posterView";
 import {
   createNarrativeStore,
   localEveningOutcome,
@@ -191,6 +193,8 @@ export interface DailyShell {
   liveState(): GameState | null;
   /** live running 时返回当前节奏倍速，其余回退 classic 倍速。 */
   liveSpeed(): number | null;
+  /** 批 MB94′：当前晚报小报模型（不合法/非晚报/环境无 Canvas2D 时为 null）；只读快照。 */
+  posterModel(): PosterModel | null;
 }
 
 export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell {
@@ -239,6 +243,11 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let amoPanelOpener: HTMLElement | null = null;
   let amoConfirmAll = false;
   let amoMsg = "";
+  // 批 MB94′ · 晚报小报：模型只来自 save.report + 主 state（真实 days[].menuSold）+ MB93′ amoLine。
+  let posterModel: PosterModel | null = null;
+  let posterOpening = false;
+  let posterHandle: PosterOverlayHandle | null = null;
+  let posterLoadNote = 0;
   // 批 MB86′：live 控制器的分钟只由 WorldScene 喂；box 保留旧 9 秒纸盒。
   let live: LiveDay | null = null;
   // 批 MB87′：给手 —— 头顶气泡 8 秒→手边 1 枚；事件纸条 6 秒自动选 0；快照刷新续走。
@@ -636,6 +645,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       ${amoLine ? `<p class="daily-amo-remember" data-amo-remember data-amo-fact="${esc(amoLine.factId)}" data-amo-template="${esc(amoLine.templateId)}" data-amo-mention="${esc(amoLine.mentionKey)}"><span class="daily-amo-tag">阿莫记得</span><span data-amo-line-text>${esc(amoLine.text)}</span></p>` : ""}
       <div class="daily-actions">
         <button type="button" class="daily-primary" data-flow-cta="next-day" data-act="flow-next-day">收下晚报，等明天</button>
+        ${posterModel ? `<button type="button" class="daily-link daily-poster-open" data-flow-cta="poster" data-act="flow-poster">把今天印成晚报</button><span class="daily-poster-note" data-flow-poster-note role="status" hidden></span>` : ""}
       </div>
     </section>`;
   }
@@ -1212,6 +1222,57 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     saveMemoryDoc(storage, amoDoc);
   }
 
+  // ── 批 MB94′ · 晚报小报 ───────────────────────────────────────────────
+  function setPosterNote(text: string): void {
+    const el = shell.querySelector<HTMLElement>("[data-flow-poster-note]");
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = text === "";
+  }
+
+  function closePosterHandle(): void {
+    const handle = posterHandle;
+    posterHandle = null;
+    if (!handle) return;
+    try {
+      handle.forceClose();
+    } catch {
+      /* 浮层关闭失败不影响晚报本体 */
+    }
+  }
+
+  /**
+   * 点开才懒加载小报 chunk（同源 Vite 静态文件，零 /laoyou-api、零外链、零 fetch）。
+   * 冷离线/旧缓存没 chunk：动态 import 失败只写安全提示，不抛到页面，不改营业状态。
+   */
+  function openPoster(opener: HTMLElement): void {
+    if (posterOpening || posterHandle || save.act !== "evening" || !save.report || !posterModel) return;
+    const model = posterModel;
+    posterOpening = true;
+    setPosterNote("");
+    import("../render/posterView")
+      .then((mod) => mod.openPosterView(model, opener))
+      .then(({ opened, handle }) => {
+        posterOpening = false;
+        if (!opened || !handle) {
+          posterLoadNote += 1;
+          handle?.forceClose();
+          if (save.act === "evening") setPosterNote("小报没铺开，晚报还在；过会儿再试一次。");
+          return;
+        }
+        if (save.act !== "evening") {
+          handle.forceClose();
+          return;
+        }
+        posterHandle = handle;
+      })
+      .catch(() => {
+        posterOpening = false;
+        posterLoadNote += 1;
+        if (save.act === "evening") setPosterNote("小报没铺开，晚报还在；过会儿再试一次。");
+      });
+  }
+
   function amoPanelInner(): string {
     const items = memoryPanelItems(amoDoc);
     const rows = items.length
@@ -1358,8 +1419,12 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
 
   function render(): void {
     disposeLiveFx();
+    closePosterHandle();
     if (save.act !== "cards") deckOpen = false;
-    if (save.act !== "evening" || !save.report) amoLine = null;
+    if (save.act !== "evening" || !save.report) {
+      amoLine = null;
+      posterModel = null;
+    }
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
     shell.dataset.dialect = dialect;
@@ -1388,6 +1453,17 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       const ctx = eveningCtx(save.report);
       const outcome = resolveEvening(ctx);
       renderedEveningKey = narrativeCacheKey(ctx);
+      posterModel = null;
+      if (!BOX_MODE && supportsPosterCanvas()) {
+        const built = buildPosterModel({
+          theme: POSTER_THEME,
+          facts: save.report,
+          state,
+          amoLine: amoLine?.text ?? null,
+        });
+        if (built.ok) posterModel = built.model;
+        else posterLoadNote += 1;
+      }
       shell.innerHTML = eveningHtml(save.report, outcome);
       ensureEvening(ctx);
     } else {
@@ -1634,6 +1710,8 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       if (kind === "frenzy" || kind === "serve" || kind === "pull") liveHandClick(kind);
     } else if (act === "flow-live-event" && save.act === "running" && live) {
       liveEventClick(target.dataset.liveEventChoice === "1" ? 1 : 0);
+    } else if (act === "flow-poster" && save.act === "evening") {
+      openPoster(target);
     } else if (act === "flow-next-day" && save.act === "evening") {
       openingRename = false;
       save = { ...save, act: "morning", day: save.day + 1, planId: null, startedAt: null, report: null, fireUsed: 0 };
@@ -1748,5 +1826,6 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     onWorldMinute,
     liveState: () => (save.act === "running" && live && !live.done ? live.state : null),
     liveSpeed: () => (save.act === "running" && live && !live.done ? LIVE_PACE[livePace].speed : null),
+    posterModel: () => (posterModel ? { ...posterModel } : null),
   };
 }
