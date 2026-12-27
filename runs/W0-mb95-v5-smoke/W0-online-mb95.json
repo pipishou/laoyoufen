@@ -1,0 +1,216 @@
+{
+  "url": "http://8.134.86.249/laoyoufen/?mode=daily&daily=live&seed=164&arm=C&livepace=fast",
+  "started_at": "2026-12-27T23:31:49",
+  "deployed": {
+    "checked": 17,
+    "same": 17,
+    "rows": [
+      {
+        "path": "assets/beat-BwTccPXY.js",
+        "status": 200,
+        "bytes": 3283,
+        "same": true,
+        "local_sha256": "c159ee15aa6044374f46e354dcfa3da4aab3f8f85dd39365e6ef851da71025fe",
+        "online_sha256": "c159ee15aa6044374f46e354dcfa3da4aab3f8f85dd39365e6ef851da71025fe"
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "bytes": 69404,
+        "same": true,
+        "local_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9",
+        "online_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9"
+      },
+      {
+        "path": "assets/index-B2Dt_jtG.js",
+        "status": 200,
+        "bytes": 769045,
+        "same": true,
+        "local_sha256": "4b550eaadcda0e5fba3b6b686208ec96521cb319704633c62ed09000782bf313",
+        "online_sha256": "4b550eaadcda0e5fba3b6b686208ec96521cb319704633c62ed09000782bf313"
+      },
+      {
+        "path": "assets/index-B3TX4hns.css",
+        "status": 200,
+        "bytes": 178594,
+        "same": true,
+        "local_sha256": "9bbf567bd78743ed9135d9735fcad02184432aebbfb514bafa740ac0231b3711",
+        "online_sha256": "9bbf567bd78743ed9135d9735fcad02184432aebbfb514bafa740ac0231b3711"
+      },
+      {
+        "path": "assets/ledger-BlNWNu7h.js",
+        "status": 200,
+        "bytes": 8666,
+        "same": true,
+        "local_sha256": "4ad924535877628a95ab414acb3429b568fe94148b8b74434edc7fca8ab2a420",
+        "online_sha256": "4ad924535877628a95ab414acb3429b568fe94148b8b74434edc7fca8ab2a420"
+      },
+      {
+        "path": "assets/panels-D89IE7wT.js",
+        "status": 200,
+        "bytes": 99747,
+        "same": true,
+        "local_sha256": "90aedf8d393150d58e765470a7d6774c82bd4400846bc1df92a54dfaf8bed6fd",
+        "online_sha256": "90aedf8d393150d58e765470a7d6774c82bd4400846bc1df92a54dfaf8bed6fd"
+      },
+      {
+        "path": "assets/phaser-bgHyXif_.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true,
+        "local_sha256": "fd9c6e774861ff8b8f5751532648b73b6743068b78885ce4fe12c424a1bff36c",
+        "online_sha256": "fd9c6e774861ff8b8f5751532648b73b6743068b78885ce4fe12c424a1bff36c"
+      },
+      {
+        "path": "assets/posterView-BvuNo4nK.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true,
+        "local_sha256": "ac96cdaa2674cc0ed576ec14dd7114259e18af31ee363acc7b744b3428760454",
+        "online_sha256": "ac96cdaa2674cc0ed576ec14dd7114259e18af31ee363acc7b744b3428760454"
+      },
+      {
+        "path": "assets/setup-BTqj342M.js",
+        "status": 200,
+        "bytes": 3874,
+        "same": true,
+        "local_sha256": "f85df5c5fad6b4348d4b108360df354fb7d084f5719aad98135811af9c233b68",
+        "online_sha256": "f85df5c5fad6b4348d4b108360df354fb7d084f5719aad98135811af9c233b68"
+      },
+      {
+        "path": "assets/world-qe2OtwCk.js",
+        "status": 200,
+        "bytes": 11802,
+        "same": true,
+        "local_sha256": "63daf24df856e0f387a28f44e774a9a2b24f3f1b6a091e4c1c548dd80f294096",
+        "online_sha256": "63daf24df856e0f387a28f44e774a9a2b24f3f1b6a091e4c1c548dd80f294096"
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true,
+        "local_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03",
+        "online_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03"
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true,
+        "local_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104",
+        "online_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104"
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true,
+        "local_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b",
+        "online_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b"
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true,
+        "local_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449",
+        "online_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449"
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 2443,
+        "same": true,
+        "local_sha256": "c1fdd6a6679ad7a88551ae2ed29ef5a663c5b7248bbe2612c9ef40b72852d636",
+        "online_sha256": "c1fdd6a6679ad7a88551ae2ed29ef5a663c5b7248bbe2612c9ef40b72852d636"
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true,
+        "local_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5",
+        "online_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5"
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true,
+        "local_sha256": "29471577928fe05f1b43d9174485a532d93009613190bfffec993163079a1e9f",
+        "online_sha256": "29471577928fe05f1b43d9174485a532d93009613190bfffec993163079a1e9f"
+      }
+    ],
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "index-B2Dt_jtG.js",
+      "index-B3TX4hns.css"
+    ]
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "select": {
+    "act": "cards",
+    "art": "v5",
+    "select": {
+      "ready": "1",
+      "issues": ""
+    },
+    "live": null,
+    "evening": null,
+    "deckRows": 0,
+    "pace": null,
+    "headline": null,
+    "body": null,
+    "served": null
+  },
+  "deck_rows": 12,
+  "live": {
+    "act": "running",
+    "art": "v5",
+    "select": null,
+    "live": {
+      "ready": "1",
+      "issues": ""
+    },
+    "evening": null,
+    "deckRows": 0,
+    "pace": "fast",
+    "headline": null,
+    "body": null,
+    "served": null
+  },
+  "pace": {
+    "before": "fast",
+    "after": "slow",
+    "live": {
+      "ready": "1",
+      "issues": ""
+    }
+  },
+  "evening": {
+    "act": "evening",
+    "art": "v5",
+    "select": null,
+    "live": null,
+    "evening": {
+      "ready": "1",
+      "issues": ""
+    },
+    "deckRows": 0,
+    "pace": null,
+    "headline": "阿莫算完账了：今天卖出五十八碗。",
+    "body": "第一天，进账七百三十四元，钱匣比出门时多了六百零五元，味道分七十一。",
+    "served": "58"
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 0,
+  "api_rows": [],
+  "api_non_2xx": [],
+  "requests_total": 9,
+  "ok": true,
+  "finished_at": "2026-12-27T23:34:31"
+}

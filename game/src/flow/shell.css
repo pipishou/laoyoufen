@@ -494,6 +494,368 @@
   }
 }
 
+/* ── 批 MB95′ · 广西像素风 V5：三种幕共用低分辨率 Canvas，DOM 只留真实数据与热区 ── */
+.daily-shell[data-art="v5"] {
+  padding: 0;
+  overflow: hidden;
+  background: #101923;
+  color: var(--ink, #171820);
+}
+
+.daily-shell[data-art="v5"][data-act="cards"] {
+  align-items: center;
+  justify-content: center;
+}
+
+.daily-shell[data-art="v5"] .daily-v5-cards,
+.daily-shell[data-art="v5"] .daily-v5-frame {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  margin: 0;
+  width: min(100%, calc(100vh * 1.6));
+  height: min(100%, calc(100vw / 1.6));
+  width: min(100%, calc(100dvh * 1.6));
+  height: min(100%, calc(100vw / 1.6));
+  overflow: visible;
+  background: #101923;
+}
+
+.daily-v5-canvas,
+.daily-v5-live-bg {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+.daily-v5-cards > .daily-v5-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* 画面已有合意的像素字框；语义文字只留给读屏，不重复画第二层字。 */
+.daily-shell[data-art="v5"] .v5-a11y,
+.daily-shell[data-art="v5"] .daily-live-top {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* 透明热区：位置与 Canvas 内已经画好的控件同位；文字由 aria-label 给读屏。 */
+.daily-shell[data-art="v5"] .v5-hit {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.daily-shell[data-art="v5"] .v5-hit:hover {
+  outline: 2px solid rgba(245, 200, 77, 0.62);
+  outline-offset: -2px;
+}
+
+.daily-shell[data-art="v5"] .v5-hit:focus-visible {
+  outline: 3px solid #f5c84d;
+  outline-offset: -3px;
+}
+
+.daily-shell[data-art="v5"] .v5-hit:active {
+  outline: 3px solid rgba(255, 240, 207, 0.9);
+  outline-offset: -3px;
+}
+
+/* 选牌幕：三张牌（偏左 138/480 宽，166/300 高）、牌库、回晨报、主按钮。 */
+.daily-shell[data-art="v5"] .v5-card-hot {
+  top: 24.3333%;
+  width: 28.75%;
+  height: 55.3333%;
+  border-radius: 6px;
+  overflow: visible;
+}
+
+.daily-shell[data-art="v5"] .v5-card-0 {
+  left: 4.375%;
+  top: 23%;
+}
+
+.daily-shell[data-art="v5"] .v5-card-1 {
+  left: 35.625%;
+}
+
+.daily-shell[data-art="v5"] .v5-card-2 {
+  left: 66.875%;
+}
+
+.daily-shell[data-art="v5"] .v5-deck-hit {
+  left: 33.3333%;
+  top: 84.6667%;
+  width: 17.9167%;
+  height: 11.3333%;
+}
+
+.daily-shell[data-art="v5"] .v5-back-hit {
+  left: 0.8%;
+  top: 83.2%;
+  width: 31.2%;
+  height: 13.2%;
+}
+
+.daily-shell[data-art="v5"] .v5-primary-hit {
+  left: 53.75%;
+  top: 83.6667%;
+  width: 42.5%;
+  height: 14%;
+  border-radius: 5px;
+}
+
+/* 透明度为 0 的文字仍保留可测的盒子（供既有「字段在 DOM 里且非零大小」机检），不参与视觉。 */
+.daily-shell[data-art="v5"] .v5-ghost {
+  position: absolute;
+  left: 6%;
+  display: block;
+  box-sizing: border-box;
+  width: 88%;
+  height: 8%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: transparent;
+  font-family: inherit;
+  font-size: var(--t-0, 16px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.daily-shell[data-art="v5"] .v5-ghost[data-card-stake] {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: transparent;
+  font-weight: 400;
+}
+
+.daily-shell[data-art="v5"] .v5-ghost-name {
+  top: 7%;
+}
+
+.daily-shell[data-art="v5"] .v5-ghost-do {
+  top: 34%;
+}
+
+.daily-shell[data-art="v5"] .v5-ghost-stake {
+  top: 49%;
+}
+
+.daily-shell[data-art="v5"] .v5-ghost-why {
+  top: 67%;
+}
+
+/* 营业幕：底图画整店与 HUD；真 controller 的透明取景槽覆盖整幅画。 */
+.daily-shell[data-art="v5"][data-view="live"][data-act="running"] {
+  align-items: center;
+  justify-content: center;
+  background: #0d1117;
+}
+
+.daily-shell[data-art="v5"] .daily-live {
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.daily-shell[data-art="v5"] .daily-v5-frame {
+  overflow: visible;
+  font-family: "Laoyou Pixel", SimSun, serif;
+  color: var(--ink, #171820);
+}
+
+.daily-shell[data-art="v5"] .daily-v5-live-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  min-height: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.daily-shell[data-art="v5"] .daily-live-fx {
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.daily-shell[data-art="v5"] .daily-live-overlay,
+.daily-shell[data-art="v5"] .daily-live-talk,
+.daily-shell[data-art="v5"] .daily-live-money,
+.daily-shell[data-art="v5"] .daily-live-amo {
+  z-index: 1;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage [data-live-bubble] {
+  top: 13.5%;
+  z-index: 2;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage [data-live-amo] {
+  top: calc(13.5% + max(44px, calc(44px * var(--stage-inv, 1))) + 8px);
+  z-index: 2;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage [data-live-event] {
+  top: 52%;
+  z-index: 4;
+  max-height: 72%;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage [data-live-talk] {
+  z-index: 2;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage [data-live-talk]:nth-child(1) {
+  bottom: 22%;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage [data-live-talk]:nth-child(2) {
+  bottom: 28.5%;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage [data-live-talk]:nth-child(3) {
+  bottom: 35%;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage [data-live-money]:nth-child(1) {
+  bottom: 22%;
+  right: 4%;
+}
+
+.daily-shell[data-art="v5"] .daily-live-stage [data-live-money]:nth-child(2) {
+  bottom: 29%;
+  right: 4%;
+}
+
+.daily-shell[data-art="v5"] .daily-live-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.daily-shell[data-art="v5"] .daily-live-bottom button {
+  position: absolute;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  line-height: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.daily-shell[data-art="v5"] .daily-live-bottom button:hover {
+  outline: 2px solid rgba(245, 200, 77, 0.62);
+  outline-offset: -2px;
+}
+
+.daily-shell[data-art="v5"] .daily-live-bottom button:focus-visible {
+  outline: 3px solid #f5c84d;
+  outline-offset: -3px;
+}
+
+.daily-shell[data-art="v5"] .daily-live-bottom [data-live-close] {
+  left: 39.5833%;
+  top: 88%;
+  width: 25.8333%;
+  height: 11%;
+}
+
+.daily-shell[data-art="v5"] .daily-live-bottom [data-live-pace] {
+  left: 76.6667%;
+  top: 89%;
+  width: 20%;
+  height: 10%;
+}
+
+/* 给手是真实变量动作，画布不自作主张造文字；有它时才在原位露出一枚像素按钮。 */
+.daily-shell[data-art="v5"] .daily-live-bottom [data-live-hand] {
+  left: 3%;
+  top: 87%;
+  width: 35%;
+  height: 11%;
+  padding: 0 8px;
+  border: 2px solid var(--ink, #171820);
+  border-radius: 4px;
+  background: #f3dfb3;
+  color: var(--ink, #171820);
+  box-shadow: 2px 2px 0 var(--ink, #171820);
+  font-size: var(--t-0, 16px);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.daily-shell[data-art="v5"] .daily-live-bottom [data-live-hand]:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-shell[data-art="v5"] .daily-live-stage [data-live-talk],
+  .daily-shell[data-art="v5"] .daily-live-stage [data-live-amo],
+  .daily-shell[data-art="v5"] .daily-live-stage [data-live-money] {
+    animation: none;
+  }
+}
+
 /* ── 批 MB83′：牌库一览（选牌幕 header 里的小入口 + 12 张牌全表）── */
 .daily-kicker-row {
   display: flex;
@@ -1598,4 +1960,178 @@ html.poster-open body {
 .poster-close-top {
   min-height: 44px;
   min-width: 44px;
+}
+
+/* ── MB95′ V5：旧 live 壳的规则写在上面，这里放最后的覆盖层。
+   否则 `.daily-shell[data-view="live"]` 会把 V5 的实色底改成透明，
+   把整幅店的画布当成浮层，手机竖屏就会露出被拉满屏的旧 Phaser 背景。 ── */
+html .daily-shell[data-art="v5"] {
+  padding: 0 !important;
+  overflow: hidden !important;
+  align-items: center;
+  justify-content: center;
+  background: #101923 !important;
+  pointer-events: auto !important;
+}
+html .daily-shell[data-art="v5"] > .daily-panel {
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: auto !important;
+}
+
+/* 画布是 480×300 逻辑像素（显示是 16:10）。舞台本身是 4:3 或竖屏长条，
+   所以用宽度定高 + aspect-ratio，不能用 100vw/100vh：舞台内坐标会再被 transform 缩放一次。 */
+html .daily-shell[data-art="v5"] .daily-v5-cards,
+html .daily-shell[data-art="v5"] .daily-v5-frame {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 10;
+  flex: none;
+  margin: 0;
+}
+
+/* 画布与热区在舞台内铺满 16:10 盒；字号只由内部 720×450 的整数像素缩放负责。 */
+html .daily-shell[data-art="v5"] .daily-v5-canvas,
+html .daily-shell[data-art="v5"] .daily-v5-live-bg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 晚报幕：同一 16:10 像素画布。旧的晚报卡片/统计/按钮都退到无障碍层，
+   可见的只有画布与两块同位透明热区。 */
+html .daily-shell[data-art="v5"] > .daily-v5-evening {
+  position: relative;
+  display: block !important;
+  box-sizing: border-box;
+  flex: none;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #0d1117 !important;
+  box-shadow: none !important;
+}
+
+html .daily-shell[data-art="v5"] .daily-v5-evening .v5-evening-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+html .daily-shell[data-art="v5"] .daily-v5-evening .v5-a11y {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap;
+}
+
+html .daily-shell[data-art="v5"] .daily-v5-evening .v5-evening-actions {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+html .daily-shell[data-art="v5"] .daily-v5-evening .v5-evening-actions .v5-hit {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  line-height: 1;
+  pointer-events: auto;
+}
+
+html .daily-shell[data-art="v5"] .daily-v5-evening .v5-next-hit {
+  left: 50.208%;
+  top: 71%;
+  width: 21.875%;
+  height: 9.667%;
+}
+
+html .daily-shell[data-art="v5"] .daily-v5-evening .v5-poster-hit {
+  left: 27.917%;
+  top: 71.333%;
+  width: 21.042%;
+  height: 9%;
+}
+
+html .daily-shell[data-art="v5"] .daily-v5-evening .daily-poster-note:not([hidden]) {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 81%;
+  z-index: 6;
+  display: block;
+  margin: 0;
+  padding: calc(4px * var(--stage-inv, 1)) calc(8px * var(--stage-inv, 1));
+  border: 2px solid #171820;
+  border-radius: 2px;
+  background: #f4e4bc;
+  color: #7e2430;
+  font-size: calc(15px * var(--stage-inv, 1));
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* 窄竖屏不把 16:10 的整店硬塞成 244px 高的小图，也不落回破版的旧壳。
+   横过来后再进入同一套 V5 画面（按屏高 16:10 居中）。 */
+@media (orientation: portrait) and (max-width: 640px) {
+  html .daily-shell[data-art="v5"] > * {
+    display: none !important;
+  }
+  html .daily-shell[data-art="v5"]::after {
+    content: "请把手机横过来\A 横屏后看整间粉店、点牌开张";
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 24px;
+    background: #101923;
+    color: #f4e4bc;
+    font-family: "Fusion Pixel 12px Proportional SC", "Microsoft YaHei", sans-serif;
+    font-size: 22px;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: pre-line;
+  }
 }

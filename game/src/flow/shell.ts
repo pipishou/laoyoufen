@@ -45,6 +45,7 @@ import { audioContext, isMuted, isSfxOn, masterGain, subscribeAudio } from "../a
 import { createLiveAudio, type LiveAudioHandle } from "../audio/liveAudio";
 import { POSTER_THEME, buildPosterModel, supportsPosterCanvas, type PosterModel } from "../render/posterModel";
 import type { PosterOverlayHandle } from "../render/posterView";
+import { paintPixelV5Cards, paintPixelV5Evening, paintPixelV5Live } from "../ui/pixelV5";
 import {
   createNarrativeStore,
   localEveningOutcome,
@@ -201,6 +202,11 @@ export interface DailyShell {
 
 export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell {
   const BOX_MODE = new URLSearchParams(window.location.search).get("daily") === "box";
+  /**
+   * 批 MB95′：V5 的 16:10 整店画布在桌面与横屏手机共用；
+   * 竖屏窄机只显示“请横过来”的提示，不再落回旁边那套已经破版的旧 HTML 壳。
+   */
+  const v5Active = (): boolean => !BOX_MODE;
   const shell = document.createElement("div");
   shell.className = "daily-shell";
   shell.dataset.flow = "daily";
@@ -509,6 +515,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
       ul.innerHTML = t.hotlist.map((x) => `<li>${esc(x)}</li>`).join("");
       setLocalAttr(ul, fieldLocal(outcome, "hotlist"));
     }
+    if (save.act === "evening" && save.report) paintV5Evening(outcome, save.report);
   }
 
   function activeIsLocal(): boolean {
@@ -521,6 +528,89 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   function applyRootAiAttrs(): void {
     shell.dataset.aiOffline = aiOffline ? "1" : "0";
     shell.dataset.aiLocal = activeIsLocal() ? "1" : "0";
+  }
+
+  // ── 批 MB95′ · 广西像素风 V5：只重画视觉画布，不替换真实 DOM 数据源 ─────────
+  let v5FontReady = false;
+  let v5FontLoading: Promise<void> | null = null;
+
+  function paintV5Now(canvas: HTMLCanvasElement | null, draw: () => boolean): void {
+    if (!canvas) return;
+    draw();
+    if (v5FontReady) return;
+    if (!document.fonts?.load) {
+      v5FontReady = true;
+      return;
+    }
+    if (!v5FontLoading) {
+      v5FontLoading = document.fonts
+        .load('24px "Laoyou Pixel"')
+        .then(() => {
+          v5FontReady = true;
+        })
+        .catch(() => {
+          /* 字体加载失败时继续用 CSS 回退字，不把视觉失败升级成营业失败 */
+        });
+    }
+    void v5FontLoading.then(() => {
+      if (canvas.isConnected) draw();
+    });
+  }
+
+  /** 把真实待选牌和叙事给句画到 V5 选牌画布；不改 outcome、不重新发 AI 请求。 */
+  function paintV5Cards(outcome: NarrativeOutcome<MorningText>): void {
+    if (!v5Active()) return;
+    const canvas = shell.querySelector<HTMLCanvasElement>("[data-v5-select-canvas]");
+    if (!canvas) return;
+    const cards = pickCards(state);
+    paintV5Now(canvas, () =>
+      paintPixelV5Cards(canvas, cards, outcome.text.cardWhy, {
+        day: save.day,
+        time: liveClock(0),
+        served: Math.max(0, Math.round(state.flow.servedToday ?? 0)),
+        revenue: Math.max(0, Math.round(state.flow.revenueToday ?? 0)),
+      }),
+    );
+  }
+
+  /** 营业幕：用当前 live 副本的真实分钟、已卖和营收重画店景 + 顶底栏。 */
+  function paintV5Live(): void {
+    if (!v5Active() || !live || save.act !== "running") return;
+    const canvas = shell.querySelector<HTMLCanvasElement>("[data-v5-live-canvas]");
+    if (!canvas) return;
+    const st = live.state;
+    const minute = st.flow.minuteOfDay;
+    const line = minute < 40 ? "开档第一锅" : minute < 80 ? "早市正热" : "续汤收尾";
+    paintV5Now(canvas, () =>
+      paintPixelV5Live(canvas, {
+        day: save.day,
+        clock: liveClock(minute),
+        served: st.flow.servedToday,
+        revenue: st.flow.revenueToday,
+        status: "营业中",
+        line,
+        paceLabel: PACE_VISIBLE[livePace],
+      }),
+    );
+  }
+
+  /** 收市晚报：所有数字都读当天结算；头牌单碗数只认与小报同源的已核对记录，缺失写“碗数未记”。 */
+  function paintV5Evening(outcome: NarrativeOutcome<EveningText>, report: DailyFacts): void {
+    if (!v5Active() || save.act !== "evening") return;
+    const canvas = shell.querySelector<HTMLCanvasElement>("[data-v5-evening-canvas]");
+    if (!canvas) return;
+    paintV5Now(canvas, () =>
+      paintPixelV5Evening(canvas, {
+        day: report.day,
+        topDish: report.topDish,
+        topDishCount: posterModel ? posterModel.topDishCount : null,
+        revenue: report.revenue,
+        served: report.served,
+        quote: outcome.text.body,
+        canPoster: !!posterModel,
+        statusText: "营业结束 · 晚报已出",
+      }),
+    );
   }
 
   function morningHtml(outcome: NarrativeOutcome<MorningText>): string {
@@ -561,6 +651,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
 
   function cardsHtml(outcome: NarrativeOutcome<MorningText>): string {
     const cards: CardDef[] = pickCards(state);
+    if (v5Active()) return cardsV5Html(cards, outcome);
     return `<section class="daily-panel daily-cards" data-flow-act="cards">
       <header class="daily-head">
         <p class="daily-kicker daily-kicker-row"><span>选一张今天的牌</span><span class="daily-deck-open" role="link" tabindex="0" data-flow-cta="deck" data-act="flow-deck">牌库 ${CARDS.length} 张 ›</span></p>
@@ -578,6 +669,41 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
           .join("")}
       </div>
       <button type="button" class="daily-link" data-flow-cta="back-morning" data-act="flow-back">回晨报</button>
+    </section>`;
+  }
+
+  /**
+   * 批 MB95′ · 广西像素风 V5 选牌幕。
+   * 画布负责已拍板的样子；下面透明热区保留旧 DOM 字段与一键开张，
+   * 让读屏、键盘、已有探针和无障碍焦点仍然走真实按钮。
+   */
+  function cardsV5Html(cards: CardDef[], outcome: NarrativeOutcome<MorningText>): string {
+    const count = Math.max(1, Math.min(3, cards.length));
+    const cardButtons = cards
+      .slice(0, 3)
+      .map((card, idx) => {
+        const why = outcome.text.cardWhy[card.id] ?? card.why;
+        const kind = cardById(card.id)?.kind === "steady" ? "稳牌" : "赌牌";
+        const label = `${kind}：${card.name}。做什么：${card.do} 押什么：${card.stake} 阿莫说：${why}`;
+        return `<button type="button" class="daily-card v5-hit v5-card-hot v5-card-${idx}" style="--v5-card:${idx}" data-card-id="${esc(card.id)}" data-act="flow-pick-card" aria-label="${esc(label)}">
+          <span class="v5-ghost v5-ghost-name" data-card-name aria-hidden="true">${esc(card.name)}</span>
+          <span class="v5-ghost v5-ghost-do" data-card-do aria-hidden="true">${esc(card.do)}</span>
+          <span class="v5-ghost v5-ghost-stake" data-card-stake aria-hidden="true">${esc(card.stake)}</span>
+          <span class="v5-ghost v5-ghost-why" data-card-why data-ai-voice="card-why" data-ai-local="${slotLocalAttr(outcome, `cardWhy.${card.id}`)}" aria-hidden="true">${esc(why)}</span>
+        </button>`;
+      })
+      .join("");
+    return `<section class="daily-panel daily-cards daily-v5-cards" data-flow-act="cards" data-v5-screen="select">
+      <canvas class="daily-v5-canvas v5-select-canvas" data-v5-select-canvas width="720" height="450" role="img" aria-label="广西像素风选牌界面：老友，今天怎么卖？壮锦边托盘上放着今天可打的牌"></canvas>
+      <header class="daily-head v5-a11y">
+        <p class="daily-kicker daily-kicker-row"><span>选一张今天的牌</span></p>
+        <h1>老友，今天怎么卖？</h1>
+        <p>今天有 ${count} 张牌可打。</p>
+      </header>
+      ${cardButtons}
+      <span class="v5-hit v5-deck-hit daily-deck-open" role="link" tabindex="0" data-flow-cta="deck" data-act="flow-deck" aria-label="打开牌库一览">牌库 ${CARDS.length} 张</span>
+      <button type="button" class="v5-hit v5-back-hit daily-link" data-flow-cta="back-morning" data-act="flow-back" aria-label="回晨报">回晨报</button>
+      <button type="button" class="v5-hit v5-primary-hit daily-primary" data-flow-cta="pick-current" data-act="flow-pick-current" aria-label="就按第一张牌卖">就按这张卖 →</button>
     </section>`;
   }
 
@@ -630,7 +756,42 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     </section>`;
   }
 
+  /**
+   * 批 MB95′ · 广西像素风 V5 晚报幕。
+   * Canvas 画已确认的像素晚报；完整真实文案仍留在无障碍层里，日结、小报、记忆数据一个不改。
+   */
+  function eveningV5Html(report: DailyFacts, outcome: NarrativeOutcome<EveningText>): string {
+    const t = outcome.text;
+    return `<section class="daily-panel daily-evening daily-v5-evening" data-flow-act="evening" data-v5-screen="evening">
+      <canvas class="daily-v5-canvas v5-evening-canvas" data-v5-evening-canvas width="720" height="450" role="img" aria-label="广西像素风收市晚报：今日头牌、进账、卖出碗数与阿莫的收尾"></canvas>
+      <div class="daily-ai-card daily-evening-card v5-a11y">
+        <p class="daily-who">${esc(aiName)} · 晚报</p>
+        <h1 class="daily-evening-title" data-ai-voice="evening-headline" data-ai-local="${slotLocalAttr(outcome, "headline")}"><span data-flow-headline>${esc(t.headline)}</span></h1>
+        <p class="daily-evening-body" data-flow-body data-ai-local="${slotLocalAttr(outcome, "body")}">${esc(t.body)}</p>
+        <div class="daily-stats" aria-label="今日四格账">
+          <div class="daily-stat"><span>进账</span><b data-flow-stat="revenue">${Math.round(report.revenue)}</b></div>
+          <div class="daily-stat"><span>卖出</span><b data-flow-stat="served">${Math.round(report.served)}</b></div>
+          <div class="daily-stat"><span>钱匣</span><b data-flow-stat="cash">${Math.round(report.cash)}</b></div>
+          <div class="daily-stat"><span>味道</span><b data-flow-stat="score">${Math.round(report.score)}</b></div>
+        </div>
+        <div class="daily-best"><p class="daily-slot-label">今日之最</p><p data-flow-best data-ai-voice="evening-best" data-ai-local="${slotLocalAttr(outcome, "best")}">${esc(eveningBestLine(t.best, report, aiName, dialect === "dialect" ? { dialect } : undefined))}</p></div>
+        <div class="daily-hook"><p class="daily-slot-label">明日预告</p><p data-flow-hook data-ai-voice="evening-hook" data-ai-local="${slotLocalAttr(outcome, "hook")}">${esc(t.hook)}</p></div>
+        <ul class="daily-hotlist" data-ai-local="${slotLocalAttr(outcome, "hotlist") === "1" ? "1" : "0"}">${t.hotlist.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      ${
+        amoLine
+          ? `<p class="daily-amo-remember v5-a11y" data-amo-remember data-amo-fact="${esc(amoLine.factId)}" data-amo-template="${esc(amoLine.templateId)}" data-amo-mention="${esc(amoLine.mentionKey)}"><span class="daily-amo-tag">阿莫记得</span><span data-amo-line-text>${esc(amoLine.text)}</span></p>`
+          : ""
+      }
+      <div class="daily-actions v5-evening-actions">
+        <button type="button" class="daily-primary v5-hit v5-next-hit" data-flow-cta="next-day" data-act="flow-next-day" aria-label="明天见，开始下一天">收下晚报，等明天</button>
+        ${posterModel ? `<button type="button" class="daily-link daily-poster-open v5-hit v5-poster-hit" data-flow-cta="poster" data-act="flow-poster" aria-label="把今天印成晚报小报">把今天印成晚报</button><span class="daily-poster-note" data-flow-poster-note role="status" hidden></span>` : ""}
+      </div>
+    </section>`;
+  }
+
   function eveningHtml(report: DailyFacts, outcome: NarrativeOutcome<EveningText>): string {
+    if (v5Active()) return eveningV5Html(report, outcome);
     const t = outcome.text;
     const hotLocal = slotLocalAttr(outcome, "hotlist") === "1";
     return `<section class="daily-panel daily-evening" data-flow-act="evening">
@@ -666,7 +827,10 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
 
   /** live 营业幕只有透明取景槽、顶条和底条；店景 canvas 始终在下面。 */
   function liveHtml(): string {
+    const v5 = v5Active();
     return `<section class="daily-live" data-flow-act="running" aria-label="营业中">
+      ${v5 ? `<div class="daily-v5-frame">
+      <canvas class="daily-v5-live-bg" data-v5-live-canvas width="720" height="450" aria-hidden="true"></canvas>` : ""}
       <header class="daily-live-top" data-live-top>
         <div class="daily-live-row">
           <b data-live-day>第 ${save.day} 天</b>
@@ -688,6 +852,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         <button type="button" data-live-close data-act="flow-live-close">收市</button>
         <button type="button" data-live-pace data-act="flow-live-pace" data-pace="${livePace}" aria-label="切换营业节奏">节奏：${PACE_VISIBLE[livePace]}</button>
       </footer>
+      ${v5 ? "</div>" : ""}
     </section>`;
   }
 
@@ -700,6 +865,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     if (served) served.textContent = String(st.flow.servedToday);
     if (revenue) revenue.textContent = `今日营收 ¥${st.flow.revenueToday}`;
     if (clock) clock.textContent = liveClock(st.flow.minuteOfDay);
+    paintV5Live();
   }
 
   /** 批 MB87′：手边（底栏 1 枚）、头顶气泡（舞台 1 枚）、事件纸条（6 秒倒计时）——只动自己建的节点。 */
@@ -1557,6 +1723,11 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
     shell.dataset.dialect = dialect;
+    if (v5Active() && (save.act === "running" || (save.act === "cards" && !deckOpen) || (save.act === "evening" && !!save.report))) {
+      shell.dataset.art = "v5";
+    } else {
+      delete shell.dataset.art;
+    }
     if (save.act === "running" && !BOX_MODE) shell.dataset.flowLive = "1";
     else delete shell.dataset.flowLive;
     if (save.act === "morning" || save.act === "cards") {
@@ -1567,6 +1738,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         ? morningHtml(outcome)
         : deckOpen ? deckHtml() : cardsHtml(outcome);
       ensureMorning(ctx);
+      if (save.act === "cards" && !deckOpen && v5Active()) paintV5Cards(outcome);
     } else if (save.act === "running") {
       if (BOX_MODE) {
         shell.innerHTML = runningHtml();
@@ -1595,6 +1767,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         else posterLoadNote += 1;
       }
       shell.innerHTML = eveningHtml(save.report, outcome);
+      paintV5Evening(outcome, save.report);
       ensureEvening(ctx);
     } else {
       const ctx = morningCtx();
@@ -1812,6 +1985,12 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     } else if (act === "flow-pick-card") {
       deckOpen = false;
       pickCard(target.dataset.cardId ?? "");
+    } else if (act === "flow-pick-current" && save.act === "cards") {
+      const first = pickCards(state)[0];
+      if (first) {
+        deckOpen = false;
+        pickCard(first.id);
+      }
     } else if (act === "flow-deck" && save.act === "cards") {
       deckOpen = true;
       render();
@@ -1835,6 +2014,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         button.dataset.pace = livePace;
         button.textContent = `节奏：${PACE_VISIBLE[livePace]}`;
       }
+      paintLive();
     } else if (act === "flow-live-hand" && save.act === "running" && live) {
       const kind = target.dataset.handKind;
       if (kind === "frenzy" || kind === "serve" || kind === "pull") liveHandClick(kind);
