@@ -137,6 +137,10 @@ def main() -> int:
         cp = cc.new_page()
         hook_page(cp, page_errors, console_errors, bad_non_api, api_rows, reqs)
         enter_classic(cp, BASE_DIR_URL)
+        openpill = cp.locator("[data-openpill]")
+        if openpill.count() and not openpill.is_disabled():
+            openpill.click()
+            cp.wait_for_timeout(900)
         c1 = cp.evaluate(SNAP)
         cp.screenshot(path=str(OUT / "W0-online-mb98-classic-1440.png"))
         cp.locator(".morebtn").click()
