@@ -71,6 +71,7 @@ import {
 } from "../sim/frenzy";
 import { isContestMonth, monthsToContest } from "../sim/calendar";
 import { mountPhoneDock } from "./phoneDock";
+import { paintPixelV5ClassicBackdrop } from "./pixelV5";
 
 /** 成就进度显示：上万用「1.2万」，避免长串数字把成就条挤爆 */
 function fmtProgress(n: number): string {
@@ -463,6 +464,27 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
       <div class="drow"><span class="dk">热卖槽</span><span class="dval"><b data-data-frenzy>0%</b></span></div>
     </div>
   </div>`;
+
+  // 批 MB97′：classic 也站在同一间 V5 斜俯骑楼店里。画布只是静态底图，
+  // 既不吃点击也不读存档；所有控件、数字和交互还是下面这套真实 HUD。
+  const v5bg = document.createElement("canvas");
+  v5bg.className = "classic-v5-bg";
+  v5bg.width = 720;
+  v5bg.height = 450;
+  v5bg.setAttribute("aria-hidden", "true");
+  const drawV5Backdrop = (): void => {
+    if (v5bg.isConnected) paintPixelV5ClassicBackdrop(v5bg);
+  };
+  root.prepend(v5bg);
+  drawV5Backdrop();
+  if (document.fonts?.load) {
+    void document.fonts
+      .load('24px "Laoyou Pixel"')
+      .then(drawV5Backdrop)
+      .catch(() => {
+        /* 字体加载失败时保持 CSS 回退字，不影响 HUD */
+      });
+  }
 
   const q = <T extends Element = HTMLElement>(sel: string): T => {
     const el = root.querySelector(sel);

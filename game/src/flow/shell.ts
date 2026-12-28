@@ -217,6 +217,13 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   document.documentElement.dataset.dailyView = shell.dataset.view;
   root.appendChild(shell);
 
+  /** 批 MB97′：只让 V5 的选牌/营业/晚报三幕接管整个舞台，晨报和牌库仍旧纸页布局。 */
+  const syncV5Stage = (): void => {
+    const dailyFull = v5Active() && shell.dataset.art === "v5" && shell.dataset.act !== "morning";
+    if (dailyFull) document.documentElement.dataset.v5Stage = "1";
+    else delete document.documentElement.dataset.v5Stage;
+  };
+
   const storage = window.localStorage;
   let save: DailySave;
   try {
@@ -666,7 +673,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     const m = outcome.text;
     const briefAnyLocal = m.brief.some((_, i) => fieldLocal(outcome, `brief.${i}`));
     const market = marketToday(state);
-    return `<section class="daily-panel daily-morning" data-flow-act="morning">
+    return `<section class="daily-panel daily-morning${v5Active() ? " daily-v5-morning" : ""}" data-flow-act="morning">
       <p class="daily-kicker">日循环 · 第 ${save.day} 天</p>
       <div class="daily-ai-card">
         <div class="daily-who-row">
@@ -750,9 +757,9 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         <p>今天有 ${count} 张牌可打。</p>
       </header>
       ${cardButtons}
-      <span class="v5-hit v5-deck-hit daily-deck-open" role="link" tabindex="0" data-flow-cta="deck" data-act="flow-deck" aria-label="打开牌库一览">牌库 ${CARDS.length} 张</span>
-      <button type="button" class="v5-hit v5-back-hit daily-link" data-flow-cta="back-morning" data-act="flow-back" aria-label="回晨报">回晨报</button>
-      <button type="button" class="v5-hit v5-primary-hit daily-primary" data-flow-cta="pick-current" data-act="flow-pick-current" aria-label="就按第一张牌卖">就按这张卖 →</button>
+  <span class="v5-hit v5-deck-hit daily-deck-open" role="link" tabindex="0" data-v5-short="牌库" data-flow-cta="deck" data-act="flow-deck" aria-label="打开牌库一览">牌库 ${CARDS.length} 张</span>
+  <button type="button" class="v5-hit v5-back-hit daily-link" data-v5-short="回晨报" data-flow-cta="back-morning" data-act="flow-back" aria-label="回晨报">回晨报</button>
+  <button type="button" class="v5-hit v5-primary-hit daily-primary" data-v5-short="开张" data-flow-cta="pick-current" data-act="flow-pick-current" aria-label="就按第一张牌卖">就按这张卖 →</button>
     </section>`;
   }
 
@@ -854,8 +861,8 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
           : ""
       }
       <div class="daily-actions v5-evening-actions">
-        <button type="button" class="daily-primary v5-hit v5-next-hit" data-flow-cta="next-day" data-act="flow-next-day" aria-label="明天见，开始下一天">收下晚报，等明天</button>
-        ${posterModel ? `<button type="button" class="daily-link daily-poster-open v5-hit v5-poster-hit" data-flow-cta="poster" data-act="flow-poster" aria-label="把今天印成晚报小报">把今天印成晚报</button><span class="daily-poster-note" data-flow-poster-note role="status" hidden></span>` : ""}
+    <button type="button" class="daily-primary v5-hit v5-next-hit" data-v5-short="等明天" data-flow-cta="next-day" data-act="flow-next-day" aria-label="明天见，开始下一天">收下晚报，等明天</button>
+    ${posterModel ? `<button type="button" class="daily-link daily-poster-open v5-hit v5-poster-hit" data-v5-short="印晚报" data-flow-cta="poster" data-act="flow-poster" aria-label="把今天印成晚报小报">把今天印成晚报</button><span class="daily-poster-note" data-flow-poster-note role="status" hidden></span>` : ""}
       </div>
     </section>`;
   }
@@ -919,8 +926,8 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         <div class="daily-live-amo" data-live-amo-layer aria-hidden="true"></div>
       </div>
       <footer class="daily-live-bottom" data-live-bottom data-hand-arm="${arm}" data-hand-used="${hand.fireUsed}" data-hand-max="${fireMax}">
-        <button type="button" data-live-close data-act="flow-live-close">收市</button>
-        <button type="button" data-live-pace data-act="flow-live-pace" data-pace="${livePace}" aria-label="切换营业节奏">节奏：${PACE_VISIBLE[livePace]}</button>
+        <button type="button" data-live-close data-v5-short="收市" data-act="flow-live-close">收市</button>
+        <button type="button" data-live-pace data-v5-short="节奏" data-act="flow-live-pace" data-pace="${livePace}" aria-label="切换营业节奏">节奏：${PACE_VISIBLE[livePace]}</button>
       </footer>
       ${v5 ? "</div>" : ""}
     </section>`;
@@ -1793,11 +1800,18 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
     shell.dataset.dialect = dialect;
-    if (v5Active() && (save.act === "running" || save.act === "cards" || (save.act === "evening" && !!save.report))) {
+    if (
+      v5Active() &&
+      (save.act === "running" ||
+        save.act === "morning" ||
+        save.act === "cards" ||
+        (save.act === "evening" && !!save.report))
+    ) {
       shell.dataset.art = "v5";
     } else {
       delete shell.dataset.art;
     }
+    syncV5Stage();
     if (save.act === "running" && !BOX_MODE) shell.dataset.flowLive = "1";
     else delete shell.dataset.flowLive;
     if (save.act === "morning" || save.act === "cards") {

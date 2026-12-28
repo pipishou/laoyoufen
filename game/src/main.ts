@@ -150,6 +150,8 @@ if (!hudRoot || !gameRoot) throw new Error("页面缺 #hud / #game 容器");
  * 无参 / ?mode=daily / 其它 → 日循环壳；只有显式 ?mode=classic 才回旧主线。
  */
 const DAILY_SHELL = resolveMode(window.location.search) === "daily";
+/** 批 MB97′：classic 共用 V5 的色板、纸账页、硬阴影与整店底图；不改玩法与 DOM 数据。 */
+if (!DAILY_SHELL) document.documentElement.dataset.classicSkin = "v5";
 let dailyShell: DailyShell | null = null;
 function enterDailyShell(): void {
   if (!dailyShell) dailyShell = mountDailyShell(hudRoot!, state);

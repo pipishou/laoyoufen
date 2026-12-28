@@ -1,0 +1,19 @@
+{
+  "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2": {
+    "bytes": 69404,
+    "gzip": 69397,
+    "sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9"
+  },
+  "assets/index-8hiAPJab.js": {
+    "bytes": 774843,
+    "gzip": 283576,
+    "sha256": "6fd736c68d4b97215e76e31ab46d86036b34897af983f4d1d0da985d86d64a63"
+  },
+  "assets/index-CiCJvDA3.css": {
+    "bytes": 184364,
+    "gzip": 30654,
+    "sha256": "19aec385f76ab06995965fde299d12c1a52a10a624305388fdd2f747a4704020"
+  },
+  "sw_build": "b9ea7e8188",
+  "sw_bytes": 4477
+}

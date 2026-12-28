@@ -9,6 +9,7 @@ import {
   drawDeckLibrary,
   drawEvening,
   drawLive,
+  drawShopBase,
   drawSelect,
   drawTopHud,
   pixelV5Issues,
@@ -166,6 +167,20 @@ export function paintPixelV5Evening(canvas: HTMLCanvasElement, meta: PixelV5Even
     statusText: meta.statusText,
   });
   return paint(canvas, (p) => drawEvening(p));
+}
+
+/**
+ * 批 MB97′ · classic 的同一张 V5 整店底图。
+ *
+ * 它只做 HUD 的静态背景：不读存档、不接收点击，classic 的模拟与所有 DOM 控件
+ * 仍然由 ui/hud.ts 负责。底图略压暗，给纸账页和文字让对比度。
+ */
+export function paintPixelV5ClassicBackdrop(canvas: HTMLCanvasElement): boolean {
+  return paint(canvas, (p) => {
+    p.reset();
+    drawShopBase(p);
+    p.R(0, 0, 480, 300, "rgba(13,17,23,0.26)");
+  });
 }
 
 /** 牌库一览：完整十二张牌 + 今天真实可用性；不可用的原因直接取 cardLockText，不在画布里编。 */

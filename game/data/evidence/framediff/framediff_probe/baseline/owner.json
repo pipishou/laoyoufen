@@ -1,7 +1,7 @@
 {
- "at": "2026-12-21T01:31:04",
+ "at": "2026-12-28T15:36:43",
  "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
- "url": "http://localhost:4250/",
+ "url": "http://localhost:4260/?mode=classic",
  "states": [
   "closing",
   "closing-queue",
@@ -16,12 +16,12 @@
  ],
  "build": {
   "missing": false,
-  "asset": "assets/index-DNaml4jM.js",
-  "sha256": "8ed6174cfed45a9f919e3dfbf64f1a75e801a3fbb98f1927677d26cbd0fe4b61",
-  "bytes": 613766,
-  "built_at": "2026-12-21T01:20:02",
+  "asset": "assets/index-8hiAPJab.js",
+  "sha256": "6fd736c68d4b97215e76e31ab46d86036b34897af983f4d1d0da985d86d64a63",
+  "bytes": 774843,
+  "built_at": "2026-12-28T15:34:14",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "3d5fe032",
+  "head": "b68b9d8a",
   "derived": true
  }
 }

@@ -107,7 +107,9 @@ def main():
         notes_ok = all(r["name"] and (r["avail"] == "1" or r["lock"]) for r in rows)
         checks.append({"id": "p03_deck_real_rows_available_locked", "ok": len(rows) == 12 and ids_unique and notes_ok and avail >= 1 and locked >= 1, "detail": {"rows": len(rows), "unique": ids_unique, "available": avail, "locked": locked, "notes": notes_ok}})
         rect = s["deckRect"] or {}
-        checks.append({"id": "p04_deck_canvas_720x450_scaled_1200x750", "ok": s["deck"]["w"] == 720 and s["deck"]["h"] == 450 and abs(rect.get("w", 0) - 1200) < 2 and abs(rect.get("h", 0) - 750) < 2 and s["docSW"] == s["innerWidth"] == 1440, "detail": {"canvas": rect, "docSW": s["docSW"], "innerWidth": s["innerWidth"]}})
+        # MB97′：V5 三幕改为接管真实视口，桌面 1440×900 下牌库画布由 1200×750 改为满屏 1440×900；
+        # 逻辑像素仍是 720×450，CSS 最近邻放大 2×。这是明确的视觉布局变更，不是放宽尺寸。
+        checks.append({"id": "p04_deck_canvas_720x450_scaled_1440x900", "ok": s["deck"]["w"] == 720 and s["deck"]["h"] == 450 and abs(rect.get("w", 0) - 1440) < 2 and abs(rect.get("h", 0) - 900) < 2 and s["docSW"] == s["innerWidth"] == 1440, "detail": {"canvas": rect, "docSW": s["docSW"], "innerWidth": s["innerWidth"]}})
         pg.screenshot(path=str(out / "mb96-deck-desktop.png"))
 
         pg.locator(".v5-deck-back-hit").click()

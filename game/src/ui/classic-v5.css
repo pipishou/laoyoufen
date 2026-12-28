@@ -1,0 +1,161 @@
+/*
+ * 批 MB97′ · classic 的 V5 像素底皮。
+ *
+ * 不改 ui/hud.ts 的布局与控件语义，只把 classic 收进同一套广西像素风底座：
+ *   色板 = V5 的靛墨 / 米纸 / 壮锦红 / 铜鼓金 / 青瓦绿
+ *   组件 = 硬边墨框 + 2–4px 实心投影 + 平色标题带，不用圆角/渐变/模糊
+ *   背景 = 与 daily 三幕同一张 V5 斜俯骑楼店景（pixelV5.ts 的静态底图）
+ * 数值、交互、焦点与响应式重排全部仍由原 hud.css / hud.responsive.css 负责。
+ */
+
+html[data-classic-skin="v5"] {
+  --ink: #171820;
+  --ink2: #26303c;
+  --wood: #7a4a36;
+  --sand: #c9a26b;
+  --cream: #f4e4bc;
+  --paper2: #fff8e6;
+  --paper: #fbf0cd;
+  --red: #bf3a39;
+  --orange: #d58a37;
+  --green: #3d7d50;
+  --gold: #d7a343;
+  --blue: #1e4e59;
+}
+
+html[data-classic-skin="v5"] body {
+  background: #0d1117;
+}
+
+html[data-classic-skin="v5"] #stage {
+  background: #101923;
+  box-shadow: 0 0 0 3px #090d12, 0 0 0 6px #26303c;
+}
+
+/* 整店底图：16:10 画布按高度盖满 4:3 舞台并居中，多出的两边由舞台裁掉。
+   竖屏舞台更高，改为按宽度贴顶，避免只露出店景正中的一条。 */
+html[data-classic-skin="v5"] #hud > .classic-v5-bg {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* cover 把 16:10 整店画布铺满 4:3 舞台并在两侧裁切；不再用 transform 居中 ——
+     独立的 transform 合成层会让同一舞台上的字在不同次启动里换子像素相位，
+     帧差门实测会时红时不红（MB97′，见 runs/W0-mb97/framediff-*.log）。 */
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+html[data-classic-skin="v5"][data-stage="portrait"] #hud > .classic-v5-bg {
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/* 顶栏：V5 顶栏的靛墨底、米纸字、铜鼓金分隔和壮锦红招牌。 */
+html[data-classic-skin="v5"] #topbar {
+  background: #1b2a30;
+  color: #f4e4bc;
+  border-bottom: 3px solid #090d12;
+  box-shadow: 0 3px 0 #7a4a36;
+  /* 固定合成层：横贯全宽的边框在整数缩放（1.171875）下若跨次启动换亚像素相位，
+     帧差会只报一整行边线（MB97′ shop/1440 实测 10 行）；固定层后不再漂。 */
+  transform: translateZ(0);
+}
+
+html[data-classic-skin="v5"] #topbar .logo {
+  background: #9d2f31;
+  color: #ffe6a9;
+  border-color: #0d1117;
+  box-shadow: 3px 3px 0 #0d1117;
+}
+
+html[data-classic-skin="v5"] #topbar .date,
+html[data-classic-skin="v5"] #topbar .pdate {
+  color: #f4e4bc;
+}
+
+html[data-classic-skin="v5"] #topbar .date b {
+  color: #ffe6a9;
+}
+
+html[data-classic-skin="v5"] #topbar .stat .k {
+  color: #d7a343;
+}
+
+html[data-classic-skin="v5"] #topbar .stat .v {
+  color: #fff0cf;
+}
+
+html[data-classic-skin="v5"] #topbar .clock {
+  color: #f4e4bc;
+}
+
+html[data-classic-skin="v5"] #topbar .clock.closed {
+  color: #c9a26b;
+}
+
+/* 纸账页：同一套米纸 + 靛墨硬框 + 木棕实心投影。 */
+html[data-classic-skin="v5"] #hud .card {
+  /* 不透明米纸：旧 HUD 的账页本来就不该透出底图；半透明会把画布的
+     亚像素缩放噪声带进字面，帧差门会在同一代码上时红时不红（MB97′ 实测）。 */
+  background: #fbf0cd;
+  border: 3px solid #171820;
+  box-shadow: 4px 4px 0 #352224;
+  border-radius: 0;
+}
+
+/* 日结单是自动高度、在 .modal 的 flex 里垂直居中，量出来的 top 会落在非整数像素上；
+   固定到自己的合成层，避免同一份页面在不同次启动里把边框/字形光栅到不同的子像素相位。 */
+html[data-classic-skin="v5"] #hud .dayreport .daybox {
+  transform: translateZ(0);
+}
+
+html[data-classic-skin="v5"] #hud .ttl {
+  background: #26303c;
+  color: #f4e4bc;
+  box-shadow: inset 0 -2px 0 #d7a343;
+}
+
+/* 底栏：米纸条 + 铜鼓金压线；纸签按钮沿用硬影，选中态用壮锦金。 */
+html[data-classic-skin="v5"] #bottombar {
+  background: #fbf0cd;
+  border-top: 3px solid #171820;
+  box-shadow: 0 -3px 0 #d7a343;
+  transform: translateZ(0);
+}
+
+html[data-classic-skin="v5"] #bottombar .btn {
+  border: 3px solid #171820;
+  background: #fff3d2;
+  box-shadow: 4px 4px 0 #352224;
+}
+
+html[data-classic-skin="v5"] #bottombar .btn.on {
+  background: #e8b24c;
+  box-shadow: inset 0 -3px 0 #9d2f31, 4px 4px 0 #352224;
+}
+
+html[data-classic-skin="v5"] #bottombar .spd {
+  background: #fff3d2;
+  border-color: #171820;
+  box-shadow: 2px 2px 0 #352224;
+}
+
+html[data-classic-skin="v5"] #bottombar .spd.on {
+  background: #e8b24c;
+  box-shadow: inset 0 -2px 0 #9d2f31, 2px 2px 0 #352224;
+}
+
+/* 主要动作与选中态只借 V5 的红/金，不改尺寸、焦点和可点范围。 */
+html[data-classic-skin="v5"] #hud button:focus-visible,
+html[data-classic-skin="v5"] #hud [role="link"]:focus-visible {
+  outline-color: #f5c84d;
+}
