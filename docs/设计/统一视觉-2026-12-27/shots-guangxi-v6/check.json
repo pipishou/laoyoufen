@@ -1,0 +1,44 @@
+{
+  "shots": {
+    "select": {
+      "issues": [],
+      "fonts": true,
+      "ready": true
+    },
+    "live": {
+      "issues": [],
+      "fonts": true,
+      "ready": true
+    },
+    "workbench": {
+      "issues": [],
+      "fonts": true,
+      "ready": true
+    },
+    "library": {
+      "issues": [],
+      "fonts": true,
+      "ready": true
+    },
+    "cook": {
+      "issues": [],
+      "fonts": true,
+      "ready": true
+    },
+    "evening": {
+      "issues": [],
+      "fonts": true,
+      "ready": true
+    }
+  },
+  "errors": [],
+  "workbench": {
+    "tab_changed": true,
+    "time_changed": true,
+    "issues": []
+  },
+  "mobile": {
+    "sw": 390,
+    "iw": 390
+  }
+}
