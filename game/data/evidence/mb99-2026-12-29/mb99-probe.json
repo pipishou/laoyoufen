@@ -1,0 +1,1005 @@
+{
+  "ok": true,
+  "url": "http://localhost:4262/",
+  "checks": [
+    {
+      "id": "d01_desktop_recipe_modal_skinned",
+      "ok": true,
+      "detail": {
+        "modal": true,
+        "cls": "modal",
+        "box": {
+          "x": 180.9,
+          "y": 9.4,
+          "w": 1078.1,
+          "h": 881.3,
+          "right": 1259.1,
+          "bottom": 890.6,
+          "display": "flex"
+        },
+        "boxBg": "rgb(251, 240, 205)",
+        "boxBorder": "3px",
+        "boxBorderColor": "rgb(23, 24, 32)",
+        "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+        "hd": {
+          "x": 184.4,
+          "y": 12.9,
+          "w": 1071.1,
+          "h": 69.1,
+          "right": 1255.6,
+          "bottom": 82,
+          "display": "flex"
+        },
+        "hdBg": "rgb(38, 48, 60)",
+        "title": "配方研发 · 汤 / 粉 / 浇头",
+        "titleColor": "rgb(255, 230, 169)",
+        "tabs": [
+          {
+            "tab": "recipe",
+            "text": "配方",
+            "on": true,
+            "w": 72.2,
+            "h": 51.6,
+            "bg": "rgb(232, 178, 76)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "staff",
+            "text": "员工",
+            "on": false,
+            "w": 72.2,
+            "h": 51.6,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "shop",
+            "text": "店铺",
+            "on": false,
+            "w": 72.2,
+            "h": 51.6,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "perk",
+            "text": "手艺",
+            "on": false,
+            "w": 72.2,
+            "h": 51.6,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "contest",
+            "text": "比赛",
+            "on": false,
+            "w": 72.2,
+            "h": 51.6,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "collection",
+            "text": "图鉴",
+            "on": false,
+            "w": 72.2,
+            "h": 51.6,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "ledger",
+            "text": "账本",
+            "on": false,
+            "w": 72.2,
+            "h": 51.6,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          }
+        ],
+        "panes": [
+          "recipe"
+        ],
+        "bodyScroll": {
+          "sh": 3482,
+          "ch": 687
+        },
+        "close": {
+          "w": 51.6,
+          "h": 51.6,
+          "bg": "rgb(157, 47, 49)",
+          "color": "rgb(255, 230, 169)"
+        },
+        "dock": null,
+        "stage": {
+          "x": 120,
+          "y": -0.0,
+          "w": 1200,
+          "h": 900,
+          "right": 1320,
+          "bottom": 900,
+          "display": "block"
+        },
+        "vw": 1440,
+        "vh": 900,
+        "sw": 1440
+      }
+    },
+    {
+      "id": "d02_seven_tabs_each_switch_real_pane",
+      "ok": true,
+      "detail": [
+        [
+          "staff"
+        ],
+        [
+          "shop"
+        ],
+        [
+          "perk"
+        ],
+        [
+          "contest"
+        ],
+        [
+          "collection"
+        ],
+        [
+          "ledger"
+        ],
+        [
+          "recipe"
+        ]
+      ]
+    },
+    {
+      "id": "d03_recipe_internal_form_untouched",
+      "ok": true,
+      "detail": {
+        "pane": [
+          "recipe"
+        ],
+        "sliders": 17,
+        "box": {
+          "x": 180.9,
+          "y": 9.4,
+          "w": 1078.1,
+          "h": 881.3,
+          "right": 1259.1,
+          "bottom": 890.6,
+          "display": "flex"
+        }
+      }
+    },
+    {
+      "id": "d04_desktop_modal_closes",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "id": "d05_settings_uses_v5_paper_card",
+      "ok": true,
+      "detail": {
+        "vis": true,
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px",
+        "color": "rgb(23, 24, 32)",
+        "title": "设置\n×"
+      }
+    },
+    {
+      "id": "m01_mobile_stage_fills_viewport",
+      "ok": true,
+      "detail": {
+        "vw": 844,
+        "vh": 390,
+        "sw": 844,
+        "sh": 390,
+        "skin": "v5",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 844,
+          "h": 390,
+          "right": 844,
+          "bottom": 390,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "game": {
+          "x": 198.7,
+          "y": 0,
+          "w": 446.7,
+          "h": 335,
+          "right": 645.3,
+          "bottom": 335,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "bg": {
+          "x": 198.7,
+          "y": 0,
+          "w": 446.7,
+          "h": 335,
+          "right": 645.3,
+          "bottom": 335,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "none",
+          "z": "0"
+        },
+        "bgReady": "1",
+        "bgIssues": "",
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 844,
+          "h": 27.9,
+          "right": 844,
+          "bottom": 27.9,
+          "disp": "flex",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "none",
+          "z": "auto"
+        },
+        "left": {
+          "x": 6.1,
+          "y": 33.2,
+          "w": 183.2,
+          "h": 139.6,
+          "right": 189.3,
+          "bottom": 172.7,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "float": {
+          "x": 654.7,
+          "y": 33.2,
+          "w": 183.2,
+          "h": 130.9,
+          "right": 837.9,
+          "bottom": 164,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "cook": {
+          "x": 6.1,
+          "y": 176.2,
+          "w": 183.2,
+          "h": 92.4,
+          "right": 189.3,
+          "bottom": 268.6,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "right": {
+          "x": 654.7,
+          "y": 171,
+          "w": 183.2,
+          "h": 151.8,
+          "right": 837.9,
+          "bottom": 322.8,
+          "disp": "flex",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "tray": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "disp": "none",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "bottombar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "disp": "none",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "leftText": "本 月 热 潮\n酸笋\n40%\n豆豉\n41%\n猪杂\n44%\n老友汤\n44%\n本 月 营 收 · 参 考 线（不 判 定 成 败）\n¥0 / ¥21,000\n下 一 目 标 · 段 0/11\n口碑 4.0\n3 / 4\n口碑 4.8\n3 / 5",
+        "floatText": "老友粉 · 味道 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n猪肉起价 · 客单价 −2% · 料钱 +14%",
+        "cookText": "老 友 粉 · 现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟",
+        "rightText": "候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n座位 4 · 2.0 分/碗\n灶位上限 200 碗\n客流 130/日\n人情 0\n比赛 5 个月后\n热卖槽 0%（有人排队且满意才涨）",
+        "eff": {
+          "leftTitle": 13.5,
+          "floatTitle": 13.5,
+          "cookTitle": 13.5,
+          "rightTitle": 13.5
+        },
+        "dock": {
+          "mode": "strip",
+          "rect": {
+            "x": 0,
+            "y": 335,
+            "w": 844,
+            "h": 55
+          },
+          "disp": "flex"
+        },
+        "hasDock": true,
+        "collapsed": true,
+        "toggle": {
+          "x": 6,
+          "y": 342,
+          "w": 44,
+          "h": 44,
+          "aria": "false"
+        },
+        "openpill": {
+          "text": "● 开门营业",
+          "w": 115,
+          "h": 44,
+          "vis": "visible"
+        },
+        "dockTabs": [
+          {
+            "tab": "recipe",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "staff",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "shop",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "contest",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "collection",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "ledger",
+            "w": 0,
+            "h": 0
+          }
+        ],
+        "modals": []
+      }
+    },
+    {
+      "id": "m02_four_panels_are_real_side_pages",
+      "ok": true,
+      "detail": {
+        "left": {
+          "x": 6.1,
+          "y": 33.2,
+          "w": 183.2,
+          "h": 139.6,
+          "right": 189.3,
+          "bottom": 172.7,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "float": {
+          "x": 654.7,
+          "y": 33.2,
+          "w": 183.2,
+          "h": 130.9,
+          "right": 837.9,
+          "bottom": 164,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "cook": {
+          "x": 6.1,
+          "y": 176.2,
+          "w": 183.2,
+          "h": 92.4,
+          "right": 189.3,
+          "bottom": 268.6,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "right": {
+          "x": 654.7,
+          "y": 171,
+          "w": 183.2,
+          "h": 151.8,
+          "right": 837.9,
+          "bottom": 322.8,
+          "disp": "flex",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "eff": {
+          "leftTitle": 13.5,
+          "floatTitle": 13.5,
+          "cookTitle": 13.5,
+          "rightTitle": 13.5
+        }
+      }
+    },
+    {
+      "id": "m03_mobile_text_has_readable_floor",
+      "ok": true,
+      "detail": {
+        "leftTitle": 13.5,
+        "floatTitle": 13.5,
+        "cookTitle": 13.5,
+        "rightTitle": 13.5
+      }
+    },
+    {
+      "id": "m04_default_dock_collapsed_44_toggle",
+      "ok": true,
+      "detail": {
+        "dock": {
+          "mode": "strip",
+          "rect": {
+            "x": 0,
+            "y": 335,
+            "w": 844,
+            "h": 55
+          },
+          "disp": "flex"
+        },
+        "toggle": {
+          "x": 6,
+          "y": 342,
+          "w": 44,
+          "h": 44,
+          "aria": "false"
+        }
+      }
+    },
+    {
+      "id": "m05_expanded_dock_keeps_stage_full",
+      "ok": true,
+      "detail": {
+        "dock": {
+          "mode": "strip",
+          "rect": {
+            "x": 0,
+            "y": 275,
+            "w": 844,
+            "h": 115
+          },
+          "disp": "flex"
+        },
+        "openpill": {
+          "text": "● 开门营业",
+          "w": 372,
+          "h": 55,
+          "vis": "visible"
+        },
+        "tabs": [
+          {
+            "tab": "recipe",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "staff",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "shop",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "contest",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "collection",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "ledger",
+            "w": 44,
+            "h": 55
+          }
+        ]
+      }
+    },
+    {
+      "id": "m06_real_tap_starts_the_day",
+      "ok": true,
+      "detail": {
+        "pill": "● 营业中 · 06:04（还剩 119 分）",
+        "openpill": {
+          "text": "● 营业中 · 06:04（还剩 119 分）",
+          "w": 372,
+          "h": 55,
+          "vis": "visible"
+        }
+      }
+    },
+    {
+      "id": "m07_mobile_modal_skinned_and_dock_tucked",
+      "ok": true,
+      "detail": {
+        "modal": true,
+        "cls": "modal",
+        "box": {
+          "x": 94.8,
+          "y": 3.5,
+          "w": 654.3,
+          "h": 383,
+          "right": 749.1,
+          "bottom": 386.5,
+          "display": "flex"
+        },
+        "boxBg": "rgb(251, 240, 205)",
+        "boxBorder": "3px",
+        "boxBorderColor": "rgb(23, 24, 32)",
+        "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+        "hd": {
+          "x": 96.2,
+          "y": 4.8,
+          "w": 651.7,
+          "h": 98,
+          "right": 747.8,
+          "bottom": 102.8,
+          "display": "flex"
+        },
+        "hdBg": "rgb(38, 48, 60)",
+        "title": "配方研发 · 汤 / 粉 / 浇头",
+        "titleColor": "rgb(255, 230, 169)",
+        "tabs": [
+          {
+            "tab": "recipe",
+            "text": "配方",
+            "on": true,
+            "w": 61.6,
+            "h": 44,
+            "bg": "rgb(232, 178, 76)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "staff",
+            "text": "员工",
+            "on": false,
+            "w": 61.6,
+            "h": 44,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "shop",
+            "text": "店铺",
+            "on": false,
+            "w": 61.6,
+            "h": 44,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "perk",
+            "text": "手艺",
+            "on": false,
+            "w": 61.6,
+            "h": 44,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "contest",
+            "text": "比赛",
+            "on": false,
+            "w": 61.6,
+            "h": 44,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "collection",
+            "text": "图鉴",
+            "on": false,
+            "w": 61.6,
+            "h": 44,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "tab": "ledger",
+            "text": "账本",
+            "on": false,
+            "w": 61.6,
+            "h": 44,
+            "bg": "rgb(255, 243, 210)",
+            "color": "rgb(23, 24, 32)"
+          }
+        ],
+        "panes": [
+          "recipe"
+        ],
+        "bodyScroll": {
+          "sh": 7088,
+          "ch": 647
+        },
+        "close": {
+          "w": 44,
+          "h": 44,
+          "bg": "rgb(157, 47, 49)",
+          "color": "rgb(255, 230, 169)"
+        },
+        "dock": {
+          "display": "none",
+          "collapsed": true
+        },
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 844,
+          "h": 390,
+          "right": 844,
+          "bottom": 390,
+          "display": "block"
+        },
+        "vw": 844,
+        "vh": 390,
+        "sw": 844
+      }
+    },
+    {
+      "id": "m08_mobile_modal_text_fits_above_bottom",
+      "ok": true,
+      "detail": {
+        "box": {
+          "x": 94.8,
+          "y": 3.5,
+          "w": 654.3,
+          "h": 383,
+          "right": 749.1,
+          "bottom": 386.5,
+          "display": "flex"
+        },
+        "bodyScroll": {
+          "sh": 7088,
+          "ch": 647
+        }
+      }
+    },
+    {
+      "id": "m09_mobile_modal_tab_switches",
+      "ok": true,
+      "detail": {
+        "panes": [
+          "staff"
+        ],
+        "tabs": [
+          "staff"
+        ]
+      }
+    },
+    {
+      "id": "m10_closing_modal_restores_dock",
+      "ok": true,
+      "detail": {
+        "dock": {
+          "mode": "strip",
+          "rect": {
+            "x": 0,
+            "y": 335,
+            "w": 844,
+            "h": 55
+          },
+          "disp": "flex"
+        },
+        "collapsed": true
+      }
+    },
+    {
+      "id": "m11_667_stage_full_and_panels_usable",
+      "ok": true,
+      "detail": {
+        "vw": 667,
+        "vh": 375,
+        "sw": 667,
+        "sh": 375,
+        "skin": "v5",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 667,
+          "h": 375,
+          "right": 667,
+          "bottom": 375,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "game": {
+          "x": 120.1,
+          "y": 0,
+          "w": 426.7,
+          "h": 320,
+          "right": 546.8,
+          "bottom": 320,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "bg": {
+          "x": 120.1,
+          "y": 0,
+          "w": 426.7,
+          "h": 320,
+          "right": 546.8,
+          "bottom": 320,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "none",
+          "z": "0"
+        },
+        "bgReady": "1",
+        "bgIssues": "",
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 667,
+          "h": 26.7,
+          "right": 667,
+          "bottom": 26.7,
+          "disp": "flex",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "none",
+          "z": "auto"
+        },
+        "left": {
+          "x": 5.8,
+          "y": 31.7,
+          "w": 175,
+          "h": 133.3,
+          "right": 180.8,
+          "bottom": 165,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "float": {
+          "x": 486.2,
+          "y": 31.7,
+          "w": 175,
+          "h": 125,
+          "right": 661.2,
+          "bottom": 156.7,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "cook": {
+          "x": 5.8,
+          "y": 168.3,
+          "w": 175,
+          "h": 104.8,
+          "right": 180.8,
+          "bottom": 273.1,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "right": {
+          "x": 486.2,
+          "y": 163.3,
+          "w": 175,
+          "h": 145,
+          "right": 661.2,
+          "bottom": 308.4,
+          "disp": "flex",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "tray": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "disp": "none",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "bottombar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "disp": "none",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        },
+        "leftText": "本 月 热 潮\n酸笋\n40%\n豆豉\n41%\n猪杂\n44%\n老友汤\n44%\n本 月 营 收 · 参 考 线（不 判 定 成 败）\n¥0 / ¥21,000\n下 一 目 标 · 段 0/11\n口碑 4.0\n3 / 4\n口碑 4.8\n3 / 5",
+        "floatText": "老友粉 · 味道 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n猪肉起价 · 客单价 −2% · 料钱 +14%",
+        "cookText": "老 友 粉 · 现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟",
+        "rightText": "候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n座位 4 · 2.0 分/碗\n灶位上限 200 碗\n客流 130/日\n人情 0\n比赛 5 个月后\n热卖槽 0%（有人排队且满意才涨）",
+        "eff": {
+          "leftTitle": 13.5,
+          "floatTitle": 13.5,
+          "cookTitle": 13.5,
+          "rightTitle": 13.5
+        },
+        "dock": {
+          "mode": "strip",
+          "rect": {
+            "x": 0,
+            "y": 320,
+            "w": 667,
+            "h": 55
+          },
+          "disp": "flex"
+        },
+        "hasDock": true,
+        "collapsed": true,
+        "toggle": {
+          "x": 6,
+          "y": 327,
+          "w": 44,
+          "h": 44,
+          "aria": "false"
+        },
+        "openpill": {
+          "text": "● 开门营业",
+          "w": 115,
+          "h": 44,
+          "vis": "visible"
+        },
+        "dockTabs": [
+          {
+            "tab": "recipe",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "staff",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "shop",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "contest",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "collection",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "tab": "ledger",
+            "w": 0,
+            "h": 0
+          }
+        ],
+        "modals": []
+      }
+    },
+    {
+      "id": "m12_667_dock_expands_without_rescaling_stage",
+      "ok": true,
+      "detail": {
+        "tabs": [
+          {
+            "tab": "recipe",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "staff",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "shop",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "contest",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "collection",
+            "w": 44,
+            "h": 55
+          },
+          {
+            "tab": "ledger",
+            "w": 44,
+            "h": 55
+          }
+        ],
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 667,
+          "h": 375,
+          "right": 667,
+          "bottom": 375,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto",
+          "z": "auto"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

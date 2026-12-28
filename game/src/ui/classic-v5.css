@@ -266,3 +266,200 @@ html[data-classic-skin="v5"] #hud [role="link"]:focus-visible {
     visibility: hidden;
   }
 }
+
+/* ---------- 批 MB99′：classic 次级页的 V5 账册壳 ----------
+ * 配方/员工/店铺/手艺/比赛/图鉴/账本的弹窗共用同一套 .modalbox/.modalhd，
+ * 这里只换标题带、页签、关闭键与米纸硬框；内部表单、表格和所有交互保持原 DOM。
+ */
+html[data-classic-skin="v5"] #hud .modal .modalbox {
+  background: #fbf0cd;
+  border: 3px solid #171820;
+  box-shadow: 6px 6px 0 #352224;
+}
+
+html[data-classic-skin="v5"] #hud .modal .modalhd {
+  background: #26303c;
+  color: #f4e4bc;
+  box-shadow: inset 0 -2px 0 #d7a343;
+}
+
+html[data-classic-skin="v5"] #hud .modal .modalhd .mtitle {
+  color: #ffe6a9;
+}
+
+html[data-classic-skin="v5"] #hud .modal .mtabs {
+  gap: 4px;
+}
+
+html[data-classic-skin="v5"] #hud .modal .mtabs button {
+  background: #fff3d2;
+  color: #171820;
+  border: 2px solid #171820;
+  box-shadow: 2px 2px 0 #0d1117;
+}
+
+html[data-classic-skin="v5"] #hud .modal .mtabs button.on {
+  background: #e8b24c;
+  color: #171820;
+  border-color: #171820;
+  box-shadow: inset 0 -3px 0 #9d2f31, 2px 2px 0 #0d1117;
+}
+
+html[data-classic-skin="v5"] #hud .modal .mclose {
+  background: #9d2f31;
+  color: #ffe6a9;
+  border: 2px solid #171820;
+  box-shadow: 3px 3px 0 #0d1117;
+}
+
+/* ---------- 批 MB99′：classic 手机横屏的「两侧账页 + 中央整店」 ----------
+ * 现场量过 844×390：viewport 仍把 1024×768 舞台等比缩成 446.7×335，夹在中间，
+ * 左右各浪费约 199px；同一舞台的侧栏只有 76.8px 宽，字和按钮全挤成细条。
+ * 这里不碰 viewport.ts 的舞台基准，只在这一个窄横屏场景把 stage 按现有
+ * `--stage-scale` **反算成整屏宽**，让店景仍保持原大小居中，空出的左右两侧
+ * 真正分给账页；所有坐标仍是原 1024×768 设计 px，只是列宽放大后用得多。
+ * 手机操作栏继续由 phoneDock 管；展开时覆盖在下方，不再把舞台重新缩一次。
+ */
+@media (orientation: landscape) and (max-width: 1023px) and (max-height: 500px) and (pointer: coarse) {
+  html[data-classic-skin="v5"],
+  html[data-classic-skin="v5"] body.has-dock {
+    overflow: hidden !important;
+  }
+
+  html[data-classic-skin="v5"] body.has-dock {
+    padding-bottom: 55px !important;
+  }
+
+  html[data-classic-skin="v5"] #stage {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: calc(100vw / var(--stage-scale, 1)) !important;
+    height: calc(100vh / var(--stage-scale, 1)) !important;
+    height: calc(100dvh / var(--stage-scale, 1)) !important;
+    transform: scale(var(--stage-scale, 1)) !important;
+    transform-origin: left top !important;
+    box-shadow: none !important;
+    background: #101923 !important;
+    /* type-scale.css 把手机横屏的档封在 20 舞台 px（旧舞台 scale .436 时只有 8.7 屏幕 px）。
+       本批舞台已铺满视口、账页也已加宽，这里的六档直接按屏幕目标反算，不再吃旧封顶。 */
+    --t-0: calc(13.5px * var(--stage-inv, 1));
+    --t-1: calc(15px * var(--stage-inv, 1));
+    --t-2: calc(17px * var(--stage-inv, 1));
+    --t-3: calc(20px * var(--stage-inv, 1));
+    --t-4: calc(22px * var(--stage-inv, 1));
+    --t-5: calc(34px * var(--stage-inv, 1));
+  }
+
+  /* 静态 V5 店景只占中央 1024×768 设计区，两侧让给账页；不再被 cover 铺到整屏。 */
+  html[data-classic-skin="v5"] #hud > .classic-v5-bg {
+    display: block !important;
+    inset: 0 auto auto calc((100% - 1024px) / 2) !important;
+    width: 1024px !important;
+    height: 768px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  /* 店景保持 1024×768 设计 px，水平居中：屏幕比例的余量分给左右账页。 */
+  html[data-classic-skin="v5"] #game {
+    inset: 0 auto auto calc((100% - 1024px) / 2) !important;
+    width: 1024px !important;
+    height: 768px !important;
+  }
+
+  html[data-classic-skin="v5"] #topbar {
+    width: 100% !important;
+    height: 64px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  /* 左列：两张账页各 420 设计 px（落屏约 183px），不再是把汉字折成竖条的 176px。 */
+  html[data-classic-skin="v5"] #hud > #left,
+  html[data-classic-skin="v5"] #hud > #float,
+  html[data-classic-skin="v5"] #hud > #right,
+  html[data-classic-skin="v5"] #hud > #cook {
+    pointer-events: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    transform: translateZ(0);
+  }
+
+  html[data-classic-skin="v5"] #hud > #left {
+    display: block !important;
+    left: 14px !important;
+    top: 76px !important;
+    width: 420px !important;
+    max-height: 320px !important;
+    visibility: visible !important;
+  }
+
+  html[data-classic-skin="v5"] #hud > #cook {
+    display: block !important;
+    left: 14px !important;
+    top: 404px !important;
+    width: 420px !important;
+    visibility: visible !important;
+  }
+
+  html[data-classic-skin="v5"] #hud > #float {
+    display: block !important;
+    left: auto !important;
+    right: 14px !important;
+    top: 76px !important;
+    width: 420px !important;
+    max-height: 300px !important;
+    padding: 0 0 9px !important;
+  }
+
+  /* 味道卡改成横向摊开：标题一行、经济/四维/行情各待其位，不挤在窄条里。 */
+  html[data-classic-skin="v5"] #hud > #float > svg.ico {
+    display: none !important;
+  }
+
+  html[data-classic-skin="v5"] #hud > #float > div {
+    padding: 0 10px;
+  }
+
+  html[data-classic-skin="v5"] #hud > #float .t1 {
+    margin: 0 -10px 8px;
+    padding: 8px 10px 7px;
+    background: #26303c;
+    color: #f4e4bc;
+    box-shadow: inset 0 -2px 0 #d7a343;
+  }
+
+  html[data-classic-skin="v5"] #hud > #right {
+    left: auto !important;
+    right: 14px !important;
+    top: 392px !important;
+    width: 420px !important;
+    max-height: 348px !important;
+  }
+
+  /* 底栏的标签/倍速/浇头都已搬进 #phone-dock；原来两块不再占舞台高度。 */
+  html[data-classic-skin="v5"] #hud > #tray,
+  html[data-classic-skin="v5"] #hud > #bottombar {
+    display: none !important;
+  }
+
+  /* 满屏舞台有 1936 设计 px 宽，次级页不再被桌面 920 的死宽压成一条；
+     给足 1500 仍留两侧呼吸，七页签一行放得下，正文只纵向滚动。 */
+  html[data-classic-skin="v5"] #hud .modal .modalbox {
+    width: 1500px !important;
+    max-width: calc(100% - 48px) !important;
+  }
+
+  /* 次级页/设置/日结弹窗打开时让出整屏；弹窗自带页签与关闭键，
+     固定操作栏不再压在滚动正文下半截上。关掉弹窗后操作栏自动回来。 */
+  html[data-classic-skin="v5"] body:has(#hud .modal:not([hidden])) #phone-dock {
+    display: none;
+  }
+
+  /* 操作栏展开时浮在舞台上，不参与舞台缩放；底色沿用靛墨账册语言。 */
+  html[data-classic-skin="v5"] #phone-dock {
+    box-shadow: 0 -3px 0 #d7a343;
+  }
+}

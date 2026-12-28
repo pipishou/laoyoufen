@@ -1234,6 +1234,10 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   const syncMobileChrome = (): void => {
     const phone = isPhoneHud();
     syncOpCard(phone);
+    // 批 MB99′：手机横屏 strip 操作栏接管了开门/设置/音乐三键（phoneDock.ts 的原设计）。
+    // 这里若再按「非竖屏手机」把它们搬回顶栏，会撤销 phoneDock 的搬运，按钮又变回
+    // 舞台里 22px 高的小键。等 phoneDock 退出 strip 时它会自己的 putBack 还回原父节点。
+    if (document.getElementById("phone-dock")?.dataset.mode === "strip") return;
     const actions: HTMLButtonElement[] = [el.prefsbtn, el.audio, el.morebtn];
     if (phone) {
       for (const btn of actions) {
@@ -1444,7 +1448,7 @@ let lastMarketKey = "";
    * 而且 mountHud 一旦重跑就会整块换掉 #hud 的 innerHTML，旧节点已不存在，
    * 没有「谁来 destroy」的问题。重复挂载由 phoneDock 内按 id 清旧的那句兜住。
    */
-  mountPhoneDock({
+  const phoneDock = mountPhoneDock({
     rows: {
       "pd-status": [
         q<HTMLButtonElement>("[data-openpill]"),
@@ -1456,6 +1460,14 @@ let lastMarketKey = "";
       "pd-tabs": tabsEls,
     },
   });
+  // 批 MB99′：手机横屏 strip 操作栏展开后点页签/设置，先把操作栏收回，
+  // 让次级页弹窗完整落在舞台上，不被固定底栏压住下半截。桌面/竖屏 dock 不受影响。
+  const tuckDockForPanel = (): void => {
+    if (phoneDock.mode() === "strip") phoneDock.setCollapsed(true);
+  };
+  tabsEls.forEach((btn) => btn.addEventListener("click", tuckDockForPanel));
+  // phoneDock 此时已把 [data-prefs] 搬出 #hud，必须用挂载前就取好的 el.prefsbtn。
+  el.prefsbtn.addEventListener("click", tuckDockForPanel);
 
 
   /**

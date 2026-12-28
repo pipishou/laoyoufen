@@ -7,6 +7,10 @@ const HUD = readFileSync(fileURLToPath(new URL("../src/ui/hud.ts", import.meta.u
 
 describe("MB98′ 广西像素风 · classic V6 工作台式布局", () => {
   it("只在宽屏桌面把 classic 左栏收成今日招牌 + 现炒工序两张账页", () => {
+    const desktop = CSS.slice(
+      CSS.indexOf("@media (min-width: 1024px) and (min-height: 600px)"),
+      CSS.indexOf("/* ---------- 批 MB99′"),
+    );
     expect(CSS).toMatch(/@media \(min-width: 1024px\) and \(min-height: 600px\)/);
     expect(CSS).toContain('html[data-classic-skin="v5"] #hud > #left');
     expect(CSS).toMatch(/html\[data-classic-skin="v5"\] #hud > #left \{\s*display: none;/);
@@ -15,8 +19,9 @@ describe("MB98′ 广西像素风 · classic V6 工作台式布局", () => {
     expect(CSS).toMatch(/html\[data-classic-skin="v5"\] #hud > #float \{[\s\S]*?top: 96px;[\s\S]*?width: 190px;/);
     expect(CSS).toMatch(/html\[data-classic-skin="v5"\] #hud > #cook \{[\s\S]*?top: 331px;[\s\S]*?width: 190px;/);
     // 左列底下那块浇头条仍由原 #tray 占着，两列不能压出屏幕外或把底栏藏掉。
-    expect(CSS).not.toMatch(/html\[data-classic-skin="v5"\][^{]*#bottombar[^{]*\{[^}]*display:\s*none/);
-    expect(CSS).not.toMatch(/(^|\n)\s*#stage\s*\{/);
+    // 手机横屏（MB99′）另有一段把重复的舞台底栏藏掉；桌面这一段仍不许藏。
+    expect(desktop).not.toMatch(/html\[data-classic-skin="v5"\][^{]*#bottombar[^{]*\{[^}]*display:\s*none/);
+    expect(desktop).not.toMatch(/(^|\n)\s*#stage\s*\{/);
   });
 
   it("月度热潮不删：原 #left 改成顶栏热潮键开合的抽屉，原按钮仍走 data-more", () => {

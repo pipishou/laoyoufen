@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4261/?mode=classic",
+ "url": "http://localhost:4262/?mode=classic",
  "allow": [],
  "states": [
   "setup",
@@ -747,12 +747,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-DPTfRxU7.js",
-  "sha256": "aecc9ea9706058db40b7949ac3025ab4f916ed0666db3e92b94f9d659a50f8f5",
-  "bytes": 774843,
-  "built_at": "2026-12-28T21:32:51",
+  "asset": "assets/index-CDDQhIx9.js",
+  "sha256": "2a420cfe4a80e1e99bb2ce773d9cca54b7514a1578854ef12bdc7198c9e695bf",
+  "bytes": 775058,
+  "built_at": "2026-12-29T06:40:00",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "ecf5341f",
+  "head": "7a6cf509",
   "derived": true
  },
  "states_redness": {
