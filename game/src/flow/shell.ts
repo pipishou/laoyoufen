@@ -45,7 +45,7 @@ import { audioContext, isMuted, isSfxOn, masterGain, subscribeAudio } from "../a
 import { createLiveAudio, type LiveAudioHandle } from "../audio/liveAudio";
 import { POSTER_THEME, buildPosterModel, supportsPosterCanvas, type PosterModel } from "../render/posterModel";
 import type { PosterOverlayHandle } from "../render/posterView";
-import { paintPixelV5Cards, paintPixelV5Evening, paintPixelV5Live } from "../ui/pixelV5";
+import { paintPixelV5Cards, paintPixelV5Deck, paintPixelV5Evening, paintPixelV5Live } from "../ui/pixelV5";
 import {
   createNarrativeStore,
   localEveningOutcome,
@@ -206,7 +206,10 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
    * 批 MB95′：V5 的 16:10 整店画布在桌面与横屏手机共用；
    * 竖屏窄机只显示“请横过来”的提示，不再落回旁边那套已经破版的旧 HTML 壳。
    */
-  const v5Active = (): boolean => !BOX_MODE;
+  // 批 MB96：2D 或绘制失败时只降级一次，回到旧 DOM 的可读界面，避免只剩透明热区。
+  let v5Fallback = false;
+  let v5FallbackQueued = false;
+  const v5Active = (): boolean => !BOX_MODE && !v5Fallback;
   const shell = document.createElement("div");
   shell.className = "daily-shell";
   shell.dataset.flow = "daily";
@@ -534,9 +537,33 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
   let v5FontReady = false;
   let v5FontLoading: Promise<void> | null = null;
 
+  /** V5 画不出来（无 2D、缺画布、字框溢出或绘制异常）时，回退到旧 DOM 的可读界面。 */
+  function fallBackFromV5(): void {
+    if (v5Fallback || v5FallbackQueued) return;
+    v5FallbackQueued = true;
+    queueMicrotask(() => {
+      v5Fallback = true;
+      v5FallbackQueued = false;
+      shell.dataset.v5Fallback = "1";
+      render();
+    });
+  }
+
   function paintV5Now(canvas: HTMLCanvasElement | null, draw: () => boolean): void {
-    if (!canvas) return;
-    draw();
+    if (!canvas) {
+      fallBackFromV5();
+      return;
+    }
+    let ok = false;
+    try {
+      ok = !!draw();
+    } catch {
+      ok = false;
+    }
+    if (!ok) {
+      fallBackFromV5();
+      return;
+    }
     if (v5FontReady) return;
     if (!document.fonts?.load) {
       v5FontReady = true;
@@ -553,7 +580,14 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         });
     }
     void v5FontLoading.then(() => {
-      if (canvas.isConnected) draw();
+      if (!canvas.isConnected) return;
+      let redrawn = false;
+      try {
+        redrawn = !!draw();
+      } catch {
+        redrawn = false;
+      }
+      if (!redrawn) fallBackFromV5();
     });
   }
 
@@ -565,6 +599,21 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     const cards = pickCards(state);
     paintV5Now(canvas, () =>
       paintPixelV5Cards(canvas, cards, outcome.text.cardWhy, {
+        day: save.day,
+        time: liveClock(0),
+        served: Math.max(0, Math.round(state.flow.servedToday ?? 0)),
+        revenue: Math.max(0, Math.round(state.flow.revenueToday ?? 0)),
+      }),
+    );
+  }
+
+  /** 牌库一览：十二张真实牌与今天的可用性全画进同一张 720×450 像素纸。 */
+  function paintV5Deck(): void {
+    if (!v5Active()) return;
+    const canvas = shell.querySelector<HTMLCanvasElement>("[data-v5-deck-canvas]");
+    if (!canvas) return;
+    paintV5Now(canvas, () =>
+      paintPixelV5Deck(canvas, state, {
         day: save.day,
         time: liveClock(0),
         served: Math.max(0, Math.round(state.flow.servedToday ?? 0)),
@@ -707,10 +756,9 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     </section>`;
   }
 
-  /** 牌库一览：今天能打几张、每张赌什么；今天打不了的写清为什么 */
-  function deckHtml(): string {
-    const playable = CARDS.filter((c) => cardAvailable(state, c.id)).length;
-    const rows = CARDS.map((card) => {
+  /** 牌库的真实语义 DOM：旧样式直接显示；V5 时退到无障碍层，数据一个字段不改。 */
+  function deckRowsHtml(): string {
+    return CARDS.map((card) => {
       const ok = cardAvailable(state, card.id);
       const lock = ok ? "" : cardLockText(state, card.id);
       const tag = card.kind === "steady" ? "稳" : "赌";
@@ -724,6 +772,28 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         ${ok ? "" : `<p class="daily-deck-lock" data-deck-lock>为什么打不了：${esc(lock)}</p>`}
       </article>`;
     }).join("");
+  }
+
+  /** V5 牌库：同一张米纸账页上的 3×4 像素格；可见热区只保留“回选牌”，牌格不冒充可点。 */
+  function deckV5Html(): string {
+    const playable = CARDS.filter((c) => cardAvailable(state, c.id)).length;
+    const rows = deckRowsHtml();
+    return `<section class="daily-panel daily-deck-page daily-v5-cards daily-v5-deck" data-flow-act="deck" data-v5-screen="deck">
+      <canvas class="daily-v5-canvas v5-deck-canvas" data-v5-deck-canvas width="720" height="450" role="img" aria-label="晨报牌库：${CARDS.length} 张牌，今天能打 ${playable} 张。每张牌的牌名、稳赌和能不能打列在本页文字中。"></canvas>
+      <div class="v5-a11y">
+        <header class="daily-head"><p class="daily-kicker">牌库 · 共 ${CARDS.length} 张（今天能打 ${playable} 张）</p><h1>十二张牌都在这儿</h1></header>
+        <p class="daily-deck-lead">每张牌都写清做什么、赌什么。灰着的今天打不了，下面写着为什么。</p>
+        <div class="daily-deck-list">${rows}</div>
+      </div>
+      <span role="link" tabindex="0" class="daily-link v5-hit v5-deck-back-hit daily-deck-back" data-flow-cta="deck-back" data-act="flow-deck-back" aria-label="回选牌">回选牌</span>
+    </section>`;
+  }
+
+  /** 牌库一览：今天能打几张、每张赌什么；今天打不了的写清为什么 */
+  function deckHtml(): string {
+    if (v5Active()) return deckV5Html();
+    const playable = CARDS.filter((c) => cardAvailable(state, c.id)).length;
+    const rows = deckRowsHtml();
     return `<section class="daily-panel daily-deck-page" data-flow-act="deck">
       <header class="daily-head"><p class="daily-kicker">牌库 · 共 ${CARDS.length} 张（今天能打 ${playable} 张）</p><h1>十二张牌都在这儿</h1></header>
       <p class="daily-deck-lead">每张牌都写清做什么、赌什么。灰着的今天打不了，下面写着为什么。</p>
@@ -1723,7 +1793,7 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
     shell.dataset.act = save.act === "cards" && deckOpen ? "deck" : save.act;
     shell.dataset.day = String(save.day);
     shell.dataset.dialect = dialect;
-    if (v5Active() && (save.act === "running" || (save.act === "cards" && !deckOpen) || (save.act === "evening" && !!save.report))) {
+    if (v5Active() && (save.act === "running" || save.act === "cards" || (save.act === "evening" && !!save.report))) {
       shell.dataset.art = "v5";
     } else {
       delete shell.dataset.art;
@@ -1738,7 +1808,10 @@ export function mountDailyShell(root: HTMLElement, state: GameState): DailyShell
         ? morningHtml(outcome)
         : deckOpen ? deckHtml() : cardsHtml(outcome);
       ensureMorning(ctx);
-      if (save.act === "cards" && !deckOpen && v5Active()) paintV5Cards(outcome);
+      if (save.act === "cards" && v5Active()) {
+        if (deckOpen) paintV5Deck();
+        else paintV5Cards(outcome);
+      }
     } else if (save.act === "running") {
       if (BOX_MODE) {
         shell.innerHTML = runningHtml();

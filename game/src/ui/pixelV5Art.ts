@@ -58,6 +58,24 @@
     revenue:465,served:43,quote:'“火候到了，客人就闻着香来了。”',
     statusText:'营业结束 · 晚报已出',canPoster:true
   };
+  // 牌库幕：V6 样板的三列四行纸页。产品调用 setPixelV5Deck 注入真实十二张牌与可用状态；
+  // 这些样例行只在没有注入时兜底，不会被产品路径使用。
+  const DECK_SAMPLE_ROWS=[
+    {id:'open_regular',name:'照常开门',kind:'steady',available:true,note:'不赌什么，只图稳当'},
+    {id:'supplier_basket',name:'跟料商多留一筐',kind:'gamble',available:false,note:'赌灶台用得上'},
+    {id:'master_day',name:'请老师傅来看一天',kind:'gamble',available:false,note:'赌出碗快不快'},
+    {id:'night_market',name:'夜市摆到十点',kind:'gamble',available:false,note:'赌夜里有人逛'},
+    {id:'live_stream',name:'开一场直播',kind:'gamble',available:false,note:'赌线上有人看'},
+    {id:'sour_up',name:'酸笋发酵拨到 60',kind:'gamble',available:false,note:'赌多这一口发酵'},
+    {id:'two_toppings',name:'加两样浇头',kind:'gamble',available:false,note:'赌多两样好吃'},
+    {id:'one_more_yuan',name:'每碗加一元',kind:'gamble',available:false,note:'赌多这一元不赶客'},
+    {id:'one_less_yuan',name:'让利街坊一元',kind:'gamble',available:false,note:'赌少一元来多客'},
+    {id:'regular_pull',name:'早上先招呼一轮熟客',kind:'gamble',available:false,note:'赌清晨熟客回头'},
+    {id:'signature_yajiao',name:'挂上招牌「酸笋鸭脚粉」',kind:'gamble',available:false,note:'赌招牌带客流'},
+    {id:'lunch_frenzy',name:'开灶火·押午市',kind:'gamble',available:false,note:'赌这半小时撞高峰'}
+  ];
+  let DECK_ROWS=DECK_SAMPLE_ROWS;
+  let DECK_META={day:1,time:'06:30',served:0,revenue:0};
   const BAD_START='，。；、！？：”’）…';
   let designIssues=[];
   let allP={};
@@ -1787,6 +1805,55 @@
     p.TB(v.statusText,25,264,250,36,24,P.greenDark,{align:'left'});
   }
 
+  // ---------- screen 04: deck library (V6 样板落地的 daily 牌库页) ----------
+  // 只画真实 CARDS + cardAvailable/cardLockText 的数据；可打的牌显示“赌什么”，
+  // 打不了的牌压成灰纸并写出原因。画布不接收点击，返回按钮仍由原 DOM 热区承担。
+  function drawDeckLibrary(p,opt={}){
+    p.reset();
+    if(Array.isArray(opt.rows)) DECK_ROWS=opt.rows.slice(0,12);
+    if(opt.meta&&typeof opt.meta==='object') DECK_META={...DECK_META,...opt.meta};
+    const rows=(Array.isArray(DECK_ROWS)?DECK_ROWS:[]).slice(0,12);
+    const m=DECK_META;
+    const total=rows.length;
+    const playable=rows.filter(r=>r&&r.available).length;
+    drawShopBase(p);
+    p.R(0,34,480,230,'rgba(12,18,24,0.78)');
+    drawTopHud(p,{
+      time:`第 ${Math.max(1,Math.round(Number(m.day)||1))} 天 · ${m.time||'06:30'}`,
+      status:'开市前',statusBg:'#8a5a1f',statusDot:P.yellow,
+      served:`${Math.max(0,Math.round(Number(m.served)||0))} 碗`,
+      income:`¥${Math.max(0,Math.round(Number(m.revenue)||0))}`,
+    });
+    // 一张米纸账页压在店景上；三列四行就是 V6 牌库样张的排法。
+    p.R(15,42,456,220,'rgba(8,6,5,0.38)');
+    p.box(12,38,456,222,P.paper,P.ink,2,2);
+    brocadeBand(p,16,40,448,4,'#6e2630','#f5c84d','#d79a3e');
+    p.R(14,44,452,1,'#fff8df');
+    p.TB('晨报牌库',20,45,104,18,48,P.redDark,{align:'left',shadow:{dx:2,dy:2,color:'#d3af76'}});
+    drawFitted(p,`共 ${total} 张 · 今天能打 ${playable} 张`,116,50,196,24,12,'#6c4b2f',{},1);
+    drawBronzeSun(p,440,54,7);
+    p.TB(`全 ${total} 张`,330,50,80,12,24,'#6b5338',{align:'right'});
+    const colW=140, colX=[22,168,314], rowH=36, rowY=77;
+    rows.forEach((r,i)=>{
+      const x=colX[i%3], y=rowY+Math.floor(i/3)*(rowH+3);
+      const avail=!!r.available, steady=r.kind==='steady';
+      p.R(x+2,y+2,colW,rowH,'#cfb382');
+      p.box(x,y,colW,rowH,avail?'#fff7dd':'#e7deca',avail?P.ink:'#7e6d59',1,1);
+      p.R(x+1,y+1,colW-2,1,avail?'#fffefa':'#f1eadb');
+      // 稳=绿条，赌=壮锦红条；今天打不了的灰格保留类型色但降饱和。
+      p.R(x+1,y+1,4,rowH-2,steady?(avail?P.green:'#7f9a8a'):(avail?P.red:'#a37c74'));
+      p.R(x+1,y+1,4,3,steady?(avail?P.greenL:'#a8bbae'):(avail?P.redBright:'#c09a90'));
+      drawFitted(p,String(r.name??''),x+9,y+1,colW-31,24,12,avail?P.ink:'#766856',{},1);
+      p.TB(steady?'稳':'赌',x+colW-22,y+1,17,12,24,avail?(steady?P.greenDark:P.redDark):'#8b7b67',{align:'right'});
+      const note=avail?String(r.note??''):'锁 · '+String(r.note??'今天打不了');
+      drawFitted(p,note,x+9,y+18,colW-15,24,9,avail?'#6b5338':'#875a48',{},avail?1:2);
+    });
+    p.dotted(22,454,235,'#bd9a63',3,1);
+    p.TB('稳牌绿条 · 赌牌红条 · 灰格今天打不了',22,238,334,11,24,'#6b5338',{align:'left'});
+    p.box(374,236,80,21,'#f5e4ba',P.ink,1,1);
+    p.TB('回选牌',374,236,80,21,24,P.ink);
+  }
+
 function setPixelV5Cards(cards){
   CARD_DATA=Array.isArray(cards)&&cards.length?cards.slice(0,3):SAMPLE_CARDS;
   selected=0;
@@ -1802,6 +1869,10 @@ function setPixelV5Evening(view){
   };
   EVENING_VIEW={...base,...(view&&typeof view==='object'?view:{})};
 }
+function setPixelV5Deck(rows,meta){
+  DECK_ROWS=Array.isArray(rows)?rows.slice(0,12):[];
+  DECK_META={day:1,time:'06:30',served:0,revenue:0,...(meta&&typeof meta==='object'?meta:{})};
+}
 function pixelV5Issues(){ return designIssues.slice(); }
 function clearPixelV5Issues(){ designIssues.length=0; }
 
@@ -1812,12 +1883,14 @@ export {
   drawSelect,
   drawLive,
   drawEvening,
+  drawDeckLibrary,
   drawShopBase,
   drawTopHud,
   drawBottomHud,
   setPixelV5Cards,
   setPixelV5SelectMeta,
   setPixelV5Evening,
+  setPixelV5Deck,
   pixelV5Issues,
   clearPixelV5Issues,
 };

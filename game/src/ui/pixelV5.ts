@@ -1,16 +1,19 @@
-import { cardById } from "../flow/cards";
+import { CARDS, cardAvailable, cardById, cardLockText } from "../flow/cards";
 import type { CardDef } from "../flow/types";
+import type { GameState } from "../sim/state";
 import {
   PIXEL_V5_SIZE,
   Px,
   clearPixelV5Issues,
   drawBottomHud,
+  drawDeckLibrary,
   drawEvening,
   drawLive,
   drawSelect,
   drawTopHud,
   pixelV5Issues,
   setPixelV5Cards,
+  setPixelV5Deck,
   setPixelV5Evening,
   setPixelV5SelectMeta,
 } from "./pixelV5Art";
@@ -50,6 +53,15 @@ export interface PixelV5EveningMeta {
   quote: string;
   canPoster: boolean;
   statusText: string;
+}
+
+export interface PixelV5DeckRow {
+  id: string;
+  name: string;
+  kind: "steady" | "gamble";
+  available: boolean;
+  /** 可打时写“赌什么”，不可打时写 cardLockText 给出的玩家话。 */
+  note: string;
 }
 
 const CARD_THEMES = [
@@ -154,6 +166,26 @@ export function paintPixelV5Evening(canvas: HTMLCanvasElement, meta: PixelV5Even
     statusText: meta.statusText,
   });
   return paint(canvas, (p) => drawEvening(p));
+}
+
+/** 牌库一览：完整十二张牌 + 今天真实可用性；不可用的原因直接取 cardLockText，不在画布里编。 */
+export function pixelV5DeckRows(state: GameState): PixelV5DeckRow[] {
+  return CARDS.map((card) => {
+    const available = cardAvailable(state, card.id);
+    return {
+      id: card.id,
+      name: card.name,
+      kind: cardById(card.id)?.kind === "steady" ? "steady" : "gamble",
+      available,
+      note: available ? card.stake : cardLockText(state, card.id),
+    };
+  });
+}
+
+export function paintPixelV5Deck(canvas: HTMLCanvasElement, state: GameState, meta: PixelV5SelectMeta): boolean {
+  const rows = pixelV5DeckRows(state);
+  setPixelV5Deck(rows, meta);
+  return paint(canvas, (p) => drawDeckLibrary(p));
 }
 
 export function supportsPixelV5Canvas(): boolean {

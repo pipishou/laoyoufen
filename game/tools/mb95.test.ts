@@ -7,7 +7,7 @@ import {
   paintPixelV5Live,
 } from "../src/ui/pixelV5";
 
-/** 无 Canvas 环境：只验证守卫、尺寸和 v5Ready=0 标记，不假称画出来了；可读降级仍是 P1435。 */
+/** 无 Canvas 环境：只验证守卫、尺寸和 v5Ready=0 标记，不假称画出来了；壳层可读降级由 MB96 另测。 */
 function noContextCanvas(): { canvas: HTMLCanvasElement; seen: string[] } {
   const seen: string[] = [];
   const canvas = {
@@ -87,7 +87,7 @@ describe("MB95′ 广西像素风 V5 · 产品绑定", () => {
     expect(present.canvas.dataset.v5Ready).toBe("0");
   });
 
-  it("Canvas 缺失/null 也不炸：真实热区仍绑定动作，但没有可读视觉替代（P1435）", () => {
+  it("Canvas 缺失/null 也不炸：只返回 false；壳层可读降级由 MB96 负责", () => {
     expect(() =>
       paintPixelV5Live(null as unknown as HTMLCanvasElement, {
         day: 1,

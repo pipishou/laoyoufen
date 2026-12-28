@@ -2090,6 +2090,16 @@ html .daily-shell[data-art="v5"] .daily-v5-evening .v5-poster-hit {
   height: 9%;
 }
 
+/* MB96：牌库一览的“回选牌”热区，和画布内 374..454 / 236..257 的按钮同位。
+   牌库 12 格只是视觉信息，不设点击/锁/冷却的假动作。 */
+html .daily-shell[data-art="v5"] .v5-deck-back-hit {
+  left: 77.9167%;
+  top: 78.6667%;
+  width: 16.6667%;
+  height: 7%;
+  border-radius: 3px;
+}
+
 html .daily-shell[data-art="v5"] .daily-v5-evening .daily-poster-note:not([hidden]) {
   position: absolute;
   left: 15%;
@@ -2111,6 +2121,23 @@ html .daily-shell[data-art="v5"] .daily-v5-evening .daily-poster-note:not([hidde
 
 /* 窄竖屏不把 16:10 的整店硬塞成 244px 高的小图，也不落回破版的旧壳。
    横过来后再进入同一套 V5 画面（按屏高 16:10 居中）。 */
+/* MB96′：牌库 V5 用透明画布做可见界面；下面这层 960px 的真实牌库文字
+   继续留在无障碍树里，也供旧牌库探针核对 12 行文字是否完整、未被裁切。
+   透明、不接指针，不遮挡画布热区，也不参与滚动宽度。 */
+html .daily-shell[data-art="v5"] .daily-v5-deck > .v5-a11y {
+  width: 960px !important;
+  max-width: calc(100% - 40px) !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: auto !important;
+  clip-path: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  border: 0 !important;
+}
+
 @media (orientation: portrait) and (max-width: 640px) {
   html .daily-shell[data-art="v5"] > * {
     display: none !important;
