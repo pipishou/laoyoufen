@@ -1,0 +1,282 @@
+{
+  "url": "http://8.134.86.249/laoyoufen/?mode=daily&daily=live&seed=165&arm=C&livepace=fast",
+  "started_at": "2026-12-28T16:12:58",
+  "deployed": {
+    "checked": 17,
+    "same": 17,
+    "rows": [
+      {
+        "path": "assets/beat-B6drC7zA.js",
+        "status": 200,
+        "bytes": 3283,
+        "same": true,
+        "local_sha256": "39d6a1f714f26f3ace925f4bd9947ab429b2bf4e7143abfc09d07def954c5ed2",
+        "online_sha256": "39d6a1f714f26f3ace925f4bd9947ab429b2bf4e7143abfc09d07def954c5ed2"
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "bytes": 69404,
+        "same": true,
+        "local_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9",
+        "online_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9"
+      },
+      {
+        "path": "assets/index-8hiAPJab.js",
+        "status": 200,
+        "bytes": 774843,
+        "same": true,
+        "local_sha256": "6fd736c68d4b97215e76e31ab46d86036b34897af983f4d1d0da985d86d64a63",
+        "online_sha256": "6fd736c68d4b97215e76e31ab46d86036b34897af983f4d1d0da985d86d64a63"
+      },
+      {
+        "path": "assets/index-CiCJvDA3.css",
+        "status": 200,
+        "bytes": 184364,
+        "same": true,
+        "local_sha256": "19aec385f76ab06995965fde299d12c1a52a10a624305388fdd2f747a4704020",
+        "online_sha256": "19aec385f76ab06995965fde299d12c1a52a10a624305388fdd2f747a4704020"
+      },
+      {
+        "path": "assets/ledger-3_PO0kKs.js",
+        "status": 200,
+        "bytes": 8666,
+        "same": true,
+        "local_sha256": "8a2e0745e11ca9e4424128ef7091685b009a98af896972f520681977824a40a0",
+        "online_sha256": "8a2e0745e11ca9e4424128ef7091685b009a98af896972f520681977824a40a0"
+      },
+      {
+        "path": "assets/panels-Bi4rpomY.js",
+        "status": 200,
+        "bytes": 99747,
+        "same": true,
+        "local_sha256": "b0339d1f94e1c05ba44967fc7bf522fb535e41634ffb776da4aafea9818e3306",
+        "online_sha256": "b0339d1f94e1c05ba44967fc7bf522fb535e41634ffb776da4aafea9818e3306"
+      },
+      {
+        "path": "assets/phaser-CQAbDwBR.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true,
+        "local_sha256": "7a9e063a010481d23f29abfa31378f06bf959ca956af37cb2c097de46992863e",
+        "online_sha256": "7a9e063a010481d23f29abfa31378f06bf959ca956af37cb2c097de46992863e"
+      },
+      {
+        "path": "assets/posterView-CXBKJajd.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true,
+        "local_sha256": "ec6484b09a3da68f6e773eb2a86ce4b5a94b87a13a7a705c7924f6064a5f0a73",
+        "online_sha256": "ec6484b09a3da68f6e773eb2a86ce4b5a94b87a13a7a705c7924f6064a5f0a73"
+      },
+      {
+        "path": "assets/setup-BGKDmF2O.js",
+        "status": 200,
+        "bytes": 3874,
+        "same": true,
+        "local_sha256": "9e92d6559fa815a4804eaf4e46c282b59ca680a9cff4e24e90a8f40f0e1497fd",
+        "online_sha256": "9e92d6559fa815a4804eaf4e46c282b59ca680a9cff4e24e90a8f40f0e1497fd"
+      },
+      {
+        "path": "assets/world-8VTcJYRF.js",
+        "status": 200,
+        "bytes": 11802,
+        "same": true,
+        "local_sha256": "6fd24b66bfbec4733991163532d59878b7315b5255c707ebf834ada4898b731c",
+        "online_sha256": "6fd24b66bfbec4733991163532d59878b7315b5255c707ebf834ada4898b731c"
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true,
+        "local_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03",
+        "online_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03"
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true,
+        "local_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104",
+        "online_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104"
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true,
+        "local_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b",
+        "online_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b"
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true,
+        "local_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449",
+        "online_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449"
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 2444,
+        "same": true,
+        "local_sha256": "9592cf1f407792acd25daedff51bb97ed1c87eeaac1fb6c6d24415936132caf6",
+        "online_sha256": "9592cf1f407792acd25daedff51bb97ed1c87eeaac1fb6c6d24415936132caf6"
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true,
+        "local_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5",
+        "online_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5"
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true,
+        "local_sha256": "641fb1ea4b24c2ebc8d5d7bbc8b2d7ca3db12c6272d3c6fc1fbef56db1cdd7ee",
+        "online_sha256": "641fb1ea4b24c2ebc8d5d7bbc8b2d7ca3db12c6272d3c6fc1fbef56db1cdd7ee"
+      }
+    ],
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "index-8hiAPJab.js",
+      "index-CiCJvDA3.css"
+    ]
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "select": {
+    "vw": 1440,
+    "vh": 900,
+    "act": "cards",
+    "art": "v5",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "frame": null,
+    "canvas": null,
+    "select": {
+      "ready": "1",
+      "issues": ""
+    },
+    "live": null,
+    "evening": null,
+    "pace": null,
+    "headline": null,
+    "body": null,
+    "served": null
+  },
+  "live": {
+    "vw": 1440,
+    "vh": 900,
+    "act": "running",
+    "art": "v5",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "select": null,
+    "live": {
+      "ready": "1",
+      "issues": ""
+    },
+    "evening": null,
+    "pace": "fast",
+    "headline": null,
+    "body": null,
+    "served": null
+  },
+  "pace": {
+    "before": "fast",
+    "after": "slow",
+    "live": {
+      "ready": "1",
+      "issues": ""
+    }
+  },
+  "evening": {
+    "vw": 1440,
+    "vh": 900,
+    "act": "evening",
+    "art": "v5",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "frame": null,
+    "canvas": null,
+    "select": null,
+    "live": null,
+    "evening": {
+      "ready": "1",
+      "issues": ""
+    },
+    "pace": null,
+    "headline": "阿莫算完账了：今天卖出六十碗。",
+    "body": "第一天，进账七百五十三元，钱匣比出门时多了六百七十二元，味道分七十一。",
+    "served": "60"
+  },
+  "classic": {
+    "vw": 1440,
+    "vh": 900,
+    "sw": 1440,
+    "skin": "v5",
+    "stage": {
+      "x": 120,
+      "y": -0.0,
+      "w": 1200,
+      "h": 900
+    },
+    "bg": {
+      "x": 120,
+      "y": -0.0,
+      "w": 1200,
+      "h": 900
+    },
+    "bgReady": "1",
+    "bgIssues": "",
+    "topBg": "rgb(27, 42, 48)",
+    "botBg": "rgb(251, 240, 205)",
+    "tabs": 6,
+    "logo": "水街老友粉铺",
+    "sitecard": false
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 1,
+  "api_rows": [
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    }
+  ],
+  "api_non_2xx": [],
+  "requests_total": 18,
+  "ok": true,
+  "finished_at": "2026-12-28T16:13:11"
+}
