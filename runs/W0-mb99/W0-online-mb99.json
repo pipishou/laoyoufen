@@ -1,0 +1,1380 @@
+{
+  "started_at": "2026-12-29T07:08:45",
+  "deployed": {
+    "checked": 17,
+    "same": 17,
+    "rows": [
+      {
+        "path": "assets/beat-YmlNSM-t.js",
+        "status": 200,
+        "bytes": 3283,
+        "same": true,
+        "local_sha256": "6595a954ba73f7484b1af14c4c54d0adf00a5a8c4da4110cf711f1e2cc424549",
+        "online_sha256": "6595a954ba73f7484b1af14c4c54d0adf00a5a8c4da4110cf711f1e2cc424549"
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "bytes": 69404,
+        "same": true,
+        "local_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9",
+        "online_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9"
+      },
+      {
+        "path": "assets/index-BjYlI-_G.css",
+        "status": 200,
+        "bytes": 189431,
+        "same": true,
+        "local_sha256": "1412eeed7500dbc99a5aa6962da337d60dbbe95c7fe174940186b4487556caa3",
+        "online_sha256": "1412eeed7500dbc99a5aa6962da337d60dbbe95c7fe174940186b4487556caa3"
+      },
+      {
+        "path": "assets/index-CDDQhIx9.js",
+        "status": 200,
+        "bytes": 775058,
+        "same": true,
+        "local_sha256": "2a420cfe4a80e1e99bb2ce773d9cca54b7514a1578854ef12bdc7198c9e695bf",
+        "online_sha256": "2a420cfe4a80e1e99bb2ce773d9cca54b7514a1578854ef12bdc7198c9e695bf"
+      },
+      {
+        "path": "assets/ledger-Bk0neaZf.js",
+        "status": 200,
+        "bytes": 8666,
+        "same": true,
+        "local_sha256": "5173eaf05141e81d9415b8f311dda046493ff15f81f7f0ae0350c64b20068d40",
+        "online_sha256": "5173eaf05141e81d9415b8f311dda046493ff15f81f7f0ae0350c64b20068d40"
+      },
+      {
+        "path": "assets/panels-c4VgTQil.js",
+        "status": 200,
+        "bytes": 99747,
+        "same": true,
+        "local_sha256": "ee744bef4037d6becabbbeb32890418859d40489d15736d0af54003ebc2d5f5f",
+        "online_sha256": "ee744bef4037d6becabbbeb32890418859d40489d15736d0af54003ebc2d5f5f"
+      },
+      {
+        "path": "assets/phaser-D6O6Brrw.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true,
+        "local_sha256": "ba91cfff6c4a5055101a5306677c0022eaed633c11f5c034666766fcc9031471",
+        "online_sha256": "ba91cfff6c4a5055101a5306677c0022eaed633c11f5c034666766fcc9031471"
+      },
+      {
+        "path": "assets/posterView-BcZyAe05.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true,
+        "local_sha256": "350f47f575c33edb49076ab8c09b0d7bca494f6159734c4669ad0915663b17ad",
+        "online_sha256": "350f47f575c33edb49076ab8c09b0d7bca494f6159734c4669ad0915663b17ad"
+      },
+      {
+        "path": "assets/setup-vmeNo-Mb.js",
+        "status": 200,
+        "bytes": 3874,
+        "same": true,
+        "local_sha256": "098d61e9105bd067a95f28c7f2e8380cb492ddc2881667c7466a1273d1babc98",
+        "online_sha256": "098d61e9105bd067a95f28c7f2e8380cb492ddc2881667c7466a1273d1babc98"
+      },
+      {
+        "path": "assets/world-ypoKCe8E.js",
+        "status": 200,
+        "bytes": 11802,
+        "same": true,
+        "local_sha256": "db64fdf52350b45ef70f62a5accb9ea376be9a029036abb56bb5297e771fa71f",
+        "online_sha256": "db64fdf52350b45ef70f62a5accb9ea376be9a029036abb56bb5297e771fa71f"
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true,
+        "local_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03",
+        "online_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03"
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true,
+        "local_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104",
+        "online_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104"
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true,
+        "local_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b",
+        "online_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b"
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true,
+        "local_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449",
+        "online_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449"
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 2444,
+        "same": true,
+        "local_sha256": "ac4f4925d4b65748d951db445dcc1828bd9fc9a4552e75e9b49237a366fa468b",
+        "online_sha256": "ac4f4925d4b65748d951db445dcc1828bd9fc9a4552e75e9b49237a366fa468b"
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true,
+        "local_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5",
+        "online_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5"
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true,
+        "local_sha256": "4da5d2b3e65147d333222db1874dec55be619b12151406167103aa06b4b09e33",
+        "online_sha256": "4da5d2b3e65147d333222db1874dec55be619b12151406167103aa06b4b09e33"
+      }
+    ],
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "index-CDDQhIx9.js",
+      "index-BjYlI-_G.css"
+    ]
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "daily_select": {
+    "vw": 1440,
+    "vh": 900,
+    "act": "cards",
+    "art": "v5",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "select": {
+      "ready": "1",
+      "issues": ""
+    },
+    "cards": 3
+  },
+  "desktop_modal": {
+    "modal": true,
+    "cls": "modal",
+    "box": {
+      "x": 180.9,
+      "y": 9.4,
+      "w": 1078.1,
+      "h": 881.3,
+      "right": 1259.1,
+      "bottom": 890.6,
+      "display": "flex"
+    },
+    "boxBg": "rgb(251, 240, 205)",
+    "boxBorder": "3px",
+    "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+    "hd": {
+      "x": 184.4,
+      "y": 12.9,
+      "w": 1071.1,
+      "h": 69.1,
+      "right": 1255.6,
+      "bottom": 82,
+      "display": "flex"
+    },
+    "hdBg": "rgb(38, 48, 60)",
+    "title": "配方研发 · 汤 / 粉 / 浇头",
+    "titleColor": "rgb(255, 230, 169)",
+    "tabs": [
+      {
+        "tab": "recipe",
+        "text": "配方",
+        "on": true,
+        "w": 72.2,
+        "h": 51.6,
+        "bg": "rgb(232, 178, 76)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "staff",
+        "text": "员工",
+        "on": false,
+        "w": 72.2,
+        "h": 51.6,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "shop",
+        "text": "店铺",
+        "on": false,
+        "w": 72.2,
+        "h": 51.6,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "perk",
+        "text": "手艺",
+        "on": false,
+        "w": 72.2,
+        "h": 51.6,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "contest",
+        "text": "比赛",
+        "on": false,
+        "w": 72.2,
+        "h": 51.6,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "collection",
+        "text": "图鉴",
+        "on": false,
+        "w": 72.2,
+        "h": 51.6,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "ledger",
+        "text": "账本",
+        "on": false,
+        "w": 72.2,
+        "h": 51.6,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      }
+    ],
+    "panes": [
+      "recipe"
+    ],
+    "bodyScroll": {
+      "sh": 3365,
+      "ch": 687
+    },
+    "close": {
+      "w": 51.6,
+      "h": 51.6,
+      "bg": "rgb(157, 47, 49)",
+      "color": "rgb(255, 230, 169)"
+    },
+    "dock": null,
+    "stage": {
+      "x": 120,
+      "y": -0.0,
+      "w": 1200,
+      "h": 900,
+      "right": 1320,
+      "bottom": 900,
+      "display": "block"
+    },
+    "vw": 1440,
+    "vh": 900,
+    "sw": 1440
+  },
+  "desktop_modal_closed": true,
+  "desktop_prefs": {
+    "vis": true,
+    "bg": "rgb(251, 240, 205)",
+    "border": "3px",
+    "color": "rgb(23, 24, 32)",
+    "title": "设置\n×"
+  },
+  "mobile_before": {
+    "vw": 844,
+    "vh": 390,
+    "sw": 844,
+    "sh": 390,
+    "skin": "v5",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390,
+      "right": 844,
+      "bottom": 390,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "game": {
+      "x": 198.7,
+      "y": 0,
+      "w": 446.7,
+      "h": 335,
+      "right": 645.3,
+      "bottom": 335,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "bg": {
+      "x": 198.7,
+      "y": 0,
+      "w": 446.7,
+      "h": 335,
+      "right": 645.3,
+      "bottom": 335,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "none"
+    },
+    "bgReady": "1",
+    "bgIssues": "",
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 27.9,
+      "right": 844,
+      "bottom": 27.9,
+      "disp": "flex",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "none"
+    },
+    "left": {
+      "x": 6.1,
+      "y": 33.2,
+      "w": 183.2,
+      "h": 139.6,
+      "right": 189.3,
+      "bottom": 172.7,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "float": {
+      "x": 654.7,
+      "y": 33.2,
+      "w": 183.2,
+      "h": 130.9,
+      "right": 837.9,
+      "bottom": 164,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "cook": {
+      "x": 6.1,
+      "y": 176.2,
+      "w": 183.2,
+      "h": 92.4,
+      "right": 189.3,
+      "bottom": 268.6,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "right": {
+      "x": 654.7,
+      "y": 171,
+      "w": 183.2,
+      "h": 151.8,
+      "right": 837.9,
+      "bottom": 322.8,
+      "disp": "flex",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "tray": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0,
+      "disp": "none",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "bottombar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0,
+      "disp": "none",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "leftText": "本 月 热 潮\n酸笋\n40%\n豆豉\n41%\n猪杂\n44%\n老友汤\n44%\n本 月 营 收 · 参 考 线（不 判 定 成 败）\n¥0 / ¥21,000\n下 一 目 标 · 段 0/11\n口碑 4.0\n3 / 4\n口碑 4.8\n3 / 5",
+    "floatText": "老友粉 · 味道 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n猪肉起价 · 客单价 −2% · 料钱 +14%",
+    "cookText": "老 友 粉 · 现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟",
+    "rightText": "候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n座位 4 · 2.0 分/碗\n灶位上限 200 碗\n客流 130/日\n人情 0\n比赛 5 个月后\n热卖槽 0%（有人排队且满意才涨）",
+    "eff": {
+      "leftTitle": 13.5,
+      "floatTitle": 13.5,
+      "cookTitle": 13.5,
+      "rightTitle": 13.5
+    },
+    "dock": {
+      "mode": "strip",
+      "rect": {
+        "x": 0,
+        "y": 335,
+        "w": 844,
+        "h": 55
+      },
+      "disp": "flex"
+    },
+    "hasDock": true,
+    "collapsed": true,
+    "toggle": {
+      "x": 6,
+      "y": 342,
+      "w": 44,
+      "h": 44,
+      "aria": "false"
+    },
+    "openpill": {
+      "text": "● 开门营业",
+      "w": 115,
+      "h": 44,
+      "vis": "visible"
+    },
+    "dockTabs": [
+      {
+        "tab": "recipe",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "staff",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "shop",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "contest",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "collection",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "ledger",
+        "w": 0,
+        "h": 0
+      }
+    ],
+    "modals": []
+  },
+  "mobile_expanded": {
+    "vw": 844,
+    "vh": 390,
+    "sw": 844,
+    "sh": 390,
+    "skin": "v5",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390,
+      "right": 844,
+      "bottom": 390,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "game": {
+      "x": 198.7,
+      "y": 0,
+      "w": 446.7,
+      "h": 335,
+      "right": 645.3,
+      "bottom": 335,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "bg": {
+      "x": 198.7,
+      "y": 0,
+      "w": 446.7,
+      "h": 335,
+      "right": 645.3,
+      "bottom": 335,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "none"
+    },
+    "bgReady": "1",
+    "bgIssues": "",
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 27.9,
+      "right": 844,
+      "bottom": 27.9,
+      "disp": "flex",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "none"
+    },
+    "left": {
+      "x": 6.1,
+      "y": 33.2,
+      "w": 183.2,
+      "h": 139.6,
+      "right": 189.3,
+      "bottom": 172.7,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "float": {
+      "x": 654.7,
+      "y": 33.2,
+      "w": 183.2,
+      "h": 130.9,
+      "right": 837.9,
+      "bottom": 164,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "cook": {
+      "x": 6.1,
+      "y": 176.2,
+      "w": 183.2,
+      "h": 92.4,
+      "right": 189.3,
+      "bottom": 268.6,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "right": {
+      "x": 654.7,
+      "y": 171,
+      "w": 183.2,
+      "h": 151.8,
+      "right": 837.9,
+      "bottom": 322.8,
+      "disp": "flex",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "tray": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0,
+      "disp": "none",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "bottombar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0,
+      "disp": "none",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "leftText": "本 月 热 潮\n酸笋\n40%\n豆豉\n41%\n猪杂\n44%\n老友汤\n44%\n本 月 营 收 · 参 考 线（不 判 定 成 败）\n¥0 / ¥21,000\n下 一 目 标 · 段 0/11\n口碑 4.0\n3 / 4\n口碑 4.8\n3 / 5",
+    "floatText": "老友粉 · 味道 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n猪肉起价 · 客单价 −2% · 料钱 +14%",
+    "cookText": "老 友 粉 · 现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟",
+    "rightText": "候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n座位 4 · 2.0 分/碗\n灶位上限 200 碗\n客流 130/日\n人情 0\n比赛 5 个月后\n热卖槽 0%（有人排队且满意才涨）",
+    "eff": {
+      "leftTitle": 13.5,
+      "floatTitle": 13.5,
+      "cookTitle": 13.5,
+      "rightTitle": 13.5
+    },
+    "dock": {
+      "mode": "strip",
+      "rect": {
+        "x": 0,
+        "y": 275,
+        "w": 844,
+        "h": 115
+      },
+      "disp": "flex"
+    },
+    "hasDock": true,
+    "collapsed": false,
+    "toggle": {
+      "x": 6,
+      "y": 282,
+      "w": 44,
+      "h": 55,
+      "aria": "true"
+    },
+    "openpill": {
+      "text": "● 开门营业",
+      "w": 372,
+      "h": 55,
+      "vis": "visible"
+    },
+    "dockTabs": [
+      {
+        "tab": "recipe",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "staff",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "shop",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "contest",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "collection",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "ledger",
+        "w": 44,
+        "h": 55
+      }
+    ],
+    "modals": []
+  },
+  "mobile_open": {
+    "vw": 844,
+    "vh": 390,
+    "sw": 844,
+    "sh": 390,
+    "skin": "v5",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390,
+      "right": 844,
+      "bottom": 390,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "game": {
+      "x": 198.7,
+      "y": 0,
+      "w": 446.7,
+      "h": 335,
+      "right": 645.3,
+      "bottom": 335,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "bg": {
+      "x": 198.7,
+      "y": 0,
+      "w": 446.7,
+      "h": 335,
+      "right": 645.3,
+      "bottom": 335,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "none"
+    },
+    "bgReady": "1",
+    "bgIssues": "",
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 27.9,
+      "right": 844,
+      "bottom": 27.9,
+      "disp": "flex",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "none"
+    },
+    "left": {
+      "x": 6.1,
+      "y": 33.2,
+      "w": 183.2,
+      "h": 139.6,
+      "right": 189.3,
+      "bottom": 172.7,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "float": {
+      "x": 654.7,
+      "y": 33.2,
+      "w": 183.2,
+      "h": 130.9,
+      "right": 837.9,
+      "bottom": 164,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "cook": {
+      "x": 6.1,
+      "y": 176.2,
+      "w": 183.2,
+      "h": 92.4,
+      "right": 189.3,
+      "bottom": 268.6,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "right": {
+      "x": 654.7,
+      "y": 171,
+      "w": 183.2,
+      "h": 151.8,
+      "right": 837.9,
+      "bottom": 322.8,
+      "disp": "flex",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "tray": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0,
+      "disp": "none",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "bottombar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0,
+      "disp": "none",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "leftText": "本 月 热 潮\n酸笋\n40%\n豆豉\n41%\n猪杂\n44%\n老友汤\n44%\n本 月 营 收 · 参 考 线（不 判 定 成 败）\n¥0 / ¥21,000\n下 一 目 标 · 段 0/11\n口碑 4.0\n3 / 4\n口碑 4.8\n3 / 5",
+    "floatText": "老友粉 · 味道 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n猪肉起价 · 客单价 −2% · 料钱 +14%",
+    "cookText": "老 友 粉 · 现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟",
+    "rightText": "候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n座位 4 · 2.0 分/碗\n灶位上限 200 碗\n客流 130/日\n人情 0\n比赛 5 个月后\n热卖槽 0%（有人排队且满意才涨） · 今日动作 0/3\n还差 25\n端碗·没客\n招呼 ¥30",
+    "eff": {
+      "leftTitle": 13.5,
+      "floatTitle": 13.5,
+      "cookTitle": 13.5,
+      "rightTitle": 13.5
+    },
+    "dock": {
+      "mode": "strip",
+      "rect": {
+        "x": 0,
+        "y": 275,
+        "w": 844,
+        "h": 115
+      },
+      "disp": "flex"
+    },
+    "hasDock": true,
+    "collapsed": false,
+    "toggle": {
+      "x": 6,
+      "y": 282,
+      "w": 44,
+      "h": 55,
+      "aria": "true"
+    },
+    "openpill": {
+      "text": "● 营业中 · 06:00（还剩 120 分）",
+      "w": 372,
+      "h": 55,
+      "vis": "visible"
+    },
+    "dockTabs": [
+      {
+        "tab": "recipe",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "staff",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "shop",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "contest",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "collection",
+        "w": 44,
+        "h": 55
+      },
+      {
+        "tab": "ledger",
+        "w": 44,
+        "h": 55
+      }
+    ],
+    "modals": []
+  },
+  "mobile_modal": {
+    "modal": true,
+    "cls": "modal",
+    "box": {
+      "x": 94.8,
+      "y": 3.5,
+      "w": 654.3,
+      "h": 383,
+      "right": 749.1,
+      "bottom": 386.5,
+      "display": "flex"
+    },
+    "boxBg": "rgb(251, 240, 205)",
+    "boxBorder": "3px",
+    "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+    "hd": {
+      "x": 96.2,
+      "y": 4.8,
+      "w": 651.7,
+      "h": 98,
+      "right": 747.8,
+      "bottom": 102.8,
+      "display": "flex"
+    },
+    "hdBg": "rgb(38, 48, 60)",
+    "title": "配方研发 · 汤 / 粉 / 浇头",
+    "titleColor": "rgb(255, 230, 169)",
+    "tabs": [
+      {
+        "tab": "recipe",
+        "text": "配方",
+        "on": true,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(232, 178, 76)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "staff",
+        "text": "员工",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "shop",
+        "text": "店铺",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "perk",
+        "text": "手艺",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "contest",
+        "text": "比赛",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "collection",
+        "text": "图鉴",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "ledger",
+        "text": "账本",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      }
+    ],
+    "panes": [
+      "recipe"
+    ],
+    "bodyScroll": {
+      "sh": 7088,
+      "ch": 647
+    },
+    "close": {
+      "w": 44,
+      "h": 44,
+      "bg": "rgb(157, 47, 49)",
+      "color": "rgb(255, 230, 169)"
+    },
+    "dock": {
+      "display": "none",
+      "collapsed": true
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390,
+      "right": 844,
+      "bottom": 390,
+      "display": "block"
+    },
+    "vw": 844,
+    "vh": 390,
+    "sw": 844
+  },
+  "mobile_modal_staff": {
+    "modal": true,
+    "cls": "modal",
+    "box": {
+      "x": 94.8,
+      "y": 3.5,
+      "w": 654.3,
+      "h": 383,
+      "right": 749.1,
+      "bottom": 386.5,
+      "display": "flex"
+    },
+    "boxBg": "rgb(251, 240, 205)",
+    "boxBorder": "3px",
+    "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+    "hd": {
+      "x": 96.2,
+      "y": 4.8,
+      "w": 651.7,
+      "h": 98,
+      "right": 747.8,
+      "bottom": 102.8,
+      "display": "flex"
+    },
+    "hdBg": "rgb(38, 48, 60)",
+    "title": "员工 · 招募与疲劳",
+    "titleColor": "rgb(255, 230, 169)",
+    "tabs": [
+      {
+        "tab": "recipe",
+        "text": "配方",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "staff",
+        "text": "员工",
+        "on": true,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(232, 178, 76)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "shop",
+        "text": "店铺",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "perk",
+        "text": "手艺",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "contest",
+        "text": "比赛",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "collection",
+        "text": "图鉴",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      },
+      {
+        "tab": "ledger",
+        "text": "账本",
+        "on": false,
+        "w": 61.6,
+        "h": 44,
+        "bg": "rgb(255, 243, 210)",
+        "color": "rgb(23, 24, 32)"
+      }
+    ],
+    "panes": [
+      "staff"
+    ],
+    "bodyScroll": {
+      "sh": 992,
+      "ch": 647
+    },
+    "close": {
+      "w": 44,
+      "h": 44,
+      "bg": "rgb(157, 47, 49)",
+      "color": "rgb(255, 230, 169)"
+    },
+    "dock": {
+      "display": "none",
+      "collapsed": true
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390,
+      "right": 844,
+      "bottom": 390,
+      "display": "block"
+    },
+    "vw": 844,
+    "vh": 390,
+    "sw": 844
+  },
+  "mobile_restored": {
+    "vw": 844,
+    "vh": 390,
+    "sw": 844,
+    "sh": 390,
+    "skin": "v5",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390,
+      "right": 844,
+      "bottom": 390,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "game": {
+      "x": 198.7,
+      "y": 0,
+      "w": 446.7,
+      "h": 335,
+      "right": 645.3,
+      "bottom": 335,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "bg": {
+      "x": 198.7,
+      "y": 0,
+      "w": 446.7,
+      "h": 335,
+      "right": 645.3,
+      "bottom": 335,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "none"
+    },
+    "bgReady": "1",
+    "bgIssues": "",
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 27.9,
+      "right": 844,
+      "bottom": 27.9,
+      "disp": "flex",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "none"
+    },
+    "left": {
+      "x": 6.1,
+      "y": 33.2,
+      "w": 183.2,
+      "h": 139.6,
+      "right": 189.3,
+      "bottom": 172.7,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "float": {
+      "x": 654.7,
+      "y": 33.2,
+      "w": 183.2,
+      "h": 130.9,
+      "right": 837.9,
+      "bottom": 164,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "cook": {
+      "x": 6.1,
+      "y": 176.2,
+      "w": 183.2,
+      "h": 92.4,
+      "right": 189.3,
+      "bottom": 268.6,
+      "disp": "block",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "right": {
+      "x": 654.7,
+      "y": 171,
+      "w": 183.2,
+      "h": 151.8,
+      "right": 837.9,
+      "bottom": 322.8,
+      "disp": "flex",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "tray": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0,
+      "disp": "none",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "bottombar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0,
+      "disp": "none",
+      "vis": "visible",
+      "fs": "16px",
+      "pe": "auto"
+    },
+    "leftText": "本 月 热 潮\n酸笋\n40%\n豆豉\n41%\n猪杂\n44%\n老友汤\n44%\n本 月 营 收 · 参 考 线（不 判 定 成 败）\n¥0 / ¥21,000\n下 一 目 标 · 段 0/11\n口碑 4.0\n3 / 4\n口碑 4.8\n3 / 5",
+    "floatText": "老友粉 · 味道 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第四档\n相\n第三档\n猪肉起价 · 客单价 −2% · 料钱 +14%",
+    "cookText": "老 友 粉 · 现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n等客落座 · 一碗约 6.0 分钟",
+    "rightText": "候 餐 顾 客\n开门后顾客会排到这里\n排队\n0/12\n满意\n--\n座位 4 · 2.0 分/碗\n灶位上限 200 碗\n客流 130/日\n人情 0\n比赛 5 个月后\n热卖槽 0%（有人排队且满意才涨） · 今日动作 0/3\n还差 25\n端碗·没客\n招呼 ¥30",
+    "eff": {
+      "leftTitle": 13.5,
+      "floatTitle": 13.5,
+      "cookTitle": 13.5,
+      "rightTitle": 13.5
+    },
+    "dock": {
+      "mode": "strip",
+      "rect": {
+        "x": 0,
+        "y": 335,
+        "w": 844,
+        "h": 55
+      },
+      "disp": "flex"
+    },
+    "hasDock": true,
+    "collapsed": true,
+    "toggle": {
+      "x": 6,
+      "y": 342,
+      "w": 44,
+      "h": 44,
+      "aria": "false"
+    },
+    "openpill": {
+      "text": "● 营业中 · 06:00（还剩 120 分）",
+      "w": 303,
+      "h": 44,
+      "vis": "visible"
+    },
+    "dockTabs": [
+      {
+        "tab": "recipe",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "staff",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "shop",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "contest",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "collection",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "tab": "ledger",
+        "w": 0,
+        "h": 0
+      }
+    ],
+    "modals": []
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 7,
+  "api_rows": [
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    }
+  ],
+  "api_non_2xx": [],
+  "requests_total": 35,
+  "classic_checks": {
+    "desktop_modal_shell": "ok",
+    "desktop_modal_closed": "ok",
+    "desktop_prefs": "ok",
+    "mobile_stage_full": "ok",
+    "mobile_side_pages": "ok",
+    "mobile_titles_readable": "ok",
+    "mobile_dock_collapsed_44": "ok",
+    "mobile_dock_expanded": "ok",
+    "mobile_start_day": "ok",
+    "mobile_modal_shell": "ok",
+    "mobile_modal_tab_switch": "ok",
+    "mobile_close_restores": "ok"
+  },
+  "ok": true,
+  "finished_at": "2026-12-29T07:09:07"
+}
