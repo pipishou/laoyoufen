@@ -1,0 +1,249 @@
+{
+  "url": "http://8.134.86.249/laoyoufen/?mode=daily&daily=live&seed=165&arm=C&livepace=fast",
+  "started_at": "2026-12-28T11:42:11",
+  "deployed": {
+    "checked": 17,
+    "same": 17,
+    "rows": [
+      {
+        "path": "assets/beat-DfkCYwiq.js",
+        "status": 200,
+        "bytes": 3283,
+        "same": true,
+        "local_sha256": "1a8065ae4a8368fa2152d5333aaa6e2c80781352d72e18599f8589d9347578cf",
+        "online_sha256": "1a8065ae4a8368fa2152d5333aaa6e2c80781352d72e18599f8589d9347578cf"
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "bytes": 69404,
+        "same": true,
+        "local_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9",
+        "online_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9"
+      },
+      {
+        "path": "assets/index-BZYIchHW.css",
+        "status": 200,
+        "bytes": 179029,
+        "same": true,
+        "local_sha256": "af6ce308f51f0ee8f3ca061fbad0bfe30b0a779db5554aaddc9f5e4a445bac31",
+        "online_sha256": "af6ce308f51f0ee8f3ca061fbad0bfe30b0a779db5554aaddc9f5e4a445bac31"
+      },
+      {
+        "path": "assets/index-DeE_b0gs.js",
+        "status": 200,
+        "bytes": 774066,
+        "same": true,
+        "local_sha256": "c8b47e73b6ccb022d11b8ab22b4995267363bdb0d69d7c061e66a49d7810052f",
+        "online_sha256": "c8b47e73b6ccb022d11b8ab22b4995267363bdb0d69d7c061e66a49d7810052f"
+      },
+      {
+        "path": "assets/ledger-ChosmTKE.js",
+        "status": 200,
+        "bytes": 8666,
+        "same": true,
+        "local_sha256": "db2e8f08d22801af8a661e26c482f3014c796044d64257a8e702198ad8ccf028",
+        "online_sha256": "db2e8f08d22801af8a661e26c482f3014c796044d64257a8e702198ad8ccf028"
+      },
+      {
+        "path": "assets/panels-DaDF6hUv.js",
+        "status": 200,
+        "bytes": 99747,
+        "same": true,
+        "local_sha256": "0ef50c7f6daed7865f1f9483ce2e4474f64916c80fdf2652d15e541e84ee13a9",
+        "online_sha256": "0ef50c7f6daed7865f1f9483ce2e4474f64916c80fdf2652d15e541e84ee13a9"
+      },
+      {
+        "path": "assets/phaser-B7xpBetW.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true,
+        "local_sha256": "fc95151c98c87077fdc5959a2a0141dba0ee2a1fbefa6ec221ddabe216f3d23f",
+        "online_sha256": "fc95151c98c87077fdc5959a2a0141dba0ee2a1fbefa6ec221ddabe216f3d23f"
+      },
+      {
+        "path": "assets/posterView-CHtfZJg3.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true,
+        "local_sha256": "b56d116a870edd78da74395fe9ca7fe143ccd0020013e8ae1720243030ab971c",
+        "online_sha256": "b56d116a870edd78da74395fe9ca7fe143ccd0020013e8ae1720243030ab971c"
+      },
+      {
+        "path": "assets/setup-DXd5M4pg.js",
+        "status": 200,
+        "bytes": 3874,
+        "same": true,
+        "local_sha256": "a75cf1258fc59b54c1905a60731308576640e5dced6d7d82d3be3698b347cc98",
+        "online_sha256": "a75cf1258fc59b54c1905a60731308576640e5dced6d7d82d3be3698b347cc98"
+      },
+      {
+        "path": "assets/world-CxoqMhC4.js",
+        "status": 200,
+        "bytes": 11802,
+        "same": true,
+        "local_sha256": "b3fc82cb18c20de3a3e3c08ef73c54bcee088e42a998b79ec1260365dd21889f",
+        "online_sha256": "b3fc82cb18c20de3a3e3c08ef73c54bcee088e42a998b79ec1260365dd21889f"
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true,
+        "local_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03",
+        "online_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03"
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true,
+        "local_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104",
+        "online_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104"
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true,
+        "local_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b",
+        "online_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b"
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true,
+        "local_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449",
+        "online_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449"
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 2443,
+        "same": true,
+        "local_sha256": "60d08a625beb80118aa51ec6203549af1c9805ec99f3ddcbfc03617d7453dd27",
+        "online_sha256": "60d08a625beb80118aa51ec6203549af1c9805ec99f3ddcbfc03617d7453dd27"
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true,
+        "local_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5",
+        "online_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5"
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true,
+        "local_sha256": "f55027185705c900d820f97a1c8f59c99b83565b5740770f12421bd88a16a344",
+        "online_sha256": "f55027185705c900d820f97a1c8f59c99b83565b5740770f12421bd88a16a344"
+      }
+    ],
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "index-DeE_b0gs.js",
+      "index-BZYIchHW.css"
+    ]
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "select": {
+    "act": "cards",
+    "art": "v5",
+    "select": {
+      "ready": "1",
+      "issues": ""
+    },
+    "live": null,
+    "deck": null,
+    "evening": null,
+    "deckRows": 0,
+    "deckLocked": 0,
+    "deckUnlocked": 0,
+    "pace": null,
+    "headline": null,
+    "body": null,
+    "served": null,
+    "deckBackHit": null
+  },
+  "deck": {
+    "act": "deck",
+    "art": "v5",
+    "select": null,
+    "live": null,
+    "deck": {
+      "ready": "1",
+      "issues": ""
+    },
+    "evening": null,
+    "deckRows": 12,
+    "deckLocked": 4,
+    "deckUnlocked": 8,
+    "pace": null,
+    "headline": null,
+    "body": null,
+    "served": null,
+    "deckBackHit": {
+      "w": 200,
+      "h": 52
+    }
+  },
+  "live": {
+    "act": "running",
+    "art": "v5",
+    "select": null,
+    "live": {
+      "ready": "1",
+      "issues": ""
+    },
+    "deck": null,
+    "evening": null,
+    "deckRows": 0,
+    "deckLocked": 0,
+    "deckUnlocked": 0,
+    "pace": "fast",
+    "headline": null,
+    "body": null,
+    "served": null,
+    "deckBackHit": null
+  },
+  "pace": {
+    "before": "fast",
+    "after": "slow",
+    "live": {
+      "ready": "1",
+      "issues": ""
+    }
+  },
+  "evening": {
+    "act": "evening",
+    "art": "v5",
+    "select": null,
+    "live": null,
+    "deck": null,
+    "evening": {
+      "ready": "1",
+      "issues": ""
+    },
+    "deckRows": 0,
+    "deckLocked": 0,
+    "deckUnlocked": 0,
+    "pace": null,
+    "headline": "阿莫算完账了：今天卖出六十碗。",
+    "body": "第一天，进账七百五十三元，钱匣比出门时多了六百七十二元，味道分七十一。",
+    "served": "60",
+    "deckBackHit": null
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 0,
+  "api_rows": [],
+  "api_non_2xx": [],
+  "requests_total": 9,
+  "ok": true,
+  "finished_at": "2026-12-28T11:42:22"
+}
