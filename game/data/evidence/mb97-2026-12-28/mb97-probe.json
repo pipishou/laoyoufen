@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "url": "http://localhost:4260/",
+  "url": "http://localhost:4261/",
   "checks": [
     {
       "id": "d01_v5_stage_fills_viewport",
@@ -290,7 +290,7 @@
         "topBg": "rgb(27, 42, 48)",
         "botBg": "rgb(251, 240, 205)",
         "tabs": 6,
-        "logo": "邕江饮食店",
+        "logo": "邕江老友粉店",
         "sitecard": false
       }
     },
@@ -319,7 +319,7 @@
         "topBg": "rgb(27, 42, 48)",
         "botBg": "rgb(251, 240, 205)",
         "tabs": 6,
-        "logo": "邕江饮食店",
+        "logo": "邕江老友粉店",
         "sitecard": false
       }
     },
@@ -348,7 +348,7 @@
         "topBg": "rgb(27, 42, 48)",
         "botBg": "rgb(251, 240, 205)",
         "tabs": 6,
-        "logo": "南铁粉店",
+        "logo": "南铁粉铺",
         "sitecard": false
       }
     }

@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4260/?mode=classic",
+ "url": "http://localhost:4261/?mode=classic",
  "states": [
   "setup",
   "shop",

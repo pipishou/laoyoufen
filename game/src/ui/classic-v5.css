@@ -159,3 +159,110 @@ html[data-classic-skin="v5"] #hud button:focus-visible,
 html[data-classic-skin="v5"] #hud [role="link"]:focus-visible {
   outline-color: #f5c84d;
 }
+
+/* ---------- 批 MB98′：V6 工作台式布局 ----------
+ * V6 手操样板把「今日牌 / 店里」两张纸账压在店景两侧，中央留给店。
+ * 真实 classic 没有「今日牌」这张随机牌，所以不造牌；只把现在真的三块
+ * 收成同一工作台：
+ *   左侧上：味道/售价/四维/行情（#float，真实数据）
+ *   左侧下：现炒工序与本碗进度（#cook，真实数据）
+ *   右侧：  候餐/排队/满意/座位/热卖（#right，真实数据）
+ * 月度热潮（#left）不删：改用原顶栏「热潮」键开合抽屉；桌面默认收起，
+ * 给中央店景与左列让位。底栏、页签、倍速、存档、所有弹窗一律不动。
+ * 只作用于宽屏桌面；竖屏已有自己的 classic 响应式布局，不被覆盖。
+ */
+@media (min-width: 1024px) and (min-height: 600px) {
+  html[data-classic-skin="v5"] #hud > #left {
+    display: none;
+  }
+
+  /* 桌面「热潮」键：原 #topbar [data-more] 按钮，绝对挂在顶栏下沿，
+     不进 flex 流，不会挤动原有的现金/评价/开门营业。点它仍走原
+     data-more 监听：给 body 挂 pd-more，再由下面的规则开合抽屉。 */
+  html[data-classic-skin="v5"] #topbar .morebtn {
+    display: block;
+    position: absolute;
+    left: 8px;
+    top: 56px;
+    width: auto;
+    min-height: 38px;
+    padding: 4px 10px;
+    z-index: 45;
+    pointer-events: auto;
+    font-family: inherit;
+    font-size: var(--t-0);
+    letter-spacing: 1px;
+    color: #f4e4bc;
+    background: #26303c;
+    border: 3px solid #171820;
+    box-shadow: 3px 3px 0 #0d1117;
+  }
+
+  html[data-classic-skin="v5"] #topbar .morebtn.on {
+    background: #e8b24c;
+    color: #171820;
+  }
+
+  html[data-classic-skin="v5"] body.pd-more #hud > #left {
+    display: block;
+    position: absolute;
+    left: 8px;
+    top: 96px;
+    width: 256px;
+    max-height: calc(100% - 96px - 106px - 8px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 40;
+    pointer-events: auto;
+    transform: translateZ(0);
+  }
+
+  /* 左列上账页：味道/经济/四维/行情（真实数据，不造假牌）。
+     从原悬浮位搬到左列，宽保持 190，字号与内容不改。 */
+  html[data-classic-skin="v5"] #hud > #float {
+    position: absolute;
+    left: 8px;
+    top: 96px;
+    width: 190px;
+    display: block;
+    padding: 0 0 9px;
+    z-index: 5;
+    transform: translateZ(0);
+  }
+
+  /* 把原味道卡收成同一张纸账：深靛标题带 + 铜鼓金压线，正文仍是原 DOM。 */
+  html[data-classic-skin="v5"] #hud > #float > svg.ico {
+    display: none;
+  }
+
+  html[data-classic-skin="v5"] #hud > #float > div {
+    padding: 0 9px;
+  }
+
+  html[data-classic-skin="v5"] #hud > #float .t1 {
+    margin: 0 -9px 7px;
+    padding: 6px 9px 5px;
+    background: #26303c;
+    color: #f4e4bc;
+    box-shadow: inset 0 -2px 0 #d7a343;
+  }
+
+  html[data-classic-skin="v5"] #hud > #float .t1 b {
+    color: #ffe6a9;
+  }
+
+  /* 左列下账页：现炒工序。原 176 宽，贴齐上方账页改 190；高度自适应。 */
+  html[data-classic-skin="v5"] #hud > #cook {
+    position: absolute;
+    left: 8px;
+    top: 331px;
+    width: 190px;
+    z-index: 5;
+    transform: translateZ(0);
+  }
+
+  /* 抽屉打开时整列让给月度热潮，避免下方工序卡只露一截。 */
+  html[data-classic-skin="v5"] body.pd-more #hud > #cook {
+    visibility: hidden;
+  }
+}
