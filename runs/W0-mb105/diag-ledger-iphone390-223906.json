@@ -1,0 +1,22 @@
+{
+  "url": "http://localhost:4274/?mode=classic",
+  "engine": "firefox",
+  "dev": "iphone390",
+  "results": [
+    {
+      "attempt": 1,
+      "error": "Error: Page.evaluate: MutationObserver.observe: Argument 1 is not an object.\n@debugger eval code line 302 > eval:58:14\nevaluate@debugger eval code:309:18\n@debugger eval code:1:44\n@debugger eval code:1:62\n",
+      "pageerrors": []
+    },
+    {
+      "attempt": 2,
+      "error": "Error: Page.evaluate: MutationObserver.observe: Argument 1 is not an object.\n@debugger eval code line 302 > eval:58:14\nevaluate@debugger eval code:309:18\n@debugger eval code:1:44\n@debugger eval code:1:62\n",
+      "pageerrors": []
+    },
+    {
+      "attempt": 3,
+      "error": "Error: Page.evaluate: MutationObserver.observe: Argument 1 is not an object.\n@debugger eval code line 302 > eval:58:14\nevaluate@debugger eval code:309:18\n@debugger eval code:1:44\n@debugger eval code:1:62\n",
+      "pageerrors": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
  "mode": "daily",
- "url": "http://localhost:4268/",
+ "url": "http://localhost:4269/",
  "minutes": 5.0,
  "min_days": 5,
  "report_path": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\playthrough\\daily-run.json",
@@ -38,9 +38,9 @@
   {
    "day": 1,
    "stats": {
-    "revenue": "614",
-    "served": "47",
-    "cash": "15536",
+    "revenue": "648",
+    "served": "51",
+    "cash": "15507",
     "score": "68"
    },
    "complete": true
@@ -48,9 +48,9 @@
   {
    "day": 2,
    "stats": {
-    "revenue": "898",
-    "served": "73",
-    "cash": "18000",
+    "revenue": "874",
+    "served": "70",
+    "cash": "17615",
     "score": "68"
    },
    "complete": true
@@ -58,9 +58,9 @@
   {
    "day": 3,
    "stats": {
-    "revenue": "846",
-    "served": "68",
-    "cash": "20335",
+    "revenue": "902",
+    "served": "73",
+    "cash": "21673",
     "score": "69"
    },
    "complete": true
@@ -68,9 +68,9 @@
   {
    "day": 4,
    "stats": {
-    "revenue": "837",
-    "served": "69",
-    "cash": "22787",
+    "revenue": "884",
+    "served": "74",
+    "cash": "23654",
     "score": "69"
    },
    "complete": true
@@ -78,9 +78,9 @@
   {
    "day": 5,
    "stats": {
-    "revenue": "870",
-    "served": "71",
-    "cash": "24269",
+    "revenue": "898",
+    "served": "73",
+    "cash": "24730",
     "score": "69"
    },
    "complete": true
@@ -88,9 +88,9 @@
   {
    "day": 6,
    "stats": {
-    "revenue": "953",
-    "served": "77",
-    "cash": "25172",
+    "revenue": "847",
+    "served": "69",
+    "cash": "25568",
     "score": "69"
    },
    "complete": true
@@ -100,12 +100,12 @@
  "failed": [],
  "days": 6,
  "fps": {
-  "min": 53.0,
-  "avg": 57.2,
+  "min": 57.0,
+  "avg": 59.8,
   "n": 299,
-  "frames": 17182,
-  "seconds": 300.26,
-  "worst_gap_ms": 83.3
+  "frames": 17938,
+  "seconds": 300.08,
+  "worst_gap_ms": 66.6
  },
  "heap": {
   "samples": [
@@ -137,23 +137,25 @@
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)"
  ],
  "bad_errors": [],
  "http_4xx": [
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily",
-  "404 http://localhost:4268/laoyou-api/daily"
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily",
+  "404 http://localhost:4269/laoyou-api/daily"
  ],
  "off_api": [],
  "line_calls": 0,

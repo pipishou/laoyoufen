@@ -1,0 +1,282 @@
+{
+  "url": "http://localhost:4274/?mode=classic",
+  "tag": "firefox-run",
+  "at": "2026-12-29 22:24:15",
+  "engine": "firefox",
+  "engine_label": "Firefox",
+  "device": "Playwright Firefox（本机模拟，不是真机/真实 Safari/WebKit；真机/云真机/微信内置/输入法/锁屏 not_run）",
+  "devices": [
+    {
+      "id": "iphone393",
+      "name": "iPhone 393×844（老档）",
+      "viewport": {
+        "width": 393,
+        "height": 844
+      },
+      "dpr": 3
+    },
+    {
+      "id": "iphone390",
+      "name": "iPhone 390×844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 3
+    },
+    {
+      "id": "iphone430",
+      "name": "iPhone 430×932",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "dpr": 3
+    },
+    {
+      "id": "android360",
+      "name": "Android 360×800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 3
+    },
+    {
+      "id": "android412",
+      "name": "Android 412×915",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "dpr": 2.625
+    }
+  ],
+  "tiers_done": [
+    "android360",
+    "android412",
+    "iphone390",
+    "iphone393",
+    "iphone430"
+  ],
+  "tiers_all": [
+    "iphone393",
+    "iphone390",
+    "iphone430",
+    "android360",
+    "android412"
+  ],
+  "rows": [
+    {
+      "key": "dock_no_cover",
+      "ok": false,
+      "detail": "iPhone 393×844（老档） · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone393"
+    },
+    {
+      "key": "dock_present_readout",
+      "ok": false,
+      "detail": "iPhone 393×844（老档） · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone393"
+    },
+    {
+      "key": "vh_vs_visual",
+      "ok": false,
+      "detail": "iPhone 393×844（老档） · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone393"
+    },
+    {
+      "key": "reload_restores",
+      "ok": false,
+      "detail": "iPhone 393×844（老档） · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone393"
+    },
+    {
+      "key": "ledger_expand_sticks",
+      "ok": false,
+      "detail": "iPhone 393×844（老档） · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone393"
+    },
+    {
+      "key": "no_pageerror",
+      "ok": false,
+      "detail": "iPhone 393×844（老档） · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone393"
+    },
+    {
+      "key": "dock_no_cover@iphone390",
+      "ok": false,
+      "detail": "iPhone 390×844 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone390"
+    },
+    {
+      "key": "dock_present_readout@iphone390",
+      "ok": false,
+      "detail": "iPhone 390×844 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone390"
+    },
+    {
+      "key": "vh_vs_visual@iphone390",
+      "ok": false,
+      "detail": "iPhone 390×844 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone390"
+    },
+    {
+      "key": "reload_restores@iphone390",
+      "ok": false,
+      "detail": "iPhone 390×844 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone390"
+    },
+    {
+      "key": "ledger_expand_sticks@iphone390",
+      "ok": false,
+      "detail": "iPhone 390×844 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone390"
+    },
+    {
+      "key": "no_pageerror@iphone390",
+      "ok": false,
+      "detail": "iPhone 390×844 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone390"
+    },
+    {
+      "key": "dock_no_cover@iphone430",
+      "ok": false,
+      "detail": "iPhone 430×932 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone430"
+    },
+    {
+      "key": "dock_present_readout@iphone430",
+      "ok": false,
+      "detail": "iPhone 430×932 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone430"
+    },
+    {
+      "key": "vh_vs_visual@iphone430",
+      "ok": false,
+      "detail": "iPhone 430×932 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone430"
+    },
+    {
+      "key": "reload_restores@iphone430",
+      "ok": false,
+      "detail": "iPhone 430×932 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone430"
+    },
+    {
+      "key": "ledger_expand_sticks@iphone430",
+      "ok": false,
+      "detail": "iPhone 430×932 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone430"
+    },
+    {
+      "key": "no_pageerror@iphone430",
+      "ok": false,
+      "detail": "iPhone 430×932 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "iphone430"
+    },
+    {
+      "key": "dock_no_cover@android360",
+      "ok": false,
+      "detail": "Android 360×800 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android360"
+    },
+    {
+      "key": "dock_present_readout@android360",
+      "ok": false,
+      "detail": "Android 360×800 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android360"
+    },
+    {
+      "key": "vh_vs_visual@android360",
+      "ok": false,
+      "detail": "Android 360×800 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android360"
+    },
+    {
+      "key": "reload_restores@android360",
+      "ok": false,
+      "detail": "Android 360×800 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android360"
+    },
+    {
+      "key": "ledger_expand_sticks@android360",
+      "ok": false,
+      "detail": "Android 360×800 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android360"
+    },
+    {
+      "key": "no_pageerror@android360",
+      "ok": false,
+      "detail": "Android 360×800 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android360"
+    },
+    {
+      "key": "dock_no_cover@android412",
+      "ok": false,
+      "detail": "Android 412×915 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android412"
+    },
+    {
+      "key": "dock_present_readout@android412",
+      "ok": false,
+      "detail": "Android 412×915 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android412"
+    },
+    {
+      "key": "vh_vs_visual@android412",
+      "ok": false,
+      "detail": "Android 412×915 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android412"
+    },
+    {
+      "key": "reload_restores@android412",
+      "ok": false,
+      "detail": "Android 412×915 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android412"
+    },
+    {
+      "key": "ledger_expand_sticks@android412",
+      "ok": false,
+      "detail": "Android 412×915 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android412"
+    },
+    {
+      "key": "no_pageerror@android412",
+      "ok": false,
+      "detail": "Android 412×915 · 未跑到（运行异常 Error: BrowserType.launch: Executable doesn't exist at D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe\n╔═══════════════════）",
+      "tier": "android412"
+    }
+  ],
+  "total": 30,
+  "passed": 0,
+  "failed": 30,
+  "finished": true,
+  "child_exits": [
+    [
+      "iphone393",
+      1,
+      1.035487174987793
+    ],
+    [
+      "iphone390",
+      1,
+      0.635148286819458
+    ],
+    [
+      "iphone430",
+      1,
+      0.6705911159515381
+    ],
+    [
+      "android360",
+      1,
+      0.6817502975463867
+    ],
+    [
+      "android412",
+      1,
+      0.6431844234466553
+    ]
+  ]
+}

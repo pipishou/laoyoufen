@@ -121,6 +121,7 @@ def main():
             hdColor:csh.color, panes:Array.from(m.querySelectorAll('.pane[data-pane]')).filter(e=>getComputedStyle(e).display!=='none').map(e=>e.dataset.pane),
             btnBg:csbtn?.backgroundColor || '', btnColor:csbtn?.color || '', btnBorder:csbtn?.borderTopColor || '',
             btnText:(btn?.innerText || '').trim().slice(0, 24), sideBorder:csside?.borderTopColor || '',
+            sideShadow:csside?.boxShadow || '',
             title:m.querySelector('.mtitle')?.innerText || ''};
         }""")
         add("d02_recipe_modal_shell_and_inner_form_read_v5_palette",
@@ -129,7 +130,12 @@ def main():
             and recipe["panes"] == ["recipe"] and "配方研发" in recipe["title"]
             # 开市前的首个动作按钮用 V5 壮锦红、米纸字；旧色板是 #d05b4f，不是这个值。
             and recipe["btnBg"] == "rgb(191, 58, 57)" and recipe["btnColor"] == "rgb(255, 248, 230)"
-            and recipe["btnBorder"] == "rgb(23, 24, 32)" and recipe["sideBorder"] == "rgb(201, 162, 107)", recipe)
+            and recipe["btnBorder"] == "rgb(23, 24, 32)"
+            # MB105′ 把 recipe 的旧虚线改为透明边 + 实心 inset 发丝线；旧边色或新发丝线都算 V5 账页线。
+            and (recipe["sideBorder"] == "rgb(201, 162, 107)"
+                 or (recipe["sideBorder"] == "rgba(0, 0, 0, 0)"
+                     and "rgb(122, 74, 54)" in recipe["sideShadow"]
+                     and "inset" in recipe["sideShadow"])), recipe)
         pg.screenshot(path=str(out / "mb100-desktop-recipe-1440.png"))
         pg.locator("#hud .modal [data-mclose]").click()
         pg.wait_for_timeout(250)

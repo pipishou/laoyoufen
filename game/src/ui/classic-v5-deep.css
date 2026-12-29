@@ -350,6 +350,65 @@ html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .beatbtn.off 
   color: #7a4a36;
 }
 
+/* ---------- 批 MB105′：P1434 残留虚线与关闭态压暗收口（非锁定语义，纯表现层） ----------
+ * 只改颜色、边框色、硬影与不透明度；不改 display、布局、字体、事件。
+ * 旧 1px/2px dashed（recipe/shop）→ border-color 透明 + inset 1px 发丝线；
+ * 选中态 .flav.on 与 .soft 按钮沿用 V5 墨硬影 #352224。
+ * 锁定语义不在此块：collection .tcard / .mcell.lock、perk .pc.blk/.pc.rec 保持原虚线。
+ */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .dcard.add {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .rcol.narrow {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .econ2 {
+  border-top-color: transparent;
+  box-shadow: inset 0 1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .flavorbox {
+  border-top-color: transparent;
+  box-shadow: inset 0 1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .pairbox {
+  border-top-color: transparent;
+  box-shadow: inset 0 1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .flav:not(.on) {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .flav.on {
+  box-shadow: 2px 2px 0 #352224;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .tdemoted {
+  border-top-color: transparent;
+  box-shadow: inset 0 1px 0 #c9a26b;
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .tag2.hot2 {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px #7a4a36;
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .gc.slot {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px #c9a26b;
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .gc.bare {
+  background: #f4e4bc;
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .lbtns button.soft {
+  border-color: transparent;
+  background: #fff8e6;
+  color: #7a4a36;
+  box-shadow: inset 0 0 0 1px #7a4a36, 2px 2px 0 #352224;
+}
+
 /* ---------- 批 MB104′：P1434 深层子页 V5 收口（对比 / 锁态 / 分隔线 / 硬影，纯表现层） ----------
  * 只动颜色、底色、边框色、硬影与透明度；不改显示、布局、事件与尺寸。
  * 对比：浅底上的旧绿字 (#3d7d50) 改深一档墨绿 #2a6b40（白字/米字对比 5.63/5.09），

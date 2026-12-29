@@ -38,8 +38,16 @@
     · 判据、档位数、key 名、话术一字未改：5 档 × 6 条 = 30 项。
   退出码：0 全绿 / 1 有红 / 97 外层看门狗超时自杀（每档子进程超时也记 97）。
 
-**证据目录**：MB104′ 起默认落 `runs/W0-mb104/<tag>/`（`--out-dir` 可覆盖），
+**证据目录**：MB104′ 起 WebKit 默认落 `runs/W0-mb104/<tag>/`（`--out-dir` 可覆盖），
 **不再写** `game/data/evidence/mb31-2026-12-13/`（旧证据只读，不许被探针改写）。
+
+**批 MB105′（P1433/P1436）Firefox 覆盖**：
+  `--engine webkit|firefox`，默认 webkit（既有五档、六判据、话术与落盘路径不变）。
+  firefox 复用同一套逐档子进程 / 看门狗 / 超时清理，证据默认落 `runs/W0-mb105/<tag>/`。
+  Playwright Firefox 的 `new_context(is_mobile=True)` 会直接抛
+  `options.isMobile is not supported in Firefox`，因此仅 firefox 分支去掉 `is_mobile`，
+  `viewport / device_scale_factor / has_touch / user_agent` 原样保留；这是本机模拟适配，
+  **不是真机 / 真实 Safari / 真实移动版 Firefox**。
 
 **诚实声明**：真机 iOS/安卓的 `visibilitychange` 挂起、内存回收、双指缩放、输入法顶起
 都没法在这里复现；五档只覆盖「排版 / 视口 / 存档 / 滚动持久」四类，别的仍需真机。
@@ -66,6 +74,8 @@ from playwright.sync_api import sync_playwright
 import probe_watchdog  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ENGINES = ("webkit", "firefox")
+ENGINE_LABELS = {"webkit": "WebKit", "firefox": "Firefox"}
 
 # 五档每档 6 条判据的顺序（缺读数时按这个顺序补红，保证「30 项」不缩水）
 CHECK_NAMES = (
@@ -84,6 +94,15 @@ TEARDOWN_GUARD_SECONDS = 8.0
 def _evid(tag: str) -> str:
     """MB104′（P1447）起：证据落 `runs/W0-mb104/<tag>/`，旧证据目录只读。"""
     d = os.path.join(ROOT, "runs", "W0-mb104", tag)
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def _evid_for(tag: str, engine: str) -> str:
+    """默认路径：webkit 保持 MB104′ 旧址，firefox 落 MB105′ 自己的目录。"""
+    if engine == "webkit":
+        return _evid(tag)
+    d = os.path.join(ROOT, "runs", "W0-mb105", tag)
     os.makedirs(d, exist_ok=True)
     return d
 
@@ -164,7 +183,8 @@ READ_LEDGER = r"""
            droppedText: dropped ? (dropped.textContent || "").trim().slice(0, 40) : null,
            scrollTop: el ? el.scrollTop : null,
            maxScroll: el ? Math.max(0, el.scrollHeight - el.clientHeight) : null,
-           scrollable: el ? el.scrollHeight > el.clientHeight + 1 : null };
+           scrollable: el ? el.scrollHeight > el.clientHeight + 1 : null,
+           stickMarker: el ? el.getAttribute("data-probe-scroll-stick") === "1" : false };
 }
 """
 
@@ -292,16 +312,17 @@ def run_device(pg, url, dev_id, dev_name, out_dir, ok):
     target = min(240, l2["maxScroll"] or 0)
     pg.evaluate(
         "(t) => { const el = document.querySelector('[data-evlog-scroll]')"
-        " || document.querySelector('.modalbody'); if (el) el.scrollTop = t; }", target)
+        " || document.querySelector('.modalbody'); if (el) {"
+        " el.setAttribute('data-probe-scroll-stick', '1'); el.scrollTop = t; } }", target)
     pg.wait_for_timeout(500)
     l3 = pg.evaluate(READ_LEDGER)
     got = l3["scrollTop"] if l3["scrollTop"] is not None else 0
     stuck = abs(got - target) <= 2
     ok(k("ledger_expand_sticks"),
        seeded > 0 and l2["rows"] > l1["rows"] and stuck,
-       "%s · 注入日志 %s 条 · 行数 %s → %s · 展开键「%s」· 段尾「%s」· 滚到 %s（可滚 %s）→ scrollTop %s（不弹回=%s）"
+       "%s · 注入日志 %s 条 · 行数 %s → %s · 展开键「%s」· 段尾「%s」· 滚到 %s（可滚 %s）→ scrollTop %s（不弹回=%s，滚动节点仍是同一个=%s）"
        % (dev_name, seeded, l1["rows"], l2["rows"], l2["moreText"], l2["droppedText"],
-          target, l2["maxScroll"], got, stuck))
+          target, l2["maxScroll"], got, stuck, l3["stickMarker"]))
 
     ok(k("no_pageerror"), not errors,
        "%s · pageerror %d 条%s" % (dev_name, len(errors), "：" + errors[0][:80] if errors else ""))
@@ -415,14 +436,40 @@ def _rows_with_missing(out_dir, dev_id, dev_name, why):
 
 # ────────────────────────── 子进程：跑一档 ──────────────────────────
 
-def _tier_child(argv):
+def _add_engine_arg(ap):
+    ap.add_argument(
+        "--engine", choices=ENGINES, default="webkit",
+        help="浏览器引擎（默认 webkit，保持 MB104′ 既有行为；firefox 为 Playwright Firefox 本机模拟）",
+    )
+
+
+def _build_child_parser():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", required=True)
     ap.add_argument("--tag", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--dev", required=True)
     ap.add_argument("--tier-seconds", type=float, default=DEFAULT_TIER_SECONDS)
-    args = ap.parse_args(argv)
+    _add_engine_arg(ap)
+    return ap
+
+
+def _context_args(engine, ctx_args):
+    """Firefox 拒绝 is_mobile=True；只去掉这一项，其余档位参数交给 Playwright。"""
+    out = dict(ctx_args)
+    if engine == "firefox":
+        out.pop("is_mobile", None)
+    return out
+
+
+def _launch_browser(pw, engine):
+    if engine == "firefox":
+        return pw.firefox.launch(headless=True)
+    return pw.webkit.launch(headless=True)
+
+
+def _tier_child(argv):
+    args = _build_child_parser().parse_args(argv)
     dev = next((d for d in DEVICES if d[0] == args.dev), None)
     if dev is None:
         print("[iphone_flow] 未知档位 %s" % args.dev, flush=True)
@@ -459,8 +506,8 @@ def _tier_child(argv):
         flush()
 
     def deadline_fire():
-        sys.stderr.write("\n[iphone_flow] %s（%s）子进程 %.0fs 未跑完 → 打栈、清理 WebKit 子进程树、exit 97\n"
-                         % (dev_name, dev_id, args.tier_seconds))
+        sys.stderr.write("\n[iphone_flow] %s（%s）%s 子进程 %.0fs 未跑完 → 打栈、清理子进程树、exit 97\n"
+                         % (dev_name, dev_id, ENGINE_LABELS[args.engine], args.tier_seconds))
         sys.stderr.flush()
         try:
             faulthandler.dump_traceback(file=sys.stderr)
@@ -475,11 +522,11 @@ def _tier_child(argv):
 
     pw = None
     browser = ctx = pg = None
-    print("\n── %s（%s）" % (dev_name, dev_id), flush=True)
+    print("\n── %s（%s）· %s" % (dev_name, dev_id, args.engine), flush=True)
     try:
         pw = sync_playwright().start()
-        browser = pw.webkit.launch(headless=True)
-        ctx = browser.new_context(**ctx_args)
+        browser = _launch_browser(pw, args.engine)
+        ctx = browser.new_context(**_context_args(args.engine, ctx_args))
         pg = ctx.new_page()
         run_device(pg, args.url, dev_id, dev_name, out_dir, ok)
         fill_missing("判据未全部执行")
@@ -495,8 +542,8 @@ def _tier_child(argv):
 
     def teardown_fire():
         sys.stderr.write("[iphone_flow] %s 收尾（page/context/browser/stop）超过 %.0fs → "
-                         "清 WebKit 子进程树，按已落盘读数 exit %d\n"
-                         % (dev_id, TEARDOWN_GUARD_SECONDS, rc))
+                         "清 %s 子进程树，按已落盘读数 exit %d\n"
+                         % (dev_id, TEARDOWN_GUARD_SECONDS, ENGINE_LABELS[args.engine], rc))
         sys.stderr.flush()
         try:
             faulthandler.dump_traceback(file=sys.stderr)
@@ -527,7 +574,7 @@ def _tier_child(argv):
         if guard is not None:
             guard.cancel()
         deadline.cancel()
-    # 正常收尾也再扫一遍：确保没有残留的 WebKit/驱动子进程
+    # 正常收尾也再扫一遍：确保没有残留的浏览器/驱动子进程
     _kill_descendants(os.getpid())
     print("[iphone_flow] %s 收尾完成，exit %d" % (dev_id, rc), flush=True)
     return rc
@@ -535,27 +582,33 @@ def _tier_child(argv):
 
 # ────────────────────────── 父进程：一条命令跑整轮 ──────────────────────────
 
-def main() -> int:
+def _build_parent_parser():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:4246/")
     ap.add_argument("--tag", default="p1036")
     ap.add_argument("--only", default="", help="只跑某一档（如 iphone393），排障用")
-    ap.add_argument("--out-dir", default="", help="读数/截图落盘目录（默认 runs/W0-mb104/<tag>/）")
+    ap.add_argument("--out-dir", default="", help="读数/截图落盘目录（webkit 默认 runs/W0-mb104/<tag>/；firefox 默认 runs/W0-mb105/<tag>/）")
     ap.add_argument("--tier-seconds", type=float,
                     default=float(os.environ.get("MB104_TIER_SECONDS") or DEFAULT_TIER_SECONDS),
                     help="单档硬截止秒数（默认 150；超时杀子进程树并记红）")
     ap.add_argument("--_tier-child", default="", help=argparse.SUPPRESS)
     ap.add_argument("--dev", default="", help=argparse.SUPPRESS)
-    args = ap.parse_args()
+    _add_engine_arg(ap)
+    return ap
+
+
+def main() -> int:
+    args = _build_parent_parser().parse_args()
 
     if args._tier_child:
         # 子进程模式：只跑一档，其余参数由父进程传入
         return _tier_child([
             "--url", args.url, "--tag", args.tag, "--out-dir", args.out_dir,
             "--dev", args.dev or args._tier_child, "--tier-seconds", str(args.tier_seconds),
+            "--engine", args.engine,
         ])
 
-    out_dir = args.out_dir or _evid(args.tag)
+    out_dir = args.out_dir or _evid_for(args.tag, args.engine)
     os.makedirs(out_dir, exist_ok=True)
     readings_path = os.path.join(out_dir, "readings.json")
     partial_path = os.path.join(out_dir, "readings.partial.json")
@@ -576,7 +629,13 @@ def main() -> int:
         tiers = sorted({r["tier"] for r in rows})
         data = {
             "url": args.url, "tag": args.tag, "at": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "device": "Playwright WebKit（本机模拟，不是真机/真实 Safari；真机/云真机/微信内置/输入法/锁屏 not_run）",
+            "engine": args.engine,
+            "engine_label": ENGINE_LABELS[args.engine],
+            "device": (
+                "Playwright Firefox（本机模拟，不是真机/真实 Safari/WebKit；真机/云真机/微信内置/输入法/锁屏 not_run）"
+                if args.engine == "firefox" else
+                "Playwright WebKit（本机模拟，不是真机/真实 Safari；真机/云真机/微信内置/输入法/锁屏 not_run）"
+            ),
             "devices": [{"id": d[0], "name": d[1], "viewport": d[2]["viewport"],
                          "dpr": d[2]["device_scale_factor"]} for d in todo],
             "tiers_done": tiers, "tiers_all": [d[0] for d in DEVICES],
@@ -608,7 +667,8 @@ def main() -> int:
     for dev_id, dev_name, _ctx in todo:
         cmd = [sys.executable, "-u", "-X", "utf8", os.path.abspath(__file__),
                "--_tier-child", dev_id, "--url", args.url, "--tag", args.tag,
-               "--out-dir", out_dir, "--tier-seconds", str(args.tier_seconds)]
+               "--out-dir", out_dir, "--tier-seconds", str(args.tier_seconds),
+               "--engine", args.engine]
         t0 = time.time()
         print("\n==== 档位 %s（%s）· 子进程 ====" % (dev_id, dev_name), flush=True)
         proc = subprocess.Popen(cmd)

@@ -1,31 +1,29 @@
 {
  "tag": "standin",
  "cmd": "npx vitest run --config vitest.probe.config.ts -t 替身",
- "started_at": "2026-12-29T21:05:58+08:00",
- "ended_at": "2026-12-29T21:10:49+08:00",
- "wall_seconds": 290.98,
+ "started_at": "2026-12-29T23:17:41+08:00",
+ "ended_at": "2026-12-29T23:21:54+08:00",
+ "wall_seconds": 253.18,
  "exit_code": 0,
  "before": {
-  "at": "2026-12-29T21:05:58+08:00",
-  "cpu_percent": 16.8,
+  "at": "2026-12-29T23:17:41+08:00",
+  "cpu_percent": 4.5,
   "cpu_count": 16,
-  "load1": 2.58,
+  "load1": 0.86,
   "competitors": [],
   "cpu_warn_threshold": 35.0,
   "contended": false,
   "warn": []
  },
  "after": {
-  "at": "2026-12-29T21:10:51+08:00",
-  "cpu_percent": 36.5,
+  "at": "2026-12-29T23:21:56+08:00",
+  "cpu_percent": 7.0,
   "cpu_count": 16,
-  "load1": 6.43,
+  "load1": 0.3,
   "competitors": [],
   "cpu_warn_threshold": 35.0,
-  "contended": true,
-  "warn": [
-   "有别的进程在抢 CPU：全机 CPU 36.5%（阈值 35%，16 核，load≈6.43）"
-  ]
+  "contended": false,
+  "warn": []
  },
  "wall_note": "替身 36 月 × 4 种子纯 CPU 跑；wall_seconds 即本次耗时"
 }

@@ -52,6 +52,11 @@ export type { PanelActions, PanelTab, Panels };
  */
 export const ANCHOR_TOP_PAD = 8;
 
+/** 账本重画时把旧内部滚动位置夹到新内容可滚范围内（批 MB105′ / P1448）。 */
+export function ledgerScrollRestoreTop(previousTop: number, nextMax: number): number {
+  return Math.min(Math.max(0, previousTop), Math.max(0, nextMax));
+}
+
 /**
  * 批 MB55′（解 P1205）：「滚到锚点」的算术部分（纯函数，可单测）。
  *
@@ -617,9 +622,24 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       html = ledgerHtml(s);
     }
     if (keys[current] !== key) {
+      // 批 MB105′（P1448）：账本打开时，营业中的每分钟/收银变化会把整块 body 重写；
+      // 旧 [data-evlog-scroll] 节点被替换后内部滚动位置会归零，玩家正读“街上听来的”会被弹回顶部。
+      // 只有同一账本已经在显示（keys[current] 已存在）时才保留；初次进入/切页签的归零语义不变。
+      const ledgerScrollEl =
+        current === "ledger" && keys[current] !== undefined
+          ? body.querySelector<HTMLElement>("[data-evlog-scroll]")
+          : null;
+      const ledgerScrollTop = ledgerScrollEl?.scrollTop ?? 0;
       keys[current] = key;
       body.innerHTML = html;
       applyPendingAnchor();
+      if (ledgerScrollEl && ledgerScrollTop > 0) {
+        const next = body.querySelector<HTMLElement>("[data-evlog-scroll]");
+        if (next) {
+          const max = Math.max(0, next.scrollHeight - next.clientHeight);
+          next.scrollTop = ledgerScrollRestoreTop(ledgerScrollTop, max);
+        }
+      }
     }
   }
 

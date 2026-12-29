@@ -26,7 +26,7 @@ export function contestHtml(s: GameState, _score: RecipeScore): string {
          按钮就不该露出来 —— 换成一句说明。只动 ui，不碰 `sim/tourneys.ts`。 */
       const action = open
         ? `<button type="button" class="widebtn" data-act="contest" data-id="${c.id}" ${g.ok ? "" : "disabled"}>报名（${money(t.feeYuan)}）</button>`
-        : `<div class="lmeta" data-contest-closed="1" style="opacity:.75">这个月没有赛事 · ${wait} 个月后开报</div>`;
+        : `<div class="lmeta contest-closed" data-contest-closed="1">这个月没有赛事 · ${wait} 个月后开报</div>`;
       return `<div class="lrow">
           <div class="lname">${c.name} <span class="lmeta" style="display:inline">· 你的竞技分 ${mine}</span></div>
           <div class="lmeta">${c.basis}｜备战：${c.prep}</div>
