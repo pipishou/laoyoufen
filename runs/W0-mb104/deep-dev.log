@@ -1,0 +1,9 @@
+
+  VITE v8.3.6  ready in 412 ms
+
+  ➜  Local:   http://localhost:4271/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+20:19:43 [vite] (client) hmr update /src/ui/classic-v5-deep.css?direct
+20:22:55 [vite] (client) hmr update /src/ui/classic-v5-deep.css?direct
+20:33:14 [vite] (client) hmr update /src/ui/classic-v5.css?direct

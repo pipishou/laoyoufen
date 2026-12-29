@@ -1,0 +1,86 @@
+# MB104 deep probe :: url=http://localhost:4268/ :: 2026-12-29T20:49:54
+== 桌面 1440×900 逐 pane
+bars :: {"topbar": {"shadow": "rgb(122, 74, 54) 0px 3px 0px 0px", "blur": 0}, "bottombar": {"shadow": "rgb(215, 163, 67) 0px -3px 0px 0px", "blur": 0}}
+-- recipe :: box {"pane": "recipe", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_recipe_no_overflow :: {"pane": "recipe", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_recipe_contrast :: {"n": 259, "min": 4.58, "low": []}
+[PASS] desk_recipe_lock_opacity :: {"present": {".ncard.locked": {"n": 15, "minOp": 1, "maxOp": 1, "text": "番茄底 骨汤 + 番茄 还差 1"}, ".ncard.bcard": {"n": 3, "minOp": 1, "maxOp": 1, "text": "老友底 骨汤 + 酸笋 汤底不动"}, ".ncard.mcard": {"n": 10, "minOp": 1, "maxOp": 1, "text": "碎肉 基础 不额外花料钱 · 建"}, ".nline": {"n": 19, "minOp": 1, "maxOp": 1, "text": "吊好的骨汤，爆香时下酸笋、豆豉、"}, ".lbtns button:disabled": {"n": 3, "minOp": 1, "maxOp": 1, "text": "段位不够"}, ".macts .mact:disabled": {"n": 4, "minOp": 1, "maxOp": 1, "text": "火"}, ".dacts .dbtn:disabled": {"n": 2, "minOp": 1, "maxOp": 1, "text": "在架"}, ".flavlist .flav i": {"n": 8, "minOp": 1, "maxOp": 1, "t
+[PASS] desk_recipe_solid_lines :: {"lines": {".lrow": {"n": 3, "bad": 0, "hair": 3}, ".empty2": {"n": 0}, ".nrow2": {"n": 0}, ".nrow2.locked": {"n": 0}, ".mpage": {"n": 0}}, "bad": {}}
+[PASS] desk_recipe_hard_shadow :: {"total": 24, "blurBad": [], "sand": 0, "rgbaObserved": 0}
+   dashed-observed(非关键选择器，保留) :: {"dcard.add": 1, "rcol.narrow": 1, "econ2": 1, "flavorbox": 1, "flav": 8, "pairbox": 1}
+-- staff :: box {"pane": "staff", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_staff_no_overflow :: {"pane": "staff", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_staff_contrast :: {"n": 20, "min": 5.83, "low": []}
+[PASS] desk_staff_lock_opacity :: {"present": {".lbtns button:disabled": {"n": 3, "minOp": 1, "maxOp": 1, "text": "雇佣"}}, "bad": {}}
+[PASS] desk_staff_solid_lines :: {"lines": {".lrow": {"n": 3, "bad": 0, "hair": 3}, ".empty2": {"n": 1, "bad": 0, "hair": 1}, ".nrow2": {"n": 0}, ".nrow2.locked": {"n": 0}, ".mpage": {"n": 0}}, "bad": {}}
+[PASS] desk_staff_hard_shadow :: {"total": 6, "blurBad": [], "sand": 0, "rgbaObserved": 0}
+-- shop :: box {"pane": "shop", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_shop_no_overflow :: {"pane": "shop", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_shop_contrast :: {"n": 848, "min": 4.76, "low": []}
+[PASS] desk_shop_lock_opacity :: {"present": {".lrow.locked": {"n": 71, "minOp": 1, "maxOp": 1, "text": "后厨扩容，加一口灶第 2/4 步"}, ".ptree .pc.blk": {"n": 12, "minOp": 1, "maxOp": 1, "text": "锅气不散 味+2"}, ".lbtns button:disabled": {"n": 41, "minOp": 1, "maxOp": 1, "text": "还差 8 点人情"}, ".sechd .tag2.soft": {"n": 1, "minOp": 1, "maxOp": 1, "text": "参考：炒锅 2.2 分最慢"}}, "bad": {}}
+[PASS] desk_shop_solid_lines :: {"lines": {".lrow": {"n": 158, "bad": 0, "hair": 158}, ".empty2": {"n": 1, "bad": 0, "hair": 1}, ".nrow2": {"n": 0}, ".nrow2.locked": {"n": 0}, ".mpage": {"n": 0}}, "bad": {}}
+[PASS] desk_shop_hard_shadow :: {"total": 400, "blurBad": [], "sand": 0, "rgbaObserved": 103}
+   dashed-observed(非关键选择器，保留) :: {"tdemoted": 1, "tag2.hot2": 6, "gc.slot": 23, "soft": 1, "pc.rec": 4, "pc.blk": 12}
+-- perk :: box {"pane": "perk", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_perk_no_overflow :: {"pane": "perk", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_perk_contrast :: {"n": 52, "min": 4.76, "low": []}
+[PASS] desk_perk_lock_opacity :: {"present": {".ptree .pc.blk": {"n": 12, "minOp": 1, "maxOp": 1, "text": "锅气不散 味+2"}}, "bad": {}}
+[PASS] desk_perk_solid_lines :: {"lines": {".lrow": {"n": 0}, ".empty2": {"n": 0}, ".nrow2": {"n": 0}, ".nrow2.locked": {"n": 0}, ".mpage": {"n": 0}}, "bad": {}}
+[PASS] desk_perk_hard_shadow :: {"total": 17, "blurBad": [], "sand": 0, "rgbaObserved": 0}
+   dashed-observed(非关键选择器，保留) :: {"pc.rec": 4, "pc.blk": 12}
+-- contest :: box {"pane": "contest", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_contest_no_overflow :: {"pane": "contest", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_contest_contrast :: {"n": 146, "min": 5.83, "low": []}
+[PASS] desk_contest_lock_opacity :: {"present": {".widebtn:disabled": {"n": 2, "minOp": 1, "maxOp": 1, "text": "上场"}, ".lbtns button:disabled": {"n": 21, "minOp": 1, "maxOp": 1, "text": "报名"}}, "bad": {}}
+[PASS] desk_contest_solid_lines :: {"lines": {".lrow": {"n": 35, "bad": 0, "hair": 35}, ".empty2": {"n": 1, "bad": 0, "hair": 1}, ".nrow2": {"n": 0}, ".nrow2.locked": {"n": 0}, ".mpage": {"n": 0}}, "bad": {}}
+[PASS] desk_contest_hard_shadow :: {"total": 45, "blurBad": [], "sand": 0, "rgbaObserved": 0}
+-- collection :: box {"pane": "collection", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_collection_no_overflow :: {"pane": "collection", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_collection_contrast :: {"n": 348, "min": 4.67, "low": []}
+[PASS] desk_collection_lock_opacity :: {"present": {".tcard:not(.on)": {"n": 41, "minOp": 1, "maxOp": 1, "text": "第一碗 0 / 1"}, ".mmap .mcell.lock": {"n": 8, "minOp": 1, "maxOp": 1, "text": "? 第 4 段"}, ".nbody": {"n": 12, "minOp": 1, "maxOp": 1, "text": "等你换过一回粉"}}, "bad": {}}
+[PASS] desk_collection_solid_lines :: {"lines": {".lrow": {"n": 0}, ".empty2": {"n": 0}, ".nrow2": {"n": 12, "bad": 0, "hair": 12}, ".nrow2.locked": {"n": 12, "bad": 0, "hair": 12}, ".mpage": {"n": 17, "bad": 0, "hair": 17}}, "bad": {}}
+[PASS] desk_collection_hard_shadow :: {"total": 44, "blurBad": [], "sand": 0, "rgbaObserved": 0}
+   dashed-observed(非关键选择器，保留) :: {"tcard": 41, "mcell.lock": 8}
+-- ledger :: box {"pane": "ledger", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_ledger_no_overflow :: {"pane": "ledger", "docSW": 1440, "vw": 1440, "mb": {"sw": 914, "cw": 914}, "box": {"sw": 894, "cw": 894}, "ok": true}
+[PASS] desk_ledger_contrast :: {"n": 16, "min": 6.45, "low": []}
+   locks skipped (no lock selectors for ledger)
+[PASS] desk_ledger_solid_lines :: {"lines": {".lrow": {"n": 1, "bad": 0, "hair": 1}, ".empty2": {"n": 3, "bad": 0, "hair": 3}, ".nrow2": {"n": 0}, ".nrow2.locked": {"n": 0}, ".mpage": {"n": 0}}, "bad": {}}
+[PASS] desk_ledger_hard_shadow :: {"total": 7, "blurBad": [], "sand": 0, "rgbaObserved": 0}
+[PASS] desk_bars_hard_shadow :: {"topbar": {"shadow": "rgb(122, 74, 54) 0px 3px 0px 0px", "blur": 0}, "bottombar": {"shadow": "rgb(215, 163, 67) 0px -3px 0px 0px", "blur": 0}}
+[PASS] desk_pageerror_0 :: {"pageerrors": []}
+== 移动模拟 390×844（is_mobile + has_touch）逐 pane
+-- recipe :: {"pane": "recipe", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+[PASS] port_recipe_no_overflow :: {"pane": "recipe", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+-- staff :: {"pane": "staff", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+[PASS] port_staff_no_overflow :: {"pane": "staff", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+-- shop :: {"pane": "shop", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+[PASS] port_shop_no_overflow :: {"pane": "shop", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+-- perk :: {"pane": "perk", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+[PASS] port_perk_no_overflow :: {"pane": "perk", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+-- contest :: {"pane": "contest", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+[PASS] port_contest_no_overflow :: {"pane": "contest", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+-- collection :: {"pane": "collection", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+[PASS] port_collection_no_overflow :: {"pane": "collection", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+-- ledger :: {"pane": "ledger", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+[PASS] port_ledger_no_overflow :: {"pane": "ledger", "docSW": 390, "vw": 390, "mb": {"sw": 554, "cw": 554}, "box": {"sw": 534, "cw": 534}, "ok": true}
+[PASS] port_pageerror_0 :: {"pageerrors": []}
+== 移动模拟 844×390（is_mobile + has_touch）逐 pane
+-- recipe :: {"pane": "recipe", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+   recipe landscape scroll offenders :: [{"cls": "INPUT", "sw": 112, "cw": 101}]
+[PASS] land_recipe_no_overflow :: {"pane": "recipe", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+-- staff :: {"pane": "staff", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+[PASS] land_staff_no_overflow :: {"pane": "staff", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+-- shop :: {"pane": "shop", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+[PASS] land_shop_no_overflow :: {"pane": "shop", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+-- perk :: {"pane": "perk", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+[PASS] land_perk_no_overflow :: {"pane": "perk", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+-- contest :: {"pane": "contest", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+[PASS] land_contest_no_overflow :: {"pane": "contest", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+-- collection :: {"pane": "collection", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+[PASS] land_collection_no_overflow :: {"pane": "collection", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+-- ledger :: {"pane": "ledger", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+[PASS] land_ledger_no_overflow :: {"pane": "ledger", "docSW": 844, "vw": 844, "mb": {"sw": 1494, "cw": 1494}, "box": {"sw": 1474, "cw": 1474}, "ok": true}
+[PASS] land_pageerror_0 :: {"pageerrors": []}
+
+RESULT ok=True passed=52 total=52 failed=[]
