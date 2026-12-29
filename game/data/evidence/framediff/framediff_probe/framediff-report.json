@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4264/?mode=classic",
+ "url": "http://localhost:4265/?mode=classic",
  "allow": [],
  "states": [
   "setup",
@@ -60,11 +60,11 @@
    "size_mismatch": false,
    "now": [
     349,
-    20533
+    20700
    ],
    "baseline": [
     349,
-    20533
+    20700
    ],
    "outside": 0,
    "total": 0,
@@ -74,11 +74,11 @@
    "size_mismatch": false,
    "now": [
     672,
-    17451
+    17643
    ],
    "baseline": [
     672,
-    17451
+    17643
    ],
    "outside": 0,
    "total": 0,
@@ -88,11 +88,11 @@
    "size_mismatch": false,
    "now": [
     1048,
-    21551
+    21890
    ],
    "baseline": [
     1048,
-    21551
+    21890
    ],
    "outside": 0,
    "total": 0,
@@ -256,11 +256,11 @@
    "size_mismatch": false,
    "now": [
     720,
-    419
+    420
    ],
    "baseline": [
     720,
-    419
+    420
    ],
    "outside": 0,
    "total": 0,
@@ -326,11 +326,11 @@
    "size_mismatch": false,
    "now": [
     187,
-    46
+    45
    ],
    "baseline": [
     187,
-    46
+    45
    ],
    "outside": 0,
    "total": 0,
@@ -354,11 +354,11 @@
    "size_mismatch": false,
    "now": [
     349,
-    750
+    767
    ],
    "baseline": [
     349,
-    750
+    767
    ],
    "outside": 0,
    "total": 0,
@@ -368,11 +368,11 @@
    "size_mismatch": false,
    "now": [
     672,
-    565
+    584
    ],
    "baseline": [
     672,
-    565
+    584
    ],
    "outside": 0,
    "total": 0,
@@ -382,11 +382,11 @@
    "size_mismatch": false,
    "now": [
     1048,
-    707
+    735
    ],
    "baseline": [
     1048,
-    707
+    735
    ],
    "outside": 0,
    "total": 0,
@@ -457,7 +457,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34763|2053198|1368|11552|667",
+    "sig": "34763|2069929|1368|11552|667",
     "selector": ".pane[data-pane='shop']"
    },
    {
@@ -497,7 +497,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34503|39564|1498|100461|667",
+    "sig": "34503|39564|1498|109640|667",
     "selector": "[data-signature]"
    },
    {
@@ -507,7 +507,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34763|4660|1368|45317|667",
+    "sig": "34763|4660|1368|45610|667",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -527,7 +527,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "34763|74930|1368|12072|667",
+    "sig": "34763|76558|1368|12203|667",
     "selector": ".pane[data-pane='ledger']"
    },
    {
@@ -557,7 +557,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "67050|1744969|4875|29349|1024",
+    "sig": "67050|1764244|4875|29349|1024",
     "selector": ".pane[data-pane='shop']"
    },
    {
@@ -597,7 +597,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "46050|34798|4875|331876|1024",
+    "sig": "46050|34798|4875|337201|1024",
     "selector": "[data-signature]"
    },
    {
@@ -607,7 +607,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "46050|4699|4875|370273|1024",
+    "sig": "46050|4699|4875|376273|1024",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -617,7 +617,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "18600|4425|52575|63175|1024",
+    "sig": "18600|4425|52575|63850|1024",
     "selector": ".scorebig"
    },
    {
@@ -627,7 +627,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "67050|56400|4875|29949|1024",
+    "sig": "67050|58275|4875|30099|1024",
     "selector": ".pane[data-pane='ledger']"
    },
    {
@@ -657,7 +657,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "104768|2155093|19616|9140|900",
+    "sig": "104768|2188961|19616|9140|900",
     "selector": ".pane[data-pane='shop']"
    },
    {
@@ -697,7 +697,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "71955|41837|19616|360681|900",
+    "sig": "71955|41837|19616|369001|900",
     "selector": "[data-signature]"
    },
    {
@@ -707,7 +707,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "71955|5625|19616|407791|900",
+    "sig": "71955|5625|19616|417166|900",
     "selector": "label.sl:has(input[data-price])"
    },
    {
@@ -717,7 +717,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "29063|5508|94149|49252|900",
+    "sig": "29063|5508|94149|50307|900",
     "selector": ".scorebig"
    },
    {
@@ -727,7 +727,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "104768|70548|19616|13066|900",
+    "sig": "104768|73478|19616|11718|900",
     "selector": ".pane[data-pane='ledger']"
    },
    {
@@ -747,12 +747,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-BVy2EEvp.js",
-  "sha256": "05c2fee9ba557f30eb11529065f7afd8ad77e8ba991a6d80ff5b3da98fe989f4",
+  "asset": "assets/index-BJiaDeDu.js",
+  "sha256": "bd94ed5795a64d422587cee793e81950e4d3fac904deb2b53ad17efcff17cffb",
   "bytes": 775090,
-  "built_at": "2026-12-29T10:22:39",
+  "built_at": "2026-12-29T11:57:05",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "e49ac29d",
+  "head": "7e64e3de",
   "derived": true
  },
  "states_redness": {
