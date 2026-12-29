@@ -1,0 +1,709 @@
+{
+  "started_at": "2026-12-29T18:13:39",
+  "deployed": {
+    "checked": 17,
+    "same": 17,
+    "rows": [
+      {
+        "path": "assets/beat-D4xp5nmG.js",
+        "status": 200,
+        "same": true,
+        "local_sha256": "b9ec291680d1cb85db84187d840eb17eef2de86ebafa201ff68e440c63142d8f",
+        "online_sha256": "b9ec291680d1cb85db84187d840eb17eef2de86ebafa201ff68e440c63142d8f"
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "same": true,
+        "local_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9",
+        "online_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9"
+      },
+      {
+        "path": "assets/index-aBReYStO.js",
+        "status": 200,
+        "same": true,
+        "local_sha256": "52f8db8a1a2b4c4f64ae8bef4f3d4d5115b331d48a5a099e167991ce1e3e3259",
+        "online_sha256": "52f8db8a1a2b4c4f64ae8bef4f3d4d5115b331d48a5a099e167991ce1e3e3259"
+      },
+      {
+        "path": "assets/index-Bq0MLssA.css",
+        "status": 200,
+        "same": true,
+        "local_sha256": "f0653a288f8eb6867a433fbc53560a8ffd37cbd692fe6ad7b3096bb867b034f9",
+        "online_sha256": "f0653a288f8eb6867a433fbc53560a8ffd37cbd692fe6ad7b3096bb867b034f9"
+      },
+      {
+        "path": "assets/ledger-CoLmZw8Z.js",
+        "status": 200,
+        "same": true,
+        "local_sha256": "f1ccc3994ad88de279fbb9561edfbb988aa01728cb6711b7cecfce9dfa327bc4",
+        "online_sha256": "f1ccc3994ad88de279fbb9561edfbb988aa01728cb6711b7cecfce9dfa327bc4"
+      },
+      {
+        "path": "assets/panels-B2oArn42.js",
+        "status": 200,
+        "same": true,
+        "local_sha256": "f60b7895aa73dbf083f1ad57c72aa85aeac1569f8ef71b1d1affa706ca4bfb28",
+        "online_sha256": "f60b7895aa73dbf083f1ad57c72aa85aeac1569f8ef71b1d1affa706ca4bfb28"
+      },
+      {
+        "path": "assets/phaser-B-ofdQGd.js",
+        "status": 200,
+        "same": true,
+        "local_sha256": "4b87c324291cc88acfbe09052a384e16dfd5668a08b7cb4db94cc4376b1b81a0",
+        "online_sha256": "4b87c324291cc88acfbe09052a384e16dfd5668a08b7cb4db94cc4376b1b81a0"
+      },
+      {
+        "path": "assets/posterView-kePBhxPU.js",
+        "status": 200,
+        "same": true,
+        "local_sha256": "5b038813beb690f50fa2948b5f4ece5579cff5b84353b6f276f3b4f0d06c7a86",
+        "online_sha256": "5b038813beb690f50fa2948b5f4ece5579cff5b84353b6f276f3b4f0d06c7a86"
+      },
+      {
+        "path": "assets/setup-B-udnjis.js",
+        "status": 200,
+        "same": true,
+        "local_sha256": "1f30b32799536b2c1291d74d3abaac776bd556723664333536fabc121c697af8",
+        "online_sha256": "1f30b32799536b2c1291d74d3abaac776bd556723664333536fabc121c697af8"
+      },
+      {
+        "path": "assets/world-BP56WLOp.js",
+        "status": 200,
+        "same": true,
+        "local_sha256": "f8ad1f4980d2a41aa0486ab6b0d85fc0440f0d4a222c79631c94fd006d6b0b47",
+        "online_sha256": "f8ad1f4980d2a41aa0486ab6b0d85fc0440f0d4a222c79631c94fd006d6b0b47"
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "same": true,
+        "local_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03",
+        "online_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03"
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "same": true,
+        "local_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104",
+        "online_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104"
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "same": true,
+        "local_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b",
+        "online_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b"
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "same": true,
+        "local_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449",
+        "online_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449"
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "same": true,
+        "local_sha256": "7dccd1f44b2dfbc61d71eaafe3d5997b13f715ff233694a97903c412265db43b",
+        "online_sha256": "7dccd1f44b2dfbc61d71eaafe3d5997b13f715ff233694a97903c412265db43b"
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "same": true,
+        "local_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5",
+        "online_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5"
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "same": true,
+        "local_sha256": "78901d89484bcc78f0e1b20c103451037141639ad5a609557a60149681eeaf85",
+        "online_sha256": "78901d89484bcc78f0e1b20c103451037141639ad5a609557a60149681eeaf85"
+      }
+    ],
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "index-aBReYStO.js",
+      "index-Bq0MLssA.css"
+    ]
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "daily_select": {
+    "act": "cards",
+    "art": "v5",
+    "stage": {
+      "w": 1440,
+      "h": 900
+    },
+    "select": {
+      "ready": "1",
+      "issues": ""
+    },
+    "cards": 3
+  },
+  "desktop_panes": {
+    "recipe": {
+      "modal": true,
+      "tab": "recipe",
+      "title": "配方研发 · 汤 / 粉 / 浇头",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "headCount": 12,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "staff": {
+      "modal": true,
+      "tab": "staff",
+      "title": "员工 · 招募与疲劳",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "headCount": 2,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "shop": {
+      "modal": true,
+      "tab": "shop",
+      "title": "店铺 · 门面与手艺",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "headCount": 30,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "perk": {
+      "modal": true,
+      "tab": "perk",
+      "title": "手艺 · 点数树",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "headCount": 1,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "contest": {
+      "modal": true,
+      "tab": "contest",
+      "title": "全国老友粉大赛",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "headCount": 5,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "collection": {
+      "modal": true,
+      "tab": "collection",
+      "title": "图鉴 · 收集进度",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "headCount": 13,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "ledger": {
+      "modal": true,
+      "tab": "ledger",
+      "title": "账本 · 月度与年度结算",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "headCount": 3,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    }
+  },
+  "desktop_perk": {
+    "tab": "perk",
+    "count": 16,
+    "cols": 4,
+    "minW": 254.9,
+    "minH": 60.9,
+    "maxOverflow": 0,
+    "allNowrap": true
+  },
+  "portrait": {
+    "skin": "v5",
+    "stage": {
+      "w": 390,
+      "h": 843.7,
+      "scale": "0.6771"
+    },
+    "pill": {
+      "bg": "rgb(61, 125, 80)",
+      "color": "rgb(255, 253, 242)"
+    },
+    "stepBgs": [
+      "rgb(232, 178, 76)",
+      "rgb(232, 178, 76)",
+      "rgb(255, 243, 210)",
+      "rgb(255, 243, 210)"
+    ],
+    "chipCount": 21,
+    "chipBg": "rgb(255, 243, 210)",
+    "modal": true,
+    "modalTitle": "图鉴 · 收集进度",
+    "boxRight": 384.6,
+    "boxW": 379.2,
+    "tabs": [
+      {
+        "t": "配方",
+        "x": 14.2,
+        "right": 58.2,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "员工",
+        "x": 59.6,
+        "right": 103.5,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "店铺",
+        "x": 104.9,
+        "right": 148.9,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "手艺",
+        "x": 150.2,
+        "right": 194.2,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "比赛",
+        "x": 195.6,
+        "right": 239.6,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "图鉴",
+        "x": 240.9,
+        "right": 284.9,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "账本",
+        "x": 286.3,
+        "right": 330.3,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      }
+    ],
+    "modalSW": 554,
+    "modalCW": 554,
+    "trow2Right": 375.8,
+    "whatRight": 375.8,
+    "whatWhiteSpace": "normal",
+    "whatOverflow": "visible",
+    "summaries": [
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7,
+      44.7
+    ],
+    "lbtns": []
+  },
+  "staff": {
+    "skin": "v5",
+    "stage": {
+      "w": 390,
+      "h": 843.7,
+      "scale": "0.6771"
+    },
+    "pill": {
+      "bg": "rgb(61, 125, 80)",
+      "color": "rgb(255, 253, 242)"
+    },
+    "stepBgs": [
+      "rgb(232, 178, 76)",
+      "rgb(232, 178, 76)",
+      "rgb(255, 243, 210)",
+      "rgb(255, 243, 210)"
+    ],
+    "chipCount": 21,
+    "chipBg": "rgb(255, 243, 210)",
+    "modal": true,
+    "modalTitle": "员工 · 招募与疲劳",
+    "boxRight": 384.6,
+    "boxW": 379.2,
+    "tabs": [
+      {
+        "t": "配方",
+        "x": 14.2,
+        "right": 58.2,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "员工",
+        "x": 59.6,
+        "right": 103.5,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "店铺",
+        "x": 104.9,
+        "right": 148.9,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "手艺",
+        "x": 150.2,
+        "right": 194.2,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "比赛",
+        "x": 195.6,
+        "right": 239.6,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "图鉴",
+        "x": 240.9,
+        "right": 284.9,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "账本",
+        "x": 286.3,
+        "right": 330.3,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      }
+    ],
+    "modalSW": 554,
+    "modalCW": 554,
+    "trow2Right": 0,
+    "whatRight": 0,
+    "whatWhiteSpace": null,
+    "whatOverflow": null,
+    "summaries": [],
+    "lbtns": [
+      {
+        "w": 44.667442321777344,
+        "h": 43.990325927734375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.9903564453125
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.99029541015625
+      }
+    ]
+  },
+  "contest": {
+    "skin": "v5",
+    "stage": {
+      "w": 390,
+      "h": 843.7,
+      "scale": "0.6771"
+    },
+    "pill": {
+      "bg": "rgb(61, 125, 80)",
+      "color": "rgb(255, 253, 242)"
+    },
+    "stepBgs": [
+      "rgb(232, 178, 76)",
+      "rgb(232, 178, 76)",
+      "rgb(255, 243, 210)",
+      "rgb(255, 243, 210)"
+    ],
+    "chipCount": 21,
+    "chipBg": "rgb(255, 243, 210)",
+    "modal": true,
+    "modalTitle": "全国老友粉大赛",
+    "boxRight": 384.6,
+    "boxW": 379.2,
+    "tabs": [
+      {
+        "t": "配方",
+        "x": 14.2,
+        "right": 58.2,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "员工",
+        "x": 59.6,
+        "right": 103.5,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "店铺",
+        "x": 104.9,
+        "right": 148.9,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "手艺",
+        "x": 150.2,
+        "right": 194.2,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "比赛",
+        "x": 195.6,
+        "right": 239.6,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "图鉴",
+        "x": 240.9,
+        "right": 284.9,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      },
+      {
+        "t": "账本",
+        "x": 286.3,
+        "right": 330.3,
+        "w": 44,
+        "h": 44,
+        "fs": 20.6766
+      }
+    ],
+    "modalSW": 554,
+    "modalCW": 554,
+    "trow2Right": 0,
+    "whatRight": 0,
+    "whatWhiteSpace": null,
+    "whatOverflow": null,
+    "summaries": [],
+    "lbtns": [
+      {
+        "w": 44.667442321777344,
+        "h": 43.9903564453125
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.9903564453125
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.9903564453125
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.9903564453125
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990478515625
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990478515625
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990478515625
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990478515625
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990478515625
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990478515625
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990478515625
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990478515625
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990234375
+      },
+      {
+        "w": 44.667442321777344,
+        "h": 43.990478515625
+      }
+    ]
+  },
+  "checks": {
+    "desktop_seven_panes_v5_no_overflow": true,
+    "desktop_perk_four_columns": true,
+    "portrait_skin_and_steps_chips": false,
+    "portrait_seven_tabs_fit_clickable": true,
+    "portrait_collection_legend_wraps": true,
+    "portrait_manual_summaries_44px": true,
+    "portrait_staff_contest_lbtns_44px": true
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 7,
+  "api_rows": [
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    }
+  ],
+  "api_non_2xx": [],
+  "requests_total": 35,
+  "ok": false,
+  "finished_at": "2026-12-29T18:14:03"
+}
