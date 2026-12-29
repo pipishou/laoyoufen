@@ -1,0 +1,255 @@
+{
+ "at": "2026-12-29 17:27:02",
+ "viewport": "390x844 classic mobile (deep CSS hit + collection baseline only)",
+ "skin": "v5",
+ "dims": {
+  "innerW": 390,
+  "innerH": 844,
+  "docW": 390,
+  "docH": 844
+ },
+ "portrait_media": true,
+ "portrait_hits": {
+  "cstep": [
+   {
+    "sel": "#hud > #cook .cookstage .cstep",
+    "text": "炒料",
+    "bg": "rgb(255, 243, 210)",
+    "color": "rgb(23, 24, 32)",
+    "border": "2px solid rgb(23, 24, 32)",
+    "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+    "w": 75.9,
+    "h": 44,
+    "fs": "20.6766px"
+   },
+   {
+    "sel": "#hud > #cook .cookstage .cstep",
+    "text": "煮粉",
+    "bg": "rgb(255, 243, 210)",
+    "color": "rgb(23, 24, 32)",
+    "border": "2px solid rgb(23, 24, 32)",
+    "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+    "w": 75.9,
+    "h": 44,
+    "fs": "20.6766px"
+   }
+  ],
+  "dishmore": [
+   {
+    "sel": "#hud > #cook .opdish .dishmore",
+    "text": "详情",
+    "bg": "rgb(255, 243, 210)",
+    "color": "rgb(23, 24, 32)",
+    "border": "2px solid rgb(23, 24, 32)",
+    "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+    "w": 44,
+    "h": 44,
+    "fs": "20.6766px"
+   }
+  ],
+  "chip": [
+   {
+    "sel": "#hud > #tray .chips .chip",
+    "text": "酸笋",
+    "bg": "rgb(255, 243, 210)",
+    "color": "rgb(23, 24, 32)",
+    "border": "2px solid rgb(23, 24, 32)",
+    "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+    "w": 44,
+    "h": 44,
+    "fs": "20.6766px"
+   },
+   {
+    "sel": "#hud > #tray .chips .chip",
+    "text": "豆豉",
+    "bg": "rgb(255, 243, 210)",
+    "color": "rgb(23, 24, 32)",
+    "border": "2px solid rgb(23, 24, 32)",
+    "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+    "w": 44,
+    "h": 44,
+    "fs": "20.6766px"
+   }
+  ],
+  "pillLive": []
+ },
+ "portrait_hits_modal": {
+  "tabsGap": "2px",
+  "tabsPadL": "0px",
+  "tabFs": "20.6766px",
+  "tabMinW": "64.983px",
+  "tabsSW": 538,
+  "tabsCW": 538,
+  "tabsW": 364.3
+ },
+ "collection_baseline": {
+  "body": {
+   "x": 7.4,
+   "right": 382.6,
+   "w": 375.1,
+   "sw": 627,
+   "cw": 554,
+   "sh": 5530,
+   "ch": 1071,
+   "ox": true
+  },
+  "trow": {
+   "x": 14.2,
+   "right": 431.9,
+   "w": 417.7,
+   "h": 18.3,
+   "overflowRight": 49.4
+  },
+  "twhat": {
+   "x": 102.2,
+   "right": 374.6,
+   "w": 272.4,
+   "h": 18.3,
+   "ws": "nowrap",
+   "color": "rgb(38, 48, 60)",
+   "overflowRight": -8
+  },
+  "summaryCount": 17,
+  "summaryFirst": [
+   {
+    "w": 361.6,
+    "h": 21,
+    "y": 3135.6,
+    "fs": "22.1535px",
+    "cursor": "pointer"
+   },
+   {
+    "w": 361.6,
+    "h": 21,
+    "y": 3161.3,
+    "fs": "22.1535px",
+    "cursor": "pointer"
+   },
+   {
+    "w": 361.6,
+    "h": 21,
+    "y": 3187,
+    "fs": "22.1535px",
+    "cursor": "pointer"
+   }
+  ],
+  "summaryMinH": 21,
+  "deepHits": {
+   "cchip": {
+    "x": 15.6,
+    "right": 54.4,
+    "w": 38.8,
+    "h": 25.1,
+    "bg": "rgb(255, 248, 230)",
+    "color": "rgb(38, 48, 60)",
+    "border": "2px rgb(122, 74, 54)",
+    "fs": "20.6766px"
+   },
+   "cchipOn": null,
+   "tgname": {
+    "x": 15.6,
+    "right": 374.4,
+    "w": 358.9,
+    "h": 18.3,
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(38, 48, 60)",
+    "border": "0px rgb(38, 48, 60)",
+    "fs": "20.6766px"
+   },
+   "tcard": {
+    "x": 16.9,
+    "right": 110.2,
+    "w": 93.2,
+    "h": 25.1,
+    "bg": "rgb(251, 240, 205)",
+    "color": "rgb(122, 74, 54)",
+    "border": "2px rgb(201, 162, 107)",
+    "fs": "20.6766px"
+   },
+   "tcardOn": {
+    "x": 16.9,
+    "right": 373.1,
+    "w": 356.2,
+    "h": 43.3,
+    "bg": "rgb(255, 248, 230)",
+    "color": "rgb(23, 24, 32)",
+    "border": "2px rgb(23, 24, 32)",
+    "fs": "20.6766px"
+   },
+   "mcellLock": {
+    "x": 141.6,
+    "right": 208,
+    "w": 66.4,
+    "h": 23,
+    "bg": "rgb(244, 228, 188)",
+    "color": "rgb(23, 24, 32)",
+    "border": "1px rgb(122, 74, 54)",
+    "fs": "20.6766px"
+   },
+   "mlock": {
+    "x": 153.1,
+    "right": 203.8,
+    "w": 50.7,
+    "h": 15.4,
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(122, 74, 54)",
+    "border": "0px rgb(122, 74, 54)",
+    "fs": "20.6766px"
+   },
+   "mcellHere": {
+    "x": 141.6,
+    "right": 208,
+    "w": 66.4,
+    "h": 23,
+    "bg": "rgb(215, 163, 67)",
+    "color": "rgb(23, 24, 32)",
+    "border": "2px rgb(23, 24, 32)",
+    "fs": "20.6766px"
+   },
+   "tdim2": {
+    "x": 14.2,
+    "right": 23.7,
+    "w": 9.5,
+    "h": 18.3,
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(23, 24, 32)",
+    "border": "0px rgb(23, 24, 32)",
+    "fs": "20.6766px"
+   },
+   "tWhat": {
+    "x": 102.2,
+    "right": 374.6,
+    "w": 272.4,
+    "h": 18.3,
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(38, 48, 60)",
+    "border": "0px rgb(38, 48, 60)",
+    "fs": "20.6766px"
+   },
+   "mpage": {
+    "x": 14.2,
+    "right": 375.8,
+    "w": 361.6,
+    "h": 25.7,
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(23, 24, 32)",
+    "border": "1px rgb(201, 162, 107)",
+    "fs": "16px"
+   },
+   "mread": null,
+   "mgist": {
+    "x": 14.2,
+    "right": 375.8,
+    "w": 361.6,
+    "h": 15.6,
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(122, 74, 54)",
+    "border": "0px rgb(122, 74, 54)",
+    "fs": "17.7228px"
+   }
+  }
+ },
+ "portrait_legend_scroll": true,
+ "portrait_manual_scroll": true,
+ "pageerrors": []
+}

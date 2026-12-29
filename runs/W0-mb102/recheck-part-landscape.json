@@ -1,0 +1,877 @@
+{
+ "at": "2026-12-29 17:26:45",
+ "viewport": "844x390 classic mobile",
+ "skin": "v5",
+ "body_class": "has-dock dock-collapsed",
+ "dock_before": {
+  "cls": "",
+  "mode": "strip",
+  "w": 844,
+  "h": 55,
+  "x": 0,
+  "y": 335,
+  "bottom": 390
+ },
+ "dock_toggle_count": 1,
+ "dock_after": {
+  "cls": "",
+  "mode": "strip",
+  "w": 844,
+  "h": 115,
+  "x": 0,
+  "y": 275,
+  "bottom": 390
+ },
+ "dock_tabs": [
+  {
+   "tab": "recipe",
+   "text": "配方",
+   "x": 554,
+   "y": 282,
+   "w": 44,
+   "h": 55,
+   "right": 598,
+   "bottom": 337
+  },
+  {
+   "tab": "staff",
+   "text": "员工",
+   "x": 602,
+   "y": 282,
+   "w": 44,
+   "h": 55,
+   "right": 646,
+   "bottom": 337
+  },
+  {
+   "tab": "shop",
+   "text": "店铺",
+   "x": 650,
+   "y": 282,
+   "w": 44,
+   "h": 55,
+   "right": 694,
+   "bottom": 337
+  },
+  {
+   "tab": "contest",
+   "text": "比赛",
+   "x": 698,
+   "y": 282,
+   "w": 44,
+   "h": 55,
+   "right": 742,
+   "bottom": 337
+  },
+  {
+   "tab": "collection",
+   "text": "图鉴",
+   "x": 746,
+   "y": 282,
+   "w": 44,
+   "h": 55,
+   "right": 790,
+   "bottom": 337
+  },
+  {
+   "tab": "ledger",
+   "text": "账本",
+   "x": 794,
+   "y": 282,
+   "w": 44,
+   "h": 55,
+   "right": 838,
+   "bottom": 337
+  }
+ ],
+ "dock_tab_values": [
+  "recipe",
+  "staff",
+  "shop",
+  "contest",
+  "collection",
+  "ledger"
+ ],
+ "opener": "recipe",
+ "tabs_flow": {},
+ "modal_open_measure": {
+  "vw": 844,
+  "vh": 390,
+  "docW": 844,
+  "docH": 390,
+  "box": {
+   "x": 94.8,
+   "y": 3.5,
+   "w": 654.3,
+   "h": 383,
+   "right": 749.1,
+   "bottom": 386.5
+  },
+  "fits": true,
+  "body": {
+   "x": 96.2,
+   "right": 747.8,
+   "sw": 1498,
+   "cw": 1494,
+   "sh": 7347,
+   "ch": 647,
+   "ox": true
+  },
+  "tabs": {
+   "sw": 1478,
+   "cw": 1478,
+   "x": 100.5,
+   "right": 745.2,
+   "w": 644.7,
+   "overflow": false,
+   "rightFits": true,
+   "boxRightFits": true,
+   "n": 7,
+   "items": [
+    {
+     "tab": "recipe",
+     "text": "配方",
+     "x": 101.4,
+     "right": 163,
+     "y": 55.3,
+     "bottom": 99.3,
+     "w": 61.6,
+     "h": 44,
+     "inViewport": true,
+     "hitSelf": true,
+     "fs": "29.8028px"
+    },
+    {
+     "tab": "staff",
+     "text": "员工",
+     "x": 164.7,
+     "right": 226.3,
+     "y": 55.3,
+     "bottom": 99.3,
+     "w": 61.6,
+     "h": 44,
+     "inViewport": true,
+     "hitSelf": true,
+     "fs": "29.8028px"
+    },
+    {
+     "tab": "shop",
+     "text": "店铺",
+     "x": 228.1,
+     "right": 289.7,
+     "y": 55.3,
+     "bottom": 99.3,
+     "w": 61.6,
+     "h": 44,
+     "inViewport": true,
+     "hitSelf": true,
+     "fs": "29.8028px"
+    },
+    {
+     "tab": "perk",
+     "text": "手艺",
+     "x": 291.4,
+     "right": 353,
+     "y": 55.3,
+     "bottom": 99.3,
+     "w": 61.6,
+     "h": 44,
+     "inViewport": true,
+     "hitSelf": true,
+     "fs": "29.8028px"
+    },
+    {
+     "tab": "contest",
+     "text": "比赛",
+     "x": 354.8,
+     "right": 416.4,
+     "y": 55.3,
+     "bottom": 99.3,
+     "w": 61.6,
+     "h": 44,
+     "inViewport": true,
+     "hitSelf": true,
+     "fs": "29.8028px"
+    },
+    {
+     "tab": "collection",
+     "text": "图鉴",
+     "x": 418.1,
+     "right": 479.7,
+     "y": 55.3,
+     "bottom": 99.3,
+     "w": 61.6,
+     "h": 44,
+     "inViewport": true,
+     "hitSelf": true,
+     "fs": "29.8028px"
+    },
+    {
+     "tab": "ledger",
+     "text": "账本",
+     "x": 481.5,
+     "right": 543.1,
+     "y": 55.3,
+     "bottom": 99.3,
+     "w": 61.6,
+     "h": 44,
+     "inViewport": true,
+     "hitSelf": true,
+     "fs": "29.8028px"
+    }
+   ]
+  },
+  "close": {
+   "w": 44,
+   "h": 44
+  },
+  "visiblePane": "recipe"
+ },
+ "perk_ptree": {
+  "tree": {
+   "x": 100.5,
+   "right": 743.5,
+   "w": 643,
+   "h": 52,
+   "sw": 1474,
+   "cw": 1474,
+   "cols": "362.5px 362.5px 362.5px 362.5px",
+   "fontSize": "16px",
+   "overflowX": false
+  },
+  "cells": 4,
+  "columns": 4,
+  "colXs": [
+   101,
+   262,
+   424,
+   585
+  ],
+  "rows": 1,
+  "cellOverflowRight": 0,
+  "cellOverflowLeft": 0,
+  "anyCellOutOfTree": false,
+  "minCellW": 158.1,
+  "maxCellW": 158.1,
+  "sample": [
+   {
+    "x": 100.5,
+    "y": 263.3,
+    "w": 158.1,
+    "h": 52,
+    "right": 258.6,
+    "bottom": 315.3,
+    "cls": "pc rec red"
+   },
+   {
+    "x": 262.1,
+    "y": 263.3,
+    "w": 158.1,
+    "h": 52,
+    "right": 420.3,
+    "bottom": 315.3,
+    "cls": "pc blk red"
+   },
+   {
+    "x": 423.7,
+    "y": 263.3,
+    "w": 158.1,
+    "h": 52,
+    "right": 581.9,
+    "bottom": 315.3,
+    "cls": "pc blk red"
+   }
+  ]
+ },
+ "tab_clicks": {
+  "recipe": {
+   "exists": true,
+   "box": {
+    "x": 101.38923645019531,
+    "y": 55.3360595703125,
+    "width": 61.59962463378906,
+    "height": 43.99485778808594
+   },
+   "hit": {
+    "self": true,
+    "tag": "BUTTON.on"
+   },
+   "after": {
+    "visiblePane": "recipe",
+    "fits": true,
+    "box": {
+     "x": 94.8,
+     "y": 3.5,
+     "w": 654.3,
+     "h": 383,
+     "right": 749.1,
+     "bottom": 386.5
+    },
+    "tabsOverflow": false,
+    "bodyOx": true
+   }
+  },
+  "staff": {
+   "exists": true,
+   "box": {
+    "x": 164.73365783691406,
+    "y": 55.3360595703125,
+    "width": 61.599609375,
+    "height": 43.99485778808594
+   },
+   "hit": {
+    "self": true,
+    "tag": "BUTTON."
+   },
+   "after": {
+    "visiblePane": "staff",
+    "fits": true,
+    "box": {
+     "x": 94.8,
+     "y": 3.5,
+     "w": 654.3,
+     "h": 383,
+     "right": 749.1,
+     "bottom": 386.5
+    },
+    "tabsOverflow": false,
+    "bodyOx": false
+   }
+  },
+  "shop": {
+   "exists": true,
+   "box": {
+    "x": 228.07806396484375,
+    "y": 55.3360595703125,
+    "width": 61.599639892578125,
+    "height": 43.99485778808594
+   },
+   "hit": {
+    "self": true,
+    "tag": "BUTTON."
+   },
+   "after": {
+    "visiblePane": "shop",
+    "fits": true,
+    "box": {
+     "x": 94.8,
+     "y": 3.5,
+     "w": 654.3,
+     "h": 383,
+     "right": 749.1,
+     "bottom": 386.5
+    },
+    "tabsOverflow": false,
+    "bodyOx": false
+   },
+   "full": {
+    "vw": 844,
+    "vh": 390,
+    "docW": 844,
+    "docH": 390,
+    "box": {
+     "x": 94.8,
+     "y": 3.5,
+     "w": 654.3,
+     "h": 383,
+     "right": 749.1,
+     "bottom": 386.5
+    },
+    "fits": true,
+    "body": {
+     "x": 96.2,
+     "right": 747.8,
+     "sw": 1494,
+     "cw": 1494,
+     "sh": 36680,
+     "ch": 647,
+     "ox": false
+    },
+    "tabs": {
+     "sw": 1478,
+     "cw": 1478,
+     "x": 100.5,
+     "right": 745.2,
+     "w": 644.7,
+     "overflow": false,
+     "rightFits": true,
+     "boxRightFits": true,
+     "n": 7,
+     "items": [
+      {
+       "tab": "recipe",
+       "text": "配方",
+       "x": 101.4,
+       "right": 163,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "staff",
+       "text": "员工",
+       "x": 164.7,
+       "right": 226.3,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "shop",
+       "text": "店铺",
+       "x": 228.1,
+       "right": 289.7,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "perk",
+       "text": "手艺",
+       "x": 291.4,
+       "right": 353,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "contest",
+       "text": "比赛",
+       "x": 354.8,
+       "right": 416.4,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "collection",
+       "text": "图鉴",
+       "x": 418.1,
+       "right": 479.7,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "ledger",
+       "text": "账本",
+       "x": 481.5,
+       "right": 543.1,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      }
+     ]
+    },
+    "close": {
+     "w": 44,
+     "h": 44
+    },
+    "visiblePane": "shop"
+   }
+  },
+  "perk": {
+   "exists": true,
+   "box": {
+    "x": 291.4224853515625,
+    "y": 55.3360595703125,
+    "width": 61.599609375,
+    "height": 43.99485778808594
+   },
+   "hit": {
+    "self": true,
+    "tag": "BUTTON."
+   },
+   "after": {
+    "visiblePane": "perk",
+    "fits": true,
+    "box": {
+     "x": 94.8,
+     "y": 3.5,
+     "w": 654.3,
+     "h": 383,
+     "right": 749.1,
+     "bottom": 386.5
+    },
+    "tabsOverflow": false,
+    "bodyOx": false
+   },
+   "full": {
+    "vw": 844,
+    "vh": 390,
+    "docW": 844,
+    "docH": 390,
+    "box": {
+     "x": 94.8,
+     "y": 3.5,
+     "w": 654.3,
+     "h": 383,
+     "right": 749.1,
+     "bottom": 386.5
+    },
+    "fits": true,
+    "body": {
+     "x": 96.2,
+     "right": 747.8,
+     "sw": 1494,
+     "cw": 1494,
+     "sh": 1171,
+     "ch": 647,
+     "ox": false
+    },
+    "tabs": {
+     "sw": 1478,
+     "cw": 1478,
+     "x": 100.5,
+     "right": 745.2,
+     "w": 644.7,
+     "overflow": false,
+     "rightFits": true,
+     "boxRightFits": true,
+     "n": 7,
+     "items": [
+      {
+       "tab": "recipe",
+       "text": "配方",
+       "x": 101.4,
+       "right": 163,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "staff",
+       "text": "员工",
+       "x": 164.7,
+       "right": 226.3,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "shop",
+       "text": "店铺",
+       "x": 228.1,
+       "right": 289.7,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "perk",
+       "text": "手艺",
+       "x": 291.4,
+       "right": 353,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "contest",
+       "text": "比赛",
+       "x": 354.8,
+       "right": 416.4,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "collection",
+       "text": "图鉴",
+       "x": 418.1,
+       "right": 479.7,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "ledger",
+       "text": "账本",
+       "x": 481.5,
+       "right": 543.1,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      }
+     ]
+    },
+    "close": {
+     "w": 44,
+     "h": 44
+    },
+    "visiblePane": "perk"
+   }
+  },
+  "contest": {
+   "exists": true,
+   "box": {
+    "x": 354.76690673828125,
+    "y": 55.3360595703125,
+    "width": 61.599609375,
+    "height": 43.99485778808594
+   },
+   "hit": {
+    "self": true,
+    "tag": "BUTTON."
+   },
+   "after": {
+    "visiblePane": "contest",
+    "fits": true,
+    "box": {
+     "x": 94.8,
+     "y": 3.5,
+     "w": 654.3,
+     "h": 383,
+     "right": 749.1,
+     "bottom": 386.5
+    },
+    "tabsOverflow": false,
+    "bodyOx": false
+   },
+   "full": {
+    "vw": 844,
+    "vh": 390,
+    "docW": 844,
+    "docH": 390,
+    "box": {
+     "x": 94.8,
+     "y": 3.5,
+     "w": 654.3,
+     "h": 383,
+     "right": 749.1,
+     "bottom": 386.5
+    },
+    "fits": true,
+    "body": {
+     "x": 96.2,
+     "right": 747.8,
+     "sw": 1494,
+     "cw": 1494,
+     "sh": 7592,
+     "ch": 647,
+     "ox": false
+    },
+    "tabs": {
+     "sw": 1478,
+     "cw": 1478,
+     "x": 100.5,
+     "right": 745.2,
+     "w": 644.7,
+     "overflow": false,
+     "rightFits": true,
+     "boxRightFits": true,
+     "n": 7,
+     "items": [
+      {
+       "tab": "recipe",
+       "text": "配方",
+       "x": 101.4,
+       "right": 163,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "staff",
+       "text": "员工",
+       "x": 164.7,
+       "right": 226.3,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "shop",
+       "text": "店铺",
+       "x": 228.1,
+       "right": 289.7,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "perk",
+       "text": "手艺",
+       "x": 291.4,
+       "right": 353,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "contest",
+       "text": "比赛",
+       "x": 354.8,
+       "right": 416.4,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "collection",
+       "text": "图鉴",
+       "x": 418.1,
+       "right": 479.7,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      },
+      {
+       "tab": "ledger",
+       "text": "账本",
+       "x": 481.5,
+       "right": 543.1,
+       "y": 55.3,
+       "bottom": 99.3,
+       "w": 61.6,
+       "h": 44,
+       "inViewport": true,
+       "hitSelf": true,
+       "fs": "29.8028px"
+      }
+     ]
+    },
+    "close": {
+     "w": 44,
+     "h": 44
+    },
+    "visiblePane": "contest"
+   }
+  },
+  "collection": {
+   "exists": true,
+   "box": {
+    "x": 418.111328125,
+    "y": 55.3360595703125,
+    "width": 61.599609375,
+    "height": 43.99485778808594
+   },
+   "hit": {
+    "self": true,
+    "tag": "BUTTON."
+   },
+   "after": {
+    "visiblePane": "collection",
+    "fits": true,
+    "box": {
+     "x": 94.8,
+     "y": 3.5,
+     "w": 654.3,
+     "h": 383,
+     "right": 749.1,
+     "bottom": 386.5
+    },
+    "tabsOverflow": false,
+    "bodyOx": false
+   }
+  },
+  "ledger": {
+   "exists": true,
+   "box": {
+    "x": 481.45574951171875,
+    "y": 55.3360595703125,
+    "width": 61.599609375,
+    "height": 43.99485778808594
+   },
+   "hit": {
+    "self": true,
+    "tag": "BUTTON."
+   },
+   "after": {
+    "visiblePane": "ledger",
+    "fits": true,
+    "box": {
+     "x": 94.8,
+     "y": 6,
+     "w": 654.3,
+     "h": 378.1,
+     "right": 749.1,
+     "bottom": 384
+    },
+    "tabsOverflow": false,
+    "bodyOx": false
+   }
+  }
+ },
+ "pageerrors": []
+}

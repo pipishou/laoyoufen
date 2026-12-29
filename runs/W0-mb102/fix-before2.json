@@ -1,0 +1,1748 @@
+{
+ "measure_390": {
+  "collection": {
+   "paneFound": true,
+   "hscroll": 0,
+   "modalbody": {
+    "rect": {
+     "x": 7.44,
+     "y": 59.17,
+     "w": 375.11,
+     "h": 725.22,
+     "right": 382.56,
+     "bottom": 784.39
+    },
+    "scrollWidth": 627,
+    "clientWidth": 554,
+    "scrollHeight": 5530,
+    "clientHeight": 1071,
+    "overflowX": "auto",
+    "overflowY": "auto"
+   },
+   "tlegend": {
+    "x": 14.21,
+    "y": 382.15,
+    "w": 361.57,
+    "h": 79.22,
+    "right": 375.79,
+    "bottom": 461.37
+   },
+   "rows": [
+    {
+     "row": {
+      "x": 14.21,
+      "y": 382.15,
+      "w": 417.72,
+      "h": 18.28,
+      "right": 431.93,
+      "bottom": 400.43
+     },
+     "flexWrap": "nowrap",
+     "alignItems": "center",
+     "minWidth": "auto",
+     "rowOverflowRight": 49.37,
+     "twhat": {
+      "rect": {
+       "x": 102.24,
+       "y": 382.15,
+       "w": 272.35,
+       "h": 18.28,
+       "right": 374.59,
+       "bottom": 400.43
+      },
+      "right": 374.59,
+      "rightBeyondBody": -7.97,
+      "sw": 402,
+      "cw": 402,
+      "scrollBeyondClient": 0,
+      "whiteSpace": "nowrap",
+      "overflow": "hidden",
+      "textOverflow": "ellipsis",
+      "flex": "0 1 auto",
+      "flexBasis": "auto",
+      "minWidth": "auto",
+      "fontSize": "20.6766px",
+      "lineHeight": "normal",
+      "text": "够不够味：酸、辣、咸、鲜压不压得住粉味"
+     }
+    },
+    {
+     "row": {
+      "x": 14.21,
+      "y": 402.46,
+      "w": 417.72,
+      "h": 18.28,
+      "right": 431.93,
+      "bottom": 420.74
+     },
+     "flexWrap": "nowrap",
+     "alignItems": "center",
+     "minWidth": "auto",
+     "rowOverflowRight": 49.37,
+     "twhat": {
+      "rect": {
+       "x": 102.24,
+       "y": 402.46,
+       "w": 301.02,
+       "h": 18.28,
+       "right": 403.26,
+       "bottom": 420.74
+      },
+      "right": 403.26,
+      "rightBeyondBody": 20.7,
+      "sw": 445,
+      "cw": 445,
+      "scrollBeyondClient": 0,
+      "whiteSpace": "nowrap",
+      "overflow": "hidden",
+      "textOverflow": "ellipsis",
+      "flex": "0 1 auto",
+      "flexBasis": "auto",
+      "minWidth": "auto",
+      "fontSize": "20.6766px",
+      "lineHeight": "normal",
+      "text": "镬气有没有：爆炒出来的锅边香，粉身挂不挂汤"
+     }
+    },
+    {
+     "row": {
+      "x": 14.21,
+      "y": 422.77,
+      "w": 417.72,
+      "h": 18.28,
+      "right": 431.93,
+      "bottom": 441.05
+     },
+     "flexWrap": "nowrap",
+     "alignItems": "center",
+     "minWidth": "auto",
+     "rowOverflowRight": 49.37,
+     "twhat": {
+      "rect": {
+       "x": 102.24,
+       "y": 422.77,
+       "w": 315.36,
+       "h": 18.28,
+       "right": 417.6,
+       "bottom": 441.05
+      },
+      "right": 417.6,
+      "rightBeyondBody": 35.04,
+      "sw": 466,
+      "cw": 466,
+      "scrollBeyondClient": 0,
+      "whiteSpace": "nowrap",
+      "overflow": "hidden",
+      "textOverflow": "ellipsis",
+      "flex": "0 1 auto",
+      "flexBasis": "auto",
+      "minWidth": "auto",
+      "fontSize": "20.6766px",
+      "lineHeight": "normal",
+      "text": "够不够饱：份量、主料、配料加起来压不压得住饿"
+     }
+    },
+    {
+     "row": {
+      "x": 14.21,
+      "y": 443.08,
+      "w": 417.72,
+      "h": 18.28,
+      "right": 431.93,
+      "bottom": 461.37
+     },
+     "flexWrap": "nowrap",
+     "alignItems": "center",
+     "minWidth": "auto",
+     "rowOverflowRight": 49.37,
+     "twhat": {
+      "rect": {
+       "x": 102.24,
+       "y": 443.08,
+       "w": 329.69,
+       "h": 18.28,
+       "right": 431.93,
+       "bottom": 461.37
+      },
+      "right": 431.93,
+      "rightBeyondBody": 49.37,
+      "sw": 487,
+      "cw": 487,
+      "scrollBeyondClient": 0,
+      "whiteSpace": "nowrap",
+      "overflow": "hidden",
+      "textOverflow": "ellipsis",
+      "flex": "0 1 auto",
+      "flexBasis": "auto",
+      "minWidth": "auto",
+      "fontSize": "20.6766px",
+      "lineHeight": "normal",
+      "text": "好不好看：碗里分不分得清主次，端上桌有没有样子"
+     }
+    }
+   ],
+   "summaries": [
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2600.79,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2621.78
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "客人是从哪儿来的"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2626.52,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2647.51
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "他兜里有多少钱"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2652.25,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2673.24
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "座位才是真的瓶颈"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2677.98,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2698.97
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "一碗粉要几分钟"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2725.38,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2746.37
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "味道分是怎么算的"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2751.11,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2772.1
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "浇头与熟练度"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2798.5,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2819.49
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "人情怎么攒、怎么花"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2824.23,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2845.22
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "段位与评定费"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2849.96,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2870.95
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "同行在抢你的客"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2875.69,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2896.68
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "行情：天时与街面"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2923.09,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2944.08
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "街上的门路"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2948.82,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 2969.81
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "杂货铺与人情"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 2996.22,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 3017.21
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "怎么点一碗"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 3021.95,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 3042.94
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "怎么把碗端出去"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 3047.68,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 3068.67
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "面板上那七个页签"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 3073.41,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 3094.4
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "设置与存档"
+    },
+    {
+     "rect": {
+      "x": 14.21,
+      "y": 3099.14,
+      "w": 361.57,
+      "h": 20.99,
+      "right": 375.79,
+      "bottom": 3120.13
+     },
+     "fs": "22.1535px",
+     "display": "list-item",
+     "minHeight": "0px",
+     "paddingTop": "0px",
+     "paddingBottom": "0px",
+     "lineHeight": "normal",
+     "text": "三件摆在哪"
+    }
+   ],
+   "detailsCount": 17,
+   "openDetails": 0,
+   "summaryClick": {
+    "clicked": true,
+    "text": "客人是从哪儿来的",
+    "openBefore": 0,
+    "openNow": true,
+    "openCountNow": 1,
+    "openAfter": 0,
+    "increased": false,
+    "secondClick": {
+     "clicked": true,
+     "text": "客人是从哪儿来的读过",
+     "openBefore": 0,
+     "openNow": true,
+     "openCountNow": 1,
+     "openAfter": 1,
+     "readCount": 1
+    }
+   }
+  },
+  "shop": {
+   "paneFound": true,
+   "restart": {
+    "rect": {
+     "x": 18.95,
+     "y": 578.23,
+     "w": 38.82,
+     "h": 43.99,
+     "right": 57.77,
+     "bottom": 622.22
+    },
+    "fs": "13.3333px",
+    "fontFamily": "Arial",
+    "padding": "0px",
+    "bg": "rgb(240, 240, 240)",
+    "color": "rgb(0, 0, 0)",
+    "border": "2px outset rgb(0, 0, 0)",
+    "shadow": "none",
+    "text": "新开一局",
+    "disabled": false,
+    "minWidth": "auto",
+    "minHeight": "64.983px",
+    "flex": "0 1 auto",
+    "inViewport": true
+   },
+   "row": {
+    "rect": {
+     "x": 14.21,
+     "y": 534.9,
+     "w": 361.57,
+     "h": 92.06,
+     "right": 375.79,
+     "bottom": 626.96
+    },
+    "flexWrap": "wrap",
+    "alignItems": "center"
+   },
+   "meta": {
+    "rect": {
+     "x": 18.95,
+     "y": 538.96,
+     "w": 352.09,
+     "h": 36.56,
+     "right": 371.05,
+     "bottom": 575.53
+    },
+    "flex": "1 0 100%",
+    "minWidth": "auto",
+    "text": "存档只保留这一局。想换个铺位、换个区从头再试，点右边（会清掉现在的存档）。"
+   },
+   "buttonRightOfMeta": false,
+   "gapPx": -352.09,
+   "sameRowCenterDelta": 42.99,
+   "lbButtons": [
+    {
+     "text": "¥12,000",
+     "w": 62.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥1,500",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥1,500",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥1,500",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥1,500",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥12,000",
+     "w": 62.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥18,000",
+     "w": 62.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "还差 8 点人情",
+     "w": 104.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还差 12 点人情",
+     "w": 111.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还差 6 点人情",
+     "w": 104.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搬进来",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥400",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥900",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥1,600",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥2,400",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥4,000",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥6,500",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥160",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥80",
+     "w": 34.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥280",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥180",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "正门 · 不加不减",
+     "w": 92.66,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "巷口 · 进店+4% 耐心-4%",
+     "w": 127.01,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "街尾 · 进店-4% 耐心+4%",
+     "w": 127.01,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "居中那口 · 不加不减",
+     "w": 96.38,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "靠门那口 · 进店-4% 耐心+4%",
+     "w": 125.15,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "靠里那口 · 进店+4% 耐心-4%",
+     "w": 125.15,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "摆在中间 · 不加不减",
+     "w": 98.68,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "摆到门口 · 进店+4% 耐心-4%",
+     "w": 128.25,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "贴着灶 · 进店-4% 耐心+4%",
+     "w": 119.75,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搭在中间 · 不加不减",
+     "w": 96.38,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搭到门口 · 进店+4% 耐心-4%",
+     "w": 125.15,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "搭到里头 · 进店-4% 耐心+4%",
+     "w": 125.15,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "挂在中间 · 不加不减",
+     "w": 96.38,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "挂到门口 · 进店+4% 耐心-4%",
+     "w": 125.15,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "挂到里头 · 进店-4% 耐心+4%",
+     "w": 125.15,
+     "h": 44.69,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "都按中间摆",
+     "w": 83.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥3,800",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "−",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "+",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "−",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "+",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "−",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "+",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "−",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "+",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "−",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "+",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "−",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "+",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "−",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "+",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "−",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "+",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥50",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥120",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥400",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥300",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥260",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥800",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥500",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥180",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥300",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥220",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥260",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥200",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥700",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥1,200",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "¥800",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "下架",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "下架",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "下架",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "还没解锁",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "上架",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "还没解锁",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还没解锁",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还没解锁",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还没解锁",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还没解锁",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还没解锁",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还没解锁",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还没解锁",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "开套餐",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "上冰的",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "上热的",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "还差 110 位",
+     "w": 90.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "练",
+     "w": 43.99,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还在开着",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "还在开着",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "修 ¥6,000",
+     "w": 76.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "修 ¥9,000",
+     "w": 76.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "修 ¥12,000",
+     "w": 83.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "修 ¥15,000",
+     "w": 83.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "钱不够",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "修 ¥8,000",
+     "w": 76.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "修 ¥5,000",
+     "w": 76.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "钱不够",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "钱不够",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "修 ¥4,000",
+     "w": 76.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": false
+    },
+    {
+     "text": "钱不够",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "钱不够",
+     "w": 55.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "段位不够",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "段位不够",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "段位不够",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "段位不够",
+     "w": 69.53,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "搬过去 ¥95,000",
+     "w": 111.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "搬过去 ¥70,000",
+     "w": 111.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "搬过去 ¥55,000",
+     "w": 111.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "搬过去 ¥40,000",
+     "w": 111.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    },
+    {
+     "text": "搬过去 ¥32,000",
+     "w": 111.52,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "disabled": true
+    }
+   ],
+   "lbFs": "20.6766px",
+   "widebtns": [],
+   "modalbody": {
+    "x": 7.44,
+    "y": -89.83,
+    "w": 375.11,
+    "h": 725.22,
+    "right": 382.56,
+    "bottom": 635.39
+   },
+   "restartInBody": true
+  },
+  "shop_lbtn": {
+   "pane": "shop",
+   "count": 132,
+   "stat": {
+    "count": 132,
+    "minW": 34.54,
+    "minH": 43.99
+   },
+   "smallCount": 12,
+   "small": [
+    {
+     "act": "buystyle",
+     "text": "¥400",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "minWidth": "auto",
+     "disabled": false
+    },
+    {
+     "act": "buystyle",
+     "text": "¥900",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "minWidth": "auto",
+     "disabled": false
+    },
+    {
+     "act": "buybowl",
+     "text": "¥160",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "minWidth": "auto",
+     "disabled": false
+    },
+    {
+     "act": "buybowl",
+     "text": "¥80",
+     "w": 34.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "minWidth": "auto",
+     "disabled": false
+    },
+    {
+     "act": "buybowl",
+     "text": "¥280",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "minWidth": "auto",
+     "disabled": false
+    },
+    {
+     "act": "buybowl",
+     "text": "¥180",
+     "w": 41.54,
+     "h": 43.99,
+     "fs": "20.6766px",
+     "minWidth": "auto",
+     "disabled": false
+    }
+   ],
+   "hire": null,
+   "tourney": null,
+   "minWidthCss": "auto"
+  },
+  "lbtns": {
+   "staff": {
+    "pane": "staff",
+    "count": 3,
+    "stat": {
+     "count": 3,
+     "minW": 41.54,
+     "minH": 43.99
+    },
+    "smallCount": 3,
+    "small": [
+     {
+      "act": "hire",
+      "text": "雇佣",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": true
+     },
+     {
+      "act": "hire",
+      "text": "雇佣",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": true
+     },
+     {
+      "act": "hire",
+      "text": "雇佣",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": true
+     }
+    ],
+    "hire": {
+     "count": 3,
+     "minW": 41.54,
+     "minH": 43.99
+    },
+    "tourney": null,
+    "minWidthCss": "auto"
+   },
+   "contest": {
+    "pane": "contest",
+    "count": 24,
+    "stat": {
+     "count": 24,
+     "minW": 41.54,
+     "minH": 43.99
+    },
+    "smallCount": 24,
+    "small": [
+     {
+      "act": "tourney",
+      "text": "报名",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": false
+     },
+     {
+      "act": "tourney",
+      "text": "报名",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": false
+     },
+     {
+      "act": "tourney",
+      "text": "报名",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": true
+     },
+     {
+      "act": "tourney",
+      "text": "报名",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": false
+     },
+     {
+      "act": "tourney",
+      "text": "报名",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": true
+     },
+     {
+      "act": "tourney",
+      "text": "报名",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": true
+     }
+    ],
+    "hire": null,
+    "tourney": {
+     "count": 24,
+     "minW": 41.54,
+     "minH": 43.99
+    },
+    "minWidthCss": "auto"
+   },
+   "shop": {
+    "pane": "shop",
+    "count": 132,
+    "stat": {
+     "count": 132,
+     "minW": 34.54,
+     "minH": 43.99
+    },
+    "smallCount": 12,
+    "small": [
+     {
+      "act": "buystyle",
+      "text": "¥400",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": false
+     },
+     {
+      "act": "buystyle",
+      "text": "¥900",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": false
+     },
+     {
+      "act": "buybowl",
+      "text": "¥160",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": false
+     },
+     {
+      "act": "buybowl",
+      "text": "¥80",
+      "w": 34.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": false
+     },
+     {
+      "act": "buybowl",
+      "text": "¥280",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": false
+     },
+     {
+      "act": "buybowl",
+      "text": "¥180",
+      "w": 41.54,
+      "h": 43.99,
+      "fs": "20.6766px",
+      "minWidth": "auto",
+      "disabled": false
+     }
+    ],
+    "hire": null,
+    "tourney": null,
+    "minWidthCss": "auto"
+   }
+  },
+  "errors": []
+ }
+}

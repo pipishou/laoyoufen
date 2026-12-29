@@ -1,0 +1,44 @@
+{
+ "at": "2026-12-29 17:27:09",
+ "viewport": "390x844 daily mobile",
+ "url": "http://localhost:4266/?mode=daily&seed=11",
+ "rules": {
+  "skinAttr": null,
+  "skinDataset": null,
+  "rules": 159,
+  "rulesInMatchingMedia": 123,
+  "matchedElements": 0,
+  "mediaPortrait": true,
+  "samples": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "matchedRuleSamples": [],
+  "counts": {
+   ".lrow": 0,
+   ".empty2": 0,
+   ".report": 0,
+   ".cchip": 0,
+   ".beatbtn.off": 0,
+   ".lmeta[style*=\"color\"]": 0,
+   ".cstep": 0,
+   ".mtabs": 0,
+   "#hud": 1
+  },
+  "bodyClass": "",
+  "doc": {
+   "w": 390,
+   "h": 844,
+   "docW": 390,
+   "docH": 844
+  }
+ },
+ "pageerrors": []
+}

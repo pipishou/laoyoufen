@@ -1,0 +1,174 @@
+/*
+ * 批 MB102′ · classic V5 手机竖屏补皮（P1433 竖屏档）
+ *
+ * 为什么单独一份：MB99′ 的三栏账页只盖手机横屏（844×390），MB100′ 把 V5 色板根因修到
+ * :root 变量、MB101′ 给深层页签补了账册头；390×844 / 360×740 / 412×915 竖屏仍整套沿用
+ * mobile.css 的旧棕米皮肤，屏幕上一半控件是「沙色字写米黄底」。本文件只在 classic V5 且
+ * 竖屏 ≤640px 时生效，横屏三栏、平板/桌面、daily（无 data-classic-skin）一律不命中。
+ *
+ * 只改颜色 / 边框 / 阴影 / 字号 / 内边距：不动舞台尺寸与缩放、不动层级、不隐藏任何控件、
+ * 不改文案与事件。所有色值取自 classic-v5.css 的 V5 色板（靛墨 #171820 / 米纸 #fbf0cd /
+ * 亮纸 #fff3d2 / 硬影 #352224·#0d1117 / 铜鼓金 #d7a343·#e8b24c / 青瓦绿 #3d7d50 / 壮锦红 #9d2f31）。
+ *
+ * 集成：由 W0 在 game/index.html 的样式表最后一行追加
+ *   <link rel="stylesheet" href="./src/ui/classic-v5-portrait.css">
+ * （紧跟 ./src/ui/classic-v5-deep.css，保证同权重规则按源序压过 classic-v5.css）。
+ */
+
+@media (orientation: portrait) and (max-width: 640px) {
+  /* ── 1. 现炒四拍（#cook .cookstage .cstep，mobile.css ≤520 才现身的竖屏主操作）────
+   * 改前：待做的一步是 --sand #c9a26b 字写在 --cream #f4e4bc 底上，对比 ≈1.7:1，
+   *        和「不可点」的灰态没有区别（实测 390×844：字 rgb(201,162,107)、底 rgb(244,228,188)）。
+   * 改后：待做 = V5 米白按钮（#fff3d2 底 + 墨字 + 2px 墨框 + 2px 硬影，对比 ≈15:1）；
+   *        当前 = 铜鼓金 #e8b24c + 壮锦红硬影；已做 = 青瓦绿 #3d7d50 + 亮纸字。
+   * 既有 cookpulse 呼吸动画、尺寸、热区都原样不动。 */
+  html[data-classic-skin="v5"] #hud > #cook .cookstage .cstep {
+    background: #fff3d2;
+    color: #171820;
+    border: 2px solid #171820;
+    box-shadow: 2px 2px 0 #352224;
+  }
+
+  html[data-classic-skin="v5"] #hud > #cook .cookstage .cstep.on {
+    background: #e8b24c;
+    color: #171820;
+    border-color: #171820;
+    box-shadow: 2px 2px 0 #9d2f31;
+  }
+
+  html[data-classic-skin="v5"] #hud > #cook .cookstage .cstep.done {
+    background: #3d7d50;
+    color: #fff8e6;
+    border-color: #171820;
+    box-shadow: 2px 2px 0 #352224;
+  }
+
+  /* ── 2. 单操作卡上的「详情」键与浇头条 chips：换成底栏/弹窗同一套 V5 按钮语言 ── */
+  html[data-classic-skin="v5"] #hud > #cook .opdish .dishmore {
+    background: #fff3d2;
+    color: #171820;
+    border-color: #171820;
+    box-shadow: 2px 2px 0 #352224;
+  }
+
+  html[data-classic-skin="v5"] #hud > #tray .chips .chip {
+    background: #fff3d2;
+    color: #171820;
+    border-color: #171820;
+    box-shadow: 2px 2px 0 #352224;
+  }
+
+  html[data-classic-skin="v5"] #hud > #tray .chips .chip.on {
+    background: #3d7d50;
+    color: #fff8e6;
+    border-color: #171820;
+    box-shadow: 2px 2px 0 #0d1117;
+  }
+
+  /* ── 3. 顶栏营业态指示牌：纸色字压在青瓦绿上 ≈4.4:1，贴近 AA 下限；
+   *        字色提到 #fffdf2（≈4.9:1），底/框/图形不变。 */
+  html[data-classic-skin="v5"] #topbar button.pill.live {
+    color: #fffdf2;
+  }
+
+  /* ── 4. 引导目标条：V5 的硬影、壮锦红主键、米白次键（「先关掉」「不用教了」）── */
+  html[data-classic-skin="v5"] #hud .guide-goal {
+    box-shadow: 4px 4px 0 #352224;
+  }
+
+  html[data-classic-skin="v5"] #hud .guide-goal .gg-cta {
+    background: #9d2f31;
+    color: #ffe6a9;
+    border-color: #171820;
+    box-shadow: 2px 2px 0 #0d1117;
+  }
+
+  html[data-classic-skin="v5"] #hud .guide-goal .gg-x,
+  html[data-classic-skin="v5"] #hud .guide-goal .gg-skip {
+    background: #fff3d2;
+    color: #171820;
+    border-color: #171820;
+    box-shadow: 2px 2px 0 #352224;
+  }
+
+  /* ── 5. 次级页七枚页签（配方/员工/店铺/手艺/比赛/图鉴/账本）────
+   * 实测 390×844：页签条可视宽 364px，七枚各 61.6px + gap 4 = 450px —— 「图鉴」被切半、
+   * 「账本」整枚在屏外，只能横滑找（360×740 更挤）。
+   * 把每枚的「宽底」从 1.4×44=61.6px 收回触控地板 44px 本身（高仍 44px），左右内边距 10→5px，
+   * 字号从 13px 屏幕抬到 14px 屏幕地板（--t-tab 与本档取大）：七枚 44px + gap 2 = 320px，
+   * 390 与 360 都能一行看全、直接点；仍保留原横滑，320 以下极端窄屏不会坏。 */
+  html[data-classic-skin="v5"] #hud .modal .mtabs {
+    gap: 2px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  html[data-classic-skin="v5"] #hud .modal .mtabs button {
+    min-width: var(--tap-floor);
+    padding: 6px 5px 5px;
+    letter-spacing: 0;
+    font-size: max(var(--t-tab), calc(14px * var(--stage-inv, 1)));
+  }
+
+  /* ── 6. MB102′ 竖屏四维图例 / 手册折叠 / 换一局 / 行内按钮 触控收口 ──
+   * P1 图鉴「四维」：.trow2 是 flex，.twhat 强制 nowrap 把整行撑到 418px（modalbody 右界 382.6，
+   *    右侧裁掉约 49px）。竖屏下允许图例换行：维度名 + 九档格子一行，说明文字独占下一行并正常折行。
+   * P2 图鉴「店里的手册」：17 个 details.mpage > summary 只有 21px 高；竖屏抬到 44px 触控地板，
+   *    display:flex + align-items:center 让文字垂直居中（不用隐藏原生 details 标记）。
+   * P3 店铺「换一局」：[data-act="restart"] 没吃到 .lbtns button 的皮肤，是 39×44 / 13.33px 的
+   *    浏览器默认灰按钮，还因 .lmeta 的 flex-basis:100% 被挤到说明下方。竖屏给它同一套 V5 按钮语言、
+   *    与旁边操作同一个 --t-0 字号、44px 触控地板，并让说明与按钮同一行（说明占剩余宽度、按钮靠右）。
+   * P4 员工 / 比赛 / 店铺里的 .lbtns button：最小宽度 42px 的小按钮（雇佣 ×3、比赛 ×24 等）抬到
+   *    44px 触控地板（min-width: var(--tap-floor)）。
+   */
+  html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .trow2 {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 2px;
+  }
+
+  html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .trow2 .twhat {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.35;
+  }
+
+  html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mpage > summary {
+    display: flex;
+    align-items: center;
+    min-height: calc(var(--tap-floor) + 1px);
+    padding: 4px 2px;
+  }
+
+  html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .lrow > button[data-act="restart"] {
+    flex: 0 0 auto;
+    min-width: calc(var(--tap-floor) + 1px);
+    min-height: calc(var(--tap-floor) + 1px);
+    font-family: inherit;
+    font-size: var(--t-0);
+    line-height: 1.2;
+    padding: 4px 10px;
+    background: #fff8e6;
+    color: #171820;
+    border: 2px solid #171820;
+    box-shadow: 2px 2px 0 #352224;
+    cursor: pointer;
+  }
+
+  html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .lrow:has(> button[data-act="restart"]) {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .lrow:has(> button[data-act="restart"]) > .lmeta {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  html[data-classic-skin="v5"] #hud .modal .pane .lbtns button {
+    min-width: calc(var(--tap-floor) + 1px);
+  }
+}
