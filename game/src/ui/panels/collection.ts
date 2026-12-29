@@ -24,7 +24,7 @@ import { icon } from "../icons";
 // 图鉴页（含店里那张地图与手册 / 新闻两段）。
 
 
-export function collectionHtml(s: GameState): string {
+export function collectionHtml(s: GameState, openManuals?: ReadonlySet<string>): string {
     const p = collectionProgress(s);
     // 批 MB55′（解 P1202）：极端数值时顶栏的「常客/喜好」格会被 data-tight 收起，
     // 图鉴是那两项的「别处入口」—— 这里补一行常客数（取值同 hud.ts:1619 的 favoriteArchetypes）。
@@ -171,6 +171,8 @@ export function collectionHtml(s: GameState): string {
    *
    * 用 `<details>` 而不是弹窗：手册是拿来翻的，玩家常常只想扫标题。
    * 默认全收起 —— 打开图鉴就看到一大段说明书，反而不想读。
+   * 批 MB103′（解 P1446）：`openManuals` 只带「此刻展开着」的页 id，
+   * 让面板重画后仍保持展开；「读过」不自动等于展开。
    */
   const manualSec = `<div class="sec">
       <div class="sechd">${icon("book")}店里的手册 · ${MANUAL_TOTAL} 页<span class="sechint" data-manualread>${manualReadWords(s)}</span></div>
@@ -180,7 +182,7 @@ export function collectionHtml(s: GameState): string {
           (grp) => `<div class="mgroup"><div class="mghd">${grp.section}</div>
           ${grp.pages
             .map(
-              (pg) => `<details class="mpage" data-manual="${pg.id}"${manualRead(s).includes(pg.id) ? ' data-read="1"' : ""}><summary>${pg.title}${manualRead(s).includes(pg.id) ? '<span class="mread">读过</span>' : ""}</summary>
+              (pg) => `<details class="mpage" data-manual="${pg.id}"${openManuals?.has(pg.id) ? " open" : ""}${manualRead(s).includes(pg.id) ? ' data-read="1"' : ""}><summary>${pg.title}${manualRead(s).includes(pg.id) ? '<span class="mread">读过</span>' : ""}</summary>
             <div class="mgist">${pg.gist}</div><div class="mbody">${pg.body}</div></details>`,
             )
             .join("")}

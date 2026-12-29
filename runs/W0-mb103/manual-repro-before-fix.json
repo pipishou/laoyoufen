@@ -1,0 +1,20 @@
+{
+  "before": {
+    "id": "m.traffic",
+    "open": false,
+    "read": "",
+    "txt": "客人是从哪儿来的"
+  },
+  "after": {
+    "id": "m.traffic",
+    "open": false,
+    "read": "1",
+    "txt": "客人是从哪儿来的读过"
+  },
+  "closed": {
+    "id": "m.traffic",
+    "open": true,
+    "read": "1",
+    "txt": "客人是从哪儿来的读过"
+  }
+}

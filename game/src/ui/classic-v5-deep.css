@@ -349,3 +349,28 @@ html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .beatbtn.off 
   background: #f4e4bc;
   color: #7a4a36;
 }
+
+/* ---------- 批 MB103′：深层页签残留硬边与未达成/锁定态对比收口 ----------
+ * D5 .shopmap：保留 2px 木褐内描边语义，把旧半透明软影换成 4px 墨硬影。
+ * D8 .ptree .pc：用更高特异性的完整选择器覆盖旧沙影，换成 V5 硬影 #352224；
+ *   .pc:not(.on) 不覆盖已点亮态的壮锦红内压线，.pc.blk 的虚线与 opacity .62 保留。
+ * D4 未达成 .tcard / 锁定 .mcell.lock：只把父级 opacity 提到 1，
+ *   保留虚线边框与锁定/未获得标记。
+ * 仅作用 classic V5；无布局、显示、事件声明。
+ */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .shopmap {
+  border-color: #171820;
+  box-shadow: inset 0 0 0 2px #7a4a36, 4px 4px 0 #352224;
+}
+
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="perk"] .ptree .pc:not(.on) {
+  box-shadow: 3px 3px 0 #352224;
+}
+
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .tcard:not(.on) {
+  opacity: 1;
+}
+
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mmap .mcell.lock {
+  opacity: 1;
+}

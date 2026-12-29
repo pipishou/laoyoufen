@@ -276,6 +276,13 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
 
   /** 分店面板里选中的区县（不存档：纯粹是「我正要在这儿开」的界面状态） */
   let branchPick = "";
+  /**
+   * 批 MB103′（解 P1446）：当前展开着的手册页 id。
+   * `<details>` 的 open 是 DOM 自己的状态；readManual() 改状态会让图鉴页重画
+   * innerHTML，新节点若不带 open，刚点开的手册就被收回去。
+   * 只记「现在展开的」，不是「读过的」—— 读过的页仍默认收起。
+   */
+  const openManuals = new Set<string>();
 
   const recipeCtx: RecipeCtx = {
     wrap,
@@ -449,6 +456,13 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       }
       const id = det.getAttribute("data-manual") ?? "";
       if (id === "") return;
+      // 批 MB103′（解 P1446）：先记展开/收起，再决定要不要记「读过」。
+      // 重画 innerHTML 后 collectionHtml 按这个集合给 <details> 补 open。
+      if (det.open) openManuals.add(id);
+      else {
+        openManuals.delete(id);
+        return;
+      }
       if (!lastState || manualRead(lastState).includes(id)) return;
       actions.readManual(id);
     },
@@ -587,10 +601,10 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       key = `${s.month}|${s.contest.lastMonth}|${s.contest.results.length}|${score.total}|${Math.floor(s.cash / 100)}`;
       html = contestHtml(s, score);
     } else if (current === "collection") {
-      key = `${s.collection.toppings.length}|${s.collection.customers.length}|${s.collection.grades.length}|${s.collection.provinces.length}|${s.collection.likes.length}|${(s.collection.flavors ?? []).length}|${(s.bowls ?? []).length}|${(s.flow.notes ?? []).length}|${s.news.length}|${(s.rivals ?? []).filter((r) => !r.closed).length}|${s.bowl ?? ""}|${s.gradeLevel}|${s.district}|${(s.branches ?? []).length}|${manualRead(s).length}|${s.newsEffect ? `${s.newsEffect.day}:${s.newsEffect.topic}:${s.newsEffect.pct}` : ""}`;
+      key = `${s.collection.toppings.length}|${s.collection.customers.length}|${s.collection.grades.length}|${s.collection.provinces.length}|${s.collection.likes.length}|${(s.collection.flavors ?? []).length}|${(s.bowls ?? []).length}|${(s.flow.notes ?? []).length}|${s.news.length}|${(s.rivals ?? []).filter((r) => !r.closed).length}|${s.bowl ?? ""}|${s.gradeLevel}|${s.district}|${(s.branches ?? []).length}|${manualRead(s).length}|${[...openManuals].sort().join(",")}|${s.newsEffect ? `${s.newsEffect.day}:${s.newsEffect.topic}:${s.newsEffect.pct}` : ""}`;
       // 批 MB20′（解 P892）：报上那句乘数每天换一条，`news.length` 一天只长一条 ——
       // 不把 `newsEffect` 放进键，第二天翻收藏页还是昨天那句（第二十一次键漏字段）。
-      html = collectionHtml(s);
+      html = collectionHtml(s, openManuals);
     } else {
       // **第二十次「键漏字段」（批 BE′）**：账本页末尾多了门路那一格（挂着哪几条、
       // 还剩几天、几位空着）。`investments` 与 `gradeLevel` 都不在原键里 ——
