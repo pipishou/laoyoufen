@@ -1,0 +1,44 @@
+{
+ "recipe": {
+  "pane": "recipe",
+  "n": 262,
+  "min": 4.58,
+  "low": []
+ },
+ "staff": {
+  "pane": "staff",
+  "n": 20,
+  "min": 5.83,
+  "low": []
+ },
+ "shop": {
+  "pane": "shop",
+  "n": 848,
+  "min": 4.76,
+  "low": []
+ },
+ "perk": {
+  "pane": "perk",
+  "n": 52,
+  "min": 4.76,
+  "low": []
+ },
+ "contest": {
+  "pane": "contest",
+  "n": 146,
+  "min": 5.83,
+  "low": []
+ },
+ "collection": {
+  "pane": "collection",
+  "n": 348,
+  "min": 4.67,
+  "low": []
+ },
+ "ledger": {
+  "pane": "ledger",
+  "n": 16,
+  "min": 6.45,
+  "low": []
+ }
+}

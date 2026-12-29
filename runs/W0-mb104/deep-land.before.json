@@ -1,0 +1,325 @@
+{
+ "pane": {
+  "sw": 1488,
+  "cw": 1474,
+  "pad": "0px",
+  "mar": "0px",
+  "ox": "visible",
+  "oy": "visible",
+  "l": 100.5,
+  "r": 743.5,
+  "display": "block",
+  "cols": "none"
+ },
+ "mb": {
+  "sw": 1498,
+  "cw": 1494,
+  "pad": "8px 10px 12px",
+  "mar": "0px",
+  "border": "0px",
+  "ox": "auto",
+  "oy": "auto",
+  "l": 96.2,
+  "r": 747.8
+ },
+ "mbKids": [
+  {
+   "t": "SECTION",
+   "cls": "pane",
+   "sw": 1488,
+   "cw": 1474,
+   "l": 100.5,
+   "r": 743.5,
+   "w": 643,
+   "mar": "0px",
+   "pad": "0px",
+   "ox": "visible"
+  }
+ ],
+ "paneKids": [
+  {
+   "t": "DIV",
+   "c": "rgrid",
+   "sw": 1488,
+   "cw": 1474,
+   "w": 643,
+   "ox": "visible",
+   "text": "菜单 · 今天卖几款 1/1 款在架 · 累"
+  },
+  {
+   "t": "INPUT",
+   "c": "",
+   "sw": 112,
+   "cw": 101,
+   "w": 45.9,
+   "ox": "clip",
+   "text": ""
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 255,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "酸香 70"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 33,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "70"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 255,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "豆豉咸鲜 90"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 33,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "90"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 255,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "汤厚 30"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 33,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "30"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 255,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "咸度 90"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 33,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "90"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 255,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "鲜度 50"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 33,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "50"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 255,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "辣度 18"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 33,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "18"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 255,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "蒜香 40"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 33,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "40"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 272,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "发酵酸 100"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 50,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "100"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 255,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "米香 55"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 33,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "55"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 255,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "韧性 50"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 33,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "50"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 272,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "汤水比 100"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 50,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "100"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 272,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "粉宽 100"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 50,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "100"
+  },
+  {
+   "t": "DIV",
+   "c": "subrow",
+   "sw": 272,
+   "cw": 248,
+   "w": 108.2,
+   "ox": "visible",
+   "text": "粉型 100"
+  },
+  {
+   "t": "B",
+   "c": "",
+   "sw": 50,
+   "cw": 26,
+   "w": 11.3,
+   "ox": "visible",
+   "text": "100"
+  }
+ ],
+ "over": [],
+ "docs": "844/844",
+ "contentRight": 743.5,
+ "rg": {
+  "cols": "none",
+  "gap": "12px 12px",
+  "w": 642.9588012695312,
+  "display": "flex",
+  "ox": "visible",
+  "kids": [
+   {
+    "c": "rcol",
+    "l": 100.5,
+    "r": 621.3,
+    "w": 520.8,
+    "sw": 1194,
+    "cw": 1194,
+    "minW": "0px",
+    "maxW": "none"
+   },
+   {
+    "c": "rcol narrow",
+    "l": 626.6,
+    "r": 743.5,
+    "w": 116.9,
+    "sw": 280,
+    "cw": 264,
+    "minW": "0px",
+    "maxW": "none"
+   }
+  ]
+ }
+}

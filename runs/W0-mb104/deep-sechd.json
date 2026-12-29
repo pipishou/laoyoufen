@@ -1,0 +1,30 @@
+{
+  "recipe": {
+    "pane": "recipe",
+    "light": []
+  },
+  "staff": {
+    "pane": "staff",
+    "light": []
+  },
+  "shop": {
+    "pane": "shop",
+    "light": []
+  },
+  "perk": {
+    "pane": "perk",
+    "light": []
+  },
+  "contest": {
+    "pane": "contest",
+    "light": []
+  },
+  "collection": {
+    "pane": "collection",
+    "light": []
+  },
+  "ledger": {
+    "pane": "ledger",
+    "light": []
+  }
+}

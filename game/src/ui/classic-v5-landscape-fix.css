@@ -1,0 +1,22 @@
+/* ---------- 批 MB104′ 横屏：配方首开 +4px 溢出 & 手册摘要屏幕地板 ----------
+ * 1) 配方首开 modalbody 多出 +4/+6/+8px：右列 .subrow 第三列 26px 放不下三位数值，
+ *    .subrow 的 min-content 把列撑宽。只给横屏配方的右列放宽数值列并收窄标签列，
+ *    不动 .rcol.narrow 宽度、不改 DOM/点击。
+ * 2) 图鉴手册 summary 在横屏被 --stage-scale 压到 21px 屏幕高；按屏幕 44px 反算。 */
+@media (orientation: landscape) and (max-width: 1023px) and (max-height: 500px) and (pointer: coarse) {
+  html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .rcol.narrow .subrow {
+    grid-template-columns: 84px minmax(0, 1fr) 50px;
+  }
+
+  html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .rcol.narrow .subrow > b {
+    min-width: 0;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mpage > summary {
+    display: flex;
+    align-items: center;
+    min-height: calc(44px * var(--stage-inv, 1));
+  }
+}

@@ -1,0 +1,3343 @@
+{
+  "url": "http://localhost:4268/",
+  "desktop": {
+    "recipe": {
+      "pane": "recipe",
+      "items": {
+        ".sechint": {
+          "n": 10,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "sechint",
+              "color": "rgb(91, 74, 49)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(91, 74, 49)",
+              "borderBottom": "0px none rgb(91, 74, 49)",
+              "borderLeft": "0px none rgb(91, 74, 49)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 8.03,
+              "text": ""
+            },
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "1/1 款在架 · 累计卖出 0 碗"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "骨头汤 + 酸笋"
+            }
+          ]
+        },
+        ".sechd .sechint": {
+          "n": 7,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "1/1 款在架 · 累计卖出 0 碗"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "骨头汤 + 酸笋"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "碎肉 · 料钱 ¥4.8/碗 · 建议卖 ¥10"
+            }
+          ]
+        },
+        ".lrow": {
+          "n": 3,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgba(195, 173, 132, 0.75)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "老友炒粉第 8 段才做 镬气足、出锅快，专治「今天不想等」的人｜摊分约 "
+            },
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgba(195, 173, 132, 0.75)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "酸笋鸭脚粉第 9 段才做 酸得人记路，一条街只有你家做得出这个味｜摊分约"
+            },
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgba(195, 173, 132, 0.75)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "牛腩粉第 10 段才做 料重价实，中午肯专门绕路来的那批人认这个｜摊分约"
+            }
+          ]
+        },
+        ".beatbtn.off": {
+          "n": 2,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "beatbtn off",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "3px solid rgb(23, 24, 32)",
+              "borderBottom": "3px solid rgb(23, 24, 32)",
+              "borderLeft": "3px solid rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 5.83,
+              "text": ""
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "beatbtn off",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "3px solid rgb(23, 24, 32)",
+              "borderBottom": "3px solid rgb(23, 24, 32)",
+              "borderLeft": "3px solid rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 5.83,
+              "text": ""
+            }
+          ]
+        },
+        ".lbtns button": {
+          "n": 3,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgba(16, 16, 16, 0.3)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.33,
+              "text": "段位不够"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgba(16, 16, 16, 0.3)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.33,
+              "text": "段位不够"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgba(16, 16, 16, 0.3)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.33,
+              "text": "段位不够"
+            }
+          ]
+        },
+        ".lbtns button:disabled": {
+          "n": 3,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgba(16, 16, 16, 0.3)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.33,
+              "text": "段位不够"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgba(16, 16, 16, 0.3)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.33,
+              "text": "段位不够"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgba(16, 16, 16, 0.3)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.33,
+              "text": "段位不够"
+            }
+          ]
+        }
+      },
+      "mb": {
+        "sw": 914,
+        "cw": 914,
+        "ox": false
+      },
+      "paneBox": {
+        "sw": 894,
+        "cw": 894,
+        "ox": false
+      },
+      "doc": {
+        "sw": 1440,
+        "vw": 1440
+      },
+      "lowText": [
+        {
+          "tag": "SPAN",
+          "cls": "beatopenhint",
+          "text": "煸干水分 · 爆炒 5–6 秒 · 汤 80–100℃",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(215,163,67)",
+          "opacity": 1,
+          "contrast": 3.22
+        },
+        {
+          "tag": "B",
+          "cls": "dprice",
+          "text": "¥9",
+          "color": "rgb(215, 163, 67)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 1,
+          "contrast": 2
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "dbtn on",
+          "text": "在架",
+          "color": "rgb(61, 125, 80)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "SPAN",
+          "cls": "nline",
+          "text": "吊好的骨汤，爆香时下酸笋、豆豉、蒜末与辣椒，冲汤就是这一锅",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 0.62,
+          "contrast": 2.82
+        },
+        {
+          "tag": "SPAN",
+          "cls": "nline",
+          "text": "骨汤照吊，番茄先炒到出沙再并进汤里，酸笋最后压一勺",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 0.62,
+          "contrast": 2.82
+        },
+        {
+          "tag": "SPAN",
+          "cls": "nline",
+          "text": "骨汤里再吊一锅猪脚卤水，汤面挂一层胶质，爆香照旧",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 0.62,
+          "contrast": 2.82
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "料钱不动",
+          "color": "rgb(61, 125, 80)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "料钱不动",
+          "color": "rgb(61, 125, 80)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "段位不够",
+          "color": "rgba(16, 16, 16, 0.3)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 0.45,
+          "contrast": 1.33
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "段位不够",
+          "color": "rgba(16, 16, 16, 0.3)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 0.45,
+          "contrast": 1.33
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "段位不够",
+          "color": "rgba(16, 16, 16, 0.3)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 0.45,
+          "contrast": 1.33
+        },
+        {
+          "tag": "SPAN",
+          "cls": "grade gB",
+          "text": "B",
+          "color": "rgb(251, 240, 205)",
+          "bg": "rgb(61,125,80)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "B",
+          "cls": "",
+          "text": "正在用",
+          "color": "rgb(61, 125, 80)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 1,
+          "contrast": 3.92
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "还差酸笋、豆豉、酸辣椒",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(255,248,230)",
+          "opacity": 0.8,
+          "contrast": 4.31
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "还差西红柿、酸笋、豆豉",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(255,248,230)",
+          "opacity": 0.8,
+          "contrast": 4.31
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "还差豆芽、猪杂",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(255,248,230)",
+          "opacity": 0.8,
+          "contrast": 4.31
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "还差猪肝、猪粉肠、猪杂",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(255,248,230)",
+          "opacity": 0.8,
+          "contrast": 4.31
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "还差猪花肠、猪粉肠、猪肚",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(255,248,230)",
+          "opacity": 0.8,
+          "contrast": 4.31
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "还差碎肉",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(255,248,230)",
+          "opacity": 0.8,
+          "contrast": 4.31
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "还差猪杂",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(255,248,230)",
+          "opacity": 0.8,
+          "contrast": 4.31
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "这一碗还没凑成任何一搭",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(255,248,230)",
+          "opacity": 0.8,
+          "contrast": 4.31
+        }
+      ]
+    },
+    "staff": {
+      "pane": "staff",
+      "items": {
+        ".lrow": {
+          "n": 3,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "小陆跑堂技能 2 日薪 ¥130 · 介绍费 ¥260 · 月薪约 ¥2"
+            },
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "阿珍备料技能 2 日薪 ¥130 · 介绍费 ¥260 · 月薪约 ¥2"
+            },
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "老李煮粉技能 4 日薪 ¥180 · 介绍费 ¥360 · 月薪约 ¥3"
+            }
+          ]
+        },
+        ".empty2": {
+          "n": 1,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "empty2",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "还没雇人。你自己一个人炒锅，出碗 6 分钟。"
+            }
+          ]
+        },
+        ".lbtns button": {
+          "n": 3,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "雇佣"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "雇佣"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "雇佣"
+            }
+          ]
+        },
+        ".lbtns button:disabled": {
+          "n": 3,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "雇佣"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "雇佣"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "雇佣"
+            }
+          ]
+        }
+      },
+      "mb": {
+        "sw": 914,
+        "cw": 914,
+        "ox": false
+      },
+      "paneBox": {
+        "sw": 894,
+        "cw": 894,
+        "ox": false
+      },
+      "doc": {
+        "sw": 1440,
+        "vw": 1440
+      },
+      "lowText": [
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "雇佣",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "雇佣",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "雇佣",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        }
+      ]
+    },
+    "shop": {
+      "pane": "shop",
+      "items": {
+        ".sechint": {
+          "n": 10,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "排队 0 人 · 店里 0 人帮忙"
+            },
+            {
+              "tag": "DIV",
+              "cls": "sechint",
+              "color": "rgb(91, 74, 49)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(91, 74, 49)",
+              "borderBottom": "0px none rgb(91, 74, 49)",
+              "borderLeft": "0px none rgb(91, 74, 49)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.47,
+              "text": "铺开了 48 / 48 格（第 0 档 · 街边摊）"
+            },
+            {
+              "tag": "DIV",
+              "cls": "sechint",
+              "color": "rgb(91, 74, 49)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(91, 74, 49)",
+              "borderBottom": "0px none rgb(91, 74, 49)",
+              "borderLeft": "0px none rgb(91, 74, 49)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.47,
+              "text": "5 / 96 格摆了东西；空槽是自己买得还不够，不是坏了。灰着的那几格还"
+            }
+          ]
+        },
+        ".sechd .sechint": {
+          "n": 1,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "排队 0 人 · 店里 0 人帮忙"
+            }
+          ]
+        },
+        ".lrow": {
+          "n": 158,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "打通隔墙，多摆两张桌第 1/4 步随时可动工 把隔壁那间杂物房吃下来，墙"
+            },
+            {
+              "tag": "DIV",
+              "cls": "lrow locked",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.55,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 3.8,
+              "text": "后厨扩容，加一口灶第 2/4 步随时可动工 先买上面那一步 · 座位 +"
+            },
+            {
+              "tag": "DIV",
+              "cls": "lrow locked",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.55,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 3.8,
+              "text": "后巷搭雨棚，多摆三张台第 3/4 步 先买上面那一步 · 座位 +3 ·"
+            }
+          ]
+        },
+        ".empty2": {
+          "n": 1,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "empty2",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "还没开分店。"
+            }
+          ]
+        },
+        ".shopmap": {
+          "n": 1,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "shopmap",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(23,24,32)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "rgb(122, 74, 54) 0px 0px 0px 2px inset, rgb(53, 34, 36) 4px 4px 0px 0px",
+              "fs": "16px",
+              "contrast": 1,
+              "text": ""
+            }
+          ]
+        },
+        ".ptree .pc": {
+          "n": 16,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "pc rec red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "3px dashed rgb(201, 162, 107)",
+              "borderBottom": "3px dashed rgb(201, 162, 107)",
+              "borderLeft": "3px dashed rgb(201, 162, 107)",
+              "shadow": "rgb(217, 199, 160) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "爆得透 味+2"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(217, 199, 160) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "锅气不散 味+2"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(217, 199, 160) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "两锅轮着来 碗−0.1"
+            }
+          ]
+        },
+        ".ptree .pc.blk": {
+          "n": 12,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(217, 199, 160) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "锅气不散 味+2"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(217, 199, 160) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "两锅轮着来 碗−0.1"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(217, 199, 160) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "火不熄 碗−0.2"
+            }
+          ]
+        },
+        ".dpick": {
+          "n": 12,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "dpick",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 16.69,
+              "text": "青秀区 日客流 545"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "dpick",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 16.69,
+              "text": "西乡塘区 日客流 380"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "dpick",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 16.69,
+              "text": "江南区 日客流 250"
+            }
+          ]
+        },
+        ".pickbtn": {
+          "n": 57,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "pickbtn on",
+              "color": "rgb(251, 240, 205)",
+              "bg": "rgb(61,125,80)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(61, 125, 80)",
+              "borderBottom": "2px solid rgb(61, 125, 80)",
+              "borderLeft": "2px solid rgb(61, 125, 80)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 4.34,
+              "text": "正门 · 不加不减"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pickbtn",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 16.69,
+              "text": "巷口 · 进店+4% 耐心-4%"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pickbtn",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 16.69,
+              "text": "街尾 · 进店-4% 耐心+4%"
+            }
+          ]
+        },
+        ".lbtns button": {
+          "n": 132,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(0, 0, 0)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 19.82,
+              "text": "¥12,000"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(0, 0, 0)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 19.82,
+              "text": "¥1,500"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(0, 0, 0)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 19.82,
+              "text": "¥1,500"
+            }
+          ]
+        },
+        ".lbtns button.on": {
+          "n": 6,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "pickbtn on",
+              "color": "rgb(251, 240, 205)",
+              "bg": "rgb(61,125,80)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(61, 125, 80)",
+              "borderBottom": "2px solid rgb(61, 125, 80)",
+              "borderLeft": "2px solid rgb(61, 125, 80)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 4.34,
+              "text": "正门 · 不加不减"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pickbtn on",
+              "color": "rgb(251, 240, 205)",
+              "bg": "rgb(61,125,80)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(61, 125, 80)",
+              "borderBottom": "2px solid rgb(61, 125, 80)",
+              "borderLeft": "2px solid rgb(61, 125, 80)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 4.34,
+              "text": "居中那口 · 不加不减"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pickbtn on",
+              "color": "rgb(251, 240, 205)",
+              "bg": "rgb(61,125,80)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(61, 125, 80)",
+              "borderBottom": "2px solid rgb(61, 125, 80)",
+              "borderLeft": "2px solid rgb(61, 125, 80)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 4.34,
+              "text": "摆在中间 · 不加不减"
+            }
+          ]
+        },
+        ".lbtns button:disabled": {
+          "n": 41,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "还差 8 点人情"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "还差 12 点人情"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "还差 6 点人情"
+            }
+          ]
+        }
+      },
+      "mb": {
+        "sw": 914,
+        "cw": 914,
+        "ox": false
+      },
+      "paneBox": {
+        "sw": 894,
+        "cw": 894,
+        "ox": false
+      },
+      "doc": {
+        "sw": 1440,
+        "vw": 1440
+      },
+      "lowText": [
+        {
+          "tag": "SPAN",
+          "cls": "tag2 soft",
+          "text": "参考：炒锅 2.2 分最慢",
+          "color": "rgb(232, 178, 76)",
+          "bg": "rgb(255,248,230)",
+          "opacity": 0.75,
+          "contrast": 1.56
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还差 8 点人情",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还差 12 点人情",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还差 6 点人情",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "SPAN",
+          "cls": "tag2 on",
+          "text": "正在用",
+          "color": "rgb(251, 240, 205)",
+          "bg": "rgb(61,125,80)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "pickbtn on",
+          "text": "正门 · 不加不减",
+          "color": "rgb(251, 240, 205)",
+          "bg": "rgb(61,125,80)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "pickbtn on",
+          "text": "居中那口 · 不加不减",
+          "color": "rgb(251, 240, 205)",
+          "bg": "rgb(61,125,80)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "pickbtn on",
+          "text": "摆在中间 · 不加不减",
+          "color": "rgb(251, 240, 205)",
+          "bg": "rgb(61,125,80)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "pickbtn on",
+          "text": "搭在中间 · 不加不减",
+          "color": "rgb(251, 240, 205)",
+          "bg": "rgb(61,125,80)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "pickbtn on",
+          "text": "挂在中间 · 不加不减",
+          "color": "rgb(251, 240, 205)",
+          "bg": "rgb(61,125,80)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "SPAN",
+          "cls": "tag2 on",
+          "text": "在走",
+          "color": "rgb(251, 240, 205)",
+          "bg": "rgb(61,125,80)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还没解锁",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还没解锁",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还没解锁",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还没解锁",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还没解锁",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还没解锁",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还没解锁",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还没解锁",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "还没解锁",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "on",
+          "text": "上冰的",
+          "color": "rgb(251, 240, 205)",
+          "bg": "rgb(61,125,80)",
+          "opacity": 1,
+          "contrast": 4.34
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "soft",
+          "text": "还差 110 位",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "pickbtn",
+          "text": "练",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "pickbtn",
+          "text": "练",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "pickbtn",
+          "text": "练",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        }
+      ]
+    },
+    "perk": {
+      "pane": "perk",
+      "items": {
+        ".sechint": {
+          "n": 1,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "sechint",
+              "color": "rgb(91, 74, 49)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(91, 74, 49)",
+              "borderBottom": "0px none rgb(91, 74, 49)",
+              "borderLeft": "0px none rgb(91, 74, 49)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.47,
+              "text": "段位每升一级发手艺点，一共 0 点在手。点了就退不回来，四条线各管一头："
+            }
+          ]
+        },
+        ".ptree .pc": {
+          "n": 16,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "pc rec red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "3px dashed rgb(201, 162, 107)",
+              "borderBottom": "3px dashed rgb(201, 162, 107)",
+              "borderLeft": "3px dashed rgb(201, 162, 107)",
+              "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "爆得透 味+2"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "锅气不散 味+2"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "两锅轮着来 碗−0.1"
+            }
+          ]
+        },
+        ".ptree .pc.blk": {
+          "n": 12,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "锅气不散 味+2"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "两锅轮着来 碗−0.1"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc blk red",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.62,
+              "borderTop": "3px dotted rgb(201, 162, 107)",
+              "borderBottom": "3px dotted rgb(201, 162, 107)",
+              "borderLeft": "3px dotted rgb(201, 162, 107)",
+              "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 2.82,
+              "text": "火不熄 碗−0.2"
+            }
+          ]
+        }
+      },
+      "mb": {
+        "sw": 914,
+        "cw": 914,
+        "ox": false
+      },
+      "paneBox": {
+        "sw": 894,
+        "cw": 894,
+        "ox": false
+      },
+      "doc": {
+        "sw": 1440,
+        "vw": 1440
+      },
+      "lowText": []
+    },
+    "contest": {
+      "pane": "contest",
+      "items": {
+        ".lrow": {
+          "n": 35,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "后厨擂台 · 你的竞技分 0 在职员工的厨艺、速度、服务总和｜备战：雇人"
+            },
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "街坊口碑赛 · 你的竞技分 0 累计接待人次、常客数、出碗总数｜备战：稳"
+            },
+            {
+              "tag": "DIV",
+              "cls": "lrow",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "招牌评比 · 你的竞技分 66 口碑、门店魅力、味道分、现有段位｜备战："
+            }
+          ]
+        },
+        ".empty2": {
+          "n": 1,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "empty2",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "还没参加过。"
+            }
+          ]
+        },
+        ".widebtn": {
+          "n": 3,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "widebtn",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(215,163,67)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 7.75,
+              "text": "上场"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "widebtn",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "上场"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "widebtn",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "上场"
+            }
+          ]
+        },
+        ".tgname": {
+          "n": 5,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "tgname",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "街道办级 · 0/5"
+            },
+            {
+              "tag": "DIV",
+              "cls": "tgname",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "城区级 · 0/5"
+            },
+            {
+              "tag": "DIV",
+              "cls": "tgname",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "南宁市级 · 0/5"
+            }
+          ]
+        },
+        ".lbtns button": {
+          "n": 24,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(0, 0, 0)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 19.82,
+              "text": "报名"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(0, 0, 0)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(23, 24, 32)",
+              "borderBottom": "2px solid rgb(23, 24, 32)",
+              "borderLeft": "2px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+              "fs": "13.5px",
+              "contrast": 19.82,
+              "text": "报名"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "报名"
+            }
+          ]
+        },
+        ".lbtns button:disabled": {
+          "n": 21,
+          "sample": [
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "报名"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "报名"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 0.45,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 1.98,
+              "text": "报名"
+            }
+          ]
+        }
+      },
+      "mb": {
+        "sw": 914,
+        "cw": 914,
+        "ox": false
+      },
+      "paneBox": {
+        "sw": 894,
+        "cw": 894,
+        "ox": false
+      },
+      "doc": {
+        "sw": 1440,
+        "vw": 1440
+      },
+      "lowText": [
+        {
+          "tag": "DIV",
+          "cls": "lmeta",
+          "text": "这个月没有赛事 · 5 个月后开报",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 0.75,
+          "contrast": 3.68
+        },
+        {
+          "tag": "DIV",
+          "cls": "lmeta",
+          "text": "这个月没有赛事 · 5 个月后开报",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 0.75,
+          "contrast": 3.68
+        },
+        {
+          "tag": "DIV",
+          "cls": "lmeta",
+          "text": "这个月没有赛事 · 5 个月后开报",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(251,240,205)",
+          "opacity": 0.75,
+          "contrast": 3.68
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "报名",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "widebtn",
+          "text": "上场",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(244,228,188)",
+          "opacity": 0.45,
+          "contrast": 1.98
+        }
+      ]
+    },
+    "collection": {
+      "pane": "collection",
+      "items": {
+        ".sechint": {
+          "n": 7,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "客人评价一碗粉，只说这四句：够不够味、镬气有没有、够不够饱、好不好看"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "下一条最近：「口碑 4.0」 3 / 4"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "每条都是南宁真有人这么吃的，凑成一次就记下"
+            }
+          ]
+        },
+        ".sechd .sechint": {
+          "n": 5,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "客人评价一碗粉，只说这四句：够不够味、镬气有没有、够不够饱、好不好看"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "下一条最近：「口碑 4.0」 3 / 4"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "sechint",
+              "color": "rgb(215, 197, 159)",
+              "bg": "rgb(38,48,60)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(215, 197, 159)",
+              "borderBottom": "0px none rgb(215, 197, 159)",
+              "borderLeft": "0px none rgb(215, 197, 159)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.88,
+              "text": "每条都是南宁真有人这么吃的，凑成一次就记下"
+            }
+          ]
+        },
+        ".tcard": {
+          "n": 42,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "tcard",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "2px dashed rgb(201, 162, 107)",
+              "borderBottom": "2px dashed rgb(201, 162, 107)",
+              "borderLeft": "2px dashed rgb(201, 162, 107)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "第一碗 0 / 1"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "tcard",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "2px dashed rgb(201, 162, 107)",
+              "borderBottom": "2px dashed rgb(201, 162, 107)",
+              "borderLeft": "2px dashed rgb(201, 162, 107)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "一百位街坊 0 / 100"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "tcard",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "2px dashed rgb(201, 162, 107)",
+              "borderBottom": "2px dashed rgb(201, 162, 107)",
+              "borderLeft": "2px dashed rgb(201, 162, 107)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "第二块牌子 0 / 1"
+            }
+          ]
+        },
+        ".tcard:not(.on)": {
+          "n": 41,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "tcard",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "2px dashed rgb(201, 162, 107)",
+              "borderBottom": "2px dashed rgb(201, 162, 107)",
+              "borderLeft": "2px dashed rgb(201, 162, 107)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "第一碗 0 / 1"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "tcard",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "2px dashed rgb(201, 162, 107)",
+              "borderBottom": "2px dashed rgb(201, 162, 107)",
+              "borderLeft": "2px dashed rgb(201, 162, 107)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "一百位街坊 0 / 100"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "tcard",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "2px dashed rgb(201, 162, 107)",
+              "borderBottom": "2px dashed rgb(201, 162, 107)",
+              "borderLeft": "2px dashed rgb(201, 162, 107)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "第二块牌子 0 / 1"
+            }
+          ]
+        },
+        ".mpage": {
+          "n": 17,
+          "sample": [
+            {
+              "tag": "DETAILS",
+              "cls": "mpage",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "1px dashed rgb(201, 162, 107)",
+              "borderBottom": "0px none rgb(23, 24, 32)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "客人是从哪儿来的"
+            },
+            {
+              "tag": "DETAILS",
+              "cls": "mpage",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "1px dashed rgb(201, 162, 107)",
+              "borderBottom": "0px none rgb(23, 24, 32)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "他兜里有多少钱"
+            },
+            {
+              "tag": "DETAILS",
+              "cls": "mpage",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "1px dashed rgb(201, 162, 107)",
+              "borderBottom": "0px none rgb(23, 24, 32)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "座位才是真的瓶颈"
+            }
+          ]
+        },
+        ".mpage summary": {
+          "n": 17,
+          "sample": [
+            {
+              "tag": "SUMMARY",
+              "cls": "",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "0px none rgb(23, 24, 32)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 15.53,
+              "text": "客人是从哪儿来的"
+            },
+            {
+              "tag": "SUMMARY",
+              "cls": "",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "0px none rgb(23, 24, 32)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 15.53,
+              "text": "他兜里有多少钱"
+            },
+            {
+              "tag": "SUMMARY",
+              "cls": "",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "0px none rgb(23, 24, 32)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 15.53,
+              "text": "座位才是真的瓶颈"
+            }
+          ]
+        },
+        ".nrow2": {
+          "n": 12,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "nrow2 locked",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dashed rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "粉的厚薄 等你换过一回粉"
+            },
+            {
+              "tag": "DIV",
+              "cls": "nrow2 locked",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dashed rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "宽粉与细粉 等三种粉你都上过手"
+            },
+            {
+              "tag": "DIV",
+              "cls": "nrow2 locked",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dashed rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "干捞为什么爽滑 等你做过一碗干捞"
+            }
+          ]
+        },
+        ".nrow2.locked": {
+          "n": 12,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "nrow2 locked",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dashed rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "粉的厚薄 等你换过一回粉"
+            },
+            {
+              "tag": "DIV",
+              "cls": "nrow2 locked",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dashed rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "宽粉与细粉 等三种粉你都上过手"
+            },
+            {
+              "tag": "DIV",
+              "cls": "nrow2 locked",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dashed rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "干捞为什么爽滑 等你做过一碗干捞"
+            }
+          ]
+        },
+        ".mcell.lock": {
+          "n": 8,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "mcell lock",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "1px dashed rgb(122, 74, 54)",
+              "borderBottom": "1px dashed rgb(122, 74, 54)",
+              "borderLeft": "1px dashed rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 14.03,
+              "text": "? 第 4 段"
+            },
+            {
+              "tag": "DIV",
+              "cls": "mcell lock",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "1px dashed rgb(122, 74, 54)",
+              "borderBottom": "1px dashed rgb(122, 74, 54)",
+              "borderLeft": "1px dashed rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 14.03,
+              "text": "? 第 6 段"
+            },
+            {
+              "tag": "DIV",
+              "cls": "mcell lock",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "1px dashed rgb(122, 74, 54)",
+              "borderBottom": "1px dashed rgb(122, 74, 54)",
+              "borderLeft": "1px dashed rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 14.03,
+              "text": "? 第 2 段"
+            }
+          ]
+        },
+        ".mcell.lock b": {
+          "n": 8,
+          "sample": [
+            {
+              "tag": "B",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 5.83,
+              "text": "?"
+            },
+            {
+              "tag": "B",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 5.83,
+              "text": "?"
+            },
+            {
+              "tag": "B",
+              "cls": "",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 5.83,
+              "text": "?"
+            }
+          ]
+        },
+        ".cchip": {
+          "n": 111,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "cchip",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 12.62,
+              "text": "？？"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "cchip",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 12.62,
+              "text": "？？"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "cchip",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "2px solid rgb(122, 74, 54)",
+              "borderBottom": "2px solid rgb(122, 74, 54)",
+              "borderLeft": "2px solid rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 12.62,
+              "text": "？？"
+            }
+          ]
+        },
+        ".tprog": {
+          "n": 42,
+          "sample": [
+            {
+              "tag": "B",
+              "cls": "tprog",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "0 / 1"
+            },
+            {
+              "tag": "B",
+              "cls": "tprog",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "0 / 100"
+            },
+            {
+              "tag": "B",
+              "cls": "tprog",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "0 / 1"
+            }
+          ]
+        },
+        ".trow2 .twhat": {
+          "n": 4,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "twhat",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "够不够味：酸、辣、咸、鲜压不压得住粉味"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "twhat",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "镬气有没有：爆炒出来的锅边香，粉身挂不挂汤"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "twhat",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "够不够饱：份量、主料、配料加起来压不压得住饿"
+            }
+          ]
+        },
+        ".tgname": {
+          "n": 8,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "tgname",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "开张头几天 0/5"
+            },
+            {
+              "tag": "DIV",
+              "cls": "tgname",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "一碗粉的手艺 0/6"
+            },
+            {
+              "tag": "DIV",
+              "cls": "tgname",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "这条街的生意 0/6"
+            }
+          ]
+        },
+        ".mgist": {
+          "n": 17,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "mgist",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": ""
+            },
+            {
+              "tag": "DIV",
+              "cls": "mgist",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": ""
+            },
+            {
+              "tag": "DIV",
+              "cls": "mgist",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": ""
+            }
+          ]
+        },
+        ".mbody": {
+          "n": 17,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "mbody",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": ""
+            },
+            {
+              "tag": "DIV",
+              "cls": "mbody",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": ""
+            },
+            {
+              "tag": "DIV",
+              "cls": "mbody",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": ""
+            }
+          ]
+        },
+        ".ntitle": {
+          "n": 12,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "ntitle",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "0px none rgb(23, 24, 32)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 15.53,
+              "text": "粉的厚薄"
+            },
+            {
+              "tag": "DIV",
+              "cls": "ntitle",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "0px none rgb(23, 24, 32)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 15.53,
+              "text": "宽粉与细粉"
+            },
+            {
+              "tag": "DIV",
+              "cls": "ntitle",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "0px none rgb(23, 24, 32)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 15.53,
+              "text": "干捞为什么爽滑"
+            }
+          ]
+        },
+        ".nbody": {
+          "n": 12,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "nbody",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.85,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.57,
+              "text": "等你换过一回粉"
+            },
+            {
+              "tag": "DIV",
+              "cls": "nbody",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.85,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.57,
+              "text": "等三种粉你都上过手"
+            },
+            {
+              "tag": "DIV",
+              "cls": "nbody",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 0.85,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 7.57,
+              "text": "等你做过一碗干捞"
+            }
+          ]
+        },
+        ".nghd": {
+          "n": 3,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "nghd",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "讲粉 · 0 / 4"
+            },
+            {
+              "tag": "DIV",
+              "cls": "nghd",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "讲汤 · 0 / 4"
+            },
+            {
+              "tag": "DIV",
+              "cls": "nghd",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "讲店 · 0 / 4"
+            }
+          ]
+        },
+        ".mghd": {
+          "n": 5,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "mghd",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "一天的生意"
+            },
+            {
+              "tag": "DIV",
+              "cls": "mghd",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "这一碗"
+            },
+            {
+              "tag": "DIV",
+              "cls": "mghd",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "这条街"
+            }
+          ]
+        },
+        ".mplace": {
+          "n": 4,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "mplace",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.93,
+              "text": "盘山路口"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "mplace",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(255,248,230)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.93,
+              "text": "上林河边"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "mplace",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(215,163,67)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 3.22,
+              "text": "朝阳广场"
+            }
+          ]
+        },
+        ".mlock": {
+          "n": 8,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "mlock",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 5.83,
+              "text": "第 4 段"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "mlock",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 5.83,
+              "text": "第 6 段"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "mlock",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(244,228,188)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "0px none rgb(122, 74, 54)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 5.83,
+              "text": "第 2 段"
+            }
+          ]
+        }
+      },
+      "mb": {
+        "sw": 914,
+        "cw": 914,
+        "ox": false
+      },
+      "paneBox": {
+        "sw": 894,
+        "cw": 894,
+        "ox": false
+      },
+      "doc": {
+        "sw": 1440,
+        "vw": 1440
+      },
+      "lowText": [
+        {
+          "tag": "SPAN",
+          "cls": "mplace",
+          "text": "朝阳广场",
+          "color": "rgb(122, 74, 54)",
+          "bg": "rgb(215,163,67)",
+          "opacity": 1,
+          "contrast": 3.22
+        },
+        {
+          "tag": "I",
+          "cls": "",
+          "text": "2",
+          "color": "rgb(191, 58, 57)",
+          "bg": "rgb(215,163,67)",
+          "opacity": 1,
+          "contrast": 2.37
+        }
+      ]
+    },
+    "ledger": {
+      "pane": "ledger",
+      "items": {
+        ".lrow": {
+          "n": 1,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "lrow compact",
+              "color": "rgb(23, 24, 32)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(23, 24, 32)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(23, 24, 32)",
+              "shadow": "none",
+              "fs": "16px",
+              "contrast": 15.53,
+              "text": "本月至今 · 还没结账 实收 ¥0 · 工资已发 ¥0 · 客 0 · "
+            }
+          ]
+        },
+        ".empty2": {
+          "n": 3,
+          "sample": [
+            {
+              "tag": "DIV",
+              "cls": "empty2",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "这个月还没结账 —— 月底打烊时出第一张月报。"
+            },
+            {
+              "tag": "DIV",
+              "cls": "empty2",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "满 12 个月出一次年度结算。"
+            },
+            {
+              "tag": "DIV",
+              "cls": "empty2",
+              "color": "rgb(122, 74, 54)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(122, 74, 54)",
+              "borderBottom": "1px dotted rgb(201, 162, 107)",
+              "borderLeft": "0px none rgb(122, 74, 54)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 6.45,
+              "text": "今天没挂门路。"
+            }
+          ]
+        },
+        ".lsi": {
+          "n": 6,
+          "sample": [
+            {
+              "tag": "SPAN",
+              "cls": "lsi",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "堂食 + 分店营收 ¥0"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "lsi",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "打包净 ¥0"
+            },
+            {
+              "tag": "SPAN",
+              "cls": "lsi",
+              "color": "rgb(38, 48, 60)",
+              "bg": "rgb(251,240,205)",
+              "opacity": 1,
+              "borderTop": "0px none rgb(38, 48, 60)",
+              "borderBottom": "0px none rgb(38, 48, 60)",
+              "borderLeft": "0px none rgb(38, 48, 60)",
+              "shadow": "none",
+              "fs": "13.5px",
+              "contrast": 11.75,
+              "text": "零售净 ¥0"
+            }
+          ]
+        }
+      },
+      "mb": {
+        "sw": 914,
+        "cw": 914,
+        "ox": false
+      },
+      "paneBox": {
+        "sw": 894,
+        "cw": 894,
+        "ox": false
+      },
+      "doc": {
+        "sw": 1440,
+        "vw": 1440
+      },
+      "lowText": []
+    }
+  },
+  "bars": {
+    "topbar": {
+      "bg": "rgb(27, 42, 48)",
+      "shadow": "rgb(122, 74, 54) 0px 3px 0px 0px",
+      "border": "0px none rgb(244, 228, 188)",
+      "borderBottom": "3px solid rgb(9, 13, 18)"
+    },
+    "bottombar": {
+      "bg": "rgb(251, 240, 205)",
+      "shadow": "rgb(215, 163, 67) 0px -3px 0px 0px",
+      "border": "3px solid rgb(23, 24, 32)",
+      "borderBottom": "0px none rgb(23, 24, 32)"
+    },
+    "topbarCSS": "rgb(122, 74, 54) 0px 3px 0px 0px"
+  },
+  "landscape": {
+    "recipe": {
+      "pane": "recipe",
+      "mbSW": 1498,
+      "mbCW": 1494,
+      "delta": 4,
+      "mbRight": 747.8,
+      "paneSW": 1488,
+      "paneCW": 1474,
+      "offenders": []
+    },
+    "staff": {
+      "pane": "staff",
+      "mbSW": 1494,
+      "mbCW": 1494,
+      "delta": 0,
+      "mbRight": 747.8,
+      "paneSW": 1474,
+      "paneCW": 1474,
+      "offenders": []
+    },
+    "shop": {
+      "pane": "shop",
+      "mbSW": 1494,
+      "mbCW": 1494,
+      "delta": 0,
+      "mbRight": 747.8,
+      "paneSW": 1474,
+      "paneCW": 1474,
+      "offenders": []
+    },
+    "perk": {
+      "pane": "perk",
+      "mbSW": 1494,
+      "mbCW": 1494,
+      "delta": 0,
+      "mbRight": 747.8,
+      "paneSW": 1474,
+      "paneCW": 1474,
+      "offenders": []
+    },
+    "contest": {
+      "pane": "contest",
+      "mbSW": 1494,
+      "mbCW": 1494,
+      "delta": 0,
+      "mbRight": 747.8,
+      "paneSW": 1474,
+      "paneCW": 1474,
+      "offenders": []
+    },
+    "collection": {
+      "pane": "collection",
+      "mbSW": 1494,
+      "mbCW": 1494,
+      "delta": 0,
+      "mbRight": 747.8,
+      "paneSW": 1474,
+      "paneCW": 1474,
+      "offenders": []
+    },
+    "ledger": {
+      "pane": "ledger",
+      "mbSW": 1494,
+      "mbCW": 1494,
+      "delta": 0,
+      "mbRight": 747.8,
+      "paneSW": 1474,
+      "paneCW": 1474,
+      "offenders": []
+    }
+  }
+}

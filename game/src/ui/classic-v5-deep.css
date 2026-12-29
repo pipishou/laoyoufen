@@ -350,6 +350,173 @@ html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .beatbtn.off 
   color: #7a4a36;
 }
 
+/* ---------- 批 MB104′：P1434 深层子页 V5 收口（对比 / 锁态 / 分隔线 / 硬影，纯表现层） ----------
+ * 只动颜色、底色、边框色、硬影与透明度；不改显示、布局、事件与尺寸。
+ * 对比：浅底上的旧绿字 (#3d7d50) 改深一档墨绿 #2a6b40（白字/米字对比 5.63/5.09），
+ *   米底旧木褐字统一 #7a4a36，白底旧绿/旧褐字改 #171820 / #26303c。
+ * 锁态：.lrow.locked / .pc.blk / .ncard.locked / .bcard / .mcard / .nbody / 禁用按钮的
+ *   父级 opacity 提到 1，锁定语义仍由虚线边框与"锁/未"标签承担（.tcard 虚线保留）。
+ * 分隔线：1px dotted/dashed 旧边 → border-color 透明 + inset 1px 硬线（不占布局）。
+ * 硬影：店铺页技能树 .ptree .pc 的旧沙影换 V5 硬影 #352224（与辅助页一致）。
+ */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .dprice {
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .beatopenhint {
+  color: #171820;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .dbtn.on {
+  color: #2a6b40;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .dacts .dbtn:not(.on) {
+  color: #171820;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .dacts .dbtn:disabled {
+  opacity: 1;
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .rcol .qb.on b {
+  color: #2a6b40;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .grades .mbtn.on i {
+  color: #2a6b40;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .scorebig .grade.gB {
+  background: #2a6b40;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .flavlist .flav i {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .lbtns button:disabled {
+  opacity: 1;
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .macts .mact:disabled {
+  opacity: 1;
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .nline {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .ncard.locked {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .ncard.bcard {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .ncard.mcard {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .lrow {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="staff"] .lbtns button:disabled {
+  opacity: 1;
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="staff"] .lrow {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="staff"] .empty2 {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .sechd .tag2.soft {
+  color: #7a4a36;
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .tag2.on {
+  background: #2a6b40;
+  border-color: #2a6b40;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .pickbtn.on {
+  background: #2a6b40;
+  border-color: #2a6b40;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .lbtns button.on {
+  background: #2a6b40;
+  border-color: #2a6b40;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .lbtns button:disabled {
+  opacity: 1;
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .lrow.locked {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .ptree .pc.blk {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .ptree .pc:not(.on) {
+  box-shadow: 3px 3px 0 #352224;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .lrow {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .empty2 {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="perk"] .ptree .pc.blk {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="contest"] .lmeta[data-contest-closed] {
+  color: #171820;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="contest"] .lbtns button:disabled {
+  opacity: 1;
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="contest"] .widebtn:disabled {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="contest"] .lrow {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="contest"] .empty2 {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .nbody {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mpage[data-read="1"] > summary {
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mpage {
+  border-top-color: transparent;
+  box-shadow: inset 0 1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .nrow2 {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .nrow2.locked {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mmap .mcell.here .mplace {
+  color: #171820;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mmap .mcell.here i {
+  color: #171820;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mmap .mcell.here .mprod {
+  color: #171820;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="ledger"] .lrow {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="ledger"] .empty2 {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -1px 0 #c9a26b;
+}
+
 /* ---------- 批 MB103′：深层页签残留硬边与未达成/锁定态对比收口 ----------
  * D5 .shopmap：保留 2px 木褐内描边语义，把旧半透明软影换成 4px 墨硬影。
  * D8 .ptree .pc：用更高特异性的完整选择器覆盖旧沙影，换成 V5 硬影 #352224；

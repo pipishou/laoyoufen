@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "project": "老友粉店",
+  "updatedAt": "2026-12-29",
+  "batch": "MB104 / P1437",
+  "note": "代码绘制资产与公共位图/字体的单一清单。status=draft 表示来源或许可尚未全部核实，不得当作已授权素材对外发布；approved 必须同时满足 source 已知、license.spdx 已知、license.commercial=true、license.file 存在、review 已签。验证工具：tools/gate/asset_manifest.py。",
+  "assets": [
+    {
+      "id": "pwa-icon-favicon-32",
+      "kind": "icon",
+      "path": "game/public/icons/favicon-32.png",
+      "format": "png",
+      "logicalSize": { "w": 32, "h": 32 },
+      "scales": [{ "factor": 1, "w": 32, "h": 32 }],
+      "palette": ["#2f2118", "#fffdf6", "#b5493a", "#c9b28f", "#2f7d4f", "#b8912f"],
+      "alpha": false,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "code",
+        "author": "pipishou（提交者，commit 76fdbd41）；生成脚本 game/.tmp_make_icons.py 已不在仓库",
+        "model": null,
+        "date": "2026-11-28",
+        "tool": "PIL，16 格像素网格（据 docs/手机BJ′-2026-11-28.md §2.1）",
+        "evidence": "docs/手机BJ′-2026-11-28.md §2.1；git show 76fdbd41（4 个 png 随该批首次入库）"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "仓库无 LICENSE/授权文件，批 BJ′ 文档只写生成方式、未写许可条款；不编造许可，保持 draft"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03",
+      "usage": ["pwa.manifest: icons[0] favicon-32 (32x32, purpose=any)"],
+      "status": "draft"
+    },
+    {
+      "id": "pwa-icon-192",
+      "kind": "icon",
+      "path": "game/public/icons/icon-192.png",
+      "format": "png",
+      "logicalSize": { "w": 192, "h": 192 },
+      "scales": [{ "factor": 1, "w": 192, "h": 192 }],
+      "palette": ["#2f2118", "#fffdf6", "#b5493a", "#c9b28f", "#2f7d4f", "#b8912f"],
+      "alpha": false,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "code",
+        "author": "pipishou（提交者，commit 76fdbd41）；生成脚本 game/.tmp_make_icons.py 已不在仓库",
+        "model": null,
+        "date": "2026-11-28",
+        "tool": "PIL，16 格像素网格（据 docs/手机BJ′-2026-11-28.md §2.1）",
+        "evidence": "docs/手机BJ′-2026-11-28.md §2.1；git show 76fdbd41"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "仓库无 LICENSE/授权文件，许可条款未记录；保持 draft"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104",
+      "usage": ["pwa.manifest: icons[1] icon-192 (192x192, purpose=any)", "apple-touch-icon (game/index.html)", "sw.js SHELL precache"],
+      "status": "draft"
+    },
+    {
+      "id": "pwa-icon-512",
+      "kind": "icon",
+      "path": "game/public/icons/icon-512.png",
+      "format": "png",
+      "logicalSize": { "w": 512, "h": 512 },
+      "scales": [{ "factor": 1, "w": 512, "h": 512 }],
+      "palette": ["#2f2118", "#fffdf6", "#b5493a", "#c9b28f", "#2f7d4f", "#b8912f"],
+      "alpha": false,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "code",
+        "author": "pipishou（提交者，commit 76fdbd41）；生成脚本 game/.tmp_make_icons.py 已不在仓库",
+        "model": null,
+        "date": "2026-11-28",
+        "tool": "PIL，16 格像素网格（据 docs/手机BJ′-2026-11-28.md §2.1）",
+        "evidence": "docs/手机BJ′-2026-11-28.md §2.1；git show 76fdbd41"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "仓库无 LICENSE/授权文件，许可条款未记录；保持 draft"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449",
+      "usage": ["pwa.manifest: icons[2] icon-512 (512x512, purpose=any)", "sw.js SHELL precache"],
+      "status": "draft"
+    },
+    {
+      "id": "pwa-icon-512-maskable",
+      "kind": "icon",
+      "path": "game/public/icons/icon-512-maskable.png",
+      "format": "png",
+      "logicalSize": { "w": 512, "h": 512 },
+      "scales": [{ "factor": 1, "w": 512, "h": 512 }],
+      "palette": ["#2f2118", "#fffdf6", "#b5493a", "#c9b28f", "#2f7d4f", "#b8912f"],
+      "alpha": false,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "code",
+        "author": "pipishou（提交者，commit 76fdbd41）；生成脚本 game/.tmp_make_icons.py 已不在仓库",
+        "model": null,
+        "date": "2026-11-28",
+        "tool": "PIL，16 格像素网格；主体占画布 0.66（安全区），据 docs/手机BJ′-2026-11-28.md §2.1",
+        "evidence": "docs/手机BJ′-2026-11-28.md §2.1；git show 76fdbd41"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "仓库无 LICENSE/授权文件，许可条款未记录；保持 draft"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b",
+      "usage": ["pwa.manifest: icons[3] icon-512-maskable (512x512, purpose=maskable)"],
+      "status": "draft"
+    },
+    {
+      "id": "code-pixel-v5-art",
+      "kind": "code",
+      "path": "game/src/ui/pixelV5Art.ts",
+      "format": "ts",
+      "logicalSize": { "w": 720, "h": 450 },
+      "scales": [
+        { "factor": 1, "w": 720, "h": 450 },
+        { "factor": 2, "w": 1440, "h": 900 }
+      ],
+      "palette": [
+        "#171820", "#26303c", "#2a343c", "#4a3731",
+        "#7a4a36", "#b17650", "#dfb078", "#352224",
+        "#bf3a39", "#7e2430", "#e25a49",
+        "#e8903c", "#f5c84d", "#fff0cf", "#f4e4bc", "#d4b47c",
+        "#3f8a68", "#245446", "#76bb96", "#a9d9c7", "#d7ecd8",
+        "#2f7299", "#73aec3", "#a4d6d8",
+        "#aebfbd", "#6f8888", "#dfebe0",
+        "#c1b69d", "#8c8a7c", "#fffaf1", "#f8efd7",
+        "#e8b37e", "#b9784d", "#f1c896", "#d56d5c", "#271c20", "#665c5a",
+        "#12213d", "#ffc867", "#a8d1cb", "#7aada6"
+      ],
+      "alpha": null,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "code",
+        "author": "老友粉店项目（pixelV5Art.ts 头注：批 MB95′ 广西像素风 V5 画艺底座；最近改动 git 8e7eaf93 / MB96′）",
+        "model": null,
+        "date": "2026-12-28",
+        "tool": "Canvas 2D 纯代码绘制：W=720,H=450,U=1.5；绘制坐标网格 480×300（×1.5 得 720×450 画布），舞台再按整数 2× 放大",
+        "evidence": "game/src/ui/pixelV5Art.ts:1-26（头注与色板 P）；docs/设计/统一视觉-2026-12-27/05-广西像素风-V5.html；git log -- game/src/ui/pixelV5Art.ts"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "项目自有源码，但仓库根无 LICENSE 文件；按 unknown 记账，不冒充已授权"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "97357a8ff2426a06afdd2bb5bdc9138e4a6b31a25e797be45190387770dd0f1a",
+      "usage": [
+        "ui.pixelV5.ts: paintPixelV5Live / paintPixelV5Cards / paintPixelV5Deck / paintPixelV5Evening / paintPixelV5ClassicBackdrop",
+        "drawShopBase / drawCardArt / drawSelect / drawEvening / drawTopHud / drawBottomHud"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "code-pixel-v5-binding",
+      "kind": "code",
+      "path": "game/src/ui/pixelV5.ts",
+      "format": "ts",
+      "logicalSize": { "w": 720, "h": 450 },
+      "scales": [
+        { "factor": 1, "w": 720, "h": 450 },
+        { "factor": 2, "w": 1440, "h": 900 }
+      ],
+      "palette": null,
+      "alpha": null,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "code",
+        "author": "老友粉店项目（pixelV5.ts 头注：批 MB95′ 广西像素风 V5 的产品绑定；最近改动 git 88ed2c3b / MB97′）",
+        "model": null,
+        "date": "2026-12-28",
+        "tool": "Canvas 2D 产品绑定层：把真实牌面/账本/时钟翻译成画布结构",
+        "evidence": "game/src/ui/pixelV5.ts:1-28, 80-81（canvas 尺寸取 PIXEL_V5_SIZE 720×450）"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "项目自有源码，仓库无独立 LICENSE 文件；按 unknown 记账"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "612b2db2f6bd9e016b885a0c22defbb48a8a21c9c5a3298c6223407c2b1a3b3b",
+      "usage": ["paintPixelV5Live / paintPixelV5Cards / paintPixelV5Deck / paintPixelV5Evening / paintPixelV5ClassicBackdrop"],
+      "status": "draft"
+    },
+    {
+      "id": "font-fusion-pixel-12px-sc-subset",
+      "kind": "font",
+      "path": "game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2",
+      "format": "woff2",
+      "logicalSize": null,
+      "scales": [],
+      "palette": null,
+      "alpha": null,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "unknown",
+        "author": "TakWolf/fusion-pixel-font（上游 2026.11.10 的 12px-proportional-otf.woff2 包；见 docs/ABC三批-2026-11-18.md §三 B1）",
+        "model": null,
+        "date": "2026-11-18",
+        "tool": "取自上游后做 zh_hans 子集；批 MB48b′ 再子集化为 69,404 B（docs/批MB48b-首屏与回收-2026-12-15.md）",
+        "evidence": "docs/ABC三批-2026-11-18.md §三 B1；docs/批MB48b-首屏与回收-2026-12-15.md；git 5097e539"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "仓库未随附上游许可文本、本批未能在离线环境核实条款；source.type 记 unknown，保持 draft，核实前不得视为已授权"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9",
+      "usage": ["ui/pixel.css @font-face \"Laoyou Pixel\"（运行时图文用子集）", "game/index.html preload"],
+      "status": "draft"
+    },
+    {
+      "id": "font-fusion-pixel-12px-sc-full",
+      "kind": "font",
+      "path": "game/src/ui/fonts/fusion-pixel-12px-proportional-sc.full.woff2",
+      "format": "woff2",
+      "logicalSize": null,
+      "scales": [],
+      "palette": null,
+      "alpha": null,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "unknown",
+        "author": "TakWolf/fusion-pixel-font（上游 2026.11.10 的 12px-proportional-otf.woff2 包；见 docs/ABC三批-2026-11-18.md §三 B1）",
+        "model": null,
+        "date": "2026-11-18",
+        "tool": "上游 zh_hans 子集全量（694,824 B），留作离线备份",
+        "evidence": "docs/ABC三批-2026-11-18.md §三 B1；git 5097e539"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "同子集字体：仓库未随附上游许可文本、条款未核实；记 unknown/draft"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "4f0ccc75b874c97b79d0cbfa5babcd51d1fdc7da5be4ddc7f2895ccae3bc301d",
+      "usage": ["archive: 字体全量备份（当前 @font-face 未引用；运行用子集版）"],
+      "status": "draft"
+    }
+  ]
+}

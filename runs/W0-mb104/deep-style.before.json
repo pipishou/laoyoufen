@@ -1,0 +1,552 @@
+{
+ "recipe": {
+  "pane": "recipe",
+  ".lrow": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dotted rgba(195, 173, 132, 0.75)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".flav": {
+   "bg": "rgb(255, 248, 230)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "1px dashed rgb(201, 162, 107)",
+   "bb": "1px dashed rgb(201, 162, 107)",
+   "bl": "1px dashed rgb(201, 162, 107)",
+   "br": "1px dashed rgb(201, 162, 107)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".dcard.add": {
+   "bg": "rgb(251, 240, 205)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "2px dashed rgb(244, 228, 188)",
+   "bb": "2px dashed rgb(244, 228, 188)",
+   "bl": "2px dashed rgb(244, 228, 188)",
+   "br": "2px dashed rgb(244, 228, 188)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".rcol.narrow": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "2px dashed rgb(201, 162, 107)",
+   "bb": "2px dashed rgb(201, 162, 107)",
+   "bl": "2px dashed rgb(201, 162, 107)",
+   "br": "2px dashed rgb(201, 162, 107)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".econ2": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(38, 48, 60)",
+   "opacity": "1",
+   "bt": "2px dashed rgb(201, 162, 107)",
+   "bb": "0px none rgb(38, 48, 60)",
+   "bl": "0px none rgb(38, 48, 60)",
+   "br": "0px none rgb(38, 48, 60)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".flavorbox": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "1px dashed rgb(201, 162, 107)",
+   "bb": "0px none rgb(23, 24, 32)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".pairbox": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "1px dashed rgb(201, 162, 107)",
+   "bb": "0px none rgb(23, 24, 32)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".beatbtn.off": {
+   "bg": "rgb(244, 228, 188)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "3px solid rgb(23, 24, 32)",
+   "bb": "3px solid rgb(23, 24, 32)",
+   "bl": "3px solid rgb(23, 24, 32)",
+   "br": "3px solid rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".grade.gB": {
+   "bg": "rgb(61, 125, 80)",
+   "color": "rgb(251, 240, 205)",
+   "opacity": "1",
+   "bt": "2px solid rgb(23, 24, 32)",
+   "bb": "2px solid rgb(23, 24, 32)",
+   "bl": "2px solid rgb(23, 24, 32)",
+   "br": "2px solid rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".mact": {
+   "bg": "rgb(255, 248, 230)",
+   "color": "rgba(16, 16, 16, 0.3)",
+   "opacity": "0.4",
+   "bt": "2px solid rgb(38, 48, 60)",
+   "bb": "2px solid rgb(38, 48, 60)",
+   "bl": "2px solid rgb(38, 48, 60)",
+   "br": "2px solid rgb(38, 48, 60)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".nline": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "0.62",
+   "bt": "0px none rgb(122, 74, 54)",
+   "bb": "0px none rgb(122, 74, 54)",
+   "bl": "0px none rgb(122, 74, 54)",
+   "br": "0px none rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".nfit": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "0.85",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "0px none rgb(23, 24, 32)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  }
+ },
+ "staff": {
+  "pane": "staff",
+  ".lrow": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".empty2": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "0px none rgb(122, 74, 54)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(122, 74, 54)",
+   "br": "0px none rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".lbtns button:disabled": {
+   "bg": "rgb(244, 228, 188)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "0.45",
+   "bt": "2px solid rgb(122, 74, 54)",
+   "bb": "2px solid rgb(122, 74, 54)",
+   "bl": "2px solid rgb(122, 74, 54)",
+   "br": "2px solid rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  }
+ },
+ "shop": {
+  "pane": "shop",
+  ".lrow": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".lrow.locked": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "0.55",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".empty2": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "0px none rgb(122, 74, 54)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(122, 74, 54)",
+   "br": "0px none rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".lrow.hotrow": {
+   "bg": "color(srgb 0.97302 0.91702 0.760627)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".tag2.hot2": {
+   "bg": "rgb(255, 248, 230)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "1px dashed rgb(122, 74, 54)",
+   "bb": "1px dashed rgb(122, 74, 54)",
+   "bl": "1px dashed rgb(122, 74, 54)",
+   "br": "1px dashed rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".gc.slot": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "0.55",
+   "bt": "1px dashed rgb(201, 162, 107)",
+   "bb": "1px dashed rgb(201, 162, 107)",
+   "bl": "1px dashed rgb(201, 162, 107)",
+   "br": "1px dashed rgb(201, 162, 107)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".tdemoted": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "1px dashed rgb(201, 162, 107)",
+   "bb": "0px none rgb(122, 74, 54)",
+   "bl": "0px none rgb(122, 74, 54)",
+   "br": "0px none rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".lbtns button.soft": {
+   "bg": "rgb(244, 228, 188)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "0.45",
+   "bt": "2px dashed rgb(122, 74, 54)",
+   "bb": "2px dashed rgb(122, 74, 54)",
+   "bl": "2px dashed rgb(122, 74, 54)",
+   "br": "2px dashed rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".tag2.soft": {
+   "bg": "rgb(255, 248, 230)",
+   "color": "rgb(232, 178, 76)",
+   "opacity": "0.75",
+   "bt": "1px solid rgb(122, 74, 54)",
+   "bb": "1px solid rgb(122, 74, 54)",
+   "bl": "1px solid rgb(122, 74, 54)",
+   "br": "1px solid rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".tag2.on": {
+   "bg": "rgb(61, 125, 80)",
+   "color": "rgb(251, 240, 205)",
+   "opacity": "1",
+   "bt": "1px solid rgb(61, 125, 80)",
+   "bb": "1px solid rgb(61, 125, 80)",
+   "bl": "1px solid rgb(61, 125, 80)",
+   "br": "1px solid rgb(61, 125, 80)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".pickbtn.on": {
+   "bg": "rgb(61, 125, 80)",
+   "color": "rgb(251, 240, 205)",
+   "opacity": "1",
+   "bt": "2px solid rgb(61, 125, 80)",
+   "bb": "2px solid rgb(61, 125, 80)",
+   "bl": "2px solid rgb(61, 125, 80)",
+   "br": "2px solid rgb(61, 125, 80)",
+   "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+   "radius": "0px"
+  },
+  ".lbtns button.on": {
+   "bg": "rgb(61, 125, 80)",
+   "color": "rgb(251, 240, 205)",
+   "opacity": "1",
+   "bt": "2px solid rgb(61, 125, 80)",
+   "bb": "2px solid rgb(61, 125, 80)",
+   "bl": "2px solid rgb(61, 125, 80)",
+   "br": "2px solid rgb(61, 125, 80)",
+   "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+   "radius": "0px"
+  },
+  ".lbtns button:disabled": {
+   "bg": "rgb(244, 228, 188)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "0.45",
+   "bt": "2px solid rgb(122, 74, 54)",
+   "bb": "2px solid rgb(122, 74, 54)",
+   "bl": "2px solid rgb(122, 74, 54)",
+   "br": "2px solid rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".pc.blk": {
+   "bg": "rgb(251, 240, 205)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "0.62",
+   "bt": "3px dotted rgb(201, 162, 107)",
+   "bb": "3px dotted rgb(201, 162, 107)",
+   "bl": "3px dotted rgb(201, 162, 107)",
+   "br": "3px dotted rgb(201, 162, 107)",
+   "shadow": "rgb(217, 199, 160) 3px 3px 0px 0px",
+   "radius": "0px"
+  }
+ },
+ "perk": {
+  "pane": "perk",
+  ".pc.blk": {
+   "bg": "rgb(251, 240, 205)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "0.62",
+   "bt": "3px dotted rgb(201, 162, 107)",
+   "bb": "3px dotted rgb(201, 162, 107)",
+   "bl": "3px dotted rgb(201, 162, 107)",
+   "br": "3px dotted rgb(201, 162, 107)",
+   "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px",
+   "radius": "0px"
+  },
+  ".pc.rec": {
+   "bg": "rgb(251, 240, 205)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "3px dashed rgb(201, 162, 107)",
+   "bb": "3px dashed rgb(201, 162, 107)",
+   "bl": "3px dashed rgb(201, 162, 107)",
+   "br": "3px dashed rgb(201, 162, 107)",
+   "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px",
+   "radius": "0px"
+  }
+ },
+ "contest": {
+  "pane": "contest",
+  ".lrow": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".empty2": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "0px none rgb(122, 74, 54)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(122, 74, 54)",
+   "br": "0px none rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".lmeta[data-contest-closed]": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "0.75",
+   "bt": "0px none rgb(122, 74, 54)",
+   "bb": "0px none rgb(122, 74, 54)",
+   "bl": "0px none rgb(122, 74, 54)",
+   "br": "0px none rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".lbtns button:disabled": {
+   "bg": "rgb(244, 228, 188)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "0.45",
+   "bt": "2px solid rgb(122, 74, 54)",
+   "bb": "2px solid rgb(122, 74, 54)",
+   "bl": "2px solid rgb(122, 74, 54)",
+   "br": "2px solid rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".widebtn": {
+   "bg": "rgb(215, 163, 67)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "2px solid rgb(23, 24, 32)",
+   "bb": "2px solid rgb(23, 24, 32)",
+   "bl": "2px solid rgb(23, 24, 32)",
+   "br": "2px solid rgb(23, 24, 32)",
+   "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+   "radius": "0px"
+  }
+ },
+ "collection": {
+  "pane": "collection",
+  ".tcard": {
+   "bg": "rgb(251, 240, 205)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "2px dashed rgb(201, 162, 107)",
+   "bb": "2px dashed rgb(201, 162, 107)",
+   "bl": "2px dashed rgb(201, 162, 107)",
+   "br": "2px dashed rgb(201, 162, 107)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".tcard.on": {
+   "bg": "rgb(255, 248, 230)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "2px solid rgb(23, 24, 32)",
+   "bb": "2px solid rgb(23, 24, 32)",
+   "bl": "2px solid rgb(23, 24, 32)",
+   "br": "2px solid rgb(23, 24, 32)",
+   "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+   "radius": "0px"
+  },
+  ".mpage[data-read='1'] > summary": null,
+  ".mpage": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "1px dashed rgb(201, 162, 107)",
+   "bb": "0px none rgb(23, 24, 32)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".nrow2.locked": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dashed rgb(201, 162, 107)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".nbody": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(38, 48, 60)",
+   "opacity": "0.85",
+   "bt": "0px none rgb(38, 48, 60)",
+   "bb": "0px none rgb(38, 48, 60)",
+   "bl": "0px none rgb(38, 48, 60)",
+   "br": "0px none rgb(38, 48, 60)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".mcell.lock": {
+   "bg": "rgb(244, 228, 188)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "1px dashed rgb(122, 74, 54)",
+   "bb": "1px dashed rgb(122, 74, 54)",
+   "bl": "1px dashed rgb(122, 74, 54)",
+   "br": "1px dashed rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".mcell.here .mplace": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "0px none rgb(122, 74, 54)",
+   "bb": "0px none rgb(122, 74, 54)",
+   "bl": "0px none rgb(122, 74, 54)",
+   "br": "0px none rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".mcell.here i": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(191, 58, 57)",
+   "opacity": "1",
+   "bt": "0px none rgb(191, 58, 57)",
+   "bb": "0px none rgb(191, 58, 57)",
+   "bl": "0px none rgb(191, 58, 57)",
+   "br": "0px none rgb(191, 58, 57)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".nrow2": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dashed rgb(201, 162, 107)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  }
+ },
+ "ledger": {
+  "pane": "ledger",
+  ".lrow": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".lrow.compact": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(23, 24, 32)",
+   "opacity": "1",
+   "bt": "0px none rgb(23, 24, 32)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(23, 24, 32)",
+   "br": "0px none rgb(23, 24, 32)",
+   "shadow": "none",
+   "radius": "0px"
+  },
+  ".empty2": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(122, 74, 54)",
+   "opacity": "1",
+   "bt": "0px none rgb(122, 74, 54)",
+   "bb": "1px dotted rgb(201, 162, 107)",
+   "bl": "0px none rgb(122, 74, 54)",
+   "br": "0px none rgb(122, 74, 54)",
+   "shadow": "none",
+   "radius": "0px"
+  }
+ }
+}
