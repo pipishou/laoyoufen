@@ -186,6 +186,10 @@ def main() -> int:
                 cp.locator(f'#hud .modal .modalhd [data-tab2="{tab}"]').click()
                 cp.wait_for_timeout(250)
             panes[tab] = cp.evaluate(PANE_SNAP)
+        # The loop ends on ledger; switch back to perk before measuring/screenshotting
+        # the perk tree (matches the offline probe, not a relaxed assertion).
+        cp.locator('#hud .modal .modalhd [data-tab2="perk"]').click()
+        cp.wait_for_timeout(300)
         perk_d = cp.evaluate(PERK_SNAP)
         cp.screenshot(path=str(OUT / "W0-online-mb101-desktop-perk.png"))
         cp.locator("#hud .modal [data-mclose]").click()
@@ -210,6 +214,7 @@ def main() -> int:
         mp.locator('#phone-dock [data-tab="recipe"]').click()
         mp.wait_for_selector("#hud .modal .modalbox", state="visible", timeout=15000)
         mp.wait_for_timeout(250)
+        pane_recipe_m = mp.evaluate(PANE_SNAP)
         mp.locator('#hud .modal .modalhd [data-tab2="perk"]').click()
         mp.wait_for_timeout(300)
         perk_m = mp.evaluate(PERK_SNAP)
@@ -220,7 +225,7 @@ def main() -> int:
 
     rec.update({"daily_select": daily, "desktop_root": root, "desktop_panes": panes,
                 "desktop_perk": perk_d, "desktop_prefs": prefs, "desktop_prefs_closed": prefs_closed,
-                "mobile_perk": perk_m, "mobile_pane": pane_m,
+                "mobile_perk": perk_m, "mobile_pane": pane_m, "mobile_pane_recipe": pane_recipe_m,
                 "page_errors": page_errors, "console_errors_non_api": console_errors,
                 "bad_responses_non_api": bad_non_api, "api_request_count": len(api_rows),
                 "api_rows": api_rows[:40], "api_non_2xx": [x for x in api_rows if not (200 <= x["status"] < 400)],
@@ -249,7 +254,7 @@ def main() -> int:
             and perk_m.get("cols") == 4 and perk_m.get("minW", 0) >= 120 and perk_m.get("minH", 0) >= 44
             and perk_m.get("maxOverflow") == 0 and perk_m.get("maxVOverflow") == 0
             and perk_m.get("allNowrap") is True and perk_m.get("hasNames") is True,
-        "mobile_landscape_recipe_v5_shell_within_offset": good_pane(pane_m, 16),
+        "mobile_landscape_recipe_v5_shell_within_offset": good_pane(pane_recipe_m, 16),
     }
     rec["classic_checks"] = {k: ("ok" if v else "bad") for k, v in checks.items()}
     d = rec["deployed"]
@@ -265,7 +270,7 @@ def main() -> int:
                                    "api_non_2xx", "requests_total")}
     if not rec["ok"]:
         summary["details"] = {"root": root, "panes": panes, "perk_d": perk_d, "prefs": prefs,
-                              "prefs_closed": prefs_closed, "perk_m": perk_m, "pane_m": pane_m}
+                              "prefs_closed": prefs_closed, "perk_m": perk_m, "pane_m": pane_m, "pane_recipe_m": pane_recipe_m}
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return 0 if rec["ok"] else 2
 

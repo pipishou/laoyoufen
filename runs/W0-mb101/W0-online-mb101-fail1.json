@@ -1,0 +1,823 @@
+{
+  "started_at": "2026-12-29T12:29:34",
+  "deployed": {
+    "checked": 17,
+    "same": 17,
+    "rows": [
+      {
+        "path": "assets/beat-DpC_ZR3Q.js",
+        "status": 200,
+        "bytes": 3283,
+        "same": true,
+        "local_sha256": "e27279758d7774b0fca9ee8fa28eae723ebffb6d682165b494c306d461a4a4b9",
+        "online_sha256": "e27279758d7774b0fca9ee8fa28eae723ebffb6d682165b494c306d461a4a4b9"
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "bytes": 69404,
+        "same": true,
+        "local_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9",
+        "online_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9"
+      },
+      {
+        "path": "assets/index-BJiaDeDu.js",
+        "status": 200,
+        "bytes": 775090,
+        "same": true,
+        "local_sha256": "bd94ed5795a64d422587cee793e81950e4d3fac904deb2b53ad17efcff17cffb",
+        "online_sha256": "bd94ed5795a64d422587cee793e81950e4d3fac904deb2b53ad17efcff17cffb"
+      },
+      {
+        "path": "assets/index-DthHuOHs.css",
+        "status": 200,
+        "bytes": 193053,
+        "same": true,
+        "local_sha256": "431b90169ab5aafc8620c889a1659be9b761a4dc98bfa4f2b8289989dc38970d",
+        "online_sha256": "431b90169ab5aafc8620c889a1659be9b761a4dc98bfa4f2b8289989dc38970d"
+      },
+      {
+        "path": "assets/ledger-Daj-KxDJ.js",
+        "status": 200,
+        "bytes": 8666,
+        "same": true,
+        "local_sha256": "284dd8f2b811ddcb2922fa1e994820d2e36d8309795575c21b63e1a7b56e6f5f",
+        "online_sha256": "284dd8f2b811ddcb2922fa1e994820d2e36d8309795575c21b63e1a7b56e6f5f"
+      },
+      {
+        "path": "assets/panels-DhKXpY4V.js",
+        "status": 200,
+        "bytes": 99747,
+        "same": true,
+        "local_sha256": "aae4c2e5d9cc9d84b97731fa288d464745c4480b1d7ea2d2213d327e7e7fc20f",
+        "online_sha256": "aae4c2e5d9cc9d84b97731fa288d464745c4480b1d7ea2d2213d327e7e7fc20f"
+      },
+      {
+        "path": "assets/phaser-CmEouUiv.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true,
+        "local_sha256": "acd5c055e64b68142d85abc0002a5b2c9005ae84844663513f65476e01fd0fe1",
+        "online_sha256": "acd5c055e64b68142d85abc0002a5b2c9005ae84844663513f65476e01fd0fe1"
+      },
+      {
+        "path": "assets/posterView-XZpWHeVa.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true,
+        "local_sha256": "628b05f23d373eefee24c1b159a023c61b2bca1463bfd0a7f416f9c085e4f0b9",
+        "online_sha256": "628b05f23d373eefee24c1b159a023c61b2bca1463bfd0a7f416f9c085e4f0b9"
+      },
+      {
+        "path": "assets/setup-xUGXpRw5.js",
+        "status": 200,
+        "bytes": 3874,
+        "same": true,
+        "local_sha256": "70a5b0fd57981f7f5d1cb02d2f1052d73bd55642123fcc9c4eab77b9947b2bd6",
+        "online_sha256": "70a5b0fd57981f7f5d1cb02d2f1052d73bd55642123fcc9c4eab77b9947b2bd6"
+      },
+      {
+        "path": "assets/world-BIZnIbti.js",
+        "status": 200,
+        "bytes": 11802,
+        "same": true,
+        "local_sha256": "2e91b12140f0a3af48557f1746046c85fa64f9d902ae437fd93053fa73782e2d",
+        "online_sha256": "2e91b12140f0a3af48557f1746046c85fa64f9d902ae437fd93053fa73782e2d"
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true,
+        "local_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03",
+        "online_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03"
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true,
+        "local_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104",
+        "online_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104"
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true,
+        "local_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b",
+        "online_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b"
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true,
+        "local_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449",
+        "online_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449"
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 2444,
+        "same": true,
+        "local_sha256": "d121dd1db81be4d6979d25a1a70a635072940d4b1a14f0ac94ce33b9f1bf7b77",
+        "online_sha256": "d121dd1db81be4d6979d25a1a70a635072940d4b1a14f0ac94ce33b9f1bf7b77"
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true,
+        "local_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5",
+        "online_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5"
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true,
+        "local_sha256": "d6912f985355910f4828ccda275eee38a0c5f005d90066f04989cd3aa7d4fa7d",
+        "online_sha256": "d6912f985355910f4828ccda275eee38a0c5f005d90066f04989cd3aa7d4fa7d"
+      }
+    ],
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "index-BJiaDeDu.js",
+      "index-DthHuOHs.css"
+    ]
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "daily_select": {
+    "vw": 1440,
+    "vh": 900,
+    "act": "cards",
+    "art": "v5",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "select": {
+      "ready": "1",
+      "issues": ""
+    },
+    "cards": 3
+  },
+  "desktop_root": {
+    "skin": "v5",
+    "ink": "#171820",
+    "paper": "#fbf0cd",
+    "gold": "#d7a343",
+    "ink2": "#26303c",
+    "styleAttr": "--stage-scale: 1.1719; --stage-w: 1024px; --stage-h: 768px; --stage-inv: 0.8533;"
+  },
+  "desktop_panes": {
+    "recipe": {
+      "modal": true,
+      "tab": "recipe",
+      "title": "配方研发 · 汤 / 粉 / 浇头",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+      "heads": [
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": ""
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "菜单 · 今天卖几款 1/1 款在架 · 累计卖出 0 碗"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "汤底 · 骨汤打底，再加一味 骨头汤 + 酸笋"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "汤底 · 8 参"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "主料 · 这碗是什么肉 碎肉 · 料钱 ¥4.8/碗 · 建议卖 ¥10"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "份量 · 二两还是三两 二两 · 成本 ¥4.8"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "粉型 · 卖哪种粉 切粉（宽扁） · 契合 100%"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "米粉 · 5 参"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "进货 · 米与骨 晚籼米 · 脊骨 · 料钱不动"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "招牌 · 门口立一块 一块都没挂 · 3 块可选 · 三块合计约 21 碗"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "售价 · 客单价"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "实时评分"
+        }
+      ],
+      "headCount": 12,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "staff": {
+      "modal": true,
+      "tab": "staff",
+      "title": "员工 · 招募与疲劳",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+      "heads": [
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "在职 0/0 · 日薪 ¥0 · 还没雇人"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "今日候选 · 每天换一批"
+        }
+      ],
+      "headCount": 2,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "shop": {
+      "modal": true,
+      "tab": "shop",
+      "title": "店铺 · 门面与手艺",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+      "heads": [
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "店面 · 座位 4 · 灶位 1"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "设备 · 现在出碗 2.0 分/碗参考：炒锅 2.2 分最慢"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "店底子 · 卖相 +0% · 料钱 −0%"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "店里 · 摆了 0/12 件家当 排队 0 人 · 店里 0 人帮忙"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "人情 · 还没人帮你 —— 把粉卖到底、把不要的配方转手，才有人情"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "家当 · 店里还都是最基础的家当"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "搭配 · 0/8 组"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "店的样子 · 已装 0/6 · 店里还是空铺"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "碗 · 现在用「消毒不锈钢碗」 · 买了 1/5 只"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "店里 · 炒锅 1/6 · 桌 4/12 · 备料 0/6 · 门面 0/4"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "袋装老友粉 · 还没置办包装机"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "货架 · 自己门口 · 每天 18 件 · 净 ¥120"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "街上的门路 · 今天还没走门路 · 0 / 2 位"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "杂货铺 · 今天没买东西"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "摆件"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "加料台与饮料柜 · 加料 3 样 · 饮料 0 样"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "段位评定 · 现在第 0 段"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "手上的功夫 · 0 / 36 节点"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "火候"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "刀工"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "待客"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "生意"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "手艺树 · 第 0 段 · 已会 0/12"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "手艺 · 点了 0 / 16 项 · 还剩 0 点"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "同条街 · 2 家在抢 · 他们拿走 18% 的客 · 服气 0 家"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "街面 · 这条街还什么都没修"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "分店 · 已开 0/4"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "在哪个区开 · 点一下选中"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "换区 · 现在 兴宁区"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "换一局"
+        }
+      ],
+      "headCount": 30,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "perk": {
+      "modal": true,
+      "tab": "perk",
+      "title": "手艺 · 点数树",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+      "heads": [
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "手艺 · 点了 0 / 16 项 · 还剩 0 点"
+        }
+      ],
+      "headCount": 1,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "contest": {
+      "modal": true,
+      "tab": "contest",
+      "title": "全国老友粉大赛",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+      "heads": [
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "不是比赛月 · 还有 5 个月"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "赛事阶梯 · 打过 0 / 24 场 · 还没进过名次"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "落场 · 今天还没落场"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "档位与段位门槛"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "参赛记录（前三 0 次）"
+        }
+      ],
+      "headCount": 5,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "collection": {
+      "modal": true,
+      "tab": "collection",
+      "title": "图鉴 · 收集进度",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+      "heads": [
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "浇头 0/21"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "顾客 0/24"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "口味喜好 0/72"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "评级 0/5"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "赢过的省 0/34"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "四维 · 九档客人评价一碗粉，只说这四句：够不够味、镬气有没有、够不够饱、好不好看"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "成就 · 0 / 30 枚下一条最近：「口碑 4.0」 3 / 4"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "味道 · 0/7每条都是南宁真有人这么吃的，凑成一次就记下"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "南宁 · 在兴宁区 · 分店 0 家 · 看得见 1 / 4 圈"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "街坊报 · 还没出过报"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "阿婆的笔记本 · 已记 0 / 12 条"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "店里的手册 · 17 页还没翻过"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "碗 · 1/5端出去的那只 —— 消毒钢碗、搪瓷碗、大盆、瓦煲、打包碗"
+        }
+      ],
+      "headCount": 13,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    },
+    "ledger": {
+      "modal": true,
+      "tab": "ledger",
+      "title": "账本 · 月度与年度结算",
+      "boxBg": "rgb(251, 240, 205)",
+      "boxBorder": "3px solid rgb(23, 24, 32)",
+      "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+      "heads": [
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "月度账本 · 已结算的月份（最多 8 期）"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "年度成绩"
+        },
+        {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "bb": "3px solid rgb(215, 163, 67)",
+          "text": "门路 · 0 / 2 位"
+        }
+      ],
+      "headCount": 3,
+      "badHeads": 0,
+      "pane": {
+        "sw": 894,
+        "cw": 894
+      },
+      "vw": 1440,
+      "sw": 1440
+    }
+  },
+  "desktop_perk": {
+    "modal": true,
+    "tab": "ledger",
+    "count": 0,
+    "cols": 0,
+    "minW": 0,
+    "minH": 0,
+    "maxOverflow": 0,
+    "maxVOverflow": 0,
+    "allNowrap": false,
+    "hasNames": false,
+    "names": [],
+    "vw": 1440,
+    "sw": 1440
+  },
+  "desktop_prefs": {
+    "modal": true,
+    "x": 509.1,
+    "y": 7,
+    "w": 421.9,
+    "h": 886,
+    "bg": "rgb(251, 240, 205)",
+    "border": "3px solid rgb(23, 24, 32)",
+    "shadow": "rgb(53, 34, 36) 4px 4px 0px 0px",
+    "close": {
+      "x": 864.1,
+      "w": 51.6,
+      "h": 51.6
+    },
+    "text": "设置\n×\n音乐\n循环的那支曲子\n开\n音效\n出碗、进账、门口的短音\n开\n音量\n三档轮换，现在是「中」\n中\n高对比\n亮屏下分不清深浅时开\n关\n大字\n顶栏那几行数字放"
+  },
+  "desktop_prefs_closed": true,
+  "mobile_perk": {
+    "modal": true,
+    "tab": "perk",
+    "count": 16,
+    "cols": 4,
+    "minW": 158.1,
+    "minH": 52,
+    "maxOverflow": 0,
+    "maxVOverflow": 0,
+    "allNowrap": true,
+    "hasNames": true,
+    "names": [
+      "爆得透\n味+2",
+      "锅气不散\n味+2",
+      "两锅轮着来\n碗−0.1",
+      "火不熄\n碗−0.2",
+      "切得薄\n浇+1",
+      "丝切得匀\n味+2",
+      "粉抖得开\n碗−0.1",
+      "码得齐\n浇+1",
+      "记得住脸\n人情+2",
+      "记得住火候\n味+2",
+      "记得住口味\n人情+2",
+      "记得住搭法\n浇+1",
+      "门口有张熟脸\n人情+2",
+      "肯听劝\n味+2",
+      "肯赊一碗\n人情+2",
+      "帮手肯搭手\n碗−0.2"
+    ],
+    "vw": 844,
+    "sw": 844
+  },
+  "mobile_pane": {
+    "modal": true,
+    "tab": "perk",
+    "title": "手艺 · 点数树",
+    "boxBg": "rgb(251, 240, 205)",
+    "boxBorder": "3px solid rgb(23, 24, 32)",
+    "boxShadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+    "heads": [
+      {
+        "bg": "rgb(38, 48, 60)",
+        "color": "rgb(244, 228, 188)",
+        "bb": "3px solid rgb(215, 163, 67)",
+        "text": "手艺 · 点了 0 / 16 项 · 还剩 0 点"
+      }
+    ],
+    "headCount": 1,
+    "badHeads": 0,
+    "pane": {
+      "sw": 1474,
+      "cw": 1474
+    },
+    "vw": 844,
+    "sw": 844
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 4,
+  "api_rows": [
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    }
+  ],
+  "api_non_2xx": [],
+  "requests_total": 32,
+  "classic_checks": {
+    "desktop_root_v5_no_inline_old": "ok",
+    "desktop_seven_tabs_v5_headers_no_overflow": "ok",
+    "desktop_perk_four_readable_columns": "bad",
+    "desktop_prefs_v5_and_close": "ok",
+    "mobile_landscape_perk_four_readable_columns": "ok",
+    "mobile_landscape_recipe_v5_shell_within_offset": "ok"
+  },
+  "ok": false,
+  "finished_at": "2026-12-29T12:29:56"
+}
