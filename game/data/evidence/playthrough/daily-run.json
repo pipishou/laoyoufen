@@ -1,6 +1,6 @@
 {
  "mode": "daily",
- "url": "http://localhost:4262/",
+ "url": "http://localhost:4264/",
  "minutes": 5.0,
  "min_days": 5,
  "report_path": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\playthrough\\daily-run.json",
@@ -38,9 +38,9 @@
   {
    "day": 1,
    "stats": {
-    "revenue": "652",
-    "served": "49",
-    "cash": "15657",
+    "revenue": "615",
+    "served": "46",
+    "cash": "15381",
     "score": "68"
    },
    "complete": true
@@ -48,9 +48,9 @@
   {
    "day": 2,
    "stats": {
-    "revenue": "910",
-    "served": "74",
-    "cash": "17357",
+    "revenue": "819",
+    "served": "66",
+    "cash": "17308",
     "score": "68"
    },
    "complete": true
@@ -58,9 +58,9 @@
   {
    "day": 3,
    "stats": {
-    "revenue": "867",
+    "revenue": "855",
     "served": "70",
-    "cash": "19700",
+    "cash": "20222",
     "score": "69"
    },
    "complete": true
@@ -68,9 +68,9 @@
   {
    "day": 4,
    "stats": {
-    "revenue": "903",
+    "revenue": "925",
     "served": "74",
-    "cash": "21255",
+    "cash": "22897",
     "score": "69"
    },
    "complete": true
@@ -78,9 +78,9 @@
   {
    "day": 5,
    "stats": {
-    "revenue": "880",
-    "served": "69",
-    "cash": "23833",
+    "revenue": "903",
+    "served": "73",
+    "cash": "24716",
     "score": "69"
    },
    "complete": true
@@ -88,9 +88,9 @@
   {
    "day": 6,
    "stats": {
-    "revenue": "838",
-    "served": "68",
-    "cash": "25243",
+    "revenue": "881",
+    "served": "70",
+    "cash": "25691",
     "score": "69"
    },
    "complete": true
@@ -100,27 +100,27 @@
  "failed": [],
  "days": 6,
  "fps": {
-  "min": 57.0,
-  "avg": 59.2,
+  "min": 53.0,
+  "avg": 57.2,
   "n": 299,
-  "frames": 17747,
-  "seconds": 300.1,
-  "worst_gap_ms": 66.7
+  "frames": 17149,
+  "seconds": 300.14,
+  "worst_gap_ms": 83.4
  },
  "heap": {
   "samples": [
-   17100000,
-   17100000,
-   17100000,
-   17100000,
-   17100000,
-   17100000,
-   17100000,
-   17100000,
-   17100000,
-   17100000,
-   17100000,
-   17100000
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000
   ],
   "growth": 0.0
  },
@@ -137,25 +137,23 @@
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)",
-  "Failed to load resource: the server responded with a status of 404 (Not Found)",
   "Failed to load resource: the server responded with a status of 404 (Not Found)"
  ],
  "bad_errors": [],
  "http_4xx": [
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily",
-  "404 http://localhost:4262/laoyou-api/daily"
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily",
+  "404 http://localhost:4264/laoyou-api/daily"
  ],
  "off_api": [],
  "line_calls": 0,

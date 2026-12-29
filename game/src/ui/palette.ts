@@ -48,6 +48,10 @@ export function hex(key: PaletteKey): number {
 
 /** 把 12 色写进 :root，运行时也保持一致（CSS 里另有同值声明，这里只做自检兜底） */
 export function applyPalette(root: HTMLElement = document.documentElement): void {
+  // 批 MB100′：classic 的 V5 色板由 classic-v5.css 的
+  // html[data-classic-skin="v5"] 整组管；往根元素写旧行内变量会永久压住样式表，
+  // 导致 MB97–MB99 的 classic 只有直接写 hex 的外壳变了色，内部仍是旧棕/旧金。
+  if (root.dataset.classicSkin === "v5") return;
   for (const [k, v] of Object.entries(PALETTE)) {
     if (!root.style.getPropertyValue(`--${k}`)) root.style.setProperty(`--${k}`, v);
   }

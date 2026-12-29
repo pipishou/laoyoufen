@@ -1,5 +1,5 @@
 {
- "url": "http://localhost:4262/?mode=classic",
+ "url": "http://localhost:4264/?mode=classic",
  "allow": [],
  "states": [
   "setup",
@@ -102,11 +102,11 @@
    "size_mismatch": false,
    "now": [
     275,
-    541
+    543
    ],
    "baseline": [
     275,
-    541
+    543
    ],
    "outside": 0,
    "total": 0,
@@ -116,11 +116,11 @@
    "size_mismatch": false,
    "now": [
     316,
-    516
+    518
    ],
    "baseline": [
     316,
-    516
+    518
    ],
    "outside": 0,
    "total": 0,
@@ -130,11 +130,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    618
+    622
    ],
    "baseline": [
     494,
-    618
+    622
    ],
    "outside": 0,
    "total": 0,
@@ -172,11 +172,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    754
+    758
    ],
    "baseline": [
     494,
-    754
+    758
    ],
    "outside": 0,
    "total": 0,
@@ -186,11 +186,11 @@
    "size_mismatch": false,
    "now": [
     275,
-    635
+    637
    ],
    "baseline": [
     275,
-    635
+    637
    ],
    "outside": 0,
    "total": 0,
@@ -214,11 +214,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    698
+    702
    ],
    "baseline": [
     494,
-    698
+    702
    ],
    "outside": 0,
    "total": 0,
@@ -396,11 +396,11 @@
    "size_mismatch": false,
    "now": [
     275,
-    553
+    555
    ],
    "baseline": [
     275,
-    553
+    555
    ],
    "outside": 0,
    "total": 0,
@@ -410,11 +410,11 @@
    "size_mismatch": false,
    "now": [
     316,
-    530
+    532
    ],
    "baseline": [
     316,
-    530
+    532
    ],
    "outside": 0,
    "total": 0,
@@ -424,11 +424,11 @@
    "size_mismatch": false,
    "now": [
     494,
-    642
+    644
    ],
    "baseline": [
     494,
-    642
+    644
    ],
    "outside": 0,
    "total": 0,
@@ -467,7 +467,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "27342|54048|5079|6325|667",
+    "sig": "27342|54244|5079|6228|667",
     "selector": ".daybox"
    },
    {
@@ -487,7 +487,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "27342|63485|5079|1608|667",
+    "sig": "27342|63680|5079|1510|667",
     "selector": ".daybox"
    },
    {
@@ -537,7 +537,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "27342|55220|5079|5739|667",
+    "sig": "27342|55415|5079|5642|667",
     "selector": ".daybox"
    },
    {
@@ -567,7 +567,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "31500|51539|22650|25430|1024",
+    "sig": "31500|51764|22650|25318|1024",
     "selector": ".daybox"
    },
    {
@@ -637,7 +637,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "31500|52814|22650|24793|1024",
+    "sig": "31500|53039|22650|24680|1024",
     "selector": ".daybox"
    },
    {
@@ -667,7 +667,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "49220|61691|47390|14153|900",
+    "sig": "49220|62043|47390|13978|900",
     "selector": ".daybox"
    },
    {
@@ -677,7 +677,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "49220|75390|47390|7305|900",
+    "sig": "49220|75741|47390|7129|900",
     "selector": ".daybox"
    },
    {
@@ -687,7 +687,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "49220|69695|47390|10152|900",
+    "sig": "49220|70047|47390|9977|900",
     "selector": ".daybox"
    },
    {
@@ -737,7 +737,7 @@
     "fonts": true,
     "stable": true,
     "rounds": 2,
-    "sig": "49220|64035|47390|12981|900",
+    "sig": "49220|64387|47390|12806|900",
     "selector": ".daybox"
    }
   ],
@@ -747,12 +747,12 @@
  "failed": [],
  "build": {
   "missing": false,
-  "asset": "assets/index-CDDQhIx9.js",
-  "sha256": "2a420cfe4a80e1e99bb2ce773d9cca54b7514a1578854ef12bdc7198c9e695bf",
-  "bytes": 775058,
-  "built_at": "2026-12-29T06:40:00",
+  "asset": "assets/index-BVy2EEvp.js",
+  "sha256": "05c2fee9ba557f30eb11529065f7afd8ad77e8ba991a6d80ff5b3da98fe989f4",
+  "bytes": 775090,
+  "built_at": "2026-12-29T10:22:39",
   "cwd": "D:\\项目\\REA\\REA\\重构\\老友粉店",
-  "head": "7a6cf509",
+  "head": "e49ac29d",
   "derived": true
  },
  "states_redness": {

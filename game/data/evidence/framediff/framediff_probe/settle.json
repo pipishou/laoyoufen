@@ -29,7 +29,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "27342|54048|5079|6325|667",
+   "sig": "27342|54244|5079|6228|667",
    "selector": ".daybox"
   },
   {
@@ -49,7 +49,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "27342|63485|5079|1608|667",
+   "sig": "27342|63680|5079|1510|667",
    "selector": ".daybox"
   },
   {
@@ -99,7 +99,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "27342|55220|5079|5739|667",
+   "sig": "27342|55415|5079|5642|667",
    "selector": ".daybox"
   },
   {
@@ -129,7 +129,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "31500|51539|22650|25430|1024",
+   "sig": "31500|51764|22650|25318|1024",
    "selector": ".daybox"
   },
   {
@@ -199,7 +199,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "31500|52814|22650|24793|1024",
+   "sig": "31500|53039|22650|24680|1024",
    "selector": ".daybox"
   },
   {
@@ -229,7 +229,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "49220|61691|47390|14153|900",
+   "sig": "49220|62043|47390|13978|900",
    "selector": ".daybox"
   },
   {
@@ -239,7 +239,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "49220|75390|47390|7305|900",
+   "sig": "49220|75741|47390|7129|900",
    "selector": ".daybox"
   },
   {
@@ -249,7 +249,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "49220|69695|47390|10152|900",
+   "sig": "49220|70047|47390|9977|900",
    "selector": ".daybox"
   },
   {
@@ -299,7 +299,7 @@
    "fonts": true,
    "stable": true,
    "rounds": 2,
-   "sig": "49220|64035|47390|12981|900",
+   "sig": "49220|64387|47390|12806|900",
    "selector": ".daybox"
   }
  ],
