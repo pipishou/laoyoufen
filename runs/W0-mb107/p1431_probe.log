@@ -1,0 +1,26 @@
+== MB107' P1431 只读探针（不改产品/不写存档） ==
+info HEAD=19bf81b0  dirty_entries=6
+[PASS] 01 原型 sim/cookManual.ts 存在且 8 个导出齐全 :: 181 行；缺=[]
+[PASS] 02 原型文件零 import（不拖任何产品模块） :: import 行数=0
+[PASS] 03 game/src 产品路径对原型零引用 :: 命中=0
+[PASS] 03b 全 game 只有 sim/cookManual.ts 自己 + tools/mb104-cook.test.ts 提到 cookManual :: ['game/src/sim/cookManual.ts', 'game/tools/mb104-cook.test.ts']
+[PASS] 04 sim/state.ts 的 GameState 无 cook / cookStats 字段（🚫无落账面） :: cook?: 命中=0 cookStats=0
+[PASS] 05 sim/state.ts:Phase 只有 setup/prep/open/closing 四态，无灶台/下料阶段 :: L529: export type Phase = "setup" | "prep" | "open" | "closing";
+[PASS] 06 ui/hud.ts 不引用 cookManual/四料写口，也不调三拍（beat） :: 命中=0
+[PASS] 07 hud.ts:data-cook-step 点击只 showToast（不写 state/settle/存档） :: L1423-1428 块内仅 toast
+[PASS] 08 hud.ts 四步工序只读（亮灭派生自 serveCooldown 的进度，直读或经只读 VM），且 hud 不写 serveCooldown :: 方式=经classicWorkbench只读VM(stoveVm); hud 内赋值=0
+[PASS] 09 game/src/ui/** 不写 flow.serveCooldown（只读） :: 命中=0
+[PASS] 10 目前唯一玩家手操落账是 settleBeat：调用方仅 main.ts（就地合并）与替身 standin.probe.ts :: 调用文件=['game/src/main.ts', 'game/src/sim/beat.ts', 'game/src/sim/standin.probe.ts']
+[PASS] 11 sim/beat.ts + data/beat.ts 是三拍（blanch/stir/boil），不含四料/四味主料 id :: 三拍词齐=True; 四料命中=[]
+[PASS] 12 四味主料 id 在产品代码里只在 data/ingredients.ts（主料表）、data/ramen-calc.ts（成本表）与原型里 :: 文件=['game/src/data/ingredients.ts', 'game/src/data/ramen-calc.ts', 'game/src/sim/cookManual.ts']
+[PASS] 13 原型四料顺序 = data/ingredients.ts 主料表内四味顺序 = data/soupbase.ts 原句（酸笋→豆豉→蒜米→辣椒酱） :: order=['soup.sourbamboo', 'soup.douchi', 'soup.garlic', 'soup.chili'] 主料表内四味=['soup.sourbamboo', 'soup.douchi', 'soup.garlic', 'soup.chili'] soupbase=what: "热油先下酸笋、豆豉、蒜末与辣椒，爆到呛鼻",
+[PASS] 14 ui/classicWorkbench.ts 灶前步骤只是只读 VM（读 serveCooldown，不写、不调四料原型） :: 读点存在=True; 写/调=0
+[PASS] 15 sim/save.ts 只清 beat/beatStats，没有 cleanCook / parsed.cook :: cleanBeat=True cleanCook=False
+[PASS] 16 V6 研究卡（06）明写「所有按钮只是视觉，不接游戏逻辑」，且自述不改游戏代码/不是已完成批次 :: L49
+[PASS] 17 runs/W0-mb103/gap-map.md §6 结论：无既有入口、不造假按钮 :: §6 起于 L259
+[PASS] 18 docs/ACCEPTANCE.md 仍记 P1431 未接/仍开 :: 命中=22 行
+[PASS] 19 .junshi/ledger.md 末 40 行仍记 P1431 仍开/无玩法入口
+[PASS] 20 原型单测 game/tools/mb104-cook.test.ts 存在且 6 例 :: 用例数=6
+
+SUMMARY PASS 21/21 ALL_GREEN
+定性：以上只证明现状（四料原型无产品入口、无假按钮、P1431 仍开），不改变 P1431 状态。

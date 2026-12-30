@@ -1,0 +1,287 @@
+{
+  "started_at": "2026-12-30T10:22:47",
+  "deployed": {
+    "checked": 18,
+    "same": 18,
+    "rows": [
+      {
+        "path": "assets/beat-BvuCukCG.js",
+        "status": 200,
+        "bytes": 3283,
+        "same": true,
+        "local_sha256": "09b4877585c27216827bb41702d67b3d1a8d7e0dd0f114ea4712f23d5c75aac7",
+        "online_sha256": "09b4877585c27216827bb41702d67b3d1a8d7e0dd0f114ea4712f23d5c75aac7"
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "bytes": 69404,
+        "same": true,
+        "local_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9",
+        "online_sha256": "ffbfa6725057750e1879a8860caddce7c243e7b3e4f26bedec2fc88b9f707bc9"
+      },
+      {
+        "path": "assets/index-C8o7n1lL.css",
+        "status": 200,
+        "bytes": 222156,
+        "same": true,
+        "local_sha256": "4b594cd545bfa92689b0485b650c7ed0b95424e7a01fa6c3e5b5b27c9fd375ad",
+        "online_sha256": "4b594cd545bfa92689b0485b650c7ed0b95424e7a01fa6c3e5b5b27c9fd375ad"
+      },
+      {
+        "path": "assets/index-CaCqv0xd.js",
+        "status": 200,
+        "bytes": 789917,
+        "same": true,
+        "local_sha256": "8f5d1563f847fb7e96d8554854d8a2bc2494b4f99758da090070018b3f73e087",
+        "online_sha256": "8f5d1563f847fb7e96d8554854d8a2bc2494b4f99758da090070018b3f73e087"
+      },
+      {
+        "path": "assets/ledger-pJBuq_s_.js",
+        "status": 200,
+        "bytes": 8666,
+        "same": true,
+        "local_sha256": "8721acacfa466c790fa509c3236ae5bacb0d6e6885634f695e2c002d15773641",
+        "online_sha256": "8721acacfa466c790fa509c3236ae5bacb0d6e6885634f695e2c002d15773641"
+      },
+      {
+        "path": "assets/panels-DK0u555J.js",
+        "status": 200,
+        "bytes": 100141,
+        "same": true,
+        "local_sha256": "49a7afda2fc719bee5af41f7482ca32886b7ab5ee252978d4bc1bc9e5fe821a3",
+        "online_sha256": "49a7afda2fc719bee5af41f7482ca32886b7ab5ee252978d4bc1bc9e5fe821a3"
+      },
+      {
+        "path": "assets/phaser-Bgwb66B1.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true,
+        "local_sha256": "fdb45a5f9ce027f56b8f8731c874e4ec0965b6f76de33673d31ab0791872c276",
+        "online_sha256": "fdb45a5f9ce027f56b8f8731c874e4ec0965b6f76de33673d31ab0791872c276"
+      },
+      {
+        "path": "assets/posterView-DttmUUWY.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true,
+        "local_sha256": "b37e92498dd4d0489077d3a048d6264aad5929b69a4e6f46a142e82ef675d3df",
+        "online_sha256": "b37e92498dd4d0489077d3a048d6264aad5929b69a4e6f46a142e82ef675d3df"
+      },
+      {
+        "path": "assets/setup-B9DiHQDv.js",
+        "status": 200,
+        "bytes": 3874,
+        "same": true,
+        "local_sha256": "27e4b695f12c687ab1c2acbe32d5c1eea16239f1d8d895973ceb20b0ac20a0ad",
+        "online_sha256": "27e4b695f12c687ab1c2acbe32d5c1eea16239f1d8d895973ceb20b0ac20a0ad"
+      },
+      {
+        "path": "assets/world-C5T0fLxJ.js",
+        "status": 200,
+        "bytes": 11802,
+        "same": true,
+        "local_sha256": "00f271e7a1f41beba420722c90055210588e38734b4439fdf6bbcd6e37828f53",
+        "online_sha256": "00f271e7a1f41beba420722c90055210588e38734b4439fdf6bbcd6e37828f53"
+      },
+      {
+        "path": "assets.manifest.json",
+        "status": 200,
+        "bytes": 15981,
+        "same": true,
+        "local_sha256": "8bb8c7d30bfde8a23ab8e71c0d17b40cd0d10c97075ad04ee2b4c30aeaa30598",
+        "online_sha256": "8bb8c7d30bfde8a23ab8e71c0d17b40cd0d10c97075ad04ee2b4c30aeaa30598"
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true,
+        "local_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03",
+        "online_sha256": "f59e9b6f071edfdc2a5af267565616b7d9452343ba08567ed9038668852e9e03"
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true,
+        "local_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104",
+        "online_sha256": "41821583462c22cbaa0e7dafa6bf2280737c86ca78c29c2c9607feb6709e2104"
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true,
+        "local_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b",
+        "online_sha256": "c9be900aad223abec2e8a2d5c5f47e61e76640591d9e77b6630b4c9f9479294b"
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true,
+        "local_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449",
+        "online_sha256": "a8beeb47b143591786cb1e68becf70332ba4276d3dfb11bd8b38408cb2deb449"
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 2450,
+        "same": true,
+        "local_sha256": "076469f42c651c982afcb2f0fcee062de62aa1f8adf097b42dea6952e8de0751",
+        "online_sha256": "076469f42c651c982afcb2f0fcee062de62aa1f8adf097b42dea6952e8de0751"
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true,
+        "local_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5",
+        "online_sha256": "02ddd0642aa53dd8e84b5599b130e4fbffb63ecdc4121f351f89bcfb19f8d6c5"
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true,
+        "local_sha256": "fc83adb23de0758d9c5ba7812f3643ae0cc3e6ea345c9331bcbfb4772758b22f",
+        "online_sha256": "fc83adb23de0758d9c5ba7812f3643ae0cc3e6ea345c9331bcbfb4772758b22f"
+      }
+    ],
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "index-CaCqv0xd.js",
+      "index-C8o7n1lL.css"
+    ]
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "daily_select": {
+    "act": "cards",
+    "art": "v5",
+    "select": {
+      "ready": "1",
+      "issues": ""
+    },
+    "cards": 3
+  },
+  "desktop": {
+    "deep": {
+      "sechints_ok": true,
+      "hint_count": 28,
+      "bad_hints": [],
+      "bad_lines": [],
+      "locks_ok": true,
+      "lock_count": 8,
+      "tcard_count": 41,
+      "shop_hard": true,
+      "shop_shadow": "rgb(122, 74, 54) 0px 0px 0px 2px inset, rgb(53, 34, 36) 4px 4px 0px 0px",
+      "perk_ok": true,
+      "perk_count": 16
+    },
+    "prefs": {
+      "open": true,
+      "bg": "rgb(251, 240, 205)",
+      "border": "3px solid rgb(23, 24, 32)",
+      "shadow": "rgb(53, 34, 36) 4px 4px 0px 0px",
+      "x": 509.1,
+      "y": 7,
+      "w": 421.9,
+      "h": 886,
+      "inViewport": true,
+      "rows": 16,
+      "badRows": 0
+    },
+    "s2": {
+      "cash": "¥15,000",
+      "rev": "0",
+      "target": "¥21,000",
+      "grade": "0",
+      "stateCash": 15000,
+      "stateMonthRevenue": 0,
+      "stateMonthTarget": 21000,
+      "stateGrade": 0,
+      "rightText": "候 餐 顾 客\n吃\n上班族\n¥13\n午休一小时，赶时间\n街坊\n排队\n0/12\n满意\n--\n座位 4 · 2.0 分/碗\n灶位上限 200 碗\n客流 130/日\n人情 0\n比赛 5 个月后\n热卖槽 0%（有人排队且满意才涨） · 今日动作 0/3\n还差 25\n端碗·没客\n招呼 ¥30",
+      "cookText": "老 友 粉 · 现 炒 现 煮\n炒料\n煮粉\n合煮\n出餐\n炒料 + 煮粉 双锅并行 · 还要 1 分钟 · 一碗约 1.0 分",
+      "trayText": "浇头 · 点一下加进这碗\n0/21\n酸笋\n豆豉\n酸辣椒\n西红柿\n生菜\n豆芽\n葱花\n猪杂\n猪粉肠\n猪花肠\n猪肚\n猪肝\n猪肉片\n瘦肉片\n碎肉\n牛肉片\n牛腩\n煎蛋\n生鸡蛋\n鹌鹑蛋\n油条",
+      "trayChips": 21,
+      "todayEntry": 1
+    }
+  },
+  "landscape": {
+    "pane": {
+      "sw": 1474,
+      "cw": 1474
+    },
+    "mb": {
+      "sw": 1494,
+      "cw": 1494
+    },
+    "vp": {
+      "w": 844,
+      "h": 390,
+      "sw": 844
+    }
+  },
+  "guard": {
+    "skin": null,
+    "site": true,
+    "today": 0,
+    "overlay": 0
+  },
+  "checks": {
+    "daily_v5_select_regression": true,
+    "desktop_deep_sechint_v5_contrast": true,
+    "desktop_deep_no_dotted_dashed_lines": true,
+    "desktop_locked_cells_cards_opacity1_solid": true,
+    "desktop_shopmap_hard_shadow": true,
+    "desktop_perk_nodes_solid_hard_shadow": true,
+    "desktop_settings_paper_hard_and_solid_rows": true,
+    "desktop_s2_values_and_right_stove_toppings_render": false,
+    "landscape_recipe_no_overflow": true,
+    "daily_guard_not_hit_by_classic_residual": true
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 8,
+  "api_rows": [
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/daily"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    },
+    {
+      "status": 200,
+      "url": "http://8.134.86.249/laoyou-api/line"
+    }
+  ],
+  "api_non_2xx": [],
+  "requests_total": 40,
+  "ok": false,
+  "finished_at": "2026-12-30T10:23:17"
+}
