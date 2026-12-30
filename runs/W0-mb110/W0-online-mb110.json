@@ -1,0 +1,302 @@
+{
+  "started_at": "2026-12-31T00:28:10",
+  "browser": "Chromium 148.0.7778.96",
+  "base": "http://8.134.86.249/laoyoufen/",
+  "deployed": {
+    "base": "http://8.134.86.249/laoyoufen/",
+    "rows": [
+      {
+        "path": "assets/beat-B8ucj8Bc.js",
+        "status": 200,
+        "bytes": 4334,
+        "same": true
+      },
+      {
+        "path": "assets/beat-DKS9Xb91.js",
+        "status": 200,
+        "bytes": 3268,
+        "same": true
+      },
+      {
+        "path": "assets/bottleneck-DdG29FLl.js",
+        "status": 200,
+        "bytes": 211941,
+        "same": true
+      },
+      {
+        "path": "assets/classicCanvasPilot-hqNOnV5q.js",
+        "status": 200,
+        "bytes": 7671,
+        "same": true
+      },
+      {
+        "path": "assets/customers-CR2TnmQy.js",
+        "status": 200,
+        "bytes": 4117,
+        "same": true
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "bytes": 69404,
+        "same": true
+      },
+      {
+        "path": "assets/index-BFJwXdt2.css",
+        "status": 200,
+        "bytes": 232173,
+        "same": true
+      },
+      {
+        "path": "assets/index-fMuZW6LA.js",
+        "status": 200,
+        "bytes": 533294,
+        "same": true
+      },
+      {
+        "path": "assets/ledger-0TeC5sCB.js",
+        "status": 200,
+        "bytes": 8695,
+        "same": true
+      },
+      {
+        "path": "assets/months-CJoF6lLV.js",
+        "status": 200,
+        "bytes": 57823,
+        "same": true
+      },
+      {
+        "path": "assets/panels-DaOi1SaL.js",
+        "status": 200,
+        "bytes": 102339,
+        "same": true
+      },
+      {
+        "path": "assets/phaser-BFndQuqy.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true
+      },
+      {
+        "path": "assets/posterView-Befu93u6.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true
+      },
+      {
+        "path": "assets/setup-Cv4a9SWP.js",
+        "status": 200,
+        "bytes": 3912,
+        "same": true
+      },
+      {
+        "path": "assets/world-CV_fm6vP.js",
+        "status": 200,
+        "bytes": 11848,
+        "same": true
+      },
+      {
+        "path": "assets.manifest.json",
+        "status": 200,
+        "bytes": 15981,
+        "same": true
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 3032,
+        "same": true
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true
+      }
+    ],
+    "checked": 23,
+    "same": 23,
+    "html_bytes": 2991,
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "assets/index-fMuZW6LA.js",
+      "assets/index-BFJwXdt2.css"
+    ]
+  },
+  "checks": {
+    "daily_v5_select_regression": true,
+    "desktop_default_no_canvas_pilot": true,
+    "desktop_a11y_roles": true,
+    "desktop_focus_trap_30_tabs": true,
+    "desktop_esc_closes_and_refocus": true,
+    "desktop_canvas_pilot_ledger": true,
+    "desktop_canvas_pilot_hides_on_shop_and_close": true,
+    "portrait_p1433_integer_device_tier": true,
+    "portrait_default_pixel_fit_untouched": true,
+    "daily_guard_not_hit": true
+  },
+  "details": {
+    "daily_select": {
+      "act": "cards",
+      "art": "v5",
+      "select": {
+        "ready": "1",
+        "issues": ""
+      },
+      "cards": 3
+    },
+    "desktop_a11y": {
+      "open": {
+        "found": true,
+        "role": "dialog",
+        "ariaModal": "true",
+        "label": "账本 · 月度与年度结算",
+        "tabCount": 7,
+        "tabRolesOk": true,
+        "selected": [
+          "mtab-ledger"
+        ],
+        "controlsOk": true,
+        "paneCount": 7,
+        "paneRolesOk": true,
+        "activeInModal": true,
+        "activeTag": "BUTTON",
+        "activeTab": null,
+        "pilotCount": 0
+      },
+      "escaped": 0,
+      "afterEsc": {
+        "modalHidden": true,
+        "activeTag": "BUTTON",
+        "activeTab": "ledger",
+        "pilotCount": 0
+      }
+    },
+    "desktop_pilot": {
+      "on": {
+        "count": 1,
+        "hidden": false,
+        "visible": true,
+        "w": 1071,
+        "h": 466,
+        "canvasW": 960,
+        "canvasH": 600,
+        "pointerEvents": "none",
+        "ariaHidden": "true",
+        "domLedgerVisible": true
+      },
+      "shop": {
+        "count": 1,
+        "hidden": true,
+        "visible": false,
+        "w": 0,
+        "h": 0,
+        "canvasW": 960,
+        "canvasH": 600,
+        "pointerEvents": "none",
+        "ariaHidden": "true",
+        "domLedgerVisible": true
+      },
+      "back": {
+        "count": 1,
+        "hidden": false,
+        "visible": true,
+        "w": 1071,
+        "h": 466,
+        "canvasW": 960,
+        "canvasH": 600,
+        "pointerEvents": "none",
+        "ariaHidden": "true",
+        "domLedgerVisible": true
+      },
+      "closed": {
+        "count": 1,
+        "hidden": true,
+        "visible": false,
+        "w": 0,
+        "h": 0,
+        "canvasW": 960,
+        "canvasH": 600,
+        "pointerEvents": "none",
+        "ariaHidden": "true",
+        "domLedgerVisible": false
+      }
+    },
+    "portrait_integer": {
+      "pixelFit": "integer",
+      "tier": "device",
+      "fallback": null,
+      "label": "0.5× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 2）；自 0.5417× 向下吸附",
+      "bg": {
+        "w": 360,
+        "h": 225,
+        "fit": "contain",
+        "pos": "0% 0%"
+      },
+      "docSW": 390,
+      "innerW": 390,
+      "stageW": 390.0096435546875
+    },
+    "portrait_default": {
+      "pixelFit": null,
+      "tier": null,
+      "fallback": null,
+      "label": "",
+      "bg": {
+        "w": 390,
+        "h": 243.8,
+        "fit": "contain",
+        "pos": "0% 0%"
+      },
+      "docSW": 390,
+      "innerW": 390,
+      "stageW": 390.0096435546875
+    },
+    "daily_guard": {
+      "skin": null,
+      "pilot": 0,
+      "classicTabs": 0,
+      "site": 3,
+      "pixelFit": null
+    }
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 9,
+  "api_non_2xx": [],
+  "requests_total": 80,
+  "finished_at": "2026-12-31T00:28:49",
+  "ok": true
+}
