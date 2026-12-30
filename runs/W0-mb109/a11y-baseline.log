@@ -1,0 +1,21 @@
+MB109 a11y baseline probe (read-only, NOT a gate)
+url=http://localhost:4277 seed=11 tabs=recipe,staff,shop,perk,contest,collection,ledger tabPresses=45
+[desktop-1440x900] entered classic
+[desktop-1440x900] tab=recipe pane=recipe docOverflow=False modalBodyDelta=0 paneDelta=0 btns=61 smallBtns=28 tabbables=83 activeFocus=button
+[desktop-1440x900] tab=staff pane=staff docOverflow=False modalBodyDelta=0 paneDelta=0 btns=51 smallBtns=28 tabbables=48 activeFocus=button
+[desktop-1440x900] tab=shop pane=shop docOverflow=False modalBodyDelta=0 paneDelta=0 btns=49 smallBtns=28 tabbables=169 activeFocus=button
+[desktop-1440x900] tab=perk pane=perk docOverflow=False modalBodyDelta=0 paneDelta=0 btns=64 smallBtns=28 tabbables=64 activeFocus=button
+[desktop-1440x900] tab=contest pane=contest docOverflow=False modalBodyDelta=0 paneDelta=0 btns=51 smallBtns=28 tabbables=52 activeFocus=button
+[desktop-1440x900] tab=collection pane=collection docOverflow=False modalBodyDelta=0 paneDelta=0 btns=48 smallBtns=28 tabbables=48 activeFocus=button
+[desktop-1440x900] tab=ledger pane=ledger docOverflow=False modalBodyDelta=0 paneDelta=0 btns=48 smallBtns=28 tabbables=48 activeFocus=button
+[mobile-390x844] entered classic
+[mobile-390x844] tab=recipe pane=recipe docOverflow=False modalBodyDelta=0 paneDelta=0 btns=40 smallBtns=0 tabbables=72 activeFocus=button
+[mobile-390x844] tab=staff pane=staff docOverflow=False modalBodyDelta=0 paneDelta=0 btns=35 smallBtns=0 tabbables=45 activeFocus=button
+[mobile-390x844] tab=shop pane=shop docOverflow=False modalBodyDelta=0 paneDelta=0 btns=33 smallBtns=0 tabbables=166 activeFocus=button
+[mobile-390x844] tab=perk pane=perk docOverflow=False modalBodyDelta=0 paneDelta=0 btns=48 smallBtns=0 tabbables=61 activeFocus=button
+[mobile-390x844] tab=contest pane=contest docOverflow=False modalBodyDelta=0 paneDelta=0 btns=35 smallBtns=0 tabbables=49 activeFocus=button
+[mobile-390x844] tab=collection pane=collection docOverflow=False modalBodyDelta=0 paneDelta=0 btns=32 smallBtns=0 tabbables=45 activeFocus=button
+[mobile-390x844] tab=ledger pane=ledger docOverflow=False modalBodyDelta=0 paneDelta=0 btns=32 smallBtns=0 tabbables=45 activeFocus=button
+elapsedSec=23.5
+[desktop-1440x900] SUMMARY entered=True tabsVisited=7 docOverflowTabs=0 scrollOverflowTabs=0 smallButtonsUnique=28 smallLinksUnique=0 unnamedModalButtons=0 tabAria={"count": 49, "withRole": 0, "withAriaLabel": 0, "withText": 49, "withAriaSelected": 0, "withAriaControls": 0, "withRoleTablist": 0} focus={"presses": 315, "unique": 126, "withIndicator": 125, "withoutIndicator": 1, "escapedModalSteps": 169, "noneSteps": 6} errors(page=0 console=0 apiConsole=1)
+[mobile-390x844] SUMMARY entered=True tabsVisited=7 docOverflowTabs=0 scrollOverflowTabs=0 smallButtonsUnique=0 smallLinksUnique=0 unnamedModalButtons=0 tabAria={"count": 49, "withRole": 0, "withAriaLabel": 0, "withText": 49, "withAriaSelected": 0, "withAriaControls": 0, "withRoleTablist": 7} focus={"presses": 315, "unique": 120, "withIndicator": 120, "withoutIndicator": 0, "escapedModalSteps": 180, "noneSteps": 6} errors(page=0 console=0 apiConsole=1)

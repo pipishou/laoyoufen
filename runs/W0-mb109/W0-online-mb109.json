@@ -1,0 +1,378 @@
+{
+  "started_at": "2026-12-30T17:14:23",
+  "browser": "Chromium 148.0.7778.96",
+  "base": "http://8.134.86.249/laoyoufen/",
+  "deployed": {
+    "base": "http://8.134.86.249/laoyoufen/",
+    "rows": [
+      {
+        "path": "assets/beat-CpopXAuu.js",
+        "status": 200,
+        "bytes": 3283,
+        "same": true
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "bytes": 69404,
+        "same": true
+      },
+      {
+        "path": "assets/index-COABoQJB.css",
+        "status": 200,
+        "bytes": 230768,
+        "same": true
+      },
+      {
+        "path": "assets/index-DFvhAsQV.js",
+        "status": 200,
+        "bytes": 804580,
+        "same": true
+      },
+      {
+        "path": "assets/ledger-C_qxSF-v.js",
+        "status": 200,
+        "bytes": 8666,
+        "same": true
+      },
+      {
+        "path": "assets/panels-JdDtQxNe.js",
+        "status": 200,
+        "bytes": 100141,
+        "same": true
+      },
+      {
+        "path": "assets/phaser-t3f3Twwt.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true
+      },
+      {
+        "path": "assets/posterView-DTWJaN7-.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true
+      },
+      {
+        "path": "assets/setup-ClUA7ZWI.js",
+        "status": 200,
+        "bytes": 3874,
+        "same": true
+      },
+      {
+        "path": "assets/world-CDCRFglO.js",
+        "status": 200,
+        "bytes": 11802,
+        "same": true
+      },
+      {
+        "path": "assets.manifest.json",
+        "status": 200,
+        "bytes": 15981,
+        "same": true
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 2452,
+        "same": true
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true
+      }
+    ],
+    "checked": 18,
+    "same": 18,
+    "html_bytes": 2413,
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "assets/index-DFvhAsQV.js",
+      "assets/index-COABoQJB.css"
+    ]
+  },
+  "checks": {
+    "daily_v5_select_regression": true,
+    "desktop_prep_opens_honestly": true,
+    "desktop_p1432_pill_frenzy_econ_cust": true,
+    "desktop_cook_entry_in_card": true,
+    "desktop_cook_dialog_honest": true,
+    "desktop_cook_esc_refocus": true,
+    "portrait_half_backdrop_only": true,
+    "portrait_fallback_44": true,
+    "portrait_dialog_fit": true,
+    "portrait_contain_canvas": true,
+    "daily_guard_not_hit": true
+  },
+  "details": {
+    "daily_select": {
+      "act": "cards",
+      "art": "v5",
+      "select": {
+        "ready": "1",
+        "issues": ""
+      },
+      "cards": 3
+    },
+    "desktop": {
+      "prep": {
+        "pill": {
+          "text": "● 开门营业",
+          "cls": "pill prep"
+        },
+        "fz": {
+          "title": "热卖槽 0%（有人排队且满意才涨）",
+          "text": "热卖槽 0%（有人排队且满意才涨）"
+        },
+        "econ": {
+          "title": "一碗 6.0 分：炒锅 2.2 · 汤锅 2.2 · 粉篓 1.6｜最慢是炒锅（2.2 分）",
+          "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+        },
+        "cust": {
+          "has": false,
+          "rows": 0
+        },
+        "trigger": {
+          "host": "cook",
+          "inCook": true,
+          "rect": {
+            "x": 141.1,
+            "y": 543.8,
+            "w": 199.2,
+            "h": 35.2
+          },
+          "display": "flex"
+        },
+        "topbar": {
+          "sw": 1024,
+          "cw": 1024,
+          "h": 60.9
+        },
+        "skin": "v5",
+        "pixelFit": null
+      },
+      "open": {
+        "pill": {
+          "text": "● 营业中 · 06:04（还剩 119 分）",
+          "cls": "pill live"
+        },
+        "fz": {
+          "title": "热卖槽 0%（有人排队且满意才涨） · 今日动作 0/3",
+          "text": "热卖槽 0%（有人排队且满意才涨） · 今日动作 0/3"
+        },
+        "econ": {
+          "title": "一碗 6.0 分：炒锅 2.2 · 汤锅 2.2 · 粉篓 1.6｜最慢是炒锅（2.2 分）",
+          "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+        },
+        "cust": {
+          "has": true,
+          "rows": 1
+        },
+        "trigger": {
+          "host": "cook",
+          "inCook": true,
+          "rect": {
+            "x": 141.1,
+            "y": 567.5,
+            "w": 199.2,
+            "h": 35.2
+          },
+          "display": "flex"
+        },
+        "topbar": {
+          "sw": 1024,
+          "cw": 1024,
+          "h": 60.9
+        },
+        "skin": "v5",
+        "pixelFit": null
+      },
+      "dialog": {
+        "found": true,
+        "visible": true,
+        "role": "dialog",
+        "ariaModal": "true",
+        "w": 560,
+        "h": 321.2,
+        "x": 440,
+        "y": 289.4,
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px rgb(23, 24, 32)",
+        "title": "今日四料手操",
+        "notice": "一天一锅 · 只练手，不改营收与评分",
+        "mats": [
+          {
+            "id": "soup.sourbamboo",
+            "text": "酸笋下一味"
+          },
+          {
+            "id": "soup.douchi",
+            "text": "豆豉未到"
+          },
+          {
+            "id": "soup.garlic",
+            "text": "蒜米未到"
+          },
+          {
+            "id": "soup.chili",
+            "text": "辣椒酱未到"
+          }
+        ]
+      },
+      "afterEsc": {
+        "hidden": true,
+        "activeIsTrigger": true
+      }
+    },
+    "portrait": {
+      "half": {
+        "pixelFit": "half",
+        "bg": {
+          "objectFit": "contain",
+          "position": "0% 0%",
+          "rendering": "crisp-edges"
+        },
+        "canvas": {
+          "objectFit": "cover",
+          "position": "50% 100%"
+        },
+        "slotDisplay": "none",
+        "fallback": {
+          "text": "四料手操",
+          "w": 0,
+          "h": 0,
+          "display": "flex"
+        },
+        "docSW": 390,
+        "innerW": 390,
+        "stage": {
+          "x": -0.0048065185546875,
+          "y": 0.16668701171875,
+          "width": 390.0096435546875,
+          "height": 843.6666259765625,
+          "top": 0.16668701171875,
+          "right": 390.0048370361328,
+          "bottom": 843.8333129882812,
+          "left": -0.0048065185546875
+        }
+      },
+      "fallback": {
+        "text": "四料手操",
+        "w": 70.1,
+        "h": 44,
+        "display": "flex"
+      },
+      "dialog": {
+        "found": true,
+        "visible": true,
+        "role": "dialog",
+        "ariaModal": "true",
+        "w": 370,
+        "h": 302.7,
+        "x": 10,
+        "y": 270.7,
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px rgb(23, 24, 32)",
+        "title": "今日四料手操",
+        "notice": "一天一锅 · 只练手，不改营收与评分",
+        "mats": [
+          {
+            "id": "soup.sourbamboo",
+            "text": "酸笋下一味"
+          },
+          {
+            "id": "soup.douchi",
+            "text": "豆豉未到"
+          },
+          {
+            "id": "soup.garlic",
+            "text": "蒜米未到"
+          },
+          {
+            "id": "soup.chili",
+            "text": "辣椒酱未到"
+          }
+        ]
+      }
+    },
+    "contain": {
+      "pixelFit": "contain",
+      "bg": {
+        "objectFit": "contain",
+        "position": "0% 0%",
+        "rendering": "crisp-edges"
+      },
+      "canvas": {
+        "objectFit": "contain",
+        "position": "50% 0%"
+      },
+      "slotDisplay": "none",
+      "fallback": {
+        "text": "四料手操",
+        "w": 0,
+        "h": 0,
+        "display": "flex"
+      },
+      "docSW": 390,
+      "innerW": 390,
+      "stage": {
+        "x": -0.0048065185546875,
+        "y": 0.16668701171875,
+        "width": 390.0096435546875,
+        "height": 843.6666259765625,
+        "top": 0.16668701171875,
+        "right": 390.0048370361328,
+        "bottom": 843.8333129882812,
+        "left": -0.0048065185546875
+      }
+    },
+    "guard": {
+      "skin": null,
+      "cook": 0,
+      "dialog": 0,
+      "overlays": 0,
+      "site": 3
+    }
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 16,
+  "api_non_2xx": [],
+  "requests_total": 48,
+  "finished_at": "2026-12-30T17:15:00",
+  "ok": true
+}
