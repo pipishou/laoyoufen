@@ -1,0 +1,115 @@
+/*
+ * 批 MB107′ · P1434 残项 CSS-only 收口（classic V5）
+ * 全部规则限定 html[data-classic-skin="v5"]；只动颜色 / 边框 / 阴影 / 不透明度，
+ * 不动尺寸、display、布局、字体与事件；不使用 !important。
+ * 依赖加载顺序：本文件必须在 classic-v5-deep.css、classic-v5-prefs.css 之后
+ * （同特异度的规则靠后者胜出），由 W0 在 game/index.html 末尾引入。
+ *
+ * 已由既有文件覆盖、本文件不再重复的残项（实测见 runs/W0-mb107/residual-report.md）：
+ *   · 设置弹窗 .prefbox/.prefval/.prefhelp/.prefreset/.prefclose 的米纸/墨框/硬影
+ *     → classic-v5.css 的 .card 与 classic-v5-prefs.css；
+ *   · 手机横屏 844×390 的 recipe 横向溢出 → classic-v5-landscape-fix.css（实测 0 溢出）。
+ */
+
+/* ① 段内提示：深靛账册头里用米金，米纸底上用深靛；显式颜色、不用半透明压暗 */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .sechd .sechint {
+  color: #f4e4bc;
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .sechint {
+  color: #26303c;
+  opacity: 1;
+}
+
+/* ② 锁定态：显式米纸 + 木色（对比度 ≥4.5），opacity 1；
+ *    锁定语义靠「? / 第 N 段 / 无星 / 木色」维持，而不是把整块压暗 */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mmap .mcell.lock,
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mcell.lock {
+  opacity: 1;
+  background: #f4e4bc;
+  color: #171820;
+  border-style: solid;
+  border-color: #7a4a36;
+  box-shadow: none;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mmap .mcell.lock b,
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .mcell.lock .mlock {
+  color: #7a4a36;
+  opacity: 1;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="collection"] .tcard:not(.on) {
+  opacity: 1;
+  background: #fbf0cd;
+  color: #7a4a36;
+  border-style: solid;
+  border-color: #7a4a36;
+  box-shadow: inset 0 0 0 1px #c9a26b;
+}
+
+/* ③ 分隔线：点线 / 虚线 / 透明边 + inset 伪装 → V5 沙色实线 */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .lrow,
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .empty2 {
+  border-bottom-style: solid;
+  border-bottom-color: #c9a26b;
+  box-shadow: none;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .nrow2,
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .nrow2.locked {
+  border-bottom-style: solid;
+  border-bottom-color: #c9a26b;
+  box-shadow: none;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .nrow2:last-child {
+  border-bottom-style: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .mpage {
+  border-top-style: solid;
+  border-top-color: #c9a26b;
+  box-shadow: none;
+}
+
+/* ④ 店铺地图 / 手艺树 / 顶底栏：旧沙色软影、虚线边 → V5 墨框 + 木色硬影 */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .shopmap {
+  border-color: #171820;
+  box-shadow: inset 0 0 0 2px #7a4a36, 4px 4px 0 #352224;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .shopmap .sm,
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .smlegend .smk {
+  box-shadow: inset -2px -2px 0 #7a4a36;
+}
+/* 未点亮的节点（.blk / .rec / 裸 .pc）：米纸 + 木色 + 实线边 + 硬影；
+ * .can / .on 不在此列，保持原有彩色/点亮态（它们本来就是实线边） */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .ptree .pc:not(.can):not(.on) {
+  opacity: 1;
+  background: #f4e4bc;
+  color: #7a4a36;
+  border-style: solid;
+  border-color: #7a4a36;
+  box-shadow: 3px 3px 0 #352224;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane] .ptree .pc.rec {
+  outline-style: solid;
+  outline-color: #171820;
+}
+html[data-classic-skin="v5"] #topbar {
+  border-bottom-color: #090d12;
+  box-shadow: 0 3px 0 #7a4a36;
+}
+html[data-classic-skin="v5"] #bottombar {
+  border-top-color: #171820;
+  box-shadow: 0 -3px 0 #d7a343;
+}
+
+/* ⑤ 设置弹窗：钉住米纸 + 墨框 + 硬影；行分隔线由点线改实线
+ *    （其余 .prefval/.prefhelp/.prefreset/.prefclose 已由 classic-v5-prefs.css 覆盖） */
+html[data-classic-skin="v5"] #hud .prefmodal .prefbox {
+  background: #fbf0cd;
+  border-color: #171820;
+  box-shadow: 4px 4px 0 #352224;
+}
+html[data-classic-skin="v5"] #hud .prefmodal .prefrow:not(:last-child) {
+  border-bottom-style: solid;
+  border-bottom-color: #c9a26b;
+}

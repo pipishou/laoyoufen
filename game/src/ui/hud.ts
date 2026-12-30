@@ -8,12 +8,8 @@ import { isPressureEvent } from "../sim/events";
 import { TOPPINGS } from "../data/ingredients";
 import { LIKES_TOTAL } from "../sim/collection";
 import { clockOf, minutesLeft, SHOP_CLOSE_LABEL, SHOP_OPEN_LABEL } from "../sim/shop-hours";
-import { queueMaxOf } from "../sim/unlocks";
-import { favorOf } from "../sim/favor";
 import { hookVoiceContext, hookVoiceKeyFor, nextHook } from "../sim/hook";
-import { tierBudgetPct } from "../sim/guest-tier";
 import { tierById } from "../data/guest-tier";
-import { checkGrade } from "../sim/grade";
 import { alignMarks } from "../sim/align";
 import { DEMAND_DAY } from "../data/demand";
 import { crewFacts } from "../sim/crew";
@@ -47,21 +43,15 @@ import {
 } from "./toast-clock";
 import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
-import { priceTolerance, SERVE_MINUTES } from "../sim/customer";
 import type { DayRecord, GameState } from "../sim/state";
 // 批 MB31′（解 P1034）：存档进出的结果类型 —— HUD 只念，不判（判定在 `sim/save-io.ts`）
 import type { SaveActionResult } from "../sim/save-io";
-import { demandCapOf } from "../sim/district";
 import { hedgedMarketIds, investSlotsWords, leanedMarketIds } from "../sim/invest";
 import {
-  FRENZY_MANUAL_MIN,
   SHIFT_PULL_COST,
   SHIFT_PULL_MINUTES,
   SHIFT_SERVE_MINUTES,
   absDayOf,
-  frenzyActive,
-  frenzyLeftMinutes,
-  frenzyManualCheck,
   frenzyManualStart,
   shiftCheck,
   shiftStart,
@@ -72,6 +62,7 @@ import { mountPhoneDock } from "./phoneDock";
 import { paintPixelV5ClassicBackdrop } from "./pixelV5";
 // 批 MB106′（P1432 · S2 第一刀）：顶栏与左卡月报改从只读视图模型 `classicWorkbench(state)` 取值。
 import { classicWorkbench } from "./classicWorkbench";
+import type { ClassicToppingRow } from "./classicWorkbench";
 import { mountClassicTodayCards } from "./classicTodayCardsPanel";
 
 /** 成就进度显示：上万用「1.2万」，避免长串数字把成就条挤爆 */
@@ -81,8 +72,7 @@ function fmtProgress(n: number): string {
   return String(Math.round(n));
 }
 import type { RecipeScore } from "../sim/score";
-import { bowlMinutes, serveMultiplier } from "../sim/staff";
-import { equipServeMultiplier, slowestStation, stageMinutes } from "../sim/equipment";
+import { slowestStation, stageMinutes } from "../sim/equipment";
 import { STATION_NAMES } from "../data/equipment";
 import {
   marketOf,
@@ -90,7 +80,7 @@ import {
   marketWords,
   tomorrowMarketWords,
 } from "../sim/market";
-import { levelOf, nextStep, toppingXpOf, xpWords } from "../sim/topping-xp";
+import { nextStep } from "../sim/topping-xp";
 import { icon } from "./icons";
 
 /**
@@ -1335,18 +1325,22 @@ let lastMarketKey = "";
     if (id) chipById.set(id, btn);
   });
   const topById = new Map(TOPPINGS.map((t) => [t.id, t]));
-  const syncChipXp = (game: GameState): void => {
+  // 批 MB107′（P1432 · S2 第二刀）：浇头熟练度改吃 `classicWorkbench(s).toppings.items`。
+  // 旧写法经 toppingXpOf() 的 xpMap —— 缺字段的老档会写 state.ingredientXp = {}；
+  // VM 是只读的，xp / 等级 / 等级名 / 角标全部与旧口径同值（见 classicWorkbench.ts buildToppings）。
+  const syncChipXp = (items: readonly ClassicToppingRow[]): void => {
+    const vmById = new Map(items.map((item) => [item.id, item]));
     chipById.forEach((btn, id) => {
       const t = topById.get(id);
-      if (!t) return;
-      const xp = toppingXpOf(game, id);
-      const level = levelOf(xp);
+      const vm = vmById.get(id);
+      if (!t || !vm) return;
+      const xp = vm.xp;
       const badge = btn.querySelector<HTMLElement>("[data-xp]");
-      if (badge) badge.textContent = level > 0 ? `${level}` : "";
+      if (badge) badge.textContent = vm.badge;
       const next = nextStep(xp);
       const src = t.source?.[0];
       btn.title =
-        `${t.name}｜${t.tags.join("/")} · 料钱 ¥${t.cost}｜${xpWords(level)}（做过 ${xp} 碗` +
+        `${t.name}｜${t.tags.join("/")} · 料钱 ¥${t.cost}｜${vm.levelText}（做过 ${xp} 碗` +
         `${next === null ? "，已经拿手" : `，再做 ${next} 碗升一级`}）` +
         `${src ? `｜出处：${src.label}「${src.quote}」` : ""}${t.note ? `｜${t.note}` : ""}`;
     });
@@ -2207,6 +2201,11 @@ const render = (s: GameState, score: RecipeScore): void => {
     const wb = classicWorkbench(s);
     const tbStats = wb.topbar.stats;
     const monthReport = wb.left.monthReport;
+    // 批 MB107′（P1432 · S2 第二刀）：右侧候餐 / 灶前 / 浇头三块也从同一份只读 VM 取值。
+    const rightVm = wb.right;
+    const stoveVm = wb.stove;
+    const topVm = wb.toppings;
+    const hotVm = wb.left.hot;
     el.cash.textContent = tbStats.cashText;
     // 批 MB32′（解 P1033）：顶栏现金留一份**分位**读数。
     // 元位是四舍五入的展示，`Math.round(a) - Math.round(b)` 不等于 `round(a-b)`，
@@ -2264,49 +2263,51 @@ const render = (s: GameState, score: RecipeScore): void => {
       if (label) label.textContent = pct(v);
     });
 
-    const waitingList = s.flow.customers.filter((c) => c.status === "waiting");
-    const eatingList = s.flow.customers.filter((c) => c.status === "eating");
-    const queueLen = waitingList.length;
-    el.queue.textContent = `${queueLen}/${queueMaxOf(s)}`;
-    el.queuebar.style.width = `${Math.min(100, (queueLen / queueMaxOf(s)) * 100)}%`;
+    // 批 MB107′（P1432 · S2 第二刀）：候餐 / 满意度 / 产能改从 `classicWorkbench(s)` 只读取值。
+    // 口径同源：right.queue / right.satisfaction / right.capacity（classicWorkbench.ts buildRight）。
+    // 条宽与状态类仍以 VM 的 value 走旧表达式（VM 的 pct 会 clamp 到 0..100，旧 HUD 不钳；
+    // sat 在 sim 里 0..100，但 save.ts 只校验 finite，不钳 —— 为逐字不变不换成钳过的 pct）。
+    const queueVm = rightVm.queue;
+    const satVm = rightVm.satisfaction;
+    const capVm = rightVm.capacity;
+    el.queue.textContent = queueVm.text;
+    el.queuebar.style.width = `${queueVm.pct}%`;
 
-    const sat = s.flow.lastSatisfaction;
-    el.sat.textContent = sat < 0 ? "--" : String(sat);
-    el.satbar.style.width = sat < 0 ? "0%" : `${sat}%`;
-    el.satbar.className = sat < 40 ? "hot" : sat < 60 ? "warm" : "";
-    const serveNow = bowlMinutes(s, SERVE_MINUTES, equipServeMultiplier(s));
+    el.sat.textContent = satVm.display;
+    el.satbar.style.width = satVm.value < 0 ? "0%" : `${satVm.value}%`;
+    // 旧分支：未知 sat(-1) 也落进 sat<40 → "hot"；这里保持同一分支，不改语义。
+    el.satbar.className = satVm.value < 40 ? "hot" : satVm.value < 60 ? "warm" : "";
     // 开罗 Sales Areas：本区越做越腻、别区越长肉。这几枚小牌就是「什么时候搬家／什么时候报比赛」的提示。
-    const pool = demandCapOf(s);
     const contest = isContestMonth(s.month) ? "本月比赛" : `比赛 ${monthsToContest(s.month)} 个月后`;
     // 够格评段位时，这一枚直接写成「可评定」：评段位的按钮在店铺页最上面，
     // 但玩家不会为了找一个按钮把整页滚一遍（试玩 11-20：三个人都被钩子指着去评，
     // 都说找不到入口 —— 那个按钮其实在加购段下面，滚两屏才到）。
     // 批 AK′（解 P430）：够格不等于「今天该做」。只有今天这一件就是评定时才喊；
     // 否则退回比赛日历 —— 试玩 1619 第 15 天就是这颗小牌和钩子各说一件。
-    const gc = checkGrade(s);
+    const gc = monthReport.grade;
     const marks = alignMarks(s);
     const gradeChip =
       gc.ready && marks.hudGradeChip
-        ? `<span class="chip grade hot" title="够格了：去「店铺」页最上面交费评定">${icon("flag")}可评定「${gc.next?.title ?? ""}」</span>`
+        ? `<span class="chip grade hot" title="够格了：去「店铺」页最上面交费评定">${icon("flag")}可评定「${gc.nextTitle}」</span>`
         : `<span class="chip grade">${icon("flag")}${contest}</span>`;
     // 五枚胶囊，各带一枚像素图标：数字靠 tabular-nums 对齐，扫一眼就能读出今天的产能与压力
     el.caprow.innerHTML = [
-      `<span class="chip people">${icon("people")}座位 ${s.venue.seats} · ${serveNow.toFixed(1)} 分/碗</span>`,
+      `<span class="chip people">${icon("people")}座位 ${capVm.seats} · ${capVm.serveMinutesText} 分/碗</span>`,
       // 批 P1-2026-12-14（P1-D16）：`capacity` 是**灶台**的理论产能（灶数 × 每锅碗数），
       // 跟「今天实际卖得出几碗」不是一个口径 —— 后者被座位与翻台卡住（实测 4 座卡在 33 碗）。
       // 一个数字都没改，只把标签说清是哪一个口径。
-      `<span class="chip bowl" title="灶台一锅一锅能出的上限；今天真正卖多少还看座位、翻台和来客">${icon("bowl")}灶位上限 ${s.capacity} 碗</span>`,
-      `<span class="chip flow">${icon("street")}客流 ${pool}/日</span>`,
-      `<span class="chip favor">${icon("heart")}人情 ${favorOf(s)}</span>`,
+      `<span class="chip bowl" title="灶台一锅一锅能出的上限；今天真正卖多少还看座位、翻台和来客">${icon("bowl")}灶位上限 ${capVm.stoveCapacity} 碗</span>`,
+      `<span class="chip flow">${icon("street")}客流 ${capVm.demandCap}/日</span>`,
+      `<span class="chip favor">${icon("heart")}人情 ${capVm.favor}</span>`,
       gradeChip,
     ].join("");
     // 热卖槽（开罗 Ramen Frenzy）：排队 + 吃得满意 → 槽涨；满了 30 分钟来客翻倍。
     // 放在 HUD 上是因为它是**可主动经营的**：想攒满就得留一点排队、又不能把满意度压下去。
-    const live = frenzyActive(s);
-    const fzLeft = frenzyLeftMinutes(s);
+    const live = hotVm.live;
+    const fzLeft = hotVm.leftMinutes;
     // 批 MB78′（2026-12-20）：手机竖屏候餐卡收成一行摘要（点开看详情）。数值与上面三处同源。
     el.rightSum.textContent =
-      `候餐 ${queueLen}/${queueMaxOf(s)} · 满意 ${sat < 0 ? "--" : sat} · 热卖 ${live ? `中 ${fzLeft} 分` : `${Math.round(s.frenzy.gauge)}%`}`;
+      `候餐 ${queueVm.text} · 满意 ${satVm.display} · 热卖 ${live ? `中 ${fzLeft} 分` : `${hotVm.gaugePct}%`}`;
     // 营业期一共三个动作（批 MB21′）：开热卖 / 亲自端碗 / 招呼熟客，各自一天一次。
     // 「今日动作 x/3」是给玩家的总账 —— 单个按钮只能说明自己能不能按，
     // 玩家要的是「今天还剩几件事可做」，这句就是答案（P905 判据里那条「看得见剩余次数」）。
@@ -2317,60 +2318,32 @@ const render = (s: GameState, score: RecipeScore): void => {
     const actTag = s.phase === "open" ? ` · 今日动作 ${actsUsed}/3` : "";
     const fzFull = live
       ? `🔥 热卖中 · 还剩 ${fzLeft} 分（人比平时多一倍）${actTag}`
-      : `热卖槽 ${Math.round(s.frenzy.gauge)}%（有人排队且满意才涨）${actTag}`;
+      : `热卖槽 ${hotVm.gaugePct}%（有人排队且满意才涨）${actTag}`;
     const fzPortrait = typeof document !== "undefined" && document.documentElement.dataset.stage === "portrait";
     el.frenzytxt.title = fzFull;
-    el.frenzytxt.textContent = fzPortrait
-      ? live
-        ? `热卖中 ${fzLeft} 分`
-        : `热卖 ${Math.round(s.frenzy.gauge)}%`
-      : fzFull;
-    el.frenzybar.style.width = live ? "100%" : `${Math.round(s.frenzy.gauge)}%`;
+    el.frenzytxt.textContent = fzPortrait ? hotVm.statusLabel : fzFull;
+    // 竖屏短句 = VM 的 statusLabel（`热卖中 N 分` / `热卖 N%`，与旧分支逐字同款）。
+    // 条宽沿用旧式子不钳（VM.barPct 会 clamp 到 100，而 save.ts 只校验 gauge 是 finite）。
+    el.frenzybar.style.width = live ? "100%" : `${hotVm.gaugePct}%`;
     el.frenzy.className = `frenzy${live ? " live" : ""}`;
-    // 手动开热卖（批 MB20′，解 P891）：能不能点、按钮上写什么，全照 `frenzyManualCheck()`
+    // 手动开热卖（批 MB20′，解 P891）：能不能点、按钮上写什么，全照 sim/frenzy.ts
     // 这一份判据说 —— 门槛只活在一个地方，界面只是把它翻译成人话。
+    // 批 MB107′（P1432 · S2 第二刀）：visible / disabled / label / title 改从
+    // `classicWorkbench(s).left.hot.manual` 取值（buildHot 的文案分支与旧 HUD 逐字同款）。
     // 这一段每帧**无条件**重写（不进任何 key 缓存），所以新字段 `manualDay` 不会
     // 留下旧画面（「面板缓存键」这个坑本仓踩过 13 次，别再往 if 里挪）。
-    const fzCheck = frenzyManualCheck(s);
+    const fzManual = hotVm.manual;
     // 「营业期」由界面判：sim 侧不看 `phase`（替身与量尺直接跑 `advanceMinute()`，
     // phase 一辈子停在 setup/closing —— 把 phase 写进规则，替身就一次都按不到，见 frenzy.ts 注释）。
     // 事件 / 落场 / 日结单这三种挡法仍由 sim 报上来：它们会真的把槽白花掉。
     const fzOpenPhase = s.phase === "open";
     el.rightCard.dataset.live = fzOpenPhase ? "1" : "0";
-    el.fzbtn.hidden = !fzOpenPhase || fzCheck.block === "no-state";
-    el.fzbtn.disabled = !fzCheck.ok;
+    el.fzbtn.hidden = !fzManual.visible;
+    el.fzbtn.disabled = fzManual.disabled;
     // 文案一律短：三个按钮在 320 档要塞进 ~308 屏幕 px 的一行（量过：写全「开热卖 · 用满槽」
     // 会占 128 px，三个加起来 341 > 308，第三个被挤出屏幕）。细节全在 `title` 里。
-    el.fzbtn.textContent =
-      fzCheck.block === "ok"
-        ? "开热卖"
-        : fzCheck.block === "short"
-          ? `还差 ${fzCheck.short}`
-          : fzCheck.block === "used"
-            ? "今天开过"
-            : fzCheck.block === "cooling"
-              ? `冷却 ${fzCheck.cooldownLeft} 分`
-              : fzCheck.block === "live"
-                ? "热卖中"
-                : fzCheck.block === "report"
-                  ? "结完账再开"
-                  : "先处理事情";
-    el.fzbtn.title =
-      fzCheck.block === "ok"
-        ? `槽 ${Math.round(s.frenzy.gauge)}%：现在兑现，来客翻倍半小时（今天只能手动开一次）`
-        : fzCheck.block === "short"
-          ? `槽还差 ${fzCheck.short} 点到 ${FRENZY_MANUAL_MIN}%：门口有人排、客人吃得满意才涨`
-          : fzCheck.block === "used"
-            ? "今天已经手动开过一次了 —— 明天再说；攒满会自动触发，那条路照旧"
-            : fzCheck.block === "cooling"
-              ? `刚热卖完，还要 ${fzCheck.cooldownLeft} 分钟才重新攒`
-              : fzCheck.block === "live"
-                ? "正在热卖，槽先不涨"
-                : fzCheck.block === "report"
-                  ? "打烊单上点「明天继续」之后才能开"
-                  : fzCheck.block === "away"
-                    ? "落场结束之后才能开"
-                    : "事件弹窗关掉之后才能开";
+    el.fzbtn.textContent = fzManual.label;
+    el.fzbtn.title = fzManual.title;
     // 另外两个动作（批 MB21′，解 P905）：文案 / 能否点 / 为什么不能，全照 `shiftCheck()`。
     // 与上一段同样**每帧无条件**重写：它们的状态挂在 `state.flow` 上（见 frenzy.ts 里
     // 「为什么放在 flow」），任何 key 缓存都可能把「还能按」的旧画面留在屏幕上。
@@ -2429,30 +2402,24 @@ const render = (s: GameState, score: RecipeScore): void => {
     if (custKey !== lastCustKey) {
       lastCustKey = custKey;
       // 顾客行带「钱包」：定价是否偏高必须让玩家看得见，否则涨价像白捡钱
-      const tol = priceTolerance(score.total);
-      const rows = [...eatingList, ...waitingList].slice(0, 6).map((c) => {
-        const arch = ARCHETYPE_BY_ID.get(c.archetypeId);
-        const name = arch?.name ?? "顾客";
-        const tag = c.status === "eating" ? "吃" : "等";
-        const note = arch?.note ?? "";
-        // 顾客等级（A8）：钱包这一行必须是**这一档**的钱包，不然「识食的」看着跟路过的
-        const tierDef = tierById(c.tier);
-        const wallet = arch ? Math.round(arch.budget * tol * tierBudgetPct(tierDef)) : 0;
-        const short = arch ? wallet < s.price : false;
+      // 批 MB107′（P1432 · S2 第二刀）：行内容改从 `classicWorkbench(s).right.customers` 取值
+      // （先吃后等、至多 6 行；tag/wallet/short/detail/tierWord 与旧口径同值，见 buildRight）。
+      // 行上仍要 tierById(tierId).note（VM 行不带 note）；空态文案来自 right.emptyText。
+      const rows = rightVm.customers.map((c) => {
         return (
-          `<div class="cust t-${tierDef.id}${short ? " short" : ""}" data-uid="${c.id}" title="${tierDef.note}｜点一下听他说句话">` +
-          `<span class="tag ${c.status}${c.regular ? " reg" : ""}">${c.regular ? "常" : tag}</span>` +
-          `<span class="cn">${name}</span>` +
-          `<span class="cw" title="这一位愿意出到多少钱（含味道带来的溢价）">¥${wallet}</span>` +
-          `<span class="cd">${short ? "嫌贵" : note}</span>` +
-          `<span class="ct">${tierDef.word}</span>` +
+          `<div class="cust t-${c.tierId}${c.short ? " short" : ""}" data-uid="${c.id}" title="${tierById(c.tierId).note}｜点一下听他说句话">` +
+          `<span class="tag ${c.status}${c.regular ? " reg" : ""}">${c.tag}</span>` +
+          `<span class="cn">${c.name}</span>` +
+          `<span class="cw" title="这一位愿意出到多少钱（含味道带来的溢价）">¥${c.wallet}</span>` +
+          `<span class="cd">${c.detail}</span>` +
+          `<span class="ct">${c.tierWord}</span>` +
           `</div>`
         );
       });
       el.custlist.innerHTML =
         rows.length > 0
           ? rows.join("")
-          : `<div class="empty">${s.todayCustomers > 0 ? `今日已接待 ${s.todayCustomers} 位` : "开门后顾客会排到这里"}</div>`;
+          : `<div class="empty">${rightVm.emptyText}</div>`;
     }
 
     el.code.textContent = s.connectCode;
@@ -2472,7 +2439,7 @@ const render = (s: GameState, score: RecipeScore): void => {
       const sm = stageMinutes(s);
       const slow = slowestStation(s);
       el.econ.title = `一碗 ${(sm.total).toFixed(1)} 分：炒锅 ${sm.wok.toFixed(1)} · 汤锅 ${sm.pot.toFixed(1)} · 粉篓 ${sm.basket.toFixed(1)}｜最慢是${STATION_NAMES[slow.station]}（${slow.minutes.toFixed(1)} 分）`;
-  syncChipXp(s);
+    syncChipXp(topVm.items);
     }
     /**
      * 四维九档（B1 批次一）：把「味 62 / 粉 55」换成客人会说的话。
@@ -2524,9 +2491,13 @@ const render = (s: GameState, score: RecipeScore): void => {
       }
     }
 
-    const selected = new Set(s.recipe.toppings);
-    chipEls.forEach((btn) => btn.classList.toggle("on", selected.has(btn.dataset.top ?? "")));
-    topCount.textContent = `${selected.size}/${TOPPINGS.length}`;
+    // 批 MB107′（P1432 · S2 第二刀）：浇头选中态与计数改吃 `classicWorkbench(s).toppings`（只读）。
+    // 旧口径是 new Set(s.recipe.toppings) 的 has/size；VM selected = TOPPINGS∩recipe.toppings 去重计数。
+    // 正常状态下 recipe.toppings 只存合法浇头 id 且不重复（main.ts onToggleTopping / defaults / runDay）
+    // → 同值（重复 id 两边都去重）；只有写坏/非 TOPPINGS 的 id 旧 Set 会计入而 VM 不计（退化输入，已入报告清单）。
+    const topSel = new Map(topVm.items.map((item) => [item.id, item.selected]));
+    chipEls.forEach((btn) => btn.classList.toggle("on", topSel.get(btn.dataset.top ?? "") === true));
+    topCount.textContent = topVm.text;
 
     if (s.todayCustomers !== lastToday) {
       lastToday = s.todayCustomers;
@@ -2576,51 +2547,38 @@ const render = (s: GameState, score: RecipeScore): void => {
 
     // 工序：serveCooldown 从满值倒数，正好当一碗的进度条。
     // 前 55% 炒料与煮粉两口锅并行，55%–95% 合煮，95% 之后盛装出餐。
-    const bowlSpan = Math.max(0.4, s.flow.serveInterval ?? SERVE_MINUTES * serveMultiplier(s));
-    const cool = s.flow.serveCooldown;
-    const cooking = cool > 0;
-    const progress = cooking ? Math.min(1, Math.max(0, 1 - cool / bowlSpan)) : 0;
-    const half = progress >= 0.55;
-    const done = progress >= 0.95;
+    // 批 MB107′（P1432 · S2 第二刀）：灶前步骤格 / 进度条 / 说明文案改吃 `classicWorkbench(s).stove`。
+    // VM.steps 四格 idle/on/done 与旧计算逐格同值（0 炒料、1 煮粉：合煮前 on，合煮后 done；
+    // 2 合煮：done→done、half→on、否则 idle；3 盛装：done→on、否则 idle；非烹饪全 idle）。
+    // VM.progressPct 已 Math.round(progress*100)，非烹饪为 0；VM.hint 与旧 cookSentence 逐字同款；
+    // VM.minutesLeft = Math.max(1, Math.ceil(cool))（仅烹饪时有意义，下面只在 half/else 分支用）。
+    const half = stoveVm.steps[0]?.state === "done";
+    const done = stoveVm.steps[2]?.state === "done";
     el.cookSteps.forEach((node, i) => {
       // 批 MB78′：步骤格是 button.cstep（手机可点），状态类接在 cstep 后面，不许把底类冲掉。
-      let st = "";
-      if (cooking) {
-        // 0 炒料 / 1 煮粉：合煮前都亮着，合煮后算完成
-        if (i <= 1) st = half ? "done" : "on";
-        else if (i === 2) st = done ? "done" : half ? "on" : "";
-        else st = done ? "on" : "";
-      }
-      node.className = st ? `cstep ${st}` : "cstep";
+      const st = stoveVm.steps[i]?.state ?? "idle";
+      node.className = st === "idle" ? "cstep" : `cstep ${st}`;
       // 桌面/平板/横屏显示的是非交互的 span 壳：同一状态接在它身上（老写法 class="on"/"done"）。
       const lbl = el.cookLbls[i];
-      if (lbl) lbl.className = st;
+      if (lbl) lbl.className = st === "idle" ? "" : st;
     });
-    el.cookbar.style.width = cooking ? `${Math.round(progress * 100)}%` : "0%";
-    const left = Math.max(1, Math.ceil(cool));
+    el.cookbar.style.width = `${stoveVm.progressPct}%`;
     /**
      * 批 F′（试玩 11-22-2109 备注）：左下角原先写死「一碗约 6.0 分钟」，
      * 右侧座位行却随设备变。现在两处同源；而且忙着的时候也带上这个数 ——
      * 开罗的 frenzy 槽一直挂在画面上，玩家随时看得到自己的火候。
      */
-    const span = `一碗约 ${bowlSpan.toFixed(1)} 分`;
-    const cookSentence = !cooking
-      ? `等客落座 · ${span}钟`
-      : done
-        ? `盛装 · 撒葱花与酸料 · ${s.venue.stoves} 口灶 · ${span}`
-        : half
-          ? `合煮 · 高汤下锅 · 还要 ${left} 分钟 · ${span}`
-          : `炒料 + 煮粉 双锅并行 · 还要 ${left} 分钟 · ${span}`;
+    const cookSentence = stoveVm.hint;
     el.cooknow.title = fzPortrait ? cookSentence : "";
     el.cooknow.textContent = !fzPortrait
       ? cookSentence
-      : !cooking
-        ? `等客 · 约${bowlSpan.toFixed(1)}分/碗`
+      : !stoveVm.cooking
+        ? `等客 · 约${stoveVm.bowlMinutesText}分/碗`
         : done
-          ? `盛装 · ${s.venue.stoves}口灶`
+          ? `盛装 · ${stoveVm.stoves}口灶`
           : half
-            ? `合煮 · 还要${left}分`
-            : `双锅 · 还要${left}分`;
+            ? `合煮 · 还要${stoveVm.minutesLeft}分`
+            : `双锅 · 还要${stoveVm.minutesLeft}分`;
 
     const muted = opts.getAudioMuted?.() ?? false;
     el.audio.textContent = muted ? "静音" : "音乐";

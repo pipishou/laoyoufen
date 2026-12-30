@@ -275,7 +275,9 @@ def run_desktop(pw, url, lg: Log):
         else:
             lg.w(f"   locks skipped (no lock selectors for {t})")
         lines = dec["lines"]
-        lbad = {k: v for k, v in lines.items() if v.get("n", 0) > 0 and (v.get("bad", 0) > 0 or v.get("hair", 0) < v.get("n", 0))}
+        # 批 MB107′：关键分隔线改为纯实线（box-shadow:none），不再用 inset 沙色 shadow 伪装；
+        # 因此重新出现虚线（bad）或旧 inset 沙影（hair）都算回退。
+        lbad = {k: v for k, v in lines.items() if v.get("n", 0) > 0 and (v.get("bad", 0) > 0 or v.get("hair", 0) > 0)}
         lg.add(f"desk_{t}_solid_lines", not lbad, {"lines": lines, "bad": lbad})
         sh = dec["shadows"]
         lg.add(f"desk_{t}_hard_shadow", not sh["blurBad"] and sh["sand"] == 0,

@@ -71,10 +71,11 @@ describe("MB20′ 主动开热卖 · 接线契约", () => {
     expect(value).toBeLessThan(100);
     expect(FRENZY.split("FRENZY_MANUAL_MIN =").length - 1).toBe(1);
     expect(HUD).not.toContain("FRENZY_MANUAL_MIN =");
-    // 界面是 import 进来用的
-    expect(HUD).toContain("FRENZY_MANUAL_MIN");
-    // 「还差 N」用的是 check.short，不是自己拿门槛去减
-    expect(HUD).toContain("fzCheck.short");
+    // 批 MB107′（P1432 · S2 第二刀）：门槛与「还差 N」都在 classicWorkbench 的 hot.manual；
+    // HUD 只消费结果，不再 import 门槛常量，也不自己拿门槛去减。
+    expect(HUD).not.toContain("FRENZY_MANUAL_MIN");
+    expect(HUD).toContain("const fzManual = hotVm.manual;");
+    expect(HUD).toContain("el.fzbtn.title = fzManual.title;");
   });
 
   it("写热卖状态（gauge/count/until/restUntil）只有 startFrenzy 一处", () => {
@@ -88,11 +89,10 @@ describe("MB20′ 主动开热卖 · 接线契约", () => {
   });
 
   it("禁用/露出的判断每帧都做（不进 key 缓存），且挡法按固定顺序", () => {
-    expect(HUD.split("el.fzbtn.disabled = !fzCheck.ok;").length - 1).toBe(1);
-    expect(HUD).toContain("el.fzbtn.hidden =");
+    expect(HUD.split("el.fzbtn.disabled = fzManual.disabled;").length - 1).toBe(1);
+    expect(HUD).toContain("el.fzbtn.hidden = !fzManual.visible;");
     // 「营业期」在界面判（sim 侧不看 phase —— 替身直接跑分钟，phase 永远不是 open）
     expect(HUD).toContain('const fzOpenPhase = s.phase === "open";');
-    expect(HUD).toMatch(/el\.fzbtn\.hidden = !fzOpenPhase \|\| fzCheck\.block === "no-state";/);
     // 顺序：落场 → 事件 → 打烊单 → 热卖中 → 冷却 → 今天开过 → 槽够不够
     const order = ['"away"', '"event"', '"report"', '"live"', '"cooling"', '"used"', '"short"'];
     let last = -1;
@@ -104,8 +104,8 @@ describe("MB20′ 主动开热卖 · 接线契约", () => {
     // 规则里不许再出现 phase —— 那会把「替身会不会用」这条判据废掉
     const checkBody = FRENZY.slice(FRENZY.indexOf("export function frenzyManualCheck"));
     expect(checkBody.slice(0, 1200)).not.toContain("state.phase");
-    // 必须无条件执行：这一行不能在某个 if (…key…) 的块里
-    const renderAt = HUD.indexOf("const fzCheck = frenzyManualCheck(s);");
+    // 必须无条件执行：VM 这一行不能在某个 if (…key…) 的块里
+    const renderAt = HUD.indexOf("const fzManual = hotVm.manual;");
     expect(renderAt).toBeGreaterThan(-1);
     const before = HUD.slice(Math.max(0, renderAt - 400), renderAt);
     expect(before).not.toContain("if (key");

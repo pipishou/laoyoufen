@@ -78,17 +78,17 @@ describe("MB78′ 手机单操作卡 · 源码契约", () => {
     expect(HUD).toContain("if (note) showToast(note, \"info\");");
     expect(HUD).toContain('const k = node.dataset && node.dataset.cookStep ? node.dataset.cookStep : "";');
     // 步进状态类只接在 cstep 后面，不把底类冲掉
-    expect(HUD).toContain('node.className = st ? `cstep ${st}` : "cstep";');
+    expect(HUD).toContain('node.className = st === "idle" ? "cstep" : `cstep ${st}`;');
   });
 
   it("P1351/P1353：render 写紧凑日期、场景两档属性、候餐摘要、评分等级；摘要与源钩子同源", () => {
     expect(HUD).toContain("el.pdate.textContent = `第${el.year.textContent}年${el.month.textContent}月${el.day.textContent}日 ${el.clock.textContent}`;");
     expect(HUD).toContain('document.documentElement.dataset.hudOpen = phase === "open" ? "1" : "0";');
     expect(HUD).toContain("el.rightSum.textContent =");
-    expect(HUD).toContain("`候餐 ${queueLen}/${queueMaxOf(s)} · 满意 ${sat < 0 ? \"--\" : sat} · 热卖 ${live ? `中 ${fzLeft} 分` : `${Math.round(s.frenzy.gauge)}%`}`;");
+    expect(HUD).toContain("`候餐 ${queueVm.text} · 满意 ${satVm.display} · 热卖 ${live ? `中 ${fzLeft} 分` : `${hotVm.gaugePct}%`}`;");
     expect(HUD).toContain("el.tasteGrade.textContent = score.grade;");
-    expect(HUD).toContain("el.queue.textContent = `${queueLen}/${queueMaxOf(s)}`;");
-    expect(HUD).toContain('el.sat.textContent = sat < 0 ? "--" : String(sat);');
+    expect(HUD).toContain("el.queue.textContent = queueVm.text;");
+    expect(HUD).toContain("el.sat.textContent = satVm.display;");
   });
 
   it("P1351：手机竖屏高度预算 56+52/0+96+48+48+56，canvas 等比铺满不拉长", () => {
@@ -148,7 +148,7 @@ describe("MB78′ 手机单操作卡 · 源码契约", () => {
   it("工序四格两套壳：桌面/平板/横屏是原 span（非触控目标），手机竖屏才显示 button.cstep", () => {
     expect(HUD).toContain('${COOK_STAGES.map((n, i) => `<span data-cook-lbl="${i}">${n}</span>`).join("")}');
     expect(HUD).toContain('cookLbls: COOK_STAGES.map((_, i) => q(`[data-cook-lbl="${i}"]`)),');
-    expect(HUD).toContain("const lbl = el.cookLbls[i];\n      if (lbl) lbl.className = st;");
+    expect(HUD).toContain('const lbl = el.cookLbls[i];\n      if (lbl) lbl.className = st === "idle" ? "" : st;');
     // 基础样式：老 span 规则原样恢复；.cstep 默认隐藏（只有 ≤520 竖屏块里 display:block）
     expect(CSS).toContain(".cookstage span {");
     expect(CSS).toContain(".cookstage span.on {");

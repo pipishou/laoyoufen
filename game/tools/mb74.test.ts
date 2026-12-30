@@ -88,13 +88,13 @@ describe("MB74′ 手机主界面重做 · 源码契约", () => {
     expect(HUD).toContain("const fzFull = live");
     expect(HUD).toContain('const fzPortrait = typeof document !== "undefined" && document.documentElement.dataset.stage === "portrait";');
     expect(HUD).toContain("el.frenzytxt.title = fzFull;");
-    expect(HUD).toContain("? `热卖中 ${fzLeft} 分`\n        : `热卖 ${Math.round(s.frenzy.gauge)}%`");
+    expect(HUD).toContain("el.frenzytxt.textContent = fzPortrait ? hotVm.statusLabel : fzFull;");
     expect(HUD).toContain("el.subs.title = `汤 ${score.soup} · 粉 ${score.noodle} · 魅 ${score.charm} · 门店 ${score.storeScore}`;");
     expect(HUD).toContain("el.subs.textContent = `汤${score.soup} 粉${score.noodle} 魅${score.charm} 店${score.storeScore}`;");
     expect(HUD).toContain("el.econ.textContent = `售价${score.price} 成本${score.cost.toFixed(1)} 毛利${score.margin.toFixed(1)}`;");
     expect(HUD).toContain("el.cooknow.title = fzPortrait ? cookSentence : \"\";");
     // 批 MB78′（2026-12-20）：手机单操作卡预算 ≤44px 一行，短读再收成「等客 · 约X分/碗」；完整句仍由 title 保留。
-    expect(HUD).toContain("? `等客 · 约${bowlSpan.toFixed(1)}分/碗`");
+    expect(HUD).toContain("? `等客 · 约${stoveVm.bowlMinutesText}分/碗`");
     expect(HUD).not.toContain("data-stage === \"portrait\" ? `等客");
   });
 

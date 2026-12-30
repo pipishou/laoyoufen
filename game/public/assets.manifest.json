@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "project": "老友粉店",
-  "updatedAt": "2026-12-29",
-  "batch": "MB104 / P1437",
+  "updatedAt": "2026-12-30",
+  "batch": "MB104 / MB107′ / P1437",
   "note": "代码绘制资产与公共位图/字体的单一清单。status=draft 表示来源或许可尚未全部核实，不得当作已授权素材对外发布；approved 必须同时满足 source 已知、license.spdx 已知、license.commercial=true、license.file 存在、review 已签。验证工具：tools/gate/asset_manifest.py。",
   "assets": [
     {
@@ -212,6 +212,77 @@
       "status": "draft"
     },
     {
+      "id": "code-livefx-particle",
+      "kind": "code",
+      "path": "game/src/render/liveFx.ts",
+      "format": "ts",
+      "logicalSize": { "w": 360, "h": 480 },
+      "scales": [{ "factor": 1, "w": 360, "h": 480 }],
+      "palette": ["#fff8e6", "#f5e9cc", "#d05b4f", "#ffc845", "#f2a33c"],
+      "alpha": null,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "code",
+        "author": "老友粉店项目（liveFx.ts 头注：批 MB91′ 看得见的锅气；git 19843efd，提交者 pipishou）",
+        "model": null,
+        "date": "2026-12-25",
+        "tool": "Canvas 2D 粒子渲染器：固定池 80、环形复用；默认 360×480，运行时按舞台 CSS 尺寸×DPR 设置 canvas.width/height",
+        "evidence": "game/src/render/liveFx.ts:1-14, 165-206, 263-264；git log -- game/src/render/liveFx.ts；game/data/evidence/mb104-2026-12-29/stamp.txt"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "项目自有源码，仓库根无 LICENSE 文件（README §License 只写「代码 MIT」，未随附许可文本与版权行）；按 unknown 记账，保持 draft"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "8e0e22df3df15a2c4fcf583ba8fd246ff8d2ebf9b2180ba4fd54e1d9c3bb755a",
+      "usage": [
+        "flow/shell.ts:43, 1052 接线：createLiveFx(canvas[data-live-fx]) 叠加在营业幕舞台（只读 state，失败静默降级 noop）",
+        "营业幕蒸汽/油光/收钱金点等粒子特效（逻辑尺寸默认 360×480，运行时按舞台尺寸适配）"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "code-poster-canvas",
+      "kind": "code",
+      "path": "game/src/render/posterCanvas.ts",
+      "format": "ts",
+      "logicalSize": { "w": 1080, "h": 1440 },
+      "scales": [{ "factor": 1, "w": 1080, "h": 1440 }],
+      "palette": [
+        "#fff8e6", "#f5e9cc", "#3b2b1d", "#d05b4f", "#c8442f", "#ffc845", "#8a5a3b",
+        "#c3ad84", "#fdf6e3", "#5fa34f", "#f2a33c", "#e0a08a", "#4a3324", "#b8b3a6"
+      ],
+      "alpha": null,
+      "anchor": null,
+      "atlas": null,
+      "source": {
+        "type": "code",
+        "author": "老友粉店项目（posterCanvas.ts 头注：批 MB94′ 晚报小报纯 Canvas 1080×1440；git 31af0eac，提交者 pipishou）",
+        "model": null,
+        "date": "2026-12-26",
+        "tool": "Canvas 2D 纯 fillRect/strokeRect/fillText 绘制晚报小报（无渐变/阴影/随机/时钟）；色板取自 posterModel.POSTER_COLORS → palette.PALETTE",
+        "evidence": "game/src/render/posterCanvas.ts:1-12, 56-80；game/src/render/posterView.ts:137-138（canvas 1080×1440）；game/data/evidence/mb104-2026-12-29/stamp.txt"
+      },
+      "license": {
+        "spdx": "unknown",
+        "file": null,
+        "commercial": null,
+        "territory": null,
+        "note": "项目自有源码，仓库根无 LICENSE 文件（README §License 只写「代码 MIT」，未随附许可文本与版权行）；按 unknown 记账，保持 draft"
+      },
+      "review": { "by": null, "date": null, "noThirdPartyMarks": null, "aiHumanChecked": null },
+      "sha256": "4d8e30ca4602116d221e7ccfe1a550ff3e4812177a94101eb334beea6e548e73",
+      "usage": [
+        "render/posterView.ts:137-138, 498 drawPoster(canvas, model) → 晚报小报浮层（1080×1440 只读预览）",
+        "flow/shell.ts:1622 openPoster 动态 import posterView；导出/分享走 render/posterExport.ts"
+      ],
+      "status": "draft"
+    },
+    {
       "id": "font-fusion-pixel-12px-sc-subset",
       "kind": "font",
       "path": "game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2",
@@ -227,8 +298,8 @@
         "author": "TakWolf/fusion-pixel-font（上游 2026.11.10 的 12px-proportional-otf.woff2 包；见 docs/ABC三批-2026-11-18.md §三 B1）",
         "model": null,
         "date": "2026-11-18",
-        "tool": "取自上游后做 zh_hans 子集；批 MB48b′ 再子集化为 69,404 B（docs/批MB48b-首屏与回收-2026-12-15.md）",
-        "evidence": "docs/ABC三批-2026-11-18.md §三 B1；docs/批MB48b-首屏与回收-2026-12-15.md；git 5097e539"
+        "tool": "取自上游后做 zh_hans 子集；批 MB48b′ 首次再子集化（git 5097e539，68028 B），后续批随文案扩字，当前文件 69,404 B（docs/批MB48b-首屏与回收-2026-12-15.md）",
+        "evidence": "docs/ABC三批-2026-11-18.md §三 B1；docs/批MB48b-首屏与回收-2026-12-15.md；git 5097e539；git log -- game/src/ui/fonts/fusion-pixel-12px-proportional-sc.woff2（最近 15d575a9）"
       },
       "license": {
         "spdx": "unknown",

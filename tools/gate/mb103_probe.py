@@ -190,7 +190,8 @@ def main():
         add("d05_locked_collection_states_are_full_opacity",
             coll.get("pane") == "collection" and bool(coll.get("tcard")) and bool(coll.get("lockCell"))
             and tcard.get("opacity") == 1 and tcard.get("bg") == "rgb(251, 240, 205)" and tcard.get("color") == "rgb(122, 74, 54)"
-            and "dashed" in tcard.get("border", "")
+            # 批 MB107′：锁定图卡由旧虚线改为 V5 实线木框（classic-v5-residual.css）；锁态语义仍在
+            and "solid" in tcard.get("border", "") and "rgb(122, 74, 54)" in tcard.get("border", "")
             and cell.get("opacity") == 1 and cell.get("bg") == "rgb(244, 228, 188)"
             and cell.get("textColor") == "rgb(122, 74, 54)" and cell.get("count", 0) >= 1,
             {"tcard": coll.get("tcard"), "lockCell": cell})

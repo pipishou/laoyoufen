@@ -1,0 +1,165 @@
+{
+  "ok": true,
+  "url": "http://localhost:4275/",
+  "checks": [
+    {
+      "id": "d01_sechint_explicit_v5_contrast",
+      "ok": true,
+      "detail": {
+        "count": 28,
+        "bad": [],
+        "sample": [
+          {
+            "tab": "recipe",
+            "text": "",
+            "color": "rgb(38, 48, 60)",
+            "bg": "rgb(255, 248, 230)",
+            "opacity": "1",
+            "fs": "13.5px",
+            "contrast": 12.62
+          },
+          {
+            "tab": "recipe",
+            "text": "1/1 款在架 · 累计卖出 0 碗",
+            "color": "rgb(244, 228, 188)",
+            "bg": "rgb(38, 48, 60)",
+            "opacity": "1",
+            "fs": "13.5px",
+            "contrast": 10.61
+          },
+          {
+            "tab": "recipe",
+            "text": "骨头汤 + 酸笋",
+            "color": "rgb(244, 228, 188)",
+            "bg": "rgb(38, 48, 60)",
+            "opacity": "1",
+            "fs": "13.5px",
+            "contrast": 10.61
+          }
+        ]
+      }
+    },
+    {
+      "id": "d02_dotted_dashed_separators_gone",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "d03_locked_cells_and_cards_opacity1_solid",
+      "ok": true,
+      "detail": {
+        "locks": [
+          {
+            "opacity": "1",
+            "borderStyle": "solid",
+            "bg": "rgb(244, 228, 188)",
+            "color": "rgb(23, 24, 32)"
+          },
+          {
+            "opacity": "1",
+            "borderStyle": "solid",
+            "bg": "rgb(244, 228, 188)",
+            "color": "rgb(23, 24, 32)"
+          }
+        ],
+        "lockCount": 8,
+        "tcards": [
+          {
+            "opacity": "1",
+            "borderStyle": "solid",
+            "bg": "rgb(251, 240, 205)",
+            "color": "rgb(122, 74, 54)"
+          },
+          {
+            "opacity": "1",
+            "borderStyle": "solid",
+            "bg": "rgb(251, 240, 205)",
+            "color": "rgb(122, 74, 54)"
+          }
+        ],
+        "tcardCount": 41
+      }
+    },
+    {
+      "id": "d04_shopmap_hard_shadow_no_old_soft",
+      "ok": true,
+      "detail": "rgb(122, 74, 54) 0px 0px 0px 2px inset, rgb(53, 34, 36) 4px 4px 0px 0px"
+    },
+    {
+      "id": "d05_perk_nodes_solid_hard_shadow_no_dim",
+      "ok": true,
+      "detail": {
+        "count": 16,
+        "plain": [
+          {
+            "cls": "pc rec red",
+            "opacity": "1",
+            "borderStyle": "solid",
+            "color": "rgb(122, 74, 54)",
+            "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px"
+          },
+          {
+            "cls": "pc blk red",
+            "opacity": "1",
+            "borderStyle": "solid",
+            "color": "rgb(122, 74, 54)",
+            "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px"
+          }
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "d06_settings_hard_paper_and_solid_rows",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px solid rgb(23, 24, 32)",
+        "shadow": "rgb(53, 34, 36) 4px 4px 0px 0px",
+        "x": 509.1,
+        "y": 7,
+        "w": 421.9,
+        "h": 886,
+        "inViewport": true,
+        "rows": 16,
+        "badRows": 0
+      }
+    },
+    {
+      "id": "l01_landscape_recipe_no_overflow_after_residual",
+      "ok": true,
+      "detail": {
+        "pane": {
+          "sw": 1474,
+          "cw": 1474
+        },
+        "mb": {
+          "sw": 1494,
+          "cw": 1494
+        },
+        "vp": {
+          "w": 844,
+          "h": 390,
+          "sw": 844
+        }
+      }
+    },
+    {
+      "id": "z01_daily_not_hit_by_classic_residual_or_todaycards",
+      "ok": true,
+      "detail": {
+        "skin": null,
+        "site": true,
+        "today": 0,
+        "overlay": 0
+      }
+    },
+    {
+      "id": "z_no_page_or_console_errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

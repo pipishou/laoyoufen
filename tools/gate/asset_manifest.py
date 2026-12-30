@@ -14,6 +14,8 @@
   6. 禁止 commercial=false 的 approved 项
   7. 扫描 game/public 与 game/src/ui/fonts 下的图片/字体，未登记的文件报红
   8. PNG/WebP 等位图：色板必须覆盖实际颜色、alpha 声明必须与实际透明像素一致
+  9. kind=code 的源码条目：同样校验路径存在、后缀、sha256 与 scales；
+     不做位图解码/色板逐像素核对（MB107′ 补三条 code 条目坏样本自测）
 
 用法：
   python -X utf8 tools/gate/asset_manifest.py
@@ -506,6 +508,18 @@ def run_self_test(data, root, manifest_path):
     @case("bad-sha256", "sha256 mismatch")
     def _(d):
         find(d, "pwa-icon-192")["sha256"] = "0" * 64
+
+    @case("code-entry-bad-sha256", "sha256 mismatch")
+    def _(d):
+        find(d, "code-pixel-v5-art")["sha256"] = "0" * 64
+
+    @case("code-entry-missing-file", "file not found")
+    def _(d):
+        find(d, "code-poster-canvas")["path"] = "game/src/render/does-not-exist.ts"
+
+    @case("code-entry-bad-scale", "is not an integer multiple")
+    def _(d):
+        find(d, "code-livefx-particle")["scales"] = [{"factor": 2, "w": 360, "h": 480}]
 
     @case("missing-file", "file not found")
     def _(d):
