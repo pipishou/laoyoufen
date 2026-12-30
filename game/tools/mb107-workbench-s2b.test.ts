@@ -385,7 +385,8 @@ describe("MB107′ P1432·S2b · hud.ts 静态接线", () => {
       "const gradeChip = `<span class=\"${chip.className}\"${chip.title ? ` title=\"${chip.title}\"` : \"\"}>${icon(\"flag\")}${chip.label}</span>`;",
       "const live = hotVm.live;",
       "const fzLeft = hotVm.leftMinutes;",
-      "el.frenzytxt.textContent = fzPortrait ? hotVm.statusLabel : fzFull;",
+      "el.frenzytxt.title = hotVm.tooltip;",
+      "el.frenzytxt.textContent = fzPortrait ? hotVm.statusLabel : hotVm.tooltip;",
       "const fzManual = hotVm.manual;",
       "el.fzbtn.hidden = !fzManual.visible;",
       "el.fzbtn.disabled = fzManual.disabled;",
@@ -434,7 +435,12 @@ describe("MB107′ P1432·S2b · hud.ts 静态接线", () => {
     expect(tail).not.toContain("isContestMonth(s.month)");
     expect(tail).not.toContain("tierById(c.tierId).note");
     expect(tail).toContain("title=\"${c.tierNote}｜点一下听他说句话\"");
-    expect(tail).toContain("const custKey = s.flow.customers.map(");
+    // 批 MB109′：候餐列表重绘 key / data-has-cust 改吃 VM 的原始全量口径
+    expect(tail).toContain("const custKey = wb.right.customerRowsKey;");
+    expect(tail).toContain("el.custlist.toggleAttribute(\"data-has-cust\", wb.right.hasCustomers);");
+    expect(tail).not.toContain("const custKey = s.flow.customers.map(");
+    expect(tail).toContain("el.openpill.textContent = isPortrait() ? wb.topbar.openPill.compact : wb.topbar.openPill.wide;");
+    expect(tail).toContain("el.econ.title = wb.left.dish.stationTitle;");
   });
 
   it("旧 import 已删、syncChipXp 不再吃整个 state", () => {

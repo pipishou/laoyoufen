@@ -1,0 +1,1231 @@
+{
+  "id": "portrait-360x740",
+  "engine": "webkit",
+  "w": 360,
+  "h": 740,
+  "orientation": "portrait",
+  "finished": true,
+  "ok": true,
+  "checks": [
+    {
+      "id": "doc_no_h_overflow",
+      "ok": true,
+      "detail": {
+        "docSW": 360,
+        "innerWidth": 360,
+        "bodySW": 576,
+        "docCW": 360,
+        "overflowX": "hidden"
+      }
+    },
+    {
+      "id": "stage_in_viewport",
+      "ok": true,
+      "detail": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 740,
+          "r": 360,
+          "b": 740
+        },
+        "vw": 360,
+        "vh": 740,
+        "fillsViewport": true,
+        "transform": "matrix(0.625, 0, 0, 0.625, 0, 0)",
+        "position": "relative",
+        "stageKind": "portrait",
+        "stageScaleVar": "0.6250"
+      }
+    },
+    {
+      "id": "recipe_modal_no_h_overflow",
+      "ok": true,
+      "detail": {
+        "pane": "recipe",
+        "mbSW": 554,
+        "mbCW": 554,
+        "mbDelta": 0,
+        "paneSW": 534,
+        "paneCW": 534,
+        "paneDelta": 0,
+        "box": {
+          "x": 5,
+          "y": 5,
+          "w": 350,
+          "h": 730,
+          "r": 355,
+          "b": 735
+        },
+        "boxInViewportX": true,
+        "boxInViewportY": true,
+        "visPaneCount": 1
+      }
+    },
+    {
+      "id": "seven_tabs_open_own_pane",
+      "ok": true,
+      "detail": {
+        "problems": [],
+        "clicked": [
+          "recipe",
+          "staff",
+          "shop",
+          "perk",
+          "contest",
+          "collection",
+          "ledger"
+        ],
+        "openedOk": [
+          "recipe",
+          "staff",
+          "shop",
+          "perk",
+          "contest",
+          "collection",
+          "ledger"
+        ],
+        "panes": {
+          "recipe": "recipe",
+          "staff": "staff",
+          "shop": "shop",
+          "perk": "perk",
+          "contest": "contest",
+          "collection": "collection",
+          "ledger": "ledger"
+        }
+      }
+    },
+    {
+      "id": "seven_tabs_44_screen",
+      "ok": true,
+      "detail": {
+        "count": 7,
+        "problems": [],
+        "minW": 43.994,
+        "minH": 43.994,
+        "boxes": [
+          {
+            "tab": "recipe",
+            "w": 43.994,
+            "h": 43.994,
+            "x": 13.125,
+            "y": 197.813,
+            "r": 57.119,
+            "b": 241.807
+          },
+          {
+            "tab": "staff",
+            "w": 43.994,
+            "h": 43.994,
+            "x": 58.369,
+            "y": 197.813,
+            "r": 102.363,
+            "b": 241.807
+          },
+          {
+            "tab": "shop",
+            "w": 43.994,
+            "h": 43.994,
+            "x": 103.613,
+            "y": 197.813,
+            "r": 147.607,
+            "b": 241.807
+          },
+          {
+            "tab": "perk",
+            "w": 43.994,
+            "h": 43.994,
+            "x": 148.857,
+            "y": 197.813,
+            "r": 192.852,
+            "b": 241.807
+          },
+          {
+            "tab": "contest",
+            "w": 43.994,
+            "h": 43.994,
+            "x": 194.102,
+            "y": 197.813,
+            "r": 238.096,
+            "b": 241.807
+          },
+          {
+            "tab": "collection",
+            "w": 43.994,
+            "h": 43.994,
+            "x": 239.346,
+            "y": 197.813,
+            "r": 283.34,
+            "b": 241.807
+          },
+          {
+            "tab": "ledger",
+            "w": 43.994,
+            "h": 43.994,
+            "x": 284.59,
+            "y": 197.813,
+            "r": 328.584,
+            "b": 241.807
+          }
+        ],
+        "minFloor": 44.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "id": "collection_modal_no_h_overflow",
+      "ok": true,
+      "detail": {
+        "pane": "collection",
+        "mbSW": 554,
+        "mbCW": 554,
+        "mbDelta": 0,
+        "paneSW": 534,
+        "paneCW": 534,
+        "paneDelta": 0,
+        "collectionBox": {
+          "x": 5,
+          "y": 5,
+          "w": 350,
+          "h": 730,
+          "r": 355,
+          "b": 735
+        }
+      }
+    },
+    {
+      "id": "collection_summary_44",
+      "ok": true,
+      "detail": {
+        "sumCount": 17,
+        "allSummaryCount": 17,
+        "minH": 44.619,
+        "maxH": 44.619,
+        "floor": 43.5,
+        "heights": [
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619,
+          44.619
+        ]
+      }
+    },
+    {
+      "id": "pageerror_0",
+      "ok": true,
+      "detail": {
+        "count": 0,
+        "errors": []
+      }
+    },
+    {
+      "id": "console_nonapi_error_0",
+      "ok": true,
+      "detail": {
+        "count": 0,
+        "errors": [],
+        "apiErrorCount": 1,
+        "apiErrors": [
+          {
+            "url": "http://localhost:4277/laoyou-api/line",
+            "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          }
+        ]
+      }
+    }
+  ],
+  "checks_total": 9,
+  "checks_passed": 9,
+  "browser_version": "26.4",
+  "context_requested": {
+    "viewport": {
+      "width": 360,
+      "height": 740
+    },
+    "device_scale_factor": 2,
+    "is_mobile": true,
+    "has_touch": true,
+    "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+  },
+  "context_applied": {
+    "viewport": {
+      "width": 360,
+      "height": 740
+    },
+    "device_scale_factor": 2,
+    "is_mobile": true,
+    "has_touch": true,
+    "user_agent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+  },
+  "context_dropped": [],
+  "api_console_errors": [
+    {
+      "url": "http://localhost:4277/laoyou-api/line",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "started_at": "2026-12-30 15:56:16",
+  "screenshot_errors": [],
+  "requested_url": "http://localhost:4277/?mode=classic&seed=11",
+  "classic_base": "http://localhost:4277",
+  "landed_url": "http://localhost:4277/?mode=classic&seed=11",
+  "env": {
+    "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+    "platform": "Win32",
+    "maxTouchPoints": 0,
+    "ontouchstart": true,
+    "pointerCoarse": true,
+    "pointerFine": false,
+    "pointerNone": false,
+    "hoverHover": false,
+    "hoverNone": true,
+    "anyPointerCoarse": true,
+    "anyHoverHover": false,
+    "vw": 360,
+    "vh": 740,
+    "dpr": 2,
+    "visualViewport": {
+      "w": 360,
+      "h": 740,
+      "scale": 1
+    },
+    "screen": {
+      "w": 360,
+      "h": 740,
+      "aw": 360,
+      "ah": 740
+    }
+  },
+  "base": {
+    "vw": 360,
+    "vh": 740,
+    "dpr": 2,
+    "docSW": 360,
+    "docCW": 360,
+    "docSH": 740,
+    "bodySW": 576,
+    "htmlOverflowX": "hidden",
+    "htmlOverflowY": "hidden",
+    "skin": "v5",
+    "stageKind": "portrait",
+    "stageScaleVar": "0.6250",
+    "stageInvVar": "1.6000",
+    "stage": {
+      "sel": "#stage",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 740,
+        "r": 360,
+        "b": 740
+      },
+      "display": "block",
+      "position": "relative",
+      "transform": "matrix(0.625, 0, 0, 0.625, 0, 0)",
+      "zoom": "1",
+      "overflow": "hidden",
+      "w": "576px",
+      "h": "1184px"
+    },
+    "canvases": [
+      {
+        "id": null,
+        "cls": "",
+        "parentId": "game",
+        "parentCls": "",
+        "attrW": 512,
+        "attrH": 384,
+        "rect": {
+          "x": 0,
+          "y": 107.998,
+          "w": 360,
+          "h": 383.994,
+          "r": 360,
+          "b": 491.992
+        },
+        "cssW": "576px",
+        "cssH": "614.390625px",
+        "cssAspect": "auto 512 / 384",
+        "sx": 0.7031,
+        "sy": 1,
+        "delta": -0.2969,
+        "uniform": false,
+        "integerX": false,
+        "integerY": true,
+        "uniformInteger": false
+      },
+      {
+        "id": null,
+        "cls": "classic-v5-bg",
+        "parentId": "hud",
+        "parentCls": "",
+        "attrW": 720,
+        "attrH": 450,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 225,
+          "r": 360,
+          "b": 225
+        },
+        "cssW": "576px",
+        "cssH": "360px",
+        "cssAspect": "auto 720 / 450",
+        "sx": 0.5,
+        "sy": 0.5,
+        "delta": 0,
+        "uniform": true,
+        "integerX": false,
+        "integerY": false,
+        "uniformInteger": false
+      }
+    ],
+    "gameCanvas": {
+      "selector": "#game canvas",
+      "tag": "CANVAS",
+      "id": null,
+      "cls": "",
+      "attrW": 512,
+      "attrH": 384,
+      "rect": {
+        "x": 0,
+        "y": 107.998,
+        "w": 360,
+        "h": 383.994,
+        "r": 360,
+        "b": 491.992
+      },
+      "cssW": "576px",
+      "cssH": "614.390625px",
+      "cssAspect": "auto 512 / 384",
+      "sx": 0.7031,
+      "sy": 1,
+      "delta": -0.2969,
+      "uniform": false,
+      "integerX": false,
+      "integerY": true,
+      "uniformInteger": false,
+      "cssSize": "576px x 614.390625px"
+    },
+    "pv5": {
+      "tag": "CANVAS",
+      "id": null,
+      "cls": "classic-v5-bg",
+      "parentId": "hud",
+      "attrW": 720,
+      "attrH": 450,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 225,
+        "r": 360,
+        "b": 225
+      },
+      "cssW": "576px",
+      "cssH": "360px",
+      "objectFit": "contain",
+      "objectPosition": "0% 0%",
+      "sx": 0.5,
+      "sy": 0.5,
+      "boxDelta": 0,
+      "boxUniform": true,
+      "effectiveMode": "min(contain)",
+      "effectiveScale": 0.5,
+      "integer": false,
+      "nearestInt": 1,
+      "deviationFromInt": 0.5
+    },
+    "layout": {
+      "#hud": {
+        "sel": "#hud",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 740,
+          "r": 360,
+          "b": 740
+        },
+        "display": "block",
+        "position": "absolute",
+        "transform": "none",
+        "zoom": "1",
+        "overflow": "visible",
+        "w": "576px",
+        "h": "1184px"
+      },
+      "#game": {
+        "sel": "#game",
+        "rect": {
+          "x": 0,
+          "y": 107.998,
+          "w": 360,
+          "h": 383.994,
+          "r": 360,
+          "b": 491.992
+        },
+        "display": "block",
+        "position": "absolute",
+        "transform": "none",
+        "zoom": "1",
+        "overflow": "hidden",
+        "w": "576px",
+        "h": "614.390625px"
+      },
+      "#left": {
+        "sel": "#left",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "r": 0,
+          "b": 0
+        },
+        "display": "none",
+        "position": "absolute",
+        "transform": "none",
+        "zoom": "1",
+        "overflow": "hidden",
+        "w": "176px",
+        "h": "auto"
+      },
+      "#right": {
+        "sel": "#right",
+        "rect": {
+          "x": 5,
+          "y": 587.998,
+          "w": 350,
+          "h": 47.998,
+          "r": 355,
+          "b": 635.996
+        },
+        "display": "flex",
+        "position": "absolute",
+        "transform": "none",
+        "zoom": "1",
+        "overflow": "hidden",
+        "w": "560px",
+        "h": "76.796875px"
+      },
+      "#cook": {
+        "sel": "#cook",
+        "rect": {
+          "x": 5,
+          "y": 491.992,
+          "w": 350,
+          "h": 95.996,
+          "r": 355,
+          "b": 587.988
+        },
+        "display": "flex",
+        "position": "absolute",
+        "transform": "none",
+        "zoom": "1",
+        "overflow": "hidden",
+        "w": "560px",
+        "h": "153.59375px"
+      },
+      "#tray": {
+        "sel": "#tray",
+        "rect": {
+          "x": 5,
+          "y": 635.996,
+          "w": 350,
+          "h": 47.998,
+          "r": 355,
+          "b": 683.994
+        },
+        "display": "flex",
+        "position": "absolute",
+        "transform": "none",
+        "zoom": "1",
+        "overflow": "hidden",
+        "w": "560px",
+        "h": "76.796875px"
+      },
+      "#bottombar": {
+        "sel": "#bottombar",
+        "rect": {
+          "x": 0,
+          "y": 684.004,
+          "w": 360,
+          "h": 55.996,
+          "r": 360,
+          "b": 740
+        },
+        "display": "grid",
+        "position": "absolute",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "zoom": "1",
+        "overflow": "visible",
+        "w": "576px",
+        "h": "89.59375px"
+      },
+      "#phone-dock": null,
+      "#topbar": {
+        "sel": "#topbar",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 55.996,
+          "r": 360,
+          "b": 55.996
+        },
+        "display": "grid",
+        "position": "absolute",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "zoom": "1",
+        "overflow": "hidden",
+        "w": "576px",
+        "h": "89.59375px"
+      },
+      "#datahud": {
+        "sel": "#datahud",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "r": 0,
+          "b": 0
+        },
+        "display": "none",
+        "position": "static",
+        "transform": "none",
+        "zoom": "1",
+        "overflow": "visible",
+        "w": "auto",
+        "h": "auto"
+      }
+    },
+    "reflow": {
+      "dataStage": "portrait",
+      "dataClassicSkin": "v5",
+      "mqPortrait": true,
+      "mqCoarse": true,
+      "mqHoverNone": true,
+      "bodyClass": "",
+      "leftShown": false,
+      "rightShown": true,
+      "trayShown": true,
+      "bottombarShown": true,
+      "phoneDockShown": false,
+      "gameRect": {
+        "x": 0,
+        "y": 107.998,
+        "w": 360,
+        "h": 383.994,
+        "r": 360,
+        "b": 491.992
+      },
+      "rightRect": {
+        "x": 5,
+        "y": 587.998,
+        "w": 350,
+        "h": 47.998,
+        "r": 355,
+        "b": 635.996
+      },
+      "cookRect": {
+        "x": 5,
+        "y": 491.992,
+        "w": 350,
+        "h": 95.996,
+        "r": 355,
+        "b": 587.988
+      },
+      "trayRect": {
+        "x": 5,
+        "y": 635.996,
+        "w": 350,
+        "h": 47.998,
+        "r": 355,
+        "b": 683.994
+      },
+      "bottombarRect": {
+        "x": 0,
+        "y": 684.004,
+        "w": 360,
+        "h": 55.996,
+        "r": 360,
+        "b": 740
+      },
+      "phoneDockRect": null,
+      "rightBelowGame": true,
+      "rightBesideGame": false,
+      "portraitLayoutSignal": true,
+      "landscapeLayoutSignal": false,
+      "gameCanvasUniform": false,
+      "gameCanvasSx": 0.7031,
+      "gameCanvasSy": 1,
+      "pv5BoxUniform": true,
+      "pv5Fit": "contain"
+    }
+  },
+  "updated_at": "2026-12-30 15:56:26",
+  "modal_first": {
+    "modal": true,
+    "title": "配方研发 · 汤 / 粉 / 浇头",
+    "box": {
+      "x": 5,
+      "y": 5,
+      "w": 350,
+      "h": 730,
+      "r": 355,
+      "b": 735
+    },
+    "boxInViewportX": true,
+    "boxInViewportY": true,
+    "mb": {
+      "sw": 554,
+      "cw": 554,
+      "delta": 0,
+      "rect": {
+        "x": 6.875,
+        "y": 109.238,
+        "w": 346.25,
+        "h": 623.887,
+        "r": 353.125,
+        "b": 733.125
+      }
+    },
+    "panes": [
+      {
+        "pane": "recipe",
+        "visible": true,
+        "rect": {
+          "x": 13.125,
+          "y": 114.238,
+          "w": 333.75,
+          "h": 946.299,
+          "r": 346.875,
+          "b": 1060.537
+        },
+        "sw": 534,
+        "cw": 534,
+        "delta": 0
+      },
+      {
+        "pane": "staff",
+        "visible": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "r": 0,
+          "b": 0
+        },
+        "sw": 0,
+        "cw": 0,
+        "delta": 0
+      },
+      {
+        "pane": "shop",
+        "visible": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "r": 0,
+          "b": 0
+        },
+        "sw": 0,
+        "cw": 0,
+        "delta": 0
+      },
+      {
+        "pane": "perk",
+        "visible": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "r": 0,
+          "b": 0
+        },
+        "sw": 0,
+        "cw": 0,
+        "delta": 0
+      },
+      {
+        "pane": "contest",
+        "visible": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "r": 0,
+          "b": 0
+        },
+        "sw": 0,
+        "cw": 0,
+        "delta": 0
+      },
+      {
+        "pane": "collection",
+        "visible": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "r": 0,
+          "b": 0
+        },
+        "sw": 0,
+        "cw": 0,
+        "delta": 0
+      },
+      {
+        "pane": "ledger",
+        "visible": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "r": 0,
+          "b": 0
+        },
+        "sw": 0,
+        "cw": 0,
+        "delta": 0
+      }
+    ],
+    "visPaneCount": 1,
+    "pane": {
+      "pane": "recipe",
+      "visible": true,
+      "rect": {
+        "x": 13.125,
+        "y": 114.238,
+        "w": 333.75,
+        "h": 946.299,
+        "r": 346.875,
+        "b": 1060.537
+      },
+      "sw": 534,
+      "cw": 534,
+      "delta": 0
+    },
+    "tabs": [
+      {
+        "tab": "recipe",
+        "text": "配方",
+        "cls": "on",
+        "on": true,
+        "rect": {
+          "x": 13.125,
+          "y": 60.244,
+          "w": 43.994,
+          "h": 43.994,
+          "r": 57.119,
+          "b": 104.238
+        },
+        "sw": 66,
+        "cw": 66
+      },
+      {
+        "tab": "staff",
+        "text": "员工",
+        "cls": "",
+        "on": false,
+        "rect": {
+          "x": 58.369,
+          "y": 60.244,
+          "w": 43.994,
+          "h": 43.994,
+          "r": 102.363,
+          "b": 104.238
+        },
+        "sw": 66,
+        "cw": 66
+      },
+      {
+        "tab": "shop",
+        "text": "店铺",
+        "cls": "",
+        "on": false,
+        "rect": {
+          "x": 103.613,
+          "y": 60.244,
+          "w": 43.994,
+          "h": 43.994,
+          "r": 147.607,
+          "b": 104.238
+        },
+        "sw": 66,
+        "cw": 66
+      },
+      {
+        "tab": "perk",
+        "text": "手艺",
+        "cls": "",
+        "on": false,
+        "rect": {
+          "x": 148.857,
+          "y": 60.244,
+          "w": 43.994,
+          "h": 43.994,
+          "r": 192.852,
+          "b": 104.238
+        },
+        "sw": 66,
+        "cw": 66
+      },
+      {
+        "tab": "contest",
+        "text": "比赛",
+        "cls": "",
+        "on": false,
+        "rect": {
+          "x": 194.102,
+          "y": 60.244,
+          "w": 43.994,
+          "h": 43.994,
+          "r": 238.096,
+          "b": 104.238
+        },
+        "sw": 66,
+        "cw": 66
+      },
+      {
+        "tab": "collection",
+        "text": "图鉴",
+        "cls": "",
+        "on": false,
+        "rect": {
+          "x": 239.346,
+          "y": 60.244,
+          "w": 43.994,
+          "h": 43.994,
+          "r": 283.34,
+          "b": 104.238
+        },
+        "sw": 66,
+        "cw": 66
+      },
+      {
+        "tab": "ledger",
+        "text": "账本",
+        "cls": "",
+        "on": false,
+        "rect": {
+          "x": 284.59,
+          "y": 60.244,
+          "w": 43.994,
+          "h": 43.994,
+          "r": 328.584,
+          "b": 104.238
+        },
+        "sw": 66,
+        "cw": 66
+      }
+    ],
+    "activeTabs": [
+      "recipe"
+    ],
+    "tabSW": 538,
+    "tabCW": 538,
+    "docSW": 360,
+    "vw": 360,
+    "vh": 740
+  },
+  "tab_sweep": {
+    "recipe": {
+      "pane": "recipe",
+      "visPaneCount": 1,
+      "activeTabs": [
+        "recipe"
+      ],
+      "mbDelta": 0,
+      "paneDelta": 0,
+      "paneSw": 534,
+      "paneCw": 534,
+      "title": "配方研发 · 汤 / 粉 / 浇头",
+      "box": {
+        "x": 5,
+        "y": 5,
+        "w": 350,
+        "h": 730,
+        "r": 355,
+        "b": 735
+      },
+      "click": {
+        "clicked": true,
+        "paneOk": true,
+        "active": true,
+        "openedOk": true,
+        "pane": "recipe",
+        "visPaneCount": 1,
+        "activeTabs": [
+          "recipe"
+        ],
+        "title": "配方研发 · 汤 / 粉 / 浇头",
+        "mbDelta": 0,
+        "paneDelta": 0
+      }
+    },
+    "staff": {
+      "pane": "staff",
+      "visPaneCount": 1,
+      "activeTabs": [
+        "staff"
+      ],
+      "mbDelta": 0,
+      "paneDelta": 0,
+      "paneSw": 534,
+      "paneCw": 534,
+      "title": "员工 · 招募与疲劳",
+      "box": {
+        "x": 5,
+        "y": 61.26,
+        "w": 350,
+        "h": 617.471,
+        "r": 355,
+        "b": 678.73
+      },
+      "click": {
+        "clicked": true,
+        "paneOk": true,
+        "active": true,
+        "openedOk": true,
+        "pane": "staff",
+        "visPaneCount": 1,
+        "activeTabs": [
+          "staff"
+        ],
+        "title": "员工 · 招募与疲劳",
+        "mbDelta": 0,
+        "paneDelta": 0
+      }
+    },
+    "shop": {
+      "pane": "shop",
+      "visPaneCount": 1,
+      "activeTabs": [
+        "shop"
+      ],
+      "mbDelta": 0,
+      "paneDelta": 0,
+      "paneSw": 534,
+      "paneCw": 534,
+      "title": "店铺 · 门面与手艺",
+      "box": {
+        "x": 5,
+        "y": 5,
+        "w": 350,
+        "h": 730,
+        "r": 355,
+        "b": 735
+      },
+      "click": {
+        "clicked": true,
+        "paneOk": true,
+        "active": true,
+        "openedOk": true,
+        "pane": "shop",
+        "visPaneCount": 1,
+        "activeTabs": [
+          "shop"
+        ],
+        "title": "店铺 · 门面与手艺",
+        "mbDelta": 0,
+        "paneDelta": 0
+      }
+    },
+    "perk": {
+      "pane": "perk",
+      "visPaneCount": 1,
+      "activeTabs": [
+        "perk"
+      ],
+      "mbDelta": 0,
+      "paneDelta": 0,
+      "paneSw": 534,
+      "paneCw": 534,
+      "title": "手艺 · 点数树",
+      "box": {
+        "x": 5,
+        "y": 15.771,
+        "w": 350,
+        "h": 708.457,
+        "r": 355,
+        "b": 724.229
+      },
+      "click": {
+        "clicked": true,
+        "paneOk": true,
+        "active": true,
+        "openedOk": true,
+        "pane": "perk",
+        "visPaneCount": 1,
+        "activeTabs": [
+          "perk"
+        ],
+        "title": "手艺 · 点数树",
+        "mbDelta": 0,
+        "paneDelta": 0
+      }
+    },
+    "contest": {
+      "pane": "contest",
+      "visPaneCount": 1,
+      "activeTabs": [
+        "contest"
+      ],
+      "mbDelta": 0,
+      "paneDelta": 0,
+      "paneSw": 534,
+      "paneCw": 534,
+      "title": "全国老友粉大赛",
+      "box": {
+        "x": 5,
+        "y": 5,
+        "w": 350,
+        "h": 730,
+        "r": 355,
+        "b": 735
+      },
+      "click": {
+        "clicked": true,
+        "paneOk": true,
+        "active": true,
+        "openedOk": true,
+        "pane": "contest",
+        "visPaneCount": 1,
+        "activeTabs": [
+          "contest"
+        ],
+        "title": "全国老友粉大赛",
+        "mbDelta": 0,
+        "paneDelta": 0
+      }
+    },
+    "collection": {
+      "pane": "collection",
+      "visPaneCount": 1,
+      "activeTabs": [
+        "collection"
+      ],
+      "mbDelta": 0,
+      "paneDelta": 0,
+      "paneSw": 534,
+      "paneCw": 534,
+      "title": "图鉴 · 收集进度",
+      "box": {
+        "x": 5,
+        "y": 5,
+        "w": 350,
+        "h": 730,
+        "r": 355,
+        "b": 735
+      },
+      "click": {
+        "clicked": true,
+        "paneOk": true,
+        "active": true,
+        "openedOk": true,
+        "pane": "collection",
+        "visPaneCount": 1,
+        "activeTabs": [
+          "collection"
+        ],
+        "title": "图鉴 · 收集进度",
+        "mbDelta": 0,
+        "paneDelta": 0
+      }
+    },
+    "ledger": {
+      "pane": "ledger",
+      "visPaneCount": 1,
+      "activeTabs": [
+        "ledger"
+      ],
+      "mbDelta": 0,
+      "paneDelta": 0,
+      "paneSw": 534,
+      "paneCw": 534,
+      "title": "账本 · 月度与年度结算",
+      "box": {
+        "x": 5,
+        "y": 142.568,
+        "w": 350,
+        "h": 454.863,
+        "r": 355,
+        "b": 597.432
+      },
+      "click": {
+        "clicked": true,
+        "paneOk": true,
+        "active": true,
+        "openedOk": true,
+        "pane": "ledger",
+        "visPaneCount": 1,
+        "activeTabs": [
+          "ledger"
+        ],
+        "title": "账本 · 月度与年度结算",
+        "mbDelta": 0,
+        "paneDelta": 0
+      }
+    }
+  },
+  "collection": {
+    "pane": "collection",
+    "sumCount": 17,
+    "allSummaryCount": 17,
+    "heights": [
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619,
+      44.619
+    ],
+    "minH": 44.619,
+    "maxH": 44.619,
+    "mbSW": 554,
+    "mbCW": 554,
+    "mbDelta": 0,
+    "paneSW": 534,
+    "paneCW": 534,
+    "paneDelta": 0
+  },
+  "finished_at": "2026-12-30 15:56:26"
+}

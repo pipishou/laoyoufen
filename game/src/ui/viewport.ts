@@ -10,6 +10,8 @@
  * 两套缩放再各自对齐，误差会以「点了没反应」的形式出现，最难查。
  */
 
+import { parsePixelFitParam } from "./pixelScale";
+
 const STAGE_W = 1024;
 const STAGE_H = 768;
 
@@ -220,6 +222,17 @@ export async function enterFullscreenLandscape(): Promise<boolean> {
 export function initViewport(onChange?: (info: ViewportInfo) => void): () => void {
   const root = document.documentElement;
   let lastKey = "";
+
+  /**
+   * 批 MB109′（P1433）像素适配安全开关：只读 URL `?pixelFit=`。
+   *   contain → `#game canvas` 改 4:3 contain（完整画面可见，底部留白在 #game 内）；
+   *   half    → classic V5 背景吸附到 0.5× 精确半倍；
+   *   integer → 仅登记属性（当前竖屏无 ≥1× 整数档，CSS 不生效，不伪造）。
+   * 缺省不写 data-pixel-fit，竖屏仍走 mobile.css 的 cover（位图 4:3 等比、只裁左右），行为零变化。
+   * 规则全部在 classic-v5-pixelfit.css，带 `[data-pixel-fit=…]` 限定，不会误伤默认布局。
+   */
+  const pixelFit = parsePixelFitParam(window.location.search);
+  if (pixelFit !== "default") root.dataset.pixelFit = pixelFit;
 
   const apply = (): void => {
     const info = computeViewport();

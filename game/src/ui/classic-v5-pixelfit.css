@@ -1,0 +1,31 @@
+/* ── 批 MB109′ · P1433：竖屏像素适配安全开关（默认关闭；?pixelFit=… 触发）────────────
+ * 单独成文件：不改 classic-v5.css 的默认画布/背景规则（mb98 契约：classic-v5.css 竖屏规则不变）。
+ * 默认（无 data-pixel-fit）行为一字不改：
+ *   · #game canvas：mobile.css 的 object-fit: cover + center bottom —— 位图 512×384 等比放大、
+ *     左右裁切（不是拉伸；见 runs/W0-mb109/p1433-notes.md 的合成与实测对照）。
+ *   · .classic-v5-bg：width:100%; height:auto; object-fit:contain —— 整幅 720×450 可见；
+ *     360 宽屏 fit 恰为 0.5×（精确半倍），390/412 为 0.5417×/0.5722×（非整数 contain，
+ *     标签由 src/ui/pixelScale.ts 的 fitScaleLabel 如实标注，不写假整数）。
+ * 可选开关（viewport.ts 的 initViewport 读到 URL 参数后写 html[data-pixel-fit]）：
+ *   ?pixelFit=contain → 游戏画布改 4:3 contain + 顶部对齐：整幅 512×384 可见（360 宽下
+ *                        屏幕 360×270），底部留白落在 #game 盒内；#stage 逻辑宽 576 与
+ *                        HUD 纵向堆叠 / 触控目标均不动。
+ *   ?pixelFit=half    → 背景锁定 0.5× 精确半倍：屏幕宽 = 720×0.5 = 360px（舞台内
+ *                        360px × --stage-inv），390/412 宽屏右侧分别留 30px / 52px 的
+ *                        #stage 深色底（#101923）；像素采样仍为 pixelated。
+ *   ?pixelFit=integer → 只登记属性供探针核对：源宽 720 > 逻辑宽 576 ⇒ 没有任何 ≥1× 的
+ *                        整数档可用，不写 CSS 规则、不伪造 1×；行为等同默认 contain。
+ */
+html[data-classic-skin="v5"][data-stage="portrait"][data-pixel-fit="contain"] #game canvas {
+  object-fit: contain !important;
+  object-position: center top !important;
+}
+
+html[data-classic-skin="v5"][data-stage="portrait"][data-pixel-fit="half"] #hud > .classic-v5-bg {
+  inset: 0 auto auto 0 !important;
+  width: calc(360px * var(--stage-inv, 1)) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: left top !important;
+}

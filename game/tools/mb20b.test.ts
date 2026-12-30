@@ -92,7 +92,8 @@ describe("MB20′ 主动开热卖 · 接线契约", () => {
     expect(HUD.split("el.fzbtn.disabled = fzManual.disabled;").length - 1).toBe(1);
     expect(HUD).toContain("el.fzbtn.hidden = !fzManual.visible;");
     // 「营业期」在界面判（sim 侧不看 phase —— 替身直接跑分钟，phase 永远不是 open）
-    expect(HUD).toContain('const fzOpenPhase = s.phase === "open";');
+    // MB109′（P1432）：营业期判断改吃只读 VM 的 topbar.phase（旧口径同值）。
+    expect(HUD).toContain('const fzOpenPhase = wb.topbar.phase === "open";');
     // 顺序：落场 → 事件 → 打烊单 → 热卖中 → 冷却 → 今天开过 → 槽够不够
     const order = ['"away"', '"event"', '"report"', '"live"', '"cooling"', '"used"', '"short"'];
     let last = -1;

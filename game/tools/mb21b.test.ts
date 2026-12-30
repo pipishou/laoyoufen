@@ -74,6 +74,7 @@ const FRENZY = codeOnly(src("src/sim/frenzy.ts"));
 const STANDIN = codeOnly(src("src/sim/standin.probe.ts"));
 const HUD = codeOnly(src("src/ui/hud.ts"));
 const MAIN = codeOnly(src("src/main.ts"));
+const WB = codeOnly(src("src/ui/classicWorkbench.ts"));
 const STATE = src("src/sim/state.ts");
 const SAVE = src("src/sim/save.ts");
 const CSS = stripBlocks(src("src/ui/hud.css"));
@@ -144,8 +145,10 @@ describe("mb21b · 营业期三个动作（P905 / P906 / P908 / P899）", () => 
   });
 
   it("6. HUD 上看得见剩余次数，且每帧无条件重写（不吃 key 缓存）", () => {
-    expect(HUD).toContain("今日动作");
-    expect(HUD).toContain("${actsUsed}/3");
+    // MB109′（P1432）：今日动作计数与 tooltip 改由只读 VM left.hot 提供，HUD 只消费 hotVm.tooltip。
+    expect(WB).toContain("今日动作");
+    expect(WB).toContain("${actsUsed}/3");
+    expect(HUD).toContain("el.frenzytxt.title = hotVm.tooltip;");
     expect(HUD).toContain("el.fzserve.hidden = !fzOpenPhase");
     expect(HUD).toContain("el.fzpull.hidden = !fzOpenPhase");
     // 三枚按钮都在模板里，且默认 hidden（营业前不许露）

@@ -21,28 +21,30 @@
  */
 
 import { ARCHETYPE_BY_ID } from "../data/customers";
+import { STATION_NAMES } from "../data/equipment";
 import { tierById } from "../data/guest-tier";
 import { TOPPINGS } from "../data/ingredients";
 import { LIKES_TOTAL } from "../sim/collection";
 import { QUEUE_MAX, SERVE_MINUTES, priceTolerance } from "../sim/customer";
 import { demandCapOf } from "../sim/district";
 import { dishNameOf, scoreOf } from "../sim/dish";
-import { equipServeMultiplier } from "../sim/equipment";
+import { equipServeMultiplier, slowestStation, stageMinutes } from "../sim/equipment";
 import { favorOf } from "../sim/favor";
-import { FRENZY_MANUAL_MIN, frenzyActive, frenzyLeftMinutes, frenzyManualCheck } from "../sim/frenzy";
+import { FRENZY_MANUAL_MIN, absDayOf, frenzyActive, frenzyLeftMinutes, frenzyManualCheck, shiftUsedToday } from "../sim/frenzy";
 import type { FrenzyManualCheck } from "../sim/frenzy";
 import { alignMarks } from "../sim/align";
 import { isContestMonth, monthsToContest } from "../sim/calendar";
 import { MAX_GRADE, checkGrade } from "../sim/grade";
 import { tierBudgetPct } from "../sim/guest-tier";
 import { favoriteArchetypes } from "../sim/regulars";
-import { SHOP_CLOSE_LABEL, SHOP_OPEN_LABEL, clockOf } from "../sim/shop-hours";
+import { SHOP_CLOSE_LABEL, SHOP_OPEN_LABEL, clockOf, minutesLeft } from "../sim/shop-hours";
 import type { RecipeScore } from "../sim/score";
 import { bowlMinutes, serveMultiplier } from "../sim/staff";
 import type { GameState, Phase, QueueCustomer } from "../sim/state";
 import { levelOf, nextStep, xpWords } from "../sim/topping-xp";
 import { nextTrophies } from "../sim/trophies";
 import { queueMaxOf } from "../sim/unlocks";
+import { openPillText } from "./pillText";
 
 /* ============================ 输出类型（全部只读） ============================ */
 
@@ -98,6 +100,12 @@ export interface ClassicTopbar {
   readonly shopName: string;
   readonly shopNamed: boolean;
   readonly phase: Phase;
+  /**
+   * MB109′（P1432）新增 sibling：营业中胶囊的文案（只读；旧字段一个不动）。
+   * 与 hud.ts:2007-2011 `openPillText(clockOf(flow.minuteOfDay), minutesLeft(flow.minuteOfDay), isPortrait())` 同源；
+   * 窄屏/宽屏由界面按 `isPortrait()` 选 compact / wide（VM 不读 DOM）。
+   */
+  readonly openPill: ClassicTopbarOpenPill;
   /** 状态本身当前月/日（旧口径，不读 dayReport） */
   readonly date: ClassicTopbarDate;
   /** 顶栏真正显示的日期：有 dayReport 时取 dayReport.month/day，否则同 date（hud.ts render 顶部的 shown 分支） */
@@ -112,6 +120,17 @@ export interface ClassicTopbar {
     readonly revenue: number;
     readonly revenueText: string;
   };
+}
+
+export interface ClassicTopbarOpenPill {
+  /** clockOf(minuteOfDay) */
+  readonly clock: string;
+  /** minutesLeft(minuteOfDay) */
+  readonly left: number;
+  /** 横屏/桌面一句：`● 营业中 · 06:12（还剩 118 分）` */
+  readonly wide: string;
+  /** 竖屏两行：`● 营业中\n还剩 118 分` */
+  readonly compact: string;
 }
 
 export type ClassicBarKey = "total" | "soup" | "noodle" | "charm";
@@ -143,6 +162,12 @@ export interface ClassicDish {
   readonly cost: number;
   readonly margin: number;
   readonly bars: readonly ClassicBar[];
+  /**
+   * MB109′ 新增 sibling：今日牌 econ 的 title 全文（三段时间 + 最慢一段），
+   * 与 hud.ts:2424-2428 `stageMinutes(state)` / `slowestStation(state)` / `STATION_NAMES` 同式；
+   * 算不出（残缺态 / 非有限数）时为空串。
+   */
+  readonly stationTitle: string;
 }
 
 export interface ClassicTrophyRow {
@@ -227,6 +252,12 @@ export interface ClassicHot {
     readonly label: string;
     readonly title: string;
   };
+  /** MB109′ 新增 sibling：今日三个主动动作已用次数（手动热卖 + 亲自端碗 serve + 招呼熟客 pull），口径同 hud.ts:2298-2301 */
+  readonly actionsUsed: number;
+  /** phase==="open" ? ` · 今日动作 ${actionsUsed}/3` : ""（hud.ts:2302） */
+  readonly actionsTag: string;
+  /** 热卖条 title 全文（live / 非 live 两分支 + actionsTag，hud.ts:2303-2305） */
+  readonly tooltip: string;
 }
 
 export interface ClassicLeft {
@@ -306,6 +337,14 @@ export interface ClassicRight {
     readonly demandCap: number;
     readonly favor: number;
   };
+  /**
+   * MB109′ 新增 sibling：HUD 候餐列表的重绘 key —— 原序**全量** flow.customers 的
+   * `id + status 首字 + elapsed + regular?"R":"" + tier` 拼接（与 hud.ts:2384 旧式同值）；
+   * 注意它基于原始列表（含非 waiting/eating 或被过滤掉的行），不是 customers 这 6 行。
+   */
+  readonly customerRowsKey: string;
+  /** MB109′ 新增 sibling：`flow.customers.length > 0`（hud.ts:2385 的 data-has-cust 口径，同样是原始列表） */
+  readonly hasCustomers: boolean;
 }
 
 export type ClassicCookStepState = "idle" | "on" | "done";
@@ -496,11 +535,21 @@ function buildTopbar(s: Partial<GameState>): ClassicTopbar {
   const served = num(flow.servedToday, 0);
   const lost = num(flow.lostToday, 0);
   const revenue = num(flow.revenueToday, 0);
+  // MB109′ 新增 sibling：营业中胶囊（hud.ts:2007-2011 的 openPillText 两档都给，界面按 isPortrait() 选）
+  const pillClock = safe(() => clockOf(minuteOfDay), clock);
+  const pillLeft = safe(() => minutesLeft(minuteOfDay), 0);
+  const openPill: ClassicTopbarOpenPill = {
+    clock: pillClock,
+    left: pillLeft,
+    wide: safe(() => openPillText(pillClock, pillLeft, false), ""),
+    compact: safe(() => openPillText(pillClock, pillLeft, true), ""),
+  };
 
   return {
     shopName,
     shopNamed,
     phase,
+    openPill,
     date,
     shownDate,
     fromDayReport: shownRaw !== null,
@@ -547,6 +596,16 @@ function buildDish(s: Partial<GameState>, score: RecipeScore | null): ClassicDis
   const soup = score?.soup ?? 0;
   const noodle = score?.noodle ?? 0;
   const charm = score?.charm ?? 0;
+  // MB109′ 新增 sibling：今日牌 econ 的 title（hud.ts:2424-2428 原式；算不出给空串）
+  const stationTitle = safe(() => {
+    const sm = stageMinutes(s as GameState);
+    const slow = slowestStation(s as GameState);
+    const nums = [sm.total, sm.wok, sm.pot, sm.basket, slow.minutes];
+    if (!nums.every((n) => typeof n === "number" && Number.isFinite(n))) return "";
+    const slowName = STATION_NAMES[slow.station];
+    if (!slowName) return "";
+    return `一碗 ${sm.total.toFixed(1)} 分：炒锅 ${sm.wok.toFixed(1)} · 汤锅 ${sm.pot.toFixed(1)} · 粉篓 ${sm.basket.toFixed(1)}｜最慢是${slowName}（${slow.minutes.toFixed(1)} 分）`;
+  }, "");
   const bars: readonly ClassicBar[] = [
     { key: "total", label: "味道", value: total, pct: clampPct(total) },
     { key: "soup", label: "汤", value: soup, pct: clampPct(soup) },
@@ -568,6 +627,7 @@ function buildDish(s: Partial<GameState>, score: RecipeScore | null): ClassicDis
     cost: score?.cost ?? 0,
     margin: score?.margin ?? 0,
     bars,
+    stationTitle,
   };
 }
 
@@ -689,6 +749,19 @@ function buildHot(s: Partial<GameState>): ClassicHot {
 
   const visible = str(s.phase) === "open" && block !== "no-state";
 
+  // MB109′ 新增 sibling：今日三个主动动作（hud.ts:2298-2305 原式；残缺 state 走 safe 退化 0/false）
+  const actsUsed = safe(
+    () =>
+      (s.frenzy && s.frenzy.manualDay === absDayOf(g) ? 1 : 0) +
+      (shiftUsedToday(g, "serve") ? 1 : 0) +
+      (shiftUsedToday(g, "pull") ? 1 : 0),
+    0,
+  );
+  const actsTag = str(s.phase) === "open" ? ` · 今日动作 ${actsUsed}/3` : "";
+  const tooltip = live
+    ? `🔥 热卖中 · 还剩 ${leftMinutes} 分（人比平时多一倍）${actsTag}`
+    : `热卖槽 ${gaugePct}%（有人排队且满意才涨）${actsTag}`;
+
   return {
     live,
     gauge,
@@ -708,6 +781,9 @@ function buildHot(s: Partial<GameState>): ClassicHot {
       label,
       title,
     },
+    actionsUsed: actsUsed,
+    actionsTag: actsTag,
+    tooltip,
   };
 }
 
@@ -783,6 +859,16 @@ function buildRight(s: Partial<GameState>, score: RecipeScore | null): ClassicRi
   const todayCustomers = num(s.todayCustomers, 0);
   const emptyText = rows.length > 0 ? "" : todayCustomers > 0 ? `今日已接待 ${todayCustomers} 位` : "开门后顾客会排到这里";
 
+  // MB109′ 新增 sibling：候餐列表重绘 key 与 data-has-cust 口径（都基于**原始** flow.customers，不套 6 行上限/排序）
+  const rawCustomers = list<unknown>(flow.customers);
+  const customerRowsKey = rawCustomers
+    .map((raw) => {
+      const c = isObj(raw) ? raw : {};
+      return `${String(c.id ?? "")}${str(c.status).slice(0, 1)}${String(c.elapsed ?? "")}${c.regular ? "R" : ""}${String(c.tier ?? "")}`;
+    })
+    .join("|");
+  const hasCustomers = rawCustomers.length > 0;
+
   const seats = num(s.venue?.seats, 0);
   const serveMinutes = safe(() => bowlMinutes(g, SERVE_MINUTES, equipServeMultiplier(g)), 0);
   const stoveCapacity = num(s.capacity, 0);
@@ -818,6 +904,8 @@ function buildRight(s: Partial<GameState>, score: RecipeScore | null): ClassicRi
       demandCap,
       favor,
     },
+    customerRowsKey,
+    hasCustomers,
   };
 }
 

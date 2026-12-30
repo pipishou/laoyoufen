@@ -7,7 +7,6 @@ import { EVENTS_BY_ID } from "../data/events";
 import { isPressureEvent } from "../sim/events";
 import { TOPPINGS } from "../data/ingredients";
 import { LIKES_TOTAL } from "../sim/collection";
-import { clockOf, minutesLeft } from "../sim/shop-hours";
 import { hookVoiceContext, hookVoiceKeyFor, nextHook } from "../sim/hook";
 import { DEMAND_DAY } from "../data/demand";
 import { crewFacts } from "../sim/crew";
@@ -26,7 +25,7 @@ import {
   toggleDayNoteMore,
   waitHintOf,
 } from "./dayNote";
-import { isPortrait, openPillText } from "./pillText";
+import { isPortrait } from "./pillText";
 import {
   TOAST_LIFETIME_MS,
   toastElapsedMs,
@@ -49,11 +48,9 @@ import {
   SHIFT_PULL_COST,
   SHIFT_PULL_MINUTES,
   SHIFT_SERVE_MINUTES,
-  absDayOf,
   frenzyManualStart,
   shiftCheck,
   shiftStart,
-  shiftUsedToday,
 } from "../sim/frenzy";
 import { mountPhoneDock } from "./phoneDock";
 import { paintPixelV5ClassicBackdrop } from "./pixelV5";
@@ -71,8 +68,6 @@ function fmtProgress(n: number): string {
   return String(Math.round(n));
 }
 import type { RecipeScore } from "../sim/score";
-import { slowestStation, stageMinutes } from "../sim/equipment";
-import { STATION_NAMES } from "../data/equipment";
 import {
   marketOf,
   marketPairWords,
@@ -1986,10 +1981,10 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.day.textContent = String(shownDate.day);
 
     // 一天三态：钟面、开门按钮、日结单（对齐开罗「打烊报数」）
-    const phase = s.phase;
+    const phase = wb.topbar.phase;
     // 招牌：建店阶段先显示占位，开张后换成玩家起的店名
-    el.shopname.textContent = s.shopName || "老友粉店";
-    el.shopname.classList.toggle("unnamed", !s.shopName);
+    el.shopname.textContent = wb.topbar.shopName;
+    el.shopname.classList.toggle("unnamed", !wb.topbar.shopNamed);
     // 打烊后 endDay 已把 minuteOfDay 归零，钟面得停在关门的时刻
     el.clock.textContent = wb.topbar.date.clock;
     el.clock.classList.toggle("closed", phase !== "open");
@@ -2004,11 +1999,8 @@ const render = (s: GameState, score: RecipeScore): void => {
       el.openpill.className = "pill prep";
       el.openpill.disabled = false;
     } else if (phase === "open") {
-      el.openpill.textContent = openPillText(
-        clockOf(s.flow.minuteOfDay),
-        minutesLeft(s.flow.minuteOfDay),
-        isPortrait(),
-      );
+      // 批 MB109′（P1432）：营业中胶囊改吃只读 VM（宽屏/竖屏两档由界面按 isPortrait() 选）。
+      el.openpill.textContent = isPortrait() ? wb.topbar.openPill.compact : wb.topbar.openPill.wide;
       el.openpill.className = "pill live";
       el.openpill.disabled = true;
     } else {
@@ -2292,20 +2284,10 @@ const render = (s: GameState, score: RecipeScore): void => {
     // 批 MB78′（2026-12-20）：手机竖屏候餐卡收成一行摘要（点开看详情）。数值与上面三处同源。
     el.rightSum.textContent =
       `候餐 ${queueVm.text} · 满意 ${satVm.display} · 热卖 ${live ? `中 ${fzLeft} 分` : `${hotVm.gaugePct}%`}`;
-    // 营业期一共三个动作（批 MB21′）：开热卖 / 亲自端碗 / 招呼熟客，各自一天一次。
-    // 「今日动作 x/3」是给玩家的总账 —— 单个按钮只能说明自己能不能按，
-    // 玩家要的是「今天还剩几件事可做」，这句就是答案（P905 判据里那条「看得见剩余次数」）。
-    const actsUsed =
-      (s.frenzy && s.frenzy.manualDay === absDayOf(s) ? 1 : 0) +
-      (shiftUsedToday(s, "serve") ? 1 : 0) +
-      (shiftUsedToday(s, "pull") ? 1 : 0);
-    const actTag = s.phase === "open" ? ` · 今日动作 ${actsUsed}/3` : "";
-    const fzFull = live
-      ? `🔥 热卖中 · 还剩 ${fzLeft} 分（人比平时多一倍）${actTag}`
-      : `热卖槽 ${hotVm.gaugePct}%（有人排队且满意才涨）${actTag}`;
+    // 批 MB109′（P1432）：营业期三个动作计数与热卖条文案改吃 VM 的 left.hot（旧口径同源）。
     const fzPortrait = typeof document !== "undefined" && document.documentElement.dataset.stage === "portrait";
-    el.frenzytxt.title = fzFull;
-    el.frenzytxt.textContent = fzPortrait ? hotVm.statusLabel : fzFull;
+    el.frenzytxt.title = hotVm.tooltip;
+    el.frenzytxt.textContent = fzPortrait ? hotVm.statusLabel : hotVm.tooltip;
     // 竖屏短句 = VM 的 statusLabel（`热卖中 N 分` / `热卖 N%`，与旧分支逐字同款）。
     // 条宽沿用旧式子不钳（VM.barPct 会 clamp 到 100，而 save.ts 只校验 gauge 是 finite）。
     el.frenzybar.style.width = live ? "100%" : `${hotVm.gaugePct}%`;
@@ -2320,7 +2302,7 @@ const render = (s: GameState, score: RecipeScore): void => {
     // 「营业期」由界面判：sim 侧不看 `phase`（替身与量尺直接跑 `advanceMinute()`，
     // phase 一辈子停在 setup/closing —— 把 phase 写进规则，替身就一次都按不到，见 frenzy.ts 注释）。
     // 事件 / 落场 / 日结单这三种挡法仍由 sim 报上来：它们会真的把槽白花掉。
-    const fzOpenPhase = s.phase === "open";
+    const fzOpenPhase = wb.topbar.phase === "open";
     el.rightCard.dataset.live = fzOpenPhase ? "1" : "0";
     el.fzbtn.hidden = !fzManual.visible;
     el.fzbtn.disabled = fzManual.disabled;
@@ -2381,8 +2363,9 @@ const render = (s: GameState, score: RecipeScore): void => {
                 : pullCheck.block === "away"
                   ? "落场结束之后才能喊"
                   : "现在喊不了";
-    const custKey = s.flow.customers.map((c) => `${c.id}${c.status[0]}${c.elapsed}${c.regular ? "R" : ""}${c.tier ?? ""}`).join("|");
-    el.custlist.toggleAttribute("data-has-cust", s.flow.customers.length > 0);
+    // 批 MB109′（P1432）：候餐列表重绘 key 与 data-has-cust 改吃 VM 的原始全量口径。
+    const custKey = wb.right.customerRowsKey;
+    el.custlist.toggleAttribute("data-has-cust", wb.right.hasCustomers);
     if (custKey !== lastCustKey) {
       lastCustKey = custKey;
       // 顾客行带「钱包」：定价是否偏高必须让玩家看得见，否则涨价像白捡钱
@@ -2420,13 +2403,10 @@ const render = (s: GameState, score: RecipeScore): void => {
       el.econ.textContent = `售价${dishVm.price} 成本${dishVm.cost.toFixed(1)} 毛利${dishVm.margin.toFixed(1)}`;
       el.subs.title = `汤 ${dishVm.soup} · 粉 ${dishVm.noodle} · 魅 ${dishVm.charm} · 门店 ${dishVm.storeScore}`;
     }
-    // 三段并行的读法挂在 title 上：浮层不能变胖，但鼠标停一下要能看出卡在哪一段（批次二）
-    {
-      const sm = stageMinutes(s);
-      const slow = slowestStation(s);
-      el.econ.title = `一碗 ${(sm.total).toFixed(1)} 分：炒锅 ${sm.wok.toFixed(1)} · 汤锅 ${sm.pot.toFixed(1)} · 粉篓 ${sm.basket.toFixed(1)}｜最慢是${STATION_NAMES[slow.station]}（${slow.minutes.toFixed(1)} 分）`;
+    // 三段并行的读法挂在 title 上：浮层不能变胖，但鼠标停一下要能看出卡在哪一段（批次二）。
+    // 批 MB109′（P1432）：标题全文改吃 VM 的 left.dish.stationTitle。
+    el.econ.title = wb.left.dish.stationTitle;
     syncChipXp(topVm.items);
-    }
     /**
      * 四维九档（B1 批次一）：把「味 62 / 粉 55」换成客人会说的话。
      * 只在档位或评语变化时重建 DOM —— 每帧重写 innerHTML 会让悬停提示一直闪。

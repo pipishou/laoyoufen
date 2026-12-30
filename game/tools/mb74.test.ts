@@ -15,6 +15,7 @@ const ROOT = resolve(HERE, "../..");
 const read = (rel: string): string => readFileSync(resolve(ROOT, rel), "utf8").replace(/\r\n/g, "\n");
 
 const HUD = read("game/src/ui/hud.ts");
+const WB = read("game/src/ui/classicWorkbench.ts");
 const MOBILE = read("game/src/ui/mobile.css");
 const PROBE = read("tools/gate/mb74_probe.py");
 const TAIL = MOBILE.slice(MOBILE.indexOf("/* 批 MB74′（2026-12-19）"));
@@ -42,7 +43,9 @@ describe("MB74′ 手机主界面重做 · 源码契约", () => {
     expect(TAIL).toContain('html[data-stage="portrait"] #topbar .stat[data-regs-stat] {');
     expect(TAIL).toContain("grid-template-columns: auto auto;");
     // 只换排版，不改 pillText.ts 的两行输出（mb4 探针钉死），也不删原句中的今日动作。
-    expect(HUD).toContain("今日动作 ${actsUsed}/3");
+    // MB109′（P1432）：今日动作计数迁到只读 VM left.hot.tooltip，HUD 取 tooltip 不再自己拼串。
+    expect(WB).toContain("今日动作 ${actsUsed}/3");
+    expect(HUD).toContain("el.frenzytxt.title = hotVm.tooltip;");
   });
 
   it("P1326：现炒/味道并排在同一行，味道默认只留主值；「详情」入口 44px 且展开才显示四维/行情", () => {
@@ -74,7 +77,7 @@ describe("MB74′ 手机主界面重做 · 源码契约", () => {
   it("P1326：候餐区活动时让出卷首标题并横滑顾客；空态/在座由 data-has-cust 与 data-live 驱动，非竖屏不隐藏", () => {
     expect(HUD).toContain('rightCard: q<HTMLElement>("#right")');
     expect(HUD).toContain('el.rightCard.dataset.live = fzOpenPhase ? "1" : "0";');
-    expect(HUD).toContain('el.custlist.toggleAttribute("data-has-cust", s.flow.customers.length > 0);');
+    expect(HUD).toContain('el.custlist.toggleAttribute("data-has-cust", wb.right.hasCustomers);');
     expect(TAIL).toContain('html[data-stage="portrait"] #right[data-live="1"] .ttl {\n  display: none;');
     expect(TAIL).toContain('html[data-stage="portrait"] #right[data-live="1"] .custlist:not([data-has-cust]) {\n  display: none;');
     expect(TAIL).toContain('html[data-stage="portrait"] #right .custlist {');
@@ -85,10 +88,10 @@ describe("MB74′ 手机主界面重做 · 源码契约", () => {
   });
 
   it("P1325/1326：热卖与成本句子在竖屏才换短读法，完整句留在 title，且「今日动作」源句不丢", () => {
-    expect(HUD).toContain("const fzFull = live");
+    // MB109′（P1432）：full 文案改由 VM left.hot.tooltip 提供（同源两分支：热卖中 / 今日动作）。
+    expect(HUD).toContain("el.frenzytxt.title = hotVm.tooltip;");
     expect(HUD).toContain('const fzPortrait = typeof document !== "undefined" && document.documentElement.dataset.stage === "portrait";');
-    expect(HUD).toContain("el.frenzytxt.title = fzFull;");
-    expect(HUD).toContain("el.frenzytxt.textContent = fzPortrait ? hotVm.statusLabel : fzFull;");
+    expect(HUD).toContain("el.frenzytxt.textContent = fzPortrait ? hotVm.statusLabel : hotVm.tooltip;");
     // MB108′（P1432）：今日牌卡片数值改由只读 VM（wb.left.dish）提供，同源表达式同步更新。
     expect(HUD).toContain("el.subs.title = `汤 ${dishVm.soup} · 粉 ${dishVm.noodle} · 魅 ${dishVm.charm} · 门店 ${dishVm.storeScore}`;");
     expect(HUD).toContain("el.subs.textContent = `汤${dishVm.soup} 粉${dishVm.noodle} 魅${dishVm.charm} 店${dishVm.storeScore}`;");
