@@ -1,0 +1,506 @@
+{
+  "desktop": {
+    "opened": true,
+    "before": {
+      "cook": {
+        "x": 129.4,
+        "y": 387.9,
+        "w": 222.7,
+        "h": 299
+      },
+      "cookSW": 184,
+      "cookCH": 184,
+      "cookSH": 249,
+      "cookCHt": 249,
+      "manual": {
+        "x": 141.1,
+        "y": 542.6,
+        "w": 199.2,
+        "h": 131.4
+      },
+      "manualText": "今日四料手操 · 开门后出第一碗才开锅，打烊收锅。\n酸笋\n豆豉\n蒜米\n辣椒酱",
+      "status": "idle",
+      "hint": "今日四料手操 · 开门后出第一碗才开锅，打烊收锅。",
+      "verdict": "",
+      "buttons": [
+        {
+          "id": "soup.sourbamboo",
+          "text": "酸笋",
+          "state": "pending",
+          "disabled": true,
+          "w": 47.2,
+          "h": 39.8,
+          "x": 141.1,
+          "y": 614.8,
+          "sw": 36,
+          "cw": 36,
+          "fs": "13.5px"
+        },
+        {
+          "id": "soup.douchi",
+          "text": "豆豉",
+          "state": "pending",
+          "disabled": true,
+          "w": 47.2,
+          "h": 39.8,
+          "x": 191.8,
+          "y": 614.8,
+          "sw": 36,
+          "cw": 36,
+          "fs": "13.5px"
+        },
+        {
+          "id": "soup.garlic",
+          "text": "蒜米",
+          "state": "pending",
+          "disabled": true,
+          "w": 47.2,
+          "h": 39.8,
+          "x": 242.5,
+          "y": 614.8,
+          "sw": 36,
+          "cw": 36,
+          "fs": "13.5px"
+        },
+        {
+          "id": "soup.chili",
+          "text": "辣椒酱",
+          "state": "pending",
+          "disabled": true,
+          "w": 47.2,
+          "h": 39.8,
+          "x": 293.1,
+          "y": 614.8,
+          "sw": 42,
+          "cw": 36,
+          "fs": "13.5px"
+        }
+      ],
+      "docSW": 1440,
+      "vw": 1440,
+      "cookStyle": {
+        "color": "rgb(23, 24, 32)",
+        "fs": "13.5px"
+      }
+    },
+    "after": {
+      "cook": {
+        "x": 129.4,
+        "y": 387.9,
+        "w": 222.7,
+        "h": 302.9
+      },
+      "cookSW": 184,
+      "cookCH": 184,
+      "cookSH": 253,
+      "cookCHt": 253,
+      "manual": {
+        "x": 141.1,
+        "y": 566.3,
+        "w": 199.2,
+        "h": 111.6
+      },
+      "manualText": "今日四料手操 · 下一味：酸笋（1/4）\n酸笋\n豆豉\n蒜米\n辣椒酱",
+      "status": "cooking",
+      "hint": "今日四料手操 · 下一味：酸笋（1/4）",
+      "verdict": "",
+      "buttons": [
+        {
+          "id": "soup.sourbamboo",
+          "text": "酸笋",
+          "state": "next",
+          "disabled": false,
+          "w": 47.2,
+          "h": 39.8,
+          "x": 141.1,
+          "y": 618.8,
+          "sw": 36,
+          "cw": 36,
+          "fs": "13.5px"
+        },
+        {
+          "id": "soup.douchi",
+          "text": "豆豉",
+          "state": "pending",
+          "disabled": false,
+          "w": 47.2,
+          "h": 39.8,
+          "x": 191.8,
+          "y": 618.8,
+          "sw": 36,
+          "cw": 36,
+          "fs": "13.5px"
+        },
+        {
+          "id": "soup.garlic",
+          "text": "蒜米",
+          "state": "pending",
+          "disabled": false,
+          "w": 47.2,
+          "h": 39.8,
+          "x": 242.5,
+          "y": 618.8,
+          "sw": 36,
+          "cw": 36,
+          "fs": "13.5px"
+        },
+        {
+          "id": "soup.chili",
+          "text": "辣椒酱",
+          "state": "pending",
+          "disabled": false,
+          "w": 47.2,
+          "h": 39.8,
+          "x": 293.1,
+          "y": 618.8,
+          "sw": 42,
+          "cw": 36,
+          "fs": "13.5px"
+        }
+      ],
+      "docSW": 1440,
+      "vw": 1440,
+      "cookStyle": {
+        "color": "rgb(23, 24, 32)",
+        "fs": "13.5px"
+      }
+    },
+    "errs": []
+  },
+  "portrait": {
+    "opened": true,
+    "before": {
+      "cook": {
+        "x": 5.4,
+        "y": 595.8,
+        "w": 379.2,
+        "h": 96
+      },
+      "cookSW": 554,
+      "cookCH": 554,
+      "cookSH": 265,
+      "cookCHt": 136,
+      "manual": {
+        "x": 14.9,
+        "y": 691.9,
+        "w": 344.6,
+        "h": 85
+      },
+      "manualText": "今日四料手操 · 开门后出第一碗才开锅，打烊收锅。\n酸笋\n豆豉\n蒜米\n辣椒酱",
+      "status": "idle",
+      "hint": "今日四料手操 · 开门后出第一碗才开锅，打烊收锅。",
+      "verdict": "",
+      "buttons": [
+        {
+          "id": "soup.sourbamboo",
+          "text": "酸笋",
+          "state": "pending",
+          "disabled": true,
+          "w": 84.6,
+          "h": 44,
+          "x": 14.9,
+          "y": 716.8,
+          "sw": 121,
+          "cw": 121,
+          "fs": "20.6766px"
+        },
+        {
+          "id": "soup.douchi",
+          "text": "豆豉",
+          "state": "pending",
+          "disabled": true,
+          "w": 84.6,
+          "h": 44,
+          "x": 101.5,
+          "y": 716.8,
+          "sw": 121,
+          "cw": 121,
+          "fs": "20.6766px"
+        },
+        {
+          "id": "soup.garlic",
+          "text": "蒜米",
+          "state": "pending",
+          "disabled": true,
+          "w": 84.6,
+          "h": 44,
+          "x": 188.2,
+          "y": 716.8,
+          "sw": 121,
+          "cw": 121,
+          "fs": "20.6766px"
+        },
+        {
+          "id": "soup.chili",
+          "text": "辣椒酱",
+          "state": "pending",
+          "disabled": true,
+          "w": 84.6,
+          "h": 44,
+          "x": 274.9,
+          "y": 716.8,
+          "sw": 121,
+          "cw": 121,
+          "fs": "20.6766px"
+        }
+      ],
+      "docSW": 390,
+      "vw": 390,
+      "cookStyle": {
+        "color": "rgb(23, 24, 32)",
+        "fs": "20.6766px"
+      }
+    },
+    "after": {
+      "cook": {
+        "x": 5.4,
+        "y": 595.8,
+        "w": 379.2,
+        "h": 96
+      },
+      "cookSW": 554,
+      "cookCH": 554,
+      "cookSH": 265,
+      "cookCHt": 136,
+      "manual": {
+        "x": 14.9,
+        "y": 691.9,
+        "w": 252.8,
+        "h": 85
+      },
+      "manualText": "今日四料手操 · 下一味：酸笋（1/4）\n酸笋\n豆豉\n蒜米\n辣椒酱",
+      "status": "cooking",
+      "hint": "今日四料手操 · 下一味：酸笋（1/4）",
+      "verdict": "",
+      "buttons": [
+        {
+          "id": "soup.sourbamboo",
+          "text": "酸笋",
+          "state": "next",
+          "disabled": false,
+          "w": 61.7,
+          "h": 44,
+          "x": 14.9,
+          "y": 716.8,
+          "sw": 87,
+          "cw": 87,
+          "fs": "20.6766px"
+        },
+        {
+          "id": "soup.douchi",
+          "text": "豆豉",
+          "state": "pending",
+          "disabled": false,
+          "w": 61.7,
+          "h": 44,
+          "x": 78.6,
+          "y": 716.8,
+          "sw": 87,
+          "cw": 87,
+          "fs": "20.6766px"
+        },
+        {
+          "id": "soup.garlic",
+          "text": "蒜米",
+          "state": "pending",
+          "disabled": false,
+          "w": 61.7,
+          "h": 44,
+          "x": 142.3,
+          "y": 716.8,
+          "sw": 87,
+          "cw": 87,
+          "fs": "20.6766px"
+        },
+        {
+          "id": "soup.chili",
+          "text": "辣椒酱",
+          "state": "pending",
+          "disabled": false,
+          "w": 61.7,
+          "h": 44,
+          "x": 206,
+          "y": 716.8,
+          "sw": 87,
+          "cw": 87,
+          "fs": "20.6766px"
+        }
+      ],
+      "docSW": 390,
+      "vw": 390,
+      "cookStyle": {
+        "color": "rgb(23, 24, 32)",
+        "fs": "20.6766px"
+      }
+    },
+    "errs": []
+  },
+  "landscape": {
+    "opened": true,
+    "before": {
+      "cook": {
+        "x": 6.1,
+        "y": 176.2,
+        "w": 183.2,
+        "h": 191.9
+      },
+      "cookSW": 414,
+      "cookCH": 414,
+      "cookSH": 434,
+      "cookCHt": 434,
+      "manual": {
+        "x": 10.5,
+        "y": 266,
+        "w": 174.5,
+        "h": 97.3
+      },
+      "manualText": "今日四料手操 · 开门后出第一碗才开锅，打烊收锅。\n酸笋\n豆豉\n蒜米\n辣椒酱",
+      "status": "idle",
+      "hint": "今日四料手操 · 开门后出第一碗才开锅，打烊收锅。",
+      "verdict": "",
+      "buttons": [
+        {
+          "id": "soup.sourbamboo",
+          "text": "酸笋",
+          "state": "pending",
+          "disabled": true,
+          "w": 42.6,
+          "h": 44,
+          "x": 10.5,
+          "y": 304.5,
+          "sw": 94,
+          "cw": 94,
+          "fs": "30.9487px"
+        },
+        {
+          "id": "soup.douchi",
+          "text": "豆豉",
+          "state": "pending",
+          "disabled": true,
+          "w": 42.6,
+          "h": 44,
+          "x": 54.4,
+          "y": 304.5,
+          "sw": 94,
+          "cw": 94,
+          "fs": "30.9487px"
+        },
+        {
+          "id": "soup.garlic",
+          "text": "蒜米",
+          "state": "pending",
+          "disabled": true,
+          "w": 42.6,
+          "h": 44,
+          "x": 98.4,
+          "y": 304.5,
+          "sw": 94,
+          "cw": 94,
+          "fs": "30.9487px"
+        },
+        {
+          "id": "soup.chili",
+          "text": "辣椒酱",
+          "state": "pending",
+          "disabled": true,
+          "w": 42.6,
+          "h": 44,
+          "x": 142.3,
+          "y": 304.5,
+          "sw": 94,
+          "cw": 94,
+          "fs": "30.9487px"
+        }
+      ],
+      "docSW": 844,
+      "vw": 844,
+      "cookStyle": {
+        "color": "rgb(23, 24, 32)",
+        "fs": "30.9487px"
+      }
+    },
+    "after": {
+      "cook": {
+        "x": 6.1,
+        "y": 176.2,
+        "w": 183.2,
+        "h": 212.1
+      },
+      "cookSW": 414,
+      "cookCH": 414,
+      "cookSH": 480,
+      "cookCHt": 480,
+      "manual": {
+        "x": 10.5,
+        "y": 286.2,
+        "w": 174.5,
+        "h": 97.3
+      },
+      "manualText": "今日四料手操 · 下一味：酸笋（1/4）\n酸笋\n豆豉\n蒜米\n辣椒酱",
+      "status": "cooking",
+      "hint": "今日四料手操 · 下一味：酸笋（1/4）",
+      "verdict": "",
+      "buttons": [
+        {
+          "id": "soup.sourbamboo",
+          "text": "酸笋",
+          "state": "next",
+          "disabled": false,
+          "w": 42.6,
+          "h": 44,
+          "x": 10.5,
+          "y": 324.8,
+          "sw": 94,
+          "cw": 94,
+          "fs": "30.9487px"
+        },
+        {
+          "id": "soup.douchi",
+          "text": "豆豉",
+          "state": "pending",
+          "disabled": false,
+          "w": 42.6,
+          "h": 44,
+          "x": 54.4,
+          "y": 324.8,
+          "sw": 94,
+          "cw": 94,
+          "fs": "30.9487px"
+        },
+        {
+          "id": "soup.garlic",
+          "text": "蒜米",
+          "state": "pending",
+          "disabled": false,
+          "w": 42.6,
+          "h": 44,
+          "x": 98.4,
+          "y": 324.8,
+          "sw": 94,
+          "cw": 94,
+          "fs": "30.9487px"
+        },
+        {
+          "id": "soup.chili",
+          "text": "辣椒酱",
+          "state": "pending",
+          "disabled": false,
+          "w": 42.6,
+          "h": 44,
+          "x": 142.3,
+          "y": 324.8,
+          "sw": 94,
+          "cw": 94,
+          "fs": "30.9487px"
+        }
+      ],
+      "docSW": 844,
+      "vw": 844,
+      "cookStyle": {
+        "color": "rgb(23, 24, 32)",
+        "fs": "30.9487px"
+      }
+    },
+    "errs": []
+  }
+}

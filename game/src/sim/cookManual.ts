@@ -1,19 +1,21 @@
 /**
- * MB104 · 四料手操的最小纯函数状态机 —— **仅纯函数原型：未接 UI / 经济 / 日循环**。
+ * MB104 · 四料手操的最小纯函数状态机。
+ * MB108′ · P1431 扩展：文件末尾补上「真实日循环挂载」的纯函数会话（一天一锅），
+ *   由 `ui/classicCookManual.ts` 适配给 HUD；**仍未写任何产品状态 / 经济 / 存档**。
  *
- * 为什么只到这一层：
- *   runs/W0-mb103/gap-map.md 的 P1431 查明真工程日循环里没有「四料手操」的阶段 / 状态 / 动作
+ * 为什么只在 sim 层做纯函数：
+ *   runs/W0-mb103/gap-map.md 的 P1431 查明真工程日循环里没有「四料手操」的独立阶段
  *   （`sim/state.ts` 的 Phase 只有 setup/prep/open/closing），`ui/hud.ts` 的四步工序只是
- *   `flow.serveCooldown` 派生的只读进度 + 手机端 toast 讲解。本批按「不造假按钮」红线，
- *   只把可复用的范式先落成一份**没有任何 import 方**的纯函数（默认不接日循环，四种子逐位不变）。
+ *   `flow.serveCooldown` 派生的只读进度 + 手机端 toast 讲解。本文件不造假按钮、不造存档字段，
+ *   只提供可复用的纯函数状态机（MB104 原 6 测 + MB108′ 日循环单测在 tools/mb108-p1431.test.ts）。
  *
  * 范式照抄 `sim/beat.ts`（三拍做粉）：
  *   - 一锅分四拍，必须按标准顺序下四料；错一拍 = 这一拍**失败**（不落下、记一次 `miss`），
  *     补对下一拍仍可继续，最后 `cookGradeOf` 按错序次数给档（不走任何数值表，原型里不编数）。
- *   - `CookRun` 只在内存里，不进存档（中途退出 = 这锅倒了）；
+ *   - `CookRun` 只在内存里，不进存档（中途退出 / 打烊 = 半锅作废）；
  *   - 落档只落 `CookRecord`（四料顺序 + 档位，不落逐帧读数）；
- *   - `settleCook()` 是唯一写 state 的口，**永远返回新对象、绝不改入参**；没做完（phase !== "done"）
- *     原样退回 state（同 `settleBeat` 的半锅不落账）。
+ *   - `settleCook()` 是原型里唯一写 `cook` 的口，**永远返回新对象、绝不改入参**；没做完（phase !== "done"）
+ *     原样退回 state（同 `settleBeat` 的半锅不落账）。产品代码**没有调用它**（不改经济）。
  *
  * 四料与顺序的依据：
  *   - `data/ingredients.ts:55`「老友粉的主料固定是酸笋 + 蒜 + 豆豉 + 辣椒酱（地方标准 DB4501/T 0046—2024 §3.1）」
@@ -21,9 +23,9 @@
  *   - `data/soupbase.ts:58`「热油先下酸笋、豆豉、蒜末与辣椒，爆到呛鼻」→ 顺序取酸笋 → 豆豉 → 蒜米 → 辣椒酱。
  *
  * 这个文件**不做**什么（防止被误当成玩法已接）：
- *   - 不改任何现有 sim 文件、不往 GameState 写字段、不动 scoreRecipe / 满意度 / 营收；
+ *   - 不改任何现有 sim 文件、不往 GameState 写字段、不动 scoreRecipe / 满意度 / 营收、不碰存档；
  *   - 不含任何数值（扣分表 / 分钟数 / 价格）—— 那些是立项后要校准的，原型里一个数都不编；
- *   - 不导出到 main.ts / hud.ts / state.ts；grep 全仓应当只有本文件、其单测与 MB104 文档提到它。
+ *   - 不 import 产品模块：日循环只按结构类型读 `day / phase / flow.servedToday / flow.serveCooldown`。
  */
 
 /** 四料的 id —— 与 `data/ingredients.ts:61-64` 的主料 id 同字面，立项接入时可直接 join 成本表 */
@@ -178,4 +180,112 @@ export function settleCook<S extends { day: number }>(state: S, run: CookRun): S
 export function cookOf(state: { day: number; cook?: CookRecord }): CookRecord | null {
   const c = state.cook ?? null;
   return c && c.atDay === state.day ? c : null;
+}
+
+// ─────────────────────────────────────────────────────────────
+// MB108′ · P1431：把一锅四料挂到真实日循环（仍纯函数、仍不碰经济）
+// ─────────────────────────────────────────────────────────────
+
+/** 真实日循环里读得到的相位（与 `sim/state.ts` 的 Phase 同字面；这里不 import 产品模块） */
+export type CookLoopPhase = "setup" | "prep" | "open" | "closing";
+
+/** 只读 `state.flow` 里跟「今天出过碗没有」有关的字段；认不出的字段一概不读 */
+export interface CookLoopFlow {
+  readonly servedToday?: number;
+  readonly serveBank?: number;
+  readonly serveCooldown?: number;
+  readonly serveInterval?: number;
+}
+
+/** 结构类型只要求 day / phase / flow（`GameState` 可直接传入，无需 cast） */
+export interface CookLoopState {
+  readonly day: number;
+  readonly phase: CookLoopPhase;
+  readonly flow?: CookLoopFlow;
+}
+
+/** 日循环里那一锅的记录：`CookRecord` 全部字段 + 错序次数（界面够用；仍只在内存，不进存档） */
+export interface CookManualRecord extends CookRecord {
+  readonly misses: number;
+}
+
+/**
+ * 一天一锅的会话（纯内存，不写 GameState / 不进存档）。
+ *   - `startedToday`：今天这锅是否已经开过（`open` 里第一回见到真实出过碗才置 true）
+ *   - `run`：当前这锅；`done` 后保留到打烊再清掉；半锅在 phase 离开 open 时直接丢
+ *   - `records`：今天已下齐的记录（0 或 1 条；新的一天从空数组开始）
+ */
+export interface CookManualSession {
+  readonly day: number;
+  readonly inOpen: boolean;
+  readonly startedToday: boolean;
+  readonly run: CookRun | null;
+  readonly records: readonly CookManualRecord[];
+}
+
+function loopDay(day: number): number {
+  return Number.isFinite(day) && day > 0 ? Math.floor(day) : 0;
+}
+
+function flowNum(v: number | undefined): number {
+  return typeof v === "number" && Number.isFinite(v) ? v : 0;
+}
+
+/**
+ * 今天灶上真的出过碗没有：`servedToday > 0` 或 `serveCooldown > 0`（两者都只在出碗后出现）。
+ * `serveBank` 不参与：无客人时它每轮也会涨，不能证明灶上出过碗。
+ */
+function stoveHasServedToday(state: CookLoopState): boolean {
+  return flowNum(state.flow?.servedToday) > 0 || flowNum(state.flow?.serveCooldown) > 0;
+}
+
+/** 空会话：day 归整；当天还没开过锅、没有记录 */
+export function beginCookManualSession(day = 0): CookManualSession {
+  return { day: loopDay(day), inOpen: false, startedToday: false, run: null, records: [] };
+}
+
+/**
+ * 把会话对齐到当前这一帧的真实日循环（纯函数，不改入参，永远返回新对象）：
+ *   - 日切（state.day 变了）→ 丢弃昨天的 run / records，从空会话开始；
+ *   - 不在 open → 关锅：半锅直接作废（开始过但没下齐 → 不留记录）；`done` 的记录已在 records 里；
+ *   - 在 open 且今天还没开过锅，且灶上真的出过碗（servedToday>0 / serveCooldown>0）→ 开今天这一锅；
+ *   - 一天只开一锅：`done` / 半锅打烊之后不会因为再进 open 或出下一碗而重开。
+ * 不读 / 不写任何经济字段。
+ */
+export function syncCookManual(session: CookManualSession, state: CookLoopState): CookManualSession {
+  const day = loopDay(state.day);
+  let s = session.day === day ? session : beginCookManualSession(day);
+
+  if (state.phase !== "open") {
+    if (s.run === null && !s.inOpen) return s;
+    return { ...s, inOpen: false, run: null };
+  }
+
+  if (!s.inOpen) s = { ...s, inOpen: true };
+  if (!s.startedToday && stoveHasServedToday(state)) {
+    return { ...s, startedToday: true, run: beginCook() };
+  }
+  return s;
+}
+
+/** 开局便捷口：等价于 `syncCookManual(beginCookManualSession(state.day), state)` */
+export function createCookManualSession(state: CookLoopState): CookManualSession {
+  return syncCookManual(beginCookManualSession(state.day), state);
+}
+
+/** 下一味该下什么；已下齐 / 脏 step → null（视图层用，不改 run） */
+export function cookNextMaterial(run: CookRun): CookMaterialId | null {
+  if (run.phase !== "cooking" || run.step < 0 || run.step >= COOK_MATERIAL_ORDER.length) return null;
+  return COOK_MATERIAL_ORDER[run.step] ?? null;
+}
+
+/** 从一锅生成当天记录；没下齐 → null（半锅不落账）。纯函数，`placed` 已复制。 */
+export function recordCookRun(run: CookRun, atDay: number): CookManualRecord | null {
+  if (run.phase !== "done") return null;
+  return {
+    atDay: loopDay(atDay),
+    grade: cookGradeOf(run),
+    placed: [...run.placed],
+    misses: run.misses,
+  };
 }

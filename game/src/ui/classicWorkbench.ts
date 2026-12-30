@@ -31,6 +31,8 @@ import { equipServeMultiplier } from "../sim/equipment";
 import { favorOf } from "../sim/favor";
 import { FRENZY_MANUAL_MIN, frenzyActive, frenzyLeftMinutes, frenzyManualCheck } from "../sim/frenzy";
 import type { FrenzyManualCheck } from "../sim/frenzy";
+import { alignMarks } from "../sim/align";
+import { isContestMonth, monthsToContest } from "../sim/calendar";
 import { MAX_GRADE, checkGrade } from "../sim/grade";
 import { tierBudgetPct } from "../sim/guest-tier";
 import { favoriteArchetypes } from "../sim/regulars";
@@ -38,7 +40,7 @@ import { SHOP_CLOSE_LABEL, SHOP_OPEN_LABEL, clockOf } from "../sim/shop-hours";
 import type { RecipeScore } from "../sim/score";
 import { bowlMinutes, serveMultiplier } from "../sim/staff";
 import type { GameState, Phase, QueueCustomer } from "../sim/state";
-import { levelOf, xpWords } from "../sim/topping-xp";
+import { levelOf, nextStep, xpWords } from "../sim/topping-xp";
 import { nextTrophies } from "../sim/trophies";
 import { queueMaxOf } from "../sim/unlocks";
 
@@ -56,6 +58,8 @@ export interface ClassicTrendRow {
   readonly value: number;
   readonly pctText: string;
   readonly tone: ClassicTrendTone;
+  /** 旧 HUD 的 trendClass(v)：≥60 "hot"、≥40 "warm"、其余 ""（tone 仍是 "calm"） */
+  readonly className: string;
 }
 
 export interface ClassicTopbarDate {
@@ -94,7 +98,12 @@ export interface ClassicTopbar {
   readonly shopName: string;
   readonly shopNamed: boolean;
   readonly phase: Phase;
+  /** 状态本身当前月/日（旧口径，不读 dayReport） */
   readonly date: ClassicTopbarDate;
+  /** 顶栏真正显示的日期：有 dayReport 时取 dayReport.month/day，否则同 date（hud.ts render 顶部的 shown 分支） */
+  readonly shownDate: ClassicTopbarDate;
+  /** 是否正在显示 dayReport（刚过完的那天）；dayReport 是对象即 true */
+  readonly fromDayReport: boolean;
   readonly stats: ClassicTopbarStats;
   /** 今日已卖 / 流失 / 进账（`state.flow.*Today`，V6 顶栏「已卖 / 今日进账」的真实来源） */
   readonly today: {
@@ -121,6 +130,8 @@ export interface ClassicDish {
   /** state 里有 recipe 才算得出分；空 state 时 false，数字全 0 仅占位 */
   readonly ok: boolean;
   readonly name: string;
+  /** 顶栏「连接口令」今日牌上的 code（`state.connectCode`） */
+  readonly connectCode: string;
   readonly price: number;
   readonly priceText: string;
   readonly total: number;
@@ -156,6 +167,20 @@ export interface ClassicGradeCheck {
   readonly shortCash: number;
 }
 
+/** hud.ts 的 gradeChip：够格且今天是评定时才喊「可评定」，否则退回比赛日历（文案/类名逐字同旧分支） */
+export interface ClassicGradeChip {
+  /** 旧 HUD 的 `contest` 串（不含旗子图标） */
+  readonly contest: string;
+  /** `grade.ready && alignMarks(state).hudGradeChip` */
+  readonly canPromote: boolean;
+  /** 显示文案（不含 icon）：canPromote ? `可评定「下一段」` : contest */
+  readonly label: string;
+  /** span 的 title 属性：canPromote 时固定提示，否则空串（旧 HUD 的日历分支无 title） */
+  readonly title: string;
+  /** span 的类名：canPromote ? "chip grade hot" : "chip grade" */
+  readonly className: string;
+}
+
 /** 本月月报：营收/参考线/已卖/流失/工资/满意度均值/段位评定/下一目标两枚。 */
 export interface ClassicMonthReport {
   readonly monthIndex: number;
@@ -174,6 +199,7 @@ export interface ClassicMonthReport {
   readonly gradeLevel: number;
   readonly gradeMax: number;
   readonly grade: ClassicGradeCheck;
+  readonly gradeChip: ClassicGradeChip;
   readonly trophies: readonly ClassicTrophyRow[];
 }
 
@@ -188,6 +214,8 @@ export interface ClassicHot {
   readonly statusLabel: string;
   /** 进度条宽 0..100：live 时 100，否则 round(gauge) 钳到 100 */
   readonly barPct: number;
+  /** 旧 HUD 的 style.width 原式：live ? "100%" : `${round(gauge)}%`（不钳，保留超界/负值原样） */
+  readonly barWidth: string;
   /** 「开热卖」按钮的状态，全部照 frenzyManualCheck + hud.ts 的文案分支 */
   readonly manual: {
     readonly ok: boolean;
@@ -219,6 +247,8 @@ export interface ClassicCustomerRow {
   readonly tierId: string;
   readonly tierWord: string;
   readonly tierName: string;
+  /** 段位/客群的一句话（`tierById(tierId).note`，旧 HUD 候餐行 title 的首段） */
+  readonly tierNote: string;
   /** 这一位这一碗愿意出到多少：arch.budget × priceTolerance(score.total) × tierBudgetPct(tier) */
   readonly wallet: number;
   readonly short: boolean;
@@ -231,6 +261,14 @@ export interface ClassicCustomerRow {
 }
 
 export type ClassicSatisfactionTone = "unknown" | "low" | "mid" | "ok";
+
+/** hud.ts 的满意度条：宽与告警类照旧式（不钳、未知 -1 也落 hot），与语义 tone 分开保留 */
+export interface ClassicSatisfactionMeter {
+  /** value < 0 ? "0%" : `${value}%`（旧 HUD 不钳 0..100） */
+  readonly width: string;
+  /** value < 40 ? "hot" : value < 60 ? "warm" : ""（旧 HUD 对未知 -1 也落 hot） */
+  readonly className: string;
+}
 
 export interface ClassicRight {
   readonly queue: {
@@ -253,6 +291,8 @@ export interface ClassicRight {
     /** sat<0 unknown；<40 low；<60 mid；其余 ok（hud.ts 的 hot/warm/空 语义是「低分告警」，故改名） */
     readonly tone: ClassicSatisfactionTone;
   };
+  /** 旧的 DOM 宽度/告警类口径（与 satisfaction.tone 的语义分开） */
+  readonly satisfactionMeter: ClassicSatisfactionMeter;
   /** 在吃的排前面、候餐的排后面，最多 6 行（与 hud 候餐区同序） */
   readonly customers: readonly ClassicCustomerRow[];
   /** 候餐区空态文案（有行时为空串） */
@@ -306,6 +346,12 @@ export interface ClassicToppingRow {
   readonly levelText: string;
   /** 等级角标：level>0 ? String(level) : ""（= HUD chip 的 data-xp） */
   readonly badge: string;
+  /** 浇头食材自己的说明（TOPPINGS[i].note ?? ""）；与顾客行的 note（原型话术）不是一回事 */
+  readonly note: string;
+  /** TOPPINGS[i].source?.[0] 的出处；没有出处时为 null */
+  readonly source: { readonly label: string; readonly quote: string } | null;
+  /** 距下一级还要几碗；满级 null（纯函数 nextStep(xp)） */
+  readonly nextXp: number | null;
 }
 
 export interface ClassicToppings {
@@ -401,6 +447,12 @@ function toneOfTrend(v: number): ClassicTrendTone {
   return "calm";
 }
 
+function makeTopbarDate(monthIndex: number, day: number, clock: string): ClassicTopbarDate {
+  const year = Math.floor(monthIndex / 12) + 1;
+  const month = (monthIndex % 12) + 1;
+  return { year, month, day, clock, label: `第${year}年${month}月${day}日 ${clock}` };
+}
+
 /* ============================ 分区构建 ============================ */
 
 function buildTopbar(s: Partial<GameState>): ClassicTopbar {
@@ -409,12 +461,23 @@ function buildTopbar(s: Partial<GameState>): ClassicTopbar {
 
   const monthIndex = Math.max(0, Math.floor(num(s.month, 0)));
   const day = Math.max(1, Math.floor(num(s.day, 1)));
-  const year = Math.floor(monthIndex / 12) + 1;
-  const month = (monthIndex % 12) + 1;
   const minuteOfDay = num(s.flow?.minuteOfDay, 0);
   const clock =
     phase === "prep" ? SHOP_OPEN_LABEL : phase === "closing" ? SHOP_CLOSE_LABEL : clockOf(minuteOfDay);
-  const label = `第${year}年${month}月${day}日 ${clock}`;
+  const date = makeTopbarDate(monthIndex, day, clock);
+
+  // 旧 HUD 的 shown 分支：打烊后 endDay 已经换日，顶栏要显示 dayReport 刚过完的那天。
+  // 旧 date 口径不动（mb106 旁证它不读 dayReport），这里另给 shownDate 给 W0 接线。
+  const shownRaw = isObj(s.dayReport) ? s.dayReport : null;
+  const shownMonthIndex =
+    shownRaw && typeof shownRaw.month === "number" && Number.isFinite(shownRaw.month)
+      ? Math.max(0, Math.floor(shownRaw.month))
+      : monthIndex;
+  const shownDay =
+    shownRaw && typeof shownRaw.day === "number" && Number.isFinite(shownRaw.day)
+      ? Math.max(1, Math.floor(shownRaw.day))
+      : day;
+  const shownDate = shownRaw ? makeTopbarDate(shownMonthIndex, shownDay, clock) : date;
 
   const cash = num(s.cash, 0);
   const reputation = num(s.reputation, 0);
@@ -438,7 +501,9 @@ function buildTopbar(s: Partial<GameState>): ClassicTopbar {
     shopName,
     shopNamed,
     phase,
-    date: { year, month, day, clock, label },
+    date,
+    shownDate,
+    fromDayReport: shownRaw !== null,
     stats: {
       cash,
       cashText: formatMoney(cash),
@@ -464,7 +529,15 @@ function buildTrends(s: Partial<GameState>): readonly ClassicTrendRow[] {
   const trend = rec(s.trend);
   return TREND_ROWS.map((row) => {
     const value = num(trend[row.key], 0);
-    return { ...row, value, pctText: `${Math.round(value)}%`, tone: toneOfTrend(value) };
+    const tone = toneOfTrend(value);
+    return {
+      ...row,
+      value,
+      pctText: `${Math.round(value)}%`,
+      tone,
+      // 旧 trendClass 没有 "calm"：空档给空串（tone 仍保留 calm 给新界面用）
+      className: tone === "calm" ? "" : tone,
+    };
   });
 }
 
@@ -483,6 +556,7 @@ function buildDish(s: Partial<GameState>, score: RecipeScore | null): ClassicDis
   return {
     ok: score !== null,
     name: score ? safe(() => dishNameOf(s as GameState), "") : "",
+    connectCode: str(s.connectCode),
     price,
     priceText: formatMoney(price),
     total,
@@ -513,6 +587,18 @@ function buildMonthReport(s: Partial<GameState>): ClassicMonthReport {
     nextTitle: str(gc?.next?.title),
     shortCustomers: num(gc?.shortCustomers, 0),
     shortCash: num(gc?.shortCash, 0),
+  };
+
+  // 旧 HUD：contest 用 s.month 的日历函数；gradeChip 只在「够格 且 今天焦点就是评定」时喊可评定。
+  // 这里与旧式同口径（月份按 VM 已规整的 monthIndex；异常 month 不再产生 NaN 串）。
+  const contest = isContestMonth(monthIndex) ? "本月比赛" : `比赛 ${monthsToContest(monthIndex)} 个月后`;
+  const canPromote = grade.ready && safe(() => alignMarks(s as GameState).hudGradeChip === true, false);
+  const gradeChip: ClassicGradeChip = {
+    contest,
+    canPromote,
+    label: canPromote ? `可评定「${grade.nextTitle}」` : contest,
+    title: canPromote ? "够格了：去「店铺」页最上面交费评定" : "",
+    className: canPromote ? "chip grade hot" : "chip grade",
   };
 
   const trophies = safe<readonly ClassicTrophyRow[]>(
@@ -546,6 +632,7 @@ function buildMonthReport(s: Partial<GameState>): ClassicMonthReport {
     gradeLevel: num(s.gradeLevel, 0),
     gradeMax: MAX_GRADE,
     grade,
+    gradeChip,
     trophies,
   };
 }
@@ -610,6 +697,7 @@ function buildHot(s: Partial<GameState>): ClassicHot {
     leftMinutes,
     statusLabel: live ? `热卖中 ${leftMinutes} 分` : `热卖 ${gaugePct}%`,
     barPct: live ? 100 : clampPct(gaugePct),
+    barWidth: live ? "100%" : `${gaugePct}%`,
     manual: {
       ok,
       block,
@@ -669,6 +757,7 @@ function buildRight(s: Partial<GameState>, score: RecipeScore | null): ClassicRi
         tierId: tierDef.id,
         tierWord: tierDef.word,
         tierName: tierDef.name,
+        tierNote: str(tierDef.note),
         wallet,
         short,
         detail: short ? "嫌贵" : (arch?.note ?? ""),
@@ -685,6 +774,11 @@ function buildRight(s: Partial<GameState>, score: RecipeScore | null): ClassicRi
   const sat = num(flow.lastSatisfaction, -1);
   const satKnown = sat >= 0;
   const satTone: ClassicSatisfactionTone = !satKnown ? "unknown" : sat < 40 ? "low" : sat < 60 ? "mid" : "ok";
+  const satisfactionMeter: ClassicSatisfactionMeter = {
+    width: sat < 0 ? "0%" : `${sat}%`,
+    // 旧 HUD 对未知 sat(-1) 也落 hot（旧分支 sat<40），为逐字不变保留，不改语义
+    className: sat < 40 ? "hot" : sat < 60 ? "warm" : "",
+  };
 
   const todayCustomers = num(s.todayCustomers, 0);
   const emptyText = rows.length > 0 ? "" : todayCustomers > 0 ? `今日已接待 ${todayCustomers} 位` : "开门后顾客会排到这里";
@@ -713,6 +807,7 @@ function buildRight(s: Partial<GameState>, score: RecipeScore | null): ClassicRi
       pct: satKnown ? clampPct(sat) : 0,
       tone: satTone,
     },
+    satisfactionMeter,
     customers: rows,
     emptyText,
     capacity: {
@@ -795,6 +890,7 @@ function buildToppings(s: Partial<GameState>): ClassicToppings {
     // 只读：不走 toppingXpOf（它内部 xpMap 会在缺字段时写 state.ingredientXp = {}）
     const xp = num(xpMapRaw[t.id], 0);
     const level = levelOf(xp);
+    const source = t.source?.[0];
     return {
       id: t.id,
       name: t.name,
@@ -806,6 +902,9 @@ function buildToppings(s: Partial<GameState>): ClassicToppings {
       level,
       levelText: xpWords(level),
       badge: level > 0 ? String(level) : "",
+      note: t.note ?? "",
+      source: source ? { label: source.label, quote: source.quote } : null,
+      nextXp: nextStep(xp),
     };
   });
 

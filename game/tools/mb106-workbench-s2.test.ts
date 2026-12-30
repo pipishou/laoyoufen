@@ -179,7 +179,10 @@ describe("MB106′ P1432·S2 · hud.ts 静态接线", () => {
     expect(SRC).toContain('import { classicWorkbench } from "./classicWorkbench";');
     expect(renderAt).toBeGreaterThan(0);
     expect(wbAt).toBeGreaterThan(renderAt);
-    const tail = SRC.slice(wbAt, SRC.indexOf("TREND_ROWS.forEach", wbAt));
+    // 批 MB108′：趋势条改吃 wb.left.trends（原 TREND_ROWS.forEach 已移走），切片终点跟着换。
+    const trendAt = SRC.indexOf("wb.left.trends.forEach", wbAt);
+    expect(trendAt).toBeGreaterThan(wbAt);
+    const tail = SRC.slice(wbAt, trendAt);
     expect(tail).toContain("const tbStats = wb.topbar.stats;");
     expect(tail).toContain("const monthReport = wb.left.monthReport;");
     for (const line of [
@@ -226,26 +229,26 @@ describe("MB106′ P1432·S2 · hud.ts 静态接线", () => {
     expect(SRC).not.toContain('import { nextTrophies }');
   });
 
-  it("dayReport 时顶栏日期仍走 shown（未改从 VM topbar.date 取）", () => {
+  it("dayReport 时顶栏日期走 VM topbar.shownDate（旧 topbar.date 仍不读 dayReport）", () => {
     expect(wbAt).toBeGreaterThan(0);
-    const dateAt = SRC.indexOf("const shown = s.dayReport ?? null;", renderAt);
+    const dateAt = SRC.indexOf("const shownDate = wb.topbar.shownDate;", renderAt);
     expect(dateAt).toBeGreaterThan(renderAt);
-    expect(dateAt).toBeLessThan(wbAt);
-    // 只取日期/钟面/紧凑日期那一小段（到 `const rep = s.dayReport;` 为止），
-    // 后面日结单本体与 MB106′ 注释不属于这段
+    expect(dateAt).toBeGreaterThan(wbAt);
+    // 只取日期/钟面/紧凑日期那一小段（到 `const rep = s.dayReport;` 为止）
     const dateEnd = SRC.indexOf("const rep = s.dayReport;", dateAt);
     expect(dateEnd).toBeGreaterThan(dateAt);
     const dateBlock = SRC.slice(dateAt, dateEnd);
-    expect(dateBlock).toContain("const month = shown ? shown.month : s.month;");
-    expect(dateBlock).toContain("const day = shown ? shown.day : s.day;");
-    expect(dateBlock).toContain("el.year.textContent = String(Math.floor(month / 12) + 1);");
-    expect(dateBlock).toContain("el.month.textContent = String((month % 12) + 1);");
-    expect(dateBlock).toContain("el.day.textContent = String(day);");
-    expect(dateBlock).not.toContain("topbar.date");
-    expect(dateBlock).not.toContain("tb.date");
-    // wb 之后不再碰日期那组元素的 textContent
-    const after = SRC.slice(wbAt);
-    expect(after).not.toMatch(/el\.(year|month|day|clock|pdate)\.textContent\s*=/);
+    expect(dateBlock).toContain("el.year.textContent = String(shownDate.year);");
+    expect(dateBlock).toContain("el.month.textContent = String(shownDate.month);");
+    expect(dateBlock).toContain("el.day.textContent = String(shownDate.day);");
+    expect(dateBlock).toContain("el.clock.textContent = wb.topbar.date.clock;");
+    expect(dateBlock).toContain("el.pdate.textContent = shownDate.label;");
+    expect(dateBlock).not.toContain("s.dayReport ?? null");
+    // 旧 shown 分支的月/日直读不再出现（已随 VM 迁移删除）
+    expect(dateBlock).not.toContain("const month = shown ? shown.month : s.month;");
+    expect(dateBlock).not.toContain("const day = shown ? shown.day : s.day;");
+    // 源文件里 VM 的旧 date 仍保留不读 dayReport 的口径（由 unlock 的 buildTopbar 注释与 mb106 notes 旁证）
+    expect(SRC).toContain("shownDate");
     // lastState 原逻辑仍在
     expect(SRC).toContain("let lastState: GameState | null = null;");
   });

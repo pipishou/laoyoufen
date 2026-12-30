@@ -7,10 +7,8 @@ import { EVENTS_BY_ID } from "../data/events";
 import { isPressureEvent } from "../sim/events";
 import { TOPPINGS } from "../data/ingredients";
 import { LIKES_TOTAL } from "../sim/collection";
-import { clockOf, minutesLeft, SHOP_CLOSE_LABEL, SHOP_OPEN_LABEL } from "../sim/shop-hours";
+import { clockOf, minutesLeft } from "../sim/shop-hours";
 import { hookVoiceContext, hookVoiceKeyFor, nextHook } from "../sim/hook";
-import { tierById } from "../data/guest-tier";
-import { alignMarks } from "../sim/align";
 import { DEMAND_DAY } from "../data/demand";
 import { crewFacts } from "../sim/crew";
 import { talkFor, talkVoiceContext } from "../sim/talk";
@@ -57,13 +55,14 @@ import {
   shiftStart,
   shiftUsedToday,
 } from "../sim/frenzy";
-import { isContestMonth, monthsToContest } from "../sim/calendar";
 import { mountPhoneDock } from "./phoneDock";
 import { paintPixelV5ClassicBackdrop } from "./pixelV5";
 // 批 MB106′（P1432 · S2 第一刀）：顶栏与左卡月报改从只读视图模型 `classicWorkbench(state)` 取值。
 import { classicWorkbench } from "./classicWorkbench";
 import type { ClassicToppingRow } from "./classicWorkbench";
 import { mountClassicTodayCards } from "./classicTodayCardsPanel";
+// 批 MB108′（P1431）：四料手操入口面板（只读状态机 + 内存会话，不改经济/存档）。
+import { mountClassicCookManual } from "./classicCookManualPanel";
 
 /** 成就进度显示：上万用「1.2万」，避免长串数字把成就条挤爆 */
 function fmtProgress(n: number): string {
@@ -80,7 +79,6 @@ import {
   marketWords,
   tomorrowMarketWords,
 } from "../sim/market";
-import { nextStep } from "../sim/topping-xp";
 import { icon } from "./icons";
 
 /**
@@ -121,10 +119,6 @@ function formatMoney(n: number): string {
 function formatSigned(n: number): string {
   const v = Math.round(n);
   return v < 0 ? `−¥${Math.abs(v).toLocaleString("zh-CN")}` : `+¥${v.toLocaleString("zh-CN")}`;
-}
-
-function pct(v: number): string {
-  return `${Math.round(v)}%`;
 }
 
 export interface HudOptions {
@@ -225,12 +219,6 @@ export interface Hud {
   setEventNarrative(key: string, narrative: EventNarrative): void;
   /** 屏幕下方飘一条结果文案；kind=like 用开罗式「新发现」高亮 */
   showToast(text: string, kind?: "info" | "like"): void;
-}
-
-function trendClass(v: number): string {
-  if (v >= 60) return "hot";
-  if (v >= 40) return "warm";
-  return "";
 }
 
 /**
@@ -365,6 +353,10 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <!-- 批 MB78′（2026-12-20）· 单操作卡：手机竖屏把「这一碗」正文、短读与详情键搬进这一格
          （syncOpCard()）；桌面/平板这一格永远空着（#cook .opdish{display:none}）。 -->
     <div class="opdish" data-opdish></div>
+    <!-- 批 MB108′（P1431）：四料手操入口放在灶台卡底部（不挤顶栏）；横屏/平板由 phoneDock 搬到 pd-speed 行。 -->
+    <div id="cookmanual" class="cookmanual-slot">
+      <button type="button" class="cookmanual-trigger" data-cookmanual-open="primary" aria-label="打开今日四料手操">四料手操</button>
+    </div>
   </div>
 
   <div id="right" class="panel card">
@@ -1254,6 +1246,11 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     el.topbar.querySelector<HTMLElement>("#todaycards") ?? el.topbar,
     { dataHudFallback: true },
   );
+  // MB108′ P1431：四料手操入口面板；桌面入口在 #cook 灶台卡底部，手机竖屏由模块补进 #datahud 动作行。
+  const cookManual = mountClassicCookManual(
+    document.querySelector<HTMLElement>("#cookmanual") ?? el.topbar,
+    { dataHudFallback: true },
+  );
 
   let lastToday = -1;
   let lastCustKey = "";
@@ -1324,25 +1321,20 @@ let lastMarketKey = "";
     const id = btn.dataset.top;
     if (id) chipById.set(id, btn);
   });
-  const topById = new Map(TOPPINGS.map((t) => [t.id, t]));
   // 批 MB107′（P1432 · S2 第二刀）：浇头熟练度改吃 `classicWorkbench(s).toppings.items`。
   // 旧写法经 toppingXpOf() 的 xpMap —— 缺字段的老档会写 state.ingredientXp = {}；
   // VM 是只读的，xp / 等级 / 等级名 / 角标全部与旧口径同值（见 classicWorkbench.ts buildToppings）。
   const syncChipXp = (items: readonly ClassicToppingRow[]): void => {
     const vmById = new Map(items.map((item) => [item.id, item]));
     chipById.forEach((btn, id) => {
-      const t = topById.get(id);
       const vm = vmById.get(id);
-      if (!t || !vm) return;
-      const xp = vm.xp;
+      if (!vm) return;
       const badge = btn.querySelector<HTMLElement>("[data-xp]");
       if (badge) badge.textContent = vm.badge;
-      const next = nextStep(xp);
-      const src = t.source?.[0];
       btn.title =
-        `${t.name}｜${t.tags.join("/")} · 料钱 ¥${t.cost}｜${vm.levelText}（做过 ${xp} 碗` +
-        `${next === null ? "，已经拿手" : `，再做 ${next} 碗升一级`}）` +
-        `${src ? `｜出处：${src.label}「${src.quote}」` : ""}${t.note ? `｜${t.note}` : ""}`;
+        `${vm.name}｜${vm.tags.join("/")} · 料钱 ¥${vm.cost}｜${vm.levelText}（做过 ${vm.xp} 碗` +
+        `${vm.nextXp === null ? "，已经拿手" : `，再做 ${vm.nextXp} 碗升一级`}）` +
+        `${vm.source ? `｜出处：${vm.source.label}「${vm.source.quote}」` : ""}${vm.note ? `｜${vm.note}` : ""}`;
     });
   };
   const topCount = q("[data-topcount]");
@@ -1453,7 +1445,7 @@ let lastMarketKey = "";
         q<HTMLButtonElement>("[data-prefs]"),
         q<HTMLButtonElement>("[data-audio]"),
       ],
-      "pd-speed": [q<HTMLElement>("#todaycards"), ...speedEls],
+      "pd-speed": [q<HTMLElement>("#cookmanual"), q<HTMLElement>("#todaycards"), ...speedEls],
       "pd-chips": chipEls,
       "pd-tabs": tabsEls,
     },
@@ -1984,14 +1976,14 @@ let lastMarketKey = "";
 
 const render = (s: GameState, score: RecipeScore): void => {
     lastState = s;
+    // 批 MB108′（P1432）：整个 classic 工作台共用一份只读 VM（顶栏日期也要用 shownDate 的 dayReport 口径）。
+    const wb = classicWorkbench(s);
     // 打烊后 endDay 已经换过日，顶栏要显示「刚过完的那天」，
     // 否则会出现顶栏 1 月 2 日、日结单写 1 月 1 日的自相矛盾
-    const shown = s.dayReport ?? null;
-    const month = shown ? shown.month : s.month;
-    const day = shown ? shown.day : s.day;
-    el.year.textContent = String(Math.floor(month / 12) + 1);
-    el.month.textContent = String((month % 12) + 1);
-    el.day.textContent = String(day);
+    const shownDate = wb.topbar.shownDate;
+    el.year.textContent = String(shownDate.year);
+    el.month.textContent = String(shownDate.month);
+    el.day.textContent = String(shownDate.day);
 
     // 一天三态：钟面、开门按钮、日结单（对齐开罗「打烊报数」）
     const phase = s.phase;
@@ -1999,11 +1991,10 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.shopname.textContent = s.shopName || "老友粉店";
     el.shopname.classList.toggle("unnamed", !s.shopName);
     // 打烊后 endDay 已把 minuteOfDay 归零，钟面得停在关门的时刻
-    el.clock.textContent =
-      phase === "prep" ? SHOP_OPEN_LABEL : phase === "closing" ? SHOP_CLOSE_LABEL : clockOf(s.flow.minuteOfDay);
+    el.clock.textContent = wb.topbar.date.clock;
     el.clock.classList.toggle("closed", phase !== "open");
     // 批 MB78′（2026-12-20）：手机顶栏的紧凑日期 —— 1 个文本节点，桌面不显示。
-    el.pdate.textContent = `第${el.year.textContent}年${el.month.textContent}月${el.day.textContent}日 ${el.clock.textContent}`;
+    el.pdate.textContent = shownDate.label;
     if (phase === "setup") {
       el.openpill.textContent = "● 还没开张";
       el.openpill.className = "pill done";
@@ -2195,10 +2186,8 @@ const render = (s: GameState, score: RecipeScore): void => {
       foldWhyLines();
     }
     // 批 MB106′（P1432 · S2 第一刀）：顶栏与左卡月报改从 `classicWorkbench(state)` 取值。
-    // 数据来源：classicWorkbench.ts 的 buildTopbar（:406-461）与 buildMonthReport（:500-551）。
-    // 顶栏日期不换 —— VM 的 topbar.date 不处理 dayReport（上方 shown/month/day 仍是唯一来源）；
-    // 下面是本区一次性取 VM，不改 DOM 结构 / class / id / CSS / 文案。
-    const wb = classicWorkbench(s);
+    // 批 MB108′：`wb` 已提到 render 开头，日期改用 `topbar.shownDate`（旧 `topbar.date` 仍保留旧口径）。
+    // 数据来源：classicWorkbench.ts 的 buildTopbar 与 buildMonthReport；不改 DOM 结构 / class / id / CSS / 文案。
     const tbStats = wb.topbar.stats;
     const monthReport = wb.left.monthReport;
     // 批 MB107′（P1432 · S2 第二刀）：右侧候餐 / 灶前 / 浇头三块也从同一份只读 VM 取值。
@@ -2228,7 +2217,7 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.dataRegs.textContent = String(regsN);
     el.dataLikes.textContent = likesTxt;
     el.dataStaffn.textContent = String(tbStats.staffCount);
-    el.dataFrenzy.textContent = `${Math.round(s.frenzy.gauge)}%`;
+    el.dataFrenzy.textContent = hotVm.gaugeText;
     // 左卡月报（classicWorkbench 的 buildMonthReport）：模板里 `¥<b data-rev>` 的 ¥ 在 HTML 上，
     // 所以 rev 只用 VM 的 revenue 数值本身；target 用 VM 的 targetText（与旧 formatMoney 同款）。
     el.rev.textContent = Math.round(monthReport.revenue).toLocaleString("zh-CN");
@@ -2252,15 +2241,15 @@ const render = (s: GameState, score: RecipeScore): void => {
       )
       .join("");
 
-    TREND_ROWS.forEach((r, i) => {
-      const v = s.trend[r.key];
+    // 批 MB108′（P1432）：走势条宽/状态类/文字改从同一 VM 取（旧阈值口径逐值保留）。
+    wb.left.trends.forEach((r, i) => {
       const bar = el.trendBars[i];
       const label = el.trendPcts[i];
       if (bar) {
-        bar.style.width = pct(v);
-        bar.className = trendClass(v);
+        bar.style.width = r.pctText;
+        bar.className = r.className;
       }
-      if (label) label.textContent = pct(v);
+      if (label) label.textContent = r.pctText;
     });
 
     // 批 MB107′（P1432 · S2 第二刀）：候餐 / 满意度 / 产能改从 `classicWorkbench(s)` 只读取值。
@@ -2274,22 +2263,17 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.queuebar.style.width = `${queueVm.pct}%`;
 
     el.sat.textContent = satVm.display;
-    el.satbar.style.width = satVm.value < 0 ? "0%" : `${satVm.value}%`;
-    // 旧分支：未知 sat(-1) 也落进 sat<40 → "hot"；这里保持同一分支，不改语义。
-    el.satbar.className = satVm.value < 40 ? "hot" : satVm.value < 60 ? "warm" : "";
+    // 批 MB108′（P1432）：条宽/状态类保持旧「不钳 / 未知 sat(-1) 落 hot」口径。
+    el.satbar.style.width = rightVm.satisfactionMeter.width;
+    el.satbar.className = rightVm.satisfactionMeter.className;
     // 开罗 Sales Areas：本区越做越腻、别区越长肉。这几枚小牌就是「什么时候搬家／什么时候报比赛」的提示。
-    const contest = isContestMonth(s.month) ? "本月比赛" : `比赛 ${monthsToContest(s.month)} 个月后`;
     // 够格评段位时，这一枚直接写成「可评定」：评段位的按钮在店铺页最上面，
     // 但玩家不会为了找一个按钮把整页滚一遍（试玩 11-20：三个人都被钩子指着去评，
     // 都说找不到入口 —— 那个按钮其实在加购段下面，滚两屏才到）。
     // 批 AK′（解 P430）：够格不等于「今天该做」。只有今天这一件就是评定时才喊；
     // 否则退回比赛日历 —— 试玩 1619 第 15 天就是这颗小牌和钩子各说一件。
-    const gc = monthReport.grade;
-    const marks = alignMarks(s);
-    const gradeChip =
-      gc.ready && marks.hudGradeChip
-        ? `<span class="chip grade hot" title="够格了：去「店铺」页最上面交费评定">${icon("flag")}可评定「${gc.nextTitle}」</span>`
-        : `<span class="chip grade">${icon("flag")}${contest}</span>`;
+    const chip = monthReport.gradeChip;
+    const gradeChip = `<span class="${chip.className}"${chip.title ? ` title="${chip.title}"` : ""}>${icon("flag")}${chip.label}</span>`;
     // 五枚胶囊，各带一枚像素图标：数字靠 tabular-nums 对齐，扫一眼就能读出今天的产能与压力
     el.caprow.innerHTML = [
       `<span class="chip people">${icon("people")}座位 ${capVm.seats} · ${capVm.serveMinutesText} 分/碗</span>`,
@@ -2404,10 +2388,10 @@ const render = (s: GameState, score: RecipeScore): void => {
       // 顾客行带「钱包」：定价是否偏高必须让玩家看得见，否则涨价像白捡钱
       // 批 MB107′（P1432 · S2 第二刀）：行内容改从 `classicWorkbench(s).right.customers` 取值
       // （先吃后等、至多 6 行；tag/wallet/short/detail/tierWord 与旧口径同值，见 buildRight）。
-      // 行上仍要 tierById(tierId).note（VM 行不带 note）；空态文案来自 right.emptyText。
+      // 批 MB108′：顾客行副标题也改吃 VM 的 tierNote（空态文案来自 right.emptyText）。
       const rows = rightVm.customers.map((c) => {
         return (
-          `<div class="cust t-${c.tierId}${c.short ? " short" : ""}" data-uid="${c.id}" title="${tierById(c.tierId).note}｜点一下听他说句话">` +
+          `<div class="cust t-${c.tierId}${c.short ? " short" : ""}" data-uid="${c.id}" title="${c.tierNote}｜点一下听他说句话">` +
           `<span class="tag ${c.status}${c.regular ? " reg" : ""}">${c.tag}</span>` +
           `<span class="cn">${c.name}</span>` +
           `<span class="cw" title="这一位愿意出到多少钱（含味道带来的溢价）">¥${c.wallet}</span>` +
@@ -2422,17 +2406,19 @@ const render = (s: GameState, score: RecipeScore): void => {
           : `<div class="empty">${rightVm.emptyText}</div>`;
     }
 
-    el.code.textContent = s.connectCode;
-    el.total.textContent = String(score.total);
-    el.tasteGrade.textContent = score.grade;
-    el.tasteGrade.title = `这一碗的等级：${score.grade}`;
-    el.subs.textContent = `汤 ${score.soup} · 粉 ${score.noodle} · 魅 ${score.charm} · 门店 ${score.storeScore}`;
-    el.econ.textContent = `售价 ¥${score.price} · 成本 ¥${score.cost.toFixed(1)} · 毛利 ¥${score.margin.toFixed(1)}`;
+    // 批 MB108′（P1432）：今日牌卡片数值改吃同一份只读 VM（数值与 scoreOf(s) 同源同值）。
+    const dishVm = wb.left.dish;
+    el.code.textContent = dishVm.connectCode;
+    el.total.textContent = String(dishVm.total);
+    el.tasteGrade.textContent = dishVm.grade;
+    el.tasteGrade.title = `这一碗的等级：${dishVm.grade}`;
+    el.subs.textContent = `汤 ${dishVm.soup} · 粉 ${dishVm.noodle} · 魅 ${dishVm.charm} · 门店 ${dishVm.storeScore}`;
+    el.econ.textContent = `售价 ¥${dishVm.price} · 成本 ¥${dishVm.cost.toFixed(1)} · 毛利 ¥${dishVm.margin.toFixed(1)}`;
     if (fzPortrait) {
       // 竖屏一行读完：紧凑排版由界面做，数值一个不改；完整句子仍在 title 里。
-      el.subs.textContent = `汤${score.soup} 粉${score.noodle} 魅${score.charm} 店${score.storeScore}`;
-      el.econ.textContent = `售价${score.price} 成本${score.cost.toFixed(1)} 毛利${score.margin.toFixed(1)}`;
-      el.subs.title = `汤 ${score.soup} · 粉 ${score.noodle} · 魅 ${score.charm} · 门店 ${score.storeScore}`;
+      el.subs.textContent = `汤${dishVm.soup} 粉${dishVm.noodle} 魅${dishVm.charm} 店${dishVm.storeScore}`;
+      el.econ.textContent = `售价${dishVm.price} 成本${dishVm.cost.toFixed(1)} 毛利${dishVm.margin.toFixed(1)}`;
+      el.subs.title = `汤 ${dishVm.soup} · 粉 ${dishVm.noodle} · 魅 ${dishVm.charm} · 门店 ${dishVm.storeScore}`;
     }
     // 三段并行的读法挂在 title 上：浮层不能变胖，但鼠标停一下要能看出卡在哪一段（批次二）
     {
@@ -2588,6 +2574,8 @@ const render = (s: GameState, score: RecipeScore): void => {
     speedEls.forEach((btn) => btn.classList.toggle("on", Number(btn.dataset.speed) === speed));
     // MB106′ P1445：面板只读预览；视图签名没变时模块内部直接 return。
     todayCards.update(s);
+    // 批 MB108′（P1431）：四料手操逐帧对齐真实日循环（面板内部按状态机 key 决定是否重画）。
+    cookManual.update(s);
   };
 
   const setEventNarrative = (key: string, narrative: EventNarrative): void => {

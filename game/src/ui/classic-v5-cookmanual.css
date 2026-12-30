@@ -1,0 +1,426 @@
+/*
+ * MB108′ P1431 · classic 灶台四料手操（真实日循环入口）
+ * 只服务 classic V5 皮肤：所有规则限定 html[data-classic-skin="v5"]。
+ * 入口 = 顶栏按钮（手机横屏随 #phone-dock 搬家；手机竖屏由模块补进 #datahud 动作行），
+ * 面板挂 document.body、按真实视口取尺寸，不随 #stage 缩放。
+ */
+
+/* ── 入口：灶台卡（桌面）/ phone-dock / datahud ───────────
+ * MB108′：入口不放顶栏（顶栏已满，会挤坏「营业中」状态 pill），改挂在 #cook 卡片底部；
+ * daily 等非 classic 皮肤默认不显示。 */
+#cook > .cookmanual-slot { display: none; }
+html[data-classic-skin="v5"] #cook > .cookmanual-slot {
+  display: flex;
+  align-items: stretch;
+  margin: 6px 7px 0;
+}
+html[data-classic-skin="v5"] #cook > .cookmanual-slot .cookmanual-trigger {
+  width: 100%;
+  min-height: 30px;
+  padding: 3px 8px;
+}
+
+html[data-classic-skin="v5"] .cookmanual-trigger,
+html[data-classic-skin="v5"] #topbar [data-cookmanual-open] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-height: 34px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 2px solid #d7a343;
+  background: #26303c;
+  color: #f4e4bc;
+  box-shadow: 2px 2px 0 #352224;
+  font-family: inherit;
+  font-size: var(--t-0, 14px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-classic-skin="v5"] .cookmanual-trigger:hover,
+html[data-classic-skin="v5"] #topbar [data-cookmanual-open]:hover {
+  background: #d7a343;
+  color: #171820;
+}
+
+html[data-classic-skin="v5"] .cookmanual-trigger:focus-visible,
+html[data-classic-skin="v5"] #topbar [data-cookmanual-open]:focus-visible,
+html[data-classic-skin="v5"] .cookmanual-data-trigger:focus-visible,
+html[data-classic-skin="v5"] .cookmanual-close:focus-visible,
+html[data-classic-skin="v5"] .cookmanual-btn:focus-visible {
+  outline: 3px solid #bf3a39;
+  outline-offset: 2px;
+}
+
+/* 手机竖屏的 data HUD 动作行里由模块补的第二入口。 */
+html[data-classic-skin="v5"] #datahud .dataacts .cookmanual-data-trigger {
+  background: #f4e4bc;
+  color: #171820;
+  border: 2px solid #171820;
+  box-shadow: 2px 2px 0 #352224;
+  font-weight: 700;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--tap-floor);
+  pointer-events: auto;
+}
+
+/* 手机竖屏：topbar 入口可能被挤掉，统一隐藏，改用 datahud 里的入口。 */
+@media (max-width: 520px) {
+  html[data-classic-skin="v5"] #topbar #cookmanual,
+  html[data-classic-skin="v5"] #topbar .cookmanual-slot,
+  html[data-classic-skin="v5"] #topbar .cookmanual-trigger,
+  html[data-classic-skin="v5"] #topbar [data-cookmanual-open],
+  html[data-classic-skin="v5"] #cook > .cookmanual-slot {
+    display: none;
+  }
+}
+
+/* ── 全屏面板：真实视口坐标 ─────────────────────────────── */
+html[data-classic-skin="v5"] .cookmanual-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(13, 17, 23, 0.78);
+  color: #171820;
+  font-family: inherit;
+  pointer-events: auto;
+}
+
+html[data-classic-skin="v5"] .cookmanual-overlay[hidden],
+html[data-classic-skin="v5"] .cookmanual-verdict[hidden],
+html[data-classic-skin="v5"] .cookmanual-feedback[hidden] {
+  display: none;
+}
+
+html[data-classic-skin="v5"] .cookmanual-dialog {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(560px, 100%);
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  margin: 0;
+  background: #fbf0cd;
+  border: 3px solid #171820;
+  box-shadow: 6px 6px 0 #352224;
+  color: #171820;
+  overflow: hidden;
+}
+
+html[data-classic-skin="v5"] .cookmanual-head {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  min-height: 48px;
+  background: #26303c;
+  color: #f4e4bc;
+  border-bottom: 3px solid #d7a343;
+}
+
+html[data-classic-skin="v5"] .cookmanual-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px;
+  color: #f4e4bc;
+  font-family: inherit;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+html[data-classic-skin="v5"] .cookmanual-close {
+  flex: 0 0 auto;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 52px;
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-left: 2px solid #d7a343;
+  background: #26303c;
+  color: #f4e4bc;
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+html[data-classic-skin="v5"] .cookmanual-close:hover {
+  background: #d7a343;
+  color: #171820;
+}
+
+html[data-classic-skin="v5"] .cookmanual-notice {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 8px 14px;
+  background: #fff8e6;
+  color: #171820;
+  border-bottom: 2px solid #171820;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  overflow-wrap: anywhere;
+}
+
+html[data-classic-skin="v5"] .cookmanual-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 14px;
+  background: #fbf0cd;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+html[data-classic-skin="v5"] .cookmanual-status {
+  margin: 0 0 8px;
+  color: #26303c;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+html[data-classic-skin="v5"] .cookmanual-progress {
+  box-sizing: border-box;
+  height: 14px;
+  margin: 0 0 12px;
+  border: 2px solid #171820;
+  background: #f4e4bc;
+  box-shadow: 2px 2px 0 #352224;
+  overflow: hidden;
+}
+
+html[data-classic-skin="v5"] .cookmanual-progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #3d7d50;
+  transition: width 120ms linear;
+}
+
+html[data-classic-skin="v5"] .cookmanual-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+html[data-classic-skin="v5"] .cookmanual-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 58px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 2px solid #171820;
+  border-radius: 0;
+  background: #fff3d2;
+  color: #171820;
+  box-shadow: 3px 3px 0 #352224;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+html[data-classic-skin="v5"] .cookmanual-btn .cookmanual-btn-state {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+html[data-classic-skin="v5"] .cookmanual-btn[data-state="next"] {
+  background: #d7a343;
+  color: #171820;
+  box-shadow: inset 0 -4px 0 #9d2f31, 3px 3px 0 #352224;
+}
+
+html[data-classic-skin="v5"] .cookmanual-btn[data-state="done"] {
+  background: #3d7d50;
+  color: #fffdf2;
+  box-shadow: inset 0 -4px 0 #171820, 3px 3px 0 #352224;
+}
+
+html[data-classic-skin="v5"] .cookmanual-btn:disabled {
+  background: #e8dcc0;
+  color: #4a3a2e;
+  box-shadow: 3px 3px 0 #6b5a48;
+  cursor: not-allowed;
+}
+
+html[data-classic-skin="v5"] .cookmanual-verdict {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 2px solid #171820;
+  background: #f4e4bc;
+  color: #171820;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+html[data-classic-skin="v5"] .cookmanual-feedback {
+  margin: 0;
+  color: #26303c;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 触屏：四味按钮保持 44 屏幕像素以上（舞台缩放不影响的真实视口）。 */
+@media (pointer: coarse) {
+  html[data-classic-skin="v5"] .cookmanual-btn {
+    min-height: max(48px, var(--tap-floor, 44px));
+  }
+}
+
+/* ── 小屏竖屏：面板铺满可用宽，滚动而不是撑出视口 ───────── */
+@media (max-width: 640px) {
+  html[data-classic-skin="v5"] .cookmanual-overlay {
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-dialog {
+    width: 100%;
+    box-shadow: 4px 4px 0 #352224;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-title {
+    padding: 9px 12px;
+    font-size: 20px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-notice {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-body {
+    padding: 10px 12px 12px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-btn {
+    min-height: 56px;
+    font-size: 17px;
+  }
+}
+
+/* ── 矮横屏（844×390 一类）：压紧间距、头部保持 44px ─────── */
+@media (max-height: 480px) {
+  html[data-classic-skin="v5"] .cookmanual-overlay {
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-head {
+    min-height: 44px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-title {
+    padding: 7px 12px;
+    font-size: 18px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-notice {
+    padding: 5px 12px;
+    font-size: 13px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-body {
+    padding: 8px 12px 10px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-status {
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-progress {
+    height: 12px;
+    margin-bottom: 8px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-steps {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-btn {
+    min-height: 46px;
+    padding: 4px 8px;
+    font-size: 16px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-verdict {
+    margin-bottom: 6px;
+    padding: 5px 8px;
+    font-size: 14px;
+  }
+
+  html[data-classic-skin="v5"] .cookmanual-feedback {
+    font-size: 13px;
+  }
+}
+
+/* MB106′ 同款：手机横屏 strip / 平板 docked 时入口随 phoneDock 的 pd-speed 行搬家，
+ * 保持 44 屏幕像素触控地板；桌面离舱后回到 #cook 灶台卡底部。 */
+html[data-classic-skin="v5"] #phone-dock .cookmanual-slot {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  margin: 0;
+}
+
+html[data-classic-skin="v5"] #phone-dock .cookmanual-trigger {
+  min-height: var(--tap-floor, 44px);
+  min-width: var(--tap-floor, 44px);
+  padding: 0 10px;
+  font-size: var(--t-0, 14px);
+}

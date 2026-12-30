@@ -113,3 +113,13 @@ html[data-classic-skin="v5"] #hud .prefmodal .prefrow:not(:last-child) {
   border-bottom-style: solid;
   border-bottom-color: #c9a26b;
 }
+
+/* ⑥ 店铺图例（MB108′ · P1449）：文字保留 V5 木棕 #7a4a36（对米纸 #fbf0cd 6.45:1）；
+ *    七类 .smk 色块统一外扩 2px 不透明靛墨硬框，保留木色内硬影。
+ *    box-shadow 不占布局，不改 10px 尺寸、行高/换行、HTML 或事件。 */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .smlegend {
+  color: #7a4a36;
+}
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="shop"] .smlegend .smk {
+  box-shadow: 0 0 0 2px #171820, inset -2px -2px 0 #7a4a36;
+}

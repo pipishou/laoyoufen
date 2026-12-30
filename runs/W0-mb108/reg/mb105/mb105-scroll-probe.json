@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "url": "http://localhost:4276/",
+  "checks": [
+    {
+      "id": "a01_ledger_opens_and_seeds_log",
+      "ok": true,
+      "detail": {
+        "seeded": 7,
+        "l1": {
+          "exists": false,
+          "rows": 5,
+          "more": true,
+          "scrollTop": null,
+          "maxScroll": null,
+          "scrollable": null
+        }
+      }
+    },
+    {
+      "id": "a02_expand_shows_all_rows_scrollable",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "rows": 7,
+        "more": true,
+        "scrollTop": 0,
+        "maxScroll": 151,
+        "scrollable": true
+      }
+    },
+    {
+      "id": "a03_scroll_reaches_target",
+      "ok": true,
+      "detail": {
+        "target": 151,
+        "l3": {
+          "exists": true,
+          "rows": 7,
+          "more": true,
+          "scrollTop": 151,
+          "maxScroll": 151,
+          "scrollable": true
+        }
+      }
+    },
+    {
+      "id": "a04_forced_panel_rewrite_keeps_scroll",
+      "ok": true,
+      "detail": {
+        "target": 151,
+        "forced": {
+          "ok": true,
+          "monthLost": 1,
+          "old": false,
+          "scrollTop": 151
+        },
+        "l4": {
+          "exists": true,
+          "rows": 7,
+          "more": true,
+          "scrollTop": 151,
+          "maxScroll": 151,
+          "scrollable": true
+        },
+        "replaced": true
+      }
+    },
+    {
+      "id": "a05_top_stays_top_after_refresh",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "rows": 7,
+        "more": true,
+        "scrollTop": 0,
+        "maxScroll": 151,
+        "scrollable": true
+      }
+    },
+    {
+      "id": "a06_tab_reentry_resets_to_top_as_before",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "rows": 7,
+        "more": true,
+        "scrollTop": 0,
+        "maxScroll": 151,
+        "scrollable": true
+      }
+    }
+  ],
+  "errors": []
+}

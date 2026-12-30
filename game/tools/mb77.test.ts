@@ -61,7 +61,8 @@ describe("MB77′ HUD 瘦身 · 源码契约", () => {
     expect(HUD).toContain("el.dataRegs.textContent = String(regsN);");
     expect(HUD).toContain("el.dataLikes.textContent = likesTxt;");
     expect(HUD).toContain("el.dataStaffn.textContent = String(tbStats.staffCount);");
-    expect(HUD).toContain("el.dataFrenzy.textContent = `${Math.round(s.frenzy.gauge)}%`;");
+    // MB108′（P1432）：数据面板热卖槽改吃 classicWorkbench 只读 VM 的 gaugeText。
+    expect(HUD).toContain("el.dataFrenzy.textContent = hotVm.gaugeText;");
     expect(HUD).toContain('el.dataBtn.setAttribute("aria-expanded", "true");');
     expect(HUD).toContain('el.dataBtn.setAttribute("aria-expanded", "false");');
   });

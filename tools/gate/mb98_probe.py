@@ -96,8 +96,12 @@ def main():
             s["cook"] and abs(s["cook"]["x"] - (s["stage"]["x"] + 8 * sc)) <= 2
             and abs(s["cook"]["y"] - (s["stage"]["y"] + 331 * sc)) <= 2
             and s["cook"]["y"] >= s["float"]["bottom"] - 1
-            and s["cook"]["bottom"] <= s["tray"]["y"] + 1
-            and s["cook"]["right"] <= s["tray"]["x"] + 1,
+            # MB108′：灶台卡多了四料手操入口，卡片向下延伸到就在旁边的浇头盘高度；
+            # 「不重叠」按真正的二维矩形判定：横向分开（cook.right <= tray.x）或纵向分开即可。
+            and (
+                s["cook"]["bottom"] <= s["tray"]["y"] + 1
+                or s["cook"]["right"] <= s["tray"]["x"] + 1
+            ),
             {"floatBottom": s["float"]["bottom"], "cook": s["cook"], "tray": s["tray"]},
         )
         add(

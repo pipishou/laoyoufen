@@ -1,0 +1,164 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "id": "p01_select_v5_ready",
+      "ok": true,
+      "detail": {
+        "art": "v5",
+        "act": "cards",
+        "select": {
+          "ready": "1",
+          "issues": "",
+          "w": 720,
+          "h": 450
+        }
+      }
+    },
+    {
+      "id": "p02_deck_real_click_v5_ready",
+      "ok": true,
+      "detail": {
+        "art": "v5",
+        "act": "deck",
+        "deck": {
+          "ready": "1",
+          "issues": "",
+          "w": 720,
+          "h": 450
+        },
+        "deckRect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        },
+        "back": {
+          "x": 1122,
+          "y": 708,
+          "w": 240,
+          "h": 63
+        }
+      }
+    },
+    {
+      "id": "p03_deck_real_rows_available_locked",
+      "ok": true,
+      "detail": {
+        "rows": 12,
+        "unique": true,
+        "available": 8,
+        "locked": 4,
+        "notes": true
+      }
+    },
+    {
+      "id": "p04_deck_canvas_720x450_scaled_1440x900",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        },
+        "docSW": 1440,
+        "innerWidth": 1440
+      }
+    },
+    {
+      "id": "p05_deck_back_real_click_returns_select_v5",
+      "ok": true,
+      "detail": {
+        "act": "cards",
+        "art": "v5",
+        "select": {
+          "ready": "1",
+          "issues": "",
+          "w": 720,
+          "h": 450
+        }
+      }
+    },
+    {
+      "id": "p06_card_real_click_live_v5",
+      "ok": true,
+      "detail": {
+        "act": "running",
+        "art": "v5",
+        "live": {
+          "ready": "1",
+          "issues": "",
+          "w": 720,
+          "h": 450
+        }
+      }
+    },
+    {
+      "id": "p07_close_real_click_evening_v5",
+      "ok": true,
+      "detail": {
+        "act": "evening",
+        "art": "v5",
+        "evening": {
+          "ready": "1",
+          "issues": "",
+          "w": 720,
+          "h": 450
+        }
+      }
+    },
+    {
+      "id": "p08_no_canvas_readable_fallback",
+      "ok": true,
+      "detail": {
+        "cards": {
+          "fallback": "1",
+          "art": "",
+          "v5canvases": 0,
+          "oldCardVisible": true,
+          "cardName": "照常开门"
+        },
+        "live": {
+          "fallback": "1",
+          "art": "",
+          "v5canvases": 0,
+          "oldLiveVisible": true
+        },
+        "evening": {
+          "fallback": "1",
+          "art": "",
+          "v5canvases": 0,
+          "oldEveningVisible": true
+        }
+      }
+    },
+    {
+      "id": "p09_paint_throw_readable_fallback",
+      "ok": true,
+      "detail": {
+        "cards": {
+          "fallback": "1",
+          "art": "",
+          "v5canvases": 0,
+          "oldCardVisible": true,
+          "cardName": "照常开门"
+        },
+        "live": {
+          "fallback": "1",
+          "art": "",
+          "v5canvases": 0,
+          "oldLiveVisible": true
+        },
+        "evening": {
+          "fallback": "1",
+          "art": "",
+          "v5canvases": 0,
+          "oldEveningVisible": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "url": "http://localhost:4276/"
+}

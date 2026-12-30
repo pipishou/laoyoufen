@@ -82,11 +82,13 @@ describe("MB78′ 手机单操作卡 · 源码契约", () => {
   });
 
   it("P1351/P1353：render 写紧凑日期、场景两档属性、候餐摘要、评分等级；摘要与源钩子同源", () => {
-    expect(HUD).toContain("el.pdate.textContent = `第${el.year.textContent}年${el.month.textContent}月${el.day.textContent}日 ${el.clock.textContent}`;");
+    // MB108′（P1432）：顶栏日期整句改由 VM 的 shownDate.label 输出（含 dayReport 口径）。
+    expect(HUD).toContain("el.pdate.textContent = shownDate.label;");
     expect(HUD).toContain('document.documentElement.dataset.hudOpen = phase === "open" ? "1" : "0";');
     expect(HUD).toContain("el.rightSum.textContent =");
     expect(HUD).toContain("`候餐 ${queueVm.text} · 满意 ${satVm.display} · 热卖 ${live ? `中 ${fzLeft} 分` : `${hotVm.gaugePct}%`}`;");
-    expect(HUD).toContain("el.tasteGrade.textContent = score.grade;");
+    // MB108′（P1432）：评分等级改由 dishVm（wb.left.dish）输出。
+    expect(HUD).toContain("el.tasteGrade.textContent = dishVm.grade;");
     expect(HUD).toContain("el.queue.textContent = queueVm.text;");
     expect(HUD).toContain("el.sat.textContent = satVm.display;");
   });

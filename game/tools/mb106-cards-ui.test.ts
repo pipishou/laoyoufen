@@ -225,7 +225,8 @@ describe("MB106′ P1445 · V5 CSS 静态契约", () => {
       new URL("../src/ui/hud.ts", import.meta.url),
       "utf8",
     );
-    expect(hudSource).toContain('"pd-speed": [q<HTMLElement>("#todaycards"), ...speedEls],');
+    // MB108′：四料手操入口也进 pd-speed（排在今日牌前），今日牌仍在行内、≤520 竖屏仍走 datahud fallback。
+    expect(hudSource).toContain('"pd-speed": [q<HTMLElement>("#cookmanual"), q<HTMLElement>("#todaycards"), ...speedEls],');
     expect(cssSource).toContain('html[data-classic-skin="v5"] #phone-dock .todaycards-slot');
     expect(cssSource).toContain('html[data-classic-skin="v5"] #phone-dock .todaycards-trigger');
     expect(cssSource).toContain("min-height: var(--tap-floor, 44px);");

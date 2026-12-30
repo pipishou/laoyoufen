@@ -377,9 +377,12 @@ describe("MB107′ P1432·S2b · hud.ts 静态接线", () => {
       "el.queue.textContent = queueVm.text;",
       "el.queuebar.style.width = `${queueVm.pct}%`;",
       "el.sat.textContent = satVm.display;",
-      "el.satbar.className = satVm.value < 40 ? \"hot\" : satVm.value < 60 ? \"warm\" : \"\";",
-      "const gc = monthReport.grade;",
-      "? `<span class=\"chip grade hot\" title=\"够格了：去「店铺」页最上面交费评定\">${icon(\"flag\")}可评定「${gc.nextTitle}」</span>`",
+      // 批 MB108′：条宽/状态类改吃 rightVm.satisfactionMeter（旧不钳 / 未知 sat 落 hot 口径在 VM 里逐值保留）
+      "el.satbar.style.width = rightVm.satisfactionMeter.width;",
+      "el.satbar.className = rightVm.satisfactionMeter.className;",
+      // 批 MB108′：等级胶囊改吃 monthReport.gradeChip（VM 内用 contest 日历 + alignMarks.hudGradeChip 同口径）
+      "const chip = monthReport.gradeChip;",
+      "const gradeChip = `<span class=\"${chip.className}\"${chip.title ? ` title=\"${chip.title}\"` : \"\"}>${icon(\"flag\")}${chip.label}</span>`;",
       "const live = hotVm.live;",
       "const fzLeft = hotVm.leftMinutes;",
       "el.frenzytxt.textContent = fzPortrait ? hotVm.statusLabel : fzFull;",
@@ -427,9 +430,10 @@ describe("MB107′ P1432·S2b · hud.ts 静态接线", () => {
     ]) {
       expect(migrated, banned).not.toContain(banned);
     }
-    // 没迁的仍旧走旧 source，未越界改文案
-    expect(tail).toContain('const contest = isContestMonth(s.month) ? "本月比赛" : `比赛 ${monthsToContest(s.month)} 个月后`;');
-    expect(tail).toContain("title=\"${tierById(c.tierId).note}｜点一下听他说句话\"");
+    // 批 MB108′：contest 日历与顾客 tier note 也已迁进 VM，hud 里不再直读
+    expect(tail).not.toContain("isContestMonth(s.month)");
+    expect(tail).not.toContain("tierById(c.tierId).note");
+    expect(tail).toContain("title=\"${c.tierNote}｜点一下听他说句话\"");
     expect(tail).toContain("const custKey = s.flow.customers.map(");
   });
 
