@@ -1,0 +1,531 @@
+{
+  "ok": true,
+  "url": "http://127.0.0.1:4270/",
+  "checks": [
+    {
+      "id": "d01_desktop_today_entry_v5_and_clickable",
+      "ok": true,
+      "detail": {
+        "x": 1116.1,
+        "y": 8.8,
+        "w": 79.1,
+        "h": 39.8,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "bg": "rgb(38, 48, 60)",
+        "color": "rgb(244, 228, 188)",
+        "border": "2px solid rgb(215, 163, 67)",
+        "text": "今日牌",
+        "parent": "",
+        "inTopbar": true,
+        "inDock": false,
+        "inDatahud": false
+      }
+    },
+    {
+      "id": "d02_desktop_prep_shows_honest_reason_no_fake_cards",
+      "ok": true,
+      "detail": {
+        "title": "今日牌 · 只看",
+        "notice": "classic 只预告 · 不可点打",
+        "cards": 0,
+        "empty": "还没开门营业，今日牌只在营业中（open）可见"
+      }
+    },
+    {
+      "id": "d03_desktop_close_button_restores_state",
+      "ok": true,
+      "detail": {
+        "visible": false,
+        "triggers": [
+          {
+            "kind": "todaycards-trigger",
+            "text": "今日牌",
+            "expanded": "false",
+            "hidden": false
+          },
+          {
+            "kind": "todaycards-data-trigger",
+            "text": "今日牌",
+            "expanded": "false",
+            "hidden": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "d04_desktop_open_three_real_cards_readonly",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "visible": true,
+        "overlay": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        },
+        "dialog": {
+          "x": 340,
+          "y": 338.7,
+          "w": 760,
+          "h": 222.6
+        },
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px solid rgb(23, 24, 32)",
+        "ariaModal": "true",
+        "title": "今日牌 · 只看",
+        "notice": "classic 只预告 · 不可点打",
+        "cards": [
+          {
+            "id": "open_regular",
+            "avail": "1",
+            "name": "照常开门",
+            "badge": "可执行",
+            "stake": "不赌什么，只图稳当",
+            "buttons": 0
+          },
+          {
+            "id": "sour_up",
+            "avail": "1",
+            "name": "酸笋发酵拨到 60",
+            "badge": "可执行",
+            "stake": "赌多这一口发酵",
+            "buttons": 0
+          },
+          {
+            "id": "supplier_basket",
+            "avail": "1",
+            "name": "跟料商多留一筐",
+            "badge": "可执行",
+            "stake": "赌灶台用得上",
+            "buttons": 0
+          }
+        ],
+        "cardCount": 3,
+        "allCardButtons": 0,
+        "buttonsInOverlay": 1,
+        "buttonClasses": [
+          "todaycards-close"
+        ],
+        "empty": "",
+        "close": {
+          "w": 52,
+          "h": 50
+        },
+        "body": {
+          "sw": 754,
+          "cw": 754,
+          "sh": 125,
+          "ch": 125
+        },
+        "vw": 1440,
+        "vh": 900,
+        "docSW": 1440,
+        "triggers": [
+          {
+            "kind": "todaycards-trigger",
+            "text": "今日牌",
+            "expanded": "true",
+            "hidden": false
+          },
+          {
+            "kind": "todaycards-data-trigger",
+            "text": "今日牌",
+            "expanded": "true",
+            "hidden": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "d05_desktop_dialog_fits_viewport",
+      "ok": true,
+      "detail": {
+        "dialog": {
+          "x": 340,
+          "y": 338.7,
+          "w": 760,
+          "h": 222.6
+        },
+        "bg": "rgb(251, 240, 205)",
+        "close": {
+          "w": 52,
+          "h": 50
+        },
+        "body": {
+          "sw": 754,
+          "cw": 754,
+          "sh": 125,
+          "ch": 125
+        }
+      }
+    },
+    {
+      "id": "d06_desktop_escape_closes_and_returns_focus",
+      "ok": true,
+      "detail": {
+        "visible": false,
+        "focus": {
+          "tag": "BUTTON",
+          "today": true
+        }
+      }
+    },
+    {
+      "id": "d07_topbar_s2_workbench_values_still_match_state",
+      "ok": true,
+      "detail": {
+        "cash": "¥15,000",
+        "rev": "0",
+        "target": "¥21,000",
+        "grade": "0",
+        "stateCash": 15000,
+        "stateMonthRevenue": 0,
+        "stateMonthTarget": 21000,
+        "stateGrade": 0,
+        "dataCash": ""
+      }
+    },
+    {
+      "id": "p01_portrait_topbar_entry_hidden_and_datahud_fallback_44",
+      "ok": true,
+      "detail": {
+        "topbarDisplay": "none",
+        "fallback": {
+          "x": 289.8,
+          "y": 202.2,
+          "w": 88.7,
+          "h": 44,
+          "display": "flex",
+          "visibility": "visible",
+          "bg": "rgb(255, 243, 210)",
+          "color": "rgb(23, 24, 32)",
+          "border": "2px solid rgb(23, 24, 32)",
+          "text": "今日牌",
+          "parent": "",
+          "inTopbar": false,
+          "inDock": false,
+          "inDatahud": true
+        }
+      }
+    },
+    {
+      "id": "p02_portrait_shows_three_real_cards",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "visible": true,
+        "overlay": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "dialog": {
+          "x": 10,
+          "y": 220.4,
+          "w": 370,
+          "h": 403.3
+        },
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px solid rgb(23, 24, 32)",
+        "ariaModal": "true",
+        "title": "今日牌 · 只看",
+        "notice": "classic 只预告 · 不可点打",
+        "cards": [
+          {
+            "id": "open_regular",
+            "avail": "1",
+            "name": "照常开门",
+            "badge": "可执行",
+            "stake": "不赌什么，只图稳当",
+            "buttons": 0
+          },
+          {
+            "id": "sour_up",
+            "avail": "1",
+            "name": "酸笋发酵拨到 60",
+            "badge": "可执行",
+            "stake": "赌多这一口发酵",
+            "buttons": 0
+          },
+          {
+            "id": "supplier_basket",
+            "avail": "1",
+            "name": "跟料商多留一筐",
+            "badge": "可执行",
+            "stake": "赌灶台用得上",
+            "buttons": 0
+          }
+        ],
+        "cardCount": 3,
+        "allCardButtons": 0,
+        "buttonsInOverlay": 1,
+        "buttonClasses": [
+          "todaycards-close"
+        ],
+        "empty": "",
+        "close": {
+          "w": 52,
+          "h": 45
+        },
+        "body": {
+          "sw": 364,
+          "cw": 364,
+          "sh": 314,
+          "ch": 314
+        },
+        "vw": 390,
+        "vh": 844,
+        "docSW": 390,
+        "triggers": [
+          {
+            "kind": "todaycards-trigger",
+            "text": "今日牌",
+            "expanded": "true",
+            "hidden": true
+          },
+          {
+            "kind": "todaycards-data-trigger",
+            "text": "今日牌",
+            "expanded": "true",
+            "hidden": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "p03_portrait_dialog_fits_viewport",
+      "ok": true,
+      "detail": {
+        "dialog": {
+          "x": 10,
+          "y": 220.4,
+          "w": 370,
+          "h": 403.3
+        },
+        "close": {
+          "w": 52,
+          "h": 45
+        },
+        "body": {
+          "sw": 364,
+          "cw": 364,
+          "sh": 314,
+          "ch": 314
+        }
+      }
+    },
+    {
+      "id": "p04_portrait_escape_closes",
+      "ok": true,
+      "detail": {
+        "visible": false,
+        "triggers": [
+          {
+            "kind": "todaycards-trigger",
+            "text": "今日牌",
+            "expanded": "false",
+            "hidden": true
+          },
+          {
+            "kind": "todaycards-data-trigger",
+            "text": "今日牌",
+            "expanded": "false",
+            "hidden": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "l01_landscape_entry_moves_to_dock_and_reaches_44px",
+      "ok": true,
+      "detail": {
+        "before": {
+          "mode": "strip",
+          "collapsed": true,
+          "topToday": 0,
+          "dockToday": 1,
+          "dockH": 55,
+          "stage": {
+            "w": 844,
+            "h": 390
+          }
+        },
+        "after": {
+          "mode": "strip",
+          "collapsed": false,
+          "dockH": 115,
+          "stage": {
+            "w": 844,
+            "h": 390
+          }
+        },
+        "entry": {
+          "x": 6,
+          "y": 341,
+          "w": 67.5,
+          "h": 44,
+          "display": "flex",
+          "visibility": "visible",
+          "bg": "rgb(215, 163, 67)",
+          "color": "rgb(23, 24, 32)",
+          "border": "2px solid rgb(215, 163, 67)",
+          "text": "今日牌",
+          "parent": "pd-row pd-speed",
+          "inTopbar": false,
+          "inDock": true,
+          "inDatahud": false
+        }
+      }
+    },
+    {
+      "id": "l02_landscape_prep_shows_honest_reason",
+      "ok": true,
+      "detail": {
+        "empty": "还没开门营业，今日牌只在营业中（open）可见",
+        "notice": "classic 只预告 · 不可点打"
+      }
+    },
+    {
+      "id": "l03_landscape_open_three_real_cards",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "visible": true,
+        "overlay": {
+          "x": 0,
+          "y": 0,
+          "w": 844,
+          "h": 390
+        },
+        "dialog": {
+          "x": 42,
+          "y": 101,
+          "w": 760,
+          "h": 188.1
+        },
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px solid rgb(23, 24, 32)",
+        "ariaModal": "true",
+        "title": "今日牌 · 只看",
+        "notice": "classic 只预告 · 不可点打",
+        "cards": [
+          {
+            "id": "open_regular",
+            "avail": "1",
+            "name": "照常开门",
+            "badge": "可执行",
+            "stake": "不赌什么，只图稳当",
+            "buttons": 0
+          },
+          {
+            "id": "sour_up",
+            "avail": "1",
+            "name": "酸笋发酵拨到 60",
+            "badge": "可执行",
+            "stake": "赌多这一口发酵",
+            "buttons": 0
+          },
+          {
+            "id": "supplier_basket",
+            "avail": "1",
+            "name": "跟料商多留一筐",
+            "badge": "可执行",
+            "stake": "赌灶台用得上",
+            "buttons": 0
+          }
+        ],
+        "cardCount": 3,
+        "allCardButtons": 0,
+        "buttonsInOverlay": 1,
+        "buttonClasses": [
+          "todaycards-close"
+        ],
+        "empty": "",
+        "close": {
+          "w": 52,
+          "h": 44
+        },
+        "body": {
+          "sw": 754,
+          "cw": 754,
+          "sh": 104,
+          "ch": 104
+        },
+        "vw": 844,
+        "vh": 390,
+        "docSW": 844,
+        "triggers": [
+          {
+            "kind": "todaycards-data-trigger",
+            "text": "今日牌",
+            "expanded": "true",
+            "hidden": true
+          },
+          {
+            "kind": "todaycards-trigger",
+            "text": "今日牌",
+            "expanded": "true",
+            "hidden": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "l04_landscape_dialog_fits_and_close_44px",
+      "ok": true,
+      "detail": {
+        "dialog": {
+          "x": 42,
+          "y": 101,
+          "w": 760,
+          "h": 188.1
+        },
+        "close": {
+          "w": 52,
+          "h": 44
+        },
+        "body": {
+          "sw": 754,
+          "cw": 754,
+          "sh": 104,
+          "ch": 104
+        }
+      }
+    },
+    {
+      "id": "l05_landscape_close_keeps_dock_usable_and_stage_full",
+      "ok": true,
+      "detail": {
+        "overlayVisible": false,
+        "dockMode": "strip",
+        "dockH": 115,
+        "collapsed": false,
+        "stage": {
+          "w": 844,
+          "h": 390
+        }
+      }
+    },
+    {
+      "id": "n01_daily_not_hit_by_todaycards",
+      "ok": true,
+      "detail": {
+        "skin": null,
+        "stage": true,
+        "site": true,
+        "todayNodes": 0
+      }
+    },
+    {
+      "id": "z_no_page_or_console_errors",
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    }
+  ],
+  "errors": []
+}

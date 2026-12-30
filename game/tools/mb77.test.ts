@@ -54,11 +54,13 @@ describe("MB77′ HUD 瘦身 · 源码契约", () => {
   });
 
   it("P1345：五行值写回同一张卡，热卖槽带百分号，喜好带分母，顶栏入口更新 aria", () => {
-    expect(HUD).toContain("el.dataToday.textContent = String(s.todayCustomers);");
-    expect(HUD).toContain("el.dataCap.textContent = `/${s.capacity}`;");
+    // MB106′ P1432·S2：datahud 的客流/容量/员工改从 classicWorkbench().topbar.stats 取，
+    // 与顶栏同源（数值与旧 s.* 逐字一致，mb106-workbench-s2 有等价断言）。
+    expect(HUD).toContain("el.dataToday.textContent = String(tbStats.todayCustomers);");
+    expect(HUD).toContain("el.dataCap.textContent = `/${tbStats.capacity}`;");
     expect(HUD).toContain("el.dataRegs.textContent = String(regsN);");
     expect(HUD).toContain("el.dataLikes.textContent = likesTxt;");
-    expect(HUD).toContain("el.dataStaffn.textContent = String(s.staff.roster.length);");
+    expect(HUD).toContain("el.dataStaffn.textContent = String(tbStats.staffCount);");
     expect(HUD).toContain("el.dataFrenzy.textContent = `${Math.round(s.frenzy.gauge)}%`;");
     expect(HUD).toContain('el.dataBtn.setAttribute("aria-expanded", "true");');
     expect(HUD).toContain('el.dataBtn.setAttribute("aria-expanded", "false");');

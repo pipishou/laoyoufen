@@ -1,0 +1,289 @@
+{
+  "desktop": {
+    "prep_btn": {
+      "x": 1113.3,
+      "y": 8.8,
+      "w": 79.1,
+      "h": 39.8,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(38, 48, 60)",
+      "color": "rgb(244, 228, 188)"
+    },
+    "topbar": {
+      "sw": 1024,
+      "cw": 1024,
+      "tight": true
+    },
+    "openpill_click": "[data-openpill]",
+    "open_btn": {
+      "x": 1033,
+      "y": 8.8,
+      "w": 79.1,
+      "h": 39.8,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(38, 48, 60)",
+      "color": "rgb(244, 228, 188)"
+    },
+    "data_btn": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "visibility": "visible",
+      "text": "数据",
+      "bg": "rgb(240, 240, 240)",
+      "color": "rgb(0, 0, 0)"
+    },
+    "data_fallback": null,
+    "entry": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "display": "inline-block",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(255, 243, 210)",
+      "color": "rgb(23, 24, 32)"
+    },
+    "panel": {
+      "overlay": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "dialog": {
+        "x": 340,
+        "y": 338.7,
+        "w": 760,
+        "h": 222.6,
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px solid rgb(23, 24, 32)"
+      },
+      "cards": [],
+      "bodyText": "今日牌 · 只看 × classic 只预告 · 不可点打 照常开门 可执行 不赌什么，只图稳当 酸笋发酵拨到 60 可执行 赌多这一口发酵 跟料商多留一筐 可执行 赌灶台用得上",
+      "close": {
+        "w": 52,
+        "h": 50,
+        "text": "×"
+      },
+      "bodyOverflow": {
+        "sw": 754,
+        "cw": 754
+      },
+      "vw": 1440,
+      "vh": 900,
+      "docSW": 1440
+    },
+    "screenshot": "inspect-desktop-open.png",
+    "closed": true
+  },
+  "landscape": {
+    "prep_btn": {
+      "x": 498,
+      "y": 3.3,
+      "w": 52.3,
+      "h": 20.1,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(38, 48, 60)",
+      "color": "rgb(244, 228, 188)"
+    },
+    "topbar": {
+      "sw": 1935,
+      "cw": 1935,
+      "tight": false
+    },
+    "openpill_click": "#phone-dock [data-openpill]",
+    "open_btn": {
+      "x": 460.4,
+      "y": 3.3,
+      "w": 52.3,
+      "h": 20.1,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(38, 48, 60)",
+      "color": "rgb(244, 228, 188)"
+    },
+    "data_btn": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "visibility": "visible",
+      "text": "数据",
+      "bg": "rgb(240, 240, 240)",
+      "color": "rgb(0, 0, 0)"
+    },
+    "data_fallback": null,
+    "entry": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "display": "inline-block",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(255, 243, 210)",
+      "color": "rgb(23, 24, 32)"
+    },
+    "panel": {
+      "overlay": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+      },
+      "dialog": {
+        "x": 42,
+        "y": 101,
+        "w": 760,
+        "h": 188.1,
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px solid rgb(23, 24, 32)"
+      },
+      "cards": [],
+      "bodyText": "今日牌 · 只看 × classic 只预告 · 不可点打 照常开门 可执行 不赌什么，只图稳当 酸笋发酵拨到 60 可执行 赌多这一口发酵 跟料商多留一筐 可执行 赌灶台用得上",
+      "close": {
+        "w": 52,
+        "h": 44,
+        "text": "×"
+      },
+      "bodyOverflow": {
+        "sw": 754,
+        "cw": 754
+      },
+      "vw": 844,
+      "vh": 390,
+      "docSW": 844
+    },
+    "screenshot": "inspect-landscape-open.png",
+    "closed": true
+  },
+  "portrait": {
+    "prep_btn": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(38, 48, 60)",
+      "color": "rgb(244, 228, 188)"
+    },
+    "topbar": {
+      "sw": 576,
+      "cw": 576,
+      "tight": false
+    },
+    "openpill_click": "[data-openpill]",
+    "open_btn": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(38, 48, 60)",
+      "color": "rgb(244, 228, 188)"
+    },
+    "data_btn": {
+      "x": 343.3,
+      "y": 5.1,
+      "w": 44,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "text": "数据",
+      "bg": "rgb(255, 248, 230)",
+      "color": "rgb(23, 24, 32)"
+    },
+    "data_fallback": {
+      "x": 289.8,
+      "y": 202.2,
+      "w": 88.7,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(255, 243, 210)",
+      "color": "rgb(23, 24, 32)"
+    },
+    "data_hud": {
+      "hidden": false,
+      "display": "flex",
+      "triggers": [
+        {
+          "text": "今日牌",
+          "rect": {
+            "x": 289.8,
+            "y": 202.2,
+            "w": 88.7,
+            "h": 44
+          },
+          "vis": true
+        }
+      ]
+    },
+    "entry": {
+      "x": 289.8,
+      "y": 202.2,
+      "w": 88.7,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "text": "今日牌",
+      "bg": "rgb(255, 243, 210)",
+      "color": "rgb(23, 24, 32)"
+    },
+    "panel": {
+      "overlay": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "dialog": {
+        "x": 10,
+        "y": 220.4,
+        "w": 370,
+        "h": 403.3,
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px solid rgb(23, 24, 32)"
+      },
+      "cards": [],
+      "bodyText": "今日牌 · 只看 × classic 只预告 · 不可点打 照常开门 可执行 不赌什么，只图稳当 酸笋发酵拨到 60 可执行 赌多这一口发酵 跟料商多留一筐 可执行 赌灶台用得上",
+      "close": {
+        "w": 52,
+        "h": 45,
+        "text": "×"
+      },
+      "bodyOverflow": {
+        "sw": 364,
+        "cw": 364
+      },
+      "vw": 390,
+      "vh": 844,
+      "docSW": 390
+    },
+    "screenshot": "inspect-portrait-open.png",
+    "closed": true
+  },
+  "daily": {
+    "skin": null,
+    "today": 0,
+    "site": true
+  },
+  "errors": []
+}

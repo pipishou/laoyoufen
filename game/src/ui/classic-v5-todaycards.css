@@ -1,0 +1,397 @@
+/*
+ * MB106′ P1445 · classic 今日牌（只读预告）
+ * 只服务 classic V5 皮肤：所有规则限定 html[data-classic-skin="v5"]。
+ * 面板挂在 document.body 上，按真实视口取尺寸，不随 #stage 缩放。
+ */
+
+/* ── 入口：topbar / 容器按钮 ─────────────────────────────── */
+html[data-classic-skin="v5"] .todaycards-trigger,
+html[data-classic-skin="v5"] #topbar [data-today-open],
+html[data-classic-skin="v5"] #float .todaycards-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-height: 34px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 2px solid #d7a343;
+  background: #26303c;
+  color: #f4e4bc;
+  box-shadow: 2px 2px 0 #352224;
+  font-family: inherit;
+  font-size: var(--t-0, 14px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-classic-skin="v5"] .todaycards-trigger:hover,
+html[data-classic-skin="v5"] #topbar [data-today-open]:hover,
+html[data-classic-skin="v5"] #float .todaycards-trigger:hover {
+  background: #d7a343;
+  color: #171820;
+}
+
+html[data-classic-skin="v5"] .todaycards-trigger:focus-visible,
+html[data-classic-skin="v5"] #topbar [data-today-open]:focus-visible,
+html[data-classic-skin="v5"] #float .todaycards-trigger:focus-visible,
+html[data-classic-skin="v5"] .todaycards-data-trigger:focus-visible {
+  outline: 3px solid #f4e4bc;
+  outline-offset: 2px;
+}
+
+/* 手机竖屏的 data HUD 动作行里由模块补的第二入口。 */
+html[data-classic-skin="v5"] #datahud .dataacts .todaycards-data-trigger {
+  background: #f4e4bc;
+  color: #171820;
+  border: 2px solid #171820;
+  box-shadow: 2px 2px 0 #352224;
+  font-weight: 700;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--tap-floor);
+  pointer-events: auto;
+}
+
+/* 手机竖屏：topbar 入口可能被挤掉，统一隐藏，改用 datahud 里的入口。 */
+@media (max-width: 520px) {
+  html[data-classic-skin="v5"] #topbar #todaycards,
+  html[data-classic-skin="v5"] #topbar .todaycards-slot,
+  html[data-classic-skin="v5"] #topbar .todaycards-trigger,
+  html[data-classic-skin="v5"] #topbar [data-today-open] {
+    display: none;
+  }
+}
+
+/* ── 全屏只读面板：真实视口坐标 ─────────────────────────── */
+html[data-classic-skin="v5"] .todaycards-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(13, 17, 23, 0.78);
+  color: #171820;
+  font-family: inherit;
+  pointer-events: auto;
+}
+
+html[data-classic-skin="v5"] .todaycards-overlay[hidden],
+html[data-classic-skin="v5"] .todaycards-grid[hidden],
+html[data-classic-skin="v5"] .todaycards-empty[hidden] {
+  display: none;
+}
+
+html[data-classic-skin="v5"] .todaycards-dialog {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(760px, 100%);
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  margin: 0;
+  background: #fbf0cd;
+  border: 3px solid #171820;
+  box-shadow: 6px 6px 0 #352224;
+  color: #171820;
+  overflow: hidden;
+}
+
+html[data-classic-skin="v5"] .todaycards-head {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  min-height: 48px;
+  background: #26303c;
+  color: #f4e4bc;
+  border-bottom: 3px solid #d7a343;
+}
+
+html[data-classic-skin="v5"] .todaycards-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px;
+  color: #f4e4bc;
+  font-family: inherit;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+html[data-classic-skin="v5"] .todaycards-close {
+  flex: 0 0 auto;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 52px;
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-left: 2px solid #d7a343;
+  background: #26303c;
+  color: #f4e4bc;
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+html[data-classic-skin="v5"] .todaycards-close:hover {
+  background: #d7a343;
+  color: #171820;
+}
+
+html[data-classic-skin="v5"] .todaycards-close:focus-visible {
+  outline: 3px solid #f4e4bc;
+  outline-offset: -4px;
+}
+
+html[data-classic-skin="v5"] .todaycards-notice {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 8px 14px;
+  background: #fff8e6;
+  color: #171820;
+  border-bottom: 2px solid #171820;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  overflow-wrap: anywhere;
+}
+
+html[data-classic-skin="v5"] .todaycards-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 14px;
+  background: #fbf0cd;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+html[data-classic-skin="v5"] .todaycards-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-classic-skin="v5"] .todaycards-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px;
+  background: #fff8e6;
+  border: 3px solid #171820;
+  box-shadow: 4px 4px 0 #352224;
+  color: #171820;
+  cursor: default;
+  user-select: text;
+}
+
+html[data-classic-skin="v5"] .todaycards-card.is-locked {
+  background: #fbf0cd;
+  box-shadow: 2px 2px 0 #352224;
+}
+
+html[data-classic-skin="v5"] .todaycards-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+html[data-classic-skin="v5"] .todaycards-card-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: #171820;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html[data-classic-skin="v5"] .todaycards-badge {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  border: 2px solid #171820;
+  background: #d7a343;
+  color: #171820;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+html[data-classic-skin="v5"] .todaycards-badge.is-locked {
+  background: #171820;
+  color: #f4e4bc;
+}
+
+html[data-classic-skin="v5"] .todaycards-card-stake {
+  margin: 0;
+  padding: 6px 8px;
+  background: #fbf0cd;
+  border-left: 3px solid #d7a343;
+  color: #171820;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+html[data-classic-skin="v5"] .todaycards-card-lock {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px dashed #352224;
+  color: #171820;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+html[data-classic-skin="v5"] .todaycards-empty {
+  margin: 0;
+  padding: 18px 14px;
+  box-sizing: border-box;
+  border: 2px dashed #352224;
+  background: #fff8e6;
+  color: #171820;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ── 小屏竖屏：单列卡片，面板滚动而不是撑出视口 ───────── */
+@media (max-width: 640px) {
+  html[data-classic-skin="v5"] .todaycards-overlay {
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+
+  html[data-classic-skin="v5"] .todaycards-dialog {
+    width: 100%;
+    box-shadow: 4px 4px 0 #352224;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-title {
+    padding: 9px 12px;
+    font-size: 20px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-notice {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-body {
+    padding: 10px 12px 12px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-card {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-card-name {
+    font-size: 17px;
+  }
+}
+
+/* ── 矮横屏（844×390 一类）：三列保留，压紧间距，内容在面板内滚动 ── */
+@media (max-height: 480px) {
+  html[data-classic-skin="v5"] .todaycards-overlay {
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+
+  html[data-classic-skin="v5"] .todaycards-head {
+    min-height: 44px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-title {
+    padding: 7px 12px;
+    font-size: 18px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-notice {
+    padding: 5px 12px;
+    font-size: 13px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-body {
+    padding: 8px 12px 10px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-grid {
+    gap: 8px;
+  }
+
+  html[data-classic-skin="v5"] .todaycards-card {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+}
+
+
+/* MB106′：手机横屏 strip / 平板竖屏 docked 时，今日牌入口随 phoneDock 的
+ * pd-speed 行搬家，必须保持 44 屏幕像素触控地板；桌面离舱后仍回 #topbar。 */
+html[data-classic-skin="v5"] #phone-dock .todaycards-slot {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  margin: 0;
+}
+
+html[data-classic-skin="v5"] #phone-dock .todaycards-trigger {
+  min-height: var(--tap-floor, 44px);
+  min-width: var(--tap-floor, 44px);
+  padding: 0 10px;
+  font-size: var(--t-0, 14px);
+}

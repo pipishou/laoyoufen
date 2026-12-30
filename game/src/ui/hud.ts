@@ -48,11 +48,9 @@ import {
 import { actTodayLine } from "../sim/script-days";
 import { fetchLine, getLine, localLine } from "../ai/lines";
 import { priceTolerance, SERVE_MINUTES } from "../sim/customer";
-import { favoriteArchetypes } from "../sim/regulars";
 import type { DayRecord, GameState } from "../sim/state";
 // 批 MB31′（解 P1034）：存档进出的结果类型 —— HUD 只念，不判（判定在 `sim/save-io.ts`）
 import type { SaveActionResult } from "../sim/save-io";
-import { nextTrophies } from "../sim/trophies";
 import { demandCapOf } from "../sim/district";
 import { hedgedMarketIds, investSlotsWords, leanedMarketIds } from "../sim/invest";
 import {
@@ -72,6 +70,9 @@ import {
 import { isContestMonth, monthsToContest } from "../sim/calendar";
 import { mountPhoneDock } from "./phoneDock";
 import { paintPixelV5ClassicBackdrop } from "./pixelV5";
+// 批 MB106′（P1432 · S2 第一刀）：顶栏与左卡月报改从只读视图模型 `classicWorkbench(state)` 取值。
+import { classicWorkbench } from "./classicWorkbench";
+import { mountClassicTodayCards } from "./classicTodayCardsPanel";
 
 /** 成就进度显示：上万用「1.2万」，避免长串数字把成就条挤爆 */
 function fmtProgress(n: number): string {
@@ -130,11 +131,6 @@ function formatMoney(n: number): string {
 function formatSigned(n: number): string {
   const v = Math.round(n);
   return v < 0 ? `−¥${Math.abs(v).toLocaleString("zh-CN")}` : `+¥${v.toLocaleString("zh-CN")}`;
-}
-
-function stars(reputation: number): string {
-  const full = Math.max(0, Math.min(5, Math.round(reputation)));
-  return "★".repeat(full) + "☆".repeat(5 - full);
 }
 
 function pct(v: number): string {
@@ -348,6 +344,9 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
     <button type="button" class="prefsbtn" data-prefs title="设置：音乐、音效、音量、高对比、大字、省电">设置</button>
     <button type="button" class="audio" data-audio title="背景音乐与音效">音乐</button>
     <button type="button" class="morebtn" data-more title="本月热潮：营收与参考线、下一个成就">热潮</button>
+    <div id="todaycards" class="todaycards-slot">
+      <button type="button" class="todaycards-trigger" data-today-open="primary" aria-label="打开今日牌（只读预告）">今日牌</button>
+    </div>
     <button type="button" class="pill prep" data-openpill title="营业时间 06:00–14:00，开门后才开始走时间">● 开门营业</button>
     <button type="button" class="databtn" data-hud-data aria-label="打开数据面板" aria-controls="datahud" aria-expanded="false" title="今日数据、设置、音乐与热潮">数据</button>
   </div>
@@ -1260,6 +1259,11 @@ export function mountHud(root: HTMLElement, opts: HudOptions = {}): Hud {
   };
   window.addEventListener("resize", syncMobileChrome);
   syncMobileChrome();
+  // MB106′ P1445：classic 今日牌只读面板；桌面入口在 #topbar，手机竖屏由模块补进 #datahud 动作行。
+  const todayCards = mountClassicTodayCards(
+    el.topbar.querySelector<HTMLElement>("#todaycards") ?? el.topbar,
+    { dataHudFallback: true },
+  );
 
   let lastToday = -1;
   let lastCustKey = "";
@@ -1455,7 +1459,7 @@ let lastMarketKey = "";
         q<HTMLButtonElement>("[data-prefs]"),
         q<HTMLButtonElement>("[data-audio]"),
       ],
-      "pd-speed": speedEls,
+      "pd-speed": [q<HTMLElement>("#todaycards"), ...speedEls],
       "pd-chips": chipEls,
       "pd-tabs": tabsEls,
     },
@@ -2196,42 +2200,55 @@ const render = (s: GameState, score: RecipeScore): void => {
       actLineEl.textContent = actTodayLine(s);
       foldWhyLines();
     }
-    el.cash.textContent = formatMoney(s.cash);
+    // 批 MB106′（P1432 · S2 第一刀）：顶栏与左卡月报改从 `classicWorkbench(state)` 取值。
+    // 数据来源：classicWorkbench.ts 的 buildTopbar（:406-461）与 buildMonthReport（:500-551）。
+    // 顶栏日期不换 —— VM 的 topbar.date 不处理 dayReport（上方 shown/month/day 仍是唯一来源）；
+    // 下面是本区一次性取 VM，不改 DOM 结构 / class / id / CSS / 文案。
+    const wb = classicWorkbench(s);
+    const tbStats = wb.topbar.stats;
+    const monthReport = wb.left.monthReport;
+    el.cash.textContent = tbStats.cashText;
     // 批 MB32′（解 P1033）：顶栏现金留一份**分位**读数。
     // 元位是四舍五入的展示，`Math.round(a) - Math.round(b)` 不等于 `round(a-b)`，
     // 「结算前后现金差逐位相等」这条判据只能按分算（探针 B16 读这个属性）。
-    el.cash.dataset.cents = String(Math.round(s.cash * 100));
-    el.stars.textContent = stars(s.reputation);
-    el.rep.textContent = s.reputation.toFixed(1);
-    el.today.textContent = String(s.todayCustomers);
-    el.cap.textContent = `/${s.capacity}`;
-    el.flowbar.style.width = `${Math.min(100, (s.todayCustomers / Math.max(1, s.capacity)) * 100)}%`;
-    const regsN = favoriteArchetypes(s).length;
-    const likesTxt = `${s.collection.likes.length}/${LIKES_TOTAL}`;
+    el.cash.dataset.cents = String(Math.round(tbStats.cash * 100));
+    el.stars.textContent = tbStats.reputationStars;
+    el.rep.textContent = tbStats.reputationText;
+    el.today.textContent = String(tbStats.todayCustomers);
+    el.cap.textContent = `/${tbStats.capacity}`;
+    el.flowbar.style.width = `${tbStats.customerLoadPct}%`;
+    const regsN = tbStats.regulars;
+    const likesTxt = tbStats.likesText;
     el.regs.textContent = String(regsN);
     el.likes.textContent = likesTxt;
     el.regsJumpN.textContent = String(regsN);
     el.regsJumpLikes.textContent = likesTxt;
-    el.staffn.textContent = String(s.staff.roster.length);
-    el.dataToday.textContent = String(s.todayCustomers);
-    el.dataCap.textContent = `/${s.capacity}`;
+    el.staffn.textContent = String(tbStats.staffCount);
+    el.dataToday.textContent = String(tbStats.todayCustomers);
+    el.dataCap.textContent = `/${tbStats.capacity}`;
     el.dataRegs.textContent = String(regsN);
     el.dataLikes.textContent = likesTxt;
-    el.dataStaffn.textContent = String(s.staff.roster.length);
+    el.dataStaffn.textContent = String(tbStats.staffCount);
     el.dataFrenzy.textContent = `${Math.round(s.frenzy.gauge)}%`;
-    el.rev.textContent = Math.round(s.monthRevenue).toLocaleString("zh-CN");
-    el.target.textContent = formatMoney(s.monthTarget);
-    el.goalbar.style.width = `${Math.min(100, (s.monthRevenue / Math.max(1, s.monthTarget)) * 100)}%`;
+    // 左卡月报（classicWorkbench 的 buildMonthReport）：模板里 `¥<b data-rev>` 的 ¥ 在 HTML 上，
+    // 所以 rev 只用 VM 的 revenue 数值本身；target 用 VM 的 targetText（与旧 formatMoney 同款）。
+    el.rev.textContent = Math.round(monthReport.revenue).toLocaleString("zh-CN");
+    el.target.textContent = monthReport.targetText;
+    el.goalbar.style.width = `${monthReport.progressPct}%`;
     // F6 合并两套成就：左栏这一条与图鉴页共用 sim/trophies.ts 的 30 枚，
     // 老的 sim/achievements.ts（11 条、字段重叠、hint 里还留着别的作品名）已删。
-    el.grade.textContent = `${s.gradeLevel}`;
-    const ach = nextTrophies(s, 2); // 左栏只有 176px 宽，两行刚好不压到灶台卡
+    el.grade.textContent = `${monthReport.gradeLevel}`;
+    // 两枚成就：classicWorkbench.ts buildMonthReport 的 trophies（源：nextTrophies(s,2)）。
+    // 右列与条宽沿用旧组合：VM 的 progressText/display 走 trophies.ts 的 fmt（0/1 位小数），
+    // 与 HUD 的 fmtProgress（千/万缩写）在 cur/target ≥1000 或非整数时不一致，故只迁
+    // name/note/earned/cur/target/pct，显示串仍由 fmtProgress 从 VM 值拼出（逐字不变）。
+    const ach = monthReport.trophies; // 左栏只有 176px 宽，两行刚好不压到灶台卡
     el.achlist.innerHTML = ach
       .map(
-        (v) => `<div class="achrow" title="${v.def.note}">
-          <span class="an">${v.def.name}</span>
+        (v) => `<div class="achrow" title="${v.note}">
+          <span class="an">${v.name}</span>
           <span class="av">${v.earned ? "已达成" : `${fmtProgress(v.cur)} / ${fmtProgress(v.target)}`}</span>
-          <span class="abar"><i style="width:${Math.round(v.pct * 100)}%"></i></span>
+          <span class="abar"><i style="width:${v.pct}%"></i></span>
         </div>`,
       )
       .join("");
@@ -2611,6 +2628,8 @@ const render = (s: GameState, score: RecipeScore): void => {
 
     const speed = opts.getSpeed?.() ?? 4;
     speedEls.forEach((btn) => btn.classList.toggle("on", Number(btn.dataset.speed) === speed));
+    // MB106′ P1445：面板只读预览；视图签名没变时模块内部直接 return。
+    todayCards.update(s);
   };
 
   const setEventNarrative = (key: string, narrative: EventNarrative): void => {
