@@ -10,7 +10,12 @@
  * 两套缩放再各自对齐，误差会以「点了没反应」的形式出现，最难查。
  */
 
-import { parsePixelFitParam } from "./pixelScale";
+import {
+  CLASSIC_BG_SRC_H,
+  CLASSIC_BG_SRC_W,
+  parsePixelFitParam,
+  planPixelScale,
+} from "./pixelScale";
 
 const STAGE_W = 1024;
 const STAGE_H = 768;
@@ -227,15 +232,68 @@ export function initViewport(onChange?: (info: ViewportInfo) => void): () => voi
    * 批 MB109′（P1433）像素适配安全开关：只读 URL `?pixelFit=`。
    *   contain → `#game canvas` 改 4:3 contain（完整画面可见，底部留白在 #game 内）；
    *   half    → classic V5 背景吸附到 0.5× 精确半倍；
-   *   integer → 仅登记属性（当前竖屏无 ≥1× 整数档，CSS 不生效，不伪造）。
+   *   integer → 设备物理像素整数档（见 applyPixelFitTier；无档可用时如实回退 contain）。
    * 缺省不写 data-pixel-fit，竖屏仍走 mobile.css 的 cover（位图 4:3 等比、只裁左右），行为零变化。
    * 规则全部在 classic-v5-pixelfit.css，带 `[data-pixel-fit=…]` 限定，不会误伤默认布局。
    */
   const pixelFit = parsePixelFitParam(window.location.search);
   if (pixelFit !== "default") root.dataset.pixelFit = pixelFit;
 
+  /**
+   * 批 MB110′（P1433）· `?pixelFit=integer` 的设备物理像素整数档。
+   *
+   * 口径：CSS 倍数 × devicePixelRatio = 每个源像素占的物理像素数；取不超过 contain fit 的
+   * 最大正整数档 k（CSS 倍数 = k / dpr）。
+   *   - DPR2：720×450 背景 → 0.5× CSS = 360 CSS px = 720 物理px → 1 物理px/源px
+   *     （360/390/412 三档竖屏都放得下；390/412 右侧留 30/52 CSS px 深色底）；
+   *   - DPR3：1/3× CSS = 240 CSS px = 720 物理px → 1 物理px/源px；2/3× CSS 要 1440 物理px，
+   *     放不下 → 不采用；
+   *   - DPR 不足（如 DPR1 的 360 物理px < 720）→ 没有任何整数档：不写 tier、不写
+   *     --pixel-fit-css-w，CSS 规则不命中，保持默认 contain，并写 data-pixel-fit-fallback="1"
+   *     与 data-pixel-fit-label 如实说明回退原因。
+   *
+   * 只在 pixelFit === "integer" 时执行；默认 / contain / half 的 DOM 与样式零变化。
+   * 每次 apply 都重算（不放进 lastKey 早退之后），这样 DPR 变化（缩放/换屏）也能同步。
+   */
+  const applyPixelFitTier = (info: ViewportInfo): void => {
+    if (pixelFit !== "integer") return;
+    if (info.stage !== "portrait") {
+      delete root.dataset.pixelFitTier;
+      root.dataset.pixelFitFallback = "1";
+      root.dataset.pixelFitLabel = "非竖屏：整数档不生效，保持默认";
+      root.style.removeProperty("--pixel-fit-css-w");
+      return;
+    }
+    const dpr = window.devicePixelRatio > 0 ? window.devicePixelRatio : 1;
+    // 背景盒 = #hud（舞台 576 逻辑px）在屏幕上的 CSS 尺寸；宽度是约束边，高度按 720:450 同比例给盒
+    const boxW = info.stageW * info.scale;
+    const boxH = boxW * (CLASSIC_BG_SRC_H / CLASSIC_BG_SRC_W);
+    const plan = planPixelScale(
+      CLASSIC_BG_SRC_W,
+      CLASSIC_BG_SRC_H,
+      boxW,
+      boxH,
+      "integer",
+      dpr,
+    );
+    root.dataset.pixelFitLabel = plan.label;
+    if (plan.integerBasis) {
+      root.dataset.pixelFitTier = plan.integerBasis;
+      delete root.dataset.pixelFitFallback;
+      root.style.setProperty(
+        "--pixel-fit-css-w",
+        `${(CLASSIC_BG_SRC_W * plan.scale).toFixed(4)}px`,
+      );
+    } else {
+      delete root.dataset.pixelFitTier;
+      root.dataset.pixelFitFallback = "1";
+      root.style.removeProperty("--pixel-fit-css-w");
+    }
+  };
+
   const apply = (): void => {
     const info = computeViewport();
+    applyPixelFitTier(info);
     /**
      * 缓存的 key 里必须带 scale、形态与舞台尺寸，不能只有 vw×vh。
      *

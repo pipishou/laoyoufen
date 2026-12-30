@@ -2,6 +2,7 @@
 // 不再静态 import；改为首屏可交互后按需拉取（见文件末尾 bootWorld）。
 import { fetchEventNarrative, localNarrative, localReaction } from "./ai/director";
 import { fetchLine, getLine, localLine, type LineAsk } from "./ai/lines";
+import type { ClassicCanvasPilotHandle } from "./ui/classicCanvasPilot";
 import { TOURNEY_BY_ID } from "./data/tourneys";
 import { FLAVOR_BY_ID } from "./data/flavor";
 import { dimById, tierWord, tierWords } from "./data/tier";
@@ -250,11 +251,19 @@ let speed = 1;
  */
 let panels: Panels | null = null;
 let panelsLoading: Promise<Panels> | null = null;
+/** 批 MB110′（P1432 · S3）：classic 账本月报的 canvas 只读试点，默认关闭；仅 `?canvasPilot=1` 时挂载。 */
+let classicCanvasPilot: ClassicCanvasPilotHandle | null = null;
 function ensurePanels(): Promise<Panels> {
   if (panels) return Promise.resolve(panels);
   if (!panelsLoading) {
-    panelsLoading = import("./ui/panels").then(({ mountPanels }) => {
+    panelsLoading = import("./ui/panels").then(async ({ mountPanels }) => {
       panels = mountPanels(hudRoot!, panelActions);
+      if (!DAILY_SHELL) {
+        const { mountClassicCanvasPilot, parseCanvasPilotFlag } = await import("./ui/classicCanvasPilot");
+        classicCanvasPilot = mountClassicCanvasPilot(hudRoot!, {
+          enabled: parseCanvasPilotFlag(location.search),
+        });
+      }
       return panels;
     });
   }
@@ -1521,6 +1530,7 @@ function refresh(): void {
   score = scoreOf(state);
   hud.render(state, score);
   panels?.render(state, score);
+  classicCanvasPilot?.update(state);
   guide.render(state);
   setupScreen?.render(state);
   arenaUi.render();

@@ -1,0 +1,32 @@
+/* 批 MB110′（P1432 · S0）· 经典 V5 无障碍收口（只补焦点可见性，不改任何盒尺寸与布局）。
+   由 game/index.html 最后加载；全部规则挂在 html[data-classic-skin="v5"] 下，非 classic 不受影响。 */
+
+/* ③ 桌面 recipe 改名输入：hud.css 的 .drename input:focus 只把 border 改成 var(--red)，
+   在 classic 的深靛/纸色底上几乎看不出焦点。这里给「墨边 + 铜鼓金 outline」双圈；
+   outline / box-shadow 都不占布局尺寸，输入框宽高不变。 */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .dcard .drename input:focus,
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="recipe"] .dcard .drename input:focus-visible {
+  outline: 3px solid #e8b54d;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #171820;
+  border-color: #171820;
+}
+
+/* ② 弹层键盘焦点：弹层容器自身（tabindex="-1"）只是打开时的落点，不画整圈大框。 */
+html[data-classic-skin="v5"] #hud .modal:focus {
+  outline: none;
+}
+
+/* Tab 走进弹层里任一可交互控件时给铜鼓金描边（只有 :focus-visible 才画，鼠标点击不画）。 */
+html[data-classic-skin="v5"] #hud .modal :focus-visible {
+  outline: 3px solid #f5c84d;
+  outline-offset: 2px;
+}
+
+/* ① 页签条与关闭叉在深靛底（#26303c / #9d2f31）上：亮金 outline + 墨色外圈，键盘走查时看得清。 */
+html[data-classic-skin="v5"] #hud .modal .mtabs button:focus-visible,
+html[data-classic-skin="v5"] #hud .modal .mclose:focus-visible {
+  outline: 3px solid #f5c84d;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #171820;
+}

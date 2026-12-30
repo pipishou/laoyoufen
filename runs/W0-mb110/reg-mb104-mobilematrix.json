@@ -1,0 +1,2941 @@
+{
+  "probe": "mb104_mobilematrix_probe.py",
+  "ok": true,
+  "url": "http://localhost:4278/",
+  "at": "2026-12-30 22:53:30",
+  "engine": "playwright chromium headless（is_mobile + has_touch，UA Android 14 Pixel 7）",
+  "disclaimer": "本机 Chromium 模拟视口（is_mobile + has_touch → pointer:coarse），不是真机 / 真实 Safari；真机、云真机、微信内置浏览器、输入法、锁屏仍 not_run",
+  "not_run": [
+    "真机 iOS/Android",
+    "云真机",
+    "微信内置浏览器",
+    "输入法顶起",
+    "锁屏/切后台"
+  ],
+  "tiers_all": [
+    "portrait-360x740",
+    "portrait-390x844",
+    "portrait-412x915",
+    "landscape-844x390",
+    "landscape-667x375",
+    "landscape-740x360"
+  ],
+  "tiers_done": [
+    "portrait-360x740",
+    "portrait-390x844",
+    "portrait-412x915",
+    "landscape-844x390",
+    "landscape-667x375",
+    "landscape-740x360"
+  ],
+  "tiers_passed": 6,
+  "checks_total": 60,
+  "checks_passed": 60,
+  "checks_failed": 0,
+  "tiers": [
+    {
+      "id": "portrait-360x740",
+      "w": 360,
+      "h": 740,
+      "orientation": "portrait",
+      "checks": [
+        {
+          "id": "stage_fills_viewport",
+          "ok": true,
+          "detail": {
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 740,
+              "r": 360,
+              "b": 740
+            },
+            "vw": 360,
+            "vh": 740,
+            "skin": "v5",
+            "stageKind": "portrait",
+            "scale": "0.6250"
+          }
+        },
+        {
+          "id": "coarse_touch_media",
+          "ok": true,
+          "detail": {
+            "pointerCoarse": true,
+            "hoverNone": true,
+            "portraitMQ": true,
+            "dockMode": null,
+            "leftDisplay": "none",
+            "bottombarH": 56
+          }
+        },
+        {
+          "id": "no_doc_h_overflow",
+          "ok": true,
+          "detail": {
+            "docSW": 360,
+            "innerWidth": 360,
+            "bodySW": 468
+          }
+        },
+        {
+          "id": "seven_tabs_visible_44",
+          "ok": true,
+          "detail": {
+            "count": 7,
+            "problems": [],
+            "minW": 43.99,
+            "minH": 43.99
+          }
+        },
+        {
+          "id": "recipe_first_open_no_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "recipe",
+            "mbSW": 554,
+            "mbCW": 554,
+            "mbOX": false,
+            "paneSW": 534,
+            "paneCW": 534,
+            "paneOX": false
+          }
+        },
+        {
+          "id": "all_tabs_no_modal_overflow",
+          "ok": true,
+          "detail": {
+            "badTabs": {},
+            "maxDelta": 0
+          }
+        },
+        {
+          "id": "collection_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "collection",
+            "mbSW": 554,
+            "mbCW": 554,
+            "mbOx": false,
+            "paneSW": 534,
+            "paneCW": 534,
+            "paneOx": false
+          }
+        },
+        {
+          "id": "collection_legend_not_clipped",
+          "ok": true,
+          "detail": {
+            "rows": 4,
+            "rowOut": 0,
+            "clippedCount": 0,
+            "whatWhiteSpace": [
+              "normal"
+            ],
+            "whatOverflow": [
+              "visible"
+            ],
+            "textOverflow": [
+              "clip"
+            ],
+            "sample": [
+              {
+                "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+                "ws": "normal",
+                "of": "visible",
+                "to": "clip",
+                "sw": 534,
+                "cw": 534,
+                "clipped": false
+              },
+              {
+                "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+                "ws": "normal",
+                "of": "visible",
+                "to": "clip",
+                "sw": 534,
+                "cw": 534,
+                "clipped": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "manual_summary_44",
+          "ok": true,
+          "detail": {
+            "sumCount": 17,
+            "sumMinH": 44.62,
+            "floor": 43.5
+          }
+        },
+        {
+          "id": "pageerror_0",
+          "ok": true,
+          "detail": {
+            "errors": [],
+            "count": 0
+          }
+        }
+      ],
+      "ok": true,
+      "geom": {
+        "vw": 360,
+        "vh": 740,
+        "docSW": 360,
+        "docCW": 360,
+        "bodySW": 468,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 740,
+          "r": 360,
+          "b": 740
+        },
+        "coarse": true,
+        "hoverNone": true,
+        "portraitMQ": true,
+        "skin": "v5",
+        "stageKind": "portrait",
+        "scale": "0.6250",
+        "dockMode": null,
+        "dockCollapsed": false,
+        "dockH": 0,
+        "leftDisplay": "none",
+        "bottombarH": 56
+      },
+      "modal_first": {
+        "modal": true,
+        "title": "配方研发 · 汤 / 粉 / 浇头",
+        "tabs": [
+          {
+            "tab": "recipe",
+            "text": "配方",
+            "x": 13.13,
+            "y": 60.24,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 57.12,
+            "b": 104.24
+          },
+          {
+            "tab": "staff",
+            "text": "员工",
+            "x": 58.37,
+            "y": 60.24,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 102.36,
+            "b": 104.24
+          },
+          {
+            "tab": "shop",
+            "text": "店铺",
+            "x": 103.61,
+            "y": 60.24,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 147.61,
+            "b": 104.24
+          },
+          {
+            "tab": "perk",
+            "text": "手艺",
+            "x": 148.86,
+            "y": 60.24,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 192.85,
+            "b": 104.24
+          },
+          {
+            "tab": "contest",
+            "text": "比赛",
+            "x": 194.1,
+            "y": 60.24,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 238.1,
+            "b": 104.24
+          },
+          {
+            "tab": "collection",
+            "text": "图鉴",
+            "x": 239.35,
+            "y": 60.24,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 283.34,
+            "b": 104.24
+          },
+          {
+            "tab": "ledger",
+            "text": "账本",
+            "x": 284.59,
+            "y": 60.24,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 328.58,
+            "b": 104.24
+          }
+        ],
+        "tabSW": 538,
+        "tabCW": 538,
+        "box": {
+          "x": 5,
+          "y": 5,
+          "w": 350,
+          "h": 730,
+          "r": 355,
+          "b": 735
+        },
+        "mb": {
+          "sw": 554,
+          "cw": 554,
+          "ox": false,
+          "x": 6.88,
+          "y": 109.24,
+          "w": 346.25,
+          "h": 623.89,
+          "r": 353.13,
+          "b": 733.13
+        },
+        "pane": {
+          "pane": "recipe",
+          "sw": 534,
+          "cw": 534,
+          "ox": false,
+          "x": 13.13,
+          "y": 114.24,
+          "w": 333.75,
+          "h": 841.6,
+          "r": 346.88,
+          "b": 955.84
+        }
+      },
+      "tab_sweep": {
+        "recipe": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 6.88,
+            "y": 109.24,
+            "w": 346.25,
+            "h": 623.89,
+            "r": 353.13,
+            "b": 733.13
+          },
+          "pane": {
+            "pane": "recipe",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "staff": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 6.88,
+            "y": 165.5,
+            "w": 346.25,
+            "h": 511.36,
+            "r": 353.13,
+            "b": 676.86
+          },
+          "pane": {
+            "pane": "staff",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "shop": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 6.88,
+            "y": 109.24,
+            "w": 346.25,
+            "h": 623.89,
+            "r": 353.13,
+            "b": 733.13
+          },
+          "pane": {
+            "pane": "shop",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "perk": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 6.88,
+            "y": 119.33,
+            "w": 346.25,
+            "h": 603.71,
+            "r": 353.13,
+            "b": 723.04
+          },
+          "pane": {
+            "pane": "perk",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "contest": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 6.88,
+            "y": 109.24,
+            "w": 346.25,
+            "h": 623.89,
+            "r": 353.13,
+            "b": 733.13
+          },
+          "pane": {
+            "pane": "contest",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "collection": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 6.88,
+            "y": 109.24,
+            "w": 346.25,
+            "h": 623.89,
+            "r": 353.13,
+            "b": 733.13
+          },
+          "pane": {
+            "pane": "collection",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "ledger": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 6.88,
+            "y": 246.81,
+            "w": 346.25,
+            "h": 348.75,
+            "r": 353.13,
+            "b": 595.56
+          },
+          "pane": {
+            "pane": "ledger",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        }
+      },
+      "collection": {
+        "pane": "collection",
+        "mbSW": 554,
+        "mbCW": 554,
+        "mbOx": false,
+        "paneSW": 534,
+        "paneCW": 534,
+        "paneOx": false,
+        "rows": 4,
+        "rowOut": 0,
+        "twhats": [
+          {
+            "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          },
+          {
+            "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          },
+          {
+            "text": "够不够饱：份量、主料、配料加起来压不",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          },
+          {
+            "text": "好不好看：碗里分不分得清主次，端上桌",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          }
+        ],
+        "clippedCount": 0,
+        "sumCount": 17,
+        "sumMinH": 44.62
+      },
+      "legend_style": {
+        "whiteSpace": [
+          "normal"
+        ],
+        "overflow": [
+          "visible"
+        ],
+        "textOverflow": [
+          "clip"
+        ],
+        "wraps": true
+      },
+      "checks_total": 10,
+      "checks_passed": 10
+    },
+    {
+      "id": "portrait-390x844",
+      "w": 390,
+      "h": 844,
+      "orientation": "portrait",
+      "checks": [
+        {
+          "id": "stage_fills_viewport",
+          "ok": true,
+          "detail": {
+            "stage": {
+              "x": -0.0,
+              "y": 0.17,
+              "w": 390.01,
+              "h": 843.67,
+              "r": 390,
+              "b": 843.83
+            },
+            "vw": 390,
+            "vh": 844,
+            "skin": "v5",
+            "stageKind": "portrait",
+            "scale": "0.6771"
+          }
+        },
+        {
+          "id": "coarse_touch_media",
+          "ok": true,
+          "detail": {
+            "pointerCoarse": true,
+            "hoverNone": true,
+            "portraitMQ": true,
+            "dockMode": null,
+            "leftDisplay": "none",
+            "bottombarH": 56
+          }
+        },
+        {
+          "id": "no_doc_h_overflow",
+          "ok": true,
+          "detail": {
+            "docSW": 390,
+            "innerWidth": 390,
+            "bodySW": 483
+          }
+        },
+        {
+          "id": "seven_tabs_visible_44",
+          "ok": true,
+          "detail": {
+            "count": 7,
+            "problems": [],
+            "minW": 43.99,
+            "minH": 43.99
+          }
+        },
+        {
+          "id": "recipe_first_open_no_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "recipe",
+            "mbSW": 554,
+            "mbCW": 554,
+            "mbOX": false,
+            "paneSW": 534,
+            "paneCW": 534,
+            "paneOX": false
+          }
+        },
+        {
+          "id": "all_tabs_no_modal_overflow",
+          "ok": true,
+          "detail": {
+            "badTabs": {},
+            "maxDelta": 0
+          }
+        },
+        {
+          "id": "collection_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "collection",
+            "mbSW": 554,
+            "mbCW": 554,
+            "mbOx": false,
+            "paneSW": 534,
+            "paneCW": 534,
+            "paneOx": false
+          }
+        },
+        {
+          "id": "collection_legend_not_clipped",
+          "ok": true,
+          "detail": {
+            "rows": 4,
+            "rowOut": 0,
+            "clippedCount": 0,
+            "whatWhiteSpace": [
+              "normal"
+            ],
+            "whatOverflow": [
+              "visible"
+            ],
+            "textOverflow": [
+              "clip"
+            ],
+            "sample": [
+              {
+                "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+                "ws": "normal",
+                "of": "visible",
+                "to": "clip",
+                "sw": 534,
+                "cw": 534,
+                "clipped": false
+              },
+              {
+                "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+                "ws": "normal",
+                "of": "visible",
+                "to": "clip",
+                "sw": 534,
+                "cw": 534,
+                "clipped": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "manual_summary_44",
+          "ok": true,
+          "detail": {
+            "sumCount": 17,
+            "sumMinH": 44.67,
+            "floor": 43.5
+          }
+        },
+        {
+          "id": "pageerror_0",
+          "ok": true,
+          "detail": {
+            "errors": [],
+            "count": 0
+          }
+        }
+      ],
+      "ok": true,
+      "geom": {
+        "vw": 390,
+        "vh": 844,
+        "docSW": 390,
+        "docCW": 390,
+        "bodySW": 483,
+        "stage": {
+          "x": -0.0,
+          "y": 0.17,
+          "w": 390.01,
+          "h": 843.67,
+          "r": 390,
+          "b": 843.83
+        },
+        "coarse": true,
+        "hoverNone": true,
+        "portraitMQ": true,
+        "skin": "v5",
+        "stageKind": "portrait",
+        "scale": "0.6771",
+        "dockMode": null,
+        "dockCollapsed": false,
+        "dockH": 0,
+        "leftDisplay": "none",
+        "bottombarH": 56
+      },
+      "modal_first": {
+        "modal": true,
+        "title": "配方研发 · 汤 / 粉 / 浇头",
+        "tabs": [
+          {
+            "tab": "recipe",
+            "text": "配方",
+            "x": 14.21,
+            "y": 61.76,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 58.2,
+            "b": 105.75
+          },
+          {
+            "tab": "staff",
+            "text": "员工",
+            "x": 59.56,
+            "y": 61.76,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 103.55,
+            "b": 105.75
+          },
+          {
+            "tab": "shop",
+            "text": "店铺",
+            "x": 104.9,
+            "y": 61.76,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 148.89,
+            "b": 105.75
+          },
+          {
+            "tab": "perk",
+            "text": "手艺",
+            "x": 150.25,
+            "y": 61.76,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 194.24,
+            "b": 105.75
+          },
+          {
+            "tab": "contest",
+            "text": "比赛",
+            "x": 195.59,
+            "y": 61.76,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 239.58,
+            "b": 105.75
+          },
+          {
+            "tab": "collection",
+            "text": "图鉴",
+            "x": 240.94,
+            "y": 61.76,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 284.93,
+            "b": 105.75
+          },
+          {
+            "tab": "ledger",
+            "text": "账本",
+            "x": 286.28,
+            "y": 61.76,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 330.27,
+            "b": 105.75
+          }
+        ],
+        "tabSW": 538,
+        "tabCW": 538,
+        "box": {
+          "x": 5.41,
+          "y": 5.58,
+          "w": 379.18,
+          "h": 832.83,
+          "r": 384.59,
+          "b": 838.42
+        },
+        "mb": {
+          "sw": 554,
+          "cw": 554,
+          "ox": false,
+          "x": 7.44,
+          "y": 111.17,
+          "w": 375.11,
+          "h": 725.22,
+          "r": 382.56,
+          "b": 836.39
+        },
+        "pane": {
+          "pane": "recipe",
+          "sw": 534,
+          "cw": 534,
+          "ox": false,
+          "x": 14.21,
+          "y": 116.59,
+          "w": 361.57,
+          "h": 863.85,
+          "r": 375.79,
+          "b": 980.44
+        }
+      },
+      "tab_sweep": {
+        "recipe": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.44,
+            "y": 111.17,
+            "w": 375.11,
+            "h": 725.22,
+            "r": 382.56,
+            "b": 836.39
+          },
+          "pane": {
+            "pane": "recipe",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "staff": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.44,
+            "y": 212.79,
+            "w": 375.11,
+            "h": 521.98,
+            "r": 382.56,
+            "b": 734.77
+          },
+          "pane": {
+            "pane": "staff",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "shop": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.44,
+            "y": 111.17,
+            "w": 375.11,
+            "h": 725.22,
+            "r": 382.56,
+            "b": 836.39
+          },
+          "pane": {
+            "pane": "shop",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "perk": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.44,
+            "y": 182.79,
+            "w": 375.11,
+            "h": 581.97,
+            "r": 382.56,
+            "b": 764.76
+          },
+          "pane": {
+            "pane": "perk",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "contest": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.44,
+            "y": 111.17,
+            "w": 375.11,
+            "h": 725.22,
+            "r": 382.56,
+            "b": 836.39
+          },
+          "pane": {
+            "pane": "contest",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "collection": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.44,
+            "y": 111.17,
+            "w": 375.11,
+            "h": 725.22,
+            "r": 382.56,
+            "b": 836.39
+          },
+          "pane": {
+            "pane": "collection",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "ledger": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.44,
+            "y": 292.31,
+            "w": 375.11,
+            "h": 362.93,
+            "r": 382.56,
+            "b": 655.24
+          },
+          "pane": {
+            "pane": "ledger",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        }
+      },
+      "collection": {
+        "pane": "collection",
+        "mbSW": 554,
+        "mbCW": 554,
+        "mbOx": false,
+        "paneSW": 534,
+        "paneCW": 534,
+        "paneOx": false,
+        "rows": 4,
+        "rowOut": 0,
+        "twhats": [
+          {
+            "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          },
+          {
+            "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          },
+          {
+            "text": "够不够饱：份量、主料、配料加起来压不",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          },
+          {
+            "text": "好不好看：碗里分不分得清主次，端上桌",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          }
+        ],
+        "clippedCount": 0,
+        "sumCount": 17,
+        "sumMinH": 44.67
+      },
+      "legend_style": {
+        "whiteSpace": [
+          "normal"
+        ],
+        "overflow": [
+          "visible"
+        ],
+        "textOverflow": [
+          "clip"
+        ],
+        "wraps": true
+      },
+      "checks_total": 10,
+      "checks_passed": 10
+    },
+    {
+      "id": "portrait-412x915",
+      "w": 412,
+      "h": 915,
+      "orientation": "portrait",
+      "checks": [
+        {
+          "id": "stage_fills_viewport",
+          "ok": true,
+          "detail": {
+            "stage": {
+              "x": -0.01,
+              "y": 0.07,
+              "w": 412.01,
+              "h": 914.87,
+              "r": 412.01,
+              "b": 914.93
+            },
+            "vw": 412,
+            "vh": 915,
+            "skin": "v5",
+            "stageKind": "portrait",
+            "scale": "0.7153"
+          }
+        },
+        {
+          "id": "coarse_touch_media",
+          "ok": true,
+          "detail": {
+            "pointerCoarse": true,
+            "hoverNone": true,
+            "portraitMQ": true,
+            "dockMode": null,
+            "leftDisplay": "none",
+            "bottombarH": 56
+          }
+        },
+        {
+          "id": "no_doc_h_overflow",
+          "ok": true,
+          "detail": {
+            "docSW": 412,
+            "innerWidth": 412,
+            "bodySW": 494
+          }
+        },
+        {
+          "id": "seven_tabs_visible_44",
+          "ok": true,
+          "detail": {
+            "count": 7,
+            "problems": [],
+            "minW": 43.99,
+            "minH": 43.99
+          }
+        },
+        {
+          "id": "recipe_first_open_no_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "recipe",
+            "mbSW": 554,
+            "mbCW": 554,
+            "mbOX": false,
+            "paneSW": 534,
+            "paneCW": 534,
+            "paneOX": false
+          }
+        },
+        {
+          "id": "all_tabs_no_modal_overflow",
+          "ok": true,
+          "detail": {
+            "badTabs": {},
+            "maxDelta": 0
+          }
+        },
+        {
+          "id": "collection_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "collection",
+            "mbSW": 554,
+            "mbCW": 554,
+            "mbOx": false,
+            "paneSW": 534,
+            "paneCW": 534,
+            "paneOx": false
+          }
+        },
+        {
+          "id": "collection_legend_not_clipped",
+          "ok": true,
+          "detail": {
+            "rows": 4,
+            "rowOut": 0,
+            "clippedCount": 0,
+            "whatWhiteSpace": [
+              "normal"
+            ],
+            "whatOverflow": [
+              "visible"
+            ],
+            "textOverflow": [
+              "clip"
+            ],
+            "sample": [
+              {
+                "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+                "ws": "normal",
+                "of": "visible",
+                "to": "clip",
+                "sw": 534,
+                "cw": 534,
+                "clipped": false
+              },
+              {
+                "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+                "ws": "normal",
+                "of": "visible",
+                "to": "clip",
+                "sw": 534,
+                "cw": 534,
+                "clipped": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "manual_summary_44",
+          "ok": true,
+          "detail": {
+            "sumCount": 17,
+            "sumMinH": 44.71,
+            "floor": 43.5
+          }
+        },
+        {
+          "id": "pageerror_0",
+          "ok": true,
+          "detail": {
+            "errors": [],
+            "count": 0
+          }
+        }
+      ],
+      "ok": true,
+      "geom": {
+        "vw": 412,
+        "vh": 915,
+        "docSW": 412,
+        "docCW": 412,
+        "bodySW": 494,
+        "stage": {
+          "x": -0.01,
+          "y": 0.07,
+          "w": 412.01,
+          "h": 914.87,
+          "r": 412.01,
+          "b": 914.93
+        },
+        "coarse": true,
+        "hoverNone": true,
+        "portraitMQ": true,
+        "skin": "v5",
+        "stageKind": "portrait",
+        "scale": "0.7153",
+        "dockMode": null,
+        "dockCollapsed": false,
+        "dockH": 0,
+        "leftDisplay": "none",
+        "bottombarH": 56
+      },
+      "modal_first": {
+        "modal": true,
+        "title": "配方研发 · 汤 / 粉 / 浇头",
+        "tabs": [
+          {
+            "tab": "recipe",
+            "text": "配方",
+            "x": 15.01,
+            "y": 62.65,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 59.01,
+            "b": 106.65
+          },
+          {
+            "tab": "staff",
+            "text": "员工",
+            "x": 60.44,
+            "y": 62.65,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 104.43,
+            "b": 106.65
+          },
+          {
+            "tab": "shop",
+            "text": "店铺",
+            "x": 105.86,
+            "y": 62.65,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 149.85,
+            "b": 106.65
+          },
+          {
+            "tab": "perk",
+            "text": "手艺",
+            "x": 151.28,
+            "y": 62.65,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 195.27,
+            "b": 106.65
+          },
+          {
+            "tab": "contest",
+            "text": "比赛",
+            "x": 196.7,
+            "y": 62.65,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 240.69,
+            "b": 106.65
+          },
+          {
+            "tab": "collection",
+            "text": "图鉴",
+            "x": 242.12,
+            "y": 62.65,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 286.11,
+            "b": 106.65
+          },
+          {
+            "tab": "ledger",
+            "text": "账本",
+            "x": 287.54,
+            "y": 62.65,
+            "w": 43.99,
+            "h": 43.99,
+            "r": 331.54,
+            "b": 106.65
+          }
+        ],
+        "tabSW": 538,
+        "tabCW": 538,
+        "box": {
+          "x": 5.72,
+          "y": 5.79,
+          "w": 400.57,
+          "h": 903.42,
+          "r": 406.28,
+          "b": 909.21
+        },
+        "mb": {
+          "sw": 554,
+          "cw": 554,
+          "ox": false,
+          "x": 7.86,
+          "y": 112.37,
+          "w": 396.28,
+          "h": 794.7,
+          "r": 404.14,
+          "b": 907.07
+        },
+        "pane": {
+          "pane": "recipe",
+          "sw": 534,
+          "cw": 534,
+          "ox": false,
+          "x": 15.01,
+          "y": 118.09,
+          "w": 381.97,
+          "h": 876.07,
+          "r": 396.99,
+          "b": 994.17
+        }
+      },
+      "tab_sweep": {
+        "recipe": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.86,
+            "y": 112.37,
+            "w": 396.28,
+            "h": 794.7,
+            "r": 404.14,
+            "b": 907.07
+          },
+          "pane": {
+            "pane": "recipe",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "staff": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.86,
+            "y": 244.52,
+            "w": 396.28,
+            "h": 530.4,
+            "r": 404.14,
+            "b": 774.91
+          },
+          "pane": {
+            "pane": "staff",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "shop": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.86,
+            "y": 112.37,
+            "w": 396.28,
+            "h": 794.7,
+            "r": 404.14,
+            "b": 907.07
+          },
+          "pane": {
+            "pane": "shop",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "perk": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.86,
+            "y": 196.25,
+            "w": 396.28,
+            "h": 626.93,
+            "r": 404.14,
+            "b": 823.17
+          },
+          "pane": {
+            "pane": "perk",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "contest": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.86,
+            "y": 112.37,
+            "w": 396.28,
+            "h": 794.7,
+            "r": 404.14,
+            "b": 907.07
+          },
+          "pane": {
+            "pane": "contest",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "collection": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.86,
+            "y": 112.37,
+            "w": 396.28,
+            "h": 794.7,
+            "r": 404.14,
+            "b": 907.07
+          },
+          "pane": {
+            "pane": "collection",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        },
+        "ledger": {
+          "mb": {
+            "sw": 554,
+            "cw": 554,
+            "ox": false,
+            "x": 7.86,
+            "y": 325.53,
+            "w": 396.28,
+            "h": 368.38,
+            "r": 404.14,
+            "b": 693.91
+          },
+          "pane": {
+            "pane": "ledger",
+            "sw": 534,
+            "cw": 534,
+            "ox": false
+          }
+        }
+      },
+      "collection": {
+        "pane": "collection",
+        "mbSW": 554,
+        "mbCW": 554,
+        "mbOx": false,
+        "paneSW": 534,
+        "paneCW": 534,
+        "paneOx": false,
+        "rows": 4,
+        "rowOut": 0,
+        "twhats": [
+          {
+            "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          },
+          {
+            "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          },
+          {
+            "text": "够不够饱：份量、主料、配料加起来压不",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          },
+          {
+            "text": "好不好看：碗里分不分得清主次，端上桌",
+            "ws": "normal",
+            "of": "visible",
+            "to": "clip",
+            "sw": 534,
+            "cw": 534,
+            "clipped": false
+          }
+        ],
+        "clippedCount": 0,
+        "sumCount": 17,
+        "sumMinH": 44.71
+      },
+      "legend_style": {
+        "whiteSpace": [
+          "normal"
+        ],
+        "overflow": [
+          "visible"
+        ],
+        "textOverflow": [
+          "clip"
+        ],
+        "wraps": true
+      },
+      "checks_total": 10,
+      "checks_passed": 10
+    },
+    {
+      "id": "landscape-844x390",
+      "w": 844,
+      "h": 390,
+      "orientation": "landscape",
+      "checks": [
+        {
+          "id": "stage_fills_viewport",
+          "ok": true,
+          "detail": {
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 844,
+              "h": 390,
+              "r": 844,
+              "b": 390
+            },
+            "vw": 844,
+            "vh": 390,
+            "skin": "v5",
+            "stageKind": "landscape",
+            "scale": "0.4362"
+          }
+        },
+        {
+          "id": "coarse_touch_media",
+          "ok": true,
+          "detail": {
+            "pointerCoarse": true,
+            "hoverNone": true,
+            "portraitMQ": false,
+            "dockMode": "strip",
+            "leftDisplay": "block",
+            "bottombarH": 0
+          }
+        },
+        {
+          "id": "no_doc_h_overflow",
+          "ok": true,
+          "detail": {
+            "docSW": 844,
+            "innerWidth": 844,
+            "bodySW": 844
+          }
+        },
+        {
+          "id": "seven_tabs_visible_44",
+          "ok": true,
+          "detail": {
+            "count": 7,
+            "problems": [],
+            "minW": 61.6,
+            "minH": 43.99
+          }
+        },
+        {
+          "id": "recipe_first_open_no_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "recipe",
+            "mbSW": 1494,
+            "mbCW": 1494,
+            "mbOX": false,
+            "paneSW": 1474,
+            "paneCW": 1474,
+            "paneOX": false
+          }
+        },
+        {
+          "id": "all_tabs_no_modal_overflow",
+          "ok": true,
+          "detail": {
+            "badTabs": {},
+            "maxDelta": 0
+          }
+        },
+        {
+          "id": "collection_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "collection",
+            "mbSW": 1494,
+            "mbCW": 1494,
+            "mbOx": false,
+            "paneSW": 1474,
+            "paneCW": 1474,
+            "paneOx": false
+          }
+        },
+        {
+          "id": "collection_legend_not_clipped",
+          "ok": true,
+          "detail": {
+            "rows": 4,
+            "rowOut": 0,
+            "clippedCount": 0,
+            "whatWhiteSpace": [
+              "nowrap"
+            ],
+            "whatOverflow": [
+              "hidden"
+            ],
+            "textOverflow": [
+              "ellipsis"
+            ],
+            "sample": [
+              {
+                "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+                "ws": "nowrap",
+                "of": "hidden",
+                "to": "ellipsis",
+                "sw": 597,
+                "cw": 597,
+                "clipped": false
+              },
+              {
+                "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+                "ws": "nowrap",
+                "of": "hidden",
+                "to": "ellipsis",
+                "sw": 660,
+                "cw": 660,
+                "clipped": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "manual_summary_44",
+          "ok": true,
+          "detail": {
+            "sumCount": 17,
+            "sumMinH": 43.99,
+            "floor": 43.5
+          }
+        },
+        {
+          "id": "pageerror_0",
+          "ok": true,
+          "detail": {
+            "errors": [],
+            "count": 0
+          }
+        }
+      ],
+      "ok": true,
+      "geom": {
+        "vw": 844,
+        "vh": 390,
+        "docSW": 844,
+        "docCW": 844,
+        "bodySW": 844,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 844,
+          "h": 390,
+          "r": 844,
+          "b": 390
+        },
+        "coarse": true,
+        "hoverNone": true,
+        "portraitMQ": false,
+        "skin": "v5",
+        "stageKind": "landscape",
+        "scale": "0.4362",
+        "dockMode": "strip",
+        "dockCollapsed": true,
+        "dockH": 55,
+        "leftDisplay": "block",
+        "bottombarH": 0
+      },
+      "modal_first": {
+        "modal": true,
+        "title": "配方研发 · 汤 / 粉 / 浇头",
+        "tabs": [
+          {
+            "tab": "recipe",
+            "text": "配方",
+            "x": 101.39,
+            "y": 55.34,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 162.99,
+            "b": 99.33
+          },
+          {
+            "tab": "staff",
+            "text": "员工",
+            "x": 164.73,
+            "y": 55.34,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 226.33,
+            "b": 99.33
+          },
+          {
+            "tab": "shop",
+            "text": "店铺",
+            "x": 228.08,
+            "y": 55.34,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 289.68,
+            "b": 99.33
+          },
+          {
+            "tab": "perk",
+            "text": "手艺",
+            "x": 291.42,
+            "y": 55.34,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 353.02,
+            "b": 99.33
+          },
+          {
+            "tab": "contest",
+            "text": "比赛",
+            "x": 354.77,
+            "y": 55.34,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 416.37,
+            "b": 99.33
+          },
+          {
+            "tab": "collection",
+            "text": "图鉴",
+            "x": 418.11,
+            "y": 55.34,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 479.71,
+            "b": 99.33
+          },
+          {
+            "tab": "ledger",
+            "text": "账本",
+            "x": 481.46,
+            "y": 55.34,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 543.06,
+            "b": 99.33
+          }
+        ],
+        "tabSW": 1478,
+        "tabCW": 1478,
+        "box": {
+          "x": 94.85,
+          "y": 3.49,
+          "w": 654.3,
+          "h": 383.02,
+          "r": 749.15,
+          "b": 386.51
+        },
+        "mb": {
+          "sw": 1494,
+          "cw": 1494,
+          "ox": false,
+          "x": 96.15,
+          "y": 102.82,
+          "w": 651.68,
+          "h": 282.38,
+          "r": 747.84,
+          "b": 385.2
+        },
+        "pane": {
+          "pane": "recipe",
+          "sw": 1474,
+          "cw": 1474,
+          "ox": false,
+          "x": 100.52,
+          "y": 106.31,
+          "w": 642.96,
+          "h": 3117.85,
+          "r": 743.48,
+          "b": 3224.16
+        }
+      },
+      "tab_sweep": {
+        "recipe": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 96.15,
+            "y": 102.82,
+            "w": 651.68,
+            "h": 282.38,
+            "r": 747.84,
+            "b": 385.2
+          },
+          "pane": {
+            "pane": "recipe",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "staff": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 96.15,
+            "y": 102.82,
+            "w": 651.68,
+            "h": 282.38,
+            "r": 747.84,
+            "b": 385.2
+          },
+          "pane": {
+            "pane": "staff",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "shop": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 96.15,
+            "y": 102.82,
+            "w": 651.68,
+            "h": 282.38,
+            "r": 747.84,
+            "b": 385.2
+          },
+          "pane": {
+            "pane": "shop",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "perk": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 96.15,
+            "y": 102.82,
+            "w": 651.68,
+            "h": 282.38,
+            "r": 747.84,
+            "b": 385.2
+          },
+          "pane": {
+            "pane": "perk",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "contest": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 96.15,
+            "y": 102.82,
+            "w": 651.68,
+            "h": 282.38,
+            "r": 747.84,
+            "b": 385.2
+          },
+          "pane": {
+            "pane": "contest",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "collection": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 96.15,
+            "y": 102.82,
+            "w": 651.68,
+            "h": 282.38,
+            "r": 747.84,
+            "b": 385.2
+          },
+          "pane": {
+            "pane": "collection",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "ledger": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 96.15,
+            "y": 105.29,
+            "w": 651.68,
+            "h": 277.42,
+            "r": 747.84,
+            "b": 382.72
+          },
+          "pane": {
+            "pane": "ledger",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        }
+      },
+      "collection": {
+        "pane": "collection",
+        "mbSW": 1494,
+        "mbCW": 1494,
+        "mbOx": false,
+        "paneSW": 1474,
+        "paneCW": 1474,
+        "paneOx": false,
+        "rows": 4,
+        "rowOut": 0,
+        "twhats": [
+          {
+            "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 597,
+            "cw": 597,
+            "clipped": false
+          },
+          {
+            "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 660,
+            "cw": 660,
+            "clipped": false
+          },
+          {
+            "text": "够不够饱：份量、主料、配料加起来压不",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 692,
+            "cw": 692,
+            "clipped": false
+          },
+          {
+            "text": "好不好看：碗里分不分得清主次，端上桌",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 723,
+            "cw": 723,
+            "clipped": false
+          }
+        ],
+        "clippedCount": 0,
+        "sumCount": 17,
+        "sumMinH": 43.99
+      },
+      "legend_style": {
+        "whiteSpace": [
+          "nowrap"
+        ],
+        "overflow": [
+          "hidden"
+        ],
+        "textOverflow": [
+          "ellipsis"
+        ],
+        "wraps": false
+      },
+      "checks_total": 10,
+      "checks_passed": 10
+    },
+    {
+      "id": "landscape-667x375",
+      "w": 667,
+      "h": 375,
+      "orientation": "landscape",
+      "checks": [
+        {
+          "id": "stage_fills_viewport",
+          "ok": true,
+          "detail": {
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 667,
+              "h": 375,
+              "r": 667,
+              "b": 375
+            },
+            "vw": 667,
+            "vh": 375,
+            "skin": "v5",
+            "stageKind": "landscape",
+            "scale": "0.4167"
+          }
+        },
+        {
+          "id": "coarse_touch_media",
+          "ok": true,
+          "detail": {
+            "pointerCoarse": true,
+            "hoverNone": true,
+            "portraitMQ": false,
+            "dockMode": "strip",
+            "leftDisplay": "block",
+            "bottombarH": 0
+          }
+        },
+        {
+          "id": "no_doc_h_overflow",
+          "ok": true,
+          "detail": {
+            "docSW": 667,
+            "innerWidth": 667,
+            "bodySW": 667
+          }
+        },
+        {
+          "id": "seven_tabs_visible_44",
+          "ok": true,
+          "detail": {
+            "count": 7,
+            "problems": [],
+            "minW": 61.6,
+            "minH": 43.99
+          }
+        },
+        {
+          "id": "recipe_first_open_no_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "recipe",
+            "mbSW": 1494,
+            "mbCW": 1494,
+            "mbOX": false,
+            "paneSW": 1474,
+            "paneCW": 1474,
+            "paneOX": false
+          }
+        },
+        {
+          "id": "all_tabs_no_modal_overflow",
+          "ok": true,
+          "detail": {
+            "badTabs": {},
+            "maxDelta": 0
+          }
+        },
+        {
+          "id": "collection_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "collection",
+            "mbSW": 1494,
+            "mbCW": 1494,
+            "mbOx": false,
+            "paneSW": 1474,
+            "paneCW": 1474,
+            "paneOx": false
+          }
+        },
+        {
+          "id": "collection_legend_not_clipped",
+          "ok": true,
+          "detail": {
+            "rows": 4,
+            "rowOut": 0,
+            "clippedCount": 0,
+            "whatWhiteSpace": [
+              "nowrap"
+            ],
+            "whatOverflow": [
+              "hidden"
+            ],
+            "textOverflow": [
+              "ellipsis"
+            ],
+            "sample": [
+              {
+                "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+                "ws": "nowrap",
+                "of": "hidden",
+                "to": "ellipsis",
+                "sw": 625,
+                "cw": 625,
+                "clipped": false
+              },
+              {
+                "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+                "ws": "nowrap",
+                "of": "hidden",
+                "to": "ellipsis",
+                "sw": 691,
+                "cw": 691,
+                "clipped": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "manual_summary_44",
+          "ok": true,
+          "detail": {
+            "sumCount": 17,
+            "sumMinH": 44,
+            "floor": 43.5
+          }
+        },
+        {
+          "id": "pageerror_0",
+          "ok": true,
+          "detail": {
+            "errors": [],
+            "count": 0
+          }
+        }
+      ],
+      "ok": true,
+      "geom": {
+        "vw": 667,
+        "vh": 375,
+        "docSW": 667,
+        "docCW": 667,
+        "bodySW": 667,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 667,
+          "h": 375,
+          "r": 667,
+          "b": 375
+        },
+        "coarse": true,
+        "hoverNone": true,
+        "portraitMQ": false,
+        "skin": "v5",
+        "stageKind": "landscape",
+        "scale": "0.4167",
+        "dockMode": "strip",
+        "dockCollapsed": true,
+        "dockH": 55,
+        "leftDisplay": "block",
+        "bottombarH": 0
+      },
+      "modal_first": {
+        "modal": true,
+        "title": "配方研发 · 汤 / 粉 / 浇头",
+        "tabs": [
+          {
+            "tab": "recipe",
+            "text": "配方",
+            "x": 27.22,
+            "y": 54.83,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 88.82,
+            "b": 98.82
+          },
+          {
+            "tab": "staff",
+            "text": "员工",
+            "x": 90.49,
+            "y": 54.83,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 152.09,
+            "b": 98.82
+          },
+          {
+            "tab": "shop",
+            "text": "店铺",
+            "x": 153.76,
+            "y": 54.83,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 215.36,
+            "b": 98.82
+          },
+          {
+            "tab": "perk",
+            "text": "手艺",
+            "x": 217.02,
+            "y": 54.83,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 278.62,
+            "b": 98.82
+          },
+          {
+            "tab": "contest",
+            "text": "比赛",
+            "x": 280.29,
+            "y": 54.83,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 341.89,
+            "b": 98.82
+          },
+          {
+            "tab": "collection",
+            "text": "图鉴",
+            "x": 343.56,
+            "y": 54.83,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 405.16,
+            "b": 98.82
+          },
+          {
+            "tab": "ledger",
+            "text": "账本",
+            "x": 406.82,
+            "y": 54.83,
+            "w": 61.6,
+            "h": 43.99,
+            "r": 468.42,
+            "b": 98.82
+          }
+        ],
+        "tabSW": 1478,
+        "tabCW": 1478,
+        "box": {
+          "x": 20.97,
+          "y": 3.33,
+          "w": 625.05,
+          "h": 368.33,
+          "r": 646.02,
+          "b": 371.66
+        },
+        "mb": {
+          "sw": 1494,
+          "cw": 1494,
+          "ox": false,
+          "x": 22.22,
+          "y": 102.16,
+          "w": 622.55,
+          "h": 268.26,
+          "r": 644.77,
+          "b": 370.41
+        },
+        "pane": {
+          "pane": "recipe",
+          "sw": 1474,
+          "cw": 1474,
+          "ox": false,
+          "x": 26.39,
+          "y": 105.49,
+          "w": 614.22,
+          "h": 3119.77,
+          "r": 640.6,
+          "b": 3225.26
+        }
+      },
+      "tab_sweep": {
+        "recipe": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 22.22,
+            "y": 102.16,
+            "w": 622.55,
+            "h": 268.26,
+            "r": 644.77,
+            "b": 370.41
+          },
+          "pane": {
+            "pane": "recipe",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "staff": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 22.22,
+            "y": 102.16,
+            "w": 622.55,
+            "h": 268.26,
+            "r": 644.77,
+            "b": 370.41
+          },
+          "pane": {
+            "pane": "staff",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "shop": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 22.22,
+            "y": 102.16,
+            "w": 622.55,
+            "h": 268.26,
+            "r": 644.77,
+            "b": 370.41
+          },
+          "pane": {
+            "pane": "shop",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "perk": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 22.22,
+            "y": 102.16,
+            "w": 622.55,
+            "h": 268.26,
+            "r": 644.77,
+            "b": 370.41
+          },
+          "pane": {
+            "pane": "perk",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "contest": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 22.22,
+            "y": 102.16,
+            "w": 622.55,
+            "h": 268.26,
+            "r": 644.77,
+            "b": 370.41
+          },
+          "pane": {
+            "pane": "contest",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "collection": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 22.22,
+            "y": 102.16,
+            "w": 622.55,
+            "h": 268.26,
+            "r": 644.77,
+            "b": 370.41
+          },
+          "pane": {
+            "pane": "collection",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "ledger": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 22.22,
+            "y": 102.16,
+            "w": 622.55,
+            "h": 268.26,
+            "r": 644.77,
+            "b": 370.41
+          },
+          "pane": {
+            "pane": "ledger",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        }
+      },
+      "collection": {
+        "pane": "collection",
+        "mbSW": 1494,
+        "mbCW": 1494,
+        "mbOx": false,
+        "paneSW": 1474,
+        "paneCW": 1474,
+        "paneOx": false,
+        "rows": 4,
+        "rowOut": 0,
+        "twhats": [
+          {
+            "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 625,
+            "cw": 625,
+            "clipped": false
+          },
+          {
+            "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 691,
+            "cw": 691,
+            "clipped": false
+          },
+          {
+            "text": "够不够饱：份量、主料、配料加起来压不",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 724,
+            "cw": 724,
+            "clipped": false
+          },
+          {
+            "text": "好不好看：碗里分不分得清主次，端上桌",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 757,
+            "cw": 757,
+            "clipped": false
+          }
+        ],
+        "clippedCount": 0,
+        "sumCount": 17,
+        "sumMinH": 44
+      },
+      "legend_style": {
+        "whiteSpace": [
+          "nowrap"
+        ],
+        "overflow": [
+          "hidden"
+        ],
+        "textOverflow": [
+          "ellipsis"
+        ],
+        "wraps": false
+      },
+      "checks_total": 10,
+      "checks_passed": 10
+    },
+    {
+      "id": "landscape-740x360",
+      "w": 740,
+      "h": 360,
+      "orientation": "landscape",
+      "checks": [
+        {
+          "id": "stage_fills_viewport",
+          "ok": true,
+          "detail": {
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 740,
+              "h": 360,
+              "r": 740,
+              "b": 360
+            },
+            "vw": 740,
+            "vh": 360,
+            "skin": "v5",
+            "stageKind": "landscape",
+            "scale": "0.3971"
+          }
+        },
+        {
+          "id": "coarse_touch_media",
+          "ok": true,
+          "detail": {
+            "pointerCoarse": true,
+            "hoverNone": true,
+            "portraitMQ": false,
+            "dockMode": "strip",
+            "leftDisplay": "block",
+            "bottombarH": 0
+          }
+        },
+        {
+          "id": "no_doc_h_overflow",
+          "ok": true,
+          "detail": {
+            "docSW": 740,
+            "innerWidth": 740,
+            "bodySW": 740
+          }
+        },
+        {
+          "id": "seven_tabs_visible_44",
+          "ok": true,
+          "detail": {
+            "count": 7,
+            "problems": [],
+            "minW": 61.59,
+            "minH": 44
+          }
+        },
+        {
+          "id": "recipe_first_open_no_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "recipe",
+            "mbSW": 1494,
+            "mbCW": 1494,
+            "mbOX": false,
+            "paneSW": 1474,
+            "paneCW": 1474,
+            "paneOX": false
+          }
+        },
+        {
+          "id": "all_tabs_no_modal_overflow",
+          "ok": true,
+          "detail": {
+            "badTabs": {},
+            "maxDelta": 0
+          }
+        },
+        {
+          "id": "collection_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "pane": "collection",
+            "mbSW": 1494,
+            "mbCW": 1494,
+            "mbOx": false,
+            "paneSW": 1474,
+            "paneCW": 1474,
+            "paneOx": false
+          }
+        },
+        {
+          "id": "collection_legend_not_clipped",
+          "ok": true,
+          "detail": {
+            "rows": 4,
+            "rowOut": 0,
+            "clippedCount": 0,
+            "whatWhiteSpace": [
+              "nowrap"
+            ],
+            "whatOverflow": [
+              "hidden"
+            ],
+            "textOverflow": [
+              "ellipsis"
+            ],
+            "sample": [
+              {
+                "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+                "ws": "nowrap",
+                "of": "hidden",
+                "to": "ellipsis",
+                "sw": 655,
+                "cw": 655,
+                "clipped": false
+              },
+              {
+                "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+                "ws": "nowrap",
+                "of": "hidden",
+                "to": "ellipsis",
+                "sw": 724,
+                "cw": 724,
+                "clipped": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "manual_summary_44",
+          "ok": true,
+          "detail": {
+            "sumCount": 17,
+            "sumMinH": 43.99,
+            "floor": 43.5
+          }
+        },
+        {
+          "id": "pageerror_0",
+          "ok": true,
+          "detail": {
+            "errors": [],
+            "count": 0
+          }
+        }
+      ],
+      "ok": true,
+      "geom": {
+        "vw": 740,
+        "vh": 360,
+        "docSW": 740,
+        "docCW": 740,
+        "bodySW": 740,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 740,
+          "h": 360,
+          "r": 740,
+          "b": 360
+        },
+        "coarse": true,
+        "hoverNone": true,
+        "portraitMQ": false,
+        "skin": "v5",
+        "stageKind": "landscape",
+        "scale": "0.3971",
+        "dockMode": "strip",
+        "dockCollapsed": true,
+        "dockH": 55,
+        "leftDisplay": "block",
+        "bottombarH": 0
+      },
+      "modal_first": {
+        "modal": true,
+        "title": "配方研发 · 汤 / 粉 / 浇头",
+        "tabs": [
+          {
+            "tab": "recipe",
+            "text": "配方",
+            "x": 78.13,
+            "y": 54.32,
+            "w": 61.59,
+            "h": 44,
+            "r": 139.72,
+            "b": 98.32
+          },
+          {
+            "tab": "staff",
+            "text": "员工",
+            "x": 141.31,
+            "y": 54.32,
+            "w": 61.59,
+            "h": 44,
+            "r": 202.91,
+            "b": 98.32
+          },
+          {
+            "tab": "shop",
+            "text": "店铺",
+            "x": 204.49,
+            "y": 54.32,
+            "w": 61.59,
+            "h": 44,
+            "r": 266.09,
+            "b": 98.32
+          },
+          {
+            "tab": "perk",
+            "text": "手艺",
+            "x": 267.68,
+            "y": 54.32,
+            "w": 61.59,
+            "h": 44,
+            "r": 329.27,
+            "b": 98.32
+          },
+          {
+            "tab": "contest",
+            "text": "比赛",
+            "x": 330.86,
+            "y": 54.32,
+            "w": 61.59,
+            "h": 44,
+            "r": 392.45,
+            "b": 98.32
+          },
+          {
+            "tab": "collection",
+            "text": "图鉴",
+            "x": 394.04,
+            "y": 54.32,
+            "w": 61.59,
+            "h": 44,
+            "r": 455.64,
+            "b": 98.32
+          },
+          {
+            "tab": "ledger",
+            "text": "账本",
+            "x": 457.22,
+            "y": 54.32,
+            "w": 61.59,
+            "h": 44,
+            "r": 518.82,
+            "b": 98.32
+          }
+        ],
+        "tabSW": 1478,
+        "tabCW": 1478,
+        "box": {
+          "x": 72.17,
+          "y": 3.18,
+          "w": 595.65,
+          "h": 353.64,
+          "r": 667.82,
+          "b": 356.82
+        },
+        "mb": {
+          "sw": 1494,
+          "cw": 1494,
+          "ox": false,
+          "x": 73.36,
+          "y": 101.5,
+          "w": 593.27,
+          "h": 254.13,
+          "r": 666.63,
+          "b": 355.63
+        },
+        "pane": {
+          "pane": "recipe",
+          "sw": 1474,
+          "cw": 1474,
+          "ox": false,
+          "x": 77.34,
+          "y": 104.67,
+          "w": 585.33,
+          "h": 3116.84,
+          "r": 662.66,
+          "b": 3221.51
+        }
+      },
+      "tab_sweep": {
+        "recipe": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 73.36,
+            "y": 101.5,
+            "w": 593.27,
+            "h": 254.13,
+            "r": 666.63,
+            "b": 355.63
+          },
+          "pane": {
+            "pane": "recipe",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "staff": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 73.36,
+            "y": 101.5,
+            "w": 593.27,
+            "h": 254.13,
+            "r": 666.63,
+            "b": 355.63
+          },
+          "pane": {
+            "pane": "staff",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "shop": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 73.36,
+            "y": 101.5,
+            "w": 593.27,
+            "h": 254.13,
+            "r": 666.63,
+            "b": 355.63
+          },
+          "pane": {
+            "pane": "shop",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "perk": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 73.36,
+            "y": 101.5,
+            "w": 593.27,
+            "h": 254.13,
+            "r": 666.63,
+            "b": 355.63
+          },
+          "pane": {
+            "pane": "perk",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "contest": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 73.36,
+            "y": 101.5,
+            "w": 593.27,
+            "h": 254.13,
+            "r": 666.63,
+            "b": 355.63
+          },
+          "pane": {
+            "pane": "contest",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "collection": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 73.36,
+            "y": 101.5,
+            "w": 593.27,
+            "h": 254.13,
+            "r": 666.63,
+            "b": 355.63
+          },
+          "pane": {
+            "pane": "collection",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        },
+        "ledger": {
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false,
+            "x": 73.36,
+            "y": 101.5,
+            "w": 593.27,
+            "h": 254.13,
+            "r": 666.63,
+            "b": 355.63
+          },
+          "pane": {
+            "pane": "ledger",
+            "sw": 1474,
+            "cw": 1474,
+            "ox": false
+          }
+        }
+      },
+      "collection": {
+        "pane": "collection",
+        "mbSW": 1494,
+        "mbCW": 1494,
+        "mbOx": false,
+        "paneSW": 1474,
+        "paneCW": 1474,
+        "paneOx": false,
+        "rows": 4,
+        "rowOut": 0,
+        "twhats": [
+          {
+            "text": "够不够味：酸、辣、咸、鲜压不压得住粉",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 655,
+            "cw": 655,
+            "clipped": false
+          },
+          {
+            "text": "镬气有没有：爆炒出来的锅边香，粉身挂",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 724,
+            "cw": 724,
+            "clipped": false
+          },
+          {
+            "text": "够不够饱：份量、主料、配料加起来压不",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 759,
+            "cw": 759,
+            "clipped": false
+          },
+          {
+            "text": "好不好看：碗里分不分得清主次，端上桌",
+            "ws": "nowrap",
+            "of": "hidden",
+            "to": "ellipsis",
+            "sw": 793,
+            "cw": 793,
+            "clipped": false
+          }
+        ],
+        "clippedCount": 0,
+        "sumCount": 17,
+        "sumMinH": 43.99
+      },
+      "legend_style": {
+        "whiteSpace": [
+          "nowrap"
+        ],
+        "overflow": [
+          "hidden"
+        ],
+        "textOverflow": [
+          "ellipsis"
+        ],
+        "wraps": false
+      },
+      "checks_total": 10,
+      "checks_passed": 10
+    }
+  ]
+}

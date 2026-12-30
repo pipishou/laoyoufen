@@ -1,0 +1,356 @@
+{
+  "ok": true,
+  "url": "http://localhost:4278/",
+  "checks": [
+    {
+      "id": "d01_desktop_manual_first_toggle_stays_open_and_marks_read",
+      "ok": true,
+      "detail": {
+        "before": {
+          "pane": "collection",
+          "exists": true,
+          "id": "m.traffic",
+          "open": false,
+          "read": false,
+          "mread": false,
+          "bodyH": 50.6,
+          "contentVisible": false,
+          "summaryH": 22.3,
+          "mbSW": 914,
+          "mbCW": 914,
+          "docSW": 1440,
+          "vw": 1440
+        },
+        "first": {
+          "pane": "collection",
+          "exists": true,
+          "id": "m.traffic",
+          "open": true,
+          "read": true,
+          "mread": true,
+          "bodyH": 50.6,
+          "contentVisible": true,
+          "summaryH": 22.3,
+          "mbSW": 914,
+          "mbCW": 914,
+          "docSW": 1440,
+          "vw": 1440
+        }
+      }
+    },
+    {
+      "id": "d02_desktop_manual_close_keeps_read_and_reopen_stays_open",
+      "ok": true,
+      "detail": {
+        "closed": {
+          "pane": "collection",
+          "exists": true,
+          "id": "m.traffic",
+          "open": false,
+          "read": true,
+          "mread": true,
+          "bodyH": 50.6,
+          "contentVisible": false,
+          "summaryH": 22.3,
+          "mbSW": 914,
+          "mbCW": 914,
+          "docSW": 1440,
+          "vw": 1440
+        },
+        "again": {
+          "pane": "collection",
+          "exists": true,
+          "id": "m.traffic",
+          "open": true,
+          "read": true,
+          "mread": true,
+          "bodyH": 50.6,
+          "contentVisible": true,
+          "summaryH": 22.3,
+          "mbSW": 914,
+          "mbCW": 914,
+          "docSW": 1440,
+          "vw": 1440
+        }
+      }
+    },
+    {
+      "id": "d03_shop_map_uses_v5_ink_edge_and_hard_shadow",
+      "ok": true,
+      "detail": {
+        "pane": "shop",
+        "shopmap": {
+          "border": "2px solid rgb(23, 24, 32)",
+          "shadow": "rgb(122, 74, 54) 0px 0px 0px 2px inset, rgb(53, 34, 36) 4px 4px 0px 0px"
+        },
+        "perk": {
+          "count": 16,
+          "notOn": 16,
+          "on": 0,
+          "badNotOn": [],
+          "oldShadow": 0,
+          "canShadow": [],
+          "onShadow": []
+        }
+      }
+    },
+    {
+      "id": "d04_perk_tree_uses_v5_hard_shadow_no_old_sand",
+      "ok": true,
+      "detail": {
+        "pane": "perk",
+        "perk": {
+          "count": 16,
+          "notOn": 16,
+          "on": 0,
+          "badNotOn": [],
+          "oldShadow": 0,
+          "canShadow": [],
+          "onShadow": []
+        }
+      }
+    },
+    {
+      "id": "d05_locked_collection_states_are_full_opacity",
+      "ok": true,
+      "detail": {
+        "tcard": {
+          "count": 42,
+          "notOn": {
+            "bg": "rgb(251, 240, 205)",
+            "color": "rgb(122, 74, 54)",
+            "opacity": 1,
+            "fs": "13.5px",
+            "border": "2px solid rgb(122, 74, 54)"
+          },
+          "on": {
+            "bg": "rgb(255, 248, 230)",
+            "color": "rgb(23, 24, 32)",
+            "opacity": 1,
+            "fs": "13.5px",
+            "border": "2px solid rgb(23, 24, 32)"
+          }
+        },
+        "lockCell": {
+          "count": 8,
+          "bg": "rgb(244, 228, 188)",
+          "color": "rgb(23, 24, 32)",
+          "opacity": 1,
+          "border": "1px solid rgb(122, 74, 54)",
+          "textColor": "rgb(122, 74, 54)",
+          "text": "第 4 段"
+        }
+      }
+    },
+    {
+      "id": "d06_desktop_prefs_uses_v5_ledger_shell_and_paper_buttons",
+      "ok": true,
+      "detail": {
+        "visible": true,
+        "box": {
+          "bg": "rgb(251, 240, 205)",
+          "color": "rgb(23, 24, 32)",
+          "border": "3px solid rgb(23, 24, 32)",
+          "shadow": "rgb(53, 34, 36) 4px 4px 0px 0px"
+        },
+        "hd": {
+          "bg": "rgb(38, 48, 60)",
+          "color": "rgb(244, 228, 188)",
+          "border": "0px none rgb(244, 228, 188)",
+          "borderBottom": "3px solid rgb(215, 163, 67)",
+          "shadow": "none",
+          "w": 414.9,
+          "h": 73.8
+        },
+        "title": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 230, 169)",
+          "border": "0px none rgb(255, 230, 169)",
+          "borderBottom": "0px none rgb(255, 230, 169)",
+          "shadow": "none",
+          "w": 46.9,
+          "h": 25.8
+        },
+        "mclose": {
+          "bg": "rgb(157, 47, 49)",
+          "color": "rgb(255, 230, 169)",
+          "border": "2px solid rgb(23, 24, 32)",
+          "borderBottom": "2px solid rgb(23, 24, 32)",
+          "shadow": "rgb(13, 17, 23) 3px 3px 0px 0px",
+          "w": 51.6,
+          "h": 51.6
+        },
+        "val": {
+          "bg": "rgb(255, 248, 230)",
+          "color": "rgb(23, 24, 32)",
+          "border": "2px solid rgb(23, 24, 32)",
+          "borderBottom": "2px solid rgb(23, 24, 32)",
+          "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+          "w": 51.6,
+          "h": 51.6
+        },
+        "reset": {
+          "bg": "rgb(157, 47, 49)",
+          "color": "rgb(255, 230, 169)",
+          "border": "2px solid rgb(23, 24, 32)",
+          "borderBottom": "2px solid rgb(23, 24, 32)",
+          "shadow": "rgb(53, 34, 36) 2px 2px 0px 0px",
+          "w": 51.6,
+          "h": 53.9
+        },
+        "closeBtn": {
+          "bg": "rgb(215, 163, 67)",
+          "color": "rgb(23, 24, 32)",
+          "border": "2px solid rgb(23, 24, 32)",
+          "borderBottom": "2px solid rgb(23, 24, 32)",
+          "shadow": "rgb(53, 34, 36) 3px 3px 0px 0px",
+          "w": 391.4,
+          "h": 51.6
+        },
+        "help": {
+          "bg": "rgb(244, 228, 188)",
+          "color": "rgb(38, 48, 60)",
+          "border": "0px none rgb(38, 48, 60)",
+          "borderBottom": "0px none rgb(38, 48, 60)",
+          "shadow": "rgb(201, 162, 107) 0px 2px 0px 0px inset",
+          "w": 414.9,
+          "h": 149.3
+        },
+        "rows": 16,
+        "buttons": 18,
+        "docSW": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "id": "d07_desktop_prefs_close_really_closes_keeps_stage",
+      "ok": true,
+      "detail": {
+        "hidden": true,
+        "stageW": 1200
+      }
+    },
+    {
+      "id": "m01_portrait_manual_stays_open_across_tab_and_closes_clean",
+      "ok": true,
+      "detail": {
+        "before": {
+          "pane": "collection",
+          "exists": true,
+          "id": "m.traffic",
+          "open": false,
+          "read": false,
+          "mread": false,
+          "bodyH": 86.4,
+          "contentVisible": false,
+          "summaryH": 44.7,
+          "mbSW": 554,
+          "mbCW": 554,
+          "docSW": 390,
+          "vw": 390
+        },
+        "afterOpen": {
+          "pane": "collection",
+          "exists": true,
+          "id": "m.traffic",
+          "open": true,
+          "read": true,
+          "mread": true,
+          "bodyH": 86.4,
+          "contentVisible": true,
+          "summaryH": 44.7,
+          "mbSW": 554,
+          "mbCW": 554,
+          "docSW": 390,
+          "vw": 390
+        },
+        "afterTabSwitch": {
+          "pane": "collection",
+          "exists": true,
+          "id": "m.traffic",
+          "open": true,
+          "read": true,
+          "mread": true,
+          "bodyH": 86.4,
+          "contentVisible": true,
+          "summaryH": 44.7,
+          "mbSW": 554,
+          "mbCW": 554,
+          "docSW": 390,
+          "vw": 390
+        },
+        "afterClose": {
+          "pane": "collection",
+          "exists": true,
+          "id": "m.traffic",
+          "open": false,
+          "read": true,
+          "mread": true,
+          "bodyH": 86.4,
+          "contentVisible": false,
+          "summaryH": 44.7,
+          "mbSW": 554,
+          "mbCW": 554,
+          "docSW": 390,
+          "vw": 390
+        }
+      }
+    },
+    {
+      "id": "m02_portrait_open_manual_no_horizontal_overflow",
+      "ok": true,
+      "detail": {
+        "mbSW": 554,
+        "mbCW": 554,
+        "docSW": 390,
+        "summaryH": 44.7
+      }
+    },
+    {
+      "id": "g01_landscape_guard_and_perk_hard_shadow",
+      "ok": true,
+      "detail": {
+        "land": {
+          "skin": "v5",
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 844,
+            "h": 390
+          },
+          "portraitMQ": false,
+          "dock": "strip",
+          "docSW": 844,
+          "vw": 844
+        },
+        "perk": {
+          "count": 16,
+          "notOn": 16,
+          "on": 0,
+          "badNotOn": [],
+          "oldShadow": 0,
+          "canShadow": [],
+          "onShadow": []
+        }
+      }
+    },
+    {
+      "id": "g02_daily_not_hit_by_classic_mb103_rules",
+      "ok": true,
+      "detail": {
+        "skin": null,
+        "entry": true,
+        "cstep": 0,
+        "modalPane": 0
+      }
+    },
+    {
+      "id": "z_no_page_or_console_errors",
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    }
+  ],
+  "errors": []
+}

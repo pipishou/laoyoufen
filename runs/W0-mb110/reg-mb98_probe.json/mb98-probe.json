@@ -1,0 +1,225 @@
+{
+  "ok": true,
+  "url": "http://localhost:4278/",
+  "checks": [
+    {
+      "id": "w01_v5_backdrop_and_real_tabs",
+      "ok": true,
+      "detail": {
+        "skin": "v5",
+        "bgReady": "1",
+        "tabs": [
+          {
+            "t": "配方",
+            "r": {
+              "w": 107.8,
+              "h": 91.4,
+              "x": 131.7,
+              "y": 797.5
+            }
+          },
+          {
+            "t": "员工",
+            "r": {
+              "w": 107.8,
+              "h": 91.4,
+              "x": 248.9,
+              "y": 797.5
+            }
+          },
+          {
+            "t": "店铺",
+            "r": {
+              "w": 107.8,
+              "h": 91.4,
+              "x": 366.1,
+              "y": 797.5
+            }
+          },
+          {
+            "t": "比赛",
+            "r": {
+              "w": 107.8,
+              "h": 91.4,
+              "x": 483.3,
+              "y": 797.5
+            }
+          },
+          {
+            "t": "图鉴",
+            "r": {
+              "w": 107.8,
+              "h": 91.4,
+              "x": 600.5,
+              "y": 797.5
+            }
+          },
+          {
+            "t": "账本",
+            "r": {
+              "w": 107.8,
+              "h": 91.4,
+              "x": 717.7,
+              "y": 797.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "w02_workbench_card_and_more_button",
+      "ok": true,
+      "detail": {
+        "more": {
+          "x": 129.4,
+          "y": 65.6,
+          "w": 64.5,
+          "h": 44.5,
+          "right": 193.8,
+          "bottom": 110.1,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "13.5px",
+          "pe": "auto"
+        },
+        "float": {
+          "x": 129.4,
+          "y": 112.5,
+          "w": 222.7,
+          "h": 260.4,
+          "right": 352,
+          "bottom": 372.9,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "none"
+        },
+        "scale": 1.1719,
+        "floatText": "老友粉 · 味道 68\n汤 59 · 粉 79 · 魅 30 · 门店 66\n售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2\n味\n第五档\n镬\n第七档\n饱\n第"
+      }
+    },
+    {
+      "id": "w03_cook_below_card_no_overlap_tray",
+      "ok": true,
+      "detail": {
+        "floatBottom": 372.9,
+        "cook": {
+          "x": 129.4,
+          "y": 387.9,
+          "w": 222.7,
+          "h": 227.6,
+          "right": 352,
+          "bottom": 615.5,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "none"
+        },
+        "tray": {
+          "x": 354.4,
+          "y": 583.6,
+          "w": 736,
+          "h": 192.2,
+          "right": 1090.3,
+          "bottom": 775.8,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto"
+        }
+      }
+    },
+    {
+      "id": "w04_right_column_and_monthly_hidden",
+      "ok": true,
+      "detail": {
+        "right": {
+          "x": 1104.4,
+          "y": 72.6,
+          "w": 206.3,
+          "h": 798.6,
+          "right": 1310.6,
+          "bottom": 871.3,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "none"
+        },
+        "bottom": {
+          "x": 120,
+          "y": 782.8,
+          "w": 1200,
+          "h": 117.2,
+          "right": 1320,
+          "bottom": 900,
+          "disp": "flex",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto"
+        },
+        "left": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "disp": "none",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "none"
+        },
+        "pd": false
+      }
+    },
+    {
+      "id": "w05_monthly_drawer_opens_real_click",
+      "ok": true,
+      "detail": {
+        "pd": true,
+        "left": {
+          "x": 129.4,
+          "y": 112.5,
+          "w": 300,
+          "h": 392.9,
+          "right": 429.4,
+          "bottom": 505.4,
+          "disp": "block",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "auto"
+        },
+        "leftText": "本 月 热 潮\n酸笋\n40%\n豆豉\n41%\n猪杂\n44%\n老友汤\n44%\n本 月 营 收 · 参 考 线（不 判 定 成 败）\n¥0 / ¥21,000\n下 一"
+      }
+    },
+    {
+      "id": "w06_monthly_drawer_closes_real_click",
+      "ok": true,
+      "detail": {
+        "pd": false,
+        "left": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "disp": "none",
+          "vis": "visible",
+          "fs": "16px",
+          "pe": "none"
+        }
+      }
+    },
+    {
+      "id": "w07_bottom_tab_still_opens_real_panel",
+      "ok": true,
+      "detail": {
+        "visibleModals": [
+          "modal"
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

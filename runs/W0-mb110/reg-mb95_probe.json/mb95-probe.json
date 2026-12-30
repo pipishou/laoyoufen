@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "id": "p01_select_v5_ready",
+      "ok": true,
+      "detail": {
+        "act": "cards",
+        "art": "v5",
+        "select": {
+          "ready": "1",
+          "issues": ""
+        },
+        "live": null,
+        "evening": null,
+        "deckRows": 0,
+        "pace": null,
+        "headline": null,
+        "body": null,
+        "served": null
+      }
+    },
+    {
+      "id": "p02_deck_real_click_12",
+      "ok": true,
+      "detail": {
+        "deckRows": 12
+      }
+    },
+    {
+      "id": "p03_card1_real_click_live_v5",
+      "ok": true,
+      "detail": {
+        "act": "running",
+        "art": "v5",
+        "select": null,
+        "live": {
+          "ready": "1",
+          "issues": ""
+        },
+        "evening": null,
+        "deckRows": 0,
+        "pace": "slow",
+        "headline": null,
+        "body": null,
+        "served": null
+      }
+    },
+    {
+      "id": "p04_pace_real_click_redraw",
+      "ok": true,
+      "detail": {
+        "before": "slow",
+        "after": "std",
+        "live": {
+          "ready": "1",
+          "issues": ""
+        }
+      }
+    },
+    {
+      "id": "p05_close_real_click_evening_v5",
+      "ok": true,
+      "detail": {
+        "act": "evening",
+        "art": "v5",
+        "select": null,
+        "live": null,
+        "evening": {
+          "ready": "1",
+          "issues": ""
+        },
+        "deckRows": 0,
+        "pace": null,
+        "headline": "阿莫算完账了：今天卖出四十四碗。",
+        "body": "第一天，进账五百七十八元，钱匣比出门时多了三百二十三元，味道分七十一。",
+        "served": "44"
+      }
+    },
+    {
+      "id": "p06_evening_real_data_present",
+      "ok": true,
+      "detail": {
+        "headline": "阿莫算完账了：今天卖出四十四碗。",
+        "body": "第一天，进账五百七十八元，钱匣比出门时多了三百二十三元，味道分七十一。",
+        "served": "44"
+      }
+    }
+  ],
+  "errors": [],
+  "url": "http://localhost:4278/"
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "mb110-device-readiness/1",
+  "batch": "MB110'",
+  "generated_at": "2026-12-30T21:58:28+08:00",
+  "repo_root": "D:\\项目\\REA\\REA\\重构\\老友粉店",
+  "script": "tools/gate/mb110_device_readiness.py",
+  "host": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "10",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "python": "3.9.7",
+    "node": "v24.19.0",
+    "is_windows": true,
+    "is_macos": false
+  },
+  "adb": {
+    "available": false,
+    "executable": null,
+    "checked_candidates": [],
+    "version": null,
+    "devices": [],
+    "authorized_device_count": 0,
+    "unauthorized_count": 0,
+    "offline_count": 0,
+    "enumeration": "unavailable",
+    "status": "unavailable",
+    "raw_devices_output": null,
+    "error": "adb not found in PATH, ANDROID_HOME/ANDROID_SDK_ROOT, %LOCALAPPDATA%\\Android\\Sdk or common install dirs",
+    "note": "adb 未安装：无法枚举 Android 物理设备（数量 unknown，不是 0 台）。"
+  },
+  "ios_tooling": {
+    "host_system": "Windows",
+    "xcrun": null,
+    "safaridriver": null,
+    "libimobiledevice_tool": null,
+    "macos_web_inspector_available": false,
+    "enumeration": "unavailable",
+    "status": "unavailable",
+    "note": "iOS 真机枚举与 Safari Web Inspector 需要 macOS；当前主机为 Windows，本脚本不声称检测过任何 iPhone。"
+  },
+  "playwright": {
+    "package_version": "1.60.0",
+    "browsers_path_env": "D:\\项目\\自媒体工具\\easel\\.playwright-browsers",
+    "engines": {
+      "chromium": {
+        "ok": true,
+        "version": "148.0.7778.96",
+        "executable_path": "D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\chromium-1223\\chrome-win64\\chrome.exe",
+        "elapsed_ms": 578,
+        "error": null,
+        "kind": "local-playwright-desktop-engine (NOT a real device)"
+      },
+      "firefox": {
+        "ok": true,
+        "version": "150.0.2",
+        "executable_path": "D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\firefox-1522\\firefox\\firefox.exe",
+        "elapsed_ms": 1280,
+        "error": null,
+        "kind": "local-playwright-desktop-engine (NOT a real device)"
+      },
+      "webkit": {
+        "ok": true,
+        "version": "26.4",
+        "executable_path": "D:\\项目\\自媒体工具\\easel\\.playwright-browsers\\webkit-2287\\Playwright.exe",
+        "elapsed_ms": 172,
+        "error": null,
+        "kind": "local-playwright-desktop-engine (NOT a real device)"
+      }
+    },
+    "engines_launched_ok": 3,
+    "engines_requested": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "note": "Playwright 的 Chromium / Firefox / WebKit 是本机桌面引擎（无头启动探测），不是真机 iOS Safari、不是 Android Chrome、不是微信内置 WebView。",
+    "error": null
+  },
+  "physical_devices": {
+    "android": {
+      "enumeration": "unavailable",
+      "authorized_count": null,
+      "devices": [],
+      "summary": "unknown (unavailable)"
+    },
+    "ios": {
+      "enumeration": "unavailable",
+      "count": null,
+      "summary": "unknown (requires macOS + Xcode/Safari tooling; not enumerated on Windows)"
+    },
+    "real_wechat": {
+      "status": "not_run",
+      "summary": "无法由本脚本判定或驱动真实微信客户端"
+    }
+  },
+  "real_device_checks": [
+    {
+      "id": "ios-safari",
+      "label": "真机 iOS Safari（含安全区/动态地址栏/旋转）",
+      "status": "not_run"
+    },
+    {
+      "id": "android-chrome",
+      "label": "真机 Android Chrome（含工具栏/下拉刷新/返回键）",
+      "status": "not_run"
+    },
+    {
+      "id": "wechat-builtin",
+      "label": "微信内置浏览器（iOS WKWebView / Android XWeb）",
+      "status": "not_run"
+    },
+    {
+      "id": "ime-keyboard",
+      "label": "系统输入法 composition / 软键盘顶起与收起",
+      "status": "not_run"
+    },
+    {
+      "id": "lockscreen-background",
+      "label": "锁屏 / 切后台 / 杀后台恢复",
+      "status": "not_run"
+    }
+  ],
+  "real_device_verdict": {
+    "status": "not_run",
+    "passed": false,
+    "note": "本报告只做本机只读探测：adb 枚举、iOS 工具链、Playwright 本机引擎启动。P1436 的 iOS Safari / Android Chrome / 微信内置 / 输入法 / 锁屏切后台全部仍是 not_run，需要真机按 runs/W0-mb110/p1436-device-kit.md 执行并回收证据。"
+  },
+  "read_only": true,
+  "product_files_modified": false,
+  "exit_code_meaning": "0 = report generated (NOT a real-device pass); 2 = report write/internal failure"
+}

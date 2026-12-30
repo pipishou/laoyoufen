@@ -1,6 +1,6 @@
 {
  "mode": "daily",
- "url": "http://localhost:4277/",
+ "url": "http://localhost:4278/",
  "minutes": 5.0,
  "min_days": 5,
  "report_path": "D:\\项目\\REA\\REA\\重构\\老友粉店\\game\\data\\evidence\\playthrough\\daily-run.json",
@@ -52,9 +52,9 @@
   {
    "day": 1,
    "stats": {
-    "revenue": "693",
-    "served": "53",
-    "cash": "15488",
+    "revenue": "636",
+    "served": "48",
+    "cash": "15609",
     "score": "68"
    },
    "complete": true
@@ -62,9 +62,9 @@
   {
    "day": 2,
    "stats": {
-    "revenue": "869",
-    "served": "70",
-    "cash": "17632",
+    "revenue": "839",
+    "served": "69",
+    "cash": "17534",
     "score": "68"
    },
    "complete": true
@@ -72,9 +72,9 @@
   {
    "day": 3,
    "stats": {
-    "revenue": "888",
-    "served": "72",
-    "cash": "21724",
+    "revenue": "882",
+    "served": "74",
+    "cash": "21532",
     "score": "69"
    },
    "complete": true
@@ -82,9 +82,9 @@
   {
    "day": 4,
    "stats": {
-    "revenue": "917",
-    "served": "73",
-    "cash": "23214",
+    "revenue": "870",
+    "served": "71",
+    "cash": "23454",
     "score": "69"
    },
    "complete": true
@@ -92,9 +92,9 @@
   {
    "day": 5,
    "stats": {
-    "revenue": "894",
-    "served": "74",
-    "cash": "23983",
+    "revenue": "898",
+    "served": "73",
+    "cash": "24291",
     "score": "69"
    },
    "complete": true
@@ -102,9 +102,9 @@
   {
    "day": 6,
    "stats": {
-    "revenue": "886",
+    "revenue": "882",
     "served": "72",
-    "cash": "25272",
+    "cash": "25425",
     "score": "69"
    },
    "complete": true
@@ -114,27 +114,27 @@
  "failed": [],
  "days": 6,
  "fps": {
-  "min": 54.0,
-  "avg": 56.9,
+  "min": 50.0,
+  "avg": 56.6,
   "n": 299,
-  "frames": 17084,
-  "seconds": 300.15,
-  "worst_gap_ms": 83.3
+  "frames": 16972,
+  "seconds": 300.14,
+  "worst_gap_ms": 233.3
  },
  "heap": {
   "samples": [
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000,
-   18200000
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000,
+   19300000
   ],
   "growth": 0.0
  },
@@ -155,19 +155,19 @@
  ],
  "bad_errors": [],
  "http_4xx": [
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily",
-  "404 http://localhost:4277/laoyou-api/daily"
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily",
+  "404 http://localhost:4278/laoyou-api/daily"
  ],
  "off_api": [],
  "line_calls": 0,

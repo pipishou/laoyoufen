@@ -1,0 +1,357 @@
+{
+  "ok": true,
+  "url": "http://localhost:4278/",
+  "checks": [
+    {
+      "id": "d01_v5_stage_fills_viewport",
+      "ok": true,
+      "detail": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "fs": "16px",
+          "disp": "block",
+          "vis": "visible"
+        },
+        "canvas": {
+          "ready": "1",
+          "issues": "",
+          "bw": 720,
+          "bh": 450,
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        }
+      }
+    },
+    {
+      "id": "d02_deck_still_v5_full_viewport",
+      "ok": true,
+      "detail": {
+        "act": "deck",
+        "canvas": {
+          "ready": "1",
+          "issues": "",
+          "bw": 720,
+          "bh": 450,
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        },
+        "rows": 12
+      }
+    },
+    {
+      "id": "d03_live_and_pace_real_click",
+      "ok": true,
+      "detail": {
+        "act": "running",
+        "paceBefore": "slow",
+        "paceAfter": "std",
+        "canvas": {
+          "ready": "1",
+          "issues": "",
+          "bw": 720,
+          "bh": 450,
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        }
+      }
+    },
+    {
+      "id": "d04_morning_back_to_paper_shell",
+      "ok": true,
+      "detail": {
+        "act": "morning",
+        "art": "v5",
+        "v5Stage": "",
+        "morning": {
+          "x": 310,
+          "y": 106.1,
+          "w": 820,
+          "h": 687.9,
+          "fs": "13.5px",
+          "disp": "flex",
+          "vis": "visible"
+        },
+        "bg": "rgb(251, 240, 205)"
+      }
+    },
+    {
+      "id": "m01_landscape_stage_is_real_viewport",
+      "ok": true,
+      "detail": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 844,
+          "h": 390,
+          "fs": "16px",
+          "disp": "block",
+          "vis": "visible"
+        },
+        "canvas": {
+          "ready": "1",
+          "issues": "",
+          "bw": 720,
+          "bh": 450,
+          "x": 110,
+          "y": 0,
+          "w": 624,
+          "h": 390
+        }
+      }
+    },
+    {
+      "id": "m02_select_actions_44px_and_15px_text",
+      "ok": true,
+      "detail": {
+        "deck": {
+          "x": 318,
+          "y": 330.2,
+          "w": 111.8,
+          "h": 44.2,
+          "fs": "15px",
+          "disp": "flex",
+          "vis": "visible"
+        },
+        "back": {
+          "x": 115,
+          "y": 324.5,
+          "w": 194.7,
+          "h": 51.5,
+          "fs": "15px",
+          "disp": "flex",
+          "vis": "visible"
+        },
+        "primary": {
+          "x": 445.4,
+          "y": 326.3,
+          "w": 265.2,
+          "h": 54.6,
+          "fs": "15px",
+          "disp": "flex",
+          "vis": "visible"
+        }
+      }
+    },
+    {
+      "id": "m03_live_real_click_and_actions",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "ready": "1",
+          "issues": "",
+          "bw": 720,
+          "bh": 450,
+          "x": 110,
+          "y": 0,
+          "w": 624,
+          "h": 390
+        },
+        "close": {
+          "x": 357,
+          "y": 343.2,
+          "w": 161.2,
+          "h": 44,
+          "fs": "15px",
+          "disp": "flex",
+          "vis": "visible"
+        },
+        "pace": {
+          "x": 588.4,
+          "y": 347.1,
+          "w": 124.8,
+          "h": 44,
+          "fs": "15px",
+          "disp": "flex",
+          "vis": "visible"
+        }
+      }
+    },
+    {
+      "id": "m04_mobile_pace_real_tap",
+      "ok": true,
+      "detail": {
+        "before": "slow",
+        "after": "std"
+      }
+    },
+    {
+      "id": "m05_evening_next_action_readable",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "ready": "1",
+          "issues": "",
+          "bw": 720,
+          "bh": 450,
+          "x": 110,
+          "y": 0,
+          "w": 624,
+          "h": 390
+        },
+        "next": {
+          "x": 423.3,
+          "y": 276.9,
+          "w": 136.5,
+          "h": 44,
+          "fs": "15px",
+          "disp": "flex",
+          "vis": "visible"
+        }
+      }
+    },
+    {
+      "id": "m06_portrait_shows_rotate_prompt",
+      "ok": true,
+      "detail": {
+        "v5Stage": "1",
+        "after": "\"请把手机横过来\\a 横屏后看整间粉店、点牌开张\"",
+        "childDisplay": "none",
+        "sw": 390,
+        "iw": 390
+      }
+    },
+    {
+      "id": "m07_667x375_canvas_and_actions",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "ready": "1",
+          "issues": "",
+          "bw": 720,
+          "bh": 450,
+          "x": 33.5,
+          "y": 0,
+          "w": 600,
+          "h": 375
+        },
+        "acts": [
+          {
+            "x": 233.5,
+            "y": 317.5,
+            "w": 107.5,
+            "h": 44,
+            "fs": "15px",
+            "disp": "flex",
+            "vis": "visible"
+          },
+          {
+            "x": 38.3,
+            "y": 312,
+            "w": 187.2,
+            "h": 49.5,
+            "fs": "15px",
+            "disp": "flex",
+            "vis": "visible"
+          },
+          {
+            "x": 356,
+            "y": 313.8,
+            "w": 255,
+            "h": 52.5,
+            "fs": "15px",
+            "disp": "flex",
+            "vis": "visible"
+          }
+        ],
+        "sw": 667
+      }
+    },
+    {
+      "id": "c01_classic_backdrop_v5_ready",
+      "ok": true,
+      "detail": {
+        "vw": 1440,
+        "vh": 900,
+        "sw": 1440,
+        "skin": "v5",
+        "stage": {
+          "x": 120,
+          "y": -0.0,
+          "w": 1200,
+          "h": 900
+        },
+        "bg": {
+          "x": 120,
+          "y": -0.0,
+          "w": 1200,
+          "h": 900
+        },
+        "bgReady": "1",
+        "bgIssues": "",
+        "topBg": "rgb(27, 42, 48)",
+        "botBg": "rgb(251, 240, 205)",
+        "tabs": 6,
+        "logo": "望州粉铺",
+        "sitecard": false
+      }
+    },
+    {
+      "id": "c02_classic_real_hud_still_present",
+      "ok": true,
+      "detail": {
+        "vw": 1440,
+        "vh": 900,
+        "sw": 1440,
+        "skin": "v5",
+        "stage": {
+          "x": 120,
+          "y": -0.0,
+          "w": 1200,
+          "h": 900
+        },
+        "bg": {
+          "x": 120,
+          "y": -0.0,
+          "w": 1200,
+          "h": 900
+        },
+        "bgReady": "1",
+        "bgIssues": "",
+        "topBg": "rgb(27, 42, 48)",
+        "botBg": "rgb(251, 240, 205)",
+        "tabs": 6,
+        "logo": "望州粉铺",
+        "sitecard": false
+      }
+    },
+    {
+      "id": "c03_classic_landscape_backdrop_and_skin",
+      "ok": true,
+      "detail": {
+        "vw": 844,
+        "vh": 390,
+        "sw": 844,
+        "skin": "v5",
+        "stage": {
+          "x": 162,
+          "y": 0,
+          "w": 520,
+          "h": 390
+        },
+        "bg": {
+          "x": 162,
+          "y": 0,
+          "w": 520,
+          "h": 390
+        },
+        "bgReady": "1",
+        "bgIssues": "",
+        "topBg": "rgb(27, 42, 48)",
+        "botBg": "rgb(251, 240, 205)",
+        "tabs": 6,
+        "logo": "共和粉铺",
+        "sitecard": false
+      }
+    }
+  ],
+  "errors": []
+}

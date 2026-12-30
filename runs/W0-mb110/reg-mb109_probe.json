@@ -1,0 +1,315 @@
+{
+  "batch": "MB109'",
+  "url": "http://localhost:4278",
+  "checks": [
+    {
+      "id": "d01_prep_wiring",
+      "ok": true,
+      "detail": {
+        "pill": {
+          "text": "● 开门营业",
+          "cls": "pill prep"
+        },
+        "fz": {
+          "title": "热卖槽 0%（有人排队且满意才涨）",
+          "text": "热卖槽 0%（有人排队且满意才涨）"
+        },
+        "econ": {
+          "title": "一碗 6.0 分：炒锅 2.2 · 汤锅 2.2 · 粉篓 1.6｜最慢是炒锅（2.2 分）",
+          "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+        },
+        "cust": {
+          "has": false,
+          "rows": 0
+        },
+        "trigger": {
+          "host": "cook",
+          "inCook": true,
+          "rect": {
+            "x": 141.1,
+            "y": 543.8,
+            "w": 199.2,
+            "h": 35.2
+          },
+          "hostRect": {
+            "w": 199.2,
+            "h": 35.2
+          },
+          "display": "flex"
+        },
+        "stage": {
+          "x": 119.9871826171875,
+          "y": -0.009613037109375,
+          "width": 1200.025634765625,
+          "height": 900.019287109375,
+          "top": -0.009613037109375,
+          "right": 1320.0128173828125,
+          "bottom": 900.0096740722656,
+          "left": 119.9871826171875
+        },
+        "topbar": {
+          "sw": 1024,
+          "cw": 1024,
+          "h": 60.9
+        },
+        "skin": "v5",
+        "pixelFit": null
+      }
+    },
+    {
+      "id": "d02_open_wiring",
+      "ok": true,
+      "detail": {
+        "pill": {
+          "text": "● 营业中 · 06:04（还剩 119 分）",
+          "cls": "pill live"
+        },
+        "fz": {
+          "title": "热卖槽 0%（有人排队且满意才涨） · 今日动作 0/3",
+          "text": "热卖槽 0%（有人排队且满意才涨） · 今日动作 0/3"
+        },
+        "econ": {
+          "title": "一碗 6.0 分：炒锅 2.2 · 汤锅 2.2 · 粉篓 1.6｜最慢是炒锅（2.2 分）",
+          "text": "售价 ¥9 · 成本 ¥4.8 · 毛利 ¥4.2"
+        },
+        "cust": {
+          "has": true,
+          "rows": 1
+        },
+        "trigger": {
+          "host": "cook",
+          "inCook": true,
+          "rect": {
+            "x": 141.1,
+            "y": 567.5,
+            "w": 199.2,
+            "h": 35.2
+          },
+          "hostRect": {
+            "w": 199.2,
+            "h": 35.2
+          },
+          "display": "flex"
+        },
+        "stage": {
+          "x": 119.9871826171875,
+          "y": -0.009613037109375,
+          "width": 1200.025634765625,
+          "height": 900.019287109375,
+          "top": -0.009613037109375,
+          "right": 1320.0128173828125,
+          "bottom": 900.0096740722656,
+          "left": 119.9871826171875
+        },
+        "topbar": {
+          "sw": 1024,
+          "cw": 1024,
+          "h": 60.9
+        },
+        "skin": "v5",
+        "pixelFit": null
+      }
+    },
+    {
+      "id": "d03_cook_entry_in_card",
+      "ok": true,
+      "detail": {
+        "trigger": {
+          "host": "cook",
+          "inCook": true,
+          "rect": {
+            "x": 141.1,
+            "y": 567.5,
+            "w": 199.2,
+            "h": 35.2
+          },
+          "hostRect": {
+            "w": 199.2,
+            "h": 35.2
+          },
+          "display": "flex"
+        },
+        "topbar": {
+          "sw": 1024,
+          "cw": 1024,
+          "h": 60.9
+        }
+      }
+    },
+    {
+      "id": "d04_cook_dialog_honest",
+      "ok": true,
+      "detail": {
+        "found": true,
+        "visible": true,
+        "role": "dialog",
+        "ariaModal": "true",
+        "w": 560,
+        "h": 321.2,
+        "x": 440,
+        "y": 289.4,
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px rgb(23, 24, 32)",
+        "title": "今日四料手操",
+        "notice": "一天一锅 · 只练手，不改营收与评分",
+        "text": "今日四料手操\n×\n\n一天一锅 · 只练手，不改营收与评分\n\n下一味：酸笋（1/4）\n\n酸笋\n下一味\n豆豉\n未到\n蒜米\n未到\n辣椒酱\n未到",
+        "mats": [
+          {
+            "id": "soup.sourbamboo",
+            "text": "酸笋下一味",
+            "disabled": false
+          },
+          {
+            "id": "soup.douchi",
+            "text": "豆豉未到",
+            "disabled": false
+          },
+          {
+            "id": "soup.garlic",
+            "text": "蒜米未到",
+            "disabled": false
+          },
+          {
+            "id": "soup.chili",
+            "text": "辣椒酱未到",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "d05_esc_closes_refocus",
+      "ok": true,
+      "detail": {
+        "hidden": true,
+        "activeIsTrigger": true,
+        "activeTag": "BUTTON",
+        "activeData": "primary"
+      }
+    },
+    {
+      "id": "m01_half_locks_backdrop_only",
+      "ok": true,
+      "detail": {
+        "pixelFit": "half",
+        "bg": {
+          "objectFit": "contain",
+          "position": "0% 0%",
+          "rendering": "crisp-edges"
+        },
+        "canvas": {
+          "objectFit": "cover",
+          "position": "50% 100%"
+        },
+        "slotDisplay": "none",
+        "fallback": {
+          "text": "四料手操",
+          "w": 0,
+          "h": 0,
+          "display": "flex"
+        },
+        "docSW": 390,
+        "innerW": 390,
+        "stage": {
+          "x": -0.0048065185546875,
+          "y": 0.16668701171875,
+          "width": 390.0096435546875,
+          "height": 843.6666259765625,
+          "top": 0.16668701171875,
+          "right": 390.0048370361328,
+          "bottom": 843.8333129882812,
+          "left": -0.0048065185546875
+        }
+      }
+    },
+    {
+      "id": "m02_datahud_fallback_44",
+      "ok": true,
+      "detail": {
+        "pixelFit": "half",
+        "bg": {
+          "objectFit": "contain",
+          "position": "0% 0%",
+          "rendering": "crisp-edges"
+        },
+        "canvas": {
+          "objectFit": "cover",
+          "position": "50% 100%"
+        },
+        "slotDisplay": "none",
+        "fallback": {
+          "text": "四料手操",
+          "w": 70.1,
+          "h": 44,
+          "display": "flex"
+        },
+        "docSW": 390,
+        "innerW": 390,
+        "stage": {
+          "x": -0.0048065185546875,
+          "y": 0.16668701171875,
+          "width": 390.0096435546875,
+          "height": 843.6666259765625,
+          "top": 0.16668701171875,
+          "right": 390.0048370361328,
+          "bottom": 843.8333129882812,
+          "left": -0.0048065185546875
+        }
+      }
+    },
+    {
+      "id": "m03_portrait_dialog_fit",
+      "ok": true,
+      "detail": {
+        "found": true,
+        "visible": true,
+        "role": "dialog",
+        "ariaModal": "true",
+        "w": 370,
+        "h": 302.7,
+        "x": 10,
+        "y": 270.7,
+        "bg": "rgb(251, 240, 205)",
+        "border": "3px rgb(23, 24, 32)",
+        "title": "今日四料手操",
+        "notice": "一天一锅 · 只练手，不改营收与评分",
+        "text": "今日四料手操\n×\n\n一天一锅 · 只练手，不改营收与评分\n\n下一味：酸笋（1/4）\n\n酸笋\n下一味\n豆豉\n未到\n蒜米\n未到\n辣椒酱\n未到",
+        "mats": [
+          {
+            "id": "soup.sourbamboo",
+            "text": "酸笋下一味",
+            "disabled": false
+          },
+          {
+            "id": "soup.douchi",
+            "text": "豆豉未到",
+            "disabled": false
+          },
+          {
+            "id": "soup.garlic",
+            "text": "蒜米未到",
+            "disabled": false
+          },
+          {
+            "id": "soup.chili",
+            "text": "辣椒酱未到",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "g01_daily_not_hit",
+      "ok": true,
+      "detail": {
+        "skin": null,
+        "cook": 0,
+        "dialog": 0,
+        "overlays": 0,
+        "site": 3
+      }
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

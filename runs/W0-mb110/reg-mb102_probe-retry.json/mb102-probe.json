@@ -1,0 +1,582 @@
+{
+  "ok": true,
+  "url": "http://localhost:4278/",
+  "checks": [
+    {
+      "id": "d01_seven_deep_tabs_v5_shell_and_headers",
+      "ok": true,
+      "detail": {
+        "panes": [
+          {
+            "tab": "recipe",
+            "title": "配方研发 · 汤 / 粉 / 浇头",
+            "headCount": 12,
+            "badHeads": 0,
+            "box": {
+              "bg": "rgb(251, 240, 205)",
+              "border": "3px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+              "w": 1078.1,
+              "h": 881.3
+            }
+          },
+          {
+            "tab": "staff",
+            "title": "员工 · 招募与疲劳",
+            "headCount": 2,
+            "badHeads": 0,
+            "box": {
+              "bg": "rgb(251, 240, 205)",
+              "border": "3px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+              "w": 1078.1,
+              "h": 723.1
+            }
+          },
+          {
+            "tab": "shop",
+            "title": "店铺 · 门面与手艺",
+            "headCount": 30,
+            "badHeads": 0,
+            "box": {
+              "bg": "rgb(251, 240, 205)",
+              "border": "3px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+              "w": 1078.1,
+              "h": 881.3
+            }
+          },
+          {
+            "tab": "perk",
+            "title": "手艺 · 点数树",
+            "headCount": 1,
+            "badHeads": 0,
+            "box": {
+              "bg": "rgb(251, 240, 205)",
+              "border": "3px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+              "w": 1078.1,
+              "h": 726.6
+            }
+          },
+          {
+            "tab": "contest",
+            "title": "全国老友粉大赛",
+            "headCount": 5,
+            "badHeads": 0,
+            "box": {
+              "bg": "rgb(251, 240, 205)",
+              "border": "3px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+              "w": 1078.1,
+              "h": 881.3
+            }
+          },
+          {
+            "tab": "collection",
+            "title": "图鉴 · 收集进度",
+            "headCount": 13,
+            "badHeads": 0,
+            "box": {
+              "bg": "rgb(251, 240, 205)",
+              "border": "3px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+              "w": 1078.1,
+              "h": 881.3
+            }
+          },
+          {
+            "tab": "ledger",
+            "title": "账本 · 月度与年度结算",
+            "headCount": 3,
+            "badHeads": 0,
+            "box": {
+              "bg": "rgb(251, 240, 205)",
+              "border": "3px solid rgb(23, 24, 32)",
+              "shadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+              "w": 1078.1,
+              "h": 542.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "d02_deep_panes_no_old_sand_as_text",
+      "ok": true,
+      "detail": {
+        "bad": {}
+      }
+    },
+    {
+      "id": "d03_desktop_panes_no_horizontal_overflow",
+      "ok": true,
+      "detail": {
+        "panes": [
+          {
+            "tab": "recipe",
+            "pane": "recipe",
+            "paneBox": {
+              "w": 1047.7,
+              "h": 4150.6,
+              "sw": 894,
+              "cw": 894,
+              "ox": false
+            },
+            "mb": {
+              "sw": 914,
+              "cw": 914,
+              "ox": false
+            }
+          },
+          {
+            "tab": "staff",
+            "pane": "staff",
+            "paneBox": {
+              "w": 1047.7,
+              "h": 604.7,
+              "sw": 894,
+              "cw": 894,
+              "ox": false
+            },
+            "mb": {
+              "sw": 914,
+              "cw": 914,
+              "ox": false
+            }
+          },
+          {
+            "tab": "shop",
+            "pane": "shop",
+            "paneBox": {
+              "w": 1047.7,
+              "h": 21724.5,
+              "sw": 894,
+              "cw": 894,
+              "ox": false
+            },
+            "mb": {
+              "sw": 914,
+              "cw": 914,
+              "ox": false
+            }
+          },
+          {
+            "tab": "perk",
+            "pane": "perk",
+            "paneBox": {
+              "w": 1047.7,
+              "h": 608.2,
+              "sw": 894,
+              "cw": 894,
+              "ox": false
+            },
+            "mb": {
+              "sw": 914,
+              "cw": 914,
+              "ox": false
+            }
+          },
+          {
+            "tab": "contest",
+            "pane": "contest",
+            "paneBox": {
+              "w": 1047.7,
+              "h": 3964.5,
+              "sw": 894,
+              "cw": 894,
+              "ox": false
+            },
+            "mb": {
+              "sw": 914,
+              "cw": 914,
+              "ox": false
+            }
+          },
+          {
+            "tab": "collection",
+            "pane": "collection",
+            "paneBox": {
+              "w": 1047.7,
+              "h": 3725.6,
+              "sw": 894,
+              "cw": 894,
+              "ox": false
+            },
+            "mb": {
+              "sw": 914,
+              "cw": 914,
+              "ox": false
+            }
+          },
+          {
+            "tab": "ledger",
+            "pane": "ledger",
+            "paneBox": {
+              "w": 1047.7,
+              "h": 424.2,
+              "sw": 894,
+              "cw": 894,
+              "ox": false
+            },
+            "mb": {
+              "sw": 914,
+              "cw": 914,
+              "ox": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "d04_deep_palette_targets_collection_contest_shop",
+      "ok": true,
+      "detail": {
+        "cchip": [
+          {
+            "bg": "rgb(255, 248, 230)",
+            "color": "rgb(38, 48, 60)",
+            "border": "2px solid rgb(122, 74, 54)",
+            "shadow": "none",
+            "w": 50.4,
+            "h": 32.8,
+            "text": "？？"
+          }
+        ],
+        "tcard": [
+          {
+            "bg": "rgb(251, 240, 205)",
+            "color": "rgb(122, 74, 54)",
+            "border": "2px solid rgb(122, 74, 54)",
+            "shadow": "rgb(201, 162, 107) 0px 0px 0px 1px inset",
+            "w": 116.6,
+            "h": 32.8,
+            "text": "第一碗 0 / 1"
+          }
+        ],
+        "twhat": [
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(38, 48, 60)",
+            "border": "0px none rgb(38, 48, 60)",
+            "shadow": "none",
+            "w": 311.7,
+            "h": 21.1,
+            "text": "够不够味：酸、辣、咸、鲜压不压得住粉味"
+          }
+        ],
+        "tgname": [
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(38, 48, 60)",
+            "border": "0px none rgb(38, 48, 60)",
+            "shadow": "none",
+            "w": 1047.7,
+            "h": 21.1,
+            "text": "街道办级 · 0/5"
+          }
+        ],
+        "lmeta": [
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(122, 74, 54)",
+            "border": "0px none rgb(122, 74, 54)",
+            "shadow": "none",
+            "w": 1031.3,
+            "h": 21.1,
+            "text": "「老友粉的魂，多一勺酸笋多一层爽。」"
+          }
+        ],
+        "lsi": [
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(38, 48, 60)",
+            "border": "0px none rgb(38, 48, 60)",
+            "shadow": "none",
+            "w": 151.2,
+            "h": 16.4,
+            "text": "堂食 + 分店营收 ¥0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d05_recipe_beat_off_button_v5",
+      "ok": true,
+      "detail": {
+        "beatOff": [
+          {
+            "bg": "rgb(244, 228, 188)",
+            "color": "rgb(122, 74, 54)",
+            "border": "3px solid rgb(23, 24, 32)",
+            "shadow": "none",
+            "w": 76.2,
+            "h": 51.6,
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "d06_month_report_card_v5",
+      "ok": true,
+      "detail": {
+        "inject": {
+          "ok": true
+        },
+        "report": {
+          "exists": true,
+          "bg": "rgb(255, 248, 230)",
+          "border": "3px solid rgb(23, 24, 32)",
+          "shadow": "rgb(53, 34, 36) 4px 4px 0px 0px",
+          "text": "第 1 年结算 A 营收 ¥52,350 / 目标 ¥180,000 客流 1235 位 · 平均满意度 63.2 奖金 ¥2,000 收下奖金",
+          "wideBtn": {
+            "bg": "rgb(215, 163, 67)",
+            "color": "rgb(23, 24, 32)",
+            "border": "2px solid rgb(23, 24, 32)"
+          }
+        }
+      }
+    },
+    {
+      "id": "p01_portrait_v5_steps_chips_live_readable",
+      "ok": true,
+      "detail": {
+        "base": {
+          "skin": "v5",
+          "stage": {
+            "w": 390,
+            "h": 843.7
+          },
+          "scale": 0.6771,
+          "pill": {
+            "bg": "rgb(61, 125, 80)",
+            "color": "rgb(255, 253, 242)",
+            "border": "2px solid rgb(23, 24, 32)",
+            "w": 89.2,
+            "h": 44
+          },
+          "docSW": 390,
+          "vw": 390
+        },
+        "stepBgs": [
+          "rgb(232, 178, 76)",
+          "rgb(232, 178, 76)",
+          "rgb(255, 243, 210)",
+          "rgb(255, 243, 210)"
+        ],
+        "chipCount": 21
+      }
+    },
+    {
+      "id": "p02_portrait_seven_tabs_fit_44px_14px_and_click",
+      "ok": true,
+      "detail": {
+        "tabs": {
+          "scale": 0.6771,
+          "tabs": [
+            {
+              "txt": "配方",
+              "x": 14.2,
+              "right": 58.2,
+              "w": 44,
+              "h": 44,
+              "fs": 20.68
+            },
+            {
+              "txt": "员工",
+              "x": 59.6,
+              "right": 103.5,
+              "w": 44,
+              "h": 44,
+              "fs": 20.68
+            },
+            {
+              "txt": "店铺",
+              "x": 104.9,
+              "right": 148.9,
+              "w": 44,
+              "h": 44,
+              "fs": 20.68
+            },
+            {
+              "txt": "手艺",
+              "x": 150.2,
+              "right": 194.2,
+              "w": 44,
+              "h": 44,
+              "fs": 20.68
+            },
+            {
+              "txt": "比赛",
+              "x": 195.6,
+              "right": 239.6,
+              "w": 44,
+              "h": 44,
+              "fs": 20.68
+            },
+            {
+              "txt": "图鉴",
+              "x": 240.9,
+              "right": 284.9,
+              "w": 44,
+              "h": 44,
+              "fs": 20.68
+            },
+            {
+              "txt": "账本",
+              "x": 286.3,
+              "right": 330.3,
+              "w": 44,
+              "h": 44,
+              "fs": 20.68
+            }
+          ],
+          "rightEdge": 378.5,
+          "sw": 538,
+          "cw": 538
+        },
+        "clicked": [
+          "recipe",
+          "staff",
+          "shop",
+          "perk",
+          "contest",
+          "collection",
+          "ledger"
+        ]
+      }
+    },
+    {
+      "id": "p03_collection_legend_wraps_no_cutoff",
+      "ok": true,
+      "detail": {
+        "pane": "collection",
+        "mbRight": 382.6,
+        "mbSW": 554,
+        "mbCW": 554,
+        "mbOx": false,
+        "rows": 4,
+        "rowOverflow": 0,
+        "whatWhiteSpace": "normal",
+        "whatOverflow": "visible",
+        "sumCount": 17,
+        "sumMinH": 44.6669921875,
+        "readCount": 0
+      }
+    },
+    {
+      "id": "p04_manuals_all_44px_and_click_marks_read",
+      "ok": true,
+      "detail": {
+        "sumCount": 17,
+        "sumMinH": 44.6669921875,
+        "readBefore": 0,
+        "readAfter": 1
+      }
+    },
+    {
+      "id": "p05_restart_button_44px_right_of_meta_same_row",
+      "ok": true,
+      "detail": {
+        "btn": {
+          "x": 298.8,
+          "y": 778.6,
+          "w": 72.2,
+          "h": 44.7,
+          "fs": 20.68,
+          "color": "rgb(23, 24, 32)",
+          "bg": "rgb(255, 248, 230)"
+        },
+        "meta": {
+          "x": 19,
+          "right": 294.7,
+          "cy": 800.9
+        },
+        "btnCy": 800.9,
+        "rightOfMeta": true,
+        "sameRow": true
+      }
+    },
+    {
+      "id": "p06_staff_contest_lbtns_44px",
+      "ok": true,
+      "detail": {
+        "staff": {
+          "pane": "staff",
+          "count": 3,
+          "minW": 44.667442321777344,
+          "minH": 43.99029541015625
+        },
+        "contest": {
+          "pane": "contest",
+          "count": 24,
+          "minW": 44.667442321777344,
+          "minH": 43.990234375
+        }
+      }
+    },
+    {
+      "id": "p07_daily_not_hit_by_classic_deep_or_portrait",
+      "ok": true,
+      "detail": {
+        "skin": null,
+        "entry": true,
+        "cstep": 0,
+        "modalPane": 0,
+        "bodyText": "开 张\n先挑铺面，再起个街坊叫得顺口的名字。转让费一次性付，房租每月从账上扣。\n"
+      }
+    },
+    {
+      "id": "p08_landscape_guard_stage_unchanged_and_perk_4col_fit",
+      "ok": true,
+      "detail": {
+        "land": {
+          "skin": "v5",
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 844,
+            "h": 390
+          },
+          "portraitMQ": false,
+          "dock": "strip",
+          "left": "block",
+          "docSW": 844
+        },
+        "modal": {
+          "modal": true,
+          "title": "手艺 · 点数树",
+          "box": {
+            "bg": "rgb(251, 240, 205)",
+            "border": "3px solid rgb(23, 24, 32)",
+            "shadow": "rgb(53, 34, 36) 6px 6px 0px 0px",
+            "w": 654.3,
+            "h": 383
+          },
+          "pane": "perk",
+          "mb": {
+            "sw": 1494,
+            "cw": 1494,
+            "ox": false
+          }
+        },
+        "perks": {
+          "count": 16,
+          "cols": 4,
+          "pw": 0,
+          "ox": false,
+          "modalRight": 749.1
+        }
+      }
+    },
+    {
+      "id": "z_no_page_or_console_errors",
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    }
+  ],
+  "errors": []
+}

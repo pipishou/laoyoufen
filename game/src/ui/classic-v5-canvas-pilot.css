@@ -1,0 +1,38 @@
+/*
+ * MB110′ · S3 单屏 canvas 试点样式（账本 · 月报摘要，只读）。
+ * 默认不挂载任何节点：flag 关闭时这份样式不会影响 DOM。
+ * W0 接线：index.html 的 classic-v5-cookmanual.css 之后加
+ *   <link rel="stylesheet" href="./src/ui/classic-v5-canvas-pilot.css">
+ * 覆盖层挂在 document.body（不是 #stage 里），避开舞台 transform 缩放。
+ * z-index 9500：压过面板底下的舞台层，低于今日牌/手册的 9600 与建店提示 10000。
+ */
+.classic-canvas-pilot {
+  position: fixed;
+  z-index: 9500;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: #fbf0cd;
+  border: 3px solid #171820;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 6px 6px 0 rgba(23, 24, 32, 0.28);
+  /* 只读、不抢交互：滚轮/点击穿到底下的 DOM 账本，页签与关闭键仍可点。 */
+  pointer-events: none;
+}
+
+.classic-canvas-pilot[hidden] {
+  display: none !important;
+}
+
+.classic-canvas-pilot > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+}

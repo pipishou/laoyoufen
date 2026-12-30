@@ -156,22 +156,37 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
   const wrap = document.createElement("div");
   wrap.className = "modal";
   wrap.hidden = true;
+  // 批 MB110′（P1432 · S0）：classic 面板弹层的无障碍语义（只补属性，不改布局）。
+  // aria-label 由 syncTitleLabel() 跟着当前页标题同步（见下）。
+  wrap.setAttribute("role", "dialog");
+  wrap.setAttribute("aria-modal", "true");
+  wrap.setAttribute("aria-label", "面板");
+  wrap.tabIndex = -1;
   wrap.innerHTML = `
     <div class="modalbox card">
       <div class="modalhd">
         <div class="mtitle" data-mtitle>配方研发</div>
-        <div class="mtabs">${TABS.map((t) => `<button type="button" data-tab2="${t.id}">${t.label}</button>`).join("")}</div>
+        <div class="mtabs" role="tablist" aria-label="主面板页签">${TABS.map((t) => `<button type="button" role="tab" id="mtab-${t.id}" aria-controls="pane-${t.id}" aria-selected="${t.id === "recipe" ? "true" : "false"}" data-tab2="${t.id}">${t.label}</button>`).join("")}</div>
         <button type="button" class="mclose" data-mclose title="关闭">×</button>
       </div>
       <div class="modalbody">${recipeHtml()}
-        <section class="pane" data-pane="staff" hidden><div data-body="staff"></div></section>
-        <section class="pane" data-pane="shop" hidden><div data-body="shop"></div></section>
-        <section class="pane" data-pane="perk" hidden><div data-body="perk"></div></section>
-        <section class="pane" data-pane="contest" hidden><div data-body="contest"></div></section>
-        <section class="pane" data-pane="collection" hidden><div data-body="collection"></div></section>
-        <section class="pane" data-pane="ledger" hidden><div data-body="ledger"></div></section>
+        <section class="pane" data-pane="staff" id="pane-staff" role="tabpanel" aria-labelledby="mtab-staff" hidden><div data-body="staff"></div></section>
+        <section class="pane" data-pane="shop" id="pane-shop" role="tabpanel" aria-labelledby="mtab-shop" hidden><div data-body="shop"></div></section>
+        <section class="pane" data-pane="perk" id="pane-perk" role="tabpanel" aria-labelledby="mtab-perk" hidden><div data-body="perk"></div></section>
+        <section class="pane" data-pane="contest" id="pane-contest" role="tabpanel" aria-labelledby="mtab-contest" hidden><div data-body="contest"></div></section>
+        <section class="pane" data-pane="collection" id="pane-collection" role="tabpanel" aria-labelledby="mtab-collection" hidden><div data-body="collection"></div></section>
+        <section class="pane" data-pane="ledger" id="pane-ledger" role="tabpanel" aria-labelledby="mtab-ledger" hidden><div data-body="ledger"></div></section>
       </div>
     </div>`;
+  // 批 MB110′（P1432 · S0）：配方页的 section 由 recipe.ts 的 recipeHtml() 产出，旧测试（mb35b E2）
+  // 钉着它原样的开标签字面 `<section class="pane" data-pane="recipe">`，所以不动那份模板，
+  // 在这里统一补 pane 语义（id 与 aria-controls="pane-recipe" 对应，与另外六个静态 pane 等价）。
+  const recipePane = wrap.querySelector<HTMLElement>('[data-pane="recipe"]');
+  if (recipePane) {
+    recipePane.id = "pane-recipe";
+    recipePane.setAttribute("role", "tabpanel");
+    recipePane.setAttribute("aria-labelledby", "mtab-recipe");
+  }
   root.appendChild(wrap);
 
   const title = wrap.querySelector("[data-mtitle]") as HTMLElement;
@@ -182,6 +197,8 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     title.setAttribute("title", text);
     if (desc) title.setAttribute("aria-label", desc);
     else title.setAttribute("aria-label", text);
+    // 批 MB110′（P1432 · S0）：弹层自身的可读名称 = 当前页标题（没有就退回「面板」）。
+    wrap.setAttribute("aria-label", desc || text || "面板");
     // 批 MB73′（解 P1297）：旧实例被移出文档后在下一拍自清，不再留住 observer。
     if (!title.isConnected) {
       titleObserver?.disconnect();
@@ -332,6 +349,8 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     wrap.querySelectorAll<HTMLElement>("[data-tab2]").forEach((b) => {
       const on = b.dataset.tab2 === tab;
       b.classList.toggle("on", on);
+      // 批 MB110′（P1432 · S0）：当前页 aria-selected=true，其余 false（与 .on 同拍同步）。
+      b.setAttribute("aria-selected", on ? "true" : "false");
       // 批 BY′（解 P602）：条子在手机上会横向溢出（七枚、每枚至少 --tap-min 宽），
       // 第四枚「手艺」原本正好落在可视区外，点不到。只动条子自己的 scrollLeft，
       // 不用 scrollIntoView —— 那个会连带把祖先容器上下滚一下，帧差门在 768×1024
@@ -372,12 +391,91 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     }
   };
 
+  /**
+   * 批 MB110′（P1432 · S0）：弹层焦点管理（不改点击/关闭语义）。
+   * - 打开：记住打开前的焦点（触发按钮）→ 焦点进入当前页签；
+   * - Tab / Shift+Tab：在弹层内可聚焦元素之间循环（首尾回绕，焦点落在弹层容器上时也接住）；
+   * - 关闭（× / Esc 同一条 close 路径）：摘掉监听，把焦点还给触发按钮（失效时退回底栏当前页签）。
+   * 文档级 keydown 只在打开期间挂着；有别的可见 .modal（设置/事件/打烊单）时让给它们。
+   */
+  let returnFocus: HTMLElement | null = null;
+  const otherModalOpen = (): boolean => {
+    const modals = root.querySelectorAll<HTMLElement>(".modal");
+    for (const m of modals) {
+      if (m !== wrap && !m.hidden) return true;
+    }
+    return false;
+  };
+  const focusablesInPanel = (): HTMLElement[] => {
+    const nodes = wrap.querySelectorAll<HTMLElement>(
+      'button, a[href], area[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])',
+    );
+    return [...nodes].filter(
+      (n) =>
+        !(n as HTMLButtonElement).disabled &&
+        !n.hasAttribute("disabled") &&
+        !n.closest("[hidden]") &&
+        n.getClientRects().length > 0,
+    );
+  };
+  function onPanelKeydown(ev: KeyboardEvent): void {
+    if (wrap.hidden || !wrap.isConnected) return;
+    if (otherModalOpen()) return;
+    if (ev.key === "Escape") {
+      // 只关自己，不 stopPropagation：挂在本层之上的 .modal（事件单/打烊单/设置）各自的
+      // window 级 Esc 处理照旧能收到这一下（以前面板不吃 Esc，不能把别人的键吞掉）。
+      ev.preventDefault();
+      close();
+      return;
+    }
+    if (ev.key !== "Tab") return;
+    const list = focusablesInPanel();
+    const first = list[0];
+    const last = list[list.length - 1];
+    if (!first || !last) {
+      ev.preventDefault();
+      wrap.focus({ preventScroll: true });
+      return;
+    }
+    const active = document.activeElement as HTMLElement | null;
+    const inside = active ? wrap.contains(active) : false;
+    if (ev.shiftKey && (!inside || active === first || active === wrap)) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && (!inside || active === last)) {
+      ev.preventDefault();
+      first.focus();
+    }
+  }
   const open = (tab: PanelTab, anchor?: string): void => {
+    if (wrap.hidden) {
+      const ae = document.activeElement;
+      if (
+        ae instanceof HTMLElement &&
+        ae !== document.body &&
+        ae !== document.documentElement &&
+        !wrap.contains(ae)
+      ) {
+        returnFocus = ae;
+      }
+    }
     wrap.hidden = false;
     show(tab, anchor);
+    document.removeEventListener("keydown", onPanelKeydown);
+    document.addEventListener("keydown", onPanelKeydown);
+    const landing = wrap.querySelector<HTMLElement>(`[data-tab2="${tab}"]`);
+    (landing ?? wrap).focus({ preventScroll: true });
   };
   const close = (): void => {
+    if (wrap.hidden) return;
     wrap.hidden = true;
+    document.removeEventListener("keydown", onPanelKeydown);
+    const back =
+      returnFocus && returnFocus.isConnected && !returnFocus.closest("[hidden]")
+        ? returnFocus
+        : root.querySelector<HTMLElement>(`[data-tab="${current}"]`);
+    returnFocus = null;
+    if (back && back.isConnected) back.focus({ preventScroll: true });
   };
 
   // ---- 一次性绑定 ----

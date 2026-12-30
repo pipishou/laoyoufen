@@ -1,0 +1,54 @@
+/* ── 批 MB109′ · P1433：竖屏像素适配安全开关（默认关闭；?pixelFit=… 触发）────────────
+ * 单独成文件：不改 classic-v5.css 的默认画布/背景规则（mb98 契约：classic-v5.css 竖屏规则不变）。
+ * 默认（无 data-pixel-fit）行为一字不改：
+ *   · #game canvas：mobile.css 的 object-fit: cover + center bottom —— 位图 512×384 等比放大、
+ *     左右裁切（不是拉伸；见 runs/W0-mb109/p1433-notes.md 的合成与实测对照）。
+ *   · .classic-v5-bg：width:100%; height:auto; object-fit:contain —— 整幅 720×450 可见；
+ *     360 宽屏 fit 恰为 0.5×（精确半倍），390/412 为 0.5417×/0.5722×（非整数 contain，
+ *     标签由 src/ui/pixelScale.ts 的 fitScaleLabel 如实标注，不写假整数）。
+ * 可选开关（viewport.ts 的 initViewport 读到 URL 参数后写 html[data-pixel-fit]）：
+ *   ?pixelFit=contain → 游戏画布改 4:3 contain + 顶部对齐：整幅 512×384 可见（360 宽下
+ *                        屏幕 360×270），底部留白落在 #game 盒内；#stage 逻辑宽 576 与
+ *                        HUD 纵向堆叠 / 触控目标均不动。
+ *   ?pixelFit=half    → 背景锁定 0.5× 精确半倍：屏幕宽 = 720×0.5 = 360px（舞台内
+ *                        360px × --stage-inv），390/412 宽屏右侧分别留 30px / 52px 的
+ *                        #stage 深色底（#101923）；像素采样仍为 pixelated。
+ *   ?pixelFit=integer → 批 MB110′ 起走「设备物理像素整数档」：viewport.ts 按
+ *                        k = floor(contain fit × devicePixelRatio) 取最大正整数档，
+ *                        CSS 倍数 = k / dpr（每个源像素占 k 个物理像素）。
+ *                        DPR2：0.5× CSS = 360 CSS px = 720 物理px（1 物理px/源px），
+ *                              360/390/412 竖屏都放得下（390/412 右侧留深色底）；
+ *                        DPR3：1/3× CSS = 240 CSS px = 720 物理px（1 物理px/源px）；
+ *                              2/3× CSS 要 1440 物理px，放不下，不采用；
+ *                        DPR 不足（如 DPR1 的 360 物理px < 720）→ 无整数档，viewport.ts
+ *                              不写 tier、写 data-pixel-fit-fallback="1"，本文件不命中，
+ *                              保持默认 contain 并如实标注。
+ */
+html[data-classic-skin="v5"][data-stage="portrait"][data-pixel-fit="contain"] #game canvas {
+  object-fit: contain !important;
+  object-position: center top !important;
+}
+
+html[data-classic-skin="v5"][data-stage="portrait"][data-pixel-fit="half"] #hud > .classic-v5-bg {
+  inset: 0 auto auto 0 !important;
+  width: calc(360px * var(--stage-inv, 1)) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: left top !important;
+}
+
+/* ── 批 MB110′ · P1433：integer 模式的设备物理像素整数档 ────────────────────────────
+ * 只挂 [data-pixel-fit-tier]：该属性只有 viewport.ts 在 pixelFit === "integer" 且真的
+ * 找到整数档时才写（"css" 或 "device"）；无档回退 contain 时不写 → 本规则不命中。
+ * --pixel-fit-css-w 是该档位在屏幕上的 CSS 宽度（720 × scale），经 --stage-inv 换回舞台内 px。
+ * 默认（无 data-pixel-fit）与 contain / half 都不带 tier 属性，零变化。
+ */
+html[data-classic-skin="v5"][data-stage="portrait"][data-pixel-fit-tier] #hud > .classic-v5-bg {
+  inset: 0 auto auto 0 !important;
+  width: calc(var(--pixel-fit-css-w) * var(--stage-inv, 1)) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: left top !important;
+}

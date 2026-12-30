@@ -1,0 +1,407 @@
+{
+  "probe": "mb110",
+  "url": "http://localhost:4278/",
+  "checks": [
+    {
+      "id": "d01_tab_and_pane_aria",
+      "ok": true,
+      "detail": {
+        "tabs": 7,
+        "panes": 7,
+        "tablist": "tablist",
+        "selectedCount": 1
+      }
+    },
+    {
+      "id": "d03_dialog_semantics_and_focus_in",
+      "ok": true,
+      "detail": {
+        "role": "dialog",
+        "ariaModal": "true",
+        "ariaLabel": "配方研发 · 汤 / 粉 / 浇头",
+        "active": {
+          "tag": "BUTTON",
+          "id": "mtab-recipe",
+          "inModal": true
+        }
+      }
+    },
+    {
+      "id": "d02_seven_tabs_switch_sync",
+      "ok": true,
+      "detail": {
+        "round": [
+          {
+            "tab": "recipe",
+            "ok": true,
+            "visiblePane": "recipe",
+            "selected": 1
+          },
+          {
+            "tab": "staff",
+            "ok": true,
+            "visiblePane": "staff",
+            "selected": 1
+          },
+          {
+            "tab": "shop",
+            "ok": true,
+            "visiblePane": "shop",
+            "selected": 1
+          },
+          {
+            "tab": "perk",
+            "ok": true,
+            "visiblePane": "perk",
+            "selected": 1
+          },
+          {
+            "tab": "contest",
+            "ok": true,
+            "visiblePane": "contest",
+            "selected": 1
+          },
+          {
+            "tab": "collection",
+            "ok": true,
+            "visiblePane": "collection",
+            "selected": 1
+          },
+          {
+            "tab": "ledger",
+            "ok": true,
+            "visiblePane": "ledger",
+            "selected": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "d04_focus_trap_stays_in_modal",
+      "ok": true,
+      "detail": {
+        "steps": 18,
+        "escaped": 0,
+        "first": [
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "×",
+            "inModal": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "mtab-recipe",
+            "text": "配方",
+            "inModal": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "mtab-staff",
+            "text": "员工",
+            "inModal": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "mtab-shop",
+            "text": "店铺",
+            "inModal": true
+          }
+        ],
+        "last": [
+          {
+            "tag": "BUTTON",
+            "id": "mtab-ledger",
+            "text": "账本",
+            "inModal": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "mtab-collection",
+            "text": "图鉴",
+            "inModal": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "mtab-contest",
+            "text": "比赛",
+            "inModal": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "d05_esc_closes_and_refocuses_opener",
+      "ok": true,
+      "detail": {
+        "modalHidden": true,
+        "activeTag": "BUTTON",
+        "activeTab": "recipe",
+        "sameOpener": true,
+        "openerConnected": true
+      }
+    },
+    {
+      "id": "d06_rename_input_visible_focus_ring",
+      "ok": true,
+      "detail": {
+        "found": true,
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(232, 181, 77)",
+        "boxShadow": "rgb(23, 24, 32) 0px 0px 0px 2px"
+      }
+    },
+    {
+      "id": "d07_default_no_canvas_pilot_dom",
+      "ok": true,
+      "detail": {
+        "frameCount": 0,
+        "canvasPilotAttr": 0
+      }
+    },
+    {
+      "id": "c01_canvas_pilot_visible_aligned_and_painted",
+      "ok": true,
+      "detail": {
+        "frameFound": true,
+        "hidden": false,
+        "ariaHidden": "true",
+        "pointerEvents": "none",
+        "zIndex": "9500",
+        "rect": {
+          "x": 184,
+          "y": 251,
+          "w": 1071,
+          "h": 466
+        },
+        "bodyRect": {
+          "x": 184.4,
+          "y": 251.4,
+          "w": 1071.1,
+          "h": 466.4
+        },
+        "canvas": {
+          "w": 960,
+          "h": 600,
+          "nonBlank": 445510
+        },
+        "domLedgerPresent": true,
+        "domLedgerChars": 231,
+        "panelOpen": true,
+        "modalHidden": false
+      }
+    },
+    {
+      "id": "c02_canvas_pilot_noninteractive_and_dom_ledger_kept",
+      "ok": true,
+      "detail": {
+        "pointerEvents": "none",
+        "ariaHidden": "true",
+        "zIndex": "9500",
+        "domLedgerChars": 231
+      }
+    },
+    {
+      "id": "c03_pilot_hides_on_other_tab_and_close",
+      "ok": true,
+      "detail": {
+        "onRecipeHidden": true,
+        "backHidden": false,
+        "closedHidden": true,
+        "panelOpen": false,
+        "modalHidden": null
+      }
+    },
+    {
+      "id": "n01_daily_guard_no_classic_pilot",
+      "ok": true,
+      "detail": {
+        "skin": null,
+        "site": true,
+        "pilot": 0,
+        "classicModal": 0,
+        "a11yRole": 0
+      }
+    }
+  ],
+  "errors": [],
+  "detail": {
+    "open": {
+      "found": true,
+      "role": "dialog",
+      "ariaModal": "true",
+      "ariaLabel": "配方研发 · 汤 / 粉 / 浇头",
+      "tabIndex": "-1",
+      "tablistRole": "tablist",
+      "tabs": [
+        {
+          "id": "mtab-recipe",
+          "tab": "recipe",
+          "role": "tab",
+          "selected": "true",
+          "controls": "pane-recipe",
+          "controlsExists": true,
+          "text": "配方"
+        },
+        {
+          "id": "mtab-staff",
+          "tab": "staff",
+          "role": "tab",
+          "selected": "false",
+          "controls": "pane-staff",
+          "controlsExists": true,
+          "text": "员工"
+        },
+        {
+          "id": "mtab-shop",
+          "tab": "shop",
+          "role": "tab",
+          "selected": "false",
+          "controls": "pane-shop",
+          "controlsExists": true,
+          "text": "店铺"
+        },
+        {
+          "id": "mtab-perk",
+          "tab": "perk",
+          "role": "tab",
+          "selected": "false",
+          "controls": "pane-perk",
+          "controlsExists": true,
+          "text": "手艺"
+        },
+        {
+          "id": "mtab-contest",
+          "tab": "contest",
+          "role": "tab",
+          "selected": "false",
+          "controls": "pane-contest",
+          "controlsExists": true,
+          "text": "比赛"
+        },
+        {
+          "id": "mtab-collection",
+          "tab": "collection",
+          "role": "tab",
+          "selected": "false",
+          "controls": "pane-collection",
+          "controlsExists": true,
+          "text": "图鉴"
+        },
+        {
+          "id": "mtab-ledger",
+          "tab": "ledger",
+          "role": "tab",
+          "selected": "false",
+          "controls": "pane-ledger",
+          "controlsExists": true,
+          "text": "账本"
+        }
+      ],
+      "panes": [
+        {
+          "id": "pane-recipe",
+          "pane": "recipe",
+          "role": "tabpanel",
+          "labelledby": "mtab-recipe",
+          "hidden": false,
+          "labelledExists": true,
+          "visible": true
+        },
+        {
+          "id": "pane-staff",
+          "pane": "staff",
+          "role": "tabpanel",
+          "labelledby": "mtab-staff",
+          "hidden": true,
+          "labelledExists": true,
+          "visible": false
+        },
+        {
+          "id": "pane-shop",
+          "pane": "shop",
+          "role": "tabpanel",
+          "labelledby": "mtab-shop",
+          "hidden": true,
+          "labelledExists": true,
+          "visible": false
+        },
+        {
+          "id": "pane-perk",
+          "pane": "perk",
+          "role": "tabpanel",
+          "labelledby": "mtab-perk",
+          "hidden": true,
+          "labelledExists": true,
+          "visible": false
+        },
+        {
+          "id": "pane-contest",
+          "pane": "contest",
+          "role": "tabpanel",
+          "labelledby": "mtab-contest",
+          "hidden": true,
+          "labelledExists": true,
+          "visible": false
+        },
+        {
+          "id": "pane-collection",
+          "pane": "collection",
+          "role": "tabpanel",
+          "labelledby": "mtab-collection",
+          "hidden": true,
+          "labelledExists": true,
+          "visible": false
+        },
+        {
+          "id": "pane-ledger",
+          "pane": "ledger",
+          "role": "tabpanel",
+          "labelledby": "mtab-ledger",
+          "hidden": true,
+          "labelledExists": true,
+          "visible": false
+        }
+      ],
+      "visiblePane": "recipe",
+      "visiblePaneCount": 1,
+      "selectedCount": 1,
+      "active": {
+        "tag": "BUTTON",
+        "id": "mtab-recipe",
+        "inModal": true
+      }
+    },
+    "canvas": {
+      "frameFound": true,
+      "hidden": false,
+      "ariaHidden": "true",
+      "pointerEvents": "none",
+      "zIndex": "9500",
+      "rect": {
+        "x": 184,
+        "y": 251,
+        "w": 1071,
+        "h": 466
+      },
+      "bodyRect": {
+        "x": 184.4,
+        "y": 251.4,
+        "w": 1071.1,
+        "h": 466.4
+      },
+      "canvas": {
+        "w": 960,
+        "h": 600,
+        "nonBlank": 445510
+      },
+      "domLedgerPresent": true,
+      "domLedgerChars": 231,
+      "panelOpen": true,
+      "modalHidden": false
+    }
+  },
+  "ok": true
+}
