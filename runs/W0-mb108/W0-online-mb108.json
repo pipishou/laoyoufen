@@ -1,0 +1,746 @@
+{
+  "started_at": "2026-12-30T12:12:44",
+  "browser": "Chromium 148.0.7778.96",
+  "base": "http://8.134.86.249/laoyoufen/",
+  "deployed": {
+    "base": "http://8.134.86.249/laoyoufen/",
+    "rows": [
+      {
+        "path": "assets/beat-DuYIH23j.js",
+        "status": 200,
+        "bytes": 3283,
+        "same": true
+      },
+      {
+        "path": "assets/fusion-pixel-12px-proportional-sc-Dg3Ujgsw.woff2",
+        "status": 200,
+        "bytes": 69404,
+        "same": true
+      },
+      {
+        "path": "assets/index-DoQjotYU.js",
+        "status": 200,
+        "bytes": 803793,
+        "same": true
+      },
+      {
+        "path": "assets/index-xe2ZAp1g.css",
+        "status": 200,
+        "bytes": 230338,
+        "same": true
+      },
+      {
+        "path": "assets/ledger-DFCpnf4i.js",
+        "status": 200,
+        "bytes": 8666,
+        "same": true
+      },
+      {
+        "path": "assets/panels-DLxtXwgV.js",
+        "status": 200,
+        "bytes": 100141,
+        "same": true
+      },
+      {
+        "path": "assets/phaser-DMFiJx3L.js",
+        "status": 200,
+        "bytes": 1194434,
+        "same": true
+      },
+      {
+        "path": "assets/posterView-quTgZydV.js",
+        "status": 200,
+        "bytes": 17693,
+        "same": true
+      },
+      {
+        "path": "assets/setup-CO5IpQqm.js",
+        "status": 200,
+        "bytes": 3874,
+        "same": true
+      },
+      {
+        "path": "assets/world-aOKTtl_s.js",
+        "status": 200,
+        "bytes": 11802,
+        "same": true
+      },
+      {
+        "path": "assets.manifest.json",
+        "status": 200,
+        "bytes": 15981,
+        "same": true
+      },
+      {
+        "path": "icons/favicon-32.png",
+        "status": 200,
+        "bytes": 233,
+        "same": true
+      },
+      {
+        "path": "icons/icon-192.png",
+        "status": 200,
+        "bytes": 672,
+        "same": true
+      },
+      {
+        "path": "icons/icon-512-maskable.png",
+        "status": 200,
+        "bytes": 2037,
+        "same": true
+      },
+      {
+        "path": "icons/icon-512.png",
+        "status": 200,
+        "bytes": 2041,
+        "same": true
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "bytes": 2451,
+        "same": true
+      },
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "bytes": 991,
+        "same": true
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "bytes": 4477,
+        "same": true
+      }
+    ],
+    "checked": 18,
+    "same": 18,
+    "html_bytes": 2412,
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "assets/index-DoQjotYU.js",
+      "assets/index-xe2ZAp1g.css"
+    ]
+  },
+  "daily_select": {
+    "act": "cards",
+    "art": "v5",
+    "select": {
+      "ready": "1",
+      "issues": ""
+    },
+    "cards": 3
+  },
+  "desktop": {
+    "home": {
+      "skin": "v5",
+      "docSW": 1440,
+      "vw": 1440,
+      "vh": 900,
+      "cookSlot": {
+        "x": 141.1,
+        "y": 543.8,
+        "w": 199.2,
+        "h": 35.2,
+        "display": "flex"
+      },
+      "trig": {
+        "x": 141.1,
+        "y": 543.8,
+        "w": 199.2,
+        "h": 35.2,
+        "display": "flex"
+      },
+      "topTrig": null,
+      "dockTrig": null,
+      "dockRow": null,
+      "fb": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "inline-block"
+      },
+      "overlayHidden": true,
+      "dialog": {
+        "status": null,
+        "canTap": null,
+        "sw": 0,
+        "cw": 0,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "flex"
+        }
+      },
+      "progress": "0",
+      "fill": "",
+      "verdict": "",
+      "feedback": "",
+      "active": ""
+    },
+    "s2": {
+      "cash": "¥15,000",
+      "rev": "0",
+      "target": "¥21,000",
+      "grade": "0",
+      "pdate": "第1年1月1日 06:00",
+      "code": "WENX7E",
+      "total": "68",
+      "subs": "汤 59 · 粉 79 · 魅 30 · 门店 66",
+      "state": {
+        "cash": 15000,
+        "monthRevenue": 0,
+        "monthTarget": 21000,
+        "gradeLevel": 0,
+        "connectCode": "WENX7E"
+      }
+    },
+    "legend": {
+      "found": true,
+      "legend": true,
+      "color": "rgb(122, 74, 54)",
+      "text": "座位\n后厨\n墙面\n柜台\n摆设\n客人\n店员",
+      "swatches": 7,
+      "sample": [
+        {
+          "cls": "smk sm-seat",
+          "text": "",
+          "shadow": "rgb(23, 24, 32) 0px 0px 0px 2px, rgb(122, 74, 54) -2px -2px 0px 0px inset",
+          "bg": "rgb(215, 163, 67)"
+        },
+        {
+          "cls": "smk sm-kitchen",
+          "text": "",
+          "shadow": "rgb(23, 24, 32) 0px 0px 0px 2px, rgb(122, 74, 54) -2px -2px 0px 0px inset",
+          "bg": "rgb(191, 58, 57)"
+        },
+        {
+          "cls": "smk sm-wall",
+          "text": "",
+          "shadow": "rgb(23, 24, 32) 0px 0px 0px 2px, rgb(122, 74, 54) -2px -2px 0px 0px inset",
+          "bg": "rgb(30, 78, 89)"
+        },
+        {
+          "cls": "smk sm-counter",
+          "text": "",
+          "shadow": "rgb(23, 24, 32) 0px 0px 0px 2px, rgb(122, 74, 54) -2px -2px 0px 0px inset",
+          "bg": "rgb(61, 125, 80)"
+        },
+        {
+          "cls": "smk sm-decor",
+          "text": "",
+          "shadow": "rgb(23, 24, 32) 0px 0px 0px 2px, rgb(122, 74, 54) -2px -2px 0px 0px inset",
+          "bg": "rgb(122, 74, 54)"
+        },
+        {
+          "cls": "smk sm-cust",
+          "text": "",
+          "shadow": "rgb(23, 24, 32) 0px 0px 0px 2px, rgb(122, 74, 54) -2px -2px 0px 0px inset",
+          "bg": "rgb(215, 163, 67)"
+        },
+        {
+          "cls": "smk sm-staff",
+          "text": "",
+          "shadow": "rgb(23, 24, 32) 0px 0px 0px 2px, rgb(122, 74, 54) -2px -2px 0px 0px inset",
+          "bg": "rgb(61, 125, 80)"
+        }
+      ]
+    },
+    "flow": {
+      "canTap": true,
+      "steps": [
+        {
+          "progress": "1",
+          "fill": "25%",
+          "verdict": "",
+          "feedback": "下了「酸笋」 1/4；下一味：豆豉。"
+        },
+        {
+          "progress": "2",
+          "fill": "50%",
+          "verdict": "",
+          "feedback": "下了「豆豉」 2/4；下一味：蒜米。"
+        },
+        {
+          "progress": "3",
+          "fill": "75%",
+          "verdict": "",
+          "feedback": "下了「蒜米」 3/4；下一味：辣椒酱。"
+        },
+        {
+          "progress": "4",
+          "fill": "100%",
+          "verdict": "四料下齐：及格（错一次）。",
+          "feedback": "四料下齐：及格（错一次）。"
+        }
+      ],
+      "wrong": {
+        "skin": "v5",
+        "docSW": 1440,
+        "vw": 1440,
+        "vh": 900,
+        "cookSlot": {
+          "x": 141.1,
+          "y": 567.5,
+          "w": 199.2,
+          "h": 35.2,
+          "display": "flex"
+        },
+        "trig": {
+          "x": 141.1,
+          "y": 567.5,
+          "w": 199.2,
+          "h": 35.2,
+          "display": "flex"
+        },
+        "topTrig": null,
+        "dockTrig": null,
+        "dockRow": null,
+        "fb": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "inline-block"
+        },
+        "overlayHidden": false,
+        "dialog": {
+          "status": "cooking",
+          "canTap": "1",
+          "sw": 554,
+          "cw": 554,
+          "box": {
+            "x": 440,
+            "y": 278.9,
+            "w": 560,
+            "h": 342.2,
+            "display": "flex"
+          }
+        },
+        "progress": "0",
+        "fill": "0%",
+        "verdict": "",
+        "feedback": "顺序不对：下一味该下「酸笋」，不是「豆豉」。这一步不算，记一次错序。",
+        "active": "cookmanual-btn"
+      },
+      "done": {
+        "skin": "v5",
+        "docSW": 1440,
+        "vw": 1440,
+        "vh": 900,
+        "cookSlot": {
+          "x": 141.1,
+          "y": 567.5,
+          "w": 199.2,
+          "h": 35.2,
+          "display": "flex"
+        },
+        "trig": {
+          "x": 141.1,
+          "y": 567.5,
+          "w": 199.2,
+          "h": 35.2,
+          "display": "flex"
+        },
+        "topTrig": null,
+        "dockTrig": null,
+        "dockRow": null,
+        "fb": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "inline-block"
+        },
+        "overlayHidden": false,
+        "dialog": {
+          "status": "done",
+          "canTap": "0",
+          "sw": 554,
+          "cw": 554,
+          "box": {
+            "x": 440,
+            "y": 254,
+            "w": 560,
+            "h": 391.9,
+            "display": "flex"
+          }
+        },
+        "progress": "4",
+        "fill": "100%",
+        "verdict": "四料下齐：及格（错一次）。",
+        "feedback": "四料下齐：及格（错一次）。",
+        "active": ""
+      }
+    }
+  },
+  "portrait": {
+    "home": {
+      "skin": "v5",
+      "docSW": 390,
+      "vw": 390,
+      "vh": 844,
+      "cookSlot": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none"
+      },
+      "trig": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "inline-flex"
+      },
+      "topTrig": null,
+      "dockTrig": null,
+      "dockRow": null,
+      "fb": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "flex"
+      },
+      "overlayHidden": true,
+      "dialog": {
+        "status": null,
+        "canTap": null,
+        "sw": 0,
+        "cw": 0,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "flex"
+        }
+      },
+      "progress": "0",
+      "fill": "",
+      "verdict": "",
+      "feedback": "",
+      "active": ""
+    },
+    "data": {
+      "skin": "v5",
+      "docSW": 390,
+      "vw": 390,
+      "vh": 844,
+      "cookSlot": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none"
+      },
+      "trig": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "inline-flex"
+      },
+      "topTrig": null,
+      "dockTrig": null,
+      "dockRow": null,
+      "fb": {
+        "x": 308.4,
+        "y": 202.2,
+        "w": 70.1,
+        "h": 44,
+        "display": "flex"
+      },
+      "overlayHidden": true,
+      "dialog": {
+        "status": null,
+        "canTap": null,
+        "sw": 0,
+        "cw": 0,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "flex"
+        }
+      },
+      "progress": "0",
+      "fill": "",
+      "verdict": "",
+      "feedback": "",
+      "active": "dataclose"
+    },
+    "flow": {
+      "canTap": true,
+      "steps": [
+        {
+          "progress": "1",
+          "fill": "25%",
+          "verdict": "",
+          "feedback": "下了「酸笋」 1/4；下一味：豆豉。"
+        },
+        {
+          "progress": "2",
+          "fill": "50%",
+          "verdict": "",
+          "feedback": "下了「豆豉」 2/4；下一味：蒜米。"
+        },
+        {
+          "progress": "3",
+          "fill": "75%",
+          "verdict": "",
+          "feedback": "下了「蒜米」 3/4；下一味：辣椒酱。"
+        },
+        {
+          "progress": "4",
+          "fill": "100%",
+          "verdict": "四料下齐：到位（零错序）。",
+          "feedback": "四料下齐：到位（零错序）。"
+        }
+      ],
+      "done": {
+        "skin": "v5",
+        "docSW": 390,
+        "vw": 390,
+        "vh": 844,
+        "cookSlot": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none"
+        },
+        "trig": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "inline-flex"
+        },
+        "topTrig": null,
+        "dockTrig": null,
+        "dockRow": null,
+        "fb": {
+          "x": 308.4,
+          "y": 202.2,
+          "w": 70.1,
+          "h": 44,
+          "display": "flex"
+        },
+        "overlayHidden": false,
+        "dialog": {
+          "status": "done",
+          "canTap": "0",
+          "sw": 364,
+          "cw": 364,
+          "box": {
+            "x": 10,
+            "y": 235.3,
+            "w": 370,
+            "h": 373.4,
+            "display": "flex"
+          }
+        },
+        "progress": "4",
+        "fill": "100%",
+        "verdict": "四料下齐：到位（零错序）。",
+        "feedback": "四料下齐：到位（零错序）。",
+        "active": ""
+      }
+    }
+  },
+  "landscape": {
+    "home": {
+      "skin": "v5",
+      "docSW": 844,
+      "vw": 844,
+      "vh": 390,
+      "cookSlot": null,
+      "trig": null,
+      "topTrig": null,
+      "dockTrig": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "flex"
+      },
+      "dockRow": "pd-row pd-speed",
+      "fb": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "inline-block"
+      },
+      "overlayHidden": true,
+      "dialog": {
+        "status": null,
+        "canTap": null,
+        "sw": 0,
+        "cw": 0,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "flex"
+        }
+      },
+      "progress": "0",
+      "fill": "",
+      "verdict": "",
+      "feedback": "",
+      "active": "has-dock dock-collapsed"
+    },
+    "data": {
+      "skin": "v5",
+      "docSW": 844,
+      "vw": 844,
+      "vh": 390,
+      "cookSlot": null,
+      "trig": null,
+      "topTrig": null,
+      "dockTrig": {
+        "x": 6,
+        "y": 341,
+        "w": 82,
+        "h": 44,
+        "display": "flex"
+      },
+      "dockRow": "pd-row pd-speed",
+      "fb": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "inline-block"
+      },
+      "overlayHidden": true,
+      "dialog": {
+        "status": null,
+        "canTap": null,
+        "sw": 0,
+        "cw": 0,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "flex"
+        }
+      },
+      "progress": "0",
+      "fill": "",
+      "verdict": "",
+      "feedback": "",
+      "active": "pd-toggle"
+    },
+    "flow": {
+      "canTap": true,
+      "steps": [
+        {
+          "progress": "1",
+          "fill": "25%",
+          "verdict": "",
+          "feedback": "下了「酸笋」 1/4；下一味：豆豉。"
+        },
+        {
+          "progress": "2",
+          "fill": "50%",
+          "verdict": "",
+          "feedback": "下了「豆豉」 2/4；下一味：蒜米。"
+        },
+        {
+          "progress": "3",
+          "fill": "75%",
+          "verdict": "",
+          "feedback": "下了「蒜米」 3/4；下一味：辣椒酱。"
+        },
+        {
+          "progress": "4",
+          "fill": "100%",
+          "verdict": "四料下齐：到位（零错序）。",
+          "feedback": "四料下齐：到位（零错序）。"
+        }
+      ],
+      "done": {
+        "skin": "v5",
+        "docSW": 844,
+        "vw": 844,
+        "vh": 390,
+        "cookSlot": null,
+        "trig": null,
+        "topTrig": null,
+        "dockTrig": {
+          "x": 6,
+          "y": 341,
+          "w": 82,
+          "h": 44,
+          "display": "flex"
+        },
+        "dockRow": "pd-row pd-speed",
+        "fb": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "inline-block"
+        },
+        "overlayHidden": false,
+        "dialog": {
+          "status": "done",
+          "canTap": "0",
+          "sw": 554,
+          "cw": 554,
+          "box": {
+            "x": 142,
+            "y": 37.2,
+            "w": 560,
+            "h": 315.6,
+            "display": "flex"
+          }
+        },
+        "progress": "4",
+        "fill": "100%",
+        "verdict": "四料下齐：到位（零错序）。",
+        "feedback": "四料下齐：到位（零错序）。",
+        "active": "has-dock"
+      }
+    }
+  },
+  "guard": {
+    "skin": null,
+    "cook": false,
+    "triggers": 0,
+    "overlay": 0
+  },
+  "checks": {
+    "daily_v5_select_regression": true,
+    "desktop_entry_in_cook_slot": true,
+    "desktop_s2_values_date_code": true,
+    "desktop_legend_swatches_hard_frame": true,
+    "desktop_manual_wrong_first_fill_and_done": true,
+    "portrait_fallback_entry_44": true,
+    "portrait_clean_four_steps_done": true,
+    "landscape_dock_entry_44": true,
+    "landscape_clean_four_steps_done": true,
+    "daily_guard_not_hit": true
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_request_count": 16,
+  "api_non_2xx": [],
+  "requests_total": 51,
+  "ok": true,
+  "finished_at": "2026-12-30T12:13:22"
+}
