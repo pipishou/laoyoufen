@@ -176,11 +176,13 @@ describe("② classic 弹层 div.modal：dialog 语义 + 焦点进入/循环/归
     expect(keys).not.toContain("stopPropagation");
     expect(keys).toContain("close();");
     expect(keys).toContain('if (ev.key !== "Tab") return;');
-    // Shift+Tab 到首元素（或焦点在容器上/外面）→ 跳到尾；Tab 到尾（或焦点在容器上/外面）→ 跳到首
-    expect(keys).toContain("if (ev.shiftKey && (!inside || active === first || active === wrap)) {");
-    expect(keys).toContain("last.focus();");
-    expect(keys).toContain("} else if (!ev.shiftKey && (!inside || active === last)) {");
-    expect(keys).toContain("first.focus();");
+    // MB111′：焦点序是 wrap 内可聚焦控件 + body 上的 [data-panel-portal] 画布热区；
+    // 全部手工循环（焦点不在列表里时 Shift+Tab 落尾、Tab 落首；在列表里则前后取模）。
+    expect(keys).toContain("const at = active ? list.indexOf(active) : -1;");
+    expect(keys).toContain("ev.preventDefault();");
+    expect(keys).toContain("(ev.shiftKey ? list[list.length - 1] : list[0]).focus({ preventScroll: true });");
+    expect(keys).toContain("const next = list[(at + (ev.shiftKey ? -1 : 1) + list.length) % list.length];");
+    expect(keys).toContain("next.focus({ preventScroll: true });");
     // 一个可聚焦元素都没有时，焦点钉回弹层容器
     expect(keys).toContain("wrap.focus({ preventScroll: true });");
   });

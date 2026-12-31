@@ -58,6 +58,30 @@ export function ledgerScrollRestoreTop(previousTop: number, nextMax: number): nu
 }
 
 /**
+ * 批 MB111′（P1432 · S0）：roving tabindex 的「按键 → 目标页签下标」（纯函数，可单测）。
+ * 横向 tablist 用 ←/→ 循环；Home/End 跳首/尾；Up/Down 作纵向兜底同样循环。
+ * 返回 null 表示不是页签组的键，调用方不拦截（Tab 焦点陷阱等照旧走原路）。
+ */
+export function rovingTabTarget(key: string, current: number, count: number): number | null {
+  if (!Number.isInteger(count) || count <= 0) return null;
+  if (!Number.isInteger(current) || current < 0 || current >= count) return null;
+  switch (key) {
+    case "ArrowRight":
+    case "ArrowDown":
+      return (current + 1) % count;
+    case "ArrowLeft":
+    case "ArrowUp":
+      return (current - 1 + count) % count;
+    case "Home":
+      return 0;
+    case "End":
+      return count - 1;
+    default:
+      return null;
+  }
+}
+
+/**
  * 批 MB55′（解 P1205）：「滚到锚点」的算术部分（纯函数，可单测）。
  *
  * 参数全是「滚动容器坐标」：`scrollerTop` / `targetTop` 来自 `getBoundingClientRect()`
@@ -187,6 +211,25 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     recipePane.setAttribute("role", "tabpanel");
     recipePane.setAttribute("aria-labelledby", "mtab-recipe");
   }
+  // 批 MB111′（P1432 · S0）：roving tabindex —— 初始只有当前激活页签（recipe）在 Tab 序里，
+  // 其余六枚 tabindex=-1。按钮开标签字面被 mb110-a11y 单测钉住，所以在这里运行时补。
+  wrap.querySelectorAll<HTMLElement>("[data-tab2]").forEach((b) => {
+    b.tabIndex = b.dataset.tab2 === "recipe" ? 0 : -1;
+  });
+  // 批 MB111′（P1432 · S0）：配方子页签（手机版 .rsubs 四枚）运行时补 ARIA 接线，不改 recipe.ts
+  // 模板字面（mb79 / mb35b 钉住原样开标签）。桌面模板没有这组节点，循环空转、零副作用。
+  wrap.querySelectorAll<HTMLElement>("[data-recipe-sub]").forEach((b) => {
+    const sub = b.dataset.recipeSub;
+    if (!sub) return;
+    b.id = `rsub-${sub}`;
+    b.setAttribute("aria-controls", `rsubpane-${sub}`);
+  });
+  wrap.querySelectorAll<HTMLElement>("[data-rsubpane]").forEach((p) => {
+    const sub = p.dataset.rsubpane;
+    if (!sub) return;
+    p.id = `rsubpane-${sub}`;
+    p.setAttribute("aria-labelledby", `rsub-${sub}`);
+  });
   root.appendChild(wrap);
 
   const title = wrap.querySelector("[data-mtitle]") as HTMLElement;
@@ -351,6 +394,9 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
       b.classList.toggle("on", on);
       // 批 MB110′（P1432 · S0）：当前页 aria-selected=true，其余 false（与 .on 同拍同步）。
       b.setAttribute("aria-selected", on ? "true" : "false");
+      // 批 MB111′（P1432 · S0）：roving tabindex —— 只有当前页签留在 Tab 序（0），其余 -1。
+      // 鼠标点击 / open() / 待办年报自动切页都走 show()，所以这里同步即可覆盖全部入口。
+      b.tabIndex = on ? 0 : -1;
       // 批 BY′（解 P602）：条子在手机上会横向溢出（七枚、每枚至少 --tap-min 宽），
       // 第四枚「手艺」原本正好落在可视区外，点不到。只动条子自己的 scrollLeft，
       // 不用 scrollIntoView —— 那个会连带把祖先容器上下滚一下，帧差门在 768×1024
@@ -407,14 +453,21 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     return false;
   };
   const focusablesInPanel = (): HTMLElement[] => {
+    // 批 MB111′（P1432 · S4）：挂在 body 的只读画布热区（data-panel-portal）
+    // 不在 wrap 内，但属于当前账本弹层的键盘序；焦点陷阱必须把它们与弹层内控件
+    // 看成一个循环，否则 Tab 会被强行拉回页签、键盘用户永远到不了账本视图切换。
     const nodes = wrap.querySelectorAll<HTMLElement>(
       'button, a[href], area[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])',
     );
-    return [...nodes].filter(
+    const portals = document.querySelectorAll<HTMLElement>("[data-panel-portal]");
+    return [...nodes, ...portals].filter(
       (n) =>
         !(n as HTMLButtonElement).disabled &&
         !n.hasAttribute("disabled") &&
         !n.closest("[hidden]") &&
+        // 批 MB111′（P1432 · S0）：roving tabindex 后 tabindex=-1 的页签不在原生 Tab 序里，
+    // 焦点陷阱的首/尾也只能算真正可 Tab 到的控件，否则从激活页签 Shift+Tab 会移出弹层。
+        n.tabIndex >= 0 &&
         n.getClientRects().length > 0,
     );
   };
@@ -430,22 +483,20 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     }
     if (ev.key !== "Tab") return;
     const list = focusablesInPanel();
-    const first = list[0];
-    const last = list[list.length - 1];
-    if (!first || !last) {
+    if (!list.length) {
       ev.preventDefault();
       wrap.focus({ preventScroll: true });
       return;
     }
     const active = document.activeElement as HTMLElement | null;
-    const inside = active ? wrap.contains(active) : false;
-    if (ev.shiftKey && (!inside || active === first || active === wrap)) {
-      ev.preventDefault();
-      last.focus();
-    } else if (!ev.shiftKey && (!inside || active === last)) {
-      ev.preventDefault();
-      first.focus();
+    const at = active ? list.indexOf(active) : -1;
+    ev.preventDefault();
+    if (at < 0) {
+      (ev.shiftKey ? list[list.length - 1] : list[0]).focus({ preventScroll: true });
+      return;
     }
+    const next = list[(at + (ev.shiftKey ? -1 : 1) + list.length) % list.length];
+    next.focus({ preventScroll: true });
   }
   const open = (tab: PanelTab, anchor?: string): void => {
     if (wrap.hidden) {
@@ -477,6 +528,31 @@ export function mountPanels(root: HTMLElement, actions: PanelActions): Panels {
     returnFocus = null;
     if (back && back.isConnected) back.focus({ preventScroll: true });
   };
+
+  /**
+   * 批 MB111′（P1432 · S0）：主 .mtabs 的 roving tabindex 键盘操作（只在焦点落在页签按钮上时生效）。
+ * ←/→（含 Up/Down 兜底）循环移动并激活，Home/End 跳首尾；激活走既有 show()（aria-selected / pane 显隐 /
+   * roving tabindex 同步）。Tab 键不在这里处理，仍交给 onPanelKeydown 的焦点陷阱。
+   */
+  const onTabStripKeydown = (ev: KeyboardEvent): void => {
+    if (!tabStrip || wrap.hidden || !wrap.isConnected) return;
+    if (otherModalOpen()) return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const btns = [...tabStrip.querySelectorAll<HTMLElement>("[data-tab2]")];
+    const active = document.activeElement as HTMLElement | null;
+    const focused = active?.closest<HTMLElement>("[data-tab2]");
+    const at = focused ? btns.indexOf(focused) : -1;
+    if (at < 0) return;
+    const to = rovingTabTarget(ev.key, at, btns.length);
+    if (to === null) return;
+    ev.preventDefault();
+    const next = btns[to];
+    const id = next.dataset.tab2;
+    if (!id) return;
+    show(id as PanelTab);
+    next.focus({ preventScroll: true });
+  };
+  tabStrip?.addEventListener("keydown", onTabStripKeydown);
 
   // ---- 一次性绑定 ----
   wrap.addEventListener("click", (e) => {

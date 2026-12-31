@@ -1,10 +1,12 @@
 /*
- * MB110′ · S3 单屏 canvas 试点样式（账本 · 月报摘要，只读）。
+ * MB110′ · S3 + MB111′ · S3→S4 单屏 canvas 试点样式（账本 · 今日小结 / 月报摘要）。
  * 默认不挂载任何节点：flag 关闭时这份样式不会影响 DOM。
  * W0 接线：index.html 的 classic-v5-cookmanual.css 之后加
  *   <link rel="stylesheet" href="./src/ui/classic-v5-canvas-pilot.css">
  * 覆盖层挂在 document.body（不是 #stage 里），避开舞台 transform 缩放。
  * z-index 9500：压过面板底下的舞台层，低于今日牌/手册的 9600 与建店提示 10000。
+ * 覆盖层与 canvas 保持 pointer-events:none；唯一可交互的是透明热区里的两枚
+ * 真 <button>（pointer-events:auto），它们只负责切账页，不写 state。
  */
 .classic-canvas-pilot {
   position: fixed;
@@ -35,4 +37,61 @@
   object-fit: contain;
   object-position: center;
   image-rendering: auto;
+  pointer-events: none;
+}
+
+/* 透明热区层：由 JS 按 canvas 的 object-fit:contain 内容区定位，只覆盖两枚画布标签。 */
+.classic-canvas-pilot-hotspots {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.classic-canvas-pilot-hotspots[hidden] {
+  display: none !important;
+}
+
+/* 真按钮：透明背景/文字，键盘可聚焦，触控目标不小于 44×44 CSS px。 */
+.classic-canvas-pilot-tab {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: transparent;
+  font: inherit;
+  pointer-events: auto;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* 逻辑坐标与 classicCanvasPilot.ts 的 drawPilotTabs 保持一致（画布 960×600）：
+ * 今日小结 x=24 y=22 w=136 h=52；月报摘要 x=168 y=22 w=136 h=52。 */
+.classic-canvas-pilot-tab-today {
+  left: 2.5%;
+  top: 3.6667%;
+  width: 14.1667%;
+  height: 8.6667%;
+}
+
+.classic-canvas-pilot-tab-month {
+  left: 17.5%;
+  top: 3.6667%;
+  width: 14.1667%;
+  height: 8.6667%;
+}
+
+.classic-canvas-pilot-tab:focus-visible {
+  outline: 3px solid #fff8e6;
+  outline-offset: -3px;
+  box-shadow: 0 0 0 5px #bf3a39;
 }

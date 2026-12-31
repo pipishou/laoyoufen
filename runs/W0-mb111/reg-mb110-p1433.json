@@ -1,0 +1,6869 @@
+{
+  "probe": "mb110-p1433",
+  "generatedAt": "2026-12-31T02:25:38+00:00",
+  "url": "http://localhost:4279/",
+  "seed": 11,
+  "elapsedSec": 35.8,
+  "disclaimer": "Playwright Chromium 模拟视口（is_mobile+has_touch，逐档 device_scale_factor），非真机；inject=true 为旧构建只读预演，native=false 表示尚未验证原生实现",
+  "inject": false,
+  "tiers": [
+    {
+      "id": "portrait-360x740-dpr2",
+      "w": 360,
+      "h": 740,
+      "dpr": 2,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 360
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default_attrs_absent",
+          "ok": true,
+          "detail": {
+            "pixelFit": null,
+            "tier": null,
+            "fallback": null,
+            "label": null,
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "canvas_present_4x3_and_uniform",
+          "ok": true,
+          "detail": {
+            "attrW": 512,
+            "attrH": 384,
+            "objectFit": "cover",
+            "contentScale": 1
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "backdrop_contain_honest",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5,
+            "fit": 0.5,
+            "kind": "half",
+            "deviceScale": 1,
+            "objectFit": "contain",
+            "rectW": 360,
+            "rectH": 225
+          }
+        }
+      ],
+      "ok": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "apiConsoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://localhost:4279/laoyou-api/line"
+        }
+      ],
+      "error": null,
+      "measure": {
+        "innerW": 360,
+        "innerH": 740,
+        "dpr": 2,
+        "docScrollW": 360,
+        "docScrollH": 740,
+        "docClientW": 360,
+        "docOverflowX": 0,
+        "bodyScrollW": 468,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": null,
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6250",
+        "stageInvVar": "1.6000",
+        "stageWVar": "576px",
+        "stageHVar": "1184px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 740,
+            "r": 360,
+            "b": 740
+          },
+          "#game": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "#topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 55.996
+          },
+          "#cook": {
+            "x": 5,
+            "y": 491.992,
+            "w": 350,
+            "h": 95.996,
+            "r": 355,
+            "b": 587.988
+          },
+          "#right": {
+            "x": 5,
+            "y": 587.998,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 635.996
+          },
+          "#tray": {
+            "x": 5,
+            "y": 635.996,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 683.994
+          },
+          "#bottombar": {
+            "x": 0,
+            "y": 684.004,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 740
+          },
+          "#hud > .classic-v5-bg": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "cssW": "576px",
+          "cssH": "614.391px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7031,
+          "boxSy": 1,
+          "boxDelta": -0.2969,
+          "contentScale": 1,
+          "contentScaleKind": "integer",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 0.5
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5,
+          "boxSy": 0.5,
+          "boxDelta": 0,
+          "contentScale": 0.5,
+          "contentScaleKind": "half",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 1,
+          "deviceScaleKind": "integer"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": 0,
+              "y": 107.998,
+              "w": 360,
+              "h": 383.994,
+              "r": 360,
+              "b": 491.992
+            },
+            "cssW": "576px",
+            "cssH": "614.391px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7031,
+            "boxSy": 1,
+            "boxDelta": -0.2969,
+            "contentScale": 1,
+            "contentScaleKind": "integer",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 0.5
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 225,
+              "r": 360,
+              "b": 225
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5,
+            "boxSy": 0.5,
+            "boxDelta": 0,
+            "contentScale": 0.5,
+            "contentScaleKind": "half",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "portrait-390x844-dpr2",
+      "w": 390,
+      "h": 844,
+      "dpr": 2,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 390
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default_attrs_absent",
+          "ok": true,
+          "detail": {
+            "pixelFit": null,
+            "tier": null,
+            "fallback": null,
+            "label": null,
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "canvas_present_4x3_and_uniform",
+          "ok": true,
+          "detail": {
+            "attrW": 512,
+            "attrH": 384,
+            "objectFit": "cover",
+            "contentScale": 1.2699
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "backdrop_contain_honest",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5417,
+            "fit": 0.5417,
+            "kind": "fractional",
+            "deviceScale": 1.0834,
+            "objectFit": "contain",
+            "rectW": 390.01,
+            "rectH": 243.756
+          }
+        }
+      ],
+      "ok": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "apiConsoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://localhost:4279/laoyou-api/line"
+        }
+      ],
+      "error": null,
+      "measure": {
+        "innerW": 390,
+        "innerH": 844,
+        "dpr": 2,
+        "docScrollW": 390,
+        "docScrollH": 844,
+        "docClientW": 390,
+        "docOverflowX": 0,
+        "bodyScrollW": 483,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": null,
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6771",
+        "stageInvVar": "1.4769",
+        "stageWVar": "576px",
+        "stageHVar": "1246px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 843.667,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#game": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "#topbar": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 56.165
+          },
+          "#cook": {
+            "x": 5.412,
+            "y": 595.824,
+            "w": 379.176,
+            "h": 96,
+            "r": 384.588,
+            "b": 691.824
+          },
+          "#right": {
+            "x": 5.412,
+            "y": 691.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 739.824
+          },
+          "#tray": {
+            "x": 5.412,
+            "y": 739.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 787.824
+          },
+          "#bottombar": {
+            "x": -0.005,
+            "y": 787.835,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 243.756,
+            "r": 390.005,
+            "b": 243.923
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "cssW": "576px",
+          "cssH": "720.219px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7617,
+          "boxSy": 1.2699,
+          "boxDelta": -0.5082,
+          "contentScale": 1.2699,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 243.756,
+            "r": 390.005,
+            "b": 243.923
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5417,
+          "boxSy": 0.5417,
+          "boxDelta": 0,
+          "contentScale": 0.5417,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 1.0834,
+          "deviceScaleKind": "fractional"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.005,
+              "y": 108.164,
+              "w": 390.01,
+              "h": 487.66,
+              "r": 390.005,
+              "b": 595.824
+            },
+            "cssW": "576px",
+            "cssH": "720.219px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7617,
+            "boxSy": 1.2699,
+            "boxDelta": -0.5082,
+            "contentScale": 1.2699,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.005,
+              "y": 0.167,
+              "w": 390.01,
+              "h": 243.756,
+              "r": 390.005,
+              "b": 243.923
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5417,
+            "boxSy": 0.5417,
+            "boxDelta": 0,
+            "contentScale": 0.5417,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "portrait-412x915-dpr2",
+      "w": 412,
+      "h": 915,
+      "dpr": 2,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 412
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default_attrs_absent",
+          "ok": true,
+          "detail": {
+            "pixelFit": null,
+            "tier": null,
+            "fallback": null,
+            "label": null,
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "canvas_present_4x3_and_uniform",
+          "ok": true,
+          "detail": {
+            "attrW": 512,
+            "attrH": 384,
+            "objectFit": "cover",
+            "contentScale": 1.4553
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "backdrop_contain_honest",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5722,
+            "fit": 0.5722,
+            "kind": "fractional",
+            "deviceScale": 1.1444,
+            "objectFit": "contain",
+            "rectW": 412.013,
+            "rectH": 257.508
+          }
+        }
+      ],
+      "ok": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "apiConsoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://localhost:4279/laoyou-api/line"
+        }
+      ],
+      "error": null,
+      "measure": {
+        "innerW": 412,
+        "innerH": 915,
+        "dpr": 2,
+        "docScrollW": 412,
+        "docScrollH": 915,
+        "docClientW": 412,
+        "docOverflowX": 0,
+        "bodyScrollW": 494,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": null,
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.7153",
+        "stageInvVar": "1.3981",
+        "stageWVar": "576px",
+        "stageHVar": "1279px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 914.869,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#game": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "#topbar": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 56.06
+          },
+          "#cook": {
+            "x": 5.716,
+            "y": 666.915,
+            "w": 400.568,
+            "h": 95.995,
+            "r": 406.284,
+            "b": 762.911
+          },
+          "#right": {
+            "x": 5.716,
+            "y": 762.922,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 810.914
+          },
+          "#tray": {
+            "x": 5.716,
+            "y": 810.925,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 858.917
+          },
+          "#bottombar": {
+            "x": -0.006,
+            "y": 858.94,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 257.508,
+            "r": 412.006,
+            "b": 257.574
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "cssW": "576px",
+          "cssH": "781.266px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.8047,
+          "boxSy": 1.4553,
+          "boxDelta": -0.6506,
+          "contentScale": 1.4553,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 257.508,
+            "r": 412.006,
+            "b": 257.574
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5722,
+          "boxSy": 0.5722,
+          "boxDelta": 0,
+          "contentScale": 0.5722,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 1.1444,
+          "deviceScaleKind": "fractional"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.006,
+              "y": 108.065,
+              "w": 412.013,
+              "h": 558.839,
+              "r": 412.006,
+              "b": 666.904
+            },
+            "cssW": "576px",
+            "cssH": "781.266px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.8047,
+            "boxSy": 1.4553,
+            "boxDelta": -0.6506,
+            "contentScale": 1.4553,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.006,
+              "y": 0.066,
+              "w": 412.013,
+              "h": 257.508,
+              "r": 412.006,
+              "b": 257.574
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5722,
+            "boxSy": 0.5722,
+            "boxDelta": 0,
+            "contentScale": 0.5722,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "portrait-360x740-dpr3",
+      "w": 360,
+      "h": 740,
+      "dpr": 3,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 360
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default_attrs_absent",
+          "ok": true,
+          "detail": {
+            "pixelFit": null,
+            "tier": null,
+            "fallback": null,
+            "label": null,
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "canvas_present_4x3_and_uniform",
+          "ok": true,
+          "detail": {
+            "attrW": 512,
+            "attrH": 384,
+            "objectFit": "cover",
+            "contentScale": 1
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "backdrop_contain_honest",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5,
+            "fit": 0.5,
+            "kind": "half",
+            "deviceScale": 1.5,
+            "objectFit": "contain",
+            "rectW": 360,
+            "rectH": 225
+          }
+        }
+      ],
+      "ok": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "apiConsoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://localhost:4279/laoyou-api/line"
+        }
+      ],
+      "error": null,
+      "measure": {
+        "innerW": 360,
+        "innerH": 740,
+        "dpr": 3,
+        "docScrollW": 360,
+        "docScrollH": 740,
+        "docClientW": 360,
+        "docOverflowX": 0,
+        "bodyScrollW": 468,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": null,
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6250",
+        "stageInvVar": "1.6000",
+        "stageWVar": "576px",
+        "stageHVar": "1184px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 740,
+            "r": 360,
+            "b": 740
+          },
+          "#game": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "#topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 55.996
+          },
+          "#cook": {
+            "x": 5,
+            "y": 491.992,
+            "w": 350,
+            "h": 95.996,
+            "r": 355,
+            "b": 587.988
+          },
+          "#right": {
+            "x": 5,
+            "y": 587.998,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 635.996
+          },
+          "#tray": {
+            "x": 5,
+            "y": 635.996,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 683.994
+          },
+          "#bottombar": {
+            "x": 0,
+            "y": 684.004,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 740
+          },
+          "#hud > .classic-v5-bg": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "cssW": "576px",
+          "cssH": "614.391px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7031,
+          "boxSy": 1,
+          "boxDelta": -0.2969,
+          "contentScale": 1,
+          "contentScaleKind": "integer",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 0.5
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5,
+          "boxSy": 0.5,
+          "boxDelta": 0,
+          "contentScale": 0.5,
+          "contentScaleKind": "half",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 1.5,
+          "deviceScaleKind": "half"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": 0,
+              "y": 107.998,
+              "w": 360,
+              "h": 383.994,
+              "r": 360,
+              "b": 491.992
+            },
+            "cssW": "576px",
+            "cssH": "614.391px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7031,
+            "boxSy": 1,
+            "boxDelta": -0.2969,
+            "contentScale": 1,
+            "contentScaleKind": "integer",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 0.5
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 225,
+              "r": 360,
+              "b": 225
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5,
+            "boxSy": 0.5,
+            "boxDelta": 0,
+            "contentScale": 0.5,
+            "contentScaleKind": "half",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "portrait-390x844-dpr3",
+      "w": 390,
+      "h": 844,
+      "dpr": 3,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 390
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default_attrs_absent",
+          "ok": true,
+          "detail": {
+            "pixelFit": null,
+            "tier": null,
+            "fallback": null,
+            "label": null,
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "canvas_present_4x3_and_uniform",
+          "ok": true,
+          "detail": {
+            "attrW": 512,
+            "attrH": 384,
+            "objectFit": "cover",
+            "contentScale": 1.2699
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "backdrop_contain_honest",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5417,
+            "fit": 0.5417,
+            "kind": "fractional",
+            "deviceScale": 1.6251,
+            "objectFit": "contain",
+            "rectW": 390.01,
+            "rectH": 243.756
+          }
+        }
+      ],
+      "ok": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "apiConsoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://localhost:4279/laoyou-api/line"
+        }
+      ],
+      "error": null,
+      "measure": {
+        "innerW": 390,
+        "innerH": 844,
+        "dpr": 3,
+        "docScrollW": 390,
+        "docScrollH": 844,
+        "docClientW": 390,
+        "docOverflowX": 0,
+        "bodyScrollW": 483,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": null,
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6771",
+        "stageInvVar": "1.4769",
+        "stageWVar": "576px",
+        "stageHVar": "1246px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 843.667,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#game": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "#topbar": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 56.165
+          },
+          "#cook": {
+            "x": 5.412,
+            "y": 595.824,
+            "w": 379.176,
+            "h": 96,
+            "r": 384.588,
+            "b": 691.824
+          },
+          "#right": {
+            "x": 5.412,
+            "y": 691.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 739.824
+          },
+          "#tray": {
+            "x": 5.412,
+            "y": 739.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 787.824
+          },
+          "#bottombar": {
+            "x": -0.005,
+            "y": 787.835,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 243.756,
+            "r": 390.005,
+            "b": 243.923
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "cssW": "576px",
+          "cssH": "720.219px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7617,
+          "boxSy": 1.2699,
+          "boxDelta": -0.5082,
+          "contentScale": 1.2699,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 243.756,
+            "r": 390.005,
+            "b": 243.923
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5417,
+          "boxSy": 0.5417,
+          "boxDelta": 0,
+          "contentScale": 0.5417,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 1.6251,
+          "deviceScaleKind": "fractional"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.005,
+              "y": 108.164,
+              "w": 390.01,
+              "h": 487.66,
+              "r": 390.005,
+              "b": 595.824
+            },
+            "cssW": "576px",
+            "cssH": "720.219px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7617,
+            "boxSy": 1.2699,
+            "boxDelta": -0.5082,
+            "contentScale": 1.2699,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.005,
+              "y": 0.167,
+              "w": 390.01,
+              "h": 243.756,
+              "r": 390.005,
+              "b": 243.923
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5417,
+            "boxSy": 0.5417,
+            "boxDelta": 0,
+            "contentScale": 0.5417,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "portrait-412x915-dpr3",
+      "w": 412,
+      "h": 915,
+      "dpr": 3,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 412
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default_attrs_absent",
+          "ok": true,
+          "detail": {
+            "pixelFit": null,
+            "tier": null,
+            "fallback": null,
+            "label": null,
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "canvas_present_4x3_and_uniform",
+          "ok": true,
+          "detail": {
+            "attrW": 512,
+            "attrH": 384,
+            "objectFit": "cover",
+            "contentScale": 1.4553
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "backdrop_contain_honest",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5722,
+            "fit": 0.5722,
+            "kind": "fractional",
+            "deviceScale": 1.7166,
+            "objectFit": "contain",
+            "rectW": 412.013,
+            "rectH": 257.508
+          }
+        }
+      ],
+      "ok": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "apiConsoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://localhost:4279/laoyou-api/line"
+        }
+      ],
+      "error": null,
+      "measure": {
+        "innerW": 412,
+        "innerH": 915,
+        "dpr": 3,
+        "docScrollW": 412,
+        "docScrollH": 915,
+        "docClientW": 412,
+        "docOverflowX": 0,
+        "bodyScrollW": 494,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": null,
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.7153",
+        "stageInvVar": "1.3981",
+        "stageWVar": "576px",
+        "stageHVar": "1279px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 914.869,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#game": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "#topbar": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 56.06
+          },
+          "#cook": {
+            "x": 5.716,
+            "y": 666.915,
+            "w": 400.568,
+            "h": 95.995,
+            "r": 406.284,
+            "b": 762.911
+          },
+          "#right": {
+            "x": 5.716,
+            "y": 762.922,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 810.914
+          },
+          "#tray": {
+            "x": 5.716,
+            "y": 810.925,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 858.917
+          },
+          "#bottombar": {
+            "x": -0.006,
+            "y": 858.94,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 257.508,
+            "r": 412.006,
+            "b": 257.574
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "cssW": "576px",
+          "cssH": "781.266px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.8047,
+          "boxSy": 1.4553,
+          "boxDelta": -0.6506,
+          "contentScale": 1.4553,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 257.508,
+            "r": 412.006,
+            "b": 257.574
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5722,
+          "boxSy": 0.5722,
+          "boxDelta": 0,
+          "contentScale": 0.5722,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 1.7166,
+          "deviceScaleKind": "fractional"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.006,
+              "y": 108.065,
+              "w": 412.013,
+              "h": 558.839,
+              "r": 412.006,
+              "b": 666.904
+            },
+            "cssW": "576px",
+            "cssH": "781.266px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.8047,
+            "boxSy": 1.4553,
+            "boxDelta": -0.6506,
+            "contentScale": 1.4553,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.006,
+              "y": 0.066,
+              "w": 412.013,
+              "h": 257.508,
+              "r": 412.006,
+              "b": 257.574
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5722,
+            "boxSy": 0.5722,
+            "boxDelta": 0,
+            "contentScale": 0.5722,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "portrait-412x915-dpr2.625",
+      "w": 412,
+      "h": 915,
+      "dpr": 2.625,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 412
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default_attrs_absent",
+          "ok": true,
+          "detail": {
+            "pixelFit": null,
+            "tier": null,
+            "fallback": null,
+            "label": null,
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "canvas_present_4x3_and_uniform",
+          "ok": true,
+          "detail": {
+            "attrW": 512,
+            "attrH": 384,
+            "objectFit": "cover",
+            "contentScale": 1.4553
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "backdrop_contain_honest",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5722,
+            "fit": 0.5722,
+            "kind": "fractional",
+            "deviceScale": 1.502,
+            "objectFit": "contain",
+            "rectW": 412.013,
+            "rectH": 257.508
+          }
+        }
+      ],
+      "ok": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "apiConsoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://localhost:4279/laoyou-api/line"
+        }
+      ],
+      "error": null,
+      "measure": {
+        "innerW": 412,
+        "innerH": 915,
+        "dpr": 2.625,
+        "docScrollW": 412,
+        "docScrollH": 915,
+        "docClientW": 412,
+        "docOverflowX": 0,
+        "bodyScrollW": 494,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": null,
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.7153",
+        "stageInvVar": "1.3981",
+        "stageWVar": "576px",
+        "stageHVar": "1279px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 914.869,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#game": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "#topbar": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 56.06
+          },
+          "#cook": {
+            "x": 5.716,
+            "y": 666.915,
+            "w": 400.568,
+            "h": 95.995,
+            "r": 406.284,
+            "b": 762.911
+          },
+          "#right": {
+            "x": 5.716,
+            "y": 762.922,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 810.914
+          },
+          "#tray": {
+            "x": 5.716,
+            "y": 810.925,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 858.917
+          },
+          "#bottombar": {
+            "x": -0.006,
+            "y": 858.94,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 257.508,
+            "r": 412.006,
+            "b": 257.574
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "cssW": "576px",
+          "cssH": "781.266px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.8047,
+          "boxSy": 1.4553,
+          "boxDelta": -0.6506,
+          "contentScale": 1.4553,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 257.508,
+            "r": 412.006,
+            "b": 257.574
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5722,
+          "boxSy": 0.5722,
+          "boxDelta": 0,
+          "contentScale": 0.5722,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 1.502,
+          "deviceScaleKind": "fractional"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.006,
+              "y": 108.065,
+              "w": 412.013,
+              "h": 558.839,
+              "r": 412.006,
+              "b": 666.904
+            },
+            "cssW": "576px",
+            "cssH": "781.266px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.8047,
+            "boxSy": 1.4553,
+            "boxDelta": -0.6506,
+            "contentScale": 1.4553,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.006,
+              "y": 0.066,
+              "w": 412.013,
+              "h": 257.508,
+              "r": 412.006,
+              "b": 257.574
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5722,
+            "boxSy": 0.5722,
+            "boxDelta": 0,
+            "contentScale": 0.5722,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "portrait-360x740-dpr1",
+      "w": 360,
+      "h": 740,
+      "dpr": 1,
+      "orientation": "portrait",
+      "expect": "fallback",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 360
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default_attrs_absent",
+          "ok": true,
+          "detail": {
+            "pixelFit": null,
+            "tier": null,
+            "fallback": null,
+            "label": null,
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "canvas_present_4x3_and_uniform",
+          "ok": true,
+          "detail": {
+            "attrW": 512,
+            "attrH": 384,
+            "objectFit": "cover",
+            "contentScale": 1
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "backdrop_contain_honest",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5,
+            "fit": 0.5,
+            "kind": "half",
+            "deviceScale": 0.5,
+            "objectFit": "contain",
+            "rectW": 360,
+            "rectH": 225
+          }
+        }
+      ],
+      "ok": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "apiConsoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://localhost:4279/laoyou-api/line"
+        }
+      ],
+      "error": null,
+      "measure": {
+        "innerW": 360,
+        "innerH": 740,
+        "dpr": 1,
+        "docScrollW": 360,
+        "docScrollH": 740,
+        "docClientW": 360,
+        "docOverflowX": 0,
+        "bodyScrollW": 468,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": null,
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6250",
+        "stageInvVar": "1.6000",
+        "stageWVar": "576px",
+        "stageHVar": "1184px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 740,
+            "r": 360,
+            "b": 740
+          },
+          "#game": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "#topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 55.996
+          },
+          "#cook": {
+            "x": 5,
+            "y": 491.992,
+            "w": 350,
+            "h": 95.996,
+            "r": 355,
+            "b": 587.988
+          },
+          "#right": {
+            "x": 5,
+            "y": 587.998,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 635.996
+          },
+          "#tray": {
+            "x": 5,
+            "y": 635.996,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 683.994
+          },
+          "#bottombar": {
+            "x": 0,
+            "y": 684.004,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 740
+          },
+          "#hud > .classic-v5-bg": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "cssW": "576px",
+          "cssH": "614.391px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7031,
+          "boxSy": 1,
+          "boxDelta": -0.2969,
+          "contentScale": 1,
+          "contentScaleKind": "integer",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 0.5
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5,
+          "boxSy": 0.5,
+          "boxDelta": 0,
+          "contentScale": 0.5,
+          "contentScaleKind": "half",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 0.5,
+          "deviceScaleKind": "half"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": 0,
+              "y": 107.998,
+              "w": 360,
+              "h": 383.994,
+              "r": 360,
+              "b": 491.992
+            },
+            "cssW": "576px",
+            "cssH": "614.391px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7031,
+            "boxSy": 1,
+            "boxDelta": -0.2969,
+            "contentScale": 1,
+            "contentScaleKind": "integer",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 0.5
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 225,
+              "r": 360,
+              "b": 225
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5,
+            "boxSy": 0.5,
+            "boxDelta": 0,
+            "contentScale": 0.5,
+            "contentScaleKind": "half",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "landscape-844x390-dpr2",
+      "w": 844,
+      "h": 390,
+      "dpr": 2,
+      "orientation": "landscape",
+      "expect": "fallback",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 844
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "1024px",
+            "want": "1024px",
+            "stageKind": "landscape"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default_attrs_absent",
+          "ok": true,
+          "detail": {
+            "pixelFit": null,
+            "tier": null,
+            "fallback": null,
+            "label": null,
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "canvas_present_4x3_and_uniform",
+          "ok": true,
+          "detail": {
+            "attrW": 512,
+            "attrH": 384,
+            "objectFit": "fill",
+            "contentScale": 0.8724
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "backdrop_landscape_unchanged",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.7444,
+            "fit": 0.7444,
+            "objectFit": "cover",
+            "boxSx": 0.6204,
+            "boxSy": 0.7444
+          }
+        }
+      ],
+      "ok": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "apiConsoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://localhost:4279/laoyou-api/line"
+        }
+      ],
+      "error": null,
+      "measure": {
+        "innerW": 844,
+        "innerH": 390,
+        "dpr": 2,
+        "docScrollW": 844,
+        "docScrollH": 390,
+        "docClientW": 844,
+        "docOverflowX": 0,
+        "bodyScrollW": 844,
+        "stageKind": "landscape",
+        "viewportMode": "tablet",
+        "pixelFit": null,
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.4362",
+        "stageInvVar": "2.2925",
+        "stageWVar": "1024px",
+        "stageHVar": "768px",
+        "bodyClass": "has-dock dock-collapsed",
+        "display": {
+          "left": "block/visible",
+          "right": "flex/visible",
+          "tray": "none/visible",
+          "bottom": "none/visible",
+          "dock": "flex/visible"
+        },
+        "boxes": {
+          "#stage": {
+            "x": 0,
+            "y": 0,
+            "w": 843.999,
+            "h": 389.997,
+            "r": 843.999,
+            "b": 389.997
+          },
+          "#game": {
+            "x": 198.662,
+            "y": 0,
+            "w": 446.669,
+            "h": 335.002,
+            "r": 645.331,
+            "b": 335.002
+          },
+          "#topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 843.999,
+            "h": 27.917,
+            "r": 843.999,
+            "b": 27.917
+          },
+          "#cook": {
+            "x": 6.107,
+            "y": 176.225,
+            "w": 183.204,
+            "h": 92.365,
+            "r": 189.311,
+            "b": 268.59
+          },
+          "#right": {
+            "x": 654.688,
+            "y": 170.99,
+            "w": 183.204,
+            "h": 151.798,
+            "r": 837.892,
+            "b": 322.788
+          },
+          "#tray": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "r": 0,
+            "b": 0
+          },
+          "#bottombar": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "r": 0,
+            "b": 0
+          },
+          "#hud > .classic-v5-bg": {
+            "x": 198.662,
+            "y": 0,
+            "w": 446.669,
+            "h": 335.002,
+            "r": 645.331,
+            "b": 335.002
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": 198.662,
+            "y": 0,
+            "w": 446.669,
+            "h": 335.002,
+            "r": 645.331,
+            "b": 335.002
+          },
+          "cssW": "1024px",
+          "cssH": "768px",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.8724,
+          "boxSy": 0.8724,
+          "boxDelta": 0,
+          "contentScale": 0.8724,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": 198.662,
+            "y": 0,
+            "w": 446.669,
+            "h": 335.002,
+            "r": 645.331,
+            "b": 335.002
+          },
+          "cssW": "1024px",
+          "cssH": "768px",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.6204,
+          "boxSy": 0.7444,
+          "boxDelta": -0.1241,
+          "contentScale": 0.7444,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 0.5,
+          "deviceScale": 1.4888,
+          "deviceScaleKind": "fractional"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": 198.662,
+              "y": 0,
+              "w": 446.669,
+              "h": 335.002,
+              "r": 645.331,
+              "b": 335.002
+            },
+            "cssW": "1024px",
+            "cssH": "768px",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.8724,
+            "boxSy": 0.8724,
+            "boxDelta": 0,
+            "contentScale": 0.8724,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": 198.662,
+              "y": 0,
+              "w": 446.669,
+              "h": 335.002,
+              "r": 645.331,
+              "b": 335.002
+            },
+            "cssW": "1024px",
+            "cssH": "768px",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.6204,
+            "boxSy": 0.7444,
+            "boxDelta": -0.1241,
+            "contentScale": 0.7444,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    }
+  ],
+  "integerVariants": [
+    {
+      "tier": "portrait-360x740-dpr2",
+      "w": 360,
+      "h": 740,
+      "dpr": 2,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 360
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_set",
+          "ok": true,
+          "detail": {
+            "data-pixel-fit": "integer",
+            "injected": false
+          }
+        },
+        {
+          "id": "stage_hud_boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "compared": [
+              "#stage",
+              "#game",
+              "#topbar",
+              "#cook",
+              "#right",
+              "#tray",
+              "#bottombar"
+            ],
+            "tolerancePx": 0.05,
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "default": "cover",
+            "variant": "cover",
+            "defaultScale": 1,
+            "variantScale": 1
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "tier_is_device",
+          "ok": true,
+          "detail": {
+            "tier": "device",
+            "fallback": null
+          }
+        },
+        {
+          "id": "css_var_is_tier_width",
+          "ok": true,
+          "detail": {
+            "cssWVar": "360.0000px",
+            "want": "360.0000px"
+          }
+        },
+        {
+          "id": "label_honest_device_integer",
+          "ok": true,
+          "detail": {
+            "label": "0.5× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 2）",
+            "dpr": 2
+          }
+        },
+        {
+          "id": "bg_device_integer",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5,
+            "wantCssScale": 0.5,
+            "deviceScale": 1,
+            "wantDeviceScale": 1,
+            "deviceKind": "integer",
+            "cssKind": "half",
+            "objectFit": "contain",
+            "fullFrameVisible": true,
+            "rule": "k=floor(fit×2)=1；CSS 倍数=k/dpr；每个源像素 1 个物理像素"
+          }
+        },
+        {
+          "id": "bg_width_css",
+          "ok": true,
+          "detail": {
+            "rectW": 360,
+            "wantCssWidth": 360.0,
+            "rectH": 225,
+            "wantRectH": 225.0
+          }
+        },
+        {
+          "id": "bg_ratio_16_10",
+          "ok": true,
+          "detail": {
+            "rectW": 360,
+            "rectH": 225
+          }
+        },
+        {
+          "id": "bg_left_top_aligned",
+          "ok": true,
+          "detail": {
+            "bg": {
+              "x": 0,
+              "y": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0
+            },
+            "objectPosition": "0% 0%"
+          }
+        },
+        {
+          "id": "bg_right_gap",
+          "ok": true,
+          "detail": {
+            "gapRightCss": 0,
+            "wantGapCss": 0.0,
+            "note": "右侧留 #stage 深色底；不是拉伸、不是裁切"
+          }
+        },
+        {
+          "id": "default_not_tier",
+          "ok": true,
+          "detail": {
+            "defaultTier": null,
+            "defaultCssWVar": ""
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "native": true,
+      "error": null,
+      "measure": {
+        "innerW": 360,
+        "innerH": 740,
+        "dpr": 2,
+        "docScrollW": 360,
+        "docScrollH": 740,
+        "docClientW": 360,
+        "docOverflowX": 0,
+        "bodyScrollW": 468,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": "integer",
+        "classicSkin": "v5",
+        "pixelFitTier": "device",
+        "pixelFitFallback": null,
+        "pixelFitLabel": "0.5× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 2）",
+        "pixelFitCssWVar": "360.0000px",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6250",
+        "stageInvVar": "1.6000",
+        "stageWVar": "576px",
+        "stageHVar": "1184px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 740,
+            "r": 360,
+            "b": 740
+          },
+          "#game": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "#topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 55.996
+          },
+          "#cook": {
+            "x": 5,
+            "y": 491.992,
+            "w": 350,
+            "h": 95.996,
+            "r": 355,
+            "b": 587.988
+          },
+          "#right": {
+            "x": 5,
+            "y": 587.998,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 635.996
+          },
+          "#tray": {
+            "x": 5,
+            "y": 635.996,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 683.994
+          },
+          "#bottombar": {
+            "x": 0,
+            "y": 684.004,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 740
+          },
+          "#hud > .classic-v5-bg": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "cssW": "576px",
+          "cssH": "614.391px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7031,
+          "boxSy": 1,
+          "boxDelta": -0.2969,
+          "contentScale": 1,
+          "contentScaleKind": "integer",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 0.5
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5,
+          "boxSy": 0.5,
+          "boxDelta": 0,
+          "contentScale": 0.5,
+          "contentScaleKind": "half",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 1,
+          "deviceScaleKind": "integer"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": 0,
+              "y": 107.998,
+              "w": 360,
+              "h": 383.994,
+              "r": 360,
+              "b": 491.992
+            },
+            "cssW": "576px",
+            "cssH": "614.391px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7031,
+            "boxSy": 1,
+            "boxDelta": -0.2969,
+            "contentScale": 1,
+            "contentScaleKind": "integer",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 0.5
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 225,
+              "r": 360,
+              "b": 225
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5,
+            "boxSy": 0.5,
+            "boxDelta": 0,
+            "contentScale": 0.5,
+            "contentScaleKind": "half",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "tier": "portrait-390x844-dpr2",
+      "w": 390,
+      "h": 844,
+      "dpr": 2,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 390
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_set",
+          "ok": true,
+          "detail": {
+            "data-pixel-fit": "integer",
+            "injected": false
+          }
+        },
+        {
+          "id": "stage_hud_boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "compared": [
+              "#stage",
+              "#game",
+              "#topbar",
+              "#cook",
+              "#right",
+              "#tray",
+              "#bottombar"
+            ],
+            "tolerancePx": 0.05,
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "default": "cover",
+            "variant": "cover",
+            "defaultScale": 1.2699,
+            "variantScale": 1.2699
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "tier_is_device",
+          "ok": true,
+          "detail": {
+            "tier": "device",
+            "fallback": null
+          }
+        },
+        {
+          "id": "css_var_is_tier_width",
+          "ok": true,
+          "detail": {
+            "cssWVar": "360.0000px",
+            "want": "360.0000px"
+          }
+        },
+        {
+          "id": "label_honest_device_integer",
+          "ok": true,
+          "detail": {
+            "label": "0.5× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 2）；自 0.5417× 向下吸附",
+            "dpr": 2
+          }
+        },
+        {
+          "id": "bg_device_integer",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5,
+            "wantCssScale": 0.5,
+            "deviceScale": 1,
+            "wantDeviceScale": 1,
+            "deviceKind": "integer",
+            "cssKind": "half",
+            "objectFit": "contain",
+            "fullFrameVisible": true,
+            "rule": "k=floor(fit×2)=1；CSS 倍数=k/dpr；每个源像素 1 个物理像素"
+          }
+        },
+        {
+          "id": "bg_width_css",
+          "ok": true,
+          "detail": {
+            "rectW": 359.995,
+            "wantCssWidth": 360.0,
+            "rectH": 224.988,
+            "wantRectH": 225.0
+          }
+        },
+        {
+          "id": "bg_ratio_16_10",
+          "ok": true,
+          "detail": {
+            "rectW": 359.995,
+            "rectH": 224.988
+          }
+        },
+        {
+          "id": "bg_left_top_aligned",
+          "ok": true,
+          "detail": {
+            "bg": {
+              "x": -0.005,
+              "y": 0.167
+            },
+            "stage": {
+              "x": -0.005,
+              "y": 0.167
+            },
+            "objectPosition": "0% 0%"
+          }
+        },
+        {
+          "id": "bg_right_gap",
+          "ok": true,
+          "detail": {
+            "gapRightCss": 30.01,
+            "wantGapCss": 30.0,
+            "note": "右侧留 #stage 深色底；不是拉伸、不是裁切"
+          }
+        },
+        {
+          "id": "default_not_tier",
+          "ok": true,
+          "detail": {
+            "defaultTier": null,
+            "defaultCssWVar": ""
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "native": true,
+      "error": null,
+      "measure": {
+        "innerW": 390,
+        "innerH": 844,
+        "dpr": 2,
+        "docScrollW": 390,
+        "docScrollH": 844,
+        "docClientW": 390,
+        "docOverflowX": 0,
+        "bodyScrollW": 483,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": "integer",
+        "classicSkin": "v5",
+        "pixelFitTier": "device",
+        "pixelFitFallback": null,
+        "pixelFitLabel": "0.5× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 2）；自 0.5417× 向下吸附",
+        "pixelFitCssWVar": "360.0000px",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6771",
+        "stageInvVar": "1.4769",
+        "stageWVar": "576px",
+        "stageHVar": "1246px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 843.667,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#game": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "#topbar": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 56.165
+          },
+          "#cook": {
+            "x": 5.412,
+            "y": 595.824,
+            "w": 379.176,
+            "h": 96,
+            "r": 384.588,
+            "b": 691.824
+          },
+          "#right": {
+            "x": 5.412,
+            "y": 691.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 739.824
+          },
+          "#tray": {
+            "x": 5.412,
+            "y": 739.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 787.824
+          },
+          "#bottombar": {
+            "x": -0.005,
+            "y": 787.835,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 359.995,
+            "h": 224.988,
+            "r": 359.99,
+            "b": 225.154
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "cssW": "576px",
+          "cssH": "720.219px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7617,
+          "boxSy": 1.2699,
+          "boxDelta": -0.5082,
+          "contentScale": 1.2699,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 359.995,
+            "h": 224.988,
+            "r": 359.99,
+            "b": 225.154
+          },
+          "cssW": "531.672px",
+          "cssH": "332.281px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5,
+          "boxSy": 0.5,
+          "boxDelta": 0,
+          "contentScale": 0.5,
+          "contentScaleKind": "half",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0,
+          "deviceScale": 1,
+          "deviceScaleKind": "integer"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.005,
+              "y": 108.164,
+              "w": 390.01,
+              "h": 487.66,
+              "r": 390.005,
+              "b": 595.824
+            },
+            "cssW": "576px",
+            "cssH": "720.219px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7617,
+            "boxSy": 1.2699,
+            "boxDelta": -0.5082,
+            "contentScale": 1.2699,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.005,
+              "y": 0.167,
+              "w": 359.995,
+              "h": 224.988,
+              "r": 359.99,
+              "b": 225.154
+            },
+            "cssW": "531.672px",
+            "cssH": "332.281px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5,
+            "boxSy": 0.5,
+            "boxDelta": 0,
+            "contentScale": 0.5,
+            "contentScaleKind": "half",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0
+          }
+        ]
+      }
+    },
+    {
+      "tier": "portrait-412x915-dpr2",
+      "w": 412,
+      "h": 915,
+      "dpr": 2,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 412
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_set",
+          "ok": true,
+          "detail": {
+            "data-pixel-fit": "integer",
+            "injected": false
+          }
+        },
+        {
+          "id": "stage_hud_boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "compared": [
+              "#stage",
+              "#game",
+              "#topbar",
+              "#cook",
+              "#right",
+              "#tray",
+              "#bottombar"
+            ],
+            "tolerancePx": 0.05,
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "default": "cover",
+            "variant": "cover",
+            "defaultScale": 1.4553,
+            "variantScale": 1.4553
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "tier_is_device",
+          "ok": true,
+          "detail": {
+            "tier": "device",
+            "fallback": null
+          }
+        },
+        {
+          "id": "css_var_is_tier_width",
+          "ok": true,
+          "detail": {
+            "cssWVar": "360.0000px",
+            "want": "360.0000px"
+          }
+        },
+        {
+          "id": "label_honest_device_integer",
+          "ok": true,
+          "detail": {
+            "label": "0.5× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 2）；自 0.5722× 向下吸附",
+            "dpr": 2
+          }
+        },
+        {
+          "id": "bg_device_integer",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.5,
+            "wantCssScale": 0.5,
+            "deviceScale": 1,
+            "wantDeviceScale": 1,
+            "deviceKind": "integer",
+            "cssKind": "half",
+            "objectFit": "contain",
+            "fullFrameVisible": true,
+            "rule": "k=floor(fit×2)=1；CSS 倍数=k/dpr；每个源像素 1 个物理像素"
+          }
+        },
+        {
+          "id": "bg_width_css",
+          "ok": true,
+          "detail": {
+            "rectW": 360.019,
+            "wantCssWidth": 360.0,
+            "rectH": 225.007,
+            "wantRectH": 225.0
+          }
+        },
+        {
+          "id": "bg_ratio_16_10",
+          "ok": true,
+          "detail": {
+            "rectW": 360.019,
+            "rectH": 225.007
+          }
+        },
+        {
+          "id": "bg_left_top_aligned",
+          "ok": true,
+          "detail": {
+            "bg": {
+              "x": -0.006,
+              "y": 0.066
+            },
+            "stage": {
+              "x": -0.006,
+              "y": 0.066
+            },
+            "objectPosition": "0% 0%"
+          }
+        },
+        {
+          "id": "bg_right_gap",
+          "ok": true,
+          "detail": {
+            "gapRightCss": 51.99,
+            "wantGapCss": 52.0,
+            "note": "右侧留 #stage 深色底；不是拉伸、不是裁切"
+          }
+        },
+        {
+          "id": "default_not_tier",
+          "ok": true,
+          "detail": {
+            "defaultTier": null,
+            "defaultCssWVar": ""
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "native": true,
+      "error": null,
+      "measure": {
+        "innerW": 412,
+        "innerH": 915,
+        "dpr": 2,
+        "docScrollW": 412,
+        "docScrollH": 915,
+        "docClientW": 412,
+        "docOverflowX": 0,
+        "bodyScrollW": 494,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": "integer",
+        "classicSkin": "v5",
+        "pixelFitTier": "device",
+        "pixelFitFallback": null,
+        "pixelFitLabel": "0.5× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 2）；自 0.5722× 向下吸附",
+        "pixelFitCssWVar": "360.0000px",
+        "hudOpen": "0",
+        "stageScaleVar": "0.7153",
+        "stageInvVar": "1.3981",
+        "stageWVar": "576px",
+        "stageHVar": "1279px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 914.869,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#game": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "#topbar": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 56.06
+          },
+          "#cook": {
+            "x": 5.716,
+            "y": 666.915,
+            "w": 400.568,
+            "h": 95.995,
+            "r": 406.284,
+            "b": 762.911
+          },
+          "#right": {
+            "x": 5.716,
+            "y": 762.922,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 810.914
+          },
+          "#tray": {
+            "x": 5.716,
+            "y": 810.925,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 858.917
+          },
+          "#bottombar": {
+            "x": -0.006,
+            "y": 858.94,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 360.019,
+            "h": 225.007,
+            "r": 360.013,
+            "b": 225.072
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "cssW": "576px",
+          "cssH": "781.266px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.8047,
+          "boxSy": 1.4553,
+          "boxDelta": -0.6506,
+          "contentScale": 1.4553,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 360.019,
+            "h": 225.007,
+            "r": 360.013,
+            "b": 225.072
+          },
+          "cssW": "503.312px",
+          "cssH": "314.562px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5,
+          "boxSy": 0.5,
+          "boxDelta": 0,
+          "contentScale": 0.5,
+          "contentScaleKind": "half",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 1,
+          "deviceScaleKind": "integer"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.006,
+              "y": 108.065,
+              "w": 412.013,
+              "h": 558.839,
+              "r": 412.006,
+              "b": 666.904
+            },
+            "cssW": "576px",
+            "cssH": "781.266px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.8047,
+            "boxSy": 1.4553,
+            "boxDelta": -0.6506,
+            "contentScale": 1.4553,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.006,
+              "y": 0.066,
+              "w": 360.019,
+              "h": 225.007,
+              "r": 360.013,
+              "b": 225.072
+            },
+            "cssW": "503.312px",
+            "cssH": "314.562px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5,
+            "boxSy": 0.5,
+            "boxDelta": 0,
+            "contentScale": 0.5,
+            "contentScaleKind": "half",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "tier": "portrait-360x740-dpr3",
+      "w": 360,
+      "h": 740,
+      "dpr": 3,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 360
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_set",
+          "ok": true,
+          "detail": {
+            "data-pixel-fit": "integer",
+            "injected": false
+          }
+        },
+        {
+          "id": "stage_hud_boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "compared": [
+              "#stage",
+              "#game",
+              "#topbar",
+              "#cook",
+              "#right",
+              "#tray",
+              "#bottombar"
+            ],
+            "tolerancePx": 0.05,
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "default": "cover",
+            "variant": "cover",
+            "defaultScale": 1,
+            "variantScale": 1
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "tier_is_device",
+          "ok": true,
+          "detail": {
+            "tier": "device",
+            "fallback": null
+          }
+        },
+        {
+          "id": "css_var_is_tier_width",
+          "ok": true,
+          "detail": {
+            "cssWVar": "240.0000px",
+            "want": "240.0000px"
+          }
+        },
+        {
+          "id": "label_honest_device_integer",
+          "ok": true,
+          "detail": {
+            "label": "0.3333× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 3）；自 0.5× 向下吸附",
+            "dpr": 3
+          }
+        },
+        {
+          "id": "bg_device_integer",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.3333,
+            "wantCssScale": 0.3333,
+            "deviceScale": 0.9999,
+            "wantDeviceScale": 1,
+            "deviceKind": "integer",
+            "cssKind": "fractional",
+            "objectFit": "contain",
+            "fullFrameVisible": true,
+            "rule": "k=floor(fit×3)=1；CSS 倍数=k/dpr；每个源像素 1 个物理像素"
+          }
+        },
+        {
+          "id": "bg_width_css",
+          "ok": true,
+          "detail": {
+            "rectW": 240,
+            "wantCssWidth": 240.0,
+            "rectH": 150,
+            "wantRectH": 150.0
+          }
+        },
+        {
+          "id": "bg_ratio_16_10",
+          "ok": true,
+          "detail": {
+            "rectW": 240,
+            "rectH": 150
+          }
+        },
+        {
+          "id": "bg_left_top_aligned",
+          "ok": true,
+          "detail": {
+            "bg": {
+              "x": 0,
+              "y": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0
+            },
+            "objectPosition": "0% 0%"
+          }
+        },
+        {
+          "id": "bg_right_gap",
+          "ok": true,
+          "detail": {
+            "gapRightCss": 120,
+            "wantGapCss": 120.0,
+            "note": "右侧留 #stage 深色底；不是拉伸、不是裁切"
+          }
+        },
+        {
+          "id": "default_not_tier",
+          "ok": true,
+          "detail": {
+            "defaultTier": null,
+            "defaultCssWVar": ""
+          }
+        },
+        {
+          "id": "two_thirds_not_used",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.3333,
+            "twoThirdsCssScale": 0.6667,
+            "why": "2/3 CSS × 720 = 480 CSS px = 1440 物理px > 1080/1170/1236 物理px，放不下"
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "native": true,
+      "error": null,
+      "measure": {
+        "innerW": 360,
+        "innerH": 740,
+        "dpr": 3,
+        "docScrollW": 360,
+        "docScrollH": 740,
+        "docClientW": 360,
+        "docOverflowX": 0,
+        "bodyScrollW": 468,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": "integer",
+        "classicSkin": "v5",
+        "pixelFitTier": "device",
+        "pixelFitFallback": null,
+        "pixelFitLabel": "0.3333× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 3）；自 0.5× 向下吸附",
+        "pixelFitCssWVar": "240.0000px",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6250",
+        "stageInvVar": "1.6000",
+        "stageWVar": "576px",
+        "stageHVar": "1184px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 740,
+            "r": 360,
+            "b": 740
+          },
+          "#game": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "#topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 55.996
+          },
+          "#cook": {
+            "x": 5,
+            "y": 491.992,
+            "w": 350,
+            "h": 95.996,
+            "r": 355,
+            "b": 587.988
+          },
+          "#right": {
+            "x": 5,
+            "y": 587.998,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 635.996
+          },
+          "#tray": {
+            "x": 5,
+            "y": 635.996,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 683.994
+          },
+          "#bottombar": {
+            "x": 0,
+            "y": 684.004,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 740
+          },
+          "#hud > .classic-v5-bg": {
+            "x": 0,
+            "y": 0,
+            "w": 240,
+            "h": 150,
+            "r": 240,
+            "b": 150
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "cssW": "576px",
+          "cssH": "614.391px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7031,
+          "boxSy": 1,
+          "boxDelta": -0.2969,
+          "contentScale": 1,
+          "contentScaleKind": "integer",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 0.5
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 240,
+            "h": 150,
+            "r": 240,
+            "b": 150
+          },
+          "cssW": "384px",
+          "cssH": "240px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.3333,
+          "boxSy": 0.3333,
+          "boxDelta": 0,
+          "contentScale": 0.3333,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0,
+          "deviceScale": 0.9999,
+          "deviceScaleKind": "integer"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": 0,
+              "y": 107.998,
+              "w": 360,
+              "h": 383.994,
+              "r": 360,
+              "b": 491.992
+            },
+            "cssW": "576px",
+            "cssH": "614.391px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7031,
+            "boxSy": 1,
+            "boxDelta": -0.2969,
+            "contentScale": 1,
+            "contentScaleKind": "integer",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 0.5
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 240,
+              "h": 150,
+              "r": 240,
+              "b": 150
+            },
+            "cssW": "384px",
+            "cssH": "240px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.3333,
+            "boxSy": 0.3333,
+            "boxDelta": 0,
+            "contentScale": 0.3333,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0
+          }
+        ]
+      }
+    },
+    {
+      "tier": "portrait-390x844-dpr3",
+      "w": 390,
+      "h": 844,
+      "dpr": 3,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 390
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_set",
+          "ok": true,
+          "detail": {
+            "data-pixel-fit": "integer",
+            "injected": false
+          }
+        },
+        {
+          "id": "stage_hud_boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "compared": [
+              "#stage",
+              "#game",
+              "#topbar",
+              "#cook",
+              "#right",
+              "#tray",
+              "#bottombar"
+            ],
+            "tolerancePx": 0.05,
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "default": "cover",
+            "variant": "cover",
+            "defaultScale": 1.2699,
+            "variantScale": 1.2699
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "tier_is_device",
+          "ok": true,
+          "detail": {
+            "tier": "device",
+            "fallback": null
+          }
+        },
+        {
+          "id": "css_var_is_tier_width",
+          "ok": true,
+          "detail": {
+            "cssWVar": "240.0000px",
+            "want": "240.0000px"
+          }
+        },
+        {
+          "id": "label_honest_device_integer",
+          "ok": true,
+          "detail": {
+            "label": "0.3333× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 3）；自 0.5417× 向下吸附",
+            "dpr": 3
+          }
+        },
+        {
+          "id": "bg_device_integer",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.3333,
+            "wantCssScale": 0.3333,
+            "deviceScale": 0.9999,
+            "wantDeviceScale": 1,
+            "deviceKind": "integer",
+            "cssKind": "fractional",
+            "objectFit": "contain",
+            "fullFrameVisible": true,
+            "rule": "k=floor(fit×3)=1；CSS 倍数=k/dpr；每个源像素 1 个物理像素"
+          }
+        },
+        {
+          "id": "bg_width_css",
+          "ok": true,
+          "detail": {
+            "rectW": 240,
+            "wantCssWidth": 240.0,
+            "rectH": 149.999,
+            "wantRectH": 150.0
+          }
+        },
+        {
+          "id": "bg_ratio_16_10",
+          "ok": true,
+          "detail": {
+            "rectW": 240,
+            "rectH": 149.999
+          }
+        },
+        {
+          "id": "bg_left_top_aligned",
+          "ok": true,
+          "detail": {
+            "bg": {
+              "x": -0.005,
+              "y": 0.167
+            },
+            "stage": {
+              "x": -0.005,
+              "y": 0.167
+            },
+            "objectPosition": "0% 0%"
+          }
+        },
+        {
+          "id": "bg_right_gap",
+          "ok": true,
+          "detail": {
+            "gapRightCss": 150.0,
+            "wantGapCss": 150.0,
+            "note": "右侧留 #stage 深色底；不是拉伸、不是裁切"
+          }
+        },
+        {
+          "id": "default_not_tier",
+          "ok": true,
+          "detail": {
+            "defaultTier": null,
+            "defaultCssWVar": ""
+          }
+        },
+        {
+          "id": "two_thirds_not_used",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.3333,
+            "twoThirdsCssScale": 0.6667,
+            "why": "2/3 CSS × 720 = 480 CSS px = 1440 物理px > 1080/1170/1236 物理px，放不下"
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "native": true,
+      "error": null,
+      "measure": {
+        "innerW": 390,
+        "innerH": 844,
+        "dpr": 3,
+        "docScrollW": 390,
+        "docScrollH": 844,
+        "docClientW": 390,
+        "docOverflowX": 0,
+        "bodyScrollW": 483,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": "integer",
+        "classicSkin": "v5",
+        "pixelFitTier": "device",
+        "pixelFitFallback": null,
+        "pixelFitLabel": "0.3333× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 3）；自 0.5417× 向下吸附",
+        "pixelFitCssWVar": "240.0000px",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6771",
+        "stageInvVar": "1.4769",
+        "stageWVar": "576px",
+        "stageHVar": "1246px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 843.667,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#game": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "#topbar": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 56.165
+          },
+          "#cook": {
+            "x": 5.412,
+            "y": 595.824,
+            "w": 379.176,
+            "h": 96,
+            "r": 384.588,
+            "b": 691.824
+          },
+          "#right": {
+            "x": 5.412,
+            "y": 691.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 739.824
+          },
+          "#tray": {
+            "x": 5.412,
+            "y": 739.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 787.824
+          },
+          "#bottombar": {
+            "x": -0.005,
+            "y": 787.835,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 240,
+            "h": 149.999,
+            "r": 239.995,
+            "b": 150.165
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "cssW": "576px",
+          "cssH": "720.219px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7617,
+          "boxSy": 1.2699,
+          "boxDelta": -0.5082,
+          "contentScale": 1.2699,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 240,
+            "h": 149.999,
+            "r": 239.995,
+            "b": 150.165
+          },
+          "cssW": "354.453px",
+          "cssH": "221.531px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.3333,
+          "boxSy": 0.3333,
+          "boxDelta": 0,
+          "contentScale": 0.3333,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0,
+          "deviceScale": 0.9999,
+          "deviceScaleKind": "integer"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.005,
+              "y": 108.164,
+              "w": 390.01,
+              "h": 487.66,
+              "r": 390.005,
+              "b": 595.824
+            },
+            "cssW": "576px",
+            "cssH": "720.219px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7617,
+            "boxSy": 1.2699,
+            "boxDelta": -0.5082,
+            "contentScale": 1.2699,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.005,
+              "y": 0.167,
+              "w": 240,
+              "h": 149.999,
+              "r": 239.995,
+              "b": 150.165
+            },
+            "cssW": "354.453px",
+            "cssH": "221.531px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.3333,
+            "boxSy": 0.3333,
+            "boxDelta": 0,
+            "contentScale": 0.3333,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0
+          }
+        ]
+      }
+    },
+    {
+      "tier": "portrait-412x915-dpr3",
+      "w": 412,
+      "h": 915,
+      "dpr": 3,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 412
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_set",
+          "ok": true,
+          "detail": {
+            "data-pixel-fit": "integer",
+            "injected": false
+          }
+        },
+        {
+          "id": "stage_hud_boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "compared": [
+              "#stage",
+              "#game",
+              "#topbar",
+              "#cook",
+              "#right",
+              "#tray",
+              "#bottombar"
+            ],
+            "tolerancePx": 0.05,
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "default": "cover",
+            "variant": "cover",
+            "defaultScale": 1.4553,
+            "variantScale": 1.4553
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "tier_is_device",
+          "ok": true,
+          "detail": {
+            "tier": "device",
+            "fallback": null
+          }
+        },
+        {
+          "id": "css_var_is_tier_width",
+          "ok": true,
+          "detail": {
+            "cssWVar": "240.0000px",
+            "want": "240.0000px"
+          }
+        },
+        {
+          "id": "label_honest_device_integer",
+          "ok": true,
+          "detail": {
+            "label": "0.3333× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 3）；自 0.5722× 向下吸附",
+            "dpr": 3
+          }
+        },
+        {
+          "id": "bg_device_integer",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.3333,
+            "wantCssScale": 0.3333,
+            "deviceScale": 0.9999,
+            "wantDeviceScale": 1,
+            "deviceKind": "integer",
+            "cssKind": "fractional",
+            "objectFit": "contain",
+            "fullFrameVisible": true,
+            "rule": "k=floor(fit×3)=1；CSS 倍数=k/dpr；每个源像素 1 个物理像素"
+          }
+        },
+        {
+          "id": "bg_width_css",
+          "ok": true,
+          "detail": {
+            "rectW": 240.006,
+            "wantCssWidth": 240.0,
+            "rectH": 150.001,
+            "wantRectH": 150.0
+          }
+        },
+        {
+          "id": "bg_ratio_16_10",
+          "ok": true,
+          "detail": {
+            "rectW": 240.006,
+            "rectH": 150.001
+          }
+        },
+        {
+          "id": "bg_left_top_aligned",
+          "ok": true,
+          "detail": {
+            "bg": {
+              "x": -0.006,
+              "y": 0.066
+            },
+            "stage": {
+              "x": -0.006,
+              "y": 0.066
+            },
+            "objectPosition": "0% 0%"
+          }
+        },
+        {
+          "id": "bg_right_gap",
+          "ok": true,
+          "detail": {
+            "gapRightCss": 172.0,
+            "wantGapCss": 172.0,
+            "note": "右侧留 #stage 深色底；不是拉伸、不是裁切"
+          }
+        },
+        {
+          "id": "default_not_tier",
+          "ok": true,
+          "detail": {
+            "defaultTier": null,
+            "defaultCssWVar": ""
+          }
+        },
+        {
+          "id": "two_thirds_not_used",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.3333,
+            "twoThirdsCssScale": 0.6667,
+            "why": "2/3 CSS × 720 = 480 CSS px = 1440 物理px > 1080/1170/1236 物理px，放不下"
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "native": true,
+      "error": null,
+      "measure": {
+        "innerW": 412,
+        "innerH": 915,
+        "dpr": 3,
+        "docScrollW": 412,
+        "docScrollH": 915,
+        "docClientW": 412,
+        "docOverflowX": 0,
+        "bodyScrollW": 494,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": "integer",
+        "classicSkin": "v5",
+        "pixelFitTier": "device",
+        "pixelFitFallback": null,
+        "pixelFitLabel": "0.3333× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 3）；自 0.5722× 向下吸附",
+        "pixelFitCssWVar": "240.0000px",
+        "hudOpen": "0",
+        "stageScaleVar": "0.7153",
+        "stageInvVar": "1.3981",
+        "stageWVar": "576px",
+        "stageHVar": "1279px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 914.869,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#game": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "#topbar": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 56.06
+          },
+          "#cook": {
+            "x": 5.716,
+            "y": 666.915,
+            "w": 400.568,
+            "h": 95.995,
+            "r": 406.284,
+            "b": 762.911
+          },
+          "#right": {
+            "x": 5.716,
+            "y": 762.922,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 810.914
+          },
+          "#tray": {
+            "x": 5.716,
+            "y": 810.925,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 858.917
+          },
+          "#bottombar": {
+            "x": -0.006,
+            "y": 858.94,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 240.006,
+            "h": 150.001,
+            "r": 239.999,
+            "b": 150.066
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "cssW": "576px",
+          "cssH": "781.266px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.8047,
+          "boxSy": 1.4553,
+          "boxDelta": -0.6506,
+          "contentScale": 1.4553,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 240.006,
+            "h": 150.001,
+            "r": 239.999,
+            "b": 150.066
+          },
+          "cssW": "335.531px",
+          "cssH": "209.703px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.3333,
+          "boxSy": 0.3333,
+          "boxDelta": 0,
+          "contentScale": 0.3333,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0,
+          "deviceScale": 0.9999,
+          "deviceScaleKind": "integer"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.006,
+              "y": 108.065,
+              "w": 412.013,
+              "h": 558.839,
+              "r": 412.006,
+              "b": 666.904
+            },
+            "cssW": "576px",
+            "cssH": "781.266px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.8047,
+            "boxSy": 1.4553,
+            "boxDelta": -0.6506,
+            "contentScale": 1.4553,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.006,
+              "y": 0.066,
+              "w": 240.006,
+              "h": 150.001,
+              "r": 239.999,
+              "b": 150.066
+            },
+            "cssW": "335.531px",
+            "cssH": "209.703px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.3333,
+            "boxSy": 0.3333,
+            "boxDelta": 0,
+            "contentScale": 0.3333,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0
+          }
+        ]
+      }
+    },
+    {
+      "tier": "portrait-412x915-dpr2.625",
+      "w": 412,
+      "h": 915,
+      "dpr": 2.625,
+      "orientation": "portrait",
+      "expect": "device",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 412
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_set",
+          "ok": true,
+          "detail": {
+            "data-pixel-fit": "integer",
+            "injected": false
+          }
+        },
+        {
+          "id": "stage_hud_boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "compared": [
+              "#stage",
+              "#game",
+              "#topbar",
+              "#cook",
+              "#right",
+              "#tray",
+              "#bottombar"
+            ],
+            "tolerancePx": 0.05,
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "default": "cover",
+            "variant": "cover",
+            "defaultScale": 1.4553,
+            "variantScale": 1.4553
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "tier_is_device",
+          "ok": true,
+          "detail": {
+            "tier": "device",
+            "fallback": null
+          }
+        },
+        {
+          "id": "css_var_is_tier_width",
+          "ok": true,
+          "detail": {
+            "cssWVar": "274.2857px",
+            "want": "274.2857px"
+          }
+        },
+        {
+          "id": "label_honest_device_integer",
+          "ok": true,
+          "detail": {
+            "label": "0.381× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 2.625）；自 0.5722× 向下吸附",
+            "dpr": 2.625
+          }
+        },
+        {
+          "id": "bg_device_integer",
+          "ok": true,
+          "detail": {
+            "contentScale": 0.3809,
+            "wantCssScale": 0.381,
+            "deviceScale": 0.9999,
+            "wantDeviceScale": 1,
+            "deviceKind": "integer",
+            "cssKind": "fractional",
+            "objectFit": "contain",
+            "fullFrameVisible": true,
+            "rule": "k=floor(fit×2.625)=1；CSS 倍数=k/dpr；每个源像素 1 个物理像素"
+          }
+        },
+        {
+          "id": "bg_width_css",
+          "ok": true,
+          "detail": {
+            "rectW": 274.295,
+            "wantCssWidth": 274.2857,
+            "rectH": 171.426,
+            "wantRectH": 171.4286
+          }
+        },
+        {
+          "id": "bg_ratio_16_10",
+          "ok": true,
+          "detail": {
+            "rectW": 274.295,
+            "rectH": 171.426
+          }
+        },
+        {
+          "id": "bg_left_top_aligned",
+          "ok": true,
+          "detail": {
+            "bg": {
+              "x": -0.006,
+              "y": 0.066
+            },
+            "stage": {
+              "x": -0.006,
+              "y": 0.066
+            },
+            "objectPosition": "0% 0%"
+          }
+        },
+        {
+          "id": "bg_right_gap",
+          "ok": true,
+          "detail": {
+            "gapRightCss": 137.71,
+            "wantGapCss": 137.71,
+            "note": "右侧留 #stage 深色底；不是拉伸、不是裁切"
+          }
+        },
+        {
+          "id": "default_not_tier",
+          "ok": true,
+          "detail": {
+            "defaultTier": null,
+            "defaultCssWVar": ""
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "native": true,
+      "error": null,
+      "measure": {
+        "innerW": 412,
+        "innerH": 915,
+        "dpr": 2.625,
+        "docScrollW": 412,
+        "docScrollH": 915,
+        "docClientW": 412,
+        "docOverflowX": 0,
+        "bodyScrollW": 494,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": "integer",
+        "classicSkin": "v5",
+        "pixelFitTier": "device",
+        "pixelFitFallback": null,
+        "pixelFitLabel": "0.381× CSS（设备像素整数档 1×：1 物理像素/源像素，DPR 2.625）；自 0.5722× 向下吸附",
+        "pixelFitCssWVar": "274.2857px",
+        "hudOpen": "0",
+        "stageScaleVar": "0.7153",
+        "stageInvVar": "1.3981",
+        "stageWVar": "576px",
+        "stageHVar": "1279px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 914.869,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#game": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "#topbar": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 56.06
+          },
+          "#cook": {
+            "x": 5.716,
+            "y": 666.915,
+            "w": 400.568,
+            "h": 95.995,
+            "r": 406.284,
+            "b": 762.911
+          },
+          "#right": {
+            "x": 5.716,
+            "y": 762.922,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 810.914
+          },
+          "#tray": {
+            "x": 5.716,
+            "y": 810.925,
+            "w": 400.568,
+            "h": 47.992,
+            "r": 406.284,
+            "b": 858.917
+          },
+          "#bottombar": {
+            "x": -0.006,
+            "y": 858.94,
+            "w": 412.013,
+            "h": 55.995,
+            "r": 412.006,
+            "b": 914.934
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 274.295,
+            "h": 171.426,
+            "r": 274.289,
+            "b": 171.492
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.006,
+            "y": 108.065,
+            "w": 412.013,
+            "h": 558.839,
+            "r": 412.006,
+            "b": 666.904
+          },
+          "cssW": "576px",
+          "cssH": "781.266px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.8047,
+          "boxSy": 1.4553,
+          "boxDelta": -0.6506,
+          "contentScale": 1.4553,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.006,
+            "y": 0.066,
+            "w": 274.295,
+            "h": 171.426,
+            "r": 274.289,
+            "b": 171.492
+          },
+          "cssW": "383.469px",
+          "cssH": "239.656px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.381,
+          "boxSy": 0.3809,
+          "boxDelta": 0,
+          "contentScale": 0.3809,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0,
+          "deviceScale": 0.9999,
+          "deviceScaleKind": "integer"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.006,
+              "y": 108.065,
+              "w": 412.013,
+              "h": 558.839,
+              "r": 412.006,
+              "b": 666.904
+            },
+            "cssW": "576px",
+            "cssH": "781.266px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.8047,
+            "boxSy": 1.4553,
+            "boxDelta": -0.6506,
+            "contentScale": 1.4553,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.006,
+              "y": 0.066,
+              "w": 274.295,
+              "h": 171.426,
+              "r": 274.289,
+              "b": 171.492
+            },
+            "cssW": "383.469px",
+            "cssH": "239.656px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.381,
+            "boxSy": 0.3809,
+            "boxDelta": 0,
+            "contentScale": 0.3809,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0
+          }
+        ]
+      }
+    },
+    {
+      "tier": "portrait-360x740-dpr1",
+      "w": 360,
+      "h": 740,
+      "dpr": 1,
+      "orientation": "portrait",
+      "expect": "fallback",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 360
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_set",
+          "ok": true,
+          "detail": {
+            "data-pixel-fit": "integer",
+            "injected": false
+          }
+        },
+        {
+          "id": "stage_hud_boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "compared": [
+              "#stage",
+              "#game",
+              "#topbar",
+              "#cook",
+              "#right",
+              "#tray",
+              "#bottombar"
+            ],
+            "tolerancePx": 0.05,
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "default": "cover",
+            "variant": "cover",
+            "defaultScale": 1,
+            "variantScale": 1
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "tier_absent_and_fallback_set",
+          "ok": true,
+          "detail": {
+            "tier": null,
+            "fallback": "1"
+          }
+        },
+        {
+          "id": "css_var_absent",
+          "ok": true,
+          "detail": {
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "label_honest_fallback",
+          "ok": true,
+          "detail": {
+            "label": "0.5×（精确半倍）；无 ≥1× 整数档，保持 contain",
+            "dpr": 1,
+            "dpr1KeepsOldLabel": true
+          }
+        },
+        {
+          "id": "bg_unchanged_vs_default",
+          "ok": true,
+          "detail": {
+            "defaultScale": 0.5,
+            "variantScale": 0.5,
+            "defaultFit": "contain",
+            "variantFit": "contain",
+            "defaultWidth": 360,
+            "variantWidth": 360
+          }
+        },
+        {
+          "id": "bg_not_faked_integer",
+          "ok": true,
+          "detail": {
+            "variantScale": 0.5,
+            "deviceScale": 0.5,
+            "rule": "没有可用整数档就不动背景，保持 contain/默认"
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "native": true,
+      "error": null,
+      "measure": {
+        "innerW": 360,
+        "innerH": 740,
+        "dpr": 1,
+        "docScrollW": 360,
+        "docScrollH": 740,
+        "docClientW": 360,
+        "docOverflowX": 0,
+        "bodyScrollW": 468,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": "integer",
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": "1",
+        "pixelFitLabel": "0.5×（精确半倍）；无 ≥1× 整数档，保持 contain",
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6250",
+        "stageInvVar": "1.6000",
+        "stageWVar": "576px",
+        "stageHVar": "1184px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 740,
+            "r": 360,
+            "b": 740
+          },
+          "#game": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "#topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 55.996
+          },
+          "#cook": {
+            "x": 5,
+            "y": 491.992,
+            "w": 350,
+            "h": 95.996,
+            "r": 355,
+            "b": 587.988
+          },
+          "#right": {
+            "x": 5,
+            "y": 587.998,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 635.996
+          },
+          "#tray": {
+            "x": 5,
+            "y": 635.996,
+            "w": 350,
+            "h": 47.998,
+            "r": 355,
+            "b": 683.994
+          },
+          "#bottombar": {
+            "x": 0,
+            "y": 684.004,
+            "w": 360,
+            "h": 55.996,
+            "r": 360,
+            "b": 740
+          },
+          "#hud > .classic-v5-bg": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": 0,
+            "y": 107.998,
+            "w": 360,
+            "h": 383.994,
+            "r": 360,
+            "b": 491.992
+          },
+          "cssW": "576px",
+          "cssH": "614.391px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7031,
+          "boxSy": 1,
+          "boxDelta": -0.2969,
+          "contentScale": 1,
+          "contentScaleKind": "integer",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 0.5
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 225,
+            "r": 360,
+            "b": 225
+          },
+          "cssW": "576px",
+          "cssH": "360px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5,
+          "boxSy": 0.5,
+          "boxDelta": 0,
+          "contentScale": 0.5,
+          "contentScaleKind": "half",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5,
+          "deviceScale": 0.5,
+          "deviceScaleKind": "half"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": 0,
+              "y": 107.998,
+              "w": 360,
+              "h": 383.994,
+              "r": 360,
+              "b": 491.992
+            },
+            "cssW": "576px",
+            "cssH": "614.391px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7031,
+            "boxSy": 1,
+            "boxDelta": -0.2969,
+            "contentScale": 1,
+            "contentScaleKind": "integer",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 0.5
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 360,
+              "h": 225,
+              "r": 360,
+              "b": 225
+            },
+            "cssW": "576px",
+            "cssH": "360px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5,
+            "boxSy": 0.5,
+            "boxDelta": 0,
+            "contentScale": 0.5,
+            "contentScaleKind": "half",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "tier": "landscape-844x390-dpr2",
+      "w": 844,
+      "h": 390,
+      "dpr": 2,
+      "orientation": "landscape",
+      "expect": "fallback",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 844
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "1024px",
+            "want": "1024px",
+            "stageKind": "landscape"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_set",
+          "ok": true,
+          "detail": {
+            "data-pixel-fit": "integer",
+            "injected": false
+          }
+        },
+        {
+          "id": "stage_hud_boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "compared": [
+              "#stage",
+              "#game",
+              "#topbar",
+              "#cook",
+              "#right",
+              "#tray",
+              "#bottombar"
+            ],
+            "tolerancePx": 0.05,
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "default": "fill",
+            "variant": "fill",
+            "defaultScale": 0.8724,
+            "variantScale": 0.8724
+          }
+        },
+        {
+          "id": "backdrop_pixelated",
+          "ok": true,
+          "detail": {
+            "imageRendering": "crisp-edges"
+          }
+        },
+        {
+          "id": "tier_absent_and_fallback_set",
+          "ok": true,
+          "detail": {
+            "tier": null,
+            "fallback": "1"
+          }
+        },
+        {
+          "id": "css_var_absent",
+          "ok": true,
+          "detail": {
+            "cssWVar": ""
+          }
+        },
+        {
+          "id": "label_honest_landscape_fallback",
+          "ok": true,
+          "detail": {
+            "label": "非竖屏：整数档不生效，保持默认"
+          }
+        },
+        {
+          "id": "bg_unchanged_vs_default",
+          "ok": true,
+          "detail": {
+            "defaultScale": 0.7444,
+            "variantScale": 0.7444,
+            "defaultFit": "cover",
+            "variantFit": "cover",
+            "defaultWidth": 446.669,
+            "variantWidth": 446.669
+          }
+        },
+        {
+          "id": "bg_not_faked_integer",
+          "ok": true,
+          "detail": {
+            "variantScale": 0.7444,
+            "deviceScale": 1.4888,
+            "rule": "没有可用整数档就不动背景，保持 contain/默认"
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "native": true,
+      "error": null,
+      "measure": {
+        "innerW": 844,
+        "innerH": 390,
+        "dpr": 2,
+        "docScrollW": 844,
+        "docScrollH": 390,
+        "docClientW": 844,
+        "docOverflowX": 0,
+        "bodyScrollW": 844,
+        "stageKind": "landscape",
+        "viewportMode": "tablet",
+        "pixelFit": "integer",
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": "1",
+        "pixelFitLabel": "非竖屏：整数档不生效，保持默认",
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.4362",
+        "stageInvVar": "2.2925",
+        "stageWVar": "1024px",
+        "stageHVar": "768px",
+        "bodyClass": "has-dock dock-collapsed",
+        "display": {
+          "left": "block/visible",
+          "right": "flex/visible",
+          "tray": "none/visible",
+          "bottom": "none/visible",
+          "dock": "flex/visible"
+        },
+        "boxes": {
+          "#stage": {
+            "x": 0,
+            "y": 0,
+            "w": 843.999,
+            "h": 389.997,
+            "r": 843.999,
+            "b": 389.997
+          },
+          "#game": {
+            "x": 198.662,
+            "y": 0,
+            "w": 446.669,
+            "h": 335.002,
+            "r": 645.331,
+            "b": 335.002
+          },
+          "#topbar": {
+            "x": 0,
+            "y": 0,
+            "w": 843.999,
+            "h": 27.917,
+            "r": 843.999,
+            "b": 27.917
+          },
+          "#cook": {
+            "x": 6.107,
+            "y": 176.225,
+            "w": 183.204,
+            "h": 92.365,
+            "r": 189.311,
+            "b": 268.59
+          },
+          "#right": {
+            "x": 654.688,
+            "y": 170.99,
+            "w": 183.204,
+            "h": 151.798,
+            "r": 837.892,
+            "b": 322.788
+          },
+          "#tray": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "r": 0,
+            "b": 0
+          },
+          "#bottombar": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "r": 0,
+            "b": 0
+          },
+          "#hud > .classic-v5-bg": {
+            "x": 198.662,
+            "y": 0,
+            "w": 446.669,
+            "h": 335.002,
+            "r": 645.331,
+            "b": 335.002
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": 198.662,
+            "y": 0,
+            "w": 446.669,
+            "h": 335.002,
+            "r": 645.331,
+            "b": 335.002
+          },
+          "cssW": "1024px",
+          "cssH": "768px",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.8724,
+          "boxSy": 0.8724,
+          "boxDelta": 0,
+          "contentScale": 0.8724,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0.5
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": 198.662,
+            "y": 0,
+            "w": 446.669,
+            "h": 335.002,
+            "r": 645.331,
+            "b": 335.002
+          },
+          "cssW": "1024px",
+          "cssH": "768px",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.6204,
+          "boxSy": 0.7444,
+          "boxDelta": -0.1241,
+          "contentScale": 0.7444,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 0.5,
+          "deviceScale": 1.4888,
+          "deviceScaleKind": "fractional"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": 198.662,
+              "y": 0,
+              "w": 446.669,
+              "h": 335.002,
+              "r": 645.331,
+              "b": 335.002
+            },
+            "cssW": "1024px",
+            "cssH": "768px",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.8724,
+            "boxSy": 0.8724,
+            "boxDelta": 0,
+            "contentScale": 0.8724,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0.5
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": 198.662,
+              "y": 0,
+              "w": 446.669,
+              "h": 335.002,
+              "r": 645.331,
+              "b": 335.002
+            },
+            "cssW": "1024px",
+            "cssH": "768px",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.6204,
+            "boxSy": 0.7444,
+            "boxDelta": -0.1241,
+            "contentScale": 0.7444,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 0.5
+          }
+        ]
+      }
+    }
+  ],
+  "halfGuard": [
+    {
+      "tier": "portrait-390x844-dpr2",
+      "mode": "half",
+      "checks": [
+        {
+          "id": "loaded",
+          "ok": true,
+          "detail": {
+            "injected": false
+          }
+        },
+        {
+          "id": "doc_no_h_overflow",
+          "ok": true,
+          "detail": {
+            "docOverflowX": 0,
+            "innerW": 390
+          }
+        },
+        {
+          "id": "stage_logical_width",
+          "ok": true,
+          "detail": {
+            "stageWVar": "576px",
+            "want": "576px",
+            "stageKind": "portrait"
+          }
+        },
+        {
+          "id": "no_pageerror",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "id": "console_nonapi_error_0",
+          "ok": true,
+          "detail": {
+            "consoleErrors": [],
+            "apiConsoleErrors": [
+              {
+                "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "url": "http://localhost:4279/laoyou-api/line"
+              }
+            ]
+          }
+        },
+        {
+          "id": "attr_half_no_tier",
+          "ok": true,
+          "detail": {
+            "pixelFit": "half",
+            "tier": null,
+            "fallback": null,
+            "cssWVar": "",
+            "label": null
+          }
+        },
+        {
+          "id": "half_rule_unchanged",
+          "ok": true,
+          "detail": {
+            "variantScale": 0.5,
+            "defaultScale": 0.5417,
+            "variantWidth": 359.995
+          }
+        },
+        {
+          "id": "boxes_unchanged",
+          "ok": true,
+          "detail": {
+            "diffs": []
+          }
+        },
+        {
+          "id": "canvas_unchanged",
+          "ok": true,
+          "detail": {
+            "defaultScale": 1.2699,
+            "variantScale": 1.2699
+          }
+        }
+      ],
+      "ok": true,
+      "injected": false,
+      "error": null,
+      "measure": {
+        "innerW": 390,
+        "innerH": 844,
+        "dpr": 2,
+        "docScrollW": 390,
+        "docScrollH": 844,
+        "docClientW": 390,
+        "docOverflowX": 0,
+        "bodyScrollW": 483,
+        "stageKind": "portrait",
+        "viewportMode": "phone",
+        "pixelFit": "half",
+        "classicSkin": "v5",
+        "pixelFitTier": null,
+        "pixelFitFallback": null,
+        "pixelFitLabel": null,
+        "pixelFitCssWVar": "",
+        "hudOpen": "0",
+        "stageScaleVar": "0.6771",
+        "stageInvVar": "1.4769",
+        "stageWVar": "576px",
+        "stageHVar": "1246px",
+        "bodyClass": "",
+        "display": {
+          "left": "none/visible",
+          "right": "flex/visible",
+          "tray": "flex/visible",
+          "bottom": "grid/visible",
+          "dock": null
+        },
+        "boxes": {
+          "#stage": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 843.667,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#game": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "#topbar": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 56.165
+          },
+          "#cook": {
+            "x": 5.412,
+            "y": 595.824,
+            "w": 379.176,
+            "h": 96,
+            "r": 384.588,
+            "b": 691.824
+          },
+          "#right": {
+            "x": 5.412,
+            "y": 691.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 739.824
+          },
+          "#tray": {
+            "x": 5.412,
+            "y": 739.824,
+            "w": 379.176,
+            "h": 48,
+            "r": 384.588,
+            "b": 787.824
+          },
+          "#bottombar": {
+            "x": -0.005,
+            "y": 787.835,
+            "w": 390.01,
+            "h": 55.998,
+            "r": 390.005,
+            "b": 843.833
+          },
+          "#hud > .classic-v5-bg": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 359.995,
+            "h": 224.988,
+            "r": 359.99,
+            "b": 225.154
+          }
+        },
+        "gameCanvas": {
+          "label": "#game canvas",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "",
+          "attrW": 512,
+          "attrH": 384,
+          "attrRatio": 1.3333,
+          "rect": {
+            "x": -0.005,
+            "y": 108.164,
+            "w": 390.01,
+            "h": 487.66,
+            "r": 390.005,
+            "b": 595.824
+          },
+          "cssW": "576px",
+          "cssH": "720.219px",
+          "objectFit": "cover",
+          "objectPosition": "50% 100%",
+          "imageRendering": "pixelated",
+          "boxSx": 0.7617,
+          "boxSy": 1.2699,
+          "boxDelta": -0.5082,
+          "contentScale": 1.2699,
+          "contentScaleKind": "fractional",
+          "contentUniform": true,
+          "fullFrameVisible": false,
+          "floorHalf": 1
+        },
+        "backdrop": {
+          "label": ".classic-v5-bg",
+          "tag": "CANVAS",
+          "id": null,
+          "cls": "classic-v5-bg",
+          "attrW": 720,
+          "attrH": 450,
+          "attrRatio": 1.6,
+          "rect": {
+            "x": -0.005,
+            "y": 0.167,
+            "w": 359.995,
+            "h": 224.988,
+            "r": 359.99,
+            "b": 225.154
+          },
+          "cssW": "531.672px",
+          "cssH": "332.281px",
+          "objectFit": "contain",
+          "objectPosition": "0% 0%",
+          "imageRendering": "crisp-edges",
+          "boxSx": 0.5,
+          "boxSy": 0.5,
+          "boxDelta": 0,
+          "contentScale": 0.5,
+          "contentScaleKind": "half",
+          "contentUniform": true,
+          "fullFrameVisible": true,
+          "floorHalf": 0,
+          "deviceScale": 1,
+          "deviceScaleKind": "integer"
+        },
+        "allCanvases": [
+          {
+            "label": "canvas",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "",
+            "attrW": 512,
+            "attrH": 384,
+            "attrRatio": 1.3333,
+            "rect": {
+              "x": -0.005,
+              "y": 108.164,
+              "w": 390.01,
+              "h": 487.66,
+              "r": 390.005,
+              "b": 595.824
+            },
+            "cssW": "576px",
+            "cssH": "720.219px",
+            "objectFit": "cover",
+            "objectPosition": "50% 100%",
+            "imageRendering": "pixelated",
+            "boxSx": 0.7617,
+            "boxSy": 1.2699,
+            "boxDelta": -0.5082,
+            "contentScale": 1.2699,
+            "contentScaleKind": "fractional",
+            "contentUniform": true,
+            "fullFrameVisible": false,
+            "floorHalf": 1
+          },
+          {
+            "label": "classic-v5-bg",
+            "tag": "CANVAS",
+            "id": null,
+            "cls": "classic-v5-bg",
+            "attrW": 720,
+            "attrH": 450,
+            "attrRatio": 1.6,
+            "rect": {
+              "x": -0.005,
+              "y": 0.167,
+              "w": 359.995,
+              "h": 224.988,
+              "r": 359.99,
+              "b": 225.154
+            },
+            "cssW": "531.672px",
+            "cssH": "332.281px",
+            "objectFit": "contain",
+            "objectPosition": "0% 0%",
+            "imageRendering": "crisp-edges",
+            "boxSx": 0.5,
+            "boxSy": 0.5,
+            "boxDelta": 0,
+            "contentScale": 0.5,
+            "contentScaleKind": "half",
+            "contentUniform": true,
+            "fullFrameVisible": true,
+            "floorHalf": 0
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "defaultOk": true,
+    "variantsOk": true,
+    "nativeOk": true,
+    "injectedOk": false,
+    "staleBuildHint": "",
+    "failures": [],
+    "tierCount": 9,
+    "integerVariantCount": 9,
+    "halfGuardCount": 1,
+    "deviceTiers": [
+      "portrait-360x740-dpr2",
+      "portrait-390x844-dpr2",
+      "portrait-412x915-dpr2",
+      "portrait-360x740-dpr3",
+      "portrait-390x844-dpr3",
+      "portrait-412x915-dpr3",
+      "portrait-412x915-dpr2.625"
+    ],
+    "fallbackTiers": [
+      "portrait-360x740-dpr1",
+      "landscape-844x390-dpr2"
+    ]
+  }
+}

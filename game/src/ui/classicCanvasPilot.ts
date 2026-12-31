@@ -2,26 +2,34 @@ import type { GameState } from "../sim/state";
 import { classicWorkbench } from "./classicWorkbench";
 
 /**
- * MB110′ · S3「单屏 canvas 试点」最小切片。
+ * MB110′ · S3「单屏 canvas 试点」 + MB111′ · S3→S4「双账页切换 + 透明 DOM 热区」。
  *
- * 选屏：账本的手写月报摘要（只读）。数据只从 `classicWorkbench(state).left.monthReport`
- * 与 `topbar` 来；不改 state、不碰 rng/sim/存档/schema。默认关闭：
+ * 选屏：账本的「今日小结 / 月报摘要」两个只读账页。数据只从
+ * `classicWorkbench(state)` 的 `topbar` / `left.monthReport` 来；不改 state、
+ * 不碰 rng/sim/存档/schema。默认关闭：
  *   - 只有 `enabled === true` 且 query 带 `?canvasPilot=1`（或 on/true）才挂载；
  *   - `?canvasPilot=0`、缺省、未知值、`enabled:false` 一律零 DOM 写入；
  *   - 没有 Canvas2D（或 getContext 抛错）直接返回 mounted:false，DOM 账本原样可用。
  *
  * 挂载后的覆盖层放在 document.body（不是 #stage 内，避免舞台 transform 缩放），
  * 对齐 `.modalbody` 的可视矩形；`pointer-events:none`，页签与关闭键仍可点，
- * 覆盖层底下的原 DOM 账本不删除，始终是回退与读屏来源。
+ * 覆盖层底下的原 DOM 账本不删除，始终是回退与读屏来源。覆盖层上另挂一层透明
+ * DOM 热区（两个真 `<button>`，覆盖 canvas 顶栏的两枚账页标签），只负责切视图
+ * 与重绘 canvas，不写 state、不调 rng、不触发任何游戏动作。
  */
 
 export const CANVAS_PILOT_QUERY_KEY = "canvasPilot";
 export const CANVAS_PILOT_WIDTH = 960;
 export const CANVAS_PILOT_HEIGHT = 600;
+export type CanvasPilotView = "today" | "month";
+/** 默认打开月报摘要（保持 MB110′ 单屏行为；只在 pilot 生命周期内记忆当前视图）。 */
+export const CANVAS_PILOT_DEFAULT_VIEW: CanvasPilotView = "month";
 
 const PILOT_CLASS = "classic-canvas-pilot";
 const PILOT_ATTR = "data-classic-canvas-pilot";
+// 旧属性值沿用 MB110′ 的文案，避免既有探针/测试按旧值定位失效；真正的双账页语义见 view。
 const PILOT_SCOPE = "ledger-month-summary";
+const PILOT_VIEW_ATTR = "data-classic-canvas-pilot-view";
 
 /**
  * 解析 canvas 试点开关。只认 1 / on / true（忽略大小写与首尾空格）；
@@ -77,6 +85,30 @@ export interface CanvasPilotMonthSummary {
   readonly trophies: readonly CanvasPilotTrophy[];
 }
 
+/** 今日小结：全部来自 classicWorkbench(state).topbar，不补造任何数字。 */
+export interface CanvasPilotTodaySummary {
+  readonly dateLabel: string;
+  readonly shopName: string;
+  readonly served: number;
+  readonly lost: number;
+  readonly revenueText: string;
+  readonly cashText: string;
+  readonly todayCustomers: number;
+  readonly customerLoadPct: number;
+  readonly reputationText: string;
+  readonly reputationStars: string;
+  readonly gradeText: string;
+  readonly likesText: string;
+  readonly staffCount: number;
+  readonly regulars: number;
+  readonly openPillWide: string;
+}
+
+export interface CanvasPilotViews {
+  readonly today: CanvasPilotTodaySummary | null;
+  readonly month: CanvasPilotMonthSummary | null;
+}
+
 function clampPercent(value: number): number {
   if (!Number.isFinite(value)) return 0;
   return Math.max(0, Math.min(100, value));
@@ -88,42 +120,77 @@ function formatMoney(value: number): string {
   return `¥${Math.round(safe).toLocaleString("zh-CN")}`;
 }
 
+function monthSummaryFromVm(vm: ReturnType<typeof classicWorkbench>): CanvasPilotMonthSummary {
+  const report = vm.left.monthReport;
+  const monthIndex = Math.max(0, Math.floor(report.monthIndex));
+  return {
+    monthIndex,
+    periodLabel: `第 ${Math.floor(monthIndex / 12) + 1} 年 · ${(monthIndex % 12) + 1} 月`,
+    shopName: vm.topbar.shopName,
+    revenueText: report.revenueText,
+    targetText: report.targetText,
+    progressPct: clampPercent(report.progressPct),
+    progressText: report.progressText,
+    served: report.served,
+    lost: report.lost,
+    wagesText: formatMoney(report.wages),
+    satisfactionText: report.satisfactionAvg === null ? "—" : String(report.satisfactionAvg),
+    gradeText: `${report.gradeLevel} / ${report.gradeMax}`,
+    gradeChipLabel: report.gradeChip.label,
+    gradeReady: report.grade.ready === true,
+    cashText: vm.topbar.stats.cashText,
+    trophies: report.trophies.slice(0, 2).map((t) => ({
+      name: t.name,
+      display: t.display,
+      pct: clampPercent(t.pct),
+      earned: t.earned === true,
+    })),
+  };
+}
+
+function todaySummaryFromVm(vm: ReturnType<typeof classicWorkbench>): CanvasPilotTodaySummary {
+  const topbar = vm.topbar;
+  return {
+    dateLabel: topbar.shownDate.label,
+    shopName: topbar.shopName,
+    served: topbar.today.served,
+    lost: topbar.today.lost,
+    revenueText: topbar.today.revenueText,
+    cashText: topbar.stats.cashText,
+    todayCustomers: topbar.stats.todayCustomers,
+    customerLoadPct: clampPercent(topbar.stats.customerLoadPct),
+    reputationText: topbar.stats.reputationText,
+    reputationStars: topbar.stats.reputationStars,
+    gradeText: `${topbar.stats.gradeLevel} / ${topbar.stats.gradeMax}`,
+    likesText: topbar.stats.likesText,
+    staffCount: topbar.stats.staffCount,
+    regulars: topbar.stats.regulars,
+    openPillWide: topbar.openPill.wide,
+  };
+}
+
 /**
- * 真实数据映射：只读 classicWorkbench(state)，空/坏 state 返回 null 而不抛。
- * 不补造任何 V6 样张数字；`{}` 由 VM 的兜底给零值，也照实画零。
+ * 真实数据映射（双账页一次算出）：只读 classicWorkbench(state)，空/坏 state 两个视图
+ * 都返回 null 而不抛。不补造任何 V6 样张数字；`{}` 由 VM 的兜底给零值，也照实画零。
  */
-export function buildCanvasPilotMonthSummary(state: GameState): CanvasPilotMonthSummary | null {
-  if (state === null || typeof state !== "object") return null;
+export function buildCanvasPilotViews(state: GameState): CanvasPilotViews {
+  if (state === null || typeof state !== "object") return { today: null, month: null };
   try {
     const vm = classicWorkbench(state);
-    const report = vm.left.monthReport;
-    const monthIndex = Math.max(0, Math.floor(report.monthIndex));
-    return {
-      monthIndex,
-      periodLabel: `第 ${Math.floor(monthIndex / 12) + 1} 年 · ${(monthIndex % 12) + 1} 月`,
-      shopName: vm.topbar.shopName,
-      revenueText: report.revenueText,
-      targetText: report.targetText,
-      progressPct: clampPercent(report.progressPct),
-      progressText: report.progressText,
-      served: report.served,
-      lost: report.lost,
-      wagesText: formatMoney(report.wages),
-      satisfactionText: report.satisfactionAvg === null ? "—" : String(report.satisfactionAvg),
-      gradeText: `${report.gradeLevel} / ${report.gradeMax}`,
-      gradeChipLabel: report.gradeChip.label,
-      gradeReady: report.grade.ready === true,
-      cashText: vm.topbar.stats.cashText,
-      trophies: report.trophies.slice(0, 2).map((t) => ({
-        name: t.name,
-        display: t.display,
-        pct: clampPercent(t.pct),
-        earned: t.earned === true,
-      })),
-    };
+    return { today: todaySummaryFromVm(vm), month: monthSummaryFromVm(vm) };
   } catch {
-    return null;
+    return { today: null, month: null };
   }
+}
+
+/** 月报摘要映射（兼容 MB110′ 旧 API）。 */
+export function buildCanvasPilotMonthSummary(state: GameState): CanvasPilotMonthSummary | null {
+  return buildCanvasPilotViews(state).month;
+}
+
+/** 今日小结映射：只用 topbar.today / topbar.stats / topbar.shownDate / topbar.openPill。 */
+export function buildCanvasPilotTodaySummary(state: GameState): CanvasPilotTodaySummary | null {
+  return buildCanvasPilotViews(state).today;
 }
 
 function fitText(ctx: CanvasPilot2D, text: string, maxWidth: number): string {
@@ -194,42 +261,57 @@ function drawTrophy(ctx: CanvasPilot2D, x: number, y: number, earned: boolean): 
   ctx.fillRect(x + 8, y + 6, 6, 4);
 }
 
+const PILOT_FONT = "\"Noto Sans SC\", \"Microsoft YaHei\", sans-serif";
+
+function pilotFont(size: number, bold = false): string {
+  return `${bold ? "bold " : ""}${size}px ${PILOT_FONT}`;
+}
+
 /**
- * 纯绘制：只看 model，不读 state/时钟/随机数。model=null 时只画“暂无可用月报数据”，
- * 不编造任何数字。固定逻辑尺寸 960×600，由 CSS 等比适配覆盖层。
+ * 画顶栏的两枚账页标签。逻辑坐标与 CSS 热区一致：
+ * 今日小结 x=24 y=22 w=136 h=52；月报摘要 x=168 y=22 w=136 h=52（画布 960×600）。
  */
-export function paintCanvasPilot(ctx: CanvasPilot2D, model: CanvasPilotMonthSummary | null): void {
-  const W = CANVAS_PILOT_WIDTH;
-  const H = CANVAS_PILOT_HEIGHT;
-  ctx.fillStyle = "#fbf0cd";
-  ctx.fillRect(0, 0, W, H);
+function drawPilotTabs(ctx: CanvasPilot2D, active: CanvasPilotView): void {
+  const drawTab = (x: number, label: string, view: CanvasPilotView): void => {
+    const selected = view === active;
+    ctx.fillStyle = selected ? "#bf3a39" : "#3a4654";
+    ctx.fillRect(x, 22, 136, 52);
+    ctx.strokeStyle = selected ? "#fbf0cd" : "#d7a343";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x + 1, 23, 134, 50);
+    drawText(ctx, label, x + 68, 35, pilotFont(24, true), selected ? "#fff8e6" : "#fbf0cd", "center");
+  };
+  drawTab(24, "今日小结", "today");
+  drawTab(168, "月报摘要", "month");
+}
 
-  if (model === null) {
-    drawCard(ctx, 32, 32, W - 64, H - 64);
-    drawText(ctx, "月报摘要", 64, 72, "bold 40px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#171820");
-    drawText(ctx, "暂无可用月报数据", 64, 144, "28px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#4b5563");
-    return;
-  }
-
-  // 顶栏
+function drawTopbar(ctx: CanvasPilot2D, active: CanvasPilotView, periodLabel: string, shopName: string): void {
   ctx.fillStyle = "#26303c";
-  ctx.fillRect(0, 0, W, 96);
+  ctx.fillRect(0, 0, CANVAS_PILOT_WIDTH, 96);
   ctx.fillStyle = "#d7a343";
-  ctx.fillRect(0, 90, W, 6);
-  ctx.fillStyle = "#bf3a39";
-  ctx.fillRect(32, 24, 132, 48);
-  drawText(ctx, "月报摘要", 98, 32, "bold 26px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#fff8e6", "center");
-  drawText(ctx, model.periodLabel, 190, 30, "bold 32px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#fbf0cd", "left", 390);
-  if (model.shopName.length > 0) {
-    drawText(ctx, model.shopName, 928, 36, "24px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#fbf0cd", "right", 320);
+  ctx.fillRect(0, 90, CANVAS_PILOT_WIDTH, 6);
+  drawPilotTabs(ctx, active);
+  drawText(ctx, periodLabel, 328, 30, pilotFont(32, true), "#fbf0cd", "left", 280);
+  if (shopName.length > 0) {
+    drawText(ctx, shopName, 928, 36, pilotFont(24), "#fbf0cd", "right", 260);
   }
+}
+
+function drawEmptyView(ctx: CanvasPilot2D, title: string, emptyText: string): void {
+  drawCard(ctx, 32, 32, CANVAS_PILOT_WIDTH - 64, CANVAS_PILOT_HEIGHT - 64);
+  drawText(ctx, title, 64, 72, pilotFont(40, true), "#171820");
+  drawText(ctx, emptyText, 64, 144, pilotFont(28), "#4b5563");
+}
+
+function paintMonthSummary(ctx: CanvasPilot2D, model: CanvasPilotMonthSummary): void {
+  drawTopbar(ctx, "month", model.periodLabel, model.shopName);
 
   // 左列 · 本月营收
   drawCard(ctx, 32, 124, 568, 176);
-  drawText(ctx, "本月营收", 56, 140, "22px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#4b5563");
-  drawText(ctx, model.revenueText, 56, 168, "bold 56px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#171820", "left", 330);
-  drawText(ctx, `目标 ${model.targetText}`, 576, 190, "22px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#4b5563", "right", 170);
-  drawText(ctx, `目标进度 ${model.progressText}`, 56, 250, "20px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#4b5563");
+  drawText(ctx, "本月营收", 56, 140, pilotFont(22), "#4b5563");
+  drawText(ctx, model.revenueText, 56, 168, pilotFont(56, true), "#171820", "left", 330);
+  drawText(ctx, `目标 ${model.targetText}`, 576, 190, pilotFont(22), "#4b5563", "right", 170);
+  drawText(ctx, `目标进度 ${model.progressText}`, 56, 250, pilotFont(20), "#4b5563");
   drawBar(ctx, 56, 274, 520, 14, model.progressPct, "#3d7d50");
 
   // 左列 · 六格
@@ -247,15 +329,15 @@ export function paintCanvasPilot(ctx: CanvasPilot2D, model: CanvasPilotMonthSumm
   drawCard(ctx, 632, 124, 296, 176, model.gradeReady ? "#fff3c4" : "#fff8e6");
   ctx.fillStyle = model.gradeReady ? "#bf3a39" : "#d7a343";
   ctx.fillRect(636, 128, 288, 8);
-  drawText(ctx, "店铺评级", 656, 146, "22px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#4b5563");
-  drawText(ctx, model.gradeText, 656, 178, "bold 46px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#171820", "left", 240);
+  drawText(ctx, "店铺评级", 656, 146, pilotFont(22), "#4b5563");
+  drawText(ctx, model.gradeText, 656, 178, pilotFont(46, true), "#171820", "left", 240);
   if (model.gradeChipLabel.length > 0) {
     drawText(
       ctx,
       model.gradeChipLabel,
       656,
       244,
-      "20px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+      pilotFont(20),
       model.gradeReady ? "#9d2f31" : "#4b5563",
       "left",
       248,
@@ -264,20 +346,104 @@ export function paintCanvasPilot(ctx: CanvasPilot2D, model: CanvasPilotMonthSumm
 
   // 右列 · 下一枚奖杯（最多两条，VM 只给 nextTrophies 2 条）
   drawCard(ctx, 632, 320, 296, 232);
-  drawText(ctx, "下一枚奖杯", 656, 336, "22px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#4b5563");
+  drawText(ctx, "下一枚奖杯", 656, 336, pilotFont(22), "#4b5563");
   if (model.trophies.length === 0) {
-    drawText(ctx, "暂无奖杯进度数据", 656, 388, "22px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#4b5563", "left", 248);
+    drawText(ctx, "暂无奖杯进度数据", 656, 388, pilotFont(22), "#4b5563", "left", 248);
   } else {
     model.trophies.forEach((trophy, index) => {
       const rowY = 370 + index * 90;
       drawTrophy(ctx, 654, rowY + 6, trophy.earned);
-      drawText(ctx, trophy.name, 702, rowY, "bold 22px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#171820", "left", 200);
-      drawText(ctx, trophy.display, 702, rowY + 28, "20px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#4b5563", "left", 200);
+      drawText(ctx, trophy.name, 702, rowY, pilotFont(22, true), "#171820", "left", 200);
+      drawText(ctx, trophy.display, 702, rowY + 28, pilotFont(20), "#4b5563", "left", 200);
       drawBar(ctx, 702, rowY + 58, 200, 10, trophy.pct, trophy.earned ? "#3d7d50" : "#d7a343");
     });
   }
 
-  drawText(ctx, "只读月报 · 来自当前存档", 32, 574, "16px \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif", "#6b5b45");
+  drawText(ctx, "只读月报 · 来自当前存档", 32, 574, pilotFont(16), "#6b5b45");
+}
+
+function paintTodaySummary(ctx: CanvasPilot2D, model: CanvasPilotTodaySummary): void {
+  drawTopbar(ctx, "today", model.dateLabel, model.shopName);
+
+  // 左列 · 今日进账 + 客流传载
+  drawCard(ctx, 32, 124, 568, 176);
+  drawText(ctx, "今日进账", 56, 140, pilotFont(22), "#4b5563");
+  drawText(ctx, model.revenueText, 56, 168, pilotFont(56, true), "#171820", "left", 420);
+  drawText(ctx, `今日客流 ${model.todayCustomers}`, 576, 146, pilotFont(22), "#4b5563", "right", 200);
+  drawText(
+    ctx,
+    `今日客流占比 ${Math.round(clampPercent(model.customerLoadPct))}%`,
+    56,
+    250,
+    pilotFont(20),
+    "#4b5563",
+    "left",
+    520,
+  );
+  drawBar(ctx, 56, 274, 520, 14, model.customerLoadPct, "#3d7d50");
+
+  // 左列 · 六格
+  const tileW = 178;
+  const tileH = 108;
+  const colX = [32, 227, 422] as const;
+  drawStatTile(ctx, colX[0], 320, tileW, tileH, "今日已卖", String(model.served));
+  drawStatTile(ctx, colX[1], 320, tileW, tileH, "今日流失", String(model.lost));
+  drawStatTile(ctx, colX[2], 320, tileW, tileH, "今日客流", String(model.todayCustomers));
+  drawStatTile(ctx, colX[0], 444, tileW, tileH, "口碑", model.reputationText);
+  drawStatTile(ctx, colX[1], 444, tileW, tileH, "评级", model.gradeText);
+  drawStatTile(ctx, colX[2], 444, tileW, tileH, "现金", model.cashText);
+
+  // 右列 · 店铺口碑（来自 topbar.stats）
+  drawCard(ctx, 632, 124, 296, 176);
+  ctx.fillStyle = "#d7a343";
+  ctx.fillRect(636, 128, 288, 8);
+  drawText(ctx, "店铺口碑", 656, 146, pilotFont(22), "#4b5563");
+  drawText(ctx, model.reputationText, 656, 178, pilotFont(46, true), "#171820", "left", 240);
+  if (model.reputationStars.length > 0) {
+    drawText(ctx, model.reputationStars, 656, 230, pilotFont(20), "#9d2f31", "left", 248);
+  }
+  drawText(ctx, `收藏 ${model.likesText}`, 656, 258, pilotFont(18), "#4b5563", "left", 248);
+
+  // 右列 · 营业信息（全部来自 topbar，不另算）
+  drawCard(ctx, 632, 320, 296, 232);
+  drawText(ctx, "营业信息", 656, 336, pilotFont(22), "#4b5563");
+  drawText(ctx, model.openPillWide, 656, 374, pilotFont(20), "#171820", "left", 248);
+  drawText(ctx, `在编员工 ${model.staffCount}`, 656, 414, pilotFont(20), "#4b5563", "left", 248);
+  drawText(ctx, `常客 ${model.regulars}`, 656, 448, pilotFont(20), "#4b5563", "left", 248);
+
+  drawText(ctx, "只读今日小结 · 来自当前存档", 32, 574, pilotFont(16), "#6b5b45");
+}
+
+/**
+ * 纯绘制：只看模型与视图，不读 state/时钟/随机数。默认 month 视图（兼容 MB110′ 旧调用）；
+ * 视图模型为 null 时只画「暂无可用…数据」，不编造任何数字。固定逻辑尺寸 960×600。
+ */
+export function paintCanvasPilot(
+  ctx: CanvasPilot2D,
+  monthModel: CanvasPilotMonthSummary | null,
+  view: CanvasPilotView = "month",
+  todayModel: CanvasPilotTodaySummary | null = null,
+): void {
+  const W = CANVAS_PILOT_WIDTH;
+  const H = CANVAS_PILOT_HEIGHT;
+  ctx.fillStyle = "#fbf0cd";
+  ctx.fillRect(0, 0, W, H);
+
+  const showingToday = view === "today";
+  if (showingToday) {
+    if (todayModel === null) {
+      drawEmptyView(ctx, "今日小结", "暂无可用今日数据");
+      return;
+    }
+    paintTodaySummary(ctx, todayModel);
+    return;
+  }
+
+  if (monthModel === null) {
+    drawEmptyView(ctx, "月报摘要", "暂无可用月报数据");
+    return;
+  }
+  paintMonthSummary(ctx, monthModel);
 }
 
 export interface MountClassicCanvasPilotOptions {
@@ -292,10 +458,17 @@ export interface ClassicCanvasPilotHandle {
   readonly enabled: boolean;
   /** canvas 是否拿到 2D 上下文并已把覆盖层挂到 body。 */
   readonly mounted: boolean;
+  /**
+   * 当前账页视图（只存在 pilot 内存；update / 面板重开 / 切页都保持，
+   * 只有 destroy 后重新 mount 才回到默认 month）。
+   */
+  readonly view: CanvasPilotView;
   /** 用当前 state 重画；modal 未开/不在账本页时不画、不显示。 */
   update(state: GameState | null | undefined): void;
   /** 重新判断可见性与几何；resize / hidden 属性变化会自动调用。 */
   sync(): void;
+  /** 切到指定账页（只改内存视图并重绘 canvas；不写 state、不触发游戏动作）。 */
+  setView(view: CanvasPilotView): void;
   /** 拆除覆盖层与监听；DOM 账本不动。 */
   destroy(): void;
 }
@@ -303,16 +476,24 @@ export interface ClassicCanvasPilotHandle {
 const offHandle: ClassicCanvasPilotHandle = Object.freeze({
   enabled: false,
   mounted: false,
+  get view(): CanvasPilotView {
+    return CANVAS_PILOT_DEFAULT_VIEW;
+  },
   update: (_state: GameState | null | undefined): void => {},
   sync: (): void => {},
+  setView: (_view: CanvasPilotView): void => {},
   destroy: (): void => {},
 });
 
 const unsupportedHandle: ClassicCanvasPilotHandle = Object.freeze({
   enabled: true,
   mounted: false,
+  get view(): CanvasPilotView {
+    return CANVAS_PILOT_DEFAULT_VIEW;
+  },
   update: (_state: GameState | null | undefined): void => {},
   sync: (): void => {},
+  setView: (_view: CanvasPilotView): void => {},
   destroy: (): void => {},
 });
 
@@ -371,23 +552,63 @@ export function mountClassicCanvasPilot(
   const mountRoot = doc.body ?? doc.documentElement;
   if (!mountRoot) return unsupportedHandle;
 
+  let currentView: CanvasPilotView = CANVAS_PILOT_DEFAULT_VIEW;
+  let lastState: GameState | null = null;
+  let destroyed = false;
+  let observer: MutationObserver | null = null;
+
   const frame = doc.createElement("div");
   frame.className = PILOT_CLASS;
   frame.setAttribute(PILOT_ATTR, PILOT_SCOPE);
-  frame.setAttribute("aria-hidden", "true");
+  frame.setAttribute(PILOT_VIEW_ATTR, currentView);
   frame.hidden = true;
 
   canvas.className = "classic-canvas-pilot-canvas";
   canvas.setAttribute("aria-hidden", "true");
   frame.appendChild(canvas);
+
+  // 透明 DOM 热区：只盖在 canvas 顶栏的两枚账页标签上，指针事件只对按钮开放。
+  const hotspots = doc.createElement("div");
+  hotspots.className = "classic-canvas-pilot-hotspots";
+  hotspots.hidden = true;
+  hotspots.setAttribute("role", "group");
+  hotspots.setAttribute("aria-label", "账本视图切换");
+
+  const todayButton = doc.createElement("button");
+  todayButton.type = "button";
+  todayButton.className = "classic-canvas-pilot-tab classic-canvas-pilot-tab-today";
+  todayButton.textContent = "今日小结";
+  todayButton.setAttribute("aria-label", "今日小结：查看今日进账、已卖、流失与现金");
+  todayButton.setAttribute("aria-pressed", "false");
+  todayButton.setAttribute("data-panel-portal", "canvas-pilot");
+
+  const monthButton = doc.createElement("button");
+  monthButton.type = "button";
+  monthButton.className = "classic-canvas-pilot-tab classic-canvas-pilot-tab-month";
+  monthButton.textContent = "月报摘要";
+  monthButton.setAttribute("aria-label", "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯");
+  monthButton.setAttribute("aria-pressed", "true");
+  monthButton.setAttribute("data-panel-portal", "canvas-pilot");
+
+  hotspots.appendChild(todayButton);
+  hotspots.appendChild(monthButton);
+  frame.appendChild(hotspots);
   mountRoot.appendChild(frame);
 
-  let lastState: GameState | null = null;
-  let destroyed = false;
-  let observer: MutationObserver | null = null;
+  const updateButtonState = (): void => {
+    try {
+      todayButton.setAttribute("aria-pressed", currentView === "today" ? "true" : "false");
+      monthButton.setAttribute("aria-pressed", currentView === "month" ? "true" : "false");
+      frame.setAttribute(PILOT_VIEW_ATTR, currentView);
+    } catch {
+      // aria 同步失败不影响绘制与 DOM 回退
+    }
+  };
+  updateButtonState();
 
   const hide = (): void => {
     frame.hidden = true;
+    hotspots.hidden = true;
   };
 
   const syncNow = (): void => {
@@ -418,14 +639,9 @@ export function mountClassicCanvasPilot(
       hide();
       return;
     }
-    const model = buildCanvasPilotMonthSummary(lastState);
-    if (!model) {
-      hide();
-      return;
-    }
-    try {
-      paintCanvasPilot(ctx, model);
-    } catch {
+    const views = buildCanvasPilotViews(lastState);
+    const activeModel = currentView === "today" ? views.today : views.month;
+    if (!activeModel) {
       hide();
       return;
     }
@@ -434,11 +650,34 @@ export function mountClassicCanvasPilot(
       hide();
       return;
     }
+    try {
+      paintCanvasPilot(ctx, views.month, currentView, views.today);
+    } catch {
+      hide();
+      return;
+    }
     frame.style.left = `${Math.max(0, Math.round(rect.left))}px`;
     frame.style.top = `${Math.max(0, Math.round(rect.top))}px`;
     frame.style.width = `${Math.round(rect.width)}px`;
     frame.style.height = `${Math.round(rect.height)}px`;
+
+    // 让热区层与 canvas 的 object-fit: contain 内容区重合。
+    // 覆盖层 3px 边框（CSS border-box）→ 可用内容区为 rect.width/height 各减 6。
+    const innerW = Math.max(0, rect.width - 6);
+    const innerH = Math.max(0, rect.height - 6);
+    const scale = Math.min(innerW / CANVAS_PILOT_WIDTH, innerH / CANVAS_PILOT_HEIGHT);
+    if (!(scale > 0)) {
+      hide();
+      return;
+    }
+    const layerW = CANVAS_PILOT_WIDTH * scale;
+    const layerH = CANVAS_PILOT_HEIGHT * scale;
+    hotspots.style.left = `${Math.round((innerW - layerW) / 2)}px`;
+    hotspots.style.top = `${Math.round((innerH - layerH) / 2)}px`;
+    hotspots.style.width = `${Math.round(layerW)}px`;
+    hotspots.style.height = `${Math.round(layerH)}px`;
     frame.hidden = false;
+    hotspots.hidden = false;
   };
 
   const sync = (): void => {
@@ -454,6 +693,48 @@ export function mountClassicCanvasPilot(
     lastState = state ?? null;
     sync();
   };
+
+  // 视图状态机：只活在 pilot 内存里。update / 面板关闭重开 / 切走页签再回来都不重置；
+  // destroy 后重新 mount 才回到默认 month。切页用 stopPropagation + preventDefault，
+  // 不冒泡到面板关闭逻辑，也从不写 state / 调 rng / 触发游戏动作。
+  const selectView = (next: CanvasPilotView): void => {
+    if (destroyed) return;
+    if (next !== "today" && next !== "month") return;
+    if (next === currentView) {
+      updateButtonState();
+      return;
+    }
+    currentView = next;
+    updateButtonState();
+    sync();
+  };
+
+  const swallowEvent = (event: Event | undefined): void => {
+    try {
+      event?.preventDefault?.();
+      event?.stopPropagation?.();
+    } catch {
+      // 忽略事件对象异常
+    }
+  };
+  const onTodayClick = (event: Event): void => {
+    swallowEvent(event);
+    selectView("today");
+  };
+  const onMonthClick = (event: Event): void => {
+    swallowEvent(event);
+    selectView("month");
+  };
+  try {
+    if (typeof todayButton.addEventListener === "function") {
+      todayButton.addEventListener("click", onTodayClick);
+    }
+    if (typeof monthButton.addEventListener === "function") {
+      monthButton.addEventListener("click", onMonthClick);
+    }
+  } catch {
+    // 测试夹具/受限环境没有事件接口时，仍可通过 handle.setView 切换
+  }
 
   const win = doc.defaultView;
   const onResize = (): void => sync();
@@ -490,6 +771,16 @@ export function mountClassicCanvasPilot(
       // 忽略拆除失败
     }
     try {
+      if (typeof todayButton.removeEventListener === "function") {
+        todayButton.removeEventListener("click", onTodayClick);
+      }
+      if (typeof monthButton.removeEventListener === "function") {
+        monthButton.removeEventListener("click", onMonthClick);
+      }
+    } catch {
+      // 忽略拆除失败
+    }
+    try {
       if (frame.parentNode) frame.parentNode.removeChild(frame);
     } catch {
       // 已不在 DOM
@@ -501,8 +792,12 @@ export function mountClassicCanvasPilot(
     get mounted(): boolean {
       return !destroyed && frame.parentNode !== null;
     },
+    get view(): CanvasPilotView {
+      return currentView;
+    },
     update,
     sync,
+    setView: selectView,
     destroy,
   };
 }

@@ -30,3 +30,11 @@ html[data-classic-skin="v5"] #hud .modal .mclose:focus-visible {
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #171820;
 }
+
+/* 批 MB111′（P1432 · S0）：配方子页签（手机版 .rsubs 四枚）键盘焦点：与主 .mtabs 同一套铜鼓金 + 墨圈。
+   只画 outline / box-shadow，不改任何盒尺寸与布局。 */
+html[data-classic-skin="v5"] #hud .modal .rsubs .rsub:focus-visible {
+  outline: 3px solid #f5c84d;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #171820;
+}

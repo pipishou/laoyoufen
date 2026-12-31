@@ -23,7 +23,8 @@ import {
   planPixelScale,
 } from "../src/ui/pixelScale";
 
-const read = (rel: string): string => readFileSync(new URL(rel, import.meta.url), "utf8");
+// Windows 检出可能把源码转成 CRLF；静态多行断言按 LF 归一，避免行尾差异误报。
+const read = (rel: string): string => readFileSync(new URL(rel, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const pixelfit = read("../src/ui/classic-v5-pixelfit.css");
 const viewportTs = read("../src/ui/viewport.ts");
 

@@ -83,12 +83,17 @@ CANVAS_SNAP = """() => {
   const fr=frame?frame.getBoundingClientRect():null;
   const br=body?body.getBoundingClientRect():null;
   const cv=frame?frame.querySelector('canvas'):null;
+  const hotspots=frame?[...frame.querySelectorAll('.classic-canvas-pilot-tab-today, .classic-canvas-pilot-tab-month')]:[];
+  const hs=hotspots[0]?getComputedStyle(hotspots[0]):null;
   let nonBlank=null;
   if(cv){ try { const ctx=cv.getContext('2d'); const d=ctx.getImageData(0,0,cv.width,cv.height).data; let n=0; for(let i=0;i<d.length;i+=4){ if(d[i]!==251||d[i+1]!==240||d[i+2]!==205) n++; } nonBlank=n; } catch(e){ nonBlank=-1; } }
   const fc=frame?getComputedStyle(frame):null;
   return {
     frameFound:!!frame, hidden:frame?frame.hidden:null,
     ariaHidden:frame?frame.getAttribute('aria-hidden'):null,
+    canvasAriaHidden:cv?cv.getAttribute('aria-hidden'):null,
+    hotspotButtons:hotspots.length,
+    hotspotPointerEvents:hs?hs.pointerEvents:null,
     pointerEvents:fc?fc.pointerEvents:null, zIndex:fc?fc.zIndex:null,
     rect:fr?{x:+fr.x.toFixed(1),y:+fr.y.toFixed(1),w:+fr.width.toFixed(1),h:+fr.height.toFixed(1)}:null,
     bodyRect:br?{x:+br.x.toFixed(1),y:+br.y.toFixed(1),w:+br.width.toFixed(1),h:+br.height.toFixed(1)}:null,
@@ -250,12 +255,15 @@ def main() -> int:
             and (c1["canvas"]["nonBlank"] or 0) > 10000
         )
         add("c01_canvas_pilot_visible_aligned_and_painted", ok_c1, c1)
+        # MB111′ S4：frame 内新增可交互的 DOM 热区按钮，所以 frame 不能再 aria-hidden；
+        # 改为 canvas 自身 aria-hidden=true，热区按钮真可点，frame 本体仍不拦指针，DOM 账本仍保留。
         ok_c2 = (
-            c1.get("pointerEvents") == "none" and c1.get("ariaHidden") == "true"
+            c1.get("pointerEvents") == "none" and c1.get("canvasAriaHidden") == "true"
+            and c1.get("hotspotButtons") == 2 and c1.get("hotspotPointerEvents") == "auto"
             and c1.get("zIndex") == "9500"
             and c1.get("domLedgerPresent") is True and (c1.get("domLedgerChars") or 0) > 20
         )
-        add("c02_canvas_pilot_noninteractive_and_dom_ledger_kept", ok_c2, {"pointerEvents": c1.get("pointerEvents"), "ariaHidden": c1.get("ariaHidden"), "zIndex": c1.get("zIndex"), "domLedgerChars": c1.get("domLedgerChars")})
+        add("c02_canvas_pilot_noninteractive_and_dom_ledger_kept", ok_c2, {"pointerEvents": c1.get("pointerEvents"), "canvasAriaHidden": c1.get("canvasAriaHidden"), "hotspotButtons": c1.get("hotspotButtons"), "hotspotPointerEvents": c1.get("hotspotPointerEvents"), "zIndex": c1.get("zIndex"), "domLedgerChars": c1.get("domLedgerChars")})
         cp.screenshot(path=str(shots / "mb110-desktop-canvas-ledger.png"))
 
         # 切配方 → 隐藏；切回账本 → 重现

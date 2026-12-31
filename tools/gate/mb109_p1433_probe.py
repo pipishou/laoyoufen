@@ -425,12 +425,26 @@ def check_switch(tier, mode, base_rec, var_rec):
              "defaultScale": dgc and dgc["contentScale"], "variantScale": gc and gc["contentScale"]})
     elif mode == "integer":
         if bd and dbd:
+            # MB110′ P1433：integer 从「无整数档 → 原样回退」升级为「设备物理像素整数档」：
+            # CSS 倍数 × DPR = 每个源像素占的物理像素数（≥1 的整数），竖屏整幅可见。
+            # 旧契约（scale 与默认一致且 <1）仍然合法（横屏/无整数档时原样回退）；
+            # 新契约只接受物理像素属实为整数、CSS 倍数不放大、contain 整幅可见的档，绝不接受 CSS 1× 假整数。
+            dpr = m.get("dpr") or 1
+            dev_scale = (bd["contentScale"] or 0) * dpr
+            dev_round = round(dev_scale)
+            device_integer = abs(dev_scale - dev_round) <= 0.002 and dev_round >= 1
+            unchanged_fallback = abs((bd["contentScale"] or 0) - (dbd["contentScale"] or 0)) <= 0.002 and (bd["contentScale"] or 0) < 1 - 0.001
+            device_tier = (device_integer and bd.get("objectFit") == "contain"
+                           and (bd["contentScale"] or 0) <= (dbd["contentScale"] or 0) + 0.002
+                           and (bd["contentScale"] or 0) < 1 - 0.001
+                           and bd.get("contentUniform") is True)
             add("integer_not_faked",
-                abs((bd["contentScale"] or 0) - (dbd["contentScale"] or 0)) <= 0.002
-                and (bd["contentScale"] or 0) < 1 - 0.001,
+                unchanged_fallback or device_tier,
                 {"defaultScale": dbd["contentScale"], "variantScale": bd["contentScale"],
                  "variantKind": bd["contentScaleKind"],
-                 "rule": "源宽 720 > 盒宽 ≤ 576 逻辑 px ⇒ 无 ≥1× 整数档：不设 CSS、不伪造 1×"})
+                 "dpr": dpr, "deviceScale": round(dev_scale, 4),
+                 "deviceInteger": device_integer, "objectFit": bd.get("objectFit"),
+                 "rule": "MB110：竖屏可设设备物理像素整数档（CSS×DPR=整数≥1、contain 整幅、不放大）；无整数档或横屏则原样回退；绝不设 CSS 1× 假整数"})
         else:
             add("integer_not_faked", False, {"error": "背景缺失"})
         add("canvas_unchanged", bool(gc and dgc) and gc["objectFit"] == dgc["objectFit"] and
