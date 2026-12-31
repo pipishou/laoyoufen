@@ -1,0 +1,725 @@
+{
+  "probe": "mb111-online",
+  "base": "http://8.134.86.249/laoyoufen/",
+  "started_at": "2026-12-31T11:08:30",
+  "deployed": {
+    "checked": 23,
+    "same": 23,
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "assets/index-DIdd2Iz5.js",
+      "assets/index-BiHhSqja.css"
+    ],
+    "mismatch": []
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "checks": {
+    "daily_v5_select_regression": true,
+    "roving_initial_tab_stop": true,
+    "roving_keys_switch_and_focus": true,
+    "esc_closes_and_refocuses_tab": true,
+    "default_canvas_pilot_off": true,
+    "canvas_pilot_month_default_and_aligned": true,
+    "canvas_hotspot_click_switches_to_today": true,
+    "canvas_hotspot_keyboard_reachable_and_switches": true,
+    "canvas_pilot_hides_and_remembers_view": true,
+    "portrait_recipe_subtab_aria_pairs": true,
+    "portrait_subtab_click_switches_pane": true,
+    "portrait_canvas_hotspots_44_and_click": true,
+    "portrait_canvas_hotspot_click_today": true,
+    "daily_guard_not_hit": true
+  },
+  "details": {
+    "daily_select": {
+      "act": "cards",
+      "art": "v5",
+      "select": {
+        "ready": "1",
+        "issues": ""
+      },
+      "cards": 3
+    },
+    "roam_initial": {
+      "found": true,
+      "role": "dialog",
+      "ariaModal": "true",
+      "tabs": [
+        {
+          "tab": "recipe",
+          "ti": 0,
+          "sel": "true"
+        },
+        {
+          "tab": "staff",
+          "ti": -1,
+          "sel": "false"
+        },
+        {
+          "tab": "shop",
+          "ti": -1,
+          "sel": "false"
+        },
+        {
+          "tab": "perk",
+          "ti": -1,
+          "sel": "false"
+        },
+        {
+          "tab": "contest",
+          "ti": -1,
+          "sel": "false"
+        },
+        {
+          "tab": "collection",
+          "ti": -1,
+          "sel": "false"
+        },
+        {
+          "tab": "ledger",
+          "ti": -1,
+          "sel": "false"
+        }
+      ],
+      "activeId": "mtab-recipe",
+      "activeTab": "recipe",
+      "visible": [
+        "recipe"
+      ],
+      "closeReturn": "recipe"
+    },
+    "roam_seq": [
+      {
+        "key": "ArrowRight",
+        "want": "staff",
+        "activeTab": "staff",
+        "visible": [
+          "staff"
+        ],
+        "sel": [
+          "staff"
+        ],
+        "ti0": [
+          "staff"
+        ]
+      },
+      {
+        "key": "End",
+        "want": "ledger",
+        "activeTab": "ledger",
+        "visible": [
+          "ledger"
+        ],
+        "sel": [
+          "ledger"
+        ],
+        "ti0": [
+          "ledger"
+        ]
+      },
+      {
+        "key": "ArrowRight",
+        "want": "recipe",
+        "activeTab": "recipe",
+        "visible": [
+          "recipe"
+        ],
+        "sel": [
+          "recipe"
+        ],
+        "ti0": [
+          "recipe"
+        ]
+      },
+      {
+        "key": "ArrowLeft",
+        "want": "ledger",
+        "activeTab": "ledger",
+        "visible": [
+          "ledger"
+        ],
+        "sel": [
+          "ledger"
+        ],
+        "ti0": [
+          "ledger"
+        ]
+      },
+      {
+        "key": "Home",
+        "want": "recipe",
+        "activeTab": "recipe",
+        "visible": [
+          "recipe"
+        ],
+        "sel": [
+          "recipe"
+        ],
+        "ti0": [
+          "recipe"
+        ]
+      }
+    ],
+    "closed": {
+      "dialogs": 1,
+      "hidden": [
+        true
+      ],
+      "activeTab": "recipe",
+      "activeId": null,
+      "tag": "BUTTON",
+      "pilotCount": 0
+    },
+    "default_no_pilot": {
+      "frameFound": false,
+      "hidden": null,
+      "view": null,
+      "framePE": null,
+      "z": null,
+      "frameRect": null,
+      "bodyRect": {
+        "x": 184.4,
+        "y": 251.4,
+        "w": 1071.1,
+        "h": 466.4
+      },
+      "canvas": null,
+      "today": null,
+      "month": null,
+      "hotspots": 0,
+      "ledChars": 231,
+      "modalVisible": true
+    },
+    "pilot_month": {
+      "frameFound": true,
+      "hidden": false,
+      "view": "month",
+      "framePE": "none",
+      "z": "9500",
+      "frameRect": {
+        "x": 184,
+        "y": 251,
+        "w": 1071,
+        "h": 466
+      },
+      "bodyRect": {
+        "x": 184.4,
+        "y": 251.4,
+        "w": 1071.1,
+        "h": 466.4
+      },
+      "canvas": {
+        "w": 960,
+        "h": 600,
+        "nonBlank": 444118,
+        "sig": 3053174242,
+        "ariaHidden": "true"
+      },
+      "today": {
+        "w": 104.4,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "false",
+        "label": "今日小结：查看今日进账、已卖、流失与现金"
+      },
+      "month": {
+        "w": 104.4,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "true",
+        "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯"
+      },
+      "hotspots": 2,
+      "ledChars": 231,
+      "modalVisible": true
+    },
+    "pilot_today": {
+      "frameFound": true,
+      "hidden": false,
+      "view": "today",
+      "framePE": "none",
+      "z": "9500",
+      "frameRect": {
+        "x": 184,
+        "y": 251,
+        "w": 1071,
+        "h": 466
+      },
+      "bodyRect": {
+        "x": 184.4,
+        "y": 251.4,
+        "w": 1071.1,
+        "h": 466.4
+      },
+      "canvas": {
+        "w": 960,
+        "h": 600,
+        "nonBlank": 443474,
+        "sig": 439327122,
+        "ariaHidden": "true"
+      },
+      "today": {
+        "w": 104.4,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "true",
+        "label": "今日小结：查看今日进账、已卖、流失与现金"
+      },
+      "month": {
+        "w": 104.4,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "false",
+        "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯"
+      },
+      "hotspots": 2,
+      "ledChars": 231,
+      "modalVisible": true
+    },
+    "focus_month": {
+      "tag": "BUTTON",
+      "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-month",
+      "isToday": false,
+      "isMonth": true,
+      "outline": "rgb(255, 248, 230) solid 3px",
+      "boxShadow": "rgb(191, 58, 57) 0px 0px 0px 5px"
+    },
+    "pilot_month_after_key": {
+      "frameFound": true,
+      "hidden": false,
+      "view": "month",
+      "framePE": "none",
+      "z": "9500",
+      "frameRect": {
+        "x": 184,
+        "y": 251,
+        "w": 1071,
+        "h": 466
+      },
+      "bodyRect": {
+        "x": 184.4,
+        "y": 251.4,
+        "w": 1071.1,
+        "h": 466.4
+      },
+      "canvas": {
+        "w": 960,
+        "h": 600,
+        "nonBlank": 444118,
+        "sig": 3053174242,
+        "ariaHidden": "true"
+      },
+      "today": {
+        "w": 104.4,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "false",
+        "label": "今日小结：查看今日进账、已卖、流失与现金"
+      },
+      "month": {
+        "w": 104.4,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "true",
+        "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯"
+      },
+      "hotspots": 2,
+      "ledChars": 231,
+      "modalVisible": true
+    },
+    "focus_after_enter": {
+      "tag": "BUTTON",
+      "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-month",
+      "isToday": false,
+      "isMonth": true,
+      "outline": "rgb(255, 248, 230) solid 3px",
+      "boxShadow": "rgb(191, 58, 57) 0px 0px 0px 5px"
+    },
+    "pilot_hide_cycle": {
+      "on_recipe": {
+        "frameFound": true,
+        "hidden": true,
+        "view": "month",
+        "framePE": "none",
+        "z": "9500",
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "bodyRect": {
+          "x": 184.4,
+          "y": 82,
+          "w": 1071.1,
+          "h": 805.1
+        },
+        "canvas": {
+          "w": 960,
+          "h": 600,
+          "nonBlank": 444118,
+          "sig": 3053174242,
+          "ariaHidden": "true"
+        },
+        "today": {
+          "w": 0,
+          "h": 0,
+          "pe": "auto",
+          "pressed": "false",
+          "label": "今日小结：查看今日进账、已卖、流失与现金"
+        },
+        "month": {
+          "w": 0,
+          "h": 0,
+          "pe": "auto",
+          "pressed": "true",
+          "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯"
+        },
+        "hotspots": 2,
+        "ledChars": 302,
+        "modalVisible": true
+      },
+      "back": {
+        "frameFound": true,
+        "hidden": false,
+        "view": "month",
+        "framePE": "none",
+        "z": "9500",
+        "frameRect": {
+          "x": 184,
+          "y": 251,
+          "w": 1071,
+          "h": 466
+        },
+        "bodyRect": {
+          "x": 184.4,
+          "y": 251.4,
+          "w": 1071.1,
+          "h": 466.4
+        },
+        "canvas": {
+          "w": 960,
+          "h": 600,
+          "nonBlank": 444118,
+          "sig": 3053174242,
+          "ariaHidden": "true"
+        },
+        "today": {
+          "w": 104.4,
+          "h": 44,
+          "pe": "auto",
+          "pressed": "false",
+          "label": "今日小结：查看今日进账、已卖、流失与现金"
+        },
+        "month": {
+          "w": 104.4,
+          "h": 44,
+          "pe": "auto",
+          "pressed": "true",
+          "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯"
+        },
+        "hotspots": 2,
+        "ledChars": 231,
+        "modalVisible": true
+      },
+      "closed": {
+        "dialogs": 1,
+        "hidden": [
+          true
+        ],
+        "activeTab": "recipe",
+        "activeId": null,
+        "tag": "BUTTON",
+        "pilotCount": 1
+      },
+      "reopen": {
+        "frameFound": true,
+        "hidden": false,
+        "view": "month",
+        "framePE": "none",
+        "z": "9500",
+        "frameRect": {
+          "x": 184,
+          "y": 251,
+          "w": 1071,
+          "h": 466
+        },
+        "bodyRect": {
+          "x": 184.4,
+          "y": 251.4,
+          "w": 1071.1,
+          "h": 466.4
+        },
+        "canvas": {
+          "w": 960,
+          "h": 600,
+          "nonBlank": 444118,
+          "sig": 3053174242,
+          "ariaHidden": "true"
+        },
+        "today": {
+          "w": 104.4,
+          "h": 44,
+          "pe": "auto",
+          "pressed": "false",
+          "label": "今日小结：查看今日进账、已卖、流失与现金"
+        },
+        "month": {
+          "w": 104.4,
+          "h": 44,
+          "pe": "auto",
+          "pressed": "true",
+          "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯"
+        },
+        "hotspots": 2,
+        "ledChars": 231,
+        "modalVisible": true
+      }
+    },
+    "portrait_subs": {
+      "subs": [
+        {
+          "sub": "taste",
+          "id": "rsub-taste",
+          "role": "tab",
+          "controls": "rsubpane-taste",
+          "ctlExists": true,
+          "sel": "true"
+        },
+        {
+          "sub": "heat",
+          "id": "rsub-heat",
+          "role": "tab",
+          "controls": "rsubpane-heat",
+          "ctlExists": true,
+          "sel": "false"
+        },
+        {
+          "sub": "flour",
+          "id": "rsub-flour",
+          "role": "tab",
+          "controls": "rsubpane-flour",
+          "ctlExists": true,
+          "sel": "false"
+        },
+        {
+          "sub": "price",
+          "id": "rsub-price",
+          "role": "tab",
+          "controls": "rsubpane-price",
+          "ctlExists": true,
+          "sel": "false"
+        }
+      ],
+      "panes": [
+        {
+          "sub": "taste",
+          "id": "rsubpane-taste",
+          "role": "tabpanel",
+          "labelledby": "rsub-taste",
+          "labExists": true,
+          "hidden": false
+        },
+        {
+          "sub": "heat",
+          "id": "rsubpane-heat",
+          "role": "tabpanel",
+          "labelledby": "rsub-heat",
+          "labExists": true,
+          "hidden": true
+        },
+        {
+          "sub": "flour",
+          "id": "rsubpane-flour",
+          "role": "tabpanel",
+          "labelledby": "rsub-flour",
+          "labExists": true,
+          "hidden": true
+        },
+        {
+          "sub": "price",
+          "id": "rsubpane-price",
+          "role": "tabpanel",
+          "labelledby": "rsub-price",
+          "labExists": true,
+          "hidden": true
+        }
+      ],
+      "docSW": 390,
+      "innerW": 390
+    },
+    "portrait_subs_after_heat": {
+      "subs": [
+        {
+          "sub": "taste",
+          "id": "rsub-taste",
+          "role": "tab",
+          "controls": "rsubpane-taste",
+          "ctlExists": true,
+          "sel": "false"
+        },
+        {
+          "sub": "heat",
+          "id": "rsub-heat",
+          "role": "tab",
+          "controls": "rsubpane-heat",
+          "ctlExists": true,
+          "sel": "true"
+        },
+        {
+          "sub": "flour",
+          "id": "rsub-flour",
+          "role": "tab",
+          "controls": "rsubpane-flour",
+          "ctlExists": true,
+          "sel": "false"
+        },
+        {
+          "sub": "price",
+          "id": "rsub-price",
+          "role": "tab",
+          "controls": "rsubpane-price",
+          "ctlExists": true,
+          "sel": "false"
+        }
+      ],
+      "panes": [
+        {
+          "sub": "taste",
+          "id": "rsubpane-taste",
+          "role": "tabpanel",
+          "labelledby": "rsub-taste",
+          "labExists": true,
+          "hidden": true
+        },
+        {
+          "sub": "heat",
+          "id": "rsubpane-heat",
+          "role": "tabpanel",
+          "labelledby": "rsub-heat",
+          "labExists": true,
+          "hidden": false
+        },
+        {
+          "sub": "flour",
+          "id": "rsubpane-flour",
+          "role": "tabpanel",
+          "labelledby": "rsub-flour",
+          "labExists": true,
+          "hidden": true
+        },
+        {
+          "sub": "price",
+          "id": "rsubpane-price",
+          "role": "tabpanel",
+          "labelledby": "rsub-price",
+          "labExists": true,
+          "hidden": true
+        }
+      ],
+      "docSW": 390,
+      "innerW": 390
+    },
+    "portrait_pilot": {
+      "frameFound": true,
+      "hidden": false,
+      "view": "month",
+      "framePE": "none",
+      "z": "9500",
+      "frameRect": {
+        "x": 7,
+        "y": 292,
+        "w": 375,
+        "h": 363
+      },
+      "bodyRect": {
+        "x": 7.4,
+        "y": 292.3,
+        "w": 375.1,
+        "h": 362.9
+      },
+      "canvas": {
+        "w": 960,
+        "h": 600,
+        "nonBlank": 444246,
+        "sig": 705132064,
+        "ariaHidden": "true"
+      },
+      "today": {
+        "w": 52.3,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "false",
+        "label": "今日小结：查看今日进账、已卖、流失与现金"
+      },
+      "month": {
+        "w": 52.3,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "true",
+        "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯"
+      },
+      "hotspots": 2,
+      "ledChars": 231,
+      "modalVisible": true
+    },
+    "portrait_pilot_today": {
+      "frameFound": true,
+      "hidden": false,
+      "view": "today",
+      "framePE": "none",
+      "z": "9500",
+      "frameRect": {
+        "x": 7,
+        "y": 292,
+        "w": 375,
+        "h": 363
+      },
+      "bodyRect": {
+        "x": 7.4,
+        "y": 292.3,
+        "w": 375.1,
+        "h": 362.9
+      },
+      "canvas": {
+        "w": 960,
+        "h": 600,
+        "nonBlank": 443602,
+        "sig": 2386252240,
+        "ariaHidden": "true"
+      },
+      "today": {
+        "w": 52.3,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "true",
+        "label": "今日小结：查看今日进账、已卖、流失与现金"
+      },
+      "month": {
+        "w": 52.3,
+        "h": 44,
+        "pe": "auto",
+        "pressed": "false",
+        "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯"
+      },
+      "hotspots": 2,
+      "ledChars": 231,
+      "modalVisible": true
+    },
+    "daily_guard": {
+      "skin": null,
+      "pilot": 0,
+      "classicTabs": 0,
+      "rsubs": 0,
+      "site": 3
+    }
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_non_2xx": [],
+  "api_request_count": 7,
+  "requests_total": 71,
+  "finished_at": "2026-12-31T11:09:10",
+  "ok": true
+}
