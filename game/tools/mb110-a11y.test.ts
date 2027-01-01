@@ -261,10 +261,12 @@ describe("④ index.html：classic-v5-a11y.css 排最后加载", () => {
     expect(at).toBeGreaterThan(residual);
   });
 
-  it("是最后一个 stylesheet link（排在 pixelfit/cookmanual 等所有 classic 层之后）", () => {
+  it("排在 pixelfit/cookmanual 等所有 classic 层之后；MB113′ 起由 polish 收尾（a11y 倒数第二）", () => {
     const links = [...INDEX_HTML.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)];
     expect(links.length).toBeGreaterThanOrEqual(15);
     const last = links[links.length - 1][0];
-    expect(last).toBe('<link rel="stylesheet" href="./src/ui/classic-v5-a11y.css">');
+    const prev = links[links.length - 2][0];
+    expect(last).toBe('<link rel="stylesheet" href="./src/ui/classic-v5-polish.css">');
+    expect(prev).toBe('<link rel="stylesheet" href="./src/ui/classic-v5-a11y.css">');
   });
 });

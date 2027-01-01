@@ -1,0 +1,162 @@
+/*
+ * 批 MB113′ · classic V5 全链路可读性打磨（纯视觉层）
+ *
+ * 只作用于 V5 皮肤；daily 与旧界面不命中。全部为颜色 / 字体 / 栅格 / 间距，
+ * 不改舞台缩放、层级、按钮 44px 触摸地板与交互事件。
+ *
+ * 1. 桌面左栏「味道」账页：四维值与售价成本不再折成四行，改为 4 列 / 3 列对齐小表；
+ *    四维九档条吃掉行内余宽并右对齐档位词，扫一眼就能读出每维到第几档。
+ * 2. 新手引导：教练卡在场时目标条收起重复的「先关掉」；文字平衡换行，
+ *    竖屏减少留白但仍保持 44px 按钮地板。
+ * 3. 账本：中文短语不在词中间断开（如「比赛奖金」被拆成两行）。
+ */
+
+/* ── 1. 左栏味道账页 ───────────────────────────────────────────── */
+html[data-classic-skin="v5"] #hud > #float .t2.fm-grid[data-subs],
+html[data-classic-skin="v5"] #hud > #float .t2.fm-grid[data-econ] {
+  display: grid;
+  align-items: baseline;
+  gap: 2px 2px;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #4a3a2e;
+  white-space: normal;
+}
+
+html[data-classic-skin="v5"] #hud > #float .t2.fm-grid[data-subs] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+html[data-classic-skin="v5"] #hud > #float .t2.fm-grid[data-econ] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+html[data-classic-skin="v5"] #hud > #float .t2 .fm {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+html[data-classic-skin="v5"] #hud > #float .t2 .fm-k {
+  color: #7b6245;
+  font-size: 10px;
+  line-height: 1;
+}
+
+html[data-classic-skin="v5"] #hud > #float .t2 .fm b {
+  color: #171820;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-classic-skin="v5"] #hud > #float .tierrow {
+  gap: 2px;
+  margin-top: 5px;
+}
+
+html[data-classic-skin="v5"] #hud > #float .trow {
+  gap: 4px;
+  font-size: 12px;
+}
+
+html[data-classic-skin="v5"] #hud > #float .tdim {
+  flex: 0 0 16px;
+  width: 16px;
+  text-align: center;
+  font-weight: 700;
+  color: #26303c;
+}
+
+html[data-classic-skin="v5"] #hud > #float .tcells {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2px;
+}
+
+html[data-classic-skin="v5"] #hud > #float .tcells i {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 10px;
+  border: 1px solid #8a6a44;
+  background: #f4e4bc;
+  box-sizing: border-box;
+}
+
+html[data-classic-skin="v5"] #hud > #float .tcells i.on {
+  background: #d7a343;
+  border-color: #5a3a1f;
+}
+
+html[data-classic-skin="v5"] #hud > #float .tcells i.top {
+  background: #9d2f31;
+  border-color: #171820;
+  box-shadow: inset 0 0 0 1px #ffe6a9;
+}
+
+html[data-classic-skin="v5"] #hud > #float .tword {
+  flex: 0 0 36px;
+  text-align: right;
+  font-weight: 700;
+  color: #26303c;
+  white-space: nowrap;
+}
+
+html[data-classic-skin="v5"] #hud > #float .mktrow {
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(90, 58, 31, 0.35);
+  line-height: 1.4;
+}
+
+/* ── 2. 新手引导：减少重复与孤字，保留触控地板 ────────────────── */
+html[data-classic-skin="v5"] #hud .guide-goal .gg-text,
+html[data-classic-skin="v5"] #hud .guide-coach:not([data-guide-in-pane="1"]) .gc-text {
+  text-wrap: balance;
+}
+
+/* 教练卡就在眼前时，目标条不再重复第二个「先关掉」。 */
+html[data-classic-skin="v5"] #hud:has(.guide-coach:not([hidden])) .guide-goal .gg-x[data-guide-hide] {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 640px) {
+  html[data-classic-skin="v5"] #hud .guide-goal {
+    padding: 5px 7px 6px;
+    box-shadow: 3px 3px 0 #352224;
+  }
+
+  html[data-classic-skin="v5"] #hud .guide-goal .gg-row {
+    gap: 6px;
+  }
+
+  html[data-classic-skin="v5"] #hud .guide-goal .gg-bar {
+    margin-top: 4px;
+    height: 5px;
+  }
+
+  html[data-classic-skin="v5"] #hud .guide-coach:not([data-guide-in-pane="1"]) {
+    padding: 5px 8px 6px;
+    box-shadow: 3px 3px 0 #352224;
+  }
+
+  html[data-classic-skin="v5"] #hud .guide-coach:not([data-guide-in-pane="1"]) .gc-text {
+    line-height: 1.35;
+  }
+
+  html[data-classic-skin="v5"] #hud .guide-coach:not([data-guide-in-pane="1"]) .gc-foot {
+    gap: 5px;
+    margin-top: 4px;
+  }
+}
+
+/* ── 3. 账本：中文短语保持完整，优先在间隔号处换行 ────────────── */
+html[data-classic-skin="v5"] #hud .modal .pane[data-pane="ledger"] {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

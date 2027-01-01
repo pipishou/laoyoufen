@@ -1,0 +1,1501 @@
+{
+  "probe": "mb113",
+  "at": "2027-01-01T20:41:19",
+  "url": "http://localhost:4281/",
+  "ok": true,
+  "checks": [
+    {
+      "id": "d01_taste_card_single_row_grid_fits",
+      "ok": true,
+      "detail": {
+        "float": {
+          "x": 129.4,
+          "y": 112.5,
+          "w": 222.7,
+          "h": 223,
+          "right": 352,
+          "bottom": 335.5
+        },
+        "cookTop": 387.9,
+        "floatH": 223,
+        "subs": [
+          {
+            "x": 143.4,
+            "y": 160,
+            "w": 194.5,
+            "h": 13.5,
+            "right": 338,
+            "bottom": 173.5
+          },
+          166,
+          166,
+          "40px 40px 40px 40px"
+        ],
+        "econ": [
+          {
+            "x": 143.4,
+            "y": 175.8,
+            "w": 194.5,
+            "h": 13.5,
+            "right": 338,
+            "bottom": 189.3
+          },
+          166,
+          166,
+          "54px 54px 54px"
+        ],
+        "labels": [
+          "汤",
+          "粉",
+          "魅",
+          "门店",
+          "售价",
+          "成本",
+          "毛利"
+        ],
+        "fmOverflow": []
+      }
+    },
+    {
+      "id": "d02_tier_bars_fill_width_and_words_right_aligned",
+      "ok": true,
+      "detail": [
+        {
+          "text": "味\n第五档",
+          "n": 9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 5,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 195.2,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 211
+          },
+          "gapWord": 4.6,
+          "sw": 166,
+          "cw": 166
+        },
+        {
+          "text": "镬\n第七档",
+          "n": 9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 7,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 213.3,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 229.2
+          },
+          "gapWord": 4.6,
+          "sw": 166,
+          "cw": 166
+        },
+        {
+          "text": "饱\n第四档",
+          "n": 9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 4,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 231.5,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 247.3
+          },
+          "gapWord": 4.6,
+          "sw": 166,
+          "cw": 166
+        },
+        {
+          "text": "相\n第三档",
+          "n": 9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 3,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 249.7,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 265.5
+          },
+          "gapWord": 4.6,
+          "sw": 166,
+          "cw": 166
+        }
+      ]
+    },
+    {
+      "id": "d03_guide_duplicate_hide_removed_while_coach_present",
+      "ok": true,
+      "detail": {
+        "goalHideDisplay": "none",
+        "goalHideHidden": false,
+        "coachHide": {
+          "x": 553.6,
+          "y": 229.4,
+          "w": 75.6,
+          "h": 51.6,
+          "right": 629.2,
+          "bottom": 281
+        }
+      }
+    },
+    {
+      "id": "p01_guide_goal_single_line_coach_no_orphan",
+      "ok": true,
+      "detail": {
+        "goalLines": {
+          "count": 1,
+          "lines": [
+            "把味道从 68 调到 70+还差 2 分"
+          ],
+          "lastLen": 20,
+          "firstLen": 20,
+          "rect": {
+            "w": 291.3,
+            "h": 19.2
+          },
+          "fontSize": "20.6766px",
+          "lineHeight": "24.8119px"
+        },
+        "coachLines": {
+          "count": 2,
+          "lines": [
+            "点「配方」· 还差 2 分到 70 · 把",
+            "「酸笋发酵」往右拉到 60"
+          ],
+          "lastLen": 13,
+          "firstLen": 21,
+          "rect": {
+            "w": 357.5,
+            "h": 37.8
+          },
+          "fontSize": "20.6766px",
+          "lineHeight": "27.9134px"
+        },
+        "goalHide": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none"
+        },
+        "goalText": "把味道从 68 调到 70+还差 2 分"
+      }
+    },
+    {
+      "id": "p02_guide_touch_buttons_44_no_overlap_no_overflow",
+      "ok": true,
+      "detail": {
+        "goal": {
+          "rect": {
+            "x": 6.8,
+            "y": 150.5,
+            "w": 379.2,
+            "h": 61.6,
+            "right": 385.9,
+            "bottom": 212.1
+          },
+          "cta": {
+            "x": 308.9,
+            "y": 155.9,
+            "w": 70.3,
+            "h": 44,
+            "right": 379.2,
+            "bottom": 199.9,
+            "display": "block"
+          }
+        },
+        "coach": {
+          "rect": {
+            "x": 9.5,
+            "y": 220.9,
+            "w": 371.1,
+            "h": 94.6,
+            "right": 380.5,
+            "bottom": 315.5
+          },
+          "hide": {
+            "x": 16.2,
+            "y": 266.1,
+            "w": 58.2,
+            "h": 44,
+            "right": 74.5,
+            "bottom": 310.1,
+            "display": "block"
+          },
+          "skip": {
+            "x": 77.9,
+            "y": 266.1,
+            "w": 72.2,
+            "h": 44,
+            "right": 150.1,
+            "bottom": 310.1,
+            "display": "block"
+          }
+        },
+        "docSW": 390,
+        "vw": 390
+      }
+    },
+    {
+      "id": "p03_ledger_cjk_phrases_not_split_mid_word",
+      "ok": true,
+      "detail": {
+        "wordBreak": "keep-all",
+        "hits": {
+          "工资": 1,
+          "堂食": 1,
+          "分店营收": 1,
+          "打包净": 1,
+          "零售净": 1,
+          "比赛奖金": 1,
+          "事件红包": 1,
+          "顾客回礼": 1,
+          "房租": 1,
+          "月底打烊": 2
+        },
+        "split": [],
+        "bad": [],
+        "sw": 534,
+        "cw": 534,
+        "docSW": 390,
+        "vw": 390
+      }
+    },
+    {
+      "id": "t01_tablet_768_grid_fits_no_overflow",
+      "ok": true,
+      "detail": {
+        "subs": [
+          148,
+          148
+        ],
+        "econ": [
+          148,
+          148
+        ],
+        "fm": [
+          {
+            "t": "汤",
+            "sw": 36,
+            "cw": 36,
+            "overflow": false
+          },
+          {
+            "t": "粉",
+            "sw": 36,
+            "cw": 36,
+            "overflow": false
+          },
+          {
+            "t": "魅",
+            "sw": 36,
+            "cw": 36,
+            "overflow": false
+          },
+          {
+            "t": "门店",
+            "sw": 36,
+            "cw": 36,
+            "overflow": false
+          },
+          {
+            "t": "售价",
+            "sw": 48,
+            "cw": 48,
+            "overflow": false
+          },
+          {
+            "t": "成本",
+            "sw": 48,
+            "cw": 48,
+            "overflow": false
+          },
+          {
+            "t": "毛利",
+            "sw": 48,
+            "cw": 48,
+            "overflow": false
+          }
+        ],
+        "rows": [
+          {
+            "sw": 148,
+            "cw": 148
+          },
+          {
+            "sw": 148,
+            "cw": 148
+          },
+          {
+            "sw": 148,
+            "cw": 148
+          },
+          {
+            "sw": 148,
+            "cw": 148
+          }
+        ],
+        "docSW": 768,
+        "vw": 768
+      }
+    },
+    {
+      "id": "n01_daily_not_affected_stays_plain_sentence",
+      "ok": true,
+      "detail": {
+        "skin": null,
+        "hasHud": true,
+        "subFound": false,
+        "econFound": false,
+        "fmGrid": 0,
+        "fmCount": 0,
+        "subClass": null,
+        "subText": null,
+        "econText": null,
+        "app": true
+      }
+    },
+    {
+      "id": "z_no_page_or_nonapi_errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "detail": {
+    "desktop_open": {
+      "v5": "v5",
+      "stage": "landscape",
+      "float": {
+        "x": 129.4,
+        "y": 112.5,
+        "w": 222.7,
+        "h": 223,
+        "right": 352,
+        "bottom": 335.5
+      },
+      "cook": {
+        "x": 129.4,
+        "y": 387.9,
+        "w": 222.7,
+        "h": 203.9,
+        "right": 352,
+        "bottom": 591.8
+      },
+      "floatHeight": 223,
+      "subs": {
+        "cls": "t2 fm-grid",
+        "rect": {
+          "x": 143.4,
+          "y": 160,
+          "w": 194.5,
+          "h": 13.5,
+          "right": 338,
+          "bottom": 173.5
+        },
+        "sw": 166,
+        "cw": 166,
+        "sh": 12,
+        "ch": 12,
+        "display": "grid",
+        "cols": "40px 40px 40px 40px",
+        "fontSize": "11px",
+        "lineHeight": "15.4px",
+        "text": "汤\n59\n粉\n79\n魅\n30\n门店\n66"
+      },
+      "econ": {
+        "cls": "t2 fm-grid",
+        "rect": {
+          "x": 143.4,
+          "y": 175.8,
+          "w": 194.5,
+          "h": 13.5,
+          "right": 338,
+          "bottom": 189.3
+        },
+        "sw": 166,
+        "cw": 166,
+        "sh": 12,
+        "ch": 12,
+        "display": "grid",
+        "cols": "54px 54px 54px",
+        "fontSize": "11px",
+        "lineHeight": "15.4px",
+        "text": "售价\n¥9\n成本\n¥4.8\n毛利\n¥4.2"
+      },
+      "fms": [
+        {
+          "k": "汤",
+          "v": "59",
+          "rect": {
+            "x": 143.4,
+            "y": 160,
+            "w": 46.9,
+            "h": 13.5,
+            "right": 190.3,
+            "bottom": 173.5
+          },
+          "sw": 40,
+          "cw": 40,
+          "overflow": false
+        },
+        {
+          "k": "粉",
+          "v": "79",
+          "rect": {
+            "x": 192.6,
+            "y": 160,
+            "w": 46.9,
+            "h": 13.5,
+            "right": 239.5,
+            "bottom": 173.5
+          },
+          "sw": 40,
+          "cw": 40,
+          "overflow": false
+        },
+        {
+          "k": "魅",
+          "v": "30",
+          "rect": {
+            "x": 241.9,
+            "y": 160,
+            "w": 46.9,
+            "h": 13.5,
+            "right": 288.7,
+            "bottom": 173.5
+          },
+          "sw": 40,
+          "cw": 40,
+          "overflow": false
+        },
+        {
+          "k": "门店",
+          "v": "66",
+          "rect": {
+            "x": 291.1,
+            "y": 160,
+            "w": 46.9,
+            "h": 13.5,
+            "right": 338,
+            "bottom": 173.5
+          },
+          "sw": 40,
+          "cw": 40,
+          "overflow": false
+        },
+        {
+          "k": "售价",
+          "v": "¥9",
+          "rect": {
+            "x": 143.4,
+            "y": 175.8,
+            "w": 63.3,
+            "h": 13.5,
+            "right": 206.7,
+            "bottom": 189.3
+          },
+          "sw": 54,
+          "cw": 54,
+          "overflow": false
+        },
+        {
+          "k": "成本",
+          "v": "¥4.8",
+          "rect": {
+            "x": 209.1,
+            "y": 175.8,
+            "w": 63.3,
+            "h": 13.5,
+            "right": 272.3,
+            "bottom": 189.3
+          },
+          "sw": 54,
+          "cw": 54,
+          "overflow": false
+        },
+        {
+          "k": "毛利",
+          "v": "¥4.2",
+          "rect": {
+            "x": 274.7,
+            "y": 175.8,
+            "w": 63.3,
+            "h": 13.5,
+            "right": 338,
+            "bottom": 189.3
+          },
+          "sw": 54,
+          "cw": 54,
+          "overflow": false
+        }
+      ],
+      "rows": [
+        {
+          "text": "味\n第五档",
+          "rect": {
+            "x": 143.4,
+            "y": 195.2,
+            "w": 194.5,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 211
+          },
+          "sw": 166,
+          "cw": 166,
+          "n": 9,
+          "firstW": 10.9,
+          "lastW": 10.9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 5,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 195.2,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 211
+          },
+          "wordOverflow": false,
+          "gapWord": 4.6
+        },
+        {
+          "text": "镬\n第七档",
+          "rect": {
+            "x": 143.4,
+            "y": 213.3,
+            "w": 194.5,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 229.2
+          },
+          "sw": 166,
+          "cw": 166,
+          "n": 9,
+          "firstW": 10.9,
+          "lastW": 10.9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 7,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 213.3,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 229.2
+          },
+          "wordOverflow": false,
+          "gapWord": 4.6
+        },
+        {
+          "text": "饱\n第四档",
+          "rect": {
+            "x": 143.4,
+            "y": 231.5,
+            "w": 194.5,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 247.3
+          },
+          "sw": 166,
+          "cw": 166,
+          "n": 9,
+          "firstW": 10.9,
+          "lastW": 10.9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 4,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 231.5,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 247.3
+          },
+          "wordOverflow": false,
+          "gapWord": 4.6
+        },
+        {
+          "text": "相\n第三档",
+          "rect": {
+            "x": 143.4,
+            "y": 249.7,
+            "w": 194.5,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 265.5
+          },
+          "sw": 166,
+          "cw": 166,
+          "n": 9,
+          "firstW": 10.9,
+          "lastW": 10.9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 3,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 249.7,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 265.5
+          },
+          "wordOverflow": false,
+          "gapWord": 4.6
+        }
+      ],
+      "goal": {
+        "hidden": false,
+        "rect": {
+          "x": 389.5,
+          "y": 72.6,
+          "w": 656.3,
+          "h": 86.7,
+          "right": 1045.8,
+          "bottom": 159.4
+        },
+        "hideDisplay": "none",
+        "hideHidden": false,
+        "cta": {
+          "x": 942.1,
+          "y": 83.2,
+          "w": 90.8,
+          "h": 51.6,
+          "right": 1032.9,
+          "bottom": 134.8
+        }
+      },
+      "coach": {
+        "rect": {
+          "x": 539.5,
+          "y": 166.4,
+          "w": 351.6,
+          "h": 127.5,
+          "right": 891.1,
+          "bottom": 293.9
+        },
+        "hide": {
+          "x": 553.6,
+          "y": 229.4,
+          "w": 75.6,
+          "h": 51.6,
+          "right": 629.2,
+          "bottom": 281
+        },
+        "skip": {
+          "x": 636.2,
+          "y": 229.4,
+          "w": 91.4,
+          "h": 51.6,
+          "right": 727.6,
+          "bottom": 281
+        }
+      },
+      "docSW": 1440,
+      "vw": 1440
+    },
+    "desktop": {
+      "v5": "v5",
+      "stage": "landscape",
+      "float": {
+        "x": 129.4,
+        "y": 112.5,
+        "w": 222.7,
+        "h": 223,
+        "right": 352,
+        "bottom": 335.5
+      },
+      "cook": {
+        "x": 129.4,
+        "y": 387.9,
+        "w": 222.7,
+        "h": 203.9,
+        "right": 352,
+        "bottom": 591.8
+      },
+      "floatHeight": 223,
+      "subs": {
+        "cls": "t2 fm-grid",
+        "rect": {
+          "x": 143.4,
+          "y": 160,
+          "w": 194.5,
+          "h": 13.5,
+          "right": 338,
+          "bottom": 173.5
+        },
+        "sw": 166,
+        "cw": 166,
+        "sh": 12,
+        "ch": 12,
+        "display": "grid",
+        "cols": "40px 40px 40px 40px",
+        "fontSize": "11px",
+        "lineHeight": "15.4px",
+        "text": "汤\n59\n粉\n79\n魅\n30\n门店\n66"
+      },
+      "econ": {
+        "cls": "t2 fm-grid",
+        "rect": {
+          "x": 143.4,
+          "y": 175.8,
+          "w": 194.5,
+          "h": 13.5,
+          "right": 338,
+          "bottom": 189.3
+        },
+        "sw": 166,
+        "cw": 166,
+        "sh": 12,
+        "ch": 12,
+        "display": "grid",
+        "cols": "54px 54px 54px",
+        "fontSize": "11px",
+        "lineHeight": "15.4px",
+        "text": "售价\n¥9\n成本\n¥4.8\n毛利\n¥4.2"
+      },
+      "fms": [
+        {
+          "k": "汤",
+          "v": "59",
+          "rect": {
+            "x": 143.4,
+            "y": 160,
+            "w": 46.9,
+            "h": 13.5,
+            "right": 190.3,
+            "bottom": 173.5
+          },
+          "sw": 40,
+          "cw": 40,
+          "overflow": false
+        },
+        {
+          "k": "粉",
+          "v": "79",
+          "rect": {
+            "x": 192.6,
+            "y": 160,
+            "w": 46.9,
+            "h": 13.5,
+            "right": 239.5,
+            "bottom": 173.5
+          },
+          "sw": 40,
+          "cw": 40,
+          "overflow": false
+        },
+        {
+          "k": "魅",
+          "v": "30",
+          "rect": {
+            "x": 241.9,
+            "y": 160,
+            "w": 46.9,
+            "h": 13.5,
+            "right": 288.7,
+            "bottom": 173.5
+          },
+          "sw": 40,
+          "cw": 40,
+          "overflow": false
+        },
+        {
+          "k": "门店",
+          "v": "66",
+          "rect": {
+            "x": 291.1,
+            "y": 160,
+            "w": 46.9,
+            "h": 13.5,
+            "right": 338,
+            "bottom": 173.5
+          },
+          "sw": 40,
+          "cw": 40,
+          "overflow": false
+        },
+        {
+          "k": "售价",
+          "v": "¥9",
+          "rect": {
+            "x": 143.4,
+            "y": 175.8,
+            "w": 63.3,
+            "h": 13.5,
+            "right": 206.7,
+            "bottom": 189.3
+          },
+          "sw": 54,
+          "cw": 54,
+          "overflow": false
+        },
+        {
+          "k": "成本",
+          "v": "¥4.8",
+          "rect": {
+            "x": 209.1,
+            "y": 175.8,
+            "w": 63.3,
+            "h": 13.5,
+            "right": 272.3,
+            "bottom": 189.3
+          },
+          "sw": 54,
+          "cw": 54,
+          "overflow": false
+        },
+        {
+          "k": "毛利",
+          "v": "¥4.2",
+          "rect": {
+            "x": 274.7,
+            "y": 175.8,
+            "w": 63.3,
+            "h": 13.5,
+            "right": 338,
+            "bottom": 189.3
+          },
+          "sw": 54,
+          "cw": 54,
+          "overflow": false
+        }
+      ],
+      "rows": [
+        {
+          "text": "味\n第五档",
+          "rect": {
+            "x": 143.4,
+            "y": 195.2,
+            "w": 194.5,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 211
+          },
+          "sw": 166,
+          "cw": 166,
+          "n": 9,
+          "firstW": 10.9,
+          "lastW": 10.9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 5,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 195.2,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 211
+          },
+          "wordOverflow": false,
+          "gapWord": 4.6
+        },
+        {
+          "text": "镬\n第七档",
+          "rect": {
+            "x": 143.4,
+            "y": 213.3,
+            "w": 194.5,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 229.2
+          },
+          "sw": 166,
+          "cw": 166,
+          "n": 9,
+          "firstW": 10.9,
+          "lastW": 10.9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 7,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 213.3,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 229.2
+          },
+          "wordOverflow": false,
+          "gapWord": 4.6
+        },
+        {
+          "text": "饱\n第四档",
+          "rect": {
+            "x": 143.4,
+            "y": 231.5,
+            "w": 194.5,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 247.3
+          },
+          "sw": 166,
+          "cw": 166,
+          "n": 9,
+          "firstW": 10.9,
+          "lastW": 10.9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 4,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 231.5,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 247.3
+          },
+          "wordOverflow": false,
+          "gapWord": 4.6
+        },
+        {
+          "text": "相\n第三档",
+          "rect": {
+            "x": 143.4,
+            "y": 249.7,
+            "w": 194.5,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 265.5
+          },
+          "sw": 166,
+          "cw": 166,
+          "n": 9,
+          "firstW": 10.9,
+          "lastW": 10.9,
+          "cellW": 10.9,
+          "span": 117.2,
+          "on": 3,
+          "top": 1,
+          "word": {
+            "x": 288.7,
+            "y": 249.7,
+            "w": 49.2,
+            "h": 15.8,
+            "right": 338,
+            "bottom": 265.5
+          },
+          "wordOverflow": false,
+          "gapWord": 4.6
+        }
+      ],
+      "goal": {
+        "hidden": true,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "hideDisplay": "block",
+        "hideHidden": false,
+        "cta": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        }
+      },
+      "coach": null,
+      "docSW": 1440,
+      "vw": 1440
+    },
+    "portrait_guide": {
+      "geom": {
+        "v5": "v5",
+        "stage": "portrait",
+        "goal": {
+          "hidden": false,
+          "rect": {
+            "x": 6.8,
+            "y": 150.5,
+            "w": 379.2,
+            "h": 61.6,
+            "right": 385.9,
+            "bottom": 212.1
+          },
+          "hide": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "display": "none"
+          },
+          "cta": {
+            "x": 308.9,
+            "y": 155.9,
+            "w": 70.3,
+            "h": 44,
+            "right": 379.2,
+            "bottom": 199.9,
+            "display": "block"
+          },
+          "skip": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0,
+            "display": "none"
+          },
+          "pad": "5px 7px 6px"
+        },
+        "coach": {
+          "rect": {
+            "x": 9.5,
+            "y": 220.9,
+            "w": 371.1,
+            "h": 94.6,
+            "right": 380.5,
+            "bottom": 315.5
+          },
+          "hide": {
+            "x": 16.2,
+            "y": 266.1,
+            "w": 58.2,
+            "h": 44,
+            "right": 74.5,
+            "bottom": 310.1,
+            "display": "block"
+          },
+          "skip": {
+            "x": 77.9,
+            "y": 266.1,
+            "w": 72.2,
+            "h": 44,
+            "right": 150.1,
+            "bottom": 310.1,
+            "display": "block"
+          },
+          "pad": "5px 8px 6px"
+        },
+        "docSW": 390,
+        "vw": 390
+      },
+      "goalLines": {
+        "count": 1,
+        "lines": [
+          "把味道从 68 调到 70+还差 2 分"
+        ],
+        "lastLen": 20,
+        "firstLen": 20,
+        "rect": {
+          "w": 291.3,
+          "h": 19.2
+        },
+        "fontSize": "20.6766px",
+        "lineHeight": "24.8119px"
+      },
+      "coachLines": {
+        "count": 2,
+        "lines": [
+          "点「配方」· 还差 2 分到 70 · 把",
+          "「酸笋发酵」往右拉到 60"
+        ],
+        "lastLen": 13,
+        "firstLen": 21,
+        "rect": {
+          "w": 357.5,
+          "h": 37.8
+        },
+        "fontSize": "20.6766px",
+        "lineHeight": "27.9134px"
+      }
+    },
+    "portrait_ledger": {
+      "found": true,
+      "rect": {
+        "x": 14.2,
+        "y": 304.5,
+        "w": 361.6,
+        "h": 338.6,
+        "right": 375.8,
+        "bottom": 643.1
+      },
+      "sw": 534,
+      "cw": 534,
+      "wordBreak": "keep-all",
+      "overflowWrap": "anywhere",
+      "split": [],
+      "hits": {
+        "工资": 1,
+        "堂食": 1,
+        "分店营收": 1,
+        "打包净": 1,
+        "零售净": 1,
+        "比赛奖金": 1,
+        "事件红包": 1,
+        "顾客回礼": 1,
+        "房租": 1,
+        "月底打烊": 2
+      },
+      "bad": [],
+      "text": "月度账本 · 已结算的月份（最多 8 期）\n本月至今 · 还没结账\n实收 ¥0 · 工资已发 ¥0 · 客 0 · 流失 0\n堂食 + 分店营收 ¥0 · 打包净 ¥0 · 零售净 ¥0 · 比赛奖金 ¥0 · 事件红包 ¥0 · 顾客回礼 ¥0\n月底打烊时才扣房租、分店成本与设备维护 —— 结余（未扣料钱）要等月结算出来才准。\n这个月还没结账 —— 月底打烊时出第一张月报。\n年度成绩\n满 12 个月出一次年度结算。\n门路 · 0 / 2 位\n今天没挂门路。",
+      "docSW": 390,
+      "vw": 390
+    },
+    "tablet": {
+      "v5": "v5",
+      "stage": "landscape",
+      "float": {
+        "x": 438,
+        "y": 160,
+        "w": 142.5,
+        "h": 199,
+        "right": 580.5,
+        "bottom": 359
+      },
+      "cook": {
+        "x": 6,
+        "y": 409,
+        "w": 132,
+        "h": 137.3,
+        "right": 138,
+        "bottom": 546.3
+      },
+      "floatHeight": 199,
+      "subs": {
+        "cls": "t2 fm-grid",
+        "rect": {
+          "x": 460.1,
+          "y": 206.3,
+          "w": 111.4,
+          "h": 8.6,
+          "right": 571.5,
+          "bottom": 215
+        },
+        "sw": 148,
+        "cw": 148,
+        "sh": 12,
+        "ch": 12,
+        "display": "grid",
+        "cols": "35.6094px 35.625px 35.625px 35.625px",
+        "fontSize": "11px",
+        "lineHeight": "15.4px",
+        "text": "汤\n59\n粉\n79\n魅\n30\n门店\n66"
+      },
+      "econ": {
+        "cls": "t2 fm-grid",
+        "rect": {
+          "x": 460.1,
+          "y": 216.5,
+          "w": 111.4,
+          "h": 8.6,
+          "right": 571.5,
+          "bottom": 225.1
+        },
+        "sw": 148,
+        "cw": 148,
+        "sh": 12,
+        "ch": 12,
+        "display": "grid",
+        "cols": "48.1562px 48.1562px 48.1562px",
+        "fontSize": "11px",
+        "lineHeight": "15.4px",
+        "text": "售价\n¥9\n成本\n¥4.8\n毛利\n¥4.2"
+      },
+      "fms": [
+        {
+          "k": "汤",
+          "v": "59",
+          "rect": {
+            "x": 460.1,
+            "y": 206.3,
+            "w": 26.7,
+            "h": 8.6,
+            "right": 486.8,
+            "bottom": 215
+          },
+          "sw": 36,
+          "cw": 36,
+          "overflow": false
+        },
+        {
+          "k": "粉",
+          "v": "79",
+          "rect": {
+            "x": 488.3,
+            "y": 206.3,
+            "w": 26.7,
+            "h": 8.6,
+            "right": 515.1,
+            "bottom": 215
+          },
+          "sw": 36,
+          "cw": 36,
+          "overflow": false
+        },
+        {
+          "k": "魅",
+          "v": "30",
+          "rect": {
+            "x": 516.6,
+            "y": 206.3,
+            "w": 26.7,
+            "h": 8.6,
+            "right": 543.3,
+            "bottom": 215
+          },
+          "sw": 36,
+          "cw": 36,
+          "overflow": false
+        },
+        {
+          "k": "门店",
+          "v": "66",
+          "rect": {
+            "x": 544.8,
+            "y": 206.3,
+            "w": 26.7,
+            "h": 8.6,
+            "right": 571.5,
+            "bottom": 215
+          },
+          "sw": 36,
+          "cw": 36,
+          "overflow": false
+        },
+        {
+          "k": "售价",
+          "v": "¥9",
+          "rect": {
+            "x": 460.1,
+            "y": 216.5,
+            "w": 36.1,
+            "h": 8.6,
+            "right": 496.3,
+            "bottom": 225.1
+          },
+          "sw": 48,
+          "cw": 48,
+          "overflow": false
+        },
+        {
+          "k": "成本",
+          "v": "¥4.8",
+          "rect": {
+            "x": 497.8,
+            "y": 216.5,
+            "w": 36.1,
+            "h": 8.6,
+            "right": 533.9,
+            "bottom": 225.1
+          },
+          "sw": 48,
+          "cw": 48,
+          "overflow": false
+        },
+        {
+          "k": "毛利",
+          "v": "¥4.2",
+          "rect": {
+            "x": 535.4,
+            "y": 216.5,
+            "w": 36.1,
+            "h": 8.6,
+            "right": 571.5,
+            "bottom": 225.1
+          },
+          "sw": 48,
+          "cw": 48,
+          "overflow": false
+        }
+      ],
+      "rows": [
+        {
+          "text": "味\n第五档",
+          "rect": {
+            "x": 460.1,
+            "y": 228.8,
+            "w": 111.4,
+            "h": 13.5,
+            "right": 571.5,
+            "bottom": 242.3
+          },
+          "sw": 148,
+          "cw": 148,
+          "n": 9,
+          "firstW": 4.4,
+          "lastW": 4.4,
+          "cellW": 4.4,
+          "span": 51.8,
+          "on": 5,
+          "top": 1,
+          "word": {
+            "x": 529.9,
+            "y": 228.8,
+            "w": 41.6,
+            "h": 13.5,
+            "right": 571.5,
+            "bottom": 242.3
+          },
+          "wordOverflow": false,
+          "gapWord": 3
+        },
+        {
+          "text": "镬\n第七档",
+          "rect": {
+            "x": 460.1,
+            "y": 243.8,
+            "w": 111.4,
+            "h": 13.5,
+            "right": 571.5,
+            "bottom": 257.3
+          },
+          "sw": 148,
+          "cw": 148,
+          "n": 9,
+          "firstW": 4.4,
+          "lastW": 4.4,
+          "cellW": 4.4,
+          "span": 51.8,
+          "on": 7,
+          "top": 1,
+          "word": {
+            "x": 529.9,
+            "y": 243.8,
+            "w": 41.6,
+            "h": 13.5,
+            "right": 571.5,
+            "bottom": 257.3
+          },
+          "wordOverflow": false,
+          "gapWord": 3
+        },
+        {
+          "text": "饱\n第四档",
+          "rect": {
+            "x": 460.1,
+            "y": 258.8,
+            "w": 111.4,
+            "h": 13.5,
+            "right": 571.5,
+            "bottom": 272.3
+          },
+          "sw": 148,
+          "cw": 148,
+          "n": 9,
+          "firstW": 4.4,
+          "lastW": 4.4,
+          "cellW": 4.4,
+          "span": 51.8,
+          "on": 4,
+          "top": 1,
+          "word": {
+            "x": 529.9,
+            "y": 258.8,
+            "w": 41.6,
+            "h": 13.5,
+            "right": 571.5,
+            "bottom": 272.3
+          },
+          "wordOverflow": false,
+          "gapWord": 3
+        },
+        {
+          "text": "相\n第三档",
+          "rect": {
+            "x": 460.1,
+            "y": 273.8,
+            "w": 111.4,
+            "h": 13.5,
+            "right": 571.5,
+            "bottom": 287.3
+          },
+          "sw": 148,
+          "cw": 148,
+          "n": 9,
+          "firstW": 4.4,
+          "lastW": 4.4,
+          "cellW": 4.4,
+          "span": 51.8,
+          "on": 3,
+          "top": 1,
+          "word": {
+            "x": 529.9,
+            "y": 273.8,
+            "w": 41.6,
+            "h": 13.5,
+            "right": 571.5,
+            "bottom": 287.3
+          },
+          "wordOverflow": false,
+          "gapWord": 3
+        }
+      ],
+      "goal": {
+        "hidden": false,
+        "rect": {
+          "x": 172.5,
+          "y": 368.5,
+          "w": 420,
+          "h": 66.5,
+          "right": 592.5,
+          "bottom": 435
+        },
+        "hideDisplay": "block",
+        "hideHidden": false,
+        "cta": {
+          "x": 377.3,
+          "y": 375.3,
+          "w": 70.5,
+          "h": 44,
+          "right": 447.8,
+          "bottom": 419.2
+        }
+      },
+      "coach": null,
+      "docSW": 768,
+      "vw": 768
+    },
+    "daily": {
+      "skin": null,
+      "hasHud": true,
+      "subFound": false,
+      "econFound": false,
+      "fmGrid": 0,
+      "fmCount": 0,
+      "subClass": null,
+      "subText": null,
+      "econText": null,
+      "app": true
+    }
+  }
+}

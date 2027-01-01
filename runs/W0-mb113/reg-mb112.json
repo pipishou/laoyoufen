@@ -1,0 +1,486 @@
+{
+  "ok": true,
+  "url": "http://localhost:4281",
+  "checks": [
+    {
+      "id": "d01_topbar_single_line_labels_values",
+      "ok": true,
+      "detail": {
+        "labels": [
+          {
+            "t": "现金",
+            "rects": 1,
+            "h": 18.8,
+            "fs": "12px",
+            "lh": "normal"
+          },
+          {
+            "t": "评价",
+            "rects": 1,
+            "h": 18.8,
+            "fs": "12px",
+            "lh": "normal"
+          },
+          {
+            "t": "今日客流",
+            "rects": 1,
+            "h": 18.8,
+            "fs": "12px",
+            "lh": "normal"
+          },
+          {
+            "t": "/200",
+            "rects": 1,
+            "h": 16.4,
+            "fs": "12px",
+            "lh": "normal"
+          },
+          {
+            "t": "常客",
+            "rects": 1,
+            "h": 18.8,
+            "fs": "12px",
+            "lh": "normal"
+          },
+          {
+            "t": "喜好",
+            "rects": 1,
+            "h": 18.8,
+            "fs": "12px",
+            "lh": "normal"
+          },
+          {
+            "t": "员工",
+            "rects": 1,
+            "h": 18.8,
+            "fs": "12px",
+            "lh": "normal"
+          }
+        ],
+        "vals": [
+          {
+            "t": "¥15,000",
+            "rects": 1,
+            "h": 17.6
+          },
+          {
+            "t": "3.0",
+            "rects": 1,
+            "h": 17.6
+          },
+          {
+            "t": "0",
+            "rects": 1,
+            "h": 17.6
+          },
+          {
+            "t": "0",
+            "rects": 1,
+            "h": 17.6
+          },
+          {
+            "t": "0/72",
+            "rects": 1,
+            "h": 17.6
+          },
+          {
+            "t": "0",
+            "rects": 1,
+            "h": 17.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "d02_topbar_no_overlap_inside_no_overflow",
+      "ok": true,
+      "detail": {
+        "overlaps": [],
+        "sw": 1024,
+        "cw": 1024,
+        "kids": 11
+      }
+    },
+    {
+      "id": "d03_openpill_not_squeezed_vertical",
+      "ok": true,
+      "detail": {
+        "text": "● 开门营业",
+        "x": 1207.5,
+        "w": 103.1,
+        "h": 35.2,
+        "fs": "12px",
+        "ws": "nowrap",
+        "rects": 1,
+        "right": 1310.6
+      }
+    },
+    {
+      "id": "d04_topbar_data_real_values",
+      "ok": true,
+      "detail": {
+        "vals": [
+          "¥15,000",
+          "3.0",
+          "0",
+          "0",
+          "0/72",
+          "0"
+        ]
+      }
+    },
+    {
+      "id": "p01_portrait_bg_fills_screen_cover",
+      "ok": true,
+      "detail": {
+        "bg": {
+          "x": -0.0,
+          "y": 0.2,
+          "w": 390,
+          "h": 843.7,
+          "fit": "cover",
+          "pos": "50% 50%",
+          "ir": "crisp-edges"
+        },
+        "vw": 390,
+        "vh": 844,
+        "pixelFit": null,
+        "v5Ready": "1"
+      }
+    },
+    {
+      "id": "p02_portrait_no_h_overflow",
+      "ok": true,
+      "detail": {
+        "docW": 390,
+        "vw": 390
+      }
+    },
+    {
+      "id": "p03_portrait_bg_pixelated",
+      "ok": true,
+      "detail": {
+        "imageRendering": "crisp-edges"
+      }
+    },
+    {
+      "id": "h01_pixelFit_half_still_half_width_contain",
+      "ok": true,
+      "detail": {
+        "pixelFit": "half",
+        "bg": {
+          "x": -0.0,
+          "y": 0.2,
+          "w": 360,
+          "h": 225,
+          "fit": "contain",
+          "pos": "0% 0%",
+          "ir": "crisp-edges"
+        }
+      }
+    },
+    {
+      "id": "n01_daily_guard_no_v5_bg",
+      "ok": true,
+      "detail": {
+        "skin": null,
+        "bg": 0,
+        "site": true
+      }
+    },
+    {
+      "id": "z_errors_zero",
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    }
+  ],
+  "errors": [],
+  "detail": {
+    "desktop_topbar": {
+      "found": true,
+      "x": 120,
+      "w": 1200,
+      "h": 60.9,
+      "sw": 1024,
+      "cw": 1024,
+      "gap": "4px",
+      "padding": "0px 8px",
+      "tight": false,
+      "kids": [
+        {
+          "cls": "logo",
+          "text": "水街饮食店",
+          "x": 129.4,
+          "right": 257.1,
+          "w": 127.7,
+          "h": 41,
+          "lh": "normal"
+        },
+        {
+          "cls": "date",
+          "text": "第 1 年 · 1 月 1 日06:00",
+          "x": 261.8,
+          "right": 402.4,
+          "w": 140.6,
+          "h": 37.2,
+          "lh": "14.84px"
+        },
+        {
+          "cls": "stat",
+          "text": "现金 ¥15,000",
+          "x": 407.1,
+          "right": 509.6,
+          "w": 102.5,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "评价 ★★★☆☆ 3.0",
+          "x": 514.3,
+          "right": 668.4,
+          "w": 154.1,
+          "h": 19.9,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "今日客流 0 /200",
+          "x": 673.1,
+          "right": 779.2,
+          "w": 106.1,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "常客 0 喜好 0/72",
+          "x": 783.9,
+          "right": 902.8,
+          "w": 118.9,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "员工 0",
+          "x": 907.5,
+          "right": 950.3,
+          "w": 42.8,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "prefsbtn",
+          "text": "设置",
+          "x": 1011.2,
+          "right": 1062.8,
+          "w": 51.6,
+          "h": 35.2,
+          "lh": "normal"
+        },
+        {
+          "cls": "audio",
+          "text": "音乐",
+          "x": 1067.5,
+          "right": 1119,
+          "w": 51.6,
+          "h": 35.2,
+          "lh": "normal"
+        },
+        {
+          "cls": "todaycards-slot",
+          "text": "今日牌",
+          "x": 1123.7,
+          "right": 1202.8,
+          "w": 79.1,
+          "h": 39.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "pill prep",
+          "text": "● 开门营业",
+          "x": 1207.5,
+          "right": 1310.6,
+          "w": 103.1,
+          "h": 35.2,
+          "lh": "normal"
+        }
+      ],
+      "labels": [
+        {
+          "t": "现金",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "评价",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "今日客流",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "/200",
+          "rects": 1,
+          "h": 16.4,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "常客",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "喜好",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "员工",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        }
+      ],
+      "vals": [
+        {
+          "t": "¥15,000",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "3.0",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0/72",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0",
+          "rects": 1,
+          "h": 17.6
+        }
+      ],
+      "overlaps": [],
+      "pill": {
+        "text": "● 开门营业",
+        "x": 1207.5,
+        "w": 103.1,
+        "h": 35.2,
+        "fs": "12px",
+        "ws": "nowrap",
+        "rects": 1,
+        "right": 1310.6
+      },
+      "statsHidden": []
+    },
+    "portrait_default": {
+      "skin": "v5",
+      "pixelFit": null,
+      "vw": 390,
+      "vh": 844,
+      "docW": 390,
+      "bg": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "cover",
+        "pos": "50% 50%",
+        "ir": "crisp-edges"
+      },
+      "hud": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "fill",
+        "pos": "50% 50%",
+        "ir": "auto"
+      },
+      "stage": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "fill",
+        "pos": "50% 50%",
+        "ir": "auto"
+      },
+      "v5Ready": "1",
+      "bgCount": 1
+    },
+    "portrait_half": {
+      "skin": "v5",
+      "pixelFit": "half",
+      "vw": 390,
+      "vh": 844,
+      "docW": 390,
+      "bg": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 360,
+        "h": 225,
+        "fit": "contain",
+        "pos": "0% 0%",
+        "ir": "crisp-edges"
+      },
+      "hud": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "fill",
+        "pos": "50% 50%",
+        "ir": "auto"
+      },
+      "stage": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "fill",
+        "pos": "50% 50%",
+        "ir": "auto"
+      },
+      "v5Ready": "1",
+      "bgCount": 1
+    },
+    "daily_guard": {
+      "skin": null,
+      "bg": 0,
+      "site": true
+    }
+  }
+}

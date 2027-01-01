@@ -2397,6 +2397,19 @@ const render = (s: GameState, score: RecipeScore): void => {
     el.tasteGrade.title = `这一碗的等级：${dishVm.grade}`;
     el.subs.textContent = `汤 ${dishVm.soup} · 粉 ${dishVm.noodle} · 魅 ${dishVm.charm} · 门店 ${dishVm.storeScore}`;
     el.econ.textContent = `售价 ¥${dishVm.price} · 成本 ¥${dishVm.cost.toFixed(1)} · 毛利 ¥${dishVm.margin.toFixed(1)}`;
+    // 批 MB113′：V5 桌面味道卡用 4 列 / 3 列小表，值与档位条不再折行；其它界面仍是完整句子。
+    el.subs.classList.remove("fm-grid");
+    el.econ.classList.remove("fm-grid");
+    if (!fzPortrait && document.documentElement.dataset.classicSkin === "v5") {
+      const fm = (k: string, v: string | number): string =>
+        `<span class="fm"><span class="fm-k">${k}</span><b>${v}</b></span>`;
+      el.subs.classList.add("fm-grid");
+      el.econ.classList.add("fm-grid");
+      el.subs.innerHTML =
+        fm("汤", dishVm.soup) + fm("粉", dishVm.noodle) + fm("魅", dishVm.charm) + fm("门店", dishVm.storeScore);
+      el.econ.innerHTML =
+        fm("售价", `¥${dishVm.price}`) + fm("成本", `¥${dishVm.cost.toFixed(1)}`) + fm("毛利", `¥${dishVm.margin.toFixed(1)}`);
+    }
     if (fzPortrait) {
       // 竖屏一行读完：紧凑排版由界面做，数值一个不改；完整句子仍在 title 里。
       el.subs.textContent = `汤${dishVm.soup} 粉${dishVm.noodle} 魅${dishVm.charm} 店${dishVm.storeScore}`;

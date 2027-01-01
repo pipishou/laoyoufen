@@ -1,0 +1,569 @@
+{
+  "probe": "mb111",
+  "url": "http://localhost:4281/",
+  "checks": [
+    {
+      "id": "d01_roving_tabindex_single_tab_stop",
+      "ok": true,
+      "detail": {
+        "tabs": [
+          {
+            "tab": "recipe",
+            "tabIndex": 0,
+            "selected": "true",
+            "id": "mtab-recipe",
+            "controls": "pane-recipe"
+          },
+          {
+            "tab": "staff",
+            "tabIndex": -1,
+            "selected": "false",
+            "id": "mtab-staff",
+            "controls": "pane-staff"
+          },
+          {
+            "tab": "shop",
+            "tabIndex": -1,
+            "selected": "false",
+            "id": "mtab-shop",
+            "controls": "pane-shop"
+          },
+          {
+            "tab": "perk",
+            "tabIndex": -1,
+            "selected": "false",
+            "id": "mtab-perk",
+            "controls": "pane-perk"
+          },
+          {
+            "tab": "contest",
+            "tabIndex": -1,
+            "selected": "false",
+            "id": "mtab-contest",
+            "controls": "pane-contest"
+          },
+          {
+            "tab": "collection",
+            "tabIndex": -1,
+            "selected": "false",
+            "id": "mtab-collection",
+            "controls": "pane-collection"
+          },
+          {
+            "tab": "ledger",
+            "tabIndex": -1,
+            "selected": "false",
+            "id": "mtab-ledger",
+            "controls": "pane-ledger"
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "id": "mtab-recipe",
+          "tab": "recipe",
+          "inModal": true
+        }
+      }
+    },
+    {
+      "id": "d02_arrow_home_end_roving_switches_tabs",
+      "ok": true,
+      "detail": {
+        "steps": [
+          {
+            "key": "ArrowRight",
+            "want": "staff",
+            "ok": true,
+            "active": "staff",
+            "visiblePane": "staff",
+            "zero": [
+              "staff"
+            ]
+          },
+          {
+            "key": "End",
+            "want": "ledger",
+            "ok": true,
+            "active": "ledger",
+            "visiblePane": "ledger",
+            "zero": [
+              "ledger"
+            ]
+          },
+          {
+            "key": "ArrowRight",
+            "want": "recipe",
+            "ok": true,
+            "active": "recipe",
+            "visiblePane": "recipe",
+            "zero": [
+              "recipe"
+            ]
+          },
+          {
+            "key": "ArrowLeft",
+            "want": "ledger",
+            "ok": true,
+            "active": "ledger",
+            "visiblePane": "ledger",
+            "zero": [
+              "ledger"
+            ]
+          },
+          {
+            "key": "Home",
+            "want": "recipe",
+            "ok": true,
+            "active": "recipe",
+            "visiblePane": "recipe",
+            "zero": [
+              "recipe"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d03_focus_trap_holds_after_roving",
+      "ok": true,
+      "detail": {
+        "modernTabPresses": 10,
+        "shiftTabPresses": 6,
+        "escaped": 0
+      }
+    },
+    {
+      "id": "d04_recipe_subtab_aria_pairs",
+      "ok": true,
+      "detail": {
+        "subs": 4,
+        "panes": 4,
+        "sample": [
+          {
+            "sub": "taste",
+            "id": "rsub-taste",
+            "controls": "rsubpane-taste",
+            "controlsExists": true,
+            "role": "tab",
+            "selected": "true",
+            "visible": true
+          },
+          {
+            "sub": "heat",
+            "id": "rsub-heat",
+            "controls": "rsubpane-heat",
+            "controlsExists": true,
+            "role": "tab",
+            "selected": "false",
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "m01_portrait_rsub_click_aria_and_focus_ring",
+      "ok": true,
+      "detail": {
+        "heat": {
+          "sub": "heat",
+          "id": "rsub-heat",
+          "controls": "rsubpane-heat",
+          "controlsExists": true,
+          "role": "tab",
+          "selected": "true",
+          "visible": true
+        },
+        "pane": {
+          "sub": "heat",
+          "id": "rsubpane-heat",
+          "labelledby": "rsub-heat",
+          "labelledExists": true,
+          "hidden": false,
+          "display": "block"
+        },
+        "visiblePanes": [
+          "heat"
+        ],
+        "ring": {
+          "isActive": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(245, 200, 77)",
+          "boxShadow": "rgb(23, 24, 32) 0px 0px 0px 2px"
+        }
+      }
+    },
+    {
+      "id": "c01_default_off_no_pilot_dom_dom_ledger_kept",
+      "ok": true,
+      "detail": {
+        "frameFound": false,
+        "domLedgerChars": 231,
+        "visiblePane": [
+          "ledger"
+        ]
+      }
+    },
+    {
+      "id": "c02_pilot_visible_aligned_painted_hotspots_44",
+      "ok": true,
+      "detail": {
+        "rect": {
+          "x": 184,
+          "y": 251,
+          "w": 1071,
+          "h": 466
+        },
+        "bodyRect": {
+          "x": 184.4,
+          "y": 251.4,
+          "w": 1071.1,
+          "h": 466.4
+        },
+        "canvas": {
+          "w": 960,
+          "h": 600,
+          "nonBlank": 444326,
+          "sig": 1674934420
+        },
+        "hotspots": {
+          "found": true,
+          "hidden": false,
+          "role": "group",
+          "ariaLabel": "账本视图切换",
+          "buttons": [
+            {
+              "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-today",
+              "label": "今日小结：查看今日进账、已卖、流失与现金",
+              "pressed": "false",
+              "w": 104.4,
+              "h": 44,
+              "x": 369.4,
+              "y": 270.9
+            },
+            {
+              "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-month",
+              "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯",
+              "pressed": "true",
+              "w": 104.4,
+              "h": 44,
+              "x": 480,
+              "y": 270.9
+            }
+          ]
+        },
+        "domLedgerChars": 231
+      }
+    },
+    {
+      "id": "c03_default_view_month_aria",
+      "ok": true,
+      "detail": {
+        "view": "month",
+        "buttons": [
+          {
+            "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-today",
+            "label": "今日小结：查看今日进账、已卖、流失与现金",
+            "pressed": "false",
+            "w": 104.4,
+            "h": 44,
+            "x": 369.4,
+            "y": 270.9
+          },
+          {
+            "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-month",
+            "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯",
+            "pressed": "true",
+            "w": 104.4,
+            "h": 44,
+            "x": 480,
+            "y": 270.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "c04_click_today_switches_view_canvas_state_stays_ledger",
+      "ok": true,
+      "detail": {
+        "view": "today",
+        "sig_changed": true,
+        "pressed": [
+          "true",
+          "false"
+        ],
+        "visiblePane": [
+          "ledger"
+        ],
+        "panelOpen": true
+      }
+    },
+    {
+      "id": "c05_keyboard_tab_focus_ring_and_enter_switches_month",
+      "ok": true,
+      "detail": {
+        "focused": {
+          "tag": "BUTTON",
+          "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-month",
+          "isPilotBtn": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 248, 230)",
+          "boxShadow": "rgb(191, 58, 57) 0px 0px 0px 5px"
+        },
+        "afterView": "month",
+        "pressed": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "c06_hide_on_other_tab_close_and_memory_on_reopen",
+      "ok": true,
+      "detail": {
+        "onRecipeHidden": true,
+        "backHidden": false,
+        "backView": "today",
+        "closedHidden": true,
+        "reopenHidden": false,
+        "reopenView": "today"
+      }
+    },
+    {
+      "id": "n01_daily_guard_no_classic_pilot",
+      "ok": true,
+      "detail": {
+        "skin": null,
+        "site": true,
+        "pilot": 0,
+        "classicModal": 0,
+        "rsubs": 0
+      }
+    }
+  ],
+  "errors": [],
+  "detail": {
+    "subs_portrait": {
+      "found": true,
+      "subs": [
+        {
+          "sub": "taste",
+          "id": "rsub-taste",
+          "controls": "rsubpane-taste",
+          "controlsExists": true,
+          "role": "tab",
+          "selected": "true",
+          "visible": true
+        },
+        {
+          "sub": "heat",
+          "id": "rsub-heat",
+          "controls": "rsubpane-heat",
+          "controlsExists": true,
+          "role": "tab",
+          "selected": "false",
+          "visible": true
+        },
+        {
+          "sub": "flour",
+          "id": "rsub-flour",
+          "controls": "rsubpane-flour",
+          "controlsExists": true,
+          "role": "tab",
+          "selected": "false",
+          "visible": true
+        },
+        {
+          "sub": "price",
+          "id": "rsub-price",
+          "controls": "rsubpane-price",
+          "controlsExists": true,
+          "role": "tab",
+          "selected": "false",
+          "visible": true
+        }
+      ],
+      "panes": [
+        {
+          "sub": "taste",
+          "id": "rsubpane-taste",
+          "labelledby": "rsub-taste",
+          "labelledExists": true,
+          "hidden": false,
+          "display": "block"
+        },
+        {
+          "sub": "heat",
+          "id": "rsubpane-heat",
+          "labelledby": "rsub-heat",
+          "labelledExists": true,
+          "hidden": true,
+          "display": "none"
+        },
+        {
+          "sub": "flour",
+          "id": "rsubpane-flour",
+          "labelledby": "rsub-flour",
+          "labelledExists": true,
+          "hidden": true,
+          "display": "none"
+        },
+        {
+          "sub": "price",
+          "id": "rsubpane-price",
+          "labelledby": "rsub-price",
+          "labelledExists": true,
+          "hidden": true,
+          "display": "none"
+        }
+      ],
+      "visiblePanes": [
+        "taste"
+      ]
+    },
+    "canvas_open": {
+      "frameFound": true,
+      "hidden": false,
+      "view": "month",
+      "ariaHidden": null,
+      "pointerEvents": "none",
+      "rect": {
+        "x": 184,
+        "y": 251,
+        "w": 1071,
+        "h": 466
+      },
+      "bodyRect": {
+        "x": 184.4,
+        "y": 251.4,
+        "w": 1071.1,
+        "h": 466.4
+      },
+      "canvas": {
+        "w": 960,
+        "h": 600,
+        "nonBlank": 444326,
+        "sig": 1674934420
+      },
+      "hotspots": {
+        "found": true,
+        "hidden": false,
+        "role": "group",
+        "ariaLabel": "账本视图切换",
+        "buttons": [
+          {
+            "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-today",
+            "label": "今日小结：查看今日进账、已卖、流失与现金",
+            "pressed": "false",
+            "w": 104.4,
+            "h": 44,
+            "x": 369.4,
+            "y": 270.9
+          },
+          {
+            "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-month",
+            "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯",
+            "pressed": "true",
+            "w": 104.4,
+            "h": 44,
+            "x": 480,
+            "y": 270.9
+          }
+        ]
+      },
+      "active": {
+        "tag": "BUTTON",
+        "cls": "on",
+        "isPilotBtn": false,
+        "outline": null,
+        "outlineWidth": null,
+        "outlineColor": null,
+        "boxShadow": null
+      },
+      "domLedgerChars": 231,
+      "panelOpen": true,
+      "visiblePane": [
+        "ledger"
+      ]
+    },
+    "canvas_today": {
+      "frameFound": true,
+      "hidden": false,
+      "view": "today",
+      "ariaHidden": null,
+      "pointerEvents": "none",
+      "rect": {
+        "x": 184,
+        "y": 251,
+        "w": 1071,
+        "h": 466
+      },
+      "bodyRect": {
+        "x": 184.4,
+        "y": 251.4,
+        "w": 1071.1,
+        "h": 466.4
+      },
+      "canvas": {
+        "w": 960,
+        "h": 600,
+        "nonBlank": 443682,
+        "sig": 1688309815
+      },
+      "hotspots": {
+        "found": true,
+        "hidden": false,
+        "role": "group",
+        "ariaLabel": "账本视图切换",
+        "buttons": [
+          {
+            "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-today",
+            "label": "今日小结：查看今日进账、已卖、流失与现金",
+            "pressed": "true",
+            "w": 104.4,
+            "h": 44,
+            "x": 369.4,
+            "y": 270.9
+          },
+          {
+            "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-month",
+            "label": "月报摘要：查看本月营收、目标进度、出餐流失、评级与奖杯",
+            "pressed": "false",
+            "w": 104.4,
+            "h": 44,
+            "x": 480,
+            "y": 270.9
+          }
+        ]
+      },
+      "active": {
+        "tag": "BUTTON",
+        "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-today",
+        "isPilotBtn": true,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "domLedgerChars": 231,
+      "panelOpen": true,
+      "visiblePane": [
+        "ledger"
+      ]
+    },
+    "canvas_keyboard": {
+      "focused": {
+        "tag": "BUTTON",
+        "cls": "classic-canvas-pilot-tab classic-canvas-pilot-tab-month",
+        "isPilotBtn": true,
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 248, 230)",
+        "boxShadow": "rgb(191, 58, 57) 0px 0px 0px 5px"
+      },
+      "after": "month"
+    }
+  },
+  "ok": true
+}
