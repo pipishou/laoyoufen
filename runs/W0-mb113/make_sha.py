@@ -17,6 +17,11 @@ fixed = [
     "runs/W0-mb113/other.json",
     "runs/W0-mb113/summary.json",
     "runs/W0-mb113/make_sha.py",
+    "runs/W0-mb113/online_check_mb113.py",
+    "runs/W0-mb113/online-check.log",
+    "runs/W0-mb113/online-check-fail1.log",
+    "runs/W0-mb113/W0-online-mb113.json",
+    "runs/W0-mb113/deploy.log",
     "runs/W0-mb113/compare/index.html",
     "game/index.html",
     "game/src/ui/hud.ts",
@@ -41,6 +46,7 @@ for pat in [
     "runs/W0-mb113/compare/*.png",
     "runs/W0-mb113/before/*.png",
     "runs/W0-mb113/after/*.png",
+    "runs/W0-mb113/W0-online-mb113-*.png",
 ]:
     for p in sorted(ROOT.glob(pat)):
         if p.is_file():
