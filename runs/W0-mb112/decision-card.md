@@ -27,3 +27,10 @@ A：改动面窄且全部为表现层，前后对比明显（竖屏不再露裸�
 
 - 2027-01-01 16:38（老板弹窗选择）：**A 确认合并并部署上线**。
 - 落地：主批提交与推送、部署、线上核对、文档/账本/SHA 清单回填结果见老友粉店仓库 `docs/批MB112-广西像素风-2026-12-31.md`、`docs/ACCEPTANCE.md` §五·一百三十二·四、`.junshi/ledger.md` 行 296 与 `runs/W0-mb112/`。
+
+## 落地结果（2027-01-01 17:05 回填）
+
+- 主批：**`b0dfb09c`** `feat(ui): batch MB112' - portrait full-screen pixel backdrop and desktop topbar single-line polish`（159 files），已推 `origin/main`（`b93e9b8c..b0dfb09c`）。
+- 部署：`deploy/deploy-cli.ps1 -SkipBuild` exit 0（tar 0.81 MB、md5 `7f37602552cfe4ba3db48a0cc1aa2dc1`、chunks 282；static 23 files、service active、digest timer next 2027-01-02 03:13:40 CST；health ok ts 2027-01-01T16:47:11+0800；线上 `index-BQCfpqrJ.js` 与 dist 一致）。
+- 线上核对：rc0 ok=true；23/23 sha256 相同；8/8 checks（daily V5；desktop 准备/营业中两态顶栏单行无重叠无溢出；portrait 390×843.7 cover 整屏；half 360 contain；daily 守卫）；错误 0。
+- 归档：`runs/W0-mb112/`（对比图、决策卡/请求、线上截图/JSON/日志、`SHA256SUMS.txt`）；预览 4280 已停。

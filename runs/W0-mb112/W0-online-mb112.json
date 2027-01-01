@@ -1,0 +1,558 @@
+{
+  "probe": "mb112-online",
+  "base": "http://8.134.86.249/laoyoufen/",
+  "started_at": "2027-01-01T16:56:39",
+  "deployed": {
+    "checked": 23,
+    "same": 23,
+    "index_names_deployed_js": true,
+    "index_names_deployed_css": true,
+    "local_index_assets": [
+      "assets/index-BQCfpqrJ.js",
+      "assets/index-BpOCqjlN.css"
+    ],
+    "mismatch": []
+  },
+  "browser": "Chromium 148.0.7778.96",
+  "checks": {
+    "daily_v5_select_regression": true,
+    "desktop_prep_topbar_single_line_clear": true,
+    "desktop_open_topbar_single_line_pill": true,
+    "portrait_bg_fills_screen_cover": true,
+    "portrait_no_h_overflow": true,
+    "portrait_bg_pixelated": true,
+    "pixelFit_half_still_half_width_contain": true,
+    "daily_guard_no_v5_bg": true
+  },
+  "details": {
+    "daily_select": {
+      "act": "cards",
+      "art": "v5",
+      "select": {
+        "ready": "1",
+        "issues": ""
+      },
+      "cards": 3
+    },
+    "desktop_prep_topbar": {
+      "found": true,
+      "x": 120,
+      "w": 1200,
+      "h": 60.9,
+      "sw": 1024,
+      "cw": 1024,
+      "gap": "4px",
+      "padding": "0px 8px",
+      "tight": false,
+      "kids": [
+        {
+          "cls": "logo",
+          "text": "秀灵老友粉铺",
+          "x": 129.4,
+          "right": 277,
+          "w": 147.7,
+          "h": 41,
+          "lh": "normal"
+        },
+        {
+          "cls": "date",
+          "text": "第 1 年 · 1 月 1 日06:00",
+          "x": 281.7,
+          "right": 422.3,
+          "w": 140.6,
+          "h": 37.2,
+          "lh": "14.84px"
+        },
+        {
+          "cls": "stat",
+          "text": "现金 ¥15,000",
+          "x": 427,
+          "right": 529.6,
+          "w": 102.5,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "评价 ★★★☆☆ 3.0",
+          "x": 534.3,
+          "right": 688.4,
+          "w": 154.1,
+          "h": 19.9,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "今日客流 0 /200",
+          "x": 693,
+          "right": 799.1,
+          "w": 106.1,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "常客 0 喜好 0/72",
+          "x": 803.8,
+          "right": 922.7,
+          "w": 118.9,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "员工 0",
+          "x": 927.4,
+          "right": 970.2,
+          "w": 42.8,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "prefsbtn",
+          "text": "设置",
+          "x": 1011.2,
+          "right": 1062.8,
+          "w": 51.6,
+          "h": 35.2,
+          "lh": "normal"
+        },
+        {
+          "cls": "audio",
+          "text": "音乐",
+          "x": 1067.5,
+          "right": 1119,
+          "w": 51.6,
+          "h": 35.2,
+          "lh": "normal"
+        },
+        {
+          "cls": "todaycards-slot",
+          "text": "今日牌",
+          "x": 1123.7,
+          "right": 1202.8,
+          "w": 79.1,
+          "h": 39.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "pill prep",
+          "text": "● 开门营业",
+          "x": 1207.5,
+          "right": 1310.6,
+          "w": 103.1,
+          "h": 35.2,
+          "lh": "normal"
+        }
+      ],
+      "labels": [
+        {
+          "t": "现金",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "评价",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "今日客流",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "/200",
+          "rects": 1,
+          "h": 16.4,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "常客",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "喜好",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "员工",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        }
+      ],
+      "vals": [
+        {
+          "t": "¥15,000",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "3.0",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0/72",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0",
+          "rects": 1,
+          "h": 17.6
+        }
+      ],
+      "overlaps": [],
+      "pill": {
+        "text": "● 开门营业",
+        "x": 1207.5,
+        "w": 103.1,
+        "h": 35.2,
+        "fs": "12px",
+        "ws": "nowrap",
+        "rects": 1,
+        "right": 1310.6
+      }
+    },
+    "desktop_prep_check": {
+      "labels": 7,
+      "vals": 6,
+      "labelsSingle": true,
+      "valsSingle": true,
+      "overlaps": 0,
+      "inside": true,
+      "noOverflow": true,
+      "sw": 1024,
+      "cw": 1024,
+      "pill": {
+        "text": "● 开门营业",
+        "x": 1207.5,
+        "w": 103.1,
+        "h": 35.2,
+        "fs": "12px",
+        "ws": "nowrap",
+        "rects": 1,
+        "right": 1310.6
+      },
+      "vals_text": [
+        "¥15,000",
+        "3.0",
+        "0",
+        "0",
+        "0/72",
+        "0"
+      ]
+    },
+    "desktop_open_topbar": {
+      "found": true,
+      "x": 120,
+      "w": 1200,
+      "h": 60.9,
+      "sw": 1024,
+      "cw": 1024,
+      "gap": "4px",
+      "padding": "0px 8px",
+      "tight": true,
+      "kids": [
+        {
+          "cls": "logo",
+          "text": "秀灵老友粉铺",
+          "x": 129.4,
+          "right": 277,
+          "w": 147.7,
+          "h": 41,
+          "lh": "normal"
+        },
+        {
+          "cls": "date",
+          "text": "第 1 年 · 1 月 1 日06:04",
+          "x": 281.7,
+          "right": 422.3,
+          "w": 140.6,
+          "h": 37.2,
+          "lh": "14.84px"
+        },
+        {
+          "cls": "stat",
+          "text": "现金 ¥15,000",
+          "x": 427,
+          "right": 529.6,
+          "w": 102.5,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "评价 ★★★☆☆ 3.0",
+          "x": 534.3,
+          "right": 688.4,
+          "w": 154.1,
+          "h": 19.9,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "今日客流 0 /200",
+          "x": 693,
+          "right": 799.1,
+          "w": 106.1,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "stat",
+          "text": "员工 0",
+          "x": 803.8,
+          "right": 846.6,
+          "w": 42.8,
+          "h": 18.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "prefsbtn",
+          "text": "设置",
+          "x": 856.5,
+          "right": 908.1,
+          "w": 51.6,
+          "h": 35.2,
+          "lh": "normal"
+        },
+        {
+          "cls": "audio",
+          "text": "音乐",
+          "x": 912.8,
+          "right": 964.3,
+          "w": 51.6,
+          "h": 35.2,
+          "lh": "normal"
+        },
+        {
+          "cls": "todaycards-slot",
+          "text": "今日牌",
+          "x": 969,
+          "right": 1048.1,
+          "w": 79.1,
+          "h": 39.8,
+          "lh": "normal"
+        },
+        {
+          "cls": "pill live",
+          "text": "● 营业中 · 06:04（还剩 119 分）",
+          "x": 1052.8,
+          "right": 1310.6,
+          "w": 257.8,
+          "h": 35.2,
+          "lh": "normal"
+        }
+      ],
+      "labels": [
+        {
+          "t": "现金",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "评价",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "今日客流",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "/200",
+          "rects": 1,
+          "h": 16.4,
+          "fs": "12px",
+          "lh": "normal"
+        },
+        {
+          "t": "员工",
+          "rects": 1,
+          "h": 18.8,
+          "fs": "12px",
+          "lh": "normal"
+        }
+      ],
+      "vals": [
+        {
+          "t": "¥15,000",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "3.0",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0",
+          "rects": 1,
+          "h": 17.6
+        },
+        {
+          "t": "0",
+          "rects": 1,
+          "h": 17.6
+        }
+      ],
+      "overlaps": [],
+      "pill": {
+        "text": "● 营业中 · 06:04（还剩 119 分）",
+        "x": 1052.8,
+        "w": 257.8,
+        "h": 35.2,
+        "fs": "12px",
+        "ws": "nowrap",
+        "rects": 1,
+        "right": 1310.6
+      }
+    },
+    "desktop_open_check": {
+      "labels": 5,
+      "vals": 4,
+      "labelsSingle": true,
+      "valsSingle": true,
+      "overlaps": 0,
+      "inside": true,
+      "noOverflow": true,
+      "sw": 1024,
+      "cw": 1024,
+      "pill": {
+        "text": "● 营业中 · 06:04（还剩 119 分）",
+        "x": 1052.8,
+        "w": 257.8,
+        "h": 35.2,
+        "fs": "12px",
+        "ws": "nowrap",
+        "rects": 1,
+        "right": 1310.6
+      },
+      "vals_text": [
+        "¥15,000",
+        "3.0",
+        "0",
+        "0"
+      ]
+    },
+    "portrait_default": {
+      "skin": "v5",
+      "pixelFit": null,
+      "vw": 390,
+      "vh": 844,
+      "docW": 390,
+      "bg": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "cover",
+        "pos": "50% 50%",
+        "ir": "crisp-edges"
+      },
+      "hud": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "fill",
+        "pos": "50% 50%",
+        "ir": "auto"
+      },
+      "stage": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "fill",
+        "pos": "50% 50%",
+        "ir": "auto"
+      },
+      "v5Ready": "1",
+      "bgCount": 1
+    },
+    "portrait_half": {
+      "skin": "v5",
+      "pixelFit": "half",
+      "vw": 390,
+      "vh": 844,
+      "docW": 390,
+      "bg": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 360,
+        "h": 225,
+        "fit": "contain",
+        "pos": "0% 0%",
+        "ir": "crisp-edges"
+      },
+      "hud": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "fill",
+        "pos": "50% 50%",
+        "ir": "auto"
+      },
+      "stage": {
+        "x": -0.0,
+        "y": 0.2,
+        "w": 390,
+        "h": 843.7,
+        "fit": "fill",
+        "pos": "50% 50%",
+        "ir": "auto"
+      },
+      "v5Ready": "1",
+      "bgCount": 1
+    },
+    "daily_guard": {
+      "skin": null,
+      "bg": 0,
+      "site": true
+    }
+  },
+  "page_errors": [],
+  "console_errors_non_api": [],
+  "bad_responses_non_api": [],
+  "api_non_2xx": [],
+  "api_request_count": 13,
+  "requests_total": 65,
+  "finished_at": "2027-01-01T17:00:40",
+  "ok": true
+}
