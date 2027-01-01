@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB112′ 打磨前后对比 · 老友粉店</title>
+<style>
+  body{margin:0;background:#171820;color:#f4e4bc;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:1160px;margin:0 auto;padding:28px 20px 48px}
+  h1{color:#f5c84d;font-size:28px;margin:0 0 6px}
+  h2{font-size:20px;color:#f5c84d;margin:34px 0 10px;border-left:6px solid #b73c36;padding-left:10px}
+  p{color:#d9cdb6;margin:8px 0}
+  .card{background:#20222b;border:2px solid #3a3d4a;border-radius:6px;padding:14px;margin:12px 0}
+  img{display:block;max-width:100%;height:auto;border:1px solid #d7a343;background:#111}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+  th,td{border:1px solid #454957;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#26303c;color:#f5c84d}
+  code{background:#11131a;color:#ffd98a;padding:1px 6px;border-radius:3px}
+  .note{color:#9c9382;font-size:13px}
+  .tag{display:inline-block;background:#3d7d50;color:#fffdf2;padding:1px 8px;border-radius:3px;font-size:12px;margin-right:6px}
+</style>
+</head>
+<body><main>
+<h1>MB112′ 全链路打磨 · 前后对比</h1>
+<p>只改皮肤 CSS / 排版（<code>classic-v5.css</code>、回退标签文案），不改经济、菜谱、客流、存档、schema、server。真实 Playwright Chromium 流程截图；<strong>本地候选，未提交、未部署</strong>。</p>
+
+<h2>① 竖屏 390×844：默认背景整幅铺满</h2>
+<div class="card"><img src="portrait-bg-before-after.png" alt="竖屏背景前后对比"></div>
+<table>
+<tr><th>量</th><th>改造前</th><th>改造后</th></tr>
+<tr><td>默认背景对象适配</td><td><code>contain</code> / 左上锚点，高 auto</td><td><code>cover</code> / center，铺满 <code>100%×100%</code></td></tr>
+<tr><td>实测背景盒（390×844 屏）</td><td>390 × <strong>243.8</strong> CSS px（仅顶部一条）</td><td>390 × <strong>843.7</strong> CSS px（整屏）</td></tr>
+<tr><td>裸画布露出</td><td>下方约 350 屏 px 米色空地板 + 零星字符</td><td>换成整屏同套像素餐厅（桌椅/顾客/骑楼）</td></tr>
+<tr><td>横向溢出</td><td>docW=390</td><td>docW=390（无横溢）</td></tr>
+<tr><td>试验开关</td><td colspan="2"><code>?pixelFit=contain/half/integer</code> 语义保留在 pixelfit.css，后加载覆盖；默认不带参数才走新 cover</td></tr>
+</table>
+
+<h2>② 桌面 1440×900：顶栏单行可读</h2>
+<div class="card"><img src="desktop-topbar-before-after.png" alt="桌面顶栏前后对比"></div>
+<table>
+<tr><th>量</th><th>改造前</th><th>改造后</th></tr>
+<tr><td>数据标签/数值</td><td>被压折行（现金/今日客流/常客/喜好/员工 竖排两行），11px</td><td>12/13px、<code>nowrap</code>，每项标签与数值单行（rects=1）</td></tr>
+<tr><td>营业状态胶囊</td><td>被挤成窄竖条（约 18px 宽、多行高）</td><td>103.1 × 35.2 CSS px，文字「● 开门营业」单行、不出顶栏</td></tr>
+<tr><td>顶栏溢出 / 子项重叠</td><td>flex 子项互相挤压</td><td><code>scrollWidth=clientWidth=1024</code>，11 个 flow 子项重叠 0 个，全部在顶栏内</td></tr>
+<tr><td>顶栏高度</td><td>60.9 CSS px</td><td>60.9 CSS px（未改）</td></tr>
+<tr><td>数值/文案/按钮</td><td colspan="2">DOM 顺序、文案、数值、点击语义不变；设置/音乐文字保留；只隐藏窄条 <code>.bar-mini</code> 装饰</td></tr>
+</table>
+<p class="note">注：桌面两张截图由不同会话拍摄，开局随机店名左「老友粉店」/ 右「秀灵饮食店」不同，不影响排版对比；同一视口、同一准备阶段、同一组数值。</p>
+
+<h2>边界（没变的 / 没做的）</h2>
+<p><span class="tag">已做</span>本地 tsc 0；全量 296 文件 / 2929 例过；build id <code>2a5baf2a53</code>；mb112_probe 10/10、mb111 12/12、mb110 11/11、mb109 9/9、mb108 17/17；帧差 30/30；四种子逐位不变；daily 长跑 10/10。</p>
+<p><span class="tag">未做</span>真机 iOS/Android、真实 Safari、微信内置、输入法、锁屏仍 not_run（P1436）；P1432 画布账页 / P1433 真竖屏版式 / P1437 许可与素材 / IT-15 真人记录仍欠；MB112 未提交、未推送、未部署，待老板确认。</p>
+</main></body></html>

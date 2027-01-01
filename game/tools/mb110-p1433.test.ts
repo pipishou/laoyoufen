@@ -100,7 +100,7 @@ describe("MB110′ P1433 · 设备物理像素整数档（纯函数）", () => {
     expect(p.label).toContain("DPR 2");
     expect(p.label).toContain("自 0.5417× 向下吸附");
     expect(p.label).not.toContain("（整数倍）");
-    expect(p.label).not.toContain("保持 contain");
+    expect(p.label).not.toContain("保持默认铺满");
   });
 
   it("DPR2：360 宽屏 scale 恰等于 fit（不吸附）；412 宽屏吸附并标 0.5722×", () => {
@@ -146,7 +146,7 @@ describe("MB110′ P1433 · 设备物理像素整数档（纯函数）", () => {
     expect(old.integerBasis).toBeNull();
     expect(old.available).toBe(false);
     expect(old.label).toBe(fitScaleLabel(old.scale, { fallback: true }));
-    expect(old.label).toContain("无 ≥1× 整数档，保持 contain");
+    expect(old.label).toContain("无 ≥1× 整数档，保持默认铺满");
     expect(old.label).not.toContain("（整数倍）");
     expect(old.label).not.toContain("DPR");
 
@@ -154,7 +154,7 @@ describe("MB110′ P1433 · 设备物理像素整数档（纯函数）", () => {
     expect(dpr1_360.scale).toBe(0.5);
     expect(dpr1_360.integerBasis).toBeNull();
     expect(dpr1_360.available).toBe(false);
-    expect(dpr1_360.label).toContain("无 ≥1× 整数档，保持 contain");
+    expect(dpr1_360.label).toContain("无 ≥1× 整数档，保持默认铺满");
   });
 
   it("DPR1.5：fit×dpr = 0.75 < 1，无整数档；标签追加设备像素口径说明", () => {
@@ -162,7 +162,7 @@ describe("MB110′ P1433 · 设备物理像素整数档（纯函数）", () => {
     expect(p.integerBasis).toBeNull();
     expect(p.available).toBe(false);
     expect(p.scale).toBe(0.5);
-    expect(p.label).toContain("无 ≥1× 整数档，保持 contain");
+    expect(p.label).toContain("无 ≥1× 整数档，保持默认铺满");
     expect(p.label).toContain("DPR 1.5");
     expect(p.label).toContain("contain 每源像素 0.75 物理像素");
     expect(p.label).toContain("无设备像素整数档");
@@ -303,7 +303,7 @@ describe("MB110′ P1433 · 接线（CSS / viewport）", () => {
     const classic = read("../src/ui/classic-v5.css");
     expect(classic).not.toContain("pixel-fit-tier");
     expect(classic).not.toContain("--pixel-fit-css-w");
-    // 默认背景仍是 width:100%; height:auto; object-fit:contain
-    expect(classic).toMatch(/\.classic-v5-bg\s*\{[^}]*object-fit:\s*contain/s);
+    // MB112′（P1451）：默认竖屏背景改为整幅铺满（object-fit:cover）；tier 规则仍只在本开关文件
+    expect(classic).toMatch(/\.classic-v5-bg\s*\{[^}]*object-fit:\s*cover/s);
   });
 });

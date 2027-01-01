@@ -309,14 +309,13 @@ def check_default(tier, rec):
         eff = bd["contentScale"] or 0
         kind = bd["contentScaleKind"]
         if portrait:
-            fit = min(bd["boxSx"], bd["boxSy"])
-            want_kind = "half" if tier["id"] == "portrait-360x740" else "fractional"
-            ok = abs(eff - fit) <= 0.003 and kind == want_kind and bd["objectFit"] == "contain"
+            # MB112′（P1451）：竖屏默认改为 cover 铺满店景；有效倍数 = max(盒/位图)，等比不拉伸。
+            fit = max(bd["boxSx"], bd["boxSy"])
+            ok = abs(eff - fit) <= 0.003 and bd["objectFit"] == "cover" and bd["contentUniform"]
             add("backdrop_scale_honest", ok,
-                {"effectiveScale": eff, "fitContain": round(fit, 4), "kind": kind, "wantKind": want_kind,
+                {"effectiveScale": eff, "fitCover": round(fit, 4), "kind": kind,
                  "objectFit": bd["objectFit"], "rectW": bd["rect"]["w"], "rectH": bd["rect"]["h"],
-                 "label": "0.5× 精确半倍" if kind == "half" else
-                          ("contain 非整数（没写假整数倍）" if kind == "fractional" else kind)})
+                 "label": "竖屏默认 cover 铺满（等比放大，左右裁切，不拉伸）"})
         else:
             fit = max(bd["boxSx"], bd["boxSy"]) if bd["objectFit"] == "cover" else min(bd["boxSx"], bd["boxSy"])
             ok = abs(eff - fit) <= 0.003 and bd["contentUniform"]
@@ -408,15 +407,12 @@ def check_switch(tier, mode, base_rec, var_rec):
             add("backdrop_pixelated",
                 any(k in (bd["imageRendering"] or "") for k in ("pixelated", "crisp-edges")),
                 {"imageRendering": bd["imageRendering"]})
-            if tier["id"] == "portrait-360x740":
-                add("backdrop_matches_default_on_360",
-                    abs((bd["contentScale"] or 0) - (dbd["contentScale"] or 0)) <= 0.002,
-                    {"default": dbd["contentScale"], "variant": bd["contentScale"],
-                     "note": "360 宽默认已是 0.5× 精确半倍"})
-            else:
-                add("backdrop_shrinks_vs_default",
-                    (bd["contentScale"] or 0) < (dbd["contentScale"] or 0) - 0.02,
-                    {"default": dbd["contentScale"], "variant": bd["contentScale"]})
+            # MB112′（P1451）：竖屏默认背景改为 cover 铺满（360 宽默认内容倍数约 1.64），
+            # 所以 half 在所有竖屏档都应显式缩到 0.5× 并右留空白，不再有「360 默认等于 half」特例。
+            add("backdrop_shrinks_vs_default",
+                (bd["contentScale"] or 0) < (dbd["contentScale"] or 0) - 0.02,
+                {"default": dbd["contentScale"], "variant": bd["contentScale"],
+                 "note": "默认竖屏 cover 铺满；half 档显式缩为 0.5× 半倍并右留深底"})
         else:
             add("backdrop_half_exact_0_5x", False, {"error": "背景缺失"})
         add("canvas_unchanged", bool(gc and dgc) and gc["objectFit"] == dgc["objectFit"] and

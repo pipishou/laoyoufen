@@ -16,11 +16,11 @@ contain fit 只有 0.5 / 0.5417 / 0.5722，CSS ≥1× 整数档放不下，旧 i
 每档跑两次：默认（不带 ?pixelFit）与 `?pixelFit=integer`，并对比：
   - 默认：data-pixel-fit / tier / fallback 都不存在、--pixel-fit-css-w 为空；背景与画布规则不变
   - device 档：tier=device、fallback 不存在、--pixel-fit-css-w=720×scale、标签含
-    「设备像素整数档 1×」「1 物理像素/源像素」「DPR N」且**不含**「（整数倍）」或「保持 contain」；
+    「设备像素整数档 1×」「1 物理像素/源像素」「DPR N」且**不含**「（整数倍）」或「保持默认铺满」；
     背景 contentScale×dpr = 1（整数物理像素），屏幕宽 = 720×scale，左对齐、整幅可见、pixelated；
     #stage/#game/#topbar/#cook/#right/#tray/#bottombar 七盒与默认一致（0.05px）；
     画布 object-fit 与有效倍数与默认一致（integer 只动背景，不动画布）
-  - fallback 档：tier 不存在、fallback=1、--pixel-fit-css-w 为空、标签含「保持 contain」
+  - fallback 档：tier 不存在、fallback=1、--pixel-fit-css-w 为空、标签含「保持默认铺满」
     「无 ≥1× 整数档」，背景/画布/七盒与默认一致（证明没有伪造 1×）
   - 另加一档 390 DPR2 `?pixelFit=half` 护栏：新规则不泄漏到 half（tier 不存在、背景仍 0.5×/360px）
 
@@ -213,7 +213,7 @@ EMULATE_JS = r"""
     delete de.dataset.pixelFitTier;
     de.dataset.pixelFitFallback = "1";
     de.style.removeProperty("--pixel-fit-css-w");
-    let label = `${fmt(fit)}×（contain）；无 ≥1× 整数档，保持 contain`;
+    let label = `${fmt(fit)}×（contain）；无 ≥1× 整数档，保持默认铺满`;
     if (dpr !== 1) {
       label += `（DPR ${fmt(dpr)}：contain 每源像素 ${fmt(fit * dpr)} 物理像素，无设备像素整数档）`;
     }
@@ -392,9 +392,10 @@ def check_default(tier, rec):
             {"imageRendering": ir})
         eff = bd["contentScale"] or 0
         if portrait:
-            fit = min(bd["boxSx"], bd["boxSy"])
-            add("backdrop_contain_honest",
-                abs(eff - fit) <= 0.003 and bd["objectFit"] == "contain" and bd["fullFrameVisible"] is True,
+            # MB112′（P1451）：竖屏默认改为 cover 铺满店景（不再只露顶部一条）。
+            fit = max(bd["boxSx"], bd["boxSy"])
+            add("backdrop_cover_honest",
+                abs(eff - fit) <= 0.003 and bd["objectFit"] == "cover" and bd["contentUniform"] is True,
                 {"contentScale": eff, "fit": round(fit, 4), "kind": bd["contentScaleKind"],
                  "deviceScale": bd.get("deviceScale"), "objectFit": bd["objectFit"],
                  "rectW": bd["rect"]["w"], "rectH": bd["rect"]["h"]})
@@ -461,7 +462,7 @@ def check_integer(tier, base_rec, var_rec):
             and (f"{want_dev:g} 物理像素/源像素") in label
             and ("DPR " + dpr_s) in label
             and "（整数倍）" not in label
-            and "保持 contain" not in label,
+            and "保持默认铺满" not in label,
             {"label": label, "dpr": dpr})
 
         eff = bd["contentScale"] or 0
@@ -511,7 +512,7 @@ def check_integer(tier, base_rec, var_rec):
         add("css_var_absent", m.get("pixelFitCssWVar") == "",
             {"cssWVar": m.get("pixelFitCssWVar")})
         if portrait:
-            base_ok = ("保持 contain" in label and "无 ≥1× 整数档" in label
+            base_ok = ("保持默认铺满" in label and "无 ≥1× 整数档" in label
                        and "（整数倍）" not in label)
             # DPR1 时标签与 MB109′ 旧文本逐字一致（不追加 DPR 说明）；DPR>1 才追加设备像素口径
             extra_ok = True if dpr == 1 else (
@@ -527,9 +528,17 @@ def check_integer(tier, base_rec, var_rec):
             {"defaultScale": dbd["contentScale"], "variantScale": bd["contentScale"],
              "defaultFit": dbd["objectFit"], "variantFit": bd["objectFit"],
              "defaultWidth": dbd["rect"]["w"], "variantWidth": bd["rect"]["w"]})
-        add("bg_not_faked_integer", (bd["contentScale"] or 0) < 1 - 0.001,
-            {"variantScale": bd["contentScale"], "deviceScale": bd.get("deviceScale"),
-             "rule": "没有可用整数档就不动背景，保持 contain/默认"})
+        # MB112′（P1451）：竖屏默认背景是 cover 铺满，内容倍数可能 >1；回退的诚实判据是
+        # 「背景与默认完全相同、tier/变量均未设」，而不是旧的「倍数必须 <1」。
+        fallback_unchanged = (
+            abs((bd["contentScale"] or 0) - (dbd["contentScale"] or 0)) <= 0.002
+            and bd["objectFit"] == dbd["objectFit"]
+        )
+        add("bg_not_faked_integer", fallback_unchanged,
+            {"variantScale": bd["contentScale"], "defaultScale": dbd["contentScale"],
+             "variantFit": bd["objectFit"], "defaultFit": dbd["objectFit"],
+             "deviceScale": bd.get("deviceScale"),
+             "rule": "没有可用整数档就不动背景（维持默认 cover 铺满）；不设 tier、不伪造整数倍"})
     return checks
 
 

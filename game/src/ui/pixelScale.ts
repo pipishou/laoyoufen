@@ -17,7 +17,7 @@
  *   - `integerScaleSteps`：不超过 fit 的整数倍档（1×、2×…）；
  *   - `halfScaleSteps`：不超过 fit 的半倍整数档（0.5×、1×、1.5×…）；
  *   - `planPixelScale`：按模式（contain / half / integer）给出最终倍数与说明；
- *     `integer` 模式没有可用档时**不伪造**，保持 contain 并标注 fallback。
+ *     `integer` 模式没有可用档时**不伪造**，保持默认铺满 并标注 fallback。
  *
  * 360 宽竖屏下 720 源宽的背景 fit 恰为 0.5×（精确半倍）；390 / 412 分别是
  * 0.5417× / 0.5722×（非整数 contain），标签如实写 contain，不写假「整数倍」。
@@ -67,7 +67,7 @@ export interface PixelFitPlan {
 }
 
 export interface FitScaleLabelOptions {
-  /** true 时追加「无 ≥1× 整数档，保持 contain」（integer 模式回退用） */
+  /** true 时追加「无 ≥1× 整数档，保持默认铺满」（integer 模式回退用） */
   fallback?: boolean;
 }
 
@@ -167,7 +167,7 @@ export function fitScaleLabel(scale: number, opts: FitScaleLabelOptions = {}): s
   if (kind === "integer") base = `${num}（整数倍）`;
   else if (kind === "half") base = `${num}（精确半倍）`;
   else base = `${num}（contain 非整数；向下最近半倍档 ${halfStepFloor(scale)}×）`;
-  return opts.fallback ? `${base}；无 ≥1× 整数档，保持 contain` : base;
+  return opts.fallback ? `${base}；无 ≥1× 整数档，保持默认铺满` : base;
 }
 
 /**

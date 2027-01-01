@@ -52,11 +52,16 @@ html[data-classic-skin="v5"] #hud > .classic-v5-bg {
 }
 
 html[data-classic-skin="v5"][data-stage="portrait"] #hud > .classic-v5-bg {
-  inset: 0 auto auto 0;
+  /* 批 MB112′（P1451）：竖屏默认也整幅铺满店景。
+     旧规则 width:100%; height:auto; object-fit:contain 只画出顶部一条 243px 的像素店景，
+     下方 352px 露出未皮肤化的 Phaser 裸画布（米色空地板 + 零星顾客），画面被硬切成两截。
+     改为 cover 铺满（等比放大、左右裁切，不拉伸）；像素适配开关 ?pixelFit=contain/half/integer
+     仍由后加载的 classic-v5-pixelfit.css 覆盖，不受本默认影响。 */
+  inset: 0;
   width: 100%;
-  height: auto;
-  object-fit: contain;
-  object-position: left top;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* 顶栏：V5 顶栏的靛墨底、米纸字、铜鼓金分隔和壮锦红招牌。 */
@@ -650,4 +655,68 @@ html[data-classic-skin="v5"] #hud #datahud .dataacts button {
 html[data-classic-skin="v5"] #hud #datahud .drow {
   color: #7a4a36;
   border-bottom: 1px dotted #c9a26b;
+}
+
+/* ---------- 批 MB112′（全链路打磨）：宽屏工作台顶栏单行可读 ----------
+ * 桌面 classic 顶栏在 1024 逻辑宽里塞了招牌、两行日期、五项数据与四枚按钮，
+ * 旧规则让每个数据格可压缩换行，结果「现金 / 评价 / 今日客流 / 员工」的标签被
+ * 折成两三条竖排字，营业胶囊也被压细。这里只做排版让位，不改任何数值与文案：
+ *   · 数据格不换行、不压缩（flex:0 0 auto + nowrap）；隐藏纯装饰的客流小条；
+ *   · 字级略收：标签 12、数值 13、日期 14/15；操作按钮内边距收紧；
+ *   · 营业胶囊保持单行、不设最小宽，跟随当前真实状态文案。
+ * 只作用于 ≥1024×600 的宽屏；竖屏、矮横屏、daily 旧 HUD 完全不受影响。 */
+@media (min-width: 1024px) and (min-height: 600px) {
+  html[data-classic-skin="v5"] #topbar {
+    gap: 4px;
+    padding: 0 8px;
+  }
+
+  html[data-classic-skin="v5"] #topbar .stat {
+    flex: 0 0 auto;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  html[data-classic-skin="v5"] #topbar .stat .k,
+  html[data-classic-skin="v5"] #topbar .stat .v,
+  html[data-classic-skin="v5"] #topbar .stat .stars {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  html[data-classic-skin="v5"] #topbar .stat .k {
+    font-size: 12px;
+  }
+
+  html[data-classic-skin="v5"] #topbar .stat .v {
+    font-size: 13px;
+  }
+
+  html[data-classic-skin="v5"] #topbar .bar-mini {
+    display: none;
+  }
+
+  html[data-classic-skin="v5"] #topbar .date {
+    font-size: 14px;
+  }
+
+  html[data-classic-skin="v5"] #topbar .date b {
+    font-size: 15px;
+  }
+
+  html[data-classic-skin="v5"] #topbar .prefsbtn,
+  html[data-classic-skin="v5"] #topbar .audio,
+  html[data-classic-skin="v5"] #topbar .todaycards-trigger {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  html[data-classic-skin="v5"] #topbar .pill {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 4px 8px;
+    font-size: 12px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
 }

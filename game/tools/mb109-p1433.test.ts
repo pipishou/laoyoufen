@@ -91,9 +91,9 @@ describe("MB109′ P1433 · 像素缩放纯函数", () => {
 
     for (const boxW of [360, 390, 412]) {
       const integerPlan = planPixelScale(720, 450, boxW, (boxW * 450) / 720, "integer");
-      expect(integerPlan.scale).toBeCloseTo(boxW / 720, 6); // 保持 contain，不假装 1×
+      expect(integerPlan.scale).toBeCloseTo(boxW / 720, 6); // 保持默认铺满，不假装 1×
       expect(integerPlan.snapped).toBe(false);
-      expect(integerPlan.label).toContain("无 ≥1× 整数档，保持 contain");
+      expect(integerPlan.label).toContain("无 ≥1× 整数档，保持默认铺满");
       expect(integerPlan.label).not.toContain("（整数倍）");
     }
     // 真正放得下整数档时才给整数倍，并如实标 snapped
@@ -130,7 +130,7 @@ describe("MB109′ P1433 · 像素缩放纯函数", () => {
     const integerCanvas = planPixelScale(512, 384, boxW, boxH, "integer");
     expect(integerCanvas.scale).toBeCloseTo(contain, 6);
     expect(integerCanvas.kind).toBe("fractional");
-    expect(integerCanvas.label).toContain("保持 contain");
+    expect(integerCanvas.label).toContain("保持默认铺满");
   });
 
   it("parsePixelFitParam：只认 contain / half / integer，大小写不敏感，其余回退 default", () => {
@@ -159,10 +159,11 @@ describe("MB109′ P1433 · CSS / viewport 接线（默认行为不变，开关�
     expect(canvasDefault).toContain("object-position: center bottom;");
 
     const bgDefault = ruleBlock(classic, 'html[data-classic-skin="v5"][data-stage="portrait"] #hud > .classic-v5-bg {');
+    // MB112′（P1451）：竖屏默认改为铺满店景（cover），不再只露出顶部一条、下方露裸画布。
     expect(bgDefault).toContain("width: 100%;");
-    expect(bgDefault).toContain("height: auto;");
-    expect(bgDefault).toContain("object-fit: contain;");
-    expect(bgDefault).toContain("object-position: left top;");
+    expect(bgDefault).toContain("height: 100%;");
+    expect(bgDefault).toContain("object-fit: cover;");
+    expect(bgDefault).toContain("object-position: center;");
     const bgBase = ruleBlock(classic, 'html[data-classic-skin="v5"] #hud > .classic-v5-bg {');
     expect(bgBase).toContain("image-rendering: pixelated;");
     expect(bgBase).toContain("image-rendering: crisp-edges;");
